@@ -1,0 +1,26 @@
+Track 1B Round 1 Referee Repairs (2026-11-18)
+Source check: checks/track-1b-round1-check.md
+
+1. gaussian-lpp-reduction.md
+- [M1] Step 3, (GR16) and following sentence (lines 130-133): Replaced the insufficient right-hand side of (GR16) and the false inequality (2n+1)/(3n+1) >= 3/4 with the trapezoidal convexity lower bound (2m+1)^{-1} + 2 log(1 + n/(2m+1)) >= (2n+1)^{-1} + 2 log((3n+1)/(2n+1)) > 2 log(3/2) > 3/4 for all 1 <= m <= n, preserving (GR7).
+- [M2] Step 4 of Theorem 2, (GR26) and preceding sentence (lines 191-195): Replaced the union bound over (2n+1)^3 triples (j,a,b) by a union bound over all admissible quadruples (j,t_*,a,b) with 0 <= j < 2 log(n+10), 1 <= t_* <= 2n, and 0 <= a,b <= 4n\varepsilon_n (at most ceil(2 log(n+10)) * 2n * (floor(4n\varepsilon_n)+1)^2 <= 204 n^3 quadruples for n >= 2, giving prefactor 408 n^3 in (GR26)), preserving (GR11).
+- [M3] Theorem 2(5) (line 106) and Step 5 (line 205): Replaced M = floor(n^{1/4}) and M(1 - \Phi(u_M)) = 1 (which failed for 1 <= n <= 80) by M = ceil((n+15)^{1/4}) >= 2 and 4M(1 - \Phi(u_M)) = 1 so u_M > 1 holds for every integer n >= 1.
+- [C1] Attribution paragraph (line 108) and Step 3 of Theorem 2 (line 168): Corrected the volume number of Ledoux (2007) from Lecture Notes in Math. 1917 to Lecture Notes in Math. 1910 and added the article title "Deviation inequalities on largest eigenvalues".
+- [m1a] Theorem 2(1) (line 81) and Step 1 of Theorem 2 (line 137): Changed the Fourier series convention to \widehat\omega(\theta) = \sum_{k\in\mathbb Z} \omega_{v_0+kz_1} e^{-ik\theta} so the symbol of A is +i\sin\theta, and noted that summability (J_k(t))_{k\in\mathbb Z} \in \ell^1(\mathbb Z) extends e^{tA} almost surely to the Gaussian product space.
+- [m1b] Cylinder definition (line 21): Specified an up-right cylinder path on \mathbb C_W as a vertex sequence \pi = (v_0,\dots,v_{2n}) in \mathbb C_W with v_0 \in \mathcal L_0/W\mathbb Z(1,-1) and v_i - v_{i-1} \in \{[e_1],[e_2]\}, making \pi \ne \pi' => \pi \triangle \pi' \ne \emptyset exact at W = 1 as well.
+- [m2] Step 4 of Theorem 2 (lines 174, 176, 177): Stated C_0 >= 2 and C_0(log(n+10))^{11} <= k <= n at the start of Step 4, noted 1/t <= 1/k < (1/2)\varepsilon_n for unit-step slope crossings, and added V >= 1 (with M >= k >= 1 and t_* - M >= 1) to \sqrt{(u+1)(V+1)} - \sqrt{uV} <= 2\sqrt{V}.
+- [m3] Step 5 of Theorem 2 (line 205): Applied Minkowski's inequality in L^2 across shifts ((2m+1)^{-1}\sum_{|j|<=m} 2|j| <= (4/3)m and m^{-2}\sum_{z\in Z_m} |z|_1 <= m) to obtain Var(L_* - F_*) <= ||L_* - F_*||_2^2 <= 2 C_2^2 m^2 (log(n+2))^{11}, preserving (GR13) with constant 4 C_2^2.
+
+2. ou-overlap-analysis.md
+- [M4] Theorem 1(2) (line 18) and Step 2 (line 77): Added the explicit layer-support hypothesis \partial_{\omega_v} F = 0 almost surely outside \bigcup_{r=0}^{2n} \mathcal L_r (with \mathcal L_r/W\mathbb Z(1,-1) on \mathbb C_W), and verified s = 0 directly before dividing by \theta(s) for s > 0.
+- [M5] Theorem 1(3) (lines 32, 37) and Step 3 (line 84): Restricted u \in [0,n]^2 \setminus \{0,\mathbf n\} when defining \Gamma^{\mathrm{via}\,u} and \Gamma^{\mathrm{avoid}\,u}, and bounded L_n below on paths through (0,0),(1,1),\dots,(n,n) to obtain E L_n >= n/\sqrt\pi and a_2(L_n) >= (2\pi)^{-1}(n/(n+1))^2 for every integer n >= 1.
+- [M6] Theorem 3(1) (line 58) and Step 1 of Theorem 3 (line 102): Corrected the maximum total degree of G_{n,a} from 3 to 4 (in-degree at most 2 and out-degree at most 2, with total degree 4 at waist vertices v_* and v_{**}).
+- [C2] Attribution paragraph (line 69): Removed unlinked titles of external private notes and cited Sheppard's bivariate normal quadrant formula and Chatterjee, Chapter 6, Section 1, pp. 58-59 alongside the self-contained proofs in the note.
+- [m4a] Step 1 of Theorem 3 (lines 99, 102): Replaced B >= n by B := 2n - 4k >= (14/17)n, valid for all n >= 16 and a \in (0,1) with 4k < 2n (covering n \in \{17,18,19\}, k = 5).
+- [m4b] Step 1 of Theorem 3 (line 102): Clarified that when tree routing vertices also carry independent N(0,1) weights, the shared central passage L_{G_{n,a}}(v_*,v_{**}) cancels in L_{G_{n,a}}(u_i,w_i) - L_{G_{n,a}}(u_j,w_j), leaving at most 4k outer-tree vertices (||L(u_i,w_i) - L(u_j,w_j)||_2 <= 2\sqrt{k} < 2\sqrt{2k}), while conditioning on tree routing weights and applying Theorem 3(2) preserves Var F_{n,a} >= c'_3 n/log(n+2).
+- [m4c] Step 2 of Theorem 2 (line 92) and Step 1 of Theorem 1 (line 75): Corrected the dyadic cumulative-chaos constant from 8e C_0 to (1 + 16e C_0) H(F) L, and noted termwise differentiation of I_F(s) on (0,\infty) with continuity at s = 0.
+
+3. checkpoint.md
+- [M4] Theorem 1(4) (line 9): Included the gradient support condition (vanishing outside layers 0,\dots,2n) in the summary of (OU3).
+- [M5] Theorem 1(4) (line 9): Confirmed a_2(L_n) >= (2\pi)^{-1}(n/(n+1))^2 holds for all n >= 1 under the repaired Step 3 of ou-overlap-analysis.md.
+- [M6, m4d] Theorem 1(6) (line 11): Added the explicit domain condition a \in (0,1) and n >= 16 with 4 ceil(a log_2 n) < 2n, and updated maximum total degree of G_{n,a} from 3 to 4 (with in-degree and out-degree at most 2).
