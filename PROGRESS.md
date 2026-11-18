@@ -1,0 +1,16 @@
+# Progress Log
+
+Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
+
+## 2026-11-18
+
+- **10:20–11:02 EST — Project scoping & baseline audit:**
+  - Created `LPP/` and audited `nitromannitol/FPP-variance` and `nitromannitol/ahlberg-hoffman` to ensure all targets are strictly beyond qualitative $C^1$, qualitative strict convexity, A1 geodesic theorems, and conditional `(Curv) => Var <= C n^{1-eps}`.
+  - Recorded initial baseline and sanity-check controls `RO-1` through `RO-5` in [RULED-OUT.md](RULED-OUT.md) and [notes/2026-11-18-scoping-lpp-vs-fpp.md](notes/2026-11-18-scoping-lpp-vs-fpp.md).
+- **11:15 EST — Repository initialization & Round 1 parallel launch:**
+  - Initialized private GitHub repository `nitromannitol/LPP`.
+  - Launching four parallel author tracks:
+    - **Track 1A (`work/track-1a-curvature/`):** Quantitative curvature `(Curv)` / $C^{1,1}$ upper contact & unconditional variance power saving in Perturbed Exponential LPP ($\omega_v = \mathrm{Exp}(1) + \varepsilon V_v$) and near-axis Gaussian LPP, plus clean verification of the directed `CurvatureVariance` transfer.
+    - **Track 1B (`work/track-1b-gaussian-ou/`):** Direct OU / Nash square-root interpolation ($\operatorname{Var} F_{n,m} \le C\sqrt{\mathcal E_{n,m}\mathcal H_{n,m}}$) and chaos/variance bounds in native discrete Gaussian LPP ($\omega_v \sim \mathcal N(0,1)$).
+    - **Track 2 (`work/track-2-shape-moduli/`):** Quantitative polynomial shape moduli ($|h|^p$ lower concavity and $C^{1,\alpha}$ upper differentiability), sublinear power geodesic wandering $O(n^\xi)$ ($\xi<1$), and power-law diagonal variance lower bounds $\operatorname{Var} L(0,(n,n)) \ge c n^\delta$.
+    - **Track 3 (`work/track-3-coalescence/`):** Quantitative coalescence exponent $> 1/2$ and profile-increment variance power saving $\operatorname{Var}(L(0,(n,k)) - L(0,(n,0))) \le C k^{2-\theta}$ using planar directed tree monotonicity and queuing/Busemann cocycles.
