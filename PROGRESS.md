@@ -20,3 +20,8 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **12:28 EST — Track 1A Round 1 completed (`CLAIMED`, `R5`–`R8`, `RO-8`–`RO-10`); referee launched:**
   - Author completed [finite-scale-curvature-variance.md](work/track-1a-curvature/finite-scale-curvature-variance.md), [fixed-direction-curvature.md](work/track-1a-curvature/fixed-direction-curvature.md), and [checkpoint.md](work/track-1a-curvature/checkpoint.md).
   - Registered `R5`–`R8` in [RESULTS.md](RESULTS.md) and `RO-8`–`RO-10` in [RULED-OUT.md](RULED-OUT.md); launched fresh-context independent referee (`checks/track-1a-round1-check.md`).
+- **12:37 EST — Track 1B Round 1 referee report completed (`ACCEPT WITH LOCAL REPAIRS`):**
+  - Independent referee report [checks/track-1b-round1-check.md](checks/track-1b-round1-check.md) verified all core mechanisms of `R1`–`R4` and `RO-6`–`RO-7` and listed 6 local proof/quantifier repairs (`M1`–`M6`); author dispatched to apply repairs and log `corrections-2026-11-18.txt`.
+- **12:44 EST — Track 2 Round 1 completed (`CLAIMED`, `R9`–`R12`, `RO-11`–`RO-13`); referee launched:**
+  - Author completed [differentiability-modulus.md](work/track-2-shape-moduli/differentiability-modulus.md), [concavity-modulus.md](work/track-2-shape-moduli/concavity-modulus.md), [wandering-and-lower-bounds.md](work/track-2-shape-moduli/wandering-and-lower-bounds.md), and [checkpoint.md](work/track-2-shape-moduli/checkpoint.md).
+  - Registered `R9`–`R12` in [RESULTS.md](RESULTS.md) and `RO-11`–`RO-13` in [RULED-OUT.md](RULED-OUT.md); launched fresh-context independent referee (`checks/track-2-round1-check.md`).
