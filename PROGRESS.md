@@ -17,3 +17,6 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **12:05 EST — Track 1B Round 1 completed (`CLAIMED`, `R1`–`R4`, `RO-6`–`RO-7`); referee launched:**
   - Author completed [gaussian-lpp-reduction.md](work/track-1b-gaussian-ou/gaussian-lpp-reduction.md), [ou-overlap-analysis.md](work/track-1b-gaussian-ou/ou-overlap-analysis.md), and [checkpoint.md](work/track-1b-gaussian-ou/checkpoint.md).
   - Registered `R1`–`R4` in [RESULTS.md](RESULTS.md) and `RO-6`–`RO-7` in [RULED-OUT.md](RULED-OUT.md); launched fresh-context independent referee (`checks/track-1b-round1-check.md`).
+- **12:28 EST — Track 1A Round 1 completed (`CLAIMED`, `R5`–`R8`, `RO-8`–`RO-10`); referee launched:**
+  - Author completed [finite-scale-curvature-variance.md](work/track-1a-curvature/finite-scale-curvature-variance.md), [fixed-direction-curvature.md](work/track-1a-curvature/fixed-direction-curvature.md), and [checkpoint.md](work/track-1a-curvature/checkpoint.md).
+  - Registered `R5`–`R8` in [RESULTS.md](RESULTS.md) and `RO-8`–`RO-10` in [RULED-OUT.md](RULED-OUT.md); launched fresh-context independent referee (`checks/track-1a-round1-check.md`).
