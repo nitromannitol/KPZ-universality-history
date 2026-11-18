@@ -25,3 +25,5 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **12:44 EST — Track 2 Round 1 completed (`CLAIMED`, `R9`–`R12`, `RO-11`–`RO-13`); referee launched:**
   - Author completed [differentiability-modulus.md](work/track-2-shape-moduli/differentiability-modulus.md), [concavity-modulus.md](work/track-2-shape-moduli/concavity-modulus.md), [wandering-and-lower-bounds.md](work/track-2-shape-moduli/wandering-and-lower-bounds.md), and [checkpoint.md](work/track-2-shape-moduli/checkpoint.md).
   - Registered `R9`–`R12` in [RESULTS.md](RESULTS.md) and `RO-11`–`RO-13` in [RULED-OUT.md](RULED-OUT.md); launched fresh-context independent referee (`checks/track-2-round1-check.md`).
+- **12:55 EST — Track 1B promoted to `REFEREED` (`R1`–`R4`, `RO-6`–`RO-7`):**
+  - Author applied all 12 repairs (`M1`–`M6`, `C1`–`C2`, `m1`–`m4`) in [corrections-2026-11-18.txt](work/track-1b-gaussian-ou/corrections-2026-11-18.txt); independent referee verified all changes in [checks/track-1b-delta-check.md](checks/track-1b-delta-check.md) (`ACCEPT`, zero residual issues). Promoted `R1`–`R4` and `RO-6`–`RO-7` to **`REFEREED`**.
