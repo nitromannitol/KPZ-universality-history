@@ -1,6 +1,6 @@
 # Last Passage Percolation Beyond the Integrable Class
 
-> **Current status (2026-11-18 13:10 EST): PAUSED at Ahmed's request.** Zero agents or background tasks are running. Track 1B (`R1`–`R4`, `RO-6`–`RO-7`) is **`REFEREED`**. Tracks 1A (`R5`–`R8`), 2 (`R9`–`R12`), and 3 (`R13`–`R15`) have complete Round 1 author proofs saved on disk as **`CLAIMED` (unrefereed)**; on resume, run fresh-context independent referees (`checks/track-{1a,2,3}-round1-check.md`) first. See [RESULTS.md](RESULTS.md) and [PROGRESS.md](PROGRESS.md).
+> **Current status (2026-11-19 08:02 EST): PAUSED & SAVED at Ahmed's request.** Zero agents or background tasks are running, and all work is committed and pushed to `nitromannitol/LPP`. Track 1B (`R1`–`R4`, `RO-6`–`RO-7`) is **`REFEREED`**. Tracks 1A (`R5`–`R8`), 2 (`R9`–`R12`), and 3 (`R13`–`R15`) have complete Round 1 author proofs saved on disk as **`CLAIMED` (unrefereed)**. See [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md) for the candid mathematical triage, pre-referee audit checklist, and resume options.
 
 Private working repository of Ahmed Bou-Rabee and agents on **quantitative** theorems for planar directed last-passage percolation (LPP) on $\mathbb Z^2$ **outside the integrable class** that go **strictly beyond** what can currently be proved for undirected FPP—including the recent results in `nitromannitol/FPP-variance` and `nitromannitol/ahlberg-hoffman`.
 
@@ -16,6 +16,7 @@ Private working repository of Ahmed Bou-Rabee and agents on **quantitative** the
 - [PROGRESS.md](PROGRESS.md) — Chronological log of parallel tracks, audits, and commits.
 - [AGENTS.md](AGENTS.md) & [writing-style.md](writing-style.md) — Operating rules, baseline to beat, and mathematical writing conventions.
 - [notes/2026-11-18-scoping-lpp-vs-fpp.md](notes/2026-11-18-scoping-lpp-vs-fpp.md) — Detailed baseline comparison against `FPP-variance` and `ahlberg-hoffman`.
+- [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md) — Candid Round 1 mathematical triage, pre-referee audit notes, and Round 2 resume options.
 
 ## Active Parallel Tracks
 
