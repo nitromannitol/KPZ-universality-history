@@ -37,3 +37,10 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **08:02 EST — Candid Round 1 triage & full pause handoff saved:**
   - Wrote [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md) recording the strict assessment of `R1`–`R15` against flagship fixed-law bulk problems, pre-referee audit items (including the Step 4 `(FC2)` scale $N_{\max}^{3/2}$ and $+Ms\delta_0$ note in `finite-scale-curvature-variance.md` and `R6 -> R10, R12(i)` cross-track exponent upgrades), and concrete Round 2 options.
   - Confirmed `0` active subagents and `0` running background tasks; committed and pushed everything to `git@github.com:nitromannitol/LPP.git`.
+
+## 2026-12-04
+
+- **18:05 EST — Numerical check: Tracy–Widom GUE fluctuations in exponential LPP and exponential FPP (numerical, at Ahmed's request):**
+  - Added [work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md): C simulators for exponential LPP $L(n,n)$ ($n = 25$ to $3200$, $99{,}984$ samples per $n$ and $39{,}984$ at $n = 3200$) and exponential FPP $T(0,ne_1)$ ($n = 32$ to $1024$), $F_2$ by Bornemann's quadrature, analysis, tables, three figures, raw samples, and `reproduce.sh`.
+  - LPP: KS distance to $F_2$ decays like $n^{-0.66}$ over $25 \le n \le 400$, matching the proved $n^{-2/3}$ rate (Johansson 2000, Theorem 1.6; El Karoui 2006, Theorem 2); no rejection for $n \ge 800$.
+  - FPP: standardized skewness drifts from $+0.01$ to $-0.20$ toward $-0.224$; the limit is not settled at these sizes. Summary added to [README.md](README.md) under "Numerical Checks".
