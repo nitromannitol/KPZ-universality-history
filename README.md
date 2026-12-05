@@ -10,7 +10,7 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
   - Triage, pre-referee audit checklist and resume options: [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md).
 - **Numerical studies.**
   - [work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md) is finished and committed (2026-12-04).
-  - [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md) is in progress and not yet committed. Remote runs are still going.
+  - [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md) is in progress and committed as it goes, except for raw simulation output. Remote runs are still going.
 
 ## Where things are
 
@@ -23,7 +23,7 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
 | [writing-style.md](writing-style.md) | Conventions for mathematical notes |
 | [notes/2026-11-18-scoping-lpp-vs-fpp.md](notes/2026-11-18-scoping-lpp-vs-fpp.md) | Baseline comparison against `FPP-variance` and `ahlberg-hoffman` |
 | [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md) | Round 1 triage, pre-referee audit notes and Round 2 resume options |
-| `checks/` | Referee reports for Track 1B |
+| `checks/` | Referee reports: Track 1B, and Section B of the Busemann study's agent report |
 | `work/track-*/` | One folder per proof track (below) |
 | `work/numerics-*/` | One folder per numerical study (below) |
 
@@ -78,4 +78,4 @@ Numerical and heuristic, with one elementary proved lemma. Not refereed. Details
   - The contribution of weights above the fluctuation scale grows like $n^{(5-\alpha)/3}$ for a tail $s^{-\alpha}$.
   - At $\alpha=5$ it stays of order $n^{1/3}$ out to $n=32768$.
   - Below $\alpha=5$ the exponents are those of the Flory argument.
-- **What could still break universality.** No failure has been found for laws with $s^5\,\mathbb P(w>s)\to0$, apart from laws with an atom of mass at least $p_c$ (the oriented percolation threshold) at the top of the support. That exception includes the flat edge. The analysis is an agent's proof. An independent referee accepted it on 2026-12-05, part of it after minor repairs not yet applied ([checks/2026-12-05-numerics-pc-construction-referee.md](checks/2026-12-05-numerics-pc-construction-referee.md)).
+- **What could still break universality.** No failure has been found for laws with $s^5\,\mathbb P(w>s)\to0$, apart from laws with an atom of mass at least $p_c$ (the oriented percolation threshold) at the top of the support. That exception includes the flat edge. The analysis is an agent's proof. An independent referee accepted it on 2026-12-05, part of it after minor repairs ([checks/2026-12-05-numerics-pc-construction-referee.md](checks/2026-12-05-numerics-pc-construction-referee.md)). The repairs are applied, and the referee's check of them is pending.

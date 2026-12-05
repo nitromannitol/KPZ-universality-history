@@ -42,7 +42,7 @@ The question: for which laws does KPZ scaling hold, meaning Tracy-Widom GUE for 
    - For $p>p_c$ this is the flat edge: the Busemann variance stays bounded and the geodesic can wander a linear distance.
    - At $p=p_c$ the agent constructs a law with bounded Busemann variance at a diagonal that lies on no flat edge.
    - [codex-universality/REPORT.md](codex-universality/REPORT.md), Section B.
-   - The referee accepted the Tracy-Widom failure and the $p>p_c$ variance bound. It accepted the $p=p_c$ construction, its single-atom variant and the transversal claims after minor repairs (citations, scope, a factor of 2), which have not been applied yet ([checks/2026-12-05-numerics-pc-construction-referee.md](../../checks/2026-12-05-numerics-pc-construction-referee.md)).
+   - The referee accepted the Tracy-Widom failure and the $p>p_c$ variance bound. It accepted the $p=p_c$ construction, its single-atom variant and the transversal claims after minor repairs (citations, scope, a factor of 2) ([checks/2026-12-05-numerics-pc-construction-referee.md](../../checks/2026-12-05-numerics-pc-construction-referee.md)). The repairs were applied on 2026-12-05 ([codex-universality/CORRECTIONS.md](codex-universality/CORRECTIONS.md)), and the referee's check of them is pending.
    - These depend on [Georgiou, Rassoul-Agha and Seppäläinen, arXiv:1404.7786v4, Theorem 2.10(b)], which is new in a revision of 27 Nov 2026 and whose Appendix D the referee did not check in full.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
@@ -123,5 +123,5 @@ Git holds the JSON summaries but not the raw `*.bin` output, which stays in the 
 
 - Whether $C(k)\sim c/k$ persists for the exact $s^{-5}$ tail, which would give $n\log n$ Busemann variance.
 - The two-leg lower bound behind the conditional result 4.
-- Applying the minor repairs to Section B of the agent report, then a delta check by the referee.
+- The referee's check of the repairs to Section B of the agent report.
 - Whether $\sigma_B$ can vanish for a law with a density and no atom at the top.
