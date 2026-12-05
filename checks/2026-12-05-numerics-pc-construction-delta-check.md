@@ -1,6 +1,6 @@
 # Delta check of the repairs to Section B of `codex-universality/REPORT.md`
 
-Referee of [2026-12-05-numerics-pc-construction-referee.md](2026-12-05-numerics-pc-construction-referee.md), 2026-12-05. This check compares commit `b12c677`, the refereed text, with commit `4643601`, the repaired text, using `git diff b12c677 4643601 -- work/numerics-busemann-brownian/codex-universality/REPORT.md` and [CORRECTIONS.md](../work/numerics-busemann-brownian/codex-universality/CORRECTIONS.md). The working copy of REPORT.md equals `4643601`. Line numbers below refer to REPORT.md at `4643601`.
+Referee of [2026-12-05-numerics-pc-construction-referee.md](2026-12-05-numerics-pc-construction-referee.md), 2026-12-05. This check compares commit `b12c677`, the refereed text, with commit `4643601`, the repaired text, using `git diff b12c677 4643601 -- work/numerics-busemann-brownian/codex-universality/REPORT.md` and [corrections-2026-12-05.txt](../work/numerics-busemann-brownian/codex-universality/corrections-2026-12-05.txt). The working copy of REPORT.md equals `4643601`. Line numbers below refer to REPORT.md at `4643601`.
 
 Sources opened for this check: `sources/flat.txt`, which is arXiv:1404.7786v4, for the AI use statement, Section 2.10 and reference [4]; `sources/site.txt`, which is arXiv:2103.15621v3, for Theorem 1, equations (5) and (6), Theorem 4.9 and Remark 4.6; `sources/walk.txt`, which is arXiv:1204.2951v3; Durrett, *Probability: Theory and Examples*, 5th edition, version of January 11, 2019, Theorems 4.1.11, 4.1.13, 4.4.6 and 4.6.8 and Section 8.3.1; and Kallenberg, *Foundations of Modern Probability*, first edition, 1997, Chapter 9, extracted from the copy in `~/Downloads`.
 
@@ -53,3 +53,25 @@ Issue 3. Lines 172 to 183 of `sources/flat.txt` list three new results in versio
 ## 4. Overall verdict
 
 Not yet ACCEPT. Three fixes are still needed: for issue 3, rewrite the Dependency paragraph on line 97 as suggested in section 3; for N1, delete the "Repairs of 2026-12-05" paragraph on line 93; for N2, cite Theorem 4.1.13 of Durrett for the martingale property on line 135 and drop the sentence there about not opening a textbook. Items N3 to N6 are optional.
+
+## 5. Second delta check
+
+This section compares commit `4643601` with commit `6368072` using `git diff 4643601 6368072 -- work/numerics-busemann-brownian/codex-universality/REPORT.md` and the "Round 2" table of `codex-universality/corrections-2026-12-05.txt`. The working copy of REPORT.md equals `6368072`. Because the N1 paragraph was deleted, line numbers in REPORT.md are now two lower than in sections 1 to 4.
+
+Issue 3, RESOLVED. The Dependency paragraph, now on line 95, is the suggested text verbatim. It agrees with the AI use statement on lines 172 to 183 of `sources/flat.txt` and with the arXiv comment of version 4, which together list both new parts of the critical case.
+
+N1, RESOLVED. The paragraph about the referee and the repairs is deleted, and REPORT.md no longer links to the corrections file.
+
+N2, RESOLVED. Line 133 now cites Theorem 4.1.13 of Durrett, the tower property, for the martingale property and Theorem 4.1.11 for boundedness in $L^2$, and the closing citation lists 4.1.13. The see-also to Kallenberg, *Foundations of Modern Probability*, first edition, Chapter 9, Exercise 8, is correct: on page 174 that exercise asks for a proof that every i.i.d. sequence is mixing under shifts, with mixing defined for sets in Exercise 7. Since it is an exercise about sets, "see also" is the right strength.
+
+N3, RESOLVED. The log is renamed to `corrections-2026-12-05.txt`, and its opening paragraph now says that no result changed and that issues 6 and 14 corrected the scope of two sentences.
+
+N4, RESOLVED. The added sentence on line 145 is correct. By equation (6) of Hartarsky and Szabó, on survival the cluster of the origin at time $t$ lies in $(1+\epsilon)tU$ for all large $t$. By the edge speed in arXiv:1510.00859v2, Section 3.2, and by symmetry for the left extreme, its extremes are near $(1-\beta_p)t$ and $\beta_pt$. Hence $\max U\geq\beta_p$ and $\min U\leq1-\beta_p$, and convexity gives $U\supset[1-\beta_p,\beta_p]$. The leg directions $s\pm\eta$ lie strictly inside $(1-\beta_p,\beta_p)$, so they lie in $(1-\epsilon)U$ for $\epsilon$ small, and translation invariance covers the second leg. "For each $t>1$" matches the statement of Theorem 4.9.
+
+N5, RESOLVED. Line 105 says "the next five paragraphs".
+
+N6, RESOLVED. Line 121 now bounds the cost by $\psi(\mathbf 1_{\{U>r\}})$, which is correct because $d_j\leq\mathbf 1_{\{U>r\}}$. The definition of the backbone on line 145 matches Birkner, Černý, Depperschmidt and Gantert, whose open paths require the starting site to be open.
+
+Nothing new was introduced into REPORT.md. I found two bookkeeping items outside the note. First, in line 35 of `corrections-2026-12-05.txt`, each `\b` of `\beta` has been turned into a backspace character, so the N4 row reads `[1-eta_p,eta_p]` with two control characters; REPORT.md itself has `\beta_p` correctly and contains no control characters. Second, the header of this file and items N1, N3 and N6 above still name `CORRECTIONS.md`, which no longer exists after the rename. The header link should point to `corrections-2026-12-05.txt`; I have left the earlier sections unchanged, as instructed.
+
+ACCEPT for Section B of REPORT.md at commit `6368072`; outside the note, the corrections log needs its two `\beta` characters restored and the header link of this file needs repointing to `corrections-2026-12-05.txt`.

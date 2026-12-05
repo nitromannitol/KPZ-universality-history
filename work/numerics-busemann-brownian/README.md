@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-Status (2026-12-05): numerical and heuristic, with one elementary proved lemma and proofs written by agents that no referee has checked. Nothing here is refereed or committed.
+Status (2026-12-05): numerical and heuristic, with one elementary proved lemma. Section B of the agent report (result 6) is refereed; the other proofs written by agents are not. Everything except raw simulation output is committed.
 Two remote runs are still going (see "Pending runs").
 
 ## The objects
@@ -38,12 +38,13 @@ The question: for which laws does KPZ scaling hold, meaning Tracy-Widom GUE for 
    - Figures 9 to 13.
 4. **Conditional.** At $\alpha=5$, a one-point law other than Tracy-Widom follows from a two-leg lower bound that is not proved (Section 5 of the main note, and Section B of [astra_plan_kpz_threshold.md](astra_plan_kpz_threshold.md)).
 5. **Numerical.** For the exact $s^{-5}$ tail, $C(k)/C(0)\approx0.032/k$ over lags $16$ to $256$ on rings up to $L=32768$. Such a tail would give $\operatorname{Var}B((0,0),(n,0))\sim n\log n$. For the $s^{-6}$ tail, $C(k)$ decays to $0$ ([codex-universality/REPORT.md](codex-universality/REPORT.md), Section A).
-6. **Proved by an agent; independent referee 2026-12-05.** Laws whose maximum carries mass $p\geq p_c$ break KPZ scaling on the diagonal, with all moments finite.
+6. **Proved by an agent; REFEREED 2026-12-05.** Laws whose maximum carries mass $p\geq p_c$ break KPZ scaling on the diagonal, with all moments finite.
    - For $p>p_c$ this is the flat edge: the Busemann variance stays bounded and the geodesic can wander a linear distance.
    - At $p=p_c$ the agent constructs a law with bounded Busemann variance at a diagonal that lies on no flat edge.
    - [codex-universality/REPORT.md](codex-universality/REPORT.md), Section B.
-   - The referee accepted the Tracy-Widom failure and the $p>p_c$ variance bound. It accepted the $p=p_c$ construction, its single-atom variant and the transversal claims after minor repairs (citations, scope, a factor of 2) ([checks/2026-12-05-numerics-pc-construction-referee.md](../../checks/2026-12-05-numerics-pc-construction-referee.md)). The repairs were applied on 2026-12-05 ([codex-universality/corrections-2026-12-05.txt](codex-universality/corrections-2026-12-05.txt)). The referee's delta check ([checks/2026-12-05-numerics-pc-construction-delta-check.md](../../checks/2026-12-05-numerics-pc-construction-delta-check.md)) found 14 of 15 resolved and asked for three more fixes. Those are applied, and its final check is pending.
-   - These depend on [Georgiou, Rassoul-Agha and Seppäläinen, arXiv:1404.7786v4, Theorem 2.10(b)], which is new in a revision of 27 Nov 2026 and whose Appendix D the referee did not check in full.
+   - The referee accepted the Tracy-Widom failure and the $p>p_c$ variance bound. It accepted the $p=p_c$ construction, its single-atom variant and the transversal claims after minor repairs (citations, scope, a factor of 2) ([checks/2026-12-05-numerics-pc-construction-referee.md](../../checks/2026-12-05-numerics-pc-construction-referee.md)). The repairs were applied in two rounds ([codex-universality/corrections-2026-12-05.txt](codex-universality/corrections-2026-12-05.txt)). The referee's second delta check accepted Section B at commit `6368072` ([checks/2026-12-05-numerics-pc-construction-delta-check.md](../../checks/2026-12-05-numerics-pc-construction-delta-check.md), section 5).
+   - The $p=p_c$ statements depend on [Georgiou, Rassoul-Agha and Seppäläinen, arXiv:1404.7786v4, Theorem 2.10(b)]. That result is new in a revision of 27 Nov 2026, it has not appeared in a refereed version, and the referee checked its Appendix D only in part. The referee's acceptance covers the argument given that theorem.
+   - The numerical tables in Section B and Sections A and C of the agent report were not refereed.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
 
@@ -123,5 +124,4 @@ Git holds the JSON summaries but not the raw `*.bin` output, which stays in the 
 
 - Whether $C(k)\sim c/k$ persists for the exact $s^{-5}$ tail, which would give $n\log n$ Busemann variance.
 - The two-leg lower bound behind the conditional result 4.
-- The referee's check of the repairs to Section B of the agent report.
 - Whether $\sigma_B$ can vanish for a law with a density and no atom at the top.
