@@ -1,0 +1,127 @@
+# Busemann increments and point-to-point fluctuations of planar LPP, by weight law
+
+Status (2026-12-05): numerical and heuristic, with one elementary proved lemma and proofs written by agents that no referee has checked. Nothing here is refereed or committed.
+Two remote runs are still going (see "Pending runs").
+
+## The objects
+
+Planar directed last-passage percolation with i.i.d. nonnegative site weights $w$, law $F$, tail $\bar F(s):=\mathbb P(w>s)$, mean $m$ and standard deviation $s_w$.
+- $T_n:=L((1,1),(n,n))$, both endpoint weights included, as in [../numerics-tracy-widom/](../numerics-tracy-widom/README.md).
+- $I_j:=B((j,0),(j+1,0))$ are the horizontal Busemann increments in the diagonal direction. They are computed as the stationary state of the LPP recursion on a periodic row of length $L$ (`busemann_ring.c`).
+- $C(k):=\operatorname{Cov}(I_0,I_k)$, and $\sigma_B^2:=\sum_k C(k)$. A Brownian limit of $n\mapsto B((0,0),(n,0))$ needs $0<\sigma_B^2<\infty$.
+- $G_n:=\mathbb E[T_n-T_n^{\rm clip}]/n^{1/3}$, where $T_n^{\rm clip}$ uses the weights $\min(w,c_n)$ with $c_n:=m+2s_wn^{1/3}$.
+- $\Pi_n:=n^{4/3}\,\mathbb E(w-c_n)_+$ is computed exactly from the law.
+
+The question: for which laws does KPZ scaling hold, meaning Tracy-Widom GUE for $T_n$ at scale $n^{1/3}$, a Brownian Busemann limit, and transversal exponent $2/3$? In particular, is a finite fifth moment the threshold?
+
+## Results
+
+1. **Numerical.** For light-tailed laws the Busemann increments have a Brownian limit whose diffusivity depends on the law.
+   - $\sigma_B^2/\operatorname{Var}I_0$ is $1.00$ for Exp(1), $0.58$ for N(0,1), $0.80$ for Exp(1)+N(0,1) and $0.49$ for U[0,1], at $L=4096$.
+   - For U[0,1] at $L=65536$ the spectrum has a plateau at about $0.48$.
+   - For Exp(1) the ring statistics match the exact Dirichlet law (`check_exp.py`).
+   - For the other laws $C(k)\approx-c\,k^{-2}$ for $k\geq8$.
+   - Figures 1 to 6 and fss1 to fss4; [busemann_light_tails.md](busemann_light_tails.md).
+2. **Numerical.** The sign of $C(1)$ follows the shape of the density across 17 laws.
+   - Every log-concave density gives negative correlation, every log-convex density gives positive correlation, and Exp(1) gives zero.
+   - In the Gamma($k$) family the sign changes exactly at $k=1$.
+   - For Bernoulli($p$) weights, $\sigma_B^2/\operatorname{Var}I_0$ falls to about $0.011$ at $p=0.7$, below the oriented site percolation threshold $p_c\approx0.7055$.
+   - Figures 7 and 8; [busemann_light_tails.md](busemann_light_tails.md), items 6 and 7.
+3. **Numerical, with one proved lemma.** For heavy tails the dividing line is $s^5\bar F(s)\to0$, not $\mathbb E w^5<\infty$ ([kpz_threshold_numerics.md](kpz_threshold_numerics.md)).
+   - $G_n$ grows like $n^{(5-\alpha)/3}$ for a tail $s^{-\alpha}$. In a family where only $\alpha$ changes, the fitted rates match for $\alpha=4.5$ to $6$.
+   - $G_n$ is close to a slowly varying multiple of $\Pi_n$ across 16 laws.
+   - Proved (elementary): $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$.
+   - Below $\alpha=5$ the exponents are those of the Flory argument.
+   - For the exact $s^{-5}$ tail, $G_n$ stays near $0.30$ from $n=256$ to $32768$, and its standard deviation stays near $0.66$.
+   - Predictions written down before the runs held for Pareto(5) at all six sizes and for five laws at $n=32768$.
+   - Lognormal laws are long crossovers, explained by the effective tail exponent at the cap.
+   - Figures 9 to 13.
+4. **Conditional.** At $\alpha=5$, a one-point law other than Tracy-Widom follows from a two-leg lower bound that is not proved (Section 5 of the main note, and Section B of [astra_plan_kpz_threshold.md](astra_plan_kpz_threshold.md)).
+5. **Numerical.** For the exact $s^{-5}$ tail, $C(k)/C(0)\approx0.032/k$ over lags $16$ to $256$ on rings up to $L=32768$. Such a tail would give $\operatorname{Var}B((0,0),(n,0))\sim n\log n$. For the $s^{-6}$ tail, $C(k)$ decays to $0$ ([codex-universality/REPORT.md](codex-universality/REPORT.md), Section A).
+6. **Proved by an agent; independent referee 2026-12-05.** Laws whose maximum carries mass $p\geq p_c$ break KPZ scaling on the diagonal, with all moments finite.
+   - For $p>p_c$ this is the flat edge: the Busemann variance stays bounded and the geodesic can wander a linear distance.
+   - At $p=p_c$ the agent constructs a law with bounded Busemann variance at a diagonal that lies on no flat edge.
+   - [codex-universality/REPORT.md](codex-universality/REPORT.md), Section B.
+   - The referee accepted the Tracy-Widom failure and the $p>p_c$ variance bound. It accepted the $p=p_c$ construction, its single-atom variant and the transversal claims after minor repairs (citations, scope, a factor of 2), which have not been applied yet ([checks/2026-12-05-numerics-pc-construction-referee.md](../../checks/2026-12-05-numerics-pc-construction-referee.md)).
+   - These depend on [Georgiou, Rassoul-Agha and Seppäläinen, arXiv:1404.7786v4, Theorem 2.10(b)], which is new in a revision of 27 Nov 2026 and whose Appendix D the referee did not check in full.
+
+So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
+
+## Documents
+
+| File | Contents |
+|---|---|
+| [kpz_threshold_numerics.md](kpz_threshold_numerics.md) | Main write-up of the heavy-tail threshold (results 3 and 4). Section 8 holds the limits, the pending runs and the predictions recorded in advance. |
+| [codex-universality/REPORT.md](codex-universality/REPORT.md) | Whether positive or negative dependence of the increments breaks universality with more than five moments (results 5 and 6). Agent report; `PROMPT.md` is its brief and `log.md` its dated predictions and outcomes. |
+| [busemann_light_tails.md](busemann_light_tails.md) | Write-up of the light-tailed ring study (results 1 and 2): the Exp(1) control, the $k^{-2}$ tail, U[0,1] across ring sizes, the planar check, the Bernoulli scan and the sign rule. |
+| [astra_plan_kpz_threshold.md](astra_plan_kpz_threshold.md) | Plan and short proofs written by an agent: the two-leg bound, the Airy-profile implication, and whole-square and through-site lower bounds. Not refereed. `astra_prompt.md` is its brief. |
+| [astra_plan_check.md](astra_plan_check.md) | Line-by-line check of every argument the plan labels proved, and of its eight citations. No error was found. This is not an independent referee report. |
+
+The numbers in `busemann_light_tails.md` are printed by `analyze.py`, `check_exp.py`, `scan_analyze.py`, `uniform_fss.py` and `laws_figure.py`, and saved in `data/summary.json`, `data/scan/` and `data/fss_unif.json`.
+
+## Figures
+
+All figures are in `figures/`.
+
+| Figure | Script | Shows |
+|---|---|---|
+| fig1_variance | `analyze.py` | Busemann variance per unit length on the ring, four light-tailed laws |
+| fig2_covariance | `analyze.py` | $C(k)$ and its $k^{-2}$ tail |
+| fig3_gaussianity | `analyze.py` | Skewness and kurtosis of window sums |
+| fig4_adjacent | `analyze.py` | Dependence between adjacent windows |
+| fig5_profiles | `analyze.py` | One stationary Busemann profile per law |
+| fig6_planar_check | `analyze.py` | Planar point-to-line computation (`planar_p2l.c`) against the ring |
+| fig7_scan | `scan_figure.py` | Bernoulli($p$) scan: diffusivity ratio and $C(1)/C(0)$ |
+| fig8_laws | `laws_figure.py` | Sign of $C(1)$ by shape of the density, and spectra of heavy-tailed laws |
+| fig9_p2p | `p2p_analyze.py` | Point-to-point KPZ diagnostics by law |
+| fig10_octave_gain | `octave_figure.py` | Busemann spectrum and gain per octave: lognormal against Pareto(4.5) |
+| fig11_collapse | `collapse.py` | Deviation from Tracy-Widom against the large-weight count |
+| fig12_threshold | `threshold_figure.py` | Growth rate of $G_n$ against $\alpha$, Busemann Hurst exponent and point-to-point $\chi$ |
+| fig13_gain_collapse | `gain_collapse.py` | $G_n$ against $\Pi_n$, the ratio $C_n=G_n/\Pi_n$, and $\Pi_n$ out to $n=10^{12}$ |
+| fss1 to fss4 (`_unif`) | `uniform_fss.py` | U[0,1] across ring sizes up to $L=65536$: spectrum, variance, covariance, relaxation |
+
+The agent report has its own figures in `codex-universality/figures/`.
+
+## Code
+
+| File | Purpose |
+|---|---|
+| `busemann_ring.c`, `rng_zig.h` | Stationary Busemann increments on a periodic row. The header lists the laws and the usage. |
+| `planar_p2l.c` | Independent planar point-to-line check of the ring method |
+| `planar_p2p.c` | Point-to-point LPP with paired clipped copies, geodesic geometry and endpoint profile |
+| `rngtest.c` | Moment and tail checks of the samplers |
+| `laws.py` | Exact tails, means and $\mathbb E(w-c)_+$ of the laws |
+| `ringlib.py` | Loading, pooling and jackknife errors for ring output |
+| `tune_mu.py`, `scan_one.py` | Diagonal slope $\mu$ by secant or bisection on short rings |
+| `run_ring.py`, `run_jobs.py` | Parallel launch of replicas or of a job file |
+| `make_jobs.py`, `mk_ring_r2.py`, `p2p_jobs.py`, `ptail_jobs.py` | Job lists, with seeds, for each production run |
+| `analyze.py`, `check_exp.py`, `uniform_fss.py`, `scan_analyze.py`, `scan_figure.py`, `laws_figure.py`, `heff_scan.py`, `octave_figure.py` | Ring analysis and figures |
+| `p2p_analyze.py`, `clipgain.py`, `onepoint_tail.py`, `collapse.py`, `gain_collapse.py`, `threshold_figure.py` | Point-to-point analysis and figures |
+
+The usage line of each command is in the docstring at the top of its file.
+
+## Data
+
+`data/` holds about 600 MB:
+- light-tailed rings: `exp_*`, `gauss_*`, `pexp_*`, `unif_*`;
+- planar checks: `planar_*`;
+- the Bernoulli and law scan: `scan/`;
+- the Gamma and hyperexponential family: `gammafam/`;
+- heavy-tailed rings: `heavy/` and `flory/`;
+- point-to-point summaries and one chunk per law: `p2p/`.
+
+The full point-to-point samples are on the remote hosts and in the session scratch space. The summaries `data/p2p/p2p_summary*.json` hold every statistic the figures use.
+
+Git holds the JSON summaries but not the raw `*.bin` output, which stays in the Dropbox copy of this folder (`.gitignore`). The same holds for `codex-universality/data/`.
+
+## Pending runs
+
+- suna, `~/lpp-planar/`: $n=16384$ for six laws, Exp(1) at $n=32768$, and more samples at $n=8192$. Output goes to `analysis_r2.txt`. When this finishes, compare it with the predictions in Section 8 of the main note.
+- work-comp, `~/lpp-busemann/`: Busemann rings at $L=65536$ for lognormal $\sigma=1$ and $0.8$ and for Pareto(4.5), (5.5) and (6). Output goes to `r2_heff.txt`.
+
+## Open
+
+- Whether $C(k)\sim c/k$ persists for the exact $s^{-5}$ tail, which would give $n\log n$ Busemann variance.
+- The two-leg lower bound behind the conditional result 4.
+- Applying the minor repairs to Section B of the agent report, then a delta check by the referee.
+- Whether $\sigma_B$ can vanish for a law with a density and no atom at the top.
