@@ -1,7 +1,19 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-Status (2026-12-05): numerical and heuristic, with one elementary proved lemma. Section B of the agent report (result 6) is refereed; the other proofs written by agents are not. Everything except raw simulation output is committed.
-Round 2 on suna and work-comp is finished and folded in; no runs are pending.
+**Status, 2026-12-06.** Numerical and heuristic, with one elementary proved lemma. One agent proof is refereed (result 6); the other agent proofs (results 7 and 9) are not. Everything except raw simulation output is on GitHub.
+
+## Agents and where they run
+
+Since 2026-12-06 the agents of this study run on `suna`, under a supervisor. The Mac sessions are closed. Agents write only in their own folder and never commit. The supervisor commits and pushes at each milestone and at least every hour, and a backstop script pushes the agent folders every 45 minutes ([scripts/suna/](../../scripts/suna/README.md)).
+
+| Agent | Where | Folder | Task | State |
+|---|---|---|---|---|
+| Supervisor: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-supervisor` | repository root; brief [notes/2026-12-06-suna-supervisor-brief.md](../../notes/2026-12-06-suna-supervisor-brief.md) | Runs the workers and referees, keeps the READMEs current, commits and pushes | running |
+| Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [neon-open-questions/h2-only/](neon-open-questions/h2-only/PROMPT.md) | Drop hypothesis (H1) from the conditional Brownian limit, or prove (H2) for one law | running |
+| Earlier: agy, Gemini 4 Neon | Mac, closed | [neon-open-questions/](neon-open-questions/REPORT.md) and [brownian-limit/](neon-open-questions/brownian-limit/REPORT.md) | Open questions above five moments; the Brownian limit | finished 2026-12-05 and 2026-12-06; not refereed |
+| Earlier: Codex, GPT-6.2-Astra, effort max | Mac, closed | [codex-universality/](codex-universality/REPORT.md) | Whether dependence between increments breaks universality | finished 2026-12-05; Section B refereed |
+
+The simulations of rounds 1 and 2 ran on `suna` and `work-comp`; no simulation is running now.
 
 ## The objects
 
@@ -47,6 +59,13 @@ The question: for which laws does KPZ scaling hold, meaning Tracy-Widom GUE for 
    - The $p=p_c$ statements depend on [Georgiou, Rassoul-Agha and Seppäläinen, arXiv:1404.7786v4, Theorem 2.10(b)]. That result is new in a revision of 27 Nov 2026, it has not appeared in a refereed version, and the referee checked its Appendix D only in part. The referee's acceptance covers the argument given that theorem.
    - The numerical tables in Section B and Sections A and C of the agent report were not refereed.
 
+7. **Proved by an agent; not refereed.** If the top of the support carries mass below $p_c$, which holds for every law with a density, then the Busemann function has fluctuations of order at least $\sqrt{\log n}$, so $\operatorname{Var}B((0,0),(n,0))\ge c\log n$, and it is not a coboundary. Bounded Busemann variance is equivalent to an $L^2$ coboundary ([neon-open-questions/REPORT.md](neon-open-questions/REPORT.md), Theorem 1.1 and Proposition 1.2).
+8. **Numerical, from the same report.**
+   - Spreading a top atom over width $\varepsilon$ gives $\sigma_B^2\approx0.23\,\varepsilon^2$, curvature of order $\varepsilon$, and wandering exponent $2/3$ at once.
+   - The law of $1-U^{20}$ has a positive plateau $\sigma_B^2\approx8.6\times10^{-8}$ at $L=16384$, $61$ standard errors above zero.
+   - The two-leg probabilities behind result 4 stay near $0.75$ and $0.93$ out to $n=4096$.
+9. **Conditional, proved by an agent; not refereed.** For bounded laws with top mass below $p_c$, on the diagonal, two estimates give the Brownian limit with $\sigma_B\ge(c_0/C_{\mathrm{BM}})^{3/4}\kappa^{1/4}>0$: the Peligrad–Utev condition (H1), and a lower bound of order $m^{1/3}$ on how far the point-to-line passage time falls below its linear centering (H2) ([neon-open-questions/brownian-limit/REPORT.md](neon-open-questions/brownian-limit/REPORT.md), Theorem 2). Numerically, (H2) holds for U[0,1], Bernoulli(1/2) and Exp(1)+U[0,1]/2 out to $m=4096$ and fails for the two laws with $\sigma_B=0$.
+
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
 
 ## Documents
@@ -55,8 +74,8 @@ So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of
 |---|---|
 | [kpz_threshold_numerics.md](kpz_threshold_numerics.md) | Main write-up of the heavy-tail threshold (results 3 and 4). Section 8 holds the limits, the pending runs and the predictions recorded in advance. |
 | [codex-universality/REPORT.md](codex-universality/REPORT.md) | Whether positive or negative dependence of the increments breaks universality with more than five moments (results 5 and 6). Agent report; `PROMPT.md` is its brief and `log.md` its dated predictions and outcomes. |
-| [neon-open-questions/REPORT.md](neon-open-questions/REPORT.md) | Agent report of 2026-12-05 by agy (Gemini 4 Neon, xhigh) on the two open points below. Proved, unrefereed: below $p_c$ at the top of the support, the Busemann function has $\sqrt{\log n}$ fluctuations and is not a coboundary. Numerical: spreading a top atom over width $\varepsilon$ gives $\sigma_B^2\approx0.23\,\varepsilon^2$; $1-U^{20}$ has a positive plateau near $10^{-7}$ at $L=16384$. Q2 is reduced to two open estimates at scale $n^{1/3}$, and the measured two-leg probabilities stay near $0.75$ and $0.93$ out to $n=4096$. `PROMPT.md` is its brief and `log.md` its dated predictions. Not refereed. |
-| [neon-open-questions/brownian-limit/REPORT.md](neon-open-questions/brownian-limit/REPORT.md) | Agent report of 2026-12-06, same agent, on proving the Brownian limit of the Busemann process with $\sigma_B>0$ for one non-integrable law. No unconditional proof. Conditional, proved by the agent: for bounded laws with top mass below $p_c$, on the diagonal, the Peligrad–Utev condition (H1) and a point-to-line estimate at scale $m^{1/3}$ (H2) give the Brownian limit with $\sigma_B\ge(c_0/C_{\mathrm{BM}})^{3/4}\kappa^{1/4}>0$. Numerical: (H2) holds for Unif[0,1], Bernoulli(1/2) and Exp(1)+Unif/2 out to $m=4096$, and fails for the two laws with $\sigma_B=0$. `PROMPT.md` is its brief. Not refereed. |
+| [neon-open-questions/REPORT.md](neon-open-questions/REPORT.md) | Agent report of 2026-12-05 on whether KPZ can fail above five moments without a top atom, and on the two-leg bound (results 7 and 8). `PROMPT.md` is its brief and `log.md` its dated predictions. Not refereed. |
+| [neon-open-questions/brownian-limit/REPORT.md](neon-open-questions/brownian-limit/REPORT.md) | Agent report of 2026-12-06 on proving the Brownian limit for one law that is not integrable (result 9). Not refereed. |
 | [busemann_light_tails.md](busemann_light_tails.md) | Write-up of the light-tailed ring study (results 1 and 2): the Exp(1) control, the $k^{-2}$ tail, U[0,1] across ring sizes, the planar check, the Bernoulli scan and the sign rule. |
 | [astra_plan_kpz_threshold.md](astra_plan_kpz_threshold.md) | Plan and short proofs written by an agent: the two-leg bound, the Airy-profile implication, and whole-square and through-site lower bounds. Not refereed. `astra_prompt.md` is its brief. |
 | [astra_plan_check.md](astra_plan_check.md) | Line-by-line check of every argument the plan labels proved, and of its eight citations. No error was found. This is not an independent referee report. |
@@ -118,12 +137,9 @@ The full point-to-point samples are on the remote hosts and in the session scrat
 
 Git holds the JSON summaries but not the raw `*.bin` output, which stays in the Dropbox copy of this folder (`.gitignore`). The same holds for `codex-universality/data/`.
 
-## Pending runs
-
-- None. Round 2 finished on 2026-12-05.
-
 ## Open
 
 - Whether $C(k)\sim c/k$ persists for the exact $s^{-5}$ tail, which would give $n\log n$ Busemann variance.
-- The two-leg lower bound behind the conditional result 4.
-- Whether $\sigma_B$ can vanish for a law with a density and no atom at the top. The agy agent in `neon-open-questions/` is working on this and on the two-leg lower bound.
+- The two-leg lower bound behind the conditional result 4; the agent reduced it to two open estimates at scale $n^{1/3}$.
+- Whether $\sigma_B$ can vanish without a coboundary, for a law with no atom of mass $p_c$ at the top. Result 7 rules out coboundaries but gives only $\log n$ variance.
+- An unconditional Brownian limit with $\sigma_B>0$ for any law that is not integrable. Result 9 reduces it to (H1) and (H2); the worker in `neon-open-questions/h2-only/` is trying to drop (H1).

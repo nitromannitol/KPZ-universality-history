@@ -2,7 +2,7 @@
 
 Private working repository of Ahmed Bou-Rabee and agents on quantitative theorems for planar directed last-passage percolation (LPP) on $\mathbb Z^2$ outside the integrable class. The targets go strictly beyond what can currently be proved for undirected FPP, including the results in `nitromannitol/FPP-variance` and `nitromannitol/ahlberg-hoffman`. The rules and the baseline to beat are in [AGENTS.md](AGENTS.md).
 
-## Status (2026-12-05)
+## Status (2026-12-06)
 
 - **Proof tracks: paused since 2026-11-19** at Ahmed's request.
   - Track 1B (`R1` to `R4`, `RO-6`, `RO-7`) is `REFEREED`.
@@ -10,7 +10,8 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
   - Triage, pre-referee audit checklist and resume options: [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md).
 - **Numerical studies.**
   - [work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md) is finished and committed (2026-12-04).
-  - [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md) is committed as it goes, except for raw simulation output. Its remote runs are finished.
+  - [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md) is committed as it goes, except for raw simulation output. Its simulations are finished.
+- **Agents: running on `suna` since 2026-12-06,** under a supervisor, Claude Opus 5.5 at effort xhigh, in tmux session `lpp-supervisor`. It runs an agy worker, Gemini 4 Neon at effort xhigh, in `lpp-neon`, plus fresh-context referees, and pushes to GitHub at least hourly. Which agent works where, and on what: [the study README](work/numerics-busemann-brownian/README.md#agents-and-where-they-run). Sessions and commands: [scripts/suna/README.md](scripts/suna/README.md).
 
 ## Where things are
 
@@ -24,6 +25,7 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
 | [notes/2026-11-18-scoping-lpp-vs-fpp.md](notes/2026-11-18-scoping-lpp-vs-fpp.md) | Baseline comparison against `FPP-variance` and `ahlberg-hoffman` |
 | [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md) | Round 1 triage, pre-referee audit notes and Round 2 resume options |
 | `checks/` | Referee reports: Track 1B, and Section B of the Busemann study's agent report |
+| `scripts/suna/` | Launch scripts for the agents on `suna`, with a README |
 | `work/track-*/` | One folder per proof track (below) |
 | `work/numerics-*/` | One folder per numerical study (below) |
 
