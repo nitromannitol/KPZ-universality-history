@@ -1,0 +1,115 @@
+# Research log: `all-n-variance`
+
+## 2026-12-06 16:25–16:40 EST: Literature check, referee D1/D2 findings, and initial brainstorm
+
+### Reading completed
+- Read `AGENTS.md`, `writing-style.md`, `README.md`, `RESULTS.md`, `RULED-OUT.md`.
+- Read `../power-variance/REPORT.md` in full, `../nonrandom-fluct/REPORT.md`, `../brownian-limit/REPORT.md` (Sections 1, 2, 3, 4), `../h2-only/REPORT.md` (Section 1), and `../sources.md`.
+- Read both referee reports in `checks/`: `checks/2026-12-06-power-variance-part-1-referee.md` (D1) and `checks/2026-12-06-power-variance-part-2-referee.md` (D2, appeared at 16:29).
+- Binding findings from D1 and D2 recorded:
+  - D2 Claim 11 confirms that (U1), (U2), (U3) are NOT known at directions of curvature $t_* \in \mathcal E_{\mathrm{curv}}(F)$; Lemma 4.1(2) only gives (U2) at Lebesgue-a.e. direction (resting on `arXiv:2611.33433v1`). So the main problem remains open.
+  - D2 Issue 1 rejects Lemma 4.1(1) near the axes and supplies the repaired cone hypothesis $\min(a,b) \ge \max(\tau n, 4 n^{2/3}(\log_2(2n))^{1/3})$ with constant $(11 + 6/\tau) M_0 n^{2/3}(\log_2(2n))^{1/3}$. Any use of Lemma 4.1(1) here will use the repaired cone form (and self-contained proof or explicit check).
+  - D2 Issue 15 rejects mixing and ergodicity in `../power-variance/REPORT.md` Theorem 4(4) because $U_k$ induces periodic block boundaries.
+  - D1 Issue 5 clarifies that for a fixed $t_* \in \mathcal E_{\mathrm{curv}}(F)$, differentiability and exposedness are built into (PV2), so `arXiv:1510.00859v2`, Theorem 3.1(i), gives $B^{\xi_*}$ without `arXiv:2611.33433v1`; the version 1 preprint enters only for nonemptiness of $\mathcal E_{\mathrm{curv}}(F)$ (or for existence of $B^\xi$ at arbitrary directions $\xi \in \operatorname{ri} U$).
+
+### Ideas tried and exact outcomes
+
+1. **Idea 1: Poincaré / Pisier inequality on $G_{0, v_k} - G_{n e_1, v_k}$ via geodesic coalescence (to prove (U1) or (U2) directly).**
+   - For $\omega_v = \Phi(g_v) \sim \mathrm{Unif}[0,1]$, $\nabla_g(G_{0,v_k} - G_{n e_1, v_k})$ vanishes on the shared coalesced ray, so $\|\nabla_g\|_2^2 \le \frac{1}{\pi} D(0, n e_1; v_k)$.
+   - Exact failure step in $L^2$: even for integrable $\mathrm{Exp}(1)$ weights, $\mathbb P(D^{\xi_*}(0, e_1) > r) \asymp r^{-2/3}$, so $\mathbb E[D^{\xi_*}(0, e_1)] = +\infty$ and $L^2$ Poincaré diverges.
+   - Exact failure step in $L^1$ (Pisier): $\mathbb E|S_n| \le \frac{1}{\sqrt 2} \mathbb E[\sqrt{D^{\xi_*}(0, n e_1)}]$ requires coalescence exponent $\alpha > 1/2$ (superdiffusive coalescence, faster than independent 2D random walks which sit at $\alpha = 1/2$), whereas unconditional Dembin–Elboim–Peled gives $\alpha = 1/4$ and strip coalescence `RO-14` stops at $W_h \asymp h^3$ ($\alpha = 1/3$).
+
+2. **Idea 2: Single-row cocycle-geodesic confinement eliminating the $J = N/W$ grid-row union bound of `../power-variance/REPORT.md` Lemma 3.1.**
+   - Key 4-line identity: for every vertex $z \in \Gamma^{\xi_*}$ prior to $(K_N, N)$, combining $G_{(0,0),(K_N,N-1)} = G'_{0,z} + G_{z,(K_N,N-1)}$ with line-exit maximality at $K_N$ vs $k_*(N)$ gives
+     $$\Delta^*(z) + \Delta^*((K_N,N)-z) \le (G'_{0,z} - g(z)) + (G_{z,(K_N,N-1)} - g((K_N,N)-z)) + (\ell_*(k_*,N) - G_{(0,0),(k_*,N-1)}) + (\widetilde S_N(k_*) - \widetilde S_N(K_N)).$$
+   - Eliminates $J = N/W$ completely, replacing $N^3/W^3$ by $N^2/W^2$ in $L^2$ and $N^2/W^2$ by $N/W$ in $L^1$, AND replaces the dyadic shell sum by a single application of Hopf's maximal ergodic lemma!
+   - Outcome: **SUCCEEDS** in strictly strengthening every part of `../power-variance/REPORT.md` Theorem 2 and Theorem 3:
+     - Unconditional two-scale $L^2$ alternative jumps from $N^{1/4}(\log N)^{7/4}$ to super-linear $c_1 N^{1/2}(\log 4N)^{3/2} \asymp M_N \log M_N$.
+     - Unconditional $L^2$-free two-scale $L^1$ bound reaches the exact Newman–Piza exponent $1/8$: $\max(\mathbb E|S_{M_N}|, \mathbb E|S_N|) \ge c N^{1/8}(\log 4N)^{-1/8}$ (beating $N^{11/100}$ and $n^{1/9}$).
+     - Applying Theorem 1(4) with $u = N e_1$ across all $K \in [N^{5\delta}, N]$ upgrades dip-forcing to the entire polynomial window $L \in [N^{5\delta}, c_7 N^{1-4\delta}]$.
+     - Yields a new conditional ratio criterion (S-ratio): $\limsup_{h \downarrow 0} \varepsilon_{\min}(h^M)/\varepsilon_{\min}(h) < \theta_0$, which is strictly weaker than (U3) and already handles the super-thin Cantor staircase of `../power-variance/REPORT.md` Theorem 4(3).
+
+3. **Idea 3: Characteristic $L^1$ cancellation and $M$-row variational comparison (to bypass $C^{1,\alpha}$ upper contact completely).**
+   - Unconditional bound: $R(k, m) := B^{\xi_*}(0, (k,m)) - G'_{0,(k,m)} \ge 0$ has mean $\Delta_m(k) + D(k,m)$, giving $\mathbb E|B^{\xi_*}(0, d_m) - \ell_*(d_m)| \le C' \sqrt{m \log(2m)}$ at $d_m = (k_*(m), m)$ for all $m \ge 1$.
+   - Unconditional $M$-row variational bound: at $k_0(M) = \lfloor \rho_* M \rfloor$,
+     $$Y_M := \max_{j \ge -k_0(M)} \big(\widetilde S_M(k_0(M)) - \widetilde S_M(k_0(M)+j) - \Delta_M(k_0(M)+j) - D_M(k_0(M)+j)\big)$$
+     satisfies $\mathbb E[Y_M] \le 0$ and $Y_M \ge -D_M(k_0(M)) - \Delta_M(k_0(M)) \ge -C_\tau M^{2/3}(\log M)^{1/3}$, hence $\mathbb E[Y_M^+] \le C_\tau M^{2/3}(\log M)^{1/3}$.
+   - Comparing row $N$ against row $M = \lfloor N^{3/2 - \eta} \rfloor$ via stationarity of $\widetilde S_M$ gives a **pure lower annular mass criterion** (S-ann): if for ANY finite $p > 1, q > 0$ we have $\nu((t_* + h^p, t_* + h]) \ge c_0 h^q$ and $\nu([t_* - h, t_* - h^p)) \ge c_0 h^q$ for small $h > 0$, then $\mathbb E|S_N| \ge c_\delta N^{\delta/2}$ and $\operatorname{Var}(S_N) \ge c'_\delta N^\delta$ for EVERY sufficiently large $N$ — with ZERO upper regularity of $g$!
+   - Exact failure step on general concave functions: on a doubly-exponentially thin Cantor set $\ell_k = 2^{-2^{2^k}}$, huge flat gaps between $\ell_k$ and $\ell_{k-1}$ force $\nu((t_* + h^p, t_* + h]) = 0$ at $h = \ell_k^{1/(2p)}$ for every $t_* \in \mathcal E_{\mathrm{curv}}(f)$ and every fixed $p > 1$.
+
+4. **Idea 4: Vitali $C^{1,1}$ directions $t_1 < t_* < t_2$ sandwiching $K_N^{(t_*)}$ or $S_L^{(t_*)}$.**
+   - Exact failure step: if $f'(t_*) - f'(t_2) \gg \delta_N$ (as on a Cantor staircase), $t_2$ can sit inside a flat gap of width up to $2R(f'(t_*) - f'(t_2)) \gg \delta_N$, so $K_N^{(t_2)}$ is not confined to $O(N^{1-\delta})$, and monotonic Busemann sandwiching incurs the linear mean error $L(\mu_1(t_*) - \mu_1(t_2)) \asymp L(f'(t_*) - f'(t_2))$.
+
+5. **Idea 5: True mixing, ergodic, Bernoulli 1D obstruction resolving Referee D2 Issue 15.**
+   - Replace fixed-period $U_k$ block boundaries with independent aperiodic renewal blocks of lengths i.i.d. uniform on $\{L_k N_k, L_k N_k + 1\}$ with a zero value on the spacer vertex.
+   - Because $\gcd(L_k N_k, L_k N_k + 1) = 1$, each component $Z^{(k)}$ is a stationary factor of an irreducible aperiodic finite-state Markov chain plus independent block phases, hence exponentially mixing and Bernoulli; the countable independent sum $I^{\mathrm{mix}}$ is mixing and ergodic while preserving $\operatorname{Var}(S_n) \ge \frac{1}{128}\log_2 n$, all strengthened single-row two-scale and dip-forcing bounds, and $\operatorname{Var}(S_{N_r}) \le \frac{1}{32}\log_2 N_r$.
+
+### Next steps to investigate before finalizing
+- **Deep push on the main unconditional target:** Can we prove (S-ann) or rule out super-exponentially sparse flat gaps / super-exponentially sparse variance resonances using genuine 2D LPP mechanisms not yet tried? Candidates to attack next:
+  1. Check whether `arXiv:2611.33433v1` (corner exclusion) or finite-volume geodesic overlap / four-point function $Z_{n,k}$ can prevent super-exponential flat gaps on $(0,1)$ or produce one direction with both curvature and annular mass / upper contact.
+  2. Check whether Busemann monotonicity across MULTIPLE directions $\xi_1 < \dots < \xi_m$ + queueing evolution along vertical steps can rule out near-periodic waves of period $N_r$ (like $I^{\mathrm{mix}}$) in the horizontal Busemann process $I_j = B^{\xi_*}((j,0),(j+1,0))$! (THIS IS UNTRIED AND HIGH PRIORITY!)
+  3. Check whether an explicit bounded non-integrable law (such as a specific perturbation or mixture or Bernoulli/Uniform law) admits a direct argument for (U1), (U2), (S-ann), or all-$n$ variance lower bound.
+  4. Check whether `arXiv:1510.00860v3` / `arXiv:1510.00859v2` / `arXiv:1404.7786v4` / `arXiv:1101.1549v3` give any additional input (e.g. Alexander's $O(\sqrt{m}\log m)$ bound off-diagonal).
+
+## 2026-12-06 16:45–17:05 EST: Deep attacks, frozen-$h$ mass transport, and pre-registration of numerical experiments
+
+### Additional ideas tried and exact outcomes
+
+6. **Idea 6: Conditional variance given $\mathcal F_{\ge m}$ (frozen boundary potential $h(k) = -B^{\xi_*}((0,m),(k,m))$) + 4-point mass transport for near-maximizers $\mathcal S(u)$.**
+   - Conditioning on $\mathcal F_{\ge m}$ leaves strip weights $\omega_{\{0 \le y < m\}}$ i.i.d. and decouples $F_2 = \max_{k \ge N}(G_{(N,0),(k,m-1)} + h(k))$ from $\{0 \le x < N, 0 \le y < m\}$.
+   - Adding near-maximizer inequalities at $u_1 < u_2$ cancels $h(k_1)$ and $h(k_2)$ identically and yields the exact 4-point mass-transport bound
+     $$(e(k_1 - u_1) + e(k_2 - u_2)) - (e(k_2 - u_1) + e(k_1 - u_2)) \ge -2\lambda.$$
+   - Outcome:
+     - **SUCCEEDS** unconditionally for ANY stationary process $h$ (including mixing resonances like $I^{\mathrm{mix}}$) whenever $g$ has lower quadratic curvature on an open interval $I \ni t_*$ (with ZERO upper regularity of $g$): gives $\mathbb E[\operatorname{diam}(\mathcal S_I(0))] \le C m^{5/6}(\log m)^{1/6}$ (using repaired Lemma 4.1(1)), yielding $\operatorname{Var}(S_N) \ge c N^{1/6}(\log N)^{-1/6}$ and $\mathbb E|S_N| \ge c' N^{1/12}(\log N)^{-1/12}$ for EVERY large $N$.
+     - **Exact failure step at a single direction $t_* \in \mathcal E_{\mathrm{curv}}(F)$ without interval curvature:** on a doubly-exponentially thin Cantor shape (where at scale $m = \ell_r^{-1}$ the shape has a sharp bend of angle $c_r = 1/\log\log m$ flanked by flat wings), a wave $h$ of slope $\pm c_r$ can push $k_{\mathrm{peak}}$ into a flat wing where $\Gamma_{(0,0),(k_{\mathrm{peak}},m-1)}$ wanders across width $\Theta(m / \log\log m)$ because $g$ is affine on the wing.
+
+7. **Idea 7: Strengthening Obstruction 2 to exact Martin $\sqrt{t}$ asymptotics, uniform single-logarithm modulus, and strict concavity.**
+   - Partitioning $(0, 1/4]$ into $I_r = [(r+1)^{-2}, r^{-2}]$ ($r \ge 2$) with constant mass $\nu(I_r) = 1/2$ removes the log-periodic oscillation caught by Referee D2 Issue 13 and yields $f(t) = m_0 + 2\sigma_0\sqrt{t} + O(t)$.
+   - Using $\ell_k = 2^{-2^{2^k}}$, $m_k = 2^{-2^k} = (\log_2(1/\ell_k))^{-1}$, $N_k = 2^{2^{k-1}}$ gives a uniform single-logarithm modulus $\mu_0([x-h,x+h]) \le 20 / \log_2(4/h)$ while keeping gaps $g_k \gg \ell_k^{1/(2P)}$ for every fixed $P > 1$.
+   - Recursively filling every open gap $J$ of length $G \le 1/2$ with a rescaled copy of $\mu_0$ on the middle half of $J$ carrying mass $M(J) = \frac{1}{4} G e^{-G^{-2}}$ makes $f$ strictly concave on $[0,1]$ while preserving the uniform single-log modulus and keeping every point of $\mathcal E_{\mathrm{curv}}(f)$ inside one Cantor copy, where BOTH (S-ratio) and (S-ann) fail along $h_k \to 0$.
+
+8. **Idea 8: Removing the $N^{3/4}$ shift error in Criterion (S-ann) by evaluating (PV10) at $k_0(N) = \lfloor \rho_* N \rfloor$ instead of $k_*(N)$, and removing the constant $\theta_0$ from Criterion (S-ratio) by iteration.**
+   - Using $k_0(N) = \lfloor \rho_* N \rfloor$ reduces $|j' - x| \le 1$ and yields the clean optimal exponent threshold $\delta_*(p, q) = \frac{1}{3(1 + \max(1, q)) + 2(p - 1)}$ (giving $\delta_*(1, 1) = 1/6$ under dyadic annular mass and $\delta_*(9, 1) = 1/22$ on the super-thin Cantor staircase of `../power-variance/REPORT.md` Theorem 4(3)).
+   - Iterating $\limsup_{h \downarrow 0} \varepsilon_{\min}(h^M)/\varepsilon_{\min}(h) \le \theta < 1$ to $M' = M^k$ achieves $< 1/256$ with no threshold constant in the hypothesis of (S-ratio).
+
+### Pre-registered numerical experiments (predictions logged BEFORE writing or running code)
+
+All runs will execute locally on `suna` under `nice -n 10` with at most 8 cores (`OMP_NUM_THREADS=8`).
+
+#### Experiment 1: $\mathrm{Unif}[0,1]$ directed LPP checks of Theorems 1 and 2
+- **Experiment 1A (Characteristic $L^1$ cancellation vs horizontal $L^1$ growth):**
+  - Model: i.i.d. $\mathrm{Unif}[0,1]$ vertex weights; finite-horizon approximation $B^{(K)}(x, y) := G_{x, v_K} - G_{y, v_K}$ at $v_K = (\lfloor \rho_* K \rfloor, K)$ with $K = 8 m$, for $m \in \{32, 64, 128, 256\}$ at both the diagonal $t_* = 1/2$ ($\rho_* = 1$, $\hat\mu_1 = \hat\mu_2 = 0.749037$ from `../brownian-limit/REPORT.md`) and off-diagonal $t_* = 1/3$ ($\rho_* = 1/2$, calibrated $\hat\mu_1 = 0.843608$, $\hat\mu_2 = 0.682188$ from `../power-variance/REPORT.md`), using $600$ samples per $m$ ($400$ at $m=256$).
+  - Quantities: $\widehat{\mathbb E}|B^{(K)}(0, (\lfloor \rho_* m \rfloor, m)) - \ell_*|$ (characteristic cancellation) vs $\widehat{\mathbb E}|B^{(K)}(0, m e_1) - m \hat\mu_1|$ (horizontal increment).
+  - **Pre-registered predictions:**
+    1. Characteristic $L^1$ norm scales near $m^{1/3}$: $\widehat{\mathbb E}|B^{(K)}(0, (\lfloor \rho_* m\rfloor, m)) - \ell_*| / m^{1/3} \in [0.25, 0.85]$ at $m \in \{64, 128, 256\}$, and its ratio to $\sqrt{m \log(2m)}$ decreases monotonically with $m$ and stays below $0.18$ at $m = 256$.
+    2. Horizontal $L^1$ norm scales near $m^{1/2}$: $\widehat{\mathbb E}|S_m^{(K)}| / \sqrt{m} \in [0.35, 0.90]$, and the cancellation ratio $\widehat{\mathbb E}|B^{(K)}(0, (\lfloor \rho_* m\rfloor, m)) - \ell_*| / \widehat{\mathbb E}|S_m^{(K)}|$ decreases monotonically from $m = 32$ to $m = 256$ and falls below $0.55$ at $m = 256$.
+    3. Falsification threshold: if the characteristic $L^1$ norm exceeds $2 \sqrt{m \log(2m)}$ or fails to drop below $0.85$ times the horizontal $L^1$ norm at $m = 256$, flag an error in indexing or slope calibration.
+
+- **Experiment 1B (Single-row confinement identity and exit vs prefix wandering):**
+  - Model: i.i.d. $\mathrm{Unif}[0,1]$ weights at $t_* = 1/2$ and $t_* = 1/3$, $N \in \{64, 128, 256, 512\}$, horizon $K = 4 N$, $400$ samples per $N$.
+  - Quantities: exact samplewise check of the additive split $G_{(0,0),(K_N,N-1)} = G'_{0, x_i} + G_{x_i, (K_N, N-1)}$ for every $1 \le i \le N-1$ on the finite-horizon geodesic $\Gamma_{0, v_K}^{\mathrm{left}}$; mean and $q_{90}$ of $|K_N - \rho_* N|$ vs prefix max deviation $\max_{1 \le i \le N-1}|x_{i,1} - \rho_* x_{i,2}|$.
+  - **Pre-registered predictions:**
+    1. Exact additive split holds with $0$ violations across all samples and all $1 \le i \le N-1$ (up to floating-point tolerance $10^{-10}$).
+    2. Both $|K_N - \rho_* N|$ and $\max_{1\le i\le N-1}|x_{i,1} - \rho_* x_{i,2}|$ fit power laws with exponents in $[0.58, 0.74]$ (near KPZ $2/3$, strictly below $3/4$), and the ratio of prefix max wandering to exit deviation stays bounded in $[1.0, 2.5]$.
+
+#### Experiment 2: Exact and Monte Carlo verification of Obstruction 1 (mixing Bernoulli renewal process $I^{\mathrm{mix}}$)
+- **Experiment 2A (Exponential $\phi$-mixing of the aperiodic renewal Markov chain):**
+  - Exact transition matrix $P_{A}$ for $M = 12$ ($E = \{0, \dots, 12\}$): compute $\max_{a \in E} d_{\mathrm{TV}}(P_A^n(a, \cdot), \pi)$ for $n = 1, \dots, 400$.
+  - **Pre-registered prediction:** $d_{\mathrm{TV}}$ decays exponentially to $< 10^{-4}$ by $n = 400$, with fitted spectral gap $|\lambda_2| \in (0.90, 0.999)$ matching the second largest eigenvalue modulus of $P_A$.
+- **Experiment 2B (Monte Carlo check of renewal-block cancellation + exact closed-form two-scale check):**
+  - Simulate $Z_j^{(k)}$ for $N_k = 16$, $L_k = 8$ ($M_k = 128$) over $200{,}000$ steps: verify $|S_n(Z^{(k)})| \le 2 N_k = 32$ with $0$ violations, verify $\operatorname{Var}(S_{N_k}(Z^{(k)})) \le N_k^2 / L_k$, and verify empirical $\operatorname{Var}(S_{N_k/4}(Z^{(k)}))$ matches exact closed-form formula to within $3$ standard errors.
+  - Evaluate exact closed-form $\operatorname{Var}(S_n(I^{\mathrm{mix}}))$ and $\mathbb E|S_n(I^{\mathrm{mix}})|$ lower bound on the parameter grid $N_0 = 2, N_1 = 16, N_2 = 4096, N_3 = 2^{36}$ with $L_k = N_k^4$, $M_k = N_k^5$ across $n \in [256, 2^{36}]$.
+  - **Pre-registered predictions:**
+    1. $|I_j^{\mathrm{mix}} - 1| \le 0.45 < 1/2$ deterministically.
+    2. At resonances $N_2 = 4096$ and $N_3 = 2^{36}$, $\operatorname{Var}(S_{N_r}(I^{\mathrm{mix}})) < \frac{1}{32}\log_2 N_r$ (specifically $< 0.4$ at $N_2$ and $< 1.2$ at $N_3$).
+    3. Strengthened single-row two-scale $L^2$ envelope $\max(\operatorname{Var}(S_{M_N}) / (N^{1/2}(\log 4N)^{3/2}), \operatorname{Var}(S_N) / (N^{1/4}(\log 4N)^{-1/4}))$ stays bounded away from $0$ (specifically $> 0.05$) for every tested $N \ge 256$, and strengthened $L^1$ envelope $\max(\mathbb E|S_{M_N}| / (N^{1/4}(\log 4N)^{3/4}), \mathbb E|S_N| / (N^{1/8}(\log 4N)^{-1/8}))$ stays $> 0.1$ for every tested $N \ge 256$.
+
+#### Experiment 3: Verification of Obstruction 2 (strictly concave doubly-exponentially thin Cantor shape with exact Martin asymptotics)
+- **Experiment 3A (Exact Martin asymptotics on $I_r = [(r+1)^{-2}, r^{-2}]$):**
+  - Numerically integrate $f'(t)$ for $\nu(I_r) = 1/2$ across $t \in [10^{-6}, 1/4]$ using the exact piecewise distribution on $I_r$.
+  - **Pre-registered prediction:** $|(f(t) - f(0))/\sqrt{t} - 1| / \sqrt{t}$ stays bounded in $[0, 4]$ with NO log-periodic oscillation as $t \downarrow 0$ (converging cleanly to $1.0000$ within $10^{-2}$ at $t = 10^{-5}$).
+- **Experiment 3B (Doubly-exponentially thin Cantor set $\mathcal C_{\mathrm{de}}$ with gap-filling):**
+  - Compute exact log-lengths $\log_2(1/\ell_k) = 2^{2^k}$, masses $m_k = 2^{-2^k}$, gap lengths $g_k$, filler masses $2 M(g_k) = \frac{1}{2} g_k e^{-g_k^{-2}}$, uniform single-log modulus ratio $\mu_0([x-h,x+h]) \log_2(4/h)$ on $k = 1, \dots, 5$, and ratio $\varepsilon_{\min}(h_k^P) / \varepsilon_{\min}(h_k)$ at $P = 10$.
+  - **Pre-registered predictions:**
+    1. Uniform modulus product $\mu_0(I_k) \log_2(1/\ell_k) = 1.000000$ identically across $k = 1, \dots, 5$.
+    2. At $P = 10$, $\log_2(g_k / h_k) > 0$ for all $k \ge 4$, filler mass ratio $2 M(g_k) / h_k^{100} \to 0$ super-exponentially, and $1 - \varepsilon_{\min}(h_k^{10}) / \varepsilon_{\min}(h_k) \le 2\ell_k^{1/2} < 10^{-100}$ by $k = 4$.
