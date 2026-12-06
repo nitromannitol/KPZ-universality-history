@@ -1,0 +1,243 @@
+/*
+ * busemann_ring_ext.c
+ *
+ * Extended version of ../busemann_ring.c adding secb<k>, powtop<k>, bimod_rare, bimod_sym,
+ * pois<lam>, and ptail<a> models via rng_zig_ext.h.
+ *
+ * Compile: cc -O3 -march=native -framework Accelerate code/busemann_ring_ext.c -lm -o code/busemann_ring_ext
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <math.h>
+#if defined(__APPLE__) && !defined(PORTABLE_FFT)
+#define USE_VDSP 1
+#include <Accelerate/Accelerate.h>
+#endif
+
+#include "rng_zig_ext.h"
+
+static long npass2 = 0, nrows = 0;
+static int row_update(double *I, double *J, double *w, int L, double Lmu) {
+    double wj = draw(), Jc = wj, sw = wj;
+    w[L - 1] = wj; J[L - 1] = Jc;
+    for (int j = L - 2; j >= 0; j--) {
+        wj = draw(); w[j] = wj; sw += wj;
+        double d = Jc - I[j]; Jc = wj + (d > 0 ? d : 0); J[j] = Jc;
+    }
+    if (sw >= Lmu) return 0;
+    for (int j = L - 1; j >= 1; j--) {
+        double d = Jc - I[j]; double nv = w[j] + (d > 0 ? d : 0);
+        npass2++;
+        if (nv == J[j]) break;
+        J[j] = nv; Jc = nv;
+    }
+    nrows++;
+    J[L] = J[0];
+    for (int j = 0; j < L; j++) { double d = I[j] - J[j + 1]; I[j] = w[j] + (d > 0 ? d : 0); }
+    return 1;
+}
+
+static int log2L; static double *fre, *fim, *fout, fscale;
+#ifdef USE_VDSP
+static FFTSetupD fsetup;
+static void fft_init(int L) { (void)L; fsetup = vDSP_create_fftsetupD(log2L, kFFTRadix2); }
+static void autocorr(const double *x, int L, double *out) {
+    DSPDoubleSplitComplex sc = { fre, fim };
+    vDSP_ctozD((const DSPDoubleComplex *)x, 2, &sc, 1, L / 2);
+    vDSP_fft_zripD(fsetup, &sc, 1, log2L, kFFTDirection_Forward);
+    fre[0] = fre[0] * fre[0]; fim[0] = fim[0] * fim[0];
+    for (int k = 1; k < L / 2; k++) { fre[k] = fre[k] * fre[k] + fim[k] * fim[k]; fim[k] = 0; }
+    vDSP_fft_zripD(fsetup, &sc, 1, log2L, kFFTDirection_Inverse);
+    vDSP_ztocD(&sc, 1, (DSPDoubleComplex *)out, 2, L / 2);
+}
+#else
+static double *twr, *twi, *cre, *cim; static int *brev;
+static void fft_init(int L) {
+    twr = malloc(sizeof(double) * L / 2); twi = malloc(sizeof(double) * L / 2);
+    for (int k = 0; k < L / 2; k++) { twr[k] = cos(2 * M_PI * k / L); twi[k] = -sin(2 * M_PI * k / L); }
+    brev = malloc(sizeof(int) * L);
+    for (int i = 0; i < L; i++) { int r = 0; for (int b = 0; b < log2L; b++) if (i >> b & 1) r |= 1 << (log2L - 1 - b); brev[i] = r; }
+    cre = malloc(sizeof(double) * L); cim = malloc(sizeof(double) * L);
+}
+static void fft(double *re, double *im, int L, int inv) {
+    for (int i = 0; i < L; i++) { int j = brev[i]; if (i < j) { double t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (int len = 2; len <= L; len <<= 1) {
+        int half = len >> 1, step = L / len;
+        for (int i = 0; i < L; i += len)
+            for (int k = 0; k < half; k++) {
+                double wr = twr[k * step], wi = inv ? -twi[k * step] : twi[k * step];
+                double ar = re[i + k + half], ai = im[i + k + half];
+                double vr = ar * wr - ai * wi, vi = ar * wi + ai * wr;
+                double ur = re[i + k], ui = im[i + k];
+                re[i + k] = ur + vr; im[i + k] = ui + vi;
+                re[i + k + half] = ur - vr; im[i + k + half] = ui - vi;
+            }
+    }
+}
+static void autocorr(const double *x, int L, double *out) {
+    for (int j = 0; j < L; j++) { cre[j] = x[j]; cim[j] = 0; }
+    fft(cre, cim, L, 0);
+    for (int j = 0; j < L; j++) { cre[j] = cre[j] * cre[j] + cim[j] * cim[j]; cim[j] = 0; }
+    fft(cre, cim, L, 1);
+    for (int j = 0; j < L; j++) out[j] = cre[j];
+}
+#endif
+
+static int cmpint(const void *a, const void *b) { return *(const int *)a - *(const int *)b; }
+
+int main(int argc, char **argv) {
+    if (argc != 13) {
+        fprintf(stderr, "usage: %s model eps L mu Tburn Trun NB severy init v0 seed prefix\n", argv[0]);
+        return 1;
+    }
+    const char *mname = argv[1];
+    if (!strcmp(mname, "exp")) model = M_EXP;
+    else if (!strcmp(mname, "gauss")) model = M_GAUSS;
+    else if (!strcmp(mname, "pexp")) model = M_PEXP;
+    else if (!strcmp(mname, "unif")) model = M_UNIF;
+    else if (!strcmp(mname, "pexpu")) model = M_PEXPU;
+    else if (!strncmp(mname, "bern", 4)) { model = M_BERN; bern_p = atof(mname + 4); }
+    else if (!strncmp(mname, "weib", 4)) { model = M_WEIB; par_a = 1.0 / atof(mname + 4); }
+    else if (!strcmp(mname, "lognorm")) model = M_LOGN;
+    else if (!strncmp(mname, "pareto", 6)) { model = M_PARETO; par_a = -1.0 / atof(mname + 6); }
+    else if (!strncmp(mname, "gamma", 5)) { model = M_GAMMA; par_a = atof(mname + 5); }
+    else if (!strncmp(mname, "hyp", 3)) { model = M_HYP; par_a = atof(mname + 3); }
+    else if (!strncmp(mname, "secb", 4)) { model = M_SECB; par_a = atof(mname + 4); }
+    else if (!strncmp(mname, "powtop", 6)) { model = M_POWTOP; par_a = atof(mname + 6); }
+    else if (!strcmp(mname, "bimod_rare")) model = M_BIMOD_RARE;
+    else if (!strcmp(mname, "bimod_sym")) model = M_BIMOD_SYM;
+    else if (!strncmp(mname, "pois", 4)) { model = M_POIS; par_a = atof(mname + 4); pois_L = exp(-par_a); }
+    else if (!strncmp(mname, "ptail", 5)) { model = M_PTAIL; par_a = atof(mname + 5); }
+    else { fprintf(stderr, "unknown model %s\n", mname); return 1; }
+    eps = atof(argv[2]);
+    int L = atoi(argv[3]);
+    double mu = atof(argv[4]);
+    long Tburn = atol(argv[5]), Trun = atol(argv[6]);
+    int NB = atoi(argv[7]), severy = atoi(argv[8]);
+    const char *init = argv[9];
+    double v0 = atof(argv[10]);
+    uint64_t seed = strtoull(argv[11], 0, 10);
+    const char *prefix = argv[12];
+    log2L = 0; while ((1 << log2L) < L) log2L++;
+    if ((1 << log2L) != L) { fprintf(stderr, "L must be a power of two\n"); return 1; }
+    seed_rng(seed); zigset();
+
+    int *nl = malloc(sizeof(int) * 200), nlag = 0;
+    for (int n = 1; n <= 16 && n <= L / 2; n++) nl[nlag++] = n;
+    for (double z = 16; ; z *= 1.25) {
+        int n = (int)floor(z + 0.5); if (n > L / 2) break;
+        if (n > nl[nlag - 1]) nl[nlag++] = n;
+    }
+    if (nl[nlag - 1] != L / 2) nl[nlag++] = L / 2;
+    qsort(nl, nlag, sizeof(int), cmpint);
+
+    double *I = malloc(sizeof(double) * L), *J = malloc(sizeof(double) * (L + 1));
+    double *w = malloc(sizeof(double) * L), *x = malloc(sizeof(double) * L);
+    double *S2 = malloc(sizeof(double) * (2 * L + 1)), *R = malloc(sizeof(double) * L);
+    fre = malloc(sizeof(double) * L / 2); fim = malloc(sizeof(double) * L / 2); fout = R;
+    fft_init(L);
+
+    {
+        for (int j = 0; j < L; j++) x[j] = uni() - 0.5;
+        autocorr(x, L, R);
+        double d0 = 0; for (int j = 0; j < L; j++) d0 += x[j] * x[j];
+        fscale = R[0] / d0;
+        int lagchk[6] = { 1, 2, 7, L / 4 + 3, L / 2 - 1, L / 2 };
+        for (int c = 0; c < 6; c++) {
+            int k = lagchk[c]; double dk = 0;
+            for (int j = 0; j < L; j++) dk += x[j] * x[(j + k) % L];
+            if (fabs(R[k] / fscale - dk) > 1e-9 * d0) { fprintf(stderr, "FFT calibration failed at lag %d\n", k); return 1; }
+        }
+    }
+
+    if (!strcmp(init, "flat")) { for (int j = 0; j < L; j++) I[j] = mu; }
+    else {
+        double s = 0; for (int j = 0; j < L; j++) { I[j] = mu + sqrt(v0) * rnor(); s += I[j]; }
+        double dlt = (L * mu - s) / L; for (int j = 0; j < L; j++) I[j] += dlt;
+    }
+
+    int K = L / 2 + 1;
+    double *Racc = calloc((size_t)NB * K, sizeof(double));
+    double *Macc = calloc((size_t)NB * nlag * 9, sizeof(double));
+    double *Jacc = calloc((size_t)NB * 4, sizeof(double));
+    long trace_every = 256; long ntr_max = (Tburn + Trun) / trace_every + 2, ntr = 0;
+    double *trace = malloc(sizeof(double) * 6 * ntr_max);
+    double *snap = calloc((size_t)4 * L, sizeof(double)); int nsnap = 0;
+    long unstable = 0;
+    int trl[4] = { L / 64, L / 16, L / 4, L / 2 };
+
+    for (long t = 0; t < Tburn + Trun; t++) {
+        if (!row_update(I, J, w, L, L * mu)) { unstable++; t--; continue; }
+        if ((t & 1023) == 1023) {
+            double s = 0; for (int j = 0; j < L; j++) s += I[j];
+            double dlt = (L * mu - s) / L; for (int j = 0; j < L; j++) I[j] += dlt;
+        }
+        int do_stats = (t >= Tburn) && ((t - Tburn) % severy == 0);
+        int do_trace = (t % trace_every == 0);
+        if (!do_stats && !do_trace) continue;
+        for (int j = 0; j < L; j++) x[j] = I[j] - mu;
+        S2[0] = 0; for (int k = 0; k < 2 * L; k++) S2[k + 1] = S2[k] + x[k & (L - 1)];
+        if (do_trace) {
+            double *tr = trace + 6 * ntr++;
+            tr[0] = (double)t;
+            for (int q = 0; q < 4; q++) {
+                int n = trl[q]; double a = 0;
+                if (n < 1) n = 1;
+                for (int j = 0; j < L; j++) { double d = S2[j + n] - S2[j]; a += d * d; }
+                tr[1 + q] = a / L;
+            }
+            double r1 = 0; for (int j = 0; j < L; j++) r1 += x[j] * x[(j + 1) & (L - 1)];
+            tr[5] = r1 / L;
+        }
+        if (!do_stats) continue;
+        long tt = t - Tburn; int b = (int)(tt * NB / Trun);
+        autocorr(x, L, R);
+        double *Rb = Racc + (size_t)b * K;
+        double sc = 1.0 / (fscale * L);
+        for (int k = 0; k < K; k++) Rb[k] += R[k] * sc;
+        if (((t - Tburn) / severy) % 4 == 0) {
+            double *Mb = Macc + (size_t)b * nlag * 9;
+            for (int q = 0; q < nlag; q++) {
+                int n = nl[q]; int st = n / 16; if (st < 1) st = 1;
+                double c = 0, a2 = 0, a3 = 0, a4 = 0, dd = 0, uu1 = 0, uu2 = 0, u1 = 0, u2 = 0;
+                for (int j = 0; j < L; j += st) {
+                    double d = S2[j + n] - S2[j];
+                    int j1 = (j + n) & (L - 1), j2 = (j + 2 * n) & (L - 1);
+                    double d1 = S2[j1 + n] - S2[j1], dB = S2[j2 + n] - S2[j2];
+                    double U = d * d;
+                    c += 1; a2 += U; a3 += U * d; a4 += U * U; dd += d * d1;
+                    uu1 += U * d1 * d1; uu2 += U * dB * dB; u1 += U; u2 += U * U;
+                }
+                double *m = Mb + q * 9;
+                m[0] += c; m[1] += a2; m[2] += a3; m[3] += a4; m[4] += dd; m[5] += uu1; m[6] += uu2; m[7] += u1; m[8] += u2;
+            }
+        }
+        {
+            double sj = 0, sj2 = 0, sij = 0;
+            for (int j = 0; j < L; j++) { sj += J[j]; sj2 += J[j] * J[j]; sij += I[j] * J[j]; }
+            double *Jb = Jacc + (size_t)b * 4;
+            Jb[0] += 1; Jb[1] += sj / L; Jb[2] += sj2 / L; Jb[3] += sij / L;
+        }
+        if (nsnap < 4 && tt >= (long)(Trun - severy - (3 - nsnap) * (Trun / 8))) {
+            memcpy(snap + (size_t)nsnap * L, I, sizeof(double) * L); nsnap++;
+        }
+    }
+
+    char fnm[1024]; FILE *f;
+    snprintf(fnm, sizeof fnm, "%s_R.bin", prefix); f = fopen(fnm, "wb"); fwrite(Racc, sizeof(double), (size_t)NB * K, f); fclose(f);
+    snprintf(fnm, sizeof fnm, "%s_mom.bin", prefix); f = fopen(fnm, "wb"); fwrite(Macc, sizeof(double), (size_t)NB * nlag * 9, f); fclose(f);
+    snprintf(fnm, sizeof fnm, "%s_J.bin", prefix); f = fopen(fnm, "wb"); fwrite(Jacc, sizeof(double), (size_t)NB * 4, f); fclose(f);
+    snprintf(fnm, sizeof fnm, "%s_trace.bin", prefix); f = fopen(fnm, "wb"); fwrite(trace, sizeof(double), (size_t)6 * ntr, f); fclose(f);
+    snprintf(fnm, sizeof fnm, "%s_snap.bin", prefix); f = fopen(fnm, "wb"); fwrite(snap, sizeof(double), (size_t)4 * L, f); fclose(f);
+    snprintf(fnm, sizeof fnm, "%s_meta.json", prefix); f = fopen(fnm, "w");
+    fprintf(f, "{\"model\": \"%s\", \"eps\": %.17g, \"L\": %d, \"mu\": %.17g, \"Tburn\": %ld, \"Trun\": %ld, "
+               "\"NB\": %d, \"severy\": %d, \"init\": \"%s\", \"v0\": %.17g, \"seed\": %llu, "
+               "\"unstable_rows\": %ld, \"mean_pass2_len\": %.6g, \"nsnap\": %d, \"ntrace\": %ld, \"lags\": [",
+            mname, eps, L, mu, Tburn, Trun, NB, severy, init, v0, (unsigned long long)seed,
+            unstable, (double)npass2 / nrows, nsnap, ntr);
+    for (int q = 0; q < nlag; q++) fprintf(f, "%d%s", nl[q], q + 1 < nlag ? ", " : "");
+    fprintf(f, "]}\n"); fclose(f);
+    return 0;
+}
