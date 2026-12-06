@@ -2,12 +2,12 @@
 
 Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
 
-## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-06 11:30 EST)
+## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-06 12:00 EST)
 
-- **Running.** Worker `lpp-neon` (agy, Gemini 4 Neon, xhigh) on [h2-only/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/h2-only/PROMPT.md): remove (H1) from the conditional Brownian limit. No report yet. Referee A (`lpp-referee-a`, fresh Claude Opus 5.5, xhigh) on result 7, Theorem 1.1 and Proposition 1.2 of [neon-open-questions/REPORT.md](work/numerics-busemann-brownian/neon-open-questions/REPORT.md).
-- **Queued.** Referee B on result 9, [brownian-limit/REPORT.md](work/numerics-busemann-brownian/neon-open-questions/brownian-limit/REPORT.md), starts when referee A finishes, since the brief allows one referee at a time. Both referee briefs are in [scripts/suna/briefs/](scripts/suna/briefs/).
-- **Claims and labels so far.** Result 7: proved by an agent, not refereed. Result 9: conditional on (H1) and (H2), proved by an agent, not refereed.
-- **Referee decisions.** None yet.
+- **Running.** Worker `lpp-neon` (agy, Gemini 4 Neon, xhigh) on [h2-only/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/h2-only/PROMPT.md): remove (H1) from the conditional Brownian limit. No report yet; it was asked at 11:58 to write one, and to apply referee A's repairs to result 7. Referee B (`lpp-referee-b`, fresh Claude Opus 5.5, xhigh) on result 9, [brownian-limit/REPORT.md](work/numerics-busemann-brownian/neon-open-questions/brownian-limit/REPORT.md), since 11:58.
+- **Next.** When the repairs to result 7 are written, a fresh referee does a delta check; it starts after referee B, since the brief allows one referee at a time. Referee briefs are in [scripts/suna/briefs/](scripts/suna/briefs/).
+- **Claims and labels so far.** Result 7, Theorem 1.1 and Proposition 1.2 of [neon-open-questions/REPORT.md](work/numerics-busemann-brownian/neon-open-questions/REPORT.md): proved by an agent, not refereed. Result 9: conditional on (H1) and (H2), proved by an agent, not refereed.
+- **Referee decisions.** Referee A, [checks/2026-12-06-neon-theorem-1-1-referee.md](checks/2026-12-06-neon-theorem-1-1-referee.md): all seven mathematical claims accepted, two as written and five after minor repairs; the report's verdict paragraph rejected as written, because it states the $\sqrt{\log n}$ bound for every law with a density, while the theorem needs the Busemann limit to exist, which is known only for laws bounded below with a moment above 4. For Gaussian weights the result stays conditional.
 - **Note.** The Claude login on suna expires around 2026-12-08; it needs `/login` before then, or the supervisor and referees stop.
 
 ## 2026-11-18
@@ -56,3 +56,5 @@ Chronological record of repository milestones, parallel research tracks, referee
 ## 2026-12-06
 
 - **11:30 EST — Supervisor on suna, first round.** The supervisor (Claude Opus 5.5, xhigh) took over coordination under [notes/2026-12-06-suna-supervisor-brief.md](notes/2026-12-06-suna-supervisor-brief.md). Worker `lpp-neon` is running on `h2-only/`. Wrote the referee briefs [A](scripts/suna/briefs/2026-12-06-referee-A.md) and [B](scripts/suna/briefs/2026-12-06-referee-B.md), and launched referee A in `lpp-referee-a` on Theorem 1.1 and Proposition 1.2 of `neon-open-questions/REPORT.md` (result 7, unrefereed). Referee B, on result 9, is queued.
+- **11:38 EST — Referee A finished** ([checks/2026-12-06-neon-theorem-1-1-referee.md](checks/2026-12-06-neon-theorem-1-1-referee.md)). Theorem 1.1, parts 1 to 3, and Proposition 1.2, parts 1 to 3: accepted, five of the seven after minor repairs. The verdict paragraph of the report: rejected as written, issue 1, major, for dropping the Busemann existence hypothesis. Result 7 stays unrefereed until the repairs pass a delta check.
+- **11:58 EST — Referee B launched** in `lpp-referee-b` on result 9. Repairs of referee A sent to `lpp-neon`, to be listed in `neon-open-questions/corrections-2026-12-06.txt`, together with a reminder to write `h2-only/REPORT.md` and `log.md`.
