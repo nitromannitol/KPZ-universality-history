@@ -1,0 +1,35 @@
+# Task: a power-law lower bound on the non-random fluctuations of last-passage times for one law that is not integrable
+
+Repository: `~/Dropbox/Curr_Projects/LPP` on `suna`. Your folder for this task: `work/numerics-busemann-brownian/neon-open-questions/nonrandom-fluct/`. Relative paths below are relative to this folder. A supervisor, Claude Opus 5.5 in tmux session `lpp-supervisor`, reads your files, commits them and may send you messages; follow its messages as you would this brief.
+
+## Rules (binding)
+
+1. Read `AGENTS.md`, `writing-style.md`, `README.md`, `RESULTS.md` and `RULED-OUT.md` at the repository root. Then read `../h2-only/REPORT.md`, `../power-variance/REPORT.md`, `../brownian-limit/REPORT.md`, Sections 1, 2 and 4, and `../REPORT.md`, Section 1.1. Read the referee reports in `checks/` at the repository root whose names begin with `2026-12-06-`, and treat their findings as binding.
+2. Write only inside `nonrandom-fluct/`, plus `../sources/` and `../sources.md`, which you may extend. Do not edit `../h2-only/`, `../power-variance/`, `../brownian-limit/` or `../REPORT.md`; referees are checking them, and the supervisor will send you their repairs as separate tasks. Put compiled programs and raw output larger than 5 MB under `nonrandom-fluct/.build/`, which git ignores. No git operations that change state.
+3. Label every statement and every proof step as proved, conditional (say on what), heuristic or numerical. Numerics never prove anything. Never mark your own work refereed; a fresh referee will try to break every step.
+4. Never reprove a standard fact. Cite it with a locator you checked in the source, saved under `../sources/`. Write "not checked" otherwise. Before writing a proof, ask whether it is a known theorem in disguise. Never invent names for arguments or objects that the literature does not name.
+5. Writing style: no em-dashes, no coined terms, no parentheses used to explain, one paragraph per line.
+6. Compute on `suna` only, with at most 8 cores, under `nice -n 10`. Do not ssh anywhere. Never kill, renice or signal a process you did not start; this machine runs many jobs of the user. Keep each run under 6 hours and time a short run first. The disk is nearly full: keep `nonrandom-fluct/` under 5 GB.
+7. Keep a dated log in `log.md`: every idea tried, the exact step where it fails, and every prediction before its run. Create `REPORT.md` and `log.md` within your first half hour and keep `REPORT.md` current at every stage; your quota may run out at any time.
+
+## Before you start
+
+One small repair, authorized by the supervisor as the only exception to rule 2. Apply remaining issue 1 of `checks/2026-12-06-brownian-limit-delta-check-2.md` at the repository root to line 316 of `../brownian-limit/REPORT.md`, word for word, editing nothing else, and append it to `../brownian-limit/corrections-2026-12-06.txt` under a heading "Round 3, second delta check", with issue number, where, repair. Note it in `log.md`. Then begin the task below.
+
+## Where things stand
+
+Every route on disk to an unconditional Brownian limit, or to a power-law lower bound on $\operatorname{Var}B^\xi(0,ne_1)$ for all large $n$, stops at the same input: a lower bound of power order on the non-random fluctuations. Hypothesis (H2) of `../brownian-limit/REPORT.md` contains the diagonal bound $g(m,m)-\mathbb E G_{(0,0),(m,m-1)}\geq cm^{1/3}$, and (H2$_\alpha$) of `../h2-only/REPORT.md` its form with $m^\alpha$, $\alpha\in(1/5,1/3)$, which by Theorem 2 there gives a power-law variance bound. Theorem 3 of `../power-variance/REPORT.md` gets the bound for all large $n$ only under an upper-regularity hypothesis on the shape function or on $\operatorname{Var}S_n$, and its Theorem 4 shows that the one-dimensional properties of the Busemann increments cannot remove the subsequence in its Theorem 2. None of this is refereed except where a report in `checks/` says so. For integrable weights the order $m^{1/3}$ is known; referee C1 on `../h2-only/REPORT.md` found that the Exp(1) case needs the sign of $\mathbb E[\mathrm{TW}_{\mathrm{GOE}}]$, which the author has since claimed to prove. For planar first-passage percolation, Nakajima, `arXiv:1804.09533v3`, Theorems 1.2 and 1.8, gives only a positive constant and, near flat points, $(\log\log n)^{1/2}$.
+
+## The question
+
+For one fixed bounded law that is not integrable, for example $\mathrm{Unif}[0,1]$, and one direction $\xi$ in the open simplex, prove unconditionally that $g(n\xi)-\mathbb E G_{0,n\xi}\geq cn^\delta$ for some $\delta>0$ and every large $n$; or prove the point-to-line form that (H2$_\alpha$) needs, for some $\alpha>1/5$. In this order of preference:
+
+1. The direct route. By superadditivity, $g(n\xi)-\mathbb E G_{0,n\xi}=\sum_{k\geq0}2^{-k-1}(\mathbb E G_{0,2^{k+1}n\xi}-2\mathbb E G_{0,2^kn\xi})$ when the sum converges, so a power-law lower bound on the gain from doubling, $\mathbb E G_{0,2n\xi}-2\mathbb E G_{0,n\xi}\geq cn^\delta$, suffices. That gain is at least the gain from choosing the better of two or more crossing points of the middle anti-diagonal, which needs two inputs: a lower bound of power order on the fluctuations of the difference of the two candidate path weights, and an upper bound on the shape cost of moving the crossing point off the line, that is, upper regularity of $g$ near $\xi$. Check this route, do not trust it: say which of the two inputs is available at which directions, with sources. The set $\mathcal E_{\mathrm{curv}}(F)$ of `../power-variance/REPORT.md`, Theorem 1, gives lower quadratic contact, not upper regularity; the controls RO-1 and RO-2 in `RULED-OUT.md` show that the two can fail to meet. `RESULTS.md`, R11 and R12, claim fixed-law variance lower bounds of power order at uncountably many directions; they are not refereed, so check what you use from them.
+2. Any other route, for example a direction where upper regularity of $g$ can be proved, a law for which a comparison with an integrable law holds on all scales, or a statement for a positive-measure or dense set of directions rather than a fixed one. A result for all large $n$ along a fixed direction is the goal; a result along a subsequence, or for all directions but one, is worth recording only if it is strictly stronger than what is on disk; say which.
+3. A proved obstruction showing where each route fails, with its scope, in the form `RULED-OUT.md` uses, and the nearby statement that stays open.
+
+Do not stop at the first fallback while the main item is still open and you have untried ideas. A conditional result is worth recording only if its hypothesis is strictly weaker than one already on disk, or of a different kind; say which.
+
+## Deliverable: `REPORT.md`
+
+Verdict first, in one paragraph: what is proved, under which hypotheses, with which label. Then each theorem with its proof, each step labeled and sourced, with a paragraph "Where each part comes from"; "Where a referee should push"; numerical checks, with predictions logged first in `log.md`; and what remains open.
