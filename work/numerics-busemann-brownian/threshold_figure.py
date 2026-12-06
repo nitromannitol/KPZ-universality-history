@@ -79,7 +79,7 @@ def logaxes(ax, title):
 fig, axs = plt.subplots(2, 3, figsize=(16, 10))
 (a1, a2, a3), (a4, a5, a6) = axs
 G = gains(opt["--p2p"], k=3)
-nn = np.array([256, 8192])
+nn = np.array([256, 32768])
 for law, al, col in FORK:
     if law in G:
         curve(a1, *G[law], color=col, label=f"tail 0.02 (s/u)^-{al:g}")
@@ -109,7 +109,7 @@ a6.plot(alpha, (5 - alpha) / 3, color=INK2, lw=0.8, label="(5 - alpha)/3")
 a6.axhline(0, color=INK2, lw=0.6)
 a6.axvline(5, color=INK2, lw=0.7, ls="--")
 a6.set_xlabel("tail exponent alpha")
-a6.set_ylabel("d log G_n / d log n, fitted over n in [1024, 8192]")
+a6.set_ylabel("d log G_n / d log n, fitted over n >= 1024")
 a6.set_title("(f) Growth rate of the large-weight contribution", color=INK, fontsize=9)
 a6.legend(fontsize=7, loc="upper right")
 

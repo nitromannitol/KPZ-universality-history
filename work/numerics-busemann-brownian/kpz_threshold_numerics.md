@@ -1,8 +1,8 @@
 # Where KPZ scaling fails for heavy-tailed i.i.d. weights: numerical study
 
-Status (2026-12-05, third update): numerical and heuristic, with one elementary proved lemma (Section 3). Not refereed.
-The Exp-bulk fork and the Pareto(5) ladder are complete. Round 2 on suna has finished $n=32768$ for five laws, and all five land in the
-ranges recorded in Section 8 before the data. The rest of round 2 ($n=16384$, Exp(1) at $n=32768$, the work-comp rings) is still running.
+Status (2026-12-05, fourth update): numerical and heuristic, with one elementary proved lemma (Section 3). Not refereed.
+The Exp-bulk fork, the Pareto(5) ladder and round 2 on suna are complete. At $n=16384$ and at $n=32768$ all five laws land in the
+ranges recorded in Section 8 before the data. The work-comp rings of round 2 are still running.
 
 ## Question
 
@@ -20,14 +20,14 @@ Brownian Busemann increments)? In particular: is a finite fifth moment the right
    Eqs. (6) and (7)], who credit the Flory argument to Zhang (1990) and Krug (1991).
 2. **Numerical.** The contribution of weights above the fluctuation scale, measured exactly by paired clipped copies,
    grows like $n^{(5-\alpha)/3}$ for a tail $s^{-\alpha}$ and changes sign at $\alpha=5$. In a family where only the tail
-   exponent changes, the fitted rates are $+0.140(9)$, $+0.101(13)$, $-0.016(22)$, $-0.078(22)$, $-0.157(22)$, $-0.345(44)$ for
+   exponent changes, the fitted rates are $+0.140(9)$, $+0.101(13)$, $-0.013(11)$, $-0.078(22)$, $-0.157(22)$, $-0.345(44)$ for
    $\alpha=4.5,4.75,5,5.25,5.5,6$, against $+0.167$, $+0.083$, $0$, $-0.083$, $-0.167$, $-0.333$ (Section 1).
 3. **Numerical.** For 16 laws, that contribution equals a slowly varying, nearly law-independent factor between 0.7 and 1.6
    times the explicit quantity $\Pi_n=n^{4/3}\,\mathbb E(w-c_n)_+$ with $c_n\asymp n^{1/3}$, while $\Pi_n$ ranges over five decades
    (Section 3).
 4. **Proved (elementary).** $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$ (Section 3).
 5. **Consequence (numerical plus heuristic).** The sharp dividing line is $s^5\bar F(s)\to0$, not $\mathbb E w^5<\infty$:
-   - **Non-vanishing large-weight contribution:** the exact tail $0.02(s/u)^{-5}$. Its $G_n$ stays at $0.27$ to $0.31$ from $n=256$ to $32768$, and the standard deviation of $(T_n-T_n^{\rm clip})/n^{1/3}$ stays at $0.62$ to $0.68$,
+   - **Non-vanishing large-weight contribution:** the exact tail $0.02(s/u)^{-5}$. Its $G_n$ stays at $0.29$ to $0.31$ from $n=256$ to $32768$, and the standard deviation of $(T_n-T_n^{\rm clip})/n^{1/3}$ stays at $0.66$ to $0.68$,
      and its right tail at height $10\,n^{1/3}$ above the median does not shrink with $n$ (Section 5). Whether its one-point
      marginal has a Tracy-Widom limit is not settled; Section 5 gives a conditional answer.
    - **Decaying deviations:** laws with $s^5\bar F(s)\to0$. This includes a tail $s^{-5}/\log s$, which has $\mathbb E w^5=\infty$.
@@ -64,13 +64,14 @@ Brownian Busemann increments)? In particular: is a finite fifth moment the right
 ## 1. The fork at $\alpha=5$ (numerical)
 
 Exp(1) bulk, tail $0.02(s/u)^{-\alpha}$ above $u=\ln50$, caps fixed. Only $\alpha$ changes. $n=256$ to $8192$, $4096$ to $32768$ samples per size,
-and $n=16384$ with 2048 samples for $\alpha=4.5$ and $5.5$.
+and $n=16384$ with 2048 samples for $\alpha=4.5$ and $5.5$. For $\alpha=5$, round 2 adds $n=16384$ and $32768$ with 4096 and 1024 samples
+and brings $n=8192$ to 4096 samples, so its fitted rate uses $n=1024$ to $32768$.
 
 | $\alpha$ | $G_{256}$ | $G_{8192}$ | $G_{16384}$ | fitted $d\log G_n/d\log n$, $n\ge1024$ | heuristic $(5-\alpha)/3$ |
 |---|---|---|---|---|---|
 | 4.5 | 0.636(6) | 1.111(22) | 1.141(33) | +0.140(9) | +0.167 |
 | 4.75 | 0.438(5) | 0.600(17) | | +0.101(13) | +0.083 |
-| 5 | 0.301(4) | 0.273(19) | | −0.016(22) | 0 |
+| 5 | 0.301(4) | 0.296(10) | 0.294(10) | −0.013(11) | 0 |
 | 5.25 | 0.206(3) | 0.164(8) | | −0.078(22) | −0.083 |
 | 5.5 | 0.143(3) | 0.088(6) | 0.077(6) | −0.157(22) | −0.167 |
 | 6 | 0.067(2) | 0.023(2) | | −0.345(44) | −0.333 |
@@ -78,7 +79,8 @@ and $n=16384$ with 2048 samples for $\alpha=4.5$ and $5.5$.
 The fitted rates are monotone in $\alpha$ and change sign between $4.75$ and $5.25$. At $\alpha=4.5$ the rate sits $3$ standard errors
 below $1/6$. The decrease of $C_n$ in Section 3 predicts that: it lowers the expected rate by about $0.04$ at these sizes.
 
-At $\alpha=5$, $G_n=0.3014$, $0.3015$, $0.3071$, $0.3048$, $0.3098$ for $n=256$ to $4096$. The $n=8192$ value is $1.7$ standard errors lower.
+At $\alpha=5$, $G_n=0.3014$, $0.3015$, $0.3071$, $0.3048$, $0.3098$, $0.2959$, $0.2937$, $0.2989$ for $n=256$ to $32768$, a factor $128$ in $n$.
+The standard errors at the last three sizes are $0.010$, $0.010$ and $0.021$.
 
 The robust shape statistics agree with the gain:
 - For $\alpha=5.5$ and $6$ they match Tracy-Widom within errors at all sizes: Kelly skewness $0.03$ to $0.06$ (TW $0.048$), tail ratio $1.90$ to $1.94$ (TW $1.903$), right-tail excess $1.2\pm0.2$.
@@ -94,22 +96,22 @@ Each exceedance that the geodesic can reach contributes order $n^{1/3}$.
 | 3 | 0.604(13) | 0.600 | 0.81 | 0.800 | 0.687(4), rising | 0.750 | +0.528(4) | +0.667 |
 | 3.5 | 0.506(18) | 0.500 | 0.75 | 0.750 | 0.651(4) | 0.667 | +0.426(8) | +0.500 |
 | 4 | 0.447(18) | 0.429 | 0.73 | 0.714 | 0.607(4) | 0.600 | +0.306(9) | +0.333 |
-| 4.5 | 0.403(12) | 0.375 | 0.71 | 0.688 | 0.579(3) | 0.545 | +0.177(6) | +0.167 |
+| 4.5 | 0.403(11) | 0.375 | 0.69 | 0.688 | 0.579(3) | 0.545 | +0.163(3) | +0.167 |
 | 5 | 0.391(8) | 1/3 | 0.70 | 2/3 | | 1/2 | +0.064(5) | 0 |
-| 5.25 | 0.384(12) | 1/3 | 0.69 | 2/3 | | 1/2 | −0.002(9) | −0.083 |
-| 6 | 0.367(12) | 1/3 | 0.69 | 2/3 | 0.536(11) | 1/2 | −0.166(12) | −0.333 |
+| 5.25 | 0.380(11) | 1/3 | 0.69 | 2/3 | | 1/2 | −0.018(4) | −0.083 |
+| 6 | 0.362(11) | 1/3 | 0.69 | 2/3 | 0.536(11) | 1/2 | −0.191(6) | −0.333 |
 | 10 | 0.352(12) | 1/3 | 0.69 | 2/3 | 0.504(10) | 1/2 | −1.008(47) | −1.667 |
-| Exp(1) | 0.348(12) | 1/3 | 0.67 | 2/3 | | 1/2 | | |
+| Exp(1) | 0.342(11) | 1/3 | 0.66 | 2/3 | | 1/2 | | |
 
 How the runs were made:
 - Busemann rings: $L=16384$ for $\alpha\le4.5$, $L=4096$ for $\alpha\ge6$.
 - Pareto(3): local $H$ still rises across the window, from $0.66$ at $n=32$ to $0.72$ at $n=300$.
 
-Pareto(5) has $131072$ to $4096$ samples at $n=256$ to $8192$ (Section 8).
+Pareto(5) has $131072$ to $4096$ samples at $n=256$ to $8192$ (Section 8). Pareto(4.5), (5.25), (6) and Exp(1) run to $n=32768$, with 4096 samples at $n=8192$ and $16384$ and 1024 at $32768$.
 
 Agreement with the heuristic rate:
 - For $\alpha\le4$ the rate is below the tube count. That count assumes $O(1)$ exceedances, which holds only near $\alpha=5$.
-- For Pareto laws at and above five the rates exceed the heuristic by about $0.06$ to $0.08$ at these sizes. The cap $m+2sn^{1/3}$ approaches its
+- For Pareto(5) and (5.25) the rates exceed the heuristic by about $0.065$ at these sizes, and for Pareto(6) and (10) by more. The cap $m+2sn^{1/3}$ approaches its
   $n^{1/3}$ part slowly. For Pareto(5), exactly, $\Pi_n=\tfrac14(2s)^{-4}(1+\tfrac{m}{2s}n^{-1/3})^{-4}$ with $m/(2s)=1.94$, which reaches $90$ percent
   of its limit only at $n\approx4\cdot10^5$. See also the ratio $C_n$ in Section 3.
 
@@ -118,16 +120,17 @@ Agreement with the heuristic rate:
 **Numerical.** Let $\Pi_n=n^{4/3}\,\mathbb E(w-c_n)_+$, computed exactly from the law. It is the expected total excess above the cap
 over $n^{5/3}$ sites, which is the size of a tube of width $n^{2/3}$ about the diagonal, in units of $n^{1/3}$. Across all 16 laws and sizes:
 - $G_n$ runs from $0.002$ to $133$;
-- $C_n=G_n/\Pi_n$ stays between $0.67$ and $1.59$ (`gain_collapse.py`, `figures/fig13_gain_collapse.png`).
+- $C_n=G_n/\Pi_n$ stays between $0.60$ and $1.59$ (`gain_collapse.py`, `figures/fig13_gain_collapse.png`).
 
-For the Exp-bulk family (ptail and plog, all six tail exponents), a weighted fit gives $C_n=1.040(12)+2.55(10)\,n^{-1/3}$, with $\chi^2=55.2$ for 54 degrees of freedom.
+For the Exp-bulk family (ptail and plog, all six tail exponents), a weighted fit gives $C_n=1.040(11)+2.54(10)\,n^{-1/3}$, with $\chi^2=53.7$ for 56 degrees of freedom.
 For Pareto laws, $C_n$ falls from about $1.3$ at $n=256$ to $0.86$ to $0.89$ at $n=8192$, almost identically for $\alpha=4.5$, $5.25$ and $6$.
 So the drift comes from the Pareto bulk, not from the tail exponent. Neither $a+bn^{-1/3}$ (giving $a=0.70$) nor a power $n^{-0.123}$ fits well
 ($\chi^2\approx110$ for 16 degrees of freedom). These sizes therefore do not decide whether $C_n$ has a positive limit for Pareto laws.
-At $n=32768$ the two forms predict about $0.82$ and $0.73$. The measured values are $0.748(12)$ for Pareto(4.5), $0.809(25)$ for Pareto(5.25)
-and $0.818(35)$ for Pareto(6). The first favors the power and the other two favor $a+bn^{-1/3}$, so the common Pareto drift splits by $\alpha$ at this size
-and the question stays open. For the $s^{-5}$ Exp-bulk law, $C_{32768}=1.13(8)$, against $1.12$ from the Exp-bulk fit.
-For lognormal laws $C_n$ falls to $0.67$ to $0.72$, but there the effective tail exponent at the cap changes with $n$, so no limit is expected at these sizes.
+At $n=16384$ the two forms predict about $0.84$ and $0.80$. The measured values are $0.804(7)$ for Pareto(4.5), $0.818(11)$ for Pareto(5.25)
+and $0.847(18)$ for Pareto(6). At $n=32768$ the forms predict about $0.82$ and $0.73$, and the measured values are $0.748(12)$, $0.809(25)$ and $0.818(35)$.
+At both sizes Pareto(4.5) favors the power and Pareto(6) favors $a+bn^{-1/3}$, so the common Pareto drift splits by $\alpha$
+and the question stays open. For the $s^{-5}$ Exp-bulk law, $C_{16384}=1.13(4)$ and $C_{32768}=1.13(8)$, against $1.14$ and $1.12$ from the Exp-bulk fit.
+For lognormal laws $C_n$ falls to $0.60$ to $0.67$, but there the effective tail exponent at the cap changes with $n$, so no limit is expected at these sizes.
 
 **Proved (elementary).** Let $c_n=m+\kappa n^{1/3}$ with $\kappa>0$. Then $\Pi_n\to0$ as $n\to\infty$ if and only if $s^5\bar F(s)\to0$ as $s\to\infty$.
 
@@ -156,8 +159,8 @@ Exact values of $\Pi_n$ out to $n=10^{12}$, with no simulation, are in panel (c)
 - **$s^{-5}/\log s$** ($\mathbb E w^5=\infty$, $s^5\bar F\to0$): $G_n$ goes $0.130\to0.103$ from $n=256$ to $2048$, then stays flat within errors.
   Over this range $\Pi_n$ decreases only by 15 percent, so this law alone cannot separate decay from a constant. The criterion rests on Section 3.
 - **$s^{-5}/\log^2 s$:** $G_n$ goes $0.056\to0.031$.
-- **Lognormal(1):** $G_n=7.62$, $8.89$, $9.78$, $10.30$, $10.12$, $9.75$ for $n=256$ to $8192$. The fall from the maximum is about 3 standard errors.
-  - The local $\chi$ decreases from $0.43$ to $0.36$, and the skewness from $0.56$ to about $0.27$.
+- **Lognormal(1):** $G_n=7.62$, $8.89$, $9.78$, $10.30$, $10.12$, $9.70$, $9.10$, $7.91$ for $n=256$ to $32768$. The value at $n=16384$ is 12 standard errors below the maximum.
+  - The local $\chi$ decreases from $0.43$ to between $0.27(6)$ and $0.38(4)$ for $n\ge4096$, and the skewness from $0.56$ to $0.25(4)$ at $n=16384$.
   - $\Pi_n$ is largest at $n\approx1.3\cdot10^4$. The measured turnover comes earlier because $C_n$ decreases.
 - **Lognormal(1.25):** $G_n$ still grows, with local rates $+0.44$ falling to $+0.28$. $\Pi_n$ is largest at $n\approx7\cdot10^6$, far outside any simulation here.
   A lognormal law with all moments finite therefore shows apparent non-KPZ behavior over every accessible size. That behavior is a crossover, not a different limit.
@@ -171,7 +174,7 @@ The exception is Pareto(3), which is in the Flory regime with $\chi\approx0.6$.
 ### One-point right tail (numerical)
 
 `onepoint_tail.py`: $Y_n=(T_n-\mathrm{median})/n^{1/3}$. The table gives $\mathbb P(Y_n>10)$ in units of $10^{-4}$, with event counts.
-Samples are those of Section 1. Exp(1) and $\alpha=5$ have 1024 samples at $n=8192$.
+Samples are those of Section 1. Exp(1) and $\alpha=5$ have 4096 samples at $n=8192$ and $16384$, and 1024 at $n=32768$.
 
 | $n$ | Exp(1) | $\alpha=4.5$ | $\alpha=5$ | $\alpha=5.5$ |
 |---|---|---|---|---|
@@ -180,12 +183,14 @@ Samples are those of Section 1. Exp(1) and $\alpha=5$ have 1024 samples at $n=81
 | 1024 | 0 [0] | 41.5 [68] | 7.3 [12] | 4.3 [7] |
 | 2048 | 0 [0] | 26.9 [22] | 11.0 [9] | 4.9 [4] |
 | 4096 | 2.4 [1] | 36.6 [15] | 9.8 [4] | 0 [0] |
-| 8192 | 9.8 [1] | 53.7 [22] | 0 [0] | 0 [0] |
-| 16384 | | 58.6 [12] | | 0 [0] |
-| 32768 | | | 0 [0] | |
+| 8192 | 4.9 [2] | 53.7 [22] | 4.9 [2] | 0 [0] |
+| 16384 | 2.4 [1] | 58.6 [12] | 4.9 [2] | 0 [0] |
+| 32768 | 0 [0] | | 0 [0] | |
 
-- At $\alpha=5$ the probability stays at $6$ to $11\cdot10^{-4}$ up to $n=4096$, several times the Exp(1) value. With 1024 samples at $n=8192$ and $32768$,
-  height $10$ has no events. At height $8$: $\mathbb P(Y_n>8)=34$, $32$, $41$, $37$, $39$, $59$, $68$ (units of $10^{-4}$) for $n=256$ to $8192$ and $32768$, with $7$ events at $32768$.
+- At $\alpha=5$ the probability is $6$ to $11\cdot10^{-4}$ up to $n=4096$, several times the Exp(1) value, and $4.9\cdot10^{-4}$ at $n=8192$ and $16384$.
+  Exp(1) has $2.4$ to $4.9\cdot10^{-4}$ at those two sizes. With one or two events per cell, height $10$ does not separate the two laws for $n\ge8192$.
+- Height $8$ does. For $\alpha=5$, $\mathbb P(Y_n>8)=34$, $32$, $41$, $37$, $39$, $34$, $49$, $68$ (units of $10^{-4}$) for $n=256$ to $32768$, with $14$, $20$ and $7$ events at the last three sizes.
+  Exp(1) has $9.8$, $7.3$ and $9.8$ there, with $4$, $3$ and $1$ events.
 - At $\alpha=4.5$ it rises. At $\alpha=5.5$ there are no events in the $10240$ samples with $n\ge4096$, where a flat value of $3.7\cdot10^{-4}$
   would give about $3.8$ events, an outcome of probability about $0.02$.
 - After standardizing by the interquartile range and comparing with Tracy-Widom GUE at upper levels $10^{-3}$ to $10^{-4}$,
@@ -208,9 +213,9 @@ At $\alpha=5$ the $n$-dependence drops out and the right tail is a power, which 
 
 Let $c_n=m+2sn^{1/3}$, and consider samples in which some weight in the tube $|x-y|\le n^{2/3}$ exceeds $c_n$. Among them, the fraction whose geodesic carries such a weight is:
 - $\alpha=4.5$: $0.85$ at $n=256$, $0.86$ at $n=16384$;
-- $\alpha=5$: $0.81$, $0.78$, $0.74$, $0.73$, $0.70$, $0.65$ for $n=256$ to $8192$, and $0.63$ at $n=32768$;
+- $\alpha=5$: $0.81$, $0.78$, $0.74$, $0.73$, $0.70$, $0.67$, $0.67$, $0.63$ for $n=256$ to $32768$;
 - $\alpha=5.5$: $0.77$ to $0.66$; $\alpha=6$: $0.74$ to $0.62$;
-- Pareto(5): $0.967$ rising to $0.991$. Pareto(6): $0.92$ to $0.80$. Pareto(10): $0.75$ to $0.49$. A weight above the cap exceeds it by about
+- Pareto(5): $0.967$ rising to $0.991$. Pareto(5.25): $0.95$ to $0.97$ through $n=32768$. Pareto(6): $0.92$ falling to $0.73$ at $n=32768$. Pareto(10): $0.75$ to $0.49$. A weight above the cap exceeds it by about
   $c_n/(\alpha-1)$ on average, which shrinks relative to the cap as $\alpha$ grows.
 
 A positive limit is plausible but not established.
@@ -222,16 +227,17 @@ Standard deviation of $(T_n-T_n^{\rm clip})/n^{1/3}$, cap $c_n=m+2sn^{1/3}$, for
 | law | values | last $n$ |
 |---|---|---|
 | Exp bulk, $s^{-4.5}$ | 1.08, 1.17, 1.32, 1.24, 1.36, 1.43, 1.50 | 16384 |
-| Exp bulk, $s^{-5}$ | 0.668, 0.675, 0.676, 0.676, 0.668, 0.620, 0.662 | 32768 |
+| Pareto(4.5) | 0.936, 0.995, 1.099, 1.114, 1.182, 1.222, 1.308, 1.346 | 32768 |
+| Exp bulk, $s^{-5}$ | 0.668, 0.675, 0.676, 0.676, 0.668, 0.664, 0.668, 0.662 | 32768 |
 | Pareto(5) | 0.614, 0.635, 0.655, 0.643, 0.657, 0.660 | 8192 |
 | Exp bulk, $s^{-5.25}$ | 0.572, 0.532, 0.517, 0.492, 0.512, 0.483 | 8192 |
 | Exp bulk, $s^{-5.5}$ | 0.454, 0.403, 0.398, 0.387, 0.345, 0.355, 0.276 | 16384 |
 | Exp bulk, $s^{-6}$ | 0.290, 0.250, 0.230, 0.191, 0.149, 0.154 | 8192 |
-| Pareto(6) | 0.306, 0.301, 0.280, 0.265, 0.238, 0.237, 0.174 | 32768 |
+| Pareto(6) | 0.306, 0.301, 0.280, 0.265, 0.238, 0.230, 0.203, 0.174 | 32768 |
 | Pareto(10) | 0.056, 0.043, 0.032, 0.023, 0.015, 0.011 | 8192 |
 
 At $\alpha=5$ the random part of the large-weight contribution, not only its mean, stays of order $n^{1/3}$ over a factor $128$ in $n$.
-Above $\alpha=5$ it decays, slowly near $5.25$. Pareto(5.25) stays at $0.46$ to $0.54$ through $n=32768$, which the rising Pareto $\Pi_n$ can explain (Section 2).
+Above $\alpha=5$ it decays, slowly near $5.25$. Pareto(5.25) stays at $0.48$ to $0.54$ through $n=32768$, which the rising Pareto $\Pi_n$ can explain (Section 2).
 
 ### Conditional statement for the diagonal marginal
 
@@ -284,9 +290,8 @@ Limits:
 - For Pareto laws, $C_n$ has not settled (Section 3).
 
 Pending runs:
-- **Round 2 on suna:** $n=16384$ (4096 samples) and $32768$ (1024 samples) for exp, Pareto(4.5), (5.25), (6), lognormal(1) and plog0, plus 3072 more samples at $n=8192$.
-  At 09:54 suna time on 2026-12-05, 80 of 228 jobs had finished, which is every $n=32768$ chunk except Exp(1). The rest needs about 16 more hours.
-  Output goes to `~/lpp-planar/analysis_r2.txt`.
+- **Round 2 on suna (finished 2026-12-05):** $n=16384$ (4096 samples) and $32768$ (1024 samples) for exp, Pareto(4.5), (5.25), (6), lognormal(1) and plog0, plus 3072 more samples at $n=8192$.
+  All 228 jobs exited normally. The statistics are in `data/p2p/analysis.txt` and `data/p2p/p2p_summary.json`.
 - **Round 2 on work-comp:** $L=65536$ rings for lognormal $\sigma=1$ and $0.8$, and for Pareto(4.5), (5.5) and (6), from flat and rough starts.
   Output goes to `~/lpp-busemann/r2_heff.txt`.
 - **Pareto(5) ladder, local (finished):** $n=256$ to $8192$ with $131072$, $65536$, $32768$, $16384$, $8192$, $4096$ samples.
@@ -308,7 +313,10 @@ With the common Pareto $C_n$, the prediction is $G_n\approx0.65$, $0.72$, $0.78$
 
 **Outcome at $n=32768$** (1024 samples each, fetched before round 2 finished): plog0 $0.299(21)$, Pareto(4.5) $2.562(42)$,
 Pareto(5.25) $0.545(17)$, Pareto(6) $0.125(5)$, lognormal(1) $7.91(13)$. All five are inside their recorded ranges.
-The lognormal(1) gain has peaked: $10.30(6)$ at $n=2048$, then $10.12$, $9.75$, $7.91$.
+The lognormal(1) gain has peaked: $10.30(6)$ at $n=2048$, then $10.12$, $9.70$, $9.10$, $7.91$.
+
+**Outcome at $n=16384$** (4096 samples each): plog0 $0.294(10)$, Pareto(4.5) $2.346(20)$, Pareto(5.25) $0.547(8)$, Pareto(6) $0.149(3)$, lognormal(1) $9.10(8)$.
+All five are inside their recorded ranges. With 4096 samples, the $n=8192$ values are $0.296(10)$, $2.117(19)$, $0.571(8)$, $0.174(4)$ and $9.70(8)$.
 
 ## Reproduction
 
@@ -321,4 +329,4 @@ The lognormal(1) gain has peaked: $10.30(6)$ at $n=2048$, then $10.12$, $9.75$, 
   - `collapse.py JSONS FIGDIR` (fig11);
   - `onepoint_tail.py LAWS DIRS` (one-point right tail and take-up fraction, Section 5).
 - Rings: `mk_ring_r2.py`, `heff_scan.py`, `octave_figure.py` (fig10).
-- The raw point-to-point data (about 1.2 GB) are in the session scratchpad and on suna under `~/lpp-planar/data`; summaries are in `data/p2p/`.
+- The raw point-to-point data (about 1.6 GB) are in the session scratchpad and on suna under `~/lpp-planar/data`; summaries are in `data/p2p/`.

@@ -1,7 +1,7 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
 Status (2026-12-05): numerical and heuristic, with one elementary proved lemma. Section B of the agent report (result 6) is refereed; the other proofs written by agents are not. Everything except raw simulation output is committed.
-Two remote runs are still going (see "Pending runs").
+The suna runs of round 2 are finished and folded in. The work-comp rings are still going (see "Pending runs").
 
 ## The objects
 
@@ -33,7 +33,7 @@ The question: for which laws does KPZ scaling hold, meaning Tracy-Widom GUE for 
    - Proved (elementary): $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$.
    - Below $\alpha=5$ the exponents are those of the Flory argument.
    - For the exact $s^{-5}$ tail, $G_n$ stays near $0.30$ from $n=256$ to $32768$, and its standard deviation stays near $0.66$.
-   - Predictions written down before the runs held for Pareto(5) at all six sizes and for five laws at $n=32768$.
+   - Predictions written down before the runs held for Pareto(5) at all six sizes and for five laws at both $n=16384$ and $n=32768$.
    - Lognormal laws are long crossovers, explained by the effective tail exponent at the cap.
    - Figures 9 to 13.
 4. **Conditional.** At $\alpha=5$, a one-point law other than Tracy-Widom follows from a two-leg lower bound that is not proved (Section 5 of the main note, and Section B of [astra_plan_kpz_threshold.md](astra_plan_kpz_threshold.md)).
@@ -117,7 +117,6 @@ Git holds the JSON summaries but not the raw `*.bin` output, which stays in the 
 
 ## Pending runs
 
-- suna, `~/lpp-planar/`: $n=16384$ for six laws, Exp(1) at $n=32768$, and more samples at $n=8192$. Output goes to `analysis_r2.txt`. When this finishes, compare it with the predictions in Section 8 of the main note.
 - work-comp, `~/lpp-busemann/`: Busemann rings at $L=65536$ for lognormal $\sigma=1$ and $0.8$ and for Pareto(4.5), (5.5) and (6). Output goes to `r2_heff.txt`.
 
 ## Open
