@@ -54,6 +54,7 @@ So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of
 |---|---|
 | [kpz_threshold_numerics.md](kpz_threshold_numerics.md) | Main write-up of the heavy-tail threshold (results 3 and 4). Section 8 holds the limits, the pending runs and the predictions recorded in advance. |
 | [codex-universality/REPORT.md](codex-universality/REPORT.md) | Whether positive or negative dependence of the increments breaks universality with more than five moments (results 5 and 6). Agent report; `PROMPT.md` is its brief and `log.md` its dated predictions and outcomes. |
+| [neon-open-questions/](neon-open-questions/PROMPT.md) | In progress since 2026-12-05: an agy agent (Gemini 4 Neon, xhigh, tmux session `neon-kpz-open` on the Mac) on the two open points below, whether KPZ can fail with more than five moments and no atom at the top of the support, and the two-leg lower bound. `PROMPT.md` is its brief; its report will be `REPORT.md`. Not refereed. |
 | [busemann_light_tails.md](busemann_light_tails.md) | Write-up of the light-tailed ring study (results 1 and 2): the Exp(1) control, the $k^{-2}$ tail, U[0,1] across ring sizes, the planar check, the Bernoulli scan and the sign rule. |
 | [astra_plan_kpz_threshold.md](astra_plan_kpz_threshold.md) | Plan and short proofs written by an agent: the two-leg bound, the Airy-profile implication, and whole-square and through-site lower bounds. Not refereed. `astra_prompt.md` is its brief. |
 | [astra_plan_check.md](astra_plan_check.md) | Line-by-line check of every argument the plan labels proved, and of its eight citations. No error was found. This is not an independent referee report. |
@@ -123,4 +124,4 @@ Git holds the JSON summaries but not the raw `*.bin` output, which stays in the 
 
 - Whether $C(k)\sim c/k$ persists for the exact $s^{-5}$ tail, which would give $n\log n$ Busemann variance.
 - The two-leg lower bound behind the conditional result 4.
-- Whether $\sigma_B$ can vanish for a law with a density and no atom at the top.
+- Whether $\sigma_B$ can vanish for a law with a density and no atom at the top. The agy agent in `neon-open-questions/` is working on this and on the two-leg lower bound.
