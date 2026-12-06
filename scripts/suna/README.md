@@ -14,6 +14,8 @@ From 2026-12-06 the agents of this repository run on `suna` in tmux, in the Drop
 
 `common.sh` holds the shared paths and the environment that agy needs to sign in from inside tmux.
 
+Referee briefs are in [briefs/](briefs/), one file per referee, named by date and referee letter. A brief gives the referee the report, the cited sources and the rules, and lists the files it must not open.
+
 ## Commands
 
 - Look at a session without attaching: `tmux capture-pane -p -t lpp-supervisor | tail -40`.

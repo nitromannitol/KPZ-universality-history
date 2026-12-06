@@ -2,6 +2,14 @@
 
 Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
 
+## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-06 11:30 EST)
+
+- **Running.** Worker `lpp-neon` (agy, Gemini 4 Neon, xhigh) on [h2-only/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/h2-only/PROMPT.md): remove (H1) from the conditional Brownian limit. No report yet. Referee A (`lpp-referee-a`, fresh Claude Opus 5.5, xhigh) on result 7, Theorem 1.1 and Proposition 1.2 of [neon-open-questions/REPORT.md](work/numerics-busemann-brownian/neon-open-questions/REPORT.md).
+- **Queued.** Referee B on result 9, [brownian-limit/REPORT.md](work/numerics-busemann-brownian/neon-open-questions/brownian-limit/REPORT.md), starts when referee A finishes, since the brief allows one referee at a time. Both referee briefs are in [scripts/suna/briefs/](scripts/suna/briefs/).
+- **Claims and labels so far.** Result 7: proved by an agent, not refereed. Result 9: conditional on (H1) and (H2), proved by an agent, not refereed.
+- **Referee decisions.** None yet.
+- **Note.** The Claude login on suna expires around 2026-12-08; it needs `/login` before then, or the supervisor and referees stop.
+
 ## 2026-11-18
 
 - **10:20–11:02 EST — Project scoping & baseline audit:**
@@ -44,3 +52,7 @@ Chronological record of repository milestones, parallel research tracks, referee
   - Added [work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md): C simulators for exponential LPP $L(n,n)$ ($n = 25$ to $3200$, $99{,}984$ samples per $n$ and $39{,}984$ at $n = 3200$) and exponential FPP $T(0,ne_1)$ ($n = 32$ to $1024$), $F_2$ by Bornemann's quadrature, analysis, tables, three figures, raw samples, and `reproduce.sh`.
   - LPP: KS distance to $F_2$ decays like $n^{-0.66}$ over $25 \le n \le 400$, matching the proved $n^{-2/3}$ rate (Johansson 2000, Theorem 1.6; El Karoui 2006, Theorem 2); no rejection for $n \ge 800$.
   - FPP: standardized skewness drifts from $+0.01$ to $-0.20$ toward $-0.224$; the limit is not settled at these sizes. Summary added to [README.md](README.md) under "Numerical Checks".
+
+## 2026-12-06
+
+- **11:30 EST — Supervisor on suna, first round.** The supervisor (Claude Opus 5.5, xhigh) took over coordination under [notes/2026-12-06-suna-supervisor-brief.md](notes/2026-12-06-suna-supervisor-brief.md). Worker `lpp-neon` is running on `h2-only/`. Wrote the referee briefs [A](scripts/suna/briefs/2026-12-06-referee-A.md) and [B](scripts/suna/briefs/2026-12-06-referee-B.md), and launched referee A in `lpp-referee-a` on Theorem 1.1 and Proposition 1.2 of `neon-open-questions/REPORT.md` (result 7, unrefereed). Referee B, on result 9, is queued.

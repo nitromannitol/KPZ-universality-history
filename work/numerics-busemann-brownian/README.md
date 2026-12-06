@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-06.** Numerical and heuristic, with one elementary proved lemma. One agent proof is refereed (result 6); the other agent proofs (results 7 and 9) are not. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-06.** Numerical and heuristic, with one elementary proved lemma. One agent proof is refereed (result 6); the other agent proofs (results 7 and 9) are not, and fresh referees are checking them one at a time from 2026-12-06. Everything except raw simulation output is on GitHub.
 
 ## Agents and where they run
 
@@ -10,6 +10,8 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor. The
 |---|---|---|---|---|
 | Supervisor: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-supervisor` | repository root; brief [notes/2026-12-06-suna-supervisor-brief.md](../../notes/2026-12-06-suna-supervisor-brief.md) | Runs the workers and referees, keeps the READMEs current, commits and pushes | running |
 | Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [neon-open-questions/h2-only/](neon-open-questions/h2-only/PROMPT.md) | Drop hypothesis (H1) from the conditional Brownian limit, or prove (H2) for one law | running |
+| Referee A: Claude Opus 5.5, effort xhigh, fresh context | suna, tmux `lpp-referee-a` | report `checks/2026-12-06-neon-theorem-1-1-referee.md`; brief [scripts/suna/briefs/2026-12-06-referee-A.md](../../scripts/suna/briefs/2026-12-06-referee-A.md) | Referee result 7: Theorem 1.1 and Proposition 1.2 of [neon-open-questions/REPORT.md](neon-open-questions/REPORT.md) | running since 2026-12-06 11:30 |
+| Referee B: Claude Opus 5.5, effort xhigh, fresh context | suna, tmux `lpp-referee-b` | report `checks/2026-12-06-brownian-limit-referee.md`; brief [scripts/suna/briefs/2026-12-06-referee-B.md](../../scripts/suna/briefs/2026-12-06-referee-B.md) | Referee result 9: Lemmas 2.1 and 2.2 and Theorems 1 to 4 of [brownian-limit/REPORT.md](neon-open-questions/brownian-limit/REPORT.md), above all whether (H1) and (H2) give $\sigma_B>0$, and novelty | queued; starts when referee A finishes |
 | Earlier: agy, Gemini 4 Neon | Mac, closed | [neon-open-questions/](neon-open-questions/REPORT.md) and [brownian-limit/](neon-open-questions/brownian-limit/REPORT.md) | Open questions above five moments; the Brownian limit | finished 2026-12-05 and 2026-12-06; not refereed |
 | Earlier: Codex, GPT-6.2-Astra, effort max | Mac, closed | [codex-universality/](codex-universality/REPORT.md) | Whether dependence between increments breaks universality | finished 2026-12-05; Section B refereed |
 
