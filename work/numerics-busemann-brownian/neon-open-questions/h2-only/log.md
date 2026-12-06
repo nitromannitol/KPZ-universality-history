@@ -83,3 +83,18 @@ We pre-register two fast, targeted numerical experiments (to run on `suna` under
   - **P-B1:** In Obstruction 2, $\max_u |Y_u| \le 1$, $\max_{1 \le n \le 2N} \frac{(\log N)^2 \operatorname{Var}(S_n)}{n} < 441$ (predicted $\le 15$), while $\mathbb E[\max_{1 \le k \le N}(-S_k)]/\sqrt{N} \in [0.10, 0.35]$ stays strictly bounded away from $0$ as $N \to 4096$.
   - **P-B2:** In Obstruction 3, $\min_j \widetilde X_j = -1$, $\max_{1 \le n \le L}\operatorname{Var}(\widetilde S_n) \le 1$ (specifically converging to $2/3$), and $\mathbb E[\max_{0 \le j \le L}(\widetilde S_m(m) - \widetilde S_m(m+j))]/L^{1/3} \to 1$ monotonically as $H$ increases.
   - **P-B3:** In the Theorem 1(a) sparse causal linear process, $\|\mathbb E[S_{2^j} \mid \mathcal H_0]\|_2 / 2^{j/2} \to 0$ as $j \to 125$ while $\operatorname{Var}(S_{2^j})/2^j \to 1$ and the partial Peligrad–Utev dyadic sum grows linearly with $m$ (each block $j \in [(m-1)^3, m^3]$ adding at least $\frac{6}{\pi^2 m^2}(3m^2 - 3m + 1) \approx \frac{18}{\pi^2} \approx 1.82$).
+
+---
+
+## 2026-12-06 12:15 — Supervisor referee repairs completed and self-audit updates
+
+- **Completed supervisor request (2) — Referee repairs on `../REPORT.md`:**
+  - Read `checks/2026-12-06-neon-theorem-1-1-referee.md` in full and verified every cited locator directly against `../sources/` (`cocycles.txt`, `flat.txt`, `bates_chatterjee.txt`, `badea_devys.txt`), including verifying that `g(\xi) = \lim n^{-1} G_{0,\lfloor n\xi\rfloor}` is equation `(2.3)` (Section 2.2) of `arXiv:1510.00859v2`.
+  - Applied all 15 issues (issues 1 through 15) to `../REPORT.md`, editing strictly line 3 and Section 1.1 through the end of Proposition 1.2 (verified via `git diff -U0`, zero lines touched outside that range; no other statement changed; style-linted against `writing-style.md`).
+  - Recorded every repair as `issue number, where, repair` plus impact summary in `../corrections-2026-12-06.txt`.
+- **Completed self-audit polish of `h2-only/REPORT.md` (before running Experiments A and B):**
+  - Tightened Theorem 1 Step 2 so $L^1$ convergence $\mathbb E[(M_k^{(m)})^2/k \mid \mathcal H_{-n}] \to \sigma_B^2$ uses $\eta^{(m)} \to \sigma_B^2$ in `arXiv:math/0601315v2` eq. (25) without needing ergodicity of $T_{me_1}$, harmonized the $S_n$ vs $S_n^+$ indexing explicitly, and replaced reliance on the typo in `arXiv:1702.01092v1` Theorem 16 by a 3-line self-contained characteristic-function decoupling from Theorem 15 + $L$-weak dependence.
+  - Fixed Theorem 2(1) eq. (HO10) constant to $\frac{9(3+8R^3)B^2}{c_2^2\gamma m}$ and added $\gamma m \ge 2$ and $c_1 m^{1/3} \le \lfloor\gamma m\rfloor$, and repaired the $\log\log N$ subadditivity bijection in Step 2 using the symmetric interval $[2^{r-2}, 3\cdot 2^{r-2}]$.
+  - Harmonized Theorem 3(2) eq. (HO17) to $7 e^{-K/2}(x+y)$ across all $K \ge 1$ (note: pre-registered prediction P-A1 above was logged before code execution using the earlier constant $4 e^{-K/2}$, which we keep unedited as logged; our proved universal bound for all $K \ge 1$ is $7 e^{-K/2}$, and we test both $4 e^{-K/2}$ and $7 e^{-K/2}$ in Experiment A).
+  - Harmonized Theorem 4(2) lower-bound constants cleanly to $\frac{\sqrt 2}{30}\sqrt N$ and $\frac{1}{45} N$ for all $N \ge 256$.
+- **Next:** Implement and execute pre-registered Experiments B (`code/verify_constructions.py`) and A (`code/trunc_exp_check.c`) under `nice -n 10` on at most 6 cores.
