@@ -1,6 +1,6 @@
 # Task: prove a Brownian limit for the Busemann process in one non-integrable setting, by a new idea
 
-Repository: `/Users/ahmedbou-rabee/Dropbox/Curr_Projects/LPP`. Your folder for this task: `work/numerics-busemann-brownian/neon-open-questions/brownian-limit/`. Your earlier work in `neon-open-questions/` is finished and committed; read it, but do not edit any file outside `brownian-limit/` except `../sources/` and `../sources.md`, which you may extend.
+Repository: `/Users/ahmedbou-rabee/Dropbox/Curr_Projects/LPP`. Your folder for this task: `work/numerics-busemann-brownian/neon-open-questions/brownian-limit/`. Your earlier work in `neon-open-questions/` is finished and committed; read it, but do not edit any file outside `brownian-limit/` except `neon-open-questions/sources/` and `neon-open-questions/sources.md`, which you may extend. Below, relative paths are relative to `brownian-limit/`, so these two are `../sources/` and `../sources.md`.
 
 ## Rules (binding)
 
