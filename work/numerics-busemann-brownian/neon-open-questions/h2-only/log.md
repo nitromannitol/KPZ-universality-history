@@ -146,3 +146,10 @@ We pre-register two fast, targeted numerical experiments (to run on `suna` under
   - Across all $7 \times 64 = 448$ lag tests $k \in \{1,\dots,64\}$, **zero** lags exceed $+2\sigma$ above $0$ (`max z` at most $+0.80$), with strongly negative $C(1)/C(0)$ for `unif` ($-0.1191$), `bern0.5` ($-0.1452$), `trunc4` ($-0.0217$), `trunc6` ($-0.0066$).
   - **Bonus finding:** Stationary reversibility skewness $\mathbb E[X_0^2 X_1 - X_0 X_1^2]/R(0)^{3/2}$ is $0$ for `exp` ($+0.0002 \pm 0.0003$), but strongly nonzero for `unif` ($-0.1485 \pm 0.0002$, $-874\sigma$), `bern0.5` ($-0.1522 \pm 0.0003$, $-585\sigma$), `trunc4` ($-0.0112 \pm 0.0003$, $-45\sigma$), and `trunc6` ($-0.0014 \pm 0.0002$, $-6.6\sigma$).
 - Figures `figures/fig1_trunc_exp_h2.png` and `figures/fig2_kurtosis_and_constructions.png` generated, visually inspected, and embedded in Section 6 of `h2-only/REPORT.md`.
+
+---
+
+## 2026-12-06 13:02 — Delta-check Round 2 repairs on `../REPORT.md` completed; `h2-only` complete
+
+- Applied new issues 1 through 7 of `checks/2026-12-06-neon-theorem-1-1-delta-check.md` verbatim to `../REPORT.md` (lines 3, 9, 16, 18, 55, and 59 only) and appended them to `../corrections-2026-12-06.txt` under `Round 2, delta check`.
+- `h2-only` task complete.
