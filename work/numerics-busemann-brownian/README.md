@@ -117,7 +117,7 @@ Git holds the JSON summaries but not the raw `*.bin` output, which stays in the 
 
 ## Pending runs
 
-- work-comp, `~/lpp-busemann/`: Busemann rings at $L=65536$ for lognormal $\sigma=1$ and $0.8$ and for Pareto(4.5), (5.5) and (6). Output goes to `r2_heff.txt`.
+- work-comp, `~/lpp-busemann/`: Busemann rings at $L=65536$ for lognormal $\sigma=1$ and $0.8$ and for Pareto(4.5) and (6). Output goes to `r2_heff.txt`. The Pareto(5.5) rings are finished and are in Section 6 of the main note.
 
 ## Open
 

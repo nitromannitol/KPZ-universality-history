@@ -259,6 +259,11 @@ $3/(2\alpha-1)$ and $(1+\alpha)/(2\alpha-1)$ equal $1/3$ and $2/3$. A failure at
   - Peak heights: $0.029$, $0.055$, $0.087$, $0.126$ and $0.18$ for $\sigma=0.6$, $0.7$, $0.8$, $0.9$ and $1.0$ respectively.
   - For $\sigma=0.6$ and $0.7$, $D$ reaches $0$ by $n\approx150$ to $400$.
 - Pareto(4.5): $D(n)$ grows from $0.10$ to $0.2$ to $0.3$.
+- Pareto(5.5), $L=65536$, four rings, two from flat and two from i.i.d. starts, which agree within errors.
+  - $D(n)$ peaks at $0.111$ near $n=29$, then falls to $0.0945(14)$ at $n\approx117$ and $0.067(7)$ at $n\approx464$. These two octaves do not overlap, and their ratio gives $D(n)\propto n^{-0.25(8)}$.
+  - Heuristic comparison: `codex-universality/REPORT.md`, Section A, recorded $C(k)\approx k^{(3-\alpha)/2}$ above five before these rings were analyzed. That gives $D(n)\propto n^{(5-\alpha)/2}=n^{-0.25}$ at $\alpha=5.5$.
+  - $S/\operatorname{Var}I_0=1.85(2)$, $1.81(4)$, $1.80(3)$, $1.87(5)$, $1.85(10)$ at $n\approx900$, $1300$, $1700$, $2600$, $5200$. This is flat within errors, as a finite diffusivity requires. The errors do not exclude the further growth of about $0.05$ per octave that the same power predicts at these $n$.
+  - The local Hurst exponent averaged over $n\in[60,400]$ is $0.542(1)$; it falls from $0.561$ at $n\approx10$ to $0.52$ near $n=460$.
 - Pareto(3) to (4): $H$ matches $3/(1+\alpha)$ (Section 2).
 
 (`octave_figure.py`, `figures/fig10_octave_gain.png`, `figures/fig12_threshold.png` panel (d).)
@@ -293,7 +298,7 @@ Pending runs:
 - **Round 2 on suna (finished 2026-12-05):** $n=16384$ (4096 samples) and $32768$ (1024 samples) for exp, Pareto(4.5), (5.25), (6), lognormal(1) and plog0, plus 3072 more samples at $n=8192$.
   All 228 jobs exited normally. The statistics are in `data/p2p/analysis.txt` and `data/p2p/p2p_summary.json`.
 - **Round 2 on work-comp:** $L=65536$ rings for lognormal $\sigma=1$ and $0.8$, and for Pareto(4.5), (5.5) and (6), from flat and rough starts.
-  Output goes to `~/lpp-busemann/r2_heff.txt`.
+  The Pareto(5.5) rings are finished (Section 6). The others were still running on 2026-12-05 after 21 hours on a shared, heavily loaded machine. Output goes to `~/lpp-busemann/r2_heff.txt`.
 - **Pareto(5) ladder, local (finished):** $n=256$ to $8192$ with $131072$, $65536$, $32768$, $16384$, $8192$, $4096$ samples.
   Seeds are $99\,000\,000+10\,007\,n+c$ for chunk $c$; caps are those of Section "Models". The summary is `data/p2p/p2p_summary_pareto5.json`.
 
