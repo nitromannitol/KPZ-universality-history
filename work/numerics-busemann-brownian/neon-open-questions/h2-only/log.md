@@ -153,3 +153,12 @@ We pre-register two fast, targeted numerical experiments (to run on `suna` under
 
 - Applied new issues 1 through 7 of `checks/2026-12-06-neon-theorem-1-1-delta-check.md` verbatim to `../REPORT.md` (lines 3, 9, 16, 18, 55, and 59 only) and appended them to `../corrections-2026-12-06.txt` under `Round 2, delta check`.
 - `h2-only` task complete.
+
+---
+
+## 2026-12-06 14:40 — Referee C1 repairs (Issues 1 to 22 on Lemma 1.1, Theorem 2, and Theorem 3)
+
+- Read `checks/2026-12-06-h2-only-part-1-referee.md` in full.
+- **Major Issue 1 resolved mathematically without relabelling:** Searched the literature for a rigorous proof of $\mathbb E[\mathrm{TW}_{\mathrm{GOE}}] < 0$; finding only numerical evaluations from Painlevé II, we proved $\mathbb E[\sup_{y\in\mathbb R}(\mathcal A_2(y)-y^2)] = 4^{-1/3}\mathbb E[\mathrm{TW}_{\mathrm{GOE}}] < 0$ directly from checked sources in `../sources/` via cocycle recovery and additivity plus i.i.d. $\mathrm{Exp}(1/2)$ horizontal row-$m$ Busemann increments independent of $\mathcal G_m$ (Seppäläinen, `arXiv:1709.05771v3`, Definition 4.1(a) and Theorem 4.2(i),(iii), eqs. (4.13) and (4.15)), evaluation at $K^*=\min\operatorname*{arg\,max}_{|k-m|\le m/2}Y_k$ and $J=m\mp\lfloor m^{2/3}\rfloor$, the classical i.i.d. CLT, and compact convergence with $l=3, r=1$ exponential moment control (Dauvergne and Virág, `arXiv:2104.08210v4`, Theorem 1.7 eq. (1.4)). Theorem 3(1), finite-scale (H2) in Theorem 3(2), and (HO18) therefore remain proved unconditionally.
+- **Major Issue 2 and Minor Issues 3 to 22 applied:** Downloaded Wu (`arXiv:0711.3674v1`, Proposition 1(ii) eq. (7)) to `../sources/wu_strong_ip.{pdf,txt}` and indexed it in `../sources.md` along with updated locators for `martin_shape.pdf`, `landscape.pdf`, and `seppalainen_cgm.pdf`. Retitled Theorem 3(3) to separate necessary consequences from a sufficient condition, fixed the constant in (HO13) from $1/(8\sqrt 2)$ to $2^{-17/4}$ (and $2^{-29/4}$ in its proof), completed all explicit non-circular constants in Theorem 2(3) and Theorem 3(2), and applied all remaining repairs across lines 3, Section 1, Section 3, Section 4, and Section 8 without touching Sections 2, 5, 6, or 7.
+- Recorded all 22 repairs with issue number, where, and repair in `h2-only/corrections-2026-12-06.txt`.
