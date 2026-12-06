@@ -1,7 +1,7 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
 Status (2026-12-05): numerical and heuristic, with one elementary proved lemma. Section B of the agent report (result 6) is refereed; the other proofs written by agents are not. Everything except raw simulation output is committed.
-The suna runs of round 2 are finished and folded in. The work-comp rings are still going (see "Pending runs").
+Round 2 on suna and work-comp is finished and folded in; no runs are pending.
 
 ## The objects
 
@@ -117,7 +117,7 @@ Git holds the JSON summaries but not the raw `*.bin` output, which stays in the 
 
 ## Pending runs
 
-- work-comp, `~/lpp-busemann/`: Busemann rings at $L=65536$ for lognormal $\sigma=1$ and $0.8$ and for Pareto(4.5) and (6). Output goes to `r2_heff.txt`. The Pareto(5.5) rings are finished and are in Section 6 of the main note.
+- None. Round 2 finished on 2026-12-05.
 
 ## Open
 

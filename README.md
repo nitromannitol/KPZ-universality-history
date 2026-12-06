@@ -10,7 +10,7 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
   - Triage, pre-referee audit checklist and resume options: [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md).
 - **Numerical studies.**
   - [work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md) is finished and committed (2026-12-04).
-  - [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md) is in progress and committed as it goes, except for raw simulation output. Remote runs are still going.
+  - [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md) is committed as it goes, except for raw simulation output. Its remote runs are finished.
 
 ## Where things are
 

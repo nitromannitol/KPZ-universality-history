@@ -1,8 +1,8 @@
 # Where KPZ scaling fails for heavy-tailed i.i.d. weights: numerical study
 
 Status (2026-12-05, fourth update): numerical and heuristic, with one elementary proved lemma (Section 3). Not refereed.
-The Exp-bulk fork, the Pareto(5) ladder and round 2 on suna are complete. At $n=16384$ and at $n=32768$ all five laws land in the
-ranges recorded in Section 8 before the data. The work-comp rings of round 2 are still running.
+The Exp-bulk fork, the Pareto(5) ladder and round 2 (suna and work-comp) are complete. At $n=16384$ and at $n=32768$ all five laws land in the
+ranges recorded in Section 8 before the data. No runs are pending.
 
 ## Question
 
@@ -96,15 +96,15 @@ Each exceedance that the geodesic can reach contributes order $n^{1/3}$.
 | 3 | 0.604(13) | 0.600 | 0.81 | 0.800 | 0.687(4), rising | 0.750 | +0.528(4) | +0.667 |
 | 3.5 | 0.506(18) | 0.500 | 0.75 | 0.750 | 0.651(4) | 0.667 | +0.426(8) | +0.500 |
 | 4 | 0.447(18) | 0.429 | 0.73 | 0.714 | 0.607(4) | 0.600 | +0.306(9) | +0.333 |
-| 4.5 | 0.403(11) | 0.375 | 0.69 | 0.688 | 0.579(3) | 0.545 | +0.163(3) | +0.167 |
+| 4.5 | 0.403(11) | 0.375 | 0.69 | 0.688 | 0.580(1) | 0.545 | +0.163(3) | +0.167 |
 | 5 | 0.391(8) | 1/3 | 0.70 | 2/3 | | 1/2 | +0.064(5) | 0 |
 | 5.25 | 0.380(11) | 1/3 | 0.69 | 2/3 | | 1/2 | −0.018(4) | −0.083 |
-| 6 | 0.362(11) | 1/3 | 0.69 | 2/3 | 0.536(11) | 1/2 | −0.191(6) | −0.333 |
+| 6 | 0.362(11) | 1/3 | 0.69 | 2/3 | 0.533(1) | 1/2 | −0.191(6) | −0.333 |
 | 10 | 0.352(12) | 1/3 | 0.69 | 2/3 | 0.504(10) | 1/2 | −1.008(47) | −1.667 |
 | Exp(1) | 0.342(11) | 1/3 | 0.66 | 2/3 | | 1/2 | | |
 
 How the runs were made:
-- Busemann rings: $L=16384$ for $\alpha\le4.5$, $L=4096$ for $\alpha\ge6$.
+- Busemann rings: $L=16384$ for $\alpha\le4$, $L=65536$ for $\alpha=4.5$ and $6$, and $L=4096$ for $\alpha=10$. Pareto(5.5) at $L=65536$ gives $H=0.542(1)$ over the same window (Section 6).
 - Pareto(3): local $H$ still rises across the window, from $0.66$ at $n=32$ to $0.72$ at $n=300$.
 
 Pareto(5) has $131072$ to $4096$ samples at $n=256$ to $8192$ (Section 8). Pareto(4.5), (5.25), (6) and Exp(1) run to $n=32768$, with 4096 samples at $n=8192$ and $16384$ and 1024 at $32768$.
@@ -258,10 +258,18 @@ $3/(2\alpha-1)$ and $(1+\alpha)/(2\alpha-1)$ equal $1/3$ and $2/3$. A failure at
 - Lognormal($\sigma$), $L=16384$: $D(n)$ peaks and then decays for every $\sigma$ from $0.6$ to $1.0$.
   - Peak heights: $0.029$, $0.055$, $0.087$, $0.126$ and $0.18$ for $\sigma=0.6$, $0.7$, $0.8$, $0.9$ and $1.0$ respectively.
   - For $\sigma=0.6$ and $0.7$, $D$ reaches $0$ by $n\approx150$ to $400$.
-- Pareto(4.5): $D(n)$ grows from $0.10$ to $0.2$ to $0.3$.
+- Lognormal(1), $L=65536$, ten rings, five from flat and five from i.i.d. starts, which agree within errors.
+  - $D(n)$ peaks at $0.177$ near $n=35$, then falls to $0.101(6)$ at $n\approx464$, $0.083(8)$ at $n\approx650$ and $0.057(24)$ at $n\approx1300$.
+  - $S/\operatorname{Var}I_0=2.24(1)$, $2.25(2)$, $2.26(3)$, $2.31(4)$, $2.28(7)$ at $n\approx900$, $1300$, $1700$, $2600$, $5200$, flat within errors.
+- Lognormal(0.8), $L=65536$, four rings: $D(n)$ peaks at $0.087$ near $n=15$ and is $0.009(7)$ at $n\approx464$. $S/\operatorname{Var}I_0$ stays between $1.50$ and $1.54$ for $n$ from $330$ to $1700$.
+- Pareto(4.5): $D(n)$ grows from $0.10$ to $0.2$ to $0.3$. At $L=65536$ (two rings) it is $0.16$ near $n=21$, about $0.21$ from $n\approx117$ to $330$, and $0.26(3)$ and $0.34(7)$ at $n\approx900$ and $1300$.
+  $S/\operatorname{Var}I_0$ reaches $3.3(2)$ at $n\approx5200$ with no plateau.
+- Pareto(6), $L=65536$, four rings: $D(n)$ falls from $0.092$ near $n=21$ to $0.068(1)$ at $n\approx117$, $0.051(7)$ at $n\approx464$ and $0.024(10)$ at $n\approx650$.
+  $S/\operatorname{Var}I_0$ is $1.61(1)$ at $n\approx464$ and $650$ and $1.70(5)$ at $n\approx2600$.
 - Pareto(5.5), $L=65536$, four rings, two from flat and two from i.i.d. starts, which agree within errors.
   - $D(n)$ peaks at $0.111$ near $n=29$, then falls to $0.0945(14)$ at $n\approx117$ and $0.067(7)$ at $n\approx464$. These two octaves do not overlap, and their ratio gives $D(n)\propto n^{-0.25(8)}$.
   - Heuristic comparison: `codex-universality/REPORT.md`, Section A, recorded $C(k)\approx k^{(3-\alpha)/2}$ above five before these rings were analyzed. That gives $D(n)\propto n^{(5-\alpha)/2}=n^{-0.25}$ at $\alpha=5.5$.
+    For Pareto(6) the same two octaves give $n^{-0.21(10)}$, against $n^{-0.5}$ from the heuristic, three errors away. So the agreement at $5.5$ does not confirm the heuristic's dependence on $\alpha$ at these sizes.
   - $S/\operatorname{Var}I_0=1.85(2)$, $1.81(4)$, $1.80(3)$, $1.87(5)$, $1.85(10)$ at $n\approx900$, $1300$, $1700$, $2600$, $5200$. This is flat within errors, as a finite diffusivity requires. The errors do not exclude the further growth of about $0.05$ per octave that the same power predicts at these $n$.
   - The local Hurst exponent averaged over $n\in[60,400]$ is $0.542(1)$; it falls from $0.561$ at $n\approx10$ to $0.52$ near $n=460$.
 - Pareto(3) to (4): $H$ matches $3/(1+\alpha)$ (Section 2).
@@ -298,7 +306,7 @@ Pending runs:
 - **Round 2 on suna (finished 2026-12-05):** $n=16384$ (4096 samples) and $32768$ (1024 samples) for exp, Pareto(4.5), (5.25), (6), lognormal(1) and plog0, plus 3072 more samples at $n=8192$.
   All 228 jobs exited normally. The statistics are in `data/p2p/analysis.txt` and `data/p2p/p2p_summary.json`.
 - **Round 2 on work-comp:** $L=65536$ rings for lognormal $\sigma=1$ and $0.8$, and for Pareto(4.5), (5.5) and (6), from flat and rough starts.
-  The Pareto(5.5) rings are finished (Section 6). The others were still running on 2026-12-05 after 21 hours on a shared, heavily loaded machine. Output goes to `~/lpp-busemann/r2_heff.txt`.
+  Finished on 2026-12-05 after 25 hours; the results are in Section 6, and the per-ring metadata in `data/r2/`.
 - **Pareto(5) ladder, local (finished):** $n=256$ to $8192$ with $131072$, $65536$, $32768$, $16384$, $8192$, $4096$ samples.
   Seeds are $99\,000\,000+10\,007\,n+c$ for chunk $c$; caps are those of Section "Models". The summary is `data/p2p/p2p_summary_pareto5.json`.
 
