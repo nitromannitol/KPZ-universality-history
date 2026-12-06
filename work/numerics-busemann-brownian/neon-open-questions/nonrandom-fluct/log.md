@@ -130,3 +130,11 @@ All computations will run locally on `suna` with at most 8 cores under `nice -n 
 - Generated and visually inspected `figures/fig1_lpp_nonrandom.png` and `figures/fig2_analytic_obstructions.png` (polished legends for zero overlap), created `reproduce.sh`, and extended `../sources.md` with newly checked locators in `adh_50years.pdf`, `bates_chatterjee.pdf`, and `geodesics.pdf`.
 - Wrote complete `REPORT.md` (32 unique tags `(NF1)`–`(NF32)`, all references verified, zero style-audit violations after final pass, caught and fixed a missing minus sign in $f(t_2) - f(t) \ge -f'_-(t_2)(t - t_2)$ in Lemma 2.1(1) and the $h \ge 4h_2$ integral factor $m \cdot \frac{h}{2}$ in Obstruction 3).
 - Disk footprint of `nonrandom-fluct/`: ~620 KB (well under 5 GB limit).
+
+## 2026-12-06 15:52–16:02 EST: Supervisor task — Round 2 referee C2 repairs to `../h2-only/REPORT.md`
+
+- Applied all 22 issues of `checks/2026-12-06-h2-only-part-2-referee.md` to `../h2-only/REPORT.md` and appended full item-by-item log under `Round 2, referee C2` in `../h2-only/corrections-2026-12-06.txt`.
+- Issue 1: restated Theorem 4(2) for strictly stationary ergodic bounded sequences (removing "$L_{\mathrm{blk}}$-dependent" and "mixing" across Verdict, Section 5, Section 6/Table 2, and Section 7).
+- Issue 2: moved Theorem 4(4) out of Theorem 4 into `Remark 5.1` labelled heuristic (retaining the proved single-scale statement for `(HO23)` from Step 2, deleting the unconstructed superdiffusive example, applying C2's exact wording for the $e^{3K/4}$ cutoff, Issue 21's exact box-coupling probability $(1 - e^{-K})^{2m^2 + 3m + 1}$, and "analogous to `RO-3` and `RO-8`").
+- Issue 5: downloaded and checked `arXiv:0804.1848v1` (Durieu) into `../sources/durieu_0804.1848.{pdf,txt}` and added it to `../sources.md`; extended `peligrad_utev.pdf` locators in `../sources.md` for Issue 3; verified `na_weakdep_1702.01092.txt` and `na_maximal_0610511.txt`; checked accessibility of Newman (1984) (Imperva interstitial on Project Euclid) and Su, Zhao, and Wang (1997) (Springer paywall) without bypassing either, marking both explicitly as "not checked directly" in `../h2-only/REPORT.md` line 91.
+- Verified clean diff on `../h2-only/` and returned to `nonrandom-fluct/` (which is already complete and verified).
