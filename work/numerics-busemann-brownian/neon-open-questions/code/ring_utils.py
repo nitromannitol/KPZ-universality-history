@@ -46,7 +46,7 @@ def replica_jackknife(rep_sums, fn):
     return full, se
 
 
-def dyadic_band_indices(L, bands=(64, 128, 256, 512, 1024, 2048)):
+def dyadic_band_indices(L, bands=(64, 128, 256, 512, 1024, 2048, 4096)):
     """Positive modes m >= 1 with wavelength L/m in [b, 2b), i.e., L/(2b) < m <= L/b."""
     m = np.arange(1, L // 2 + 1)
     lam = L / m
@@ -58,7 +58,7 @@ def dyadic_band_indices(L, bands=(64, 128, 256, 512, 1024, 2048)):
     return out
 
 
-def analyze_ring_group(prefixes, bands=(64, 128, 256, 512, 1024, 2048)):
+def analyze_ring_group(prefixes, bands=(64, 128, 256, 512, 1024, 2048, 4096)):
     """Analyze a set of independent replicas at identical (model, eps, L, mu)."""
     runs = [load_run(p) for p in prefixes]
     L = runs[0]["L"]
@@ -83,14 +83,27 @@ def analyze_ring_group(prefixes, bands=(64, 128, 256, 512, 1024, 2048)):
         c1_ratio = r1 / r0 if r0 > 0 else 0.0
         raw_bands = [S[bidx[b]].mean() for b in active_bands]
         norm_bands = [S[bidx[b]].mean() / r0 if r0 > 0 else 0.0 for b in active_bands]
-        # Low-frequency plateau: mean of S(m) for wavelength >= L/16 (i.e. m in [1, 16])
+        # Low-frequency plateaus: m in [1, 16] and ultra-low m in [1, 4] (wavelength >= L/4)
         m_low = np.arange(1, min(17, L // 2 + 1))
+        m_ulow = np.arange(1, min(5, L // 2 + 1))
         sigma2_low = S[m_low].mean()
         sigma2_low_norm = sigma2_low / r0 if r0 > 0 else 0.0
+        sigma2_ulow = S[m_ulow].mean()
+        sigma2_ulow_norm = sigma2_ulow / r0 if r0 > 0 else 0.0
+        # Linear fit S(q) = s0 + A * q^2 on m in [1, 16] to separate plateau from q^2 coboundary background
+        q_fit = 2.0 * np.pi * m_low / L
+        x_fit = q_fit ** 2
+        y_fit = S[m_low]
+        xm, ym = x_fit.mean(), y_fit.mean()
+        slope_q2 = ((x_fit - xm) * (y_fit - ym)).sum() / max(1e-30, ((x_fit - xm) ** 2).sum())
+        sigma2_extrap = ym - slope_q2 * xm
         # Also Q at L/16 and L/8
         q_l16 = Q[L // 16 - 1]
         q_l8 = Q[L // 8 - 1]
-        return np.array([r0, r1, c1_ratio, sigma2_low, sigma2_low_norm, q_l16, q_l8] + raw_bands + norm_bands)
+        return np.array([
+            r0, r1, c1_ratio, sigma2_low, sigma2_low_norm, q_l16, q_l8,
+            sigma2_ulow, sigma2_ulow_norm, sigma2_extrap, slope_q2
+        ] + raw_bands + norm_bands)
 
     est, se = replica_jackknife(rep_R, stat_fn)
 
@@ -169,11 +182,15 @@ def analyze_ring_group(prefixes, bands=(64, 128, 256, 512, 1024, 2048)):
         sigma2_low_norm=float(est[4]), sigma2_low_norm_se=float(se[4]),
         Q_L16=float(est[5]), Q_L16_se=float(se[5]),
         Q_L8=float(est[6]), Q_L8_se=float(se[6]),
+        sigma2_ulow=float(est[7]), sigma2_ulow_se=float(se[7]),
+        sigma2_ulow_norm=float(est[8]), sigma2_ulow_norm_se=float(se[8]),
+        sigma2_extrap=float(est[9]), sigma2_extrap_se=float(se[9]),
+        slope_q2=float(est[10]), slope_q2_se=float(se[10]),
         bands=active_bands,
-        S_raw={str(b): float(est[7 + i]) for i, b in enumerate(active_bands)},
-        S_raw_se={str(b): float(se[7 + i]) for i, b in enumerate(active_bands)},
-        S_norm={str(b): float(est[7 + nb + i]) for i, b in enumerate(active_bands)},
-        S_norm_se={str(b): float(se[7 + nb + i]) for i, b in enumerate(active_bands)},
+        S_raw={str(b): float(est[11 + i]) for i, b in enumerate(active_bands)},
+        S_raw_se={str(b): float(se[11 + i]) for i, b in enumerate(active_bands)},
+        S_norm={str(b): float(est[11 + nb + i]) for i, b in enumerate(active_bands)},
+        S_norm_se={str(b): float(se[11 + nb + i]) for i, b in enumerate(active_bands)},
         flat_rough=fr_diag,
         half_drift_sigma2=float(diff_h), half_drift_se=float(se_diff_h),
         h1_sigma2=float(h1_est[3]), h2_sigma2=float(h2_est[3]),
