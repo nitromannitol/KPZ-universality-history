@@ -73,11 +73,13 @@ Numerical. Tables, figures, raw samples and code are in [work/numerics-tracy-wid
 
 ### Busemann increments and the heavy-tail threshold for KPZ scaling (2026-12, in progress)
 
-Numerical and heuristic, with one elementary proved lemma, plus one refereed agent proof described in the last item below. Details are in [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md).
+Numerical and heuristic, with one elementary proved lemma, plus two refereed agent proofs and two agent reports under refereeing, described in the last items below. Details are in [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md).
 
 - **Light tails.** For light-tailed i.i.d. weights the horizontal Busemann increments have a Brownian limit whose diffusivity depends on the law. In Exp(1) the increments are uncorrelated. Log-concave densities give correlations $\approx -c\,k^{-2}$, and log-convex densities on $(0,\infty)$ give positive correlations. Bounded log-convex densities that increase to the top of the support, such as that of $1-U^k$, give negative correlations.
 - **Heavy tails.** The dividing line is $s^5\,\mathbb P(w>s)\to0$, not a finite fifth moment.
   - The contribution of weights above the fluctuation scale grows like $n^{(5-\alpha)/3}$ for a tail $s^{-\alpha}$.
   - At $\alpha=5$ it stays of order $n^{1/3}$ out to $n=32768$.
   - Below $\alpha=5$ the exponents are those of the Flory argument.
+- **Busemann fluctuations below $p_c$.** If the top of the support carries mass below $p_c$ and the Busemann limit exists, which holds in every fixed interior direction for laws bounded below with a moment above 4, then $\operatorname{Var}B(0,ne_1)\ge c\log n$ and the Busemann function is not a coboundary. This is an agent's proof, REFEREED on 2026-12-06 except one part that awaits a citation repair (`R16` in [RESULTS.md](RESULTS.md)).
+- **Toward a Brownian Busemann limit outside the integrable class.** Agent reports reduce the limit with $\sigma_B>0$ to two estimates, (H1) and (H2), and get near-linear variance from (H2) alone. (H2) contains the open $m^{1/3}$ lower bound on diagonal non-random fluctuations. These reports are being refereed.
 - **What could still break universality.** No failure has been found for laws with $s^5\,\mathbb P(w>s)\to0$, apart from laws with an atom of mass at least $p_c$ (the oriented percolation threshold) at the top of the support. That exception includes the flat edge. The analysis is an agent's proof, REFEREED on 2026-12-05 after two rounds of minor repairs ([checks/2026-12-05-numerics-pc-construction-referee.md](checks/2026-12-05-numerics-pc-construction-referee.md), [delta check](checks/2026-12-05-numerics-pc-construction-delta-check.md)). Its $p=p_c$ part rests on Theorem 2.10(b) of arXiv:1404.7786v4, which is new in a revision of 27 Nov 2026 and was checked only in part.

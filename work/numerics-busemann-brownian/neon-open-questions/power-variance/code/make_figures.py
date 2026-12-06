@@ -100,7 +100,7 @@ def make_fig2():
     # Panel (a): Obstruction 2 multi-stage dyadic escape
     ax = axes[0]
     chains = d["exp_2a_obstruction_2"]["analytic_chains"]
-    for M, color, marker in [(3, "#1f77b4", "o"), (10, "#ff7f0e", "s")]:
+    for M, color, marker, yoff in [(3, "#1f77b4", "o", 9), (10, "#ff7f0e", "s", -14)]:
         sub = [r for r in chains if r["M"] == M and int(r["n"].split("e")[1]) >= 32]
         xs = [int(r["n"].split("e")[1]) for r in sub]
         ys = [r["max_Delta_over_eps"] for r in sub]
@@ -109,7 +109,7 @@ def make_fig2():
         for x, y, r in zip(xs, ys, sub):
             if r["num_stages"] >= 2:
                 ax.annotate(f"{r['num_stages']} stg", (x, y), textcoords="offset points",
-                            xytext=(0, 7), ha="center", fontsize=7.5, color=color)
+                            xytext=(0, yoff), ha="center", fontsize=8.0, color=color)
     ax.axhline(1.0, color="#d62728", ls="--", lw=1.3, label=r"Budget threshold $\Delta_j/\varepsilon_j = 1$")
     ax.set_xscale("log")
     ax.set_xlabel(r"$\log_{10} n$ (scale $n$)")
@@ -126,13 +126,16 @@ def make_fig2():
     Ns = np.array([p["N"] for p in pdat], dtype=float)
     vN = np.array([p["Var_S_N"] for p in pdat], dtype=float)
     vM = np.array([p["Var_S_MN"] for p in pdat], dtype=float)
+    vfloor = np.array([p["log_floor"] for p in pdat], dtype=float)
     vmax = np.maximum(vN, vM)
     ref = (Ns ** 0.25) * (np.log(4.0 * Ns) ** (-0.25))
-    ax.loglog(Ns, vN, color="#1f77b4", lw=1.4, label=r"$\mathrm{Var}(S_N(Y))$ (drops at $N_r$)")
+    ax.loglog(Ns, vN, color="#1f77b4", lw=1.4, label=r"$\mathrm{Var}(S_N(I^{\mathrm{res}}))$ (drops at $N_r$)")
     ax.loglog(Ns, vmax, color="#2ca02c", lw=1.8, ls="-", alpha=0.85,
               label=r"$\max(\mathrm{Var}\, S_{M_N}, \mathrm{Var}\, S_N)$")
     ax.loglog(Ns, ref, color="#d62728", ls="--", lw=1.3,
               label=r"Two-scale lower bound $N^{1/4}(\log 4N)^{-1/4}$")
+    ax.loglog(Ns, vfloor, color="#9467bd", ls=":", lw=1.3,
+              label=r"Bounded floor $\frac{1}{128}\log_2 N$")
     for Nr in [16, 4096, 1 << 36]:
         ax.axvline(Nr, color="gray", ls=":", lw=0.9, alpha=0.7)
     ax.set_xlabel(r"Length $N$")

@@ -57,9 +57,9 @@ def verify_obstruction_2():
     for M in [3, 10]:
         for log10_n in [4, 8, 16, 32, 64, 128, 256, 1024]:
             log2_n = log10_n * math.log2(10.0)
-            # Choose k0: smallest k >= 1 with 2^{M^k} >= 10 * (log2_n + 16)^2
-            # Wait: for M=3 or M=10, check k0!
-            target_log2_exp = math.log2(10.0 * (log2_n + 16.0) ** 2)
+            # Choose k0: smallest k >= 1 with 2^{M^k} >= 10 * (log2_n + 16)^{p_M}
+            p_M = max(2, math.ceil(1.0 + math.log(2.0) / math.log(M / 2.0)) + 1)
+            target_log2_exp = math.log2(10.0) + p_M * math.log2(log2_n + 16.0)
             k0 = 1
             while (M ** k0) < target_log2_exp:
                 k0 += 1
@@ -243,14 +243,14 @@ def verify_obstruction_2():
 
 
 def verify_obstruction_3():
-    """Verify Obstruction 3: super-thin Cantor set with level-k intervals ell_k = 2^{-2^k}."""
+    """Verify Obstruction 3: super-thin Cantor set with level-k intervals ell_k = 4^{-2^k}."""
     rows = []
     for k in range(1, 9):
-        log2_ell = -(2 ** k)
+        log2_ell = -(2 ** (k + 1))
         mass = 2.0 ** (-k)
-        # V(ell_k) >= mass = 2^{-k}, and log2(1 / ell_k) = 2^k, so mass * log2(1/ell_k) = 1!
-        prod = mass * (2 ** k)
-        # Also check ratio to ell_k^alpha for alpha = 0.01:
+        # nu_0(I_k) = 2^{-k} and log2(1 / ell_k) = 2^{k+1}, so nu_0(I_k) * log2(1 / ell_k) = 2 identically
+        prod = mass * (2 ** (k + 1))
+        # Check ratio to ell_k^alpha for alpha = 0.01:
         log2_ratio_001 = -k - 0.01 * log2_ell
         rows.append({
             "k": k,
@@ -350,9 +350,19 @@ def brute_force_single_block_var(n, N_k, L_k):
     return total / L_k
 
 
+def var_rademacher_floor_exact(n):
+    """Exact Var(S_n(W)) for W_j = sum_{m>=1} (1/16)*2^{-m/2}*(xi_{j+2^m}^{(m)} - xi_j^{(m)})."""
+    if n <= 0:
+        return 0.0
+    if n == 1:
+        return 1.0 / 128.0
+    q = n.bit_length() - 1
+    return (q + n / float(1 << q)) / 128.0
+
+
 def verify_obstruction_4():
-    """Verify Obstruction 4: brute-force cross-check + multi-scale resonance & two-scale check."""
-    # Step 1: brute-force cross-check
+    """Verify Obstruction 4: brute-force cross-check, bounded log-floor check, and multi-scale resonance check."""
+    # Step 1: brute-force cross-check for single block-periodic cosine
     bf_max_err = 0.0
     for (N_k, L_k) in [(16, 128), (32, 256)]:
         for n in [1, 5, 16, 17, 32, 64, 127, 128, 129, 200, 256, 300]:
@@ -361,8 +371,15 @@ def verify_obstruction_4():
             err = abs(exact - bf) / max(1.0, bf)
             bf_max_err = max(bf_max_err, err)
 
+    # Step 1b: exact covariance-sum cross-check for bounded dyadic Rademacher floor W_j
+    floor_max_err = 0.0
+    for n in [2, 3, 5, 16, 31, 64, 127, 200]:
+        closed = var_rademacher_floor_exact(n)
+        direct = sum((1.0 / 256.0) * (2.0 ** (-m)) * 2.0 * min(n, 1 << m) for m in range(1, 55))
+        floor_max_err = max(floor_max_err, abs(closed - direct) / closed)
+
     # Step 2: multi-scale test with N_0=2, N_1=16, N_2=4096=N_1^3, N_3=2^36=N_2^3 (exponent 3 > 8/3),
-    # L_k = N_k^4, w_k = 1/(4 N_{k-1})
+    # L_k = N_k^4, w_k = 1/(4 N_{k-1}), plus bounded Rademacher difference floor W_j
     N_seq = [2, 16, 4096, 1 << 36]
     w_seq = [1.0 / (4.0 * N_seq[k - 1]) for k in range(1, len(N_seq))]
     L_seq = [N_seq[k] ** 4 for k in range(1, len(N_seq))]
@@ -371,16 +388,23 @@ def verify_obstruction_4():
         return sum((w ** 2) * single_block_cosine_var_exact(n, Nk, Lk)
                    for w, Nk, Lk in zip(w_seq, N_seq[1:], L_seq))
 
+    def var_I(n):
+        return var_Y(n) + var_rademacher_floor_exact(n)
+
     # Check resonances
     resonances = {}
     for idx, Nr in enumerate(N_seq[1:], start=1):
         M_Nr = max(1, int(math.floor(math.sqrt(Nr * math.log(4 * Nr)))))
+        vN = var_I(Nr)
+        vM = var_I(M_Nr)
         resonances[f"N_{idx}={Nr}"] = {
             "N": Nr,
-            "Var_S_N": var_Y(Nr),
-            "Var_S_N_div_4": var_Y(Nr // 4),
-            "Var_S_sqrt_NlogN": var_Y(M_Nr),
-            "two_scale_ratio": max(var_Y(Nr), var_Y(M_Nr)) / ((Nr ** 0.25) * (math.log(4 * Nr) ** (-0.25))),
+            "Var_S_N_Y": var_Y(Nr),
+            "Var_S_N_W": var_rademacher_floor_exact(Nr),
+            "Var_S_N": vN,
+            "Var_S_N_div_4": var_I(Nr // 4),
+            "Var_S_sqrt_NlogN": vM,
+            "two_scale_ratio": max(vN, vM) / ((Nr ** 0.25) * (math.log(4 * Nr) ** (-0.25))),
         }
 
     # Dense grid across [N_1, N_3] (log-spaced + near every N_r and N_r^{p})
@@ -397,19 +421,26 @@ def verify_obstruction_4():
             if 16 <= val <= (1 << 36):
                 test_Ns.add(val)
 
-    min_two_scale_ratio = float("inf")
-    min_two_scale_N = None
+    min_two_scale_ratio_all = float("inf")
+    min_two_scale_N_all = None
+    min_two_scale_ratio_ge256 = float("inf")
+    min_two_scale_N_ge256 = None
+    min_log_floor_ratio = float("inf")
     curve_pts = []
     summary_Ns = [16, 64, 256, 1024, 4096, 16384, 65536, 1 << 20, 1 << 24, 1 << 28, 1 << 32, 1 << 34, 1 << 36]
     for N in sorted(test_Ns | set(summary_Ns)):
         M_N = max(1, int(math.floor(math.sqrt(N * math.log(4 * N)))))
-        vN = var_Y(N)
-        vM = var_Y(M_N)
+        vN = var_I(N)
+        vM = var_I(M_N)
         target = (N ** 0.25) * (math.log(4 * N) ** (-0.25))
         ratio = max(vN, vM) / target
-        if ratio < min_two_scale_ratio:
-            min_two_scale_ratio = ratio
-            min_two_scale_N = N
+        min_log_floor_ratio = min(min_log_floor_ratio, vN / (math.log2(N) / 128.0))
+        if ratio < min_two_scale_ratio_all:
+            min_two_scale_ratio_all = ratio
+            min_two_scale_N_all = N
+        if N >= 256 and ratio < min_two_scale_ratio_ge256:
+            min_two_scale_ratio_ge256 = ratio
+            min_two_scale_N_ge256 = N
         if N in summary_Ns:
             curve_pts.append({"N": N, "Var_S_N": vN, "Var_S_MN": vM, "two_scale_ratio": ratio})
 
@@ -417,18 +448,23 @@ def verify_obstruction_4():
     plot_Ns = sorted(set(int(round(math.exp(e))) for e in np.linspace(math.log(16), math.log(1 << 36), 350))
                      | set(N_seq[1:]))
     plot_data = [
-        {"N": N, "Var_S_N": var_Y(N), "Var_S_MN": var_Y(max(1, int(math.floor(math.sqrt(N * math.log(4 * N))))))}
+        {"N": N, "Var_S_N": var_I(N), "Var_S_MN": var_I(max(1, int(math.floor(math.sqrt(N * math.log(4 * N)))))),
+         "log_floor": math.log2(N) / 128.0}
         for N in plot_Ns
     ]
 
     return {
         "brute_force_max_rel_err": bf_max_err,
+        "rademacher_floor_max_rel_err": floor_max_err,
+        "min_var_over_log_floor": min_log_floor_ratio,
         "N_seq": N_seq,
         "w_seq": w_seq,
-        "sum_w": sum(w_seq),
+        "sum_w_plus_floor_bound": sum(w_seq) + (math.sqrt(2.0) + 1.0) / 8.0,
         "resonances": resonances,
-        "min_two_scale_ratio": min_two_scale_ratio,
-        "min_two_scale_N": min_two_scale_N,
+        "min_two_scale_ratio": min_two_scale_ratio_all,
+        "min_two_scale_N": min_two_scale_N_all,
+        "min_two_scale_ratio_ge256": min_two_scale_ratio_ge256,
+        "min_two_scale_N_ge256": min_two_scale_N_ge256,
         "summary_table": curve_pts,
         "plot_data": plot_data,
     }
@@ -459,12 +495,15 @@ def main():
 
     print("\n=== Experiment 2C: Obstruction 4 ===")
     o4 = out["exp_2c_obstruction_4"]
-    print(f"Brute-force max rel err: {o4['brute_force_max_rel_err']:.3e}")
-    print(f"sum w_k = {o4['sum_w']:.6f} < 1 (so I_j in (0,2))")
+    print(f"Brute-force cosine max rel err: {o4['brute_force_max_rel_err']:.3e}")
+    print(f"Rademacher floor max rel err: {o4['rademacher_floor_max_rel_err']:.3e}")
+    print(f"Max |Y_j+W_j| bound = {o4['sum_w_plus_floor_bound']:.6f} < 0.5 (so I_j in (1/2,3/2))")
+    print(f"Min Var(S_N) / (log2(N)/128) = {o4['min_var_over_log_floor']:.6f} >= 1.0")
     for k, v in o4["resonances"].items():
-        print(f"  {k}: Var(S_N)={v['Var_S_N']:.4f}, Var(S_{{N/4}})={v['Var_S_N_div_4']:.4e}, "
-              f"Var(S_{{M_N}})={v['Var_S_sqrt_NlogN']:.4e}")
-    print(f"Min two-scale ratio across 4000+ N in [64, 2^24]: {o4['min_two_scale_ratio']:.4f} at N={o4['min_two_scale_N']}")
+        print(f"  {k}: Var(S_N)={v['Var_S_N']:.4f} (Y:{v['Var_S_N_Y']:.4f}, W:{v['Var_S_N_W']:.4f}), "
+              f"Var(S_{{N/4}})={v['Var_S_N_div_4']:.4e}, Var(S_{{M_N}})={v['Var_S_sqrt_NlogN']:.4e}, "
+              f"ratio={v['two_scale_ratio']:.4f}")
+    print(f"Min two-scale ratio across 6000+ N in [256, 2^36]: {o4['min_two_scale_ratio_ge256']:.4f} at N={o4['min_two_scale_N_ge256']}")
 
 
 if __name__ == "__main__":
