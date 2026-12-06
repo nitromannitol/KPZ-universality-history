@@ -63,15 +63,19 @@ def main():
                      lw=1.6, ms=5.5, capsize=3, label=labels[law])
 
     ax1.axhline(0.0, color="#666666", lw=1.0, ls="--")
-    ax1.axvline(math.exp(4.0), color=colors["trunc8"], lw=0.9, ls=":", alpha=0.8)
-    ax1.axvline(math.exp(5.0), color=colors["trunc10"], lw=0.9, ls=":", alpha=0.8)
+    ax1.axvline(math.exp(4.0), color=colors["trunc8"], lw=1.0, ls=":", alpha=0.85)
+    ax1.axvline(math.exp(5.0), color=colors["trunc10"], lw=1.0, ls=":", alpha=0.85)
+    ax1.text(math.exp(4.0) * 1.07, -0.18, r"$e^{8/2}\!\approx\!55$", color=colors["trunc8"], fontsize=8.0, rotation=90, va="top")
+    ax1.text(math.exp(5.0) * 1.07, -0.18, r"$e^{10/2}\!\approx\!148$", color=colors["trunc10"], fontsize=8.0, rotation=90, va="top")
     ax1.set_xscale("log", base=2)
+    ax1.set_xlim(42, 2600)
+    ax1.set_ylim(-1.82, 0.12)
     ax1.set_xticks(ms)
     ax1.set_xticklabels([str(m) for m in ms])
     ax1.set_xlabel(r"System height $m$")
     ax1.set_ylabel(r"$m^{-1/3}\,\mathbb{E}[\mathcal{M}_{m,0.10,0.5}^{(K)}]$")
     ax1.set_title(r"(a) Condition (H2) beyond box coupling ($r_0=0.5$, $\kappa=0.10$)")
-    ax1.legend(loc="lower right", frameon=True, framealpha=0.92)
+    ax1.legend(loc="upper right", bbox_to_anchor=(0.99, 0.90), frameon=True, framealpha=0.94, fontsize=8.2)
     ax1.grid(True, alpha=0.25)
 
     # Panel (b): Shape gap 2 - mu_K vs proved upper bound 7 e^{-K/2}

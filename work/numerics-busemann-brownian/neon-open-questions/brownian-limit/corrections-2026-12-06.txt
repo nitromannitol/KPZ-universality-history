@@ -1,0 +1,49 @@
+Corrections to work/numerics-busemann-brownian/neon-open-questions/brownian-limit/REPORT.md
+Source referee report: checks/2026-12-06-brownian-limit-referee.md
+New sources downloaded to ../sources/ and added to ../sources.md: Cator and Pimentel (arXiv:0901.2450v3, cator_pimentel.pdf), Nakajima (arXiv:1804.09533v3, nakajima.pdf), and Hassler (arXiv:2511.06166v2, hassler.pdf).
+
+Summary of impact on results: No theorem or lemma failed; Theorem 1 part (BL12) was stated in its stronger general-alpha form already proved by the argument, Theorem 2 dropped the unused hypothesis P(omega_0 = b) < p_c, Remark 4.1 was rewritten with the exact existence and modified-Lemma-2.2 steps needed for standard Gaussian weights, and the Exp(1) paragraph was labelled accurately so that only the continuum limit is marked proved while finite-m (H2) is marked not proved in this report.
+
+Issue 1, lines 159 to 173 (Section 4, after (BL16)): Added the exact indexing comparison between S_n = sum_{j=0}^{n-1}(I_j - mu) and Peligrad and Utev's S_n^{PU} = sum_{i=1}^n(I_i - mu), verifying equivalence of (H1) to PU condition (1), equality in law (S_k)_{k>=0} =^d (S_k^{PU})_{k>=0}, and eta = sigma_B^2 by T_{e_1}-ergodicity; also added the explicit observation from the k=m term of (BL14) that (H2) implies liminf m^{-1/3}(g(m,m) - E[G_{(0,0),(m,m-1)}]) >= c_0 and therefore contains the open diagonal m^{1/3} non-random fluctuation lower bound.
+
+Issue 2, line 245 (Proof of Theorem 2, Step 4): Replaced the erroneous path-length bound k + m <= 2m on |k - m| <= r_0 m with k + m <= (2 + r_0)m < 3m and v = 3 M^2 m, yielding E[(U_m)_+^2] <= 6 M^2 m (log(2m + 1) + 1) <= 6(1 + log 3) M^2 m log_2(2m).
+
+Issue 3, line 263 (Proof of Theorem 2, Step 5): Separated the cases sigma_B = 0 (where both sides equal 0) and sigma_B > 0 before applying the Brownian scaling change of variable x = (sigma_B / kappa)^{2/3} y.
+
+Issue 4, line 259 (Proof of Theorem 2, Step 5): Replaced the fixed-functional continuous mapping step with the extended continuous mapping theorem (Billingsley 1968, Theorem 5.5), noting that J_1 convergence to continuous W implies uniform convergence on [0,1] and that replacing (r/N_m - 1)^2 by (2t - 1)^2 on each step costs at most 4 kappa N_m^2 m^{-4/3} / N_m -> 0.
+
+Issue 5, line 267 (Proof of Theorem 2, Step 5): Stated explicitly that the outer-shell maximum Q_{m,q} (renamed from M_q under Issue 15) is the maximum of two nonnegative one-sided maxima Q_{m,q,+} and Q_{m,q,-}, giving Q_{m,q}^2 <= Q_{m,q,+}^2 + Q_{m,q,-}^2 and hence E[Q_{m,q}^2] <= 4 K_0 2^q N_m.
+
+Issue 6, line 249 (Proof of Theorem 2, Step 4): Used ||U_m||_2 <= ||(U_m)_+||_2 + ||(U_m)_-||_2 together with Issue 2, part 3 of Lemma 2.2, and sqrt(2) M sqrt(m) to display the explicit constant C_2 := sqrt(6(1 + log 3)) + 2 + sqrt(2) + C_1 < 54.
+
+Issue 7, line 277 (Remark 4.1): Rewrote the standard Gaussian extension so that it explicitly assumes B^xi exists as the almost sure limit (BL3) along every sequence with v_N/|v_N|_1 -> xi, belongs to L^1(P), and has mean vector nabla g(xi) = (mu, mu) (noting that JRS Theorem 2.1 supplies differentiability of g under (A1) to (A3), while GRS-C Theorem 3.1 does not supply B^xi without a lower bound); deduced recovery, stationarity, T_{e_1}-ergodicity, and mu > m_0 = 0 (from Martin Theorem 2.4) so Lemma 2.1 holds; replaced the non-negativity step in Lemma 2.2 Step 3 by E[G_{(0,0),(m,m-1)}] >= E[G'_{(0,0),(m-1,m-1)}] + 2 E[omega_0] = E[G'_{(0,0),(m-1,m-1)}] and 2M by g(1,1) with M = 1 from Gaussian concentration; and dropped the shift to [0,M] in Step 1 of Theorem 2.
+
+Issue 8, line 175 ("Status of (H2) for integrable Exp(1) weights"): Added explicit status labels ("Continuum limit proved, from the cited results; finite-m bound (H2) not proved here"), derived the right tail of sup_{y in [j,j+1]} A_2(y) from stationarity of A_2, sup_{y in [0,1]} A_2(y) <= sup_{t <= 1}(A_2(t) - t^2) + 1, and Quastel and Remenik (arXiv:1111.2565v3) Theorem 1 and Proposition 1.2 (p. 6), and replaced the unsupported "verified numerically" sentence with "Condition (H2) for finite-m Exp(1) weights is not proved in this report. We expect, but do not prove, that it follows from a right-tail bound for G_{(0,0),(k,m-1)} uniform over |k - m| <= r_0 m, such as Emrah, Janjigian, and Seppalainen, arXiv:2004.04285v1, Theorem 2.2, combined with a union bound over dyadic shells A m^{2/3} < |k - m| <= r_0 m."
+
+Issue 9, line 95 (Section 3 introduction): Replaced the outdated ADH-only lower-bound summary with an accurate summary of planar first-passage percolation non-random fluctuation lower bounds citing ADH (arXiv:1511.03262v2) Theorem 3.21, Nakajima (arXiv:1804.09533v3) Theorems 1.8 and 1.2, and Hassler (arXiv:2511.06166v2) Main Theorem, while keeping the conclusion that an m^{1/3} lower bound remains open.
+
+Issue 10, line 17 (Section 1): Replaced "equal to 0.70548522 +- 0.00000004 by Jensen, arXiv:cond-mat/9906036v1, Section 4.2, equation (16)" with "estimated numerically as 0.70548522 +- 0.00000004 by Jensen, arXiv:cond-mat/9906036v1, Section 4.2, p. 9; this numerical value is not used in the proofs below" (and updated ../sources.md accordingly).
+
+Issue 11, lines 287, 296, and 298 (Theorem 3, attribution, and proof): Stated explicitly that p_0(n; xi_1, xi_2) < 1 always holds because E[D_n] = n(mu_1(xi_1) - mu_1(xi_2)) > 0; corrected the monotonicity locator to GRS-C (arXiv:1510.00859v2) Theorem 5.2(iv)(a), equation (5.4); and attributed (BL22) accurately to GRS-G (arXiv:1510.00860v3), proof of Lemma 5.2, equation (5.1), with (BL23) and (BL24) following by Cauchy-Schwarz.
+
+Issue 12, lines 5 and 37 ("The idea and novelty check" and Lemma 2.1 attribution): Added Cator and Pimentel (arXiv:0901.2450v3) Proposition 3.2, equation (3.3), to the Lemma 2.1 attribution and added both Proposition 3.2 and the Cator-Groeneboom variance identity (equations (6.1) and (6.2)) to the novelty paragraph on line 5.
+
+Issue 13, line 147 (Proof of Theorem 1, Step 2): Deleted the false lower bound "0 <=" from g(k_m, m) - g(k_m, m - 1) <= partial_y^- g(k_m/(m - 1), 1) -> mu_2 (since mu_2 can be negative under Assumption (2.1)).
+
+Issue 14, lines 109 to 113 and 147 (Theorem 1 statement and Proof Step 2): Stated (BL12) for every alpha in (0, 1] with constant c_1^{(2+2 alpha)/(1+2 alpha)} / (16 (16 Lambda)^{1/(1+2 alpha)}) and exponent m^{alpha/(1+2 alpha)} (specializing to m^{1/3} at alpha = 1), matching line 3.
+
+Issue 15, lines 75 to 85, 105, 267 to 269, 307, and 397 (notation disambiguation): Renamed the threshold index m_0 in Theorem 1 to m_*, the dyadic max expectation M_k in Lemma 2.2 Step 3 to Phi_k, the outer-shell maximum M_q in Theorem 2 Step 5 to Q_{m,q}, the k-th column xi_k in Theorem 4(2) to W_k (copy W'_k), and the wandering exponent xi on line 397 to xi_w.
+
+Issue 16, line 316 (Theorem 4 attribution): Replaced the unproved claim "its scale delta_2(k) >= c k^{-1/3} matches the coalescence lower bound" with an explicitly labelled heuristic remark noting that Theorem 4(2) proves only sum_{k=0}^infty delta_2(k) = infty.
+
+Issue 17, lines 3, 312, 316, and 397 (Verdict, Theorem 4(3), attribution, and Section 8): Narrowed the scope statement of Theorem 4(3) to failure of the one-row queueing map to send every product input to a negatively associated output for Unif[0,1] weights, explicitly stating that negative association of the stationary Busemann increments themselves and preservation on stationary inputs remain open, and clarified that Bates and Shen (arXiv:2608.07236v2) Proposition 3.1 is proved via Lemmas 3.2 and 3.3 and Harris-FKG rather than one-step preservation.
+
+Issue 18, lines 3, 313, and 397 (Verdict, Theorem 4(4), and Section 8): Replaced the overstated paraphrase about independent Busemann increments with the exact statement about product-form solutions of the one-vertex Burke relation with atoms at 0 for alpha < 1 and r != alpha, noting that product-form Busemann increments along down-right paths would give such a solution provided P(B^xi(0, e_i) = 0) > 0, which is not checked here.
+
+Issue 19, lines 389 and 397 (Sections 7 and 8): Restricted the Theta(n^{2/3}) diagonal Busemann variance cap on local perturbations to Exp(1) weights citing Seppalainen (arXiv:1709.05771v3) Remark 5.5 equation (5.16), labelled the first-order Hoeffding projection scale n^{(1-xi_w)/xi_w} = n^{1/2} explicitly as heuristic, and labelled the scaling reading of Theorem 3 in Section 7 item 3 as heuristic.
+
+Issue 20, lines 307 to 309 and 397 (Theorem 4(1)-(2) and Section 8): Stated explicitly that the proofs of Theorem 4(1) and 4(2) give (BL25) and (BL26) for every law satisfying liminf n^{-1} Var(S_n) > 0 and Var(B^xi(0,(n,n))) = o(n), both open for non-integrable laws, and restricted the unconditional divergence phrasing on line 397 to Exp(1) weights.
+
+Issue 21, lines 358, 361, and 365 (Section 6 Table 1 and text): Marked the Theorem 2 lower-bound entries for the unbounded laws exp and exp_unif with a dagger and stated explicitly that those values are conditional on the unproved unbounded extension noted in Section 7, while Theorem 2 applies directly to the bounded laws unif and bern0.5.
+
+Issue 22, lines 3, 177, and 189 (Verdict, Theorem 2 statement, and attribution): Dropped the unused hypothesis P(omega_0 = b) < p_c from Theorem 2, explaining in the attribution that JRS Theorem 2.1 and GRS-C Theorem 3.1 supply B^xi for every non-degenerate bounded law without that hypothesis while for P(omega_0 = b) > p_c condition (H2) fails automatically by part 1 and JRS Theorem 2.2(c).

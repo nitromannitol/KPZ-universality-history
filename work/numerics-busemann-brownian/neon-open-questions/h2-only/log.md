@@ -98,3 +98,51 @@ We pre-register two fast, targeted numerical experiments (to run on `suna` under
   - Harmonized Theorem 3(2) eq. (HO17) to $7 e^{-K/2}(x+y)$ across all $K \ge 1$ (note: pre-registered prediction P-A1 above was logged before code execution using the earlier constant $4 e^{-K/2}$, which we keep unedited as logged; our proved universal bound for all $K \ge 1$ is $7 e^{-K/2}$, and we test both $4 e^{-K/2}$ and $7 e^{-K/2}$ in Experiment A).
   - Harmonized Theorem 4(2) lower-bound constants cleanly to $\frac{\sqrt 2}{30}\sqrt N$ and $\frac{1}{45} N$ for all $N \ge 256$.
 - **Next:** Implement and execute pre-registered Experiments B (`code/verify_constructions.py`) and A (`code/trunc_exp_check.c`) under `nice -n 10` on at most 6 cores.
+
+---
+
+## 2026-12-06 12:35 — `brownian-limit` referee repairs completed and carried into `h2-only`
+
+- **Completed supervisor request (1) — Referee repairs on `../brownian-limit/REPORT.md`:**
+  - Read `checks/2026-12-06-brownian-limit-referee.md` in full.
+  - Downloaded three newly cited papers to `../sources/`, extracted text, verified exact locators directly, and indexed them in `../sources.md`:
+    1. E. Cator and L. P. R. Pimentel (`arXiv:0901.2450v3`, `cator_pimentel.pdf`, Proposition 3.2 eq. (3.3) and Section 6 eqs. (6.1)–(6.2)).
+    2. S. Nakajima (`arXiv:1804.09533v3`, `nakajima.pdf`, Theorems 1.2 and 1.8).
+    3. M. Hassler (`arXiv:2511.06166v2`, `hassler.pdf`, Main Theorem).
+    (Also corrected Jensen's locator in `../sources.md` to Section 4.2, p. 9.)
+  - Applied all 22 issues (issues 1 through 22) to `../brownian-limit/REPORT.md`, including both major issues (Issue 7 rewriting Remark 4.1 for standard Gaussian weights with exact existence and modified-Lemma-2.2 steps, and Issue 8 labelling the $\mathrm{Exp}(1)$ continuum limit vs finite-$m$ status cleanly and deriving the Quastel–Remenik right tail via Proposition 1.2, p. 6), verified via `git diff -U0` and style-linted cleanly with zero violations.
+  - Recorded every repair as `issue number, where, repair` plus impact sentence in `../brownian-limit/corrections-2026-12-06.txt`.
+- **Completed supervisor request (2) — Carryover corrections into `h2-only/REPORT.md`:**
+  - Added Cator–Pimentel (`arXiv:0901.2450v3`, Proposition 3.2, eq. (3.3)) and Georgiou–Rassoul-Agha–Seppäläinen (`arXiv:1510.00859v2`, Section 5.2, eq. (5.7)) to the attribution of Lemma 2.1 in Section 1 and Theorem 2.
+  - Added the explicit observation in Section 1 that (H2) contains the open diagonal $m^{1/3}$ non-random fluctuation lower bound.
+  - Updated $C_2 := \sqrt{6(1+\log 3)} + 2 + \sqrt 2 + 56\sqrt{\log 2} < 54$ in Theorem 1 Step 1 and Theorem 2(1) eq. (HO10) (matching repaired Step 4 of `../brownian-limit/REPORT.md` under Issues 2 and 6), cited Billingsley (1968) Theorem 5.5 and separated $\sigma_* = 0$ from $\sigma_* > 0$ in Theorem 1 Step 1 (Issues 3 and 4), and clarified $Q_{r,q}$ as the maximum of two one-sided maxima (Issue 5).
+  - Updated Theorem 3(1) to derive the right tail of $\sup_{[j,j+1]}\mathcal A_2$ cleanly from stationarity, $\sup_{[0,1]}\mathcal A_2 \le \sup_{t\le 1}(\mathcal A_2(t)-t^2) + 1$, and Quastel–Remenik Proposition 1.2, p. 6 (Issue 8).
+  - Dropped the unused hypothesis $\mathbb P(\omega_0=M) < p_c$ from Theorem 2 while explicitly documenting its sole use in Theorem 1(1)–(2) (Issue 22), and disambiguated all internal symbols (`m_*`, `m_{**}`, `s_0`, `L_m`, `S_L^*`, `Q_{r,q}`, `P`, `R_N`) so `m_0` and `M` have unique meanings (Issue 15).
+- **Next:** Analyze completed Experiment A + `trunc4` equilibration check (`Tburn = 300k`, 6 replicas), generate figures, and write Section 6 of `h2-only/REPORT.md`.
+
+---
+
+## 2026-12-06 12:40 — Numerical outcomes of pre-registered Experiments A and B
+
+### Experiment B (`code/verify_constructions.py`, `data/exp_b_constructions.json`) — ALL pre-registered predictions P-B1, P-B2, P-B3 PASSED
+- **P-B1 (Obstruction 2 Men'shov–Hilbert $L_{\mathrm{blk}}$-dependent mixing process):**
+  - Brute-force cross-check at $N=64$ matched exact FFT/deque computations to $<10^{-10}$.
+  - Across $N \in \{64, 256, 1024, 4096\}$: $\max|Y_j| = 0.3400, 0.2550, 0.2040, 0.1700 \le 1$; $\max|\hat h(\xi)| = 2.973, 3.324, 3.511, 3.606 < 21$; $\max_{1\le n\le 2N} (\log N)^2 \operatorname{Var}(S_n)/n = 4.327, 5.781, 6.910, 7.757$ (predicted $\le 15$, proved $< 445$); $\mathbb E[\max_{1\le k\le N}(-S_k)]/\sqrt{N} = 0.2782, 0.2599, 0.2459, 0.2354$ (predicted $[0.10, 0.35]$, proved $\ge \sqrt{2}/30 = 0.0471$); $\mathbb E[\max_{1\le k\le N} S_k^2]/N = 0.2952, 0.2570, 0.2347, 0.2221$ (proved $\ge 1/45 = 0.0222$).
+- **P-B2 (Obstruction 3 sawtooth coboundary):**
+  - Across $H \in \{4, 8, 16, 32, 64\}$ ($T = H^3$): $\min \widetilde X_j = -1.0$ everywhere; $\max_{1\le n\le T}\operatorname{Var}(\widetilde S_n) = 0.4375, 0.5469, 0.6055, 0.6357, 0.6511 \uparrow 2/3 < 1$; $\mathbb E[\max_{0\le j\le T}\text{drop}]/T^{1/3} = 0.7266, 0.8682, 0.9357, 0.9683, 0.9843 \uparrow 1$.
+- **P-B3 (Theorem 1(1) sparse Gaussian linear process strictness):**
+  - Exact $\|\mathbb E[S_{2^r}^+ \mid \mathcal H_0]\|_2 / 2^{r/2}$ decays monotonically: $0.6325$ ($r=0$) $\to 0.1864$ ($r=8$) $\to 0.0856$ ($r=27$) $\to 0.0526$ ($r=64$) $\to 0.0363$ ($r=125$).
+  - Exact $\operatorname{Var}(S_{2^r})/2^r \to 1$: $4.400 \to 1.989 \to 1.545 \to 1.378 \to 1.289$.
+  - Dyadic Peligrad–Utev block increments for $m = 2, 3, 4, 5$: $2.350, 1.857, 2.017, 2.251$ — every block exceeds $18/\pi^2 = 1.8238$, pushing the partial sum linearly to $9.144$ at $r = 125$.
+
+### Experiment A (`code/trunc_exp_check.c`, `code/run_exp_a.py`, `data/exp_a_trunc_exp.json`) — ALL falsification checks PASSED, with two notable diagnostic findings
+- **RNG verification (`--verify-rng`, $5 \times 10^6$ draws per law):** Passed all 7 laws (`exp`, `trunc4`, `trunc6`, `trunc8`, `trunc10`, `unif`, `bern0.5`) with relative variance error $< 2.7 \times 10^{-3}$ and $|z_{\mathrm{mean}}| \le 2.73$. Zero unstable rows across all ring runs.
+- **Equilibration catch and resolution on `trunc4`:** Initial 4-replica ($T_{\mathrm{burn}}=T_{\mathrm{run}}=200{,}000$) ring run gave $z_{\mathrm{FR}} = +4.53$ on `trunc4` (all other 6 laws had $|z_{\mathrm{FR}}| \le 1.35$). Follow-up 6-replica run at $T_{\mathrm{burn}}=T_{\mathrm{run}}=300{,}000 > 4096^{3/2}$ equilibrated cleanly to $z_{\mathrm{FR}} = +1.79$, $\hat\mu_4 = 1.879376 \pm 0.000236$, $\hat\sigma_B^2 = 2.543 \pm 0.027$, and refreshed `tilted_p2l` for `trunc4` with this $\hat\mu_4$.
+- **P-A1 (Shape gap):** $2 - \hat\mu_K = 0.12062 \pm 0.00024$ ($K=4$), $0.02662 \pm 0.00013$ ($K=6$), $0.00554 \pm 0.00027$ ($K=8$), $0.00115 \pm 0.00039$ ($K=10$). All four lie strictly below both the proved universal bound $7 e^{-K/2}$ (HO17) and the pre-registered falsification threshold $4 e^{-K/2}$ by $4.5\times$ to $41\times$. **Honest nuance on informal guess:** our informal guess `[0.005, 0.08]` at $K=4$ (assuming $e^{-K}$ decay) was slightly low because the empirical gap decays near $e^{-0.77 K}$ (slower than $e^{-K}$ due to geodesic selection of heavy sites, faster than worst-case $e^{-K/2}$).
+- **P-A2 (Finite-scale (H2) beyond box coupling):** Passed decisively across all $K \in \{4, 6, 8, 10\}$ and all $m \in \{128, 256, 512, 1024, 2048\}$:
+  - At $m = 2048$ ($\kappa = 0.10, r_0 = 0.5$): `exp` $-1.492 \pm 0.110$ ($0$ hits); `trunc10` $-1.361 \pm 0.185$ ($286.8$ hits); `trunc8` $-1.260 \pm 0.143$ ($2{,}112$ hits); `trunc6` $-1.009 \pm 0.107$ ($15{,}606$ hits); `trunc4` $-1.118 \pm 0.121$ ($115{,}277$ hits). Every single law stays $7.4\sigma$ to $9.5\sigma$ below $0$ with full $\mathrm{SE}(\hat\mu_K)$ propagation.
+- **P-A3 (Ring kurtosis, NA sign check, and bonus non-reversibility finding):**
+  - Block-sum kurtosis $\mathbb E[S_n^4]/(\operatorname{Var}(S_n))^2$ converges monotonically to $3.0$ across all 7 laws: at $n=256$, `exp` $3.022 \pm 0.043$, `trunc10` $3.021 \pm 0.024$, `trunc8` $3.050 \pm 0.040$, `trunc6` $3.036 \pm 0.040$, `trunc4` $2.989 \pm 0.019$, `unif` $3.033 \pm 0.028$, `bern0.5` $2.999 \pm 0.029$.
+  - Across all $7 \times 64 = 448$ lag tests $k \in \{1,\dots,64\}$, **zero** lags exceed $+2\sigma$ above $0$ (`max z` at most $+0.80$), with strongly negative $C(1)/C(0)$ for `unif` ($-0.1191$), `bern0.5` ($-0.1452$), `trunc4` ($-0.0217$), `trunc6` ($-0.0066$).
+  - **Bonus finding:** Stationary reversibility skewness $\mathbb E[X_0^2 X_1 - X_0 X_1^2]/R(0)^{3/2}$ is $0$ for `exp` ($+0.0002 \pm 0.0003$), but strongly nonzero for `unif` ($-0.1485 \pm 0.0002$, $-874\sigma$), `bern0.5` ($-0.1522 \pm 0.0003$, $-585\sigma$), `trunc4` ($-0.0112 \pm 0.0003$, $-45\sigma$), and `trunc6` ($-0.0014 \pm 0.0002$, $-6.6\sigma$).
+- Figures `figures/fig1_trunc_exp_h2.png` and `figures/fig2_kurtosis_and_constructions.png` generated, visually inspected, and embedded in Section 6 of `h2-only/REPORT.md`.
