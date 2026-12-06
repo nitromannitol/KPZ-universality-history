@@ -34,7 +34,7 @@ def combine_chunks(means, ses, ns):
 def analyze_rings():
     out = {}
     calibrated = {}
-    for Ldir in ("L4096", "L8192"):
+    for Ldir in ("L4096", "L8192", "L16384"):
         pdir = os.path.join(DATA, "rings", Ldir)
         if not os.path.isdir(pdir):
             continue
@@ -219,7 +219,7 @@ def main():
     print(f"Wrote {out_path}")
 
     # Compact console printouts for quick inspection
-    for Ldir in ("L4096", "L8192"):
+    for Ldir in ("L4096", "L8192", "L16384"):
         if Ldir not in summary["rings"] or not summary["rings"][Ldir]:
             continue
         print(f"\n=== RINGS {Ldir} ===")

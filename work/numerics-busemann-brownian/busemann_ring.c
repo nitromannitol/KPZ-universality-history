@@ -23,6 +23,7 @@
  *             | bern<p> (Bernoulli(p) + eps*U[0,1]), e.g. bern0.5 | weib<k> (E^(1/k), E ~ Exp(1))
  *             | lognorm (exp(eps*N(0,1))) | pareto<alpha> (U^(-1/alpha)) | gamma<k> (Gamma(k,1))
  *             | hyp<c> (Exp with mean 1-c or 1+c, probability 1/2 each)
+ *             | powtop<k> (1 - U^k, a log-convex density increasing to the top of [0,1])
  *     L     : ring length, power of two
  *     mu    : mean horizontal increment (fixes the direction)
  *     Tburn : rows discarded
@@ -142,6 +143,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(mname, "pexpu")) model = M_PEXPU;
     else if (!strncmp(mname, "bern", 4)) { model = M_BERN; bern_p = atof(mname + 4); }
     else if (!strncmp(mname, "weib", 4)) { model = M_WEIB; par_a = 1.0 / atof(mname + 4); }
+    else if (!strncmp(mname, "powtop", 6)) { model = M_POWTOP; par_a = atof(mname + 6); }
     else if (!strcmp(mname, "lognorm")) model = M_LOGN;
     else if (!strncmp(mname, "pareto", 6)) { model = M_PARETO; par_a = -1.0 / atof(mname + 6); }
     else if (!strncmp(mname, "gamma", 5)) { model = M_GAMMA; par_a = atof(mname + 5); }

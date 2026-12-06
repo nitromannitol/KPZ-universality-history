@@ -73,7 +73,7 @@ Numerical. Tables, figures, raw samples and code are in [work/numerics-tracy-wid
 
 Numerical and heuristic, with one elementary proved lemma, plus one refereed agent proof described in the last item below. Details are in [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md).
 
-- **Light tails.** For light-tailed i.i.d. weights the horizontal Busemann increments have a Brownian limit whose diffusivity depends on the law. In Exp(1) the increments are uncorrelated. Log-concave densities give correlations $\approx -c\,k^{-2}$, and log-convex densities give positive correlations.
+- **Light tails.** For light-tailed i.i.d. weights the horizontal Busemann increments have a Brownian limit whose diffusivity depends on the law. In Exp(1) the increments are uncorrelated. Log-concave densities give correlations $\approx -c\,k^{-2}$, and log-convex densities on $(0,\infty)$ give positive correlations. Bounded log-convex densities that increase to the top of the support, such as that of $1-U^k$, give negative correlations.
 - **Heavy tails.** The dividing line is $s^5\,\mathbb P(w>s)\to0$, not a finite fifth moment.
   - The contribution of weights above the fluctuation scale grows like $n^{(5-\alpha)/3}$ for a tail $s^{-\alpha}$.
   - At $\alpha=5$ it stays of order $n^{1/3}$ out to $n=32768$.

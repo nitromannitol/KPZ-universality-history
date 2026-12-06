@@ -23,7 +23,8 @@ The question: for which laws does KPZ scaling hold, meaning Tracy-Widom GUE for 
    - For the other laws $C(k)\approx-c\,k^{-2}$ for $k\geq8$.
    - Figures 1 to 6 and fss1 to fss4; [busemann_light_tails.md](busemann_light_tails.md).
 2. **Numerical.** The sign of $C(1)$ follows the shape of the density across 17 laws.
-   - Every log-concave density gives negative correlation, every log-convex density gives positive correlation, and Exp(1) gives zero.
+   - Every log-concave density gives negative correlation, every log-convex density on $(0,\infty)$ gives positive correlation, and Exp(1) gives zero.
+   - The rule does not extend to bounded supports. The law of $1-U^k$, $U\sim$ U[0,1], has a log-convex density that increases to the top of $[0,1]$, and gives $C(1)/C(0)=-0.197$ for $k=2$ and $-0.426$ for $k=10$ ([neon-open-questions/REPORT.md](neon-open-questions/REPORT.md), Section 1.3; reproduced with `busemann_ring.c`, model `powtop<k>`).
    - In the Gamma($k$) family the sign changes exactly at $k=1$.
    - For Bernoulli($p$) weights, $\sigma_B^2/\operatorname{Var}I_0$ falls to about $0.011$ at $p=0.7$, below the oriented site percolation threshold $p_c\approx0.7055$.
    - Figures 7 and 8; [busemann_light_tails.md](busemann_light_tails.md), items 6 and 7.
@@ -54,7 +55,7 @@ So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of
 |---|---|
 | [kpz_threshold_numerics.md](kpz_threshold_numerics.md) | Main write-up of the heavy-tail threshold (results 3 and 4). Section 8 holds the limits, the pending runs and the predictions recorded in advance. |
 | [codex-universality/REPORT.md](codex-universality/REPORT.md) | Whether positive or negative dependence of the increments breaks universality with more than five moments (results 5 and 6). Agent report; `PROMPT.md` is its brief and `log.md` its dated predictions and outcomes. |
-| [neon-open-questions/](neon-open-questions/PROMPT.md) | In progress since 2026-12-05: an agy agent (Gemini 4 Neon, xhigh, tmux session `neon-kpz-open` on the Mac) on the two open points below, whether KPZ can fail with more than five moments and no atom at the top of the support, and the two-leg lower bound. `PROMPT.md` is its brief; its report will be `REPORT.md`. Not refereed. |
+| [neon-open-questions/REPORT.md](neon-open-questions/REPORT.md) | Agent report of 2026-12-05 by agy (Gemini 4 Neon, xhigh) on the two open points below. Proved, unrefereed: below $p_c$ at the top of the support, the Busemann function has $\sqrt{\log n}$ fluctuations and is not a coboundary. Numerical: spreading a top atom over width $\varepsilon$ gives $\sigma_B^2\approx0.23\,\varepsilon^2$; $1-U^{20}$ has a positive plateau near $10^{-7}$ at $L=16384$. Q2 is reduced to two open estimates at scale $n^{1/3}$, and the measured two-leg probabilities stay near $0.75$ and $0.93$ out to $n=4096$. `PROMPT.md` is its brief and `log.md` its dated predictions. Not refereed. |
 | [busemann_light_tails.md](busemann_light_tails.md) | Write-up of the light-tailed ring study (results 1 and 2): the Exp(1) control, the $k^{-2}$ tail, U[0,1] across ring sizes, the planar check, the Bernoulli scan and the sign rule. |
 | [astra_plan_kpz_threshold.md](astra_plan_kpz_threshold.md) | Plan and short proofs written by an agent: the two-leg bound, the Airy-profile implication, and whole-square and through-site lower bounds. Not refereed. `astra_prompt.md` is its brief. |
 | [astra_plan_check.md](astra_plan_check.md) | Line-by-line check of every argument the plan labels proved, and of its eight citations. No error was found. This is not an independent referee report. |

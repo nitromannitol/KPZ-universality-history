@@ -46,7 +46,7 @@ def replica_jackknife(rep_sums, fn):
     return full, se
 
 
-def dyadic_band_indices(L, bands=(64, 128, 256, 512, 1024, 2048, 4096)):
+def dyadic_band_indices(L, bands=(64, 128, 256, 512, 1024, 2048, 4096, 8192)):
     """Positive modes m >= 1 with wavelength L/m in [b, 2b), i.e., L/(2b) < m <= L/b."""
     m = np.arange(1, L // 2 + 1)
     lam = L / m
@@ -58,7 +58,7 @@ def dyadic_band_indices(L, bands=(64, 128, 256, 512, 1024, 2048, 4096)):
     return out
 
 
-def analyze_ring_group(prefixes, bands=(64, 128, 256, 512, 1024, 2048, 4096)):
+def analyze_ring_group(prefixes, bands=(64, 128, 256, 512, 1024, 2048, 4096, 8192)):
     """Analyze a set of independent replicas at identical (model, eps, L, mu)."""
     runs = [load_run(p) for p in prefixes]
     L = runs[0]["L"]

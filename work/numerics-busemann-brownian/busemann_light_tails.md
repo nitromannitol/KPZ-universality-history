@@ -38,7 +38,7 @@ The following is observed numerically.
 6. **Bernoulli weights.** For Bernoulli($p$) weights the correlations become more negative and the diffusivity ratio falls as $p$ increases toward the oriented site percolation threshold $p_c\approx0.7055$. It reaches $0.0101(2)$ at $p=0.7$.
 7. **The sign of $C(1)$ follows the shape of the density.** Across 17 laws:
    - every log-concave density gives $C(1)<0$;
-   - every log-convex density gives $C(1)>0$;
+   - every log-convex density gives $C(1)>0$; all seven of these are decreasing densities on $(0,\infty)$;
    - Exp(1), which is both, gives $C(1)=0$.
 
 ## Where each part comes from
@@ -122,6 +122,7 @@ The planar values are lower by $0.0005$ to $0.0010$ at every lag, with errors of
 
 - Here Weibull(1/2) is $E^2$ with $E\sim$ Exp(1), and the hyperexponential is an equal mixture of exponentials with means $1/2$ and $3/2$.
 - In the Gamma($k$) family the sign changes at $k=1$, where the increments are independent.
+- The rule needs the unbounded support. The law of $1-U^k$, $U\sim$ U[0,1], has density $k^{-1}(1-w)^{1/k-1}$ on $(0,1)$, which is log-convex and increases to the top of the support. At $L=4096$ on the diagonal, `busemann_ring powtop2` gives $C(1)/C(0)=-0.1971(1)$ and `powtop10` gives $-0.4263$, with $\sigma_B^2/\operatorname{Var}I_0$ near $0.3$ and $0.0015$. These agree with the rings of the agent in `neon-open-questions/` (Section 1.3 of its report).
 - The right panel of fig8 shows that the heavy-tailed laws Pareto(6), Pareto(10) and Weibull(1/2) level off at $\sigma^2/\operatorname{Var}I_0$ of about $1.54$, $1.21$ and $1.67$. Pareto(4.5) does not level off.
 
 ## A heuristic for the $k^{-2}$ tail

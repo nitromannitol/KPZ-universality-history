@@ -87,9 +87,10 @@ static inline double rexp(void) {
 }
 
 /* ---------------- models ---------------- */
-enum { M_EXP, M_GAUSS, M_PEXP, M_UNIF, M_PEXPU, M_BERN, M_WEIB, M_LOGN, M_PARETO, M_GAMMA, M_HYP };
+enum { M_EXP, M_GAUSS, M_PEXP, M_UNIF, M_PEXPU, M_BERN, M_WEIB, M_LOGN, M_PARETO, M_GAMMA, M_HYP, M_POWTOP };
 /* M_BERN: Bernoulli(bern_p) + eps * U[0,1]; model name "bern<p>", e.g. bern0.5.
    M_WEIB: Weibull with shape k, E^(1/k) with E ~ Exp(1); model name "weib<k>", e.g. weib0.5 gives E^2.
+   M_POWTOP: 1 - U^k with U ~ U[0,1]; model name "powtop<k>".
    M_LOGN: exp(eps * Z) with Z ~ N(0,1); model name "lognorm".
    M_PARETO: Pareto(alpha) on [1, infinity), U^(-1/alpha); model name "pareto<alpha>", e.g. pareto6.
    M_GAMMA: Gamma(k, 1); model name "gamma<k>", e.g. gamma0.5. Marsaglia-Tsang method (ACM TOMS 26 (2000)
@@ -120,6 +121,7 @@ static inline double draw(void) {
     case M_UNIF:  return uni();
     case M_BERN:  return (uni() < bern_p ? 1.0 : 0.0) + eps * uni();
     case M_WEIB:  return pow(rexp(), par_a);
+    case M_POWTOP: return 1.0 - pow(uni(), par_a);
     case M_LOGN:  return exp(eps * rnor());
     case M_PARETO: return pow(uni(), par_a);
     case M_GAMMA: return rgamma(par_a);
