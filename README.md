@@ -18,11 +18,11 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R2 | Near-axis exit tail and $L^2$ endpoint-shift reduction in Gaussian LPP, without `(Curv)` | proved | REFEREED 2026-11-18 |
 | R3 | Single-time Ornstein–Uhlenbeck variance-overlap equivalence and layer-1 hypercontractivity | proved | REFEREED 2026-11-18 |
 | R4 | Zero-temperature Gaussian LPP Hessian formula, and OU against Bernoulli stretch scaling | proved | REFEREED 2026-11-18 |
-| R5 | Finite-resolution directed `CurvatureVariance` machine | author: proved | REFEREED |
-| R6 | $O(\varepsilon^2)$ shape sandwich and variance power saving for $\mathrm{Exp}(1)+\varepsilon V$ | author: proved | REFEREED |
-| R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | author: proved | REFEREED |
+| R5 | Finite-resolution directed `CurvatureVariance` machine | proved | REFEREED |
+| R6 | $O(\varepsilon^2)$ shape sandwich and variance power saving for $\mathrm{Exp}(1)+\varepsilon V$ | proved | REFEREED |
+| R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | proved | REFEREED |
 | R8 | Min-plus switching formula and conditional Hölder-$C^1$ conversion | author: partly conditional | CLAIMED, under refereeing |
-| R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | author: proved | REFEREED |
+| R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | proved | REFEREED |
 | R10 | Busemann uniqueness, a concavity lower bound and a road modulus | author: proved | CLAIMED, referee queued |
 | R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | author: proved | CLAIMED, referee queued |
 | R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | author: partly conditional | CLAIMED, referee queued |
