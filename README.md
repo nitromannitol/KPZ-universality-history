@@ -4,14 +4,46 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
 
 ## Status (2026-12-06)
 
-- **Proof tracks: paused since 2026-11-19** at Ahmed's request.
-  - Track 1B (`R1` to `R4`, `RO-6`, `RO-7`) is `REFEREED`.
-  - Tracks 1A (`R5` to `R8`), 2 (`R9` to `R12`) and 3 (`R13` to `R15`) have complete Round 1 author proofs on disk, marked `CLAIMED` (unrefereed).
-  - Triage, pre-referee audit checklist and resume options: [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md).
-- **Numerical studies.**
-  - [work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md) is finished and committed (2026-12-04).
-  - [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md) is committed as it goes, except for raw simulation output. Its simulations are finished.
-- **Agents: running on `suna` since 2026-12-06,** under a supervisor, Claude Opus 5.5 at effort xhigh, in tmux session `lpp-supervisor`. It runs an agy worker, Gemini 4 Neon at effort xhigh, in `lpp-neon`, plus fresh-context referees, and pushes to GitHub at least hourly. Which agent works where, and on what: [the study README](work/numerics-busemann-brownian/README.md#agents-and-where-they-run). Sessions and commands: [scripts/suna/README.md](scripts/suna/README.md).
+- **Proof tracks 1A, 1B, 2 and 3: paused since 2026-11-19.** Track 1B is REFEREED; the claims of Tracks 1A, 2 and 3 are being refereed, without restarting their authors ([notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md)).
+- **Busemann study: active on `suna`.** A supervisor, Claude Opus 5.5, runs one agy worker, Gemini 4 Neon, and up to three fresh-context referees, and pushes at least hourly. Agents and tasks: [the study README](work/numerics-busemann-brownian/README.md#agents-and-where-they-run); sessions: [scripts/suna/README.md](scripts/suna/README.md).
+- **Ahmed's instruction of 2026-12-06:** referee every agent result ([notes/2026-12-06-supervisor-addendum-referee-all.md](notes/2026-12-06-supervisor-addendum-referee-all.md)).
+
+## Results at a glance
+
+One row per result in [RESULTS.md](RESULTS.md), which gives sources and full statements; every referee report is listed in [checks/README.md](checks/README.md). "author:" marks a label that no referee has checked yet.
+
+| ID | Statement | Label | Referee status |
+|---|---|---|---|
+| R1 | Exact layer-harmonic Gaussian splitting of $L(0,\mathbf n)$ in Gaussian LPP, and $C^\infty$ densities | proved | REFEREED 2026-11-18 |
+| R2 | Near-axis exit tail and $L^2$ endpoint-shift reduction in Gaussian LPP, without `(Curv)` | proved | REFEREED 2026-11-18 |
+| R3 | Single-time Ornstein–Uhlenbeck variance-overlap equivalence and layer-1 hypercontractivity | proved | REFEREED 2026-11-18 |
+| R4 | Zero-temperature Gaussian LPP Hessian formula, and OU against Bernoulli stretch scaling | proved | REFEREED 2026-11-18 |
+| R5 | Finite-resolution directed `CurvatureVariance` machine | author: proved | CLAIMED, referee queued |
+| R6 | $O(\varepsilon^2)$ shape sandwich and variance power saving for $\mathrm{Exp}(1)+\varepsilon V$ | author: proved | CLAIMED, referee queued |
+| R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | author: proved | CLAIMED, referee queued |
+| R8 | Min-plus switching formula and conditional Hölder-$C^1$ conversion | author: partly conditional | CLAIMED, referee queued |
+| R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | author: proved | CLAIMED, referee queued |
+| R10 | Busemann uniqueness, a concavity lower bound and a road modulus | author: proved | CLAIMED, referee queued |
+| R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | author: proved | CLAIMED, referee queued |
+| R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | author: partly conditional | CLAIMED, referee queued |
+| R13 | Strip-crossing coalescence window $O((h+1)^3)$ | author: proved | CLAIMED, referee queued |
+| R14 | Coalescence tail $r^{-1/4}\log r$ at exposed directions; conditional exponents above $1/4$ | author: partly conditional | CLAIMED, referee queued |
+| R15 | Profile-increment bounds and conditional sub-quadratic variance | author: partly conditional | CLAIMED, referee queued |
+| R16 | $\operatorname{Var}B(0,ne_1)\ge c\log n$ and no coboundary, when the top mass is below $p_c$ and the Busemann limit exists | proved | REFEREED 2026-12-06 |
+| R17 | (H1) and (H2) give the diagonal Brownian Busemann limit with $\sigma_B>0$, bounded laws | conditional | REFEREED 2026-12-06 |
+| R18 | (H2) alone gives near-linear Busemann variance; (H2) holds for Exp(1) | partly conditional | REFEREED 2026-12-06 |
+| R19 | Power-law Busemann variance $n^{1/4}(\log n)^{-1/4}$ along a subsequence at directions of curvature, bounded laws | proved, uses arXiv:2611.33433v1 | REFEREED 2026-12-06 |
+| R20 | Non-random fluctuations: power law near directions of curvature, divergence at every interior direction | partly conditional, uses arXiv:2611.33433v1 | REFEREED 2026-12-06 |
+| R21 | Light-tailed laws: Brownian Busemann limit with law-dependent diffusivity, correlations $-ck^{-2}$ | numerical | not refereed; numerics are not refereed as proofs |
+| R22 | Sign of $C(1)$ follows log-concavity of the density; Bernoulli diffusivity collapses near $p_c$ | numerical | not refereed |
+| R23 | Heavy tails: KPZ dividing line $s^5\bar F(s)\to0$; lemma $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$ | numerical, with one proved lemma | lemma: referee queued |
+| R24 | At $\alpha=5$, a non-Tracy–Widom one-point law from an unproved two-leg bound | conditional | CLAIMED, referee queued |
+| R25 | At the $s^{-5}$ tail, $C(k)/C(0)\approx0.032/k$; dependence and universality | numerical; proved claims of Sections A and C | CLAIMED, referee queued |
+| R26 | A top atom of mass $p\ge p_c$ breaks KPZ scaling on the diagonal with all moments finite | proved | REFEREED 2026-12-05 |
+| R27 | Spread top atoms, positive plateau for $1-U^{20}$, two-leg probabilities; Proposition 1.3 and Section 2 | numerical; proved claims | CLAIMED, referee queued |
+| R28 | Sharper two-scale bounds; power law for every large $n$ under weaker upper hypotheses | partly conditional | under refereeing |
+| R29 | Power law for every large $n$ from a coalescence exponent above $1/2$ | partly conditional | under refereeing |
+| R30 | `R19` for perturbed exponential and Gaussian weights; Busemann limits for Gaussian weights | proved, uses arXiv:2611.33433v1 | under refereeing |
 
 ## Where things are
 
@@ -54,32 +86,5 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
 
 Numerics are sanity checks and falsification tools, never proofs.
 
-### Tracy–Widom GUE in exponential LPP and exponential FPP (2026-12-04)
-
-Numerical. Tables, figures, raw samples and code are in [work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md).
-
-- **Exponential LPP, the integrable baseline.**
-  - Take $\chi_n := (L(n,n) - 4n)/(2^{4/3} n^{1/3})$, with $99{,}984$ samples per $n$ ($39{,}984$ at $n = 3200$).
-  - The Kolmogorov–Smirnov distance to $F_2$ falls from $0.041$ at $n = 25$ to $0.0035$ at $n = 800$. The log-log slope is $-0.663$ over $25 \le n \le 400$.
-  - That matches the proved rate $n^{-2/3}$, which follows from Johansson (Comm. Math. Phys. 209 (2000), Theorem 1.6) and El Karoui (Ann. Probab. 34 (2006), Theorem 2).
-  - For $n \ge 800$ the KS test does not reject ($p = 0.18, 0.80, 0.43$ at $n = 800, 1600, 3200$).
-  - At $n = 1600$ and $3200$ all four moments agree with TW-GUE within two standard errors.
-- **Exponential FPP, where KPZ is conjectured but not proved.**
-  - The constants are unknown, so only the standardized shape of $T(0, ne_1)$ with $\mathrm{Exp}(1)$ edge weights is compared with standardized $-\mathrm{TW}_{\mathrm{GUE}}$, whose skewness is $-0.224$.
-  - The skewness moves monotonically from $+0.011$ at $n = 32$ to $-0.204 \pm 0.018$ at $n = 1024$.
-  - At $n = 1024$ the KS distance is $0.0039$ to standardized $-\mathrm{TW}_{\mathrm{GUE}}$ and $0.0169$ to the Gaussian.
-  - The local variance exponents rise from $0.57$ to $0.66$, toward $2/3$.
-  - Convergence is slower than in LPP, and these sizes do not settle the limit of the skewness.
-
-### Busemann increments and the heavy-tail threshold for KPZ scaling (2026-12, in progress)
-
-Numerical and heuristic, with one elementary proved lemma, plus six refereed agent results, some of them conditional, and further agent reports under refereeing, described in the last items below. Details are in [work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md).
-
-- **Light tails.** For light-tailed i.i.d. weights the horizontal Busemann increments have a Brownian limit whose diffusivity depends on the law. In Exp(1) the increments are uncorrelated. Log-concave densities give correlations $\approx -c\,k^{-2}$, and log-convex densities on $(0,\infty)$ give positive correlations. Bounded log-convex densities that increase to the top of the support, such as that of $1-U^k$, give negative correlations.
-- **Heavy tails.** The dividing line is $s^5\,\mathbb P(w>s)\to0$, not a finite fifth moment.
-  - The contribution of weights above the fluctuation scale grows like $n^{(5-\alpha)/3}$ for a tail $s^{-\alpha}$.
-  - At $\alpha=5$ it stays of order $n^{1/3}$ out to $n=32768$.
-  - Below $\alpha=5$ the exponents are those of the Flory argument.
-- **Busemann fluctuations below $p_c$.** If the top of the support carries mass below $p_c$ and the Busemann limit exists, which holds in every fixed interior direction for laws bounded below with a moment above 4, then $\operatorname{Var}B(0,ne_1)\ge c\log n$ and the Busemann function is not a coboundary. This is an agent's proof, REFEREED on 2026-12-06 (`R16` in [RESULTS.md](RESULTS.md)).
-- **Toward a Brownian Busemann limit outside the integrable class.** For bounded laws on the diagonal, two estimates, (H1) and (H2), give the Brownian limit with $\sigma_B>0$; this reduction is an agent's proof, REFEREED on 2026-12-06 (`R17` in [RESULTS.md](RESULTS.md)). (H2) contains the open $m^{1/3}$ lower bound on diagonal non-random fluctuations. Further agent results, REFEREED on 2026-12-06: near-linear variance from (H2) alone, and (H2) for Exp(1) weights (`R18`); and, for bounded laws with top mass below $p_c$, at every direction of curvature, a lower bound of order $n^{1/4}$ on the Busemann variance along a subsequence (`R19`); the referees found no earlier power-law lower bound on a Busemann variance for a non-integrable law, in a search they call not exhaustive. On non-random fluctuations, a power-law lower bound at vertices whose directions approach a direction of curvature, and divergence along every interior direction using the version 1 preprint arXiv:2611.33433v1 (`R20`, REFEREED). Further agent reports are under refereeing, among them one claiming these results for perturbed exponential and Gaussian weights.
-- **What could still break universality.** No failure has been found for laws with $s^5\,\mathbb P(w>s)\to0$, apart from laws with an atom of mass at least $p_c$ (the oriented percolation threshold) at the top of the support. That exception includes the flat edge. The analysis is an agent's proof, REFEREED on 2026-12-05 after two rounds of minor repairs ([checks/2026-12-05-numerics-pc-construction-referee.md](checks/2026-12-05-numerics-pc-construction-referee.md), [delta check](checks/2026-12-05-numerics-pc-construction-delta-check.md)). Its $p=p_c$ part rests on Theorem 2.10(b) of arXiv:1404.7786v4, which is new in a revision of 27 Nov 2026 and was checked only in part.
+- **Tracy–Widom GUE in exponential LPP and exponential FPP, 2026-12-04, finished.** In exponential LPP the Kolmogorov–Smirnov distance to $F_2$ falls at the proved rate $n^{-2/3}$; in exponential FPP the standardized skewness moves toward that of $-\mathrm{TW}_{\mathrm{GUE}}$ out to $n=1024$, without settling the limit ([work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md)).
+- **Busemann increments and the heavy-tail threshold for KPZ scaling, 2026-12, active.** Numerical results `R21` to `R25` and `R27`, and agent proofs `R16` to `R20`, `R26` and `R28` to `R30` ([work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md)).
