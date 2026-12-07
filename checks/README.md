@@ -40,6 +40,7 @@ Registry: `R17`.
 | 2026-12-06 | [2026-12-06-brownian-limit-referee.md](2026-12-06-brownian-limit-referee.md) | Lemmas 2.1 and 2.2 and Theorems 1 to 4 of `brownian-limit/REPORT.md` | `1ed24eb` | (H1) and (H2) give $\sigma_B>0$; no claim rejected; 22 repairs, two major |
 | 2026-12-06 | [2026-12-06-brownian-limit-delta-check.md](2026-12-06-brownian-limit-delta-check.md) | The repairs | `87517bf` | All fourteen claims accepted, several after twelve minor repairs |
 | 2026-12-06 | [2026-12-06-brownian-limit-delta-check-2.md](2026-12-06-brownian-limit-delta-check-2.md) | The second repairs | `1c39fe0` | All fourteen claims accepted with no further repair; `R17` REFEREED |
+| 2026-12-06 | `2026-12-06-brownian-limit-fix-check.md` | The author's fixes: Remark 4.1 for Gaussian weights, (H2) for Exp(1) cited | `a36b154` | Running |
 
 ## Result 10
 
@@ -89,7 +90,7 @@ Registry: `R29`.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-06 | `2026-12-06-busemann-upper-part-1-referee.md` | Theorems 1 and 2 of `busemann-upper/REPORT.md` | `f14572a` | Running |
+| 2026-12-06 | [2026-12-06-busemann-upper-part-1-referee.md](2026-12-06-busemann-upper-part-1-referee.md) | Theorems 1 and 2 of `busemann-upper/REPORT.md` | `f14572a` | Every claim accepted after repairs; four major issues: the definition of $L_F$ fails for laws with gaps in the support, (U2) is proved only for $\alpha\in(1/2,1)$, one unstated reliance on the preprint, and (BU2) is a known identity |
 | 2026-12-06 | `2026-12-06-busemann-upper-part-2-referee.md` | Theorems 3 and 4 | `f14572a` | Running |
 
 ## Result 15
