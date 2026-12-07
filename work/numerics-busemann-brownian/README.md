@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Ten agent results are refereed: 6, 7, 9 to 16, some partly conditional. Result 17 and the proved claims of results 3, 4, 5 and 8 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Ten agent results are refereed: 6, 7, 9 to 16, some partly conditional, and so are the proved lemma of result 3 and the proved claims of result 5. Results 17 and 18 and the proved claims of results 4 and 8 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
 
 ## Agents and where they run
 
