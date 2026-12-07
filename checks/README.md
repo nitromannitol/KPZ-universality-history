@@ -34,7 +34,7 @@ Registry: `R9` to `R12`. Author paused since 2026-11-19; repairs by the worker.
 | 2026-12-07 | [2026-12-07-track-2-wandering-referee.md](2026-12-07-track-2-wandering-referee.md) | `wandering-and-lower-bounds.md`, `R11` and `R12` | `dacc9a6` | The mathematics of Theorems 1 to 4 accepted after repairs; novelty rejected for part of the ranges, the Newman–Piza mechanism unattributed; four major |
 | 2026-12-07 | [2026-12-07-track-2-concavity-delta-check.md](2026-12-07-track-2-concavity-delta-check.md) | The repairs of Q1 to `concavity-modulus.md`, `R10` | `ed00395` | Every claim stands with its label; no major issue; eleven minor; `R10` REFEREED; text for `RO-12` and `RO-13` checked and applied |
 | 2026-12-07 | [2026-12-07-track-2-wandering-delta-check.md](2026-12-07-track-2-wandering-delta-check.md) | The repairs of Q2 to `wandering-and-lower-bounds.md`, `R11` and `R12` | `9489e99` | Theorems 1 to 4 accepted, nothing conditional; none beyond the baseline; two major novelty issues, the known order $m_n^{2/3}$ of McKeown and Zhang among them; seven minor |
-| 2026-12-07 | `2026-12-07-track-2-wandering-final-check.md` | Round 2 of `wandering-and-lower-bounds.md`, `R11` and `R12` | `f78fcc2` | Running |
+| 2026-12-07 | [2026-12-07-track-2-wandering-final-check.md](2026-12-07-track-2-wandering-final-check.md) | Round 2 of `wandering-and-lower-bounds.md`, `R11` and `R12` | `f78fcc2` | Both novelty repairs accepted; every claim proved; six minor; `R11` and `R12` REFEREED, not beyond the baseline |
 
 ## Track 3
 

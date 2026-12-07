@@ -2,10 +2,17 @@
 
 Private working repository of Ahmed Bou-Rabee and agents on quantitative theorems for planar directed last-passage percolation (LPP) on $\mathbb Z^2$ outside the integrable class. The targets go strictly beyond what can currently be proved for undirected FPP, including the results in `nitromannitol/FPP-variance` and `nitromannitol/ahlberg-hoffman`. The rules and the baseline to beat are in [AGENTS.md](AGENTS.md).
 
-## Status (2026-12-06)
+## Primary goal (from 2026-12-07, [addendum](notes/2026-12-07-supervisor-addendum-primary-goal.md))
+
+- **Question.** Does the Busemann process have a Brownian limit, $n^{-1/2}\big(B^\xi(0,\lfloor nt\rfloor e_1)-\lfloor nt\rfloor\mu_1\big)\Rightarrow\sigma_BW$ with $0<\sigma_B<\infty$, for at least one i.i.d. law that is not integrable and has a finite moment of order above five? A refereed proof of either answer counts.
+- **"No", proved:** for a top atom of mass $p\ge p_c$ the Busemann variance stays bounded (`R26`, REFEREED; at $p=p_c$ conditional on arXiv:1404.7786v4, Theorem 2.10(b)). Open for top mass below $p_c$, where `R16` rules out coboundaries.
+- **"Yes", proved only conditionally:** (H1) and (H2) give the limit with $\sigma_B>0$ for bounded laws (`R17`, `R32`, REFEREED, conditional). Unconditionally only lower bounds: $c\log n$ (`R16`) and $n^{1/4}(\log n)^{-1/4}$ along a subsequence (`R19`, using arXiv:2611.33433v1). (H2), (H1) and the shape regularity that would replace them are blocked at proved steps (`R33` to `R35`).
+- **Current route and missing estimates.** Quantitative scale-by-scale homogenization, with $\sigma^2(L)=\operatorname{Var}B(0,Le_1)/L$. Missing: a decorrelation bound $|\operatorname{Cov}(S_L,S'_L)|\le CL^{1-\delta}$ for adjacent blocks, which worker Carbon attacks, and the nondegeneracy $\sigma^2(L)\ge c$, which a second worker, Claude Opus 5.5, attacks.
+
+## Status (2026-12-07)
 
 - **Proof tracks 1A, 1B, 2 and 3: paused since 2026-11-19.** Track 1B is REFEREED; the claims of Tracks 1A, 2 and 3 are being refereed, without restarting their authors ([notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md)).
-- **Busemann study: active on `suna`.** A supervisor, Claude Opus 5.5, runs one agy worker, Gemini 4 Neon, and up to three fresh-context referees, and pushes at least hourly. Agents and tasks: [the study README](work/numerics-busemann-brownian/README.md#agents-and-where-they-run); sessions: [scripts/suna/README.md](scripts/suna/README.md).
+- **Busemann study: active on `suna`.** A supervisor, Claude Opus 5.5, runs two workers on the primary goal, agy with Gemini 4 Carbon and Claude Opus 5.5 (Gemini 4 Neon until 2026-12-07 08:41), and up to three fresh-context referees, and pushes at least hourly. Agents and tasks: [the study README](work/numerics-busemann-brownian/README.md#agents-and-where-they-run); sessions: [scripts/suna/README.md](scripts/suna/README.md).
 - **Ahmed's instruction of 2026-12-06:** referee every agent result ([notes/2026-12-06-supervisor-addendum-referee-all.md](notes/2026-12-06-supervisor-addendum-referee-all.md)).
 
 ## Results at a glance
@@ -24,8 +31,8 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R8 | Min-plus switching formula and conditional Hölder-$C^1$ conversion | partly conditional | REFEREED |
 | R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | proved | REFEREED |
 | R10 | Busemann uniqueness, a concavity lower bound and a road modulus | partly conditional | REFEREED |
-| R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | author: proved | final check running |
-| R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | author: partly conditional | final check running |
+| R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | proved | REFEREED |
+| R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | proved | REFEREED |
 | R13 | Strip-crossing coalescence window $O((h+1)^3)$ | proved | REFEREED |
 | R14 | Coalescence tail $r^{-1/4}\log r$ at exposed directions; conditional exponents above $1/4$ | partly conditional | REFEREED |
 | R15 | Profile-increment bounds and conditional sub-quadratic variance | partly conditional | REFEREED |
