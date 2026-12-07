@@ -305,3 +305,56 @@ Source referee report: `checks/2026-12-07-track-1a-fixed-direction-referee.md` (
   - *What remains open:* A quantitative convergence rate in Prabhakar's theorem [GRS16, Theorem 7.2] for $\varepsilon \neq 0$ in a norm other than $L^2_0(\nu_0^{(\rho)})$ or the Kantorovich interdependence coefficient, and non-perturbative Busemann regularity below $|\Delta\rho| \sim |\varepsilon|$.
 
 - **`RESULTS.md`, `R8` (line 61, from P1 Verdict 2 and Issue 11):** Update the lower-bound constant in `(FD5)` from $\sqrt{2/\pi}\,\sigma$ to $\frac{2}{\sqrt{\pi}}\,\sigma$ (an exact limit), and note that `(FD7)` is assumed along an unbounded sequence $n_j$ for $\theta = 1$ and for every $n \ge 1$ for $\theta \in (1/2, 1)$.
+
+
+## Round 2, delta check of 2026-12-07
+
+Source referee report: `checks/2026-12-07-track-1a-fixed-direction-delta-check.md` (Delta check of R8, 2026-12-07; no fatal or major issues remain, 12 minor issues). All 12 minor issues are addressed below.
+
+1. **Issue 1 (Minor): Definition of $C_{0 r}$ and averaging step (lines 13, 69, and 126).**
+   - *What was wrong:* The Kantorovich form of Dobrushin's interdependence coefficient $C_{0 r}$ was never defined, and the step passing from the supremum over $I, I'$ to the $\nu_0^{(\rho)}$-average was left implicit.
+   - *What was done:* Defined $C_{0 r} := \sup\{W_1(\mathcal L(I_{0, m}^{(0)} \mid I), \mathcal L(I_{0, m}^{(0)} \mid I')) / |I_{r, 0} - I'_{r, 0}|\}$ over pairs of row-$0$ configurations differing only at coordinate $r$ for which (FD2) is finite on line 13 (before Theorem 4). In Step 2 (line 126), wrote explicitly that the difference quotients of $I_{0, m}^{(0)}$ in $I_{r, 0}$ lie in $[0, 1]$, so averaging over $I \sim \nu_0^{(\rho)}$ and dominated convergence as $I'_{r, 0} \downarrow I_{r, 0}$ give $C_{0 r} \ge \mathbb E[\partial I_{0, m}^{(0)} / \partial I_{r, 0}]$.
+
+2. **Issue 2 (Minor): Attainment of the supremum in (FD2), $-\infty$ divergence, and fixed vertical boundary in Step 2 (lines 122 and 126).**
+   - *What was wrong:* (a) Attainment of the supremum in (FD2) was assumed without citing Borel–Cantelli; (b) the Chernoff bound at threshold $|k|\delta$ did not directly show $S_0^{(\rho)}(-R) + L_0((-R + 1, 1), (x, m)) \to -\infty$ almost surely; (c) identical coincidence for all sufficiently large $R$ needed a single fixed vertical boundary sequence $J_{-R, j} := J_j$ and an explicit upper bound on left-exit paths using $\omega^0 \ge 0$.
+   - *What was done:* Ran the Chernoff bound on line 122 at threshold $\frac{1}{2}|k|\delta$, yielding $\mathbb P(\sup_{k \le -d}\{S_0^{(\rho)}(k) + L_\varepsilon((k, 1), (0, m)) + \frac{1}{2}|k|\delta\} \ge \sum_{v \in \Gamma_m} \omega_v^\varepsilon) \le C e^{-c d}$; Borel–Cantelli gives almost sure divergence to $-\infty$ and hence attainment of the supremum at a finite leftmost maximizer $\xi_{m, \varepsilon}(x) \le x$. In Step 2 (line 126), fixed a single independent sequence $J_{-R, j} := J_j \sim \mathrm{Exp}(1 - 1/\rho)$, bounded left-exit path weights by $S_0^{(\rho)}(-R) + \sum_{j=1}^m J_j + L_0((-R + 1, 1), (x, m)) \le S_0^{(\rho)}(-R) + \sum_{j=1}^m J_j + L_0((-R, 1), (x, m))$ using $\omega^0 \ge 0$ and $J_j \ge 0$, and applied the Borel–Cantelli divergence at rows $m$ and $m - 1$ to obtain almost sure identical coincidence on $[-R_0, R_0]$ and for $J_{0, m}^{(0)}$ for all large $R$.
+
+3. **Issue 3 (Minor): Description of $\nu_\varepsilon^{(\rho)}$ from `[GRS16]` (line 78).**
+   - *What was wrong:* Uniqueness in `[GRS16, Theorem 7.2]` is among translation-ergodic laws of mean $\rho$; mixtures in gaps of $\mathcal A$ attract in the Cesàro sense; $m_0$ was undefined; and `"Testbed 1A"` is not a repository-level name.
+   - *What was done:* Updated line 78 to `"is the unique translation-ergodic fixed point of mean $\rho$"`, `"a convex mixture that attracts in the Cesàro sense"`, defined $m_0 := \mathbb E[\omega_0^\varepsilon] = 1 + \varepsilon\mu_V$, and replaced `"Testbed 1A"` with `"the perturbed exponential testbed with bounded $V$"`.
+
+4. **Issue 4 (Minor): Attribution of caveat on line 51.**
+   - *What was wrong:* `"As noted after [AB26e, Proposition 5], Proposition 3 shows ..."` attributed to `[AB26e]` a statement about this document's Proposition 3.
+   - *What was done:* Rewrote to `"As [AB26e] notes after its Proposition 5 for its own control, Proposition 3 shows only that terminal integration leaves $\mathbb E[\widetilde Z]$ of the order of $w$ when $\alpha, \beta \le 0$; it does not rule out a $C/n$ estimate for the actual lattice."`
+
+5. **Issue 5 (Minor): Wording of non-necessity on line 139.**
+   - *What was wrong:* `"though not a necessary condition as noted in [AB26g]"` asserted non-necessity without proof, whereas `[AB26g]` states only that it is not established to be necessary.
+   - *What was done:* Changed to `"a sufficient stochastic estimate, not known to be necessary [AB26g, second paragraph], is"`.
+
+6. **Issue 6 (Minor): Symbol clashes ($\theta$, $C_0$, $D_0$, $a_1/b_1$, $K$).**
+   - *What was wrong:* $\theta$ was used in $\mathcal O_1(\theta)$ (line 3), (FD7), and Chernoff bounds (lines 122, 149); $C_0$ for (FD3) and column $\{(0, 1), \dots, (0, m)\}$; $D_0$ for Taylor remainder and constant on line 149; $a_1, b_1$ for fixed quartile endpoints and an arbitrary compact interval; $K$ for (FD7) and window $[-K, K]$ on line 126.
+   - *What was done:* Renamed $\mathcal O_1(\theta) \to \mathcal O_1(\tau)$ (line 3), Chernoff parameters $\theta, \theta_0 \to \lambda, \lambda_*$ (lines 122, 149; removed unused $\lambda$ on line 124), column $C_0 \to \Gamma_m$ (line 122), constant $D_0 \to D_*$ (line 149), arbitrary compact interval $[a_1, b_1] \to [a_2, b_2]$ (lines 44, 110), and window $[-K, K] \to [-R_0, R_0]$ (line 126).
+
+7. **Issue 7 (Minor): Undefined $\widetilde L$ on line 96.**
+   - *What was wrong:* Used superadditivity of $\widetilde L$ without defining $\widetilde L$.
+   - *What was done:* Defined $\widetilde L(u, v) := L(u, v) - \omega_v$ as in (FC1) of `finite-scale-curvature-variance.md` on line 96 and stated $g(x) = \sup_{m \ge 1} m^{-1}\mathbb E[\widetilde L(0, m x)] \ge \mathbb E[\widetilde L(0, x)]$.
+
+8. **Issue 8 (Minor): Endpoint derivatives $s_a, s_b$ on line 149.**
+   - *What was wrong:* Wrote $-\psi_\varepsilon'(\rho_a)$ and $-\psi_\varepsilon'(\rho_b)$ when $\psi_\varepsilon \in C^{1, 1}$ is proved only on the open interval $(\rho_a, \rho_b)$.
+   - *What was done:* Replaced by the one-sided derivatives $s_a := -\psi'_{\varepsilon, +}(\rho_a)$ and $s_b := -\psi'_{\varepsilon, -}(\rho_b)$, noting that they equal the interior limits of $-\psi_\varepsilon'(\rho)$ as $\rho \downarrow \rho_a$ and $\rho \uparrow \rho_b$.
+
+9. **Issue 9 (Minor): Blanket literature claim on line 78.**
+   - *What was wrong:* `"which is unknown for every non-integrable law"` claimed knowledge of the whole literature.
+   - *What was done:* Changed to `"which, to our knowledge, is not known for any non-integrable law"`.
+
+10. **Issue 10 (Minor): Geodesic uniqueness topology in `directed-switching.svg`.**
+    - *What was wrong:* The dashed path from $p_2 = (0, 1)$ to $q_1 = (n, k)$ left the solid path from $(0, 1)$ to $(n, k + 1)$ and rejoined it, and the dashed path into $(n, k)$ crossed the solid path into $(n, k)$, separated, and rejoined it, contradicting uniqueness of geodesics.
+    - *What was done:* Redrew `work/track-1a-curvature/directed-switching.svg` and verified programmatically and visually (rendered to PNG) that: the two parallel blue geodesics are vertex-disjoint; the two crossed red geodesics intersect uniquely at $w_* = (345, 145)$; paths from $(0, 0)$ share one initial segment $(115, 250) \to (235, 250)$ and never meet again; paths from $(0, 1)$ split at $p_2 = (115, 205)$ and never meet again; paths into $(n, k)$ first meet at $(475, 120)$ and stay together to $(580, 90)$; and paths into $(n, k + 1)$ first meet at $(440, 65)$ and stay together to $(580, 45)$.
+
+11. **Issue 11 (Minor): Proposed `RO-9` wording (Round 1 corrections file, lines 298 to 300).**
+    - *What was wrong:* Used undefined first-passage terms (`deleted-gap and disagreement distribution`) and explanatory parentheses.
+    - *What was done:* Recorded only, as instructed: the coordinator has already placed the corrected `RO-9` text (`"the joint law of $(\alpha_{n,k},\beta_{n,k},w_{n,k})$ of (FD6) across $an\le k\le bn$"`, with `"which enter through the two differences $\xi$ and $\eta$"` integrated into the sentence) into `RULED-OUT.md`, line 15.
+
+12. **Issue 12 (Minor): ArXiv vs journal pagination for `[BCS06]` (lines 78, 126, and 159).**
+    - *What was wrong:* Cited `pp. 13–15` of `[BCS06]` (arXiv pagination) while the reference entry listed journal pages 1094–1132.
+    - *What was done:* Added `"arXiv"` before the page numbers in `[BCS06, Lemmas 4.1 and 4.2, arXiv pp. 13–15]` (lines 78 and 126) and similarly in `[GRS16, ..., arXiv p. 6]` and `[GRS16, ..., arXiv p. 34]` (line 78).

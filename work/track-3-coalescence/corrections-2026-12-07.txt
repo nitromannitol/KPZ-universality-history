@@ -316,3 +316,148 @@ Source referee report: `checks/2026-12-07-track-3-profile-referee.md` (Referee Q
   - *What remains:* `"A positive sum at fixed exterior configurations does not bear on the sign of the averaged sum $\sum_v \mathbb E[\operatorname{Cov}_v(U_{N, j_1}, U_{N, j_2})]$ appearing in an Efron–Stein bound, which remains open."`
 - **`RESULTS.md` (`R15`):**
   - Update the `R15` summary to reflect the repaired scope after Q3 Round 1: Theorem 1(1)–(3) and Proposition 2 are structural facts and controls (with the five-nonzero exact proof for Theorem 1(3) and $\alpha \in (1/2, 3/4)$ scope for Proposition 2); Theorem 1(4) is conditional on uniform adjacent coalescence with $\alpha > 1/2$ (proved via Minkowski + Hölder interpolation with $\kappa_q(\alpha) = \alpha + 1 + \frac{1}{2}\mathbf{1}_{\{\alpha = 1\}}$, weaker in $\alpha$-range than `FPP` `note5.md` Theorem 2); Theorem 3(1) applies the Cator–Groeneboom / Cator–Pimentel / Balázs–Busani–Seppäläinen local comparison method with a direct $\varepsilon N$ perturbation bound (giving $\le 2 C_3 k$ for $k \le \varepsilon^{-2/3}$); Theorem 3(2) is proved unconditionally in the near-axis Gaussian regime $m \le n^{1/3 - \delta}$ including a self-contained proof of the Brownian exit-point estimate `(EP)`. No statement of `R15` reaches a main target of `AGENTS.md`.
+
+
+---
+
+# Corrections to `work/track-3-coalescence/unrestricted-coalescence-lpp.md` (R14), Round 2
+
+## Round 2, delta check of 2026-12-07
+
+Source referee report: `checks/2026-12-07-track-3-unrestricted-delta-check.md` (Delta check of R14, 2026-12-07; no fatal issues remain, 2 major attribution issues and 16 minor issues). All 18 issues are addressed below, followed by coordinator notes for `RESULTS.md` (`R14`).
+
+1. **Issue 1 (Major): Theorem 4 attribution and tag typo (line 61, References).**
+   - *What was wrong:* Called Theorem 4 new and referred to `(UC17)` instead of `(UC22)` as `"our shifted-target averaging identity"`, omitting `[Zhang 2020, Theorem 1.1, p. 3, and the remark on p. 2]` (which is the $\varepsilon = 0$ case) and `[Basu–Sarkar–Sly 2019, Theorem 2, p. 4]` (semi-infinite counterpart).
+   - *What was done:* Archived `zhang_2020_coalescence.pdf` (`arXiv:1912.07733v2`) and `bss_2019_coalescence.pdf` (`arXiv:1704.05219v3`) in `../sources/` and `../sources.md`, added both to References, replaced `(UC17)` with `(UC22)` on line 61, attributed the $\varepsilon = 0$ case to `[Zhang 2020, Theorem 1.1, p. 3, and the remark on p. 2]`, attributed the parallel-geodesic magnification `(UC22)` to `[Zhang 2020, Section 1.1 and Proposition 2.6, pp. 2 to 7]` (with semi-infinite counterpart `[Basu–Sarkar–Sly 2019, Theorem 2, p. 4]`), and narrowed novelty in Theorem 4 strictly to the extension to $0 < \varepsilon \le (c_0 / t(z))^{2/3}$ via `(UC23)`, dyadic local confinement for $\omega^\varepsilon$-geodesics, and `[Basu–Hoffman–Sly 2022, Lemma 3.3 and Proposition 3.4]` applied to near-optimal $\omega^0$-paths. Added coordinator note for `RESULTS.md` `R14` below.
+
+2. **Issue 2 (Major): Theorem 3 attribution and heuristic item 1 scope (lines 61 and 205, References).**
+   - *What was wrong:* Called Theorem 3 new without citing the closest conditional result `[Alexander 2023, Theorem 1.5, p. 10]` (which obtains exponents $\xi = (1 + \chi)/2 > 1/2$ in planar first-passage percolation under A1, A2, and A3), and did not note in Section 6 item 1 that the $4/9$ ceiling applies only to the multi-slab shift scheme of Theorem 3.
+   - *What was done:* Archived `alexander_2023_geodesics.pdf` (`arXiv:2001.08736v2`) in `../sources/` and `../sources.md`, added it to References, inserted the full comparison with `[Alexander 2023, Theorem 1.5, p. 10]` (under A1, A2, and A3 on pp. 6 to 7) on line 61 (noting the distinctions: directed LPP, finite targets and semi-infinite geodesics, Gaussian weights, and no lower fluctuation bound, alongside the strictly weaker exponents $\le 4/9 < 1/2$), and added to heuristic item 1 in Section 6 that $4/9$ concerns only the multi-slab shift scheme of Theorem 3 and is not a limit on coalescence exponents under curvature and fluctuation hypotheses.
+
+3. **Issue 3 (Minor): Mean rate margin on the cone (line 162).**
+   - *What was wrong:* Wrote $\frac{1}{2} c_{\mathrm{low}} s (r_0 / 4)^p$ where `(UC6a)` gives $\min(|\delta|^p, r_*^p) \ge \min(r_0 / 2, r_*)^p$ for $|\delta| > r_0 / 2$.
+   - *What was done:* Replaced $(r_0 / 4)^p$ with $\min(r_0 / 2, r_*)^p$.
+
+4. **Issue 4 (Minor): Definition of $\mathcal E_{\mathrm{pass1}}$ (line 164).**
+   - *What was wrong:* Included $v = z$ at every scale $k$, even when $t(z) \gg S_k(t)$ where the error $\sqrt{|z - u|_1 \log(2 L S_k(t))}$ is not justified.
+   - *What was done:* Restricted $v = z$ in $\mathcal E_{\mathrm{pass1}}$ to scales $k$ with $t(z) < 4 S_k(t)$, which are the only scales where $v = z$ is used ($t > t(z)/2$ and $k = K$).
+
+5. **Issue 5 (Minor): Target window in part 1 (lines 164 to 168).**
+   - *What was wrong:* Fixed $|s(z) - u_* t(z)| \le K_0 t(z)^{(1 + \chi)/2}$ for both parts and asserted $t(z)^{-(1 - \chi)/2} \le L^{-(1 - \chi)/p}$, which fails for $p \in (1 + \beta, 2)$ in part 1.
+   - *What was done:* Separated the two parts on line 164: used the statement's window $|s(z) - u_* t(z)| \le K_0 t(z)^{1/2}$ in part 1 (giving $|u_z - u_*| \le K_0 t(z)^{-1/2} \le K_0 L^{-1/(2p)} = K_0 L^{-(1 - \chi)/p}$ for every $p > 1$) and $K_0 t(z)^{(1 + \chi)/2}$ in part 2 (where $p = 2$), and updated lines 166 and 168 to use $K_0 L^{-(1 - \chi)/p}$.
+
+6. **Issue 6 (Minor): Threshold $\rho_0$ in part 2 (line 166).**
+   - *What was wrong:* Used $(r_0 / 8)^2$ in the threshold for $t(z) - t$, which forces $|u' - u_z| \le r_0 / 8$ from $\min(|u' - u_z|^2, r_*^2)$ only when $r_* > r_0 / (8\sqrt{2})$.
+   - *What was done:* Put $\rho_0 := \min(r_0, r_*) / 8$ and replaced $(r_0 / 8)^2$ by $\rho_0^2$ in both thresholds on line 166.
+
+7. **Issue 7 (Minor): Bernstein exponent growth in part 1 vs part 2 (line 178).**
+   - *What was wrong:* Cited $5\chi^2 - \chi > 0$ as justifying $N \to \infty$ in both parts, when that formula applies only to part 2.
+   - *What was done:* Proved $\mu_Z / (8 R_{\max}) \ge \Delta N / (24 B) \ge \frac{1}{3}(L/m)^\chi \ge \frac{1}{3} N^\chi$ directly and justified positive power growth separately for part 1 ($N = \lfloor L^{1/(2 + 2\gamma)}\rfloor$, $\chi = 1/2$) and part 2 ($N = \lceil L^{(5\chi^2 - \chi)/(1 + 3\chi)}\rceil$, $5\chi^2 - \chi > 0$ for $\chi \ge 1/3$).
+
+8. **Issue 8 (Minor): `"Coordinate-swap symmetry"` on $(\widehat\Omega, \widehat{\mathcal S}, \widehat{\mathbb P})$ (lines 118 to 125).**
+   - *What was wrong:* Invoked an unstated reflection symmetry of $(\omega, B^{\xi\pm})$ in `[JRS23, Theorem A.1]` to bound vertical increments from `(UC16)` at $1 - t_1$.
+   - *What was done:* Added the direct vertical counterpart $\widehat{\mathbb E}|S_M^{+, 2}(t)| \le C'_B(F, t) M^{2/3}(\log(2M))^{2\kappa_0/3}$ right after `(UC16)` by exchanging $e_1$ and $e_2$ with $I := \{x \ge m\}$ in `[JRS23, Theorem A.1(b), p. 49]`, dropped $1 - D_2$, and applied the vertical bound directly at $t_1 \in D_2$ and $t_2 \in D_2$.
+
+9. **Issue 9 (Minor): Margin and positivity of $\mu_2(t_2) - \mu_1, \mu_1(t_1) - \mu_1$ at level $L$ (lines 120 to 132).**
+   - *What was wrong:* `"the identical comparison at level $L$"` omitted the explicit margin and used $\mu_2(t_2) > \mu_1$ and $\mu_1(t_1) > \mu_1$ before proving $\mu_i(u) - \mu_1 \ge \eta(\tau) > 0$.
+   - *What was done:* Moved the proof of $\mu_i(u) - \mu_1 \ge \eta(\tau) > 0$ ahead of choosing $t_1, t_2$ and $\tau_0$, and wrote out the level-$L$ comparison with explicit margins $\frac{1}{4}(\mu_2(t_2) - \mu_1) L > 0$ and $\frac{1}{4}(\mu_1(t_1) - \mu_1) L > 0$.
+
+10. **Issue 10 (Minor): Variational entropy constant $u$ (line 104).**
+    - *What was wrong:* Wrote `"choosing $u = 1$"` instead of `"choosing $u = e^{\lambda A_z}$"`.
+    - *What was done:* Replaced `$u = 1$` with `$u = e^{\lambda A_z}$`.
+
+11. **Issue 11 (Minor): `"Strict superadditivity"` (line 139).**
+    - *What was wrong:* Wrote `"strict superadditivity"` where only superadditivity holds.
+    - *What was done:* Replaced `"strict superadditivity"` with `"superadditivity"`.
+
+12. **Issue 12 (Minor): Case 2 lower bound on $\mu_Z$ (line 149).**
+    - *What was wrong:* Wrote $\mu_Z \ge \frac{2}{3} c_3 \Delta N \ge w N$, whereas $c_3 \Delta \ge w$ gives $\frac{2}{3} w N$.
+    - *What was done:* Replaced `$\ge w N$` with `$\ge \frac{2}{3} w N$`, noting $\frac{1}{2}\mu_Z \ge \frac{1}{4} p_* w N$ in both cases.
+
+13. **Issue 13 (Minor): Index typo in `(UC19)` (line 154).**
+    - *What was wrong:* Wrote $\sum_{i = 0}^N g_{a_i}$ with undefined $a_0$ instead of $\sum_{i = 1}^{N + 1} g_{a_i}$.
+    - *What was done:* Fixed to $\sum_{i = 1}^{N + 1} g_{a_i}$.
+
+14. **Issue 14 (Minor): Half-open endpoint exclusion in tube vertex count (lines 141 and 174).**
+    - *What was wrong:* Requiring at least $m/3$ levels in $T_R^+(p_0; S_i)$ leaves $m/3 - 1$ vertices in $\pi \setminus \{\text{end}\}$.
+    - *What was done:* Required at least $m/3 + 1$ levels in $T_R^+(p_0; S_i)$ in both Step 5 (noting $m/2 - 2\ell(R) \ge 7m/16 \ge m/3 + 1$ for $m = N^3 \ge 64$) and Step 6 (where $b(R_{\max}) \ll m$), so at least $m/3$ half-open vertices lie in $T_R^+(p_0; S_i)$.
+
+15. **Issue 15 (Minor): Prékopa–Leindler attribution (line 145).**
+    - *What was wrong:* Attributed convolution of log-concave densities directly to `[Gozlan–Léonard 2010, Theorem 13.1]` rather than as a consequence of it.
+    - *What was done:* Rewrote to `"As a consequence of the Prékopa–Leindler inequality [Gozlan–Léonard 2010, Theorem 13.1, p. 73], the convolution of log-concave densities is log-concave"`.
+
+16. **Issue 16 (Minor): Page number of `[Auffinger–Damron–Hanson 2017, Remark 4.12]` (line 59).**
+    - *What was wrong:* Cited p. 80 instead of p. 81 of `arXiv:1511.03262v2`.
+    - *What was done:* Corrected to `p. 81`.
+
+17. **Issue 17 (Minor): Missing reference entries (References).**
+    - *What was wrong:* Sparre Andersen (1954) and Newman and Piza (1995) were cited on line 59 without entries in References; Zhang (2020), Alexander (2023), and Basu–Sarkar–Sly (2019) were also needed after Issues 1 and 2.
+    - *What was done:* Added Alexander (2023), Basu–Sarkar–Sly (2019), Newman and Piza (1995), Sparre Andersen (1954), and Zhang (2020) to References (marking Newman–Piza and Sparre Andersen as originals not checked directly).
+
+18. **Issue 18 (Minor): Five geometric bookkeeping points in Step 7 (lines 190 to 196).**
+    - *What was wrong:* Omitted explicit statements of: the $2 m_R$ shift in $s$ for $\gamma_{m_R}$; $\sqrt{2}\, m_R \le \ell^{1/16} R^{2/3}$ placing all $u_j \in A'_R$; the inclusive-weight convention of `[Basu–Hoffman–Sly 2022]`; the predecessor parallelogram $U_{0, v'; \varphi/2} \subset U_{0, v; \varphi}$ for odd $t(v)$; and $R_0(\delta, c_0) \ge (\ell_0(\delta, c_0) + 1)^{100}$.
+    - *What was done:* Wrote out all five points explicitly in Step 7 (lines 190 to 196), using inclusive weights $\ell^{0, \mathrm{incl}}, T^{0, \mathrm{incl}}$ with $2(2R + 1)\varepsilon \le 2 c_0^{2/3} R^{1/3}$ and noting the equivalent $12\log R$ single-endpoint bound.
+
+### Coordinator note for `RESULTS.md` (`R14`, Round 2)
+
+- In `RESULTS.md` (`R14`), add that for $\varepsilon = 0$ Theorem 4 is the upper bound of `[Zhang 2020, Theorem 1.1]` (`arXiv:1912.07733v2`) and `(UC22)` follows his parallel-geodesic magnification (semi-infinite counterpart `[Basu–Sarkar–Sly 2019, Theorem 2]`), so the new content of Theorem 4 is the extension to $0 < \varepsilon \le (c_0 / t(z))^{2/3}$; and note that `[Alexander 2023, Theorem 1.5]` (`arXiv:2001.08736v2`) obtains conditional coalescence exponents $\xi = (1 + \chi)/2 > 1/2$ in planar FPP under A1, A2 (including a variance lower bound), and A3.
+
+
+---
+
+# Corrections to `work/track-3-coalescence/profile-increments-lpp.md` (R15), Round 2
+
+## Round 2, delta check of 2026-12-07
+
+Source referee report: `checks/2026-12-07-track-3-profile-delta-check.md` (Delta check of R15, 2026-12-07; all theorems and proposition accepted, no fatal or major issues remain, 11 minor issues). All 11 minor issues are addressed below, followed by the updated coordinator notes for `RULED-OUT.md` (`RO-16`) and `RESULTS.md` (`R15`).
+
+1. **Issue 1 (Minor): Tail integration gap for $3k < z < 12k$ and $\ell^3 = N/2048$ (line 87, Step 5).**
+   - *What was wrong:* Left $3k < z < 12k$ unmentioned between $R \le \frac{1}{4}\sqrt{k}$ and $z \ge 12k$, and wrote $2 C_1 e^{-c_1 N}$ instead of $2 C_1 e^{-c_1 N/2048}$ for $\ell = N^{1/3}/(8 \cdot 2^{2/3})$.
+   - *What was done:* Inserted the explicit $3k < z < 12k$ tail bound contributing at most $144 k^2(4 e^{-c'\sqrt{k}/4} + 4 C_1 e^{-c_1 k^{3/2}/64}) \le C$, and updated $\mathbb P(\mathcal E_*^c) \le 2 C_1 e^{-c_1 N/2048}$ and $e^{-c_1 N/4096}$ on line 87.
+
+2. **Issue 2 (Minor): Missing definitions of $L^{\mathrm{BM}}$ and $P_{t,m}^{\mathrm{BM}}(k)$ (line 92, Step 6).**
+   - *What was wrong:* Used $L^{\mathrm{BM}}$ and $P_{t,m}^{\mathrm{BM}}(k)$ without defining them.
+   - *What was done:* Added explicit definitions of $L^{\mathrm{BM}}((a, j_1), (b, j_2); W)$ and $P_{t,m}^{\mathrm{BM}}(k; W)$ (with abbreviations $P_{n+1,m}^{\mathrm{BM}}(k)$ and $P_{1,m}^{\mathrm{BM}}(k)$) after the first sentence of line 92.
+
+3. **Issue 3 (Minor): Definitions of $\mathcal B_1(I)$ on $J_a$, $\mathcal B_2(J)$, `"centring"`, and $c_1$ symbol clash (lines 104 and 106, Step 6).**
+   - *What was wrong:* $\mathcal B_1(I)$ omitted $J_0, \dots, J_9$; $\mathcal B_2(J)$ was undefined; line 106 wrote `"whose mean lies"` instead of the centring; and $c_1$ collided with Steps 4 and 5.
+   - *What was done:* Extended $\mathcal B_1(I)$ to $\{I_{-1}, I_0, \dots, I_Q, J_0, \dots, J_9\}$, renamed $c_1$ to $c_{\mathrm{LR}}$ on line 104, defined $\mathcal B_2(J)$ explicitly with $\mathcal F := \sigma(W_{-1}, W, S^{\theta_+})$ on line 106, and replaced `"whose mean lies"` by `"whose centring $(b_j + 1)/\theta_+ + 2\sqrt{r - a_j + 1}$ lies"`.
+
+4. **Issue 4 (Minor): Misstatement of Theorem 3(2) regime (line 40).**
+   - *What was wrong:* Said `"holds only in the near-axis regime $m \le n^{1/3 - \delta}$"`, whereas `(PI8)` holds for every $4 \le m \le n$.
+   - *What was done:* Replaced by `"gives a vanishing normalized variance only in the near-axis regime $m \le n^{1/3 - \delta}$"`.
+
+5. **Issue 5 (Minor): Attribution of `(EP)` to Sorensen (2023) and `"GUE moderate deviations"` wording (lines 40, References).**
+   - *What was wrong:* Did not cite `[Sorensen 2023, Theorem 3.4.1]` for the $N \to \infty$ exit-point bound in stationary Brownian LPP, and called Ledoux–Rider's inequalities `"GUE moderate deviations"`.
+   - *What was done:* Downloaded and verified `sorensen_2023_thesis.pdf` (`arXiv:2306.09584v1`, Section 3.4.1, Theorem 3.4.1, p. 107) in `../sources/` and `../sources.md`, added the Sorensen attribution sentence on line 40 and `[Sorensen 2023]` to References, and replaced `"GUE moderate deviations"` by `"small deviation inequalities for $\lambda_{\max}$ of the GUE"` on line 40 (note line 102 did not contain that phrase).
+
+6. **Issue 6 (Minor): Reference entries (lines 122, 125 to 127, 129).**
+   - *What was wrong:* Wrong title for `[Bobkov–Volzone 2023]`; wrong page range `879–903` for `[Cator–Pimentel 2015]`; `v2` instead of checked `v1` for `[Gozlan–Léonard 2010]`; missing journal data for `[Ledoux–Rider 2010]`; wrong title for `[Seppäläinen 2018]`.
+   - *What was done:* Fixed all five reference entries (verified directly against `bobkov_volzone_2311.03506v1.txt`, `gozlan_leonard_transport.txt`, and `seppalainen_cgm.txt`).
+
+7. **Issue 7 (Minor): Commentary and overclaim in Theorem 3 statement (line 30).**
+   - *What was wrong:* Line 30 opened Theorem 3 with `"Unconditional sub-quadratic variance bounds hold in the following two regimes without an unproved shape hypothesis:"`.
+   - *What was done:* Replaced by `"The following is true."`
+
+8. **Issue 8 (Minor): Precision on `FPP` `note5.md` Theorem 2 baseline (line 40).**
+   - *What was wrong:* Omitted $\alpha \in (1/2, 1]$ and $n \ge k^2$.
+   - *What was done:* Replaced by `"with exponent $\alpha \in (1/2, 1]$ gives $\operatorname{Var} P_n(k) \le C k^{2 - \theta}$ for every $\theta < 1 - 1/(2\alpha)$ and $n \ge k^2$"`.
+
+9. **Issue 9 (Minor): Undefined $\theta_j(v)$ and `"everywhere"` vs `"almost everywhere"` (line 44).**
+   - *What was wrong:* Wrote `"everywhere"` instead of `"almost everywhere"` and used $\theta_j(v)$ without defining it.
+   - *What was done:* Changed to `"almost everywhere"`, defined $\theta_j(v) := \inf\{y : v \in \Gamma((0,0), b_j)\text{ when }\omega_v = y\}$, and named the disjoint intervals $[0, 10]$ and $(-\infty, 0]$ at $v \in \{(0,1), (0,2), (0,3)\}$.
+
+10. **Issue 10 (Minor): Proposed `RO-16` text (coordinator note).**
+    - *What was done:* Updated the coordinator replacement text for `RO-16` below to define $V_N := \{v \in [0,N]\times[0,2N] : t(v) \le 2N\}$ and name $(N, j_1, j_2) = (3, 0, 2)$ in the control column.
+
+11. **Issue 11 (Minor): Proposed `R15` summary (coordinator note).**
+    - *What was done:* Updated the coordinator summary for `RESULTS.md` (`R15`) below to replace `"proved unconditionally in the near-axis Gaussian regime $m \le n^{1/3-\delta}$"` by `"proved for every $4 \le m \le n$ and informative for $m \le n^{1/3-\delta}$"` and note that `(EP)` is a non-asymptotic version of `[Sorensen 2023, Theorem 3.4.1]`.
+
+### Updated coordinator notes for `RULED-OUT.md` (`RO-16`) and `RESULTS.md` (`R15`) (Round 2)
+
+- **`RULED-OUT.md` (`RO-16`):**
+  - *Ruled-out claim:* `"Pointwise single-vertex resampled covariance negativity $\sum_{v \in V_N} \operatorname{Cov}_v(U_{N, j_1}, U_{N, j_2})(\omega) \le 0$ for every $N \ge 1$, every $j_1 \neq j_2$, and every exterior configuration $\omega$ on $V_N := \{v \in [0,N] \times [0, 2N] : t(v) \le 2N\}$, even under the directed interval-tree structure of Theorem 1."`
+  - *Control:* `"Pair $(N, j_1, j_2) = (3, 0, 2)$ with five-nonzero configuration $\overline\omega$ on $V_3$ ($\overline\omega_{(1,0)} = \overline\omega_{(0,4)} = \overline\omega_{(0,5)} = \overline\omega_{(2,3)} = 10$, $\overline\omega_{(1,4)} = 20$, $0$ elsewhere) in [profile-increments-lpp.md](work/track-3-coalescence/profile-increments-lpp.md) \`Thm 1(3)\`: exact computation over all twenty-two vertices gives $\sum_{v \in V_3} \operatorname{Cov}_v(U_{3,0}, U_{3,2})(\overline\omega) \ge \frac{3}{2\pi} - (3(2\pi)^{-1/2} + 10.1)\phi(10) > 0.47$, preserved above $0.4$ on an open ball $\mathcal O \ni \overline\omega$."`
+  - *What remains:* `"A positive sum at fixed exterior configurations does not bear on the sign of the averaged sum $\sum_v \mathbb E[\operatorname{Cov}_v(U_{N, j_1}, U_{N, j_2})]$ appearing in an Efron–Stein bound, which remains open."`
+- **`RESULTS.md` (`R15`):**
+  - Theorem 1(1)–(3) and Proposition 2 are structural facts and controls (with the five-nonzero exact proof for Theorem 1(3) and $\alpha \in (1/2, 3/4)$ scope for Proposition 2); Theorem 1(4) is conditional on uniform adjacent coalescence with $\alpha > 1/2$ (proved via Minkowski + Hölder interpolation with $\kappa_q(\alpha) = \alpha + 1 + \frac{1}{2}\mathbf{1}_{\{\alpha = 1\}}$, weaker in $\alpha$-range than `FPP` `note5.md` Theorem 2); Theorem 3(1) applies the Cator–Groeneboom / Cator–Pimentel / Balázs–Busani–Seppäläinen local comparison method with a direct $\varepsilon N$ perturbation bound (giving $\le 2 C_3 k$ for $k \le \varepsilon^{-2/3}$); Theorem 3(2) is proved for every $4 \le m \le n$ and informative for $m \le n^{1/3 - \delta}$, including a self-contained proof of the Brownian exit-point estimate `(EP)`, which is a non-asymptotic version of `[Sorensen 2023, Theorem 3.4.1]`. No statement of `R15` reaches a main target of `AGENTS.md`.
