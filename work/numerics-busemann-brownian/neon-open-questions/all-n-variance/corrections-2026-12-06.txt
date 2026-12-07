@@ -89,3 +89,37 @@ Repair: Replaced "which follows from (H2) by `../brownian-limit/REPORT.md`, Theo
 Issue 22 (Minor)
 Where: Lines 391 and 395.
 Repair: Replaced "each of six strictly weaker or structurally distinct inputs" on line 391 with "each of the following five inputs" (combined with Issue 3), and replaced "for arbitrary finite $p>1$ and $q>0$" on line 395 with "for some $p\ge 1$ and $q>0$, with $h^p$ replaced by $h/2$ when $p=1$".
+
+
+---
+
+Round 2, fixes of 2026-12-06
+Source referee reports: checks/2026-12-06-all-n-variance-part-1-referee.md (Referee F1), Issues 1 and 2; checks/2026-12-06-all-n-variance-part-2-referee.md (Referee F2), Issues 1 to 14; task brief fixes/PROMPT.md, item 5.
+Scope of edits: line 3 (Verdict), lines 90 and 101 (Theorem 1(2) and attribution), new Remark 2.1 after Proof of Theorem 1, line 264 (Step 4 of Theorem 2 defining gamma_0), Section 4 (Theorem 3, attribution, and Proof Steps 1 to 4), Section 6 (lines 384, 391, and 397), and Section 7 (lines 412 and 414) of all-n-variance/REPORT.md. No other line was changed.
+
+F1 Issue 1 (strictly strengthen) and F2 Issue 14 (Section 6 separation wording):
+What was wrong: Round 1 deleted "strictly" without proving strict separation of the one-dimensional dichotomies of Theorem 1(1) and ../power-variance/REPORT.md, Theorem 2(1), while lines 370 and 377 in Section 6 still claimed strict separation numerically.
+What we did: Added and proved Theorem 3(1)(b), constructing the strictly stationary, mixing in the ergodic-theoretic sense, ergodic, uniformly bounded process I^{sep} in (1/2, 3/2) built from independent mixing renewal-block cosine chains with dyadic periods P_j = 2^j and weights v_j = (1/16) 2^{-5j/8} over J = {j >= 4 : j not in (K_r, floor(7 K_r/4)]} plus W. Proved that I^{sep} satisfies the full one-dimensional dichotomy of ../power-variance/REPORT.md, Theorem 2(1) (including anti-concentration <= 61/64 for every n >= N) for all large N, yet violates Theorem 1(1) at every large N = tilde{N}_r (where Var(S_{M_{tilde{N}_r}}) <= C' tilde{N}_r^{3/8} (log(4 tilde{N}_r))^{3/8} << tilde{N}_r^{1/2} (log(4 tilde{N}_r))^{3/2} and Var(S_{tilde{N}_r}) <= (1/32) log_2 tilde{N}_r). Cross-referenced Theorem 3(1)(b) from lines 3 and 101 while explicitly noting that separation on actual 2D i.i.d. LPP Busemann processes remains open, and repaired Section 6 lines 384, 391, and 397 per F2 Issue 14.
+
+F1 Issue 2 and F2 Issue 11 ("sharp", "exact", evaluative words):
+What was wrong: Evaluative words ("Exact-1/8", "exact-1/8", "exact scopes", "genuinely mixing", "exact Martin") remained without proof of optimality.
+What we did: Removed all remaining evaluative words listed in F2 Issue 11, and added proved Remark 2.1 (Method limit at exponent 1/8) after Theorem 1 showing that within the confinement-and-perturbation mechanism of Lemma 2.1 and ../power-variance/REPORT.md, Theorem 1(4), balancing quadratic curvature W^2/N against the chi = 1/2 fluctuation scale sqrt(N log(2N)) forces W >= c' N^{3/4} (log(2N))^{1/4} and hence caps (N/W)^{1/2} <= (c')^{-1/2} N^{1/8} (log(2N))^{-1/8} in L^1 (and N^{1/4} (log(2N))^{-1/4} in L^2), while stating explicitly that this does not claim 1/8 is optimal for B^{xi_*} itself.
+
+F2 Issue 1 (Major, Theorem 3(1) case check and anti-concentration for all n >= N):
+What was wrong: Line 279 omitted c_2^{sr}, and line 310 checked only n = N in the middle range N_{r-1}^{3/2} < N <= N_r/4, where the second alternative failed at n = N_r >= N for N in [2^{8 N_{r-1}}, N_r/4].
+What we did: Added c_2^{sr} and stated the full for-all-n>=N anti-concentration, L^1, and variance alternatives on line 279; replaced the middle case in Step 1 of Proof of Theorem 3 by the four-case split (N_{r-1} <= N <= N_{r-1}^{3/2}, N_{r-1}^5 <= N <= N_r/4, N_r/4 < N < N_r, and N_{r-1}^{3/2} < N < N_{r-1}^5) with the elementary trigonometric proof of P(cos psi in [y, y+eps]) <= sqrt(eps/2) for N <= n <= N_r/4 and Holder + finite-truncation Berry-Esseen + Portmanteau for S_n(W) when n > N_r/4.
+
+F2 Issue 2 (Major, Theorem 3(4) scope, fixed-law potential, and differentiable profile):
+What was wrong: The original Theorem 3(4) used an m-dependent potential h_m and a corner profile e_m, while any fixed-law ergodic mean-zero potential h gives E[diam(S_m)] = o(m) at tolerance lambda = 0.
+What we did: Proved Theorem 3(4)(a) constructing a symmetric C^1([0,1]) concave profile f_{fb} with f'_{fb}(1/2) = 0 and 1/2 in E_{curv}(f_{fb}) (R = 1/2) paired with a single fixed-law strictly stationary, mixing in the ergodic-theoretic sense, ergodic, uniformly bounded mean-zero potential h(k) = sum_{j=0}^{k-1} sum_{r>=1} alpha_r U_j^{(r)} independent of m, proving E[diam(S_{m_r}(lambda_{m_r}))] >= m_r / (20 log_2 log_2 m_r) along m_r -> infinity for every tolerance lambda_m >= sqrt(m) (ruling out any polynomial diameter saving O(m^{1-eps}) needed for conditional Bates-Chatterjee perturbation in Theorem 2(4) without interval curvature), while also proving explicitly via Birkhoff's ergodic theorem that E[diam(S_m(lambda_m))] = o(m) holds for every fixed-law ergodic h whenever lambda_m = o(m). Retained the m-dependent corner bound (AV31) as Theorem 3(4)(b) with the restricted scope requested by F2 Issue 2, and updated the summaries on lines 3, 274, and 414.
+
+F2 Issue 3 (Major, lines 3 and 414 summaries):
+Applied F2's exact summary wordings on line 3 (stating precisely what parts 1 and 2 extend from ../power-variance/REPORT.md) and on line 414 ("Theorem 3 shows that the following combinations of properties do not supply these inputs:").
+
+F2 Issues 4 to 13 (Minor):
+- Issue 4: Added to Theorem 3(1) scope that it does not cover arguments using Bernoulli-factor structure or 2D properties of B^{xi_*}, and that Bernoulli-factor status of I^{mix} and I^{sep} is not proved.
+- Issues 5 and 6: Handled common endpoints of adjacent top-level copies in Theorem 3(2) Step 2 via the adjacent copy of host length S' and S_{max} = max(S, S'), and fixed the gap-mass rescaling to nu(J'_+) <= (4 c_+ h_k / s_+) exp(-s_+^2 / (64 h_k^2)).
+- Issues 7 and 10: Declared free parameters m_{par} in R and sigma_{par} > 0 in Theorem 3(2) (explicitly stating f is not claimed to be the shape function of any law and adding f <= b to what the scope does not cover), cited Martin, arXiv:math/0301055v4, Theorem 2.4, equation (2.8), p. 5, and resolved all Section 4 notation clashes (kappa_0, kappa_k for masses; n_k for subinterval counts; Q_r for partition intervals; R' on line 330; Theta_j^{(k)}, Theta' for phases; c_{copy} for mass scale).
+- Issues 8 and 9: Fixed locators in Theorem 3(3) to arXiv:1911.03792v4, Theorem 2.1, p. 5, and Corollary 2.4(i), p. 6, with (2.2) and (2.3), p. 5; normalized hat{xi}[rho] := xi[rho]/|xi[rho]|_1 in E; added Fatou + arXiv:1510.00860v3 Theorem 2.2(ii) + arXiv:2611.33433v1 Theorem 2.1 and the Markov probability statement in the scope of part 3 and updated line 3.
+- Issue 12: Defined eta_I := min(rho_* - r_-, r_+ - rho_*) and gamma_0 := min(1/2, c_* eta_I^2/(16 mu_1), c'_*/(8 mu_1), eta_I/4) explicitly in Step 4 of Theorem 2 so L_0 = floor(gamma_0 m) satisfies (AV3).
+- Issue 13: Updated Section 7 closing paragraph (line 412) to require Phi Lipschitz and bounded with constant Lip(Phi) sqrt(pi/2) in place of 1/2.
