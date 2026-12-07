@@ -252,3 +252,11 @@ Registry: `R36`.
 |---|---|---|---|---|
 | 2026-12-07 | `2026-12-07-coalescence-alpha-part-1-referee.md` | Theorem 1 of `coalescence-alpha/REPORT.md` | `bcd5d6e` | Running |
 | 2026-12-07 | `2026-12-07-coalescence-alpha-part-2-referee.md` | Theorems 2 and 3 | `bcd5d6e` | Running |
+
+## Result 22
+
+Registry: `R37`.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-07 | `2026-12-07-homogenization-lower-referee.md` | `homogenization-lower/REPORT.md` in full | `924cf8c` | Running |

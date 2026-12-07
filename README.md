@@ -7,7 +7,7 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
 - **Question.** Does the Busemann process have a Brownian limit, $n^{-1/2}\big(B^\xi(0,\lfloor nt\rfloor e_1)-\lfloor nt\rfloor\mu_1\big)\Rightarrow\sigma_BW$ with $0<\sigma_B<\infty$, for at least one i.i.d. law that is not integrable and has a finite moment of order above five? A refereed proof of either answer counts.
 - **"No", proved:** for a top atom of mass $p\ge p_c$ the Busemann variance stays bounded (`R26`, REFEREED; at $p=p_c$ conditional on arXiv:1404.7786v4, Theorem 2.10(b)). Open for top mass below $p_c$, where `R16` rules out coboundaries.
 - **"Yes", proved only conditionally:** (H1) and (H2) give the limit with $\sigma_B>0$ for bounded laws (`R17`, `R32`, REFEREED, conditional). Unconditionally only lower bounds: $c\log n$ (`R16`) and $n^{1/4}(\log n)^{-1/4}$ along a subsequence (`R19`, using arXiv:2611.33433v1). (H2), (H1) and the shape regularity that would replace them are blocked at proved steps (`R33` to `R35`).
-- **Current route and missing estimates.** Quantitative scale-by-scale homogenization, with $\sigma^2(L)=\operatorname{Var}B(0,Le_1)/L$. Missing: a decorrelation bound $|\operatorname{Cov}(S_L,S'_L)|\le CL^{1-\delta}$ for adjacent blocks, which worker Carbon attacks, and the nondegeneracy $\sigma^2(L)\ge c$, which a second worker, Claude Opus 5.5, attacks.
+- **Current route and missing estimates.** Quantitative scale-by-scale homogenization, with $\sigma^2(L)=\operatorname{Var}B(0,Le_1)/L$. The second worker reduced nondegeneracy to a one-sided bound $\operatorname{Cov}(S_m,S_{m+n}-S_m)\ge-A(m+n)^\gamma$ with $\gamma<1/4$, and the full Brownian limit to Gordin's condition (`R37`, conditional, under refereeing); numerically that covariance is negative and of order $\log n$ at the diagonal. Missing: a proof of that one-sided bound (Claude Opus 5.5) and of the two-sided decorrelation or Gordin's condition (Gemini 4 Carbon), for one bounded law.
 
 ## Status (2026-12-07)
 
@@ -57,6 +57,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R34 | (H1) for non-integrable laws: correlation decay and sub-quadratic variance conditional on (AC); obstructions to three routes | partly conditional | REFEREED |
 | R35 | Second-order regularity of the shape: the pointwise hypotheses of the variance chain and obstructions toward (AC) | partly conditional | REFEREED |
 | R36 | Coalescence exponents above $1/2$, not reached: an audit of the sufficient conditions of `R31`, and obstructions | author: partly conditional | under refereeing |
+| R37 | Nondegeneracy from a one-sided adjacent-block covariance bound; Brownian limit from Gordin's condition | author: conditional | under refereeing |
 
 ## Where things are
 

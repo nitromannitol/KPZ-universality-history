@@ -20,7 +20,7 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-s1`, `lpp-referee-s2` | [checks/](../../checks/README.md) | S1 and S2 on result 21, `coalescence-alpha/` | running since 2026-12-07 10:06 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-s1`, `lpp-referee-s2`, `lpp-referee-t1` | [checks/](../../checks/README.md) | S1 and S2 on result 21; T1 on result 22, which serves the primary goal | running since 2026-12-07 10:06 and 10:25 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -113,6 +113,9 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
 21. **Proved by an agent, partly conditional; not refereed (`R36`).** No coalescence exponent above $1/4$ is reached. Claimed: an audit of the sufficient conditions of `R31`, Theorem 1(3), one of which holds at almost every direction, and obstructions to three routes toward an exponent above $1/2$ ([report](neon-open-questions/coalescence-alpha/REPORT.md)).
     - Referees: S1 and S2 running ([checks](../../checks/README.md#result-21)).
     - Caveat: some steps use the preprints arXiv:2611.33433v1 and arXiv:2507.08757v2.
+22. **Proved by an agent, conditional, with one proved lemma; not refereed (`R37`).** Nondegeneracy $\inf_n\operatorname{Var}S_n/n>0$ follows from a one-sided adjacent-block covariance bound (NC$_\gamma$) with $\gamma<1/4$ and one scale, which `R19` supplies at directions of curvature; the Brownian limit with $0<\sigma_B<\infty$ at the diagonal follows from Gordin's condition. Numerically the adjacent covariance is negative and of order $\log n$ at the diagonal ([report](neon-open-questions/homogenization-lower/REPORT.md)).
+    - Referees: T1 running ([checks](../../checks/README.md#result-22)).
+    - Caveat: neither hypothesis is proved for any non-integrable law; directions of curvature exist only by arXiv:2611.33433v1.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
 
