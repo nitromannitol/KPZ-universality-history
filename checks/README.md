@@ -55,6 +55,7 @@ Registry: `R18`.
 | 2026-12-06 | [2026-12-06-h2-only-delta-check-2.md](2026-12-06-h2-only-delta-check-2.md) | The nine repairs | `91b8305` | Every claim accepted; two wording repairs |
 | 2026-12-06 | [2026-12-06-h2-only-delta-check-3.md](2026-12-06-h2-only-delta-check-3.md) | The two repairs | `9f5fb8a` | Every claim accepted, no remaining issue; `R18` REFEREED |
 | 2026-12-06 | [2026-12-06-h2-only-fix-check.md](2026-12-06-h2-only-fix-check.md) | The author's fixes: mixing examples for Theorem 4(2) and 4(4), the characterization in Theorem 3(3) | `9fa5f73` | Every fix accepted after seven minor repairs; results 10 and 9 stand |
+| 2026-12-06 | `2026-12-06-h2-only-fix-check-2.md` | The seven minor repairs of the fix check | `1aa3e82` | Running |
 
 ## Result 11
 
@@ -86,7 +87,7 @@ Registry: `R28`.
 |---|---|---|---|---|
 | 2026-12-06 | [2026-12-06-all-n-variance-part-1-referee.md](2026-12-06-all-n-variance-part-1-referee.md) | Lemmas 2.1 and 3.1 and Theorems 1 and 2 of `all-n-variance/REPORT.md` | `91b8305` | Every mathematical claim accepted, several after minor repairs; the evaluative wording of the summaries rejected |
 | 2026-12-06 | [2026-12-06-all-n-variance-part-2-referee.md](2026-12-06-all-n-variance-part-2-referee.md) | Theorem 3, and a delta check of F1's repairs | `1c6e90f` | F1's claims accepted; Theorem 3, all four parts, accepted after repairs; 14 issues, three major, on the scope of Theorem 3(1) and 3(4) and on summaries |
-| 2026-12-06 | `2026-12-06-all-n-variance-delta-check.md` | F2's repairs and the fixes of F1's issues 1 and 2 | `cd00e94` | Running |
+| 2026-12-06 | [2026-12-06-all-n-variance-delta-check.md](2026-12-06-all-n-variance-delta-check.md) | F2's repairs and the fixes of F1's issues 1 and 2 | `cd00e94` | Every claim of F1 and F2 stands, the new comparison of F1's issue 1 included; one major issue, Remark 2.1 claims the exponent cannot be improved within the method; nine minor |
 
 ## Result 14
 
@@ -96,6 +97,7 @@ Registry: `R29`.
 |---|---|---|---|---|
 | 2026-12-06 | [2026-12-06-busemann-upper-part-1-referee.md](2026-12-06-busemann-upper-part-1-referee.md) | Theorems 1 and 2 of `busemann-upper/REPORT.md` | `f14572a` | Every claim accepted after repairs; four major issues: the definition of $L_F$ fails for laws with gaps in the support, (U2) is proved only for $\alpha\in(1/2,1)$, one unstated reliance on the preprint, and (BU2) is a known identity |
 | 2026-12-06 | [2026-12-06-busemann-upper-part-2-referee.md](2026-12-06-busemann-upper-part-2-referee.md) | Theorems 3 and 4 | `f14572a` | Every claim accepted after repairs; 26 issues, eight major, among them the induction in Obstruction 5, the scope of Obstructions 2 and 4, and an overstated summary of Theorem 3(3) |
+| 2026-12-06 | `2026-12-06-busemann-upper-delta-check.md` | H1's and H2's repairs and the author's fixes of their major issues | `1aa3e82` | Running |
 
 ## Result 15
 
@@ -105,7 +107,8 @@ Registry: `R30`.
 |---|---|---|---|---|
 | 2026-12-06 | [2026-12-06-perturbed-exp-part-1-referee.md](2026-12-06-perturbed-exp-part-1-referee.md) | Section 1 and Theorem 1 of `perturbed-exp/REPORT.md` | `0f8e384` | Accepted after repairs, the existence of Busemann limits for Gaussian weights without a lower bound included; one major issue, an identification step, with the repair written out |
 | 2026-12-06 | [2026-12-06-perturbed-exp-part-2-referee.md](2026-12-06-perturbed-exp-part-2-referee.md) | Lemmas 2.1, 3.1 and 4.1, Theorems 2 and 3 and Remark 3.1 | `0f8e384` | Every claim accepted after repairs; one major issue, Remark 3.1 claims more than its assumption gives |
-| 2026-12-06 | `2026-12-06-perturbed-exp-delta-check.md` | G1's and G2's repairs and the new proof in Remark 3.1 | `cd00e94` | Running |
+| 2026-12-06 | [2026-12-06-perturbed-exp-delta-check.md](2026-12-06-perturbed-exp-delta-check.md) | G1's and G2's repairs and the new proof in Remark 3.1 | `cd00e94` | Every claim accepted, the new conditional statement in Remark 3.1 included; ten minor repairs, no major |
+| 2026-12-06 | `2026-12-06-perturbed-exp-delta-check-2.md` | The ten minor repairs | `1aa3e82` | Running |
 
 ## Result 16
 
@@ -113,5 +116,5 @@ Registry: `R31`.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-06 | `2026-12-06-coalescence-exit-part-1-referee.md` | Theorems 1 and 2 of `coalescence-exit/REPORT.md` | `f1fe998` | Running |
-| 2026-12-06 | `2026-12-06-coalescence-exit-part-2-referee.md` | Theorems 3 and 4 | `f1fe998` | Queued |
+| 2026-12-06 | [2026-12-06-coalescence-exit-part-1-referee.md](2026-12-06-coalescence-exit-part-1-referee.md) | Theorems 1 and 2 of `coalescence-exit/REPORT.md` | `f1fe998` | Every claim accepted after repairs; two major issues, a gap in Step 2 of Theorem 2 and a false rate in Theorem 2(3); 23 issues |
+| 2026-12-06 | `2026-12-06-coalescence-exit-part-2-referee.md` | Theorems 3 and 4 | `f1fe998` | Running |
