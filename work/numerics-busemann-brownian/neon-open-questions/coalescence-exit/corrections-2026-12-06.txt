@@ -1,0 +1,94 @@
+Corrections to work/numerics-busemann-brownian/neon-open-questions/coalescence-exit/REPORT.md
+
+## Round 1, fixes of 2026-12-06 (Referee I1: Verdict, Sections 1 to 3, and Sections 7 and 8)
+Source referee report: checks/2026-12-06-coalescence-exit-part-1-referee.md (Referee I1, Issues 1 to 23, zero fatal issues).
+Date: 2026-12-06
+Scope of edits: Verdict (line 3), Section 1 (line 13), Section 2 (Theorem 1 and proof), Section 3 (Theorem 2 and proof), Theorem 4(1) (line 204 for Issue 11), Section 7 (line 272), and Section 8 (line 280) of coalescence-exit/REPORT.md. Theorem 3, the rest of Theorem 4, and Section 6 were not edited pending Referee I2.
+
+I1 Issue 1 (major), Theorem 2 Step 2 (line 124):
+What was wrong: Claimed $K^*$ is independent of $(G'_{(0,0),(k,m)})_{k\ge 0}$ via `arXiv:1908.09040v3`, Theorem A.1(b), p. 49, at $I=\{y\ge m\}$, which fails because $G'_{(0,0),(k,m)}$ uses row-$m$ weights lying in $I$.
+What we did: Applied Repair 1 using $B^{\xi(t)+}(0,(k,m))\ge G_{(0,0),(k,m-1)}$, which depends only on $\{y\le m-1\}=I^<$ and is therefore independent of $K^*$, and bounded $g(k_i,m)-\mathbb E[G_{(0,0),(k_i,m-1)}]=(g(k_i,m)-g(k_i,m-1))+(g(k_i,m-1)-\mathbb E[G'_{(0,0),(k_i,m-1)}])-m_0\le C'\sqrt{m\log(2m)}$ using concavity $g(k_i,m)-g(k_i,m-1)\le g(k_i/(m-1),1)-(k_i/(m-1))m_0\le C(F,a_0,b_0)$ together with (CE12) for both bounded and Gaussian weights.
+
+I1 Issue 2 (major), lines 3, 106, and 132:
+What was wrong: Stated that $\frac{2+\beta'}{2+2\beta'}$ reaches $3/4$ for $\beta'\ge 2/3$ (at $\beta'=2/3$ it equals $4/5$), and wrote redundant $\max(3/4,\cdot)$ for $\beta\in(0,1/2]$ and $\beta'\in(0,1]$.
+What we did: Corrected to "reaching $O_{\mathbb P}(N^{3/4}(\log N)^{1/4})$ only at $\beta'=1$" and dropped the redundant $\max(3/4,\cdot)$ on lines 3, 106, and 132.
+
+I1 Issue 3 (minor), lines 3 and 106:
+What was wrong: Stated $O_{\mathbb P}(N^{3/4})$ at $\beta=1/2$, whereas (CE15) requires $W\ge W_N=C_W^{\mathrm{sr}}N^{3/4}(\log(4N))^{1/4}$.
+What we did: Specified $O_{\mathbb P}(N^{\xi(\beta)})$ for $\beta\in(0,1/2)$ and $O_{\mathbb P}(N^{3/4}(\log N)^{1/4})$ at $\beta=1/2$ (and similarly at $\beta'=1$).
+
+I1 Issue 4 (minor), line 3:
+What was wrong: Claimed to "determine" conditions under which (CE9) reaches $\alpha>1/2$ rather than giving sufficient hypotheses.
+What we did: Wrote "give sufficient conditions, stated as hypotheses, under which the comparison (CE9), adapted from `arXiv:1911.03792v4`, Lemma 4.6, yields $\alpha>1/2$".
+
+I1 Issue 5 (minor), Theorem 1 Step 1 (line 64):
+What was wrong: Did not justify why $\{j\in\mathbb Z:K_N(j)>k\}$ is nonempty and almost surely bounded below.
+What we did: Added the two-line proof using $K_N(j)\ge j$ (nonempty for all $j>k$) and $T_{e_1}$-stationarity $\mathbb P(K_N(j)>k)=\mathbb P(K_N(0)>k-j)\to 0$ as $j\to-\infty$ together with monotonicity of $j\mapsto K_N(j)$ (almost surely bounded below).
+
+I1 Issue 6 (minor), Theorem 1 Step 1 (line 64):
+What was wrong: Summing over $[\lfloor\rho_* N-W_N\rfloor,\lceil\rho_* N+W_N\rceil]$ can include up to $2W_N+3$ integers.
+What we did: Summed over the at most $2W_N+1$ integers $k$ with $|k-\rho_* N|\le W_N$, on which $\{|K_N(0)-\rho_* N|\le W_N\}$ is supported.
+
+I1 Issue 7 (minor), Theorem 1 attribution (line 60):
+What was wrong: Missing or misplaced locators for dual weights, dual graphs, and Pimentel's non-crossing and lower-bound steps.
+What we did: Cited `arXiv:1404.7786v4`, Remark 4.4, p. 21, for general dual weights; `arXiv:1911.03792v4`, Theorem 3.7(iii), p. 11, and (5.3), p. 28, for exponential dual weights; `arXiv:1908.09040v3`, Section 4.3, p. 22, for dual graphs on $\mathbb Z^{2*}$; and Pimentel, `arXiv:1307.7769v2`, (2.7) to (2.9), pp. 8 to 9, (2.11), p. 10, and Section 2.6, proof of (1.2), p. 10.
+
+I1 Issue 8 (minor), Section 1 (line 13):
+What was wrong: Missing locator for agreement of the extended-space cocycle with $B^{\xi_*}$ at $t_*\in\mathcal D$.
+What we did: Cited `arXiv:2507.08757v2`, Theorem 3.1, Theorem 2.11, Lemma 2.6(c), and uniqueness in Theorem 3.4(c), p. 12.
+
+I1 Issue 9 (minor), Theorem 1(2) (lines 3, 42, 66, and 204):
+What was wrong: "Supported on $[a,b]$" did not explicitly identify $a=\operatorname{ess\,inf}\omega_0$ and $b=\operatorname{ess\,sup}\omega_0$.
+What we did: Defined $a:=\operatorname{ess\,inf}\omega_0<b:=\operatorname{ess\,sup}\omega_0$.
+
+I1 Issue 10 (minor), Theorem 1 Step 2 (line 66):
+What was wrong: Invoked `arXiv:1510.00859v2`, Theorem 5.2(i), without noting that bounded laws satisfy its lower-boundedness hypothesis.
+What we did: Added that bounded laws satisfy the lower-boundedness hypothesis of `arXiv:1510.00859v2`, Theorem 5.2(i), p. 19.
+
+I1 Issue 11 (minor), lines 3, 42, 46, 70, and 204:
+What was wrong: Misnamed the lattice reflection symmetry $\{B^\xi(x,y)\}\stackrel{d}{=}\{B^\xi(-y,-x)\}$ of `arXiv:1404.7786v4`, Remark 4.4, p. 21, as "Pimentel's reflection identity" in `arXiv:1307.7769v2`, (2.3).
+What we did: Cited `arXiv:1404.7786v4`, Remark 4.4, p. 21, as the source of the lattice reflection symmetry question answered for bounded laws by (CE7), and credited `arXiv:1307.7769v2`, Lemma 1, equation (2.3), p. 7, accurately as the Burke property for exponential weights.
+
+I1 Issue 12 (minor), Theorem 1(2), attribution, and Step 2:
+What was wrong: Did not credit Ferguson (1964) and Crawford (1966) for corner dependence of general non-exponential, non-geometric laws.
+What we did: Credited Ferguson (1964) and Crawford (1966) (originals not checked directly, as restated in Ferguson (2000), p. 1), stated the general dependence result covering $\mathcal N(0,1)$ and nondegenerate $\mathrm{Exp}(1)+\varepsilon V$ with the four-line proof via independence of $\omega_0=\min(I,J)$ and $I-J$, and noted that our bounded-law proof from (CE7) is a self-contained special case.
+
+I1 Issue 13 (minor), Theorem 1(3) (line 58):
+What was wrong: Fixed $t_\lambda-t_*=t_*-t_\eta=C_0 N^{-(1-\xi)}$ exactly while requiring $t_\lambda,t_\eta\in\mathcal D$.
+What we did: Replaced by $t_\lambda,t_\eta\in\mathcal D$ chosen with $t_\lambda-t_*$ and $t_*-t_\eta$ in $[C_0 N^{-(1-\xi)},2C_0 N^{-(1-\xi)}]$, noting existence because $(0,1)\setminus\mathcal D$ is at most countable.
+
+I1 Issue 14 (minor), Theorem 2 attribution and Step 1 (lines 108 and 112):
+What was wrong: Cited `../power-variance/REPORT.md`, Step 2 of Theorem 1 / (PV4), for the bounded-law upper-tail MGF instead of `../brownian-limit/REPORT.md`, Lemma 2.2(1), equation (BL6).
+What we did: Cited `../brownian-limit/REPORT.md`, Lemma 2.2(1), equation (BL6), with $c_1:=\frac{1}{2}M_0^2$.
+
+I1 Issue 15 (minor), Theorem 2 attribution and Steps 1 and 2 (lines 108, 112, and 124):
+What was wrong: Cited `arXiv:1003.3852v1`, Section 8.4, p. 43, without citing the Gaussian LSI/transport input.
+What we did: Cited Gozlan and Léonard, `arXiv:1003.3852v1`, Theorem 1.5, p. 6, Corollary 3.4, p. 20, and Corollary 4.4, p. 23, with bounded truncations and Fatou's lemma.
+
+I1 Issue 16 (minor), Theorem 2 attribution and Step 2 (lines 108 and 124):
+What was wrong: In the transversal bound, short segments $\ell\le(C')^2\log(2n)/M_0^2$ fell into the linear tail regime of (PV4), and the Newman–Piza locator was omitted.
+What we did: Handled short segments $\ell\le(C')^2\log(2n)/M_0^2$ by the deterministic bound $|G'_{u,v}-\mathbb E G'_{u,v}|\le M_0\ell\le C'\sqrt{\ell\log(2n)}$, took $C'\ge\sqrt{56}\,M_0$ so larger segments stay in the quadratic regime of (PV4) with probability at most $2(2n)^{-14}$, and cited `arXiv:1511.03262v2`, Theorem 4.11, p. 80, and the sketch of (4.9), pp. 80 to 81.
+
+I1 Issue 17 (minor), lines 3, 13, 21, 37, 50, 58, 60, 78, 93, 108, 110, 124, 126, and 280:
+What was wrong: Used seven coined or mismatched names ("pre-Busemann", "Alexandrov-like", "slab-chopping", "primal tilted-Busemann sandwich", "two-sided stationary ballot"/"stationary sojourn bound", "upper-contact modulus", "coalescence-hit identity"/"Pimentel-type lower bound") and inconsistent notation $B^{\xi(t)}_+$ vs $B^{\xi(t)+}$.
+What we did: Replaced all seven coined names with I1's standard phrasing, unified notation to $B^{\xi(t)+}$ throughout Sections 1 to 3, and removed "addressing all three parts of the task brief" from line 3.
+
+I1 Issue 18 (minor), notation clashes for $M$ and $\alpha$ across Sections 2, 3, and 7:
+What was wrong: $M$ and $\alpha$ were each overloaded with three or more distinct meanings.
+What we did: Renamed $M$ in Step 4 of Theorem 1 to $N_{\mathrm{hit}}$, $M(N)$ in Step 1 of Theorem 2 to $D_{\max}(N)$, $M(2\delta)$ and its exponent $\alpha$ to $\nu_*(2\delta)$ and $\gamma_M$, $\alpha_\pm$ in Step 1 of Theorem 2 and line 272 to $\kappa_\pm$, and $M=\lfloor\tau_1 L\rfloor$ in Step 3 of Theorem 2 to $H_L$.
+
+I1 Issue 19 (minor), lines 3 and 108:
+What was wrong: Claimed (CE13) "upgrades/improves" unrefereed `../busemann-upper/REPORT.md`, Theorem 3(1).
+What we did: Replaced by "for comparison, the unrefereed `../busemann-upper/REPORT.md`, Theorem 3(1), states the exponent $4/5$ for bounded laws".
+
+I1 Issues 20 and 21 (minor), lines 3, 86, 88, 102, 108, and 132:
+What was wrong: Inputs from unrefereed `../all-n-variance/REPORT.md` were not all flagged or named, the cover of $\{|K_N(0)-\rho_* N|>W\}$ needed a one-line justification, and shifting to $[0,M_0]$ and non-use of $\mathbb P(\omega_0=b)<p_c$ were omitted.
+What we did: Flagged `../all-n-variance/REPORT.md` as unrefereed everywhere invoked, listed all used inputs (Lemma 2.1, (AV3) to (AV5), Steps 2 and 3 of its proof, and Step 1 of the proof of Theorem 1), added the one-line justification of the cover $\mathcal O_N\cup\mathcal I_N\cup\mathcal P_N$, noted invariance under shifting to $[0,M_0]$, and noted that $\mathbb P(\omega_0=b)<p_c$ is not used by the parts invoked.
+
+I1 Issue 22 (minor), lines 3 and 86:
+What was wrong: Used "self-contained" evaluatively/inaccurately, and omitted the `arXiv:2507.08757v2` vs `arXiv:1908.09040v3` canonical/extended-space clause from line 3.
+What we did: Deleted "self-contained" on lines 3 and 86, and added the canonical/extended-space clause to line 3.
+
+I1 Issue 23 (minor), Section 8 (line 280):
+What was wrong: Overstated the sufficient condition of Theorem 1(3) as a necessity claim for every argument using (CE5) and (CE9).
+What we did: Replaced with I1's scoped statement restricting necessity of $\xi<3/4$, an upper bound on $\Delta\mu$, and $2\theta\beta(1-\xi)>1/2$ to the sufficient condition of Theorem 1(3) and noting that whether every use of (CE5) and (CE9) needs these is not proved.

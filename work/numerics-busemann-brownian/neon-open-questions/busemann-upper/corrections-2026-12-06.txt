@@ -1,0 +1,178 @@
+Corrections to work/numerics-busemann-brownian/neon-open-questions/busemann-upper/REPORT.md
+
+## Round 1, fixes of 2026-12-06
+Source referee reports: checks/2026-12-06-busemann-upper-part-1-referee.md (Referee H1, Issues 1 to 18, zero fatal issues) and checks/2026-12-06-busemann-upper-part-2-referee.md (Referee H2, Issues 1 to 26, zero fatal issues).
+Date: 2026-12-06
+Scope of edits: Verdict (line 3), Section 1 (line 13), Section 2 (Theorem 1 and proof), Section 3 (Theorem 2, proof, and new Remark 3.1), Section 4 (Theorem 3 and proof), Section 5 (Theorem 4 and proof), Section 6, and Section 8 of busemann-upper/REPORT.md. Section 7 was not edited.
+
+### Referee H1 (Theorems 1 and 2)
+
+H1 Issue 1 (major), lines 3, 19, and 35:
+What was wrong: Line 19 defined $L_F:=\operatorname{ess\,sup}_{g\in\mathbb R}\psi'_F(g)$, which equals $0$ for laws with gaps in their support (such as Bernoulli) rather than the true Lipschitz constant, falsifying (BU6) under the literal definition.
+What we did: Defined $L_F:=\sup_{g\neq g'}|\psi_F(g)-\psi_F(g')|/|g-g'|\in(0,\infty]$, stated that $L_F<\infty$ forces the support of $F$ to be the whole interval $[a,b]$ with atoms allowed and then $\psi'_F\le L_F$ almost everywhere, stated that the two-point and three-point laws of Theorem 1(2) have $L_F=+\infty$, and replaced "bounded Gaussian-quantile derivative" on line 3 by "Lipschitz Gaussian quantile transform $\psi_F$".
+
+H1 Issue 2 (major), line 3:
+What was wrong: The verdict claimed (U2) with $\beta=1-\frac{1}{2\alpha}$ for all $\alpha>1/2$ and omitted $\mathbb P(\omega_0=b)<p_c$ before the variance lower bounds.
+What we did: Wrote "(U2) with $\beta=1-\frac{1}{2\alpha}$ when $\alpha\in(1/2,1)$, with every $\beta<1/2$ when $\alpha=1$, and with $\beta=1/2$ when $\alpha>1$, and under $\mathbb P(\omega_0=b)<p_c$ all-$n$ power-law variance lower bounds".
+
+H1 Issue 3 (major), lines 3, 111, 127, and 169 (plus new Remark 3.1):
+What was wrong: The report claimed that (Mod-$\alpha$) on $(0,1)$ avoids `arXiv:2611.33433v1` for the existence of $t_*\in\mathcal E_{\mathrm{curv}}(F)$ using the proof for $\nu_{\mathrm{ac}}((0,1))>0$, which fails when $\nu_{\mathrm{ac}}=0$.
+What we did: Restricted the non-reliance existence claim to (AC) at lines 3, 111, and 127, stated explicitly that under (Mod-$\alpha$) alone nonemptiness of $\mathcal E_{\mathrm{curv}}(F)$ with $I\subset(0,t_*)$ rests on `arXiv:2611.33433v1`, Theorem 2.1, through `../power-variance/REPORT.md`, Theorem 1(1), rewrote line 127, and added proved Remark 3.1 showing via H1's purely atomic Farey measure $\nu=\sum_{q\ge 2}\sum_{1\le p<q,\gcd(p,q)=1}e^{-q^\beta}\delta_{p/q}$ and continued-fraction convergents $p_n/q_n$ that on general concave functions on $[0,1]$, (Mod-$\alpha$) can hold on $(0,1)$ for every $\alpha\in(\beta,1)$ with $\mathcal E_{\mathrm{curv}}(f)=\emptyset$ (every rational is a corner and every irrational obeys $h_n^{-2}(f(t_*)+f'(t_*)h_n-f(t_*+h_n))\le 4q_{n+1}^2\sum_{q>q_{n+1}}qe^{-q^\beta}\to 0$ along odd $n\ge 3$), while noting that whether (Mod-$\alpha$) for an actual bounded i.i.d. law implies $\mathcal E_{\mathrm{curv}}(F)\neq\emptyset$ without `arXiv:2611.33433v1` remains open.
+
+H1 Issue 4 (major), lines 3, 22 to 30, 51, and 55:
+What was wrong: Line 51 called (BU2) new instead of citing `arXiv:1510.00859v2`, Section 5.2, equation (5.7), p. 21, and omitted `arXiv:1510.00860v3`, p. 17, and `arXiv:1510.00859v2`, Theorem 5.3, p. 20, for measurability of cocycle geodesics on $\Omega$.
+What we did: Attributed (BU2) to `arXiv:1510.00859v2`, (5.7), p. 21, stated that what is new in part 1 is closure of $\Omega_1$ under every finite modification inside $\Lambda_R$ and the threshold representation (BU3), and cited `arXiv:1510.00860v3`, p. 17, and `arXiv:1510.00859v2`, Theorem 5.3, p. 20, at lines 51 and 55.
+
+H1 Issue 5 (minor), lines 22 to 24, 57 to 61, and 71:
+What was wrong: $G'_{u,w}$ in (BU2) was not explicitly restricted to paths staying inside $\Lambda_R$ before $w$, which Case A at line 71 needs to ensure $4\le a\le R$.
+What we did: Defined $G'^{\Lambda_R}_{u,w}$ as the maximum over up-right paths whose vertices other than $w$ all lie in $\Lambda_R$, used it throughout (BU2) and Steps 1 and 2, and noted $4\le a\le\min(w_1,R)\le R$ in Case A.
+
+H1 Issue 6 (minor), lines 13, 22, 55, 83, and 89:
+What was wrong: The Borel event $\Omega_1$ was not constructed to be closed under finite modifications and $B^{\xi_*}$ was not defined outside $\Omega_1$.
+What we did: Fixed one $\xi_*$-directed sequence $v_k=(\lfloor kt_*\rfloor,\lfloor k(1-t_*)\rfloor)$, defined $\Omega_1$ as the Borel set where $\lim_k(G_{x,v_k}-G_{y,v_k})$ exists and is finite for all $x,y\in\mathbb Z^2$, set $B^{\xi_*}=0$ off $\Omega_1$, and proved in Step 1 that $\Omega_1$ is closed under every finite modification via the enclosing-box argument.
+
+H1 Issue 7 (minor), lines 3, 112, and 133:
+What was wrong: Line 133 assumed $\mu_2^+(1/2)=f(1/2)-\frac{1}{2}f'_+(1/2)\le f(1/2)$, which requires differentiability at $1/2$.
+What we did: Proved $\mu_2^\pm(t)\le\lim_{s\uparrow 1/2}\mu_2^+(s)=f(1/2)-\frac{1}{2}f'_-(1/2)\le f(1/2)<b$ for $t\in(0,1/2)$, and replaced "$t\in(0,1/2]$" by "$t\in(0,1/2)$, and $t=1/2$ when $1/2\in\mathcal D$" at lines 3, 112, and 133.
+
+H1 Issue 8 (minor), line 141:
+What was wrong: The set $I=\{(x,y):x\ge L+1\text{ or }y\ge K\}$ contained $(0,K)$, so Theorem 5.2(i) did not give independence of $\mathcal A_{L,K}$ from $\omega_{(0,K)}$.
+What we did: Replaced $I$ by $I':=\{(x,y):x\ge L+1\}\cup\{(x,y):x\ge 1,\ y\ge K\}$, noting that $\mathcal A_{L,K}$ is measurable with respect to cocycle increments at sites of $I'$ and $(I')^<$ contains $[0,L]\times[0,K-1]$ and $(0,K)$.
+
+H1 Issue 9 (minor), lines 51 and 83 to 85:
+What was wrong: Efron–Stein in `arXiv:1511.03262v2`, Lemma 3.2, p. 35, is stated with $\mathbb E[(Z_z-Z)_+^2]$ rather than $\mathbb E[\operatorname{Var}_z F_{R,M}]$.
+What we did: Added the identity $\mathbb E[(Z_z-Z)_+^2]=\frac{1}{2}\mathbb E[(Z_z-Z)^2]=\mathbb E[\operatorname{Var}_z(F_{R,M})]$ by exchangeability of $\omega_z$ and $\omega'_z$.
+
+H1 Issue 10 (minor), lines 51 and 93:
+What was wrong: Pisier's inequality was applied to Lipschitz $F_R$ with an unchecked smooth-function citation.
+What we did: Cited Pisier (1986), Lecture Notes in Math. 1206, pp. 167 to 241, and Bobkov and Volzone, `arXiv:2311.03506v1`, Theorem 1.1, equation (1.2), p. 2 (noting neither checked directly), and gave a direct three-line Gaussian-rotation proof of Pisier's $L^1$ inequality for globally Lipschitz $F_R$ via Fubini's theorem on $X_\theta=g_{\Lambda_R}\cos\theta+g'_{\Lambda_R}\sin\theta$.
+
+H1 Issue 11 (minor), lines 51, 129, 133, and 143:
+What was wrong: Three page/theorem locators were off (`arXiv:1510.00860v3`, Lemma 4.7 on p. 21 not p. 22; `arXiv:1810.03656v5`, Lemma 4.5 on p. 17 not p. 18; directedness of $\Gamma_0^{\mathrm{left}}$ is `arXiv:1510.00860v3`, Theorem 4.3, (4.4), p. 18, and Theorem 2.2(i) via p. 23).
+What we did: Corrected all three locators.
+
+H1 Issue 12 (minor), lines 122, 151, and 159:
+What was wrong: $I=(t_a,t_b)\subset(0,t_*)$ allowed $t_b=t_*$, and (Mod-$\alpha$) was evaluated at $s_r=t_a\notin I$.
+What we did: Shrank $I$ to $(t_a,t'_b)$ with $t'_b:=\frac{1}{2}(t_a+t_b)<t_*$ before applying the stopping index $R_*$, and noted that continuity of $f$ extends the (Mod-$\alpha$) inequality to $t+h=t_a$.
+
+H1 Issue 13 (minor), lines 35 and 81:
+What was wrong: The three-point example assumed a zero boundary condition without verifying positive probability, and the Bernoulli clause implied the support claim might hold.
+What we did: Verified that the Step 2 collar construction applies with $\varepsilon=0$ and $R\ge 6$ to produce $B^{\xi_*}(u,(4,4))=0$ with positive probability for the three-point law, and explicitly noted for the two-point law that integrality rules out strict interior double-crossings without resolving ties at $0$ or $1$.
+
+H1 Issue 14 (minor), lines 17, 107, 109, and 173:
+What was wrong: The text referred to "the task brief" and "Referee D1" in the body, and line 109 left the tandem-queue remark unlabelled.
+What we did: Removed all references to the task brief and to Referee D1 from the body, and explicitly labelled the tandem-queue remark heuristic.
+
+H1 Issue 15 (minor), lines 3, 17, 45, 107, 129, 145, 243, 253, 298, and 340:
+What was wrong: Evaluative or unsupported words ("exact", "matching" without $\mu_2(\xi_*)<b$, "complete the audit", "naive", "elementary", "sharpness", "sharpest").
+What we did: Deleted or replaced every flagged evaluative word, wrote "sufficient" for "exact" on the coalescence threshold, and qualified "matching" by "at directions with $\mu_2(\xi_*)<b$, in particular $t_*\in(0,1/2)$ and $t_*=1/2$ when $1/2\in\mathcal D$".
+
+H1 Issue 16 (minor), lines 340 and 347:
+What was wrong: Line 340 claimed $B^{\xi_*}(0,e_1)\in L^2(\mathbb P)$ suffices for an all-$n$ power-law variance lower bound, omitted the route from $\nu_{\mathrm{ac}}((0,1))>0$ to all-$n$ variance lower bounds, and wrote "to the right of the support of $\nu_{\mathrm{ac}}$" instead of "with $\nu_{\mathrm{ac}}((0,t_*))>0$".
+What we did: Stated explicitly that $B^{\xi_*}(0,e_1)\in L^2(\mathbb P)$ does not by itself suffice for an all-$n$ power-law variance lower bound under any theorem cited here, proved in two lines that $\nu_{\mathrm{ac}}((0,1))>0$ yields a Lebesgue point $t_*\in\mathcal E_{\mathrm{curv}}(F)$ satisfying (S-ann) with $p=1$ and $q=1$ and hence $\operatorname{Var}B^{\xi_*}(0,Ne_1)\ge c'N^\delta$ for every $\delta\in(0,1/6)$ via `../all-n-variance/REPORT.md`, Theorem 2(3), without `arXiv:2611.33433v1`, and corrected the scope phrase to "with $\nu_{\mathrm{ac}}((0,t_*))>0$".
+
+H1 Issue 17 (minor), line 111:
+What was wrong: Theorem 2's header said parts 1 and 2 hold for every direction where $B^\xi$ exists, whereas part 2 is stated only for $t_*\in\mathcal E_{\mathrm{curv}}(F)$.
+What we did: Specified "part 1 for every interior direction where $B^\xi$ exists and part 2 for each fixed $t_*\in\mathcal E_{\mathrm{curv}}(F)$".
+
+H1 Issue 18 (minor), lines 163 and 165:
+What was wrong: Constants $C_1$ (clashing with (BU7)), $C_{\mathrm{cone}}$, and $c_2$ were not explicitly defined.
+What we did: Defined $C'_1:=c_1(S_\gamma/\ell_0)^\alpha$, $C_{\mathrm{cone}}:=\max(104,11+6/\tau_0)M_0(8\rho_*+4)^{2/3}(1+\log_2(8\rho_*+4))^{1/3}$, and $c_2:=\min(c_{\mathrm{def}}^2/(144M_0^2(8\rho_*+6)),\,c_{\mathrm{def}}/(12M_0))$.
+
+### Referee H2 (Theorems 3 and 4)
+
+H2 Issue 1 (major), lines 290 and 294 (Obstruction 5, Step 5):
+What was wrong: The third-stage height count omitted the fitting constraint $\epsilon_j\le d'_{j+1}$, yielding the false bound $Y_j\le(C_2 Y_0)^{2^j}$.
+What we did: Replaced the third-stage count by the explicit recursion tracking both constraints: proved $2\theta_j\le d'_j\le 4\theta_j$, $d'_j/d'_{j+1}\le 2^{2\cdot 3^j+1}$, and $\delta m'_{j+1}\le 3\sigma_0\theta_j$, chose the minimal $L'_j\ge 0$ with $2^{L'_j+1}\ge\max(2^{2\cdot 3^j+1},\,\sigma_0^2 2^{-4\cdot 3^j}Y_j)$, and proved that $b_j:=(\log_2 Y_j)/3^j$ obeys $b_{j+1}\le\max(\frac{2}{3}b_j,\frac{b_j}{3}+\frac{3}{4})$ for all $j\ge J_1(\sigma_0)$, giving $\limsup_j b_j\le 9/8$ and $b_{j_0}\le 2$ for all large $j_0$, so $\frac{1}{2}\log_2 Y_{j_0}\le 3^{j_0}<\frac{4}{3}3^{j_0}-\log_2(96\sigma_0)$ completes the chain.
+
+H2 Issues 2, 3, and 17 (major/major/minor), Obstruction 4 (Theorem 4(4) and Step 4):
+What was wrong: Obstruction 4 claimed all three conclusions of `../all-n-variance/REPORT.md`, Theorem 1, without stating a one-dimensional version or checking anti-concentration for all $n\ge N$; it relied verbatim on unrefereed Section 4 of `../all-n-variance/REPORT.md` for mixing, ergodicity, boundedness, the $\log_2 n$ floor, and (BU24); and $Y_j$ was not explicitly defined.
+What we did: Explicitly defined the Markov chains $(A_j^{(k)},\Theta_j^{(k)})$ with block-phase representation $\Theta_j^{(k)}=\Phi_{\sigma_j^{(k)}}^{(k)}$ and defined $Y_j:=\sum_{k=1}^\infty w_k Z_j^{(k)}$; proved invariance, Doeblin contraction, product mixing, ergodicity, boundedness, the $\frac{1}{128}\log_2 n$ floor, and (BU24) completely self-containedly in Step 4 (removing all reliance on Section 4 of `../all-n-variance/REPORT.md`); stated explicitly the one-dimensional form of all three conclusions of `../all-n-variance/REPORT.md`, Theorem 1, with $B^{\xi_*}(0,ne_1)$ replaced by $n+S_n(I^{(\alpha)})$ including anti-concentration $\le 61/64$ for every $n\ge N$; and proved all three conclusions via the four-range split, elementary cosine anti-concentration, and a suffix-independence bound on mode $k=r-1$ for $n>N_r/4\ge 2M_{r-1}+3$.
+
+H2 Issue 4 (major), lines 3 and 247 (Obstruction 2 scope):
+What was wrong: The justification for why `R14` does not supply $\alpha>1/2$ omitted Theorem 4 of `work/track-3-coalescence/unrestricted-coalescence-lpp.md`, which states exponent $2/3$.
+What we did: Added the exact scope sentence explaining that Theorem 4 of `R14` covers only perturbed exponential weights at targets with $t(z)\le c_0(\delta)\varepsilon^{-3/2}$ and Gaussian weights in thin rectangles, both unbounded laws and finite targets, and qualified line 3 with "for semi-infinite geodesics of a bounded law".
+
+H2 Issue 5 (major), lines 187, 197, and 231 (Theorem 3(3)):
+What was wrong: The line-exit variational identities rested on `../brownian-limit/REPORT.md`, (BL5), and Theorem 3(3) did not state that $K_1$ and $K_2$ exist almost surely.
+What we did: Stated almost sure attainment at finite leftmost $K_1\in\mathbb Z_{\ge 0}$ and $K_2\in\mathbb Z_{\ge n}$ in Theorem 3(3), and inserted the direct self-contained proof in Step 3 from recovery, `arXiv:1510.00859v2`, Section 5.2, equations (5.7) and (5.8), p. 21, $\mu_1-m_0\ge(1-t_*)^2/(2R)>0$ from (BU1), and $T_{e_1}$-ergodicity from Theorem 5.2(i), p. 19.
+
+H2 Issue 6 (major), lines 195 and 231 (Theorem 3(3)):
+What was wrong: The sentence that centered shape differences "match" $n\varepsilon_\mp(\frac{(1-t_*)^2 n}{m})$ was unproved, missing a factor $1-t_*$, and had the wrong sign on the right difference.
+What we did: Replaced it with the exact proved identities in terms of $\theta=\rho_* m-k_0\in[0,1)$, $h_0=\frac{(1-t_*)\theta}{k_0+m}$, $h_+=\frac{(1-t_*)(n-\theta)}{k_0+n+m}$, and $h_-=\frac{(1-t_*)(n+\theta)}{k_0-n+m}$ in both Theorem 3(3) and Step 3.
+
+H2 Issue 7 (minor), line 225 (Theorem 3, Step 2):
+What was wrong: "$t_*+\delta+v\le 1-\frac{3}{4}(1-t_*)$" was false for some admissible $\delta,v$.
+What we did: Replaced it by "$t_*+\delta+v<1-\frac{5}{8}(1-t_*)$" and explicitly verified $\tau_0\ge\frac{3}{8}r_*>\frac{r_*}{4}>v$ for all $m\ge\lceil 2(n+1)/\delta\rceil$.
+
+H2 Issue 8 (minor), line 177 (Theorem 3 header):
+What was wrong: The header claimed part 2 uses $B^{\xi_*}$ from Theorem 3.1(i) and omitted the nonemptiness caveat for $\mathcal E_{\mathrm{curv}}(F)$ in part 3.
+What we did: Restricted the $B^{\xi_*}$ clause to part 3 and added "while nonemptiness of $\mathcal E_{\mathrm{curv}}(F)$ rests on `arXiv:2611.33433v1`, Theorem 2.1, p. 6, without which part 3 may be vacuous".
+
+H2 Issue 9 (minor), line 175:
+What was wrong: Cited Theorem 5.2(iii) for identifying $S_L^+(t)$ with $S_L(t)$ whenever $t\in\mathcal D$ and $B^{\xi(t)}$ exists on $\Omega$.
+What we did: Cited `arXiv:1510.00859v2`, Theorem 5.2(iii), Theorem 6.1, Corollary 6.2, p. 24, and the proof of Theorem 3.1, p. 25, under the condition $\xi(t),\underline\xi(t),\overline\xi(t)\in\mathcal D$.
+
+H2 Issue 10 (minor), line 175:
+What was wrong: $\mu_2^+(t)$ was undefined and measurability of $t\mapsto\widehat{\mathbb E}|S_L^+(t)|$ was unstated.
+What we did: Defined $\mu_2^+(t):=f(t)-tf'_+(t)$ citing Theorem 5.2(ii), equation (5.3), p. 20, and noted Borel measurability of $t\mapsto\widehat{\mathbb E}|S_L^+(t)|$ via Theorem 5.2, p. 19, and Tonelli's theorem.
+
+H2 Issue 11 (minor), line 268:
+What was wrong: Called the $C^1([0,1])$ function of Obstruction 2 a "shape function".
+What we did: Replaced "shape function" by "concave function".
+
+H2 Issue 12 (minor), line 276 (Obstruction 2, Step 2):
+What was wrong: The inequality chain used $\eta_k\le 2^{-256}$ (false for $k=1$) and $\frac{1}{32}x_k+2^{-255}<\frac{1}{2}x_k$ (false for $k\ge 6$).
+What we did: Replaced it by the valid chain for all $k\ge 1$ using $2^{3^k}\ge 3^k+3$, hence $2\eta_{k+1}\le x_k^3$ and $2\eta_k\le\frac{1}{4}x_k$.
+
+H2 Issue 13 (minor), line 243:
+What was wrong: $\mu_1:=3/4$ clashed with $\mu_1=(\nabla g(\xi_*))_1$.
+What we did: Renamed the constant to $c_{\mathrm{UC}}:=3/4$ and identified it as the normalizing constant of `R14`.
+
+H2 Issue 14 (minor), line 247:
+What was wrong: Stated that all of Theorem 2 of `R14` is affected, whereas Part 1 does not use (UC13).
+What we did: Restricted the statement to "parts 2 and 3 of Theorem 2 of unrefereed `R14`".
+
+H2 Issue 15 (minor), line 278 (Obstruction 3, Step 3):
+What was wrong: The cited calculation covered $h\in(0,1/64]$ rather than $(0,1/16)$.
+What we did: Extended from $(0,1/64]$ to $[1/64,1/16)$ by monotonicity with constant $c'_1:=\frac{2}{3}c_1$.
+
+H2 Issue 16 (minor), lines 3 and 252 (Obstruction 3 scope):
+What was wrong: Overstated the direction quantifier, wrote "asymptotics" for "bounds", omitted "through (BU17) to (BU19)", and wrote "conjectural KPZ fluctuations" on line 3.
+What we did: Applied all four wording repairs verbatim.
+
+H2 Issue 18 (minor), line 286 (Obstruction 5, Step 5):
+What was wrong: Wrote $\theta_j=(16\theta_{j+1})^{1/3}$ instead of $(\theta_{j+1}/16)^{1/3}$, and omitted $\theta\in[1/8,1/4]$ in the $C^{1,1/3}$ bound.
+What we did: Corrected the relation to $\theta_j=(\theta_{j+1}/16)^{1/3}$ and added the explicit concavity bound for $\theta\in[1/8,1/4]$.
+
+H2 Issue 19 (minor), line 288 (Obstruction 5, Step 5):
+What was wrong: Called $1/3$ "$s'_0$" instead of $s_0$.
+What we did: Corrected to $s_0=1/3$ and noted the one additional halving-and-crossing stage across $[s_0,s'_0]=[1/3,3/5]$ reaching $s'_0=3/5$ at height $Y_0\ge 1$.
+
+H2 Issue 20 (minor), line 290:
+What was wrong: Claimed an absolute constant $C_0$ independent of $\sigma_0$.
+What we did: Made $\sigma_0$-dependence explicit throughout the rewritten Stage 3 recursion ($\delta m'_{j+1}\le 3\sigma_0\theta_j$, $J_1(\sigma_0)$).
+
+H2 Issue 21 (minor), line 3:
+What was wrong: Called Obstruction 5's chains "zero-threshold".
+What we did: Replaced by "whose every step has deficit at most $\sqrt{y_r}$".
+
+H2 Issue 22 (major), line 3:
+What was wrong: Overstated Theorem 3(3) as "reducing passage-time concentration bounds to $\varepsilon_\pm(n/m)$".
+What we did: Replaced by "a two-endpoint line-exit sandwich (BU15) and (BU16) of $B^{\xi_*}(0,ne_1)$ between differences of finite passage times at random exit columns".
+
+H2 Issue 23 (minor), line 3:
+What was wrong: Reused $[a,b]$, omitted pre-Busemann qualification for Theorem 3(2), omitted part 3 nonemptiness caveat, used evaluative "complete the audit of", and omitted Obstruction 4 scope qualifier.
+What we did: Applied all five repairs on line 3.
+
+H2 Issue 24 (minor), line 197:
+What was wrong: Called (BU15) and (BU16) new.
+What we did: Credited (BU15) and (BU16) as direct consequences of `arXiv:1510.00859v2`, Section 5.2, equations (5.7) and (5.8), p. 21, and exit-point comparison as in `arXiv:1709.05771v3`, Lemma 4.6, p. 28, keeping "new" only for (BU13) and (BU14).
+
+H2 Issue 25 (minor), lines 268 and 274:
+What was wrong: Cited `arXiv:1911.03792v4`, Theorem 2.1 and Corollary 2.4(i), as pp. 4 to 5 instead of pp. 5 to 6.
+What we did: Corrected both locators to pp. 5 to 6.
+
+H2 Issue 26 (minor), lines 3, 340, and 346:
+What was wrong: Dropped Obstruction 4's scope qualifier in Section 8 item 2 and line 3, and wrote "sharpest" and "any one of which suffices" on line 340.
+What we did: Added the full scope qualifier of Obstruction 4 (including the proved one-dimensional form of `../all-n-variance/REPORT.md`, Theorem 1) at lines 3 and 346, deleted "sharpest" and "any one of which suffices", and stated for each target in Section 8 which theorem makes it sufficient.
