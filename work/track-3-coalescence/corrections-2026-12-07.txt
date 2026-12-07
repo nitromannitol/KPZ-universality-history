@@ -1,0 +1,65 @@
+# Corrections to `work/track-3-coalescence/strip-coalescence-lpp.md` (R13)
+
+## Round 1, referee N3 of 2026-12-07
+
+Source referee report: `checks/2026-12-07-track-3-strip-coalescence-referee.md` (Referee N3, 2026-12-07). All 15 issues are addressed below.
+
+1. **Issue 1 (Fatal) — Theorem 3, part 3, strip assertion (lines 33 and 98).**
+   - *What was wrong:* The claimed strip construction with $Z_Q(a,a';b,b') \ge 4(h - 2)M$ is false for every $h \ge 3$ because a cross path can join the lower path inside its own terminal ball, and the referee proved the upper bound $Z_Q(a,a';b,b') \le 8(h - 1) + 2M(\mathbf 1_{\{s(a) = -h\}} + \mathbf 1_{\{s(a') = h\}}) \le 8(h - 1) + 2M$, which is independent of $M$ when $h$ is odd. The original construction also had broken length counts for $L < 4h$.
+   - *What was done:* Replaced the false strip assertion with the exact proved dichotomy in Theorem 3, part 3(a) and 3(b), proved in full in Step 6: (a) proved the referee's upper bound `(SC20)`, its $M$-independent consequence $Z_Q \le 8(h - 1)$ for odd $h$, the short-strip upper bound $Z_Q \le 8h - 6$ for $2h \le L \le 4h - 5$ (since both $g(2h-2)$ and $\alpha(2h-2)$ lie within graph distance $L - (2h - 2) \le 2h - 3$ of $b'$), and by the path-reversing inversion $T(x,y) = (-x,-y)$ the right-end upper bound $8(h-1) + 2M(\mathbf 1_{\{s(b) = -h\}} + \mathbf 1_{\{s(b') = h\}})$ giving $Z_Q \le 8(h-1)$ whenever $h$ is even and $L$ is odd; (b) resolved the open question for even $h \ge 4$ and even $L \ge 4h - 4$ by proving an explicit construction (setting $\omega_v = 0$ outside $J = [2h-2, L-(2h-2)]$, $+M$ on $s \in \{-h,-h+1,h-1,h\}$ in $J$, and $-M$ elsewhere in $J$, with $s(a)=-h, s(a')=-h+2, s(b)=h-2, s(b')=h$) that attains $Z_Q(a,a';b,b') = 2M$, matching the leading $2M$ term of `(SC20)`. Removed the phrase "while proving sharpness of the $2h$ cap scale" from Section 3 and recorded the narrowed strip scope in Section 6 (note for coordinator: `RO-14` second clause should retain only the full-lattice statement and note `(SC20)` for the strip).
+
+2. **Issue 2 (Major) — Theorem 3, part 1 (lines 29 to 30 and 90).**
+   - *What was wrong:* The hypotheses were transcribed incorrectly from `FPP` Result 80, Lemma 3, requiring $\deg_G(x_1) = \deg_G(y_1) = 1$ with pendant edges $e_x, e_y$ instead of $e_x = \{x_1, x_2\}$ and $e_y = \{y_1, y_2\}$; under the leaf hypothesis $w_{e_x}$ and $w_{e_y}$ cancel out of $Q_G$, refuting `(SC6)`.
+   - *What was done:* Corrected the hypotheses of Theorem 3, part 1 to require $e_x := \{x_1, x_2\} \in E$, $e_y := \{y_1, y_2\} \in E$, and connectivity of every pair in $\{x_1, x_2\} \times \{y_1, y_2\}$ in $(V, E \setminus \{e_x, e_y\})$, so that `(UF88)` and `(UF89)` of `FPP` Result 80, Lemma 3 apply and `(SC17)` proves `(SC6)`. Retained the referee's four-cycle counterexample in Theorem 3, part 1 and Step 6 showing that the leaf hypothesis fails in general.
+
+3. **Issue 3 (Major) — Theorem 3, part 2 (lines 31 to 32 and 96).**
+   - *What was wrong:* The threshold $R_0$ was defined as $\max(p_b, q_{b'})$ whenever at least one of $[p_{b'}, p_b]$ and $[q_b, q_{b'}]$ was nondegenerate, which breaks $\{Z_{N+2,k} > 0\} = \{\omega_{u_0} < R_0\}$ on $\{p_b = p_{b'}\} \cap \{q_b < q_{b'} \le \omega_{u_0} < p_b\}$ (and symmetrically). Also $R_0$ takes the value $-\infty$ with positive probability, contradicting $R_0 \in \mathbb R$.
+   - *What was done:* Changed the range to $R_0 \in [-\infty, \infty)$ with the conventions $\Phi(-\infty) := 0$ and $-\infty - z/2 := -\infty$, and redefined $R_0 := \max(\{p_b : p_b > p_{b'}\} \cup \{q_{b'} : q_{b'} > q_b\})$ with $\max \varnothing := -\infty$ in Step 6. Verified all four interval-degeneracy cases directly from `(SC18)` to prove $\{Z_{N+2,k} > 0\} = \{\omega_{u_0} < R_0\}$, $Z_{N+2,k} \le 2(R_0 - \omega_{u_0})_+$, and `(SC7)` on $\{R_0 \le 0\}$.
+
+4. **Issue 4 (Minor) — Theorem 3, part 2, auxiliary formulas (lines 94 and 96).**
+   - *What was wrong:* The displayed integral identity for $\max(u, v+x) - \max(\tilde u, \tilde v+x)$ was false; the tie remark named the crossed pair instead of the parallel pair; and $A_{b'} = -\infty, p_{b'} = -\infty$ at $k = 1$ was unstated.
+   - *What was done:* Replaced the integral identity with the direct one-line derivation from $\max(A, C + x) = C + x + (A - C - x)_+$ with $(-\infty)_+ := 0$; explicitly stated the convention $L(u,v) = -\infty$ for unreachable pairs in Section 1 and $A_{b'} = p_{b'} = -\infty$ at $k = 1$ in Step 6; corrected the tie remark to name the parallel pairs $\Gamma((2,0),b) \cap \Gamma(u_0,b') \neq \varnothing$ (for $k \ge 2$) and $\Gamma(u_0,b) \cap \Gamma((0,2),b') \neq \varnothing$.
+
+5. **Issue 5 (Major) — Theorem 3, part 3, full-lattice assertion (lines 33 and 98).**
+   - *What was wrong:* No valid proof was given ("follows identically" referred to the failed strip argument), and negative integers $r$ were not excluded.
+   - *What was done:* Restricted $r$ to integers $0 \le r \le n - 2$ in Theorem 3, part 3(c) and inserted the complete proof in Step 6, establishing the exact value $Z(a,a';b,b') = 4(n - r)M$.
+
+6. **Issue 6 (Major) — Section 6, items 1 and 2 (lines 104 to 106), and scope of `RO-14`.**
+   - *What was wrong:* Both items were claimed as "ruled out by proved bounds", whereas item 1 only proved `(SC5)` (the claim that every curvature-free scheme requires $\Delta \asymp h$ and $a \ge 3$ is heuristic), item 2 had no proof and used an undefined symbol $\mu_h$, and neither item covered random/event-dependent transformations or $o(h)$ buffer losses.
+   - *What was done:* Rewrote Section 6 to state the exact proved scope of item 1 (Proposition 2 gives $\|\eta\|_2^2 \ge \lfloor h/2 \rfloor \Delta^2 / m$ for deterministic $\eta$, so Step 3's $\Delta > 2K_0 = 20(h+1)$ forces $m \ge \frac{400}{3C_2}h(h+1)^2$) and explicitly mark the broader claim as heuristic and note that random/event-dependent maps and $o(h)$ buffer losses are not excluded; defined $\mu_{h,m} := m^{-1}\mathbb E[\omega(\Gamma_Q(a_-,b_-) \cap C^\circ)]$ and labeled item 2 heuristic; added item 3 recording the proved narrowed scope of terminal-neighborhood domination in Theorem 3, part 3. (Note for coordinator: `RO-14` in `RULED-OUT.md` and the `R13` line in `RESULTS.md` should be updated to reflect these narrowed scopes.)
+
+7. **Issue 7 (Major) — Attribution in Section 3 (line 37).**
+   - *What was wrong:* "All parts of Theorem 1, Proposition 2, and Theorem 3 are new" overstated novelty: Theorem 1, part 1 is standard, Theorem 3, part 1 adapts `FPP` Result 80, Lemma 3, and the cubic strip window exponent $3$ is also obtained in undirected first-passage percolation by the same architecture in the companion `FPP` working notes of 2026-12-06.
+   - *What was done:* Rewrote Section 3 to attribute Theorem 1, part 1 as standard, state that Theorem 3, part 1 is a half-Gaussian variant of `FPP` Result 80, Lemma 3 (`(UF87)` to `(UF89)`), record the companion `FPP` working notes dated 2026-12-06 (`Cubic-Strip-Geodesic-Coalescence-Window-Dot-20261206.md` and `Cubic-Strip-Coalescence-For-Continuous-And-Mixed-Laws-Dot-20261206.md`, unrefereed), state that the reduction from exponent $8$ to $3$ comes from the median comparison and off-path change of measure rather than directedness, and isolate the features specific to the directed setting (no vertical seams, one common vertex for all crossings, explicit prefactors, signed weights).
+
+8. **Issue 8 (Minor) — Step 1 (line 50).**
+   - *What was wrong:* The hypothesis wrote "$s(b') \le s(b)$" instead of "$s(b) \le s(b')$", and reachability of all four pairs was not explicitly required in that paragraph.
+   - *What was done:* Fixed the inequality to $s(b) \le s(b')$, explicitly required mutual reachability of all four pairs, noted reachability inside $S_{[t_0,t_1],h}$ whenever $|s(v) - s(u)| \le t_1 - t_0$ and $|s(u)|, |s(v)| \le h$, and added the convention $L = -\infty$ for unreachable pairs in Section 1.
+
+9. **Issue 9 (Minor) — `(SC11)` (line 63).**
+   - *What was wrong:* The stated monotonicity reason ("strictly decreasing in $h \ge 1$ because $\frac{9}{4} > 2\log 2$") was false because the first term increases from $h=1$ to $h=2$.
+   - *What was done:* Replaced with the direct evaluation at $h=1$ ($< 0.0738$) and $h=2$ ($< 0.0677$) and the upper bound $f_1(h) + f_2(h)$ via $H^2/h > h + 2$ for $h \ge 3$, proving strictly decreasing consecutive ratios ($\le 5e^{-9/4} < 1$ and $\le \frac{5}{4}e^{-1} < 1$) and $f_1(3) + f_2(3) < 0.056 < 0.075$.
+
+10. **Issue 10 (Minor) — `(SC12)` (line 65).**
+    - *What was wrong:* "Again maximized at $h=1$" lacked an argument.
+    - *What was done:* Added the explicit consecutive-term ratio bounds $\frac{h+2}{h+1}\cdot 4e^{-11/4} \le 6e^{-11/4} < 1$ and $\frac{h+2}{h+1}e^{-7/4} \le \frac{3}{2}e^{-7/4} < 1$ for $h \ge 1$, plus the $h=1$ evaluation $8e^{-25/4} + 8e^{-17/4} < 0.1296 < 0.130$.
+
+11. **Issue 11 (Minor) — `(SC15)` (line 82).**
+    - *What was wrong:* The intermediate inequality $\frac{1}{2}H 2^{2h} e^{-9H/4} \le 2 e^{-9/2}$ was false at $h=1$ and $h=2$.
+    - *What was done:* Replaced with the proved bound $\le 4 e^{-9/2} < 1/2$, justified by the consecutive-term ratio $\le 6e^{-9/4} < 1$ and evaluation at $h=1$; also added the analogous consecutive-term ratio justification ($\le 6e^{-11/4} < 1$, maximum $8e^{-11/2} < 2$ at $h=1$) for the Perturbed Exponential cap bound in Step 4.
+
+12. **Issue 12 (Minor) — Placement of slabs (lines 76, 78, and 82).**
+    - *What was wrong:* Slabs starting at odd levels are not translates ("copies") of $S_{[0,L_1],h}$, and the note did not explain why slab coalescence implies full-strip coalescence.
+    - *What was done:* Parameterized Steps 2 and 3 over arbitrary starting levels $t_0 \in \mathbb Z$, explicitly noting parity independence of $t_0$; added the restriction argument showing that every crossing geodesic of $Q$ restricts to a crossing geodesic of any sub-slab $S_{[a',b'],h} \subset Q$; applied both explicitly to $S_{[2h+1,L],h}$ in Step 4.
+
+13. **Issue 13 (Minor) — Harris's inequality (lines 37, 72, and 110).**
+    - *What was wrong:* The locator `[Harris 1960, Theorem 4.1]` did not match secondary sources and Harris (1960) was stated for two-valued variables, whereas Step 3 requires finite product measures of real-valued coordinates.
+    - *What was done:* Removed the unverified locator and included the short self-contained inductive proof of positive association for finite product measures on $\mathbb R^d$ (reducing via Fubini's theorem to the one-dimensional copy argument) in Step 3, attributing the Boolean case to Harris (1960) and general real-valued association to Esary, Proschan, and Walkup (1967) in Section 3 without unverified theorem numbers.
+
+14. **Issue 14 (Minor) — Scope of the perturbed law (lines 5 and 14).**
+    - *What was wrong:* Theorem 1 was restricted to $\varepsilon \in [0,1]$ and variance proxy $1$, narrower than the Perturbed Exponential testbed of `AGENTS.md` (arbitrary fixed $\varepsilon > 0$ and arbitrary bounded or Gaussian $V$).
+    - *What was done:* Extended Theorem 1 and Steps 2 to 4 to every $\varepsilon \ge 0$ and every subgaussian perturbation $V_v$ with finite variance proxy $\sigma_V \ge 0$ by introducing $S_\varepsilon := \max\{1, \sqrt{(2 + \varepsilon^2 \sigma_V^2)/3}\}$, $\theta_\varepsilon := 1/(2S_\varepsilon)$, and $W_h^\varepsilon := 21 \lceil 60025 S_\varepsilon^2 \rceil H^3$, preserving all original constants identically when $\varepsilon \in [0,1]$ and $\sigma_V \le 1$.
+
+15. **Issue 15 (Minor) — Wording and background citations (lines 9, 16, and 27).**
+    - *What was wrong:* Line 16 wrote "the probability that two crossing geodesics of $Q$ fail to share a vertex"; line 9 cited `Seppäläinen 2009, Section 2` (which does not exist) and the unobtained `Martin 2006`; Theorem 3 was prematurely labeled `(proved)` before repairs.
+    - *What was done:* Changed line 16 to "the probability that the crossing geodesics of $Q$ have no common vertex"; replaced the background citations with checked sources `[Martin 2004, Section 2]` (`arXiv:math/0301055v4`, checked in `sources/martin_shape.pdf`) and `[Seppäläinen 2009, Chapter 1, Section 1.1]` (downloaded and checked in `sources/seppalainen_cgm_2009.pdf`, recorded in `sources.md`); kept Theorem 3 labeled `(proved)` now that all parts are proved after repairing Issues 1 to 5.
