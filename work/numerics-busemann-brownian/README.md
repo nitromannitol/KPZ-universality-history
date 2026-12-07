@@ -15,7 +15,7 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d8`, `lpp-referee-l2`, `lpp-referee-m1` | [checks/](../../checks/README.md) | Delta check of result 8; L2 on result 18; M1 on result 19. Queue: M2 on result 19; delta checks of results 18 and 19; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:56, 02:25 and 02:58 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d8`, `lpp-referee-m1`, `lpp-referee-m2` | [checks/](../../checks/README.md) | Delta check of result 8; M1 and M2 on result 19. Queue: delta checks of results 18 and 19; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:56, 02:58 and 03:25 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -95,11 +95,11 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Caveat: (H2) is not proved for any testbed; some parts at every interior direction rest on arXiv:2611.33433v1.
 
 18. **Proved by an agent, partly conditional; not refereed (`R33`).** (H2) is not reached for any primary testbed. Proved instead: for Testbeds 1A and 1B the shift $\phi(\varepsilon)$ of the diagonal shape is convex with two-sided quadratic bounds, every comparison with an affine exponential law from above fails beyond $m\asymp\varepsilon^{-3}$, and each of the three routes tried fails at a named step ([h2-testbed/REPORT.md](neon-open-questions/h2-testbed/REPORT.md)).
-    - Referees: L1 accepted Theorems 1 and 2 after repairs, one major; L2 is checking Theorems 3 and 4 ([checks](../../checks/README.md#result-18)).
+    - Referees: L1 and L2 accept every claim after repairs, three major issues; a delta check follows the repairs ([checks](../../checks/README.md#result-18)).
     - Caveat: (H2), needed by `R17` for the Brownian limit, stays open.
 
 19. **Proved by an agent, partly conditional; not refereed (`R34`).** (H1) is not reached for any non-integrable law. Conditional on (AC), that the curvature measure of the shape has a nonzero absolutely continuous part, the increments have correlations $O(k^{-1/4+o(1)})$ and $\operatorname{Var}S_n=O(n^{7/4+o(1)})$ at almost every direction where its density is positive, without `arXiv:2611.33433v1`; three other routes fail at named steps ([h1-testbed/REPORT.md](neon-open-questions/h1-testbed/REPORT.md)).
-    - Referees: M1 checking Theorem 1, M2 queued ([checks](../../checks/README.md#result-19)).
+    - Referees: M1 checking Theorem 1, M2 checking Theorems 2 to 4 ([checks](../../checks/README.md#result-19)).
     - Caveat: (AC) is not known for any non-integrable law; with `R19`, Theorem 3, it would give the power-law variance lower bound for every large $n$.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.

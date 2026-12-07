@@ -181,7 +181,7 @@ Registry: `R33`.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-h2-testbed-part-1-referee.md](2026-12-07-h2-testbed-part-1-referee.md) | Theorems 1 and 2 of `h2-testbed/REPORT.md` | `8ff66d4` | Every claim accepted after repairs; one major issue, a step of Theorem 1(3) whose event does not force the stated sign; 14 issues |
-| 2026-12-07 | `2026-12-07-h2-testbed-part-2-referee.md` | Theorems 3 and 4 | `8ff66d4` | Running |
+| 2026-12-07 | [2026-12-07-h2-testbed-part-2-referee.md](2026-12-07-h2-testbed-part-2-referee.md) | Theorems 3 and 4 | `8ff66d4` | Every claim accepted after repairs; two major issues, both on scope: the necessity, not sufficiency, of a concentration exponent in Theorem 3, and "all" inequalities in Theorem 4(1); 18 issues |
 
 ## Result 19
 
@@ -190,4 +190,4 @@ Registry: `R34`.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | `2026-12-07-h1-testbed-part-1-referee.md` | Theorem 1 of `h1-testbed/REPORT.md`, conditional on (AC) | `f2aae22` | Running |
-| 2026-12-07 | `2026-12-07-h1-testbed-part-2-referee.md` | Theorems 2, 3 and 4, the obstructions | `f2aae22` | Queued |
+| 2026-12-07 | `2026-12-07-h1-testbed-part-2-referee.md` | Theorems 2, 3 and 4, the obstructions | `f2aae22` | Running |

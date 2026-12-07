@@ -2,9 +2,9 @@
 
 Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
 
-## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 03:05 EST)
+## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 03:30 EST)
 
-- **Running.** Three referees: the delta check of result 8 (`R27`) since 01:56, L2 on result 18 (`R33`) since 02:25, M1 on result 19 (`R34`) since 02:58. Worker `lpp-neon` since 03:00 on [shape-ac/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/shape-ac/PROMPT.md): condition (AC), or one direction of two-sided quadratic contact, for the shape of one non-integrable law.
+- **Running.** Three referees: the delta check of result 8 (`R27`) since 01:56, resumed at 03:25 after a lost connection; M1 on result 19 (`R34`) since 02:58; M2 on result 19 since 03:25. Worker `lpp-neon` since 03:00 on [shape-ac/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/shape-ac/PROMPT.md), with L2's repairs to result 18 queued.
 - **Next, up to three referees at once ([addendum](notes/2026-12-06-supervisor-addendum-referee-all.md)).** I1 and I2 on result 16 (`R31`), briefs ready; a delta check of result 15 after G2's repairs; delta checks after F2, H1 and H2; then the older study claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3.
 - **Refereed.** `R16` to `R20` and `R26` on 2026-12-06; `R29` (result 14, partly conditional), `R30` (result 15, `R19` for perturbed exponential and Gaussian weights) `R28` (result 13, partly conditional) `R31` (result 16, partly conditional), `R32` (result 17, the refereed results on the primary testbeds), the lemma of `R23`, `R24` (conditional on (KT1)) and the proved claims of `R25` on 2026-12-07; minor repairs pending are noted in RESULTS.md.
 - **Under refereeing.** Result 13, sharper two-scale bounds; result 14, the power law for every large $n$ from a coalescence exponent above $1/2$; result 15, `R19` for perturbed exponential and Gaussian weights. Referee G1 accepted in result 15 that Busemann limits exist for Gaussian weights without a lower bound, by arXiv:1908.09040v3, Theorem A.1(l); once refereed, this removes the Gaussian caveat on `R16` and `R17`.
@@ -59,6 +59,8 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 4, `R24` | Hypothesis of the conditional one-point statement given in words with two readings (K3, major) | fixed; accepted by the delta check |
 | 4, `R24` | Two statements of the plan labeled proved are citations or mixed (K3) | fixed; accepted by the delta check |
 | 18, `R33` | Theorem 1(3), Step 5: the event does not force the stated sign (L1, major) | fix written, under check after L2 |
+| 18, `R33` | Theorem 3 summarized as isolating a sufficient input where it proves only necessity (L2, major) | open, repair queued |
+| 18, `R33` | Theorem 4(1) claims "all" inequalities of `R20` where it checks a named family (L2, major) | open, repair queued |
 
 - **Note.** The Claude login on suna expires around 2026-12-08; it needs `/login` before then, or the supervisor and referees stop.
 
@@ -185,3 +187,4 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **02:25 EST:** L2 on result 18 and a delta check of the repairs to results 3, 4 and 5 launched. Worker sent the repairs of results 17 and 18.
 - **02:36 to 02:45 EST:** the delta check of results 3, 4 and 5 finds every earlier claim standing and no major issue, eleven minor repairs, which the worker applied at once: `R24` REFEREED, conditional on (KT1). The worker finished the (H1) task (result 19, `R34`, unrefereed): (H1) not reached; conditional on (AC), correlation decay $k^{-1/4}$ and $\operatorname{Var}S_n\le Cn^{7/4}$; obstructions to three routes. Frozen at `f2aae22`.
 - **02:58 EST:** M1 on result 19 launched; a first launch at 02:57 started before its brief file existed and was closed within a minute, before it wrote anything. **03:00 EST:** worker restarted on [shape-ac/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/shape-ac/PROMPT.md), since (AC) is now the single missing input for the power-law variance bound for every large $n$.
+- **03:24 EST:** L2 accepts every claim of Theorems 3 and 4 of result 18 after repairs, two major issues on scope; with L1, every claim of result 18 is accepted, three major issues in all, sent to the worker. M2 on result 19 launched. The delta check of result 8 had stopped on a lost API connection after auditing most of the repairs; resumed with a typed message.
