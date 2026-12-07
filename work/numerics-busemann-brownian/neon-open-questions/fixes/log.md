@@ -91,3 +91,10 @@
 - Read `checks/2026-12-06-perturbed-exp-delta-check.md` (accepted with 0 fatal, 0 major, 10 minor issues) and applied all 10 minor repairs verbatim to `../perturbed-exp/REPORT.md`, logging `Round 4, delta check of 2026-12-06` in `../perturbed-exp/corrections-2026-12-06.txt`.
 - Read `checks/2026-12-06-all-n-variance-delta-check.md` (accepted with 0 fatal, 1 major, 9 minor issues; both Theorem 3(1)(b) and Theorem 3(4)(a) accepted) and applied all 10 repairs (Remark 2.1 volume lower bound and heuristic split, left endpoint $H_r/(4-q_r)$ and $\log_2\log_2 m_r\ge 1/q_r$ in Theorem 3(4)(a), explicit converse definitions, $C_{\mathrm{sep}}=1$ and $C'_{\mathrm{sep}}=(\delta_1^{\mathrm{sr}})^{3/4}$, Section 4 notation clash renames, and Section 6 residues) to `../all-n-variance/REPORT.md`, logging `Round 3, delta check of 2026-12-06` in `../all-n-variance/corrections-2026-12-06.txt`.
 - Updated `fixes/REPORT.md` status and delta-check readiness log; returning to write `../testbeds-refereed/REPORT.md`.
+
+
+## 2026-12-07 00:12 EST — Second check repairs for Result 15 (`perturbed-exp`) and Result 10 (`h2-only`)
+
+- Read `checks/2026-12-06-perturbed-exp-delta-check-2.md` (Result 15 accepted with 0 fatal, 0 major, 1 minor wording issue on line 14). Applied both parts of Issue 1 verbatim to `../perturbed-exp/REPORT.md` and appended `Round 5, second delta check of 2026-12-07` to `../perturbed-exp/corrections-2026-12-06.txt`.
+- Read `checks/2026-12-06-h2-only-fix-check-2.md` (Result 10 accepted with 0 fatal, 0 major, 5 minor issues). Downloaded `arXiv:math/0511078v1` (`bradley_2005_mixing.pdf`, SHA-256 `8ac44a47...`) and `arXiv:2411.03528v1` (`bradley_2024_boundary.pdf`, SHA-256 `88aa9014...`) into `../sources/`, verified all locators directly, added two rows to `../sources.md`, applied all 5 minor repairs verbatim to `../h2-only/REPORT.md` and `../h2-only/corrections-2026-12-06.txt` (updating Round 6 and appending `Round 7, second fix check of 2026-12-07`).
+- Updated `fixes/REPORT.md`. Completed `../testbeds-refereed/REPORT.md` and `../testbeds-refereed/log.md`.
