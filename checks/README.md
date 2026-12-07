@@ -32,8 +32,8 @@ Registry: `R9` to `R12`. Author paused since 2026-11-19; repairs by the worker.
 | 2026-12-07 | [2026-12-07-track-2-delta-check.md](2026-12-07-track-2-delta-check.md) | The repairs of N2, by the worker | `091281f` | The modulus holds with $\gamma_0\ge2^{-2217560}$, new as far as the referee found; no major issue; ten minor; `R9` REFEREED |
 | 2026-12-07 | [2026-12-07-track-2-concavity-referee.md](2026-12-07-track-2-concavity-referee.md) | `concavity-modulus.md`, `R10` | `dacc9a6` | Theorems 1 and 3 and Proposition 2 accepted after repairs; Theorem 1.1 known from `arXiv:2611.33433v1` and the literature; scope of `RO-12` and `RO-13` too broad; seven major |
 | 2026-12-07 | [2026-12-07-track-2-wandering-referee.md](2026-12-07-track-2-wandering-referee.md) | `wandering-and-lower-bounds.md`, `R11` and `R12` | `dacc9a6` | The mathematics of Theorems 1 to 4 accepted after repairs; novelty rejected for part of the ranges, the Newman–Piza mechanism unattributed; four major |
-| 2026-12-07 | `2026-12-07-track-2-concavity-delta-check.md` | The repairs of Q1 to `concavity-modulus.md`, `R10` | `ed00395` | Running |
-| 2026-12-07 | `2026-12-07-track-2-wandering-delta-check.md` | The repairs of Q2 to `wandering-and-lower-bounds.md`, `R11` and `R12` |  | Queued |
+| 2026-12-07 | [2026-12-07-track-2-concavity-delta-check.md](2026-12-07-track-2-concavity-delta-check.md) | The repairs of Q1 to `concavity-modulus.md`, `R10` | `ed00395` | Every claim stands with its label; no major issue; eleven minor; `R10` REFEREED; text for `RO-12` and `RO-13` checked and applied |
+| 2026-12-07 | `2026-12-07-track-2-wandering-delta-check.md` | The repairs of Q2 to `wandering-and-lower-bounds.md`, `R11` and `R12` | `9489e99` | Running |
 
 ## Track 3
 
@@ -46,8 +46,9 @@ Registry: `R13` to `R15`. Author paused since 2026-11-19; repairs by the worker.
 | 2026-12-07 | [2026-12-07-track-3-unrestricted-referee.md](2026-12-07-track-3-unrestricted-referee.md) | `unrestricted-coalescence-lpp.md`, `R14` | `a94fafc` | Proposition 1 and Theorem 2(1) accepted; Theorem 2(2) and 2(3), the main claim, rejected, fatal at Step 3; Theorem 3 rejected as proved; Theorem 4 rejected, fatal at (UC18); the refereed `R31` proves a coalescence tail of the same order |
 | 2026-12-07 | [2026-12-07-track-3-profile-referee.md](2026-12-07-track-3-profile-referee.md) | `profile-increments-lpp.md`, `R15` | `dacc9a6` | Theorem 1(1), 1(2), Proposition 2 and Theorem 3(1) accepted after repairs; the example of Theorem 1(3), behind `RO-16`, fails, fatal; (PI4) proved only after the referee's repair; an exit-point step unproved; eight major |
 | 2026-12-07 | [2026-12-07-track-3-final-check.md](2026-12-07-track-3-final-check.md) | Round 2 of `strip-coalescence-lpp.md`, `R13` | `5b7f5d1` | Every claim stands; no major issue; three minor; `R13` REFEREED, an auxiliary result |
-| 2026-12-07 | `2026-12-07-track-3-unrestricted-delta-check.md` | The repairs of P2 to `unrestricted-coalescence-lpp.md`, `R14` | `7474e51` | Running |
-| 2026-12-07 | `2026-12-07-track-3-profile-delta-check.md` | The repairs of Q3 to `profile-increments-lpp.md`, `R15` | `ed00395` | Running |
+| 2026-12-07 | [2026-12-07-track-3-unrestricted-delta-check.md](2026-12-07-track-3-unrestricted-delta-check.md) | The repairs of P2 to `unrestricted-coalescence-lpp.md`, `R14` | `7474e51` | No fatal issue remains: Theorem 2(2), 2(3) and Theorem 4 now proved, Theorem 3 conditional, all accepted; exponent $1/4$, as `R31`; two major attribution issues; sixteen minor |
+| 2026-12-07 | `2026-12-07-track-3-unrestricted-final-check.md` | Round 2 of `unrestricted-coalescence-lpp.md`, `R14` | `9489e99` | Running |
+| 2026-12-07 | [2026-12-07-track-3-profile-delta-check.md](2026-12-07-track-3-profile-delta-check.md) | The repairs of Q3 to `profile-increments-lpp.md`, `R15` | `ed00395` | The new example of Theorem 1(3) is proved; (EP) proved; no major issue; eleven minor; `R15` REFEREED; text for `RO-15` and `RO-16` checked and applied |
 
 ## Result 3
 

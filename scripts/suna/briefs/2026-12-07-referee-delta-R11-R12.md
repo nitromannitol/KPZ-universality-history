@@ -4,10 +4,10 @@ You are an independent referee in a fresh context. A document of a paused proof 
 
 ## What to read, and what not to read
 
-The version to check is commit `ed00395` of the repository. Read every file below at that commit, with `git show ed00395:<path>`, not from the working tree.
+The version to check is commit `9489e99` of the repository. Read every file below at that commit, with `git show 9489e99:<path>`, not from the working tree.
 
 1. `AGENTS.md`, `writing-style.md`, `README.md` and `RULED-OUT.md` at the repository root; `AGENTS.md` states the baseline, and `notes/2026-11-18-scoping-lpp-vs-fpp.md` states it in detail. Local copies of the two first-passage repositories may exist at `~/Dropbox/Curr_Projects/FPP` and `~/Dropbox/Curr_Projects/Ahlberg-Hoffman`; read only.
-2. `work/track-2-shape-moduli/wandering-and-lower-bounds.md` in full. The changes are `git diff dacc9a6 ed00395 -- work/track-2-shape-moduli/wandering-and-lower-bounds.md`; the agent's list is `work/track-2-shape-moduli/corrections-2026-12-07.txt`.
+2. `work/track-2-shape-moduli/wandering-and-lower-bounds.md` in full. The changes are `git diff dacc9a6 9489e99 -- work/track-2-shape-moduli/wandering-and-lower-bounds.md`; the agent's list is `work/track-2-shape-moduli/corrections-2026-12-07.txt`.
 3. The referee report `checks/2026-12-07-track-2-wandering-referee.md`, at `dacc9a6`. The corrections file may hold rounds for other documents of the folder; read only the round headed "## Round 1, referee Q2 of 2026-12-07".
 4. Every paper the changed lines cite. If it is not in `work/numerics-busemann-brownian/neon-open-questions/sources/`, download it to `~/.cache/lpp-referee-sources/` and say which version you used. You may search the web for literature.
 
