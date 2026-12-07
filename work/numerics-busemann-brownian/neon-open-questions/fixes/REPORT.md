@@ -1,6 +1,6 @@
 # Fixes of referee-identified mistakes
 
-Status: all items 1 to 7 of `fixes/PROMPT.md` are fixed (Items 1 to 6, Item 7(a) `busemann-upper/REPORT.md` accepted in delta check with its 4 minor repairs applied in Round 2, and Item 7(b) `coalescence-exit/REPORT.md` fixed for both Referee I1 in Round 1 and Referee I2 in Round 2). Waiting on Item 8 (`R5` to `R15` issues, not yet sent) and on the checks running since 00:26 at commit `9992d8f` on `nonrandom-fluct`, `power-variance`, `all-n-variance`, and `testbeds-refereed` (all four untouched).
+Status: all items 1 to 7 of `fixes/PROMPT.md`, all four "Before you start" repair rounds of `h2-testbed/PROMPT.md`, and the delta-check repairs for `coalescence-exit/REPORT.md` (Round 3, 16 minor issues, 0 fatal/major) are applied. Frozen pending reports: `../REPORT.md` (K1) and Section 4 of `testbeds-refereed/REPORT.md` (J2).
 
 | Item | Report | Referee issue | State | Where |
 |---|---|---|---|---|
@@ -35,3 +35,8 @@ Status: all items 1 to 7 of `fixes/PROMPT.md` are fixed (Items 1 to 6, Item 7(a)
 - Ready for a delta check: `perturbed-exp/REPORT.md`, items 6(a) and 6(b) (accepted in `checks/2026-12-06-perturbed-exp-delta-check-2.md` with 0 fatal/major issues; Round 5 applied the 1 remaining minor wording repair on line 14).
 - Ready for a delta check: `busemann-upper/REPORT.md`, item 7(a) (accepted in `checks/2026-12-06-busemann-upper-delta-check.md` with 0 fatal/major issues; Round 2 applied all 4 minor repairs).
 - Ready for a delta check: `coalescence-exit/REPORT.md`, item 7(b) (Round 1 fixed Referee I1 Issues 1 to 23; Round 2 fixed Referee I2 Issues 1 to 21).
+- Ready for a final check: `power-variance/REPORT.md`, Round 7 (accepted in `checks/2026-12-06-power-variance-fix-check-2.md` with 0 fatal/major issues; all 8 minor repairs applied).
+- Ready for a delta check: `nonrandom-fluct/REPORT.md`, Round 5 (accepted in `checks/2026-12-06-nonrandom-fluct-fix-check.md` after repairs; all 2 major and 11 minor repairs applied).
+- Ready for a final check: `all-n-variance/REPORT.md`, Round 4 (accepted in `checks/2026-12-06-all-n-variance-delta-check-2.md` with 0 fatal/major issues; all 7 minor repairs applied).
+- Ready for a delta check (Verdict, Sections 1 to 3, 5, and 7): `testbeds-refereed/REPORT.md`, Round 1 (Sections 1 to 3 accepted in `checks/2026-12-06-testbeds-refereed-part-1-referee.md` after repairs; all 1 major and 11 minor repairs applied; Section 4 left untouched while J2 runs).
+- Ready for a final check: `coalescence-exit/REPORT.md`, Round 3 (accepted in `checks/2026-12-06-coalescence-exit-delta-check.md` with 0 fatal/major issues; all 16 minor repairs applied, including deleting the blank line in `../sources.md`).
