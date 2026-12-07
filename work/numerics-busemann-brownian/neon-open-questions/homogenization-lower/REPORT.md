@@ -177,3 +177,10 @@ $$
 \operatorname{Cov}\big(B^{\xi_*}(0,me_1),\,B^{\xi_*}(me_1,(m+n)e_1)\big)\ge-A(m+n)^\gamma\quad\text{for all }m,n\ge1,\ \text{some }\gamma<\tfrac14\,,
 $$
 and, at the diagonal for Theorem 3, Gordin's condition (HL5). Either one, for one bounded law with $\mathbb P(\omega_0=b)<p_c$, would rule out $\sigma_B=0$ there; the second would give the Brownian limit. Neither is known for any non-integrable law, and $I_0\in L^2(\mathbb P)$ is itself open in this generality (Section 1).
+
+## 10. Open items from the supervisor's message of 2026-12-07 (added after the freeze at commit 924cf8c; Sections 1 to 9 unchanged)
+
+Nothing in this section is proved; it lists open items only.
+
+- Open: a proof of (NC$_\gamma$) with $\gamma<1/4$, at one direction of curvature or at the diagonal, for one bounded law such as $\mathrm{Unif}[0,1]$. Candidate mechanisms named by the supervisor (monotonicity or planarity of geodesics, the crossing inequality, an FKG-type argument) were not examined to a conclusion. Heuristic, not checked: for continuous laws the gradients of $S_m$ and $S_{m+n}-S_m$ with respect to the weights, computed in finite volume, have a nonpositive inner product by planarity of geodesics to a common endpoint, which points in the direction opposite to what (NC$_\gamma$) needs and gives no size control; this is not proved here.
+- Open: whether the diagonal is known to lie outside every flat edge of the shape for $\mathrm{Unif}[0,1]$, or for some explicit bounded law with $\mathbb P(\omega_0=b)<p_c$. Proved and cited in Remark 3.0: `arXiv:1404.7786v4`, Theorem 2.10(a), p. 15, gives $g<b$ on $U$ when $\mathbb P(\omega_0=b)<p_c$, which excludes only the percolation flat edge. Not checked: `RESULTS.md`, row R26, records an explicit law at $\mathbb P(\omega_0=b)=p_c$ with the diagonal on no flat edge, which is outside the range $\mathbb P(\omega_0=b)<p_c$ of the primary goal.
