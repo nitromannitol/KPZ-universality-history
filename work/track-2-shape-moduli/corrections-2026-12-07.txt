@@ -1,0 +1,73 @@
+# Corrections to `work/track-2-shape-moduli/differentiability-modulus.md` (R9)
+
+## Round 1, referee N2 of 2026-12-07
+
+Source referee report: `checks/2026-12-07-track-2-differentiability-referee.md` (Referee N2, 2026-12-07). All 17 issues are addressed below.
+
+1. **Issue 1 (Major): Attribution of Theorem 1.1 (lines 6 and 37).**
+   - *What was wrong:* Qualitative differentiability of $g$ on $(0, \infty)^2$ was claimed as new and previously open, whereas it is proved in `[Janjigian–Rassoul-Agha–Seppäläinen 2026b, Theorem 2.1]` (`arXiv:2611.33433v1`, 24 November 2026) under assumptions (A1) to (A3).
+   - *What was done:* Attributed Theorem 1.1 to `[Janjigian–Rassoul-Agha–Seppäläinen 2026b, Theorem 2.1]`, removed the outdated claim that qualitative differentiability was open, identified the single-logarithm modulus `(DM1)`–`(DM2)` as the new content of Theorem 1 (noting `[Section 8.3]` of that paper), stated accurately that Theorem 1 is quantitative progress improving the iterated logarithm of FPP Results 33 and 45 to a single logarithm in directed LPP while remaining short of a polynomial $C^{1,\alpha}$ modulus, and kept the self-contained deduction from Lemma 3 in Step 5 as a remark.
+
+2. **Issue 2 (Major): Numerical constants $c_0$, $\Gamma_0$, and $\gamma_0$ (lines 5, 70, 130, and 159).**
+   - *What was wrong:* The stated bounds $c_0 \ge 2^{-2080}$, $\Gamma_0 \le 2^{2100}$, and $\gamma_0 \ge 2^{-2100}$ were false under `(DM18)` because $C_{\mathrm{RN}}' = \exp(1{,}536{,}640) \approx 2^{2{,}216{,}902.91}$.
+   - *What was done:* Recomputed all constants with 60-digit precision using `mpmath` and corrected them everywhere to $c_0 = (384 C_0)^{-1} \ge 2^{-2{,}217{,}550}$ ($\log_2(1/c_0) = 2{,}217{,}549.70$), $\Gamma_0 = (\log 384)/\log(1 + c_0) + 1 \le 2^{2{,}217{,}560}$ ($\log_2 \Gamma_0 = 2{,}217{,}552.27$), and $\gamma_0 = 1/\Gamma_0 \ge 2^{-2{,}217{,}560}$, explicitly noting that $C_{\mathrm{RN}}'$ dominates $p_*$. (Note for coordinator: update the exponent in the `R9` rows of `RESULTS.md` and `README.md`.)
+
+3. **Issue 3 (Major): $\tau$ hypothesis of Lemma 3 (lines 70, 142, 152, and 154).**
+   - *What was wrong:* $\tau \le c_1 a^{200} T^{250}$ did not imply $d_0 S^2 \le \alpha / 10000$ because $S \le C_4 \alpha^{-p_S} T^{-q_S}$ had $2 p_S = 384 > 200$ and $2 q_S = 288 > 250$.
+   - *What was done:* Consistently re-derived `(DM16)` ($s_0 \ge C_{\mathrm{att}}(\mathcal L)\alpha^{-16} T^{-16}$), `(DM19)` ($s_0 \ge C_{\mathrm{con}}(b_{\min}, \mathcal L)\alpha^{-8} T^{-8}$), $s_0 \le C_3 \alpha^{-16} T^{-16}$, $S = 4 s_0^{12} \le C_4 \alpha^{-192} T^{-192}$, and replaced the hypothesis everywhere by $\tau \le c_1(b_{\min}, \mathcal L) a^{384} T^{384}$ (with $c_1 \le \min\{1/64, (40000 C_4^2)^{-1}\}$), updating the recursion in Step 5 and `(DM21)` to $t'_{j+1} = c_1 u^{384} (t'_j)^{384}$.
+
+4. **Issue 4 (Major): Transverse localization of endpoint extensions (lines 109 to 116 and 146).**
+   - *What was wrong:* A single unsubdivided geodesic across an attachment of horizontal span $d_{\mathrm{att}, j} \asymp B j w_j / T$ or a stopping jump of span up to $O(B j_* w_{j_*} / T)$ can wander transversely by order $s/T$, violating $|r - r(p)| \le 32 B s$ when $T$ is small.
+   - *What was done:* Replaced every level-$j$ attachment and every stopping/exit jump by a concatenation of geodesics between rounded lattice checkpoints at $\ell^1$-spacing at most $w_j + 2$ (respectively $w_{j_*} + 2$), with $N_{\mathrm{att}, j} \le 805 B j / T$ and $N_{\mathrm{stop}} \le 52000 B j_* / T$ pieces. Verified transverse confinement $|r(v) - r(p)| \le 32 B j w_j + w_j + 4$ per level-$j$ interval and $|r(v) - r(p)| \le s$ for the full extensions $P_p^-, P_z^+$ (keeping the extended crossing in $|r| \le 5 s < R_* s$), and verified all deterministic (`(DM14)`), mean-gap (`(DM8)`), and exponential-tail (`(DM7)`) union bounds under the strengthened `(DM16)` ($s_0 \ge C_{\mathrm{att}}(\mathcal L)\alpha^{-16} T^{-16}$).
+
+5. **Issue 5 (Major): Connector nets in Step 3 (line 130).**
+   - *What was wrong:* $\gamma_{\mathrm{net}}$ was undefined and attachments to vertical nets were omitted (vertical segments have $O(1)$ per-step deficit against $h_\sigma$).
+   - *What was done:* Deleted the connector nets and connected every deterministic pair $(p, q)$ with $|r(p) - Y_v| \le S_0 / 4$ and $|r(q) - Y_{v'}| \le S_0 / 4$ directly by checkpoint concatenation of $N_{\mathrm{con}} = \lceil 32 d_c / s \rceil \le 200 C_0 / T$ pieces of $\ell^1$-span at most $s / 4$, verifying transverse confinement inside $|r(z) - Y_v| \le 4 S_0$, deterministic loss $\le 12 C_0 c_0 a s \le \alpha s / 32$, mean-gap loss $\le \alpha s / 64$, and union bound over at most $2 C_0^2 s^2 N_{\mathrm{con}}$ pieces under `(DM7)` and `(DM19)`.
+
+6. **Issue 6 (Major): `(DM7)` and upper tail for the perturbed exponential law (lines 43 to 53).**
+   - *What was wrong:* Cited `[Talagrand 1995, Theorem 8.2.3]` (wrong theorem) and `[Martin 2002, Lemma 4.1]` (wrong locator for finite-$m$ expectations), asserted an unproved conditional sub-Gaussian concentration for $\mathbb E[\widetilde L^{\mathrm{ex}} \mid V]$, and gave no proof for the upper tail.
+   - *What was done:* Replaced Step 1 with a complete self-contained proof of both `(DM6)` (via `[Gozlan–Léonard 2010, Theorem 1.5, Proposition 1.9, and Corollary 3.4]`, checked in `sources/gozlan_leonard_transport.pdf`) and the two-sided exponential tail `(DM7)` ($\mathbb P(|L^{\mathrm{ex}}(0, z) - \mathbb E[L^{\mathrm{ex}}(0, z)]| > t\sqrt{|z|_1}\log(2 + |z|_1)) \le C_{\mathcal L} e^{-c_{\mathcal L} t}$ for $t \ge 1$) via anti-diagonal slice truncation at $B = 12\tau_0 \log(2 + m)$, bounded-differences concentration (`[Gozlan–Léonard 2010, Theorem 1.4, Proposition 1.9, and Corollary 3.4]`), and slicewise exponential-moment bounds on the remainder $R$, yielding the explicit decomposition $X_2 + X_1$. Verified every downstream union bound (lines 114, 116, 130, 144) with the exponential tail $e^{-c_{\mathcal L} t}$.
+
+7. **Issue 7 (Major): Uniform $L^p$ bound for $Z_{N, k}$ (lines 24 and 163).**
+   - *What was wrong:* The proof in Step 6 was invalid (`[GRS 2017, Lemma 4.4]` is a different statement assuming $\omega_0 \ge c$, `[JRS 2026, Theorem 3.10]` gives no $L^p$ bounds, $B^{(\delta/2)}$ was undefined, and the "exponentially rare" bracketing failure was unproved without strict concavity).
+   - *What was done:* Removed the invalid proof of the uniform $L^p$ bound from Theorem 2.1 and Step 6, stated the uniform $L^p$ bound explicitly as hypothesis `(DM4b)`, relabeled Theorem 2.2 as conditional on both `(DM4)` and `(DM4b)`, and recorded `(DM4b)` as open in Section 7.
+
+8. **Issue 8 (Major): Unchecked `[Alexander 1997, Theorem 1.8]` hypothesis in Theorem 2.2 (lines 18, 25 to 33, and 165).**
+   - *What was wrong:* Theorem 2.2 invoked the unchecked rate $N^{-1/2}\log N$ of `[Alexander 1997, Theorem 1.8]` without verifying its hypotheses, whereas `(DM8)` only gave $N^{-1/4}\log^2 N$.
+   - *What was done:* Proved Theorem 2.1's anti-diagonal discrete concavity $-\Delta^2 \tau_n(k) = \mathbb E[Z_{n, k}] \ge 0$ directly in Section 1, Step 2, and combined it with Step 1's $X_2 + X_1$ decomposition (applying the $\mathcal O_2$ union bound only to the truncated part and bounding the remainder by a single variable $R_{\mathrm{box}}$) to upgrade `(DM8)` to $0 \le g(z) - \mathbb E[L^{\mathrm{ex}}(0, z)] \le C_{\mathrm{sh}}(\mathcal L) |z|_1^{1/2}(\log(2 + |z|_1))^{3/2}$ completely self-containedly. Used this upgraded `(DM8)` (together with $L_\delta$-Lipschitzness of $f$ on $[\delta, 1 - \delta]$) in `(DM22)` to prove Theorem 2.2 for the full range $\alpha \in (0, (2\theta_* - 1)/(3 - 2\theta_*))$ with zero reliance on `[Alexander 1997]`.
+
+9. **Issue 9 (Minor): Constant in Step 4.1 (line 143).**
+   - *What was wrong:* Claimed $\mathbb P(E_{\bar c, \alpha}(s', (s')^3)) \le q_0 / 2$ instead of $\sqrt{C_{\mathrm{RN}}' p_*} + q_0 / 4 \le 3 q_0 / 4$.
+   - *What was done:* Corrected to $\mathbb P(E_{\bar c, \alpha}(s', (s')^3)) \le \sqrt{C_{\mathrm{RN}}' p_*} + q_0 / 4 \le 3 q_0 / 4 < q_0$.
+
+10. **Issue 10 (Minor): Justification of $j_* \le \lfloor 2k / 3 \rfloor$ (line 103).**
+    - *What was wrong:* "$k \ge 30$" does not ensure $\lfloor 2k / 3 \rfloor \ge J_0 = 240$.
+    - *What was done:* Replaced with the exact deduction from $B_* s \le L \le s^3$ and $B_* \ge 2^{972}$, giving $2^{2k} \ge 2^{972}$, $k \ge 486$, and $\lfloor 2k / 3 \rfloor \ge 324 > J_0$.
+
+11. **Issue 11 (Minor): Column count $N_{J_0}$ (line 125).**
+    - *What was wrong:* Used $(12 \cdot 2^{4 J_0 + 2})^2$ instead of $(14 \cdot 2^{4 J_0 + 2} + 1)^2$ for multiples of $l_{J_0}$ in $[-7L, 7L]$.
+    - *What was done:* Updated to $N_{J_0} := (14 \cdot 2^{4 J_0 + 2} + 1)^2$ and verified that $p_*$ remains dominated by $q_0^2 / (4 C_{\mathrm{RN}}')$.
+
+12. **Issue 12 (Minor): OpenAI Part I locators, reference list, and dependence radius (lines 39, 116, 130, 135, and 146).**
+    - *What was wrong:* No reference list; `[OpenAI Part I, Lemma 4.7]` does not exist; `[OpenAI Part I, Lemma 5.1]` was cited for the BK inequality; and Lemma 3.3 uses a sup-distance dependence radius rather than overlap degree.
+    - *What was done:* Added a complete References section with full bibliographic details and checked versions; corrected the greedy-decomposition citation to `[OpenAI Part I, proof of Lemma 5.2]` and the BK citation to `[OpenAI Part I, Lemma 6.1]`; noted explicitly that `[OpenAI Part I, Lemma 3.3]` is applied with sup-distance dependence radius $r_{\mathrm{dep}} := 8$ (verifying $4 \zeta^{1/(8(2 r_{\mathrm{dep}} + 1)^2)} < 0.022$).
+
+13. **Issue 13 (Minor): Martin shape theorem locator (line 3).**
+    - *What was wrong:* Cited the nonexistent `[Martin 2002, Theorem 2.4]`.
+    - *What was done:* Replaced with `[Martin 2004, Theorem 5.1 and Remark 5.1(ii)]` (`arXiv:math/0301055v4`, checked in `sources/martin_shape.pdf`).
+
+14. **Issue 14 (Minor): Log exponent and coordinate removal in `(DM8)` (line 60).**
+    - *What was wrong:* The maximum over $q + 1$ exponential tails had $\log(2 + q)$ instead of $\log^2(2 + q)$, and $\rho$ removed steps were not restricted to the larger coordinate.
+    - *What was done:* Resolved and strengthened via the self-contained discrete-concavity + $X_2 + X_1$ proof of `(DM8)` described in Issue 8, which avoids the $q = \lfloor \sqrt{n} \rfloor$ step and coordinate-removal step altogether and proves the sharper $O(|z|_1^{1/2}(\log(2 + |z|_1))^{3/2})$ rate directly.
+
+15. **Issue 15 (Minor): Start of the infinite concatenation in Step 3 (line 135).**
+    - *What was wrong:* The initial trial at grid site $0$ can start below the origin, unreachable from $(0, 0)$ by a directed path.
+    - *What was done:* Started the concatenation from the deterministic vertex $o := (-1, -\lceil S_0 \rceil - 2)$ (below and to the left of every trial start on column $0$ with $|r(z)| \le S_0 / 4$) and applied the shape theorem from $o$, and added the sentence on dependence radius $r_{\mathrm{dep}} = 8$.
+
+16. **Issue 16 (Minor): Novelty of Theorem 2.1 (line 37).**
+    - *What was wrong:* Claimed all three parts of Theorem 2 as new, whereas $Z_{N, k} \ge 0$ is classical deterministic increment monotonicity.
+    - *What was done:* Attributed $Z_{N, k} \ge 0$ to `[Seppäläinen 2020, Lemma 4.6]` (`arXiv:1709.05771v3`, checked in `sources/seppalainen_cgm.pdf`) in both the attribution paragraph and Step 2.
+
+17. **Issue 17 (Minor): Section 7 item 1 and scope of `RO-11` (line 180).**
+    - *What was wrong:* Presented Section 7 item 1 as a proved obstruction rather than an accounting heuristic, and stated item 2 too broadly.
+    - *What was done:* Relabeled Section 7 item 1 explicitly as **heuristic** (accounting of sufficient conditions, not a proved obstruction to all variants), and stated the exact narrowed proved scope of item 2 (the four deterministic properties together do not imply differentiability). (Note for coordinator: update `RO-11` in `RULED-OUT.md` accordingly.)

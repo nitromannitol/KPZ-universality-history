@@ -1,0 +1,125 @@
+# Corrections to `work/track-1a-curvature/finite-scale-curvature-variance.md` (R5, R6, and R7)
+
+## Round 1, referee N1 of 2026-12-07
+
+Source referee report: `checks/2026-12-07-track-1a-finite-scale-referee.md` (Referee N1, 2026-12-07). All 30 issues are addressed below.
+
+1. **Issue 1 (Major): Theorem 1, Step 2, tail off the good event (line 186).**
+   - *What was wrong:* Applying Cauchy–Schwarz to `(FC14)` alone cannot produce an $\mathcal O_1$ tail at scale $Q_\ell / 1000$ when $Q_\ell \ll \theta_\ell$, and even using the sub-Gaussian part with $S = (\log(2 + N_{\max}))^2$ only gains one logarithmic factor.
+   - *What was done:* Implemented all four parts of the repair: (a) explicitly stated and proved the decomposition $\widetilde L(0, x) - \mathbb E[\widetilde L(0, x)] = X_2(x) + X_1(x)$ with $|X_2(x)| \le \mathcal O_2(C(d)\tau_0 \sqrt{s}\log(2 + s))$ and $|X_1(x)| \le \mathcal O_1(4\tau_0)$ in Lemma 1.1(1); (b) restated and proved Lemma 2.2 on $\mathcal G(S)$ for arbitrary $S \ge (\log(2 + N_{\max}))^2$ with $\mathbb P(\mathcal G(S)^c) \le e^{-S}$, $\mathbf 1_{\mathcal G(S)^c} \le \mathcal O_2(S^{-1/2})$, and `(FC20)` valid at vertices with $\min\{m, \ell - m\} \ge s_S := s_0 S^2(\log(2 + N_{\max}))^{-4}$; (c) used $S_N := (N/s_0)^{2\varepsilon_0}(\log(2 + N_{\max}))^2$ at induction step $N$ in Step 2, noting $s_i \ge \kappa_1 N/(2M) \ge s_0(N/s_0)^{4\varepsilon_0} = s_{S_N}$ because $1 - 4\varepsilon_0 \ge 3/5 > 0$; (d) bounded $(\widehat \mu - T)_+ \mathbf 1_{\mathcal G(S_N)^c} \le (X_2)_+ \mathbf 1_{\mathcal G(S_N)^c} + |X_1|$ via Young's inequality and Cauchy–Schwarz to get $\mathcal O_1(\theta_\ell S_N^{-1/2} + 4\tau_0) \le \mathcal O_1(Q_\ell/1000)$.
+
+2. **Issue 2 (Major): Range $q_{\mathrm{nf}} \in (2, 4]$ (lines 12, 22, 145, and 151).**
+   - *What was wrong:* The first clause of $\mathcal G(S)$ conflicted with `(FC2)` when $q_{\mathrm{nf}} > 2$.
+   - *What was done:* Restricted Theorem 1 to $q_{\mathrm{nf}} \in [1/2, 3]$, dropped the first clause from $\mathcal G(S)$ in Lemma 2.2, and derived the upper bound on $T(z_j, v)$ directly from `(FC2)` and the remaining clause of $\mathcal G(S)$, noting $(\log(2 + R_j))^{q_{\mathrm{nf}}} \le 8 S \log(2 + N_{\max})$ for $q_{\mathrm{nf}} \le 3$ and $S \ge (\log(2 + N_{\max}))^2$.
+
+3. **Issue 3 (Minor): Tail bound $\mathbf 1_{\mathcal G(S)^c} \le \mathcal O_2(C(d)/S)$ (lines 145 and 151).**
+   - *What was wrong:* Subexponential weights only provide tail $e^{-cS}$, not $e^{-cS^2}$.
+   - *What was done:* Replaced with $\mathbb P(\mathcal G(S)^c) \le e^{-S}$ and $\mathbf 1_{\mathcal G(S)^c} \le \mathcal O_2(S^{-1/2})$ for every $S \ge (\log(2 + N_{\max}))^2$ (for large $C_1(d)$), verified directly from Lemma 1.1(1) and $\mathbb E[\exp(S \mathbf 1_{\mathcal G(S)^c})] \le 2 - e^{-S} < 2$.
+
+4. **Issue 4 (Minor): Definition of $q_*$ in the sub-Gaussian case (line 22).**
+   - *What was wrong:* The union bound over $|I|$ in Step 2 costs $(\log(2 + N_{\max}))^{1/2}$ on top of $\sqrt{s_0 \log(2 + s_0)}$, requiring exponent $1$.
+   - *What was done:* Set $q_* := \max\{2, q_{\mathrm{nf}}\}$ in general, $q_* := \max\{1, q_{\mathrm{nf}}\}$ when $|\omega_0 - \mathbb E[\omega_0]| \le \mathcal O_2(\tau_0)$, and $q_* := \max\{1/2, q_{\mathrm{nf}}\}$ for Gaussian weights $\omega_0 \sim \mathcal N(\mu_1, \sigma^2)$ with $\sigma \le \tau_0$, and verified the union bound in Step 2.
+
+5. **Issue 5 (Minor): Absorbing $S_0^2$ in `(FC21)` (lines 151 and 156).**
+   - *What was wrong:* The original first clause of $\mathcal G(S_0)$ introduced an $S_0^2$ term requiring $\sqrt{s_0} \ge \log(2 + N_{\max})$.
+   - *What was done:* Dropping the first clause of $\mathcal G(S)$ per Issue 2 eliminated the $S^2$ term completely from `(FC21)`, and the ratio $\tau_0 S \log(2 + N_{\max})/(\lambda r_1^2 \sqrt{R_j}) \le \tau_0(\log(2 + N_{\max}))^3/(\lambda r_1^2 \sqrt{s_0}) \le \Gamma_0^{-1}$ holds directly from `(FC5)` for every $R_j \ge s_S$.
+
+6. **Issue 6 (Minor): Localization of chain increments in Steps 2 and 4 (lines 186 and 200).**
+   - *What was wrong:* Applying `(FC20)` to the whole geodesic at both endpoints of an increment leaves a factor of $m$ multiplying $(\delta_0/\lambda)^{1/2}$, which exceeds $\frac{1}{16} s\, r_{\mathrm{dom}}(s)$ when $M$ is large.
+   - *What was done:* Replaced the increment step in both Step 2 (on $\mathcal G(S_N)$) and Step 4 (on $\mathcal G(S_0)$) with the two-step sub-geodesic argument: apply Lemma 2.2 to the whole geodesic at $x_{i-1}$ to bound $|t_{i-1}' - t|$, then apply Lemma 2.2 to the sub-geodesic from $x_{i-1}$ to $v$ at its vertex $x_i$ to bound the slope of $x_i - x_{i-1}$ relative to $t_{i-1}'$. Simplified `(FC28)` to $M := \lceil C_4(d, \kappa, B_{\mathrm{nf}})(s/s_0)^{2\varepsilon_0} \rceil$ since $q_* \ge q_{\mathrm{nf}}$.
+
+7. **Issue 7 (Minor): Scale of the "$+1$" term in Step 4 (line 200).**
+   - *What was wrong:* The contribution of $\mathcal G(S_0)^c$ to $\mathbb E[F - T]$ scales linearly in $\tau_0$, not $1$.
+   - *What was done:* Replaced "$+1$" by "$+\tau_0$", justified by Cauchy–Schwarz $\|F - T\|_2 \mathbb P(\mathcal G(S_0)^c)^{1/2} \le C(d)\tau_0 (Ms)\log(2 + Ms) e^{-\frac{1}{2}(\log(2 + N_{\max}))^2} \le \tau_0$ for $N_1$ large.
+
+8. **Issue 8 (Minor): Numerical slip $(s_0/s)^{\alpha_0} \le \sqrt{2}$ (line 158).**
+   - *What was wrong:* At $s = s_0/64$ and $\alpha_0 = 1/8$, $64^{1/8} = 2^{3/4} > \sqrt{2}$.
+   - *What was done:* Replaced by $(s_0/s)^{\alpha_0} \le 2^{3/4} < 2$.
+
+9. **Issue 9 (Minor): Undefined constant $\kappa_1$ (line 186).**
+   - *What was wrong:* $\kappa_1$ was used without definition.
+   - *What was done:* Defined $\kappa_1 := 1/512$ at the start of Step 2, giving the parent bound on $[\kappa_1 N, 3N]$ and extending `(FC26)` to $[2\kappa_1 N, 2N] = [N/256, 2N]$, which covers the separation $\ell/32 \ge N/256$ used in Step 3 (`[AB26b, Lemma 5.1]`).
+
+10. **Issue 10 (Minor): Rounding constant in `(FC29)` (line 202).**
+    - *What was wrong:* The rounding error bound was written as $4 d \Lambda / N$ instead of $64(d - 1)\Lambda / N$.
+    - *What was done:* Replaced by $64(d - 1)\Lambda / N$ with the explicit 1-line verification $|(y_m)_j - s_m y_j/N| \le 3/2$ and $s_m \ge N/5$ for $N > N_1$.
+
+11. **Issue 11 (Minor): Locators for `[AB26b]` and `[AB26a]` (lines 3, 84, 176, 181, 186, 188, and 200).**
+    - *What was wrong:* Section and theorem numbers did not match commit `cfe58d1` of `nitromannitol/FPP-variance`.
+    - *What was done:* Checked every label against `main.aux` of both papers and updated every locator (`Section 1.2`, `Sections 2–7`, `Lemma 4.1`, `Proposition 4.2`, `Section 4`, `Lemma 5.1`, `Lemma 5.2`, `Sections 5–6`, `Lemmas 6.2, 6.3, and 6.4`, `Lemma 7.1` in `[AB26b]`, and `Section 1.3`, `Sections 2–7`, `Lemma 4.3`, `Proposition 1.3` in `[AB26a]`), and recorded the exact PDF paths and commit `cfe58d1` in the References.
+
+12. **Issue 12 (Major): Theorem 2, Step 2, constant base scale $s_0$ fails `(FC5)` (line 218).**
+    - *What was wrong:* Taking $s_0$ independent of $n$ makes $W_{s_0}/(s_0 r_1)$ and $\tau_0(\log(2 + N_{\max}))^6/(\lambda r_1^2 \sqrt{s_0})$ diverge as $n \to \infty$.
+    - *What was done:* Replaced $s_0$ with the polylogarithmic base scale $s_0 := \lceil C_0(I, \alpha, \tau_V, |\mu_V|)(\log(2 + n))^{12} \rceil$ in Step 3 of Theorem 2 and verified all four inequalities of `(FC5)`, both inequalities of `(FC6)`, and the resulting bound $\operatorname{Var} L_\varepsilon \le C s_0^{2\varepsilon_0}(\log n)^4 n^{1 - 2\varepsilon_0} \le C' n^{1 - \varepsilon_0}$.
+
+13. **Issue 13 (Minor): Curvature constants in Theorem 2 (line 218).**
+    - *What was wrong:* Wrote $\lambda = \lambda_0(I)$ and $\kappa = 4\Lambda_0(I)/\lambda_0(I)$ instead of $\lambda = \lambda_0(I)/2$ from Lemma 2.1(2).
+    - *What was done:* Updated to $\lambda = \lambda_0(I)/2$, $\Lambda = 4\Lambda_0(I)$, and $\kappa = 8\Lambda_0(I)/\lambda_0(I)$.
+
+14. **Issue 14 (Minor): Wrong Ledoux–Rider locator for exponential LPP (lines 84 and 230).**
+    - *What was wrong:* Cited `[LR10, Theorem 1]` ($\beta$-Hermite) instead of `[LR10, Theorem 2]` ($\beta$-Laguerre) and omitted large-deviation tails beyond order one.
+    - *What was done:* Replaced with `[Joh00, Proposition 1.4]` and `[LR10, Theorem 2]` at $\beta = 2$ in the regime $c_1(I) m \le \kappa \le c_2(I) m$, supplemented by monotonicity on $(g_0, 4(n + x_2 + 1)]$ and an elementary union bound over $2^{n + x_2 + 1}$ paths beyond $4(n + x_2 + 1)$, proving $|\widetilde L_0^{\mathrm{incl}}(0, (n, x_2)) - g_0(n, x_2)| \le \mathcal O_1(C(I) n^{1/3})$.
+
+15. **Issue 15 (Minor): Truncation of sub-Gaussian $V_v$ in Theorem 2 (line 230).**
+    - *What was wrong:* Missing mean-shift control for $\widehat V_v$, missing handling of $\varepsilon M_n > 1/10$, and missing $L^2$ bound on the truncation failure event.
+    - *What was done:* Added all three missing arguments in full in Theorem 2, Step 2: replaced $\Lambda_{\widetilde V}(\varepsilon)$ by $\widehat \Lambda(\varepsilon) := \log \mathbb E[e^{\varepsilon \widehat V_0}]$ with $|\mathbb E[\widehat V_0]| \le (2 + n)^{-10}$ and $\eta_n := \varepsilon M_n - \widehat \Lambda(\varepsilon) \in [0, 2\varepsilon M_n]$; handled $\varepsilon M_n > 1/10$ directly via Lemma 1.1(1)–(2); bounded the truncation difference $\Delta_n$ by both Cauchy–Schwarz $\|\Delta_n\|_2^2 \le \|\Delta_n\|_4^2 \mathbb P(\mathcal E_n^c)^{1/2} \le C n^{-3}$ and slicewise $\mathcal O_1(2\varepsilon \tau_V)$.
+
+16. **Issue 16 (Major): `(FC9)` is a corollary of the two-stage coupling, not needing Theorem 1 (lines 51 and 84).**
+    - *What was wrong:* Claimed `(FC9)` across $1/4 < \alpha \le 1/2$ as a new consequence of Theorem 1, whereas the two-stage coupling extends to all subexponential $V_v$ with the sharper exponent $\min\{1/3, 4\alpha - 1\} - o(1)$.
+    - *What was done:* Proved the subexponential ($s = 1$) two-stage coupling bound in full in Theorem 2, Step 2, upgraded Theorem 2(2) to every $\varepsilon_1 \in (0, \min\{1/3, 4\alpha - 1\})$, kept Theorem 1 as an alternative proof with a smaller exponent in Step 3, and updated the attribution paragraph accordingly.
+
+17. **Issue 17 (Major): Novelty claim for `(FC13)` rejected (lines 72–75, 84, and 256).**
+    - *What was wrong:* Claimed `(FC13)` for $1/2 < \eta \le 4/7$ as new via Theorem 1, whereas it follows for every $\eta \in (1/2, 1)$ from `[BM05, (2.6)]`, strong approximation, and `[LR10, Theorem 1 and Corollary 3]` with the larger explicit exponent $\varepsilon_2 < \min\{(1 - \eta)/3,\ 2\eta - 1\}$.
+    - *What was done:* Proved `(FC13)` directly from `[BM05, (2.6)]`, Sakhanenko's strong approximation `[Zai03, Theorem 1, (1.1)–(1.2)]`, and `[LR10, Theorem 1, (1.4), and Corollary 3]` for every $\varepsilon_2 \in (0, \min\{(1 - \eta)/3,\ 2\eta - 1\})$ in Theorem 3, Step 3, retained Theorem 1 as a second proof with a smaller exponent, and corrected the attribution paragraph.
+
+18. **Issue 18 (Minor): Misdescription of Martin's proof (line 84).**
+    - *What was wrong:* Attributed `[Mar04, Theorem 2.4]` to `[GW91]` and `[KMT76]`.
+    - *What was done:* Corrected the attribution to describe `[Mar04, Section 1 and Section 4]` accurately: comparison with a variant model of Seppäläinen, a rate of convergence in the central limit theorem, and the exact exponential shape formula.
+
+19. **Issue 19 (Minor): Locator for Martin (line 8).**
+    - *What was wrong:* Cited `[Mar04, Theorems 2.1 and 2.2]`.
+    - *What was done:* Corrected to `[Mar04, Propositions 2.1 and 2.2]`.
+
+20. **Issue 20 (Minor): Novelty claim for `(FC15)` (line 84).**
+    - *What was wrong:* Claimed `(FC15)` as new without crediting Alexander's approximation method or noting that the crossing concavity argument is standard.
+    - *What was done:* Cited `[Ale11, Section 1, including (1.1)]` (`arXiv:1101.1549v3`), noted that anti-diagonal concavity is standard, and claimed as new only the uniformity of `(FC15)` up to the axes with the stated exponents.
+
+21. **Issue 21 (Major): Unproved obstruction in Section 5 (line 269).**
+    - *What was wrong:* Asserted that rowwise coupling is "known not to yield (FC13) for $\eta \le 1/2$", whereas only the $L^2$ error bound $C k_n \log n$ fails and `[BM05, Section 3.1]` gives a heuristic for smaller variance of the difference.
+    - *What was done:* Relabeled the coupling-difference remark as heuristic citing `[BM05, Section 3.1]`, displayed the open variance estimate `(FC36)` next to `(FC35)` as a second route to the mesoscopic near-axis statement, and restricted the proved obstruction to the Theorem 1 route with unrefined shape error.
+
+22. **Issue 22 (Major): Comparison with the repository baseline (lines 12–41 and 84).**
+    - *What was wrong:* Did not state that none of `R5`, `R6`, and `R7` goes strictly beyond the `AGENTS.md` baseline as a main target.
+    - *What was done:* Opened the attribution paragraph with an explicit classification showing why none of Theorems 1, 2, and 3 is a main target beyond the `AGENTS.md` baseline.
+
+23. **Issue 23 (Minor): Neighborhood and half-width in Proposition 4(2) (lines 80 and 258).**
+    - *What was wrong:* "around $t_n$" did not specify the interval $[t_n/2, 3t_n/2]$ on which `(FC11)` holds, nor note the actual half-width $n^{1 - 5\eta/4}(\log n)^{1/4}$ or comparison with $W_{n + k_n}$ under the repaired base scale.
+    - *What was done:* Specified $t \in [t_n/2, 3t_n/2]$ with $f_0(t) := 2\sqrt{t}$ and $\eta_n := \frac{\sqrt{2}}{2} t_n (\log(e(1 + 2/(3t_n))))^{1/2}$, verified `(FC11)` on $[t_n/2, 3t_n/2]$, stated the actual half-width $c n^{1 - 5\eta/4}(\log n)^{1/4} \ge c n^{\frac{3}{4}(1 - \eta)}(\log n)^{1/4}$, and verified $(n + k_n) r_{\mathrm{flat}}(n) \ge W_{n + k_n}$ for all large $n$ under the repaired base scales.
+
+24. **Issue 24 (Minor): Lemma 1.1(1) truncation bound and $(1 + s^{-2})^s \le 2$ (line 106).**
+    - *What was wrong:* Claimed the slice MGF bound from the $\mathcal O_1$ bound on $M_m$ alone, and wrote $e^{1/s} \le 2$ (false at $s = 1$).
+    - *What was done:* Proved $\mathbb E[e^{M_m \mathbf 1_{\{M_m > B\}}/(2\tau_0)}] \le 1 + 8(s + 1)^{d-1} e^{-B/(2\tau_0)} \le 1 + s^{-2}$ directly from vertexwise tails via integration by parts, and replaced $e^{1/s} \le 2$ with $(1 + s^{-2})^s \le 2$ for every $s \ge 1$.
+
+25. **Issue 25 (Minor): Sub-Gaussian and Gaussian cases of Lemma 1.1(1) (line 106).**
+    - *What was wrong:* Treated the $\mathcal O_2$ truncation remainder "by the same calculation" and relied on tail bounds alone for the Gaussian constant $2\sigma\sqrt{s}$.
+    - *What was done:* Gave a complete MGF proof for the $\mathcal O_2$ remainder $R$ splitting at $t^2 \tau_0^2 \le \log(2 + s)$ versus $t^2 \tau_0^2 > \log(2 + s)$ and integrating against an independent standard Gaussian ($e^{1/4}\sqrt{2} < 2$), and proved the Gaussian constant $2\sigma\sqrt{s}$ via the Lipschitz MGF bound `[GL10, Theorem 1.5, Proposition 1.9, and Corollary 3.4]` integrated against $G \sim \mathcal N(0, 1)$ ($\sqrt{2} \le 2$).
+
+26. **Issue 26 (Minor): Exponent $3/2$ in `(FC15)` (line 113).**
+    - *What was wrong:* Applying a union bound directly to `(FC14)` yields exponent $2$, not $3/2$.
+    - *What was done:* Applied the truncation decomposition of Step 1 uniformly on $[0, 2s - 2y] \times [0, 2y]$, bounding the truncation remainder by a single variable $R_{\mathrm{box}}$ independent of $z$ and applying the $\mathcal O_2$ union bound `[AB26b, (1.1)]` only to the sub-Gaussian part (multiplying by $\sqrt{\log(2 + s)}$ to give exponents $3/2$, $1$, and $1/2$).
+
+27. **Issue 27 (Minor): Reference `[BLM03]` conflation (line 277).**
+    - *What was wrong:* Conflated the 2003 paper with the 2013 book whose theorem numbers were unchecked.
+    - *What was done:* Replaced `[BLM03]` with checked locators in `[GL10]` (`arXiv:1003.3852v1`, `Theorem 1.4`, `Theorem 1.5`, `Proposition 1.9`, `Corollary 3.4`, stored in `sources/gozlan_leonard_transport.pdf`).
+
+28. **Issue 28 (Minor): Distribution dependence of constants in `(FC12)` and `(FC13)` (lines 69 and 254).**
+    - *What was wrong:* `[KMT76, Theorem 1]` has constants depending on the law rather than solely on $\tau_0/\sigma$.
+    - *What was done:* Replaced `[KMT76, Theorem 1]` with Sakhanenko's strong approximation `[Zai03, Theorem 1, (1.1)–(1.2)]` (`arXiv:math/0304373v1`, stored in `sources/zaitsev_2003_strong_approx.pdf`), proving explicitly that every centered unit-variance law with $|\omega_0| \le \mathcal O_1(\tilde \tau)$ belongs to $\mathcal S_1(192 \tilde \tau^3)$, so all constants in `(FC12)` and `(FC13)` depend solely on $\tau_0/\sigma$ (and $\eta, \varepsilon_2$).
+
+29. **Issue 29 (Minor): Proof references inside theorem statements (lines 49, 72, and 79).**
+    - *What was wrong:* Theorem 2(2), Theorem 3(2), and Proposition 4(1) contained "Theorem 1 gives" / "Theorem 1 applied around ... gives".
+    - *What was done:* Removed all proof references from the statements and kept them in the proofs.
+
+30. **Issue 30 (Minor): Unchecked locator `[GW91, Theorem 3.1]` in Lemma 4.1 (line 240).**
+    - *What was wrong:* `[GW91, Theorem 3.1]` was unchecked.
+    - *What was done:* Removed `[GW91]` and proved both $\lim_{k \to \infty} k^{-1/2} b_k = 2$ and the stronger lower bound $b_k \ge 2\sqrt{k} - C k^{-1/6}$ directly from `[BM05, p. 3]` and `[LR10, Corollary 3 and (1.6)]`, with $b_k \le 2\sqrt{k}$ from Fekete's lemma.
