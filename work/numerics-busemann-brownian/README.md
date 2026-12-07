@@ -18,7 +18,7 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-f14`, `lpp-referee-d1112` | [checks/](../../checks/README.md) | Final check of `R14`; delta check of `R11` and `R12`. These are the last checks of tier 3 | running since 2026-12-07 08:26 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-f1112` | [checks/](../../checks/README.md) | Final check of `R11` and `R12`, the last check of tier 3 | running since 2026-12-07 08:55 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
