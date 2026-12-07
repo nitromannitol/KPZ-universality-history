@@ -25,17 +25,17 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 11, `R19` | Lemma 4.1(1) fails near the axes | fixed: bound of order $\sqrt{n\log n}$ on the whole quadrant, by Alexander's method; accepted |
 | 11, `R19` | Theorem 4(4): process not mixing | fixed with a mixing and ergodic process; accepted |
 | 11, `R19` | (U1) to (U3) said weaker than (H1), (H2) | partly fixed: Proposition 4.2 proves several comparisons; incomparability with (H2) not proved, summaries overclaim (three major) |
-| 12, `R20` | Theorem 1 angular rate faster than proved | open; proved rate $N^{-1/9}$ stated |
+| 12, `R20` | Theorem 1 angular rate faster than proved | fix written, check queued; proved rate $N^{-1/9}$ stated |
 | 12, `R20` | Comparisons with Hassler and Nakajima, novelty | shown false; attribution corrected |
-| 12, `R20` | Section 4 comparison claims | open, removed |
-| 12, `R20` | Theorem 4(1), 4(4)(a) as obstructions | open, now remarks |
+| 12, `R20` | Section 4 comparison claims | fix written, check queued, removed |
+| 12, `R20` | Theorem 4(1), 4(4)(a) as obstructions | fix written, check queued, now remarks |
 | 12, `R20` | Theorem 4(2): envelope had unbounded increments | fixed |
 | 12, `R20` | Theorem 4(3): proof covered one direction of shift | fixed after one minor repair, delta check pending |
-| 13, `R28` | "Sharp", "exact", "strictly strengthen" unproved | open |
-| 13, `R28` | Theorem 3(1): case check false for some $N$; Theorem 3(4) scope; line 400 overclaims (F2, three major) | open |
+| 13, `R28` | "Sharp", "exact", "strictly strengthen" unproved | fix written, under check |
+| 13, `R28` | Theorem 3(1): case check false for some $N$; Theorem 3(4) scope; line 400 overclaims (F2, three major) | fix written, under check |
 | 13, `R28` | False step $m\le\tau n/4$; arithmetic $111/128$ | repaired, delta check running (F2) |
 | 15, `R30` | Identification of the Busemann limit with the cocycle missing | repaired, delta check pending |
-| 15, `R30` | Remark 3.1 claims more than its assumption gives | repair applied; fix of the almost-every-direction statement open |
+| 15, `R30` | Remark 3.1 claims more than its assumption gives | G2 repair applied and a proof of the almost-every-direction statement written; under check |
 | 14, `R29` | $L_F$ defined as an essential supremum of a derivative: wrong for laws with gaps, such as Bernoulli | open |
 | 14, `R29` | (U2) from coalescence proved only for $\alpha\in(1/2,1)$, stated for every $\alpha>1/2$ | open |
 | 14, `R29` | Theorem 2(3) said to avoid the preprint for existence of directions of curvature | open |
