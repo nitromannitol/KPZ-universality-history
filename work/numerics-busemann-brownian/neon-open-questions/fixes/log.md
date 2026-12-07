@@ -22,3 +22,12 @@
 4. Item 2(d) (Referee C2, Issue 5, line 91): verified that the negatively associated attributions on line 91 were accepted with zero remaining issues in `checks/2026-12-06-h2-only-delta-check-3.md`.
 5. Appended `Round 5, fixes of 2026-12-06` to `../h2-only/corrections-2026-12-06.txt` and added delta-check readiness line to `fixes/REPORT.md`.
 6. Moving to Item 3: Result 11 (`../power-variance/REPORT.md`).
+
+## 2026-12-06 22:50 EST — Completed Item 3 (`power-variance/REPORT.md`)
+
+1. Item 3(a) (Referee D2, Issue 15, Theorem 4(4)): replaced fixed-phase $Z^{(k)}$ with 0/1-padded finite-state Markov chains $W^{(k)}$ on $4(2L_k+1)$ states with 4-point phase $\frac{\pi}{2}\Theta^{(k)}\in\{0,\pi/2,\pi,3\pi/2\}$; proved exponential $\phi$-mixing of each component via Doeblin minorization and ergodic-theory strong mixing (hence ergodicity) of the infinite independent product and its factor $I^{\mathrm{res}}$ via $L^2$-density, preserving $\operatorname{Var}(S_n)/n^2\to 0$, (PV24), and (PV13)–(PV15).
+2. Item 3(b) (Referee D2, Issue 6): added and proved Proposition 4.2 settling all pairwise comparisons among (H1), (H2), (U1), (U2), and (U3), including the actual bounded i.i.d. LPP law $\mathrm{Ber}(p)$ ($p\in(p_c,1)$) where all four of (H1), (U1), (U2), and (U3) hold while (H2) fails, plus the bounded $\beta$-mixing logarithmic-tail renewal-sign control and i.i.d. Pareto $3/2$ control.
+3. Item 3(c) (Referee D2, Issue 1, Lemma 4.1(1) near the axes): proved the unconed bound $0\le g(a,b)-\mathbb E[G'_{0,(a,b)}]\le 104 M_0\sqrt{n\log_2(2n)}\le 104 M_0 n^{2/3}(\log_2(2n))^{1/3}$ for EVERY $(a,b)\in\mathbb Z_{\ge 0}^2$ with $n=a+b\ge 1$ via $Q=2$ Carathéodory strong induction and superadditivity of $g$ (no supergradient needed, no cone restriction!), sharpening Lemma 4.1(2) to $L^{\frac{1+\alpha}{1+2\alpha}}(\log_2(2L))^{\frac{\alpha}{1+2\alpha}}$ ($L^{2/3}(\log_2(2L))^{1/3}$ at $\alpha=1$) and Theorem 3(3) to $\delta\in(0,\frac{\alpha}{2+6\alpha})$ ($(0,1/8)$ at $\alpha=1$).
+4. Item 3(d): verified delta check 2 grammar repair on line 241 was already applied in Round 4.
+5. Appended `Round 5, fixes of 2026-12-06` to `../power-variance/corrections-2026-12-06.txt` and added delta-check readiness line to `fixes/REPORT.md`.
+6. Moving to Item 4: Result 12 (`../nonrandom-fluct/REPORT.md`).
