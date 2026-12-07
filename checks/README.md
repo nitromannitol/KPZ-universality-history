@@ -18,8 +18,8 @@ Registry: `R5` to `R8`. Author paused since 2026-11-19; repairs by the worker.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-track-1a-finite-scale-referee.md](2026-12-07-track-1a-finite-scale-referee.md) | `finite-scale-curvature-variance.md`: Theorems 1 to 3 and Proposition 4, `R5` to `R7` | `780aace` | Lemma 1.1, Theorems 1 to 3 and Proposition 4 accepted after repairs; seven major: a gap at Step 2 of Theorem 1, a wrong range, a base scale in Theorem 2, and the novelty claims; `R7` follows from known results for every $\eta\in(1/2,1)$; attribution rejected as written |
-| 2026-12-07 | `2026-12-07-track-1a-delta-check.md` | The repairs of N1, by the worker | `091281f` | Running |
-| | | `fixed-direction-curvature.md`, `R8` | | Queued |
+| 2026-12-07 | [2026-12-07-track-1a-delta-check.md](2026-12-07-track-1a-delta-check.md) | The repairs of N1, by the worker | `091281f` | Every claim stands; no major issue; twelve minor; `R5` to `R7` REFEREED, `R5` an auxiliary lemma, `R6` and `R7` not beyond the baseline |
+| 2026-12-07 | `2026-12-07-track-1a-fixed-direction-referee.md` | `fixed-direction-curvature.md`, `R8` | `a94fafc` | Running |
 
 ## Track 2
 
@@ -28,7 +28,7 @@ Registry: `R9` to `R12`. Author paused since 2026-11-19; repairs by the worker.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-track-2-differentiability-referee.md](2026-12-07-track-2-differentiability-referee.md) | `differentiability-modulus.md`, `R9` | `780aace` | Qualitative differentiability accepted but known from `arXiv:2611.33433v1`, Theorem 2.1; the single-logarithm modulus rejected as stated, its constant false, accepted after repairs with a corrected constant, new as far as the referee found; eight major |
-| 2026-12-07 | `2026-12-07-track-2-delta-check.md` | The repairs of N2, by the worker | `091281f` | Running |
+| 2026-12-07 | [2026-12-07-track-2-delta-check.md](2026-12-07-track-2-delta-check.md) | The repairs of N2, by the worker | `091281f` | The modulus holds with $\gamma_0\ge2^{-2217560}$, new as far as the referee found; no major issue; ten minor; `R9` REFEREED |
 | | | `concavity-modulus.md`, `R10`; `wandering-and-lower-bounds.md`, `R11` and `R12` | | Queued |
 
 ## Track 3
@@ -38,8 +38,9 @@ Registry: `R13` to `R15`. Author paused since 2026-11-19; repairs by the worker.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-track-3-strip-coalescence-referee.md](2026-12-07-track-3-strip-coalescence-referee.md) | `strip-coalescence-lpp.md`, `R13` | `780aace` | Theorem 1, the window $4605(h+1)^3$, and Proposition 2 accepted after minor repairs; Theorem 3 rejected: part 3 false for $h\ge3$, fatal, and five major issues; an auxiliary result, not beyond the baseline of `AGENTS.md` |
-| 2026-12-07 | `2026-12-07-track-3-delta-check.md` | The repairs of N3, by the worker | `091281f` | Running |
-| | | `unrestricted-coalescence-lpp.md`, `R14`; `profile-increments-lpp.md`, `R15` | | Queued |
+| 2026-12-07 | [2026-12-07-track-3-delta-check.md](2026-12-07-track-3-delta-check.md) | The repairs of N3, by the worker | `091281f` | Theorem 1, Proposition 2 and the corrected Theorem 3 accepted; one major attribution issue; six minor; replacement text for `RO-14`, applied by the coordinator |
+| 2026-12-07 | `2026-12-07-track-3-unrestricted-referee.md` | `unrestricted-coalescence-lpp.md`, `R14` | `a94fafc` | Running |
+| | | `profile-increments-lpp.md`, `R15` | | Queued |
 
 ## Result 3
 
@@ -232,3 +233,4 @@ Registry: `R35`.
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-shape-ac-part-1-referee.md](2026-12-07-shape-ac-part-1-referee.md) | Theorems 1 and 2 of `shape-ac/REPORT.md` | `1ed6d73` | Every claim accepted after repairs, Theorem 1(3) in a narrower class; five major: a missing symmetry hypothesis, the words "weakest" and "refutes", and the scope of the secant-stage barrier; 21 issues |
 | 2026-12-07 | [2026-12-07-shape-ac-part-2-referee.md](2026-12-07-shape-ac-part-2-referee.md) | Theorems 3 and 4 | `1ed6d73` | Every claim accepted after repairs; three major: an independence claim, a subsequence step in the $L^q$ criterion, and the scope of the obstructions; 16 issues |
+| 2026-12-07 | `2026-12-07-shape-ac-delta-check.md` | The repairs of O1 and O2 | `a94fafc` | Running |

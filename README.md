@@ -18,16 +18,16 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R2 | Near-axis exit tail and $L^2$ endpoint-shift reduction in Gaussian LPP, without `(Curv)` | proved | REFEREED 2026-11-18 |
 | R3 | Single-time Ornstein–Uhlenbeck variance-overlap equivalence and layer-1 hypercontractivity | proved | REFEREED 2026-11-18 |
 | R4 | Zero-temperature Gaussian LPP Hessian formula, and OU against Bernoulli stretch scaling | proved | REFEREED 2026-11-18 |
-| R5 | Finite-resolution directed `CurvatureVariance` machine | author: proved | CLAIMED; accepted after repairs, repairs pending |
-| R6 | $O(\varepsilon^2)$ shape sandwich and variance power saving for $\mathrm{Exp}(1)+\varepsilon V$ | author: proved | CLAIMED; accepted after repairs, repairs pending |
-| R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | author: proved | CLAIMED; accepted, not new, repairs pending |
-| R8 | Min-plus switching formula and conditional Hölder-$C^1$ conversion | author: partly conditional | CLAIMED, referee queued |
-| R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | author: proved | CLAIMED; accepted with a corrected constant, repairs pending |
+| R5 | Finite-resolution directed `CurvatureVariance` machine | author: proved | REFEREED |
+| R6 | $O(\varepsilon^2)$ shape sandwich and variance power saving for $\mathrm{Exp}(1)+\varepsilon V$ | author: proved | REFEREED |
+| R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | author: proved | REFEREED |
+| R8 | Min-plus switching formula and conditional Hölder-$C^1$ conversion | author: partly conditional | CLAIMED, under refereeing |
+| R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | author: proved | REFEREED |
 | R10 | Busemann uniqueness, a concavity lower bound and a road modulus | author: proved | CLAIMED, referee queued |
 | R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | author: proved | CLAIMED, referee queued |
 | R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | author: partly conditional | CLAIMED, referee queued |
-| R13 | Strip-crossing coalescence window $O((h+1)^3)$ | author: proved | Theorem 1 accepted after minor repairs; Theorem 3 rejected; repairs by the worker |
-| R14 | Coalescence tail $r^{-1/4}\log r$ at exposed directions; conditional exponents above $1/4$ | author: partly conditional | CLAIMED, referee queued |
+| R13 | Strip-crossing coalescence window $O((h+1)^3)$ | author: proved | accepted after repairs, one major open |
+| R14 | Coalescence tail $r^{-1/4}\log r$ at exposed directions; conditional exponents above $1/4$ | author: partly conditional | CLAIMED, under refereeing |
 | R15 | Profile-increment bounds and conditional sub-quadratic variance | author: partly conditional | CLAIMED, referee queued |
 | R16 | $\operatorname{Var}B(0,ne_1)\ge c\log n$ and no coboundary, when the top mass is below $p_c$ and the Busemann limit exists | proved | REFEREED 2026-12-06 |
 | R17 | (H1) and (H2) give the diagonal Brownian Busemann limit with $\sigma_B>0$, bounded laws | conditional | REFEREED 2026-12-06 |

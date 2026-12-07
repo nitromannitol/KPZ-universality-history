@@ -16,7 +16,7 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-dt1`, `lpp-referee-dt2`, `lpp-referee-dt3` | [checks/](../../checks/README.md) | Delta checks of the worker's fixes to Tracks 1A, 2 and 3 (`R5` to `R7`, `R9`, `R13`). Queue: delta check of result 20 after its repairs; first referees on `R8`, `R10` to `R12`, `R14`, `R15` | running since 2026-12-07 05:25 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d20`, `lpp-referee-p1`, `lpp-referee-p2` | [checks/](../../checks/README.md) | Delta check of result 20; first referees on `R8` (Track 1A) and `R14` (Track 3). Queue: `R10`, `R11` and `R12` (Track 2), `R15` (Track 3), the final check of `R13` | running since 2026-12-07 05:56 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -104,7 +104,7 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Caveat: (AC) is not known for any non-integrable law; with `R19`, Theorem 3, it would give the power-law variance lower bound for every large $n$.
 
 20. **Proved by an agent, partly conditional; not refereed (`R35`).** (AC) and two-sided contact are not reached for any non-integrable law. Proved instead: (AC) holds exactly when the directions of curvature have positive Lebesgue measure; two-sided polynomial contact at one direction would give the power-law variance bound for every large $n$, with an explicit exponent; and each of the three routes fails at a named step, including the method of `arXiv:2611.33433v1` ([shape-ac/REPORT.md](neon-open-questions/shape-ac/REPORT.md)).
-    - Referees: O1 and O2 accept every claim after repairs, eight major issues; a delta check follows the repairs ([checks](../../checks/README.md#result-20)).
+    - Referees: O1 and O2 accept every claim after repairs, eight major issues; the delta check of the repairs runs ([checks](../../checks/README.md#result-20)).
     - Caveat: the shape regularity that every remaining route needs is a main target of `AGENTS.md`.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
