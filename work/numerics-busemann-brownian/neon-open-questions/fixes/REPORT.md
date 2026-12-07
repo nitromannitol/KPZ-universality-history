@@ -1,6 +1,6 @@
 # Fixes of referee-identified mistakes
 
-Status: all items 1 to 7 of `fixes/PROMPT.md`, all four "Before you start" repair rounds of `h2-testbed/PROMPT.md`, the delta-check repairs for `coalescence-exit/REPORT.md` (Round 3, 16 minor issues, 0 fatal/major), and the Referee J2 repairs for Section 4 of `testbeds-refereed/REPORT.md` (Round 2, 2 major and 10 minor issues, 0 fatal) are applied. Frozen pending instruction: `../REPORT.md` (K1 arrived; not in current write scope).
+Status: all items 1 to 7 of `fixes/PROMPT.md`, all four "Before you start" repair rounds of `h2-testbed/PROMPT.md`, the delta-check repairs for `coalescence-exit/REPORT.md` (Round 3, 16 minor issues, 0 fatal/major), the Referee J2 repairs for Section 4 of `testbeds-refereed/REPORT.md` (Round 2, 2 major and 10 minor issues, 0 fatal), and the Referee K1 repairs for Proposition 1.3 and Sections 1.2, 1.3, and 2 of `../REPORT.md` (Round 1, 4 major and 10 minor issues, 0 fatal) are applied.
 
 | Item | Report | Referee issue | State | Where |
 |---|---|---|---|---|
@@ -41,3 +41,4 @@ Status: all items 1 to 7 of `fixes/PROMPT.md`, all four "Before you start" repai
 - Ready for a delta check (Verdict, Sections 1 to 3, 5, and 7): `testbeds-refereed/REPORT.md`, Round 1 (Sections 1 to 3 accepted in `checks/2026-12-06-testbeds-refereed-part-1-referee.md` after repairs; all 1 major and 11 minor repairs applied; Section 4 left untouched while J2 runs).
 - Ready for a final check: `coalescence-exit/REPORT.md`, Round 3 (accepted in `checks/2026-12-06-coalescence-exit-delta-check.md` with 0 fatal/major issues; all 16 minor repairs applied, including deleting the blank line in `../sources.md`).
 - Ready for a delta check (Section 4, Verdict, Sections 5 and 6; full report now complete after J1 and J2): `testbeds-refereed/REPORT.md`, Round 2 (Section 4 accepted in `checks/2026-12-06-testbeds-refereed-part-2-referee.md` after repairs; all 2 major and 10 minor repairs applied).
+- Ready for a delta check (Proposition 1.3, Sections 1.2, 1.3, and 2, and Summary): `../REPORT.md`, Round 1 (`checks/2026-12-07-open-questions-part-2-referee.md` [K1] accepted every claim after repairs; all 4 major and 10 minor repairs applied and recorded in `../corrections-2026-12-07.txt`, leaving the refereed `R16` proofs of Theorem 1.1 and Proposition 1.2 untouched).

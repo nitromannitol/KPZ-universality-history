@@ -117,3 +117,5 @@ Updated `fixes/REPORT.md` with readiness lines for all four reports. Next: begin
 - `coalescence-exit/REPORT.md` Round 3 (`checks/2026-12-06-coalescence-exit-delta-check.md`, 0 fatal/major, 16 minor issues, plus blank line removal in `../sources.md`).
 - `testbeds-refereed/REPORT.md` Round 2 (`checks/2026-12-06-testbeds-refereed-part-2-referee.md` [J2], 0 fatal, 2 major and 10 minor issues across Verdict, Section 4, Section 5, and Section 6).
 Updated `fixes/REPORT.md` with readiness lines for both. Returning to `h2-testbed/`.
+
+2026-12-07: Completed Referee K1 repairs on `../REPORT.md` (`checks/2026-12-07-open-questions-part-2-referee.md`, 0 fatal, 4 major and 10 minor issues across Summary, Proposition 1.3, Sections 1.2, 1.3, and 2, leaving refereed Theorem 1.1 and Proposition 1.2 untouched), recorded in `../corrections-2026-12-07.txt`, updated checked locators in `../sources.md`, and added readiness line to `fixes/REPORT.md`.
