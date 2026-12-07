@@ -2,11 +2,11 @@
 
 Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
 
-## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-06 23:58 EST)
+## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 00:30 EST)
 
-- **Running.** Three referees since 23:55: I2 on result 16 (`R31`), a delta check of result 14 (`R29`), and a final check of the last minor repairs to results 15 (`R30`) and 10 (`R18`). Worker `lpp-neon`: fix list done as far as reports exist; applying the repairs of the delta check of result 13, then back on [testbeds-refereed/](work/numerics-busemann-brownian/neon-open-questions/testbeds-refereed/PROMPT.md).
+- **Running.** Three referees since 00:26: a check of the fixes to result 12 (`R20`), a second check of results 11 (`R19`) and 13 (`R28`), and J1 on result 17 (`R32`). Worker `lpp-neon` fixing I2's issues on result 16 (`R31`) and the last repairs to result 14; its next research task follows.
 - **Next, up to three referees at once ([addendum](notes/2026-12-06-supervisor-addendum-referee-all.md)).** I1 and I2 on result 16 (`R31`), briefs ready; a delta check of result 15 after G2's repairs; delta checks after F2, H1 and H2; then the older study claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3.
-- **Refereed today.** `R16` to `R20`, study results 7, 9, 10, 11 and 12: $\sqrt{\log n}$ Busemann fluctuations and no coboundary; the Brownian limit from (H1) and (H2); near-linear variance from (H2) alone and (H2) for Exp(1); a power-law Busemann variance along a subsequence at directions of curvature; and lower bounds on non-random fluctuations. Main caveat: existence of Busemann limits or of directions of curvature rests on the version 1 preprint arXiv:2611.33433v1. Verdicts per report: [checks/README.md](checks/README.md).
+- **Refereed.** `R16` to `R20` and `R26` on 2026-12-06; `R29` (result 14, partly conditional, four minor repairs pending) and `R30` (result 15, `R19` for perturbed exponential and Gaussian weights) on 2026-12-07.
 - **Under refereeing.** Result 13, sharper two-scale bounds; result 14, the power law for every large $n$ from a coalescence exponent above $1/2$; result 15, `R19` for perturbed exponential and Gaussian weights. Referee G1 accepted in result 15 that Busemann limits exist for Gaussian weights without a lower bound, by arXiv:1908.09040v3, Theorem A.1(l); once refereed, this removes the Gaussian caveat on `R16` and `R17`.
 - **Still open.** An unconditional Brownian limit, or a power-law Busemann variance for every large $n$, for any non-integrable law. Both now reduce to (H2), to an upper bound (U1) or (U2), or to a coalescence exponent above $1/2$.
 - **Side remark from referee D1, not checked.** Newman and Piza's Theorem 7 with result 11 should give $\operatorname{Var}G_{0,\lfloor n\xi_*\rfloor}\ge cn^{1/4}$ at directions of curvature; `R12`, from Track 2 and unrefereed, claims something close.
@@ -18,13 +18,13 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 9, `R17` | Remark 4.1, extension to Gaussian weights, false as written | fixed with a proof; accepted |
 | 9, `R17` | (H2) for Exp(1) supported by numerics | fixed: the proof of result 10 cited, accepted |
 | 10, `R18` | Sign of $\mathbb E[\mathrm{TW}_{\mathrm{GOE}}]$ unsourced | fixed |
-| 10, `R18` | Claim of necessary and sufficient inputs unproved | fixed with a proof of the equivalence; accepted; minor repairs under final check |
+| 10, `R18` | Claim of necessary and sufficient inputs unproved | fixed with a proof of the equivalence; accepted; accepted |
 | 10, `R18` | Theorem 4(2): sequence not mixing | fixed with an exponentially $\phi$-mixing Markov chain; accepted after minor repairs |
 | 10, `R18` | Theorem 4(4) stated as proved | fixed with a proof and a strongly mixing example; accepted after minor repairs |
 | 10, `R18` | Novelty for the negatively associated case | shown false; attribution corrected |
 | 11, `R19` | Lemma 4.1(1) fails near the axes | fixed: bound of order $\sqrt{n\log n}$ on the whole quadrant, by Alexander's method; accepted |
 | 11, `R19` | Theorem 4(4): process not mixing | fixed with a mixing and ergodic process; accepted |
-| 11, `R19` | (U1) to (U3) said weaker than (H1), (H2) | partly fixed: Proposition 4.2 proves several comparisons; incomparability with (H2) not proved, summaries overclaim (three major) |
+| 11, `R19` | (U1) to (U3) said weaker than (H1), (H2) | partly fixed; repairs of the three major issues written, under check |
 | 12, `R20` | Theorem 1 angular rate faster than proved | fix written, check queued; proved rate $N^{-1/9}$ stated |
 | 12, `R20` | Comparisons with Hassler and Nakajima, novelty | shown false; attribution corrected |
 | 12, `R20` | Section 4 comparison claims | fix written, check queued, removed |
@@ -35,18 +35,21 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 13, `R28` | Theorem 3(1): case check false for some $N$; Theorem 3(4) scope; line 400 overclaims (F2, three major) | fixed; accepted by the delta check |
 | 13, `R28` | False step $m\le\tau n/4$; arithmetic $111/128$ | repaired, delta check running (F2) |
 | 15, `R30` | Identification of the Busemann limit with the cocycle missing | fixed; accepted by the delta check |
-| 15, `R30` | Remark 3.1 claims more than its assumption gives | fixed; accepted by the delta check, a new conditional statement; minor repairs under final check |
-| 14, `R29` | $L_F$ defined as an essential supremum of a derivative: wrong for laws with gaps, such as Bernoulli | fix written, under check |
-| 14, `R29` | (U2) from coalescence proved only for $\alpha\in(1/2,1)$, stated for every $\alpha>1/2$ | fix written, under check |
-| 14, `R29` | Theorem 2(3) said to avoid the preprint for existence of directions of curvature | fix written, under check |
-| 14, `R29` | Identity (BU2) called new; it is the stationary identity of arXiv:1510.00859v2, (5.7) | shown false; attribution to be corrected |
-| 14, `R29` | Obstruction 5: induction $Y_{j+1}\le C_2Y_j^2$ does not follow (H2, major) | fix written, under check |
-| 14, `R29` | Obstructions 2 and 4: scope and properties claimed beyond proof (H2, four major) | fix written, under check |
-| 14, `R29` | Theorem 3(3): "matching" claim and summary reducing concentration to $\varepsilon_\pm$ unproved (H2, two major) | fix written, under check |
-| 14, `R29` | Theorem 3(3) rests on a line-exit identity outside the accepted background (H2) | referee supplied a proof; to be inserted |
-| 13, `R28` | Remark 2.1: exponent said not improvable within the method, unproved (delta check, major) | open |
+| 15, `R30` | Remark 3.1 claims more than its assumption gives | fixed; accepted |
+| 14, `R29` | $L_F$ defined as an essential supremum of a derivative: wrong for laws with gaps, such as Bernoulli | fixed; accepted by the delta check |
+| 14, `R29` | (U2) from coalescence proved only for $\alpha\in(1/2,1)$, stated for every $\alpha>1/2$ | fixed; accepted by the delta check |
+| 14, `R29` | Theorem 2(3) said to avoid the preprint for existence of directions of curvature | fixed; accepted by the delta check |
+| 14, `R29` | Identity (BU2) called new; it is the stationary identity of arXiv:1510.00859v2, (5.7) | fixed; accepted by the delta check |
+| 14, `R29` | Obstruction 5: induction $Y_{j+1}\le C_2Y_j^2$ does not follow (H2, major) | fixed; accepted by the delta check |
+| 14, `R29` | Obstructions 2 and 4: scope and properties claimed beyond proof (H2, four major) | fixed; accepted by the delta check |
+| 14, `R29` | Theorem 3(3): "matching" claim and summary reducing concentration to $\varepsilon_\pm$ unproved (H2, two major) | fixed; accepted by the delta check |
+| 14, `R29` | Theorem 3(3) rests on a line-exit identity outside the accepted background (H2) | fixed; accepted by the delta check |
+| 13, `R28` | Remark 2.1: exponent said not improvable within the method, unproved (delta check, major) | fix written, under check |
 | 16, `R31` | Theorem 2, Step 2: gap (I1, major) | fix written, check queued |
 | 16, `R31` | Theorem 2(3): rate "reaching $3/4$ for $\beta'\ge2/3$" false (I1, major) | fix written, check queued |
+| 16, `R31` | Obstructions 4 and 5 stated as proved; they are heuristic (I2, major) | open, fix in progress |
+| 16, `R31` | False independence step at line 124, used by Theorem 3 (I2, major) | open, referee gave a repair |
+| 16, `R31` | (CE8) and (CE11) unattributed; they are Alevy and Krishnan, Lemma 3.1 (I2, major) | shown false; attribution to be corrected |
 
 - **Note.** The Claude login on suna expires around 2026-12-08; it needs `/login` before then, or the supervisor and referees stop.
 
@@ -161,3 +164,5 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **By 23:20 EST the worker finished items 4 to 6 of the fix list**, results 12, 13 and 15, and moved to item 7, result 14. **23:25 EST:** delta checks of results 13 and 15 launched at `cd00e94`.
 - **23:25 to 23:48 EST: Three referees finished.** I1 on result 16 accepts every claim of Theorems 1 and 2 after repairs, two issues major. The delta check of result 13 finds every claim of F1 and F2 standing, the new comparison included, and one major issue in Remark 2.1. The delta check of result 15 accepts every claim, the new conditional statement in Remark 3.1 included, with ten minor repairs and nothing major. The worker had applied the repairs to results 15 and 16 by 23:50, and those to results 10 and 14 earlier. Frozen at `1aa3e82`.
 - **23:55 EST:** I2 on result 16, a delta check of result 14 and a final check of results 15 and 10 launched. If the final check accepts without repairs, result 15, the first result on the primary testbeds of `AGENTS.md`, can be recorded as refereed.
+- **2026-12-07 00:00 to 00:15 EST: Three referees finished.** The final check of result 15 accepts every claim with one wording repair, which the author applied word for word, as I checked by script: `R30` REFEREED, the first refereed result on the primary testbeds of `AGENTS.md`. The delta check of result 14 accepts every claim, all 44 issues of H1 and H2 repaired, four by new proofs, with four minor repairs left: `R29` REFEREED, as `R19` and `R20` were with minor repairs pending. The final check of result 10 accepts the fixes with five minor repairs. I2 on result 16 accepts Theorem 3 and Obstructions 1 to 3 after repairs and rejects Obstructions 4 and 5 as heuristic, six issues major.
+- **00:15 EST: Worker finished the testbeds task** (result 17, `R32`, unrefereed). **00:26 EST:** check of the fixes to result 12, second check of results 11 and 13, and J1 on result 17 launched at `9992d8f`; worker sent I2's issues and the last repairs to result 14.

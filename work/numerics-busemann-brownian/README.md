@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-06.** Numerical and heuristic, with one elementary proved lemma. Six agent results are refereed: 6, 7, 9, 10, 11 and 12, some partly conditional. Results 13 to 16 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-06.** Numerical and heuristic, with one elementary proved lemma. Six agent results are refereed: 6, 7, 9, 10, 11 and 12, some partly conditional. Results 16 and 17 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
 
 ## Agents and where they run
 
@@ -9,9 +9,10 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Agent | Where | Folder | Task | State |
 |---|---|---|---|---|
 | Supervisor: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-supervisor` | brief [notes/2026-12-06-suna-supervisor-brief.md](../../notes/2026-12-06-suna-supervisor-brief.md) | Runs the worker and the referees, keeps the READMEs current, commits and pushes | running |
-| Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [fixes/](neon-open-questions/fixes/PROMPT.md) | Fix every mistake the referees found, by a corrected proof or a counterexample, ahead of new research; [testbeds-refereed/](neon-open-questions/testbeds-refereed/PROMPT.md) parked | running since 2026-12-06 22:15 |
+| Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [fixes/](neon-open-questions/fixes/PROMPT.md) | Fixing the issues of referee I2 on result 16 and the last repairs to result 14; next task to follow | running since 2026-12-06 22:15 |
+| Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-i2`, `lpp-referee-d14`, `lpp-referee-f1510` | [checks/](../../checks/README.md) | I2 on result 16; delta check of result 14; final check of results 15 and 10. Queue: a check of the fixes to result 12; a second check of result 11; a final check of result 13; a delta check of result 16; the older claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3 | running since 2026-12-06 23:55 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-fix12`, `lpp-referee-f1113`, `lpp-referee-j1` | [checks/](../../checks/README.md) | A check of the fixes to result 12; a second check of results 11 and 13; J1 on result 17. Queue: J2 on result 17; a delta check of result 16; the older claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3 | running since 2026-12-07 00:26 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -72,15 +73,19 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Referees: F1, F2 and a delta check accept every theorem after repairs; one major issue remains, in Remark 2.1 ([checks](../../checks/README.md#result-13)).
     - Caveat: the bound for every large $n$ without hypotheses is not reached.
 14. **Proved by an agent, partly conditional; not refereed (`R29`).** If the cocycle geodesics from $0$ and $e_1$ at a direction of curvature satisfy $\mathbb P(\lvert\Gamma_0\triangle\Gamma_{e_1}\rvert>r)\le Ar^{-\alpha}$ with $\alpha>1/2$, then (U2) holds, and with `R19` the power law for every large $n$; the Efron–Stein route suggested by the supervisor fails as suggested ([busemann-upper/REPORT.md](neon-open-questions/busemann-upper/REPORT.md)).
-    - Referees: H1 and H2 accepted every claim after repairs, twelve of the issues major; a delta check of the worker's fixes is running ([checks](../../checks/README.md#result-14)).
+    - Referees: REFEREED 2026-12-07; H1, H2 and a delta check accept every claim, four minor repairs pending ([checks](../../checks/README.md#result-14)).
     - Caveat: unconditional (U1) or (U2) is not reached.
 15. **Proved by an agent; not refereed (`R30`).** The conclusions of `R19` for perturbed exponential weights with bounded or Gaussian perturbation and for Gaussian weights; and, for these weights, existence of the point-to-point Busemann limit at differentiability directions without a lower bound on the weights, by arXiv:1908.09040v3, Theorem A.1(l) ([perturbed-exp/REPORT.md](neon-open-questions/perturbed-exp/REPORT.md)).
-    - Referees: G1, G2 and a delta check accept every claim, the existence of Busemann limits for Gaussian weights included; a final check of ten minor repairs is running ([checks](../../checks/README.md#result-15)).
+    - Referees: REFEREED 2026-12-07, after G1, G2 and two delta checks ([checks](../../checks/README.md#result-15)).
     - Caveat: directions of curvature exist by the version 1 preprint arXiv:2611.33433v1.
 
 16. **Proved by an agent, partly conditional; not refereed (`R31`).** Pimentel's duality between coalescence of cocycle geodesics and exit points of the stationary model holds for general weights, while the properties of Burke type fail for bounded laws; and, unconditionally, $\mathbb P(\lvert\Gamma_0\triangle\Gamma_{e_1}\rvert>r)\le Cr^{-1/4}\log(2+r)$ for $\mathrm{Unif}[0,1]$ and $\mathcal N(0,1)$ at every differentiability direction ([coalescence-exit/REPORT.md](neon-open-questions/coalescence-exit/REPORT.md)).
-    - Referees: I1 accepted Theorems 1 and 2 after repairs, two issues major; I2 is checking Theorems 3 and 4 ([checks](../../checks/README.md#result-16)).
+    - Referees: I1 and I2 accept Theorems 1 to 3 and Obstructions 1 to 3 after repairs; Obstructions 4 and 5 rejected as heuristic; the worker is fixing them ([checks](../../checks/README.md#result-16)).
     - Caveat: the exponent $1/2$ that result 14 needs is not reached; `R14` of Track 3, unrefereed, claims a similar tail.
+
+17. **Proved by an agent, partly conditional; not refereed (`R32`).** The refereed bounded-weight results `R16`, `R17`, `R18` and `R20` carried to the primary testbeds of `AGENTS.md`: `R16` for Testbeds 1B and 2, `R20`, Theorems 1 and 2, for all three, unconditionally, and `R17` and `R18` under their hypotheses, with the steps that fail listed ([testbeds-refereed/REPORT.md](neon-open-questions/testbeds-refereed/REPORT.md)).
+    - Referees: J1 checking Sections 1 to 3, J2 queued ([checks](../../checks/README.md#result-17)).
+    - Caveat: (H2) is not proved for any testbed; some parts at every interior direction rest on arXiv:2611.33433v1.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
 
