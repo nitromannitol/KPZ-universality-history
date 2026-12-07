@@ -90,7 +90,7 @@ Registry: `R29`.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-06 | `2026-12-06-busemann-upper-part-1-referee.md` | Theorems 1 and 2 of `busemann-upper/REPORT.md` | `f14572a` | Running |
-| 2026-12-06 | `2026-12-06-busemann-upper-part-2-referee.md` | Theorems 3 and 4 | `f14572a` | Queued |
+| 2026-12-06 | `2026-12-06-busemann-upper-part-2-referee.md` | Theorems 3 and 4 | `f14572a` | Running |
 
 ## Result 15
 
@@ -99,4 +99,13 @@ Registry: `R30`.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-06 | [2026-12-06-perturbed-exp-part-1-referee.md](2026-12-06-perturbed-exp-part-1-referee.md) | Section 1 and Theorem 1 of `perturbed-exp/REPORT.md` | `0f8e384` | Accepted after repairs, the existence of Busemann limits for Gaussian weights without a lower bound included; one major issue, an identification step, with the repair written out |
-| 2026-12-06 | `2026-12-06-perturbed-exp-part-2-referee.md` | Lemmas 2.1, 3.1 and 4.1, Theorems 2 and 3 and Remark 3.1 | `0f8e384` | Running |
+| 2026-12-06 | [2026-12-06-perturbed-exp-part-2-referee.md](2026-12-06-perturbed-exp-part-2-referee.md) | Lemmas 2.1, 3.1 and 4.1, Theorems 2 and 3 and Remark 3.1 | `0f8e384` | Every claim accepted after repairs; one major issue, Remark 3.1 claims more than its assumption gives |
+
+## Result 16
+
+Registry: `R31`.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-06 | `2026-12-06-coalescence-exit-part-1-referee.md` | Theorems 1 and 2 of `coalescence-exit/REPORT.md` | `f1fe998` | Queued |
+| 2026-12-06 | `2026-12-06-coalescence-exit-part-2-referee.md` | Theorems 3 and 4 | `f1fe998` | Queued |
