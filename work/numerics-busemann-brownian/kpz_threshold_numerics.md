@@ -42,7 +42,7 @@ Brownian Busemann increments)? In particular: is a finite fifth moment the right
 ## Models and observables
 
 - Point-to-point LPP on $[1,n]^2$ (`planar_p2p.c`). Each sample carries $K=4$ copies of the same environment with weights clipped at
-  $c=m+s n^{0.25}$, $m+s n^{0.30}$, $m+\tfrac12 s n^{1/3}$, $m+2s n^{1/3}$ ($m$, $s$ the mean and standard deviation of the law).
+  $c=m+\sigma_w n^{0.25}$, $m+\sigma_w n^{0.30}$, $m+\tfrac12 \sigma_w n^{1/3}$, $m+2\sigma_w n^{1/3}$ ($m$, $\sigma_w$ the mean and standard deviation of the law).
   Every clipped passage value is exact and paired with $T_n$.
 - Laws (`laws.py`):
   - controls: Exp(1), uniform, Gaussian;
@@ -51,7 +51,7 @@ Brownian Busemann increments)? In particular: is a finite fifth moment the right
   - plog$\gamma$ and ptail$a$. Both have an Exp(1) bulk below $u=\ln 50$, with tails $0.02(s/u)^{-5}(1+\ln(s/u))^{-\gamma}$ and $0.02(s/u)^{-a}$ respectively.
     plog0 and ptail5 are the same law. Their $s^5\bar F(s)$ grows like $\log s$ ($\gamma=-1$), is constant ($\gamma=0$), or tends to $0$ ($\gamma=1,2$).
     $\mathbb E w^5$ is infinite for $\gamma\le1$ and finite for $\gamma=2$.
-- $G_n=\mathbb E[T_n-T_n^{\le c_n}]/n^{1/3}$ with $c_n=m+2sn^{1/3}$, where $T_n^{\le c}$ is the passage time with weights clipped at $c$;
+- $G_n=\mathbb E[T_n-T_n^{\le c_n}]/n^{1/3}$ with $c_n=m+2\sigma_w n^{1/3}$, where $T_n^{\le c}$ is the passage time with weights clipped at $c$;
   the ptail laws use the caps of plog0. Heuristically, KPZ scaling with an Airy profile needs the weights above $\kappa n^{1/3}$ to stop
   mattering, so $G_n\to0$. Compare the conditional statement in `astra_plan_kpz_threshold.md`, "What localization would buy above five".
 - Point-to-point exponents:
@@ -111,8 +111,8 @@ Pareto(5) has $131072$ to $4096$ samples at $n=256$ to $8192$ (Section 8). Paret
 
 Agreement with the heuristic rate:
 - For $\alpha\le4$ the rate is below the tube count. That count assumes $O(1)$ exceedances, which holds only near $\alpha=5$.
-- For Pareto(5) and (5.25) the rates exceed the heuristic by about $0.065$ at these sizes, and for Pareto(6) and (10) by more. The cap $m+2sn^{1/3}$ approaches its
-  $n^{1/3}$ part slowly. For Pareto(5), exactly, $\Pi_n=\tfrac14(2s)^{-4}(1+\tfrac{m}{2s}n^{-1/3})^{-4}$ with $m/(2s)=1.94$, which reaches $90$ percent
+- For Pareto(5) and (5.25) the rates exceed the heuristic by about $0.065$ at these sizes, and for Pareto(6) and (10) by more. The cap $m+2\sigma_w n^{1/3}$ approaches its
+  $n^{1/3}$ part slowly. For Pareto(5), exactly, $\Pi_n=\tfrac14(2\sigma_w)^{-4}(1+\tfrac{m}{2\sigma_w}n^{-1/3})^{-4}$ with $m/(2\sigma_w)=1.94$, which reaches $90$ percent
   of its limit only at $n\approx4\cdot10^5$. See also the ratio $C_n$ in Section 3.
 
 ## 3. $G_n$ is close to a fixed multiple of $\Pi_n$
@@ -132,7 +132,7 @@ At both sizes Pareto(4.5) favors the power and Pareto(6) favors $a+bn^{-1/3}$, s
 and the question stays open. For the $s^{-5}$ Exp-bulk law, $C_{16384}=1.13(4)$ and $C_{32768}=1.13(8)$, against $1.14$ and $1.12$ from the Exp-bulk fit.
 For lognormal laws $C_n$ falls to $0.60$ to $0.67$, but there the effective tail exponent at the cap changes with $n$, so no limit is expected at these sizes.
 
-**Proved (elementary).** Let $c_n=m+\kappa n^{1/3}$ with $\kappa>0$. Then $\Pi_n\to0$ as $n\to\infty$ if and only if $s^5\bar F(s)\to0$ as $s\to\infty$.
+**Proved (elementary).** Let $w\ge0$ with $\mathbb Ew<\infty$, let $m\in\mathbb R$ and $\kappa>0$, and let $c_n:=m+\kappa n^{1/3}$. Then $\Pi_n\to0$ as $n\to\infty$ if and only if $s^5\bar F(s)\to0$ as $s\to\infty$.
 
 *Proof.* With $t=c_n$ we have $n^{4/3}\sim t^4/\kappa^4$, and $t_{n+1}/t_n\to1$.
 - Upper bound: $t^4\,\mathbb E(w-t)_+=t^4\int_t^\infty\bar F\le \sup_{s\ge t}s^5\bar F(s)\cdot t^4\int_t^\infty s^{-5}ds=\tfrac14\sup_{s\ge t}s^5\bar F(s)$.
@@ -211,7 +211,7 @@ At $\alpha=5$ the $n$-dependence drops out and the right tail is a power, which 
 
 ### Take-up of weights above the cap (numerical)
 
-Let $c_n=m+2sn^{1/3}$, and consider samples in which some weight in the tube $|x-y|\le n^{2/3}$ exceeds $c_n$. Among them, the fraction whose geodesic carries such a weight is:
+Let $c_n=m+2\sigma_w n^{1/3}$, and consider samples in which some weight in the tube $|x-y|\le n^{2/3}$ exceeds $c_n$. Among them, the fraction whose geodesic carries such a weight is:
 - $\alpha=4.5$: $0.85$ at $n=256$, $0.86$ at $n=16384$;
 - $\alpha=5$: $0.81$, $0.78$, $0.74$, $0.73$, $0.70$, $0.67$, $0.67$, $0.63$ for $n=256$ to $32768$;
 - $\alpha=5.5$: $0.77$ to $0.66$; $\alpha=6$: $0.74$ to $0.62$;
@@ -222,7 +222,7 @@ A positive limit is plausible but not established.
 
 ### Spread of the large-weight contribution (numerical)
 
-Standard deviation of $(T_n-T_n^{\rm clip})/n^{1/3}$, cap $c_n=m+2sn^{1/3}$, for $n=256,512,\dots$ (last entry $n=16384$ or $32768$ where run):
+Standard deviation of $(T_n-T_n^{\rm clip})/n^{1/3}$, cap $c_n=m+2\sigma_w n^{1/3}$, for $n=256,512,\dots$ (last entry $n=16384$ or $32768$ where run):
 
 | law | values | last $n$ |
 |---|---|---|
@@ -241,15 +241,19 @@ Above $\alpha=5$ it decays, slowly near $5.25$. Pareto(5.25) stays at $0.48$ to 
 
 ### Conditional statement for the diagonal marginal
 
-`astra_plan_kpz_threshold.md`, Section B, "Proved consequence for the Airy profile" (unrefereed), derives a right-tail lower bound $c\,a^{-5}$ at height
-$(a-K)n^{1/3}$ for $T_n-ng$. Its only input is the following lower bound on two legs. For $N\asymp n^{5/3}$ middle-third sites $v$ with $|i-j|\le n^{2/3}$,
-a path to $v-e_1$ and a path from $v+e_1$ to $(n,n)$ together reach their shape centering minus $Kn^{1/3}$ with probability at least a fixed $p_0>0$.
-Profile convergence supplies that input. One-point convergence alone does not, which is why that plan leaves the diagonal marginal open.
+In this subsection $T_n=L(0,(n,n))$, as in the plan; for the note's $T_n$ replace $ng$ by $(n-1)g$. `astra_plan_kpz_threshold.md`, Section B, "Proved consequence for the Airy profile" (unrefereed), derives a right-tail lower bound $c\,a^{-5}$ at height $(a-K)n^{1/3}$ for $T_n-ng$. Its only input is the following lower bound on two legs, condition (KT1): there are $K<\infty$, $p_0>0$, $v_0>0$, and $n_0$ such that for every $n\ge n_0$ there is a deterministic set $D_n$ of at least $v_0 n^{5/3}$ sites $v=(i,j)$ with $n/3\le i,j\le 2n/3$ and $|i-j|\le n^{2/3}$, and for every $v\in D_n$,
+$$
+\mathbb P\big(L(0,v-e_1)+L(v+e_1,(n,n))\ge(n-1)g-Kn^{1/3}\big)\ge p_0\,. \tag{KT1}
+$$
+The centering is $(n-1)g$, the sum of the two diagonal centerings, not the shape function at the endpoints of the legs. Profile convergence supplies (KT1). We do not know how to derive (KT1) from one-point convergence on the diagonal. The legs end at transversal offsets up to $n^{2/3}$, and replacing an off-diagonal leg by a diagonal one costs order $n^{2/3}$ unless $g(1,1)-g(1+x,1-x)\le Cx^2$ near $x=0$. Conversely, if the legs' upper fluctuations are of order $n^{1/3}$, then (KT1) implies that quadratic bound (see the Observation below, from `../../checks/2026-12-07-kpz-threshold-referee.md`, Claim 2).
 
-**Conditional** on that two-leg bound, the same argument gives the following for every law with $\limsup_s s^5\bar F(s)>0$. Along a subsequence,
-$(T_n-ng)/n^{1/3}$ has right-tail probability at least $c\,a^{-5}$ at height $a-K$. Hence it has no Tracy-Widom limit with this centering.
+**Observation (proved).** Let the weights be i.i.d. with $\mathbb E|\omega_0|<\infty$ and $g<\infty$, and assume (KT1). Assume also that the legs have upper fluctuations of order $n^{1/3}$, namely that there are $M<\infty$ and $n_1$ such that for every $n\ge n_1$, every $v\in D_n$, and both legs $(x,y)\in\{(0,v-e_1),(v+e_1,(n,n))\}$, $\mathbb P(L(x,y)-\mathbb EL(x,y)\ge Mn^{1/3})\le p_0/4$. Write $g(\cdot)$ for the shape function, so that $g=g(1,1)$. Then there are $C<\infty$ and $y_0>0$ such that $g(1,1)-g(1+y,1-y)\le Cy^2$ for every $|y|\le y_0$.
 
-The take-up fraction above is a numerical proxy for the two-leg bound, not the same event. At $\alpha=5$ the Flory exponents
+*Proof.* Martin, `arXiv:math/0301055v4`, definition (2.3) at $n=1$ gives $\mathbb ET^{\mathrm M}(z)\le g(z)$ for $z\in\mathbb Z_{\ge0}^2$, where $T^{\mathrm M}$ omits the final site, hence $\mathbb EL(0,z)\le g(z)+\mathbb E|\omega_0|$. Fix $v\in D_n$, put $z_1:=v-e_1$, $z_2:=(n,n)-v-e_1$, and $m_k:=|z_k|_1/2$, so $m_1+m_2=n-1$. With probability at least $p_0/2$ the event of (KT1) holds and neither leg exceeds its expectation by $Mn^{1/3}$; on that event $(n-1)g-Kn^{1/3}\le g(z_1)+g(z_2)+2\mathbb E|\omega_0|+2Mn^{1/3}$, so this deterministic inequality holds. Concavity, symmetry, and positive $1$-homogeneity give $g(z_k)\le m_kg$, hence $m_1g-g(z_1)\le C_1n^{1/3}$ with $C_1:=K+2M+1$ for large $n$. At most $(2cn^{2/3}+1)(n/3+1)$ middle-third sites satisfy $|i-j|\le cn^{2/3}$; taking $c:=v_0/2$ leaves a site $v\in D_n$ with $|i-j|>cn^{2/3}$ for large $n$. Writing $z_1=m_1(1+x,1-x)$ gives $\frac c2n^{-1/3}\le|x|\le2n^{-1/3}$ and $g(1,1)-g(1+x,1-x)\le C_1n^{1/3}/m_1\le4C_1n^{-2/3}$ for large $n$. Because $y\mapsto g(1+y,1-y)$ is concave and even on $[-1,1]$, it is nonincreasing in $|y|$; given small $y>0$, taking $n:=\lfloor(c/(2y))^3\rfloor$ gives $y\le|x|\le8y/c$, hence $g(1,1)-g(1+y,1-y)\le4C_1n^{-2/3}\le2^{10}C_1c^{-2}y^2$. $\square$
+
+**Conditional** on (KT1). Let the weights be i.i.d. with $g<\infty$ (for which $\int_0^\infty\bar F(s)^{1/2}\,ds<\infty$ suffices by Martin, `arXiv:math/0301055v4`, Lemma 3.5(iii)) and $\delta:=\limsup_{s\to\infty}s^5\bar F(s)>0$, and assume (KT1). Then for every $a\ge a_0:=(v_0\delta/4)^{1/5}$, $\limsup_{n\to\infty}\mathbb P(T_n-ng>(a-K-1)n^{1/3})\ge c\,a^{-5}$ with $c:=p_0^2v_0\delta/8$. Consequently there exist no $\mu\in\mathbb R$ and $\sigma>0$ such that $(T_n-ng)/n^{1/3}$ converges in law to $\mu+\sigma\,\mathrm{TW}_{\mathrm{GUE}}$ (Dumaz and Virág, `arXiv:1102.4818v1`, Theorem 1). The same conclusion holds with the centering $\mathbb ET_n$ whenever $\mathbb E|\omega_0|<\infty$, because $\mathbb ET_n\le ng+\mathbb E|\omega_0|$.
+
+Heuristic. The take-up fraction above is a numerical proxy for the two-leg bound, not the same event. At $\alpha=5$ the Flory exponents
 $3/(2\alpha-1)$ and $(1+\alpha)/(2\alpha-1)$ equal $1/3$ and $2/3$. A failure at $\alpha=5$ would therefore show in the one-point law, not in the exponents.
 
 ## 6. Busemann increments on the ring (numerical)
@@ -320,7 +324,7 @@ Predictions, recorded before the data:
 | Pareto(6) | 0.176(7) | 0.143 to 0.156 | 0.115 to 0.136 | same |
 | lognormal(1) | 9.75(16) | at most 9.84 | at most 9.44 | $\Pi_n$ peaks at $n\approx1.3\cdot10^4$ and $C_n$ falls |
 
-For Pareto(5), $\Pi_n=0.50$, $0.61$, $0.71$, $0.82$, $0.91$, $1.00$ for $n=256$ to $8192$. It rises to $(2s)^{-4}/4=1.44$ as the cap's $n^{1/3}$ part takes over.
+For Pareto(5), $\Pi_n=0.50$, $0.61$, $0.71$, $0.82$, $0.91$, $1.00$ for $n=256$ to $8192$. It rises to $(2\sigma_w)^{-4}/4=1.44$ as the cap's $n^{1/3}$ part takes over.
 With the common Pareto $C_n$, the prediction is $G_n\approx0.65$, $0.72$, $0.78$, $0.82$, $0.85$, $0.87$, within about 5 percent.
 **Outcome:** the measured values are $0.651(2)$, $0.720(3)$, $0.780(4)$, $0.817(5)$, $0.854(7)$, $0.887(10)$, all within $2.5$ percent of the prediction.
 
