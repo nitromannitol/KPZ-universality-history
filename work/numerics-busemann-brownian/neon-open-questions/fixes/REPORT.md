@@ -1,6 +1,6 @@
 # Fixes of referee-identified mistakes
 
-Status: all currently available items in `fixes/PROMPT.md` are fixed (Items 1 to 6, Item 7(a) `busemann-upper/REPORT.md` for H1 and H2, and Item 7(b) part 1 `coalescence-exit/REPORT.md` for I1; Item 1 accepted, Item 2 accepted in second fix-check with its 5 minor repairs applied in Round 7, Item 3 fix-check repairs applied in Round 6, Item 5 delta-check repairs applied in Round 3, and Item 6 accepted in second delta-check with its 1 minor wording repair applied in Round 5). Waiting on Referee I2 (`2026-12-06-coalescence-exit-part-2-referee.md`, queued in `checks/README.md`) and Item 8 (`R5` to `R15` issues, not yet sent). `../testbeds-refereed/REPORT.md` is now complete.
+Status: all items 1 to 7 of `fixes/PROMPT.md` are fixed (Items 1 to 6, Item 7(a) `busemann-upper/REPORT.md` accepted in delta check with its 4 minor repairs applied in Round 2, and Item 7(b) `coalescence-exit/REPORT.md` fixed for both Referee I1 in Round 1 and Referee I2 in Round 2). Waiting on Item 8 (`R5` to `R15` issues, not yet sent) and on the checks running since 00:26 at commit `9992d8f` on `nonrandom-fluct`, `power-variance`, `all-n-variance`, and `testbeds-refereed` (all four untouched).
 
 | Item | Report | Referee issue | State | Where |
 |---|---|---|---|---|
@@ -22,8 +22,8 @@ Status: all currently available items in `fixes/PROMPT.md` are fixed (Items 1 to
 | 5 | `all-n-variance/REPORT.md` | Referees F1 (Issues 1 and 2) and F2 (Issues 1 to 14) | fixed with proofs (accepted after 1 major and 9 minor repairs in `checks/2026-12-06-all-n-variance-delta-check.md`; all 10 repairs applied in Round 3) | `all-n-variance/REPORT.md` (Remark 2.1, Theorem 2(4), Section 4, Section 6, Section 7), `all-n-variance/corrections-2026-12-06.txt` (Rounds 2 and 3) |
 | 6(a) | `perturbed-exp/REPORT.md` | Referee G2, Remark 3.1 and Lemma 4.1(2) at a.e. direction | fixed with a proof (accepted in `checks/2026-12-06-perturbed-exp-delta-check-2.md` with 0 fatal/major issues; 1 minor wording repair applied in Round 5) | `perturbed-exp/REPORT.md` (lines 14, 82, 84, 262, 361, 365, and 373), `perturbed-exp/corrections-2026-12-06.txt` (Rounds 3 to 5) |
 | 6(b) | `perturbed-exp/REPORT.md` | Referee G1, identification step in full | accepted in `checks/2026-12-06-perturbed-exp-delta-check-2.md` | `perturbed-exp/REPORT.md` (line 84, Step 1 of Theorem 1), `perturbed-exp/corrections-2026-12-06.txt` (Rounds 1, 3, 4, and 5) |
-| 7(a) | `busemann-upper/REPORT.md` | Referees H1 (Issues 1 to 18) and H2 (Issues 1 to 26) | fixed with proofs (including proved Remark 3.1 showing $\mathcal E_{\mathrm{curv}}(f)=\emptyset$ under (Mod-$\alpha$) via Farey/continued fractions, self-contained Obstruction 4 with full 1D anti-concentration dichotomy via suffix independence, repaired Stage 3 recursion in Obstruction 5, and direct line-exit proof in Theorem 3(3)) | `busemann-upper/REPORT.md`, `busemann-upper/corrections-2026-12-06.txt` (Round 1) |
-| 7(b) | `coalescence-exit/REPORT.md` | Referees I1 (Issues 1 to 23) and I2 as they appear | I1 fixed with proofs (Round 1); waiting on I2 (not yet in `checks/`) | `coalescence-exit/REPORT.md`, `coalescence-exit/corrections-2026-12-06.txt` (Round 1) |
+| 7(a) | `busemann-upper/REPORT.md` | Referees H1 (Issues 1 to 18) and H2 (Issues 1 to 26) | fixed with proofs (accepted in `checks/2026-12-06-busemann-upper-delta-check.md` with 0 fatal/major issues; all 4 minor repairs applied in Round 2) | `busemann-upper/REPORT.md`, `busemann-upper/corrections-2026-12-06.txt` (Rounds 1 and 2) |
+| 7(b) | `coalescence-exit/REPORT.md` | Referees I1 (Issues 1 to 23) and I2 (Issues 1 to 21) | both I1 (Round 1) and I2 (Round 2) fixed with proofs: Theorem 3 measurability/constants/Prékopa–Leindler via `arXiv:1003.3852v1` Thm 13.1, Alevy–Krishnan attribution for (CE8) and (CE11), Obstruction 2 i.i.d. comparison-walk scope, Obstruction 3 ergodic-theoretic mixing and non-$\alpha$-mixing via Bradley Thm 7.1(1), proved Proposition 5.1, and heuristic Remark 5.2 | `coalescence-exit/REPORT.md`, `coalescence-exit/corrections-2026-12-06.txt` (Rounds 1 and 2) |
 
 ## Delta-check readiness log
 
@@ -33,5 +33,5 @@ Status: all currently available items in `fixes/PROMPT.md` are fixed (Items 1 to
 - Ready for a delta check: `nonrandom-fluct/REPORT.md`, items 4(a), 4(b), 4(c), 4(d), and 4(e).
 - Ready for a delta check: `all-n-variance/REPORT.md`, item 5 (Round 3 applied the 1 major and 9 minor repairs from `checks/2026-12-06-all-n-variance-delta-check.md`).
 - Ready for a delta check: `perturbed-exp/REPORT.md`, items 6(a) and 6(b) (accepted in `checks/2026-12-06-perturbed-exp-delta-check-2.md` with 0 fatal/major issues; Round 5 applied the 1 remaining minor wording repair on line 14).
-- Ready for a delta check: `busemann-upper/REPORT.md`, item 7(a) (Referee H1 Issues 1 to 18 and Referee H2 Issues 1 to 26).
-- Ready for a delta check: `coalescence-exit/REPORT.md`, item 7(b) part 1 (Referee I1 Issues 1 to 23; Referee I2 not yet in `checks/`).
+- Ready for a delta check: `busemann-upper/REPORT.md`, item 7(a) (accepted in `checks/2026-12-06-busemann-upper-delta-check.md` with 0 fatal/major issues; Round 2 applied all 4 minor repairs).
+- Ready for a delta check: `coalescence-exit/REPORT.md`, item 7(b) (Round 1 fixed Referee I1 Issues 1 to 23; Round 2 fixed Referee I2 Issues 1 to 21).

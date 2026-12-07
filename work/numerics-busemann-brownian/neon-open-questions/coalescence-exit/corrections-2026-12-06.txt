@@ -92,3 +92,87 @@ What we did: Deleted "self-contained" on lines 3 and 86, and added the canonical
 I1 Issue 23 (minor), Section 8 (line 280):
 What was wrong: Overstated the sufficient condition of Theorem 1(3) as a necessity claim for every argument using (CE5) and (CE9).
 What we did: Replaced with I1's scoped statement restricting necessity of $\xi<3/4$, an upper bound on $\Delta\mu$, and $2\theta\beta(1-\xi)>1/2$ to the sufficient condition of Theorem 1(3) and noting that whether every use of (CE5) and (CE9) needs these is not proved.
+
+
+---
+
+## Round 2, fixes of 2026-12-07 (Referee I2: Theorems 3 and 4, Verdict, Section 1, Theorem 1 attribution, and Sections 7 and 8)
+Source referee report: checks/2026-12-06-coalescence-exit-part-2-referee.md (Referee I2, Issues 1 to 21: 6 major, 15 minor, checked against commit f1fe998).
+Date: 2026-12-07
+Scope of edits: Verdict (line 3), Section 1 (line 13), Section 2 (Theorem 1 attribution and Steps 1, 2, and 4), Section 4 (Theorem 3 and proof), Section 5 (Theorem 4, new Proposition 5.1, and new heuristic Remark 5.2), Section 7, and Section 8 of coalescence-exit/REPORT.md, plus ../sources.md.
+
+I2 Issue 1 (major), Theorem 2 Step 2 (line 124):
+What was wrong: Claimed $K^*$ is independent of $(G'_{(0,0),(k,m)})_{k\ge 0}$ via `arXiv:1908.09040v3`, Theorem A.1(b), p. 49, at $I=\{y\ge m\}$.
+What we did: Verified already repaired in Round 1 (I1 Issue 1) by replacing $G'_{(0,0),(k,m)}$ with $G_{(0,0),(k,m-1)}$, which depends strictly on $\{y\le m-1\}=I^<$, and bounding $g(k_i,m)-g(k_i,m-1)\le g(\frac{k_i}{m-1},1)-\frac{k_i}{m-1}m_0\le C(F,a_0,b_0)$ by concavity together with (CE12).
+
+I2 Issues 2 and 17 (major and minor), Theorem 4(2) and Step 2 (Obstruction 2):
+What was wrong: Scope claimed to obstruct the actual primal route (CE9) rather than i.i.d. comparison walks, $c_0$ was undefined in the statement, $c_3$ clashed with Theorem 3 Step 4, and reliance of nonemptiness of $\mathcal E_{\mathrm{curv}}(F)$ on `arXiv:2611.33433v1`, Theorem 2.1, p. 6, was omitted.
+What we did: Added the `arXiv:2611.33433v1` nonemptiness clause, fixed $c_{\mathrm{tilt}}>0$ and defined $c_{\mathrm{width}}:=\frac{1}{2c_{\mathrm{tilt}}}\min(t_*,1-t_*)>0$, renamed $c_2,c_3,c_4$ to $c_{\mathrm{curv}},c_{\mathrm{walk}},c'_{\mathrm{walk}}$, and replaced the scope verbatim with I2's comparison-model scope stating that every proof of the third hypothesis of Theorem 1(3) with $2\theta\beta(1-\xi)>1/2$ at $\xi\ge 3/4$ must use the dependence of the actual boundary steps or avoid tilts of order $W_N/N$.
+
+I2 Issues 3 and 4 (major), Section 5 (Obstructions 4 and 5):
+What was wrong: Obstructions 4 and 5 were placed inside Theorem 4 labeled "Proved unconditionally", whereas the multi-slab scaling relation $\Delta\asymp w^{2\chi/(1+\chi)}$ and the finite-energy modification cost bounds were heuristic rather than proved lower bounds over all proof routes; Obstruction 4 also referenced an absent truncated cutoff of `../busemann-upper/REPORT.md`, Theorem 1(3), and Obstruction 5 misdescribed Case 1 of `arXiv:1609.02447v2`, Proposition 9.10, p. 46.
+What we did: Restricted Theorem 4 to the three proved obstructions (Obstructions 1, 2 for i.i.d. comparison walks, and 3). Moved the proved parts of Obstruction 4 into Proposition 5.1 (part 1 proving $\mathbb E[\sqrt X]<\infty\implies\mathbb P(X>r)=o(r^{-1/2})$ and dropping the unstated truncated-cutoff claim; part 2 proving the pure algebraic parameter optimization inequality $w^{-1}\ge(c_a c_b)^{1/(1+\gamma)}L^{-(1-\chi)/(1+\gamma)}$). Moved the LPP scaling interpretation of Obstruction 4 and all of Obstruction 5 into Remark 5.2 explicitly labeled Heuristic, stating that neither is a proved obstruction, correcting Case 1 of `arXiv:1609.02447v2`, p. 46, to $\mathbb P(\omega_e>2mt)^{m-1}$ (for instance $\exp(-2m^2 t)$ for exponential tails), and stating the exact missing step in each remark.
+
+I2 Issue 5 (major), Theorem 1 attribution, Step 2, and Obstruction 1:
+What was wrong: Presented (CE11) and (CE8) as "proved directly below" without attributing them to Alevy and Krishnan, `arXiv:2102.06337v2`, Lemma 3.1, equations (18) to (20), p. 9.
+What we did: Attributed (CE11) and (CE8) to `arXiv:2102.06337v2`, Lemma 3.1, equations (18) to (20), p. 9 (which credits them to Seppäläinen) in Theorem 1's attribution paragraph, in Step 2 of Theorem 1, and in Obstruction 1, noting that corner dependence whenever $(\mu_1-m_0)(\mu_2-m_0)\ne\operatorname{Var}(\omega_0)$ follows from it while (CE7) is new and covers every interior direction for bounded laws.
+
+I2 Issue 6 (major), Verdict (line 3) and Section 8:
+What was wrong: Overstated Theorem 4 as five proved obstructions locating where every route stops, omitted the canonical/extended-space clause for Theorem 3 at line 3, described Theorem 3 as repairing three gaps in `R14`, and used "requires" in Section 8.
+What we did: Updated the Verdict to match Theorem 4 (three proved obstructions), Proposition 5.1, and heuristic Remark 5.2; added the `arXiv:2507.08757v2` vs `arXiv:1908.09040v3` clause for Theorem 3 at line 3; stated explicitly that Theorem 3 is a separate proof directly for semi-infinite cocycle geodesics that does not rely on `R14` and repairs none of the finite-target or perturbed exponential claims of `R14`; and changed "needs" to "uses" in Section 8.
+
+I2 Issue 7 (minor), Theorem 3 Step 4:
+What was wrong: Case 1 and Case 2 were applied on $\{p|_{[0,L]}=p_0\}\cap\Omega_{\mathrm{conc}}(L)$, which is not measurable with respect to $(\mathcal F_{\ge L},\omega_{p_0\cap S})$.
+What we did: Defined $\mathcal D_{\mathrm{good}}$ as the set of vectors $d$ with $\max_i|d_i|\le B$ satisfying Case 1 or Case 2 (with Case 1 taking priority), noted $\{p|_{[0,L]}=p_0\}\cap\Omega_{\mathrm{conc}}(L)\subset\{p|_{[0,L]}=p_0\}\cap\{d(p_0)\in\mathcal D_{\mathrm{good}}\}$, and applied Harris's inequality conditionally on the $\omega_{p_0\cap S}$-measurable event $\{d(p_0)\in\mathcal D_{\mathrm{good}}\}$.
+
+I2 Issue 8 (minor), Theorem 3 Step 4:
+What was wrong: The final display omitted $\mathbb P(\Omega_{\mathrm{conn}}(L)^c)\le 2(L+2)^4 e^{-7w}$ for $\mathcal N(0,1)$.
+What we did: Included $\mathbb P(\Omega_{\mathrm{conn}}(L)^c)\le 2(L+2)^4 e^{-7w}\le L^{-10}$ explicitly in the final display with $(3C_{\mathrm{conc}}+1)L^{-10}$.
+
+I2 Issue 9 (minor), Theorem 3 Steps 1, 2, and 4:
+What was wrong: Several constants ($c_3$, $c_5$, $N_0$, $r_0$, $C$ in (CE18), $C'$) were undefined before use, and $C_3$ in Step 1 clashed with (CE13).
+What we did: Defined $C_{\mathrm{c}}$ ($\sqrt{56}$ for $\mathrm{Unif}[0,1]$, $\sqrt{28}$ for $\mathcal N(0,1)$) and $C_{\mathrm{conc}}:=12$ in Step 1; renamed $C_3$ to $C_{\mathrm{step}}(F,t_*)$; defined $C_{\mathrm{rer}}$, $c_{\mathrm{up}}$, $c_3:=\tau_3/(6(C_{\mathrm{rer}}+c_{\mathrm{up}}+2))$, $c_5:=\min(p_*/16,c_3/4)$, and $r_0(F,t_*):=2N_0(F,t_*)^4+1$ before use; listed all threshold inequalities defining $N_0(F,t_*)$ in Step 2; and replaced $C'$ by $3C_{\mathrm{conc}}+1$.
+
+I2 Issue 10 (minor), Theorem 3 attribution, Step 3, Section 7, and ../sources.md:
+What was wrong: Cited unrefereed `R14` and unchecked Prékopa (1973), Theorem 6, for $\mathbb P(G'\le\mathbb E G')\ge e^{-1}$.
+What we did: Dropped the `R14` attribution and gave the direct three-line proof in Step 3 from convexity of $G'_{p_0(a_i),p_0(a_{i+1})}$ and the Prékopa–Leindler inequality in Gozlan and Léonard, `arXiv:1003.3852v1`, Theorem 13.1, p. 73 (checked directly and added to `../sources.md`), and updated Section 7 accordingly.
+
+I2 Issue 11 (minor), Section 1 (line 13) and Theorem 3 header:
+What was wrong: Placed agreement of the extended-space cocycle with $B^{\xi_*}$ inside the "Without invoking the preprint" sentence on line 13, and omitted shift-covariance, stationarity, means, and directional monotonicity from the extended-space list in Theorem 3's header.
+What we did: Split the sentence on line 13 so that agreement cites `arXiv:2507.08757v2`, Lemma 2.6(c), Theorem 2.11, Theorem 3.4(c), and Theorem 3.14, pp. 9 to 14 (added to `../sources.md`), and listed `arXiv:1908.09040v3`, Theorem A.1, items (1) and (2) and parts (b), (c), (e), (f), and (k), pp. 49 to 50, in Theorem 3's header.
+
+I2 Issue 12 (minor), Section 1, Theorem 1 Steps 1, 2, and 4, Theorem 3 Step 4, and Section 7:
+What was wrong: Cited `arXiv:2507.08757v2`, Theorem 3.10(b), directly for past-independence rather than forward measurability plus product structure of $\mathbb P$.
+What we did: Stated explicitly at first use on line 13 that past-independence follows from forward measurability in `arXiv:2507.08757v2`, Definition 2.12 and Theorem 3.10(b), pp. 10 and 13, together with the product structure of $\mathbb P$ because $\bigcup_{x\in I}(x+\mathbb Z_{\ge 0}^2)$ is disjoint from $I^<$, and updated all subsequent citations consistently.
+
+I2 Issue 13 (minor), Theorem 2 Step 1 (line 112) and Theorem 3 Step 1:
+What was wrong: Missing exact upper-tail MGF locator for bounded weights.
+What we did: Verified line 112 was already repaired in Round 1 (I1 Issue 14) via `../brownian-limit/REPORT.md`, Lemma 2.2(1), equation (BL6), and aligned $\Omega_{\mathrm{conc}}(L)$ in Theorem 3 Step 1 with (BL6), (PV4) (with short segments bounded deterministically), and `arXiv:1003.3852v1`, Theorem 1.5, Corollary 3.4, and Corollary 4.4.
+
+I2 Issue 14 (minor), Obstruction 3 (Theorem 4(3), attribution, Step 3), Section 1, Figure 2 caption, and Section 8:
+What was wrong: Called the ergodic-theoretic mixing Gaussian sequence of Obstruction 3 "strongly mixing", whereas it is not Rosenblatt $\alpha$-mixing.
+What we did: Replaced "strongly mixing" by "mixing in the ergodic-theoretic sense, as in `arXiv:2507.08757v2`, Corollary 3.13", cited Maruyama (1949), not checked directly, for ergodic-theoretic mixing from $\gamma(k)\to 0$, and proved non-$\alpha$-mixing via Bradley, `arXiv:math/0511078v1`, Theorem 7.1(1), p. 134 (added to `../sources.md`), since $f\notin L^2([-\pi,\pi])$.
+
+I2 Issue 15 (minor), Obstruction 1:
+What was wrong: Placed numerical 3-step self-duality evidence inside Theorem 4(1) labeled "Proved unconditionally".
+What we did: Moved that sentence immediately after Theorem 4 and labeled it `Numerical.`.
+
+I2 Issue 16 (minor), Theorem 1 Step 2 and Obstruction 1:
+What was wrong: Obstruction 1's scope conflicted with Theorem 1's attribution on Pimentel's Lemma 2, and Step 2 of Theorem 1 mixed `arXiv:1510.00859v2`, Theorem 5.2(i), with `arXiv:1908.09040v3`, Theorem A.1(b).
+What we did: Clarified in Obstruction 1's scope that the deterministic correspondence `arXiv:1307.7769v2`, equations (2.8) and (2.9), pp. 8 to 9, survives and only the distributional conclusion $\mathcal L^*\stackrel{d}{=}\mathcal L^\downarrow$ of Lemma 2 and Theorem 1 is blocked; cited `arXiv:1510.00859v2`, Theorem 5.2(i), p. 19, for past-independence in Step 2 of Theorem 1 so both properties come from one space.
+
+I2 Issue 18 (minor), Section 4 intro, Theorem 3 attribution, Idea, and Step 1:
+What was wrong: Used the coined names "boundary-preserving quadratic-$\chi^2$ perturbation" and "three-step curvature-free interior-cone iteration".
+What we did: Replaced both with plain descriptions ("the change of variables $\phi_\epsilon(x)=x-\epsilon x(1-x)$ applied coordinatewise on $T$" and "the slope bound of Step 1 applied three times").
+
+I2 Issue 19 (minor), Section 4 comparison with `R14`:
+What was wrong: Listed a third gap in `R14` that cannot be checked from `R14`'s display (UC15).
+What we did: Removed the third gap from the comparison paragraph, keeping only the two verified gaps and stating that Theorem 3 does not use `R14`.
+
+I2 Issue 20 (minor), Obstruction 3 (Theorem 4(3) and Step 3):
+What was wrong: Defined $K_N$ as $\arg\max_{k\ge 0}$ although $G_N(k)$ is controlled only on $0\le k\le 2\rho_* N$.
+What we did: Defined $K_N$ as the leftmost maximizer over $0\le k\le 2\rho_* N$ and verified in Step 3 that $0\le k_0+W_N\le 2\rho_* N$ for all large $N$.
+
+I2 Issue 21 (minor), Section 8:
+What was wrong: Called an unconditional all-$N$ power bound on $|K_N(0)-\rho_* N|$ "equally open" without noting what Theorem 2(3) already gives at a direction in $\mathcal E_{\mathrm{curv}}(F)$ where $f'_+$ is differentiable.
+What we did: Stated explicitly in Section 8 that at every $t_*\in\mathcal E_{\mathrm{curv}}(F)$ where $f'_+$ is differentiable, Theorem 2(3) with $\gamma_M=1$ already gives $|K_N(0)-\rho_* N|=O_{\mathbb P}(N^{4/5}(\log(2N))^{1/5})$, and that what remains open is finding a direction known to lie in $\mathcal E_{\mathrm{curv}}(F)$ at which $f'_+$ is differentiable, since `../power-variance/REPORT.md`, Theorem 1(1), leaves open whether $\mathcal E_{\mathrm{curv}}(F)$ can be Lebesgue-null.
