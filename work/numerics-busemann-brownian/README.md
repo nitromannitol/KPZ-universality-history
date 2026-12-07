@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Eleven agent results are refereed: 6, 7, 9 to 17, some partly conditional, and so are the proved lemma of result 3, the conditional result 4 and the proved claims of result 5. Results 18 and 19 and the proved claims of result 8 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Eleven agent results are refereed: 6, 7, 9 to 17, some partly conditional, and so are the proved lemma of result 3, the conditional result 4 and the proved claims of result 5. The proved claims of result 8 are refereed too. Results 18 and 19 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
 
 ## Agents and where they run
 
@@ -15,7 +15,7 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d8`, `lpp-referee-m1`, `lpp-referee-m2` | [checks/](../../checks/README.md) | Delta check of result 8; M1 and M2 on result 19. Queue: delta checks of results 18 and 19; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:56, 02:58 and 03:25 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-n1`, `lpp-referee-n2`, `lpp-referee-n3` | [checks/](../../checks/README.md) | The paused Tracks 1A, 2 and 3: `R5` to `R7`, `R9`, `R13`. Queue: delta checks of results 18 and 19 when their repairs are in; then `R8`, `R10` to `R12`, `R14`, `R15` | running since 2026-12-07 03:56 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -62,7 +62,7 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
    - Referees: accepted after three delta checks ([checks](../../checks/README.md#result-7)).
    - Caveat: the Busemann limit exists for laws bounded below with a moment above 4 by the version 1 preprint arXiv:2611.33433v1; for Gaussian weights referee G1 of result 15 accepted it at differentiability directions, and result 15 is not yet refereed.
 8. **Numerical, from the same report (`R27`).** Spreading a top atom over width $\varepsilon$ gives $\sigma_B^2\approx0.23\,\varepsilon^2$; the law of $1-U^{20}$ has a plateau $\sigma_B^2\approx8.6\times10^{-8}$, $61$ standard errors above zero; the two-leg probabilities of result 4 stay near $0.75$ and $0.93$ out to $n=4096$ ([neon-open-questions/REPORT.md](neon-open-questions/REPORT.md)).
-    - Referees: K1 accepts Propositions 1.3 and 2.1 after repairs, four major; a delta check is running ([checks](../../checks/README.md#result-8)).
+    - Referees: the proved claims are REFEREED 2026-12-07 after K1 and a delta check, eleven minor repairs pending ([checks](../../checks/README.md#result-8)).
    - Not refereed.
 9. **Conditional, proved by an agent; REFEREED 2026-12-06 (`R17`).** For bounded nondegenerate laws on the diagonal, the Peligrad–Utev condition (H1) and a lower bound of order $m^{1/3}$ on how far the point-to-line passage time falls below its linear centering (H2) give the Brownian limit with $\sigma_B\ge(c_0/C_{\mathrm{BM}})^{3/4}\kappa^{1/4}>0$ ([brownian-limit/REPORT.md](neon-open-questions/brownian-limit/REPORT.md), Theorem 2).
    - Referees: accepted after two delta checks ([checks](../../checks/README.md#result-9)).
@@ -99,7 +99,7 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Caveat: (H2), needed by `R17` for the Brownian limit, stays open.
 
 19. **Proved by an agent, partly conditional; not refereed (`R34`).** (H1) is not reached for any non-integrable law. Conditional on (AC), that the curvature measure of the shape has a nonzero absolutely continuous part, the increments have correlations $O(k^{-1/4+o(1)})$ and $\operatorname{Var}S_n=O(n^{7/4+o(1)})$ at almost every direction where its density is positive, without `arXiv:2611.33433v1`; three other routes fail at named steps ([h1-testbed/REPORT.md](neon-open-questions/h1-testbed/REPORT.md)).
-    - Referees: M1 checking Theorem 1, M2 checking Theorems 2 to 4 ([checks](../../checks/README.md#result-19)).
+    - Referees: M1 and M2 accept every claim after repairs, seven major issues; a delta check follows the repairs ([checks](../../checks/README.md#result-19)).
     - Caveat: (AC) is not known for any non-integrable law; with `R19`, Theorem 3, it would give the power-law variance lower bound for every large $n$.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.

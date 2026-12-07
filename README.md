@@ -18,15 +18,15 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R2 | Near-axis exit tail and $L^2$ endpoint-shift reduction in Gaussian LPP, without `(Curv)` | proved | REFEREED 2026-11-18 |
 | R3 | Single-time Ornstein–Uhlenbeck variance-overlap equivalence and layer-1 hypercontractivity | proved | REFEREED 2026-11-18 |
 | R4 | Zero-temperature Gaussian LPP Hessian formula, and OU against Bernoulli stretch scaling | proved | REFEREED 2026-11-18 |
-| R5 | Finite-resolution directed `CurvatureVariance` machine | author: proved | CLAIMED, referee queued |
-| R6 | $O(\varepsilon^2)$ shape sandwich and variance power saving for $\mathrm{Exp}(1)+\varepsilon V$ | author: proved | CLAIMED, referee queued |
-| R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | author: proved | CLAIMED, referee queued |
+| R5 | Finite-resolution directed `CurvatureVariance` machine | author: proved | CLAIMED, under refereeing |
+| R6 | $O(\varepsilon^2)$ shape sandwich and variance power saving for $\mathrm{Exp}(1)+\varepsilon V$ | author: proved | CLAIMED, under refereeing |
+| R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | author: proved | CLAIMED, under refereeing |
 | R8 | Min-plus switching formula and conditional Hölder-$C^1$ conversion | author: partly conditional | CLAIMED, referee queued |
-| R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | author: proved | CLAIMED, referee queued |
+| R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | author: proved | CLAIMED, under refereeing |
 | R10 | Busemann uniqueness, a concavity lower bound and a road modulus | author: proved | CLAIMED, referee queued |
 | R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | author: proved | CLAIMED, referee queued |
 | R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | author: partly conditional | CLAIMED, referee queued |
-| R13 | Strip-crossing coalescence window $O((h+1)^3)$ | author: proved | CLAIMED, referee queued |
+| R13 | Strip-crossing coalescence window $O((h+1)^3)$ | author: proved | CLAIMED, under refereeing |
 | R14 | Coalescence tail $r^{-1/4}\log r$ at exposed directions; conditional exponents above $1/4$ | author: partly conditional | CLAIMED, referee queued |
 | R15 | Profile-increment bounds and conditional sub-quadratic variance | author: partly conditional | CLAIMED, referee queued |
 | R16 | $\operatorname{Var}B(0,ne_1)\ge c\log n$ and no coboundary, when the top mass is below $p_c$ and the Busemann limit exists | proved | REFEREED 2026-12-06 |
@@ -40,7 +40,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R24 | At $\alpha=5$, a non-Tracy–Widom one-point law from an unproved two-leg bound | conditional | REFEREED 2026-12-07 |
 | R25 | At the $s^{-5}$ tail, $C(k)/C(0)\approx0.032/k$; dependence and universality | numerical; proved claims of Sections A and C | proved claims REFEREED 2026-12-07 |
 | R26 | A top atom of mass $p\ge p_c$ breaks KPZ scaling on the diagonal with all moments finite | proved | REFEREED 2026-12-05 |
-| R27 | Spread top atoms, positive plateau for $1-U^{20}$, two-leg probabilities; Proposition 1.3 and Section 2 | numerical; proved claims | proved claims under refereeing: K1 accepted after repairs, four major; delta check running |
+| R27 | Spread top atoms, positive plateau for $1-U^{20}$, two-leg probabilities; Proposition 1.3 and Section 2 | numerical; proved claims | proved claims REFEREED |
 | R28 | Sharper two-scale bounds; power law for every large $n$ under weaker upper hypotheses | partly conditional | REFEREED |
 | R29 | Power law for every large $n$ from a coalescence exponent above $1/2$ | partly conditional | REFEREED |
 | R30 | `R19` for perturbed exponential and Gaussian weights; Busemann limits for Gaussian weights | proved, uses arXiv:2611.33433v1 | REFEREED |

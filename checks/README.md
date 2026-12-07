@@ -11,6 +11,33 @@ Registry: `R1` to `R4`.
 | 2026-11-18 | [track-1b-round1-check.md](track-1b-round1-check.md) | Round 1 of `work/track-1b-gaussian-ou/` | not recorded | Accepted with local repairs: no headline theorem false; six proof defects M1 to M6 |
 | 2026-11-18 | [track-1b-delta-check.md](track-1b-delta-check.md) | The repairs of round 1 | not recorded | Accepted: all twelve repairs applied correctly; `R1` to `R4` REFEREED |
 
+## Track 1A
+
+Registry: `R5` to `R8`. Author paused since 2026-11-19; repairs by the worker.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-07 | `2026-12-07-track-1a-finite-scale-referee.md` | `finite-scale-curvature-variance.md`: Theorems 1 to 3 and Proposition 4, `R5` to `R7` | `780aace` | Running |
+| | | `fixed-direction-curvature.md`, `R8` | | Queued |
+
+## Track 2
+
+Registry: `R9` to `R12`. Author paused since 2026-11-19; repairs by the worker.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-07 | `2026-12-07-track-2-differentiability-referee.md` | `differentiability-modulus.md`, `R9` | `780aace` | Running |
+| | | `concavity-modulus.md`, `R10`; `wandering-and-lower-bounds.md`, `R11` and `R12` | | Queued |
+
+## Track 3
+
+Registry: `R13` to `R15`. Author paused since 2026-11-19; repairs by the worker.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-07 | `2026-12-07-track-3-strip-coalescence-referee.md` | `strip-coalescence-lpp.md`, `R13` | `780aace` | Running |
+| | | `unrestricted-coalescence-lpp.md`, `R14`; `profile-increments-lpp.md`, `R15` | | Queued |
+
 ## Result 3
 
 Registry: `R23`. Its numerical claims are not refereed as proofs.
@@ -67,7 +94,7 @@ Registry: `R27`. Its numerical claims are not refereed as proofs.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-open-questions-part-2-referee.md](2026-12-07-open-questions-part-2-referee.md) | Proposition 1.3 and Section 2, with Proposition 2.1, of `neon-open-questions/REPORT.md` | `1c39fe0` | Every claim accepted after repairs; four major issues: Proposition 1.3 is the proof of Bates and Chatterjee, Theorem 3.6; a citation claims more than its theorem; quantifiers of Proposition 2.1(2); an audit sentence false for H1 |
-| 2026-12-07 | `2026-12-07-open-questions-delta-check.md` | K1's repairs | `8ff66d4` | Running |
+| 2026-12-07 | [2026-12-07-open-questions-delta-check.md](2026-12-07-open-questions-delta-check.md) | K1's repairs | `8ff66d4` | Every proved claim accepted; no major issue; eleven minor repairs; proved claims of `R27` REFEREED |
 
 ## Result 9
 
@@ -189,5 +216,5 @@ Registry: `R34`.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-07 | `2026-12-07-h1-testbed-part-1-referee.md` | Theorem 1 of `h1-testbed/REPORT.md`, conditional on (AC) | `f2aae22` | Running |
-| 2026-12-07 | `2026-12-07-h1-testbed-part-2-referee.md` | Theorems 2, 3 and 4, the obstructions | `f2aae22` | Running |
+| 2026-12-07 | [2026-12-07-h1-testbed-part-1-referee.md](2026-12-07-h1-testbed-part-1-referee.md) | Theorem 1 of `h1-testbed/REPORT.md`, conditional on (AC) | `f2aae22` | Every claim accepted after repairs; one major: the obstruction drawn from Theorem 1(4) is not proved as scoped; 16 issues |
+| 2026-12-07 | [2026-12-07-h1-testbed-part-2-referee.md](2026-12-07-h1-testbed-part-2-referee.md) | Theorems 2, 3 and 4, the obstructions | `f2aae22` | Every claim accepted after repairs; six major, on scope, a hidden reliance on the preprint, a heuristic stated as proved, and missing citations; 21 issues |
