@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Eight agent results are refereed: 6, 7, 9, 10, 11, 12, 14 and 15, some partly conditional. Results 13, 16 and 17 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Nine agent results are refereed: 6, 7, 9 to 15, some partly conditional. Results 16 and 17 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
 
 ## Agents and where they run
 
@@ -9,10 +9,11 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Agent | Where | Folder | Task | State |
 |---|---|---|---|---|
 | Supervisor: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-supervisor` | brief [notes/2026-12-06-suna-supervisor-brief.md](../../notes/2026-12-06-suna-supervisor-brief.md) | Runs the worker and the referees, keeps the READMEs current, commits and pushes | running |
-| Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [fixes/](neon-open-questions/fixes/PROMPT.md) | Fixing the issues of referee I2 on result 16 and the last repairs to result 14; next task to follow | running since 2026-12-06 22:15 |
+| Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [h2-testbed/](neon-open-questions/h2-testbed/PROMPT.md) | First the referees' repairs to results 11, 12, 13 and 17; then (H2) for a primary testbed at fixed $\varepsilon$, the input the Brownian limit still lacks | running since 2026-12-07 00:57 |
+| Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-fix12`, `lpp-referee-f1113`, `lpp-referee-j1` | [checks/](../../checks/README.md) | A check of the fixes to result 12; a second check of results 11 and 13; J1 on result 17. Queue: J2 on result 17; a delta check of result 16; the older claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3 | running since 2026-12-07 00:26 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-j2`, `lpp-referee-d16`, `lpp-referee-k1` | [checks/](../../checks/README.md) | J2 on result 17, Section 4; a delta check of result 16; K1 on the proved claims of result 8. Queue: checks of the latest repairs to results 11, 12, 13 and 17; the other older claims `R23` to `R25`; then Tracks 1A, 2 and 3 | running since 2026-12-07 00:56 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -64,13 +65,13 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Referees: accepted after three delta checks; the worker's fixes of the rejected obstructions and of Theorem 3(3) accepted, minor repairs accepted by a final check ([checks](../../checks/README.md#result-10)).
     - Caveat: the Brownian limit there comes from Merlevède, Peligrad and Utev; (H2) is open for every non-integrable law.
 11. **Proved by an agent; REFEREED 2026-12-06 (`R19`).** For bounded laws with top mass below $p_c$, at every direction of curvature in the sense of Newman and Piza, $\limsup_n\operatorname{Var}B(0,ne_1)/(n^{1/4}(\log n)^{-1/4})>0$, through a two-scale bound valid for every large $N$; the bound holds for every large $n$ under (U1), (U2) or (U3) ([power-variance/REPORT.md](neon-open-questions/power-variance/REPORT.md)).
-    - Referees: accepted in full; the worker's fixes accepted except Proposition 4.2, which has three major issues ([checks](../../checks/README.md#result-11)).
+    - Referees: accepted in full; the worker's fixes accepted, Proposition 4.2 included; eight minor repairs pending ([checks](../../checks/README.md#result-11)).
     - Caveat: such directions exist by the version 1 preprint arXiv:2611.33433v1, without which the theorem may be vacuous; the exponent and mechanism are Newman and Piza's.
 12. **Proved by an agent, partly conditional; REFEREED 2026-12-06 (`R20`).** For the same laws, $g(z)-\mathbb EG_{0,z}\geq c\lvert z\rvert_1^{1/18}(\log\lvert z\rvert_1)^{-1/6}$ at vertices whose directions approach a direction of curvature at rate $N^{-1/9}$ up to logarithms; a $c\log N$ bound on anti-diagonal averages; and $g(n\xi)-\mathbb EG_{0,n\xi}\to\infty$ at every interior direction ([nonrandom-fluct/REPORT.md](neon-open-questions/nonrandom-fluct/REPORT.md)).
-    - Referees: accepted after a delta check; the worker's fixes of the rejected comparisons and obstructions wait for a check ([checks](../../checks/README.md#result-12)).
+    - Referees: accepted after a delta check; the worker's fixes accepted after repairs, two of them major ([checks](../../checks/README.md#result-12)).
     - Caveat: not a fixed-direction bound; divergence at every interior direction uses the preprint; the logarithmic bound follows Nakajima and Hassler.
-13. **Proved by an agent, partly conditional; under refereeing (`R28`).** Sharper two-scale forms of result 11, among them $\max(\mathbb E\lvert S_{M_N}\rvert,\mathbb E\lvert S_N\rvert)\ge cN^{1/8}(\log N)^{-1/8}$ without second moments, and the bound for every large $n$ under weaker upper hypotheses, such as $\limsup_n\operatorname{Var}S_n/(n\log n)$ below an explicit constant ([all-n-variance/REPORT.md](neon-open-questions/all-n-variance/REPORT.md)).
-    - Referees: F1, F2 and a delta check accept every theorem after repairs; one major issue remains, in Remark 2.1 ([checks](../../checks/README.md#result-13)).
+13. **Proved by an agent, partly conditional; REFEREED (`R28`).** Sharper two-scale forms of result 11, among them $\max(\mathbb E\lvert S_{M_N}\rvert,\mathbb E\lvert S_N\rvert)\ge cN^{1/8}(\log N)^{-1/8}$ without second moments, and the bound for every large $n$ under weaker upper hypotheses, such as $\limsup_n\operatorname{Var}S_n/(n\log n)$ below an explicit constant ([all-n-variance/REPORT.md](neon-open-questions/all-n-variance/REPORT.md)).
+    - Referees: REFEREED 2026-12-07 after F1, F2 and two delta checks; seven minor repairs pending ([checks](../../checks/README.md#result-13)).
     - Caveat: the bound for every large $n$ without hypotheses is not reached.
 14. **Proved by an agent, partly conditional; REFEREED (`R29`).** If the cocycle geodesics from $0$ and $e_1$ at a direction of curvature satisfy $\mathbb P(\lvert\Gamma_0\triangle\Gamma_{e_1}\rvert>r)\le Ar^{-\alpha}$ with $\alpha>1/2$, then (U2) holds, and with `R19` the power law for every large $n$; the Efron–Stein route suggested by the supervisor fails as suggested ([busemann-upper/REPORT.md](neon-open-questions/busemann-upper/REPORT.md)).
     - Referees: REFEREED 2026-12-07; H1, H2 and a delta check accept every claim, four minor repairs pending ([checks](../../checks/README.md#result-14)).
@@ -84,7 +85,7 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Caveat: the exponent $1/2$ that result 14 needs is not reached; `R14` of Track 3, unrefereed, claims a similar tail.
 
 17. **Proved by an agent, partly conditional; not refereed (`R32`).** The refereed bounded-weight results `R16`, `R17`, `R18` and `R20` carried to the primary testbeds of `AGENTS.md`: `R16` for Testbeds 1B and 2, `R20`, Theorems 1 and 2, for all three, unconditionally, and `R17` and `R18` under their hypotheses, with the steps that fail listed ([testbeds-refereed/REPORT.md](neon-open-questions/testbeds-refereed/REPORT.md)).
-    - Referees: J1 checking Sections 1 to 3, J2 queued ([checks](../../checks/README.md#result-17)).
+    - Referees: J1 accepted Sections 1 to 3 after repairs, one major; J2 is checking Section 4 ([checks](../../checks/README.md#result-17)).
     - Caveat: (H2) is not proved for any testbed; some parts at every interior direction rest on arXiv:2611.33433v1.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.

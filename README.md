@@ -41,7 +41,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R25 | At the $s^{-5}$ tail, $C(k)/C(0)\approx0.032/k$; dependence and universality | numerical; proved claims of Sections A and C | CLAIMED, referee queued |
 | R26 | A top atom of mass $p\ge p_c$ breaks KPZ scaling on the diagonal with all moments finite | proved | REFEREED 2026-12-05 |
 | R27 | Spread top atoms, positive plateau for $1-U^{20}$, two-leg probabilities; Proposition 1.3 and Section 2 | numerical; proved claims | CLAIMED, referee queued |
-| R28 | Sharper two-scale bounds; power law for every large $n$ under weaker upper hypotheses | partly conditional | under refereeing |
+| R28 | Sharper two-scale bounds; power law for every large $n$ under weaker upper hypotheses | partly conditional | REFEREED |
 | R29 | Power law for every large $n$ from a coalescence exponent above $1/2$ | partly conditional | REFEREED |
 | R30 | `R19` for perturbed exponential and Gaussian weights; Busemann limits for Gaussian weights | proved, uses arXiv:2611.33433v1 | REFEREED |
 | R31 | Pimentel's duality for general weights; coalescence tail $r^{-1/4}\log r$ for adjacent cocycle geodesics | partly conditional | under refereeing |
