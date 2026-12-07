@@ -1,0 +1,29 @@
+# Fixes of referee-identified mistakes
+
+Status: in progress, starting with Item 1 (`brownian-limit/REPORT.md`).
+
+| Item | Report | Referee issue | State | Where |
+|---|---|---|---|---|
+| 1(a) | `brownian-limit/REPORT.md` | Referee B, Issue 7, Remark 4.1 (Gaussian weights) | fixed with a proof | `brownian-limit/REPORT.md` (line 277), `brownian-limit/corrections-2026-12-06.txt` (Round 4) |
+| 1(b) | `brownian-limit/REPORT.md` | Referee B, Issue 8, paragraph on (H2) for Exp(1) | fixed with a proof | `brownian-limit/REPORT.md` (line 175), `brownian-limit/corrections-2026-12-06.txt` (Round 4) |
+| 2(a) | `h2-only/REPORT.md` | Referee C2, Theorem 4(2) (mixing example or impossibility) | pending | `h2-only/REPORT.md`, `h2-only/corrections-2026-12-06.txt` |
+| 2(b) | `h2-only/REPORT.md` | Referee C2, Theorem 4(4) (proof or counterexample) | pending | `h2-only/REPORT.md`, `h2-only/corrections-2026-12-06.txt` |
+| 2(c) | `h2-only/REPORT.md` | Referee C1, Theorem 3(3) (necessity and sufficiency) | pending | `h2-only/REPORT.md`, `h2-only/corrections-2026-12-06.txt` |
+| 2(d) | `h2-only/REPORT.md` | Referee C2, novelty attributions for negatively associated case | pending | `h2-only/REPORT.md`, `h2-only/corrections-2026-12-06.txt` |
+| 3(a) | `power-variance/REPORT.md` | Referee D2, Theorem 4(4) (mixing example or impossibility) | pending | `power-variance/REPORT.md`, `power-variance/corrections-2026-12-06.txt` |
+| 3(b) | `power-variance/REPORT.md` | Referee D2, comparison of (U1)-(U3) with (H1)-(H2) | pending | `power-variance/REPORT.md`, `power-variance/corrections-2026-12-06.txt` |
+| 3(c) | `power-variance/REPORT.md` | Referee D2, Lemma 4.1(1) near the axes | pending | `power-variance/REPORT.md`, `power-variance/corrections-2026-12-06.txt` |
+| 3(d) | `power-variance/REPORT.md` | Delta check 2, pending grammar repair | pending | `power-variance/REPORT.md`, `power-variance/corrections-2026-12-06.txt` |
+| 4(a) | `nonrandom-fluct/REPORT.md` | Referee E1, Theorem 1 angular rate | pending | `nonrandom-fluct/REPORT.md`, `nonrandom-fluct/corrections-2026-12-06.txt` |
+| 4(b) | `nonrandom-fluct/REPORT.md` | Referee E2, Section 4 comparison claims | pending | `nonrandom-fluct/REPORT.md`, `nonrandom-fluct/corrections-2026-12-06.txt` |
+| 4(c) | `nonrandom-fluct/REPORT.md` | Referee E2, Theorem 4(1) and 4(4)(a) as obstructions | pending | `nonrandom-fluct/REPORT.md`, `nonrandom-fluct/corrections-2026-12-06.txt` |
+| 4(d) | `nonrandom-fluct/REPORT.md` | Referee E1, comparison with Hassler and Nakajima | pending | `nonrandom-fluct/REPORT.md`, `nonrandom-fluct/corrections-2026-12-06.txt` |
+| 4(e) | `nonrandom-fluct/REPORT.md` | Delta check, pending minor locator and wording repairs | pending | `nonrandom-fluct/REPORT.md`, `nonrandom-fluct/corrections-2026-12-06.txt` |
+| 5 | `all-n-variance/REPORT.md` | Referee F1 (and F2 when available), sharpness and comparisons | pending | `all-n-variance/REPORT.md`, `all-n-variance/corrections-2026-12-06.txt` |
+| 6(a) | `perturbed-exp/REPORT.md` | Referee G2, Remark 3.1 and Lemma 4.1(2) at a.e. direction | pending | `perturbed-exp/REPORT.md`, `perturbed-exp/corrections-2026-12-06.txt` |
+| 6(b) | `perturbed-exp/REPORT.md` | Referee G1, identification step in full | pending | `perturbed-exp/REPORT.md`, `perturbed-exp/corrections-2026-12-06.txt` |
+| 7 | `busemann-upper/REPORT.md`, `coalescence-exit/REPORT.md` | Referees H1, H2, I1, I2 as they appear | pending | respective `REPORT.md` and `corrections-2026-12-06.txt` |
+
+## Delta-check readiness log
+
+- Ready for a delta check: `brownian-limit/REPORT.md`, items 1(a) and 1(b).
