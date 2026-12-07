@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Twelve agent results are refereed: 6, 7, 9 to 17 and 19, some partly conditional, and so are the proved lemma of result 3, the conditional result 4 and the proved claims of result 5. The proved claims of result 8 are refereed too. Results 18 and 20 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Thirteen agent results are refereed: 6, 7 and 9 to 19, some partly conditional, and so are the proved lemma of result 3, the conditional result 4 and the proved claims of result 5. The proved claims of result 8 are refereed too. Result 20 is under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
 
 ## Agents and where they run
 
@@ -16,7 +16,7 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d18`, `lpp-referee-o1`, `lpp-referee-o2` | [checks/](../../checks/README.md) | Delta check of result 18; O1 and O2 on result 20. Queue: delta checks of `R13`, `R5` to `R7` and `R9` after their repairs; `R8`, `R10` to `R12`, `R14`, `R15` | running since 2026-12-07 04:55 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-dt1`, `lpp-referee-dt2`, `lpp-referee-dt3` | [checks/](../../checks/README.md) | Delta checks of the worker's fixes to Tracks 1A, 2 and 3 (`R5` to `R7`, `R9`, `R13`). Queue: delta check of result 20 after its repairs; first referees on `R8`, `R10` to `R12`, `R14`, `R15` | running since 2026-12-07 05:25 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -95,8 +95,8 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Referees: REFEREED 2026-12-07 after J1, J2 and a delta check; four minor repairs pending ([checks](../../checks/README.md#result-17)).
     - Caveat: (H2) is not proved for any testbed; some parts at every interior direction rest on arXiv:2611.33433v1.
 
-18. **Proved by an agent, partly conditional; not refereed (`R33`).** (H2) is not reached for any primary testbed. Proved instead: for Testbeds 1A and 1B the shift $\phi(\varepsilon)$ of the diagonal shape is convex with two-sided quadratic bounds, every comparison with an affine exponential law from above fails beyond $m\asymp\varepsilon^{-3}$, and each of the three routes tried fails at a named step ([h2-testbed/REPORT.md](neon-open-questions/h2-testbed/REPORT.md)).
-    - Referees: L1 and L2 accept every claim after repairs, three major issues; a delta check follows the repairs ([checks](../../checks/README.md#result-18)).
+18. **Proved by an agent, partly conditional; REFEREED (`R33`).** (H2) is not reached for any primary testbed. Proved instead: for Testbeds 1A and 1B the shift $\phi(\varepsilon)$ of the diagonal shape is convex with two-sided quadratic bounds, every comparison with an affine exponential law from above fails beyond $m\asymp\varepsilon^{-3}$, and each of the three routes tried fails at a named step ([h2-testbed/REPORT.md](neon-open-questions/h2-testbed/REPORT.md)).
+    - Referees: REFEREED 2026-12-07 after L1, L2 and a delta check; twelve minor repairs pending ([checks](../../checks/README.md#result-18)).
     - Caveat: (H2), needed by `R17` for the Brownian limit, stays open.
 
 19. **Proved by an agent, partly conditional; REFEREED (`R34`).** (H1) is not reached for any non-integrable law. Conditional on (AC), that the curvature measure of the shape has a nonzero absolutely continuous part, the increments have correlations $O(k^{-1/4+o(1)})$ and $\operatorname{Var}S_n=O(n^{7/4+o(1)})$ at almost every direction where its density is positive, without `arXiv:2611.33433v1`; three other routes fail at named steps ([h1-testbed/REPORT.md](neon-open-questions/h1-testbed/REPORT.md)).
@@ -104,7 +104,7 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Caveat: (AC) is not known for any non-integrable law; with `R19`, Theorem 3, it would give the power-law variance lower bound for every large $n$.
 
 20. **Proved by an agent, partly conditional; not refereed (`R35`).** (AC) and two-sided contact are not reached for any non-integrable law. Proved instead: (AC) holds exactly when the directions of curvature have positive Lebesgue measure; two-sided polynomial contact at one direction would give the power-law variance bound for every large $n$, with an explicit exponent; and each of the three routes fails at a named step, including the method of `arXiv:2611.33433v1` ([shape-ac/REPORT.md](neon-open-questions/shape-ac/REPORT.md)).
-    - Referees: O1 and O2 running ([checks](../../checks/README.md#result-20)).
+    - Referees: O1 and O2 accept every claim after repairs, eight major issues; a delta check follows the repairs ([checks](../../checks/README.md#result-20)).
     - Caveat: the shape regularity that every remaining route needs is a main target of `AGENTS.md`.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.

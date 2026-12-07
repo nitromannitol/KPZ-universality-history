@@ -2,11 +2,11 @@
 
 Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
 
-## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 05:00 EST)
+## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 05:30 EST)
 
-- **Running.** Three referees since 04:55: the delta check of result 18 (`R33`), O1 and O2 on result 20 (`R35`). Worker `lpp-neon` on [fixes-tracks/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/fixes-tracks/PROMPT.md): `R13` done, now `R5` to `R7` and `R9`.
+- **Running.** Three referees since 05:25 at `091281f`: delta checks of the worker's fixes to Track 1A (`R5` to `R7`), Track 2 (`R9`) and Track 3 (`R13`). Worker `lpp-neon`: the repairs of result 20 (eight major) and the minor repairs of results 18 and 19. Queued: the delta check of result 20; first referees on `R8`, `R10` to `R12`, `R14`, `R15`.
 - **Next, up to three referees at once ([addendum](notes/2026-12-06-supervisor-addendum-referee-all.md)).** I1 and I2 on result 16 (`R31`), briefs ready; a delta check of result 15 after G2's repairs; delta checks after F2, H1 and H2; then the older study claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3.
-- **Refereed.** `R16` to `R20` and `R26` on 2026-12-06; `R29` (result 14, partly conditional), `R30` (result 15, `R19` for perturbed exponential and Gaussian weights) `R28` (result 13, partly conditional) `R31` (result 16, partly conditional), `R32` (result 17, the refereed results on the primary testbeds), `R34` (result 19, partly conditional), the lemma of `R23`, `R24` (conditional on (KT1)) and the proved claims of `R25` and `R27` on 2026-12-07; minor repairs pending are noted in RESULTS.md.
+- **Refereed.** `R16` to `R20` and `R26` on 2026-12-06; `R29` (result 14, partly conditional), `R30` (result 15, `R19` for perturbed exponential and Gaussian weights) `R28` (result 13, partly conditional) `R31` (result 16, partly conditional), `R32` (result 17, the refereed results on the primary testbeds), `R33` (result 18, partly conditional), `R34` (result 19, partly conditional), the lemma of `R23`, `R24` (conditional on (KT1)) and the proved claims of `R25` and `R27` on 2026-12-07; minor repairs pending are noted in RESULTS.md.
 - **Under refereeing.** Result 13, sharper two-scale bounds; result 14, the power law for every large $n$ from a coalescence exponent above $1/2$; result 15, `R19` for perturbed exponential and Gaussian weights. Referee G1 accepted in result 15 that Busemann limits exist for Gaussian weights without a lower bound, by arXiv:1908.09040v3, Theorem A.1(l); once refereed, this removes the Gaussian caveat on `R16` and `R17`.
 - **Still open.** An unconditional Brownian limit, or a power-law Busemann variance for every large $n$, for any non-integrable law. Both now reduce to (H2), to an upper bound (U1) or (U2), or to a coalescence exponent above $1/2$.
 - **Side remark from referee D1, not checked.** Newman and Piza's Theorem 7 with result 11 should give $\operatorname{Var}G_{0,\lfloor n\xi_*\rfloor}\ge cn^{1/4}$ at directions of curvature; `R12`, from Track 2 and unrefereed, claims something close.
@@ -58,9 +58,9 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 8, `R27` | Audit sentence: H1 is proved for a non-integrable law (K1, major) | fixed; accepted by the delta check |
 | 4, `R24` | Hypothesis of the conditional one-point statement given in words with two readings (K3, major) | fixed; accepted by the delta check |
 | 4, `R24` | Two statements of the plan labeled proved are citations or mixed (K3) | fixed; accepted by the delta check |
-| 18, `R33` | Theorem 1(3), Step 5: the event does not force the stated sign (L1, major) | fix written, under check after L2 |
-| 18, `R33` | Theorem 3 summarized as isolating a sufficient input where it proves only necessity (L2, major) | fix written, delta check running or queued |
-| 18, `R33` | Theorem 4(1) claims "all" inequalities of `R20` where it checks a named family (L2, major) | fix written, delta check running or queued |
+| 18, `R33` | Theorem 1(3), Step 5: the event does not force the stated sign (L1, major) | fixed; accepted by the delta check |
+| 18, `R33` | Theorem 3 summarized as isolating a sufficient input where it proves only necessity (L2, major) | fixed; accepted by the delta check |
+| 18, `R33` | Theorem 4(1) claims "all" inequalities of `R20` where it checks a named family (L2, major) | fixed; accepted by the delta check |
 | 19, `R34` | Obstruction drawn from Theorem 1(4) not proved as scoped (M1, major) | fixed; accepted by the delta check |
 | 19, `R34` | A cited theorem of `R29` upgraded, and a hidden reliance on the preprint (M2, major) | fixed; accepted by the delta check |
 | 19, `R34` | Ornstein–Uhlenbeck identity used without being shown to apply (M2, major) | fixed; accepted by the delta check |
@@ -68,17 +68,21 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 19, `R34` | General-law statements of Theorem 3 beyond their proof (M2, major) | fixed; accepted by the delta check |
 | 19, `R34` | `RO-10` not cited (M2, major) | fixed; accepted by the delta check |
 | 19, `R34` | `R31`, Obstruction 2, quoted beyond its statement (M2, major) | fixed; accepted by the delta check |
-| `R13`, Track 3 | Theorem 3, part 3: the strip assertion is false for every $h\ge3$ (N3, fatal) | fix written, delta check queued |
-| `R13`, Track 3 | Theorem 3, parts 1 and 2: a statement false as written and a wrong threshold (N3, major) | fix written, delta check queued |
-| `R13`, Track 3 | Theorem 3, part 3, full lattice: proof missing (N3, major) | fix written, delta check queued |
-| `R13`, Track 3 | Section 6 and `RO-14` stated as ruled out by proved bounds where only part is proved (N3, major) | fix written, delta check queued |
-| `R13`, Track 3 | "All parts are new" overstated (N3, major) | fix written, delta check queued |
-| `R5`, Track 1A | Theorem 1, Step 2: the tail off the good event; a wrong range of $q_{\mathrm{nf}}$ (N1, two major) | open, fix queued |
-| `R6`, Track 1A | Theorem 2: a base scale independent of $n$ fails; (FC9) is a corollary of a coupling (N1, two major) | open, fix queued |
-| `R7`, Track 1A | (FC13) follows from known results for every $\eta\in(1/2,1)$; novelty and baseline comparison wrong; an obstruction stated without proof (N1, three major) | open, fix queued |
-| `R9`, Track 2 | Constants $c_0$, $\Gamma_0$, $\gamma_0$ false for the document's own definitions; a hypothesis of Lemma 3 wrong; endpoint localization and connector nets missing (N2, four major) | open, fix queued |
-| `R9`, Track 2 | Attribution: qualitative differentiability is `arXiv:2611.33433v1`, Theorem 2.1; locators of (DM7) (N2, two major) | open, fix queued |
-| `R9`, Track 2 | Theorem 2: the uniform $L^p$ bound has no valid proof; its hypotheses (N2, two major) | open, fix queued |
+| `R13`, Track 3 | Theorem 3, part 3: the strip assertion is false for every $h\ge3$ (N3, fatal) | fix written, delta check running |
+| `R13`, Track 3 | Theorem 3, parts 1 and 2: a statement false as written and a wrong threshold (N3, major) | fix written, delta check running |
+| `R13`, Track 3 | Theorem 3, part 3, full lattice: proof missing (N3, major) | fix written, delta check running |
+| `R13`, Track 3 | Section 6 and `RO-14` stated as ruled out by proved bounds where only part is proved (N3, major) | fix written, delta check running |
+| `R13`, Track 3 | "All parts are new" overstated (N3, major) | fix written, delta check running |
+| `R5`, Track 1A | Theorem 1, Step 2: the tail off the good event; a wrong range of $q_{\mathrm{nf}}$ (N1, two major) | fix written, delta check running |
+| `R6`, Track 1A | Theorem 2: a base scale independent of $n$ fails; (FC9) is a corollary of a coupling (N1, two major) | fix written, delta check running |
+| `R7`, Track 1A | (FC13) follows from known results for every $\eta\in(1/2,1)$; novelty and baseline comparison wrong; an obstruction stated without proof (N1, three major) | fix written, delta check running |
+| `R9`, Track 2 | Constants $c_0$, $\Gamma_0$, $\gamma_0$ false for the document's own definitions; a hypothesis of Lemma 3 wrong; endpoint localization and connector nets missing (N2, four major) | fix written, delta check running |
+| `R9`, Track 2 | Attribution: qualitative differentiability is `arXiv:2611.33433v1`, Theorem 2.1; locators of (DM7) (N2, two major) | fix written, delta check running |
+| `R9`, Track 2 | Theorem 2: the uniform $L^p$ bound has no valid proof; its hypotheses (N2, two major) | fix written, delta check running |
+| 20, `R35` | A missing symmetry hypothesis in Theorem 1(3), without which the statement is false (O1, major) | open, fix queued |
+| 20, `R35` | "Weakest" hypotheses, "refutes" an open question of `R19`, and the scope of the secant-stage barrier (O1, four major) | open, fix queued |
+| 20, `R35` | An independence claim in Theorem 3(3)(a) and a subsequence step in 3(3)(b) (O2, two major) | open, fix queued |
+| 20, `R35` | Scope of the obstructions as they would enter `RULED-OUT.md` (O2, major) | open, fix queued |
 
 - **Note.** The Claude login on suna expires around 2026-12-08; it needs `/login` before then, or the supervisor and referees stop.
 
@@ -212,3 +216,5 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **04:26 EST:** delta check of result 19 launched. **04:27 EST:** worker restarted on [fixes-tracks/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/fixes-tracks/PROMPT.md), as the fix-mistakes addendum puts fixing before new research and gives Ahmed's agreement for the paused tracks.
 - **04:30 to 04:54 EST: Three referees finished.** The delta check of result 19 accepts every claim, eight minor repairs: `R34` REFEREED, partly conditional on (AC). N1 on Track 1A: `R5` to `R7` accepted after repairs, seven major; `R7` follows from known results (Bodineau and Martin's coupling with a strong approximation) for every $\eta\in(1/2,1)$, and `R6` concerns vanishing perturbations, so neither goes beyond the baseline. N2 on Track 2: the qualitative part of `R9` is `arXiv:2611.33433v1`, Theorem 2.1; the single-logarithm modulus is rejected as stated because its constant is false, and accepted after repairs with a corrected constant, new as far as the referee found; eight major. The worker fixed `R13` (unrefereed). Frozen at `1ed6d73`.
 - **04:55 EST:** the delta check of result 18 and O1, O2 on result 20 launched at `1ed6d73`. The repairs of N1, N2 and the delta check of result 19 sent to the worker.
+- **05:00 to 05:20 EST: Three referees finished.** The delta check of result 18 accepts every claim, twelve minor repairs: `R33` REFEREED, partly conditional. O1 and O2 accept every claim of result 20 after repairs, eight major issues in all; one is a missing symmetry hypothesis without which Theorem 1(3) is false. The worker finished the fixes of N1 and N2 to Tracks 1A and 2 (unrefereed). Frozen at `091281f`.
+- **05:25 EST:** delta checks of the fixes to Tracks 1A, 2 and 3 launched; the repairs of result 20 and the minor repairs of results 18 and 19 sent to the worker.

@@ -46,7 +46,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R30 | `R19` for perturbed exponential and Gaussian weights; Busemann limits for Gaussian weights | proved, uses arXiv:2611.33433v1 | REFEREED |
 | R31 | Pimentel's duality for general weights; coalescence tail $r^{-1/4}\log r$ for adjacent cocycle geodesics | partly conditional | REFEREED |
 | R32 | `R16`, `R17`, `R18` and `R20` for perturbed exponential and Gaussian weights | partly conditional | REFEREED |
-| R33 | (H2) on the primary testbeds: shape expansion in $\varepsilon$ and obstructions to three routes | partly conditional | under refereeing |
+| R33 | (H2) on the primary testbeds: shape expansion in $\varepsilon$ and obstructions to three routes | partly conditional | REFEREED |
 | R34 | (H1) for non-integrable laws: correlation decay and sub-quadratic variance conditional on (AC); obstructions to three routes | partly conditional | REFEREED |
 | R35 | Second-order regularity of the shape: weakest hypotheses for the variance chain and obstructions toward (AC) | partly conditional | under refereeing |
 
