@@ -7,7 +7,8 @@ From 2026-12-06 the agents of this repository run on `suna` in tmux, in the Drop
 | tmux session | Script | What it is |
 |---|---|---|
 | `lpp-supervisor` | `run-supervisor.sh` | Claude Opus 5.5 at effort xhigh: runs the workers and referees, reviews their output, keeps the READMEs current, commits and pushes |
-| `lpp-neon` | `run-neon.sh <folder>` | agy worker, Gemini 4 Neon at effort xhigh, on the brief `<folder>/PROMPT.md` |
+| `lpp-carbon` | `run-carbon.sh <folder>` | agy worker, Gemini 4 Carbon (`gemini-4-carbon-high`) at effort high, on the brief `<folder>/PROMPT.md`; the worker from 2026-12-07 08:41 |
+| `lpp-neon` | `run-neon.sh <folder>` | Retired 2026-12-07 08:41 at Ahmed's request: agy worker, Gemini 4 Neon at effort xhigh. Do not restart it |
 | `lpp-referee-<name>` | `run-referee.sh <brief>` | A referee in a fresh context, Claude Opus 5.5 at effort xhigh, started by the supervisor |
 | `lpp-heartbeat` | `heartbeat.sh` | Types a round request into `lpp-supervisor` every 30 minutes |
 | `lpp-autopush` | `autopush.sh` | Backstop: commits and pushes the agent folders every 45 minutes; log in `~/.local/share/lpp-autopush.log` |
@@ -20,5 +21,7 @@ Referee briefs are in [briefs/](briefs/), one file per referee, named by date an
 
 - Look at a session without attaching: `tmux capture-pane -p -t lpp-supervisor | tail -40`.
 - Attach: `ssh -t suna tmux attach -t lpp-supervisor`, then detach with Ctrl-b d.
-- Restart a stopped agent in the same conversation: inside its session run `bash ~/Dropbox/Curr_Projects/LPP/scripts/suna/run-supervisor.sh resume`, or `run-neon.sh <folder> resume`.
-- Stop everything: `for s in lpp-heartbeat lpp-autopush lpp-neon lpp-supervisor; do tmux kill-session -t $s; done`, plus any `lpp-referee-*`.
+- Restart a stopped agent in the same conversation: inside its session run `bash ~/Dropbox/Curr_Projects/LPP/scripts/suna/run-supervisor.sh resume`, or `run-carbon.sh <folder> resume`.
+- Stop everything: `for s in lpp-heartbeat lpp-autopush lpp-carbon lpp-supervisor; do tmux kill-session -t $s; done`, plus any `lpp-referee-*`.
+
+Worker task folders stay under `work/numerics-busemann-brownian/neon-open-questions/`, whatever the worker's model, so that the ignore rules for `.build/` and the backup push of `autopush.sh` cover them. `run-carbon.sh` tells a new conversation to read an existing `log.md` and `REPORT.md` first, so it can take over a task another worker began.
