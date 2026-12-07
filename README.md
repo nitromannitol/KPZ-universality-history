@@ -24,7 +24,7 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
 | [writing-style.md](writing-style.md) | Conventions for mathematical notes |
 | [notes/2026-11-18-scoping-lpp-vs-fpp.md](notes/2026-11-18-scoping-lpp-vs-fpp.md) | Baseline comparison against `FPP-variance` and `ahlberg-hoffman` |
 | [notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md) | Round 1 triage, pre-referee audit notes and Round 2 resume options |
-| `checks/` | Referee reports: Track 1B, and Section B of the Busemann study's agent report |
+| [`checks/`](checks/README.md) | Referee reports, one line each with its verdict in [checks/README.md](checks/README.md): Track 1B and the Busemann study |
 | `scripts/suna/` | Launch scripts for the agents on `suna`, with a README |
 | `work/track-*/` | One folder per proof track (below) |
 | `work/numerics-*/` | One folder per numerical study (below) |
