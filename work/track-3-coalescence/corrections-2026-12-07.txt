@@ -214,3 +214,105 @@ Source referee report: `checks/2026-12-07-track-3-unrestricted-referee.md` (Refe
   - *Ruled-out claim / mechanism:* Deducing uniform radial turning (`note4.md`, Proposition 3) or local subsegment slope bounds for finite geodesics deterministically from quadratic exposure `(UC2)` or polynomial shape moduli `(UC6)` imposed at a single direction $u_*$ alone.
   - *Control / proof of failure:* Control C ([unrestricted-coalescence-lpp.md](work/track-3-coalescence/unrestricted-coalescence-lpp.md), `Prop 5`): $\psi_{\mathrm{ctl}} = 1 - \varphi_{\mathrm{ctl}}$, where $\varphi_{\mathrm{ctl}}$ interpolates $u \mapsto u^2$ piecewise-affinely at $\{0\} \cup \{\pm 2^{-k} : k \ge 0\}$, satisfies `(UC2)` and `(UC6)` at $u_* = 0$ ($p = 2, \beta = 1, c_{\mathrm{low}} = 1, C_{\mathrm{up}} = 4$) yet is affine on $I_k = [2^{-k - 1}, 2^{-k}]$, so $g_{\mathrm{ctl}}(x) + g_{\mathrm{ctl}}(y - x) - g_{\mathrm{ctl}}(y) = 0$ while the slopes of $x$ and $y$ differ by $\ge 2^{-k - 2}$ uniformly in $S \ge 4$.
   - *What remains open / nearby true statements:* This refutes only the deterministic deduction from single-slope `(UC2)`/`(UC6)` (not whether turning fails for any i.i.d. law). Local interior-cone slope bounds hold unconditionally without curvature via flanking Busemann cocycles and three-step cone propagation (Theorem 2, Step 4), and local polynomial turning holds under uniform interval `(UC6a)` on an open interval $J \ni u_*$ (Theorem 3, Step 6).
+
+
+# Corrections to `work/track-3-coalescence/profile-increments-lpp.md` (R15)
+
+## Round 1, referee Q3 of 2026-12-07
+
+Source referee report: `checks/2026-12-07-track-3-profile-referee.md` (Referee Q3, 2026-12-07). All 21 issues are addressed below, followed by the suggested coordinator replacement text for `RULED-OUT.md` (`RO-15`, `RO-16`) and `RESULTS.md` (`R15`).
+
+1. **Issue 1 (Fatal): Theorem 1(3) example, definition of $\operatorname{Cov}_v$, and `RO-16` (lines 18 and 55).**
+   - *What was wrong:* The previous configuration $\overline\omega$ had negative sum $\sum_{v \in V_3} \operatorname{Cov}_v(U_{3,0}, U_{3,2}) \approx -0.447$ (with $\operatorname{Cov}_{(1,4)} < 0$ and $\operatorname{Cov}_{(1,1)} < 0$), $\operatorname{Cov}_v$ was never defined, and the proof mistakenly shifted the resampling law to $\overline\omega_v + \mathcal N(0,1)$.
+   - *What was done:* Defined $\operatorname{Cov}_v(f,g)(\omega) := \mathbb E_{\omega_v'}[f(\omega^v)g(\omega^v)] - \mathbb E_{\omega_v'}[f(\omega^v)]\mathbb E_{\omega_v'}[g(\omega^v)]$ with independent $\omega_v' \sim \mathcal N(0,1)$ explicitly in Theorem 1(3). Replaced $\overline\omega$ in Step 1 with the exact five-nonzero integer configuration $\overline\omega_{(1,0)} = \overline\omega_{(0,4)} = \overline\omega_{(0,5)} = \overline\omega_{(2,3)} = 10$, $\overline\omega_{(1,4)} = 20$, and $\overline\omega_u = 0$ at all other seventeen vertices of $V_3$, and gave a complete hand-checkable exact analytical proof over all twenty-two vertices: sixteen vertices have $\operatorname{Cov}_v = 0$ identically (thirteen by reachability/shared origin and three at $(1,1),(1,2),(1,3)$ where $U_{3,0} \equiv 10$); $(0,4)$ and $(1,0)$ have $\operatorname{Cov}_v \ge 0$ by the one-variable association inequality of Step 3 in `strip-coalescence-lpp.md`; $(1,4)$ has $\operatorname{Cov}_{(1,4)} = -\operatorname{Var}((Y - 10)_+) \ge -10.1\phi(10)$; and each of $(0,1),(0,2),(0,3)$ has $U_{3,0} = 10 + \min(Y_+, 10)$, $U_{3,2} = -10 + \min(Y, 0)$, giving $\operatorname{Cov}_v \ge (2\pi)^{-1} - (2\pi)^{-1/2}\phi(10)$ because $\min(Y_+, 10)\min(Y, 0) \equiv 0$. Summing gives $\sum_{v \in V_3} \operatorname{Cov}_v(U_{3,0}, U_{3,2})(\overline\omega) \ge \frac{3}{2\pi} - (3(2\pi)^{-1/2} + 10.1)\phi(10) > 0.47$, and dominated convergence yields a nonempty open ball $\mathcal O \ni \overline\omega$ where the sum exceeds $0.4$. Replacement text for `RO-16` (including its narrowed scope) is recorded below.
+
+2. **Issue 2 (Major): Proof of `(PI4)` in Step 3 (line 71).**
+   - *What was wrong:* The split at $z_*$ gave only exponent $q - \theta_q + \frac{q-1}{2\alpha - 1}$ instead of $q - \theta_q$.
+   - *What was done:* Replaced the split at $z_*$ in Step 3 with the proved Minkowski + Hölder interpolation at $p := 2\alpha - 1/\log(2 + k)$ whenever $1/\log(2 + k) \le (2\alpha - q)/2$ (absorbing small $k < e^{2/(2\alpha - q)}$ into $C_1(A, \alpha, q)$), using $\sup_j \mathbb E[|U_{N,j}|^p] \le C''(A, \alpha)(2\alpha - p)^{-(\alpha + 1)}$ and $\|X\|_{L^p} \le 2 k \sup_j \|U_{N,j}\|_{L^p}$, yielding `(PI4)` with $\kappa_q(\alpha) = \alpha + 1 + \frac{1}{2}\mathbf{1}_{\{\alpha = 1\}}$ and in particular $q = 2$ for every $\alpha > 1$.
+
+3. **Issue 3 (Major for $\alpha > 6$): Tail floor $2(r + 4)^{-6}$ and $u \ge 20$ threshold (lines 17, 64, and 71).**
+   - *What was wrong:* The fixed floor $2(r + 4)^{-6}$ capped the step tail at $u^{-12}$ (failing for $\alpha > 6$), and $u = 20$ gave $r + 1 = 0$.
+   - *What was done:* Added the general $\gamma \ge 1$ version in Theorem 1(2) and Step 2 with $x = \sqrt{2(\gamma + 2)\log(4 + r)}$, $K_\gamma = \sqrt{2} + 2\sqrt{2(\gamma + 2)}$, and failure probability $2(r + 4)^{-\gamma}$ (retaining the $\gamma = 6$, $K_6 < 10$ specialization). In Step 3, applied $\gamma := 2\alpha + 1$ for $u \ge u_0(\alpha) := \max(40, (4 K_\gamma^2)^{2/3})$, verifying $r \ge 1$ and $K_\gamma\sqrt{(r + 1)\log(4 + r)} \le u$.
+
+4. **Issue 4 (Major): Range $\varepsilon^{-3/4}$ and wording in Theorem 3(1) (line 33).**
+   - *What was wrong:* Claimed $\operatorname{Var} P_{k^2}^\varepsilon(k) \le 2 C_3 k$ for $1 \le k \le \varepsilon^{-3/4}$ (false: $\varepsilon^2 k^4 \le k^{4/3}$) and called a bounded-$k$ estimate a `"power saving"`.
+   - *What was done:* Replaced $\varepsilon^{-3/4}$ with $\varepsilon^{-2/3}$ and replaced `"we have the power saving"` with `"we have the bound"`.
+
+5. **Issue 5 (Minor): Direction $\xi(\rho)$ in Step 5 (line 79).**
+   - *What was wrong:* Wrote $\xi(\rho) := (\rho^2, (1 - \rho)^2)$, inverted relative to the means and crossing formula.
+   - *What was done:* Corrected to $\xi(\rho) := ((1 - \rho)^2, \rho^2)$ citing `[Seppäläinen 2018, Theorem 4.2 and (4.10)]`.
+
+6. **Issue 6 (Minor): Crossing center $\frac{6}{5} N$ and half-width $\frac{1}{2} N$ in Step 5 (line 81).**
+   - *What was wrong:* At $\rho = 1/4$ the straight-line crossing is $\frac{8}{5} N$, not $\frac{6}{5} N$, and half-width $\frac{1}{2} N$ exceeded the reachability window $|s| \le \frac{7}{4} N$.
+   - *What was done:* Corrected to center $\frac{8}{5} N$ and half-width $\frac{1}{8} N$ for $N \ge 512$ (handling $N < 512$ by direct $\mathrm{Exp}(1)$ bounds), verifying $s(x_0(1/4)) \in [\frac{59}{40} N, \frac{69}{40} N] \subset [0, \frac{7}{4} N]$, $s(x_k(3/4)) \in [-\frac{7}{4} N, 0]$, reachability $|s| \le \frac{7}{4} N \le 2(N - k)$, and `[Balázs–Basu–Bhattacharjee 2023, Proposition 1.5(i)]` with $T = 2N$ and $\ell = N^{1/3}/(8 \cdot 2^{2/3})$.
+
+7. **Issue 7 (Major): Attribution of Theorem 3(1) (lines 40 and 78 to 81).**
+   - *What was wrong:* Claimed Theorem 3 as new without crediting the local comparison method of Cator–Groeneboom, Cator–Pimentel, and Balázs–Busani–Seppäläinen.
+   - *What was done:* Replaced the attribution in Section 3 with Q3's exact text citing `[Cator–Groeneboom 2006]`, `[Cator–Pimentel 2015, Lemma 1]`, `[Seppäläinen 2018, Theorem 4.2]`, `[Balázs–Basu–Bhattacharjee 2023, Proposition 1.5(i)]`, and `[Balázs–Busani–Seppäläinen 2021, Section 5]`, and added all new references to the References list.
+
+8. **Issue 8 (Major): Unproved Brownian exit-point estimate `(EP)` and maximizer attainment in Step 6 (line 90).**
+   - *What was wrong:* The exit-point probability bound for $L^{\mathrm{stat}, \theta_\pm}$ was asserted in one sentence without uniform control over $0 < s \le 1$ or $0 \le i \le m + k$, used $R = m^{1/3}$ outside the stated range $R \le \frac{1}{2} m^{1/3}$, and omitted uniqueness/attainment of the maximizers.
+   - *What was done:* Proved the full exit-point estimate `(EP)` ($\mathbb P(\mathcal E_{\mathrm{left}}(\theta_-, m)^c) \le C_{\mathrm{EP}} e^{-c_{\mathrm{EP}} R^3}$ and $\mathbb P(\mathcal E_{\mathrm{bot}}(\theta_+, m + k)^c) \le C_{\mathrm{EP}} e^{-c_{\mathrm{EP}} R^3}$) for every $m \ge 4$, $1 \le k \le m^{2/3}$, and $2 \le R \le m^{1/3}$ (including $R = m^{1/3}$ for $\theta_-^* = \frac{1}{2}\sqrt{m}$) in Step 6 via independent-Brownian-extension superadditivity + Fubini's theorem across $(5/4)$-dyadic scales, combined with exact square identities, the reflection principle, Doob's maximal inequality for exponential martingales, `[Ledoux–Rider 2010, Theorem 1]`, and fixed-block monotonicity on $[1/2, 1]$ and $[\lfloor r/3\rfloor, r]$. Also proved almost-sure uniqueness of $i_-$ and attainment of $s_+ \in (0, 1]$ on $\mathcal E_{\mathrm{bot}}$.
+
+9. **Issue 9 (Minor): Ledoux–Rider locator (lines 40 and 90).**
+   - *What was wrong:* Cited `[Ledoux–Rider 2010, Theorem 2]` (Laguerre) instead of `Theorem 1` (Hermite/GUE).
+   - *What was done:* Corrected to `[Ledoux–Rider 2010, Theorem 1]` (`arXiv:0912.5040v1`) everywhere and cited `[Bodineau–Martin 2005, Section 2]` for the Brownian-to-GUE identification.
+
+10. **Issue 10 (Major): Missing `FPP` `note5.md` Theorem 2 baseline and blanket novelty claim (line 40).**
+    - *What was wrong:* Omitted `FPP` `note5.md`, Theorem 2 (Result 31), and claimed all statements were new.
+    - *What was done:* Added Q3's exact description of `FPP` `note5.md`, Theorem 2 (Result 31), noted that Theorem 1(4) is weaker in $\alpha$-range because adjacent anti-diagonal targets are not joined by a directed step, deleted `"All statements of Theorem 1, Proposition 2, and Theorem 3 are new"`, and stated explicitly that no statement of this note reaches a main target of `AGENTS.md`.
+
+11. **Issue 11 (Major): Overclaims about Proposition 2 and `"sharp"` (lines 40, 46, and 98).**
+    - *What was wrong:* Claimed `"sharp $L^q$ power savings up to $q = 2\alpha$"` and `"Proposition 2 proves optimality of the threshold $q < 2\alpha$"`, even though Proposition 2 has no step decomposition and yields $\operatorname{Var} \gg k^2$ for $\alpha \in (1/2, 3/4)$ rather than up to $q = 2\alpha$.
+    - *What was done:* Deleted `"sharp"` and replaced both claims in Sections 3, 4, and 6 with the exact proved scope: Proposition 2 shows that $\mathbb P(k^{-1}\|\nabla F\|_2^2 > r) \le C r^{-\alpha}$ with $\alpha \in (1/2, 3/4)$ and $\mathbb E|F - \mathbb E F| \le C\sqrt{k}$ do not imply $\operatorname{Var} F = O(k^2)$.
+
+12. **Issue 12 (Major): Section 6 draft text, false $\operatorname{Var} P_N(k) \asymp k^{2/3}$, and item scopes (lines 96 to 98).**
+    - *What was wrong:* Contained draft text (`"? Wait: let us state ... cleanly!"`) and the false scaling $\operatorname{Var} P_N(k) \asymp k^{2/3}$, and overstated items 1 and 2.
+    - *What was done:* Deleted the draft text and false $k^{2/3}$ scaling, updated item 1 with the proved five-nonzero example and its explicit scope (fixed exterior configurations, not the averaged Efron–Stein sum), and narrowed item 2 to the exact proved scope of Proposition 2 (`\alpha \in (1/2, 3/4)` and $L^1$ bound $O(\sqrt{k})$).
+
+13. **Issue 13 (Minor): Step 4 draft text, indexing $2 \le m \le M + 1$, $m_0(\alpha)$, and spelling (lines 25–27 and 74–76).**
+    - *What was wrong:* Contained `"Wait:"` draft text on line 74, indexed from $m = 1$ (where $a_1 > 0$ fails for $\alpha \le 1$), applied $e^{-3/2}$ without $m \ge m_0(\alpha)$, and wrote `"mill's ratio"`.
+    - *What was done:* Deleted the draft text, re-indexed `(PI6)` and `(PI13)` to $2 \le m \le M + 1$, introduced $m_0(\alpha) \ge 2$ with $a_{m_0(\alpha)} \ge 2$ for the $e^{-3/2}$ bound in `(PI13)` (absorbing $M + 1 < m_0(\alpha)$ into $c_\alpha > 0$ via $\operatorname{Var}(Y_2) > 0$), fixed $m_1 = \max(2, \lfloor \log_2 r\rfloor)$, and wrote `"Mills ratio"`.
+
+14. **Issue 14 (Minor): Scope of `RO-15`.**
+    - *What was done:* Copied Q3's exact replacement text for `RO-15` into the coordinator notes below (not edited by author per rule 1).
+
+15. **Issue 15 (Minor): Empty $I_N(v)$ and definition of $\Omega_{\mathrm{uniq}}$ (lines 5 and 13).**
+    - *What was wrong:* Line 5 deferred $\Omega_{\mathrm{uniq}}$ to `strip-coalescence-lpp.md` (which defines only strip events $\Omega_{\mathrm{uniq}}(Q)$), and line 13 omitted `"empty or"` before `"a discrete interval"`.
+    - *What was done:* Defined $\Omega_{\mathrm{uniq}} \subset \mathbb R^{\mathbb Z^2}$ directly on line 5 and wrote `"empty or a discrete interval in \{-N, \dots, N\}"` on line 13.
+
+16. **Issue 16 (Minor): Justification of `(PI10)` and replacement of unchecked `[Pisier 1986]` and `[BLM 2013]` locators (lines 40, 58, and 64).**
+    - *What was wrong:* Cited unchecked `[Pisier 1986, Theorem 2.2]` and `[Boucheron–Lugosi–Massart 2013, Theorem 5.6]` and omitted the Lipschitz/Fubini justification of `(PI10)`.
+    - *What was done:* Cited checked `[Bobkov–Volzone 2023, Theorem 1.1]` (`arXiv:2311.03506v1`) with Q3's exact Lipschitz/Fubini sentence justifying `(PI10)` on line 58, and replaced `[BLM 2013, Theorem 5.6]` with checked `[Gozlan–Léonard 2010, Theorem 1.5, eq. (2), Corollary 3.4, and Corollary 4.4]` on lines 40 and 64. Also dropped the unchecked `"Theorem 2"` locator from `[O'Connell–Yor 2001]` (noting in References that the original paper was not checked directly).
+
+17. **Issue 17 (Minor): Replacement of unchecked `[Harris 1960, Theorem 4.1]` (line 55).**
+    - *What was wrong:* Cited unchecked `[Harris 1960, Theorem 4.1]` for strict positivity.
+    - *What was done:* Replaced with the one-variable association inequality proved in Step 3 of `strip-coalescence-lpp.md` (used only for $\ge 0$ at $(0,4)$ and $(1,0)$, while the three strictly positive contributions at $(0,1),(0,2),(0,3)$ are computed explicitly in closed form).
+
+18. **Issue 18 (Minor): Self-contained two-sided Brownian discretization bound in Step 6 (line 86).**
+    - *What was wrong:* Deferred to Step 6 of `unrestricted-coalescence-lpp.md`, which gave only one direction and is under refereeing.
+    - *What was done:* Proved both directions (discrete-to-continuous and rounding $s_j \mapsto i_j = \min(\lfloor s_j \rfloor, n)$) and $\mathbb E[M_{\mathrm{BM}}^2] \le C \log n$ completely self-containedly in Step 6.
+
+19. **Issue 19 (Minor): Missing factor `2` on line 36.**
+    - *What was wrong:* Dropped $\frac{n+1}{n} \le 2$ in the normalized variance ratio on line 36.
+    - *What was done:* Restored the factor `2`: `$\le 2 C_4(k^{-1} + n^{-3\delta} k^{-2} \log n)$`.
+
+20. **Issue 20 (Minor): Exponents and probability in Section 4 (line 46).**
+    - *What was wrong:* Wrote `$k^{3 - \alpha} / \log k$` instead of `$k^{5 - 4\alpha} / \log k$` and `"probability 2^{-\alpha m} m^{-1/2}"` instead of `"probability at most C 2^{-\alpha m}"`.
+    - *What was done:* Fixed both expressions on line 46 (and added the explicit $k^{5 - 4\alpha}(\log k)^{-1}$ display in Proposition 2 and Step 4).
+
+21. **Issue 21 (Minor): Explicit $\kappa_q(\alpha)$ in Theorem 1(4) (line 21).**
+    - *What was wrong:* Left $\kappa_q(\alpha) < \infty$ unspecified.
+    - *What was done:* Stated $\kappa_q(\alpha) := \alpha + 1 + \frac{1}{2}\mathbf{1}_{\{\alpha = 1\}}$ explicitly in Theorem 1(4) and Step 3.
+
+### Coordinator notes for `RULED-OUT.md` (`RO-15`, `RO-16`) and `RESULTS.md` (`R15`)
+
+- **`RULED-OUT.md` line 21 (`RO-15`), replacement text from Q3 Issue 14:**
+  - *Ruled-out claim:* Replace `"($\alpha \in (1/2, 1]$)"` with `"for some $\alpha \in (1/2, 1]$, in particular every $\alpha \in (1/2, 3/4)$"` (with $M = \lceil 4\log_2 k\rceil$, Proposition 2 gives $\operatorname{Var} F_k \ge c'_\alpha k^{5 - 4\alpha} / \log k \gg k^2$ for every $\alpha \in (1/2, 3/4)$).
+  - *What remains:* Replace `"Combining coalescence exponent ... (\`Thm 1(4)\`)"` with `"Proving the hypotheses of (PI5): a uniform adjacent coalescence exponent $\alpha > 1/2$ together with uniform $L^{q_0}$ bounds on $U_{N,j}$ for some $q_0 > 2$; and any argument that uses the step decomposition of $P_N(k)$, which Proposition 2 does not model."`
+- **`RULED-OUT.md` line 22 (`RO-16`), replacement text after proving new Theorem 1(3) example (Q3 Issue 1 & Claim 5):**
+  - *Ruled-out claim:* `"Pointwise single-vertex resampled covariance negativity $\sum_{v \in V_N} \operatorname{Cov}_v(U_{N, j_1}, U_{N, j_2})(\omega) \le 0$ for every exterior configuration $\omega \in \mathbb R^{V_N}$ and $j_1 \neq j_2$, even under the directed interval-tree structure of Theorem 1."`
+  - *Control:* `"Five-nonzero configuration $\overline\omega$ on $V_3$ ($\overline\omega_{(1,0)} = \overline\omega_{(0,4)} = \overline\omega_{(0,5)} = \overline\omega_{(2,3)} = 10$, $\overline\omega_{(1,4)} = 20$, $0$ elsewhere) in [profile-increments-lpp.md](work/track-3-coalescence/profile-increments-lpp.md) \`Thm 1(3)\`: exact computation over all twenty-two vertices gives $\sum_{v \in V_3} \operatorname{Cov}_v(U_{3,0}, U_{3,2})(\overline\omega) \ge \frac{3}{2\pi} - (3(2\pi)^{-1/2} + 10.1)\phi(10) > 0.47$, preserved above $0.4$ on an open ball $\mathcal O \ni \overline\omega$."`
+  - *What remains:* `"A positive sum at fixed exterior configurations does not bear on the sign of the averaged sum $\sum_v \mathbb E[\operatorname{Cov}_v(U_{N, j_1}, U_{N, j_2})]$ appearing in an Efron–Stein bound, which remains open."`
+- **`RESULTS.md` (`R15`):**
+  - Update the `R15` summary to reflect the repaired scope after Q3 Round 1: Theorem 1(1)–(3) and Proposition 2 are structural facts and controls (with the five-nonzero exact proof for Theorem 1(3) and $\alpha \in (1/2, 3/4)$ scope for Proposition 2); Theorem 1(4) is conditional on uniform adjacent coalescence with $\alpha > 1/2$ (proved via Minkowski + Hölder interpolation with $\kappa_q(\alpha) = \alpha + 1 + \frac{1}{2}\mathbf{1}_{\{\alpha = 1\}}$, weaker in $\alpha$-range than `FPP` `note5.md` Theorem 2); Theorem 3(1) applies the Cator–Groeneboom / Cator–Pimentel / Balázs–Busani–Seppäläinen local comparison method with a direct $\varepsilon N$ perturbation bound (giving $\le 2 C_3 k$ for $k \le \varepsilon^{-2/3}$); Theorem 3(2) is proved unconditionally in the near-axis Gaussian regime $m \le n^{1/3 - \delta}$ including a self-contained proof of the Brownian exit-point estimate `(EP)`. No statement of `R15` reaches a main target of `AGENTS.md`.
