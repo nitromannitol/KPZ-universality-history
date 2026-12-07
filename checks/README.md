@@ -40,7 +40,8 @@ Registry: `R17`.
 | 2026-12-06 | [2026-12-06-brownian-limit-referee.md](2026-12-06-brownian-limit-referee.md) | Lemmas 2.1 and 2.2 and Theorems 1 to 4 of `brownian-limit/REPORT.md` | `1ed24eb` | (H1) and (H2) give $\sigma_B>0$; no claim rejected; 22 repairs, two major |
 | 2026-12-06 | [2026-12-06-brownian-limit-delta-check.md](2026-12-06-brownian-limit-delta-check.md) | The repairs | `87517bf` | All fourteen claims accepted, several after twelve minor repairs |
 | 2026-12-06 | [2026-12-06-brownian-limit-delta-check-2.md](2026-12-06-brownian-limit-delta-check-2.md) | The second repairs | `1c39fe0` | All fourteen claims accepted with no further repair; `R17` REFEREED |
-| 2026-12-06 | `2026-12-06-brownian-limit-fix-check.md` | The author's fixes: Remark 4.1 for Gaussian weights, (H2) for Exp(1) cited | `a36b154` | Running |
+| 2026-12-06 | [2026-12-06-brownian-limit-fix-check.md](2026-12-06-brownian-limit-fix-check.md) | The author's fixes: Remark 4.1 for Gaussian weights, (H2) for Exp(1) cited | `a36b154` | Both fixes accepted, Remark 4.1 now proved for Gaussian weights without assuming the Busemann limit; four minor repairs |
+| 2026-12-06 | `2026-12-06-h2-only-fix-check.md` | The four minor repairs, with the fixes to result 10 | `9fa5f73` | Running |
 
 ## Result 10
 
@@ -53,6 +54,7 @@ Registry: `R18`.
 | 2026-12-06 | [2026-12-06-h2-only-delta-check.md](2026-12-06-h2-only-delta-check.md) | Both sets of repairs | `cd8a45f` | Every claim accepted, the new proof that $\mathbb E[\mathrm{TW}_{\mathrm{GOE}}]<0$ included; nine minor repairs |
 | 2026-12-06 | [2026-12-06-h2-only-delta-check-2.md](2026-12-06-h2-only-delta-check-2.md) | The nine repairs | `91b8305` | Every claim accepted; two wording repairs |
 | 2026-12-06 | [2026-12-06-h2-only-delta-check-3.md](2026-12-06-h2-only-delta-check-3.md) | The two repairs | `9f5fb8a` | Every claim accepted, no remaining issue; `R18` REFEREED |
+| 2026-12-06 | `2026-12-06-h2-only-fix-check.md` | The author's fixes: mixing examples for Theorem 4(2) and 4(4), the characterization in Theorem 3(3) | `9fa5f73` | Running |
 
 ## Result 11
 
@@ -64,6 +66,7 @@ Registry: `R19`.
 | 2026-12-06 | [2026-12-06-power-variance-part-2-referee.md](2026-12-06-power-variance-part-2-referee.md) | Lemma 4.1 and Theorems 3 and 4 | `6013e99` | Theorem 3 accepted; Lemma 4.1(1), Theorem 4(4) and the claims of being weaker than (H1) and (H2) rejected as stated |
 | 2026-12-06 | [2026-12-06-power-variance-delta-check.md](2026-12-06-power-variance-delta-check.md) | Both sets of repairs | `91b8305` | Main theorems accepted; ten minor repairs |
 | 2026-12-06 | [2026-12-06-power-variance-delta-check-2.md](2026-12-06-power-variance-delta-check-2.md) | The ten repairs | `9f5fb8a` | Every claim accepted; one grammar repair; `R19` REFEREED |
+| 2026-12-06 | `2026-12-06-power-variance-fix-check.md` | The author's fixes: mixing example for Theorem 4(4), Proposition 4.2 comparing the hypotheses, Lemma 4.1(1) without the cone | `9fa5f73` | Running |
 
 ## Result 12
 
@@ -82,7 +85,7 @@ Registry: `R28`.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-06 | [2026-12-06-all-n-variance-part-1-referee.md](2026-12-06-all-n-variance-part-1-referee.md) | Lemmas 2.1 and 3.1 and Theorems 1 and 2 of `all-n-variance/REPORT.md` | `91b8305` | Every mathematical claim accepted, several after minor repairs; the evaluative wording of the summaries rejected |
-| 2026-12-06 | `2026-12-06-all-n-variance-part-2-referee.md` | Theorem 3, and a delta check of F1's repairs | `1c6e90f` | Running |
+| 2026-12-06 | [2026-12-06-all-n-variance-part-2-referee.md](2026-12-06-all-n-variance-part-2-referee.md) | Theorem 3, and a delta check of F1's repairs | `1c6e90f` | F1's claims accepted; Theorem 3, all four parts, accepted after repairs; 14 issues, three major, on the scope of Theorem 3(1) and 3(4) and on summaries |
 
 ## Result 14
 
@@ -91,7 +94,7 @@ Registry: `R29`.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-06 | [2026-12-06-busemann-upper-part-1-referee.md](2026-12-06-busemann-upper-part-1-referee.md) | Theorems 1 and 2 of `busemann-upper/REPORT.md` | `f14572a` | Every claim accepted after repairs; four major issues: the definition of $L_F$ fails for laws with gaps in the support, (U2) is proved only for $\alpha\in(1/2,1)$, one unstated reliance on the preprint, and (BU2) is a known identity |
-| 2026-12-06 | `2026-12-06-busemann-upper-part-2-referee.md` | Theorems 3 and 4 | `f14572a` | Running |
+| 2026-12-06 | [2026-12-06-busemann-upper-part-2-referee.md](2026-12-06-busemann-upper-part-2-referee.md) | Theorems 3 and 4 | `f14572a` | Every claim accepted after repairs; 26 issues, eight major, among them the induction in Obstruction 5, the scope of Obstructions 2 and 4, and an overstated summary of Theorem 3(3) |
 
 ## Result 15
 
@@ -108,5 +111,5 @@ Registry: `R31`.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-06 | `2026-12-06-coalescence-exit-part-1-referee.md` | Theorems 1 and 2 of `coalescence-exit/REPORT.md` | `f1fe998` | Queued |
+| 2026-12-06 | `2026-12-06-coalescence-exit-part-1-referee.md` | Theorems 1 and 2 of `coalescence-exit/REPORT.md` | `f1fe998` | Running |
 | 2026-12-06 | `2026-12-06-coalescence-exit-part-2-referee.md` | Theorems 3 and 4 | `f1fe998` | Queued |

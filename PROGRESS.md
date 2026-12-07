@@ -2,9 +2,9 @@
 
 Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
 
-## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-06 22:30 EST)
+## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-06 23:00 EST)
 
-- **Running.** Three referees: F2 on result 13 (`R28`); H2 on result 14 (`R29`); a check of the worker's first two fixes, to result 9 (`R17`). Worker `lpp-neon` on [fixes/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/fixes/PROMPT.md), progress in [fixes/REPORT.md](work/numerics-busemann-brownian/neon-open-questions/fixes/REPORT.md).
+- **Running.** Three referees since 22:55: checks of the worker's fixes to results 9 and 10 (`R17`, `R18`) and to result 11 (`R19`), and I1 on result 16 (`R31`). Worker `lpp-neon` on item 4 of [fixes/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/fixes/PROMPT.md), result 12; progress in [fixes/REPORT.md](work/numerics-busemann-brownian/neon-open-questions/fixes/REPORT.md).
 - **Next, up to three referees at once ([addendum](notes/2026-12-06-supervisor-addendum-referee-all.md)).** I1 and I2 on result 16 (`R31`), briefs ready; a delta check of result 15 after G2's repairs; delta checks after F2, H1 and H2; then the older study claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3.
 - **Refereed today.** `R16` to `R20`, study results 7, 9, 10, 11 and 12: $\sqrt{\log n}$ Busemann fluctuations and no coboundary; the Brownian limit from (H1) and (H2); near-linear variance from (H2) alone and (H2) for Exp(1); a power-law Busemann variance along a subsequence at directions of curvature; and lower bounds on non-random fluctuations. Main caveat: existence of Busemann limits or of directions of curvature rests on the version 1 preprint arXiv:2611.33433v1. Verdicts per report: [checks/README.md](checks/README.md).
 - **Under refereeing.** Result 13, sharper two-scale bounds; result 14, the power law for every large $n$ from a coalescence exponent above $1/2$; result 15, `R19` for perturbed exponential and Gaussian weights. Referee G1 accepted in result 15 that Busemann limits exist for Gaussian weights without a lower bound, by arXiv:1908.09040v3, Theorem A.1(l); once refereed, this removes the Gaussian caveat on `R16` and `R17`.
@@ -15,16 +15,16 @@ Chronological record of repository milestones, parallel research tracks, referee
 | Result | Mistake | State |
 |---|---|---|
 | 7, `R16` | Opening summary dropped the existence hypothesis | fixed |
-| 9, `R17` | Remark 4.1, extension to Gaussian weights, false as written | fix by proof written; delta check running |
-| 9, `R17` | (H2) for Exp(1) supported by numerics | proof of result 10 now cited; delta check running |
+| 9, `R17` | Remark 4.1, extension to Gaussian weights, false as written | fixed with a proof, accepted; four minor repairs applied, under check |
+| 9, `R17` | (H2) for Exp(1) supported by numerics | fixed: the proof of result 10 cited, accepted |
 | 10, `R18` | Sign of $\mathbb E[\mathrm{TW}_{\mathrm{GOE}}]$ unsourced | fixed |
-| 10, `R18` | Claim of necessary and sufficient inputs unproved | open |
-| 10, `R18` | Theorem 4(2): sequence not mixing | open, relabeled ergodic |
-| 10, `R18` | Theorem 4(4) stated as proved | open, now heuristic |
+| 10, `R18` | Claim of necessary and sufficient inputs unproved | fix by proof written, under check |
+| 10, `R18` | Theorem 4(2): sequence not mixing | mixing Markov chain built, under check |
+| 10, `R18` | Theorem 4(4) stated as proved | proof written, under check |
 | 10, `R18` | Novelty for the negatively associated case | shown false; attribution corrected |
-| 11, `R19` | Lemma 4.1(1) fails near the axes | fixed on a cone; near the axes open |
-| 11, `R19` | Theorem 4(4): process not mixing | open, relabeled |
-| 11, `R19` | (U1) to (U3) said weaker than (H1), (H2) | open, claim removed |
+| 11, `R19` | Lemma 4.1(1) fails near the axes | bound for every $(a,b)$ proved, under check |
+| 11, `R19` | Theorem 4(4): process not mixing | mixing Markov chains built, under check |
+| 11, `R19` | (U1) to (U3) said weaker than (H1), (H2) | every comparison proved or refuted by example, Proposition 4.2, under check |
 | 12, `R20` | Theorem 1 angular rate faster than proved | open; proved rate $N^{-1/9}$ stated |
 | 12, `R20` | Comparisons with Hassler and Nakajima, novelty | shown false; attribution corrected |
 | 12, `R20` | Section 4 comparison claims | open, removed |
@@ -32,6 +32,7 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 12, `R20` | Theorem 4(2): envelope had unbounded increments | fixed |
 | 12, `R20` | Theorem 4(3): proof covered one direction of shift | fixed after one minor repair, delta check pending |
 | 13, `R28` | "Sharp", "exact", "strictly strengthen" unproved | open |
+| 13, `R28` | Theorem 3(1): case check false for some $N$; Theorem 3(4) scope; line 400 overclaims (F2, three major) | open |
 | 13, `R28` | False step $m\le\tau n/4$; arithmetic $111/128$ | repaired, delta check running (F2) |
 | 15, `R30` | Identification of the Busemann limit with the cocycle missing | repaired, delta check pending |
 | 15, `R30` | Remark 3.1 claims more than its assumption gives | repair applied; fix of the almost-every-direction statement open |
@@ -39,6 +40,10 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 14, `R29` | (U2) from coalescence proved only for $\alpha\in(1/2,1)$, stated for every $\alpha>1/2$ | open |
 | 14, `R29` | Theorem 2(3) said to avoid the preprint for existence of directions of curvature | open |
 | 14, `R29` | Identity (BU2) called new; it is the stationary identity of arXiv:1510.00859v2, (5.7) | shown false; attribution to be corrected |
+| 14, `R29` | Obstruction 5: induction $Y_{j+1}\le C_2Y_j^2$ does not follow (H2, major) | open |
+| 14, `R29` | Obstructions 2 and 4: scope and properties claimed beyond proof (H2, four major) | open |
+| 14, `R29` | Theorem 3(3): "matching" claim and summary reducing concentration to $\varepsilon_\pm$ unproved (H2, two major) | open |
+| 14, `R29` | Theorem 3(3) rests on a line-exit identity outside the accepted background (H2) | referee supplied a proof; to be inserted |
 
 - **Note.** The Claude login on suna expires around 2026-12-08; it needs `/login` before then, or the supervisor and referees stop.
 
@@ -147,3 +152,5 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **22:13 EST: Ahmed's addendum on fixing mistakes** ([notes/2026-12-06-supervisor-addendum-fix-mistakes.md](notes/2026-12-06-supervisor-addendum-fix-mistakes.md)): the worker fixes every mistake the referees found, by proving the corrected statement or giving a counterexample, ahead of new research; for the paused tracks it fixes in place of their authors once their referees report. Fix list sent to `lpp-neon` at once, as [fixes/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/fixes/PROMPT.md); its testbeds task is parked. The list of mistakes and their states is in the summary above.
 - **22:20 EST: Referee H1 finished** ([checks/2026-12-06-busemann-upper-part-1-referee.md](checks/2026-12-06-busemann-upper-part-1-referee.md)) on result 14, Theorems 1 and 2: every claim accepted after repairs, four major issues, added to the list of mistakes and to the worker's fix list.
 - **22:24 EST: The worker fixed its first two items**, both in result 9: a proved Gaussian version of Remark 4.1, using the Busemann limits accepted in result 15, and the paragraph on (H2) for Exp(1) now citing the proof in result 10. Frozen at `a36b154`; a fresh referee checks them in `lpp-referee-fix9` since 22:25. I1 on result 16 waits for the next free slot, since result 16 will not change before its referees report.
+- **22:37 to 22:50 EST: Three referees finished.** The check of the worker's fixes to result 9 accepts both: Remark 4.1 now proves the Brownian-limit reduction for Gaussian weights without assuming the Busemann limit, and the paragraph on (H2) for Exp(1) cites the proof of result 10; four minor repairs, which the worker applied by 22:45. F2 on result 13 accepts F1's claims and all four parts of Theorem 3 after repairs, three issues major. H2 on result 14 accepts Theorems 3 and 4 after repairs, eight issues major. `R17` stays refereed; the new findings are in the table above and in the worker's queue.
+- **22:50 EST: Worker finished items 2 and 3 of the fix list**: mixing Markov chains for the rejected obstructions of results 10 and 11, a proved characterization of (H2), Proposition 4.2 comparing (H1), (H2), (U1), (U2) and (U3), and Lemma 4.1(1) of result 11 for every $(a,b)$. Frozen at `9fa5f73`. **22:55 EST:** two fix checks and I1 on result 16 launched.
