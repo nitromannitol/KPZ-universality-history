@@ -123,3 +123,55 @@ Source referee report: `checks/2026-12-07-track-1a-finite-scale-referee.md` (Ref
 30. **Issue 30 (Minor): Unchecked locator `[GW91, Theorem 3.1]` in Lemma 4.1 (line 240).**
     - *What was wrong:* `[GW91, Theorem 3.1]` was unchecked.
     - *What was done:* Removed `[GW91]` and proved both $\lim_{k \to \infty} k^{-1/2} b_k = 2$ and the stronger lower bound $b_k \ge 2\sqrt{k} - C k^{-1/6}$ directly from `[BM05, p. 3]` and `[LR10, Corollary 3 and (1.6)]`, with $b_k \le 2\sqrt{k}$ from Fekete's lemma.
+
+## Round 2, delta check of 2026-12-07
+
+Source delta-check report: `checks/2026-12-07-track-1a-delta-check.md` (2026-12-07; all claims accepted with 12 minor repairs). All 12 minor issues are addressed below.
+
+1. **Issue 1 (Minor): False intermediate inequality in Lemma 2.2 (line 157).**
+   - *What was wrong:* `$4(3 N_{\max}^2)^{2d} e^{-2 S} \le e^{-S}$` for every `$S \ge (\log(2 + N_{\max}))^2$` fails for small $N_{\max}$.
+   - *What was done:* Chose $C_{\mathcal G}(d)$ (renamed per Issue 10) sufficiently large that each pair fails with probability at most $4 e^{-(8d + 1) S}$, giving $\mathbb P(\mathcal G(S)^c) \le 4(3 N_{\max}^2)^{2d} e^{-(8d + 1) S} \le e^{-S}$ for every $S \ge (\log(2 + N_{\max}))^2$, justified by $S \ge \max\{(\log 3)^2,\ \log 3 \cdot \log(2 + N_{\max})\}$ implying $\log(4(3 N_{\max}^2)^{2d}) \le 8 d S$.
+
+2. **Issue 2 (Minor): Wrong internal step reference (line 84).**
+   - *What was wrong:* Referred to `"the two-stage quantile coupling of Step 3"`, whereas Step 3 is now the alternative Theorem 1 proof.
+   - *What was done:* Corrected to `"the two-stage quantile coupling of Step 2 of the proof of Theorem 2"`.
+
+3. **Issue 3 (Minor): Attribution of the $\mathcal O_1$ part of `(FC13)` (line 84).**
+   - *What was wrong:* The attribution of `(FC13)` omitted `[LR10, (1.4)]` and did not state that the centering at $g(n, k_n)$ is supplied by the new estimate `(FC12)`.
+   - *What was done:* Updated line 84 to cite `[BM05, (2.6)]`, `[Zai03, Theorem 1, (1.1)–(1.2)]`, and `[LR10, Theorem 1, (1.4), and Corollary 3]`, with the centering at $g(n, k_n)$ supplied by `(FC12)` (and noted Sakhanenko's strong approximation in the opening sentence as well).
+
+4. **Issue 4 (Minor): Constant dependence on $|\mu_V|$ in the $\mathcal O_1$ bound of Theorem 2(3) (lines 59 and 240).**
+   - *What was wrong:* Undoing $\mu_V = 0$ shifts $L_\varepsilon(0, (n, x_2)) - g_\varepsilon(n, x_2)$ by the deterministic offset $\varepsilon \mu_V$, which fails to be bounded by $C_2(I, \tau_V)$ at small $n$ when $|\mu_V|$ is large.
+   - *What was done:* Replaced $C_2(I, \tau_V)$ with $C_2(I, \tau_V, |\mu_V|)$ in the $\mathcal O_1$ bound on line 59 and explicitly recorded the deterministic offset $\varepsilon \mu_V$ (with $|\varepsilon \mu_V| \le |\mu_V|/5$) on line 240.
+
+5. **Issue 5 (Minor): Constant dependence on $|\mu_1|/\sigma$ in Theorem 3(2) (lines 72, 268, 270, 272, and 274).**
+   - *What was wrong:* Undoing the normalization $\mu_1 = 0, \sigma = 1$ shifts $L(0, (n, k_n)) - g(n, k_n)$ by $\mu_1$, which fails to be bounded by $C_3(\eta, \varepsilon_2, \tau_0/\sigma)\sigma$ at small $n$ when $|\mu_1|/\sigma$ is large.
+   - *What was done:* Updated $C_3$ on line 72 to $C_3(\eta, \varepsilon_2, \tau_0/\sigma, |\mu_1|/\sigma)$, kept $C'(\eta, \varepsilon_2, \tilde \tau)$ for the variance bound on line 270, and explicitly recorded the deterministic offset $\mu_1$ when undoing the normalization on lines 272 and 274.
+
+6. **Issue 6 (Minor): Exact scope of the proved obstruction in Section 5 (line 287).**
+   - *What was wrong:* Line 287 did not state the exact hypotheses under which `(FC11)` alone fails to feed Theorem 1 or what stays open along that route.
+   - *What was done:* Stated explicitly on line 287 that applying Theorem 1 with bounded $\kappa$, slope window $r_1 \asymp n^{-\eta}$, and a base scale $s_0 \le N_{\max}^{1 - c}$ (needed for a power saving) cannot succeed from `(FC11)` alone when $\eta \le 1/2$, deriving the dichotomy $\delta_0 \ge \frac{1}{2} c n^{-\eta/2}$ or $\Lambda \ge c' n^{3\eta/2}$ from the upper inequality of `(FC3)` at $|h| = r_1$ and hence $N_{\max} \delta_0 \ge c'' \kappa^{-1} n^{1 - \eta}(\log n)^{1/2} > c_* Q_{N_{\max}}$ on the affine piece of Proposition 4(2), and stated explicitly that `(FC35)` or a shape input sharper than `(FC11)` remains open.
+
+7. **Issue 7 (Minor): Coupling space for `(FC36)` (lines 287–292).**
+   - *What was wrong:* `(FC36)` did not specify on which probability space $L(0, (n, k_n))$ and $L^{\mathrm{BM}}_{k_n + 1}(n)$ are coupled.
+   - *What was done:* Specified `"the existence of a coupling of $\{\omega_v\}$ with independent standard Brownian motions $(B_r)_{r \ge 0}$ such that"` `(FC36)` holds, and added the sentence showing that every such coupling yields a variance power saving via $\operatorname{Var} L \le 2\sigma^2 \operatorname{Var} L^{\mathrm{BM}}_{k_n + 1}(n) + 2\operatorname{Var}(L - \sigma L^{\mathrm{BM}}_{k_n + 1}(n))$.
+
+8. **Issue 8 (Minor): Tensorization locator in Lemma 1.1(1) (lines 106 and 112).**
+   - *What was wrong:* `[GL10, Proposition 1.9]` applies to products $\mu^n$ of identical factors, whereas the anti-diagonal slices $V_m$ have differing sizes.
+   - *What was done:* Replaced `[GL10, Proposition 1.9]` on line 106 with `[GL10, Proposition 1.3 and Theorem 1.4]` on each slice equipped with $2B\mathbf 1_{\{u \neq v\}}$, `[GL10, Proposition 1.8]` applied inductively $s - 1$ times to obtain the $s$-fold inf-convolution $\alpha^{\square s}(r) = r^2 / (2 s B^2)$, and `[GL10, Corollary 3.4]`. On line 112 (Gaussian case, identical factors), added the explicit $W_1 \le W_2$ step `[GL10, (2) and p. 11]` from $T_2$ to $T_1$.
+
+9. **Issue 9 (Minor): Unlisted Round 1 changes in `corrections-2026-12-07.txt`.**
+   - *What was wrong:* Seven correct Round 1 edits recorded under Claim 3 of `checks/2026-12-07-track-1a-delta-check.md` were not listed in Round 1 above.
+   - *What was done:* Recorded all seven Round 1 changes here for completeness: (a) tightened the coupling difference bound in `(FC31)` and `(FC32)` from $3\varepsilon$ to $2\varepsilon$ on lines 228, 230, and 235 (valid since $\widetilde \omega_v^0 + \Lambda_{\widetilde V}(\varepsilon) \le \varepsilon$ and $\omega_v^\varepsilon \ge -\varepsilon$ on $\{\widetilde \omega_v^0 \le \varepsilon - \Lambda_{\widetilde V}(\varepsilon)\}$); (b) in the lower bound for `(FC12)` on line 266, replaced Bernstein's inequality with the Brownian oscillation term $W_M^{(r)}$ from `[BM05, (2.6)]`, sharpening the lower remainder from $t(\log(2 + 1/t))^{3/2}$ to $t\log(2 + 1/t)$; (c) added $B_{\mathrm{nf}}$ to the dependence of $N_1$ on line 175; (d) changed `"for $\Gamma_0$ large"` to `"for $N_1$ large"` in `(FC28)` on line 210; (e) stated the domain condition $|y - \ell t_0| \le \frac{3}{2}\ell r_{\mathrm{dom}}(\ell)$ explicitly in the parent bound on line 196; (f) corrected the typo `$|t_0' - t_0| = |t - t_0|$` on line 157; (g) added the checked Johansson locators `[Joh00, Proposition 1.4 and Theorem 1.6, (1.19), (1.22)]` on line 84. Also recorded that in Round 1 the Theorem 1 proof of `(FC13)` (line 274) was moved after the direct proof without mathematical change, and lines 296–309 added version identifiers and dropped unused references `[GW91]`, `[KMT76]`, and `[BLM03]`.
+
+10. **Issue 10 (Minor): Reused constant symbols $C_0$ and $C_1$ (lines 93, 101, 151, 157, 196, 240, and 242).**
+    - *What was wrong:* $C_0$ was used for five distinct constants and $C_1$ for four distinct constants.
+    - *What was done:* Kept $C_0$ solely for `(FC15)` (line 101) and $C_1$ solely for Theorem 2(2) `(FC9)` (lines 49 and 51); renamed $C_0(d)$ on line 157 to $C_{\log}(d)$; stated the explicit constant $4(d + 4)$ from the proof of Lemma 1.1(1) in line 93 and used $\theta_\ell := 4(d + 4)\tau_0 \sqrt{\ell}\log(2 + \ell)$ on line 196; renamed $C_0$ on line 240 to $C_{\mathrm{tr}}$; renamed $C_0$ on line 242 to $C_{\mathrm{base}}$; renamed $C_1(d)$ / $C_1$ in Lemma 2.2 (lines 151 and 157) to $C_{\mathcal G}(d)$ / $C_{\mathcal G}$; renamed $C_1(d, \kappa)$ on line 196 to $C_{\mathrm{par}}(d, \kappa)$ (and introduced it in the preceding $F$ bound); renamed $C_1'(I, \tau_V)$ on line 242 to $C_\delta(I, \tau_V)$.
+
+11. **Issue 11 (Minor): `"enlarge $K$ in Theorem 1"` reaching into the proof (lines 22, 242, and 274).**
+    - *What was wrong:* Lines 242 and 274 modified the internal constant $K$ of the proof of Theorem 1 rather than using the fixed $\varepsilon_0(d, \kappa, \alpha_0)$ returned by Theorem 1.
+    - *What was done:* Recorded the proved range $\varepsilon_0 = \varepsilon_0(d, \kappa, \alpha_0) \in (0, \alpha_0/100]$ in the statement of Theorem 1 (line 22, matching $\varepsilon_0 := \min\{1/10, \alpha_0/100, 1/K\}$ on line 168); deleted `"enlarge $K$ in Theorem 1"` on line 242 since $\varepsilon_0 \le \alpha_0/100 < \frac{1}{2}(2\alpha - 1/2)$ holds automatically from Theorem 1; on line 274, fixed $\alpha_0 := 1/16$ and $\varepsilon_0 = \varepsilon_0(2, 48\sqrt{6}, 1/16)$ from Theorem 1, chose $\theta \in (\eta, 1)$ close enough to $1$ that $(1 - \theta)\varepsilon_0 < \frac{1}{2}(\eta - 1/2)$ (noting $(1 - \theta)\alpha_0 < 1/32 < \eta/8$ holds automatically for $\eta > 1/2$), verified all inequalities of `(FC5)`–`(FC6)`, and updated the resulting exponent to $\varepsilon_2(\eta) := (1 - \theta)\varepsilon_0 > 0$.
+
+12. **Issue 12 (Minor): Missing $t_*$ dependence in Proposition 4(1) (line 79).**
+    - *What was wrong:* The constant $C$ in Proposition 4(1) omitted $t_*$, which sets the threshold $n^{-\eta} \le t_*$.
+    - *What was done:* Updated line 79 to $C = C(\eta, \beta_0, C_4, t_*, \tau_0/\sigma)$.

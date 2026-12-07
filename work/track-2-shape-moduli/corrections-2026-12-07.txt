@@ -71,3 +71,47 @@ Source referee report: `checks/2026-12-07-track-2-differentiability-referee.md` 
 17. **Issue 17 (Minor): Section 7 item 1 and scope of `RO-11` (line 180).**
     - *What was wrong:* Presented Section 7 item 1 as a proved obstruction rather than an accounting heuristic, and stated item 2 too broadly.
     - *What was done:* Relabeled Section 7 item 1 explicitly as **heuristic** (accounting of sufficient conditions, not a proved obstruction to all variants), and stated the exact narrowed proved scope of item 2 (the four deterministic properties together do not imply differentiability). (Note for coordinator: update `RO-11` in `RULED-OUT.md` accordingly.)
+
+## Round 2, delta check of 2026-12-07
+
+Source delta-check report: `checks/2026-12-07-track-2-delta-check.md` (2026-12-07; Theorem 1.2 accepted with $\gamma_0 \ge 2^{-2{,}217{,}560}$, all other claims accepted, 10 minor repairs). All 10 minor issues are addressed below.
+
+1. **Issue 1 (Minor): Columns queried by trials and connectors and overlap radius (line 142).**
+   - *What was wrong:* Claimed trials query $X_i \le z_1 < X_i + n$ and connectors query $X_i + n \le z_1 < X_{i+1}$, omitting lower vertices visited on the terminal column of a half-open directed path and omitting the $|(w_1 + w_2) - (v_1 + v_2)| = 1$ overlap case.
+   - *What was done:* Updated line 142 to $X_i \le z_1 \le X_i + n$ and $X_i + n \le z_1 \le X_{i+1}$, and added the boundary-column overlap case $|(w_1 + w_2) - (v_1 + v_2)| = 1$, where $|Y_v - Y_w| \le 4 S_0 + S_0 / 4$ gives $w_2 - v_2 \in [-5, 3]$ and $w_1 - v_1 \in [-2, 6]$ when $w_1 + w_2 = v_1 + v_2 + 1$ and symmetrically $\|v - w\|_\infty \le 6 \le 8 = r_{\mathrm{dep}}$.
+
+2. **Issue 2 (Minor): Step 4 item 2 small-$n$ handling ($n < 2/T$) (line 158).**
+   - *What was wrong:* For $n < 2/T$, the single block $(0, 0) \to (n, \lfloor b_* n \rfloor)$ can have slope exceeding $T/2$, so `(DM14)` does not apply directly.
+   - *What was done:* Restricted `(DM14)` on line 158 to $n \ge s'$ and $2/T \le n < s'$; for $4/b_{\min} \le n < 2/T$, bounded $h_*(\Delta) - g(\Delta)$ via concavity of $F$ by $|r(\Delta)|(F'_+(b_{\min}/4) - \bar c) \le C(b_{\min}, \mathcal L)$; for $n < 4/b_{\min}$, bounded $h_*$ and $g$ uniformly on $|\Delta|_1 \le 12/b_{\min}$ by $C(b_{\min}, \mathcal L)$; and noted `(DM19)` absorbs $C(b_{\min}, \mathcal L)$ into $K \alpha s' / 3$. (Also listed the Round 1 change at line 158 under Issue 9 below.)
+
+3. **Issue 3 (Minor): Theorem 1.1 gradient continuity and restored sentences in the self-contained remark (lines 42 and 166).**
+   - *What was wrong:* `[JRS-diff, Theorem 2.1]` states differentiability rather than continuous differentiability of $g$, and the shortened remark on line 166 dropped both the coordinate-exchange reduction to $b \in (0, 1]$ and the closing deduction of $g \in C^1((0, \infty)^2)$ and $f \in C^1((0, 1))$.
+   - *What was done:* Changed `"continuous differentiability"` to `"differentiability"` for `[Janjigian–Rassoul-Agha–Seppäläinen 2026b, Theorem 2.1]` on lines 42 and 166, deduced continuity of $F'$ and $\nabla g$ directly from concavity and homogeneity on line 166, and restored both dropped sentences in the self-contained remark (`by exchanging $e_1$ and $e_2$ if needed, which gives $F(b) = b F(1/b)$, we may assume $b \in (0, 1]$` and the closing continuity/homogeneity step).
+
+4. **Issue 4 (Minor): Positive-mean hypothesis of `[Martin 2004, Theorem 5.1(i)]` (lines 3 and 42).**
+   - *What was wrong:* `[Martin 2004, Theorem 5.1(i)]` assumes $\mathbb E_F X > 0$, which fails for $\mathcal N(0, 1)$ and for perturbed exponentials with $1 + \varepsilon \mathbb E[V_0] \le 0$.
+   - *What was done:* Cited `[Martin 2004, Proposition 2.1]` for superadditivity and homogeneity and `[Martin 2004, Proposition 2.2, Theorem 2.3, Theorem 5.1(i), and Remark 5.1(ii)]` applied to the shifted weights $\omega_v + c$ with $c > -\mathbb E[\omega_0]$, noting that adding $c|z|_1$ to $L^{\mathrm{ex}}(0, z)$ and $c(\xi_1 + \xi_2)$ to $g(\xi)$ transfers finiteness, continuity, homogeneity, concavity, and the uniform shape theorem to $\omega_v$.
+
+5. **Issue 5 (Minor): `[Gozlan–Léonard 2010]` tensorization locators (lines 42, 48, and 55).**
+   - *What was wrong:* `[Gozlan–Léonard 2010, Proposition 1.9]` applies to products of identical measures, whereas the anti-diagonal slices $V_j$ have different sizes; and the Gaussian chain omitted the $W_1 \le W_2$ step from $T_2$ to $T_1$.
+   - *What was done:* On line 55, equipped each slice $[-B, B]^{V_j}$ with cost $2B\mathbf 1_{\{x \neq y\}}$, cited `[Gozlan–Léonard 2010, Proposition 1.3 and Theorem 1.4]` for $\alpha(t) = t^2 / (2 B^2)$, applied `[Gozlan–Léonard 2010, Proposition 1.8]` inductively $m - 1$ times to get the $m$-fold inf-convolution $\alpha^{\square m}(t) = t^2 / (2 m B^2)$, and applied `[Gozlan–Léonard 2010, Corollary 3.4]`. On line 48, explicitly stated the $W_1 \le W_2$ step from $T_2$ to $T_1$ (`[Gozlan–Léonard 2010, eq. (2) and p. 11]`), and updated line 42 accordingly.
+
+6. **Issue 6 (Minor): Constant in `(DM22)` (line 179).**
+   - *What was wrong:* Dropped $C'' N^{-1 - \theta}$ and wrote $5 C_7(\delta, \mathcal L)$, which need not dominate $2 C_7(\delta, \mathcal L) + C''$.
+   - *What was done:* Replaced $5 C_7(\delta, \mathcal L)$ in `(DM22)` on line 179 by $(2 C_7(\delta, \mathcal L) + C'')$.
+
+7. **Issue 7 (Minor): Contour sum locator and bound (line 142).**
+   - *What was wrong:* Cited `[OpenAI Part I, Lemma 3.3]` as if its statement gave the explicit contour sum, rather than its proof.
+   - *What was done:* Cited the proof of `[OpenAI Part I, Lemma 3.3]`, stating the contour sum $\sum_{m \ge 4} C(m + 1)^2 x^m$ with $x = 4\zeta^{1/(8(2 r_{\mathrm{dep}} + 1)^2)} = 2^{-94/17} < 0.02166$ and $C \le 4$ from the at most $(2m + 1)^2 \le 4(m + 1)^2$ starting vertices, giving $4 \sum_{m \ge 4} (m + 1)^2 x^m < 2.3 \cdot 10^{-5} < 1$.
+
+8. **Issue 8 (Minor): Attribution refinements (lines 42 and 44).**
+   - *What was wrong:* Paraphrased `[JRS-diff, Section 8.3]` slightly too broadly; did not mention `[JRS-diff]` as an earlier directed adaptation of `[OpenAI Part I]` on line 44 or specify which modifications produce the linear increment; and did not mention the first-passage analogue in `FPP` Result 80 next to `(DM5)`.
+   - *What was done:* Quoted `[Janjigian–Rassoul-Agha–Seppäläinen 2026b, Section 8.3]` verbatim on line 42 (`a modulus of differentiability of the truncated shape functions $g_{\mu \wedge M}$ uniform in $M$ "the present proof by contradiction does not give"`); mentioned `FPP` Result 80 next to `(DM5)` on line 42; added a sentence at the opening of line 44 citing `[Janjigian–Rassoul-Agha–Seppäläinen 2026b]` as an earlier directed adaptation of `[OpenAI Part I]` to qualitative differentiability by contradiction, and specified how all three coupled quantitative modifications on line 44 work together to produce the linear increment `(DM10)`.
+
+9. **Issue 9 (Minor): Unlisted Round 1 changes in `corrections-2026-12-07.txt`.**
+   - *What was wrong:* Six correct Round 1 changes noted under Claim 3 of `checks/2026-12-07-track-2-delta-check.md` were not explicitly listed in Round 1 above.
+   - *What was done:* Listed them here for completeness: (a) line 115 tightened the bound on $l_j$ at $j = \lfloor 2k / 3 \rfloor$ from $2^{k/3 + 3}$ to $2^{k/3 + 2}$ (from $m - 4j - 1 \le k/3 + 5/3$); (b) line 158 changed Step 4 item 2 to $1$ block for $n < s'$ and at most $B_* + 1$ blocks of horizontal span in $[s'/2, s']$ for $n \ge s'$ (further refined for $n < 2/T$ in Round 2 Issue 2); (c) line 162 added the explicit justification $s \ge 2 s_0^3$ (from $k \ge 3 k_0 + 1$) and clarified parenthesization $(\alpha / 10000) S^{-2}$; (d) line 173 deleted the unused clause on Stieltjes measures; (e) lines 177–182 restructured the proof of `(DM5)` within Round 1 Issue 8 using variables $s$ and $r$ and extended `(DM5)` to $|h| \in [\delta/2, \delta)$ (with the `(DM22)` constant corrected in Round 2 Issue 6); (f) line 184 replaced `"Taylor's theorem"` with the exact integral identity $-\Delta^2 \tau_N^{\mathrm{ctl}}(k) = -\int_{-2}^2 (2 - |s|)\psi''(u_k + s)\,ds$.
+
+10. **Issue 10 (Minor): Explanatory parentheses and meta-commentary (lines 42, 128, 149, 166, 177, 182, 194, and 195).**
+    - *What was wrong:* Explanatory parentheses appeared on lines 42, 128, 149, 166, 182, 194, and 195, and meta-commentary phrases (`"our own"`, `"requires no external mean-rate citation"`, `"with no external rate theorem"`) appeared on lines 42 and 177.
+    - *What was done:* Rewrote all explanatory parentheticals as clauses/sentences without parentheses on lines 42, 128, 149, 166, 182, 194, and 195, and deleted the meta-commentary phrases on lines 42 and 177.
