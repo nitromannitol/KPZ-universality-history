@@ -85,3 +85,9 @@
 
 - Verified `checks/README.md` and `ls -lt checks/2026-12-06-*`: `2026-12-06-coalescence-exit-part-2-referee.md` (Referee I2) is still queued, `all-n-variance-delta-check.md` and `perturbed-exp-delta-check.md` are still running, and no Item 8 (`R5` to `R15`) reports have arrived.
 - Updated `fixes/REPORT.md` Status line and returned to `../testbeds-refereed/` per line 40 of `fixes/PROMPT.md`. Will check `checks/` periodically while writing `testbeds-refereed/REPORT.md` and interrupt immediately if I2 or any new fix-check arrives.
+
+## 2026-12-06 23:55 EST — Delta-check repairs for Result 15 (`perturbed-exp`) and Result 13 (`all-n-variance`)
+
+- Read `checks/2026-12-06-perturbed-exp-delta-check.md` (accepted with 0 fatal, 0 major, 10 minor issues) and applied all 10 minor repairs verbatim to `../perturbed-exp/REPORT.md`, logging `Round 4, delta check of 2026-12-06` in `../perturbed-exp/corrections-2026-12-06.txt`.
+- Read `checks/2026-12-06-all-n-variance-delta-check.md` (accepted with 0 fatal, 1 major, 9 minor issues; both Theorem 3(1)(b) and Theorem 3(4)(a) accepted) and applied all 10 repairs (Remark 2.1 volume lower bound and heuristic split, left endpoint $H_r/(4-q_r)$ and $\log_2\log_2 m_r\ge 1/q_r$ in Theorem 3(4)(a), explicit converse definitions, $C_{\mathrm{sep}}=1$ and $C'_{\mathrm{sep}}=(\delta_1^{\mathrm{sr}})^{3/4}$, Section 4 notation clash renames, and Section 6 residues) to `../all-n-variance/REPORT.md`, logging `Round 3, delta check of 2026-12-06` in `../all-n-variance/corrections-2026-12-06.txt`.
+- Updated `fixes/REPORT.md` status and delta-check readiness log; returning to write `../testbeds-refereed/REPORT.md`.
