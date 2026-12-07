@@ -20,6 +20,7 @@ Registry: `R5` to `R8`. Author paused since 2026-11-19; repairs by the worker.
 | 2026-12-07 | [2026-12-07-track-1a-finite-scale-referee.md](2026-12-07-track-1a-finite-scale-referee.md) | `finite-scale-curvature-variance.md`: Theorems 1 to 3 and Proposition 4, `R5` to `R7` | `780aace` | Lemma 1.1, Theorems 1 to 3 and Proposition 4 accepted after repairs; seven major: a gap at Step 2 of Theorem 1, a wrong range, a base scale in Theorem 2, and the novelty claims; `R7` follows from known results for every $\eta\in(1/2,1)$; attribution rejected as written |
 | 2026-12-07 | [2026-12-07-track-1a-delta-check.md](2026-12-07-track-1a-delta-check.md) | The repairs of N1, by the worker | `091281f` | Every claim stands; no major issue; twelve minor; `R5` to `R7` REFEREED, `R5` an auxiliary lemma, `R6` and `R7` not beyond the baseline |
 | 2026-12-07 | [2026-12-07-track-1a-fixed-direction-referee.md](2026-12-07-track-1a-fixed-direction-referee.md) | `fixed-direction-curvature.md`, `R8` | `a94fafc` | Theorems 1, 2 and 4 and Proposition 3 accepted after repairs, Theorem 2(3) as a conditional implication; the attribution, Section 4 and `RO-8` to `RO-10` rejected as written; seven major |
+| 2026-12-07 | `2026-12-07-track-1a-fixed-direction-delta-check.md` | The repairs of P1 to `fixed-direction-curvature.md`, `R8` | `7474e51` | Running |
 
 ## Track 2
 
@@ -42,7 +43,8 @@ Registry: `R13` to `R15`. Author paused since 2026-11-19; repairs by the worker.
 | 2026-12-07 | [2026-12-07-track-3-delta-check.md](2026-12-07-track-3-delta-check.md) | The repairs of N3, by the worker | `091281f` | Theorem 1, Proposition 2 and the corrected Theorem 3 accepted; one major attribution issue; six minor; replacement text for `RO-14`, applied by the coordinator |
 | 2026-12-07 | [2026-12-07-track-3-unrestricted-referee.md](2026-12-07-track-3-unrestricted-referee.md) | `unrestricted-coalescence-lpp.md`, `R14` | `a94fafc` | Proposition 1 and Theorem 2(1) accepted; Theorem 2(2) and 2(3), the main claim, rejected, fatal at Step 3; Theorem 3 rejected as proved; Theorem 4 rejected, fatal at (UC18); the refereed `R31` proves a coalescence tail of the same order |
 | 2026-12-07 | [2026-12-07-track-3-profile-referee.md](2026-12-07-track-3-profile-referee.md) | `profile-increments-lpp.md`, `R15` | `dacc9a6` | Theorem 1(1), 1(2), Proposition 2 and Theorem 3(1) accepted after repairs; the example of Theorem 1(3), behind `RO-16`, fails, fatal; (PI4) proved only after the referee's repair; an exit-point step unproved; eight major |
-| 2026-12-07 | `2026-12-07-track-3-final-check.md` | Round 2 of `strip-coalescence-lpp.md`, `R13` | `5b7f5d1` | Running |
+| 2026-12-07 | [2026-12-07-track-3-final-check.md](2026-12-07-track-3-final-check.md) | Round 2 of `strip-coalescence-lpp.md`, `R13` | `5b7f5d1` | Every claim stands; no major issue; three minor; `R13` REFEREED, an auxiliary result |
+| 2026-12-07 | `2026-12-07-track-3-unrestricted-delta-check.md` | The repairs of P2 to `unrestricted-coalescence-lpp.md`, `R14` | `7474e51` | Running |
 
 ## Result 3
 
