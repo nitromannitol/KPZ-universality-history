@@ -23,7 +23,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | proved | REFEREED |
 | R8 | Min-plus switching formula and conditional Hölder-$C^1$ conversion | partly conditional | REFEREED |
 | R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | proved | REFEREED |
-| R10 | Busemann uniqueness, a concavity lower bound and a road modulus | proved | REFEREED |
+| R10 | Busemann uniqueness, a concavity lower bound and a road modulus | partly conditional | REFEREED |
 | R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | author: proved | delta check running |
 | R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | author: partly conditional | delta check running |
 | R13 | Strip-crossing coalescence window $O((h+1)^3)$ | proved | REFEREED |
