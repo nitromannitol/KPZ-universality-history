@@ -243,3 +243,12 @@ Registry: `R35`.
 | 2026-12-07 | [2026-12-07-shape-ac-part-1-referee.md](2026-12-07-shape-ac-part-1-referee.md) | Theorems 1 and 2 of `shape-ac/REPORT.md` | `1ed6d73` | Every claim accepted after repairs, Theorem 1(3) in a narrower class; five major: a missing symmetry hypothesis, the words "weakest" and "refutes", and the scope of the secant-stage barrier; 21 issues |
 | 2026-12-07 | [2026-12-07-shape-ac-part-2-referee.md](2026-12-07-shape-ac-part-2-referee.md) | Theorems 3 and 4 | `1ed6d73` | Every claim accepted after repairs; three major: an independence claim, a subsequence step in the $L^q$ criterion, and the scope of the obstructions; 16 issues |
 | 2026-12-07 | [2026-12-07-shape-ac-delta-check.md](2026-12-07-shape-ac-delta-check.md) | The repairs of O1 and O2 | `a94fafc` | Every claim stands, Theorem 1(3) in the class O1 named; no major issue; fourteen minor; `R35` REFEREED |
+
+## Result 21
+
+Registry: `R36`.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-07 | `2026-12-07-coalescence-alpha-part-1-referee.md` | Theorem 1 of `coalescence-alpha/REPORT.md` | `bcd5d6e` | Running |
+| 2026-12-07 | `2026-12-07-coalescence-alpha-part-2-referee.md` | Theorems 2 and 3 | `bcd5d6e` | Running |

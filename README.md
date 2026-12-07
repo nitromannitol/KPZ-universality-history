@@ -55,7 +55,8 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R32 | `R16`, `R17`, `R18` and `R20` for perturbed exponential and Gaussian weights | partly conditional | REFEREED |
 | R33 | (H2) on the primary testbeds: shape expansion in $\varepsilon$ and obstructions to three routes | partly conditional | REFEREED |
 | R34 | (H1) for non-integrable laws: correlation decay and sub-quadratic variance conditional on (AC); obstructions to three routes | partly conditional | REFEREED |
-| R35 | Second-order regularity of the shape: weakest hypotheses for the variance chain and obstructions toward (AC) | partly conditional | REFEREED |
+| R35 | Second-order regularity of the shape: the pointwise hypotheses of the variance chain and obstructions toward (AC) | partly conditional | REFEREED |
+| R36 | Coalescence exponents above $1/2$, not reached: an audit of the sufficient conditions of `R31`, and obstructions | author: partly conditional | under refereeing |
 
 ## Where things are
 
