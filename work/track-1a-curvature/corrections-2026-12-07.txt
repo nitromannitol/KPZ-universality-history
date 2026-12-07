@@ -175,3 +175,133 @@ Source delta-check report: `checks/2026-12-07-track-1a-delta-check.md` (2026-12-
 12. **Issue 12 (Minor): Missing $t_*$ dependence in Proposition 4(1) (line 79).**
     - *What was wrong:* The constant $C$ in Proposition 4(1) omitted $t_*$, which sets the threshold $n^{-\eta} \le t_*$.
     - *What was done:* Updated line 79 to $C = C(\eta, \beta_0, C_4, t_*, \tau_0/\sigma)$.
+
+---
+
+# Corrections to `work/track-1a-curvature/fixed-direction-curvature.md` (R8)
+
+## Round 1, referee P1 of 2026-12-07
+
+Source referee report: `checks/2026-12-07-track-1a-fixed-direction-referee.md` (Referee P1, 2026-12-07; every theorem accepted after repairs, 7 major and 20 minor issues). All 27 issues are addressed below.
+
+1. **Issue 1 (Major): Unsupported domination step for $|\xi_{m, 0}(0)|$ (lines 117, 119, and 126).**
+   - *What was wrong:* Claimed $|\xi_{m, 0}(0)|$ is stochastically dominated by a random-walk return time citing `[BCS06, Lemma 4.2]`, which states only independence along down-right paths.
+   - *What was done:* Proved exponential tails $\mathbb P(\xi_{m, \varepsilon}(0) \le -d) \le C(m, \rho, \varepsilon, \tau_V) e^{-c(\rho, \varepsilon, \tau_V) d}$ directly at every fixed $m \ge 1$ and $\rho > 1 + (\varepsilon \mu_V)_+$ (uniformly on compact subintervals) via pathwise comparison against $k = 0$, cancellation of the overlap $\pi \cap C_0$, Chernoff bounds, and a union bound over at most $(|k| + m)^{m - 1}$ paths. Used this to justify $L^2$ truncation convergence in Step 1 (`(FD10)`), finiteness of $\mathbb E|\xi_{m, 0}(0)|$ and dominated scale-coupling differentiation in Step 2, and finiteness of $\mathbb E[\Sigma_0(|\xi_{m, \varepsilon}^{(\rho)}|)]$ in Step 3 (`(FD12)`).
+
+2. **Issue 2 (Major): Attribution of Theorem 2 (`(FD5)`, `(FD6)`, nonnegativity) (line 77).**
+   - *What was wrong:* Claimed `(FD6)` and the $\sqrt{n}$ growth in `(FD5)` as new and did not credit the classical crossing inequality.
+   - *What was done:* Attributed nonnegativity of $\widetilde Z_{n, k}$ to the classical planar crossing inequality (also used in Step 2 of Lemma 1.1 of `finite-scale-curvature-variance.md`, with strip version credited in `[AB26d]`), described `(FD6)` as the vertex-weight counterpart of `[AB26d, Proposition 2, (SW5)]`, and described the $\sqrt{n}$ growth in `(FD5)` as an elementary random-walk computation and the finite-$n$ counterpart of `[Mar04, Theorem 2.4]`.
+
+3. **Issue 3 (Major): Attribution of Theorem 4 (`BCS06`, `CG06`, `Sep20`, `Bur56`) (lines 77, 142, and References).**
+   - *What was wrong:* Cited `[CG06, Theorem 2.1]` and `[BCS06, Theorem 2.1]` for $m^{4/3}$ exit-point variance and claimed `(FD9)` to `(FD12)` as new.
+   - *What was done:* Corrected the exit-point locator to `[BCS06, Theorem 2.2]` (`arXiv:math/0603306v1`, quadrant model along the characteristic direction), noted `[CG06, Theorem 2.1]` (`arXiv:math/0603345v2`) is the analogous variance identity for Hammersley's process, described `(FD9)` to `(FD12)` as half-plane forms of the boundary-differentiation and sum-rule identities in `[BCS06, proof of Lemma 4.6, (4.14)–(4.15)]`, `[Sep20, proof of Theorem 5.6, (5.20)–(5.22)]`, and `[CG06, Theorem 2.1 and Remark 2.1]` (attributing the sum rule to Ferrari and Fontes), noted $\|\mathcal P_0^m\|_{L^2_0 \to L^2_0} = 1$ is a standard consequence of particle conservation via block averages, and replaced `[Bur56]` by checked locators in `[BCS06]` and `[Sep20]` (Issue 23).
+
+4. **Issue 4 (Major): Unproved coupling breakdown at $m \asymp |\varepsilon|^{-3}$ (lines 79 and 142; `RULED-OUT.md` line 16).**
+   - *What was wrong:* Counted the $m \asymp |\varepsilon|^{-3}$ coupling breakdown among three approaches `"proved above not to close"` without proof.
+   - *What was done:* Relabeled the $m \asymp |\varepsilon|^{-3}$ coupling breakdown explicitly as **heuristic** on lines 79 and 142 (explaining the heuristic comparison of the $O(\varepsilon^2 m)$ shape shift from `(FC8)` against $m^{1/3}$ fluctuations and $m^{2/3}$ KPZ exit wandering), and changed line 142 to `"Two natural approaches are proved above not to close (FD16) or (FD17) without bulk multiscale coalescence input, and a third is expected, heuristically but not proved, to fail"`. Replacement text for `RO-10` is supplied below for the coordinator.
+
+5. **Issue 5 (Major): `"Equivalently"`, unproved Legendre duality from `(FD17)`, and range typo (lines 137 to 141).**
+   - *What was wrong:* Wrote `"Equivalently"` when `(FD16)` gives only upper contact while `(FD17)` gives two-sided curvature; stated the Legendre-duality deduction from `(FD17)` without proof; and wrote `(1 + |\varepsilon \mu_V| + 1, \infty)`.
+   - *What was done:* Replaced `"Equivalently"` with `"Alternatively"`, corrected the range to `(1 + |\varepsilon \mu_V|, \infty)`, and proved the conditional three-step Legendre-duality deduction from `(FD17)` in Section 4: (i) $\psi_\varepsilon(\rho) = \lim_{m \to \infty} m^{-1}\mathbb E[L_\varepsilon^{(\rho)}(0, m)] = \sup_{s \ge 0}\{g_\varepsilon(s, 1) - \rho s\}$ via `[Mar04, Theorem 2.3]`, Lemma 1.1(1), and the exponential tail of $\rho - I_{0,0}$; (ii) pointwise convergence of convex derivatives $\psi_{m, \varepsilon}'(\rho) \to \psi_\varepsilon'(\rho)$ at differentiability points giving $\psi_\varepsilon \in C^{1, 1}((\rho_a, \rho_b))$; and (iii) elementary supporting-line duality yielding $C_{\mathrm{ex}}^{-1}(s_2 - s_1) \le f_\varepsilon'(s_1) - f_\varepsilon'(s_2) \le c_{\mathrm{ex}}^{-1}(s_2 - s_1)$ on $(-\psi_\varepsilon'(\rho_b), -\psi_\varepsilon'(\rho_a))$.
+
+6. **Issue 6 (Major): Scope of Proposition 3 and `RO-9` (lines 45, 111, and 142; `RULED-OUT.md` line 15).**
+   - *What was wrong:* Did not state the exact refuted statement or the `[AB26e]` caveat that the $-\nu_p$ network is evaluated at its non-$C^{1, 1}$ axis direction and does not rule out a $C/n$ bound on the actual lattice.
+   - *What was done:* Stated explicitly in Proposition 3, its proof, and Section 4 that the lattice construction refutes every uniform conditional bound $\mathbb E[\widetilde Z_{n, k} \mid \mathcal F_{\mathrm{mid}}] \le C/n$ over all interior environments on $\mathbb Z^2$, noted that the $-\nu_p$ network is not a sublattice of $\mathbb Z^2$ with i.i.d. weights and fails $C^{1, 1}$ at its evaluated axis direction (whereas a profile with bounded second derivative gives $w = O(1/n)$ and $\mathbb E[\widetilde Z] \le w = O(1/n)$), and added the `[AB26e]` caveat that Proposition 3 does not rule out a $C/n$ bound for the actual lattice. Replacement text for `RO-9` is supplied below for the coordinator.
+
+7. **Issue 7 (Major): Scope of Theorem 4 and `RO-10` (lines 68, 79, and 142; `RULED-OUT.md` line 16).**
+   - *What was wrong:* Used the coined term `"unit Dobrushin sensitivity"`, omitted the Dobrushin Kantorovich coefficient bound, omitted the scope restriction to $L^2_0(\nu_0^{(\rho)})$ and this coefficient, never defined $\nu_\varepsilon^{(\rho)}$, and omitted the lower-bound hypothesis of `[GRS16]` for Gaussian $V$.
+   - *What was done:* Replaced `"unit Dobrushin sensitivity"` by averaged pathwise $\ell^1$ sensitivity $\sum_r \mathbb E[\partial I_{0, m}^{(0)} / \partial I_{r, 0}] = 1$, proved $\sum_r C_{0 r} \ge 1$ for the Kantorovich form of Dobrushin's interdependence coefficients via monotonicity and synchronous coupling (Theorem 4(2) and Step 2), restricted the obstruction explicitly to $L^2_0(\nu_0^{(\rho)})$ and this coefficient, defined $\nu_\varepsilon^{(\rho)}$ via `[GRS16, Section 2.1, Theorems 7.2 and 7.3, Lemma 7.4, and Theorem 7.5]` (noting the lower-bound assumption `(2.1)` covers bounded $V$ in Testbed 1A but not Gaussian $V$), and added a rate in Prabhakar's convergence for $\varepsilon \neq 0$ to Section 4's open problems. Replacement text for `RO-10` is supplied below for the coordinator.
+
+8. **Issue 8 (Minor): Transfer of Lemma 2.1(2) to $t \mapsto -g(1, t)$ (line 85).**
+   - *What was wrong:* Applied Lemma 2.1(2) of `finite-scale-curvature-variance.md` (stated in the anti-diagonal chart) to $-g(1, t)$ without justification.
+   - *What was done:* Noted on line 85 that the proof of Lemma 2.1(2) uses only one-variable convexity and applies verbatim on $[t - a/2, t + a/2] \subset [a/2, b + a/2]$ with $t_0 := t$, $r_1 := a/4$, $\lambda_0 := 2 c_0(I)$, and $\Lambda_0 := C_1(I)/2$.
+
+9. **Issue 9 (Minor): Range $a/4 < |h| \le a/2$ and explicit constants in Theorem 1 (lines 15 to 25 and 85).**
+   - *What was wrong:* `"boundedness of $f_\varepsilon$ and concavity secant bounds"` did not cover $a/4 < |h| \le a/2$ at small $|\varepsilon|$ with an $O(\varepsilon^2)$ error, and $C_0, C_2$ were not constructed explicitly.
+   - *What was done:* Implemented P1's exact Taylor and Young-inequality proof covering all $|h| \le a/2$ at $|\varepsilon| \le \varepsilon_1$, plus concavity secants at $\varepsilon_1 < |\varepsilon| \le \varepsilon_{\max}$, supplying explicit constants $C_0(I, \tau_V)$ and $C_2(I, \tau_V)$ independent of $\mu_V$.
+
+10. **Issue 10 (Minor): Relation of Theorem 1 to `R6` and `(Curv)` (lines 15, 25, and 77).**
+    - *What was wrong:* Did not note that Theorem 1 is already part of `R6` and yields `(Curv)` at no fixed $\varepsilon \neq 0$.
+    - *What was done:* Stated both explicitly in Theorem 1 (line 25) and in the attribution paragraph (line 77).
+
+11. **Issue 11 (Minor): False constant $\sqrt{2/\pi}\,\sigma$ in `(FD5)` (lines 30 and 100).**
+    - *What was wrong:* Wrote $\sqrt{2}\,\sigma\,\mathbb E[\sup_{[0, 1]} W] = \sqrt{2/\pi}\,\sigma$ instead of $\frac{2}{\sqrt{\pi}}\,\sigma$.
+    - *What was done:* Corrected `(FD5)` and Step 1 to the exact limit $\lim_{n \to \infty} n^{-1/2}\sum_{k=1}^{\lceil b n \rceil} \mathbb E[\widetilde Z_{n, k}] = \frac{2}{\sqrt{\pi}}\,\sigma$, justifying uniform integrability via Doob's $L^2$ maximal inequality. (Coordinator note: update the constant in `RESULTS.md` line 61 from $\sqrt{2/\pi}$ to $2/\sqrt{\pi}$.)
+
+12. **Issue 12 (Minor): Upper bound constant in `(FD5)` and `(FD13)` (lines 30 and 97).**
+    - *What was wrong:* Wrote $(g(1, a) - \mu_1)/a + C(a, \tau_0)$ without proving a linear upper bound $g(x) \le C \tau_0 |x|_1$.
+    - *What was done:* Proved the exact, sharper law-dependent bound $\sum_{k=\lfloor a n \rfloor}^{\lceil b n \rceil} \mathbb E[\widetilde Z_{n, k}] \le \frac{2\phi(a/2)}{a}$ for every $n \ge 2/a$, where $\phi(s) := g(1, s) - \mu_1(1 + s)$, using $F_n(k) \le g(n, k) + \mu_1$ and monotonicity of $\phi(s)/s$.
+
+13. **Issue 13 (Minor): $n = 1$ edge case in Theorem 2(2) (lines 33 and 102).**
+    - *What was wrong:* At $n = 1$, $q_2 - p_1 = (-1, k + 1) \notin \mathbb Z_{\ge 0}^2$, so $A_{12} = -\infty$ and $w = +\infty$.
+    - *What was done:* Stated Theorem 2(2) for $n \ge 2$ and $k \ge 1$, and noted explicitly that at $n = 1$ and $k \ge 2$, `(FD6)` remains valid under the convention $A_{12} = -\infty$ and $w = +\infty$.
+
+14. **Issue 14 (Minor): Symbol clashes for $\beta$, $C_1$, and $\alpha_*$ (lines 15, 33, 38 to 43, 104, and 134).**
+    - *What was wrong:* $\beta$ and $C_1$ were each used for two distinct quantities in Theorem 1 and Theorem 2, and $\alpha_*$ clashed with $\alpha = A_{21} - A_{11}$.
+    - *What was done:* Renamed the exponent in `(FD7)` to $\theta$, the constant in `(FD7)` and `(FD16)` to $K$, the constants in `(FD17)` to $c_{\mathrm{ex}}$ and $C_{\mathrm{ex}}$, and the Hölder exponent to $\gamma_* := \frac{2\theta - 1}{3 - 2\theta}$.
+
+15. **Issue 15 (Minor): Domain, constant dependence, and measure bound in Theorem 2(3) (lines 38 to 43 and 104 to 109).**
+    - *What was wrong:* Statement wrote $t, t \pm h \in (a, b)$ while proof needed $t \pm 2h \in (a, b)$, omitted $\theta$ and Lipschitz dependence on $\mathcal L$, and wrote $c_*(a, b)/C_1$ instead of $c_*(b)(b_1 - a_1)/K$; also did not separate sequence vs all-$n$ hypotheses cleanly.
+    - *What was done:* Aligned statement and proof: explicit $a_1 := a + \frac{b - a}{4}$, $b_1 := b - \frac{b - a}{4}$, $c_*(b) := \frac{1}{8} b^{-3/2}$, measure at least $c_*(b)(b_1 - a_1)/K$; explicit $t \pm 2h \in (a, b)$ and $C(a, b, \theta, K, \mathcal L)$ incorporating $L_{a, b}$; and explicit sequence $n_j$ for $\theta = 1$ vs every $n \ge 1$ for $\theta \in (1/2, 1)$.
+
+16. **Issue 16 (Minor): Direct derivative modulus attaining $\gamma_*$ up to logarithms (lines 43 and 109).**
+    - *What was wrong:* Used vague `"dyadic midpoint interpolation"` and stopped strictly below $\gamma_*$.
+    - *What was done:* Proved directly from concavity that $0 \le f'_-(t) - f'_+(t + h) \le h^{-1}(\Delta_h^2 f(t) + \Delta_h^2 f(t + h)) \le 2 C h^{\gamma_*}(\log(2 + 1/h))^{3/2}$ on compact $[a_1, b_1] \subset (a, b)$, attaining $\gamma_*$ itself up to the logarithmic factor.
+
+17. **Issue 17 (Minor): Qualitative differentiability already known from `[JRS26, Theorem 2.1]` (lines 43 and 77).**
+    - *What was wrong:* Did not note that qualitative differentiability of $g$ is unconditional for both testbeds in `arXiv:2611.33433v1`, Theorem 2.1.
+    - *What was done:* Stated explicitly on lines 43 and 77 that qualitative differentiability is unconditional from `[JRS26, Theorem 2.1]`, so the conditional content of part 3 is the quantitative modulus.
+
+18. **Issue 18 (Minor): Lattice construction in Proposition 3 (lines 50 and 111).**
+    - *What was wrong:* Top path ended at $(n - 1, k + 1) = q_2 \notin S_{\mathrm{int}}$, claimed $A_{12}, A_{21} \le -cM$ (false for $A_{12} = (n - k - 2)M$ when $n > k + 2$), and omitted $n \ge 3, k \ge 1$ in the statement.
+    - *What was done:* Added $n \ge 3, k \ge 1$ to the statement, ended the top path at $(n - 2, k + 1) \in S_{\mathrm{int}}$, and proved the exact bounds $A_{11} = A_{22} = (n + k - 2) M$, $A_{21} \le (k - n) M$, and $A_{12} \le (n - k - 2) M$, yielding $\alpha, \beta \le -(2n - 2) M$ and $w \ge (2n + 2k - 2) M$.
+
+19. **Issue 19 (Minor): Explicit $c_p$ and unused $n \ge 4$ in Proposition 3 (lines 45 to 47 and 111).**
+    - *What was wrong:* Omitted the explicit universal constant $c_p$ and carried unused $n \ge 4$.
+    - *What was done:* Relaxed $n \ge 4$ to $n \ge 1$ and gave the explicit constant $c_p := e^{-6} 2^{1/p - 2}/p$ valid for all three laws via $q_* \ge e^{-3}/2$.
+
+20. **Issue 20 (Minor): $S_0^{(\rho)}(k)$ for $k > 0$ (line 8).**
+    - *What was wrong:* Defined $S_0^{(\rho)}(k)$ only for $k \le 0$.
+    - *What was done:* Defined $S_0^{(\rho)}(k) := \sum_{r = 1}^k I_{r, 0}$ for integers $k > 0$.
+
+21. **Issue 21 (Minor): Range of $\rho_1, \rho_2$ and tail hypothesis in Theorem 4(3) (line 69).**
+    - *What was wrong:* Allowed $1 < \rho_1 \le 1 + \varepsilon \mu_V$ where $L_\varepsilon^{(\rho_1)}(0, m) = +\infty$, and omitted $|V_0 - \mu_V| \le \mathcal O_1(\tau_V)$ in the statement.
+    - *What was done:* Restricted to $1 + (\varepsilon \mu_V)_+ < \rho_1 < \rho_2$ and stated $|V_0 - \mu_V| \le \mathcal O_1(\tau_V)$ explicitly in Theorem 4.
+
+22. **Issue 22 (Minor): Formal `"cylinder score"` differentiation in Step 2 of Theorem 4 (line 119).**
+    - *What was wrong:* Differentiated $\mathbb E_{\nu_0^{(\rho)}}$ formally via an infinite score not in $L^2$.
+    - *What was done:* Replaced by rigorous differentiation under the scale coupling $I_{r, 0}^{(\rho)} = \rho E_r$ justified by the uniform exponential tail of $|\xi_{m, 0}^{(\rho)}|$ from Issue 1, combined with `(FD10)`.
+
+23. **Issue 23 (Minor): Unchecked paywalled `[Bur56, Theorem 1]` (lines 77, 119, and 151).**
+    - *What was wrong:* Cited `[Bur56, Theorem 1]` without checking it.
+    - *What was done:* Removed `[Bur56]` and proved half-plane invariance of $\nu_0^{(\rho)}$ and $J_{0, m}^{(0)} \sim \mathrm{Exp}(1 - 1/\rho)$ by a rigorous $R \to \infty$ limit from the checked quadrant Burke theorems `[BCS06, Lemmas 4.1 and 4.2, pp. 13–15]` and `[Sep20, Lemma 3.2 and Theorem 3.1, pp. 15–16]`.
+
+24. **Issue 24 (Minor): Approximate point spectrum of $\mathcal P_0^m$ (lines 68, 124, and 142).**
+    - *What was wrong:* Inferred unboundedness of $(I - \mathcal P_0)^{-1}$ solely from $\|\mathcal P_0^m\| = 1$.
+    - *What was done:* Proved $\|\mathcal P_0^m f_L - f_L\|_{L^2}^2 \le 2 - 2\langle \mathcal P_0^m f_L, f_L \rangle \to 0$ in Step 2 and stated in Theorem 4(2) that $1$ lies in the approximate point spectrum of $\mathcal P_0^m$ on $L^2_0(\nu_0^{(\rho)})$, so $I - \mathcal P_0$ has no bounded inverse.
+
+25. **Issue 25 (Minor): `(FD16)` is sufficient, not necessary (line 132).**
+    - *What was wrong:* Called `(FD16)` `"the missing stochastic estimate"`.
+    - *What was done:* Changed to `"a sufficient stochastic estimate, though not a necessary condition as noted in [AB26g]"`.
+
+26. **Issue 26 (Minor): Figure `directed-switching.svg` (lines 91 to 93).**
+    - *What was wrong:* Interior slab was drawn as an axis-parallel rectangle and diagonal parallelogram rather than bounded by anti-diagonals, `w_*` used U+209B (`wₛ`), and the `p_2` label overlapped a path.
+    - *What was done:* Redrew `work/track-1a-curvature/directed-switching.svg` with the exact hexagonal interior anti-diagonal slab bounded by $x_1 + x_2 = 2$ and $x_1 + x_2 = n + k - 1$, crossed red paths intersecting uniquely at $w_*$ (rendered cleanly via `<tspan>`), and non-overlapping labels.
+
+27. **Issue 27 (Minor): Writing style, `[AB26f]` locator, $\mathcal O_1$ definition, and FPP commit hash (lines 3, 77, 79, and 146 to 149).**
+    - *What was wrong:* Coined terms `"full-cone divergence"`, `"Dobrushin sensitivity"`, and `"terminal domination"`, `[AB26f, (EL912)]` wording `"change sign"`, undefined $\mathcal O_1$ on line 3, and missing repo/commit on `[AB26d]` to `[AB26g]`.
+    - *What was done:* Replaced all three coined terms with plain descriptions, changed `[AB26f, (EL912)]` to `[AB26f, Theorem 1 and Section 3]` with `"carry a sign that cannot cancel under terminal integration"`, defined $|X| \le \mathcal O_1(\theta)$ explicitly on line 3 pointing to line 3 of `finite-scale-curvature-variance.md`, and added `nitromannitol/FPP`, commit `638aa7ea7` to `[AB26d]` to `[AB26g]`.
+
+### Suggested coordinator edits for `RULED-OUT.md` and `RESULTS.md` (not applied by worker)
+
+- **`RULED-OUT.md`, `RO-9` (line 15, from P1 Issue 6):**
+  - *Ruled-out claim / mechanism:* Bounding $\mathbb E[\widetilde Z_{n,k} \mid \mathcal F_{\mathrm{mid}}] \le C/n$ uniformly over all interior environments on $\mathbb Z^2$, or proving $\mathbb E[\widetilde Z_{n,k}] \le C/n$ solely by integrating the four terminal Gaussian, exponential, or perturbed exponential vertex weights (entering through the two differences $\xi$ and $\eta$) without $C^{1,1}$ interior control.
+  - *Control / proof of failure:* On $\mathbb Z^2$ ($n \ge 3$, $k \ge 1$), $\widetilde Z_{n,k}$ is unbounded above in the interior weights for every fixed realization of the four terminal weights ([fixed-direction-curvature.md](work/track-1a-curvature/fixed-direction-curvature.md) `Prop 3`). On finite planar deterministic strictly concave $C^1$ $-\nu_p$ networks ($1 < p < 2$) evaluated at the axis direction (which fails $C^{1,1}$ there, and is not a sublattice of $\mathbb Z^2$ with i.i.d. weights), terminal integration still leaves $\mathbb E[\widetilde Z_n] \asymp n^{1-p} \gg 1/n$ when $\alpha, \beta \le 0$.
+  - *What remains open:* Controlling the joint interior deleted-gap and disagreement distribution across macroscopic boxes on $\mathbb Z^2$; for interior profiles with bounded second derivative at the evaluated direction, $w = O(1/n)$ and terminal integration gives $\mathbb E[\widetilde Z] \le w = O(1/n)$, so `Prop 3` does not rule out a $C/n$ bound on the actual lattice.
+
+- **`RULED-OUT.md`, `RO-10` (line 16, from P1 Issues 4 and 7):**
+  - *Ruled-out claim / mechanism:* Perturbative resolvent expansion of $(I - \mathcal P_0)^{-1}$ on $L^2_0(\nu_0^{(\rho)})$ or contraction of the Kantorovich form of Dobrushin's interdependence coefficients around Burke's product measure $\nu_0^{(\rho)}$ to control the stationary queuing fixed point $\nu_\varepsilon^{(\rho)}$ uniformly in horizon $m \to \infty$ (for weights bounded below, $\nu_\varepsilon^{(\rho)}$ is the unique ergodic fixed point of [GRS16, Theorems 7.2–7.3] for $\rho \in \mathcal A$ and a mixture in gaps of $\mathcal A$; the quoted queueing theorems do not cover Gaussian $V$).
+  - *Control / proof of failure:* Under $\nu_0^{(\rho)}$, exact half-plane pathwise queuing derivatives ([fixed-direction-curvature.md](work/track-1a-curvature/fixed-direction-curvature.md) `Thm 4`) give averaged pathwise $\ell^1$ sensitivity $\sum_r \mathbb E[\partial I_{0,m}^{(0)}/\partial I_{r,0}] = 1$, Kantorovich Dobrushin interdependence sum $\sum_r C_{0r} \ge 1$, and $1$ in the approximate point spectrum of $\mathcal P_0^m$ on $L^2_0(\nu_0^{(\rho)})$ (so $\|\mathcal P_0^m\|_{L^2_0 \to L^2_0} = 1$ and $I - \mathcal P_0$ has no bounded inverse) for every $m \ge 1$. Heuristically (not proved), comparing the $O(\varepsilon^2 m)$ shape shift against $m^{1/3}$ fluctuations and $m^{2/3}$ KPZ exit wandering suggests that coupling $L_\varepsilon^{(\rho)}(0, m)$ to $L_0^{(\rho)}(0, m)$ breaks at $m \asymp |\varepsilon|^{-3}$ and stops angular resolution at $|\Delta\rho| \asymp |\varepsilon|$.
+  - *What remains open:* A quantitative convergence rate in Prabhakar's theorem [GRS16, Theorem 7.2] for $\varepsilon \neq 0$ in a norm other than $L^2_0(\nu_0^{(\rho)})$ or the Kantorovich interdependence coefficient, and non-perturbative Busemann regularity below $|\Delta\rho| \sim |\varepsilon|$.
+
+- **`RESULTS.md`, `R8` (line 61, from P1 Verdict 2 and Issue 11):** Update the lower-bound constant in `(FD5)` from $\sqrt{2/\pi}\,\sigma$ to $\frac{2}{\sqrt{\pi}}\,\sigma$ (an exact limit), and note that `(FD7)` is assumed along an unbounded sequence $n_j$ for $\theta = 1$ and for every $n \ge 1$ for $\theta \in (1/2, 1)$.

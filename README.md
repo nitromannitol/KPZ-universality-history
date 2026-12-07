@@ -26,7 +26,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R10 | Busemann uniqueness, a concavity lower bound and a road modulus | author: proved | accepted after repairs, repairs pending |
 | R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | author: proved | accepted after repairs, repairs pending |
 | R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | author: partly conditional | accepted after repairs, repairs pending |
-| R13 | Strip-crossing coalescence window $O((h+1)^3)$ | author: proved | accepted after repairs, one major open |
+| R13 | Strip-crossing coalescence window $O((h+1)^3)$ | proved | REFEREED |
 | R14 | Coalescence tail $r^{-1/4}\log r$ at exposed directions; conditional exponents above $1/4$ | author: partly conditional | main theorem rejected |
 | R15 | Profile-increment bounds and conditional sub-quadratic variance | author: partly conditional | one fatal issue, repairs pending |
 | R16 | $\operatorname{Var}B(0,ne_1)\ge c\log n$ and no coboundary, when the top mass is below $p_c$ and the Busemann limit exists | proved | REFEREED 2026-12-06 |
