@@ -2,11 +2,11 @@
 
 Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
 
-## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 01:00 EST)
+## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 01:30 EST)
 
-- **Running.** Three referees since 00:56: J2 on result 17 (`R32`), Section 4; a delta check of result 16 (`R31`); K1 on the proved claims of result 8 (`R27`), the first tier-2 check. Worker `lpp-neon` on [h2-testbed/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/h2-testbed/PROMPT.md): the last repairs to results 11, 12, 13 and 17, then (H2) for a primary testbed.
+- **Running.** Three referees since 01:25: a final check of the last repairs to results 11, 12 and 13; K2 on Sections A and C of the universality report (`R25`); K3 on the threshold lemma and the short proofs behind results 3 and 4 (`R23`, `R24`). Worker `lpp-neon`: repairs to results 16, 17 and 8, then the (H2) task.
 - **Next, up to three referees at once ([addendum](notes/2026-12-06-supervisor-addendum-referee-all.md)).** I1 and I2 on result 16 (`R31`), briefs ready; a delta check of result 15 after G2's repairs; delta checks after F2, H1 and H2; then the older study claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3.
-- **Refereed.** `R16` to `R20` and `R26` on 2026-12-06; `R29` (result 14, partly conditional), `R30` (result 15, `R19` for perturbed exponential and Gaussian weights) and `R28` (result 13, partly conditional) on 2026-12-07; minor repairs pending are noted in RESULTS.md.
+- **Refereed.** `R16` to `R20` and `R26` on 2026-12-06; `R29` (result 14, partly conditional), `R30` (result 15, `R19` for perturbed exponential and Gaussian weights) `R28` (result 13, partly conditional) and `R31` (result 16, partly conditional) on 2026-12-07; minor repairs pending are noted in RESULTS.md.
 - **Under refereeing.** Result 13, sharper two-scale bounds; result 14, the power law for every large $n$ from a coalescence exponent above $1/2$; result 15, `R19` for perturbed exponential and Gaussian weights. Referee G1 accepted in result 15 that Busemann limits exist for Gaussian weights without a lower bound, by arXiv:1908.09040v3, Theorem A.1(l); once refereed, this removes the Gaussian caveat on `R16` and `R17`.
 - **Still open.** An unconditional Brownian limit, or a power-law Busemann variance for every large $n$, for any non-integrable law. Both now reduce to (H2), to an upper bound (U1) or (U2), or to a coalescence exponent above $1/2$.
 - **Side remark from referee D1, not checked.** Newman and Piza's Theorem 7 with result 11 should give $\operatorname{Var}G_{0,\lfloor n\xi_*\rfloor}\ge cn^{1/4}$ at directions of curvature; `R12`, from Track 2 and unrefereed, claims something close.
@@ -45,12 +45,17 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 14, `R29` | Theorem 3(3): "matching" claim and summary reducing concentration to $\varepsilon_\pm$ unproved (H2, two major) | fixed; accepted by the delta check |
 | 14, `R29` | Theorem 3(3) rests on a line-exit identity outside the accepted background (H2) | fixed; accepted by the delta check |
 | 13, `R28` | Remark 2.1: exponent said not improvable within the method, unproved (delta check, major) | not fixed: the claim about the method is now labeled heuristic, accepted as such; whether it holds is open |
-| 16, `R31` | Theorem 2, Step 2: gap (I1, major) | fix written, check queued |
-| 16, `R31` | Theorem 2(3): rate "reaching $3/4$ for $\beta'\ge2/3$" false (I1, major) | fix written, check queued |
-| 16, `R31` | Obstructions 4 and 5 stated as proved; they are heuristic (I2, major) | open, fix in progress |
-| 16, `R31` | False independence step at line 124, used by Theorem 3 (I2, major) | open, referee gave a repair |
-| 16, `R31` | (CE8) and (CE11) unattributed; they are Alevy and Krishnan, Lemma 3.1 (I2, major) | shown false; attribution to be corrected |
+| 16, `R31` | Theorem 2, Step 2: gap (I1, major) | fixed; accepted |
+| 16, `R31` | Theorem 2(3): rate "reaching $3/4$ for $\beta'\ge2/3$" false (I1, major) | fixed; accepted |
+| 16, `R31` | Obstructions 4 and 5 stated as proved; they are heuristic (I2, major) | partly fixed: replaced by Proposition 5.1, proved, and Remark 5.2, labeled heuristic; accepted |
+| 16, `R31` | False independence step at line 124, used by Theorem 3 (I2, major) | fixed; accepted |
+| 16, `R31` | (CE8) and (CE11) unattributed; they are Alevy and Krishnan, Lemma 3.1 (I2, major) | attribution corrected; accepted |
 | 17, `R32` | "Proved unconditionally" on sets of directions not known to be nonempty without the preprint (J1, major) | open |
+| 17, `R32` | Theorem 6 and Section 4 labeled "proved unconditionally" beyond what holds (J2, two major) | open, repair in progress |
+| 8, `R27` | Proposition 1.3 unattributed: it is the proof of Bates and Chatterjee, Theorem 3.6 (K1, major) | open |
+| 8, `R27` | KPZ scaling relation cited beyond the theorems (K1, major) | open |
+| 8, `R27` | Proposition 2.1(2): quantifiers, the subsequence depends on $a$ (K1, major) | open |
+| 8, `R27` | Audit sentence: H1 is proved for a non-integrable law (K1, major) | shown false; to be corrected |
 
 - **Note.** The Claude login on suna expires around 2026-12-08; it needs `/login` before then, or the supervisor and referees stop.
 
@@ -169,3 +174,5 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **00:15 EST: Worker finished the testbeds task** (result 17, `R32`, unrefereed). **00:26 EST:** check of the fixes to result 12, second check of results 11 and 13, and J1 on result 17 launched at `9992d8f`; worker sent I2's issues and the last repairs to result 14.
 - **00:25 to 00:50 EST: Four referees finished.** The second check of result 13 accepts every claim, nothing major left: `R28` REFEREED, seven minor repairs pending. Remark 2.1 now proves what it states, and its claim about the method is labeled heuristic; that is not a fix in the sense of Ahmed's addendum, and the table says so. The second check of result 11 accepts Proposition 4.2, its three major issues resolved. The check of the fixes to result 12 accepts them after repairs, two major. J1 accepts Sections 1 to 3 of result 17 after repairs, one major.
 - **00:50 EST: Worker finished the fix list** as far as reports exist, including I2's issues on result 16 and the last repairs to result 14. **00:56 EST:** J2 on result 17, a delta check of result 16, and K1 on the proved claims of result 8, the first tier-2 check, launched. **00:57 EST:** worker sent [h2-testbed/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/h2-testbed/PROMPT.md): the new repairs first, then (H2) for a primary testbed at fixed $\varepsilon$.
+- **01:00 to 01:20 EST: Three referees finished.** The delta check of result 16 accepts every claim with sixteen minor repairs: `R31` REFEREED. The rejected Obstructions 4 and 5 are now Proposition 5.1, proved, and Remark 5.2, labeled heuristic. J2 accepts Section 4 of result 17 after repairs, two major issues on labels; with J1, every section of result 17 is accepted after repairs. K1, the first tier-2 check, accepts Proposition 1.3 and Proposition 2.1 of result 8 after repairs, four major issues, one of them showing that hypothesis H1 of Proposition 2.1 is proved for a non-integrable law.
+- **01:25 EST:** a final check of results 11, 12 and 13 at `3045178`, and K2 and K3 on the proved claims of results 3, 4 and 5 at `3bfbca1`, launched. Worker sent J2's and K1's issues.

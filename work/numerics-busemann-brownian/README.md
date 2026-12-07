@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Nine agent results are refereed: 6, 7, 9 to 15, some partly conditional. Results 16 and 17 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Ten agent results are refereed: 6, 7, 9 to 16, some partly conditional. Result 17 and the proved claims of results 3, 4, 5 and 8 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
 
 ## Agents and where they run
 
@@ -13,7 +13,7 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-j2`, `lpp-referee-d16`, `lpp-referee-k1` | [checks/](../../checks/README.md) | J2 on result 17, Section 4; a delta check of result 16; K1 on the proved claims of result 8. Queue: checks of the latest repairs to results 11, 12, 13 and 17; the other older claims `R23` to `R25`; then Tracks 1A, 2 and 3 | running since 2026-12-07 00:56 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-f3`, `lpp-referee-k2`, `lpp-referee-k3` | [checks/](../../checks/README.md) | A final check of the last repairs to results 11, 12 and 13; K2 and K3 on the proved claims of results 3, 4 and 5. Queue: delta checks of results 8, 16 and 17 after their repairs; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:25 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -80,12 +80,12 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Referees: REFEREED 2026-12-07, after G1, G2 and two delta checks ([checks](../../checks/README.md#result-15)).
     - Caveat: directions of curvature exist by the version 1 preprint arXiv:2611.33433v1.
 
-16. **Proved by an agent, partly conditional; not refereed (`R31`).** Pimentel's duality between coalescence of cocycle geodesics and exit points of the stationary model holds for general weights, while the properties of Burke type fail for bounded laws; and, unconditionally, $\mathbb P(\lvert\Gamma_0\triangle\Gamma_{e_1}\rvert>r)\le Cr^{-1/4}\log(2+r)$ for $\mathrm{Unif}[0,1]$ and $\mathcal N(0,1)$ at every differentiability direction ([coalescence-exit/REPORT.md](neon-open-questions/coalescence-exit/REPORT.md)).
-    - Referees: I1 and I2 accept Theorems 1 to 3 and Obstructions 1 to 3 after repairs; Obstructions 4 and 5 rejected as heuristic; the worker is fixing them ([checks](../../checks/README.md#result-16)).
+16. **Proved by an agent, partly conditional; REFEREED (`R31`).** Pimentel's duality between coalescence of cocycle geodesics and exit points of the stationary model holds for general weights, while the properties of Burke type fail for bounded laws; and, unconditionally, $\mathbb P(\lvert\Gamma_0\triangle\Gamma_{e_1}\rvert>r)\le Cr^{-1/4}\log(2+r)$ for $\mathrm{Unif}[0,1]$ and $\mathcal N(0,1)$ at every differentiability direction ([coalescence-exit/REPORT.md](neon-open-questions/coalescence-exit/REPORT.md)).
+    - Referees: REFEREED 2026-12-07 after I1, I2 and a delta check; the rejected obstructions are now Proposition 5.1, proved, and Remark 5.2, heuristic; sixteen minor repairs pending ([checks](../../checks/README.md#result-16)).
     - Caveat: the exponent $1/2$ that result 14 needs is not reached; `R14` of Track 3, unrefereed, claims a similar tail.
 
 17. **Proved by an agent, partly conditional; not refereed (`R32`).** The refereed bounded-weight results `R16`, `R17`, `R18` and `R20` carried to the primary testbeds of `AGENTS.md`: `R16` for Testbeds 1B and 2, `R20`, Theorems 1 and 2, for all three, unconditionally, and `R17` and `R18` under their hypotheses, with the steps that fail listed ([testbeds-refereed/REPORT.md](neon-open-questions/testbeds-refereed/REPORT.md)).
-    - Referees: J1 accepted Sections 1 to 3 after repairs, one major; J2 is checking Section 4 ([checks](../../checks/README.md#result-17)).
+    - Referees: J1 and J2 accept every section after repairs, three issues major, all on labels; a delta check follows ([checks](../../checks/README.md#result-17)).
     - Caveat: (H2) is not proved for any testbed; some parts at every interior direction rest on arXiv:2611.33433v1.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.

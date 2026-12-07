@@ -11,6 +11,30 @@ Registry: `R1` to `R4`.
 | 2026-11-18 | [track-1b-round1-check.md](track-1b-round1-check.md) | Round 1 of `work/track-1b-gaussian-ou/` | not recorded | Accepted with local repairs: no headline theorem false; six proof defects M1 to M6 |
 | 2026-11-18 | [track-1b-delta-check.md](track-1b-delta-check.md) | The repairs of round 1 | not recorded | Accepted: all twelve repairs applied correctly; `R1` to `R4` REFEREED |
 
+## Result 3
+
+Registry: `R23`. Its numerical claims are not refereed as proofs.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-07 | `2026-12-07-kpz-threshold-referee.md` | The lemma of `kpz_threshold_numerics.md` that $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$; with result 4 | `3bfbca1` | Running |
+
+## Result 4
+
+Registry: `R24`.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-07 | `2026-12-07-kpz-threshold-referee.md` | Section 5 of `kpz_threshold_numerics.md` and the statements labeled proved in `astra_plan_kpz_threshold.md`; with result 3 | `3bfbca1` | Running |
+
+## Result 5
+
+Registry: `R25`. Its numerical claims are not refereed as proofs.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-07 | `2026-12-07-codex-universality-AC-referee.md` | The proved and conditional claims of Sections A and C of `codex-universality/REPORT.md` | `3bfbca1` | Running |
+
 ## Result 6
 
 Registry: `R26`.
@@ -37,7 +61,7 @@ Registry: `R27`. Its numerical claims are not refereed as proofs.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-07 | `2026-12-07-open-questions-part-2-referee.md` | Proposition 1.3 and Section 2, with Proposition 2.1, of `neon-open-questions/REPORT.md` | `1c39fe0` | Running |
+| 2026-12-07 | [2026-12-07-open-questions-part-2-referee.md](2026-12-07-open-questions-part-2-referee.md) | Proposition 1.3 and Section 2, with Proposition 2.1, of `neon-open-questions/REPORT.md` | `1c39fe0` | Every claim accepted after repairs; four major issues: Proposition 1.3 is the proof of Bates and Chatterjee, Theorem 3.6; a citation claims more than its theorem; quantifiers of Proposition 2.1(2); an audit sentence false for H1 |
 
 ## Result 9
 
@@ -77,6 +101,7 @@ Registry: `R19`.
 | 2026-12-06 | [2026-12-06-power-variance-delta-check-2.md](2026-12-06-power-variance-delta-check-2.md) | The ten repairs | `9f5fb8a` | Every claim accepted; one grammar repair; `R19` REFEREED |
 | 2026-12-06 | [2026-12-06-power-variance-fix-check.md](2026-12-06-power-variance-fix-check.md) | The author's fixes: mixing example for Theorem 4(4), Proposition 4.2 comparing the hypotheses, Lemma 4.1(1) without the cone | `9fa5f73` | Theorem 4(4) and Lemma 4.1(1) on the whole quadrant accepted; Proposition 4.2 accepted in part, three major issues: its summaries claim a complete comparison, undefined objects, and incomparability with (H2) not proved |
 | 2026-12-07 | [2026-12-06-power-variance-fix-check-2.md](2026-12-06-power-variance-fix-check-2.md) | The repairs of the fix check, Proposition 4.2 included | `9992d8f` | Proposition 4.2 accepted, its three major issues resolved; eight minor repairs |
+| 2026-12-07 | `2026-12-07-power-variance-final-check.md` | The eight minor repairs | `3045178` | Running |
 
 ## Result 12
 
@@ -88,6 +113,7 @@ Registry: `R20`.
 | 2026-12-06 | [2026-12-06-nonrandom-fluct-part-2-referee.md](2026-12-06-nonrandom-fluct-part-2-referee.md) | Theorems 3 and 4 | `3171ac5` | Theorem 3 accepted after repairs; the comparison claims and Theorem 4, parts 1 and 4(a), as obstructions rejected; 27 issues |
 | 2026-12-06 | [2026-12-06-nonrandom-fluct-delta-check.md](2026-12-06-nonrandom-fluct-delta-check.md) | Both sets of repairs | `9f5fb8a` | Every claim accepted, Theorem 4(3) after one minor repair; seven minor repairs; `R20` REFEREED |
 | 2026-12-07 | [2026-12-06-nonrandom-fluct-fix-check.md](2026-12-06-nonrandom-fluct-fix-check.md) | The author's fixes: angular rate in Theorem 1, comparisons of Section 4, Theorem 4(1) and 4(4)(a), novelty | `9992d8f` | Every fix accepted after repairs; two major issues, Proposition 4.1(2) and the scope of Theorem 4(4)(a); 13 issues |
+| 2026-12-07 | `2026-12-07-nonrandom-fluct-final-check.md` | The repairs of the fix check, two major | `3045178` | Running |
 
 ## Result 13
 
@@ -99,6 +125,7 @@ Registry: `R28`.
 | 2026-12-06 | [2026-12-06-all-n-variance-part-2-referee.md](2026-12-06-all-n-variance-part-2-referee.md) | Theorem 3, and a delta check of F1's repairs | `1c6e90f` | F1's claims accepted; Theorem 3, all four parts, accepted after repairs; 14 issues, three major, on the scope of Theorem 3(1) and 3(4) and on summaries |
 | 2026-12-06 | [2026-12-06-all-n-variance-delta-check.md](2026-12-06-all-n-variance-delta-check.md) | F2's repairs and the fixes of F1's issues 1 and 2 | `cd00e94` | Every claim of F1 and F2 stands, the new comparison of F1's issue 1 included; one major issue, Remark 2.1 claims the exponent cannot be improved within the method; nine minor |
 | 2026-12-07 | [2026-12-06-all-n-variance-delta-check-2.md](2026-12-06-all-n-variance-delta-check-2.md) | The repairs of the delta check, Remark 2.1 included | `9992d8f` | Every claim accepted; Remark 2.1 now proves what it states, the claim about the method labeled heuristic; seven minor repairs; `R28` REFEREED |
+| 2026-12-07 | `2026-12-07-all-n-variance-final-check.md` | The seven minor repairs | `3045178` | Running |
 
 ## Result 14
 
@@ -129,7 +156,7 @@ Registry: `R31`.
 |---|---|---|---|---|
 | 2026-12-06 | [2026-12-06-coalescence-exit-part-1-referee.md](2026-12-06-coalescence-exit-part-1-referee.md) | Theorems 1 and 2 of `coalescence-exit/REPORT.md` | `f1fe998` | Every claim accepted after repairs; two major issues, a gap in Step 2 of Theorem 2 and a false rate in Theorem 2(3); 23 issues |
 | 2026-12-07 | [2026-12-06-coalescence-exit-part-2-referee.md](2026-12-06-coalescence-exit-part-2-referee.md) | Theorems 3 and 4 | `f1fe998` | Theorem 3 and Obstructions 1 to 3 accepted after repairs; Obstructions 4 and 5 rejected as heuristic; six major issues, one a false independence step used by Theorem 3, with a repair |
-| 2026-12-07 | `2026-12-06-coalescence-exit-delta-check.md` | I1's and I2's repairs and the author's fixes of their major issues | `a4065f7` | Running |
+| 2026-12-07 | [2026-12-06-coalescence-exit-delta-check.md](2026-12-06-coalescence-exit-delta-check.md) | I1's and I2's repairs and the author's fixes of their major issues | `a4065f7` | Every claim accepted; the rejected obstructions replaced by Proposition 5.1, proved, and Remark 5.2, heuristic; sixteen minor repairs; `R31` REFEREED |
 
 ## Result 17
 
@@ -138,4 +165,4 @@ Registry: `R32`.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-06-testbeds-refereed-part-1-referee.md](2026-12-06-testbeds-refereed-part-1-referee.md) | Sections 1 to 3 of `testbeds-refereed/REPORT.md`: `R16` and `R20` on the testbeds | `9992d8f` | Every claim accepted after repairs; one major issue, "proved unconditionally" on sets of directions not known to be nonempty without the preprint; 12 issues |
-| 2026-12-07 | `2026-12-06-testbeds-refereed-part-2-referee.md` | Section 4: `R17` and `R18` on the testbeds | `9992d8f` | Running |
+| 2026-12-07 | [2026-12-06-testbeds-refereed-part-2-referee.md](2026-12-06-testbeds-refereed-part-2-referee.md) | Section 4: `R17` and `R18` on the testbeds | `9992d8f` | Every claim accepted after repairs; two major issues, both labels "proved unconditionally"; 12 issues |
