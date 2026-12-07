@@ -1,6 +1,6 @@
 # Fixes of referee-identified mistakes
 
-Status: all items 1 to 7 of `fixes/PROMPT.md`, all four "Before you start" repair rounds of `h2-testbed/PROMPT.md`, and the delta-check repairs for `coalescence-exit/REPORT.md` (Round 3, 16 minor issues, 0 fatal/major) are applied. Frozen pending reports: `../REPORT.md` (K1) and Section 4 of `testbeds-refereed/REPORT.md` (J2).
+Status: all items 1 to 7 of `fixes/PROMPT.md`, all four "Before you start" repair rounds of `h2-testbed/PROMPT.md`, the delta-check repairs for `coalescence-exit/REPORT.md` (Round 3, 16 minor issues, 0 fatal/major), and the Referee J2 repairs for Section 4 of `testbeds-refereed/REPORT.md` (Round 2, 2 major and 10 minor issues, 0 fatal) are applied. Frozen pending instruction: `../REPORT.md` (K1 arrived; not in current write scope).
 
 | Item | Report | Referee issue | State | Where |
 |---|---|---|---|---|
@@ -40,3 +40,4 @@ Status: all items 1 to 7 of `fixes/PROMPT.md`, all four "Before you start" repai
 - Ready for a final check: `all-n-variance/REPORT.md`, Round 4 (accepted in `checks/2026-12-06-all-n-variance-delta-check-2.md` with 0 fatal/major issues; all 7 minor repairs applied).
 - Ready for a delta check (Verdict, Sections 1 to 3, 5, and 7): `testbeds-refereed/REPORT.md`, Round 1 (Sections 1 to 3 accepted in `checks/2026-12-06-testbeds-refereed-part-1-referee.md` after repairs; all 1 major and 11 minor repairs applied; Section 4 left untouched while J2 runs).
 - Ready for a final check: `coalescence-exit/REPORT.md`, Round 3 (accepted in `checks/2026-12-06-coalescence-exit-delta-check.md` with 0 fatal/major issues; all 16 minor repairs applied, including deleting the blank line in `../sources.md`).
+- Ready for a delta check (Section 4, Verdict, Sections 5 and 6; full report now complete after J1 and J2): `testbeds-refereed/REPORT.md`, Round 2 (Section 4 accepted in `checks/2026-12-06-testbeds-refereed-part-2-referee.md` after repairs; all 2 major and 10 minor repairs applied).

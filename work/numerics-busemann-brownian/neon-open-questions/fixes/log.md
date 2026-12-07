@@ -112,3 +112,8 @@
 - `all-n-variance/REPORT.md` Round 4 (`checks/2026-12-06-all-n-variance-delta-check-2.md`, Issues 1 to 7, all minor).
 - `testbeds-refereed/REPORT.md` Round 1 (`checks/2026-12-06-testbeds-refereed-part-1-referee.md` [J1], Issues 1 to 12, 1 major and 11 minor; Section 4 untouched while J2 runs).
 Updated `fixes/REPORT.md` with readiness lines for all four reports. Next: begin `h2-testbed/`.
+
+2026-12-07: Completed both pending interrupt repair rounds from `h2-testbed/PROMPT.md` line 24:
+- `coalescence-exit/REPORT.md` Round 3 (`checks/2026-12-06-coalescence-exit-delta-check.md`, 0 fatal/major, 16 minor issues, plus blank line removal in `../sources.md`).
+- `testbeds-refereed/REPORT.md` Round 2 (`checks/2026-12-06-testbeds-refereed-part-2-referee.md` [J2], 0 fatal, 2 major and 10 minor issues across Verdict, Section 4, Section 5, and Section 6).
+Updated `fixes/REPORT.md` with readiness lines for both. Returning to `h2-testbed/`.
