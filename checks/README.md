@@ -29,8 +29,8 @@ Registry: `R9` to `R12`. Author paused since 2026-11-19; repairs by the worker.
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-track-2-differentiability-referee.md](2026-12-07-track-2-differentiability-referee.md) | `differentiability-modulus.md`, `R9` | `780aace` | Qualitative differentiability accepted but known from `arXiv:2611.33433v1`, Theorem 2.1; the single-logarithm modulus rejected as stated, its constant false, accepted after repairs with a corrected constant, new as far as the referee found; eight major |
 | 2026-12-07 | [2026-12-07-track-2-delta-check.md](2026-12-07-track-2-delta-check.md) | The repairs of N2, by the worker | `091281f` | The modulus holds with $\gamma_0\ge2^{-2217560}$, new as far as the referee found; no major issue; ten minor; `R9` REFEREED |
-| 2026-12-07 | `2026-12-07-track-2-concavity-referee.md` | `concavity-modulus.md`, `R10` | `dacc9a6` | Running |
-| 2026-12-07 | `2026-12-07-track-2-wandering-referee.md` | `wandering-and-lower-bounds.md`, `R11` and `R12` | `dacc9a6` | Running |
+| 2026-12-07 | [2026-12-07-track-2-concavity-referee.md](2026-12-07-track-2-concavity-referee.md) | `concavity-modulus.md`, `R10` | `dacc9a6` | Theorems 1 and 3 and Proposition 2 accepted after repairs; Theorem 1.1 known from `arXiv:2611.33433v1` and the literature; scope of `RO-12` and `RO-13` too broad; seven major |
+| 2026-12-07 | [2026-12-07-track-2-wandering-referee.md](2026-12-07-track-2-wandering-referee.md) | `wandering-and-lower-bounds.md`, `R11` and `R12` | `dacc9a6` | The mathematics of Theorems 1 to 4 accepted after repairs; novelty rejected for part of the ranges, the Newman–Piza mechanism unattributed; four major |
 
 ## Track 3
 
@@ -41,7 +41,8 @@ Registry: `R13` to `R15`. Author paused since 2026-11-19; repairs by the worker.
 | 2026-12-07 | [2026-12-07-track-3-strip-coalescence-referee.md](2026-12-07-track-3-strip-coalescence-referee.md) | `strip-coalescence-lpp.md`, `R13` | `780aace` | Theorem 1, the window $4605(h+1)^3$, and Proposition 2 accepted after minor repairs; Theorem 3 rejected: part 3 false for $h\ge3$, fatal, and five major issues; an auxiliary result, not beyond the baseline of `AGENTS.md` |
 | 2026-12-07 | [2026-12-07-track-3-delta-check.md](2026-12-07-track-3-delta-check.md) | The repairs of N3, by the worker | `091281f` | Theorem 1, Proposition 2 and the corrected Theorem 3 accepted; one major attribution issue; six minor; replacement text for `RO-14`, applied by the coordinator |
 | 2026-12-07 | [2026-12-07-track-3-unrestricted-referee.md](2026-12-07-track-3-unrestricted-referee.md) | `unrestricted-coalescence-lpp.md`, `R14` | `a94fafc` | Proposition 1 and Theorem 2(1) accepted; Theorem 2(2) and 2(3), the main claim, rejected, fatal at Step 3; Theorem 3 rejected as proved; Theorem 4 rejected, fatal at (UC18); the refereed `R31` proves a coalescence tail of the same order |
-| 2026-12-07 | `2026-12-07-track-3-profile-referee.md` | `profile-increments-lpp.md`, `R15` | `dacc9a6` | Running |
+| 2026-12-07 | [2026-12-07-track-3-profile-referee.md](2026-12-07-track-3-profile-referee.md) | `profile-increments-lpp.md`, `R15` | `dacc9a6` | Theorem 1(1), 1(2), Proposition 2 and Theorem 3(1) accepted after repairs; the example of Theorem 1(3), behind `RO-16`, fails, fatal; (PI4) proved only after the referee's repair; an exit-point step unproved; eight major |
+| 2026-12-07 | `2026-12-07-track-3-final-check.md` | Round 2 of `strip-coalescence-lpp.md`, `R13` | `5b7f5d1` | Running |
 
 ## Result 3
 
