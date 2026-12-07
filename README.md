@@ -8,11 +8,12 @@ Private working repository of Ahmed Bou-Rabee and agents on quantitative theorem
 - **"No", proved:** for a top atom of mass $p\ge p_c$ the Busemann variance stays bounded (`R26`, REFEREED; at $p=p_c$ conditional on arXiv:1404.7786v4, Theorem 2.10(b)). Open for top mass below $p_c$, where `R16` rules out coboundaries.
 - **"Yes", proved only conditionally:** (H1) and (H2) give the limit with $\sigma_B>0$ for bounded laws (`R17`, `R32`, REFEREED, conditional). Unconditionally only lower bounds: $c\log n$ (`R16`) and $n^{1/4}(\log n)^{-1/4}$ along a subsequence (`R19`, using arXiv:2611.33433v1). (H2), (H1) and the shape regularity that would replace them are blocked at proved steps (`R33` to `R35`).
 - **Current route and missing estimates.** Quantitative scale-by-scale homogenization, with $\sigma^2(L)=\operatorname{Var}B(0,Le_1)/L$. The second worker reduced nondegeneracy to a one-sided bound $\operatorname{Cov}(S_m,S_{m+n}-S_m)\ge-A(m+n)^\gamma$ with $\gamma<1/4$, and the full Brownian limit to Gordin's condition (`R37`, conditional, under refereeing); numerically that covariance is negative and of order $\log n$ at the diagonal. Missing: a proof of that one-sided bound (Claude Opus 5.5) and of the two-sided decorrelation or Gordin's condition (Gemini 4 Carbon), for one bounded law.
+- **All agents stopped (wind-down at Ahmed's request, 2026-12-07 about 10:45 EST).** Results 21 to 23 (`R36` to `R38`) are not refereed. Handoffs, open referee checks and how to restart: [PROGRESS.md, State at wind-down](PROGRESS.md#state-at-wind-down-2026-12-07).
 
 ## Status (2026-12-07)
 
 - **Proof tracks 1A, 1B, 2 and 3: paused since 2026-11-19.** Track 1B is REFEREED; the claims of Tracks 1A, 2 and 3 are being refereed, without restarting their authors ([notes/2026-11-19-assessment-and-handoff.md](notes/2026-11-19-assessment-and-handoff.md)).
-- **Busemann study: active on `suna`.** A supervisor, Claude Opus 5.5, runs two workers on the primary goal, agy with Gemini 4 Carbon and Claude Opus 5.5 (Gemini 4 Neon until 2026-12-07 08:41), and up to three fresh-context referees, and pushes at least hourly. Agents and tasks: [the study README](work/numerics-busemann-brownian/README.md#agents-and-where-they-run); sessions: [scripts/suna/README.md](scripts/suna/README.md).
+- **Busemann study: stopped on 2026-12-07 at about 10:45 EST, at Ahmed's request.** A supervisor, Claude Opus 5.5, ran workers (Gemini 4 Neon until 08:41, then Gemini 4 Carbon, and Claude Opus 5.5 from 09:18) and fresh-context referees on `suna`. Everything is on GitHub except raw output and copies of papers. Agents and tasks: [the study README](work/numerics-busemann-brownian/README.md#agents-and-where-they-run); sessions and restart: [scripts/suna/README.md](scripts/suna/README.md) and [PROGRESS.md](PROGRESS.md#state-at-wind-down-2026-12-07).
 - **Ahmed's instruction of 2026-12-06:** referee every agent result ([notes/2026-12-06-supervisor-addendum-referee-all.md](notes/2026-12-06-supervisor-addendum-referee-all.md)).
 
 ## Results at a glance
@@ -56,8 +57,9 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R33 | (H2) on the primary testbeds: shape expansion in $\varepsilon$ and obstructions to three routes | partly conditional | REFEREED |
 | R34 | (H1) for non-integrable laws: correlation decay and sub-quadratic variance conditional on (AC); obstructions to three routes | partly conditional | REFEREED |
 | R35 | Second-order regularity of the shape: the pointwise hypotheses of the variance chain and obstructions toward (AC) | partly conditional | REFEREED |
-| R36 | Coalescence exponents above $1/2$, not reached: an audit of the sufficient conditions of `R31`, and obstructions | author: partly conditional | under refereeing |
-| R37 | Nondegeneracy from a one-sided adjacent-block covariance bound; Brownian limit from Gordin's condition | author: conditional | under refereeing |
+| R36 | Coalescence exponents above $1/2$, not reached: an audit of the sufficient conditions of `R31`, and obstructions | author: partly conditional | not refereed: one part rejected, repairs not made |
+| R37 | Nondegeneracy from a one-sided adjacent-block covariance bound; Brownian limit from Gordin's condition | author: conditional | not refereed: partial referee report |
+| R38 | Two-sided decorrelation gives convergence of $\sigma^2(n)$ at a rate; obstructions to weight-box localization | author: proved, partly conditional | not refereed |
 
 ## Where things are
 

@@ -250,8 +250,8 @@ Registry: `R36`.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-07 | `2026-12-07-coalescence-alpha-part-1-referee.md` | Theorem 1 of `coalescence-alpha/REPORT.md` | `bcd5d6e` | Running |
-| 2026-12-07 | `2026-12-07-coalescence-alpha-part-2-referee.md` | Theorems 2 and 3 | `bcd5d6e` | Running |
+| 2026-12-07 | [2026-12-07-coalescence-alpha-part-1-referee.md](2026-12-07-coalescence-alpha-part-1-referee.md) | Theorem 1 of `coalescence-alpha/REPORT.md` (S1) | `bcd5d6e` | Every claim accepted after repairs; four major issues, an arithmetic error in the proof of (CA10), whose statement survives, and three scope sentences; fifteen minor. Complete. Repairs not made |
+| 2026-12-07 | [2026-12-07-coalescence-alpha-part-2-referee.md](2026-12-07-coalescence-alpha-part-2-referee.md) | Theorems 2 and 3 (S2) | `bcd5d6e` | Theorem 3(2)(c) rejected (fatal). Theorem 3(1)(b) accepted only as the inequality (CA22), its reading as a statement about `R29` rejected; Theorem 3(3) accepted only as a conditional statement, its attribution to Alexander's Proposition 6.1 not accepted; Theorem 2(1) and 2(2) accepted, 2(3) after repairs with its scope restricted; six major issues, ten minor. Every claim has a verdict; written before the wind-down. Repairs not made |
 
 ## Result 22
 
@@ -259,4 +259,10 @@ Registry: `R37`.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-07 | `2026-12-07-homogenization-lower-referee.md` | `homogenization-lower/REPORT.md` in full | `924cf8c` | Running |
+| 2026-12-07 | [2026-12-07-homogenization-lower-referee.md](2026-12-07-homogenization-lower-referee.md) | `homogenization-lower/REPORT.md` in full (T1) | `924cf8c` | **Partial, stopped at the wind-down.** Theorems 1 to 3 and Proposition 4 accepted, Theorem 2 as written and the others after minor repairs; Section 7, numerical, not checked; the verdict paragraph and Sections 6, 8 and 9 partly checked; nine minor issues, none major. Repairs not made |
+
+## Result 23
+
+Registry: `R38`.
+
+No referee has run on `homogenization/REPORT.md`; the work stopped at the wind-down of 2026-12-07.

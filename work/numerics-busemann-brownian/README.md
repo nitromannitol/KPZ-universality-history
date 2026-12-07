@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Every agent result is refereed: 6, 7 and 9 to 20, some partly conditional, and so are the proved lemma of result 3, the conditional result 4 and the proved claims of result 5. The proved claims of result 8 are refereed too. Every agent result of the study has now been refereed, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Agent results 6, 7 and 9 to 20 are refereed, some partly conditional; results 21 to 23 are not, and so are the proved lemma of result 3, the conditional result 4 and the proved claims of result 5. The proved claims of result 8 are refereed too. Every agent result of the study has now been refereed, and so, from 2026-12-06, is every older agent claim. All agents stopped at the wind-down of 2026-12-07, about 10:45 EST, at Ahmed's request; see [PROGRESS.md](../../PROGRESS.md#state-at-wind-down-2026-12-07). Everything except raw simulation output and copies of papers is on GitHub.
 
 ## Agents and where they run
 
@@ -8,9 +8,9 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 
 | Agent | Where | Folder | Task | State |
 |---|---|---|---|---|
-| Supervisor: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-supervisor` | brief [notes/2026-12-06-suna-supervisor-brief.md](../../notes/2026-12-06-suna-supervisor-brief.md) | Runs the worker and the referees, keeps the READMEs current, commits and pushes | running |
-| Worker: agy, Gemini 4 Carbon (`gemini-4-carbon-high`), effort high | suna, tmux `lpp-carbon` | [`homogenization/`](neon-open-questions/homogenization/PROMPT.md) | Primary goal ([addendum](../../notes/2026-12-07-supervisor-addendum-primary-goal.md)): a Brownian limit of the Busemann process for one non-integrable law by quantitative scale-by-scale homogenization, steps 1, 2 and 4: the decorrelation $|\operatorname{Cov}(S_L,S'_L)|\le CL^{1-\delta}$ and its consequences | running since 2026-12-07 10:06 |
-| Worker: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-opus` | [`homogenization-lower/`](neon-open-questions/homogenization-lower/PROMPT.md) | Primary goal, step 3 of the scheme: $\operatorname{Var}B(0,ne_1)\ge cn$, or its failure, which would be a "no" through $\sigma_B=0$ | running since 2026-12-07 09:18 |
+| Supervisor: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-supervisor` | brief [notes/2026-12-06-suna-supervisor-brief.md](../../notes/2026-12-06-suna-supervisor-brief.md) | Runs the worker and the referees, keeps the READMEs current, commits and pushes | stopped at the wind-down, 2026-12-07 about 10:45 EST |
+| Worker: agy, Gemini 4 Carbon (`gemini-4-carbon-high`), effort high | suna, tmux `lpp-carbon` | [`homogenization/`](neon-open-questions/homogenization/PROMPT.md) | Primary goal ([addendum](../../notes/2026-12-07-supervisor-addendum-primary-goal.md)): a Brownian limit of the Busemann process for one non-integrable law by quantitative scale-by-scale homogenization, steps 1, 2 and 4: the decorrelation $|\operatorname{Cov}(S_L,S'_L)|\le CL^{1-\delta}$ and its consequences | stopped 2026-12-07 10:36 at the wind-down; handoff at the end of `homogenization/log.md`; result 23 |
+| Worker: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-opus` | [`homogenization-lower/`](neon-open-questions/homogenization-lower/PROMPT.md) | Primary goal, step 3 of the scheme: $\operatorname{Var}B(0,ne_1)\ge cn$, or its failure, which would be a "no" through $\sigma_B=0$ | stopped 2026-12-07 10:39 at the wind-down; handoff at the end of `homogenization-lower/log.md`; result 22 |
 | Worker, stopped for the primary goal | suna, tmux `lpp-carbon` | [`coalescence-alpha/`](neon-open-questions/coalescence-alpha/log.md) | A coalescence exponent above $1/2$; Neon from 07:58 to 08:41, then Carbon; handoff at the end of the log; result 21 | 2026-12-07 07:58 to 10:05 |
 | Worker, retired | suna, tmux `lpp-neon` | | agy, Gemini 4 Neon, effort xhigh: the worker of every finished task below; replaced by Carbon at Ahmed's request | until 2026-12-07 08:41 |
 | Worker, finished | | [`fixes-tracks/`](neon-open-questions/fixes-tracks/REPORT.md) | Fixes of every referee issue on `R5` to `R15`; `R5` to `R9` and `R13` now refereed | 2026-12-07 04:27 to 07:55 |
@@ -20,7 +20,7 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-s1`, `lpp-referee-s2`, `lpp-referee-t1` | [checks/](../../checks/README.md) | S1 and S2 on result 21; T1 on result 22, which serves the primary goal | running since 2026-12-07 10:06 and 10:25 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-s1`, `lpp-referee-s2`, `lpp-referee-t1` | [checks/](../../checks/README.md) | S1 and S2 on result 21; T1 on result 22, which serves the primary goal | stopped at the wind-down; S1 and S2 complete, T1 partial; reports in `checks/` |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -111,11 +111,14 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Referees: REFEREED 2026-12-07 after O1, O2 and a delta check ([checks](../../checks/README.md#result-20)).
     - Caveat: the shape regularity that every remaining route needs is a main target of `AGENTS.md`.
 21. **Proved by an agent, partly conditional; not refereed (`R36`).** No coalescence exponent above $1/4$ is reached. Claimed: an audit of the sufficient conditions of `R31`, Theorem 1(3), one of which holds at almost every direction, and obstructions to three routes toward an exponent above $1/2$ ([report](neon-open-questions/coalescence-alpha/REPORT.md)).
-    - Referees: S1 and S2 running ([checks](../../checks/README.md#result-21)).
+    - Referees: S1 and S2 reported; Theorem 3(2)(c) rejected (fatal), one fatal and ten major issues in all; repairs not made, stopped at the wind-down ([checks](../../checks/README.md#result-21)).
     - Caveat: some steps use the preprints arXiv:2611.33433v1 and arXiv:2507.08757v2.
 22. **Proved by an agent, conditional, with one proved lemma; not refereed (`R37`).** Nondegeneracy $\inf_n\operatorname{Var}S_n/n>0$ follows from a one-sided adjacent-block covariance bound (NC$_\gamma$) with $\gamma<1/4$ and one scale, which `R19` supplies at directions of curvature; the Brownian limit with $0<\sigma_B<\infty$ at the diagonal follows from Gordin's condition. Numerically the adjacent covariance is negative and of order $\log n$ at the diagonal ([report](neon-open-questions/homogenization-lower/REPORT.md)).
-    - Referees: T1 running ([checks](../../checks/README.md#result-22)).
+    - Referees: T1's report is partial, stopped at the wind-down: Theorems 1 to 3 and Proposition 4 accepted, nine minor repairs not made; Section 7 not checked ([checks](../../checks/README.md#result-22)).
     - Caveat: neither hypothesis is proved for any non-integrable law; directions of curvature exist only by arXiv:2611.33433v1.
+23. **Proved by an agent, partly conditional; not refereed (`R38`).** For stationary sequences, two-sided adjacent-block covariance decay gives convergence of $\sigma^2(n)$ at an algebraic rate, and covariance decay alone gives no Gaussian limit; for bounded laws $B(0,e_1)$ and $B(0,e_2)$ are not independent; localization bounds, conditional on (AC), and obstructions to weight-box homogenization with sublinear collar ([report](neon-open-questions/homogenization/REPORT.md)).
+    - Referees: none run; stopped at the wind-down ([checks](../../checks/README.md#result-23)).
+    - Caveat: no decorrelation bound is proved for any non-integrable law.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
 

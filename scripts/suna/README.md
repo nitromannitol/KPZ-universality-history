@@ -2,6 +2,8 @@
 
 From 2026-12-06 the agents of this repository run on `suna` in tmux, in the Dropbox copy `~/Dropbox/Curr_Projects/LPP`. A supervisor runs the workers and referees and pushes to GitHub. The supervisor's brief is [notes/2026-12-06-suna-supervisor-brief.md](../../notes/2026-12-06-suna-supervisor-brief.md), and the current agents and their tasks are listed in [work/numerics-busemann-brownian/README.md](../../work/numerics-busemann-brownian/README.md), section "Agents and where they run".
 
+**Wind-down, 2026-12-07.** All sessions were stopped at about 10:45 EST at Ahmed's request. The state, the handoffs and the commands to restart are in [PROGRESS.md](../../PROGRESS.md#state-at-wind-down-2026-12-07).
+
 ## Sessions
 
 | tmux session | Script | What it is |
