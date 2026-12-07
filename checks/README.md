@@ -17,7 +17,7 @@ Registry: `R5` to `R8`. Author paused since 2026-11-19; repairs by the worker.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-07 | `2026-12-07-track-1a-finite-scale-referee.md` | `finite-scale-curvature-variance.md`: Theorems 1 to 3 and Proposition 4, `R5` to `R7` | `780aace` | Running |
+| 2026-12-07 | [2026-12-07-track-1a-finite-scale-referee.md](2026-12-07-track-1a-finite-scale-referee.md) | `finite-scale-curvature-variance.md`: Theorems 1 to 3 and Proposition 4, `R5` to `R7` | `780aace` | Lemma 1.1, Theorems 1 to 3 and Proposition 4 accepted after repairs; seven major: a gap at Step 2 of Theorem 1, a wrong range, a base scale in Theorem 2, and the novelty claims; `R7` follows from known results for every $\eta\in(1/2,1)$; attribution rejected as written |
 | | | `fixed-direction-curvature.md`, `R8` | | Queued |
 
 ## Track 2
@@ -26,7 +26,7 @@ Registry: `R9` to `R12`. Author paused since 2026-11-19; repairs by the worker.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-07 | `2026-12-07-track-2-differentiability-referee.md` | `differentiability-modulus.md`, `R9` | `780aace` | Running |
+| 2026-12-07 | [2026-12-07-track-2-differentiability-referee.md](2026-12-07-track-2-differentiability-referee.md) | `differentiability-modulus.md`, `R9` | `780aace` | Qualitative differentiability accepted but known from `arXiv:2611.33433v1`, Theorem 2.1; the single-logarithm modulus rejected as stated, its constant false, accepted after repairs with a corrected constant, new as far as the referee found; eight major |
 | | | `concavity-modulus.md`, `R10`; `wandering-and-lower-bounds.md`, `R11` and `R12` | | Queued |
 
 ## Track 3
@@ -209,7 +209,7 @@ Registry: `R33`.
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-h2-testbed-part-1-referee.md](2026-12-07-h2-testbed-part-1-referee.md) | Theorems 1 and 2 of `h2-testbed/REPORT.md` | `8ff66d4` | Every claim accepted after repairs; one major issue, a step of Theorem 1(3) whose event does not force the stated sign; 14 issues |
 | 2026-12-07 | [2026-12-07-h2-testbed-part-2-referee.md](2026-12-07-h2-testbed-part-2-referee.md) | Theorems 3 and 4 | `8ff66d4` | Every claim accepted after repairs; two major issues, both on scope: the necessity, not sufficiency, of a concentration exponent in Theorem 3, and "all" inequalities in Theorem 4(1); 18 issues |
-| | `2026-12-07-h2-testbed-delta-check.md` | The repairs of L1 and L2 | `3beeb5f` | Queued |
+| 2026-12-07 | `2026-12-07-h2-testbed-delta-check.md` | The repairs of L1 and L2 | `1ed6d73` | Running |
 
 ## Result 19
 
@@ -219,7 +219,7 @@ Registry: `R34`.
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-h1-testbed-part-1-referee.md](2026-12-07-h1-testbed-part-1-referee.md) | Theorem 1 of `h1-testbed/REPORT.md`, conditional on (AC) | `f2aae22` | Every claim accepted after repairs; one major: the obstruction drawn from Theorem 1(4) is not proved as scoped; 16 issues |
 | 2026-12-07 | [2026-12-07-h1-testbed-part-2-referee.md](2026-12-07-h1-testbed-part-2-referee.md) | Theorems 2, 3 and 4, the obstructions | `f2aae22` | Every claim accepted after repairs; six major, on scope, a hidden reliance on the preprint, a heuristic stated as proved, and missing citations; 21 issues |
-| 2026-12-07 | `2026-12-07-h1-testbed-delta-check.md` | The repairs of M1 and M2 | `3beeb5f` | Running |
+| 2026-12-07 | [2026-12-07-h1-testbed-delta-check.md](2026-12-07-h1-testbed-delta-check.md) | The repairs of M1 and M2 | `3beeb5f` | Every claim stands; no major issue; eight minor repairs; `R34` REFEREED |
 
 ## Result 20
 
@@ -227,5 +227,5 @@ Registry: `R35`.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| | `2026-12-07-shape-ac-part-1-referee.md` | Theorems 1 and 2 of `shape-ac/REPORT.md` | `3beeb5f` | Queued |
-| | `2026-12-07-shape-ac-part-2-referee.md` | Theorems 3 and 4 | `3beeb5f` | Queued |
+| 2026-12-07 | `2026-12-07-shape-ac-part-1-referee.md` | Theorems 1 and 2 of `shape-ac/REPORT.md` | `1ed6d73` | Running |
+| 2026-12-07 | `2026-12-07-shape-ac-part-2-referee.md` | Theorems 3 and 4 | `1ed6d73` | Running |

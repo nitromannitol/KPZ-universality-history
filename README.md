@@ -18,11 +18,11 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R2 | Near-axis exit tail and $L^2$ endpoint-shift reduction in Gaussian LPP, without `(Curv)` | proved | REFEREED 2026-11-18 |
 | R3 | Single-time Ornstein–Uhlenbeck variance-overlap equivalence and layer-1 hypercontractivity | proved | REFEREED 2026-11-18 |
 | R4 | Zero-temperature Gaussian LPP Hessian formula, and OU against Bernoulli stretch scaling | proved | REFEREED 2026-11-18 |
-| R5 | Finite-resolution directed `CurvatureVariance` machine | author: proved | CLAIMED, under refereeing |
-| R6 | $O(\varepsilon^2)$ shape sandwich and variance power saving for $\mathrm{Exp}(1)+\varepsilon V$ | author: proved | CLAIMED, under refereeing |
-| R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | author: proved | CLAIMED, under refereeing |
+| R5 | Finite-resolution directed `CurvatureVariance` machine | author: proved | CLAIMED; accepted after repairs, repairs pending |
+| R6 | $O(\varepsilon^2)$ shape sandwich and variance power saving for $\mathrm{Exp}(1)+\varepsilon V$ | author: proved | CLAIMED; accepted after repairs, repairs pending |
+| R7 | Near-axis variance power saving for $1/2<\eta\le4/7$ | author: proved | CLAIMED; accepted, not new, repairs pending |
 | R8 | Min-plus switching formula and conditional Hölder-$C^1$ conversion | author: partly conditional | CLAIMED, referee queued |
-| R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | author: proved | CLAIMED, under refereeing |
+| R9 | $C^1$ shape function with modulus $\lvert h\rvert(\log(1/\lvert h\rvert))^{-\gamma_0}$ | author: proved | CLAIMED; accepted with a corrected constant, repairs pending |
 | R10 | Busemann uniqueness, a concavity lower bound and a road modulus | author: proved | CLAIMED, referee queued |
 | R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | author: proved | CLAIMED, referee queued |
 | R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | author: partly conditional | CLAIMED, referee queued |
@@ -47,7 +47,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R31 | Pimentel's duality for general weights; coalescence tail $r^{-1/4}\log r$ for adjacent cocycle geodesics | partly conditional | REFEREED |
 | R32 | `R16`, `R17`, `R18` and `R20` for perturbed exponential and Gaussian weights | partly conditional | REFEREED |
 | R33 | (H2) on the primary testbeds: shape expansion in $\varepsilon$ and obstructions to three routes | partly conditional | under refereeing |
-| R34 | (H1) for non-integrable laws: correlation decay and sub-quadratic variance conditional on (AC); obstructions to three routes | partly conditional | under refereeing |
+| R34 | (H1) for non-integrable laws: correlation decay and sub-quadratic variance conditional on (AC); obstructions to three routes | partly conditional | REFEREED |
 | R35 | Second-order regularity of the shape: weakest hypotheses for the variance chain and obstructions toward (AC) | partly conditional | under refereeing |
 
 ## Where things are
