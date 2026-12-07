@@ -121,3 +121,17 @@ All runs executed locally on `suna` under `nice -n 10` with `OMP_NUM_THREADS=8` 
   - Prediction 2B.2: **Confirmed** — minimum $\log_2$-ratios on $[N_1, N_3]$ are $+83.96$ ($L^2$) and $+41.33$ ($L^1$), strictly $> 0$.
   - Prediction 2B.3: **Dip bound confirmed; $10^{-10}$ threshold reached at $N_4$ rather than $N_3$** — at $N_1, N_2, N_3, N_4$, $\operatorname{Var}(S_{N_r}) \le 3\cdot 4^{\sqrt{\log_2 N_r}}$ holds everywhere, and $\log_2(\operatorname{Var}(S_{N_r}))/\log_2(N_r)$ equals $0.113$ ($N_1$), $7.77\times 10^{-3}$ ($N_2$, below $0.01$), $3.05\times 10^{-5}$ ($N_3$, since $2/65536 = 2^{-15}$), and $4.66\times 10^{-10}$ ($N_4$, below $10^{-9}$; mental arithmetic in the pre-registration shifted the $r=4$ scale to $r=3$).
 - **Exp 2C (Obstruction 5):** **Confirmed** — relative Martin error times $(\log(2/s))^2$ stabilizes smoothly at $0.0047$ ($\to \sigma_0/64 = 0.00451$), and after fixing floating-point precision loss at $K=10000$ via exact `Decimal` step accounting, the finite dyadic chain from $s_0 = 0$ to $s_J = 1$ achieves $\max_{0 \le r < J}(y_r\Delta_r/\sqrt{y_r}) = 0.4950, 0.4997, 0.4982 < 1.0$ for $K = 100, 1000, 10000$.
+
+
+## 2026-12-06 18:55 — Final report completion and audit
+
+1. Completed `REPORT.md` containing Verdict, Section 1 (setting and notation), Theorems 1 to 4 with full labeled and sourced proofs (26 consecutive equation tags `(BU1)` to `(BU26)`), "Where each part comes from" paragraphs, Section 6 ("Where a referee should push"), Section 7 (pre-registered numerical checks with Tables and Figures 1–2), and Section 8 ("What remains open").
+2. Extended `../sources.md` with newly checked locators in `cocycles.pdf`, `geodesics.pdf`, `adh_50years.pdf`, and `seppalainen_shen.pdf`.
+3. Verified `./reproduce.sh` end-to-end (< 4 seconds total wall time, `940K` total folder size), visually inspected `figures/fig1_unif_busemann.png` and `figures/fig2_obstructions.png`, and confirmed zero lint/style issues against `writing-style.md` and `PROMPT.md`.
+
+
+## 2026-12-06 19:02 — Supervisor delta-check repairs for `h2-only` and `power-variance`
+
+1. Applied remaining issues 1 and 2 from `checks/2026-12-06-h2-only-delta-check-2.md` to `../h2-only/REPORT.md` (lines 91 and 216 only) and appended them to `../h2-only/corrections-2026-12-06.txt` under `## Round 4, second delta check`.
+2. Applied remaining issues 1 to 10 from `checks/2026-12-06-power-variance-delta-check.md` to `../power-variance/REPORT.md` (lines 3, 180, 199, 204, 208, 216, 241, 248, 257, 267, 271, 275, and 287 only) and appended them to `../power-variance/corrections-2026-12-06.txt` under `## Round 3, delta check`.
+3. Also note for `busemann-upper/REPORT.md` (matching Referee D2 delta check issue 9): checked whether `busemann-upper/REPORT.md` uses the phrase "exact scopes" — let's check and make sure no evaluative phrasing remains there either.
