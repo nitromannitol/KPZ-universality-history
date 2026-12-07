@@ -9,11 +9,12 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Agent | Where | Folder | Task | State |
 |---|---|---|---|---|
 | Supervisor: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-supervisor` | brief [notes/2026-12-06-suna-supervisor-brief.md](../../notes/2026-12-06-suna-supervisor-brief.md) | Runs the worker and the referees, keeps the READMEs current, commits and pushes | running |
-| Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [h2-testbed/](neon-open-questions/h2-testbed/PROMPT.md) | First the referees' repairs to results 11, 12, 13 and 17; then (H2) for a primary testbed at fixed $\varepsilon$, the input the Brownian limit still lacks | running since 2026-12-07 00:57 |
+| Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [h1-testbed/](neon-open-questions/h1-testbed/PROMPT.md) | First the referees' repairs to results 3, 4, 5, 11, 12, 13 and 16; then (H1), or a weaker regularity hypothesis of `R17`, for one non-integrable law | running since 2026-12-07 01:57 |
+| Worker, finished task | suna | [h2-testbed/](neon-open-questions/h2-testbed/REPORT.md) | (H2) for a primary testbed at fixed $\varepsilon$ | finished 2026-12-07 01:50; result 18 |
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-f3`, `lpp-referee-k2`, `lpp-referee-k3` | [checks/](../../checks/README.md) | A final check of the last repairs to results 11, 12 and 13; K2 and K3 on the proved claims of results 3, 4 and 5. Queue: delta checks of results 8, 16 and 17 after their repairs; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:25 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d17`, `lpp-referee-d8`, `lpp-referee-l1` | [checks/](../../checks/README.md) | Delta checks of results 17 and 8; L1 on result 18. Queue: L2 on result 18; a check of the repairs to results 3, 4 and 5; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:56 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -45,10 +46,13 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
 2. **Numerical (`R22`).** The sign of $C(1)$ follows the shape of the density across 17 laws, negative for log-concave and positive for log-convex densities on $(0,\infty)$, but not on bounded supports; for Bernoulli($p$), $\sigma_B^2/\operatorname{Var}I_0$ falls to about $0.011$ at $p=0.7$, just below $p_c\approx0.7055$ ([busemann_light_tails.md](busemann_light_tails.md), items 6 and 7; figures 7 and 8).
    - Not refereed.
 3. **Numerical, with one proved lemma (`R23`).** For heavy tails the dividing line is $s^5\bar F(s)\to0$, not $\mathbb E w^5<\infty$: $G_n$ grows like $n^{(5-\alpha)/3}$ for a tail $s^{-\alpha}$, and, by an elementary proof, $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$ ([kpz_threshold_numerics.md](kpz_threshold_numerics.md); figures 9 to 13).
+    - Referees: the lemma is REFEREED 2026-12-07, two minor repairs pending ([checks](../../checks/README.md#result-3)).
    - Not refereed. Caveat: lognormal laws are long crossovers; at the exact $s^{-5}$ tail $G_n$ stays near $0.30$ out to $n=32768$.
 4. **Conditional (`R24`).** At $\alpha=5$, a one-point law other than Tracy-Widom follows from a two-leg lower bound that is not proved ([kpz_threshold_numerics.md](kpz_threshold_numerics.md), Section 5; [astra_plan_kpz_threshold.md](astra_plan_kpz_threshold.md), Section B).
+    - Referees: K3 accepts the conditional statement after repairs, one major: its hypothesis must be stated exactly; the plan's thirteen proved statements are accepted ([checks](../../checks/README.md#result-4)).
    - Not refereed.
 5. **Numerical (`R25`).** For the exact $s^{-5}$ tail, $C(k)/C(0)\approx0.032/k$ over lags $16$ to $256$, which would give $\operatorname{Var}B((0,0),(n,0))\sim n\log n$; for the $s^{-6}$ tail $C(k)$ decays to $0$ ([codex-universality/REPORT.md](codex-universality/REPORT.md), Section A).
+    - Referees: the proved claims of Sections A and C are REFEREED 2026-12-07, eleven minor repairs pending ([checks](../../checks/README.md#result-5)).
    - Not refereed.
 6. **Proved by an agent; REFEREED 2026-12-05 (`R26`).** Laws whose maximum carries mass $p\geq p_c$ break KPZ scaling on the diagonal with all moments finite: for $p>p_c$ the Busemann variance stays bounded, and at $p=p_c$ an explicit law has bounded Busemann variance at a diagonal on no flat edge ([codex-universality/REPORT.md](codex-universality/REPORT.md), Section B).
    - Referees: accepted at `6368072` after two rounds of repairs ([checks](../../checks/README.md#result-6)).
@@ -57,6 +61,7 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
    - Referees: accepted after three delta checks ([checks](../../checks/README.md#result-7)).
    - Caveat: the Busemann limit exists for laws bounded below with a moment above 4 by the version 1 preprint arXiv:2611.33433v1; for Gaussian weights referee G1 of result 15 accepted it at differentiability directions, and result 15 is not yet refereed.
 8. **Numerical, from the same report (`R27`).** Spreading a top atom over width $\varepsilon$ gives $\sigma_B^2\approx0.23\,\varepsilon^2$; the law of $1-U^{20}$ has a plateau $\sigma_B^2\approx8.6\times10^{-8}$, $61$ standard errors above zero; the two-leg probabilities of result 4 stay near $0.75$ and $0.93$ out to $n=4096$ ([neon-open-questions/REPORT.md](neon-open-questions/REPORT.md)).
+    - Referees: K1 accepts Propositions 1.3 and 2.1 after repairs, four major; a delta check is running ([checks](../../checks/README.md#result-8)).
    - Not refereed.
 9. **Conditional, proved by an agent; REFEREED 2026-12-06 (`R17`).** For bounded nondegenerate laws on the diagonal, the Peligrad–Utev condition (H1) and a lower bound of order $m^{1/3}$ on how far the point-to-line passage time falls below its linear centering (H2) give the Brownian limit with $\sigma_B\ge(c_0/C_{\mathrm{BM}})^{3/4}\kappa^{1/4}>0$ ([brownian-limit/REPORT.md](neon-open-questions/brownian-limit/REPORT.md), Theorem 2).
    - Referees: accepted after two delta checks ([checks](../../checks/README.md#result-9)).
@@ -87,6 +92,10 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
 17. **Proved by an agent, partly conditional; not refereed (`R32`).** The refereed bounded-weight results `R16`, `R17`, `R18` and `R20` carried to the primary testbeds of `AGENTS.md`: `R16` for Testbeds 1B and 2, `R20`, Theorems 1 and 2, for all three, unconditionally, and `R17` and `R18` under their hypotheses, with the steps that fail listed ([testbeds-refereed/REPORT.md](neon-open-questions/testbeds-refereed/REPORT.md)).
     - Referees: J1 and J2 accept every section after repairs, three issues major, all on labels; a delta check follows ([checks](../../checks/README.md#result-17)).
     - Caveat: (H2) is not proved for any testbed; some parts at every interior direction rest on arXiv:2611.33433v1.
+
+18. **Proved by an agent, partly conditional; not refereed (`R33`).** (H2) is not reached for any primary testbed. Proved instead: for Testbeds 1A and 1B the shift $\phi(\varepsilon)$ of the diagonal shape is convex with two-sided quadratic bounds, every comparison with an affine exponential law from above fails beyond $m\asymp\varepsilon^{-3}$, and each of the three routes tried fails at a named step ([h2-testbed/REPORT.md](neon-open-questions/h2-testbed/REPORT.md)).
+    - Referees: L1 checking Theorems 1 and 2, L2 queued ([checks](../../checks/README.md#result-18)).
+    - Caveat: (H2), needed by `R17` for the Brownian limit, stays open.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
 
