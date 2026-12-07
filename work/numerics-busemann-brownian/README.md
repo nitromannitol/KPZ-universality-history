@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Eleven agent results are refereed: 6, 7, 9 to 17, some partly conditional, and so are the proved lemma of result 3 and the proved claims of result 5. Result 18 and the proved claims of results 4 and 8 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Eleven agent results are refereed: 6, 7, 9 to 17, some partly conditional, and so are the proved lemma of result 3, the conditional result 4 and the proved claims of result 5. Results 18 and 19 and the proved claims of result 8 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
 
 ## Agents and where they run
 
@@ -9,12 +9,13 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Agent | Where | Folder | Task | State |
 |---|---|---|---|---|
 | Supervisor: Claude Opus 5.5, effort xhigh | suna, tmux `lpp-supervisor` | brief [notes/2026-12-06-suna-supervisor-brief.md](../../notes/2026-12-06-suna-supervisor-brief.md) | Runs the worker and the referees, keeps the READMEs current, commits and pushes | running |
-| Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [h1-testbed/](neon-open-questions/h1-testbed/PROMPT.md) | First the referees' repairs to results 3, 4, 5, 11, 12, 13 and 16; then (H1), or a weaker regularity hypothesis of `R17`, for one non-integrable law | running since 2026-12-07 01:57 |
+| Worker: agy, Gemini 4 Neon, effort xhigh | suna, tmux `lpp-neon` | [shape-ac/](neon-open-questions/shape-ac/PROMPT.md) | Condition (AC), or one direction of two-sided quadratic contact, for the shape of one non-integrable law; the referees' repairs as they appear | running since 2026-12-07 03:00 |
+| Worker, finished task | suna | [h1-testbed/](neon-open-questions/h1-testbed/REPORT.md) | (H1) or a weaker regularity hypothesis for one non-integrable law | finished 2026-12-07 02:45; result 19 |
 | Worker, finished task | suna | [h2-testbed/](neon-open-questions/h2-testbed/REPORT.md) | (H2) for a primary testbed at fixed $\varepsilon$ | finished 2026-12-07 01:50; result 18 |
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d8`, `lpp-referee-l2`, `lpp-referee-d345` | [checks/](../../checks/README.md) | Delta check of result 8; L2 on result 18; a delta check of the repairs to results 3, 4 and 5. Queue: a delta check of result 18; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:56 and 02:25 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d8`, `lpp-referee-l2`, `lpp-referee-m1` | [checks/](../../checks/README.md) | Delta check of result 8; L2 on result 18; M1 on result 19. Queue: M2 on result 19; delta checks of results 18 and 19; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:56, 02:25 and 02:58 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -46,13 +47,13 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
 2. **Numerical (`R22`).** The sign of $C(1)$ follows the shape of the density across 17 laws, negative for log-concave and positive for log-convex densities on $(0,\infty)$, but not on bounded supports; for Bernoulli($p$), $\sigma_B^2/\operatorname{Var}I_0$ falls to about $0.011$ at $p=0.7$, just below $p_c\approx0.7055$ ([busemann_light_tails.md](busemann_light_tails.md), items 6 and 7; figures 7 and 8).
    - Not refereed.
 3. **Numerical, with one proved lemma (`R23`).** For heavy tails the dividing line is $s^5\bar F(s)\to0$, not $\mathbb E w^5<\infty$: $G_n$ grows like $n^{(5-\alpha)/3}$ for a tail $s^{-\alpha}$, and, by an elementary proof, $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$ ([kpz_threshold_numerics.md](kpz_threshold_numerics.md); figures 9 to 13).
-    - Referees: the lemma is REFEREED 2026-12-07, two minor repairs pending ([checks](../../checks/README.md#result-3)).
+    - Referees: the lemma is REFEREED 2026-12-07 after K3 and a delta check ([checks](../../checks/README.md#result-3)).
    - Not refereed. Caveat: lognormal laws are long crossovers; at the exact $s^{-5}$ tail $G_n$ stays near $0.30$ out to $n=32768$.
 4. **Conditional (`R24`).** At $\alpha=5$, a one-point law other than Tracy-Widom follows from a two-leg lower bound that is not proved ([kpz_threshold_numerics.md](kpz_threshold_numerics.md), Section 5; [astra_plan_kpz_threshold.md](astra_plan_kpz_threshold.md), Section B).
-    - Referees: K3 accepts the conditional statement after repairs, one major: its hypothesis must be stated exactly; the plan's thirteen proved statements are accepted ([checks](../../checks/README.md#result-4)).
+    - Referees: REFEREED 2026-12-07, conditional on (KT1), after K3 and a delta check ([checks](../../checks/README.md#result-4)).
    - Not refereed.
 5. **Numerical (`R25`).** For the exact $s^{-5}$ tail, $C(k)/C(0)\approx0.032/k$ over lags $16$ to $256$, which would give $\operatorname{Var}B((0,0),(n,0))\sim n\log n$; for the $s^{-6}$ tail $C(k)$ decays to $0$ ([codex-universality/REPORT.md](codex-universality/REPORT.md), Section A).
-    - Referees: the proved claims of Sections A and C are REFEREED 2026-12-07, eleven minor repairs pending ([checks](../../checks/README.md#result-5)).
+    - Referees: the proved claims of Sections A and C are REFEREED 2026-12-07 after K2 and a delta check ([checks](../../checks/README.md#result-5)).
    - Not refereed.
 6. **Proved by an agent; REFEREED 2026-12-05 (`R26`).** Laws whose maximum carries mass $p\geq p_c$ break KPZ scaling on the diagonal with all moments finite: for $p>p_c$ the Busemann variance stays bounded, and at $p=p_c$ an explicit law has bounded Busemann variance at a diagonal on no flat edge ([codex-universality/REPORT.md](codex-universality/REPORT.md), Section B).
    - Referees: accepted at `6368072` after two rounds of repairs ([checks](../../checks/README.md#result-6)).
@@ -96,6 +97,10 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
 18. **Proved by an agent, partly conditional; not refereed (`R33`).** (H2) is not reached for any primary testbed. Proved instead: for Testbeds 1A and 1B the shift $\phi(\varepsilon)$ of the diagonal shape is convex with two-sided quadratic bounds, every comparison with an affine exponential law from above fails beyond $m\asymp\varepsilon^{-3}$, and each of the three routes tried fails at a named step ([h2-testbed/REPORT.md](neon-open-questions/h2-testbed/REPORT.md)).
     - Referees: L1 accepted Theorems 1 and 2 after repairs, one major; L2 is checking Theorems 3 and 4 ([checks](../../checks/README.md#result-18)).
     - Caveat: (H2), needed by `R17` for the Brownian limit, stays open.
+
+19. **Proved by an agent, partly conditional; not refereed (`R34`).** (H1) is not reached for any non-integrable law. Conditional on (AC), that the curvature measure of the shape has a nonzero absolutely continuous part, the increments have correlations $O(k^{-1/4+o(1)})$ and $\operatorname{Var}S_n=O(n^{7/4+o(1)})$ at almost every direction where its density is positive, without `arXiv:2611.33433v1`; three other routes fail at named steps ([h1-testbed/REPORT.md](neon-open-questions/h1-testbed/REPORT.md)).
+    - Referees: M1 checking Theorem 1, M2 queued ([checks](../../checks/README.md#result-19)).
+    - Caveat: (AC) is not known for any non-integrable law; with `R19`, Theorem 3, it would give the power-law variance lower bound for every large $n$.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.
 

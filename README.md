@@ -36,9 +36,9 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R20 | Non-random fluctuations: power law near directions of curvature, divergence at every interior direction | partly conditional, uses arXiv:2611.33433v1 | REFEREED 2026-12-06 |
 | R21 | Light-tailed laws: Brownian Busemann limit with law-dependent diffusivity, correlations $-ck^{-2}$ | numerical | not refereed; numerics are not refereed as proofs |
 | R22 | Sign of $C(1)$ follows log-concavity of the density; Bernoulli diffusivity collapses near $p_c$ | numerical | not refereed |
-| R23 | Heavy tails: KPZ dividing line $s^5\bar F(s)\to0$; lemma $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$ | numerical, with one proved lemma | lemma REFEREED 2026-12-07, two minor repairs pending |
-| R24 | At $\alpha=5$, a non-Tracy–Widom one-point law from an unproved two-leg bound | conditional | under refereeing: K3 accepted after repairs, one major |
-| R25 | At the $s^{-5}$ tail, $C(k)/C(0)\approx0.032/k$; dependence and universality | numerical; proved claims of Sections A and C | proved claims REFEREED 2026-12-07, eleven minor repairs pending |
+| R23 | Heavy tails: KPZ dividing line $s^5\bar F(s)\to0$; lemma $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$ | numerical, with one proved lemma | lemma REFEREED 2026-12-07 |
+| R24 | At $\alpha=5$, a non-Tracy–Widom one-point law from an unproved two-leg bound | conditional | REFEREED 2026-12-07 |
+| R25 | At the $s^{-5}$ tail, $C(k)/C(0)\approx0.032/k$; dependence and universality | numerical; proved claims of Sections A and C | proved claims REFEREED 2026-12-07 |
 | R26 | A top atom of mass $p\ge p_c$ breaks KPZ scaling on the diagonal with all moments finite | proved | REFEREED 2026-12-05 |
 | R27 | Spread top atoms, positive plateau for $1-U^{20}$, two-leg probabilities; Proposition 1.3 and Section 2 | numerical; proved claims | proved claims under refereeing: K1 accepted after repairs, four major; delta check running |
 | R28 | Sharper two-scale bounds; power law for every large $n$ under weaker upper hypotheses | partly conditional | REFEREED |
@@ -47,6 +47,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R31 | Pimentel's duality for general weights; coalescence tail $r^{-1/4}\log r$ for adjacent cocycle geodesics | partly conditional | REFEREED |
 | R32 | `R16`, `R17`, `R18` and `R20` for perturbed exponential and Gaussian weights | partly conditional | REFEREED |
 | R33 | (H2) on the primary testbeds: shape expansion in $\varepsilon$ and obstructions to three routes | partly conditional | under refereeing |
+| R34 | (H1) for non-integrable laws: correlation decay and sub-quadratic variance conditional on (AC); obstructions to three routes | partly conditional | under refereeing |
 
 ## Where things are
 
@@ -90,4 +91,4 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 Numerics are sanity checks and falsification tools, never proofs.
 
 - **Tracy–Widom GUE in exponential LPP and exponential FPP, 2026-12-04, finished.** In exponential LPP the Kolmogorov–Smirnov distance to $F_2$ falls at the proved rate $n^{-2/3}$; in exponential FPP the standardized skewness moves toward that of $-\mathrm{TW}_{\mathrm{GUE}}$ out to $n=1024$, without settling the limit ([work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md)).
-- **Busemann increments and the heavy-tail threshold for KPZ scaling, 2026-12, active.** Numerical results `R21` to `R25` and `R27`, and agent proofs `R16` to `R20`, `R26` and `R28` to `R33` ([work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md)).
+- **Busemann increments and the heavy-tail threshold for KPZ scaling, 2026-12, active.** Numerical results `R21` to `R25` and `R27`, and agent proofs `R16` to `R20`, `R26` and `R28` to `R34` ([work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md)).
