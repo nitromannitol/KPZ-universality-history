@@ -1,6 +1,6 @@
 # Busemann increments and point-to-point fluctuations of planar LPP, by weight law
 
-**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Ten agent results are refereed: 6, 7, 9 to 16, some partly conditional, and so are the proved lemma of result 3 and the proved claims of result 5. Results 17 and 18 and the proved claims of results 4 and 8 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
+**Status, 2026-12-07.** Numerical and heuristic, with one elementary proved lemma. Eleven agent results are refereed: 6, 7, 9 to 17, some partly conditional, and so are the proved lemma of result 3 and the proved claims of result 5. Result 18 and the proved claims of results 4 and 8 are under refereeing, and so, from 2026-12-06, is every older agent claim. Everything except raw simulation output is on GitHub.
 
 ## Agents and where they run
 
@@ -14,7 +14,7 @@ Since 2026-12-06 the agents of this study run on `suna`, under a supervisor ([sc
 | Worker, finished task | suna | [fixes/](neon-open-questions/fixes/REPORT.md) | Fix every mistake the referees found, by proof or counterexample | 2026-12-06 22:15 to 2026-12-07 00:50 |
 | Worker, finished task | suna | [testbeds-refereed/](neon-open-questions/testbeds-refereed/REPORT.md) | `R16`, `R17`, `R18` and `R20` for the primary testbeds | finished 2026-12-07 00:15; result 17 |
 | Worker, finished task | suna | [coalescence-exit/](neon-open-questions/coalescence-exit/REPORT.md) | A coalescence exponent above $1/2$ for adjacent cocycle geodesics | finished 2026-12-06 21:53; result 16 |
-| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d17`, `lpp-referee-d8`, `lpp-referee-l1` | [checks/](../../checks/README.md) | Delta checks of results 17 and 8; L1 on result 18. Queue: L2 on result 18; a check of the repairs to results 3, 4 and 5; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:56 |
+| Referees: Claude Opus 5.5, effort xhigh, fresh context, up to three at once | suna, tmux `lpp-referee-d8`, `lpp-referee-l2`, `lpp-referee-d345` | [checks/](../../checks/README.md) | Delta check of result 8; L2 on result 18; a delta check of the repairs to results 3, 4 and 5. Queue: a delta check of result 18; then Tracks 1A, 2 and 3 | running since 2026-12-07 01:56 and 02:25 |
 | Worker, finished task | suna | [perturbed-exp/](neon-open-questions/perturbed-exp/REPORT.md) | `R19` for the primary testbeds of `AGENTS.md` | finished 2026-12-06 20:15; result 15 |
 | Worker, finished task | suna | [busemann-upper/](neon-open-questions/busemann-upper/REPORT.md) | Upper bounds on the Busemann variance | finished 2026-12-06 19:02; result 14 |
 | Worker, finished task | suna | [all-n-variance/](neon-open-questions/all-n-variance/REPORT.md) | Removing the subsequence from result 11 | finished 2026-12-06 17:25; result 13 |
@@ -89,12 +89,12 @@ Each item gives its `R` number in [RESULTS.md](../../RESULTS.md), the claim, its
     - Referees: REFEREED 2026-12-07 after I1, I2 and a delta check; the rejected obstructions are now Proposition 5.1, proved, and Remark 5.2, heuristic; sixteen minor repairs pending ([checks](../../checks/README.md#result-16)).
     - Caveat: the exponent $1/2$ that result 14 needs is not reached; `R14` of Track 3, unrefereed, claims a similar tail.
 
-17. **Proved by an agent, partly conditional; not refereed (`R32`).** The refereed bounded-weight results `R16`, `R17`, `R18` and `R20` carried to the primary testbeds of `AGENTS.md`: `R16` for Testbeds 1B and 2, `R20`, Theorems 1 and 2, for all three, unconditionally, and `R17` and `R18` under their hypotheses, with the steps that fail listed ([testbeds-refereed/REPORT.md](neon-open-questions/testbeds-refereed/REPORT.md)).
-    - Referees: J1 and J2 accept every section after repairs, three issues major, all on labels; a delta check follows ([checks](../../checks/README.md#result-17)).
+17. **Proved by an agent, partly conditional; REFEREED (`R32`).** The refereed bounded-weight results `R16`, `R17`, `R18` and `R20` carried to the primary testbeds of `AGENTS.md`: `R16` for Testbeds 1B and 2, `R20`, Theorems 1 and 2, for all three, unconditionally, and `R17` and `R18` under their hypotheses, with the steps that fail listed ([testbeds-refereed/REPORT.md](neon-open-questions/testbeds-refereed/REPORT.md)).
+    - Referees: REFEREED 2026-12-07 after J1, J2 and a delta check; four minor repairs pending ([checks](../../checks/README.md#result-17)).
     - Caveat: (H2) is not proved for any testbed; some parts at every interior direction rest on arXiv:2611.33433v1.
 
 18. **Proved by an agent, partly conditional; not refereed (`R33`).** (H2) is not reached for any primary testbed. Proved instead: for Testbeds 1A and 1B the shift $\phi(\varepsilon)$ of the diagonal shape is convex with two-sided quadratic bounds, every comparison with an affine exponential law from above fails beyond $m\asymp\varepsilon^{-3}$, and each of the three routes tried fails at a named step ([h2-testbed/REPORT.md](neon-open-questions/h2-testbed/REPORT.md)).
-    - Referees: L1 checking Theorems 1 and 2, L2 queued ([checks](../../checks/README.md#result-18)).
+    - Referees: L1 accepted Theorems 1 and 2 after repairs, one major; L2 is checking Theorems 3 and 4 ([checks](../../checks/README.md#result-18)).
     - Caveat: (H2), needed by `R17` for the Brownian limit, stays open.
 
 So far no failure has been found for laws with $s^5\bar F(s)\to0$ and no atom of mass at least $p_c$ at the top of the support.

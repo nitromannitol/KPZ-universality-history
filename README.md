@@ -45,7 +45,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R29 | Power law for every large $n$ from a coalescence exponent above $1/2$ | partly conditional | REFEREED |
 | R30 | `R19` for perturbed exponential and Gaussian weights; Busemann limits for Gaussian weights | proved, uses arXiv:2611.33433v1 | REFEREED |
 | R31 | Pimentel's duality for general weights; coalescence tail $r^{-1/4}\log r$ for adjacent cocycle geodesics | partly conditional | REFEREED |
-| R32 | `R16`, `R17`, `R18` and `R20` for perturbed exponential and Gaussian weights | partly conditional | under refereeing |
+| R32 | `R16`, `R17`, `R18` and `R20` for perturbed exponential and Gaussian weights | partly conditional | REFEREED |
 | R33 | (H2) on the primary testbeds: shape expansion in $\varepsilon$ and obstructions to three routes | partly conditional | under refereeing |
 
 ## Where things are

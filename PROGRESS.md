@@ -2,11 +2,11 @@
 
 Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
 
-## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 02:00 EST)
+## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 02:30 EST)
 
-- **Running.** Three referees since 01:56: delta checks of result 17 (`R32`) and of the proved claims of result 8 (`R27`), and L1 on result 18 (`R33`). Worker `lpp-neon` on [h1-testbed/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/h1-testbed/PROMPT.md): the referees' repairs to results 3, 4, 5, 11, 12, 13 and 16, then (H1) for one non-integrable law.
+- **Running.** Three referees: a delta check of the proved claims of result 8 (`R27`) since 01:56; L2 on result 18 (`R33`) and a delta check of the repairs to results 3, 4 and 5 since 02:25. Worker `lpp-neon` on [h1-testbed/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/h1-testbed/PROMPT.md): (H1) for one non-integrable law, after the repairs of results 17 and 18.
 - **Next, up to three referees at once ([addendum](notes/2026-12-06-supervisor-addendum-referee-all.md)).** I1 and I2 on result 16 (`R31`), briefs ready; a delta check of result 15 after G2's repairs; delta checks after F2, H1 and H2; then the older study claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3.
-- **Refereed.** `R16` to `R20` and `R26` on 2026-12-06; `R29` (result 14, partly conditional), `R30` (result 15, `R19` for perturbed exponential and Gaussian weights) `R28` (result 13, partly conditional) `R31` (result 16, partly conditional), the lemma of `R23` and the proved claims of `R25` on 2026-12-07; minor repairs pending are noted in RESULTS.md.
+- **Refereed.** `R16` to `R20` and `R26` on 2026-12-06; `R29` (result 14, partly conditional), `R30` (result 15, `R19` for perturbed exponential and Gaussian weights) `R28` (result 13, partly conditional) `R31` (result 16, partly conditional), `R32` (result 17, the refereed results on the primary testbeds), the lemma of `R23` and the proved claims of `R25` on 2026-12-07; minor repairs pending are noted in RESULTS.md.
 - **Under refereeing.** Result 13, sharper two-scale bounds; result 14, the power law for every large $n$ from a coalescence exponent above $1/2$; result 15, `R19` for perturbed exponential and Gaussian weights. Referee G1 accepted in result 15 that Busemann limits exist for Gaussian weights without a lower bound, by arXiv:1908.09040v3, Theorem A.1(l); once refereed, this removes the Gaussian caveat on `R16` and `R17`.
 - **Still open.** An unconditional Brownian limit, or a power-law Busemann variance for every large $n$, for any non-integrable law. Both now reduce to (H2), to an upper bound (U1) or (U2), or to a coalescence exponent above $1/2$.
 - **Side remark from referee D1, not checked.** Newman and Piza's Theorem 7 with result 11 should give $\operatorname{Var}G_{0,\lfloor n\xi_*\rfloor}\ge cn^{1/4}$ at directions of curvature; `R12`, from Track 2 and unrefereed, claims something close.
@@ -50,14 +50,15 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 16, `R31` | Obstructions 4 and 5 stated as proved; they are heuristic (I2, major) | partly fixed: replaced by Proposition 5.1, proved, and Remark 5.2, labeled heuristic; accepted |
 | 16, `R31` | False independence step at line 124, used by Theorem 3 (I2, major) | fixed; accepted |
 | 16, `R31` | (CE8) and (CE11) unattributed; they are Alevy and Krishnan, Lemma 3.1 (I2, major) | attribution corrected; accepted |
-| 17, `R32` | "Proved unconditionally" on sets of directions not known to be nonempty without the preprint (J1, major) | repair written, under check |
-| 17, `R32` | Theorem 6 and Section 4 labeled "proved unconditionally" beyond what holds (J2, two major) | repair written, under check |
+| 17, `R32` | "Proved unconditionally" on sets of directions not known to be nonempty without the preprint (J1, major) | fixed; accepted by the delta check |
+| 17, `R32` | Theorem 6 and Section 4 labeled "proved unconditionally" beyond what holds (J2, two major) | fixed; accepted by the delta check |
 | 8, `R27` | Proposition 1.3 unattributed: it is the proof of Bates and Chatterjee, Theorem 3.6 (K1, major) | repair written, under check |
 | 8, `R27` | KPZ scaling relation cited beyond the theorems (K1, major) | repair written, under check |
 | 8, `R27` | Proposition 2.1(2): quantifiers, the subsequence depends on $a$ (K1, major) | repair written, under check |
 | 8, `R27` | Audit sentence: H1 is proved for a non-integrable law (K1, major) | repair written, under check |
-| 4, `R24` | Hypothesis of the conditional one-point statement given in words with two readings (K3, major) | open, repair queued |
-| 4, `R24` | Two statements of the plan labeled proved are citations or mixed (K3) | open, repair queued |
+| 4, `R24` | Hypothesis of the conditional one-point statement given in words with two readings (K3, major) | repair written, under check |
+| 4, `R24` | Two statements of the plan labeled proved are citations or mixed (K3) | repair written, under check |
+| 18, `R33` | Theorem 1(3), Step 5: the event does not force the stated sign (L1, major) | open, fix queued |
 
 - **Note.** The Claude login on suna expires around 2026-12-08; it needs `/login` before then, or the supervisor and referees stop.
 
@@ -180,3 +181,5 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **01:25 EST:** a final check of results 11, 12 and 13 at `3045178`, and K2 and K3 on the proved claims of results 3, 4 and 5 at `3bfbca1`, launched. Worker sent J2's and K1's issues.
 - **01:30 to 01:50 EST: Five referee reports.** The final checks of results 11, 12 and 13 accept every repair, result 12's two major fixes included; only minor repairs remain. K2 accepts all thirteen proved or conditional claims of Sections A and C of the universality report, eleven minor repairs: the proved claims of `R25` REFEREED. K3 accepts the threshold lemma of `R23`, REFEREED, and all thirteen statements the plan labels proved; the conditional one-point statement of `R24` is accepted after repairs, one major: its hypothesis must be stated exactly.
 - **01:50 EST: Worker finished the (H2) task** (result 18, `R33`, unrefereed): (H2) not reached; a shape expansion and proved obstructions to all three routes. **01:56 EST:** delta checks of results 17 and 8 and L1 on result 18 launched at `8ff66d4`. **01:57 EST:** worker sent [h1-testbed/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/h1-testbed/PROMPT.md): the repairs first, including those to results 3, 4 and 5 in place of their authors, then (H1).
+- **02:00 to 02:20 EST: Two referees finished.** The delta check of result 17 accepts every claim with four minor repairs: `R32` REFEREED, the refereed results `R16`, `R17`, `R18` and `R20` carried to the primary testbeds of `AGENTS.md` under their hypotheses. L1 accepts Theorems 1 and 2 of result 18 after repairs, one major. The worker finished the repairs to results 3, 4, 5, 11, 12, 13 and 16 and is on (H1). Frozen at `1f12370`.
+- **02:25 EST:** L2 on result 18 and a delta check of the repairs to results 3, 4 and 5 launched. Worker sent the repairs of results 17 and 18.

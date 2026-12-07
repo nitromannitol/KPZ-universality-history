@@ -18,6 +18,7 @@ Registry: `R23`. Its numerical claims are not refereed as proofs.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-kpz-threshold-referee.md](2026-12-07-kpz-threshold-referee.md) | The lemma of `kpz_threshold_numerics.md` that $\Pi_n\to0$ if and only if $s^5\bar F(s)\to0$; with result 4 | `3bfbca1` | Lemma accepted, two minor repairs; `R23` lemma REFEREED |
+| 2026-12-07 | `2026-12-07-results-3-4-5-delta-check.md` | The repairs to results 3, 4 and 5, made by the worker in place of their authors | `1f12370` | Running |
 
 ## Result 4
 
@@ -26,6 +27,7 @@ Registry: `R24`.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-kpz-threshold-referee.md](2026-12-07-kpz-threshold-referee.md) | Section 5 of `kpz_threshold_numerics.md` and the statements labeled proved in `astra_plan_kpz_threshold.md`; with result 3 | `3bfbca1` | All thirteen statements of the plan accepted, two with wrong labels; the conditional statement accepted after repairs, one major: its hypothesis must be stated exactly |
+| 2026-12-07 | `2026-12-07-results-3-4-5-delta-check.md` | The repairs to results 3, 4 and 5, made by the worker in place of their authors | `1f12370` | Running |
 
 ## Result 5
 
@@ -34,6 +36,7 @@ Registry: `R25`. Its numerical claims are not refereed as proofs.
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-codex-universality-AC-referee.md](2026-12-07-codex-universality-AC-referee.md) | The proved and conditional claims of Sections A and C of `codex-universality/REPORT.md` | `3bfbca1` | All thirteen claims accepted, several after repairs; every numerical statement labeled; eleven minor repairs; proved claims of `R25` REFEREED |
+| 2026-12-07 | `2026-12-07-results-3-4-5-delta-check.md` | The repairs to results 3, 4 and 5, made by the worker in place of their authors | `1f12370` | Running |
 
 ## Result 6
 
@@ -167,7 +170,7 @@ Registry: `R32`.
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-06-testbeds-refereed-part-1-referee.md](2026-12-06-testbeds-refereed-part-1-referee.md) | Sections 1 to 3 of `testbeds-refereed/REPORT.md`: `R16` and `R20` on the testbeds | `9992d8f` | Every claim accepted after repairs; one major issue, "proved unconditionally" on sets of directions not known to be nonempty without the preprint; 12 issues |
 | 2026-12-07 | [2026-12-06-testbeds-refereed-part-2-referee.md](2026-12-06-testbeds-refereed-part-2-referee.md) | Section 4: `R17` and `R18` on the testbeds | `9992d8f` | Every claim accepted after repairs; two major issues, both labels "proved unconditionally"; 12 issues |
-| 2026-12-07 | `2026-12-07-testbeds-refereed-delta-check.md` | J1's and J2's repairs | `8ff66d4` | Running |
+| 2026-12-07 | [2026-12-07-testbeds-refereed-delta-check.md](2026-12-07-testbeds-refereed-delta-check.md) | J1's and J2's repairs | `8ff66d4` | Every claim accepted; four minor repairs; `R32` REFEREED |
 
 ## Result 18
 
@@ -175,5 +178,5 @@ Registry: `R33`.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-07 | `2026-12-07-h2-testbed-part-1-referee.md` | Theorems 1 and 2 of `h2-testbed/REPORT.md` | `8ff66d4` | Running |
-| 2026-12-07 | `2026-12-07-h2-testbed-part-2-referee.md` | Theorems 3 and 4 | `8ff66d4` | Queued |
+| 2026-12-07 | [2026-12-07-h2-testbed-part-1-referee.md](2026-12-07-h2-testbed-part-1-referee.md) | Theorems 1 and 2 of `h2-testbed/REPORT.md` | `8ff66d4` | Every claim accepted after repairs; one major issue, a step of Theorem 1(3) whose event does not force the stated sign; 14 issues |
+| 2026-12-07 | `2026-12-07-h2-testbed-part-2-referee.md` | Theorems 3 and 4 | `8ff66d4` | Running |
