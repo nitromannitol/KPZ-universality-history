@@ -26,7 +26,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R10 | Busemann uniqueness, a concavity lower bound and a road modulus | author: proved | CLAIMED, referee queued |
 | R11 | Mesoscopic Gaussian wandering and polynomial variance lower bounds for every $\eta\in(0,1)$ | author: proved | CLAIMED, referee queued |
 | R12 | Diagonal lower bounds under vanishing perturbation, and $n^{1/4-o(1)}$ variance directions | author: partly conditional | CLAIMED, referee queued |
-| R13 | Strip-crossing coalescence window $O((h+1)^3)$ | author: proved | CLAIMED, under refereeing |
+| R13 | Strip-crossing coalescence window $O((h+1)^3)$ | author: proved | Theorem 1 accepted after minor repairs; Theorem 3 rejected; repairs by the worker |
 | R14 | Coalescence tail $r^{-1/4}\log r$ at exposed directions; conditional exponents above $1/4$ | author: partly conditional | CLAIMED, referee queued |
 | R15 | Profile-increment bounds and conditional sub-quadratic variance | author: partly conditional | CLAIMED, referee queued |
 | R16 | $\operatorname{Var}B(0,ne_1)\ge c\log n$ and no coboundary, when the top mass is below $p_c$ and the Busemann limit exists | proved | REFEREED 2026-12-06 |
@@ -48,6 +48,7 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 | R32 | `R16`, `R17`, `R18` and `R20` for perturbed exponential and Gaussian weights | partly conditional | REFEREED |
 | R33 | (H2) on the primary testbeds: shape expansion in $\varepsilon$ and obstructions to three routes | partly conditional | under refereeing |
 | R34 | (H1) for non-integrable laws: correlation decay and sub-quadratic variance conditional on (AC); obstructions to three routes | partly conditional | under refereeing |
+| R35 | Second-order regularity of the shape: weakest hypotheses for the variance chain and obstructions toward (AC) | partly conditional | under refereeing |
 
 ## Where things are
 
@@ -91,4 +92,4 @@ One row per result in [RESULTS.md](RESULTS.md), which gives sources and full sta
 Numerics are sanity checks and falsification tools, never proofs.
 
 - **Tracy–Widom GUE in exponential LPP and exponential FPP, 2026-12-04, finished.** In exponential LPP the Kolmogorov–Smirnov distance to $F_2$ falls at the proved rate $n^{-2/3}$; in exponential FPP the standardized skewness moves toward that of $-\mathrm{TW}_{\mathrm{GUE}}$ out to $n=1024$, without settling the limit ([work/numerics-tracy-widom/](work/numerics-tracy-widom/README.md)).
-- **Busemann increments and the heavy-tail threshold for KPZ scaling, 2026-12, active.** Numerical results `R21` to `R25` and `R27`, and agent proofs `R16` to `R20`, `R26` and `R28` to `R34` ([work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md)).
+- **Busemann increments and the heavy-tail threshold for KPZ scaling, 2026-12, active.** Numerical results `R21` to `R25` and `R27`, and agent proofs `R16` to `R20`, `R26` and `R28` to `R35` ([work/numerics-busemann-brownian/](work/numerics-busemann-brownian/README.md)).

@@ -1,6 +1,6 @@
 # Referee reports
 
-Each report is written by a referee in a fresh context, with no access to the author's reasoning. A result becomes REFEREED only when the last report on it accepts every claim; the coordinator then records it in [RESULTS.md](../RESULTS.md). One line per report: date, scope, the commit it checked, and its verdict. Briefs of the referees on `suna` are in [scripts/suna/briefs/](../scripts/suna/briefs/). Results numbered 1 to 19 are those of the Busemann study, [work/numerics-busemann-brownian/README.md](../work/numerics-busemann-brownian/README.md).
+Each report is written by a referee in a fresh context, with no access to the author's reasoning. A result becomes REFEREED only when the last report on it accepts every claim; the coordinator then records it in [RESULTS.md](../RESULTS.md). One line per report: date, scope, the commit it checked, and its verdict. Briefs of the referees on `suna` are in [scripts/suna/briefs/](../scripts/suna/briefs/). Results numbered 1 to 20 are those of the Busemann study, [work/numerics-busemann-brownian/README.md](../work/numerics-busemann-brownian/README.md).
 
 ## Track 1B
 
@@ -35,7 +35,7 @@ Registry: `R13` to `R15`. Author paused since 2026-11-19; repairs by the worker.
 
 | Date | Report | Scope | Commit | Verdict |
 |---|---|---|---|---|
-| 2026-12-07 | `2026-12-07-track-3-strip-coalescence-referee.md` | `strip-coalescence-lpp.md`, `R13` | `780aace` | Running |
+| 2026-12-07 | [2026-12-07-track-3-strip-coalescence-referee.md](2026-12-07-track-3-strip-coalescence-referee.md) | `strip-coalescence-lpp.md`, `R13` | `780aace` | Theorem 1, the window $4605(h+1)^3$, and Proposition 2 accepted after minor repairs; Theorem 3 rejected: part 3 false for $h\ge3$, fatal, and five major issues; an auxiliary result, not beyond the baseline of `AGENTS.md` |
 | | | `unrestricted-coalescence-lpp.md`, `R14`; `profile-increments-lpp.md`, `R15` | | Queued |
 
 ## Result 3
@@ -209,6 +209,7 @@ Registry: `R33`.
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-h2-testbed-part-1-referee.md](2026-12-07-h2-testbed-part-1-referee.md) | Theorems 1 and 2 of `h2-testbed/REPORT.md` | `8ff66d4` | Every claim accepted after repairs; one major issue, a step of Theorem 1(3) whose event does not force the stated sign; 14 issues |
 | 2026-12-07 | [2026-12-07-h2-testbed-part-2-referee.md](2026-12-07-h2-testbed-part-2-referee.md) | Theorems 3 and 4 | `8ff66d4` | Every claim accepted after repairs; two major issues, both on scope: the necessity, not sufficiency, of a concentration exponent in Theorem 3, and "all" inequalities in Theorem 4(1); 18 issues |
+| | `2026-12-07-h2-testbed-delta-check.md` | The repairs of L1 and L2 | `3beeb5f` | Queued |
 
 ## Result 19
 
@@ -218,3 +219,13 @@ Registry: `R34`.
 |---|---|---|---|---|
 | 2026-12-07 | [2026-12-07-h1-testbed-part-1-referee.md](2026-12-07-h1-testbed-part-1-referee.md) | Theorem 1 of `h1-testbed/REPORT.md`, conditional on (AC) | `f2aae22` | Every claim accepted after repairs; one major: the obstruction drawn from Theorem 1(4) is not proved as scoped; 16 issues |
 | 2026-12-07 | [2026-12-07-h1-testbed-part-2-referee.md](2026-12-07-h1-testbed-part-2-referee.md) | Theorems 2, 3 and 4, the obstructions | `f2aae22` | Every claim accepted after repairs; six major, on scope, a hidden reliance on the preprint, a heuristic stated as proved, and missing citations; 21 issues |
+| 2026-12-07 | `2026-12-07-h1-testbed-delta-check.md` | The repairs of M1 and M2 | `3beeb5f` | Running |
+
+## Result 20
+
+Registry: `R35`.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| | `2026-12-07-shape-ac-part-1-referee.md` | Theorems 1 and 2 of `shape-ac/REPORT.md` | `3beeb5f` | Queued |
+| | `2026-12-07-shape-ac-part-2-referee.md` | Theorems 3 and 4 | `3beeb5f` | Queued |

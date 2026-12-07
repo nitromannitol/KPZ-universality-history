@@ -2,9 +2,9 @@
 
 Chronological record of repository milestones, parallel research tracks, referee audits, and commits.
 
-## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 04:00 EST)
+## Summary for Ahmed (kept current by the supervisor on suna; last update 2026-12-07 04:30 EST)
 
-- **Running.** Three referees on the paused tracks since 03:56: N1 on Track 1A (`R5` to `R7`), N2 on Track 2 (`R9`), N3 on Track 3 (`R13`). Worker `lpp-neon` on [shape-ac/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/shape-ac/PROMPT.md), with the repairs of results 8, 18 and 19 queued; delta checks of results 18 and 19 follow them.
+- **Running.** Three referees: N1 on Track 1A (`R5` to `R7`) and N2 on Track 2 (`R9`) since 03:56; the delta check of result 19 (`R34`) since 04:26. Worker `lpp-neon` since 04:27 on [fixes-tracks/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/fixes-tracks/PROMPT.md): the paused tracks' mistakes, starting with `R13`. Queued: the delta check of result 18 and two referees on result 20 (`R35`).
 - **Next, up to three referees at once ([addendum](notes/2026-12-06-supervisor-addendum-referee-all.md)).** I1 and I2 on result 16 (`R31`), briefs ready; a delta check of result 15 after G2's repairs; delta checks after F2, H1 and H2; then the older study claims `R23` to `R25` and `R27`; then Tracks 1A, 2 and 3.
 - **Refereed.** `R16` to `R20` and `R26` on 2026-12-06; `R29` (result 14, partly conditional), `R30` (result 15, `R19` for perturbed exponential and Gaussian weights) `R28` (result 13, partly conditional) `R31` (result 16, partly conditional), `R32` (result 17, the refereed results on the primary testbeds), the lemma of `R23`, `R24` (conditional on (KT1)) and the proved claims of `R25` and `R27` on 2026-12-07; minor repairs pending are noted in RESULTS.md.
 - **Under refereeing.** Result 13, sharper two-scale bounds; result 14, the power law for every large $n$ from a coalescence exponent above $1/2$; result 15, `R19` for perturbed exponential and Gaussian weights. Referee G1 accepted in result 15 that Busemann limits exist for Gaussian weights without a lower bound, by arXiv:1908.09040v3, Theorem A.1(l); once refereed, this removes the Gaussian caveat on `R16` and `R17`.
@@ -59,15 +59,20 @@ Chronological record of repository milestones, parallel research tracks, referee
 | 4, `R24` | Hypothesis of the conditional one-point statement given in words with two readings (K3, major) | fixed; accepted by the delta check |
 | 4, `R24` | Two statements of the plan labeled proved are citations or mixed (K3) | fixed; accepted by the delta check |
 | 18, `R33` | Theorem 1(3), Step 5: the event does not force the stated sign (L1, major) | fix written, under check after L2 |
-| 18, `R33` | Theorem 3 summarized as isolating a sufficient input where it proves only necessity (L2, major) | open, repair queued |
-| 18, `R33` | Theorem 4(1) claims "all" inequalities of `R20` where it checks a named family (L2, major) | open, repair queued |
-| 19, `R34` | Obstruction drawn from Theorem 1(4) not proved as scoped (M1, major) | open, fix queued |
-| 19, `R34` | A cited theorem of `R29` upgraded, and a hidden reliance on the preprint (M2, major) | open, fix queued |
-| 19, `R34` | Ornstein–Uhlenbeck identity used without being shown to apply (M2, major) | open, fix queued |
-| 19, `R34` | A heuristic necessity stated as proved (M2, major) | open, fix queued |
-| 19, `R34` | General-law statements of Theorem 3 beyond their proof (M2, major) | open, fix queued |
-| 19, `R34` | `RO-10` not cited (M2, major) | open, fix queued |
-| 19, `R34` | `R31`, Obstruction 2, quoted beyond its statement (M2, major) | open, fix queued |
+| 18, `R33` | Theorem 3 summarized as isolating a sufficient input where it proves only necessity (L2, major) | fix written, delta check running or queued |
+| 18, `R33` | Theorem 4(1) claims "all" inequalities of `R20` where it checks a named family (L2, major) | fix written, delta check running or queued |
+| 19, `R34` | Obstruction drawn from Theorem 1(4) not proved as scoped (M1, major) | fix written, delta check running or queued |
+| 19, `R34` | A cited theorem of `R29` upgraded, and a hidden reliance on the preprint (M2, major) | fix written, delta check running or queued |
+| 19, `R34` | Ornstein–Uhlenbeck identity used without being shown to apply (M2, major) | fix written, delta check running or queued |
+| 19, `R34` | A heuristic necessity stated as proved (M2, major) | fix written, delta check running or queued |
+| 19, `R34` | General-law statements of Theorem 3 beyond their proof (M2, major) | fix written, delta check running or queued |
+| 19, `R34` | `RO-10` not cited (M2, major) | fix written, delta check running or queued |
+| 19, `R34` | `R31`, Obstruction 2, quoted beyond its statement (M2, major) | fix written, delta check running or queued |
+| `R13`, Track 3 | Theorem 3, part 3: the strip assertion is false for every $h\ge3$ (N3, fatal) | open, fix queued |
+| `R13`, Track 3 | Theorem 3, parts 1 and 2: a statement false as written and a wrong threshold (N3, major) | open, fix queued |
+| `R13`, Track 3 | Theorem 3, part 3, full lattice: proof missing (N3, major) | open, fix queued |
+| `R13`, Track 3 | Section 6 and `RO-14` stated as ruled out by proved bounds where only part is proved (N3, major) | open, fix queued |
+| `R13`, Track 3 | "All parts are new" overstated (N3, major) | open, fix queued |
 
 - **Note.** The Claude login on suna expires around 2026-12-08; it needs `/login` before then, or the supervisor and referees stop.
 
@@ -197,3 +202,5 @@ Chronological record of repository milestones, parallel research tracks, referee
 - **03:24 EST:** L2 accepts every claim of Theorems 3 and 4 of result 18 after repairs, two major issues on scope; with L1, every claim of result 18 is accepted, three major issues in all, sent to the worker. M2 on result 19 launched. The delta check of result 8 had stopped on a lost API connection after auditing most of the repairs; resumed with a typed message.
 - **03:24 to 03:54 EST: Three referees finished.** The delta check of result 8 accepts every proved claim, eleven minor repairs: the proved claims of `R27` REFEREED, with the caveat that for laws bounded below they rely on `arXiv:2611.33433v1`. M1 accepts Theorem 1 of result 19 after repairs, one major; it finds that a single point of two-sided quadratic contact does not suffice for that proof, though it gives (U3) of `R19` and with it the variance bound for every large $n$; this was sent to the worker for the shape-ac task. M2 accepts Theorems 2 to 4 of result 19 after repairs, six major. Every repair sent to the worker.
 - **03:56 EST: Tier 3 begins.** The study's own results and the older claims are all refereed or waiting on repairs, so the free slots go to the paused tracks, per the addendum: N1 on Track 1A (`R5` to `R7`), N2 on Track 2 (`R9`), N3 on Track 3 (`R13`), at `780aace`, chosen first as the handoff note of 2026-11-19 names them the strongest claims. Their authors are not restarted; the worker will make repairs, as the fix-mistakes addendum provides.
+- **04:00 to 04:20 EST:** the worker applied every repair of L2 (result 18), the delta check of result 8, and M1 and M2 (result 19, seven major, fixed by proof or corrected statements), and finished the shape-ac task (result 20, `R35`, unrefereed): (AC) and two-sided contact not reached; equivalence of (AC) with positive measure of the directions of curvature, the general two-sided contact chain, and obstructions to all three routes. N3 on `R13`: Theorem 1, the strip window $4605(h+1)^3$, and Proposition 2 accepted after minor repairs; Theorem 3 rejected, one fatal and five major; the result is auxiliary, not beyond the baseline. Frozen at `3beeb5f`.
+- **04:26 EST:** delta check of result 19 launched. **04:27 EST:** worker restarted on [fixes-tracks/PROMPT.md](work/numerics-busemann-brownian/neon-open-questions/fixes-tracks/PROMPT.md), as the fix-mistakes addendum puts fixing before new research and gives Ahmed's agreement for the paused tracks.
