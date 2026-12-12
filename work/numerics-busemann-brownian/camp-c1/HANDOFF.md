@@ -8,6 +8,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 18:29 UTC
+
+The complete draft of [92](results/92-full/STATUS.md) is under whole-proof check. I checked §§21–30 against their stated inputs in [these five records](results/92-full/audit/). Earlier sections of this integration still need checking. Check §§19–20, §§16–18, §§14–15, §13, then §§1–12 in depth. Correct any issues, finish the integrated check, exposition, fresh build, visual review and package verification, then mark the current goal complete per Ahmed. General laws are next.
+
 ## Live update · 2026-12-12 18:21 UTC
 
 The first complete integrated draft compiles at checks/build92/complete.pdf, with the baseline saved under checks/build92/first. Next fresh end-to-end verification of §§1–30 and new whole-proof check. The earlier packages are unchanged.
