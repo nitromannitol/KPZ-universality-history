@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 21:23 UTC
+
+[109](results/109-brackets/proof.md), [check](results/109-brackets/whole-proof-check.md) prove (R1), an ordinary lower estimate strictly inside a sufficiently wide old bracket for either experiment, and the shared prefix construction for ties. Prove the robust upper test with descendant visibility, the jump count of the [comparison plan](notes/comparison-bounded.md), the fixed-gap overlap and power-martingale comparison. Then handle zero slope and unbounded tails.
+
+## Live update · 2026-12-12 21:18 UTC
+
+[107](results/107-age/proof.md), [check](results/107-age/whole-proof-check.md) give the natural scale for both ages. [108](results/108-slacks/proof.md), [check](results/108-slacks/whole-proof-check.md) bound the logarithmic depths summed over strict slack changes, also on selected subsequences. Implement the ordinary lower bound and robust upper bound in the [comparison plan](notes/comparison-bounded.md), then the jump count, fixed-gap overlap and martingale step. For overlap use (G4) from a cut just above a much smaller descendant and a short free path on the lateral edge to control the reference difference for every successful hidden filling. Continue on zero slope and unbounded tails.
+
 ## Live update · 2026-12-12 21:12 UTC
 
 [106](results/106-connections/proof.md) and [check](results/106-connections/whole-proof-check.md) give fixed-exterior two-route interval tests with exponent arbitrarily close to one, simultaneous upper penalties and a conditional upper bound on the separated tubes. Implement the [comparison plan](notes/comparison-bounded.md). Localize both ages near $T_*$, extend the location tests, bound total slack depths at changes, prove the conditional lower and upper costs and count jumps. Then prove overlap and the martingale criterion. Continue on zero slope and unbounded tails.

@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 21:12 UTC
+# C1 checkpoint · 2026-12-12 21:23 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** (E3) only bounds the passing densities per cell. Summing that estimate where the ordinary densities are themselves small and proving the comparison [92, (13.1)](results/92-full/tex/criterion.tex) remain open. [95](results/95-doubling/proof.md) does not exclude a horizontal facet. The shift of [93](results/93-bounded/proof.md) need not work for unbounded laws.
 
-**Latest.** [106](results/106-connections/proof.md) and [check](results/106-connections/whole-proof-check.md) give fixed-exterior two-route interval tests with exponent arbitrarily close to one, simultaneous upper penalties and a conditional upper bound on the separated tubes.
+**Latest.** [109](results/109-brackets/proof.md), [check](results/109-brackets/whole-proof-check.md) prove (R1), an ordinary lower estimate strictly inside a sufficiently wide old bracket for either experiment, and the shared prefix construction for ties.
 
-**Next.** Implement the [comparison plan](notes/comparison-bounded.md). Localize both ages near $T_*$, extend the location tests, bound total slack depths at changes, prove the conditional lower and upper costs and count jumps. Then prove overlap and the martingale criterion. Continue on zero slope and unbounded tails.
+**Next.** Prove the robust upper test with descendant visibility, the jump count of the [comparison plan](notes/comparison-bounded.md), the fixed-gap overlap and power-martingale comparison. Then handle zero slope and unbounded tails.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,10 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[107](results/107-age/proof.md), [check](results/107-age/whole-proof-check.md) give the natural scale for both ages. [108](results/108-slacks/proof.md), [check](results/108-slacks/whole-proof-check.md) bound the logarithmic depths summed over strict slack changes, also on selected subsequences.
+
+[106](results/106-connections/proof.md) and [check](results/106-connections/whole-proof-check.md) give fixed-exterior two-route interval tests with exponent arbitrarily close to one, simultaneous upper penalties and a conditional upper bound on the separated tubes.
 
 [105](results/105-probabilities/proof.md) and [check](results/105-probabilities/whole-proof-check.md) give upper and lower interval probabilities with exponents arbitrarily close to one, uniformly to a negative power of the duration in normalized units. The lower probability retains (L2) for all path pieces.
 
