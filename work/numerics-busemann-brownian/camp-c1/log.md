@@ -1144,3 +1144,7 @@ For bounded laws with atoms the ordinary terminal difference and the displaced o
 ## 2026-12-12 20:16 UTC · Separation for bounded laws off the horizontal slope
 
 [100](results/100-separation/proof.md) and [check](results/100-separation/whole-proof-check.md) prove (Q1) and the finite tube list. The grid in (Q5) has two free variables, so with the exponent $\alpha$ from 99 and spatial Hölder exponent $\theta$ take the number of intervals $p$ with $p\alpha\theta>2$. Tube equalities use existence of an enclosed optimizer after exchange, which suffices even when paths tie. The next obstacle is a comparison through a narrow gap in the continuation differences in the terminal experiment.
+
+## 2026-12-12 20:25 UTC · A separated pair of lists at a time cut
+
+[101](results/101-cut/proof.md) and [check](results/101-cut/whole-proof-check.md) give (C1)–(C5) for the displaced and ordinary maxima. Summing the signed integral over stations strictly between the lists gives a full copy of their contribution for every intervening station because the marked classes are consecutive. At $d=0$ this gives an exact linear concentration bound for the displaced mass alone. This is a fixed-cut test with independent continuation data. It does not justify selecting the cut using the earlier weights, and a union bound over all possible cuts can be much larger than one.
