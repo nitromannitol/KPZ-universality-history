@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-12 23:55 UTC · Charging both low time triangles to the spatial rectangle at the same site
+
+For cell $L$ of 130 with $U_x=-1$ and shift zero, one can raise both marks by one. Each earlier competitor in the spatial experiment gains at most one relative to the time experiment, since $y_{l+1}\ge A_{l+1}-1$. This change is unavailable at $U_x=0$. There $X\in(A-1,A)$ already, and a winning comparison with value $A-1$ on the earlier side may need to survive a new exterior value $A$. The new mark cannot reach it. A move to the next layer does not force adjacent descendants, since the two paths can use children $x$ and $x+2$.
+
+[Attempt record](results/130-three-shifts/proof.md)
+
+### 2026-12-12 23:48 UTC · Applying the three-shift sufficient condition to every two-point law
+
+With weights $0,1$, (T21) of 130 requires $\max f_{0,1}<2\theta$. A path in the ten-step block to $(5,5)$ can collect any one of 35 sites. Concatenation gives $f_{0,1}(1/2)\ge(35\theta-595\theta^2)/10>2\theta$ for $0<\theta\le1/50$. Hence the margin produced by the cell test in (T26)–(T28) does not give the full class. This does not contradict the Brownian claim.
+
+[Attempt record](results/130-three-shifts/proof.md)
+
 ### 2026-12-12 23:36 UTC · The single-slab peak argument with the full interval
 
 [127, (P17)](results/127-accumulation/proof.md) allows an error proportional to $\epsilon\sqrt R$. To make that probability small requires tolerance of order $1/\sqrt R$ or smaller. In [98, (H1)–(H3)](results/98-gains/proof.md) enlarging the input window already costs order $S/\sqrt R$ for a large $S$. Thus the expected drop need not exceed the cost. In 127 I used losses on several slabs and enlarged the window once at the long time.
@@ -185,4 +197,120 @@ The next successor would cost a factor two after a crossing. The condition $\phi
 ### Log concavity of the score distribution for bounded laws
 
 For a single Bernoulli score with upper probability $r$ the cdf at $1/2$ is $1-r<\sqrt{1-r}$ on the unit interval. This violates the log concavity used for the uniform law in 92. [Attempt of 2026-12-12 19:30 UTC](log.md#L1112)
+
+### Uniform loss for every threshold at fixed height
+
+The vertical path bounds the free score below by $-q(p)H$. At that fixed height the loss event of §10 in 92 is impossible for larger thresholds. The proof takes height large after choosing the threshold. [Attempt of 2026-12-12 19:02 UTC](log.md#L1092)
+
+### Half-interval estimate at every duration
+
+One revealed layer can determine the entire score. For an interval of length $e$ the restricted event in (15.3) of 92 can then have probability of order $e$ against a purported bound of order $e^{3/2}$. The paper states the large-duration restriction. [Attempt of 2026-12-12 18:36 UTC](log.md#L1078)
+
+### Restricting the hidden law when testing overlap
+
+Success of the controlled routes conditional on a further restriction need not compare the full density ratios. In 92 the hidden integrals use every filling before applying the separate retention estimate. [Attempt of 2026-12-12 18:29 UTC](log.md#L1074)
+
+### Treating thinned record ratios as uniformly bounded
+
+Positive density still allows long gaps and large width ratios. In §§24–25 of 92 I truncated the radii and charged exceptional levels by the sum of the logarithms of the ratios. [Attempt of 2026-12-12 18:21 UTC](log.md#L1070)
+
+### Iterating the Bessel gain at a record to all heights
+
+The probability of the high-score event depends on the record exponent. Choosing a smaller exponent after using this probability gives no uniform iteration. [Attempt of 2026-12-12 17:48 UTC](log.md#L1046)
+
+### Disjoint translated tubes at an arbitrary nonrecord height
+
+The normalized cost includes a mean shortfall. A quantile bound alone allows a constant negative limit, so the required nonconstant limit of a block maximum has no justification. [Attempt of 2026-12-12 17:48 UTC](log.md#L1046)
+
+### Selecting rapid growth only at the current label
+
+Covering the slow intervals gives information on one envelope. (E18) also requires lower bounds on small interval masses at neighboring slope labels to change the comparison direction. [Attempt of 2026-12-12 17:48 UTC](log.md#L1044)
+
+### Additivity against a long output interval for branch uniqueness
+
+The bound in (12.3) depends on the larger side. An arbitrarily short input interval gives no small failure probability when the output side is long. [Attempt of 2026-12-12 17:34 UTC](log.md#L1034)
+
+### Forcing only a bounded output set for branch uniqueness
+
+Making the output set wide enough to catch an extra branch changes the probability of the forcing event itself. The two choices of constants could not be made in that order. [Attempt of 2026-12-12 17:34 UTC](log.md#L1034)
+
+### Picking simultaneous forward and backward height records
+
+The count of such records does not control relative growth from each record or width at times between them. It misses the guards in (E15) and the small factor in (E4) of 65. [Attempt of 2026-12-12 17:24 UTC](log.md#L1028)
+
+### Absorbing an illegal boost later on the chosen path
+
+Moving gain to a later slack vertex lowers a segment of the path. A third competitor can join this segment with arbitrarily little prior deficit and win. Changing the common parent also helps paths avoiding both marks. [Attempt of 2026-12-12 17:24 UTC](log.md#L1026)
+
+### Choosing records from height alone
+
+Height records imply width records but do not supply (E8) at all larger times. A long gap no longer pays the small fraction required in (G5) of 66. [Attempt of 2026-12-12 17:05 UTC](log.md#L1010)
+
+### Deducing the covariance exponent from positive interval representations
+
+The scalar Gaussian variogram in 89 satisfies both abstract formulas and has a Brownian limit while violating the desired covariance power. The two terms in (SP3) can both be of order $1/k$. [Attempt of 2026-12-12 17:05 UTC](log.md#L1008)
+
+### Improving the strip exponent alone to prove (B4)
+
+Even the linear variation estimate in 88 leaves the unspecified power saving in the stationary input coupling. That loss still prevents the requested sign estimate. [Attempt of 2026-12-12 16:46 UTC](log.md#L1004)
+
+### Applying (TS9) directly to the two exterior regions
+
+The term $M^3/L$ prevents the needed rate in (EX4). The two-cut partition argument of 88 instead controls upward density variation. [Attempt of 2026-12-12 16:40 UTC](log.md#L1000)
+
+### Strong independence at comparable gap with linked exterior data
+
+A difference between the two outside endpoints retains a normalized correlation with the middle sum bounded away from zero, by the strict variance first differences in 87. [Attempt of 2026-12-12 16:40 UTC](log.md#L998)
+
+### Peeling the outermost observed block
+
+The missing comparison is conditional dependence of opposite blocks given the middle observations. Differences of independent bits can transmit their parity once the intervening differences are observed. [Attempt of 2026-12-12 16:31 UTC](log.md#L992)
+
+### Averaging the lift with an exponential weight
+
+A right cutoff at least one leaves triangle mass and no repeated mass. In the reverse regime the repeated term can have just one small kernel factor against two small integrations in the triangle. The proposed uniform bound by the variance increment does not follow. [Attempt of 2026-12-12 16:31 UTC](log.md#L990)
+
+### Selecting all required records from the logarithmic cost envelope
+
+Alternating slopes zero and one in log cost on dyadic stretches of length comparable to $\log j$ can stay in both envelopes. Few times then have both required backward power bounds with fixed constants. [Attempt of 2026-12-12 16:17 UTC](log.md#L986)
+
+### Contracting on a ball of fixed radius
+
+The cost of a long active cluster is additive per possible source. The age and location sum is uncontrolled before a uniform insertion mass bound, and a common boost cannot repair the relative separation constraint. [Attempt of 2026-12-12 16:17 UTC](log.md#L984)
+
+### Translating a two-layer state on the oblique cut
+
+The retained coordinate can move together with its child. Replacing the joint motion by consecutive edges gives an area with the opposite sign to the repeated-endpoint term of 63. [Attempt of 2026-12-12 16:17 UTC](log.md#L982)
+
+### Identifying the half-plane sign from periodic covariance
+
+Subtracting the quadratic conservation term in a finite ring does not remove transient and other finite-cylinder effects. The observations in static-cov are numerical evidence only. [Attempt of 2026-12-12 16:17 UTC](log.md#L980)
+
+### Deriving (B4) from second-moment decay of the current
+
+A transverse Brownian field plus an independent fractional Brownian field of Hurst index $1/4$ satisfies the tested current estimates. Its equal-length covariance is a negative constant times $\sqrt m$. This tests the inference only and is not an LPP counterexample. [Attempt of 2026-12-12 16:05 UTC](log.md#L964)
+
+### Bounding the corner correction by the mixed decay
+
+The mixed transverse term can still decay as slowly as $|j|^{-3/2-\eta}$. At comparable lengths this allows an error of order $m^{1/2-\eta}$ in (CV10) with unspecified sign. [Attempt of 2026-12-12 15:59 UTC](log.md#L960)
+
+### Splitting the predictors along a common geodesic
+
+The existing tube bounds permit each predictor in (DC25) to be of full fluctuation size. The direct use of (R20) with (Z6) saves too small a power. [Attempt of 2026-12-12 15:51 UTC](log.md#L948)
+
+### Coupling one interval against two infinite rays by iteration
+
+Independence from each ray separately can miss a joint parity constraint. Conditional coupling against both exteriors cannot be deduced by the two marginal estimates in (PR1). [Attempt of 2026-12-12 15:45 UTC](log.md#L944)
+
+### Replacing the finite block in (PR1) by a ray
+
+The entropy error $(n+g)\log^P(r)/r$ becomes large for block length beyond every available gap power. Pairwise bounds on dyadic intervals also leave dependence created by adjacent observations. [Attempt of 2026-12-12 15:40 UTC](log.md#L940)
+
+### Using the moving score bound to smooth exact outputs
+
+The moving upper constraint gives a bound on the supremum of a density without controlling its translated variation. The fixed-bin and disjoint-path argument in 83 supplied the missing control. [Attempt of 2026-12-12 15:33 UTC](log.md#L932)
+
+### Inferring prediction of exact increments from a strong path coupling
+
+Uniform height closeness permits changes in every exact observed increment. The comparison in 82 therefore did not justify the required conditional expectations. [Attempt of 2026-12-12 15:26 UTC](log.md#L928)
 

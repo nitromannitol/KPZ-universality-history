@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 23:44 UTC
+# C1 checkpoint · 2026-12-12 23:49 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -10,11 +10,11 @@
 
 **Current statement.** For the full class [115](results/115-tail/proof.md) and [117](results/117-limits/proof.md) give one-edge moments above order four, existence of the directional limits at each fixed interior direction using the cited differentiability theorem, and the exact signed antidiagonal identity. For bounded i.i.d. laws below criticality, [93](results/93-bounded/proof.md) gives $C^{1,1/2}_{\rm loc}$ shape and point-to-point limits at every fixed interior direction. [95](results/95-doubling/proof.md) rules out all nonhorizontal affine intervals. [116](results/116-drift/proof.md) gives $C^{2,\eta}$ shape with $f''<0$ away from zero slope. [114](results/114-oblique/proof.md) proves the joint Brownian theorem, with finite diffusivity $D(d)\ge d^2$ and a two-sided adjacent covariance power, at every nonzero difference label $d=f'(v)$. [My whole-proof check](results/114-oblique/whole-proof-check.md) includes the dependencies from 93–113. Independent review pending.
 
-**First unsupported step.** At $\theta=1/2$ (T15a) gives a linear variance floor. In (T18) the equal triangle cancellation lacks the slack for general nonlinear tests, and below one half even the affine sign can fail locally. For arbitrary finite moments the long-block upper estimate is open.
+**First unsupported step.** The shape condition of 130 fails for upper probability $\theta\le1/50$. At a general bounded law the necessary replacement for the ordinary estimates in 129 §1 is open. Arbitrary polynomial tails still require an upper bound on long blocks.
 
-**Latest.** [129](results/129-two-point/proof.md) with [my whole-proof check](results/129-two-point/whole-proof-check.md) proves the joint Brownian theorem and strictly signed Hölder curvature for **all** interior directions for a two-point law with $1/2<\theta<p_c$. Its §1 gives three sufficient ordinary estimates for bounded laws. [Manifest](checks/whole-proof-129.sha256).
+**Latest.** [130](results/130-three-shifts/proof.md) with [my check](results/130-three-shifts/whole-proof-check.md) gives strict curvature and the joint Brownian theorem including zero for two-point weights whenever $\max f_{0,1}<2\theta$, with upper probability $\theta<p_c$. This includes $\theta=1/2$ and the interval (T23). It uses (T25)–(T28) with three affine shifts and [129 §1](results/129-two-point/proof.md). [Manifest](checks/whole-proof-130.sha256).
 
-**Next.** Try varying the additive shift of the time translation in 126. Account for the two opposite triangles by a second identity. Address the upper estimate for polynomial tails. Enter failures immediately in FAILED.md per Ahmed and continue backfilling older attempts.
+**Next.** Investigate another comparison between cells, or use the representation of the low and high terms to improve the lower bound. Address the long-block upper estimate for general laws. Keep FAILED.md current per Ahmed and backfill older attempts.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[129](results/129-two-point/proof.md) with [my whole-proof check](results/129-two-point/whole-proof-check.md) proves the joint Brownian theorem and strictly signed Hölder curvature for **all** interior directions for a two-point law with $1/2<\theta<p_c$. Its §1 gives three sufficient ordinary estimates for bounded laws. [Manifest](checks/whole-proof-129.sha256).
 
 [128](results/128-double/proof.md) with [check](results/128-double/whole-proof-check.md) gives the stationary and finite single-seed interval estimates including zero with ordinary coefficient one, for $1/2<\theta<p_c$. Per Ahmed, enter each failed approach or claim immediately in [FAILED.md](FAILED.md) as well as keeping the [log](log.md) current.
 

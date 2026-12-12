@@ -1270,3 +1270,15 @@ Obstructions. At $\theta=1/2$ the two triangles have equal absolute density. Pre
 ## 2026-12-12 23:44 UTC · Two-point theorem above one half
 
 [129](results/129-two-point/proof.md) and [my whole-proof check](results/129-two-point/whole-proof-check.md) give (BT1)–(BT2) and strictly signed Hölder curvature on all interior directions for $1/2<\theta<p_c$. Section 1 also isolates three sufficient estimates for arbitrary bounded laws. The [manifest](checks/whole-proof-129.sha256) covers 114 source and check files from 93 to 129. [Local link check](checks/check-general.py) passed. The active general-law goal remains open.
+
+## 2026-12-12 23:48 UTC · Limits of the three shifts
+
+The exact three-shift calculation [130](results/130-three-shifts/proof.md) produces the sufficient condition (T21). The attempted automatic implication from subcriticality fails for $\theta\le1/50$ by the 35-site example recorded in [FAILED.md](FAILED.md). Checking the proof at and below one half in its actual range.
+
+## 2026-12-12 23:49 UTC · Through equal probabilities
+
+[130](results/130-three-shifts/proof.md) and [my whole-proof check](results/130-three-shifts/whole-proof-check.md) now give the joint Brownian limit, positive diffusivity and strict curvature for the two-point law with upper probability in (T23), and more generally under (T21). The signed combination of three time shifts keeps a strictly positive coefficient for every nonempty success pattern including the adverse triangle. [Local winding check](results/130-three-shifts/cells.py) passed 315 cases. The three ordinary estimates in 129 apply. [Manifest](checks/whole-proof-130.sha256).
+
+## 2026-12-12 23:55 UTC · First comparison at a time triangle
+
+In the low cell of 130, [the direct comparison](FAILED.md) with a spatial rectangle works at bottom $U_x$ and breaks on a left obstruction at top $U_x$. Simply moving the comparison to the next layer can give children two stations apart. Investigate a global comparison using order of weights, or other translated experiments.

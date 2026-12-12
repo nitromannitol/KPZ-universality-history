@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 23:49 UTC
+
+[130](results/130-three-shifts/proof.md) with [my check](results/130-three-shifts/whole-proof-check.md) gives strict curvature and the joint Brownian theorem including zero for two-point weights whenever $\max f_{0,1}<2\theta$, with upper probability $\theta<p_c$. This includes $\theta=1/2$ and the interval (T23). It uses (T25)–(T28) with three affine shifts and [129 §1](results/129-two-point/proof.md). [Manifest](checks/whole-proof-130.sha256). Investigate another comparison between cells, or use the representation of the low and high terms to improve the lower bound. Address the long-block upper estimate for general laws. Keep FAILED.md current per Ahmed and backfill older attempts.
+
 ## Live update · 2026-12-12 23:44 UTC
 
 [129](results/129-two-point/proof.md) with [my whole-proof check](results/129-two-point/whole-proof-check.md) proves the joint Brownian theorem and strictly signed Hölder curvature for **all** interior directions for a two-point law with $1/2<\theta<p_c$. Its §1 gives three sufficient ordinary estimates for bounded laws. [Manifest](checks/whole-proof-129.sha256). Try varying the additive shift of the time translation in 126. Account for the two opposite triangles by a second identity. Address the upper estimate for polynomial tails. Enter failures immediately in FAILED.md per Ahmed and continue backfilling older attempts.
