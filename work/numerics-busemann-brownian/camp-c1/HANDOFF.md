@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 22:36 UTC
+
+[118](results/118-convex/proof.md) and [check](results/118-convex/whole-proof-check.md) give the reverse signed gamma convex comparison on the antidiagonal for the full class. [119](results/119-cutoffs/proof.md) and [check](results/119-cutoffs/whole-proof-check.md) give the Brownian and curvature conclusions off zero for unbounded laws with (H4), and conditionally under (H1). Work on the universal upper and zero-slope lower estimates. Seek a variation of the area identity with correlations controlled across all scales. Apply the curvature argument when neighborhood Brownian comparison is available.
+
 ## Live update · 2026-12-12 22:20 UTC
 
 [117](results/117-limits/proof.md) and [my check](results/117-limits/whole-proof-check.md) give (U1)–(U3) for the full class using [JRS, Theorem 2.1](sources/2611.33433v1.pdf). The signed identity passes to the real-weight model with no mass escaping to infinite age at fixed separation. Use the exact unbounded identity and the evolution of the adjacent marked intervals to control the growth of $q_k$ beyond (U3). For zero slope revisit positivity by controlling transitions of the same two intervals.
