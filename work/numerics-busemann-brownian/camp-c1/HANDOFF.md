@@ -8,6 +8,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 18:07 UTC
+
+Ahmed asks for [92](results/92-full/STATUS.md) with a whole-proof check as priority. Mark the current goal complete on finishing. The next goal will be the general finite-moment class. Standalone draft compiled through §10. §11 started, not in the staged main file yet. The code and package in 78 remain untouched.
+
+## Live update · 2026-12-12 17:58 UTC
+
+The new article in [92](results/92-full/STATUS.md) integrates 78, 81 and 89 at all fixed interior directions, including zero slope. Staged through §8 only. Use the previous reports and checks until this integration receives a fresh full check. Next §9 from 20, §10 from 26, §11 from 65, 81 and §§12 onward adapted to record heights as in 66–73.
+
 ## Live update · 2026-12-12 17:42 UTC
 
 [91](results/91-view/proof.md) with [my whole-proof check](results/91-view/whole-proof-check.md) extends 90 to the joint local heights and paths, unweighted success mass, two infinite outgoing arms and a strong decoupling of what is seen in the exterior reports. Section 3 couples laws of conditional measures instead of comparing one test at a time. There is no claim that no third branch exists. The primary results and audit status in the preceding updates stand. Next investigate a shorter proof of the lower bound through zero and integrate the full uniform proof. The precise open (B4) imbalance is [89, (SP5)](results/89-split/proof.md).

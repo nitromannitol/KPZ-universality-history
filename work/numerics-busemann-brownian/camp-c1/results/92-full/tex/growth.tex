@@ -1,0 +1,129 @@
+\section{Selecting scales and proving strict concavity}\label{sec:growth}
+
+For integers $h\geq1$ define
+\begin{equation*}
+          R(h)=w_h/h\,,\qquad \Delta(h)=A_h/w_h\,,\qquad s(h)=A_h/h\,.
+\end{equation*}
+Thus $R(h)\asymp\ell_p(s(h))$ by \eqref{eq:length}. For $h\leq H$ we have
+\begin{equation}\label{eq:s-growth}
+ \frac{s(H)}{s(h)}\leq C(h/H)^\eta\,,\qquad
+ \frac{\Delta(H)}{\Delta(h)}\leq C(w_h/w_H)^{1-\beta}\leq C'
+\end{equation}
+by \eqref{eq:costgrowth}. In particular $\Delta(H)$ tends uniformly to zero.
+
+At dyadic heights put $h_j=2^j$, $W_j=w_{h_j}$, $F_j=A_{h_j}$ and $\overline W_j=\max_{0\leq l\leq j} W_l$, so $\overline W_j\asymp W_j$. For $0<\lambda<1/3$ use the indices
+\begin{equation}\label{eq:indices}
+ \cR_\lambda=\left\{j\geq0:\ F_j/\overline W_j^\lambda
+                   =\max_{0\leq l\leq j} F_l/\overline W_l^\lambda\right\}\,,
+ \qquad g_\lambda(m)=m-\max(\cR_\lambda\cap[0,m])\,.
+\end{equation}
+These sets include zero and increase as $\lambda$ decreases. Each $j\in\cR_\lambda$ gives a record $h_j$ in \eqref{eq:record} with exponent $\lambda$ and a fixed constant. Indeed for $r\leq W_j$ the first dyadic height with width at least $r$ is $h_l$ for some $l\leq j$ and $\overline W_l\leq C r$. Use $\Lambda(r)=F_l$.
+
+\begin{prop}\label{pr:growth}
+For integers $n\geq m\geq0$,
+\begin{equation}\label{eq:gap}
+ \frac{W_m}{W_n}\leq C_\lambda 2^{-\eta_0(n-m)+2\lambda g_\lambda(m)}\,,
+ \qquad
+ \frac{R(h_{m-g_\lambda(m)})}{R(h_m)}
+       \leq C_\lambda 2^{2\lambda g_\lambda(m)}\,,
+\end{equation}
+where $\eta_0$ is independent of $\lambda$. We have $g_\lambda(m)\leq C_\lambda\log(2+m)$. For each fixed $0<u<v$ and all sufficiently large $N$,
+\begin{equation}\label{eq:many}
+                    \#(\cR_\lambda\cap[u N,v N])\geq c_{\lambda,u,v}N\,.
+\end{equation}
+At each record $H$ as in \eqref{eq:record} there is a common $0<\kappa<1/4$ depending on $I,\alpha,B$ such that with $W=w_H,A=A_H$,
+\begin{equation}\label{eq:bands}
+ c(h/H)^{1-\kappa}\leq \frac{w_h}{W}\,,\,\frac{A_h}{A}
+                             \leq C(h/H)^\kappa\qquad(1\leq h\leq H)\,.
+\end{equation}
+The double inequality applies to each ratio separately. For all heights $h$ and labels $p\in I$, for some $0<\omega<1/4$,
+\begin{equation}\label{eq:subwidth}
+                     w_h\leq C h^{1-\omega}\,,\qquad A_h\leq C h^{(1-\omega)/2}\,.
+\end{equation}
+\end{prop}
+
+\subsection{The gap to the last selected height}
+Write $l=m-g_\lambda(m)$. Then
+\begin{equation}\label{eq:last}
+ F_m/F_l\leq (\overline W_m/\overline W_l)^\lambda
+                 \leq C 2^{\lambda g_\lambda(m)}\,.
+\end{equation}
+Apply \eqref{eq:later} at $h_l$ to $h_n$. Use $W_m/W_l\leq C2^{m-l}$ and $F_n/F_m\leq C(W_n/W_m)^\beta$ to get
+\begin{equation*}
+           2^{n-m}\leq C_\lambda (W_n/W_m)^{1+2\beta}\,2^{2\lambda g_\lambda(m)}\,.
+\end{equation*}
+This implies the first bound in \eqref{eq:gap}. Taking $h_m$ for the later height in \eqref{eq:later} gives the second one directly by \eqref{eq:last}.
+
+By \eqref{eq:loglower}, \eqref{eq:later} and \eqref{eq:last},
+\begin{equation*}
+ c_\lambda 2^{\eta_0(m-l)}\leq W_m/W_l\,,\qquad
+ c(1+m)^{-12}(W_m/W_l)^{1/2}\leq F_m/F_l\leq C(W_m/W_l)^\lambda\,.
+\end{equation*}
+Thus $g_\lambda(m)\leq C_\lambda\log(2+m)$. The running maximum of $\log_2(F_j/\overline W_j^\lambda)$ through $m$ is at most $(1/2-\lambda)\log_2\overline W_m+C$ and at $n$ is at least $(1/2-\lambda)\log_2\overline W_n-C\log(2+n)$. By \eqref{eq:gap}, the gain from $m=\lceil uN\rceil$ to $n=\lfloor vN\rfloor$ is at least $c_{\lambda,u,v}N$ for large $N$. Each increase is bounded by \eqref{eq:costgrowth}, proving \eqref{eq:many}.
+
+\subsection{Earlier heights relative to a record}
+To prove \eqref{eq:bands} it suffices to take $H=h_j,h=h_m$ by dyadic rounding and the record property after \eqref{eq:record}. For $l\leq j$,
+\begin{equation}\label{eq:dyadic-record}
+                   F_l\leq C F_j(\overline W_l/\overline W_j)^\alpha
+\end{equation}
+by \eqref{eq:rec-cost}. Take $\lambda=\alpha/2$, $l=m-g_\lambda(m)$. Combining \eqref{eq:last}, \eqref{eq:dyadic-record} and \eqref{eq:costgrowth} from $m$ to $j$ gives
+\begin{equation*}
+ (\overline W_m/\overline W_l)^{\alpha-\lambda}
+             \leq C(\overline W_j/\overline W_m)^{\beta-\alpha}\,.
+\end{equation*}
+By \eqref{eq:later} at $h_l$, $2^{j-m}\leq2^{j-l}\leq C(\overline W_j/\overline W_l)^{1+2\beta}$. Thus $W_m/W_j\leq C 2^{-\kappa_1(j-m)}$ for some $\kappa_1>0$. The two bounds on the costs now follow by \eqref{eq:dyadic-record} and the power in height in \eqref{eq:costgrowth}.
+
+The increase of the running maximum in \eqref{eq:indices}, in base-two logarithms, from $m$ to $j$ is at least
+\begin{equation*}
+          (\alpha-\lambda)\log_2(\overline W_j/\overline W_m)-C
+                    \geq c(j-m)-C\,.
+\end{equation*}
+Use \eqref{eq:dyadic-record} for every entry through $m$ and test the entry at $j$. Each jump is bounded. Thus
+\begin{equation}\label{eq:many-before}
+                \#(\cR_{\alpha/2}\cap[m,j])\geq c(j-m)-C\,.
+\end{equation}
+At each such index $l$ with $h_l$ sufficiently large, the derivative bound \eqref{eq:rec-deriv} at $D=2$ implies
+\begin{equation}\label{eq:length-gain}
+          \ell_p(2s(h_l))\geq(1+c')\ell_p(s(h_l))\,.
+\end{equation}
+Indeed going from level $s(h_l)$ to level $2s(h_l)$ costs at least $c W_l/h_l$ in length on each side by that derivative bound, and the original interval has length at most $C W_l/h_l$. Both endpoints are interior. By \eqref{eq:s-growth}, after discarding a bounded number of end indices and retaining a positive fraction with sufficiently large fixed spacing, the intervals $[s(h_l),2s(h_l)]$ are disjoint and lie between $s(h_j)$ and $s(h_m)$. For large $j-m$ multiply the gains \eqref{eq:length-gain}, converting lengths to $R$ only at the endpoints. For bounded $j-m$ use \eqref{eq:costgrowth}. This gives
+\begin{equation*}
+                 R(h_j)/R(h_m)\leq C 2^{-\kappa_2(j-m)}
+\end{equation*}
+for some $\kappa_2>0$, proving the remaining width bound in \eqref{eq:bands}.
+
+For any large $m$, fix $\lambda$ and take $l=m-g_\lambda(m)\geq m/2$. Apply \eqref{eq:bands} at $h_l$ with earlier height one to get $R(h_l)\leq C 2^{-\kappa l}$. By \eqref{eq:costgrowth}, $R(h_m)\leq C R(h_l)$. Dyadic rounding and \eqref{eq:upper} give \eqref{eq:subwidth} and complete the proof of Proposition~\ref{pr:growth}.
+
+\subsection{Strict concavity and the direction parameter}
+By \eqref{eq:length} and \eqref{eq:subwidth}, $\ell_p(s(h))\leq C h^{-\omega}$, so each $p$ has a unique contact $\rho(p)$. Any nontrivial linear segment of $G$ would have slope $p>m_0$ at an interior point, contradicting this uniqueness. By homogeneity the same reasoning gives strict concavity of $f$.
+
+In fact $\ell_p(s)\leq C s^\omega$ at small $s>0$. Take the first dyadic $h$ with $s(h)\leq s$. We have $s(h)\asymp s$ by \eqref{eq:costgrowth} and $h\geq c/s$ by \eqref{eq:Aprior}. Convexity towards the contact bounds the length increase for the bounded change from $s(h)$ to $s$. For $p,b\in I$ the deficit of $\rho(b)$ at $p$ is at most $C|b-p|$ by the bounded contact ratios and the definition of $q$. Hence
+\begin{equation}\label{eq:rho}
+                      |\rho(p)-\rho(b)|\leq C|p-b|^\omega\,.
+\end{equation}
+The contacts are strictly decreasing by differentiability. Write $v_p=\rho(p)/(1+\rho(p))$ for the fraction at horizontal label $p$. In the parameter $d$ of Theorem~\ref{thm:main},
+\begin{equation}\label{eq:labels}
+ b(d)=\max_{0\leq t\leq1}\{f(t)-dt\}=q(p(d))\,,\qquad
+ p(d)=b(d)+d\,,\qquad v(d)=v_{p(d)}\,.
+\end{equation}
+Indeed homogeneity identifies the plane and the maximum at the unique interior contact. The coefficients are locally Lipschitz in $d$, and \eqref{eq:rho} proves local H\"older continuity of $v(d)$.
+
+\subsection{Mean costs at smaller heights}
+Here are two consequences of the estimates needed to move the endpoints of paths. At a sufficiently large record $H$,
+\begin{equation}\label{eq:rec-middle}
+  |x-\rho|\leq c W/H\quad\Longrightarrow\quad H\psi_p(x)\leq A\,.
+\end{equation}
+Indeed each first crossing of level $s(H)$ has distance at least $c W/H$ from $\rho$ by \eqref{eq:rec-deriv}. Thus the corresponding mean cost is at most $C A$ by \eqref{eq:rec-mean}.
+
+For each $L\geq2$ there is an index $l\in\cR_{\alpha/2}$ with
+\begin{equation}\label{eq:wide-before}
+        c H L^{-P_0}\leq h_l\leq H/L\,,\qquad R(h_l)\geq L R(H)
+\end{equation}
+provided $H\geq C L^{P_0}$, with fixed constants. For $H=h_j$ the last two requirements hold when $j-l\geq C_1\log_2 L$ by \eqref{eq:bands}. Use \eqref{eq:many-before} with $m=j-\lceil C_2\log_2 L\rceil$ for sufficiently large $C_2$, so at least one of its indices has this separation. Increase $P_0$ and the lower threshold on $H$ as needed. For general $H$ use the preceding dyadic height with enlarged record constant and replace $L$ by a fixed multiple.
+
+It follows for $1\leq h\leq H$ and integer $y\geq0$ that
+\begin{equation}\label{eq:mean-all}
+             a_h(y)\leq C A\left(\frac Hh\left(1+
+                                \frac{|y-\rho h|}W\right)\right)^P
+\end{equation}
+with a fixed power $P$. Put $L=C_3(H/h)(1+|y-\rho h|/W)$ with $C_3\geq2$ large and fixed. When $H\geq C L^{P_0}$ use \eqref{eq:wide-before}, increasing $C$ to ensure $h_l$ is sufficiently large. Partition the $h$ rows into $\lfloor h/h_l\rfloor$ consecutive slabs of integer heights $r\in[h_l,2h_l]$. At cumulative height $t$ use column $\lfloor t y/h\rfloor$. Each displacement differs from $\rho r$ by at most $1+r|y-\rho h|/h\leq1+r R(h_l)/C_3$. The heights $r$ are within a fixed factor of a record in $\cR_{\alpha/2}$, with $w_r\asymp w_{h_l}$. Apply \eqref{eq:rec-middle} and \eqref{eq:rec-mean} with $C_3$ and $h_l$ sufficiently large. The cost of each piece is at most $C A_r\leq C' A$ and there are at most $C L^{P_0}$ pieces. Concatenation gives \eqref{eq:mean-all}. Otherwise $H\leq C L^{P_0}$ and $y\leq C H L$. Use nonnegative weights to bound the cost by $C(h+y)$ and recall $A\geq c$.

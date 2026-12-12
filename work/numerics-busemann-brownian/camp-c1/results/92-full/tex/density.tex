@@ -53,52 +53,6 @@ Testing the pair attaining the two best offsets and applying the fixed-pair esti
 
 For $y<-T^\gamma$ use this same pair with an intermediate site nearest $x=0$ at the midpoint cut. One of the two fixed scores in the halves must be less than $-A T^\gamma/2$ if $Y\leq y$. Each such event has probability at most $C\exp(-c T^{\theta'})$ by the fixed-pair estimate with $4R$, increasing the threshold power on $T$. Given that half, the density of $V$ in the other is at most $C T$ by the single-layer bound. Thus $F'\leq C A T\exp(-c T^{\theta'})$ almost everywhere here. This proves \eqref{eq:density-upper}.
 
-\subsection{Upper support of a limit}
-We need positive probability of arbitrarily high fixed scores in units of $A$. We give a general argument for maxima with small coordinate derivatives.
-
-\begin{lemma}\label{le:quantile}
-Let $U$ consist of $N$ independent uniform variables on $[0,1]$ and let $F$ be a finite maximum of affine functions of $U$ with all coordinate coefficients bounded by $\epsilon$ in absolute value. Along a sequence with $\epsilon\to0$, arbitrary $N$ and weak convergence to a nonconstant finite random variable $Y$ with continuous distribution function, the support of $Y$ is unbounded above.
-\end{lemma}
-
-\begin{proof}
-Let $\Phi$ be the standard normal distribution function. We use an auxiliary distribution function $\Psi$ with density proportional to $\exp(-\int_0^x B(s)\dif s)$ where
-\begin{equation*}
- B(s)=\log(1+e^s)-1\,.
-\end{equation*}
-This is integrable at both ends since $B$ tends to $-1$ at $-\infty$ and grows linearly at $+\infty$. We have $B\geq-1$, $0\leq B'\leq1$ and $B''\geq0$.
-
-First take a smooth function $f(r,x)$ on $\R\times\R^N$ with $|f_r|\leq L$, $D^2_{r,x} f\leq\delta I$, bounded with all derivatives needed below uniformly in $x$ on compact $r$ intervals. For a standard Gaussian vector $G$ in $\R^N$ put
-\begin{equation*}
- u(t,r,x)=\Psi^{-1}\E\Psi(f(r,x+\sqrt t G))\qquad(0\leq t\leq1)\,.
-\end{equation*}
-On the same parameter intervals $u$ and its derivatives are bounded, since the expectation stays in a compact subset of $(0,1)$ and one can differentiate the Gaussian average. The heat equation for the average, by Gaussian integration by parts, gives
-\begin{equation*}
- u_t=\tfrac12\Delta_x u-\tfrac12 B(u)|\nabla_x u|^2\,.
-\end{equation*}
-Write $g=\nabla_x u$, $\cL=\partial_t-\frac12\Delta_x+B(u)g\cdot\nabla_x$. Then $\cL u_r=-B'(u)|g|^2 u_r/2$, giving $|u_r|\leq L$. Indeed at fixed $r$ compare $\pm u_r$ with $L+\eta e^{Kt}(1+|x|^2)$ for $\eta>0$. For large $K$ this is a strict supersolution by bounded drift and nonnegative potential. A first contact occurs in a bounded set if it occurs at all. Let $\eta\downarrow0$.
-
-For a fixed unit direction $v=(v_r,v_x)$ in the whole space set $h_v=D_{vv}^2u$. Differentiating twice gives
-\begin{align*}
- \cL h_v={}&-\tfrac12 B''(u)(D_vu)^2 |g|^2-\tfrac12 B'(u) h_v |g|^2\\
-          &-2B'(u)D_vu\,g\cdot\nabla_x D_vu-B(u)|\nabla_x D_vu|^2\,.
-\end{align*}
-At an eigenvector $v$ of the full Hessian with eigenvalue $h=h_v>0$ we have $\nabla_x D_vu=h v_x$ and
-\begin{equation*}
- -2D_vu\,g\cdot v_x=-2(D_vu)^2+2D_vu\,u_r v_r\leq L^2/2\,.
-\end{equation*}
-Thus $\cL h_v\leq L^2 h/2+h^2$ at such a point. Let $k'=L^2 k/2+k^2$, $k(0)=\delta$. For fixed $L$ and small $\delta>0$ this exists to time one with $k(1)\to0$ as $\delta\downarrow0$. Then $D^2_{r,x}u\leq k(t)I$. At fixed $r$ compare all $h_v$ to $k(t)+\eta e^{Kt}(1+|x|^2)$. At a first contact some $v$ attains the largest eigenvalue by compactness of the unit sphere. For that fixed direction the operator applied to the difference must be nonnegative. But the Hessian is bounded for fixed $r$, so the polynomial on the right of the differential inequality has bounded Lipschitz constant between $k$ and the contact value. Taking $K$ larger than this constant plus bounds for the drift and Laplacian applied to the quadratic divided by $1+|x|^2$ gives a contradiction. Let $\eta\downarrow0$. The final bound $k(t)$ is independent of dimension.
-
-For fixed $\tau>0$ take
-\begin{equation*}
- f(r,x)=\tau^{-1}\big(r-F(\Phi(x_1),\ldots,\Phi(x_N))\big)\,.
-\end{equation*}
-Here $L=1/\tau$ and $\delta=\epsilon\|\Phi''\|_\infty/\tau$ apply in the sense that subtracting $\delta|(r,x)|^2/2$ leaves a concave function. Indeed this holds for each negative affine term composed with $\Phi$ by its diagonal Hessian, and is preserved by the minimum. Convolution with smooth compactly supported probability densities tending to a point mass preserves both bounds and supplies the required regularity. For each fixed $N$ the original function is globally Lipschitz, so the convolutions converge uniformly. Apply the previous bound at $t=1,x=0$ and pass to the limit in the concavity inequality after subtracting $k(1)r^2/2$. Since $\Phi(G_j)$ are independent uniforms we find that
-\begin{equation*}
- r\longmapsto\Psi^{-1}\E\Psi((r-F(U))/\tau)-k(1)r^2/2
-\end{equation*}
-is concave. Letting $\epsilon\to0$ along the sequence gives concavity of $\Psi^{-1}\E\Psi((r-Y)/\tau)$ by weak convergence. Let $\tau\downarrow0$. By continuity of the law, if $0<\Prob(Y\leq r)<1$ and $\Prob(Y\leq q)=1$ at some $q>r$, the concavity inequality forces probability one at each intermediate point, since $\Psi^{-1}(1)=+\infty$. This contradicts right continuity.
-\end{proof}
-
 \subsection{Lower density and tests on half the interval}
 For fixed $R$ the laws of $Y$ in Proposition~\ref{pr:density} are tight by the fixed-pair estimate at the best offsets and \eqref{eq:piece} for the upper tail. Every subsequential limit has a bounded density by \eqref{eq:density-upper}, in particular is nonconstant with continuous distribution function. The coordinate coefficients in $Y$ are bounded by $1/A\to0$. Lemma~\ref{le:quantile} gives $F(D)\leq1-c_{R,D}$ uniformly for all large $T$ and each fixed $D$, since a violating subsequence would give a limit bounded above by $D$. Take $L>D$ with $F(L)\geq1-c_{R,D}/2$ by tightness. On $[-D,D]$ the function $F$ is bounded below uniformly by \eqref{eq:negative} with enlarged parameter. The secant of $\log F$ from $y$ to $L$ bounds its derivative below by a positive constant almost everywhere on this interval. This proves \eqref{eq:density-lower}.
 

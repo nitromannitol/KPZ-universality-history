@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 17:42 UTC
+# C1 checkpoint · 2026-12-12 18:07 UTC
 
 ## Open list
 
@@ -9,15 +9,19 @@
 
 **First unsupported step.** None identified for the primary statements in [60](results/60-brownian/brownian.pdf), [62](results/62-adjacent/proof.md), [74](results/74-uniform/proof.md), [78](results/78-uniform/uniform.pdf) or [81](results/81-diagonal/proof.md). At $v=t_*$ with $S_m=B(0,me_1)-m\mu_1$ the separate sharper question is (B4), to prove for one $A<\infty$, $0\le\gamma<1/4$ that $\operatorname{Cov}(S_m,S_{m+n}-S_m)\ge-A(m+n)^\gamma$ for *every* $m,n\ge1$. (AD1) gives a two-sided power $1-\eta'$ with no such small exponent. See R37 §§1, 9 and handoff, R38 and [the primary goal](inputs/PROGRESS.md). Their full independent reviews are incomplete.
 
-**Latest.** [91](results/91-view/proof.md) and [my check](results/91-view/whole-proof-check.md) give total variation convergence of weights, local heights, parent choices and marked paths at both ordinary meetings and unweighted successful sources. See (VW3) for the joint comparison to the exterior reports. The [17:17 snapshot](preservation/C1-20261212-1717UTC.tar.gz) covers 1,805 files through 90.
+**Latest.** The integrated article compiles through §10 including conditional covariance and both signs of the passage estimates at records. Staged for the whole-proof check. The [17:58 snapshot](preservation/C1-20261212-1758UTC.tar.gz) covers the preceding 1,866 files.
 
-[90](results/90-insertion/proof.md) and [my check](results/90-insertion/whole-proof-check.md) give total variation convergence of weights viewed from a meeting, a strict upper bound for each axis variance increment, and matching orders $1/k$ for the two horizontal counts. The [17:10 snapshot](preservation/C1-20261212-1710UTC.tar.gz) covers 1,796 files through 89.
+The standalone article [92](results/92-full/STATUS.md) is staged through §8. The [17:42 snapshot](preservation/C1-20261212-1742UTC.tar.gz) covers 1,814 files through 91.
 
-**Next.** Try to simplify the strict lower bound through zero before integrating and auditing the full uniform-law argument. Keep (SP5) as the exact (B4) target. The branch count proposed in the 17:41 log is separate.
+**Next.** Finish [92](results/92-full/STATUS.md) with a new end-to-end proof check, verify the portable package, and then mark the current goal complete, per Ahmed's 18:04 instruction. The all-law extension is for the next goal. Continue at §11 and nearby labels.
 
 **Completion.** Both objectives above have author proofs and whole-proof checks. Independent review is for the supervisor to assign. The two-rate proof is packaged in [this zip](results/60-brownian-20261212-1045UTC.zip). The [integrated uniform-weight proof](results/78-uniform/uniform.pdf) supplements the original [modular check](results/74-uniform/whole-proof-check.md).
 
 ## Recent work and earlier stages
+
+[91](results/91-view/proof.md) and [my check](results/91-view/whole-proof-check.md) give total variation convergence of weights, local heights, parent choices and marked paths at both ordinary meetings and unweighted successful sources. See (VW3) for the joint comparison to the exterior reports. The [17:17 snapshot](preservation/C1-20261212-1717UTC.tar.gz) covers 1,805 files through 90.
+
+[90](results/90-insertion/proof.md) and [my check](results/90-insertion/whole-proof-check.md) give total variation convergence of weights viewed from a meeting, a strict upper bound for each axis variance increment, and matching orders $1/k$ for the two horizontal counts. The [17:10 snapshot](preservation/C1-20261212-1710UTC.tar.gz) covers 1,796 files through 89.
 
 [89](results/89-split/proof.md) and [my check](results/89-split/whole-proof-check.md) give the strict excess $D(d)-d^2\ge c$ on compact slope intervals, interval formulas, and the exact imbalance (SP5) for (B4). The [scalar example](results/89-split/scalar-test.md) rules out a proof from just the two positive interval formulas and those rates.
 

@@ -1,0 +1,321 @@
+\section{Passage estimates at record heights}\label{sec:records}
+
+Fix $0<\alpha<1/3$ and $B\geq1$. Call a height $H$ a \textbf{record} if, with $A=A_H,W=w_H$,
+\begin{equation}\label{eq:record}
+            \Lambda(r)\leq B(r/W)^\alpha A\qquad(1\leq r\leq W)\,.
+\end{equation}
+All record estimates allow constants depending on $\alpha,B$ and the compact interval of labels. By \eqref{eq:costgrowth}, \eqref{eq:Lambda-ratio} and \eqref{eq:Lambda-same}, heights within a fixed factor of a record are records with a bounded increase of $B$. If $w_h\leq C_0 W$, we also have
+\begin{equation}\label{eq:rec-cost}
+           A_h/A\leq C_{C_0} (w_h/W)^\alpha\,.
+\end{equation}
+A record at $H$ specifies an upper bound for all earlier costs. We will also get a lower growth estimate from $H$ to \emph{later} heights.
+
+\begin{prop}\label{pr:records}
+At all sufficiently large records, for each fixed $D\geq1$,
+\begin{align}
+ H\psi_p(x)\leq D A&\quad\Longrightarrow\quad |G'(x)-p|\leq C_D A/W\,,\label{eq:rec-deriv}\\
+ H\psi_p(y/H)\leq D A&\quad\Longrightarrow\quad a_H(y)\leq C_D A
+                                  \qquad(y\in\Z_{\geq0})\,.\label{eq:rec-mean}
+\end{align}
+For each fixed $R,F>0$ and every interval $J$ of at most $R W$ consecutive starts,
+\begin{equation}\label{eq:low}
+             \Prob\{\max_{i\in J}U_i^H\leq-F A\}\geq c_{R,F}>0\,.
+\end{equation}
+For every record $H$ and all $T\geq H$,
+\begin{equation}\label{eq:later}
+ \frac{T}{H}\leq C\frac{w_T}W\left(\frac{A_T}A\right)^2\,,
+ \qquad \frac{w_T}W\geq c\left(\frac{T}H\right)^{\eta_0}\,,\qquad
+                   \eta_0=\frac{1}{1+2\beta}\,.
+\end{equation}
+\end{prop}
+
+The proof first gives \eqref{eq:low}. The negative tail prevents a collapse of the cost at a nearby label, a step in proving \eqref{eq:rec-deriv}. We use both \eqref{eq:low} and \eqref{eq:rec-mean} to obtain a high score event simultaneously for all displacements in a fixed shape sublevel. The growth in \eqref{eq:later} comes from testing the actual maximizing path against this event in each consecutive slab. This requires simultaneous tests since the path itself depends on the tested weights.
+
+\subsection{A first low event}
+For small fixed $\delta>0$ and all sufficiently large records choose the first dyadic height $s$ with $A_s\geq\delta A$. We have
+\begin{equation}\label{eq:tune}
+        s\leq H/2\,,\qquad \delta A\leq A_s\leq4\delta A\,,
+            \qquad c_\delta W\leq w_s\leq C W\,.
+\end{equation}
+Indeed $A\to\infty$ uniformly by \eqref{eq:loglower} and \eqref{eq:upper}, the last dyadic height before $H/2$ qualifies by \eqref{eq:costgrowth}, and doubling changes the cost by at most a factor four by \eqref{eq:concat}. The lower bound on width uses \eqref{eq:rec-cost}.
+
+We first show that one of $l=s,H$ has $d_l\geq c A$ for a suitable fixed $\delta$. In \eqref{eq:med-full} at $H$ cover the starts by $C_\delta$ intervals of at most $w_s$ columns. The inequality \eqref{eq:med-full} holds here with absolute constants on $I$, since it used only \eqref{eq:tube}, \eqref{eq:length}, \eqref{eq:lefttail}, rotation and crossing up to that point. For each interval prepend $s$ independent rows from a fixed point whose displacements to that interval all have cost at most $2A_s$. Given the original rows connect to their maximizing start in the interval with expected negative part at most $3A_s$. Hence
+\begin{equation*}
+ \Prob\{\max_{i\ \mathrm{in\ interval}}U_i^H>8 A_s+u\}\leq 2d_{H+s}/u
+ \qquad (u>0)\,,
+\end{equation*}
+since the connection costs at most $8A_s$ with conditional probability at least $1/2$. Choose $u=C'_\delta d_{H+s}$ so the union has probability at most $1/32$. By \eqref{eq:med-full} and \eqref{eq:fixed-cost},
+\begin{equation*}
+ A\leq C(d_H+A_s)+C''_\delta d_{H+s}
+        \leq C(d_H+A_s)+2C''_\delta(d_H+d_s)\,.
+\end{equation*}
+The coefficient of $A_s$ is independent of $\delta$. Choose $\delta$ so $4 C\delta<1/2$ and absorb this term.
+
+For the resulting $l$ we have $w_l\asymp W$. By \eqref{eq:lefttail} and the following probability estimate, $\Prob(U_0^l\leq-2\gamma A)\geq2\tau$ for some fixed $\gamma,\tau>0$. Choose a further small fixed $\delta'$ and the first dyadic $u$ with $A_u\geq\delta' A$. As in \eqref{eq:tune}, $w_u\geq c W$, $3 A_u\leq\tau\gamma A$, and $u\leq l/2$ since $A_l\geq c A$ and \eqref{eq:costgrowth} applies at $l$. Put $h=l-u$. For an interval of at most $w_u$ starts at height $h$ prepend $u$ rows as above. The connection to the maximizing start falls below $-\gamma A$ with probability at most $\tau$. Intersecting the complementary event with the low event at height $l$ gives probability at least $\tau$ that all the starts have free scores at height $h$ at most $-\gamma A$. Cover by such intervals and use positive association of decreasing events. We obtain
+\begin{equation}\label{eq:earlier}
+ h\leq H\,,\qquad \Prob\{\max_{i\in J}U_i^h\leq-\gamma A\}\geq c_R>0
+                         \quad(\#J\leq R W)\,.
+\end{equation}
+Here $J$ is any interval of starts, and $h,\gamma$ do not depend on $R$.
+
+\subsection{A prescribed low score}
+To accumulate a prescribed loss while controlling the number of slabs we use an earlier record. Fix a large integer $K$ and take $M=\lfloor W/K\rfloor$. Let $r\leq M$ maximize $\Lambda(r)/r^{\alpha/2}$ over the positive integers up to $M$. Then by \eqref{eq:Lambda-ratio}, \eqref{eq:Lambda-same} and \eqref{eq:record},
+\begin{equation*}
+ B(r/W)^\alpha A\geq\Lambda(r)\geq(r/M)^{\alpha/2}\Lambda(M)
+                      \geq c(r/M)^{\alpha/2}(M/W)^\beta A\,.
+\end{equation*}
+Thus $r\geq c_K W$ and $m=m(r,p)$ is a record with exponent $\alpha/2$ and a constant independent of $K$, since $w_m\asymp r$ and for $r\leq l\leq w_m$ we use \eqref{eq:Lambda-ratio}. For $K$ sufficiently large, $m\leq H$ by testing the largest dyadic height at most $H$. Hence $m\leq C (r/W) H$ by \eqref{eq:costgrowth}.
+
+Apply \eqref{eq:earlier} at $m$ to choose $h\leq m$, with the threshold $-\gamma\Lambda(r)$ and $\gamma$ independent of $K$. Take $q=\lfloor c_0 W/r\rfloor$ consecutive slabs of $h$ rows with $c_0$ small and fixed so $qh\leq H/2$. Take a tube $|x-z-\rho j|\leq R' W$ on rows $j\in[0,H]$, based at the first column $z$ of $J$. By \eqref{eq:tube} and a bounded cover, with probability at least $1/2$ all paths from $J$ leaving this tube have score at most $-F A$, for sufficiently large fixed $R'=R'(R,F)$. Include the vertical entrance by allowing a bounded extra distance. On the remaining $H-qh$ rows require all scores from starts inside the tube at row $qh$ to be at most $C_{R'} A$. This also has probability at least $1/2$ by \eqref{eq:tube} at height $H$. In each of the $q$ slabs impose the event \eqref{eq:earlier} for all starts inside the tube at the first row of that slab. Its probability is at least $c_{K,R'}>0$ since $r\geq c_K W$. These are decreasing events and $q\leq C_K$. Their intersection thus has a fixed positive probability. Each confined path on this intersection has score at most
+\begin{equation*}
+       -q\gamma\Lambda(r)+C_{R'} A
+            \leq(-c K^{1-\beta}+C_{R'})A
+\end{equation*}
+by \eqref{eq:Lambda-ratio} and \eqref{eq:Lambda-same}. Choose $K$ large after $R,F,R'$. This proves \eqref{eq:low}.
+
+\subsection{Bounds on a shape sublevel}
+For fixed $D\geq1$, the set $\{x\geq0:H\psi_p(x)\leq D A\}$ lies in a common compact subinterval of $(0,\infty)$ at all sufficiently large heights, and $|G'(x)-p|$ tends uniformly to zero there. Indeed $A/H\to0$ by \eqref{eq:upper} and \eqref{eq:wprior}. Use the uniform exclusion of the endpoints in Section~\ref{sec:axis} and continuity of $G'$ at each limiting contact. Also $A/W\to0$ by \eqref{eq:upper}.
+
+Take another label $b$ with $\delta=|b-p|$ sufficiently small and $L=\delta W/A\geq c_0>0$. There is a height $h\leq H$ with
+\begin{equation}\label{eq:change-height}
+ A_h/w_h\asymp\delta\,,\qquad A_h(b)\asymp A_h\,,\qquad w_h(b)\asymp w_h\,.
+\end{equation}
+Use the largest dyadic $h\leq H$ with $\delta\leq\eps_0 A_h/w_h$, possible by testing height one. If $2h\leq H$ use failure at $2h$ and \eqref{eq:costgrowth} for the reverse bound. Otherwise use $L\geq c_0$ and \eqref{eq:costgrowth}. Apply \eqref{eq:small-change}. With $u=A_h/A$ we have $w_h/W\asymp u/L$ and $c(w_h/W)^\beta\leq u\leq C(w_h/W)^\alpha$ by \eqref{eq:costgrowth} and \eqref{eq:rec-cost}. Thus
+\begin{equation}\label{eq:change-powers}
+ u\leq C(1+L)^{-\alpha/(1-\alpha)}\,,\qquad
+ w_h/W\geq c(1+L)^{-1/(1-\beta)}\,.
+\end{equation}
+
+For $H\psi_p(x)\leq D A$ take $b=(p+G'(x))/2$, treating $L<c_0$ as already bounded. Write $\sigma=\operatorname{sgn}(x-\rho)$, so $p-b=\sigma\delta$. A contact $\rho_b$ lies between $\rho$ and $x$ by continuity of $G'$. Convexity gives $0\leq\psi_p(\rho_b)\leq D A/H$ and $\delta |x-\rho_b|\leq D A/H$ by the tangent at $\rho_b$. For all $z\geq0$,
+\begin{equation}\label{eq:other-tangent}
+ \psi_b(z)=\psi_p(z)-\psi_p(\rho_b)-\sigma\delta(z-\rho_b)
+                 \geq\delta |z-\rho_b|-3D A/H\,.
+\end{equation}
+On the side $\sigma(z-\rho_b)\leq0$ use $\psi_p(z)\geq0$. On the other side use its tangent at $x$ of slope $2\sigma\delta$. With $V=A_H(b)$, \eqref{eq:length} at $b$ gives $w_H(b)\leq C(V+D A)/\delta$. By \eqref{eq:costgrowth} at $b$ and \eqref{eq:change-height},
+\begin{equation*}
+                  V\leq C A_h^{1-\beta}(V+D A)^\beta\,.
+\end{equation*}
+For $V>D A$ this gives $V\leq C A_h$. For $V\leq D A$ use \eqref{eq:change-powers} directly. Thus, with $\nu=\alpha(1-\beta)/(1-\alpha)>0$,
+\begin{equation}\label{eq:change-other}
+      V/A\leq C D^\beta(1+L)^{-\nu}\,,\qquad
+      w_H(b)/W\geq c(1+L)^{-1/(1-\beta)}\,.
+\end{equation}
+The lower bound uses $w_H(b)\geq c w_h(b)$.
+
+If \eqref{eq:rec-deriv} fails, take a sequence at fixed $D$ with $L\to\infty$. Then $V/A\to0$. At $y=j_H(b)$ the score at $b$ has first absolute moment at most $2V$. By \eqref{eq:other-tangent} and $H\psi_b(y/H)\leq V$ we have $\delta|y-H\rho_b|\leq V+3D A$. The change of score back to $p$ has size at most $V+4D A$ by the identity in \eqref{eq:other-tangent}. Hence $U_0^H>-(4D+2)A$ with probability tending to one, contradicting \eqref{eq:low}.
+
+We also obtain a bound uniform in $D\geq1$ at sufficiently large records where the required size of $H$ may depend on $D$. For intervals $J$ of at most $W$ starts,
+\begin{equation}\label{eq:rec-bad}
+ \Prob\left\{\begin{array}{l}
+       \text{some }i\in J,\ y\geq0:\ H\psi_p(y/H)\geq D A\,,\\
+       \hfill R_i^H(i+y)\geq-D A/4
+       \end{array}\right\}
+       \leq C\exp(-c D^{1-\beta})\,.
+\end{equation}
+Take the boundary $H\psi_p(x)=D A$ on each side of $\rho$. For $b$ as above, convexity and \eqref{eq:deficit} give
+$\delta\geq D A/(2H |x-\rho|)\geq c_0 A/W$
+with fixed $c_0>0$. The tangent at $x$ gives $\psi_p(x)-\psi_p(\rho_b)\leq2\delta|x-\rho_b|$. Changing the score to $b$ thus increases it by at least
+\begin{equation*}
+               H(\psi_p(\rho_b)+\delta |x-\rho_b|)\geq D A/2
+\end{equation*}
+at every displacement on or beyond that boundary. Use \eqref{eq:tube} at $b$ at threshold $D A/4$, covering the starts by $C(1+L)^{1/(1-\beta)}$ intervals of width $w_H(b)$ by \eqref{eq:change-other}. This bounds the probability on either side by
+\begin{equation*}
+       C(1+L)^{1/(1-\beta)}
+          \exp\{-c D^{1-\beta}(1+L)^\nu\}\,,
+\end{equation*}
+giving \eqref{eq:rec-bad} with constants independent of $D$.
+
+\subsection{Mean score within the sublevel}
+By \eqref{eq:rec-deriv} at $D+1$ and the mean value theorem, every $x$ in $H\psi_p\leq D A$ has the entire interval of radius $\epsilon W/H$ around it in $H\psi_p\leq(D+1) A$ for a fixed $\epsilon>0$. Take $\epsilon$ small using also $W/H\leq C$ and the distance from zero. Suppose $x=y/H$ and $a_H(y)>M A$ for large fixed $M$. Write $j=j_H$ and $\sigma=\operatorname{sgn}(y-j)$. We have $0<|y-j|\leq C_D W$ by \eqref{eq:deficit}. Put $b=p-\sigma L A/W$ and $x'=x+\sigma\epsilon W/H$ with $L$ large and fixed, before choosing $M$. For all integers $z\geq0$ on the side $\sigma(z-y)\leq0$,
+\begin{equation}\label{eq:lower-change}
+ a_H(z;b)\geq H\psi_b(z/H)
+ \geq (L A/W)\sigma(Hx'-z)-(D+1)A
+ \geq (L\epsilon-D-1) A\,.
+\end{equation}
+Indeed $\psi_b(z/H)=\psi_p(z/H)+\psi_b(x')-\psi_p(x')+(b-p)(z/H-x')$.
+
+Take $M\geq1+2 C_D L$. The secant of $a_H(\cdot\,;b)$ from $j$ to $y$ in direction $\sigma$ has slope at least $L A/W$ in that direction, since the label change subtracts $L A/W$ from this secant. By convexity the cost on the side $\sigma(z-y)>0$ is at least its value at $y$ plus $(L A/W)|z-y|$. For large $L$ this and \eqref{eq:lower-change} imply $V=A_H(b)\geq c_D L A$ and $w_H(b)\leq C_D V W/(L A)$. Use \eqref{eq:change-height} with $\delta=L A/W$, small for large $H$, and \eqref{eq:costgrowth} at $b$ to get
+\begin{equation*}
+            V/A_h(b)\leq C_D (V/A_h(b))^\beta\,.
+\end{equation*}
+Since $A_h(b)\leq C A$ this contradicts $V\geq c_D L A$ for sufficiently large fixed $L$. This proves \eqref{eq:rec-mean}.
+
+\subsection{Upper support of a limit}
+We need positive probability of arbitrarily high fixed scores in units of $A$. We give a general argument for maxima with small coordinate derivatives.
+
+\begin{lemma}\label{le:quantile}
+Let $U$ consist of $N$ independent uniform variables on $[0,1]$ and let $F$ be a finite maximum of affine functions of $U$ with all coordinate coefficients bounded by $\epsilon$ in absolute value. Along a sequence with $\epsilon\to0$, arbitrary $N$ and weak convergence to a nonconstant finite random variable $Y$, the support of $Y$ is unbounded above.
+\end{lemma}
+
+\begin{proof}
+Let $\Phi$ be the standard normal distribution function. We use an auxiliary distribution function $\Psi$ with density proportional to $\exp(-\int_0^x B(s)\dif s)$ where
+\begin{equation*}
+ B(s)=\log(1+e^s)-1\,.
+\end{equation*}
+This is integrable at both ends since $B$ tends to $-1$ at $-\infty$ and grows linearly at $+\infty$. We have $B\geq-1$, $0\leq B'\leq1$ and $B''\geq0$.
+
+First take a smooth function $f(r,x)$ on $\R\times\R^N$ with $|f_r|\leq L$, $D^2_{r,x} f\leq\delta I$, bounded with all derivatives needed below uniformly in $x$ on compact $r$ intervals. For a standard Gaussian vector $G$ in $\R^N$ put
+\begin{equation*}
+ u(t,r,x)=\Psi^{-1}\E\Psi(f(r,x+\sqrt t G))\qquad(0\leq t\leq1)\,.
+\end{equation*}
+On the same parameter intervals $u$ and its derivatives are bounded, since the expectation stays in a compact subset of $(0,1)$ and one can differentiate the Gaussian average. The heat equation for the average, by Gaussian integration by parts, gives
+\begin{equation*}
+ u_t=\tfrac12\Delta_x u-\tfrac12 B(u)|\nabla_x u|^2\,.
+\end{equation*}
+Write $g=\nabla_x u$, $\cL=\partial_t-\frac12\Delta_x+B(u)g\cdot\nabla_x$. Then $\cL u_r=-B'(u)|g|^2 u_r/2$, giving $|u_r|\leq L$. Indeed at fixed $r$ compare $\pm u_r$ with $L+\eta e^{Kt}(1+|x|^2)$ for $\eta>0$. For large $K$ this is a strict supersolution by bounded drift and nonnegative potential. A first contact occurs in a bounded set if it occurs at all. Let $\eta\downarrow0$.
+
+For a fixed unit direction $v=(v_r,v_x)$ in the whole space set $h_v=D_{vv}^2u$. Differentiating twice gives
+\begin{align*}
+ \cL h_v={}&-\tfrac12 B''(u)(D_vu)^2 |g|^2-\tfrac12 B'(u) h_v |g|^2\\
+          &-2B'(u)D_vu\,g\cdot\nabla_x D_vu-B(u)|\nabla_x D_vu|^2\,.
+\end{align*}
+At an eigenvector $v$ of the full Hessian with eigenvalue $h=h_v>0$ we have $\nabla_x D_vu=h v_x$ and
+\begin{equation*}
+ -2D_vu\,g\cdot v_x=-2(D_vu)^2+2D_vu\,u_r v_r\leq L^2/2\,.
+\end{equation*}
+Thus $\cL h_v\leq L^2 h/2+h^2$ at such a point. Let $k'=L^2 k/2+k^2$, $k(0)=\delta$. For fixed $L$ and small $\delta>0$ this exists to time one with $k(1)\to0$ as $\delta\downarrow0$. Then $D^2_{r,x}u\leq k(t)I$. At fixed $r$ compare all $h_v$ to $k(t)+\eta e^{Kt}(1+|x|^2)$. At a first contact some $v$ attains the largest eigenvalue by compactness of the unit sphere. For that fixed direction the operator applied to the difference must be nonnegative. But the Hessian is bounded for fixed $r$, so the polynomial on the right of the differential inequality has bounded Lipschitz constant between $k$ and the contact value. Taking $K$ larger than this constant plus bounds for the drift and Laplacian applied to the quadratic divided by $1+|x|^2$ gives a contradiction. Let $\eta\downarrow0$. The final bound $k(t)$ is independent of dimension.
+
+For fixed $\tau>0$ take
+\begin{equation*}
+ f(r,x)=\tau^{-1}\big(r-F(\Phi(x_1),\ldots,\Phi(x_N))\big)\,.
+\end{equation*}
+Here $L=1/\tau$ and $\delta=\epsilon\|\Phi''\|_\infty/\tau$ apply in the sense that subtracting $\delta|(r,x)|^2/2$ leaves a concave function. Indeed this holds for each negative affine term composed with $\Phi$ by its diagonal Hessian, and is preserved by the minimum. Convolution with smooth compactly supported probability densities tending to a point mass preserves both bounds and supplies the required regularity. For each fixed $N$ the original function is globally Lipschitz, so the convolutions converge uniformly. Apply the previous bound at $t=1,x=0$ and pass to the limit in the concavity inequality after subtracting $k(1)r^2/2$. Since $\Phi(G_j)$ are independent uniforms we find that
+\begin{equation*}
+ r\longmapsto\Psi^{-1}\E\Psi((r-F(U))/\tau)-k(1)r^2/2
+\end{equation*}
+is concave. Letting $\epsilon\to0$ along the sequence gives concavity of $\Psi^{-1}\E\Psi((r-Y)/\tau)$ by weak convergence. Take a continuity point $r$ with $0<\Prob(Y\leq r)<1$, possible by nonconstancy. If the support is bounded above take $q>r$ strictly beyond it. As $\tau\downarrow0$ the transformed average has a finite limit at $r$ and diverges to $+\infty$ at $q$. Concavity forces divergence at every intermediate point. At continuity points between them this gives distribution function one, contrary to right continuity at $r$.
+\end{proof}
+
+\subsection{High scores for all relevant pairs}
+For fixed $D,F\geq1$ we prove that there are $R,c>0$ such that for every sufficiently large record and each $z\in\Z$,
+\begin{equation}\label{eq:rec-high}
+                            \Prob(E_z)\geq c\,.
+\end{equation}
+Here $E_z$ is the following increasing event determined inside the tube $|x-z-\rho j|\leq R W$ for $0\leq j<H$. For every $i\in[z,z+W)$ and every displacement $y$ with $H\psi_p(y/H)\leq D A$, there is a path from $(i,0)$ to first entrance at $(i+y,H)$ of score at least $F A$ inside the tube, including its entrance in the same bound.
+
+For a fixed pair of endpoints, fixed $D',F'>0$ and any $m\in[H/2,H]$, we have
+\begin{equation}\label{eq:rec-pair}
+ m\psi_p(y/m)\leq D' A\quad\Longrightarrow\quad
+                \Prob(R_0^m(y)>F' A)\geq c_{D',F'}>0\,.
+\end{equation}
+Indeed $m$ inherits the record bound with a fixed larger constant and $A_m\asymp A$. The laws of $R_0^m(y)/A$ are tight by \eqref{eq:rec-mean} and $\E|R_0^m(y)|\leq a_m(y)+2 d_m$. Every weak limit along records tending to infinity has unbounded lower support by \eqref{eq:low} applied at $m$, using $R_0^m(y)\leq U_0^m$ and the upper limit inequality on closed rays. Thus the limit is nonconstant. The coordinate coefficients are bounded by $1/A\to0$, so Lemma~\ref{le:quantile} gives unbounded upper support. This proves \eqref{eq:rec-pair} by the lower limit inequality on the open ray above $F'$.
+
+We connect a small interval of starts to one terminal. Fix $\lambda>0$ small and let $r=2^J$ be the largest power of two at most $\lambda W$. There are deterministic integers $s,y_0$ with
+\begin{equation}\label{eq:rec-connect}
+        s\leq C\lambda H\,,\qquad |y_0-\rho s|\leq C\lambda W
+\end{equation}
+such that with probability at least $1/2$ all starts $0,\ldots,r-1$ have paths to $y_0$ through $s$ rows of score at least $-C_1 A$. The constants can be fixed for all sufficiently small $\lambda$.
+
+For $\ell=2^j$, $1\leq j\leq J$, take $h_\ell=m(\ell,p)$ and let $y_\ell$ be the first displacement of mean cost at most $2A_{h_\ell}$. The interval of such displacements has $w_{h_\ell}\asymp\ell$ sites, at least $\ell$. For small enough $\lambda$, $h_\ell\leq H$ by testing the largest dyadic height at most $H$. Thus
+\begin{equation*}
+ h_\ell\leq C(\ell/W)H\,,\qquad |y_\ell-\rho h_\ell|\leq C\ell\,,\qquad
+ A_{h_\ell}\leq B(\ell/W)^\alpha A
+\end{equation*}
+by \eqref{eq:costgrowth}, \eqref{eq:length} and \eqref{eq:record}. Use successive groups of $h_\ell$ rows in order of increasing $\ell$. After the preceding groups, the two halves of a block of $\ell$ starts have targets separated by $\ell/2$. Merge them by taking displacements $y_\ell+\ell/2$ and $y_\ell$ respectively. Each block now has a target shifted from its first start by the same amount. This gives $s=\sum_\ell h_\ell$ and $y_0=\sum_\ell(y_\ell+\ell/2)$, proving \eqref{eq:rec-connect}.
+
+Each required score has first absolute moment at most $4 A_{h_\ell}$. The probability it is below $-C_2(1+J-j)A_{h_\ell}$ is at most $C e^{-c C_2(1+J-j)}$ by \eqref{eq:lefttail}. There are $2r/\ell$ tests at this scale. Taking $C_2$ large keeps the total failure probability at most $1/2$, and along each route the absolute thresholds sum to at most $C_1 A$ since $\sum_{k\geq0}(1+k)2^{-\alpha k}<\infty$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex]
+\foreach \x/\sgn in {0/1,10.8/-1}{
+ \begin{scope}[shift={(\x,0)},xscale=\sgn]
+  \foreach \i in {0,...,7}{
+    \draw[ink] (0,.43*\i)--(.83,{.86*floor(\i/2)+.215});
+    \fill[ink] (0,.43*\i) circle (1.7pt);
+  }
+  \foreach \i in {0,...,3}{
+    \draw[teal,thick] (.83,.86*\i+.215)--(1.75,{1.72*floor(\i/2)+.645});
+    \fill[teal] (.83,.86*\i+.215) circle (1.7pt);
+  }
+  \foreach \i in {0,1}{
+    \draw[teal,thick] (1.75,1.72*\i+.645)--(2.82,1.505);
+    \fill[teal] (1.75,1.72*\i+.645) circle (1.7pt);
+  }
+  \draw[ink!40,dashed] (2.82,-.2)--(2.82,3.21);
+  \draw[ink!50,<->] (0,-.32)--(2.82,-.32) node[midway,below,text=ink] {$s$};
+ \end{scope}
+}
+\draw[rust,very thick] (2.82,1.505) to[out=25,in=208] (5.3,1.505) to[out=28,in=208] (7.98,1.505);
+\foreach \x in {2.82,7.98}{\fill[rust] (\x,1.505) circle (2.4pt);}
+\node[above right,text=rust] at (2.82,2.03) {$u+y_0$};
+\node[above left,text=rust] at (7.98,2.03) {$v-y_0$};
+\node[below,ink] at (5.4,1.07) {one prescribed pair};
+\node[above] at (0,3.15) {starts};
+\node[above] at (10.8,3.15) {terminals};
+\node[left] at (0,0) {$u$};
+\node[right] at (10.8,3.01) {$v$};
+\draw[ink!50,<->] (2.82,-.32)--(7.98,-.32) node[midway,below,text=ink] {$H-2s$};
+\end{tikzpicture}
+\caption{Rows advance from left to right, with the contact slope subtracted. Two merging constructions leave a fixed middle pair. The right construction reverses the order of the counted vertices.}\label{fig:rec-connect}
+\end{figure}
+
+Cover the starts and the possible terminal range, of length at most $C_D W$ by \eqref{eq:deficit}, by intervals of $r$ consecutive integers. For any two such intervals containing an allowed pair $(i,i+y)$, let $u$ be the first column of the starting interval and $v$ the last of the terminal interval. Use the construction just proved from the starts to $u+y_0$ through the first $s$ rows and its half-turn from $v-y_0$ to the terminals through the last $s$ rows. Reversing the order of all counted vertices preserves the score and displacements with the convention \eqref{eq:score}. See Figure~\ref{fig:rec-connect}. The prescribed middle pair has
+\begin{equation*}
+ m=H-2s\,,\qquad y'=v-u-2y_0\,,\qquad |y'/m-y/H|\leq C_D\lambda W/H\,,
+\end{equation*}
+using $|y-\rho H|\leq C_D W$ and \eqref{eq:rec-connect}. Choose $\lambda$ small enough for $m\geq H/2$, $y'\geq0$ and $m\psi_p(y'/m)\leq(D+1) A$, by the interval around the sublevel used to prove \eqref{eq:rec-mean}.
+
+Use \eqref{eq:rec-pair} with $F'=F+2 C_1$ in the independent middle group. This gives a fixed lower probability for all pairs in these intervals to have paths of score at least $F A$. Intersect over the bounded number of interval pairs containing a required pair, using positive association of increasing events. Finally the probability that even one qualifying path from the starting interval leaves the tube is at most $C e^{-c R}$ by \eqref{eq:tube} for large $R$. Choose $R$ so that this costs less than half the preceding lower bound. This proves \eqref{eq:rec-high}.
+
+\subsection{Scores along the recovering path}
+For a large record $H$ take $T=qH$ with integer $q\geq1$. We claim
+\begin{equation}\label{eq:rec-sum}
+                \sum_{j\in\Z}\E D_T(0)D_T(j)\geq c q W A^2\,,
+\end{equation}
+using the residual \eqref{eq:residual}. Write $K_l$ for the first entrance column of the recovering path from zero at row $lH$, $0\leq l\leq q$, and $R_l$ for its score between entrances $l$ and $l+1$. Then
+\begin{equation}\label{eq:rec-scores}
+ C_T=\sum_{l=0}^{q-1}R_l\,,\qquad
+                   \E C_T^-\leq C A_T\leq C' q A\,.
+\end{equation}
+Indeed $C_T=X_T(0)-S((K_q,T),(j_T,T))$. Apply \eqref{eq:localize} to $X_T(0)$ and the displacement of $K_q$, and \eqref{eq:top-envelope} to bound the positive part of the top term. Use \eqref{eq:concat} to finish.
+
+For fixed sufficiently large $D,F_0$ let
+\begin{equation*}
+ G_l=\{H\psi_p((K_{l+1}-K_l)/H)\leq D A,\ R_l\leq F_0 A\}\,.
+\end{equation*}
+We show that
+\begin{equation}\label{eq:rec-good}
+                   \sum_{l=0}^{q-1}\Prob(G_l)\geq q/2\,.
+\end{equation}
+Take cells $I_{l,k}$ of $W$ consecutive columns specified by $k\leq(x-\rho lH)/W<k+1$. Let $k_l$ be the cell index of $K_l$, so $k_0=0$, and $L=\sum_{l<q}|k_{l+1}-k_l|$. On slab $l$ let $Y_{l,k}$ be the positive part of the supremum of
+\begin{equation*}
+                  R(\pi)/A+c_0 |y(\pi)-\rho H|/W
+\end{equation*}
+over all crossings from $I_{l,k}$, with $y(\pi)$ their horizontal displacement. By \eqref{eq:tube} these variables have a uniform exponential moment for fixed $c_0$ sufficiently small, and for fixed cells the variables in distinct slabs are independent. For every $u>0$,
+\begin{equation*}
+               \E \sum_{l<q}Y_{l,k_l}\leq C_u q+u\,\E L\,.
+\end{equation*}
+In fact for small $\theta>0$ the expected sum over lists $a_0=0,a_1,\ldots,a_q\in\Z$ of
+\begin{equation*}
+    \exp\left(\theta\sum_{l<q}Y_{l,a_l}
+               -\theta u\sum_{l<q}|a_{l+1}-a_l|\right)
+\end{equation*}
+is at most $C_{\theta,u}^q$ by independence and summability over each jump. Keep the selected term and apply Jensen's inequality. Integrability of $L$ follows from \eqref{eq:localize} at $T$. We have $C_T/A+c_0(L-q)\leq\sum_l Y_{l,k_l}$. Taking $u=c_0/2$ and using \eqref{eq:rec-scores} gives
+\begin{equation}\label{eq:change-list}
+               \E L+\E\sum_{l<q}|R_l|/A\leq C q\,,
+\end{equation}
+since $\sum_l|R_l|=2\sum_l R_l^+-C_T$ and $R_l^+\leq A Y_{l,k_l}$.
+
+Let $Z_{l,k}$ be the indicator of the event in \eqref{eq:rec-bad} in slab $l$ for the entire starting cell $I_{l,k}$. Given large fixed $b$ take $D$ so large that $\E\exp(b Z_{l,k})\leq2$. In the sum over lists use exponent $b\sum_l Z_{l,a_l}-\sum_l|a_{l+1}-a_l|$. The expected sum is at most $C_1^q$ for an absolute $C_1$. Thus \eqref{eq:change-list} gives $\E\sum_l Z_{l,k_l}\leq C_2 q/b$ with $C_2$ independent of $b,D$. If the shape test in $G_l$ fails, either $Z_{l,k_l}=1$ or $R_l<-D A/4$. Use \eqref{eq:change-list} for the latter count and for $R_l>F_0 A$. Taking $b$ large, then $D,F_0$ large and $H$ sufficiently large proves \eqref{eq:rec-good}.
+
+\subsection{Gaining variance in independent tubes}
+For each $l$ and $z\in\Z$ take the event $E_{l,z}$ of \eqref{eq:rec-high} in slab $l$ with $F=F_0+1$ and the chosen $D$. Set $Z'_{l,z}=\ind_{E_{l,z}}-\Prob(E_{l,z})$. We have
+\begin{equation}\label{eq:gain-tube}
+ p_l(z):=\E[D_T(0) Z'_{l,z}]
+      \geq c A\,\Prob\{G_l,\ z\leq K_l<z+W\}\,.
+\end{equation}
+Indeed $Z'_{l,z}$ is independent of $\cF_T$, so this covariance is the one with $X_T(0)$, increasing in all weights inside the deterministic tube by \eqref{eq:boundary}.
+
+Couple this tube to one conditioned on $E_{l,z}$ by replacing its finitely many weights by coordinatewise larger or equal ones, retaining all exterior data. Enumerate the tube sites and use the original independent uniforms successively to sample conditional quantiles of the new weights given the earlier new values. The conditional density at each step is proportional to the probability of $E_{l,z}$ over the remaining uniforms at the specified earlier and current values. This is nondecreasing in the current value. The corresponding distribution function is therefore at most that of a uniform, proving the asserted domination.
+
+The height never decreases in this coupling. On the event on the right in \eqref{eq:gain-tube}, the original segment goes between an allowed pair of columns. The new tube has a path between this very pair of score at least $(F_0+1)A$, while the original score was at most $F_0 A$. Concatenating with the original prefix and suffix gives a gain of at least $A$. Taking the expectation and multiplying by $\Prob(E_{l,z})\geq c$ proves \eqref{eq:gain-tube}.
+
+Thus $p_l(z)\geq0$ and $\sum_{l,z} p_l(z)\geq c q W A$ by \eqref{eq:rec-good}. Within each residue class of $z$ modulo $d_0=\lceil2R W\rceil+1$ the tests $Z'_{l,z}$ are pairwise orthogonal, because distinct tubes use disjoint counted vertices. Their second norms are at most one. By Bessel's inequality in each class and horizontal stationarity,
+\begin{equation*}
+ \frac1M\sum_{l<q}\sum_z\left(\sum_{i=1}^M p_l(z-i)\right)^2
+              \leq\frac{d_0}{M}\E\left(\sum_{i=1}^M D_T(i)\right)^2\,.
+\end{equation*}
+The right side tends to $d_0\sum_j\E D_T(0)D_T(j)$ by \eqref{eq:slab-cov}. For each $l$ the corresponding sum on the left is $\sum_{u,v}p_l(u)p_l(v)(1-|u-v|/M)^+$, increasing to $(\sum_z p_l(z))^2$. Apply Cauchy--Schwarz over $l$ and use $d_0\leq C W$ to get \eqref{eq:rec-sum}.
+
+The upper bound \eqref{eq:slab-sum} now gives the first inequality of \eqref{eq:later} for multiples of $H$. For arbitrary $T\geq H$ use $\lfloor T/H\rfloor H$ and \eqref{eq:costgrowth}. For bounded $H$ use \eqref{eq:wprior} at $T$ and boundedness of $W,A$. Apply \eqref{eq:costgrowth} to get the second inequality. This proves Proposition~\ref{pr:records}.
