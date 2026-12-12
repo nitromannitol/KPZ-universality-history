@@ -1,0 +1,56 @@
+\section{The axis process}\label{sec:axis}
+
+At each vertex $x$ of $\Z^2$ put a weight $\omega_x$ distributed as the sum of two independent exponential random variables of rates $a$ and $b$. Use independent weights at different vertices. Assume $0<a<b/2$. For $x\leq y$ coordinatewise let $L(x,y)$ be the maximum weight of a path from $x$ to $y$ with steps $\eone,\etwo$, omitting the terminal vertex $y$. Write $g$ for its shape, $f(t)=g(t,1-t)$ and $m_0=a^{-1}+b^{-1}$ for the weight mean.
+
+For a fixed interior direction $\xi=(t,1-t)$ with $0<t<1$, let $\mu=\nabla g(\xi)$. Write $B$ for the point-to-point Busemann function at this direction, with the convention
+\begin{equation}\label{eq:buse}
+ B(x,y)=\lim_{n\to\infty}\big(L(x,z_n)-L(y,z_n)\big)
+ \quad\text{when}\quad
+ |z_n|_1\to\infty,\quad z_n/|z_n|_1\to\xi\,.
+\end{equation}
+For $j=1,2$ and $k\geq0$ put $S_j(k)=B(0,k e_j)-\mu_j k$ and $V_j(k)=\Var S_j(k)$.
+
+\begin{theorem}\label{thm:main}
+Let $0<a<b/2$. For each deterministic interior direction $\xi$ at which the supporting line to $f$ has a unique point of contact, the limit \eqref{eq:buse} exists almost surely simultaneously for all such sequences and all $x,y\in\Z^2$. For $j=1,2$ one has
+\begin{align}
+ (1-2a/b)\mu_j^2&\leq V_j(k+1)-V_j(k)\leq\mu_j^2
+       &&(k\geq0),\label{eq:variance}\\
+ \lim_{n\to\infty} V_j(n)/n&=\sigma_j^2\in[(1-2a/b)\mu_j^2,\mu_j^2]\,.\label{eq:variance-limit}
+\end{align}
+For each $j$ the centered processes satisfy
+\begin{equation}\label{eq:fclt}
+ \big(n^{-1/2}S_j(\lfloor nu\rfloor)\big)_{0\leq u\leq1}
+       \distto \big(\sigma_j W(u)\big)_{0\leq u\leq1}
+       \quad\text{in }D[0,1]\,,
+\end{equation}
+where $W$ is standard Brownian motion and the topology is Skorokhod $J_1$.
+\end{theorem}
+
+For a specific example take $a=1$, $b=4$ and
+\begin{equation}\label{eq:direction}
+ t_*=\max\argmax_{0\leq s\leq1}\{f(s)+(s-1/2)^2\}\,,\qquad
+ \xi=(t_*,1-t_*)\,.
+\end{equation}
+The weight has density $ab(e^{-ax}-e^{-bx})/(b-a)$ on $x>0$, all moments and no atom at the top of its support. It is outside the affine exponential and geometric families. We verify below that this direction is interior and outside every closed linear segment of the shape, and that the two outgoing increments are dependent.
+
+\subsection{Outline of the probability argument}
+We represent the horizontal increments by the successive departure times at one station in a stationary system of queues. The representation keeps the order in which the coordinates rise when one full layer of height is added. Looking backward from two departures at a single time gives two paths that eventually meet. Their relative order is decided at this meeting. Let $q_k$ be the probability that the downstream site precedes the upstream site in this order at separation $k$. We will show that $q_k$ has a limit $\delta$ and that $\sigma_1^2=\mu_1^2(1-2\delta)$. The same order gives the finite-length bounds \eqref{eq:variance} through a comparison of the phases of one service.
+
+The Gaussian conclusion requires control of the order also when tested against the observed height process. We successively reveal the clocks outside smaller boxes about the meeting. The resulting conditional expectations of the order indicator are bounded martingales. At many scales we can draw two smaller exteriors together so that the two remaining tests of the order agree with high accuracy on a common part of their laws. This forces the two initial conditional expectations to be close in second norm. For the comparison we reveal a height difference corrected by the order indicator. Its use at integer ties reduces the comparison to arranging one exact scalar cost in each of two different exteriors. We obtain this cost by a single-integer estimate in a short interval and a choice of the routes followed by all minimizing paths. We first derive the necessary scales of transverse displacement and passage cost directly from the stationary increment bounds.
+
+\subsection{Inputs and the direction}
+The shape theorem in \citet[(2.4)]{JRS} gives a finite continuous, concave, positively homogeneous $g$ on the closed quadrant and the almost sure approximation $L(0,x)=g(x)+o(|x|_1)$ uniformly over $x\in\Z_+^2$ going to infinity. The same approximation holds for all fixed starting vertices simultaneously, by translation and countability. The differentiability theorem of \citet[Theorem~2.1]{JRS} gives differentiability on the open quadrant. Their assumptions (A1)--(A3) hold since our weights are nonconstant, nonnegative and have an exponential moment. The normalization of passage values agrees with theirs. The shape limit in mean follows here by uniform integrability. For length $n$ take a union bound over at most $2^n$ paths and use the single-weight moment generating function $ab/((a-\theta)(b-\theta))$ at $0<\theta<a$. In particular superadditivity gives $\E L(0,x)\leq g(x)$ on integer displacements.
+
+The axis values of $g$ per step equal $m_0$. The two extreme paths to $(n,1)$ have $n$ independent weights each apart from the common start, with disjoint interiors. Their expected maximum exceeds $m_0(n+1)$ by half the mean absolute difference of the interior sums. The central limit theorem bounds this gain below by $c\sqrt n$ for large $n$. Consequently $g(n,1)\geq m_0(n+1)+c\sqrt n$. This bound and symmetry exclude both endpoints in \eqref{eq:direction}, by dividing by $n+1$ and comparing with the change of the quadratic term. They also show that each component of the supporting gradient at every interior point is strictly greater than $m_0$, by testing its supporting plane near the axes. At the maximum in \eqref{eq:direction} differentiation and the maximizing inequality give
+\begin{equation*}
+ \mu\cdot(s,1-s)-f(s)\geq (s-t_*)^2\qquad(0\leq s\leq1)\,.
+\end{equation*}
+
+At each fixed exposed interior point, \citet[Theorem~3.1(i), (3.1), (3.2) and (3.4)]{GRS} give \eqref{eq:buse} with the asserted simultaneous quantifiers and a stationary integrable additive cocycle of means $\mu_j$. Their assumption (2.1) holds since the weights are i.i.d., bounded below with positive variance and have a moment of order greater than two. In particular the terminal sequences may be random on an extension of the space. Additivity means $B(x,z)=B(x,y)+B(y,z)$. Taking limits in the passage recursion gives
+\begin{equation}\label{eq:recovery}
+ \min\{B(x,x+\eone),B(x,x+\etwo)\}=\omega_x\,.
+\end{equation}
+Write $S(x,y)=B(x,y)-\mu\cdot(y-x)$.
+
+To verify dependence, the two outgoing increments at zero are $\omega_0+A,\omega_0+C$ with $A,C\geq0$, $\min(A,C)=0$ and $(A,C)$ independent of $\omega_0$. Indeed the surpluses are determined by the limiting difference from the two successors of zero. Both have positive probability of being positive since $\mu_j>m_0$, so both also have an atom at zero. Denote the weight density by $w_0$ extended by zero to the nonpositive half-line, and the two marginal densities by $u,v$. The latter are continuous, vanish at zero and are positive on $(0,\infty)$ by convolution. Under independence, in the region where the second increment exceeds the first by $d>0$, the density at first increment $x>0$ in variables $x,d$ would be $u(x)v(x+d)$. In this region $A=0$ and $d=C$, so this joint law factors as $w_0(x)\dif x$ times the restriction of the law of $C$ to $(0,\infty)$. Hence $u(x)v(x+d)/w_0(x)$ is independent of $x$ for positive $x,d$, first almost everywhere and then by continuity. As $x\downarrow0$ one has $u(x)/w_0(x)\to\Prob(A=0)$ by dominated convergence, using $w_0(x)/x\to ab$. Thus $u(x)v(x+d)/w_0(x)=\Prob(A=0)v(d)$. Letting $d\downarrow0$ contradicts positivity.
+

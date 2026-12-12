@@ -1,0 +1,3 @@
+# Variance above a square root
+
+2026-12-12. Author claim pending independent audit. The [first proof](../../checks/r06-nondegeneracy/beyond-half.md) from the variance task combines the translated-path and rank arguments, the variation of the costs at a fixed terminal, a coalescence cutoff and log-concavity of ordinary rewards. The [current proof](proof.md) uses 13 as its main reference. See the [changes](corrections-2026-12-12.txt), [whole check](../../checks/whole-proof-14.md) and [hashes](../../checks/whole-proof-14.sha256). It gives an unspecified fixed power gain at every length. The sharper endpoint in 10 still concerns a limit superior.

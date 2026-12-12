@@ -1,0 +1,6 @@
+# Review status
+
+Author proofs after my [whole-proof check](whole-proof-check.md), independent review pending. [Theorem 3](smooth.md) gives (NY15) and the power $2/3+\eta$ of the level-set cardinality in (NY16) for arbitrary finitely supported weights at the selected uniform-law direction. [Proposition 3 in the same file](smooth.md) gives the residual transfer (NY17) at records on every compact interval of horizontal means, for all integer multiples of the record height. There is no stationary first moment hypothesis. This does not give a positive linear lower bound or (B4).
+
+The idle-time helper supplied [the quantile comparison](gaussian-quantile.md). The nondegeneracy helper supplied [the negative event and tails](tails.md), [the record estimates](record-cost.md), [the simultaneous high event](record-high.md) and [the variance argument](smooth.md) at the selected direction. See [hashes of the frozen inputs](../../checks/helper-12.sha256). In Propositions 1–3 I extended the record argument to general compact intervals of means using uniform interior sublevels. The quadratic gap is still used in Theorem 3, Step 5. No result is claimed for the newest proposals about changing measure across several scales in the transition notes.
+

@@ -1,0 +1,2197 @@
+                                           Strong Approximation of Fractional Brownian
+                                           Motion by Moving Averages of Simple Random
+                                                             Walks
+arXiv:1008.1702v1 [math.PR] 10 Aug 2010
+
+
+
+
+                                                                 Tamás Szabados
+                                            Department of Mathematics, Technical University of Budapest
+                                                    Egry u 20-22, H ép. V em., Budapest, 1521
+                                                                     Hungary
+                                                          E-mail: szabados@math.bme.hu
+
+
+                                                   Dedicated to Pál Révész on the occasion of his 65th birthday
+
+
+                                                                                Abstract
+
+
+                                                   The fractional Brownian motion is a generalization of ordinary Brown-
+                                               ian motion, used particularly when long-range dependence is required. Its
+                                               explicit introduction is due to B.B. Mandelbrot and J.W. van Ness (1968)
+                                               as a self-similar Gaussian process W (H) (t) with stationary increments.
+                                                                                                          d
+                                               Here self-similarity means that (a−H W (H) (at) : t ≥ 0) = (W (H) (t) : t ≥
+                                               0), where H ∈ (0, 1) is the Hurst parameter of fractional Brownian motion.
+                                                   F.B. Knight gave a construction of ordinary Brownian motion as a
+                                               limit of simple random walks in 1961. Later his method was simplified by
+                                               P. Révész (1990) and then by the present author (1996). This approach is
+                                               quite natural and elementary, and as such, can be extended to more gen-
+                                               eral situations. Based on this, here we use moving averages of a suitable
+                                               nested sequence of simple random walks that almost surely uniformly con-
+                                               verge to fractional Brownian motion on compacts when H ∈ ( 14 , 1). The
+                                                                                                       1 1
+                                               rate of convergence proved in this case is O(N − min(H− 4 , 4 ) log N ), where
+                                               N is the number of steps used for the approximation.
+                                                  If the more accurate (but also more intricate) Komlós, Major, Tusnády
+                                               (1975, 1976) approximation is used instead to embed random walks into
+                                               ordinary Brownian motion, then the same type of moving averages almost
+                                               surely uniformly converge to fractional Brownian motion on compacts for
+                                               any H ∈ (0, 1). Moreover, the convergence rate is conjectured to be the
+                                                                                                       1
+                                               best possible O(N −H log N ), though only O(N − min(H, 2 ) log N ) is proved
+                                               here.
+
+
+                                             Keywords: fractional Brownian motion, pathwise construction, strong ap-
+                                          proximation, random walk, moving average.
+                                          2000 Mathematics Subject Classification: Primary 60G18, 60F15. Secondary
+                                          60J65.
+
+                                                                                     1
+1    Fractional Brownian motion
+The fractional Brownian motion (fBM) is a generalization of ordinary Brow-
+nian motion (BM) used particularly when long-range dependence is essential.
+Though the history of fBM can be traced back to [Kolmogorov (1940)] and oth-
+ers, its explicit introduction is due to [Mandelbrot and van Ness (1968)]. Their
+intention was to define a self-similar, centered Gaussian process W (H) (t) (t ≥ 0)
+with stationary but not independent increments and with continuous sample
+paths a.s. Here self-similarity means that for any a > 0,
+                                                             
+                                             d
+                      a−H W (H) (at) : t ≥ 0 = W (H) (t) : t ≥ 0 ,              (1)
+                                                                d
+where H ∈ (0, 1) is the Hurst parameter of the fBM and = denotes equality
+in distribution. They showed that these properties characterize fBM. The case
+H = 12 reduces to ordinary BM with independent increments, while the cases
+H < 12 and H > 21 give negatively, respectively, positively correlated increments,
+see [Mandelbrot and van Ness (1968)]. It seems that in the applications of fBM
+the case H > 12 is the most frequently used.
+    [Mandelbrot and van Ness (1968)] gave the following explicit representation
+of fBM as a moving average of ordinary, but two-sided BM W (s), s ∈ R:
+                         Z t h
+                  1                   H− 12       H− 21
+                                                        i
+  W (H) (t) =                  (t − s)      − (−s)+       dW (s)      (t ≥ 0), (2)
+              Γ H + 12 −∞
+                       
+
+where (x)+ = max(x, 0).
+    The idea of (2) is related to deterministic fractional calculus, which has an
+even longer history than fBM, going back to Liouville, Riemann, and others, see
+in [Samko et al. (1993)]. Its simplest case is when a continuous function f and
+a positive integer α are given. Then an induction with integration by parts can
+show that                               Z t
+                                    1
+                         fα (t) =            (t − s)α−1 f (s) ds
+                                   Γ(α) 0
+is the order α iterated antiderivative (or order α integral) of f . On the other
+hand, this integral is well-defined for non-integer positive values of α as well, in
+which case it can be called a fractional integral of f .
+    So, heuristically, the main part of (2),
+                        Z t                                Z t
+                   1                                  1
+       Wα (t) =             (t − s)α−1 W ′ (s) ds =            (t − s)α−1 dW (s)
+                 Γ(α) 0                              Γ(α) 0
+is the order α integral of the (in ordinary sense non-existing) white noise process
+W ′ (t). Thus the fBM W (H) (t) can be considered as a stationary-increment
+modification of the fractional integral Wα (t) of the white noise process, where
+α = H + 21 ∈ ( 21 , 32 ).
+
+
+2    Random walk construction of ordinary Brow-
+     nian motion
+It is interesting that a very natural and elementary construction of ordinary
+BM as a limit of random walks (RWs) appeared relatively late. The mathe-
+matical theory of BM began around 1900 with the works of Bachelier, Einstein,
+
+                                         2
+Smoluchowski, and others. The first existence construction was given by Wiener
+(1921, 1923) that was followed by several others later. F.B. Knight (1961) in-
+troduced the first construction by random walks that was later simplified by P.
+Révész (1990). The present author was fortunate enough to hear this version
+of the construction directly from Pál Révész in a seminar at the Technical Uni-
+versity of Budapest a couple of years before the publication of Révész’s book
+in 1990 and got immediately fascinated by it. The result of an effort to fur-
+ther simplify it appeared in [Szabados (1996)]. From now on, the expression
+RW construction will always refer to the version discussed in the latter. It is
+asymptotically equivalent to applying [Skorohod (1965)] embedding to find a
+nested dyadic sequence of RWs in BM, see Theorem 4 in [Szabados (1996)].
+As such, it has some advantages and disadvantages compared to the celebrated
+best possible approximation by BM of partial sums of random variables with
+moment generator function finite around the origin. The latter was obtained
+by Komlós, Major, and Tusnády (1975, 1976), and will be abbreviated KMT
+approximation in the sequel. The main advantages of the RW construction are
+that it is elementary, explicit, uses only past values to construct new ones, easy
+to implement in practice, and very suitable for approximating stochastic inte-
+grals, see Theorem 6 in [Szabados (1996)] and also [Szabados (1990)]. Recall
+that the KMT approximation constructs partial sums (e.g. a simple symmetric
+RW) from BM itself (or from an i.i.d. sequence of standard normal random
+variables) by an intricate sequence of conditional quantile transformations. To
+construct any new value it uses to whole sequence (past and future values as
+well). On the other hand, the major weakness of the RW construction is that
+                                        1
+it gives a rate of convergence O(N − 4 log N ), while the rate of the KMT ap-
+                                          1
+proximation is the best possible O(N − 2 log N ), where N is the number of steps
+(terms) considered in the RW.
+    In the sequel first the main properties of the above-mentioned RW construc-
+tion are summarized. Then this RW construction is used to define an approxi-
+mation, similar to (2), of fBM by moving averages of the RW. The convergence
+and the error of this approximation are discussed next. As a consequence of the
+relatively weaker approximation properties of the RW construction, the conver-
+gence to fBM will be established only for H ∈ ( 14 , 1), and the rate of convergence
+will not be the best possible either. To compensate for this, at the end of the
+paper we discuss the convergence and error properties of a similar construc-
+tion of fBM that uses the KMT approximation instead, which converges for
+all H ∈ (0, 1) and whose convergence rate can be conjectured to be the best
+possible when approximating fBM by moving averages of RWs.
+    The RW construction of BM summarized here is taken from [Szabados (1996)].
+We start with an infinite matrix of i.i.d. random variables Xm (k),
+                                                  1
+         P {Xm (k) = 1} = P {Xm (k) = −1} =             (m ≥ 0, k ≥ 1),
+                                                  2
+defined on the same underlying probability space (Ω, A, P). Each row of this
+matrix is a basis of an approximation of BM with a certain dyadic step size
+∆t = 2−2m in time and a corresponding step size ∆x = 2−m in space, illustrated
+by the next table.
+    The second step of the construction is twisting. From the independent ran-
+dom walks (i.e. from the rows of Table 1), we want to create dependent ones
+so that after shrinking temporal and spatial step sizes, each consecutive RW
+
+                                        3
+           Table 1: The starting setting for the RW construction of BM
+
+               ∆t     ∆x    i.i.d. sequence                  RW       Pn
+                1      1    X0 (1), X0 (2), X0 (3), . . .    S0 (n) = Pk=1 X0 (k)
+                                                                       n
+               2−2    2−1   X1 (1), X1 (2), X1 (3), . . .    S1 (n) = Pk=1 X1 (k)
+                                                                       n
+               2−4    2−2   X2 (1), X2 (2), X2 (3), . . .    S2 (n) = k=1 X2 (k)
+                ..     ..   ..                               ..
+                 .      .    .                                .
+
+
+becomes a refinement of the previous one. Since the spatial unit will be halved
+at each consecutive row, we define stopping times by Tm (0) = 0, and for k ≥ 0,
+  Tm (k + 1) = min {n : n > Tm (k), |Sm (n) − Sm (Tm (k))| = 2}                (m ≥ 1).
+These are the random time instants when a RW visits even integers, different
+from the previous one. After shrinking the spatial unit by half, a suitable
+modification of this RW will visit the same integers in the same order as the
+previous RW. (This is what we call a refinement.) We will operate here on each
+point ω ∈ Ω of the sample space separately, i.e. we fix a sample path of each
+RW appearing in Table 1. Thus each bridge Sm (Tm (k + 1)) − Sm (Tm (k)) has to
+mimic the corresponding step Xm−1 (k+1) of the previous RW. We define twisted
+RWs S̃m recursively for m = 1, 2, 3, . . . using S̃m−1 , starting with S̃0 (n) = S0 (n)
+(n ≥ 0). With each fixed m we proceed for k = 0, 1, 2, . . . successively, and for
+every n in the corresponding bridge, Tm (k) < n ≤ Tm (k + 1). Any bridge is
+flipped if its sign differs from the desired (Figs. 1-3):
+              
+                   Xm (n) if Sm (Tm (k + 1)) − Sm (Tm (k)) = 2X̃m−1 (k + 1),
+   X̃m (n) =
+                 −Xm (n) otherwise,
+
+and then S̃m (n) = S̃m (n−1)+ X̃m(n). Then each S̃m (n) (n ≥ 0) is still a simple,
+symmetric RW, see Lemma 1 in [Szabados (1996)]. Moreover, the twisted RWs
+have the desired refinement property:
+                       1
+                         S̃m (Tm (k)) = S̃m−1 (k)           (m ≥ 1, k ≥ 0).           (3)
+                       2
+
+    x
+
+   2✻                ✉
+                     ❅
+   1       ✉           ❅✉
+       ✉                ✲ t
+           1     2     3
+
+
+                               Figure 1: B0 (t; ω) = S0 (t; ω).
+
+    The last step of the RW construction is shrinking. The sample paths of
+S̃m (n) (n ≥ 0) can be extended to continuous functions by linear interpolation,
+this way one gets S̃m (t) (t ≥ 0) for real t. Then we define the mth approximation
+of BM (see Fig. 4) by
+                              Bm (t) = 2−m S̃m (t22m ).                        (4)
+
+                                                 4
+ x
+
+2✻                                                                                     ✉
+
+                                      ❅                                  ❅
+     ✉                                 ❅                    ✉             ❅            ✲ t
+     ❅ 1        ❅                       ❅                   ❅
+       ❅         ❅                       ❅                    ❅
+                                          ❅
+-2                                         ❅✉
+
+
+                                        Figure 2: S1 (t; ω).
+
+ x
+
+6✻
+
+                                                                  ❅
+4                                                           ✉      ❅
+                                                                    ❅        ❅
+                                                                     ❅        ❅
+                                                                               ❅
+2                                                ✉                              ❅✉
+
+              ❅          ❅
+     ✉         ❅          ❅                                                             ✲ t
+             1             ❅                  T1 (1)     T1 (2)                      T1 (3)
+                            ❅
+
+                                        Figure 3: S̃1 (t; ω).
+
+         x
+
+     3✻
+     2                   ✁❆
+                         ✉
+                     ✁        ❆✁❆
+     1             ✁✉            ❆✉
+                 ✁
+         ✁❆✁❆
+         ✉      ✁                 ✲ t
+             1❆✁ 2        3      4
+
+
+                                        Figure 4: B1 (t; ω).
+
+
+    Compare three steps of a sample path of the first approximation B0 (t; ω) and
+the corresponding part of the second approximation B1 (t; ω) on Figs. 1 and 4.
+The second visits the same integers (different from the previous one) in the same
+order as the first, so mimics the first, but the corresponding time instants differ
+in general: 2−2 T1 (k) 6= k. Similarly, (3) implies the general refinement property
+
+                                   
+              Bm+1 Tm+1 (k) 2−2(m+1) = Bm k2−2m
+                                                
+                                                                   (m ≥ 0, k ≥ 0),     (5)
+
+
+                                                 5
+but there is a time lag
+
+                              Tm+1 (k) 2−2(m+1) − k2−2m 6= 0                                          (6)
+
+in general.
+    The basic idea of the RW construction of BM is that these time lags become
+uniformly small if m gets large enough. It can be proved by the following simple
+lemma.
+Lemma 1. Suppose that X1 , X2 , . . . , XN is an i.i.d. sequence of random vari-
+ables, E(Xk ) = 0, Var(Xk ) = 1, and their moment generating function E euXk
+is finite for |u| ≤ u0 , u0 > 0. Let Sj = X1 + · · · + Xj , 1 ≤ j ≤ N . Then for
+any C > 1 and N ≥ N0 (C) one has
+                                                  
+                                                 1
+                   P max |Sj | ≥ (2CN log N ) 2 ≤ 2N 1−C .
+                            0≤j≤N
+
+    This basic fact follows from a large deviation inequality, see e.g. Section
+XVI,6 in [Feller (1966)]. Lemma 1 easily implies the uniform smallness of time
+lags in (6).
+Lemma 2. For any K > 0, C > 1, and for any m ≥ m0 (C), we have
+      (                                                                             21              )
+                                      −2(m+1)          −2m            3                     1
+                                                                                                 −m
+  P          max        |Tm+1 (k) 2             − k2         |≥         CK log∗ K          m 2
+                                                                                            2
+          0≤k2−2m ≤K                                                  2
+                                                                              ≤ 2 (K22m )1−C ,
+
+where log∗ (x) = max(1, log x).
+    Not surprisingly, this and the refinement property (5) imply the uniform
+closeness of two consecutive approximations of BM if m is large enough.
+Lemma 3. For any K > 0, C > 1, and m ≥ m1 (C), we have
+                                                                                               
+                                                                       1        3           m
+  P         max         |Bm+1 (k2−2m ) − Bm (k2−2m )| ≥ K 4 (log∗ K) 4 m2− 2
+      0≤k2  −2m    ≤K
+
+                                                                               ≤ 3(K22m )1−C .
+
+   This lemma ensures the a.s. uniform convergence of the RW approximations
+on compact intervals and it is clear that the limit process is the Wiener process
+(BM) with continuous sample paths almost surely.
+Theorem 1. The RW approximation Bm (t) (t ≥ 0, m = 0, 1, 2, . . . ) a.s. uni-
+formly converges to a Wiener process W (t) (t ≥ 0) on any compact interval
+[0, K], K > 0. For any K > 0, C ≥ 3/2, and for any m ≥ m2 (C), we have
+                                                   
+                                   1         3    m
+       P max |W (t) − Bm (t)| ≥ K 4 (log∗ K) 4 m2− 2 ≤ 6(K22m )1−C .
+             0≤t≤K
+
+    The results quoted above correspond to Lemmas 2-4 and Theorem 3 in
+[Szabados (1996)]. We mention that the statements presented here are given
+in somewhat sharper forms, but they can be read easily from the proofs in the
+above reference.
+
+                                                  6
+3      A pathwise approximation of fractional Brow-
+       nian motion
+An almost surely convergent pathwise construction of fBM was given by Car-
+mona and Coutin (1998) representing fBM as a linear functional of an infinite
+dimensional Gaussian process. Another pathwise construction was given by De-
+creusefond and Üstünel (1998, 1999) which converges in the L2 sense. This
+construction uses discrete approximations of the moving average representation
+of fBM (2), based on deterministic partitions of the time axis. More exactly, (2)
+is substituted by an integral over the compact interval [0, t], but with a more
+complicated kernel containing a hypergeometric function too.
+    The approximation of fBM discussed here will also be a discrete version of
+the moving average representation (2) of fBM, but dyadic partitions are taken
+on the spatial axis of BM and so one gets random partitions on the time axis.
+This is asymptotically a Skorohod-type embedding of nested RWs into BM. As
+a result, instead of integral we have sum, and BM is substituted by the nested,
+refining sequence of its RW approximations discussed in the previous section.
+Since (2) contains two-sided BM, we need two such sequences: one for the right
+and one for the left half-axis. From now on, we are going to use the following
+notations: m ≥ 0 is an integer, ∆t = 2−2m , tx = x∆t (x ∈ R). Then by
+                                                   (H)
+definition, the mth approximation of fBM is: Bm (0) = 0, and for positive
+integers k,
+     (H)
+    Bm   (tk )
+                    k−1
+             1      X h
+                                    H− 21          H− 12
+                                                         i
+      =                 (t k − t r )      − (−t r )+       [Bm (tr + ∆t) − Bm (tr )]
+          Γ H + 12 r=−∞
+                  
+
+                                   k−1 h
+                          2−2Hm    X
+                                               H− 12       H− 21
+                                                                 i
+                     =                  (k − r)      − (−r)+       X̃m (r + 1), (7)
+                         Γ H + 12 r=−∞
+                                 
+
+                                  1
+where the convention 0H− 2 = 0 is applied even for negative exponents.
+    (H)
+   Bm is well-defined, since the “infinite part”
+                 −1 h                          i              −1
+                                  1          1
+                 X                                            X
+                        (k − r)H− 2 − (−r)H− 2 X̃m (r + 1) =:    Yk,−r
+              r=−∞                                                  r=−∞
+
+converges a.s. to a random variable Zk by Kolmogorov’s “three-series theorem”:
+E(Yk,v ) = 0 and
+
+    ∞                      ∞
+                                "     H− 12    #2    ∞
+    X                      X
+                           2H−1      k                X   const
+        Var(Yk,v ) =     v        1+          −1    ∼       3−2H
+                                                                 < ∞.
+    v=1              v=1
+                                     v                v=1
+                                                          v
+
+                                  (H)
+    It is useful to write Bm in another form applying a discrete version of
+integration by parts. Starting with (7) and rearranging it according to Bm (tr ),
+one obtains for k ≥ 1 that
+                                  k
+                  (H)
+                                 X   h(tr − ∆t, tk ) − h(tr , tk )
+                 Bm   (tk ) =                                      Bm (tr ) ∆t,        (8)
+                                r=−∞
+                                                ∆t
+
+
+                                                7
+where we introduced the kernel
+                       1       h
+                                        H− 21       H− 21
+                                                          i
+          h(s, t) =              (t − s)      − (−s)+                            (s ≤ t).               (9)
+                    Γ H + 12
+                             
+
+This way we have got a discrete version of
+                          Z t
+      (H)         −1            d h        H− 21       H− 12
+                                                             i
+    W     (t) =                     (t − s)      − (−s)+       W (s) ds,                               (10)
+                Γ H + 12 −∞ ds
+                        
+
+which is what one obtains from (2) using a formal integration by parts (cf.
+Lemma 5 below).
+                                                     (H)
+    To support the above definition we show that Bm has properties analogous
+to the characterizing properties of fBM in a discrete setting.
+         (H)
+    (a) Bm is centered (clear from its definition) and has stationary increments:
+if k0 and k are non-negative integers, then (substituting u = r − k0 )
+ (H)                  (H)
+Bm   (tk0 + tk ) − Bm     (tk0 )
+                     (k +k−1
+         2−2Hm         0X                     1
+  =              1
+                              (k0 + k − r)H− 2 X̃m (r + 1)
+       Γ H+2            r=0
+            k0
+                                1
+            X
+       −          (k0 − r)H− 2 X̃m (r + 1)
+            r=0
+         −1 h
+                                                        )
+         X                  1              1
+                                             i
+       +     (k0 + k − r)H− 2 − (k0 − r)H− 2 X̃m (r + 1)
+            r=−∞
+                              k−1
+                         (
+        2−2Hm                 X                   1
+  =                                  (k − u)H− 2 X̃m (k0 + u + 1)
+       Γ H + 12
+                
+                             u=−k0
+             0
+                               1
+             X
+       −            (−u)H− 2 X̃m (k0 + u + 1)
+            u=−k0
+            −k0 −1 h
+                                                                             )
+                                                          i
+                                H− 12             H− 12
+             X
+       +              (k − u)           − (−u)                X̃m (k0 + u + 1)
+            u=−∞
+                 k−1 h
+        2−2Hm    X               1       H− 1
+                                              i
+                                                              d  (H)
+  =          1
+                      (k − u)H− 2 − (−u)+ 2 X̃m (k0 + u + 1) = Bm   (tk ).
+       Γ H + 2 u=−∞
+            (H)
+   (b) Bm is approximately self-similar in the following sense. If a = 22m0 ,
+where m0 is an integer, m0 ≥ −m, then for any k non-negative integer for which
+ka is also an integer one has that
+           (H)
+      a−H Bm   (ak2−2m )
+                         ak−1
+              a−H 2−2Hm X h              1       H− 1
+                                                      i
+        =            1
+                             (ak − r)H− 2 − (−r)+ 2 X̃m (r + 1)
+              Γ H + 2 r=−∞
+                                    k22m 0 −1
+              2−2H(m+m0 )             X       h                      1       H− 21
+                                                                                     i
+        =                                     (k22m0 − r)H− 2 − (−r)+                    X̃m (r + 1)
+               Γ H + 12
+                        
+                                     r=−∞
+        d          (H)
+        = Bm+m0 (k2−2m ).
+
+                                                      8
+                                                                      (H)       (H)
+On the other hand, Lemma 4 (and Theorem 2) below show that Bm and Bm+1
+       (H)
+(and Bm+n ) are uniformly close with arbitrary large probability on any compact
+interval if m is large enough (when H > 14 ). It could be proved in a similar
+fashion that for a = j, where j ≥ 0 is an arbitrary integer, 22n ≤ j ≤ 22(n+1)
+with an integer n ≥ 0, the finite dimensional distributions of
+                                       jk−1
+     (H)                2−H(2m+log2 j) X h             1       H− 1
+                                                                    i
+a−H Bm   (ak2−2m ) =             1
+                                           (jk − r)H− 2 − (−r)+ 2 X̃m (r+1)
+                          Γ H+2       r=−∞
+
+                                                                                (H)
+can be made arbitrarily close to the the finite dimensional distributions of Bm+n
+                                           (H)
+if m is large enough. Consequently, Bm is arbitrarily close to self-similar for
+any dyadic a = j22m0 if m is large enough.
+    (c) For any 0 < t1 < · · · < tn , the limit distribution of the vector
+                                                                
+                       (H) (m)        (H) (m)            (H) (m)
+                     Bm   (t1 ), Bm      (t2 ), . . . , Bm  (tn )
+
+                                 (m)
+as m → ∞ is Gaussian, where tj         = ⌊tj 22m ⌋2−2m , 1 ≤ j ≤ n. This fact follows
+                                                                                 (H)
+from Theorem 2 (based on Lemma 5) below that states that the process Bm
+almost surely converges to the Gaussian process W (H) on compact intervals.
+
+
+4    Convergence of the approximation to fBM
+At first it will be shown that two consecutive approximations of fBM defined by
+(7), or equivalently by (8), are uniformly close if m is large enough, supposing
+H > 41 . Apparently, the above RW approximation of BM is not good enough
+to have convergence for H ≤ 41 .
+    When proving convergence, a large deviation inequality similar to Lemma 1
+will play an important role. If X1 ,PX2 , . . . is a sequence of i.i.d. random vari-
+                         1
+ables, P {XP k  = ±1}  = 2 , and S =   r ar Xr , where not all ar ∈ R are zero and
+Var(S) = r a2r < ∞, then
+                                                    x2
+                      n                1
+                                         o
+                    P |S| ≥ x (Var(S)) 2 ≤ 2e− 2           (x ≥ 0),            (11)
+
+see e.g. p. 33 in [Stroock (1993)]. The summation above may extend either to
+finitely many or to countably many terms.
+    As a corollary, if S1 , S2 , . . . , SN are arbitrary sums of the above type, one
+can get the following analog of Lemma 1. For any C > 1 and N ≥ 1,
+                                                             
+                                          1                 1
+      P max |Sk | ≥ (2C log N ) max (Var(Sk ))
+                                          2                 2
+         1≤k≤N                         1≤k≤N
+            N      n                              o
+                                                1
+            X
+       ≤          P |Sk | ≥ (2C log N Var(Sk )) 2 ≤ 2N e−C log N = 2N 1−C . (12)
+            k=1
+
+Lemma 4. For any H ∈ ( 41 , 1), K > 0, C ≥ 3, and m ≥ m3 (C), we have
+                                                      
+             (H)           (H)
+  P   max |Bm+1 (tk ) − Bm (tk )| ≥ α(H, K)m2   −β(H)m
+                                                         ≤ 8(K22m )1−C ,
+       0≤tk ≤K
+
+
+
+                                           9
+where tk = k2−2m for k ≥ 0 integers, β(H) = min(2H − 21 , 12 ) and
+
+                    1
+                      "                                              #
+                         H − 12
+                                               
+           (log∗ K) 2                        1     1         1     1
+ α(H, K) =                      1 + (log∗ K)
+                                             4  8K 4 + 36 H − K H− 4
+           Γ H + 21
+                    
+                        (1 − H) 2                            2
+
+         1 1
+                
+if H ∈   4, 2    ,
+
+                     1
+                       "                                                  #
+                           H − 21
+                                                                
+            (log∗ K) 2                          1              1     H− 1
+  α(H, K) =                       1 + (log ∗ K)
+                                                4  5 + 312 H −     K    4
+            Γ H + 12
+                     
+                         (1 − H) 2                             2
+
+         1                            1
+                
+if H ∈   2, 1    . (The case H =      2   is described by Lemma 3.)
+
+Proof. The proof is long, but elementary. Introduce the following abbreviations:
+∆Bm (t) = Bm (t + ∆t) − Bm (t), ∆Bm+1 (t) = Bm+1 (t + 41 ∆t) − Bm+1 (t). Using
+(7) and then substituting u = 4r + j, one gets that
+
+   (H)               (H)
+ Bm+1 (tk ) = Bm+1 (4k2−2(m+1) )
+                   4k−1
+       2−2H(m+1) X h                1                         H− 21
+                                                                      i
+  =            1
+                        (4k − u)H− 2            − (−u)+                  X̃m+1 (u + 1)
+       Γ H + 2 u=−∞
+                   k−1  3
+                           "                        H− 12             H− 12 #
+        2−2Hm−1 X X
+                                                                
+                                                 j                    j
+  =                           k−r−                             − −r −
+       Γ H + 12 r=−∞ j=0
+                 
+                                                 4                    4 +
+
+         ×X̃m+1 (4r + j + 1)
+                   k−1 3 h
+            1      X X                    1            H− 1
+                                                            i
+    =          1
+                         (tk − tr+ j )H− 2 − (−tr+ j )+ 2 ∆Bm+1 (tr+ j ).
+         Γ H + 2 r=−∞ j=0           4               4                 4
+
+
+
+
+So, subtracting and adding a suitable “intermediate” term, one arrives at
+       
+      1 h (H)            (H)
+                                  i
+Γ H+      Bm+1 (tk ) − Bm    (tk )
+      2
+     k−1   3 h
+                                           H− 1
+     X X                       1
+                                                i
+  =           (tk − tr+ j )H− 2 − (−tr+ j )+ 2 ∆Bm+1 (tr+ j )
+                              4                       4                            4
+         r=−∞ j=0
+
+                                   H− 1 1
+           h            1
+                                       i
+         − (tk − tr )H− 2 − (−tr )+ 2      ∆Bm (tr )
+                                         4
+          k−1  3 nh
+                                                  H− 1
+          X X                        1
+                                                       i
+   =                 (tk − tr+ j )H− 2 − (−tr+ j )+ 2
+                                  4                       4
+         r=−∞ j=0
+                                   H− 1
+           h             1
+                                         io
+         − (tk − tr )H− 2 − (−tr )+ 2 ∆Bm+1 (tr+ j )
+                                                         4
+
+            k−1  3 h                                                          
+            X X
+                                H− 12
+                                                 1
+                                              H− 2
+                                                   i                 1
+         +            (tk − tr )      − (−tr )+        ∆Bm+1 (tr+ ) − ∆Bm (tr )
+                                                                 j
+
+           r=−∞ j=0
+                                                                 4   4
+   =: (Zm,k + Ym,k + Vm,k + Um,k ).                                                       (13)
+
+                                               10
+   Here we introduced the following notations:
+             k−1 3 h                                       i
+                                        1                1
+             XX
+  Zm,k =                (tk − tr+ j )H− 2 − (tk − tr )H− 2 ∆Bm+1 (tr+ j )
+                                      4                                   4
+             r=0 j=0
+                   k−1 3                                    
+                   XX                   j    1             1
+  = 2−2Hm−1                     (k − r − )H− 2 − (k − r)H− 2 X̃m+1 (4r + j + 1) (14)
+                   r=0 j=0
+                                        4
+
+and
+             k−1                      3                              
+             X
+                             H− 21
+                                      X                     1
+Ym,k     =         (tk − tr )               ∆Bm+1 (tr+ j ) − ∆Bm (tr )
+             r=0                      j=0
+                                                       4    4
+             k−1
+                                  1
+             X
+         =         (tk − tr )H− 2 {[Bm+1 (tr+1 ) − Bm+1 (tr )] − [Bm (tr+1 ) − Bm (tr )]}
+             r=0
+             k h                                  i
+                               1                1
+             X
+         =      (tk − tr−1 )H− 2 − (tk − tr )H− 2 [Bm+1 (tr ) − Bm (tr )] ,          (15)
+             r=0
+
+applying “summation by parts” in the last row, as in (8). Similarly, we in-
+troduced the following notations for the corresponding “infinite parts” in (13)
+(using v = −r):
+
+  Vm,k
+                  3 
+                ∞ X                                                                   
+                X                    j    1       j    1             1        1
+  = 2−2Hm−1                  (k + v − )H− 2 − (v − )H− 2 − (k + v)H− 2 + v H− 2
+                v=1 j=0
+                                     4            4
+
+                                                            × X̃m+1 (−4v + j + 1), (16)
+and
+                ∞ h                         3                              
+               X                1    H− 1
+                                          iX                     1
+ Um,k    =         (tk + tv )H− 2 − tv 2        ∆Bm+1 (−tv− j ) − ∆Bm (−tv )
+               v=1                         j=0
+                                                            4    4
+               ∞ h
+                                    H− 1
+               X               1
+                                         i
+         =        (tk + tv )H− 2 − tv 2
+               v=1
+           × {[Bm+1 (−tv−1 ) − Bm+1 (−tv )] − [Bm (−tv−1 ) − Bm (−tv )]}
+           ∞ h
+                                   H− 1                     H− 1
+           X                  1                        1
+                                                                 i
+         =     (tk + tv+1 )H− 2 − tv+12 − (tk + tv )H− 2 + tv 2
+               v=1
+               × [Bm+1 (−tv ) − Bm (−tv )] .                                         (17)
+   The maxima of Zm,k , Ym,k , Vm,k and Um,k can be estimated separately:
+               (H)        (H)
+      max |Bm+1 (tk ) − Bm    (tk )|                                       (18)
+   0≤tk ≤K
+                                                                         
+             1
+      ≤             max |Zm,k | + max |Ym,k | + max |Vm,k | + max |Um,k | ,
+          Γ H + 21      k            k            k             k
+
+where each maximum on the right hand side is taken for 1 ≤ k ≤ K22m and
+one can suppose that K22m ≥ 1, that is, ∆t ≤ K, since otherwise the maximal
+difference in (19) is zero.
+
+                                                 11
+   (a) The maximum of Zm,k . In the present case the large deviation inequality
+(11), or rather, its corollary (12) is applied. By (14),
+                                       k−1 3                                           2
+                                       XX                 j    1             1
+  Var(Zm,k ) =           2−4Hm−2                  (k − r − )H− 2 − (k − r)H− 2
+                                       r=0 j=0
+                                                          4
+                                       k−1 3                                                  2
+                                       XX
+                                                          2H−1               j         1
+                   =     2   −4Hm−2
+                                                 (k − r)             (1 −          )H− 2 − 1        .
+                                       r=0 j=0
+                                                                          4(k − r)
+
+   The term in brackets can be estimated using a binomial series with 0 ≤ j ≤ 3,
+k − r ≥ 1:
+                              H− 21
+                                   ∞                           s
+                                       H − 21
+                                                   
+                     j            X                       j
+           1−                          −1 =    (−1)s
+                  4(k − r)        s=1
+                                          s            4(k − r)
+                                    −1                            −1
+             1    j            j                1      j           j
+    ≤     H−             1−              ≤ H−                 1−         .
+             2 4(k − r)     4(k − r)            2 4(k − r)         4
+
+Thus                                                #2
+           3
+             "                     H− 21                     2
+           X                j                                 1    91   1
+               1−                              −1        ≤ H−                 .
+           j=0
+                         4(k − r)                             2    9 (k − r)2
+
+Also, if k ≥ 1, one has
+            k−1                                  k−1
+                                                                            3  1
+            X                              Z
+                             2H−3
+                  (k − r)           <1+                (k − x)2H−3 dx ≤           .
+            r=0                              0                              2 1−H
+
+Then for any k ≥ 1 it follows that
+                                                        2
+                                         −4Hm          1    273  1
+                    Var(Zm,k ) ≤ 2                  H−               .
+                                                       2    72 1 − H
+
+Hence taking N = K22m and C > 1 in (12), one obtains that
+           (                  1                                           )
+                            273 2         1         − 21 −2Hm             1
+         P max |Zm,k | ≥             H − (1 − H) 2            (2C log N ) 2
+             1≤k≤N          72            2
+                   N      n                                  o
+                   X                                       1
+             ≤           P |Zm,k | ≥ (2C log N Var(Zm,k )) 2 ≤ 2N 1−C .
+                   k=1
+
+Since
+            log N = log K22m ≤ (1 + log 4)m log∗ K ≤ 2.5m log∗ K,
+                            
+                                                                                                (19)
+one obtains the following result:
+
+                                         1          1            1   1
+          max 2m |Zm,k | ≤ 5 H −           (1 − H)− 2 (C log∗ K) 2 m 2 2−2Hm ,                  (20)
+        1≤k≤K2                           2
+                                                                             1−C
+with the exception of a set of probability at most 2 K22m                           , where m ≥ 1,
+K > 0 and C > 1 are arbitrary.
+
+                                                  12
+   (b) The maximum of Ym,k . By its definition (15),
+
+       max      |Ym,k | ≤           max |Bm+1 (tr ) − Bm (tr )|
+   1≤k≤K22m                        0≤tr ≤K
+                                                                                 1                       1
+                                                         X
+                                   × max                         (tk − tr−1 )H− 2 − (tk − tr )H− 2 .
+                                     0≤tk ≤K
+                                                    0≤tr ≤tk
+
+
+The first factor, the maximal difference between two consecutive approximations
+of BM appearing here can be estimated by Lemma 3. For the second factor one
+can apply a binomial series:
+k
+                        1                          1
+X
+      (tk − tr−1 )H− 2 − (tk − tr )H− 2
+r=0
+                       (                                 k−2                                  H− 21        )
+            −m(2H−1)               H− 21
+                                                         X
+                                                                     H− 12            1
+  =     2                   1+ 2           −1 +                (k − r)        1+                        −1
+                                                         r=0
+                                                                                     k−r
+                                                         k−2
+                       (                                                      ∞ 
+                                                                                                              )
+                                                                                  H − 21
+                                                                                         
+            −m(2H−1)               H− 21
+                                                         X
+                                                                     H− 12
+                                                                             X                1
+  =     2                   1+ 2           −1 +                (k − r)
+                                                         r=0                 s=1
+                                                                                    s      (k − r)s
+                                                         k−2
+                       (                                                            )
+                                       1
+                                                         X               1   H − 21
+  ≤     2   −m(2H−1)
+                            1 + 2H− 2 − 1 +                    (k − r)H− 2            .
+                                                         r=0
+                                                                              k−r
+
+                        1
+   Since for H 6=       2
+
+                 k−2                               k−1                                     1
+                                                                              1 − k H− 2
+                                           Z
+                               H− 23                                 3
+                 X
+                       (k − r)         ≤                 (k − x)H− 2 dx =       1        ,
+                 r=0                           0                                2 −H
+
+it follows for any m ≥ 0 that
+                k
+                                           1                         1
+                X
+       max 2m          (tk − tr−1 )H− 2 − (tk − tr )H− 2
+  1≤k≤K2
+                r=0
+                                  n        1                 1
+                                                               o
+      ≤      2−m(2H−1)
+                          max 2m 1 + 2H− 2 − 1 + 1 − k H− 2
+                     1≤k≤K2
+                                    
+              2−2m(H− 21 ) 3 − 2H− 12 ≤ 3 2−2m(H− 21 )        if 0 < H < 12 ,
+      ≤                              
+              2−2m(H− 21 ) 2H− 21 − 1 + K H− 12 ≤ (2K)H− 21   if 12 < H < 1.
+
+(In the last row we used that here 2−2m ≤ K.)
+    Combining this with Lemma 3, we obtain the result
+                       (
+                         3K 4 (log∗ K) 4 m2−2m(H− 4 )
+                            1          3           1
+                                                                                     1
+                                                       if                                < H < 21 ,
+      max 2m |Ym,k | ≤        1      1         3     m
+                                                                                     4
+                                                                                     1
+                                                                                                             (21)
+   1≤k≤K2                2H− 2 K H− 4 (log∗ K) 4 m2− 2 if                            2   < H < 1.
+                                                             1−C
+with the exception of a set of probability at most 3 K22m         , where K > 0,
+C > 1 are arbitrary, and m ≥ m1 (C). Thus in the case 0 < H < 12 we have only
+a partial result: the relative weakness of the above-described RW approximation
+of BM causes that apparently we have no convergence for 0 < H ≤ 14 .
+
+                                                          13
+    (c) The maximum of Vm,k . Here one can use the same idea as in part (a),
+including the application of the corollary (12) of the large deviation principle.
+We begin with (16),
+Var(Vm,k )
+                       3 
+                     ∞ X                                                                2
+                     X           j       1             1       j  1      1
+  = 2    −4Hm−2
+                        (k + v − )H− 2 − (k + v)H− 2 − (v − )H− 2 + v H− 2
+               v=1 j=0
+                                 4                             4
+                ∞ X 3
+                       (              "                    1    #
+                                                      H− 2
+      −4Hm−2
+               X
+                                H− 12            j
+  = 2                    (k + v)          1−                 −1
+               v=1 j=0
+                                             4(k + v)
+              "        H− 12    #)2
+        H− 21         j
+    −v          1−             −1       .
+                     4v
+As in (a), now we use binomial series for the expressions in brackets (k ≥ 1,
+0 ≤ j ≤ 3, v ≥ 1):
+                                "              H− 12     #
+                             1             j
+             A = (k + v)H− 2       1−                  −1
+                                       4(k + v)
+                                 ∞                            s
+                                     H − 12
+                                                   
+                          H− 21
+                                X
+                                                  s       j
+                 = (k + v)                   (−1)
+                                s=1
+                                        s             4(k + v)
+and
+                     "        H− 12           #             ∞                s
+                                                                 H − 21
+                                                                        
+             H− 21         j                             1
+                                                             X                   j
+      B=v              1−                    − 1 = v H− 2                (−1)s      .
+                          4v                                 s=1
+                                                                   s            4v
+Then A and B have the same sign and 0 ≤ A1 ≤ |A| ≤ |B| ≤ B2 , where
+                               1              1     j         1 j           3
+            A1 = (k + v)H− 2 H −                         = H−     (k + v)H− 2
+                                              2 4(k + v)      2 4
+and                                                 −1
+                     H− 21      1 j                j          1  j       3
+            B2 = v           H−                1−        ≤ H−       v H− 2 .
+                                2 4v              4v          2 4−j
+Hence
+                             2 " 2                    2       #
+                            1      j                    j
+ (A − B)2 ≤ A21 + B22 ≤ H −            (k + v)2H−3 +          v 2H−3 .
+                            2      4                   4−j
+Since for any k ≥ 0,
+   ∞                                   ∞
+                                                                  (k + 1)2H−2   3 1
+   X                           Z
+         (k + v)2H−3 < 1 +                 (k + x)2H−3 dx = 1 +               <
+   v=1                             1                                 2 − 2H     21−H
+it follows that
+
+  Var(Vm,k )
+                         2 ∞ 3 " 2                    2         #
+           −4Hm−2        1 XX      j          2H−3      j        2H−3
+      ≤2              H−               (k + v)     +           v
+                         2 v=1 j=0 4                   4−j
+                                                              2
+                                                   791 H − 12
+                                                ≤                2−4Hm .
+                                                   192 1 − H
+
+
+                                                    14
+Applying corollary (12) of the large deviation inequality with N = K22m one
+obtains that
+      (                                  12                                                 )
+                                   791              1         1                   1
+  P       max |Vm,k | ≥                          H − (1 − H)− 2 2−2Hm (2C log N ) 2
+          1≤k≤N                    192              2
+                                       N      n                                  o
+                                       X                                       1
+                                ≤            P |Vm,k | ≥ (2C log N Var(Vm,k )) 2 ≤ 2N 1−C .
+                                       k=1
+
+Hence using (19) one gets the result
+
+                                                1          1            1   1
+            max 2m |Vm,k | ≤ 5 H −                (1 − H)− 2 (C log∗ K) 2 m 2 2−2Hm ,                 (22)
+       1≤k≤K2                                   2
+                                                            1−C
+with the exception of a set of probability at most 2 K22m        , where m ≥ 1,
+K > 0 and C > 1 are arbitrary.
+    (d) The maximum of Um,k . We divide the half line into intervals of length
+L, where L ≥ 4K. For definiteness, choose L = 4K. Apart from this, this part
+will be similar to part (b). In the sequel we use the convention that when the
+lower limit of a summation is a real number x, the summation starts at ⌈x⌉,
+and similarly, if the upper limit is y, the summation ends at ⌊y⌋. By (17),
+
+              ∞
+                                                              1                1       H− 1       H− 12
+              X              X
+  |Um,k | ≤                                  (tk + tv+1 )H− 2 − (tk + tv )H− 2 − tv+12 + tv
+              j=1 (j−1)L<tv ≤jL
+
+                                             × |Bm+1 (−tv ) − Bm (−tv )|
+                       ∞
+                                                                                         1
+                       X
+                   ≤             max            |Bm+1 (−tv ) − Bm (−tv )| (∆t)H− 2
+                             (j−1)L<tv ≤jL
+                       j=1
+              2m
+           jL2
+                                                 1                  1              1          1
+            X
+ ×                        (k + v + 1)H− 2 − (k + v)H− 2 − (v + 1)H− 2 + v H− 2 . (23)
+     v=(j−1)L22m +1
+
+
+   Lemma 3 gives an upper bound for the maximal difference between two
+consecutive approximations of BM if j ≥ 1 is an arbitrary fixed value:
+
+                         max           |Bm+1 (−tv ) − Bm (−tv )|                                      (24)
+                   (j−1)L<tv ≤jL
+                                   1                 3        m
+                       ≤ (jL) 4 (log∗ (jL)) 4 m2− 2
+                          1             3        m
+                            L 4 (log∗ L) 4 m2− 2                             if j = 1,
+                       ≤       1          3   1          3    m                                       (25)
+                            2j 4 (log∗ j) 4 L 4 (log∗ L) 4 m2− 2             if j ≥ 2,
+                                                           1−C
+with the exception of a set of probability at most 3 jL22m       , where C > 1
+is arbitrary and m ≥ m1 (C). This implies for any C ≥ 3 and m ≥ m1 (C) that
+the above inequality (25) holds simultaneously for all j = 1, 2, 3, . . . with the
+exception of a set of probability at most
+                               ∞
+                          1−C X                                  1−C π 2        1−C
+              3 L22m                     j 1−C < 3 L22m                    < K22m      .              (26)
+                                   j=1
+                                                                       6
+
+
+                                                         15
+  For the other major factor in (23) binomial series are applied as above, with
+m ≥ 0, k ≥ 1, and v ≥ 1:
+                                                                                              "              H− 21        #
+                              H− 12                        H− 21                     H− 21              1
+A =        (k + v + 1)                − (k + v)                     = (k + v)                   1+                     −1
+                                                                                                       k+v
+                                  ∞ 
+                                     H − 21
+                                            
+                         H− 12
+                                 X               1
+    =      (k + v)                                     ,
+                                 s=1
+                                       s      (k + v)s
+
+and for v ≥ 2:
+                                                          "            H− 21            #                 ∞ 
+                                                                                                               H − 21 1
+                                                                                                                     
+               H− 12          H− 21               H− 21         1                                  H− 12
+                                                                                                           X
+B = (v + 1)              −v           =v                     1+                     −1 =v                                 ,
+                                                                v                                          s=1
+                                                                                                                 s     vs
+
+                      1
+while B = 2H− 2 − 1 when v = 1. Then A and B have the same sign, 0 ≤ A1 ≤
+|A| ≤ |B| ≤ B2 , and so |A − B| ≤ B2 − A1 , where
+                                                                                                                 
+                                      3               1             5 1    1                               3
+         A1 = (k + v)H− 2 H −                           − (k + v)H− 2   H−                                   −H
+                                                      2               2    2                               2
+                     3
+and B2 = v H− 2 H − 21 .
+   Thus if the second major factor in (23) is denoted by Cm,k,j , we obtain for
+any j ≥ 1 that
+
+  Cm,k,j
+                             2m
+                          jL2
+        H− 12                                                           1                      1                  1             1
+                           X
+= (∆t)                                        (k + v + 1)H− 2 − (k + v)H− 2 − (v + 1)H− 2 + v H− 2
+                 v=(j−1)L22m +1
+
+                                                                1        1
+                                                    ≤ H−          (∆t)H− 2
+                                                                2
+                         2m
+                      jL2                                                                                     
+                       X
+                                                  H− 23                     H− 32     1       3            H− 25
+           ×                              v               − (k + v)                 +           − H (k + v)        .
+                                                                                      2       2
+               v=(j−1)L22m +1
+
+           1
+For H 6=   2   one can get the estimates for j = 1:
+
+           2m
+         L2                                       L22m                                1
+                                                                               (∆t) 2 −H H− 1   H − 23
+                                          Z
+                     H− 23                                      3
+         X
+                 v            <1+                         xH− 2 dx =                    L   2 +        ,
+           v=1                                1                                 H − 12          H − 12
+
+and for j ≥ 2:
+
+           2m
+        jL2                               Z   jL22m
+                                 3                                      3
+         X
+                          v H− 2 <                             xH− 2 dx
+  v=(j−1)L22m +1                          (j−1)L22m
+                                                                    1
+                                                               (∆t) 2 −H h    H− 12             H− 21
+                                                                                                      i
+                                                           =              (jL)      − ((j − 1)L)        ,
+                                                                H − 12
+
+
+                                                                   16
+further, for any j ≥ 1,
+                   2m
+                jL2                             Z   jL22m +1
+                                    H− 23                                3
+                 X
+                          (k + v)           >                  (k + x)H− 2 dx
+         v=(j−1)L22m +1                         (j−1)L22m +1
+                       1
+                  (∆t) 2 −H h            H− 12                     H− 21
+                                                                         i
+            =                (t k+1 + jL)      − (t k+1 + (j − 1)L)        ,
+                   H − 21
+and also for any j ≥ 1,
+          2m
+       jL2                          Z   jL22m
+                              5                                 5
+        X
+                  (k + v)H− 2 <                      (k + x)H− 2 dx
+  v=(j−1)L22m +1                      (j−1)L22m
+                                       3
+                                  (∆t) 2 −H h               H− 3             3
+                                                                               i
+                              =    3         (tk + (j − 1)L) 2 − (tk + jL)H− 2 .
+                                   2 −H
+
+Denote the sign of a real number x by ǫx (0 if x = 0). When j = 1, it follows
+that
+                    (         "             H− 21              H− 12 #
+                        H− 12          tk+1              tk+1 − L
+  Cm,k,1 ≤ ǫH− 12 L            1− 1+               + 1+
+                                         L                  L
+                                   
+                        3       H− 1
+              + H−          (∆t) 2
+                        2
+                                   "            H− 32        H− 23 #
+                       1 ∆t H− 3          tk − L             tk
+              + H−            L  2    1+               − 1+              ,
+                       2 2                   L                L
+
+and similarly, when j ≥ 2,
+                  h        1            H− 1
+   Cm,k,j ≤ ǫH− 21 (jL)H− 2 − ((j − 1)L) 2
+                         1                       1
+                                                   i
+          −(tk+1 + jL)H− 2 + (tk+1 + (j − 1)L)H− 2
+                 1 ∆t h                H− 3            3
+                                                         i
+          + H−         (tk + (j − 1)L) 2 − (tk + jL)H− 2
+                 2 2
+                          1
+     =    ǫH− 21 (jL)H− 2
+            "            H− 21           H− 12              H− 12 #
+                        1              tk+1             tk+1 − L
+          × 1− 1−               − 1+              + 1+
+                        j               jL                 jL
+                                   "          H− 23        H− 32 #
+                   1 ∆t      H− 32      tk − L             tk
+          + H−           (jL)        1+              − 1+              ,
+                   2 2                    jL               jL
+
+   Applying binomial series here again, first we get when j ≥ 2 that
+                "             H− 12 #           ∞ 
+                                                      H − 21 (−1)s+1
+                                                           
+                           1                    X
+          ǫH− 21 1 − 1 −               = ǫH− 12
+                            j                   s=1
+                                                          s      js
+                                                              −1
+                      1 1 1             1 3              1     1
+            ≤ H−            +     H−            −H        2
+                                                            1−
+                      2 j      2        2 2             j      j
+                                                
+                      1 1             1 3           1
+            ≤ H−            + H−            −H         ,
+                      2 j             2 2           j2
+
+                                                17
+since each term of the series is positive. Furthermore, with any j ≥ 1,
+          "              H− 12              H− 12 #
+                L − tk+1                  tk+1
+   ǫH− 21   1−                   − 1+
+                   jL                      jL
+                ∞
+               X H − 1 (−1)s
+                            
+                                                                         1 1
+      = ǫH− 21             2
+                                   s
+                                     [(L − tk+1 )s − (−tk+1 )s ] ≤ − H −     ,
+               s=1
+                        s      (jL)                                      2 j
+
+since each term of the series is negative: L = 4K ≥ 2tk+1 , and the term in
+brackets is not larger than 2(L − ∆t)s . Finally,
+            H− 32           H− 32
+      L − tk                tk
+   1−               − 1+
+        jL                 jL
+                    ∞ 
+                       H − 32 (−1)s
+                   X           
+               =                      s
+                                        [(L − tk )s − (−tk )s ]
+                   s=1
+                          s      (jL)
+                                                  −1            
+                         3         4        L − ∆t              3       4L
+                     ≤     −H           1−                ≤       −H        ,
+                         2         3j          jL               2      3j∆t
+since each term of the series is positive and the term in brackets is not larger
+than 34 (L − ∆t)s .
+    Thus when j ≥ 2 it follows for any m ≥ 0, k ≥ 1 that
+ Cm,k,j
+                                                                               
+                1        1       3               1        1 ∆t     H− 32   3         4L
+   ≤      (jL)H− 2 H −             −H               + H −      (jL)          − H
+                         2       2               j2       2 2              2        3j∆t
+                                                             5
+                    1 H− 1 H− 5                               2   if 0 < H < 21 ,
+   ≤      aH H −      L 2j    2                  where aH =   5
+                    2                                         3   if 12 < H < 1.
+In a similar manner, when j = 1 one can get for any m ≥ 0, k ≥ 1 that
+                                                             
+                            1          1      1             3          1
+     Cm,k,1 ≤ ǫH− 12 LH− 2 − H − LH− 2 + ǫH− 12 H −             (∆t)H− 2
+                                       2                    2
+                                               
+                         1 ∆t H− 3 3               4L
+                 + H−           L 2        −H
+                         2 2             2        3∆t
+                                                     
+                         3         2        1         1
+              = ǫH− 21     −H        HLH− 2 − (∆t)H− 2
+                         2         3
+                          H− 12
+                  3
+                    2 (∆t)       if 0 < H < 21 ,
+              ≤     3 H− 12
+                    8L           if 12 < H < 1.
+   Then combine these results with (25) and (26) in (23). Using
+                  ∞                          Z ∞
+                       1          3      5           9
+                 X
+                     j 4 (log∗ j) 4 j H− 2 <     xH− 4 log∗ x dx
+                      j=2                                   1
+                             Z       e                  Z   ∞
+                                             9                      9
+                        =                xH− 4 dx +             xH− 4 log x dx
+                                 1                      e
+                                            −1                  −2
+                                 5                          5                5
+                        =          −H               +         −H         eH− 4
+                                 4                          4
+                                                 if 0 < H < 21 ,
+                             
+                                      2.5
+                        <                                                            (27)
+                                     16.5        if 12 < H < 1,
+
+                                                   18
+                                                              1
+one can get the result of part (d). Consider first the case   2   < H < 1:
+    max        |Um,k |
+  1≤k≤K22m
+        1          3     m 3     1         1         3  m 5     1    1
+    ≤ L 4 (log∗ L) 4 m2− 2 LH− 2 + 33 L 4 (log∗ L) 4 m2− 2   H − LH− 2
+                           8                               3    2
+                         
+                        1         1          3    m
+    ≤  3 + 312 H −           K H− 4 (log∗ K) 4 m2− 2 ,              (28)
+                        2
+for any C ≥ 3 and m ≥ m1 (C) with the exception of a set of probability at
+             1−C
+most K22m         . (Recall that L = 4K.)
+    In the second case when 0 < H < 21 the above method apparently gives
+convergence here (just like in part (b)) only when 41 < H < 21 :
+   max        |Um,k |
+1≤k≤K22m
+          1              3  3m        1      1          3    m 5     1     1
+   ≤    L 4 (log∗ L) 4 m2− 2  (∆t)H− 2 + 5 L 4 (log∗ L) 4 m2− 2   H − LH− 2
+                            2                                   2    2
+            1          3           1              1        1      3    m
+   ≤    5 K 4 (log∗ K) 4 m2−2m(H− 4 ) + 36 H − K H− 4 (log∗ K) 4 m2− 2 , (29)
+                                                  2
+for any C ≥ 3 and m ≥ m1 (C) with the exception of a set of probability at
+             1−C
+most K22m          .
+    Now one can combine the results of parts (a), (b), (c), and (d), see (19),
+(20), (21), (22), (28), (29), to obtain the statement of the lemma. Remember
+that the rate of convergence in parts (a) and (c) is faster than the one in parts
+(b) and (d). Particularly, observe that there is a factor m in (b) and (d) which
+                      1
+has a counterpart m 2 in (a) and (c). Since in the statement of this lemma we
+simply replaced the faster converging factors by the slower converging ones, the
+constant multipliers in (a) and (c) can be ignored if m is large enough.
+                                                                        (H)
+   It is simple to extend formula (8) of the mth approximation Bm of fBM
+to real arguments t by linear interpolation, just like in the case of the mth
+approximation Bm (t) of ordinary BM, see e.g. in [Szabados (1996)]. So let
+m ≥ 0 and k ≥ 0 be integers, γ ∈ [0, 1], and define that
+        (H)               (H)                   (H)
+       Bm   (tk+γ ) = γBm     (tk+1 ) + (1 − γ)Bm   (tk )                      (30)
+                            k
+                   1       X h                   1                1
+                                                                    i
+         =            1
+                                 (tk − tr−1 )H− 2 − (tk − tr )H− 2 Bm (tr+γ )
+              Γ H + 2 r=−∞
+                       H− 1              H− 1
+                h                             i
+              + (−tr )+ 2 − (−tr−1 )+ 2 Bm (tr ).
+                                                                       (H)
+Then the resulting continuous parameter approximations of fBM Bm (t) (t ≥ 0)
+have continuous, piecewise linear sample paths. With this definition we are
+ready to state a main result of this paper.
+                                                    (H)
+Theorem 2. For any H ∈ ( 14 , 1), the sequence Bm (t) (t ≥ 0, m = 0, 1, 2, . . . )
+a.s. uniformly converges to a fBM W (H) (t) (t ≥ 0) on any compact interval
+[0, K], K > 0. If K > 0, C ≥ 3, and m ≥ m4 (C), it follows that
+    (                                                      )
+               (H)        (H)        α(H, K)
+ P max |W          (t) − Bm (t)| ≥            2 m2
+                                                    −β(H)m
+                                                             ≤ 9(K22m )1−C ,
+      0≤t≤K                        1 − 2−β(H)
+
+                                        19
+where α(H, K) and β(H) = min(2H − 21 , 12 ) are the same as in Lemma 4. (The
+case H = 12 is described by Theorem 1.)
+
+                                                        (H)         (H)
+Proof. At first we consider the maximum of |Bm+1 (t) − Bm (t)| for real t ∈
+[0, K]. Lemma 4 gives an upper bound Dm for their maximal difference at
+vertices with t = tk = k∆t:
+                                       (H)   (H)
+                          max |Bm+1 (tk ) − Bm   (tk )| ≤ Dm ,
+                        0≤tk ≤K
+
+                                                                                (H)
+except for an event of probability at most 8(K22m )1−C . Since both Bm+1 (t)
+      (H)
+and Bm (t) have piecewise linear sample paths, their maximal difference must
+occur at vertices of the sample paths. Let Mm denote the maximal increase of
+  (H)
+Bm between pairs of points tk , tk+1 in [0, K]:
+                               (H)            (H)
+                         max |Bm   (tk+1 ) − Bm   (tk )| ≤ Mm ,
+                       0≤tk ≤K
+
+
+except for an event of probability at most 2(K22m )1−C , cf. (32) below. A
+                 (H)
+sample path of Bm+1 (t) makes four steps on any interval [tk , tk+1 ]. To compute
+its maximal deviation from Dm it is enough to estimate its change between the
+midpoint and an endpoint of such an interval, at two steps from both the left
+and right endpoints:
+
+                                 (H)              (H)
+                      max |Bm+1 (tk± 21 ) − Bm+1 (tk )| ≤ 2Mm+1 ,
+                     0≤tk ≤K
+
+
+except for an event of probability at most 2(K22(m+1) )1−C . Hence
+
+               (H)         (H)
+    max |Bm+1 (tk+ 12 ) − Bm   (tk+ 21 )|
+   0≤tk ≤K
+                                                    
+                 (H)                    (H) (H)
+    =   max Bm+1 (tk+ 12 ) − 12 Bm (tk ) + Bm (tk+1 )
+          0≤tk ≤K
+                       (H)      (H)                           (H)         (H)
+     ≤       max |Bm+1 (tk ) − Bm   (tk )| + max |Bm+1 (tk± 21 ) − Bm+1 (tk )|
+          0≤tk ≤K                                 0≤tk ≤K
+     ≤    Dm + 2Mm+1 ,
+
+except for an event of probability at most (8 + 23−2C )(K22m )1−C . The expla-
+nation above shows that at the same time this gives the upper bound we were
+looking for:
+                               (H)     (H)
+                      max |Bm+1 (t) − Bm   (t)| ≤ Dm + 2Mm+1 ,                    (31)
+                     0≤t≤K
+
+except for an event of probability at most (8 + 23−2C )(K22m )1−C .
+   Thus we have to find an upper estimate Mm . For that the large deviation
+                                                        (H)
+inequality (12) will be used. By (7), the increment of Bm (t) on [tk , tk+1 ] is
+                 (H)            (H)
+   Am,k      = |Bm   (tk+1 ) − Bm   (tk )|
+                   −2Hm       k
+                 2           X   h
+                                               H− 21          H− 12
+                                                                    i
+             =                    (k  +  1 − r)      − (k − r)        X̃m (r + 1).
+               Γ H + 12 r=−∞
+                         
+
+
+                                             20
+Then a similar argument can be used as in the proof of Lemma 4, see e.g. part
+(a) there:
+
+                                    k
+    Γ2 H + 21
+                                       h                                 i2
+                                                    H− 12           H− 21
+                                   X
+                Var(A    m,k ) =         (k + 1 − r)      − (k −  r)
+      2−4Hm                      r=−∞
+                                   k−2
+                                                     "            H− 21     #2
+              
+                 H− 12
+                            2     X
+                                               2H−1            1
+      = 1+ 2            −1 +            (k − r)         1+                 −1
+                                  r=−∞
+                                                             k−r
+                            2     k−2                       2
+                   1
+                                   X                        1         1
+      ≤ 1 + 2H− 2 − 1 +                 (k − r)2H−1 H −
+                                  r=−∞
+                                                            2     (k −  r)2
+                        2             2                       2
+                       1               1       1       5         1
+      ≤ 1+ H −               + H−                    ≤     H−         (1 − H)−1 .
+                       2               2    2 − 2H     2         2
+
+Hence taking N = K22m and C > 1 in (12), and using (19) too, one obtains for
+m ≥ 1 that
+
+       Mm     =       max |Am,k |
+                   1≤k≤K22m
+                        √
+                      5/ 2        1         1            1   1
+              ≤            1
+                              H − (1 − H)− 2 (C log∗ K) 2 m 2 2−2Hm ,                         (32)
+                    Γ H+2         2
+
+                                                          1−C
+with the exception of a set of probability at most 2 K22m      , where K > 0
+and C > 1 are arbitrary.
+   Then substituting this and Lemma 4 into (31), it follows that when K > 0,
+C ≥ 3, and m ≥ m4 (C),
+
+                            (H)    (H)
+                  max |Bm+1 (t) − Bm   (t)| ≤ α(H, K)m2−β(H)m                                  (33)
+                  0≤t≤K
+
+
+except for an event of probability at most 8.125(K22m)1−C where α(H, K) and
+β(H) are the same as in Lemma 4. Remember that the rate of convergence in
+(32), just like in parts (a) and (c) of the proof of Lemma 4, is faster than the
+one in parts (b) and (d) of that proof. Apart from constant multipliers, the
+result of (32) has the same form as the results of (a) and (c) there. Since in the
+statement of this theorem we simply replaced the faster converging factors by
+the slower converging ones, the constant multipliers of (32) can be ignored if m
+is large enough. This is why the α(H, K) defined by Lemma 4 is suitable here
+too.
+                                                  (H)         (H)
+    In the second part of the proof we compare Bm (t) to Bm+j (t), where j ≥ 1
+is an arbitrary integer. If K > 0, C ≥ 3, and m ≥ m4 (C), then (33) implies
+that
+                                                   m+j−1
+                     (H)                                            (H)         (H)
+                                                    X
+                                    (H)
+            max    |Bm+j (t)   −   Bm   (t)|   ≤           max |Bk+1 (t) − Bk           (t)|
+           0≤t≤K                                           0≤t≤K
+                                                    k=m
+                   ∞
+                   X                                  α(H, K)
+             ≤            α(H, K)k2−β(H)k ≤                        2 m2
+                                                                           −β(H)m
+                                                                                    .
+                   k=m                               1 − 2−β(H)
+
+                                               21
+Hence one can get that
+    (                                                                                  )
+                        (H)            (H)                α(H, K)             −β(H)m
+  P sup max           |Bm+j (t)   −   Bm   (t)|    ≥                  2 m2
+        j≥1 0≤t≤K                                        1 − 2−β(H)
+                                              ∞
+                                              X                     1−C                   1−C
+                                         ≤          8.125 K22k             ≤ 9 K22m               .   (34)
+                                              k=m
+
+    By the Borel–Cantelli lemma this implies that with probability 1, the sample
+            (H)
+paths of Bm (t) converge uniformly to a process W (H) (t) on any compact inter-
+val [0, K]. Then W (H) (t) has continuous sample paths, and inherits the proper-
+         (H)
+ties of Bm (t) described in Section 3: it is a centered, self-similar process with
+stationary increments. As Lemma 5 below implies, the process W (H) (t) : t ≥ 0
+so defined is Gaussian. Therefore W (H) (t) is a fBM and by (34) the convergence
+rate of the approximation is the one stated in the theorem.
+
+    The aim of the next lemma to show that integration by parts is essentially
+valid for (2) representing W (H)(t), resulting a formula similar to (10). Then
+it follows that W (H) (t) : t ≥ 0 can be stochastically arbitrarily well approxi-
+mated by a linear transform of the Gaussian process (W (t) : t ≥ 0), so it is also
+Gaussian.
+
+Lemma 5. Let W (H) (t) be the process whose existence is proved in Theorem 2
+above for H ∈ ( 14 , 1), or, by a modified construction, in Theorem 3 below for
+any H ∈ (0, 1). Then for any t > 0 and ǫ > 0 there exists a δ0 > 0 such that
+for any 0 < δ < δ0 we have
+               (                               1
+                                                              )
+                      (H)        (H)      δ H− 2 W (t − δ)
+             P W          (t) − Wδ (t) −                   ≥ ǫ ≤ ǫ,        (35)
+                                             Γ H + 12
+                                                       
+
+
+where                                    Z
+                        (H)
+                      Wδ      (t) := −                         h′s (s, t) W (s) ds,                   (36)
+                                          [− δ1 ,−δ]∪[0,t−δ]
+
+                                             (H)
+and h(s, t) is defined by (9). (Wδ (t) is almost surely well-defined pathwise as
+an integral of a continuous function.)
+                                              (H)
+    The lemma shows that as δ → 0+, Wδ (t) stochastically converges to
+                                 (H)
+W (H) (t) when H > 12 , while Wδ (t) has a singularity given by the extra term
+                                            (H)
+in (35) when H < 12 . (If H = 12 then Wδ (t) = 0 and the lemma becomes
+trivial.)
+
+Proof. Fix t > 0 and ǫ > 0 and take any δ, 0 < δ ≤ t. Let us introduce the
+notation, cf. (8):
+
+            (H)
+                                 X h(tr − ∆t, t(m) ) − h(tr , t(m) )
+          Bm,δ (t(m) ) =                                             Bm (tr ) ∆t,                     (37)
+                                                ∆t
+                              tr ∈Im,δ
+
+                                            i
+                      −1
+                        
+where Im,δ =           δ (m) < tr     ≤ −δ(m) ∪ (0 < tr ≤ t(m) − δ(m) ] and the abbre-
+                        2m −2m
+viation s(m) = ⌊s2          ⌋2      is used for s = t, δ, and −1/δ (an empty sum being
+
+                                                    22
+zero by convention. Then we get the inequality
+                                                1
+                           (H)           δ H− 2 W (t − δ)
+         W (H) (t) − Wδ          (t) −                    ≤ |W (H) (t) − Bm
+                                                                          (H)
+                                                                              (t(m) )|
+                                            Γ H + 12
+                                                      
+
+                                                            H− 1
+                    (H)                (H)
+                                                         δ(m) 2 Bm (t(m) − δ(m) + ∆t)
+              +    Bm   (t(m) )   −   Bm,δ (t(m) )     −
+                                                                  Γ H + 21
+                                                                            
+
+                    (H)                  (H)
+              +|Bm,δ (t(m) ) − Wδ              (t)|
+                    H− 1
+                   δ(m) 2 Bm (t(m)− δ(m) + ∆t) δ H− 21 W (t − δ)
+              +                               −                  .                             (38)
+                              Γ H + 12            Γ H + 12
+                                                            
+
+
+   First we have to estimate the second term on the right hand side as δ → 0+,
+uniformly in m (this requires the longest computation):
+                                      H− 1
+ (H)            (H)
+                                   δ(m) 2 Bm (t(m) − δ(m) + ∆t)
+Bm   (t(m) ) − Bm,δ (t(m) ) −                                   =: Em,δ + Fm,δ + Gm,δ ,
+                                            Γ H + 12
+                                                      
+
+where
+                              X                h(tr − ∆t, t(m) ) − h(tr , t(m) )
+      Em,δ     =                                                                 Bm (tr ) ∆t
+                                                            ∆t
+                     t(m) −δ(m) <tr ≤t(m)
+                               H− 1
+                             δ(m) 2 Bm (t(m) − δ(m) + ∆t)
+                           −                              ,
+                                      Γ H + 12
+                                                
+
+                           X          h(tr − ∆t, t(m) ) − h(tr , t(m) )
+             Fm,δ =                                                     Bm (tr ) ∆t
+                                                   ∆t
+                      −δ(m) <tr ≤0
+
+and
+                           X             h(tr − ∆t, t(m) ) − h(tr , t(m) )
+        Gm,δ =                                                             Bm (tr ) ∆t.
+                                                      ∆t
+                   −∞<tr ≤( −1
+                            δ )    (m)
+
+
+   Then “summation by parts” shows that
+                      X
+          Em,δ =                h(tr , t(m) )[Bm (tr+1 ) − Bm (tr )].
+                         t(m) −δ(m) <tr <t(m)
+
+(This is the point where the extra term in the definition of Em,δ is needed.)
+Thus
+                                  
+                             1                 X
+              Var Γ H +          Em,δ =                   (t(m) − tr )2H−1 2−2m
+                             2
+                                                           t(m) −δ(m) <tr <t(m)
+                                                                2H−1
+                            2H−1
+                                               X             tr
+                     =     t(m)                         1−             ∆t
+                                                            t(m)
+                                 t(m) −δ(m) <tr <t(m)
+                                 Z t(m)                  
+                            2H−1                       u
+                     ≤     t(m)                 1−          du
+                                   t(m) −δ(m)        t(m)
+                            2H
+                           δ(m)       δ 2H
+                     =            ≤        ,
+                            2H        2H
+
+                                                      23
+for any m ≥ 0. Then by the large deviation inequality (11), for any m ≥ 0 and
+for any C > 0,
+               (                   21                 )
+                                              δH
+                        
+                                  1
+             P |Em,δ | ≥ 2C log∗                       1   ≤ 2δ C .                                     (39)
+                                  δ      Γ H + 12 (2H) 2
+                                                 
+
+
+   Similarly as above, the definition of Fm,δ can be rewritten using “summation
+by parts” that gives
+             X
+Fm,δ =                  h(tr , t(m) )[Bm (tr+1 )−Bm (tr )]+h(−δ(m) , t(m) )Bm (−δ(m) +∆t).
+         −δ(m) <tr <0
+
+
+The definition of Fm,δ shows that it is equal to zero whenever δ < ∆t, therefore
+when giving an upper bound for its variance it can be assumed that δ ≥ ∆t.
+Thus
+                      
+                1
+Var Γ H +           Fm,δ
+                2
+                                      H− 1 2                            H− 1 2
+         X h                     1
+                                          i       h               1
+                                                                            i
+  =               (t(m) + tv )H− 2 − tv 2 ∆t + (t(m) + δ(m) )H− 2 − δ(m) 2
+      0<tv <δ(m)
+
+      ×(δ(m) − ∆t)
+                            "                 2H−1                    2H−1 #
+       2H−1
+                    X                     tv                       tv
+  ≤   t(m)                       1+                       +                          ∆t
+                                      t(m)                        t(m)
+               0<tv <δ(m)
+      h                            i
+                             2H−1
+    + (t(m) + δ(m) )2H−1 + δ(m)      δ(m)
+          Z δ(m) "         2H−1             2H−1 #
+     2H−1                u                  u                 2H−1         2H
+  ≤ t(m)            1+               +                 dt + 2t(m)  δ(m) + δ(m)
+           0           t(m)               t(m)
+    t2H
+         "                                   #
+                δ(m) 2H       δ(m) 2H
+                                 
+     (m)                                          2H−1          2H
+  =         1+           +              − 1 + 2t(m)     δ(m) + δ(m)
+     2H         t(m)          t(m)
+                        2H
+         3 2H−1        δ(m)     2H−1         2H   7           3 2H
+  ≤       t     δ(m) +      + 2t(m)  δ(m) + δ(m) ≤ t2H−1 δ +    δ .
+         2 (m)         2H                         2          2H
+
+So by the large deviation inequality (11), for any m ≥ 0 and for any C > 0,
+                                                                                     
+                            21                     7 2H−1        3 2H
+                                                                                  12 
+                                                      2t     δ   + 2H δ
+                 
+                          1
+      P |Fm,δ | ≥ 2C log∗                                           1
+                                                                                            ≤ 2δ C .   (40)
+                          δ                                  Γ H+2                      
+
+
+   Proceeding in a similar way with Gm,δ , one obtains that
+                                     X
+             Gm,δ       =                            h(tr , t(m) )[Bm (tr+1 ) − Bm (tr )]
+                                      δ )
+                            −∞<tr <( −1
+                                               (m)
+                                                                              
+                                     −1                                 −1
+                                                                         
+                            −h        δ    (m)
+                                               , t (m)   B m             δ (m)       .
+
+
+                                                     24
+Hence
+                                                                                      H− 1 2
+               
+              1                                  X               h               1
+                                                                                          i
+    Var(Γ H +     Gm,δ ) =                                        (t(m) + tv )H− 2 − tv 2 ∆t
+              2
+                                          δ )
+                                       −( −1           <tv <∞
+                                                 (m)
+                                     H− 21                             H− 12 2                        
+                             −1                               −1                                   −1
+                                                                                                   
+            + t(m) −          δ (m)              − −           δ (m)                       −        δ (m)
+                                              2 
+                                                   t(m) 2
+                                                      
+                     X                      1
+        ≤                        tv2H−1 H −               ∆t
+                                            2       tv
+               δ )
+            −( −1       <tv <∞
+                  (m)
+
+                                                       2                         !2
+             
+                     −1
+                            2H−1          1                        t(m)             
+                                                                                               −1
+                                                                                                        
+            + −      δ (m)                H−                          −1
+                                                                                          −    δ (m)
+                                             2                −        δ    (m)
+                                                                                                          
+                 2                                                                                2H−2 
+                1                             X                                                          
+                     t2(m)                                    tv2H−3 ∆t + −                −1
+                                                                                               
+        =    H−                                                                             δ (m)
+                2                                                                                               
+                                         δ )
+                                     −( −1           <tv <∞
+                                                                                                                
+                                               (m)
+                  2      (Z                                                                             )
+                            ∞                                                                 2H−2
+                1     2                                   2H−3
+                                                                     
+                                                                                  −1
+                                                                                     
+        ≤    H−      t(m)                             u          du + −           δ    (m)
+                2               δ )
+                            −( −1
+                                                (m)
+
+            3(H − 21 )2 2 2−2H
+        ≤              t δ     .
+             2(1 − H)
+So again by the large deviation inequality (11), for any m ≥ 0 and for any
+C > 0,
+                                                              
+                          12              3  12
+                                  H − 21
+              
+                        1                      2          1−H
+                                                               
+  P |Gm,δ | ≥ 2C log∗                                  t δ       ≤ 2δ C . (41)
+                                 Γ H + 21
+                                          
+                        δ                   1−H               
+
+    Combining (39), (40) and (41), it follows that there exists a δ0 > 0 such that
+for any 0 < δ < δ0 and for any m ≥ 0,
+                                         H− 21
+                                                                           
+     
+          (H)            (H)
+                                       δ (m)   B m (t (m) − δ (m) + ∆t)   ǫ  ǫ
+   P Bm       (t(m) ) − Bm,δ (t(m) ) −                                  ≥     ≤ .
+                                                  Γ H + 21
+                                                             
+                                                                         4 4
+
+   After the second term on the right hand side of (38) we turn to the third
+term. Take now any δ ∈ (0, δ0 ) Since h(s, t) has continuous partial derivative
+w.r.t. s on the intervals [−1/δ, −δ] and [δ, t − δ] and by Theorem 1, Bm a.s.
+uniformly converges to the Wiener process W on these intervals, comparing (36)
+and (37) shows that with this δ there exists an m such that
+                      n
+                           (H)          (H)         ǫo   ǫ
+                    P |Bm,δ (t(m) ) − Wδ (t)| ≥        ≤ .
+                                                    4    4
+Theorem 1 also implies that m can be chosen so that for the fourth term in (38)
+one similarly has
+                  1
+                                                               
+           δ H− 2 Bm (t(m) − δ(m) + ∆t) δ H− 21 W (t − δ)     ǫ ǫ
+              (m)
+       P                                −                   ≥     ≤ .
+                     Γ H + 12               Γ H + 12
+                                                      
+                                                             4 4
+
+
+                                                      25
+Finally, Theorem 2 (or, with a modified construction, Theorem 3 below) guar-
+antees that m can be chosen so that the first term in (38) satisfies the same
+inequality:
+                        n                        ǫo   ǫ
+                     P |W (H) (t) − Bm(H)
+                                          (t)| ≥    ≤ .
+                                                 4    4
+The last four formulae together prove the lemma.
+
+
+5     Improved construction using the KMT approx-
+      imation
+Parts (b) and (d) of the proof of Lemma 4 gave worse rate of convergence than
+parts (a) and (c), in which the rates can be conjectured to be best possible.
+The reason for this is clearly the relatively weaker convergence rate of the RW
+approximation of ordinary BM, that was used in parts (b) and (d), but not in
+parts (a) and (c). It is also clear from there that using the best possible KMT
+approximation instead would eliminate this weakness and would give hopefully
+the best possible rate here too. The price one has to pay for this is the intri-
+cate and “future-dependent” procedure by which the KMT method constructs
+suitable approximating RWs from BM.
+      The result we need from Komlós, Major, and Tusnády (1975, 1976) is as
+follows. Suppose that one wants to define an i.i.d. sequence X1 , X2 , . . . of
+random variables with a given distribution so that the partial sums are as close
+to BM as possible. Assume that E(Xk ) = 0, Var(Xk ) = 1 and the moment
+generating function E euXk < ∞ for |u| ≤ u0 , u0 > 0. Let S(k) = X1 +
+· · · + Xk , k ≥ 1 be the partial sums. If BM W (t) (t ≥ 0) is given, then
+for any n ≥ 1 there exists a sequence of conditional quantile transformations
+applied to W (1), W (2), . . . , W (n) so that one obtains the desired partial sums
+S(1), S(2), . . . , S(n) and the difference between the two sequences is the smallest
+possible:
+                                                         
+                P max |S(k) − W (k)| > C0 log n + x < K0 e−λx ,                 (42)
+                  0≤k≤n
+
+for any x > 0, where C0 , K0 , λ are positive constants that may depend on the
+distribution of Xk , but not on n or x. Moreover, λ can be made arbitrarily large
+by choosing a large enough C0 . Taking x = C0 log n here one obtains
+                                                   
+               P max |S(k) − W (k)| > 2C0 log n < K0 n−λC0 ,                 (43)
+                   0≤k≤n
+
+
+where n ≥ 1 is arbitrary.
+    Fix an integer m ≥ 0, and introduce the same notations as in previous
+sections: ∆t = 2−2m , tx = x∆t. Then multiply the inner inequality in (43)
+by 2−m and use self-similarity (1) of BM (with H = 21 ) to obtain a shrunken
+RW Bm  ∗
+         (tk ) = 2−m Sm (k) (0 ≤ k ≤ K22m ) from the corresponding dyadic
+values W (tk ) (0 ≤ k ≤ K22m ) of BM by a sequence of conditional quantile
+transformations so that
+           ∗
+     max |Bm (tk ) − W (tk )| ≤ 2C0 2−m log∗ (K22m ) ≤ 5C0 log∗ K m2−m ,        (44)
+    0≤tk ≤K
+
+
+                                         26
+with the exception of a set of probability smaller than K0 (K22m )−λC0 , for any
+m ≥ 1 and K > 0. [Here (19) was used too.] Then (44) implies for the difference
+of two consecutive approximations that
+                                                                          
+                 ∗            ∗
+  P        max |Bm+1 (tk ) − Bm (tk )| > 10C0 log∗ K m2−m
+          0≤tk ≤K
+                                                                                      −λC0
+                                                                       < 2K0 K22m             (45)
+
+for any m ≥ 1 and K > 0. This is exactly that we need to improve the rates of
+convergence in parts (b) and (d) of Lemma 4.
+                                            ∗
+    Substitute these KMT approximations Bm    (tr ) into definition (7) or (8) of
+  (H)                                                                     ∗(H)
+Bm (tk ). This way one can obtain faster converging approximations Bm of
+fBM. Then everything above in Sections 3 and 4 are still valid, except that one
+can use the improved formula (45) instead of Lemma 3 at parts (b) and (d) in
+the proof of Lemma 4. This way, instead of (21) one gets
+
+                                     23C0 log∗ K m2−2Hm                   if 0 < H < 21 ,
+                                
+           max 2m |Ym,k | ≤                           1                                       (46)
+      1≤k≤K2                         15C0 log∗ K K H− 2 m2−m              if 12 < H < 1,
+
+for any m ≥ 1, except for a set of probability smaller than 2K0 (K22m )−λC0 .
+    Also by (45), instead of (25) and (26) one has the improved inequalities:
+                                           ∗             ∗
+                              max         Bm+1 (−tv ) − Bm (−tv )
+                       (j−1)L<tv ≤jL
+
+                                    10C0 log∗ L m2−m
+                               
+                                                                       if j = 1,
+                         ≤                                                                    (47)
+                                    14C0 log∗ j log∗ L m2−m            if j ≥ 2,
+
+with the exception of a set of probability smaller than 2K0 (jL22m )−λC0 , where
+m ≥ 1. If C0 is chosen large enough so that λC0 ≥ 2, then (47) holds simulta-
+neously for all j = 1, 2, 3, . . . except for a set of probability smaller than
+                                               ∞
+                                               X                1
+                      2K0 (L22m )−λC0                j −λC0 <     K0 (K22m )−λC0 .            (48)
+                                               j=1
+                                                                4
+
+(Remember that we chose L = 4K in part (d) of the proof of Lemma 4.) Then
+using this in part (d) of Lemma 4, instead of (27) one needs the estimate
+              ∞                       Z    ∞
+                        5                             5
+              X
+                    j H− 2 log∗ j <            xH− 2 log∗ x dx < 1         (0 < H < 1).
+              j=2                      1
+
+
+Then instead of (28) and (29), the improved results are as follows. First, in the
+case 21 < H < 1 one has
+
+          max       |Um,k |
+      1≤k≤K22m
+                               3     1                  5    1    1
+          ≤   10C0 log∗ L m2−m LH− 2 + 14C0 log∗ L m2−m   H − LH− 2
+                               8                        3    2
+                               
+                              1                  1
+          ≤    18 + 112 H −       C0 log∗ K K H− 2 m2−m             (49)
+                              2
+
+                                                          27
+for any m ≥ 1 and C0 large enough so that λC0 ≥ 2, except for a set of
+probability smaller than given by (48).
+    Now in the case 0 < H < 21 it follows that
+
+      max    |Um,k |
+  1≤k≤K22m
+
+                         3        1                    5    1    1
+      ≤ 10C0 log∗ L m2−m (∆t)H− 2 + 14C0 log∗ L m2−m     H − LH− 2
+                         2                             2    2
+                                                      
+                           −2Hm         1     H− 12 −m
+      ≤ C0 log∗ K m 36 · 2      + 84 H − K         2            (50)
+                                        2
+
+for any m ≥ 1 and C0 large enough so that λC0 ≥ 2, except for a set of
+probability smaller than given by (48).
+    As a result, there is convergence for any H ∈ (0, 1). Since the KMT approx-
+imation itself has best possible rate for approximating ordinary BM by RW, it
+can be conjectured that the resulting convergence rates in the next lemma and
+theorem are also best possible (apart from constant multipliers) for approximat-
+ing fBM by moving averages of a RW.
+Lemma 6. For any H ∈ (0, 1), m ≥ 1, K > 0, C > 1, and C0 large enough,
+we have
+                                                                
+                             ∗(H)      ∗(H)        ∗   −β ∗ (H)m
+               P    max |Bm+1 (tk ) − Bm (tk )| ≥ α m2
+                         0≤tk ≤K
+
+                       ≤   4(K22m )1−C + 3K0 (K22m )−λC0 ,
+
+where tk = k2−2m , β ∗ (H) = min(2H, 1), α∗ = α∗ (H, K, C, C0 ),
+                1
+                  "                                                      #
+                            H − 12
+                                                     
+  ∗    (log∗ K) 2       1                          1             1  H− 1
+ α =             10C 2            1 + C0 (log∗ K)
+                                                   2  59 + 84 H − K    2
+       Γ H + 21           (1 − H) 2                              2
+
+if H ∈ 0, 21 ,
+            
+
+             1
+               "                                                         #
+                       H − 12
+                                                               
+  ∗ (log∗ K) 2     1                          1               1     H− 1
+α =           10C 2
+                              1 + C0 (log∗ K)
+                                              2  33 + 112 H −     K    2
+    Γ H + 12         (1 − H) 2                                2
+
+if H ∈ 21 , 1 , and the constants λ, C0 and K0 are defined by the KMT approx-
+             
+
+imation (42) with C0 is chosen so large that λC0 ≥ 2. [The case H = 12 is
+described by (45).]
+Proof. Combine the results of parts (a) and (c) in the proof of Lemma 4 and
+the improved inequalities above, that is, apply (19), (20), (46), (22), (49), and
+(50). Here too, we simply replace the faster converging factors by the slower
+converging ones, but the constant multipliers of faster converging terms cannot
+be ignored, since the lemma is stated for any m ≥ 1.
+    Now we can extend the improved approximations of fBM to real arguments
+by linear interpolation, in the same way as we did with the original approxima-
+                                                                              ∗(H)
+tions, see (30). This way we get continuous parameter approximations Bm (t),
+(t ≥ 0) for m = 0, 1, 2, . . . , with continuous, piecewise linear sample paths. Now
+we can state the second main result of this paper.
+
+                                        28
+                                                  ∗(H)
+Theorem 3. For any H ∈ (0, 1), the sequence Bm (t) (t ≥ 0, m = 0, 1, 2, . . . )
+a.s. uniformly converges to a fBM W (H) (t) (t ≥ 0) on any compact interval
+[0, K], K > 0. If m ≥ 1, K > 0, C ≥ 2, and C0 is large enough, it follows that
+                   (                                                              )
+                              (H)        ∗(H)            ᾱ∗            −β ∗ (H)m
+                  P max |W        (t) − Bm (t)| ≥                 2 m2
+                     0≤t≤K                          1 − 2−β ∗ (H)
+                            ≤ 6(K22m )1−C + 4K0 (K22m )−λC0
+
+with
+                            10        1          1    1         1
+            ᾱ∗ = α∗ +             C 2 (log∗ K) 2 H − (1 − H)− 2 ,
+                         Γ H + 12                     2
+where α∗ and β ∗ (H) are the same as in Lemma 6. (In other words, in the
+definition of α∗ in Lemma 6 the constant multiplier 10 has to be changed to 20
+here.) The constants λ, C0 , K0 are defined by the KMT approximation (42) with
+C0 is chosen so large that λC0 ≥ 2. [The case H = 21 is described by (44).]
+Proof. The proof can follow the line of the proof of Theorem 2 with one ex-
+ception: the constant multipliers in (32) and consequently in (31) cannot be
+ignored here. This is why the multiplier α∗ of Lemma 6 had to be modified in
+the statement of the theorem.
+    It can be conjectured that the best rate of approximation of fBM by moving
+averages of simple RW’s is O(N −H log N ), where N is the number of points
+                                                                  ∗(H)
+considered. Though it seems quite possible that definition of Bm (t) above,
+                                          ∗
+see (7) with the KMT approximations Bm (tr ), supplies this rate of convergence
+for any H ∈ (0, 1), but in Theorem 3 we were able to prove this rate only
+when H ∈ (0, 21 ). A possible explanation could be that in parts (b) and (d) of
+Lemma 4 we separated the maxima of the kernel and the “integrator” parts.
+    As a result, the convergence rate we were able to prove when 12 < H < 1
+                   1
+is the same O(N − 2 log N ) that the original KMT approximation (44) gives for
+ordinary BM, where N = K22m , though in this case the sample paths of fBM
+are smoother than that of BM. (See e.g. [Decreusefond and Üstünel (1998)].)
+On the other hand, the obtained convergence rate is worse than this, but still
+thought to be the best possible, O(N −H log N ), when 0 < H < 21 , which heuris-
+tically can be explained by the more zigzagged sample paths of fBM in this
+case.
+
+
+References
+[Carmona and Coutin (1998)] Carmona, P. and Coutin, L. (1998) Fractional
+    Brownian Motion and the Markov Property. Elect. Comm. in Probab. 3
+    95-107.
+[Decreusefond and Üstünel (1998)] Decreusefond, L. and Üstünel, A.S. (1998)
+    Fractional Brownian Motion:         Theory and Applications. Systèmes
+    différentiels fractionnaires, ESAIM Proc. 5, Paris, 75-86.
+[Decreusefond and Üstünel (1999)] Decreusefond, L. and Üstünel, A.S. (1999)
+    Stochastic Analysis of the Fractional Brownian Motion. Potential Anal. 10
+    174-214.
+
+                                       29
+[Feller (1966)] Feller, W. (1966) An Introduction to Probability Theory and Its
+     Applications, Vol. II. J. Wiley, New York.
+[Knight (1961)] Knight, F.B. (1981) On the Random Walk and Brownian Mo-
+    tion. Trans. Amer. Math. Soc. 103 218-228.
+[Knight (1981)] Knight, F.B. (1981) Essentials of Brownian Motion and Diffu-
+    sion. American Mathematical Society, Providence, R.I.
+[Kolmogorov (1940)] Kolmogorov, A.N. (1940) Wienersche Spiralen und einige
+    andere interessante Kurven im Hilbertschen Raum. Doklady A.N. S.S.S.R.
+    26 115-118.
+[Komlós et al. (1975)] Komlós, J., Major, P. and Tusnády, G. (1975) An Ap-
+    proximation of Partial Sums of Independent RV’s, and the Sample DF. I.
+    Z. Wahrscheinlichkeitstheorie verw. Gebiete 32 111-131.
+[Komlós et al. (1976)] Komlós, J., Major, P. and Tusnády, G. (1976) An Ap-
+    proximation of Partial Sums of Independent RV’s, and the Sample DF. II.
+    Z. Wahrscheinlichkeitstheorie verw. Gebiete 34 33-58.
+[Mandelbrot and van Ness (1968)] Mandelbrot, B.B. and van Ness, J.W. (1968)
+    Fractional Brownian Motions, Fractional Noises and Applications. SIAM
+    Review. 10 422-437.
+
+[Révész (1990)] Révész, P. (1990) Random Walk in Random and Non-Random
+     Environments. World Scientific, Singapore.
+[Samko et al. (1993)] Samko, S.G., Kilbas, A.A., and Marichev, O.I. (1993)
+    Fractional Integrals and Derivatives. Gordon & Breach Science, Yverdon.
+[Skorohod (1965)] Skorohod, A.V. (1965) Studies in the Theory of Random Pro-
+     cesses. Addison-Wesley, Reading, Mass.
+[Stroock (1993)] Stroock, D.W. (1993) Probability Theory, an Analytic View.
+     Cambridge University Press, Cambridge.
+[Szabados (1990)] Szabados, T. (1990) A Discrete Itô’s Formula. Coll. Math.
+     Soc. János Bolyai 57. Limit Theorems in Probability and Statistics, Pécs
+     (Hungary) 1989, 491-502. North-Holland, Amsterdam.
+
+[Szabados (1996)] Szabados, T. (1996). An Elementary Introduction to the
+     Wiener Process and Stochastic Integrals. Studia Sci. Math. Hung. 31 249-
+     297.
+[Wiener (1921)] Wiener, N. (1921) The Average of an Analytical Functional
+    and the Brownian Movement. Proc. Nat. Acad. Sci. U.S.A. 7 294-298.
+[Wiener (1923)] Wiener, N. (1923) Differential Space. J. Math. and Physics. 2
+    132-174.
+
+
+
+
+                                      30
+

@@ -1,0 +1,2796 @@
+                                                              Generalised directed last passage percolation:
+                                                                    invariant laws on the cylinders ∗
+                                                                                                                           †
+                                                                                         Jérôme Casse
+
+                                                                                        October 13, 2020
+arXiv:1912.00645v2 [math.PR] 12 Oct 2020
+
+
+
+
+                                           Contents
+                                           1 Introduction                                                                                                                                                          2
+
+                                           2 GLPP on cylinders                                                                                                                                                     7
+                                             2.1 Definition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                7
+                                             2.2 Ergodicity of the front line . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                9
+                                             2.3 Integrable GLPP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                   9
+
+                                           3 GLPP on cylinders: discrete time                                                                                                                                      12
+                                             3.1 Proof of Theorem 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                   12
+                                             3.2 Proof of Theorem 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                   15
+                                             3.3 Proof of Theorems 15 and 16 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                     16
+
+                                           4 How to conjecture (33) and Cond 1                                                                                                                                     21
+                                             4.1 Transformation of CL to Z/LZ × N          .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   22
+                                             4.2 PCA related to GLPP . . . . . . .         .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   22
+                                             4.3 Integrable PCA . . . . . . . . . . .      .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   23
+                                             4.4 Integrable GLPP . . . . . . . . . .       .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   25
+                                             4.5 From PCA to νL . . . . . . . . . .        .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   28
+
+                                           5 GLPP on cylinders: continuous time                                                                                                                                    30
+
+                                           6 Examples                                                                                                                                                              38
+                                             6.1 Integrable LPP on the cylinders . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                   38
+                                             6.2 Classical edge-LPP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                  40
+                                             6.3 GLPP on the quarter-plane . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                     41
+
+                                           7 Open questions                                                                                                                                                        43
+
+                                           8 Annex                                                                                                                                                                 47
+                                             8.1 Proof of Lemma 42 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                   49
+                                             ∗
+                                               This work is supported by the ANR/FNS-16-CE93-0003 grant MALIN.
+                                             †
+                                               CEREMADE, CNRS UMR 7534, PSE research university, Université Paris-Dauphine, Place de Lattre de Tassigny,
+                                           75775 Paris 16, France. Email: jerome.casse@dauphine.psl.eu.
+
+
+                                                                                                       1
+                                                     Abstract
+          The directed last passage percolation (LPP) on the quarter-plane is a growing model. To come
+      into the growing set, a cell needs that the cells on its bottom and on its left to be in the growing set,
+      and then to wait a random time.
+          We present here a generalisation of directed last passage percolation (GLPP). In GLPP, the
+      waiting time of a cell depends on the difference of the coming times of its bottom and left cells. We
+      explain in this article the physical meaning of this generalisation.
+          In this first work on GLPP, we study them as a growing model on the cylinders rather than on
+      the quarter-plane, the eighth-plane or the half-plane. We focus, mainly, on the law of the front line.
+      In particular, we prove, in some integrable cases, that this law could be given explicitly as a function
+      of the parameters of the model.
+          These new results are obtained by the use of probabilistic cellular automata (PCA) to study LPP
+      and GLPP.
+
+   Key words: Last passage percolation, integrable (or exactly solvable) models, probabilistic cellular
+automata
+   MSC Classes: 60K35, 82B23
+
+
+
+
+Figure 1: The growing set (in black) of the LPP on the cylinder of size 50 at time 200. The set is growing
+down. Our main object of study here is the asymptotic law of the bottom line and the asymptotic height
+of the growing set when the time goes to infinity.
+
+
+
+1    Introduction
+In the preamble of this article, we fix the following notations: N = {0, 1, . . . }, N∗ = {1, 2, . . . }, R+ =
+[0, ∞) and R∗+ = (0, ∞).
+
+
+                                                         2
+Last Passage Percolation (LPP): The directed Last Passage Percolation (LPP) is a random lattice
+growth model. It has been introduced by Rost on the quarter-plane [51]. To any vertex z = (x, y) ∈ N2 ,
+we associate a random variable ξz . The (ξz )z∈N2 are i.i.d. and distributed according to a probability
+measure µ on N∗ or R∗+ . Now, to any vertex z ∈ N2 , we associate the value
+
+                                                                          k
+                                                                          X
+                                         τ (z) =          max                   ξ zl                        (1)
+                                                   π=(z0 ,...,zk )∈Π(z)
+                                                                          l=0
+
+where Π(z) is the set of directed paths from (0, 0) to z, that is:
+                n                                                                                      o
+       Π(z) = (z0 , . . . , zk ) ∈ (N2 )k+1 : ∀i < k, zi+1 − zi ∈ {(1, 0), (0, 1)}, z0 = (0, 0), zk = z .   (2)
+
+   Another way to define τ is by induction: for any (x, y) ∈ N2 ,
+
+                            τ ((x, y)) = max(τ ((x − 1, y)), τ ((x, y − 1))) + ξ(x,y)                       (3)
+
+with τ ((−1, y)) = τ ((x, −1)) = 0 for any x, y ∈ N.
+Remarks 1.    • Other names for the LPP on the quarter-plane are corner growth models, point-to-
+    point LPP, full-space LPP and it is very related to the PolyNuclear Growth (PNG) model and
+    the TASEP (parallel or not). See [44, 53, 51, 25, 10, 49, 35, 2, 36, 31, 52, 34, 33, 4, 5, 38, 37, 39]
+    and [48, Chapter 2] for many references on those models. They are also related to the Hammersley
+    lines models [1, 54, 23, 24, 14].
+
+   • In the previous definition, taking “min” instead of “max” defines the directed First Passage Per-
+     colation (FPP) on the quarter-plane.
+
+   • If we associate the random variables ξ to edges instead of vertices, we define another model of
+     LPP, called directed edge-LPP. In Section 6.2, we give some few more details about it.
+Remark 2 (Physical meaning of LPP). In our mind, the directed First Passage Percolation represents
+the time needed for a piece of ground to be wet when it starts raining at time 0. And, in the directed
+Last Passage Percolation, the time τ (z) is the time needed for the piece of ground z to be dry when
+it stops raining at time 0. Indeed, to be dry, the piece of ground (x, y) needs both pieces of ground
+(x − 1, y) and (x, y − 1) to be dry and, then, waits a random time ξ(x,y) to become dry.
+   An interesting object in that model is the increasing sequence of sets of vertices
+
+                                  Ct = {z ∈ N2 : τ (z) ≤ t} t∈N or R+ .
+                                                           
+                                                                                                            (4)
+
+    Throughout this article, we denote by P (N∗ ) the set of probability measures on N∗ whose support
+is N∗ , i.e. if µ ∈ P (N∗ ), then, for any i ∈ N∗ , µ(i) 6= 0.
+
+Theorem 3 (see [44, Proposition 2.1], [53, Theorem 2.1]). For any µ ∈ P (N∗ ), there exists a deter-
+ministic function fµ : (0, ∞)2 → [0, ∞] such that, for all (x, y) ∈ (0, ∞)2 ,
+
+                                                       τ ((bnxc, bnyc))
+                                     fµ (x, y) = lim                    a.s.                                (5)
+                                                   n→∞        n
+Either fµ = ∞ or fµ < ∞ on all of (0, ∞)2 . In the latter case, fµ is superadditive, concave, continuous,
+homogeneous, and symmetric on (0, ∞)2 . fµ is non decreasing on both arguments.
+
+                                                           3
+    Proof of this theorem is done by using a (superadditive version) of the Kingman’s subadditive ergodic
+theorem [41]. The value of fµ is not explicit, except when µ is a geometrical law or an exponential law.
+In that case,
+                                                √    √
+Proposition 4 ([51], [25]).      • fµ (x, y) = ( x + y)2 if µ is an exponential law of parameter 1, and
+                              p
+                  (1 − p)x + 2 xy(1 − p) + (1 − p)y
+    • fµ (x, y) =                                     if µ is a geometrical law of success parameter p on
+                                   p
+      N∗ (i.e. µ(i) = p(1 − p)i−1 for any i ∈ N∗ ).
+
+   See also [44, 53] and [48, Chapter 2], but be careful there is sometimes confusion about the result
+concerning the geometrical law on the literature. Indeed, if we take µ to be a geometrical law of success
+parameter p on N [so (ξz )z∈N2 are now random variables on N instead of N∗ ] (i.e. µ(i) = p(1 − p)i for
+any i ∈ N), then                                    p
+                                               x + 2 xy(1 − p) + y
+                                   fµ (x, y) =                       .                                (6)
+                                                        p
+    In the sequel, we will refer to these explicit cases as “integrable LPP”.
+    Besides, the fluctuations around these explicit values have been studied, as well as the multipoint
+distribution [35, 36, 38, 37, 39, 4, 5, 6, 7, 42, 8, 9, 49]. They are related to the GUE Tracy-Widom
+distribution and Airy2 processes. Hence, the LPP is in the KPZ (Kardar-Parisi-Zhang) universality
+class [35, 49]. For many more details about KPZ universality of the LPP, we refer the interested reader
+to [40, 50, 26, 32, 27, 48] and references therein.
+    In the following of this article, we consider only discrete time (the support of µ is N∗ ) to get simpler
+mathematical expressions of ideas and formulas, and also to clarify the discussions. The case where the
+support is R∗+ is done in Section 5. The ideas are the same, but with more technical details.
+
+Probabilistic Cellular Automata (PCA): The main new idea that leads to this article is the
+observation that LPP are related to Probabilistic Cellular Automata (PCA).
+   A PCA is a quadruplet (E, L, N, T ) where
+
+   • E is a discrete space,
+
+   • L is a discrete lattice,
+
+   • N = (z1 , . . . , zn ) is a finite subset of L,
+
+   • T = (T (s1 , . . . , s|N | ; t))s1 ,...,s|N | ,t∈E is a transition matrix from E |N | to E, meaning that T satisfies
+     the two following conditions:
+
+        – for any s1 , . . . , s|N | , t ∈ E, T (s1 , . . . , s|N | ; t) ∈ [0, 1] and
+                                            X
+        – for any s1 , . . . , s|N | ∈ E,       T (s1 , . . . , s|N | ; t) = 1.
+                                            t∈E
+
+Each of this quadruplet (E, L, N, T ) allows to define a stochastic dynamic on E L in the following way:
+for any s = (sz )z∈L ∈ E L , for any finite subset L ⊂ L, the probability that the image U = (Uz )z∈L of s
+on L by the dynamic is, for any (uz )z∈L ∈ E L ,
+                                                     Y
+                              P ((Uz = uz )z∈L |s) =   T (sz+z1 , . . . , sz+zN ; uz ).                (7)
+                                                              z∈L
+
+
+                                                                 4
+Hence, we know all the finite-dimensional laws of the random variable U and so, by Kolmogorov’s
+extension theorem, the law of U itself. The random variable U is then the image of s by the stochastic
+dynamic associated to the PCA A, shorted in “U is the image of s by A” in the sequel. Moreover, s
+could be a random variable of law φ on E L , then U , the image of s by A, is a random variable of law
+ψ on E L . Another point of view on the random dynamic associated to A is to see it as a deterministic
+dynamic on the set of probability measures on E L that maps φ to ψ.
+   Now, for any µ ∈ P (N∗ ), we define Aµ the PCA where E = Z, L = Z, N = {0, 1}, and Tµ is defined
+by: for any s, t, u ∈ Z,
+                                     Tµ (s, t; u) = µ(u − max(s, t)).                            (8)
+   The first observation that leads to this article is:
+
+Lemma 5. Let (τ (z))z∈N be a LPP of parameter µ, then, for any (x, y) ∈ N2 , for any s, t, u ∈ N,
+
+                      P (τ ((x, y)) = u|τ ((x − 1, y)) = s, τ ((x, y − 1)) = t) = Tµ (s, t; u).                    (9)
+
+    The second observation is that “integrable LPP” correspond to cases where the PCA are integrable
+(a precise definition of integrable PCA in our context is given in Section 4.3). And, the reverse is true,
+if the PCA is integrable, then the corresponding LPP is integrable.
+Remark 6. We can also link the directed First Passage Percolation (the same definition than LPP but
+consider “min” instead of “max”) with parameter µ and PCA by considering the following transition
+matrix: for any s, t, u ∈ Z,
+                                   Tµ (s, t; u) = µ(u − min(s, t)).                            (10)
+Moreover, by using PCA with memory 2 as defined in [22], we can link them to FPP on the triangular
+lattice. Unfortunately, PCA linked with FPP are not integrable.
+    At that point, the idea is to do something similar to what has been done on TASEP in [22]. It is
+to find integrable PCA that do not model the classical LPP as defined before, but another model that
+could be seen as a variant/generalisation. Moreover, we want to give, at least in some cases, a physical
+meaning to this generalisation. Now, we present this new generalisation and its physical meaning.
+
+Generalised directed Last Passage Percolation (GLPP): Let (µ∆ )∆∈N ∈ P (N∗ )N be a sequence
+of random
+          probability
+                      measures on N∗ . To any vertex z ∈ N2 , we attach a sequence of random variables
+        (∆)                                   (∆)
+ξz = ξz          such that, for any ∆ ∈ N, ξz ∼ µ∆ , and (ξz )z∈N2 are independent. From this, we
+             ∆∈N
+define recursively τ ((x, y)) by
+                    (0)
+   • τ ((0, 0)) = ξ(0,0) ,
+                                     (τ ((x−1,0)))
+   • τ ((x, 0)) = τ ((x − 1, 0)) + ξ(x,0)            ,
+                                     (τ ((0,y−1)))
+   • τ ((0, y)) = τ ((0, y − 1)) + ξ(0,y)            ,
+                                                             (|τ ((x−1,y))−τ ((x,y−1))|)
+   • τ ((x, y)) = max(τ ((x − 1, y)), τ ((x, y − 1))) + ξ(x,y)                             .
+                                                               
+                                                            (∆)
+   Remark that, in that model, neither the independence of ξz                         , neither the identical distribu-
+                                                                                ∆∈N
+tion of (ξz )z∈N2 are required.
+    If, for any ∆ ∈ N, µ∆ = µ0 , then we obtain the classical LPP on the quarter-plane.
+
+                                                         5
+Remarks 7.     • The physical meaning of LPP, as we express in Remark 2, is preserved and even
+    improved. Indeed, in our generalisation, the time ξ(x,y) to dry depends on |τ ((x − 1, y)) − τ ((x, y −
+    1))|, the difference of drying times of (x − 1, y) and (x, y − 1). We think that it is more realistic:
+    suppose that τ ((x − 1, y)) is much bigger than τ ((x, y − 1)), then, during a time ∆ = τ ((x, y −
+    1)) − τ ((x − 1, y)), (x, y) receives water only from (x, y − 1), so when (x,y − 1) is dried, (x, y)
+                                                                                    (∆)
+    has less water that if ∆ = 0. This implies that, with this interpretation, ξ(x,y)           should be
+                                                                                           ∆∈N
+     decreasing stochastically in ∆.
+
+   • The directed edge-LPP can also be viewed as a GLPP, see Lemma 38 in Section 6.2.
+     For any µ = (µ∆ )∆∈N , the GLPP is related to the PCA whose transition matrix Tµ is, for any
+s, t, u ∈ Z,
+                                 Tµ (s, t; u) = µ|s−t| (u − max(s, t)),                      (11)
+see Lemma 19 to understand formally this relation. This PCA is integrable (as defined in Section 4.3)
+if µ = (µ∆ )∆∈N satisfies the following condition
+    Cond 1: for any ∆ ∈ N, for any t ∈ N∗ ,
+                                                 p
+                                                    µ0 (t)µ0 (t + ∆)
+                                    µ∆ (t) = P       p                   .                       (12)
+                                                s∈N∗    µ0 (s)µ0 (s + ∆)
+
+   The denominator is finite (less than 1) due to Cauchy-Schwarz inequality.
+Remarks 8.    • The GLPP is a model parameterised by P (N∗ )N , but where ”only” P (N∗ ) are inte-
+    grable. In fact, in the classical case, a similar reduction of the model happens: the classical LPP
+                                                                 ∗
+    can be parameterised by any measure µ ∈ P (N∗ ) ' [0, 1]N , but integrability happens when µ is a
+    geometrical law that could be parameterised by its success parameter, an element of [0, 1]. Hence,
+    in both cases, “a power N is lost” between the set of all models and the set of integrable ones.
+
+   • If the two following conditions hold on the same time: Cond 1 and, for any ∆ ∈ N, µ∆ = µ0 ,
+     then µ0 is a geometrical law; and the reverse is true (see Proposition 34 on Section 6.1). Hence,
+     we could not expect an improvement of the integrability conditions of the classical LPP by our
+     methods; but, in the same time, our methods do not forget any “integrable LPP”.
+   Our first objective was to generalise Theorem 4 to this new integrable condition. Unfortunately, for
+now, we do not succeed. Nevertheless, some simulations and conjectures are given in Section 6.3.
+    In this article, we are interested in this GLPP, not on the quarter-plane, but on the cylinders.
+    This is not the first time that LPP are not studied on the quarter-plane. In the literature, there are
+models of LPP on the half-plane (also called LPP line-to-point or Polynuclear Growth Model) [10, 36,
+49, 31, 52, 39], and models of LPP on the eighth-plane (under the name half-plane LPP, they are called
+half-plane because TASEP related to the LPP are on the half-line, see [11, 12, 13, 16, 3, 17] and [48,
+Chapter 2]. Results about LPP on cylinders can be deduced from the results about TASEP on rings.
+Recently, many results about the fluctuation of TASEP on rings have been obtained [6, 7, 42, 8, 43, 9].
+    Our aim in this article is to define the GLPP whose dynamics are more complex than the usual ones
+of LPP models as explained in Remarks 8, and to show that some of them (those that satisfy Cond 1)
+have the potential to be studied as deeply as the LPP with exponential or geometric weights are. In
+this first work on the subject, we focus on the front line of GLPP in cylinders. We see in Theo-
+rem 15 and Proposition 33 that the invariant probability measures of the front lines have more complex
+forms that the ones of LPP, see Propositions 36 and 37.
+
+
+                                                    6
+Content: In Section 2, we define the GLPP (with discrete time) on the cylinders and we express the
+four main results of this paper: Theorems 10, 12, 15 and 16. In Section 3, we prove these four theorems.
+In Section 4, we explain how we are able to conjecture Theorem 15 by using PCA. In Section 5, we treat
+the continuous case that is when (µ∆ )∆∈R+ ∈ P R∗+ + is a family of probability measures on R∗+ . In
+                                                      R
+
+Section 6, we present how our results on the cylinders apply to classical LPP and directed edge-LPP,
+and we discuss about the GLPP on the quarter-plane. Finally, in Section 7, we express and summarise
+some open questions on GLPP and some potential directions for future researches.
+
+
+2     GLPP on cylinders
+2.1   Definition
+Let L ∈ N∗ be an integer and µ = (µ∆ )∆∈N ∈ P (N∗ )N be a sequence of probability measures on N∗
+with full support. The Generalised directed Last Passage Percolation (GLPP) on the cylinder of size L
+with parameter µ is a growing model on
+
+                         CL = {(x, y) : x ∈ Z/2LZ, y ∈ N : x + y = 0         mod 2}                  (13)
+
+such that, to each cell (x, y) ∈ CL , we associate (by induction) a number τ ((x, y)) such that
+
+                      τ ((2x, 0)) = 0 for any x ∈ Z/LZ,                                              (14)
+                       τ ((x, y)) = max( τ ((x − 1, y − 1)) , τ ((x + 1, y − 1)) ) + ξ(x,y)        (15)
+                                                     
+where ξ(x,y) ∼ µ|τ (x−1,y−1)−τ (x+1,y−1)| and ξ(x,y) (x,y)∈C are independent.
+                                                             L
+    Our object of study is the curve Fn that splits {z ∈ CL : τ (z) ≤ n} and {z ∈ CL : τ (z) > n}.
+    In particular, we are interested in the law of Fn when n → ∞. For any n ∈ N, Fn is an element of
+BL , the set of bridges of size 2L whose steps are +1 or −1:
+                                                                                   
+                                                                     X             
+                           BL = (bi )i∈Z/2LZ ∈ {−1, +1}Z/2LZ :               bi = 0 .              (16)
+                                                                                   
+                                                                   i∈Z/2LZ
+
+Moreover, we define, for any n ∈ N and any edge i ∈ Z/2LZ of Fn , tn,i = n − τ (zi ) where zi is the
+face adjacent to the edge i and such that τ (zi ) ≤ n. It is denoted by F̃n = (Fn , (tn,i )i∈Z/2LZ ). This
+is illustrated in Figure 2. In the following, it is easier to work with F̃n than directly with Fn (see
+Theorem 10 in Section 2.2). Hence, many results are stated on F̃n and then deduced on Fn .
+     Few words about the set B̃L in which the random variable F̃n takes its values. For any b ∈ BL , we
+define the set
+
+                            Tb = {(ti : i ∈ Z/2LZ) ∈ NZ/2LZ :
+                                     if bi = bi+1 = 1, then ti < ti+1 ;
+                                     if bi = bi+1 = −1, then ti > ti+1 ;
+                                     if bi = −1 and bi+1 = 1, then ti = ti+1 }.                      (17)
+
+Then, for any n, F̃n is necessary an element of
+
+                                      B̃L = {(b, t) : b ∈ BL , t ∈ Tb }.                             (18)
+
+
+                                                      7
+                                                                         x
+                                      7       0        1        2        3        4        5        6        7
+
+                                 0            0                 0                 0                 0
+                                 1 2                   3                 4                 3                 2
+                                 2            4                 9                 5                 5
+                                                   5        0        0        4
+                                 3 8                   13                11                8                 8
+                                          1                                            1        1        1
+                              y 4             15                18                14                11           F̃9
+                                 5 17                  21                22                16                17
+                                 6
+                                 ..
+                                  .
+
+
+
+Figure 2: Example of a LPP with L = 4. The green line is F9 = (+1, −1, +1, −1, −1, +1, −1, +1) and,
+with the numbers on edges of F9 , we obtain F˜9 = (F9 , (5, 0, 0, 4, 1, 1, 1, 1)).
+
+
+   We also are interested in the asymptotic mean speed cL of this front line that is
+                                          n    h               i     o
+                                                     1−(−1)y
+                                     max y : E τ        2    , y     ≤ n
+                           cL = lim                                        .                                           (19)
+                                 n→∞                 n
+By a change of variable, cL could be rewritten as
+                                                                    y
+                                          cL = lim           h              i .                                    (20)
+                                                   y→∞            1−(−1)y
+                                                            E τ      2    , y
+
+   For later, in relation to cL , we introduce the notation ζ(e) that is the time spend by the edge e into
+the front line
+                                            ζ(e) = τ (ze0 ) − τ (ze ),                                (21)
+where ze0 and ze are the two faces adjacent to the edge e such that τ (ze0 ) > τ (ze ).
+Remarks 9.    • Due to invariance by horizontal translation of the model, cL does not depend on x
+    that’s why we have chosen x = 0 or x = 1 here. Moreover, cL exists when (F̃n )n∈N is ergodic, see
+    Theorem 10 in Section 2.2 for a sufficient condition on µ.
+
+   • In the definition of the model, we have chosen µ∆ ∈ P (N∗ ). We could take it in P (N) allowing
+     µ∆ (0) ∈ (0, 1): it corresponds, for the growing process, to add several cells in the same time slot
+     if one of them allows another to come. In the following, we do not study this case, even if some
+     of our results apply (we just need to change the definition of Tb by allowing equality in the two
+     cases where bi = bi+1 ). The reason is that it complicates significantly some proofs. In Remark 17,
+     we explain in details the issues of taking µ∆ (0) 6= 0.
+
+
+                                                                     8
+2.2   Ergodicity of the front line
+First, the following condition on (µ∆ )∆∈N permits to assure the ergodicity of (F̃n )n∈N and so of (Fn )n∈N :
+    Cond 2: there exists α > 0 such that
+                                                        µ∆ (t)
+                                           inf     P              ≥ α.                                  (22)
+                                        ∆∈N,t∈N∗       s≥t µ∆ (s)
+
+Theorem 10. For any (µ∆ )∆∈N ∈ P (N∗ )N , (F̃n )n∈N is a Markov chain, and so (Fn )n∈N is a hidden
+Markov chain. Moreover, if Cond 2 holds, then they are ergodic.
+   The proof of this theorem is done in Section 3.1.
+Remarks 11.     • For those who are not familiar with hidden Markov chains: a process (Hn )n∈N is
+    called a hidden Markov chain on a set E, if there exists (H̃n )n∈N a Markov chain on a set Ẽ and a
+    function π : Ẽ → E, such that, for any n ∈ N, Hn = π(H̃n ). Hence, if (F̃n )n∈N is a Markov chain,
+    by projection on the first coordinate, (Fn )n∈N is a hidden Markov chain.
+   • Cond 2 is sufficient to obtain the ergodicity, but probably not optimal. We could expect weaker
+     conditions by finest control on µ∆ , in particular, by controlling the behaviour of µ∆ according to
+     ∆.
+   When Cond 2 holds, we denote by ν̃L the unique invariant law of the Markov chain (F̃n )n∈N and
+νL the one of (Fn )n∈N . Obviously, for any b ∈ BL ,
+                                                   X
+                                          νL (b) =    ν̃L ((b, t)).                                 (23)
+                                                   t∈Tb
+
+We also obtain the asymptotic mean speed cL of the front line as a function of ν̃L .
+Theorem 12. Let µ = (µ∆ )∆∈N ∈ P (N∗ )N be such that Cond 2 holds. We denote by ν̃L the invariant
+measure of the Markov chain (F̃n )n∈N . Let (B, (T1 , . . . , T2L )) ∼ ν̃L . The asymptotic mean speed cL of
+the front line of the LPP with parameter µ on the cylinder of size L is
+                                       1                             1
+                           cL =                =               X                                  .     (24)
+                                  2E [T1 ] + 1   1+2                            t1 ν̃L ((b, t))
+                                                       (b,(t1 ,...,t2L ))∈B̃L
+
+    The proof of this theorem is done in Section 3.2. Moreover, for this theorem, it is necessary that:
+for any ∆ ∈ N, µ∆ (0) = 0.
+   In the integrable case (when µ satisfies Cond 1), we have an explicit expression of ν̃L , and so of νL
+and cL , as a function of µ0 .
+
+2.3   Integrable GLPP
+First, remark that the set of µ = (µ∆ )∆∈N ∈ P (N∗ )N that satisfy Cond 1 is parameterised by µ0 ∈
+P (N∗ ). Indeed, from any µ0 ∈ P (N∗ ), we can define by Cond 1 a unique sequence µ = (µ∆ )∆∈N in
+P (N∗ )N . Hence, in the following, when we study the integrable case, we reduce the set of parameters
+µ = (µ∆ )∆∈N ∈ P (N∗ )N to µ0 ∈ P (N∗ ).
+    When Cond 1 holds, Cond 2 becomes the following one on µ0 :
+    Cond 3: there exists α > 0 such that
+                                                    µ0 (t)
+                                           sup P              ≥ α.                                      (25)
+                                           t∈N∗    s≥t µ0 (s)
+
+
+                                                       9
+Lemma 13. Let µ0 ∈ P (N∗ ) be such that Cond 3 holds. Define µ = (µ∆ )∆∈N ∈ P (N∗ )N using Cond 1.
+Then Cond 2 holds for µ.
+
+Proof. For any ∆ ∈ N, t ∈ N∗ ,
+                              p
+                µ∆ (t)           µ0 (t)µ0 (t + ∆)
+              P           =P p
+               s≥t µ∆ (s)    s≥t    µ0 (s)µ0 (s + ∆)
+                                                               qP            qP
+                                                                     µ   (s)     s≥t µ0 (s + ∆)
+                           s               s
+                                 µ0 (t)          µ (t + ∆)       s≥t   0
+                          = P                 P 0                P p
+                               s≥t µ0 (s)       s≥t µ0 (s + ∆)     s≥t     µ0 (s)µ0 (s + ∆)
+                           √     √
+                          ≥ α × α × 1 = α.
+
+The last inequality comes from Cond 3 twice and from the Cauchy-Schwarz inequality.
+
+    Before to give the third main theorem of this article, we need to introduce one notation. For any
+b ∈ BL , for any t ∈ Tb , set
+                      p                   
+                Y        µ0 (|ti+1 − ti |) 
+W(b,t) =                P     p             ×
+            i:bi =bi+1    s≥1     µ0 (s)
+                                               p                p                                                       
+                      Y                X           µ 0 (s −  ti )  µ 0 (s − t    )
+                                                                             i+1  
+                                                                                     X
+                                               P      p         P      p                µ|ti −ti+1 | (min(ti , ti+1 ) + s) .
+                i:b =1,b  =−1 s>max(t ,t       )  s≥1     µ 0 (s)   s≥1    µ 0 (s)    s≥1
+                 i       i+1               i i+1
+
+                                                                                                                     (26)
+
+Remark 14. We could obtain a little simplification for W(b,t) with
+                                          
+               Y         p
+W(b,t) =                 µ0 (|ti+1 − ti |) ×
+            i:bi =bi+1
+                                                                                                                    
+                      Y                X             p            p                 X
+                                                    µ0 (s − ti ) µ0 (s − ti+1 )   µ|ti −ti+1 | (min(ti , ti+1 ) + s) .
+               i:bi =1,bi+1 =−1   s>max(ti ,ti+1 )                                    s≥1
+                                                                                                                     (27)
+                                                               P      p        2L
+Indeed, the two forms are proportional according to the factor    s≥1    µ 0 (s)    that does not depend
+on (b, t). Moreover, this last form could be simplified in
+                                                                                        
+                   Y p                            Y          Xp              p
+       W(b,t) =            µ0 (|ti+1 − ti |)                 µ0 (s + ti ) µ0 (s + ti+1 )       (28)
+                     i:bi =bi+1                           i:bi =1,bi+1 =−1   s≥1
+
+
+
+
+                                                                 10
+because
+                                                                                             
+               X             p            p                 X
+                             µ0 (s − ti ) µ0 (s − ti+1 )   µ|ti −ti+1 | (min(ti , ti+1 ) + s)                 (29)
+          s>max(ti ,ti+1 )                                           s≥1
+                                                                p                                    
+               X             p            p                 X         µ 0 (s + t )µ
+                                                                                i 0   (s +  ti+1 )
+  =                          µ0 (s − ti ) µ0 (s − ti+1 )      P    p                                  (by Cond 1)
+          s>max(ti ,ti+1   )                                 s≥1  u≥1    µ 0 (u)µ 0 (u + |ti  − ti+1 |)
+                                                                                                                  (30)
+                                                                                                      
+               X             p            p                  Xp
+                             µ0 (s − ti ) µ0 (s − ti+1 )     µ0 (s + ti )µ0 (s + ti+1 )
+       s>max(ti ,ti+1 )                                              s≥1
+  =            X              p                           p                                                       (31)
+                                  µ0 (v − max(ti , ti+1 )) µ0 (v − max(ti , ti+1 ) + |ti − ti+1 |)
+      v≥1+max(ti ,ti+1 )
+    Xp            p
+  =   µ0 (s + ti ) µ0 (s + ti+1 ).                                                                                (32)
+      s≥1
+
+   We give these three alternative forms for W(b,t) and not just one because they are all useful in
+the following. The third one (28) is the simplest and its expression is a function of the only µ0 , the
+parameter of integrable GLPP. The second one (27) permits to get an easier proof of Theorem 15, see
+Section 3.3. Finally, the first one (26) is the easiest to conjecture by the method explained in Section 4,
+and, in particular, in Section 4.5.
+Theorem 15. For any µ0 ∈ P (N∗ ) such that Cond 3 holds. Define µ = (µ∆ )∆∈N by Cond 1. In that
+case, for any L ∈ N∗ , for any b ∈ BL , for any t ∈ Tb ,
+                                                          1
+                                            ν̃L (b, t) =    W                              (33)
+                                                         ZL (b,t)
+            X X
+with ZL =          W(b,t) . And so
+                b∈BL t∈Tb
+                                                                      1 X
+                                                        νL (b) =          W(b,t) .                                (34)
+                                                                     ZL
+                                                                           t∈Tb
+
+   Now, we could ask about the limit of νL when L → ∞ on these integrable cases. Currently, it is an
+open problem.
+   Moreover, we are also able to give the mean speed cL of this front line.
+Theorem 16. For any µ0 ∈ P (N∗ ) such that Cond 3 holds. Define (µ∆ )∆∈N by Cond 1. In that case,
+for any L ∈ N∗ , the asymptotic mean speed of the GLPP with parameter µ on the cylinder of size L is
+                                                 X
+                                                     W(b,t)
+                                                                   (b,t)∈B̃L
+                                             cL =              X                                     .            (35)
+                                                                                   (2t1 + 1)W(b,t)
+                                                    (b,t)=(b,(t1 ,...,t2L ))∈B̃L
+
+    As before, it is important here that µ0 (0) = 0. In Section 4.4, we give another expression for cL
+in (67).
+    The proofs of Theorems 15 and 16 are done in Section 3.3, and they are some computations once
+the values of W(b,t) and Cond 1 are conjectured. In fact, the most difficult part is to establish these
+conjectures that is done in Section 4 applying the theory of PCA.
+
+                                                                       11
+                                     n                                        n+1
+                                    k=1                                       k=1
+
+
+                                                                               if > n + 1
+                      n − tn,i                   >n          (n + 1) − tn+1,i
+                                                                      tn+1,i      if = n
+                             tn,i                                   = tn,i + 1
+                                 >n+1                                    >n+1
+
+
+
+                                                                            w.p. 1
+                                 k = −1                                     k = −1
+
+
+                                                                 if > n + 1
+                        >n                  n − tn,i                          (n + 1) − tn+1,i
+                                                                   if = n      tn+1,i
+                                          tn,i                               = tn,i + 1
+                                 >n+1                                       >n+1
+
+
+
+                                                                              w.p. 1
+
+
+                                          Figure 3: Case 1 of the dynamic
+
+3     GLPP on cylinders: discrete time
+3.1    Proof of Theorem 10
+                                                                 
+Proof that (F̃n ) is a Markov chain:              The dynamic of F̃n           is the following one: if, at time n,
+                                                                        n∈N
+we have (bn , tn ) = ((bn,i )i∈Z/2LZ , (tn,i )i∈Z/2LZ ), then, for any j ∈ Z/2LZ, for any k ∈ {−1, 1} such that
+    1. bn,j = k = bn,j+k , then bn+1,j = bn,j = k and tn+1,j = tn,j + 1 ;
+
+    2. bn,j = k = −bn,j+k (i.e. bn has a local maximum between j and j + k), then
+                                                                                               µδ (1 + m)
+        (a) (bn+1,j , bn+1,j+k , tn+1,j , tn+1,j+k ) = (−k, k, 0, 0) with probability pδm = P                where
+                                                                                              s≥1 µδ (s + m)
+            m = min (tn,j , tn,j+k ) and δ = |tn,j − tn,j+k |;
+       (b) (bn+1,j , bn+1,j+k , tn+1,j , tn+1,j+k ) = (k, −k, tn,j + 1, tn,j+k + 1) with probability 1 − pδm where
+           m = 1 + min (tn,j , tn,j+k ) and δ = |tn,j − tn,j+k |.
+
+    Why is it the same dynamic as the definition of (F̃n )n∈N ? The dynamic is obviously the same in
+the case 1, illustrated in Figure 3. In the case 2, we need to justify the value of pδm . Suppose that we
+are in the second case as illustrated in Figure 4. Let us define τj = n − tn,j and τj+k = n − tn,j+k , and
+
+                                                        12
+                  n                                                         n+1
+                                                                             (a)
+
+
+
+
+                                                        n − tn,i                              n − tn,i+1
+
+n − tn,i                   n − tn,i+1
+
+           tn,i        tn,i+1                                                    n
+
+                  >n                                               0                      0
+
+
+                                                                    n,j|t
+                                                                        n,j+1    −t       |
+                                                             w.p. p1+min(tn,j ,tn,j+1 )
+
+                                                                             (b)
+
+
+
+
+                                                    (n + 1) − tn+1,i                   (n + 1) − tn+1,i+1
+                                                               tn+1,i                 tn+1,i+1
+                                                           = tn,i + 1                 = tn,i+1 + 1
+                                                                       >n+1
+
+
+
+
+                                                                      n,j   |t
+                                                                          n,j+1      −t       |
+                                                           w.p. 1 − p1+min(tn,j ,tn,j+1 )
+
+
+
+
+                                Figure 4: Case 2 of the dynamic
+
+
+
+
+                                              13
+denote by z1 the face adjacent to edge j such that τ1 = τ (z1 ) ≤ n, z2 the one adjacent to edge j + k
+such that τj+k = τ (z2 ) ≤ n and z3 the one that is adjacent to both edges j and j + k. On the GLPP,
+the fact that Fn is bn means that τ (z1 ) = τj , τ (z2 ) = τj+k and τ (z3 ) > n. Now,
+
+                           P (τ (z3 ) = n + 1|τ (z1 ) = τj , τ (z2 ) = τj+k , τ (z3 ) > n)
+                               µ|τj −τj+k | ((n + 1) − max(τj , τj+k ))
+                           =                X                                                             (36)
+                                                       µ|τj −τj+k | (s)
+                                 s≥(n+1)−max(τj ,τj+k )
+                             µ|tn,j −tn,j+k | (1 + min(tn,j , tn,j+k ))
+                            =P                                                                            (37)
+                               s≥1+min(tn,j ,tn,j+l ) µ|tn,j −tn,j+k | (s)
+
+                            = pδm                                                                         (38)
+
+In this case, F̃n+1 gets a local minimum between j and j +k as illustrated in Figure 4(a) that corresponds
+to case 2(a). Else (with probability 1 − pδm ), τ (z3 ) > n + 1, and so we obtain case 2(b).
+Remark 17. It is exactly, for this proof, that we want the condition µ∆ (0) = 0. Indeed, if for some ∆
+µ∆ (0) ∈ (0, 1), the transition for the Markov chain (F̃n )n∈N becomes much more complicated. Indeed,
+in that case, for any local maximum that becomes a local minimum, we have to check that the two
+possible new local maxima created do or do not become local minima in the same time slot, etc. Hence,
+instead of having a Markov kernel that is understandable for (F̃n )n∈N , we would get a very intricate
+kernel.
+
+Proof that (F̃n )n∈N is ergodic: Now, to conclude the proof of Theorem 10, we have to prove that
+the Markov chain (F̃n )n∈N is ergodic when Cond 2 holds.
+    Firstly, (F̃n )n∈N is irreducible because, from any state, the Markov chain can go to bi = (−1)i and
+ti = 0 by applying case 2(a) to any local maximum at each step of time during dL/2e time steps (or
+dL/2e + 1 time steps). And, from this state, it can go to any other element of B̃L by changing local
+maximum to local minimum at some precise moments.
+    Secondly, (F̃n )n∈N is aperiodic. Indeed, from (((−1)i )i∈Z/2LZ , 0Z/2LZ ), it can come back in two
+steps of time by going through (((−1)i+1 )i∈Z/2LZ , 0Z/2LZ ), or in three steps of time by going through
+(((−1)i )i∈Z/2LZ , 1Z/2LZ ), then (((−1)i+1 )i∈Z/2LZ , 0Z/2LZ ). So period divides gcd(2, 3) = 1, so it is 1.
+    The last point is obtained by using the Foster criterion,
+                                                          X            see [18, Theorem 1.1, Chapter 5, p.167].
+The Lyapunov function that we take is l((b, t)) =                ti . Our finite refuge is
+                                                          i∈Z/2LZ
+                                                                                  
+                                                                            2L
+                                 R2L =        (b, t) : l((b, t)) ≤ 2L          +1        .                (39)
+                                                                             α
+
+                                                   2L
+   Now, take F̃n = (b, t) ∈
+                          / R2L , then          max ti ≥
+                                                       + 1. Denote by j one of the index such that
+                                                    α
+                                              i∈Z/2LZ
+ti is maximum (j = argmaxi∈Z/2LZ (ti )). By the fact that F̃n ∈ B̃L , we know that b has (bj = 1 and
+bj+1 = −1) or (bj−1 = 1 and bj = −1). Suppose that it is bj−1 = 1 = −bj . Now, by applying the
+dynamic of the Markov chain, the local maximum between j − 1 and j becomes a local minimum with
+
+
+
+
+                                                           14
+              jt −t
+                  j−1
+probability ptj−1     and so
+            h                      i
+                                                          t −t           t −t
+           E l(F̃n+1 )|F̃n = (b, t) ≤ (l(F̃n ) + 2L)(1 − ptjj−1 j−1 ) + ptjj−1 j−1 (l(F̃n ) + 2L − tj − tj−1 )
+                                                               t −t
+                                     ≤ (l(F̃n ) + 2L) − ptjj−1 j−1 tj
+                                                                    
+                                                           2L
+                                     ≤ l(F̃n ) + 2L − α         + 1 = l(F̃n ) − α
+                                                            α
+
+Hence, F̃n is ergodic.
+
+3.2   Proof of Theorem 12
+Proof. We consider the projection σ : B̃L → N that is the projection according to t1 : for any (b =
+(bi )i∈Z/2LZ , t = (ti )i∈Z/2LZ ) ∈ B̃L , σ((b, t)) = t1 . We denote by σν̃L the law of the random variable
+t1 = σ((b, t)) when (b, t) ∼ ν̃L . Moreover, for any y ∈ N, we denote by ζy the time ζ(e) as defined
+                                                                      1−(−1)y              1−(−1)y+1
+in (21) where e is the edge between the two squares                      2    ,yand            2     ,y   +1 .
+                                                                                     
+   Now, let’s consider the hidden Markov chain (tn,1 )n∈N                   = σ(F̃n )
+                                                                               where F̃0 is taken under its
+                                                                                          n∈N          
+invariant measure ν̃L . Under this invariant law, the sequence of times (ζj )j∈N is simply tnj −1,1 + 1 j∈N
+where nj is the jth time such that tnj ,1 = 0, i.e. nj = min{n > nj−1 : tn,1 = 0}. Now, the proof is quite
+simple. Indeed, we remark that, for any j ≥ 1, for any i ≤ j − 1,
+
+                                                    P (t0,1 = i and ζ0 = j)     1
+                            P (t0,1 = i|ζ0 = j) = Pj−1                         = .                               (40)
+                                                   k=0 P (t0,1 = k and ζ0 = j)
+                                                                                j
+
+That comes from the fact that, for any j ≥ 2, for any 0 ≤ k ≤ j − 2,
+
+            P (t0,1 = k and ζ0 = j) = P (t1,1 = k + 1 and ζ0 = j) = P (t0,1 = k + 1 and ζ0 = j) .                (41)
+
+The first equality comes from the fact that the value of tn,1 increases by 1 at each step of time until
+n reaches one of the nj where tnj ,1 = 0 and so on, and the second equality comes because (tn,1 )n∈N is
+taken under the invariant law.
+   Hence, knowing ζ0 , the law of t0,1 is uniform on {0, 1, . . . , ζ0 − 1}. So
+
+                                                                      ζ0 − 1
+                                                 E [t0,1 |ζ0 ] =             .                                   (42)
+                                                                         2
+And, so,
+                                                               E [ζ0 ] − 1
+                                                 E [t0,1 ] =               .                                     (43)
+                                                                   2
+                    1             1
+   Finally, cL =         =                 and t0,1 is distributed according to σν̃L . The first equality is
+                 E [ζ0 ]    2E [t0,1 ] + 1
+obtained by a law of large number for ergodic Markov chain, or the Birkhoff theorem.
+
+Remark 18. From the ergodicity of (F̃n )n∈N , we can deduce the one of (tn,1 )n∈N . Moreover, the step
+of (tn,1 )n∈N are adding 1 or returning to 0, so the mean of the return time to 0 is E [t1 ] with t1 ∼ σν̃L .
+But (tn,1 )n∈N is ergodic, so its return time to 0 is finite. That’s why we can deduce that E [t1 ] < ∞ if
+(F̃n )n∈N is ergodic.
+
+
+                                                            15
+3.3   Proof of Theorems 15 and 16
+Suppose that (µ∆ )∆∈N satisfies Cond 1. Because the dynamic on (F̃n )n∈N is known, see Section 3.1,
+we can just check that the conjectured ν̃L ((b, t)) given by (27) and (33) is invariant for the dynamic.
+Suppose that F̃n ∼ ν̃L , then, for any (b, t) ∈ B̃L ,
+
+   • if, for any i, ti > 0, then
+                            
+            P F̃n+1 = (b, t)                                                                                                       (44)
+                                                                         Y                      µ|ti −ti+1 | (min(ti , ti+1 ))
+         = P F̃n = (b, (t1 − 1, t2 − 1, . . . , t2L − 1))                               1− P
+                                                                     i:bi =1,bi+1 =−1           s≥0 µ|ti −ti+1 | (s + min(ti , ti+1 )
+
+                                                                                                                                   (45)
+                                                                                                                              
+              1  Y p                                       Y                 X          p             p
+        =                       µ0 (|ti+1 − ti |)                                       µ0 (s − ti ) µ0 (s − ti+1 )
+             ZL
+                 i:bi =bi+1                          i:bi =1,bi+1 =−1 s>max(ti ,ti+1 )
+                                                                                                         !
+               X                                                      µ|ti −ti+1 | (min(ti , ti+1 ))
+                 µ|ti −ti+1 | (min(ti , ti+1 ) − 1 + s) 1 − P                                                       (46)
+               s≥1                                                  s≥0 µ|ti −ti+1 | (s + min(ti , ti+1 )
+
+
+      But,                                                                            !
+                              X                                       µ∆ (m)                    X
+                               µ∆ (m + s) 1 − P                                           =         µ∆ (m + s).                  (47)
+                                s≥0                                 s≥0 µ∆ (m + s)              s≥1
+                                                                         
+      Hence, for any (b, t) such that, for any i, ti > 0, P F̃n+1 = (b, t) = ν̃L ((b, t)).
+
+   • we suppose that there exists some i such that ti = 0. Because t ∈ Tb , this implies that
+
+        1. there is an even number of such i: I = {i1 , i2 , . . . , i2m } with m > 1,
+        2. and we can pair them {(i1 , i2 ), . . . , (i2m−1 , i2m )} such that, for any j ∈ {1, . . . , m}, i2j =
+           i2j−1 + 1 and bi2j−1 = −1 and bi2j = 1.
+
+      Then,
+                                   
+                    P F̃n+1 = (b, t)
+                      X                                                                                   
+                   =        P F̃n = ((bi 1i∈I
+                                           /  − bi 1 i∈I ) i∈Z/2LZ , ((t i − 1)1 i∈I
+                                                                                  /  + si 1 i∈I )i∈Z/2LZ )
+                     (si )i∈I ∈NI
+                                                                                 
+                                Y           µ|s −s | (1 + min(si , si+1 ))
+                                           P i i+1                                 
+                                             s≥1+min(si ,si+1 ) µ |s i −s i+1 | (s)
+                            i:ti =ti+1 =0
+                                                                                                     
+                                        Y                        µ|t −t | (min(ti , ti+1 ))
+                                                           1 − P i i+1                            
+                            i:bi =1,bi+1 =−1,ti 6=06=ti+1        s≥min(ti ,ti+1 ) µ|ti −ti+1 | (s)
+
+
+      Now, we decompose the product according to the 9 different cases illustrated in Figure 5. Note
+      that cases 1 and 2 are presented both in the same factor (the first one).
+
+                                                                   16
+Case        n+1                            n               Case               n+1                    n
+
+                 ti+1 6= 0                 ti+1 − 1                                           si         si+1
+
+
+       ti 6= 0                    ti − 1                                  0            0
+ 1                                                             4
+
+       ti 6= 0                    ti − 1                                                                 si+1
+
+
+                 ti+1 6= 0                 ti+1 − 1                  ti 6= 0           0    ti − 1
+ 2                                                             5
+
+       ti 6= 0 ti+1 6= 0          ti − 1 ti+1 − 1                                             si
+
+
+                                                                          0     ti+1 6= 0            ti+1 − 1
+ 3                                                             6
+                             Case               n+1                         n
+
+                                                                     si         si+1
+
+
+                                           0          0
+                              7
+
+                                                  ti+1               si       ti+1 − 1
+
+
+                                           0
+                              8
+
+                                           ti                      ti − 1       si+1
+
+
+                                                      0
+                              9
+
+
+                                     Figure 5: The 9 different cases.
+
+
+                                                          17
+                           
+    P F̃n+1 = (b, t)
+                                                      
+      1            Y               p
+   =                                  µ0 (|ti+1 − ti |)
+     ZL
+           i:bi =bi+1 ,ti 6=06=ti+1
+                                                                                  
+                   Y                         X         p             p
+                                                       µ0 (s − ti ) µ0 (s − ti+1 )
+       i:bi =1,bi+1 =−1,ti 6=06=ti+1      s>max(ti ,ti+1 )
+                                                                                                    !
+          X                                                        µ|ti −ti+1 | (min(ti , ti+1 ))
+           µ|t −t     i  i+1 |
+                                (min(ti , ti+1 ) − 1 + s) 1 − P                                       
+             s≥1                                                   s≥min(ti ,ti+1 ) µ|ti −ti+1 | (s)
+                                                                                                      
+            X                      Y                                        Y
+                                                 1si =ti+1 −1                             1si+1 =ti −1 
+     
+        (si )i∈I ∈NI     i:bi =bi+1 =1,ti =06=ti+1                     i:bi =bi+1 =−1,ti 6=0=ti+1
+                                                                                                                         
+                         Y                p                                            Y                 p
+                                          µ0 (si+1 − ti + 1)                                           µ0 (si − ti+1 + 1)
+             bi =1,bi+1 =−1,ti 6=0=ti+1                                     bi =1,bi+1 =−1,ti =06=ti+1
+                                                    
+                          Y
+                                          1si =si+1 
+             i:bi =1,bi+1 =−1,ti =0=ti+1
+                                                                                             
+                         Y                           X          p               p
+                                                                  µ0 (s − si ) µ0 (s − si+1 )
+          i:bi =−1,bi+1 =1,ti =0=ti+1        s>max(si ,si+1 )
+                                                                                               
+               X                                          µ|si −si+1 | (1 + min(si , si+1 ))      
+                µ|s −s   i   i+1 |
+                                    (min(s  , s
+                                           i i+1 ) + s) P                                       
+                s≥1                                      s≥1 µ|si −si+1 | (min(si , si+1 ) + s)   
+
+
+Now, in case 4 that is i such that bi = −1, bi+1 = 1, ti = 0 = ti+1 , by the same computations that
+have be done to go from (29) to (32),
+                                           
+      X        p             p                                               p           p
+                µ0 (s − si ) µ0 (s − si+1 ) µ|s −s | (1+min(si , si+1 )) = µ0 (1 + si ) µ0 (1 + si+1 ).
+                                                                i     i+1
+  s>max(si ,si+1 )
+                                                                                                                            (48)
+Moreover, we remark that any si with i ∈ I must appear twice: once in a case 4, and once and
+
+
+
+
+                                                             18
+ only once between cases 5, 6, 7, 8 and 9. So, now, by reordering factor, we obtain
+                         
+  P F̃n+1 = (b, t)
+                                                    
+    1            Y               p
+ =                                  µ0 (|ti+1 − ti |)
+   ZL
+         i:bi =bi+1 ,ti 6=06=ti+1
+                                                                                                                  
+             Y                        X        p                p                 X
+                                                  µ0 (s − ti ) µ0 (s − ti+1 )   µ|ti −ti+1 | (min(ti , ti+1 ) + s)
+ i:bi =1,bi+1 =−1,ti 6=06=ti+1      s>max(ti ,ti+1 )                                 s≥1
+                                                                          
+          X                      Y                 p
+                                                    µ0 (1 + si )1si =ti+1 −1 
+   
+     (si )i∈I ∈NI       i:bi =bi+1 =1,ti =06=ti+1
+                                                                  
+                     Y                 p
+                                       µ0 (1 + si+1 )1si+1 =ti −1 
+        i:bi =bi+1 =−1,ti 6=0=ti+1
+                                                                        
+                     Y                 p                  p
+                                       µ0 (si+1 − ti + 1) µ0 (1 + si+1 )
+        bi =1,bi+1 =−1,ti 6=0=ti+1
+                                                                    
+                    Y                p            p
+                                     µ0 (1 + si ) µ0 (si − ti+1 + 1)
+        bi =bi+1 =−1,ti =06=ti+1
+                                                                              
+                        Y                p            p                          
+                                         µ0 (1 + si ) µ0 (1 + si+1 )1si =si+1 
+                                                                                 
+           i:bi =1,bi+1 =−1,ti =0=ti+1
+
+
+
+
+                                                                19
+ And, so,
+                         
+  P F̃n+1 = (b, t)
+                                                    
+    1            Y               p
+ =                                  µ0 (|ti+1 − ti |)
+   ZL
+         i:bi =bi+1 ,ti 6=06=ti+1
+                                                                                                                                   
+             Y                        X        p                p                 X
+                                                  µ0 (s − ti ) µ0 (s − ti+1 )   µ|t −t              i   i+1 |
+                                                                                                                    (min(ti , ti+1 ) + s)
+ i:bi =1,bi+1 =−1,ti 6=06=ti+1        s>max(ti ,ti+1 )                                         s≥1
+                                                                                                         
+          X                        Y                 p                           Y                 p
+                                                      µ0 (ti+1 )                                  µ0 (ti )
+   
+       (si )i∈I ∈NI       i:bi =bi+1 =1,ti =06=ti+1                    i:bi =bi+1 =−1,ti 6=0=ti+1
+                                                                          
+                      Y                  p                  p
+                                         µ0 (si+1 − ti + 1) µ0 (1 + si+1 )
+          bi =1,bi+1 =−1,ti 6=0=ti+1
+                                                                        
+                      Y                  p            p
+                                         µ0 (1 + si ) µ0 (si − ti+1 + 1)
+          bi =1,bi+1 =−1,ti =06=ti+1
+                                                      
+                          Y                             
+                                          µ0 (1 + si )
+                                                        
+           i:bi =1,bi+1 =−1,ti =0=ti+1
+
+
+ Now, we distribute the sum of si on each concerning term,
+                         
+  P F̃n+1 = (b, t)
+                                                    
+    1            Y               p
+ =                                  µ0 (|ti+1 − ti |)
+   ZL
+         i:bi =bi+1 ,ti 6=06=ti+1
+                                                                                                                  
+             Y                        X        p                p                 X
+                                                  µ0 (s − ti ) µ0 (s − ti+1 )   µ|ti −ti+1 | (min(ti , ti+1 ) + s)
+ i:bi =1,bi+1 =−1,ti 6=06=ti+1        s>max(ti ,ti+1 )                                         s≥1
+                                                                                          
+                 Y                  p                               Y                 p
+                                    µ0 (ti+1 )                                      µ0 (ti )
+     i:bi =bi+1 =1,ti =06=ti+1                           i:bi =bi+1 =−1,ti 6=0=ti+1
+                                                                                   
+                      Y                   X       p                  p
+                                                  µ0 (si+1 − ti + 1) µ0 (1 + si+1 )
+     bi =1,bi+1 =−1,ti 6=0=ti+1 si+1 >ti −1
+                                                                               
+                  Y                     X       p            p
+                                                µ0 (1 + si ) µ0 (si − ti+1 + 1)
+     bi =bi+1 =−1,ti =06=ti+1 si >ti+1 −1
+                                                          
+                      Y                 X
+                                            µ0 (1 + si )
+     i:bi =1,bi+1 =−1,ti =0=ti+1 si ≥0
+
+
+
+
+                                                                  20
+      By some changes of variables, we get
+                              
+       P F̃n+1 = (b, t)
+                                                         
+         1            Y               p
+      =                                  µ0 (|ti+1 − ti |)
+        ZL
+              i:bi =bi+1 ,ti 6=06=ti+1
+                                                                                                                                   
+                  Y                        X        p                p                 X
+                                                       µ0 (s − ti ) µ0 (s − ti+1 )   µ|t −t         i   i+1 |
+                                                                                                                    (min(ti , ti+1 ) + s)
+      i:bi =1,bi+1 =−1,ti 6=06=ti+1      s>max(ti ,ti+1 )                                         s≥1
+                                                                                             
+                      Y                 p                              Y                 p
+                                        µ0 (ti+1 )                                     µ0 (ti )
+            i:bi =bi+1 =1,ti =06=ti+1                       i:bi =bi+1 =−1,ti 6=0=ti+1
+                                                                                    
+                                                                          !       
+                                                                                     
+                    Y                     Xp               p         X              
+        
+                                               µ0 (s − ti ) µ0 (s)      µ|ti | (s) 
+                                                                                    
+                                                                                     
+        bi =1,bi+1 =−1,ti 6=0=ti+1        s>ti                       s≥1            
+                                                                    |     {z        }
+                                                                                         =1
+                                                                                                
+                                                                                             
+                    Y               X p                                                         
+                                                    p                        X                  
+        
+        
+                                           µ  0 (s)   µ  0 (s − ti+1 )         µ |ti+1 | (s) 
+                                                                                                 
+        bi =1,bi+1 =−1,ti =06=ti+1 s>ti+1                                    s≥1                
+                                                                           |        {z          }
+                                                                                    =1
+                                                                                 
+                                                                             
+                                                                                 
+                     Y               Xp           p               X              
+        
+        
+                                          µ 0 (s)    µ 0 (s)         µ 0 (s)  
+                                                                                  
+        i:bi =1,bi+1 =−1,ti =0=ti+1 s≥1                           s≥1            
+                                                                |       {z      }
+                                                                                 =1
+      =ν̃L ((b, t))
+
+   That proves that ν̃L is an invariant law of the Markov chain (F̃n )n∈N . And, because it is ergodic,
+we deduce that ν̃L ((b, t)) = Z1L W(b,t) is the asymptotic law of (F̃n )n∈N . And, by projection on the first
+coordinate, that νL defined by νL (b) = Z1L t∈Tb W(b,t) is the asymptotic law of (Fn )n∈N when Cond 1
+                                               P
+holds.
+   Theorem 16 is now just a corollary of Theorems 12 and 15.
+   The main problem with this direct proof is that we do not understand from where the conjectured
+form (33) comes from as well as Cond 1. In the next section, we reveal tools and ideas used to obtain
+these two formulas.
+
+
+4    How to conjecture (33) and Cond 1
+The main goal of this section is to explain ideas that permit us to conjecture the form (33) of ν̃L and
+the integrability condition Cond 1. For these, we use probabilistic cellular automata (PCA) and adapt
+new results of PCA, see [15, 29, 21, 20, 22] and references therein. Because, in this section, our goal
+is to establish a conjecture, already proved true on the previous section, we allow us to be sometimes
+
+
+                                                                     21
+less formal and to skip some proofs if that can clarify the ideas and avoid to lose the reader on some
+formal details. Nevertheless, we hope that this section enhances the reader by giving it an “almost
+true” alternative proof of Theorem 15.
+
+4.1   Transformation of CL to Z/LZ × N
+Before to start, we define a one-to-one transformation Φ from Z/LZ × N to CL in the following way:
+
+                       Φ((x, y)) = (2x + y, y) and Φ−1 ((x, y)) = ((x − y)/2, y).                         (49)
+
+   This transformation is important because it is more natural to consider the LPP as a law on ZCL
+and the space-time diagram of a PCA as a law on ZZ/LZ×N .
+
+4.2   PCA related to GLPP
+For any µ = (µ∆ )∆∈N ∈ P (N∗ )N , we consider the following PCA Aµ with E = Z, L = Z/LZ, N (i) =
+(i, i + 1) and whose transitions are, for any a, b, c ∈ Z,
+
+                                  Tµ (a, b; c) = µ|b−a| (c − max(a, b)).                                  (50)
+
+To Aµ , we associate a law Hµ on ZZ/LZ×N called its space-time diagram with initial law the Dirac law
+on 0Z/LZ : (η((x, y)))(x,y)∈Z/LZ×N ∼ Hµ if (η((x, y)) : x ∈ Z/LZ)y∈N is a Markov chain on ZZ/LZ such
+that
+
+   • for any x ∈ Z/LZ, η((x, 0)) = 0 and
+
+   • for any y ∈ N, (η((x, y + 1)))x∈Z/LZ is the image of (η((x, y)))x∈Z/LZ by Aµ , i.e. for any t =
+     (tx )x∈Z/LZ ∈ ZZ/LZ ,
+                                             X                                       Y
+      P (η((x, y + 1)))x∈Z/LZ = t =                          P (η((x, y))x∈Z/LZ ) = s    Tµ (sx , sx+1 ; tx ).
+                                      s=(sx )x∈Z/LZ ∈ZZ/LZ                            x∈Z/LZ
+                                                                                                          (51)
+
+Lemma 19. For any µ ∈ P (N∗ )N , denote by Gµ the law of (τ (z))z∈CL , the GLPP on CL with parameter
+µ as defined in Section 2.1. If (τ (z))z∈CL ∼ Gµ and (η(z))z∈Z/LZ×N ∼ Hµ , then
+
+                                               (d)
+                                   (τ (z))z∈CL = η Φ−1 (z) z∈C .
+                                                          
+                                                                                                          (52)
+                                                                       L
+
+
+Proof. The proof is done by induction on y. When y = 0, for any x ∈ Z/LZ, η((x, 0)) = 0 because the
+initial law is the Dirac one on 0Z/LZ and τ (2x, 0) = 0 by (14). That ends the case y = 0.
+                                                            (d)
+    Now, we suppose that η Φ−1 ((x, y 0 )) (x,y0 )∈C ,y0 ≤y = (τ ((x, y 0 )))(x,y0 )∈CL ,y0 ≤y .
+                                          
+                                                     L
+
+
+
+
+                                                     22
+    For any t = (tx )x∈Z/2LZ+(y+1        mod 2) ,
+
+                                                    = t|(τ ((x, y 0 )))(x,y0 )∈CL ,y0 ≤y
+                                                                                           
+    P (τ ((x, y + 1)))x∈Z/2LZ+(y+1        mod 2)
+                                                                                               
+= P (τ ((x, y + 1)))x∈Z/2LZ+(y+1 mod 2) = t|(τ ((x, y)))x∈Z/2LZ+(y mod 2)
+            Y
+=                       µ(tx − max((τ (x − 1, y − 1)), τ ((x + 1, y − 1))))                                                (cf (15))
+    x∈Z/2LZ+(y+1     mod 2)
+             Y
+=                             Tµ (τ ((x − 1, y − 1)), τ ((x + 1, y − 1)); tx )
+    x∈Z/2LZ+(y+1     mod 2)
+             Y
+=                             Tµ (η(Φ−1 ((x − 1, y − 1))), η(Φ−1 ((x + 1, y − 1))); tx )
+    x∈Z/2LZ+(y+1     mod 2)
+           −1
+                                                             = t|(η(Φ−1 ((x, y))))x∈Z/2LZ+(y
+                                                                                                            
+= P (η(Φ        ((x, y + 1))))x∈Z/2LZ+(y+1          mod 2)                                         mod 2)
+= P (η(Φ−1 ((x, y + 1))))x∈Z/2LZ+(y+1                        = t|(η(Φ−1 ((x, y 0 ))))x∈Z/2LZ+(y
+                                                                                                                   
+                                                    mod 2)                                         mod 2),y 0 ≤y       .
+
+                                                                       (d)
+Hence, by induction, for any y ∈ N, η Φ−1 ((x, y 0 )) (x,y0 )∈C ,y0 ≤y = (τ ((x, y 0 )))(x,y0 )∈CL ,y0 ≤y . And then
+                                                     
+                                                               L
+the Kolmogorov’s extension theorem concludes the proof.
+
+4.3    Integrable PCA
+First, remark that PCA related to GLPP could not get an invariant probability measure because their
+values increase line by line. Nevertheless, we could use recent results and ideas developed in [29, 21, 20]
+about PCA whose one invariant probability measure is Markovian. Here, instead of finding invariant
+probability measures, we will look for invariant measures, but not probabilistic. Due to that, this section
+is dedicated to adaptations in that context of previous results that could be found in [21, 22].
+    Due to previous works [21, 20] about PCA, we focus on measures that have a particular form,
+introduced here and called cyclic-HZMM (cyclic-Horizontal Zigzag Markovian Measure). Indeed, cyclic-
+HZMC and HZMC (Horizontal Zigzag Markov Chain) are the only sets of probability measures for which
+there exist necessary and sufficient conditions that characterise PCA whose one invariant probability
+measure is in the set. We refer the interested reader in invariant cyclic-HZMC and HZMC of PCA
+to [21, 20, 22].
+
+Definition 20. Let E be a discrete set and let M + and M − be two Markov kernels from E to E such
+that M + M − = M − M + . The measure θ(M − ,M + ) on E Z/LZ × E Z/LZ is the cyclic-HZMM with parameter
+(M − , M + ) if for any (s; t) = (s1 , . . . , sL ; t1 , . . . , tL ) ∈ E Z/LZ × E Z/LZ ,
+                                                                 Y
+                               θ(M − ,M + ) ((s; t)) =                 M − (si ; ti )M + (ti ; si+1 ). (53)
+                                                             i∈Z/LZ
+
+    An illustration is given in Figure 6.
+
+Lemma 21. For any (M − , M + ), θ(M − ,M + ) is unique and θ(M − ,M + ) is σ-finite.
+
+Proof. The first point is obvious and the second one also because E is discrete.
+
+Lemma 22. Let E be a discrete set. Let A be a PCA with transition T and (M − , M + ) be a couple of
+transition matrices from E to E. θ(M − ,M + ) is an invariant cyclic-HZMM of A iff, for any s, t, u ∈ E,
+
+                                    (M − M + )(s; t)T (s, t; u) = M − (s; u)M + (u; t).                                         (54)
+
+                                                                 23
+                                                                                                   
+                                                                                                   
+             s1                     s2                     s3                     s4
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+      M+                   M+                     M+                      M+
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                       weight is θ(M − ,M + )
+                −                     −                      −                      −
+            M                     M                      M                      M
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+             t1                     t2                     t3                     t4
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+                                                                                                   
+
+                    Figure 6: An illustration of the cyclic-HZMM θ(M − ,M + ) with L = 4.
+
+
+   Such a PCA is called an integrable PCA and we say that θ(M − ,M + ) is invariant by A.
+
+Proof. Proof of this lemma is the same as the ones of [29, Lemma 16.2], [21, Theorem 2.3] and [20,
+Theorem 1].
+
+Remarks 23.    • We could work with any measure proportional to θ(M − ,M + ) because they are all
+    invariant by A.
+
+   • In Remark 27, we show an example of two HZMM that are proportional but with different kernels,
+     i.e. θ(M − ,M + ) = kθ(N − ,N + ) with (M − , M + ) 6= (N − , N + ).
+   From (54), we obtain the following necessary condition: for any s, t, u, s0 , t0 , u0 ∈ E such that
+(M − M + )(s; t)
+             > 0, (M − M + )(s; t0 ) > 0, (M − M + )(s0 ; t) > 0 and (M − M + )(s0 ; t0 ) > 0,
+
+            T (s, t; u)T (s0 , t0 ; u)T (s0 , t; u0 )T (s, t0 ; u0 ) = T (s0 , t0 ; u0 )T (s, t; u0 )T (s, t0 ; u)T (s0 , t; u).   (55)
+
+This condition is a very well-known condition in the integrable PCA literature. It was found first in [15]
+when E = 2, and extended for any finite E in [21], and for any Polish space E in [20].
+    We finish this section in a very informal way. Indeed, we use notations as if we manipulate proba-
+bilistic measures whereas we are manipulating σ-finite measures that are not probabilistic.
+    First, we need to adapt the definition of the space-time diagram of a PCA (defined in Section 4.2)
+to see it as a σ-finite measure on E CL , but not necessarily probabilistic. Let A be a PCA and θ be
+any σ-finite measure on E Z/LZ × E Z/LZ , the space-time diagram of A under its initial measure θ is the
+(formally, we should say “a” because uniqueness is not proved) measure HA,θ on E Z/LZ×N such that if
+(η((x, y)))(x,y)∈Z/LZ×N ∼ HA,θ then, for any y ≥ 1, the measure of (η((x, y 0 )))x∈Z/LZ,0≤y0 ≤y is
+
+                                                         y−1
+                                                         Y        Y
+     θ((η((x, 0)))x∈Z/LZ , (η((x, 1)))x∈Z/LZ )                            T (η((x, y 0 )), η((x + 1, y 0 )); η((x, y 0 + 1))).     (56)
+                                                        y 0 =1   x∈Z/LZ
+
+    In the following, we are mostly interested when A is an integrable PCA and θ is its invariant cyclic-
+HZMM. Indeed, in that case, we are able to give the (non probabilistic) measure of times on any bridge.
+For any b = (bi )i∈Z/2LZ ∈ BL and z = (x, y) ∈ Z/LZ × N, the bridge b with origin z, denoted by B(b,z) ,
+is the sequence of vertices (xi , yi )i∈Z/2LZ such that (x1 , y1 ) = (x, y) and, for any i ∈ Z/2LZ,
+                                                       (
+                                                        (xi , yi + 1)    if bi = −1;
+                                      (xi+1 , yi+1 ) =                                                                             (57)
+                                                        (xi + 1, yi − 1) if bi = +1.
+
+
+                                                                    24
+                                    t1
+
+                                   M−                     M+
+
+                                    t2                            t6              t8
+
+                                   M−                     M+     M−        M+
+
+                                    t3             t5             t7
+
+                                   M−      M+
+
+                                    t4
+
+
+
+Figure 7:          The measure to get (t1 , . . . , t8 ) along a line (−1, −1, −1, 1, 1, −1, 1, 1)                    is
+M − (t1 , t2 )M − (t2 , t3 )M − (t3 , t4 )M + (t4 , t5 )M + (t5 , t6 )M − (t6 , t7 )M + (t7 , t8 )M + (t8 , t1 ).
+
+
+Note that we need a condition on b and z = (x, y) to get B(b,z) entirely contained on Z/LZ × N. The
+condition is, for any j, y − ji=1 bi ≥ 0.
+                            P
+
+Remark 24. Let A be an integrable PCA and θ(M − ,M + ) be one of its invariant cyclic-HZMM. Let
+η = (ηz )z∈Z/LZ×N ∼ HA,θ(M − ,M + ) . For b ∈ BL and any z = (x, y) ∈ Z/LZ × N such that, for any j,
+y − ji=1 bi ≥ 0, for any (ti )i∈Z/2LZ ∈ ZZ/2LZ ,
+   P
+
+                            n                                  o   Y                  Y
+          HA,θ(M − ,M + )     (ηz 0 )z 0 ∈B(b,z) = (ti )i∈Z/2LZ    =   M + (ti , ti+1 )   M − (ti , ti+1 ).         (58)
+                                                                 i:bi =1               i:bi =−1
+
+This is illustrated in Figure 7. This remark is the counterpart of [22, Proposition 27] when we consider
+σ-finite measures instead of probabilistic measures.
+
+
+4.4    Integrable GLPP
+First, we explain from where the integrable condition Cond 1 on (µ∆ )∆∈N comes. For PCA related to
+GLPP (see (50)), the equation (55) implies (by taking s = t = 0 ≤ s0 = t0 = ∆ < u = ∆ + 1 ≤ u0 =
+∆ + v): for any ∆ ∈ N, v ∈ N∗ ,
+
+                            µ0 (∆ + 1)µ0 (1)µ∆ (v)µ∆ (v) = µ0 (v)µ0 (∆ + v)µ∆ (1)µ∆ (1).                            (59)
+
+In particular, for any ∆ ∈ N, v ∈ N∗ ,
+
+                                                 µ∆ (1)       p
+                                   µ∆ (v) = p                  µ0 (v)µ0 (∆ + v),                                    (60)
+                                             µ0 (1)µ0 (∆ + 1)
+
+
+                                                           25
+                                     X
+and using the fact that                     µ∆ (v) = 1, we obtain Cond 1.
+                                     v∈N∗
+    Now let us find one couple (M − , M + ) that is associated to an integrable GLPP.
+
+Proposition 25. Let µ0 ∈ P (N∗ ) be such that v∈N∗ µ0 (v) < ∞. Let’s define (µ∆ )∆∈N by Cond 1.
+                                                  P      p
+
+Let Aµ be the integrable PCA related to the GLPP with parameter µ, see (50). Let’s define (M − , M + )
+such that, for any s, t, u ∈ Z,
+                                   p                                  p
+                          −           µ0 (u − s)           +             µ0 (u − t)
+                      M (s; u) = P        p         and M (u; t) = P         p        .          (61)
+                                    v∈N∗     µ0 (v)                    v∈N∗    µ0 (v)
+
+Then, θ(M − ,M + ) is an invariant measure of Aµ .
+
+Proof. To prove that it is invariant, we use Lemma 22. We consider the case s ≤ t, the case s ≥ t is
+similar. For any s ≤ t < u,
+
+                              (M − M + )(s; t)T (s, t; u)
+                                     p                  p              !
+                                X       µ0 (u − s)        µ0 (u − t)
+                            =       P       p         P      p           µt−s (u − t)
+                                u>t    v≥1     µ0 (v) v≥1 µ0 (v)
+                              P     p                                     p
+                                v≥1    µ0 (v + t − s)µ0 (v + t − t)         µ0 (u − s)µ0 (u − t)
+                            = P                 P                  P     p
+                                                                                µ0 (v)µ0 (v + t − s)
+                                      p                    p
+                                  v≥1    µ 0 (v)       v≥1    µ 0 (v)    v≥1
+                               p                 p
+                                 µ0 (u − s)        µ0 (u − t)
+                            = P     p          P      p
+                                v≥1    µ0 (v) v≤1 µ0 (v)
+                            = M − (s; u)M + (u; t).
+
+The fact that M − M + = M + M − is a similar computation.
+
+    Here, because M − (s, u) = M − (s + v, u + v) and M + (u, t) = M + (u + v, t + v), we can express this
+invariant measure θ(M − ,M + ) accordingly to the counting measure on Z and the following probability
+          0
+measure θ(M               L−1 × ZL :
+             − ,M + ) on Z
+
+
+                                                                                                       L
+       0                                                                1 +                      Y
+      θ(M − ,M + ) ((s2 , s3 , . . . , sL ; t1 , t2 , . . . , tL )) =     M (tL ; 0)M − (0; t1 )   M + (ti−1 ; si )M − (si ; ti )        (62)
+                                                                        Z
+                                                                                                   i=2
+
+                    X                                       L
+                                                            Y
+                                                −
+where Z =                        +
+                             M (tL ; 0)M (0; t1 )                 M + (ti−1 ; si )M − (si ; ti ), so
+                ZL−1 ×ZL                                    i=2
+
+                                                          X
+                                                                        0
+θ(M − ,M + ) ((s1 , . . . , sL ; t1 , . . . , tL )) = Z         1s1 =u θ(M + ,M − ) ((s2 −u, s3 −u, . . . , sL −u; t1 −u, t2 −u, . . . , tL −u)).
+
+                                                          u∈Z
+                                                                                                                                         (63)
+
+
+
+
+                                                                            26
+Remark 26. The value Z ≤ 1 and so finite. Indeed, for any tL ∈ Z, M + (tL ; 0) ≤ 1, so
+
+                            X                                              L
+                                                                           Y
+                                         M + (tL ; 0)M − (0; t1 )                M + (ti−1 ; si )M − (si ; ti )
+                         ZL−1 ×ZL                                          i=2
+
+                            X                            L
+                                                         Y
+                     ≤                   M − (0; t1 )            M + (ti−1 ; si )M − (si ; ti )
+                         ZL−1 ×ZL                        i=2
+                         X                         X                              X                             X
+                                     −
+                     =           M (0; t1 )              M + (t1 ; s2 ) . . .             M + (tL−1 ; sL )              M − (sL ; tL )
+                         t1 ∈Z                   s2 ∈Z                            sL ∈Z                         tL ∈Z
+                                                                                                                |         {z        }
+                                                                                                                          =1
+                                                                                  |                        {z                       }
+                                                                                                           =1
+                     =1.
+          0
+   With θ(M  − ,M + ) , we can give another expression of cL . Indeed, the probability that τ ((1, 1)) = t1
+
+under the ergodic measure when τ ((0, 0)) = 0 is
+                                 1            X
+                                                                  0
+                                                                 θ(M − ,M + ) ((s2 , s3 , . . . , sL ; t1 , t2 , . . . , tL ))           (64)
+                                 Z
+                                     s2 ,...,sn ,t2 ,...,tn ∈Z
+
+and, by (61),
+                                                                     r         Q                                    
+                                                                                  L
+                                                                      µ0 (t1 )    i=2 µ 0 (ti−1 − s i )µ 0 (ti − si )  µ0 (tL )
+      0
+     θ(M − ,M + ) ((s2 , s3 , . . . , sL ; t1 , t2 , . . . , tL )) =                 P        p          2L                   .        (65)
+                                                                                   Z       s≥1   µ 0 (s)
+
+From these two equations, we can deduce the value of
+                                   v
+                                              L
+                                   u                                        !
+                             X t1 u           Y
+                   E [ζ0 ] =       t µ0 (t1 )   µ0 (ti−1 − si )µ0 (ti − si ) µ0 (tL )                                                    (66)
+                                Z0
+                                           t1 ∈N                          i=2
+                                                     r        Q                             
+       0
+          P                                                      L
+where Z =   (s2 ,s3 ,...,sL ;t1 ,...,tL )∈Z L−1 ×Z L  µ  (t
+                                                        0 1 )       µ (t
+                                                                 i=2 0 i−1 − s  )µ (t
+                                                                               i 0 i  − si )   µ0 (tL ) and ζ0 is the
+same notation as the one used on Section 3.2, and then
+                                     v
+                                                 L
+                                     u                                          !
+                            X        u          Y
+                                     tµ (t )
+                                         0 1        µ0 (ti−1 − si )µ0 (ti − si ) µ0 (tL )
+                                 t1 ,s2 ,t2 ,...,sL ,tL ∈Z                    i=2
+                      cL =                                  v                                                 .                          (67)
+                                                                      L
+                                                            u                                       !
+                                          X                 u         Y
+                                                         t1 tµ0 (t1 )   µ0 (ti−1 − si )µ0 (ti − si ) µ0 (tL )
+                             t1 ,s2 ,t2 ,...,sL ,tL ∈Z                          i=2
+
+This gives a different expression of cL as a function of µ0 than the one of (35).
+
+Remark 27. For any α ∈ (0, ∞), if we define, for any s, t ∈ Z with t > s,
+
+                               µ0 (t − s)αt−s                       µ0 (t − s)α−(t−s)
+                            p                                    p
+                  −                                    +
+                Mα (s; t) = P       p           and Mα (t; s) = P         p           .                                                  (68)
+                              v∈N∗    µ0 (v)αv                      v∈N∗    µ0 (v)α−v
+
+                                                                                27
+We can check that, for any α ∈ (0, ∞), θ(Mα− ,Mα+ ) and θ(M −                   +
+                                                                              ,M1/2 )   are proportional and are invariant
+                                                                        1/2
+measures of Aµ .
+    This remark is not important for the GLPP on the cylinders, but more important for the study of
+the GLPP on the half-plane. In that case, α parameterises some of the invariant probability measures
+invariant by translation (the parameter α is then related to the mean slope of the front line), and even
+maybe all of them. Nowadays, we are not able to answer the last remark, because there exist few works
+about ergodicity of PCA and, in particular, nothing about the one of that kind of PCA. We suggest the
+reading of [55], [19] and [28] where one can find the three leading ideas about ergodicity of PCA.
+    Parameterising invariant measures with α could also play a role to study the GLPP on the quarter-
+plane.
+
+4.5      From PCA to νL
+Now, we are about to conclude about explanations of how we have conjectured formula (26). Let
+µ0 ∈ P (N∗ ) be such that Cond 2 holds. Define µ∆ by Cond 1, Tµ by (50), and M − and M + by (61).
+Consider the measure HA,θ(M − ,M + ) on ZZ/LZ×N defined by (56).
+     Let (b, t) ∈ B̃L . In this section,
+                                       we look at the “probability” that F̃n , the front line at time n, is
+(b, t) on (τ (z))z∈CL = η(Φ−1 (z)) z∈C when the measure of (η(z))z∈Z/LZ×N is HA,θ(M − ,M + ) and when
+                                         L
+this front line is contained on CL .
+     To do that, just consider what happens for the PCA. For the PCA (so on η under HA,θ(M − ,M + ) ),
+that consists of having one of its bridges B(b,(0,y)) = ((x1 , y1 ) = (0, y), (x2 , y2 ), . . . , (x2L , y2L )) with the
+following properties: for any i ∈ Z/2LZ,
+   1. η((xi , yi )) = n − ti , if bi = 1,
+   2. η((xi , yi )) = n − ti−1 , if bi−1 = −1,
+   3. η((xi , yi )) < min(n − ti−1 , n − ti ), if bi−1 = 1, bi = −1, and
+   4. η((xi , yi ) + (0, 1)) > n.
+But, the last condition is equivalent to: for i such that (bi−1 = 1, bi = −1), η((xi , yi ) + (0, 1)) > n.
+Indeed, the GLPP construction implies that if it is true for all i such that (bi−1 = 1, bi = −1), it is then
+true for any i.
+   Now, by (58), the measure of a bridge that satisfies conditions 1, 2 and 3 is
+                      p                                    
+          
+                Y        µ 0 (|(n − t i+1 ) −  (n − t i )|) 
+                                P      p
+            i:bi =bi+1            s≥1     µ 0 (s)
+                                                            p                     p                       
+                      Y                       X                µ 0 ((n − ti ) −  u)  µ 0 ((n − ti+1  ) − u)
+                                                             P       p              P       p              (69)
+                i:b =1,b  =−1 u∈Z,u<min(n−t ,n−t            )      s≥1   µ 0 (s)          s≥1    µ 0 (s)
+                     i       i+1                 i      i+1
+
+and to add condition 4, we multiply by
+        Y      X                                          Y         X
+                   T (n − ti , n − ti+1 ; s) =                              µ|ti −ti+1 | (v − max(n − ti , n − ti+1 )).   (70)
+      i:bi =1,bi+1 =−1 s>n                           i:bi =1,bi+1 =−1 v>n
+
+   By simplification and by the changes of variables u0 = n − u and v 0 = v − n in their respective sums,
+we obtain the conjectured formula (26).
+   This is illustrated in Figure 8.
+
+                                                              28
+                                                             x
+            7             0           1         2            3           4             5           6          7
+
+
+
+
+                                  < n − t2              < n − t4
+                                  < n − t3              < n − t5
+                                 M+        M−       M+            M−
+                        n − t2                n − t3                   n − t5
+                                             = n − t4
+                                      T                      T
+                   M+            t2        t3       t4            t5            M−
+y         n − t1                      >n                     >n                      n − t6                 n − t1
+
+                   t1                                                           t6            M−       M+
+                                                                                                n − t7
+                                                                                               = n − t8           F̃n
+                                                                                              t7       t8
+
+
+
+
+Figure 8: This figure illustrates Section 4.5. To get the green line, we need to get all the conditions
+in red (conditions 1, 2 and 3 of Section 4.5) and blue (condition 4 of Section 4.5 for i such that
+(bi−1 = 1, bi = −1)). Getting conditions in red is given by (69) and in blue by (70) under the measure
+HA,θ(M − ,M + ) .
+Remember that, by the definition of B̃L , t3 = t4 and t7 = t8 .
+
+
+
+
+                                                        29
+5     GLPP on cylinders: continuous time
+This section is dedicated to GLPP in continuous time. We explain the main difference with the discrete
+time. In particular, we give some few sufficient conditions (not optimal in general) on the sequences
+(µ∆ )∆∈R+ such that the GLPP is well defined and such that the front line (F̃n )n∈R+ is a non-explosive
+Markov process. Then, we establish properties of this front line as we have done in the discrete time
+case.
+    We suppose that, for any ∆ ∈ R+ , µ∆ is absolutely continuous according to the Lebesgue measure
+on R∗+ . In particular, this implies that we do not consider measures with atoms. Moreover, for any
+∆ ∈ R+ , the density of µ∆ on R∗+ is denoted by f∆ and we impose that, for any ∆ ∈ R+ , x ∈ R∗+ ,
+f∆ (x) > 0 and that f∆ is C1 , that means it is differentiable and its derivative is continuous.
+    The first point is that the definition of GLPP is strictly the same as the one in Section 2.1, except
+that we consider (µ∆ )∆∈R+ ∈ P R∗+ + instead of P (N∗ )N and the time n is no more discrete but
+                                        R
+
+continuous, so, now, n ∈ R+ . Just to be sure, we give quickly the new definition of B̃L in that context.
+For any b ∈ BL , we define the set
+
+                                Tb = {(ti : i ∈ Z/2LZ) ∈ (R+ )Z/2LZ :
+                                           if bi = bi+1 = 1, then ti < ti+1 ;
+                                           if bi = bi+1 = −1, then ti > ti+1 ;
+                                           if bi = −1 and bi+1 = 1, then ti = ti+1 }.                                     (71)
+
+Then, B̃L = {(b, t) : b ∈ BL , t ∈ Tb }.
+
+Lemma 28. Let (µ∆ )∆∈R+ . The process (F̃n )n∈R+ is a Markov process on B̃L .
+
+Proof. The dynamic of (F̃n )n∈R+ has two components: one deterministic and continuous and one that
+is a jump process on local maximum. Hence,
+
+    • for any j ∈ CL , dbn,j = 0 and dtn,j = dn and,
+
+   • for j ∈ CL such that bn,j = 1 and bn,j+1 = −1 (i.e. bn has a local maximum between j and j + 1),
+                                                                                     δ         fδ (m)
+     then (bn,j , bn,j+1 , tn,j , tn,j+1 ) jumps to the value (−1, 1, 0, 0) at rate βm =R                  where
+                                                                                          R∗+ fδ (s + m)ds
+     m = min (tn,j , tn,j+1 ) and δ = |tn,j − tn,j+1 |.
+                                                                             
+   This dynamics corresponds to the following generator G on C 1 B̃L (the set of function of class C 1
+                                       
+from B̃L to R): for any h ∈ C 1 B̃L , any (b, t) ∈ B̃L ,
+
+                              ∂h                    X                    fδ (m)         h                             i
+            (Gh)((b, t)) =        ((b, t)) +                      Z                      h((b(i) , t(i) )) − h((b, t))    (72)
+                              ∂~u
+                                               i:bi =1,bi+1 =−1          fδ (m + s)ds
+                                                                   s≥0
+
+where ~u = (02L , 12L ), δ = |ti+1 − ti |, m = min(ti , ti+1 ), b(i) = (b1 , . . . , bi−1 , −1, 1, bi+2 , . . . , b2L ) and
+t(i) = (t1 , . . . , ti−1 , 0, 0, ti+2 , . . . , t2L ).
+     The first difficulty that could not happen in discrete time is that we have to check that the process
+(F̃n )n∈R+ does not explode. The explosion of the process is here an infinite number of jumps in a finite
+time that implies an infinite asymptotic mean speed cL = ∞. The notion of explosion is different from
+
+                                                                  30
+the usual one on Markov processes (see [47]). Indeed, the usual one is when the process goes to infinity
+in a finite time, whereas here this kind of explosion is not possible because times on edges grow at most
+linearly. And, reciprocally, when (F̃n ) explodes in the GLPP context, it does not explode in the usual
+context because (F̃n )n∈R+ is then in a compact set of the form {(b, t) : b ∈ BL , ∀i, 0 ≤ ti ≤ } ∩ B̃L for a
+small .
+    A sufficient condition to avoid the explosion is the following one:
+    Cond 4: there exists α ∈ (0, 1),  > 0 such that
+
+                                             sup {µ∆ ([0, ])} ≤ α.                                      (73)
+                                             ∆∈R+
+
+
+Lemma 29. Let (µ∆ )∆∈R+ ∈ P R∗+
+                                       R+
+                                             be such that Cond 4 holds. Then, (F̃n )n∈R+ does not explode.
+
+   This following condition is probably very far from optimal, in particular, it is uniform on ∆, whereas
+an optimal condition should consider dependence on it.
+
+Proof. The idea of the proof is to bound the mean number of squares that can arrive during  units of
+time. To bound it, we use a coupling between our GLPP with parameter µ such that Cond 4 holds and
+the product measure (with Bernouilli’s random variables of parameter 1 − α) on sites. An illustration
+of what could happen on any time interval of size  is given in Figure 9.
+    Let (µ∆ )∆∈R+ be such that Cond 4 holds. Now define, for each site z in CL , the random variable
+wz such that wz is a Bernoulli variable of parameter 1 − α (i.e. P (wz = 1) = 1 − α) and (wz )z∈CL are
+independent. Now, by a coupling, it is easy to see that any square z such that wz = 1 waits at least a
+time  to come in our GLPP.
+    Now, we choose one square z1 such that wz1 = 1. We wait  units of time before it comes. During this
+duration, there is at most (L − 1)2 squares that can arrive before it arrives: in Figure 9 it corresponds
+to the number of squares between the two red lines R1 and R2 . We bound this number of squares by
+(2L − 3)L that is the number of squares between the two blue lines B1 and B2 in Figure 9.
+    When the square z1 = (x1 , y1 ) has arrived, full lines of squares with wz = 0 (in green in Figure 9) can
+arrive until we reach another square z2 = (x2 , y2 ) such that wz2 = 1 and y2 − y1 > L. But this number
+of lines is a geometric random variable, of success parameter 1 − αL 6= 0, whose mean is α−L < ∞. So
+we get in mean α−L L squares between the two blue lines B2 and B3 in Figure 9.
+    Hence, during any interval of time of size , there are less than the number of squares between the
+two red lines R1 and R4 in Figure 9 that can arrive, that is less than the number of squares between
+the two blue lines B1 and B4 whose mean number is 2L(2L − 3) + Lα−L finite.
+
+     After the non-explosion condition, we would like to generalise Cond 2 to obtain ergodicity of
+(F̃n )n∈R+ . For that, we work with the densities. The equivalent for Cond 2 is
+     Cond 5: there exists α > 0 such that
+                                                        f∆ (t)
+                                             inf                  ≥ α.                                   (74)
+                                        ∆∈R+ ,t∈R∗+   µ∆ ([t, ∞))
+
+   and then we obtain
+
+Proposition 30. For any (µ∆ )∆∈R+ ∈ P R∗+
+                                                    R+
+                                                            such that Cond 4 and Cond 5 hold, then F̃n is
+(exponentially) ergodic.
+
+
+
+
+                                                       31
+                                                  x
+                              7    0    1    2    3    4    5     6    7
+
+
+
+
+                                                                           B1
+
+
+
+                                                                           R1
+                                        z1
+
+                                                                           R2
+
+
+
+                                                                           B2
+                       y
+
+                                                                           B3
+
+
+
+                                                                           R3
+                                                            z2
+
+                                                                           R4
+
+
+
+                                                                           B4
+
+
+
+
+Figure 9: Here L = 4. White and green squares are squares such that wz = 0, grey squares such that
+wz = 1 but not use to bound, and black squares such that wz = 1 and use to find the boundary. A
+square could be both grey and green because, in that case, it should be black. The total maximum
+number of squares that can arrive during  units of time is bounded by the number of squares between
+the two blue lines B1 and B4 .
+
+
+
+                                                 32
+Proof. Ergodicity of Markov processes in continuous space and time is much more technical that in
+discrete space and time. Very good references on it are the series of articles by Meyn and Tweedie [45,
+46, 47] and references therein. Here, we use Theorem 5.2 in [30] that completes this series of articles.
+Moreover, here, the state-space considered is B̃L that adds some complexities because of its structure.
+Hence, we do not give in the following all the formal details of the proof, but the main ideas that permit
+to understand and check that it is correct.
+    We begin here by the construction of a measure Ψ on B̃L . First, we need to define, for any b ∈ BL ,
+a measure Ψb on Tb . Let kb = card {i : bi = −1, bi+1 = 1} that is the number of local minima in b. We
+recall that, if bi = −1 and bi = 1, then ti = ti+1 . Then, we define Ψb as a measure on Tb that has a
+density ψb according to the Lebesgue measure on R2L−kb :
+                                                         Y
+                                   dΨb (t) = 1t∈Tb                  dti .                             (75)
+                                                     i:bi−1 6=−1 or bi 6=1
+
+
+Now, the measure Ψ on B̃L is defined by
+                                                   X
+                                             Ψ=           δb ⊗ Ψb                                        (76)
+                                                   b∈BL
+
+where δb is the Dirac measure on the finite space BL and ⊗ denotes the product measure.
+Lemma 31. Let (µ∆ )∆∈R+ ∈ P R∗+ + be such that their densities f∆ satisfy, for any ∆ ∈ R+ ,
+                                       R
+
+x ∈ R∗+ , f∆ (x) > 0. The Markov process (F̃n )n∈R+ is Ψ-irreducible and aperiodic.
+
+Proof. The definitions of Ψ-irreducibility and aperiodicity we use here are the ones given in Section 3
+of [30].                                  
+    The Ψ-irreducibity is: for any A ∈ B B̃L , if Ψ(A) > 0, then for any (b, t) ∈ B̃L , there exists t ∈ R+
+such that P t (x, A) > 0. The idea to prove it, it is just to say that from any configuration (b, t) ∈ BL , we
+could go to the compact set C1 = {(b, t) : ∀i b2i = 1, b2i+1 = −1, t2i = t2i+1 ≤ 1} ∩ B̃L with a positive
+probability (for example, if many well chosen squares come during a short period of time), and from the
+set C1 to any other compact set of B̃L with a positive probability (by choosing well when new squares
+come). This is possible because we have imposed that f∆ (x) > 0 for any ∆ ∈ R+ , x ∈ R∗+ .
+    To prove the aperiodicity of the Ψ-irreducible (F̃n )n∈R+ , we define, for any  > 0, C = {(b, t) :
+∀i b2i = 1, b2i+1 = −1, t2i = t2i+1 ≤ } ∩ B̃L . For any  > 0, C is a small set and, for any x ∈ C , for
+any t ∈ R+ , P t (x, C ) > 0 (because f∆ (x) > 0 for any ∆ ∈ R+ , x ∈ R∗+ ).
+
+    Now, to conclude we prove the condition (D̃) of Theorem 5.2 in [30] that is an analogue of the Foster
+criterion in continuous space and time. We choose the same Lyapunov function V as in discrete time
+(but we need to add a 1) and we use the generator given in (72):
+                                                              2L
+                                                              X
+                                           V ((b, t)) = 1 +         ti .                                 (77)
+                                                              i=1
+
+
+
+
+                                                     33
+Then, for any (b, t) ∈ B̃L , for any n ∈ R+ ,
+
+                   ∂V                    X                      f|ti −ti+1 | (min(ti , ti+1 ))     h                                i
+ (GV )((b, t)) =       ((b, t)) +                      R                                             V ((b(i) , t(i) )) − V ((b, t))
+                   ∂~u                                     s≥0 f|ti −ti+1 | (min(ti , ti+1 + s))ds
+                                    i:bi =1,bi+1 =−1
+                              X                      f|ti −ti+1 | (min(ti , ti+1 ))
+               = 2L −                       R                                           (ti + ti+1 )
+                         i:bi =1,bi+1 =−1       s≥0 f|ti −ti+1 | (min(ti , ti+1 + s))ds
+                                 X
+               ≤ 2L − α                         (ti + ti+1 )
+                           i:bi =1,bi+1 =−1
+
+
+
+
+The last line is obtained because we suppose Cond 5. Now, if we set T = max{t1 , . . . , t2L }, we know
+                                                                          P2L
+                                                                              ti
+that T corresponds to a ti or ti+1 where bi = 1, bi+1 = −1 and that T ≥ i=1 . Hence
+                                                                           2L
+                                                     P2L
+                                                             ti
+                              (GV )((b, t)) ≤2L − α i=1
+                                                        2L
+                                                 α                    α
+                                            ≤−      V ((b, t)) + 2L +
+                                                2L                    2L
+
+In addition, we remark that, for any T ∈ R∗+ , {(b, t) ∈ B̃L : V ((b, t)) ≤ T } are petite sets. Hence,
+that permits to prove condition (D̃) in [30]. Now, we can apply Theorem 5.2 of [30] that gives us that
+(F̃n )n∈R+ is ergodic and even exponentially ergodic.
+
+    In the following, we denote by ν̃L the invariant measure of (F̃n )n∈R+ .
+    Now, we could express the asymptotic mean speed.
+
+Proposition 32. Let µ = (µ∆ )∆∈R+ ∈ P R∗+ + be such that Cond 2 holds. We denote by ν̃L the
+                                                 R
+
+invariant measure of the Markov chain (F̃n )n∈R+ . Let (B, (T1 , . . . , T2L )) ∼ ν̃L . The asymptotic mean
+speed cL of the front line of the LPP with parameter µ on the cylinder of size L is
+                                                       1                         1
+                                            cL =              =         Z                                                        (78)
+                                                     2E [T1 ]
+                                                                    2         t1 dν̃L ((b, t))
+                                                                        B̃L
+
+Proof. The proof is the same as the one in discrete time (see Section 3.2) but in continuous time. The
+main difference is that now (tn,1 )n∈R+ varies from 0 to ζj (and not ζj − 1 as in discrete time). Hence,
+by the notations of Section 3.2,
+                                            E [t0,1 |ζ0 ] = ζ0 /2.                                  (79)
+That’s why E [t0,1 ] = E [ζ0 ] /2.
+
+    The integrable case is similar to the one in discrete time. The integrability condition is:
+    Cond 6: For any ∆ ∈ R+ , for any i ∈ R∗+ ,
+                                                 p
+                                                   f0 (i)f0 (i + ∆)
+                                    f∆ (i) = Z p                       .                                                         (80)
+                                                    f0 (s)f0 (s + ∆)ds
+                                                            R∗+
+
+
+
+
+                                                                   34
+Proposition 33. Let (µ∆ )∆∈R+ ∈ P R∗+ + be such that Cond 5 and Cond 6 hold, then ν̃L is explicit
+                                           R
+
+and its density according to Ψ (defined in (76)) is
+                                                      Z p                                 !
+                     1 Y p                          Y                   p
+         g((b, t)) =            f0 (|ti+1 − ti |)           f0 (s + ti ) f0 (s + ti+1 )ds   (81)
+                     Z                                 R∗+
+                             i:bi =bi+1                              i:bi =1,bi+1 =−1
+
+where
+                                                                                                                                  !
+          XZ                 Y     p                                        Y                Z      p            p
+    Z=                              f0 (|ti+1 − ti |)                                                f0 (s + ti ) f0 (s + ti+1 )ds dt.          (82)
+         b∈BL    t∈Tb i:b =b                                      i:bi =1,bi+1 =−1            R∗+
+                         i   i+1
+
+
+
+Before the proof Before to make the proof, we need to fix some notations. First, for any (b, t) ∈ B̃L
+and i ∈ Z/2LZ such that bi = 1, bi+1 = −1, we let
+           b(i) = (b1 , . . . , bi−1 , −1, 1, bi+2 , . . . , b2L ) and t(i) = (t1 , . . . , ti−1 , 0, 0, ti+2 , . . . , t2L ).                  (83)
+Moreover, for any b ∈ BL , for any i ∈ Z/2LZ such that bi = −1, bi+1 = 1, we let
+                                                      (i)
+                                                    Tb      = {t ∈ Tb : ti = ti+1 = 0}.                                                         (84)
+                                                            (i)             (i)
+As for Tb in (75), we define a measure Ψb on Tb                                   by
+                                              (i)
+                                                                                         Y
+                                           dΨb (t) = 1t∈T (i)                                               dtj .                               (85)
+                                                                    b
+                                                                            j:bj−1 6=−1 or bi 6=1 or j6=i
+
+We can remark that
+                                                                                        (i)
+                                                                    X
+                       dΨb ((t1 , . . . , t2L )) =                                  dΨb ((t1 − ti , . . . , t2L − ti ))dti                      (86)
+                                                            i:bi =−1,bi+1 =1
+
+                                                                                                                                        (i)   (j)
+because, for any b ∈ BL , i, j ∈ Z/2LZ such that bi = bj = −1, bi+1 = bj+1 = 1 and i 6= j, Tb ∩ Tb are
+null sets for the measure Ψb . Finally, for any (b, t) ∈ B̃L and any t0 ∈ R+ , we let
+                                                         Z q                                         !
+                  Y q                         Y                                 q
+           0                                                                  0                  0
+  F(b,t) (t ) =          f0 (|tj+1 − tj |)                      f0 (s + tj + t ) f0 (s + tj+1 + t )ds  (87)
+                j:bj =bj+1                               j:bj =1,bj+1 =−1              R∗+
+                                                                                    Z                                               !
+                   Y         q                                    Y                              q            q
+           =                  f0 (|tj+1 − tj |)                                                   f0 (s + tj ) f0 (s + tj+1 )ds                 (88)
+                j:bj =bj+1                               j:bj =1,bj+1 =−1              (t0 ,∞)
+
+           = Z g(b, (t1 + t0 , . . . , t2L + t0 ))                                                                                              (89)
+and its derivative is
+             dF(b,t) 0                      X             p             p                                   Y        q
+                    (t ) = −                               f0 (t0 + ti ) f0 (t0 + ti+1 )                              f0 (|tj+1 − tj |)
+              dt0
+                                    i:bi =1,bi+1 =−1                                                    j:bj =bj+1
+                                                    Y                   Z              q            q
+                                                                                        f0 (s + tj ) f0 (s + tj+1 )ds                           (90)
+                                                                    0
+                                          j:bj =1,bj+1 =−1,j6=i s∈(t ,∞)
+                                                           p                p
+                                            X                  f0 (t0 + ti ) f0 (t0 + ti+1 )
+                             =−                        R          p              p                 F(b,t) (t0 )                                 (91)
+                                    i:bi =1,bi+1    =−1 s∈(t0 ,∞)
+                                                                     f0 (s + ti )  f0 (s + t i+1 )
+                                            X
+                             =−                           f|ti −ti+1 | (min(ti , ti+1 ) + t0 ) F(b,t) (t0 ).                                    (92)
+                                    i:bi =1,bi+1 =−1
+
+
+                                                                               35
+                                                                                                        1 (B̃ )
+Proof of Proposition 33. • To prove that ν̃L is invariant, it is sufficient to prove that, for any h ∈ CK    L
+                         1
+(the set of function in C (B̃L ) whose support is compact)
+                                    Z
+                                           (Gh)((b, t))dν̃L ((b, t)) = 0.
+                                                   (b,t)∈B̃L
+
+
+    Z
+        (Gh)((b, t))dν̃L ((b, t))                                                                                                  (93)
+     (b,t)∈B̃L
+                                                                                                                
+    Z
+  1     ∂h ((b, t)) +
+                           X                                                                                  
+=                                                  f|ti −ti+1 | (min(ti , ti+1 )) h((b(i) , t(i) )) − h((b, t))  F(b,t) (0)dΨ((b, t))
+  Z B̃L ∂~u
+                                i:bi =1,bi+1 =−1
+                                                                                                                                   (94)
+         Z
+    1      ∂h
+=             ((b, t))F(b,t) (0)dΨ((b, t))
+    Z  B̃L ∂~
+            u
+         Z
+      1              X
+    +                          h((b(i) , t(i) )) f|ti −ti+1 | (min(ti , ti+1 ))F(b,t) (0)dΨ((b, t))
+      Z B̃L
+              i:bi =1,bi+1 =−1
+         Z
+      1              X
+    −                          h((b, t)) f|ti −ti+1 | (min(ti , ti+1 ))F(b,t) (0)dΨ((b, t)).                                       (95)
+      Z B̃L
+                  i:bi =1,bi+1 =−1
+
+        • Now, we rewrite the first term of the sum (95)
+                Z
+                      ∂h
+                         ((b, t))F(b,t) (0)dΨ((b, t))
+                  B̃L ∂~
+                       u
+                                     Z          Z
+                 X         X                           ∂h                                                       (i)
+              =                                           ((b, (t1 + t0 , . . . , t2L + t0 )))F(b,t) (t0 )dt0 dΨb (t).
+                                        t∈Tb
+                                            (i)   0
+                                                 t ∈R+ ∂~
+                                                        u
+                   b∈BL i:bi =−1,bi+1 =1
+
+Now, we integrate by part the integral in t0 , for that we could consider h(b,t) (t0 ) = h((b, (t1 + t0 , . . . , t2L +
+                ∂h                                           dh(b,t) 0
+t0 )), hence        ((b, (t1 + t0 , . . . , t2L + t0 ))) =           (t ).
+                ∂~u                                             dt0
+                     dh(b,t) 0
+          Z
+                          0
+                             (t )F(b,t) (t0 )dt0
+            t0 ∈R+ dt
+                                                                 dF(b,t) 0 0
+                                             Z
+                     0          0 ∞
+                                                    h(b,t) (t0 )
+                                 
+        = h(b,t) (t )F(b,t) (t ) 0 −                                    (t )dt
+                                               0 +                dt0
+                                           Z t ∈R        X
+        =0 − h((b, t))F(b,t) (0) +                                    h(b,t) (t0 ) f|tj −tj+1 | (min(tj , tj+1 ) + t0 ) F(b,t) (t0 )dt0 .
+                                           t0 ∈R+ j:b =1,b
+                                                     j     j+1 =−1
+
+
+
+
+                                                                     36
+So,
+  Z
+      ∂h
+         ((b, t))F(b,t) (0)dΨ((b, t))
+  B̃L ∂~
+       u
+                         Z
+                                                    (i)
+    X          X
+=−                             h((b, t))F(b,t) (0)dΨb (t)
+                                    (i)
+      b∈BL i:bi =−1,bi+1 =1 t∈Tb
+                               Z          Z
+                                                                                                                                       (i)
+       X          X                                     X
+  +                                                                  h(b,t) (t0 ) f|tj −tj+1 | (min(tj , tj+1 ) + t0 ) F(b,t) (t0 )dt0 dΨb (t)
+                                    (i)
+      b∈BL i:bi =−1,bi+1 =1     t∈Tb       t0 ∈R+ j:b =1,b
+                                                     j     j+1 =−1
+                               Z
+                                                                   (i)
+       X          X
+=−                                        h((b, t))F(b,t) (0)dΨb (t)
+                                    (i)
+      b∈BL i:bi =−1,bi+1 =1     t∈Tb
+      Z          X
+  +                            h((b, t))f|tj −tj+1 | (min(tj , tj+1 ))F(b,t) (0)dΨ((b, t))
+        B̃L j:b =1,b
+               j     j+1 =−1
+
+
+    The second term of this last equation cancels with the third of (95). So to end the proof, we need
+to show that
+                 Z         X
+                                   h((b(i) , t(i) )) f|ti −ti+1 | (min(ti , ti+1 ))F(b,t) (0)dΨ((b, t))
+                           B̃L i:b =1,b
+                                  i     i+1 =−1
+                                                  Z
+                                                                                    (i)
+                          X          X
+                      =                                      h((b, t))F(b,t) (0)dΨb (t).                                               (96)
+                                                       (i)
+                          b∈BL i:bi =−1,bi+1 =1    t∈Tb
+
+
+      • But,
+                      Z            X
+                                               h((b(i) , t(i) )) f|ti −ti+1 | (min(ti , ti+1 ))F(b,t) (0)dΨ((b, t))
+                       B̃L i:b =1,b
+                              i     i+1 =−1
+                      XZ                      X
+                  =                                    h((b(j) , t(j) ))f|tj −tj+1 | (min(tj , tj+1 ))F(b,t) (0)dΨb (t).
+                      b∈BL     t∈Tb j:b =1,b
+                                       j     j+1 =−1
+
+
+
+
+                                                                         37
+Here, we do a change a variable passing from b to c where c = b(j) and t passing from u to t(j) .
+    X        X       Z
+ =                          dΨ(j)
+                                c (u)h((c, u))F(c,u) (0)
+                                 (j)
+      c∈BL j:cj =−1,cj+1 =1 u∈Tc
+                                                                     !                                                  !
+          1c =−1                   1cj−1 =1                                1c =1                  1cj+2 =−1
+          p j−1       +R      p             p                             p j+2       +R      p             p
+           f0 (uj−1 )    s∈R+  f0 (uj−1 + s) f0 (s)ds                      f0 (uj+2 )    s∈R+  f0 (uj+2 + s) f0 (s)ds
+      
+                                                            Z
+                                                                    p               p
+      1c =−1 1c =1 f|u −u | (min(uj−1 , uj+2 ))                        f0 (ui−1 + s) f0 (ui+2 + s)ds
+        j−1         j+2         j−1 j+2
+                                                              s∈R+
+                                                         √          √
+                              |                                  {z                                 }
+                                                        = f0 (uj−1 ) f0 (uj+2 )
+                         Z
+      +1cj−1 =1 1cj+2 =1
+                            sj ∈R+
+                                                      Z     q                      p
+          f|uj−1 +sj −uj+2 | (min(uj−1 + sj , uj+2 ))          f0 (ui−1 + sj + s) f0 (ui+2 + s)ds
+                                                       s∈R+
+                                             √             √
+          |                                             {z                                        }
+                                               =    f0 (uj−1 +sj )    f0 (uj+2 )
+              q
+                 f0 ((uj−1 + sj ) − uj−1 )dsj
+                           Z         q           q                 q
+      +1cj−1 =−1 1cj+2 =−1             f0 (uj−1 ) f0 (uj+2 + sj+1 ) f0 (sj+1 )dsj+1
+                                sj+1 ∈R+
+                            Z          Z                                                                                !
+                                                   q               q                 q        q
+      +1cj−1 =1 1cj+2 =−1                           f0 (uj−1 + sj ) f0 (uj+2 + sj+1 ) f0 (sj ) f0 (sj+1 )dsj dsj+1
+                              sj ∈R+    sj+1 ∈R+
+      X          X        Z
+ =                                     h((c, s))F(c,s) (0)dΨ(j)
+                                                            c (s).
+                                 (j)
+      c∈BL j:cj =−1,cj+1 =1 u∈Tc
+
+In previous computation, we split the sum in 4 terms because when cj−1 = −1, then in b, bj−1 = −1
+and bj = 1, so tj = tj−1 = uj−1 because t ∈ Tb and u = t(i) . Similarly, when cj+2 = 1. But, when
+cj−1 = 1, then in b, tj > tj−1 = uj−1 , and we integrate on all possible value of sj = tj − tj−1 . Similarly,
+when cj+2 = −1.
+
+
+6      Examples
+In the first part of this section, we apply our previous results to the integrable LPP on the cylinders.
+That permits us to find a very simple expression of the asymptotic law of the front line. In the second
+part, we prove that the directed edge-LPP (as defined in Remarks 1) is a GLPP. And, in the third part,
+we discuss GLPP on the quarter-plane. In particular, we present some simulations of integrable GLPP
+on the quarter-plane for different µ0 .
+
+6.1       Integrable LPP on the cylinders
+In this section, we consider that µ∆ = µ0 for any ∆ ∈ N that corresponds to the LPP and that µ0 is a
+geometrical law (on N∗ ) of success parameter p ∈ (0, 1), i.e. for any i ∈ N∗ ,
+
+                                                      µ0 (i) = p(1 − p)i−1 .                                        (97)
+
+                                                                     38
+Hence, we get the integrable LPP in discrete time.
+
+Lemma 34. Let µ0 ∈ P (N∗ ) and define µ = (µ∆ )∆∈N by Cond 1. The two following conditions are
+equivalent:
+
+   • for any ∆ ∈ N, µ∆ = µ0 ,
+
+   • there exists p ∈ (0, 1) such that µ0 is a geometrical law (on N∗ ) of success parameter p.
+
+Proof. 1 ⇐ 2: for any ∆ ∈ N and i ∈ N∗ :
+                          p                         p
+                            µ0 (i)µ0 (i + ∆)          p(1 − p)i−1 p(1 − p)i+∆−1
+               µ∆ (i) = P    p                   =P    p
+                         s≥1    µ0 (i)µ0 (i + ∆)   s≥1   p(1 − p)s−1 p(1 − p)s+∆−1
+                                    p(1 − p)i−1 (1 − p)∆/2        p(1 − p)i−1
+                         =P                    s−1 (1 − p)∆/2
+                                                              = P             s−1
+                                                                                  = p(1 − p)i−1 .
+                                   s≥1 p(1 − p)                  s≥1 p(1 − p)
+
+   1 ⇒ 2: for any i ∈ N∗ :                                                p
+                                              µ0 (i)   µ1 (i)              µ0 (i)µ0 (i + 1)
+                                                     =        =            p                .                                 (98)
+                                              µ0 (1)   µ1 (1)               µ0 (1)µ0 (2)
+Hence,                                                  s               s
+                                                            µ0 (i)           µ0 (i + 1)
+                                                                   =                    .                                     (99)
+                                                            µ0 (1)            µ0 (2)
+                                                         µ0 (2)
+So, for any i ∈ N∗ , by denoting p = 1 −                 µ0 (1) ,
+
+                                                    µ0 (i + 1)   µ0 (2)
+                                                               =        = 1 − p.                                             (100)
+                                                      µ0 (i)     µ0 (1)
+
+
+
+   In this particular case,
+
+Lemma 35. Let p ∈ (0, 1) and let µ0 be a geometrical law of success parameter p. For any ∆ ∈ N, take
+µ∆ = µ0 . Let’s define the front line (Fn )n∈N as in Section 2.1. In this case, the front line (Fn )n∈N is a
+Markov chain on BL .
+
+Proof. It is not difficult to see and check that the Markov kernel M = (Mb,c )b,c∈BL is the following one:
+for any b = (bi )i∈Z/2LZ ∈ BL , for any c = (ci )i∈Z/2LZ ∈ BL ,
+                 Y                          Y                         Y
+    Mb,c =                   1bi =ci                    1bi =ci                   ((1 − p)1ci =1=−ci+1 + p1ci =−1=−ci+1 ).   (101)
+             i:bi =bi+1 =1             i:bi =bi−1 =−1             i:bi =1=−bi+1
+
+In words, nothing changes except on local maxima. Each local maximum becomes a local minimum
+independently with probability p.
+
+   The Markov chain (Fn )n∈N is ergodic and its invariant measure is
+
+
+
+
+                                                                        39
+Proposition 36. Let µ0 be a geometrical law of success parameter p ∈ (0, 1) and take µ∆ = µ0 for any
+∆ ∈ N. The invariant law νL of the LPP with parameter µ is, for any b ∈ BL ,
+                                                                1     1
+                                                     νL (b) =                                             (102)
+                                                                Z (1 − p)kb
+           X          1
+with Z =                    .
+                  (1 − p)kb
+           b∈BL
+
+Proof. It is a result known in the folklore of LPP. In Annex 8, we deduce it as a corollary of Theorem 15.
+
+
+   When p → 0, we obtain the uniform measure on BL . This suggests the following proposition:
+
+Proposition 37. Let µ0 be an exponential law of parameter λ ∈ (0, ∞) and take µ∆ = µ0 for any
+∆ ∈ N. The invariant law νL of the LPP with parameter µ is the uniform law on BL .
+
+Proof. It is also a very well-known result about LPP on cylinders. A simple way to prove it is to remark
+that: for any b with k local maxima (and k local minima), during a short period of time dn,
+
+   • if Fn = b, it goes out of b with probability kλdn + o(dn) and
+
+   • if Fn 6= b, then there is k ways to become b (it corresponds to the k bridges where one and only
+     one of the minimum local of b is a maximum local), and so under the uniform measure on BL , the
+     probability for Fn+dn to be b is kλdn + o(dn).
+
+6.2    Classical edge-LPP
+In this section, we just want to prove that the classical edge-LPP is just a particular case of the GLPP.
+
+Lemma 38. Let µ ∈ P (N∗ ). The “classical directed edge-LPP” with weight law µ on edges is the GLPP
+with parameter (µ∆ )∆∈N where, for any ∆ ∈ N, any i ∈ N∗ ,
+                                                 i−1
+                                                 X                   i−1+∆
+                                                                      X
+                          µ∆ (i) = µ(i + ∆)            µ(j) + µ(i)           µ(j) + µ(i)µ(i + ∆).         (103)
+                                                 j=1                  j=1
+
+Proof. Let’s suppose that (i, j) arrived at time a and (i + 2, j) arrived at time b = a + ∆. Then,
+(i + 1, j + 1) arrives at time t = max(a + ζ1 , a + ∆ + ζ2 ) where (ζ1 , ζ2 ) are i.i.d. with law µ. Now suppose
+that t could be rewritten as a + ∆ + ζ where ζ ∼ µ∆ . Hence,
+
+            µ∆ (i) = P (ζ = i)
+           =P (a + ∆ + i = a + ζ1 > a + ∆ + ζ2 ) + P (a + ∆ + i = a + ∆ + ζ2 > a + ζ1 )
+                  + P (a + ∆ + i = a + ∆ + ζ2 = a + ζ1 )
+           =P (ζ1 = i + ∆ and ζ2 < i) + P (ζ1 < i + ∆ and ζ2 = i) + P (ζ1 = i + ∆ and ζ2 = i)
+                        i−1
+                        X                     i−1+∆
+                                               X
+           =µ(i + ∆)            µ(j) + µ(i)           µ(j) + µ(i)µ(i + ∆).
+                         j=1                   j=1
+
+   It seems that there does not exist an integrable model of classical directed edge-LPP via our methods.
+
+
+                                                                40
+6.3    GLPP on the quarter-plane
+In this section, we make a few comments and remarks about the difference between the LPP on the
+quarter-plane and the GLPP on the quarter-plane.
+    We give first a formal definition of the GLPP on the quarter-plane. It is the same as the one given
+in the introduction but with a translation by the vector (1, 1).
+    Let (µ∆ )∆∈N ∈ P (N∗ )N . To each cell (x, y) ∈ N2 , we associate a number τ ((x, y)) such that
+   • τ ((x, 0)) = 0 for any x ∈ N,
+   • τ ((0, y)) = 0 for any y ∈ N,
+   • τ ((x, y)) = max( τ ((x, y − 1)) , τ ((x − 1, y)) ) + ξ(x,y) for any (x, y) ∈ (N∗ )2
+                                                
+where ξ(x,y) ∼ µ|τ (x,y−1)−τ (x−1,y)| and ξ(x,y) (x,y)∈C are independent.
+                                                         L
+    As before, we could be interested in the study of the curve Fn that splits {z ∈ (N∗ )2 : T (z) ≤ n}
+and {z ∈ (N∗ )2 : T (z) > n}, and, in particular, by its asymptotic shape when n → ∞.
+    Contrary to the classical case (see Theorem 3), in GLPP, in most cases, the superadditive property
+of (τ (z))z∈N2 does not hold. But we could obtain it in some special (and restrictive?) cases:
+Proposition 39. Let µ = (µ∆ )∆∈N ∈ P (N∗ )N . If, the following condition holds
+   Cond 7: for any ∆ ∈ N,
+                                  µ∆ ([0, n]) ≤ µ∆+1 ([0, n]) ≤ µ∆ ([0, n + 1]),                            (104)
+   then, for any z1 , z2 ∈ N2 ,
+                                        τ (z1 + z2 ) ≥ τ (z1 ) + τ (z2 ) a.s.                               (105)
+Remark 40. Before to do the proof, we define a GLPP on the quarter-plane with boundary condition
+ω = (ωi )i∈Z by taking τ ((x, 0)) = ωx for any x ∈ N and τ ((0, y)) = ω−y for any y ∈ N in the definition
+above. In this case, we denote by (τω (z))z∈N2 , the arrival times of squares, and we keep τ (z) for τ0Z (z).
+Proof. Obviously, τ (z1 + z2 ) = τ (z1 ) + (τ (z1 + z2 ) − τ (z1 )) = τ (z1 ) + τω (z2 ) where ω = (ωi )i∈Z with
+                                        (
+                                          τ (z1 + (i, 0)) − τ (z1 )     if i ≥ 0,
+                                 ωi =                                                                        (106)
+                                          τ (z1 + (0, −i)) − τ (z1 ) if i ≤ 0.
+   Now, to obtain the superadditivity property, we prove the following lemma
+Lemma 41. Let µ = (µ∆ )∆∈N ∈ P (N∗ )N be such that Cond 7 holds, and let (ωi )i∈Z ∈ NZ be any
+sequence that decreases on (−∞, 0] ∩ Z and increases on [0, ∞) ∩ Z. Then, for any z ∈ N2 , τω (z) ≥ τ (z)
+(stochastically).
+Proof. The proof is done by induction. First, for any z = (0, y) or z = (x, 0), τ (z) = 0 ≤ τω (z). Now
+take z = (x + 1, y + 1) with (x, y) ∈ N2 ,
+                               τω (z) = max(τω ((x, y + 1)), τω ((x + 1, y))) + ξz                          (107)
+with ξz ∼ µ|τω ((x,y+1))−τω ((x+1,y))| .
+   Now, by induction, we know that τω ((x, y + 1)) = τ ((x, y + 1) + a and τω ((x + 1, y)) = τ ((x + 1, y) + b
+with a, b ≥ 0. Hence,
+                           τω (z) = max(τ ((x, y + 1)) + a, τ ((x + 1, y)) + b) + ξz .                      (108)
+    Now, we have to split into 4 cases, but only 2 by symmetry (we suppose that τ ((x, y + 1)) ≥
+τ ((x + 1, y)), the case τ ((x, y + 1)) ≤ τ ((x + 1, y)) is similar).
+
+                                                         41
+   • If max(τ ((x, y + 1)) + a, τ ((x + 1, y)) + b) = τ ((x, y + 1)) + a, then
+                                τω (z) = max(τ ((x, y + 1)), τ ((x + 1, y))) + (a + ξz ).                      (109)
+      In that case, we have to prove that a+ξz is stochastically greater than ξ˜z where ξ˜z ∼ µτ ((x,y+1))−τ ((x+1,y) ,
+      that is: for any i,
+                                                    
+                                           P ξ˜z ≤ i ≥ P (a + ξz ≤ i)
+                             µτ ((x,y+1))−τ ((x+1,y) ([0, i]) ≥ µτω ((x,y+1))−τω ((x+1,y) ([0, i − a])
+                        µτ ((x,y+1))−τ ((x+1,y) ([0, i + a]) ≥ µτ ((x,y+1))−τ ((x+1,y)+(a−b) ([0, i]).
+        – If a − b = 0, it is obvious because a ≥ 0.
+        – If a − b < 0, we use (b − a) times the left size of Cond 7, to get that
+                         µτ ((x,y+1))−τ ((x+1,y) ([0, i + a]) ≥ µτ ((x,y+1))−τ ((x+1,y)+(a−b) ([0, i + a])     (110)
+          and we conclude as in the case a − b = 0.
+        – If a − b > 0, then we use (a − b) times the right size of Cond 7 to get that
+                         µτ ((x,y+1))−τ ((x+1,y) ([0, i + a]) ≥ µτ ((x,y+1))−τ ((x+1,y)+(a−b) ([0, i + b])     (111)
+           and we conclude as in the case a − b = 0 using the fact that b ≥ 0.
+   • If max(τ ((x, y + 1)) + a, τ ((x + 1, y)) + b) = τ ((x + 1, y)) + b = τ ((x, y + 1)) + (b − a), then
+                            τω (z) = max(τ ((x, y + 1)), τ ((x + 1, y))) + ((b − a) + ξz ).                    (112)
+      In that case, we have to prove that, (b − a) + ξz is stochastically greater than ξ˜z where ξ˜z ∼
+      µτ ((x,y+1))−τ ((x+1,y) , that is, for any i,
+                                                        
+                                                P ξ˜z ≤ i ≥ P ((b − a) + ξz ≤ i)
+                             µτ ((x,y+1))−τ ((x+1,y) ([0, i]) ≥ µτω ((x,y+1))−τω ((x+1,y) ([0, i − (b − a)])
+                  µτ ((x,y+1))−τ ((x+1,y) ([0, i + (b − a)]) ≥ µτ ((x,y+1))−τ ((x+1,y)+(b−a) ([0, i]).
+      The last condition is obtained by applying the right size of Cond 7 (b − a) times.
+That permits to conclude, that, for any z ∈ N2 , τω (z) ≥ τ (z) (stochastically).
+   So, by this lemma, we find that
+                                         τ (z1 + z2 ) ≥ τ (z1 ) + τ (z2 ) a.s.                                 (113)
+The “almost sure” is obtainable by choosing a good coupling between ξz and ξ˜z . We can use the most
+naive one: let U be uniform on [0, 1], ξz = F −1 (U ) and ξ˜z = F̃ −1 (U ) where F and F̃ are the cumulative
+distribution function of ξz and ξ˜z .
+    Hence, we get the superadditivity property.
+    To conclude this section, we present three simulations of GLPP on the quarter-plane. In any case,
+we are under the integrability condition Cond 1 and we choose µ0 is a Poisson law, a geometrical law
+(classical LPP), and a Zeta law of parameter α > 2 (i.e. P (i) = Z1 i1α ). See Figure 10.
+    We can remark that all the three lines seem asymptotically more or less concave. When µ0 is a
+Poisson law, it is easy to prove the left size in Cond 7, we try to check the right size, but it’s still open.
+When µ0 is a Zeta law, the line seems to be straight. Moreover, when µ0 is a Zeta law, the left size
+in Cond 7 does not hold.
+
+                                                          42
+Figure 10: Simulation of the GLPP on the quarter-plane under integrability condition when, from left
+to right, µ0 is a Poisson law of parameter 1 (left), geometrical law of parameter 0.75 (middle) and Zeta
+law of parameter 6 (right). The growth model is represented at time 1000 in a 1000 × 1000 box.
+
+
+7    Open questions
+To conclude this article, we would like to give some interesting directions and open questions about this
+new model of LPP.
+
+    • The first one is to determine the asymptotic of νL when L → ∞, firstly when the model is
+      integrable and, maybe after, for any parameter µ ∈ P (N∗ )N . This could be interesting to know if
+      these GLPP converge all to the Brownian bridges (as we can deduce from Propositions 36 and 37
+      for integrable LPP on the cylinders) or not.
+
+    • The second one is to determine the asymptotic shapes of the front line when we study integrable
+      GLPP on the quarter-plane. That is done when µ0 is an exponential law or a geometrical law [51,
+      25]. But we could ask what happens for any other values of µ0 . In Figure 10, we simulate the
+      case where µ0 is a Poisson law and when µ0 is a Zeta law. In the Zeta law case, the asymptotic
+      shape seems to be a straight line.
+
+    • Another interesting question is to ask about the invariant laws invariant by translation when we
+      consider the LPP on the half-plane. For now, we can describe, as said in Remark 27, some of
+      them, that are parameterised by α ∈ R∗+ . Probably, they are the only ones, but we are not able
+      to prove it due to a lack of ergodicity results. So, more works should be done about ergodicity of
+      PCA or just about ergodicity of these models of GLPP on the half-plane.
+
+    • Moreover, this kind of generalisation could be done for the directed First Passage Percolation,
+      we just need to replace the max by the min in the definition of PCA. Unfortunately, none of
+      these new models is integrable. Also, if we use PCA of memory 2 (see [22]) we can model First
+      Passage Percolation on the triangular lattice and can probably define some new and interesting
+      generalisations, but none of them could be integrable via our methods.
+
+    • Finally, what we have done could be done maybe for other functions f (a, b) different of f (a, b) =
+      |a − b|. The approach should not be too different, but we are not sure about the physical interest
+      and meaning of doing it.
+
+
+                                                   43
+Acknowledgement
+I am very grateful to Nathanaël Enriquez, Jean-François Marckert and Irène Marcovici. Their comments
+and suggestions have been of great benefit. I am also very grateful to the Laboratoire Mathématiques
+d’Orsay for the support and supply.
+
+
+References
+ [1] David Aldous and Persi Diaconis. Hammersley’s interacting particle process and longest increasing
+     subsequences. Probability theory and related fields, 103(2):199–213, 1995.
+ [2] Jinho Baik. Limiting distribution of last passage percolation models. arXiv preprint math/0310347,
+     2003.
+ [3] Jinho Baik, Guillaume Barraquand, Ivan Corwin, and Toufic Suidan. Pfaffian schur processes and
+     last passage percolation in a half-quadrant. The Annals of Probability, 46(6):3015–3089, 2018.
+ [4] Jinho Baik, Percy Deift, Ken TR McLaughlin, Peter Miller, and Xin Zhou. Optimal tail estimates
+     for directed last passage site percolation with geometric random variables. Advances in Theoretical
+     and Mathematical Physics, 5(6):1207–1250, 2001.
+ [5] Jinho Baik, Patrik L Ferrari, and Sandrine Péché. Limit process of stationary TASEP near the
+     characteristic line. Communications on Pure and Applied Mathematics: A Journal Issued by the
+     Courant Institute of Mathematical Sciences, 63(8):1017–1070, 2010.
+ [6] Jinho Baik and Zhipeng Liu. TASEP on a ring in sub-relaxation time scale. Journal of Statistical
+     Physics, 165(6):1051–1085, 2016.
+ [7] Jinho Baik and Zhipeng Liu. Fluctuations of TASEP on a ring in relaxation time scale. Commu-
+     nications on Pure and Applied Mathematics, 71(4):747–813, 2018.
+ [8] Jinho Baik and Zhipeng Liu. Multipoint distribution of periodic TASEP. Journal of the American
+     Mathematical Society, 32(3):609–674, 2019.
+ [9] Jinho Baik and Zhipeng Liu. Periodic TASEP with general initial conditions. arXiv preprint
+     arXiv:1912.10143, 2019.
+[10] Jinho Baik and Eric M Rains. Limiting distributions for a polynuclear growth model with external
+     sources. Journal of Statistical Physics, 100(3-4):523–541, 2000.
+[11] Jinho Baik and Eric M Rains. Algebraic aspects of increasing subsequences. Duke Mathematical
+     Journal, 109(1):1–65, 2001.
+[12] Jinho Baik and Eric M Rains. The asymptotics of monotone subsequences of involutions. Duke
+     Mathematical Journal, 109(2):205–281, 2001.
+[13] Jinho Baik and Eric M Rains. Symmetrized random permutations. Random matrix models and
+     their applications, 40:1–19, 2001.
+[14] Anne-Laure Basdevant, Nathanaël Enriquez, Lucas Gerin, and Jean-Baptiste Gouéré. Discrete
+     Hammersley’s Lines with sources and sinks. ALEA : Latin American Journal of Probability and
+     Mathematical Statistics, 13(1):33–52, 2016.
+
+                                                  44
+[15] Y. K. Belyaev, Y. I. Gromak, and V. A. Malyshev. Invariant random boolean fields. Mathematical
+     Notes of the Academy of Sciences of the USSR, 6(5):792–799, 1969.
+
+[16] Dan Betea, Jérémie Bouttier, Peter Nejjar, and Mirjana Vuletić. The free boundary schur process
+     and applications i. In Annales Henri Poincaré, volume 19, pages 3663–3742. Springer, 2018.
+
+[17] Dan Betea, Patrik L Ferrari, and Alessandra Occelli. Stationary half-space last passage percolation.
+     arXiv preprint arXiv:1905.08582, 2019.
+
+[18] Pierre Brémaud. Markov chains: Gibbs fields, Monte Carlo simulation, and queues, volume 31.
+     Springer Science & Business Media, 2013.
+
+[19] Ana Bušić, Jean Mairesse, and Irène Marcovici. Probabilistic cellular automata, invariant measures,
+     and perfect sampling. Advances in Applied Probability, 45(4):960–980, 2013.
+
+[20] Jérôme Casse. Probabilistic cellular automata with general alphabets possessing a markov chain
+     as an invariant distribution. Advances in Applied Probability, 48(2):369–391, 2016.
+
+[21] Jérôme Casse and Jean-François Marckert. Markovianity of the invariant distribution of proba-
+     bilistic cellular automata on the line. Stochastic processes and their applications, 125(9):3458–3483,
+     2015.
+
+[22] Jérôme Casse and Irène Marcovici. Probabilistic cellular automata with memory two: invariant
+     laws and multidirectional reversibility. arXiv preprint arXiv:1710.05490, 2017.
+
+[23] Eric Cator, Piet Groeneboom, et al. Hammersley’s process with sources and sinks. The Annals of
+     Probability, 33(3):879–903, 2005.
+
+[24] Eric Cator, Piet Groeneboom, et al. Second class particles and cube root asymptotics for hammer-
+     sley’s process. The Annals of Probability, 34(4):1273–1295, 2006.
+
+[25] H Cohn, JG Propp, and ND Elkies. Local statistics for random domino tilings of the aztec diamond.
+     Duke Math. J., 85(math. CO/0008243):117–166, 1996.
+
+[26] Ivan Corwin. The Kardar-Parisi-Zhang equation and universality class. Random matrices: Theory
+     and applications, 1(01):1130001, 2012.
+
+[27] Ivan Corwin. Exactly solving the KPZ equation. arXiv preprint arXiv:1804.05721, 2018.
+
+[28] Paolo Dai Pra, Pierre-Yves Louis, and Sylvie Rœlly. Stationary measures and phase transition for
+     a class of probabilistic cellular automata. ESAIM: Probability and Statistics, 6:89–104, 2002.
+
+[29] R. L. Dobrushin, V. I. Kryukov, and A. L. Toom. Stochastic cellular systems: ergodicity, memory,
+     morphogenesis. Manchester University Press, 1990.
+
+[30] Douglas Down, Sean P Meyn, and Richard L Tweedie. Exponential and uniform ergodicity of
+     markov processes. The Annals of Probability, pages 1671–1691, 1995.
+
+[31] Patrik L Ferrari. Polynuclear growth on a flat substrate and edge scaling of goe eigenvalues.
+     Communications in mathematical physics, 252(1-3):77–109, 2004.
+
+[32] Martin Hairer. Solving the kpz equation. Annals of Mathematics, pages 559–664, 2013.
+
+
+                                                    45
+[33] T Imamura and T Sasamoto. Polynuclear growth model with external source and random matrix
+     model with deterministic source. Physical Review E, 71(4):041606, 2005.
+
+[34] Takashi Imamura and Tomohiro Sasamoto. Fluctuations of the one-dimensional polynuclear growth
+     model with external sources. Nuclear Physics B, 699(3):503–544, 2004.
+
+[35] Kurt Johansson. Shape fluctuations and random matrices. Communications in mathematical
+     physics, 209(2):437–476, 2000.
+
+[36] Kurt Johansson. Discrete polynuclear growth and determinantal processes. Communications in
+     Mathematical Physics, 242(1-2):277–329, 2003.
+
+[37] Kurt Johansson. The long ans short time asymptotics of the two-time distribution in local random
+     growth. arXiv preprint arXiv:1904.08195, 2019.
+
+[38] Kurt Johansson. The two-time distribution in geometric last-passage percolation. Probability
+     Theory and Related Fields, 175(3-4):849–895, 2019.
+
+[39] Kurt Johansson and Mustazee Rahman. Multi-time distribution in discrete polynuclear growth.
+     arXiv preprint arXiv:1906.01053, 2019.
+
+[40] Mehran Kardar, Giorgio Parisi, and Yi-Cheng Zhang. Dynamic scaling of growing interfaces.
+     Physical Review Letters, 56(9):889, 1986.
+
+[41] John Frank Charles Kingman. Subadditive ergodic theory. The annals of Probability, 1(6):883–899,
+     1973.
+
+[42] Zhipeng Liu. Height fluctuations of stationary TASEP on a ring in relaxation time scale. In Annales
+     de l’Institut Henri Poincaré, Probabilités et Statistiques, volume 54, pages 1031–1057. Institut Henri
+     Poincaré, 2018.
+
+[43] Zhipeng Liu. Multi-time distribution of TASEP. arXiv preprint arXiv:1907.09876, 2019.
+
+[44] James B. Martin. Last-passage percolation with general weight distribution. Markov Process.
+     Related Fields, 12(2):273–299, 2006.
+
+[45] Sean P Meyn and Richard L Tweedie. Stability of markovian processes i: Criteria for discrete-time
+     chains. Advances in Applied Probability, 24(3):542–574, 1992.
+
+[46] Sean P Meyn and Richard L Tweedie. Stability of markovian processes ii: Continuous-time pro-
+     cesses and sampled chains. Advances in Applied Probability, 25(3):487–517, 1993.
+
+[47] Sean P Meyn and Richard L Tweedie. Stability of markovian processes iii: Foster-Lyapunov criteria
+     for continuous-time processes. Advances in Applied Probability, 25(3):518–548, 1993.
+
+[48] Alessandra Occelli. KPZ Universality for Last Passage Percolation models. PhD thesis, Universität
+     Bonn, 2019.
+
+[49] Michael Prähofer and Herbert Spohn. Scale invariance of the PNG droplet and the Airy process.
+     Journal of statistical physics, 108(5-6):1071–1106, 2002.
+
+[50] Jeremy Quastel. Introduction to KPZ. Current developments in mathematics, 2011(1), 2011.
+
+
+                                                     46
+[51] Hermann Rost. Non-equilibrium behaviour of a many particle process: Density profile and local
+     equilibria. Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete, 58(1):41–53, 1981.
+
+[52] T Sasamoto and T Imamura. Fluctuations of the one-dimensional polynuclear growth model in
+     half-space. Journal of statistical physics, 115(3-4):749–803, 2004.
+
+[53] Timo Seppäläinen. Lecture notes on the corner growth model. Unpublished notes, 2009.
+
+[54] Timo Seppäläinen et al. Increasing sequences of independent points on the planar lattice. The
+     Annals of Applied Probability, 7(4):886–898, 1997.
+
+[55] N. B. Vasilyev. Bernoulli and Markov stationary measures in discrete local interactions. In Devel-
+     opments in statistics, Vol. 1, pages 99–112. Academic Press, New York, 1978.
+
+
+8    Annex
+                                                                                                                   P
+In this annex, we give a proof of Proposition 36 as a corollary of Theorem 15, i.e. we compute                         t∈Tb   W(b,t)
+as given in (28) for the LPP case.
+
+Proof of Proposition 36. Because Cond 2 holds with α = 1 − p, we know that the invariant probability
+measure νL is unique.
+   First, we compute ν̃L that is, according to a multiplicative constant,
+                                                                                                
+              Y q                                Y         Xp                    q
+ W(b,t) =            p(1 − p)|ti+1 −ti |−1                    p(1 − p)s+ti −1 p(1 − p)s+ti+1 −1 
+                i:bi =bi+1                                   i:bi =1,bi+1 =−1     s≥1
+                                                                                                                
+                                       Y             |ti+1 −ti |               Y                ti +ti+1 X
+        = pL (1 − p)−L                                                                                   (1 − p)s 
+                                                 p                                          p
+                                                  1−p                                      1−p
+                                    i:bi =bi+1                           i:bi =1,bi+1 =−1               s≥1
+                                                                                                         
+                       L
+                                                                                             ti +ti+1 1 − p
+            
+                 p                  Y        p    |ti+1 −ti |               Y           p
+        =                                    1−p                                      1−p                
+                1−p                                                                                     p
+                                i:bi =bi+1                          i:bi =1,bi+1 =−1
+                       L              card{i:bi =1,bi+1 =−1}
+                                1−p
+            
+                 p
+        =
+                1−p              p
+                                                                                   
+                   Y         p   |ti+1 −ti |                Y            p   ti +ti+1
+                             1−p                                       1−p         .
+                i:bi =bi+1                            i:bi =1,bi+1 =−1
+
+Now, for any b ∈ BL , to find νL (b), we have to sum on t = (ti ) ∈ Tb . Before to do it, let us introduce
+some few notations about the local maxima and minima of bridges. First, for any bridge b, we say that
+i + 1/2 (shorted in i in the following) is a local minimum if bi = −1 and bi+1 = 1 and a local maximum
+if bi = 1 and bi+1 = −1. Because b is a bridge, the number kb (rewritten k when confusion on b could
+not occur) of local maxima is equal to the number of local minima
+
+                               kb = card {i : bi = −1, bi = 1} = card {i : bi = 1, bi = −1} .                                 (114)
+
+In addition, we denote by (m1 , . . . , mk ) the sequence of the positions of local min and (M1 , . . . , Mk ) the
+sequence of the position of local max such that m1 < M1 < m2 < · · · < Mk < m1 + 2L. In those terms,
+
+
+                                                                     47
+W(b,t) rewrites as
+                                   L             k
+                                                k Y                                    k
+                                          1−p
+                         
+                              p                         p   tM −tml +1 p   tM +1 −tml+1 Y p    tM +tMl +1
+            W(b,t) =                                     1−p l          1−p l               1−p l
+                             1−p           p
+                                                  l=1                                     l=1
+                                   L        k
+                                          1−p kY
+                         
+                              p
+                     =                           (1 − p)tMl (1 − p)tMl +1 (1 − p)−tml .
+                             1−p           p
+                                                  l=1
+
+To write the last line, we use the fact that tml +1 = tml . Now, W(b,t) depends only on values of t around
+local minima and local maxima. But, be careful, we have constraints on them induced by the constraints
+given in Tb , see (71). They are, for any l ∈ Z/kZ,
+
+    1. tml = tml +1 ,
+
+    2. tMl ≥ tml +1 + (Ml − ml − 1) if Ml > ml + 1,
+
+    3. tMl = tml +1 if Ml = ml + 1 (i.e. bml +2 = −1),
+
+    4. tMl +1 ≥ tml+1 + (ml+1 − Ml − 1) if ml+1 > Ml + 1,
+
+    5. tMl +1 = tml+1 if Ml + 1 = ml+1 (i.e. bml+1 −1 = 1).
+
+Now, we sum on (ti ) that are not local extrema. In the following, we consider Ml and ml + 1, but the
+reasoning is the same for Ml + 1 and ml+1 . For that, we need to enumerate the number of increasing
+sequences of length Ml − ml in [tMl , tml +1 ] ∩ Z:
+
+     • if Ml − ml = 1, then we need that tMl = tml +1 that is the constraint 3,
+
+     • if Ml − ml = 2, then we have 1 sequence that is (tml +1 , tMl ),
+                                                     t −tml +1 −1         t −tml +1 −1
+     • if Ml − ml = k (with k ≥ 3), then we have Ml k−2               = MMl −m           sequences, indeed we
+                                                                              l   l −2
+       just have to choose k − 2 numbers in the set {tml +1 + 1, . . . , tMl − 1} of cardinal tMl − tml +1 − 1.
+                   t −tml +1 −1
+       Note that MMl −m   −2
+                                 = 1 if Ml − nl = 2.
+                              l    l
+
+
+Now we sum on (ti ) such that i ∈
+                                / E = {M1 , M1 + 1, . . . , Mk , Mk + 1, m1 , m1 + 1, . . . , mk , mk + 1},
+                             L          k
+                                   1−p kY                                                         tMl − tml +1 − 1
+                                                                                                                           
+ X                        p                               −tml                    tMl                                      tMl
+          W(b,t) =                               (1 − p)        1Ml =ml +1 (1 − p) + 1Ml >ml +1                    (1 − p)
+                         1−p        p                                                                Ml − m l − 2
+ti :i∈E
+     /                                       l=1
+                                                                         tMl +1 − tml+1 − 1
+                                                                                                        
+                                                  tMl +1                                            tMl +1
+                            1ml+1 =Ml +1 (1 − p)         + 1ml+1 >Ml +1                     (1 − p)          .
+                                                                           ml+1 − Ml − 2
+
+     Now, we sum on (tMl )1≤l≤k and (tMl +1 )1≤l≤k , for that, we need the following lemma:
+Lemma 42. For any k ∈ N∗ , for any q ∈ (0, 1),
+                                                  ∞                            k
+                                                      i−1
+                                                                     
+                                                  X
+                                                                 i         q
+                                                                q =                  .                          (115)
+                                                          k−1             1−q
+                                                   i=k
+
+Proof. The proof is done in Section 8.1 just after this one.
+
+
+                                                                48
+    And, so, if Ml > ml + 1,
+               ∞                                                                      ∞
+                          tMl − tml +1 − 1                                                          u−1
+              X                                                                     X                     
+                                            (1 − p)tMl =                                                      (1 − p)u+tml +1
+                             Ml − ml − 2                                                        M l − ml − 2
+        tMl =tml +1 +Ml −ml −1                                                   u=Ml −ml −1
+                                                                                           Ml −ml −1
+                                                                                     1−p
+                                                                                 
+                                                                             =                           (1 − p)tml +1 .
+                                                                                      p
+
+Note that if Ml = ml + 1, we obtain (1 − p)tml +1 = (1 − p)tML . So, after the sum on (tMl )1≤l≤k and
+(tMl +1 )1≤l≤k , we obtain
+                                 L 
+                                      1−p k
+                                        
+       X                      p
+                  W(b,t) =
+                             1−p       p
+ ti :i∈{m
+      /   l :1≤l≤k}
+
+                                    k                                Ml −ml −1                               ml+1 −Ml −1
+                                                              1−p                                       1−p
+                                                                                                   
+                                                                                            tml+1
+                                                                                                                             (1 − p)tml+1 .
+                                    Y
+                                                   −tml
+                                           (1 − p)                                (1 − p)
+                                                               p                                         p
+                                     l=1
+
+We recall once again that tml = tml +1 , so
+                                            L              k
+                                                          k Y                             ml+1 −ml −2
+                                                   1−p                               1−p
+                                                                                
+      X                              p
+                     W(b,t) =                                       (1 − p)tml
+                                    1−p             p                                 p
+ti :i∈{m
+     /   l :1≤l≤k}                                            l=1
+                                            L           k           −2k                                                   k
+                                                                                        (m1 +2L−mk )+(mk −mk−1 )+···+(m2 −m1 ) Y
+                                                   1−p            1−p             1−p
+                                
+                                     p
+                           =                                                                                                                  (1 − p)tml
+                                    1−p             p              p               p
+                                                                                                                                        l=1
+                                            L           k           −2k              k
+                                                   1−p            1−p             1 − p 2L Y
+                                                                                      
+                                     p
+                           =                                                                 (1 − p)tml
+                                    1−p             p              p                p
+                                                                                               l=1
+
+
+
+    Now, we sum on (tml )1≤l≤k to find
+                                                                       k  k
+                                                       1           p        1        1
+                                              νL (b) =                          =          .                                          (116)
+                                                       Z          1−p       p     (1 − p)k
+
+8.1     Proof of Lemma 42
+In this annex, we prove Lemma 42. First, we need to prove the following lemma on sums of binomials.
+Lemma 43. For any n, k ∈ N such that k ≤ n,
+                                      n          
+                                     X    j    n+1
+                                            =        .                                                                                (117)
+                                          k     k+1
+                                                           j=k
+
+Proof. It is proved by induction on n. If n = 0 (and so k = 0), it is 00 = 1 = 11 . Now, take n ≥ 0. If
+                                                                                
+
+k = n + 1, it is n+1      n+2
+                            
+                 n+1 = n+2 . Now, take any k ≤ n, by induction hypothesis and Pascal’s rule,
+
+                         n+1
+                         X                n                             
+                                j           X  j        n+1    n+1     n+1    n+2
+                                        =            +       =       +      =       .                                                 (118)
+                                k                  k     k      k+1     k      k+1
+                         j=k                j=k
+
+
+                                                                        49
+   Now Lemma 42 is a corollary of Lemma 43.
+
+Proof of Lemma 42. It is proved by induction on k. If k = 1, the sum is
+                                   ∞          ∞
+                                       i−1 i X i
+                                          
+                                   X                  q
+                                           q =   q =     .                              (119)
+                                        0            1−q
+                                    i=1                i=1
+
+   Now, we suppose that k ≥ 1, then, by induction and Lemma 43,
+                                        
+                       k+1       ∞           ∞         ! X  ∞ X  ∞ 
+                                                    −                     −
+                                                                              
+                    q            X
+                                       j
+                                             X    i   1   i             i    1
+                             =      q                  q =                    q i+j   (120)
+                  1−q                             k−1                   k−1
+                                 j=1         i=k              i=k j=1
+                                 ∞         l−1               ∞
+                                                        !
+                                X          X m−1
+                                                           X l − 1
+                                       l
+                             =       q                     =     ql         .
+                                                 k−1                  k
+                                 l=k+1     m=k               l=k+1
+
+
+
+
+                                                  50
+

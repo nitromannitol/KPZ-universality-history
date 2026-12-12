@@ -1,0 +1,138 @@
+\section{An upper bound at one integer}\label{sec:mass}
+
+Let a word have duration $t\geq1$ and put $n=w(t;p)$. Take finite nonempty lists $\cI,\cJ$ of sites at stations $|j(l)|\leq Bn$ and $|j(k)-vt|\leq Bn$, respectively, with $B\geq1$. As usual allow common station translations. Give them integer offsets $a_l,b_k$ and write
+\begin{align}
+ V(u)&=\min_{l\in\cI,k\in\cJ}(a_l+C_{0,u}(l,k)+b_k)\,,\qquad V=V(t)\,,\label{eq:V}\\
+ A&=\min_l(a_l+\lambda j(l))\,,\qquad
+ D=\min_k(b_k-\lambda j(k))\,,\qquad m_*=rt+A+D\,.\label{eq:Vcenter}
+\end{align}
+All lists and offsets are deterministic, or fixed by conditioning on information independent of the word. The letter $D$ without a station subscript here denotes a minimum of offsets.
+
+\begin{prop}\label{pr:mass}
+For some $C,H_0<\infty$, uniformly over $t,B$ and all such data and integers $m$,
+\begin{equation}\label{eq:mass}
+ \Prob\{V=m\}\leq C B^{H_0}/\sqrt n\,.
+\end{equation}
+Consequently for real offsets, real $y$ and $d\geq0$,
+\begin{equation}\label{eq:massshort}
+ \Prob\{|V-y|\leq d\sqrt n\}\leq C B^{H_0}(d+1/\sqrt n)\,.
+\end{equation}
+\end{prop}
+
+The second assertion follows by rounding the two sets of offsets separately, which changes the minimum by at most two. The proof of \eqref{eq:mass} uses the distribution function of the time at which the minimum reaches $m+1$. We first show that it cannot be too small at a slightly earlier time. We then erase one column of the departure array to compare two successive integer levels. In this section and the next, all estimates are valid in either order of the rates.
+
+\subsection{A simultaneous high event}
+There is an exponent $H\geq2$ such that, for $R\geq2$ and $t\geq C R^H$,
+\begin{equation}\label{eq:high}
+ \Prob\{ E_{0,t}(l,k)\geq R\sqrt n\ \text{for every }l\text{ with }|j(l)|\leq Rn
+                         \text{ and every }k\}
+ \geq\exp(-C R^H)\,.
+\end{equation}
+To see this, divide the word into $M=\lceil C_1 R^2\rceil$ equal intervals of duration $h=t/M$, with $n'=w(h;p)\geq c n/M$ by \eqref{eq:growth}. Take $C_1$ large so $M\sqrt{n'}\geq R\sqrt n$, and $H,C$ sufficiently large that \eqref{eq:fast} applies with $F=2$ on each interval.
+
+Use the original coordinate \eqref{eq:moving} at duration $t$. With probability at least $1/2$ every path starting in $|x|\leq R$ and having some position with $|x|\geq C_2 R^2$ at a subdivision time, including the end, has charge at least $R\sqrt n$. Indeed \eqref{eq:diameter} gives this by choosing $C_2$ large and bounding $X$ by a fixed large constant. This event is increasing under insertion of opportunities, since it is a set of lower bounds on sums of extended costs with prescribed sites at the cuts. On each short interval require every path with output in $|x|\leq C_2 R^2$ to have charge at least $\sqrt{n'}$. Cover the output stations by at most $C R^2 M$ translates of intervals of $n'+1$ stations. Each requirement on such an interval has probability bounded below by a constant by the flat comparison following \eqref{eq:fast}, and is increasing. Hence by positive association, with the countable intersections obtained by finite exhaustion, all these events hold together with probability at least $\exp(-C R^2 M^2)$. Summing charges gives \eqref{eq:high} after enlarging $H$.
+
+\subsection{Reduction of the levels}
+Take a common $H\geq2$ in \eqref{eq:high} and Proposition~\ref{pr:kernel}. Choose $0<\nu<\min(\zeta/4,1/(10H))$. We may assume $t$ large and $B\leq t^{\nu/(2H)}$, since otherwise \eqref{eq:mass} follows from $n\leq C t$ by taking $H_0$ large. Let
+\begin{equation*}
+ z=(m-m_*)/\sqrt n\,,\qquad t_\pm=t\pm\sqrt n\,.
+\end{equation*}
+We have $w(t_\pm)\asymp n$ and the center shifts $v\sqrt n$ are at most $C\sqrt n$. For $C_3 B^H\leq z\leq t^\nu$ with $C_3$ large,
+\begin{equation}\label{eq:late}
+ \Prob\{V(t_+)\geq m\}\leq C e^{-c z^\beta}\,.
+\end{equation}
+In fact the pair attaining $A,D$ must have charged cost at least $(z-r)\sqrt n$ at $t_+$. Use \eqref{eq:Kbound} with $R=c_0 z^{1/H}$, choosing $c_0$ small for the cost comparison and then $C_3$ large enough to cover the windows. The duration requirement holds by the choice of $\nu$. The same proof at $z=t^\nu$ excludes all larger levels in \eqref{eq:mass} with error $O(t^{-2})$ by monotonicity of $V(u)$ in $u$.
+
+Fix $0<\kappa_1<\inf_I (r-\lambda v)/20$, possible since $r-\lambda v=\rho v$. We may restrict further to
+\begin{equation}\label{eq:trunc}
+ m_*-\kappa_1 t\leq m\leq m_*+t^\nu\sqrt n\,,\quad
+ a_l+\lambda j(l)\leq A+\kappa_1 t\,,\quad
+ b_k-\lambda j(k)\leq D+\kappa_1 t\,.
+\end{equation}
+Indeed by \eqref{eq:diameter} the probability of a charge below $-\kappa_1 t/2$ for some pair is $O(t^{-2})$, since $n\leq C t$ and the logarithmic loss is at most a power of $\log(2+t)$ before multiplying by $X$. This excludes the lower levels. Within the remaining range discard the offsets violating \eqref{eq:trunc}. The two centering minima are unchanged and, outside the same error, every discarded pair has value strictly above $m$ since $t^\nu\sqrt n=o(t)$. Thus this alters the probability of interest by at most $O(t^{-2})$. We keep the same notation. The estimate \eqref{eq:late} applies also to the retained lists.
+
+\subsection{Two successive completion times}
+Use the initial feasible heights $H_i(0)=\min_l(a_l+J(l,i))$. Then $V(u)=\min_k(H_k(u)+b_k)$. For each $s=m,m+1$ let $S_s$ be the first time $V(u)\geq s$ and let $F_s$ be its distribution function. The exact mass satisfies
+\begin{equation}\label{eq:massdiff}
+ \Prob\{V=m\}=F_m(t)-F_{m+1}(t)\,.
+\end{equation}
+To compute $S_s$ it suffices to use the stations from the first retained input station to the last retained output station. All inputs are strictly upstream of all outputs by $Bn=o(t)$. Before the first input, infinite initial heights represent completion of all labels in both phases. At the finite stations in this range both initial heights are in
+\begin{equation*}
+ [A-\lambda Bn,\ A+\kappa_1 t+\lambda Bn+1]\,,
+\end{equation*}
+since each finite walk minimum to a station at or after the input costs at most one. The required output labels $s-b_k$ lie in
+\begin{equation*}
+ \big[A+(r-\lambda v)t-2\kappa_1 t-\lambda Bn,\ 
+ A+(r-\lambda v)t+t^\nu\sqrt n+\lambda Bn+1\big]\,.
+\end{equation*}
+Consequently the common range of integer labels
+\begin{equation}\label{eq:columns}
+ \cC=\Z\cap[A+(r-\lambda v)t/3,\ A+2(r-\lambda v)t/3]
+\end{equation}
+and its two neighbors on each side are separated by at least $ct$ from all finite initial heights below and all target labels above. There are at least $ct$ labels in $\cC$.
+
+As in \eqref{eq:service} assign independent exponential times to the unfinished phases in this finite service graph, whose labels and stations fit in a translated rectangle of side lengths $O(t)$. Initially complete phases have completion time zero. An unfinished first phase at label $i$ and station $j$ starts when departures at $(i-1,j)$ and $(i,j-1)$ have both occurred. A second phase only needs its own first phase. This realizes the clock evolution since an enabled phase stays enabled until completion and the remaining times of other enabled phases are fresh exponentials. A service initially in the second phase needs only that waiting time. The time $S_s$ is the maximum completion time at the specified labels and phases, hence a maximum of finitely many sums of independent exponentials along predecessor paths. In particular $F_s$ is log concave by the integration argument of Section~\ref{sec:slabs}.
+
+Take $R=C_4(1+B+z^+)$ with $C_4$ sufficiently large. At $t_-$ the central value in \eqref{eq:Vcenter} is $m_*-r\sqrt n$. The simultaneous lower bound on charges in \eqref{eq:high} there ensures $V(t_-)\geq m+1$. Its duration requirement holds since $R\leq C t^\nu$. It follows for both levels that
+\begin{equation}\label{eq:massearly}
+ -\log F_s(t_-)\leq C(1+B+z^+)^H\,.
+\end{equation}
+Using the previous secant of $\log F_s$ over $[t_-,t]$ and $1-e^{-x}\leq x$ for $x\geq0$ gives, for $t\leq u_1\leq u_2\leq t_+$,
+\begin{equation*}
+ F_s(u_2)-F_s(u_1)
+ \leq F_s(t_+)\,C(1+B+z^+)^H (u_2-u_1)/\sqrt n\,.
+\end{equation*}
+When $z\geq C_3 B^H$ the factor $F_s(t_+)$ is bounded by \eqref{eq:late}. In the remaining range the polynomial factor is at most a fixed power of $B$ times a constant. Thus
+\begin{equation}\label{eq:masssec}
+ F_s(u_2)-F_s(u_1)\leq C B^{H_0}(u_2-u_1)/\sqrt n\,.
+\end{equation}
+
+\subsection{Deleting one column}
+Use label as horizontal coordinate and station as vertical coordinate. Every maximizing path giving either completion time crosses the whole range \eqref{eq:columns}. In fact, tracing backwards in a column above the finite initial heights by at least two, we always have a horizontal predecessor with positive completion time. Thus even at the first station a maximizing path cannot stop by choosing the zero time of a completed upstream predecessor. All services in $\cC$ and the two neighboring columns on each side are full services on the path. In particular between its first vertex at column $\min\cC-1$ and its last vertex at $\max\cC+1$ the path maximizes the ordinary sum of vertex weights between those endpoints, since a better piece could be used in its place. The horizontal displacement of this piece is at least $ct$.
+
+Take the graph for $S_{m+1}$ and a maximizing path $\pi$ there. Delete column $I\in\cC$ and shift all higher labels one unit to the left. The initial heights are unchanged, the target labels are reduced by one and the remaining phase variables are still independent with the same rates. Thus the new maximum $S'_m(I)$ has the law of $S_m$ for every fixed $I$. Put $M_I=\sum_{(I,j)\in\pi}\omega_{I,j}$. We have
+\begin{equation}\label{eq:delete}
+ 0\leq S_{m+1}-S'_m(I)\leq M_I\,.
+\end{equation}
+For the lower bound restore the column in a maximizing path of the smaller graph by inserting a vertex at its horizontal crossing. For the upper bound take the entry and exit stations $j_1\leq j_2$ of $\pi$ in column $I$. Keep its prefix through $(I-1,j_1)$, continue vertically in column $I-1$ to $j_2$, then use a horizontal step to rejoin the shifted suffix starting with the old $(I+1,j_2)$, as in Figure~\ref{fig:erase}. This is feasible in the full service range and the added weights are nonnegative. A partial service at the start or end of the complete path stays unchanged.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.56cm,>=Latex,font=\small,line cap=round,line join=round]
+\fill[rust!10] (1.57,-.33) rectangle (2.43,5.33);
+\foreach \i in {0,...,4} \draw[ink!18] (\i,0)--(\i,5);
+\foreach \i in {8,...,11} \draw[ink!18] (\i,0)--(\i,5);
+\foreach \j in {0,...,5}{
+ \draw[ink!18] (0,\j)--(4,\j);
+ \draw[ink!18] (8,\j)--(11,\j);
+}
+\draw[very thick,teal] (0,0)--(1,0)--(1,1)--(2,1);
+\draw[very thick,rust] (2,1)--(2,4);
+\draw[very thick,teal] (2,4)--(3,4)--(3,5)--(4,5);
+\foreach \i in {1,...,4} \fill[rust] (2,\i) circle (2pt);
+\draw[very thick,teal] (8,0)--(9,0)--(9,1);
+\draw[very thick,ink,densely dashed] (9,1)--(9,4);
+\draw[very thick,teal] (9,4)--(10,4)--(10,5)--(11,5);
+\foreach \x/\y in {0/0,1/0,1/1,3/4,3/5,4/5,8/0,9/0,9/1,10/4,10/5,11/5}
+ \fill[teal] (\x,\y) circle (2pt);
+\foreach \i in {2,...,4} \fill[ink] (9,\i) circle (2pt);
+\foreach \y/\v in {1/1,4/2} \node[left,ink] at (0,\y) {$j_{\v}$};
+\node[below,rust] at (2,-.33) {$I$};
+\node[below,ink] at (9,-.33) {$I-1$};
+\node[below,ink] at (10,-.33) {$I$};
+\draw[->,thick,ink] (5,2.5)--(7,2.5);
+\end{tikzpicture}
+\caption{Removing column $I$ in the range of full services. The dashed piece replaces the vertical part in that column.}\label{fig:erase}
+\end{figure}
+
+Choose $I$ uniformly in $\cC$, independently after choosing $\pi$. By Lemma~\ref{le:column} on the full interior piece, except with probability $O(t^{-2})$ in the graph, $\E_I M_I^2\leq C$ for the uniform average in $I$. The probability in \eqref{eq:massdiff} equals $\Prob\{S'_m(I)\leq t<S_{m+1}\}$ by \eqref{eq:delete}. For a fixed graph outside this error with $S_{m+1}>t$, it is bounded in the random choice of column by
+\begin{equation*}
+ \min(1,C/(S_{m+1}-t)^2)\,.
+\end{equation*}
+For excess above $\sqrt n$ this costs at most $C/n$. For excess in $(0,\sqrt n]$, partition into unit intervals starting at zero, shortening the last one as necessary. Apply \eqref{eq:masssec} on each and sum using $\sum_{i\geq1} i^{-2}<\infty$. This proves \eqref{eq:mass} including the discarded errors.
+
+For later use the opposite comparison is
+\begin{equation}\label{eq:insert}
+ F_m(t)-F_{m+1}(t)\geq \Prob\{\omega_0>1\}\big(F_m(t)-F_m(t-1)\big)
+\end{equation}
+under \eqref{eq:trunc}. Start with the smaller graph and a maximizing path there. Insert a fixed column of fresh independent services in the common range, using one new weight at the horizontal crossing. The station is selected before seeing that column. The new maximum is at least the old one plus this independent full weight. This proves \eqref{eq:insert}. The two comparisons couple marginal distributions of completion times. We only use their consequences for probabilities of events on the original word.

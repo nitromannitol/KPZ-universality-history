@@ -1,0 +1,93 @@
+\section{Prescribing costs in short intervals}\label{sec:construction}
+
+We give two constructions in the units \eqref{eq:localunits}. The first produces a cost decrease at one or two prescribed places. On such an interval a path avoiding those places has a lower cost bound without the decrease, and moving far from one after a visit has large cost. The second arranges connections between consecutive intervals of this kind and can set one integer minimum exactly. These statements concern a product word, with a version in which some exterior clocks are fixed. The exceptional exterior tests in this section involve only the clocks in the time interval of the construction. We will use \eqref{eq:away} to pass to observed histories.
+
+\subsection{An interval of low costs}
+For a bounded center $z$ in moving coordinates use a tube $|x-z|\leq\alpha$. Round the center line to the nearest station at the beginning of the interval and keep the same speed $v$. Use the resulting exact center for this tube and its smaller concentric tubes. Use translation-consistent rounding at ties. With two centers we assume their original distance is greater than $4\alpha$. We call the short interval in the next lemma a \textbf{pulse}. Its \textbf{free minimum} $f_z$ is the minimum of $e$ over extended paths crossing the full interval inside the tube, with both endpoints free there.
+
+\begin{lemma}\label{le:pulse}
+Fix $F_0,R,\gamma,\kappa,\alpha>0$ with $\gamma\leq1$, a fixed bound on the centers, and one or two centers as above. Use a sufficiently large fixed integer $M$ and put
+\begin{equation}\label{eq:pulsetime}
+ s=T/M\,,\qquad P=\lceil F_0\sqrt{\Lambda_s}\rceil\,,\qquad \tau_0=P s\,.
+\end{equation}
+For $T$ sufficiently large the following properties hold on an interval of duration $\tau_0$ with probability bounded below by a positive constant.
+\begin{enumerate}
+\item The free minima satisfy
+\begin{equation}\label{eq:pulseprice}
+ -C(2+\log M)^H\leq f_z\leq -F_0\,,
+\end{equation}
+and with two centers they differ by at most $\kappa$. The constants here may depend on the fixed parameters apart from $M,T$.
+\item There is a deterministic concentric tube of radius at most $\alpha/4$ at each center, called its \textbf{core}. Every subpath avoiding all the cores satisfies
+\begin{equation}\label{eq:avoids}
+ e(\pi)\geq R d(\pi)-\gamma(1+|x_0(\pi)|)\,.
+\end{equation}
+Every subpath visiting a core and going outside that center's radius-$\alpha$ tube satisfies
+\begin{equation}\label{eq:visits}
+ e(\pi)\geq R(1+d(\pi))\,.
+\end{equation}
+\end{enumerate}
+The ratio $\tau_0/T$ can be made arbitrarily small. For a deterministic region of fresh clocks containing the tubes the conclusion holds with a uniform positive conditional probability outside an exterior event of arbitrarily small prescribed product probability, taking $M$ sufficiently large. For every two passing exteriors of the same fresh region one can impose the conclusions for both with the same fresh clocks and a uniform positive probability. The free minima are then identical between experiments. The positive lower bounds may depend on $M$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:growth} and \eqref{eq:subwidth},
+\begin{equation*}
+ c M^\eta\leq\Lambda_s\leq C M^{1-\zeta}\,,\qquad
+ \tau_0/T\leq C_{F_0}M^{-(1+\zeta)/2}\,.
+\end{equation*}
+Thus $\Lambda_{\tau_0}$ is bounded below by a positive power of $M$ times a constant and above by $CM$. All durations tend to infinity for fixed $M$.
+
+Divide the pulse into $P$ slices of length $s$. Use core radius $D_0/\Lambda_s$ with $D_0$ sufficiently large but fixed independently of $M$. At each slice boundary select the departure nearest the center. On every slice, at every center, require a path within its core between those two departures with unscaled charge at most $-\sqrt{w(s;p)}$. The probability of each requirement is at least $c_0>0$ by \eqref{eq:lowpair} and \eqref{eq:restrict}, since the displacement error is at most one station and a fixed sufficiently large radius in units of the shorter width makes the restriction error smaller than half the lower probability. Rounding is covered by a fixed margin. Take $M$ sufficiently large for the stated core inclusion. The core events use disjoint space-time sets across centers and slices, independent of the exterior, and have joint probability at least $c_0^{2P}$ with $c_0\leq1$. Their concatenation gives $f_z\leq-P/\sqrt{\Lambda_s}\leq-F_0$.
+
+Impose \eqref{eq:lowerlocal} on each slice of the actual word, and also on the whole pulse with all core clocks replaced by independent product clocks. Use $A=(2+\log M)^{L'}$ and position coefficient $M^{-3}$, with $L'$ sufficiently large that each loss in probability is $O(M^{-30})$. For a fixed region to be sampled afresh, require that for the given exterior each of these failure probabilities under fresh clocks and the auxiliary replacements is at most $M^{-10}$. By averaging over product exteriors and applying Markov's inequality, this excludes at most $C(P+1)M^{-20}$ probability of exteriors. The full fresh word satisfies the same bounds directly.
+
+Conditional on the core requirements, the failure probability for a single slice is increased by at most $c_0^{-2}$, by independence of the other slices. The test with replacement cores is independent of all the core requirements. Thus for one or two passing exteriors the conditional probability of some failure is at most $C(P+1)M^{-10}$ by a union bound. This uses the individual exterior conditions even when the fresh clocks are shared.
+
+A path avoiding the cores remains available after core replacement. Apply the whole-pulse lower bound to it. Since $\Lambda_{\tau_0}$ grows at least as a power of $M$, the diameter coefficient exceeds $R$ and the constant loss is at most $\gamma$ for large $M$. This gives \eqref{eq:avoids}. For a subpath visiting a core divide at the slice boundaries and apply \eqref{eq:addlower} using the position of a visit, in a bounded range. The total of the constant losses is at most $C(2+\log M)^H$ since $P/\sqrt{\Lambda_s}\leq F_0+1$, and the sum of position coefficients is at most $P M^{-3}$. Thus
+\begin{equation*}
+ e(\pi)\geq (c/2)\sqrt{\Lambda_s}\,d(\pi)-C(2+\log M)^H\,.
+\end{equation*}
+Leaving the corresponding tube entails diameter at least $\alpha/2$ and gives \eqref{eq:visits} for sufficiently large $M$. These lower bounds imply the lower estimate in \eqref{eq:pulseprice} for a path in either tube.
+
+For two centers impose the price comparison as follows. Conditional on the core requirements alone, the two free minima are independent with the same law. Indeed the full tubes are disjoint and exactly translated by an integer number of stations, including their core conditions. This law is independent of the prescribed exteriors. By the preceding estimates the interval in \eqref{eq:pulseprice} contains mass at least $1-C(P+1)M^{-10}$ for each minimum. Partition it into at most $C_\kappa(2+\log M)^H$ bins of length at most $\kappa$. The probability of agreement of the bins is the sum of the squares of their masses, at least the square of the mass in the interval divided by the number of bins. This exceeds twice the failure bound for all the lower tests for $M$ sufficiently large. Intersect with their success and multiply by the probability of the core requirements. The required properties concern only the actual words, so we may forget the auxiliary replacements. This also proves the assertion about simultaneous exteriors.
+\end{proof}
+
+\subsection{A connection at a specified cost}
+Fix $0<b_1<b_2$, $B,L_2,R\geq1$ and $g_0>0$. On an interval of duration $b_1 T/N\leq s\leq b_2 T/N$ put $w'=w(s;p)$ and $\Lambda=\Lambda_s$. Consider one or two connections, each with two prescribed moving positions $z,z'$ satisfying $|z|\leq L_2$ and $|z-z'|\leq B/\Lambda$. Use an input window about $z$ and an output window about $z'$, both nonempty, of radii at most $\nu/\Lambda$ in \eqref{eq:localunits}. The tube of the connection is $|x-z|\leq g_0$ throughout the interval. With two connections assume that the input centers have distance at least $4g_0$. Choose $N$ large enough that each pair of windows lies strictly inside its tube for $\nu\leq1$. Use \eqref{eq:V} and \eqref{eq:Vcenter} at duration $s$ for nonempty lists supported in the two windows. Write $V^{\rm loc}$ for the corresponding integer minimum with paths restricted to the tube. All these data except possibly the lists, offsets and target of one exact prescription below are fixed independently of the clocks to be drawn.
+
+\begin{lemma}\label{le:link}
+For all sufficiently large fixed $N$, then each $0<\xi\leq1$, all sufficiently small $\nu>0$ and sufficiently large $T$, the following holds. Draw fresh clocks on a deterministic region containing the tubes, keeping the exterior fixed. Except on an exterior event of product probability at most $C N^{-10}$, we can take a subprobability dominated by this fresh product law satisfying the following requirements.
+\begin{enumerate}
+\item For each connection we may prescribe a level $y$ with $|y|\leq R\sqrt{w'}$ and require
+\begin{equation}\label{eq:linkcost}
+ |E_s(l,k)-y|\leq \xi\sqrt{w'}
+\end{equation}
+for all pairs of sites in its windows. If desired, for one connection take $y=m-m_*$ for an integer $m$ in this range about $m_*$, and also require $V^{\rm loc}=m$. For this exact prescription, the lists, integer offsets and target may use the other tube's clocks. The range and list requirements need hold only on success of the other connection's local prescription, meaning \eqref{eq:linkcost} with the paths restricted to its tube.
+\item At every tested pair for either connection, the full minimum agrees with the minimum restricted to the tube. Every subpath of the actual interval satisfies
+\begin{equation}\label{eq:linkdiam}
+ e(\pi)\geq c\sqrt\Lambda\,d(\pi)-C\Lambda^{-1/2}(2+\log N)^H
+                       -N^{-3}|x_0(\pi)|\,.
+\end{equation}
+\end{enumerate}
+The subprobability has mass at least $c_\xi>0$ without an exact prescription and between $c_\xi/\sqrt{w'}$ and $C_\xi/\sqrt{w'}$ with one. Constants may depend on the fixed parameters $b_1,b_2,B,L_2,R,g_0$ and the model. The exceptional exterior test uses only this time interval, independently of the lists, targets and $\xi$. The conclusion holds also without a fixed exterior.
+\end{lemma}
+
+\begin{proof}
+Use for each connection an independent full reference word, drawn from the product law. Put its clocks in the actual tube and draw all remaining fresh clocks independently. This gives the fresh product law prior to imposing any conditions. We will prescribe the costs in the reference words and then use lower bounds to identify them with the actual costs in the windows.
+
+We have $cN^\eta\leq\Lambda\leq C N^{1-\zeta}$ by \eqref{eq:growth} and \eqref{eq:subwidth}. Require \eqref{eq:lowerlocal} on each half of the actual word, with $\gamma=N^{-4}$ and $A=(2+\log N)^{L'}$ for $L'$ large enough to give product failure probability $O(N^{-30})$ per test. Exclude exteriors on which either conditional failure probability with fresh clocks exceeds $N^{-12}$. The product probability excluded is at most $C N^{-18}$ by averaging. Use the same tests in each reference word. On each of the tested words these two bounds give \eqref{eq:linkdiam} by \eqref{eq:addlower} with at most two pieces, since the width ratio at $s/2$ is comparable to $\Lambda$. In particular a path from a tested input to the other connection's output, or to its own output but leaving its tube, has diameter at least $g_0/2$ and bounded initial position. Its charge in \eqref{eq:localunits} tends uniformly to $+\infty$ as $N\to\infty$, with $T$ large after $N$.
+
+For an ordinary prescription take one input and one output in the respective windows and offsets zero. In the full reference word condition on
+\begin{equation*}
+ |V-m_*-y|\leq (\xi/3)\sqrt{w'}\,.
+\end{equation*}
+This event has probability at least $c\xi$ by summing \eqref{eq:masslow} over integers. For an exact prescription condition on $V=m$ with the given lists and offsets. By \eqref{eq:mass} and \eqref{eq:masslow} this event has probability between $c/\sqrt{w'}$ and $C/\sqrt{w'}$. In both cases the windows after translation fit the hypotheses with spatial parameter $B+3$ on the shorter scale $w'$ and with central level parameter $R+2$. Draw the normalized conditional words in succession, taking the exact one last. If a dependent prescription would be undefined or outside the allowed range, use default singletons and a central target. We will see that this case does not occur on the final event.
+
+By \eqref{eq:prescribe} with tolerance $\xi/3$ and failure probability $1/20$, for sufficiently small $\nu$ the probability of \eqref{eq:linkcost} in both full reference words is at least $9/10$ in the sequential experiment. For the interval conditions use the mixture over their integers. The same mixtures satisfy \eqref{eq:half} with a constant independent of $\xi$, since all the conditioned integers are in the enlarged central range. Thus failure of a reference half test under these draws has probability $O(N^{-15})$, also conditionally on all prior draws.
+
+Consider now failure of one half test of the actual word at a passing exterior. Let $p_0\leq N^{-12}$ be its probability for ordinary fresh clocks. Fix the fresh clocks outside the two tubes and the first reference word. As a condition on the second word this failure uses only one half, so \eqref{eq:half} bounds its conditional probability by $C$ times the square root of its probability with the second word unconditioned. The bound is uniform in the first word, including when the data use both its halves. After removing the second conditioning, the test for fixed ordinary second word uses only one half of the first. Therefore, by Jensen's inequality for the outer square root and then \eqref{eq:half} for the first word, followed by Jensen's inequality again, the failure probability in the sequential experiment is at most $C' p_0^{1/4}$. The case of one connection uses just the first square root. Here it matters that the test itself does not involve the prescriptions.
+
+All the tests and full reference prescriptions thus hold together with probability at least $1/2$ for $N$ sufficiently large independently of $\xi$. The reference minima at tested pairs have charge of absolute value at most $(R+1)/\sqrt\Lambda$ in the larger units. The diameter estimate therefore forces their paths inside their respective tubes. Restricted paths there have the same costs in the actual word. Its own diameter estimate rules out improvement by leaving a tube. This proves the cost assertions, and in particular guarantees local success on the first tube, excluding the default in the adaptive prescription.
+
+The density of the normalized sequential draws relative to the independent draws is bounded by the product of the reciprocals of the lower bounds for the conditioning probabilities, also for an adaptive last draw. Multiply the restriction to success by the product of these lower bounds and project to the actual clocks. This gives domination and both required mass estimates.
+\end{proof}

@@ -1,0 +1,630 @@
+                                               FIRST PAIR COALESCENCE AMONG THREE GEODESICS
+
+
+                                                   ARJUN KRISHNAN, FIRAS RASSOUL-AGHA, AND TIMO SEPPÄLÄINEN
+arXiv:2610.27433v1 [math.PR] 20 Oct 2026
+
+
+
+
+                                                    Abstract. In directed last-passage percolation with i.i.d. exponential vertex
+                                                    weights, the coalescence time Coal(a, b) of two semi-infinite geodesics started
+                                                    from vertices a and b in a fixed direction has a heavy tail with (KPZ) exponent
+                                                    2/3, and hence infinite expectation. We study instead the first coalescence
+                                                    among triples of semi-infinite geodesics in first- and last-passage percolation
+                                                    models (FPP/LPP) on Z2 that arise from stationary compatible families, such
+                                                    as Busemann geodesics. For directed FPP and LPP with arbitrary weights,
+                                                    we prove that
+                                                                                                             
+                                                                    E min{Coal(a, a − e1 ), Coal(a, a − e2 )} < ∞.
+                                                    We also consider FPP and LPP models in which antidiagonal motion is allowed,
+                                                    and prove that for every integer k > 0,
+                                                                                                                   
+                                                           E min{Coal(a, a − k(e1 − e2 )), Coal(a, a + k(e1 − e2 ))} < ∞.
+                                                    These results support the heuristic prediction that adjacent coalescence times
+                                                    are negatively associated.
+
+
+
+
+                                                                                1. Introduction
+
+                                           Directed first- and last-passage percolation (FPP/LPP) are models for random
+                                           growth on a graph. In this paper we focus on graphs whose vertex set is Z2 .
+                                           Attached to each vertex is a set E of outgoing edges, which we take to be either
+                                           E = {e1 , e2 } or E = {e1 , e2 , ±ead }. Here e1 , e2 are the standard basis vectors and
+                                           ead = e1 − e2 points in the antidiagonal direction. Later we also make use of the
+                                           diagonal direction vector ed = e1 + e2 . A set of random weights {ωx,x+e }e∈E is
+                                           attached to the outgoing edges from each vertex x. Their probability distribution
+                                           is denoted by P and expected value is denoted by E.
+                                           An admissible path is a sequence of points in Z2 whose successive increments
+                                           belong to E. We say that x ≺ y if x and y can be connected by an admissible path
+                                           Γ = {x = x0 , x1 , . . . , xk = y}. The passage-time of a finite admissible path Γ is
+                                                                                         k−1
+                                                                                         X
+                                                                               W (Γ) =         ωxi ,xi+1 ,
+                                                                                         i=0
+
+                                               2020 Mathematics Subject Classification. 60K35, 60K37.
+                                               Key words and phrases. Busemann function, coalescence, first-passage percolation, geodesic,
+                                           last-passage percolation, stationary compatible walks.
+                                               A. Krishnan was partially supported by a Simons Collaboration grant 638966.
+                                               F. Rassoul-Agha was partially supported by National Science Foundation grants DMS-2054630
+                                           and DMS-2450951 and Simons Foundation grant MPS-TSM-00013661.
+                                               T. Seppäläinen was partially supported by National Science Foundation grants DMS-1854619,
+                                           DMS-2152362, and DMS-2448375, by Simons Foundation grant 1019133, and by the Wisconsin
+                                           Alumni Research Foundation.
+                                                                                          1
+2               A. KRISHNAN, F. RASSOUL-AGHA, AND T. SEPPÄLÄINEN
+
+
+and the first-passage time from x to y is
+                                 G(x, y) = inf W (Γ),                              (1)
+                                            Γ
+
+where the infimum is over all admissible paths from x to y. A geodesic is an
+admissible path between points x and y that achieves the infimum in (1). An
+infinite geodesic is an infinite path that is a geodesic between any two of its
+points.
+Write ω̄x = {ωx,x+e : e ∈ E} for the environment at vertex x. When E =
+{e1 , e2 , ±ead }, we assume
+         {ω̄x : x ∈ Z2 } are independent and identically distributed,
+         E[(ω0,ei )− ] < ∞,   i ∈ {1, 2},
+         ∀M < ∞, P(ω0,e1 ≥ M, ω0,e2 ≥ M ) > 0,                                     (2)
+         ∃ c ∈ (0, ∞) : P(0 ≤ ω0,ead ≤ c) = P(0 ≤ ω0,−ead ≤ c) = 1,      and
+         P(ω0,ead + ω0,−ead > 0) > 0.
+
+When E = {e1 , e2 }, we do not assume anything about the weights, and Theorem
+1.1 applies regardless.
+The nonnegativity of the antidiagonal weights ensures that antidiagonal loops have
+nonnegative cost and hence can be removed without increasing the passage time,
+while the last assumption ensures that sufficiently long antidiagonal excursions
+incur a positive linear cost almost surely. The integrability assumption ensures that
+exceptionally negative e1 and e2 edge weights encountered along such excursions
+grow only sublinearly and therefore cannot offset this linear cost. Lemma A.1 then
+shows that point-to-point first-passage times are finite and are attained by finite
+geodesic paths. The upper bound c < ∞ provides uniform control on the cost
+of paths that use a bounded number of antidiagonal edges, which will be used in
+the comparison arguments below. The joint unboundedness of the e1 and e2 edge
+weights and the independence across vertices are technical assumptions needed for
+the proof.
+Remark 1. The last-passage time is obtained by replacing the infimum in (1) with
+a supremum. Consequently, all of our definitions and results for first-passage perco-
+lation have direct last-passage analogues obtained by replacing the weights ωx,x+e
+with −ωx,x+e and reversing the corresponding inequalities. For example, the fourth
+assumption in (2) becomes P(−c ≤ ω0,±ead ≤ 0) = 1.
+
+If E = {e1 , e2 }, let U = {ξ = (ξ1 , ξ2 ) ∈ R2 : ξ1 + ξ2 = 1, ξ1 , ξ2 > 0}, and if
+E = {e1 , e2 , ±ead }, let U = {ξ : ξ1 + ξ2 = 1} denote the set of relevant macroscopic
+directions. If ω0,e , e ∈ E, are in Lp for some p > 2, then the subadditive ergodic
+theorem ensures the existence and finiteness of the so-called time-constant
+                                   G(0, [nξ])
+                     gpp (ξ) = lim               a.s. and in L1 ,
+                               n→∞    n
+for each ξ ∈ U , where [y] ∈ Z2 denotes the coordinatewise integer part of y. See (2.8)
+in [1]. Outside of the case of LPP with E = {e1 , e2 } and exponential or geometric
+vertex weights (i.e., ωx,x+e1 = ωx,x+e2 ), the time-constant is poorly understood.
+               FIRST PAIR COALESCENCE AMONG THREE GEODESICS                         3
+
+
+Suppose {xn ∈ Z2 } is such that xn ·ed → ∞ and xn /(xn ·ed ) → ξ ∈ U. A Busemann
+function in direction ξ is defined by the limit
+                 B(a, b) = lim (G(a, xn ) − G(b, xn )) ,          a, b ∈ Z2 ,     (3)
+                             n→∞
+
+if it exists. When E = {e1 , e2 } and weights are on the vertices and are i.i.d. with
+p > 2 moments, Georgiou, Rassoul-Agha, and Seppäläinen [2] proved, under the
+unproven assumption that gpp is differentiable on U, that Busemann functions exist
+almost surely and are stationary under lattice translations. Similar results are ex-
+pected to hold for edge weights and also when E = {e1 , e2 , ±ead }, since admissible
+paths do not backtrack in the ed -direction and cannot cross without meeting. More
+generally, Groathouse, Janjigian, and Rassoul-Agha [1] treat percolation and ran-
+dom polymer models that include edge and vertex weights and both choices of E
+considered here. Its Theorem 4.5 constructs generalized Busemann functions,
+obtained roughly by replacing the almost sure limits in (3) with weak limits. This
+construction requires an augmentation of the probability space, while preserving
+invariance under lattice translations, and does not require regularity assumptions
+on the shape-function.
+Given a generalized Busemann function, let
+                        α(x) = argmax (B(x, x + y) − ωx,x+y )                     (4)
+                                   y∈E
+
+be the arrow at x. Ties in (4) may be broken by choosing some fixed shift-invariant
+rule. Given any x ∈ Z2 , we form an admissible path Xx as follows: Xx (0) = x, and
+Xx (n) = Xx (n − 1) + α(Xx (n − 1)) for n ≥ 1. It is shown in [1] that these walks
+satisfy the following properties:
+
+    (a) [Geodesics] For all x ∈ Z2 ,
+                          Xx is an infinite geodesic out of x.                    (5)
+   (b) [Stationarity] For all x, z ∈ Z2 and k ∈ Z≥0 ,
+                             Xz (ω, k) = x + Xz−x (T x ω, k),                     (6)
+                                         2
+    (c) [Compatibility] For all z ∈ Z and k ∈ Z≥0 ,
+                              Xz (ω, k + 1) = XXz (ω,1) (ω, k).                   (7)
+                                                         2
+   (d) [Backward-independence] For every a ∈ Z , let La = {a + (k, −k) : k ∈ Z}
+       be the antidiagonal line through a. Then
+    {Xz : (z − a) · ed ≥ 0} are independent of the weights strictly below La .    (8)
+
+Our main Theorem 1.1 below applies to any family of walks {Xz : z ∈ Z2 } that
+satisfies stationarity (6) and compatibility (7). Theorem 1.2, on the other hand,
+requires assumptions (2) on the weights and all four properties (5)-(8) of the walks.
+Let Z (a, b) ∈ Z2 be the coalescence point of Xa and Xb . If they do not coalesce, we
+set it to be ∞. We define the coalescence time of the two walks as
+               Coal(a, b) := max ((Z (a, b) − a) · ed , (Z (a, b) − b) · ed ) ,   (9)
+and Coal(a, b) = +∞ if the walks do not coalesce. When E = {e1 , e2 }, Coal(a, b)
+equals the maximum number of e1 and e2 steps taken by each walk before coalescing.
+4               A. KRISHNAN, F. RASSOUL-AGHA, AND T. SEPPÄLÄINEN
+
+
+An alternate coalescence time we could consider is the maximal total number of
+steps each walk takes before coalescing:
+              [ b) := max{k : Xa (k) = Z (a, b) or Xb (k) = Z (a, b)}.
+              Coal(a,                                                               (10)
+When E = {e1 , e2 }, we have Coal(a, b) = Coal(a,
+                                           [ b), but they can be significantly
+different when E = {e1 , e2 , ±ead }. We cannot deal directly with Coal(a,
+                                                                   [ b) using
+the methods of this paper, and leave that to future work.
+It is an open problem to describe the behavior of the coalescence time in general
+FPP and LPP models. There has been a lot of recent progress in the solvable
+models in LPP; i.e., with E = {e1 , e2 } and i.i.d. exponential or geometric vertex
+weights. In a beautiful paper, Pimentel [3] proved that the coalescence time Tm =
+Coal((0, m), (m, 0)) grows like mζ , where ζ ≥ 3/2. The matching upper bound of
+ζ ≤ 3/2 was subsequently proved by Basu, Sarkar, and Sly [4]. Further, Pimentel
+[3] gives heuristics that indicate that the limiting coalescence time Tm /m3/2 has
+heavy-tailed behavior with the following exponent:
+                                                             1
+                               lim P(Tm /m3/2 ≥ r) ≈ 2/3 .                           (11)
+                              m→∞                          r
+A much stronger version of equation (11) was proved in [5]. Consider any two
+points a, b on the antidiagonal line L0 = {(x, y) ∈ Z2 : x + y = 0} of the form
+a = (−[k 2/3 ], [k 2/3 ]) and b = ([k 2/3 ], −[k 2/3 ]). Then, [5, Theorem 2] states that
+there exist positive constants C1 , C2 , R0 such that for all k > 0 and R > R0 :
+                     C1 R−2/3 ≤ P (Coal(a, b) > Rk) ≤ C2 R−2/3 .                    (12)
+Without using integrable probability methods, Shen and Seppäläinen [6] proved the
+same bounds in (12). In particular, these results imply that E[Coal(a, b)] = +∞.
+We consider instead the coalescence times Coal(0, −e2 ) and Coal(0, −e1 ). Heuris-
+tically, these ought to be negatively associated since if X0 and X−e2 take a long
+time to coalesce, then it is probably because they both wandered off in different
+directions and are quite far apart. This indicates that X0 is more likely to travel
+towards X−e1 , and thus more likely to coalesce with it. Thus, we ought to expect
+that for any r > 0
+  P(Coal(0, −e2 ) ≥ r, Coal(0, −e1 ) ≥ r) ≤ P(Coal(0, −e2 ) ≥ r)P(Coal(0, −e1 ) ≥ r)
+                                                  2
+                                               1
+                                          ≤
+                                              r2/3
+and hence
+                       E[min(Coal(0, −e1 ), Coal(0, −e2 ))] < ∞.
+Our first main result proves this last statement using a refined “in-expectation” ver-
+sion of the Burton-Keane argument. We remark that the opposite corner (e2 , 0, e1 )
+is not of interest, because under E = {e1 , e2 }, min(Coal(0, e1 ), Coal(0, e2 )) = 1
+automatically.
+Theorem 1.1. Consider E = {e1 , e2 }. Let {Xa }a∈Z2 be a family of walks satisfying
+stationarity (6) and compatibility (7). Let
+                     Ta = min (Coal(a, a − e1 ), Coal(a, a − e2 ))
+be the minimal coalescence time of the two adjacent pairs of vertices (a, a − e1 ) and
+(a, a − e2 ). Then, E[Ta ] < ∞.
+                FIRST PAIR COALESCENCE AMONG THREE GEODESICS                          5
+
+
+Remark 2. Theorem 1.1 applies to all families of stationary, compatible geodesics in
+directed FPP and LPP with edge set E = {e1 , e2 }. No assumptions on the weights
+ωx,e are needed, except to ensure the existence of stationary compatible families
+of geodesics. For example, i.i.d. weights and E[|ωx,e |p ] < ∞ for some p > 2 are
+sufficient. See Theorem 4.5 of [1] for more general assumptions.
+
+The next theorem strengthens the preceding result under an additional backward-
+independence assumption. However, we are only able to prove it for a model in
+which additional antidiagonal movement is allowed. This helps in the construction
+of barrier events, which is a key component of the argument; see Figure 1 and
+Lemma 2.2.
+Theorem 1.2. Suppose E = {e1 , e2 , ±ead } and assume that the assumptions in (2)
+hold. Suppose we are given a family of geodesics {Xa }a∈Z2 satisfying the stationarity,
+compatibility, and backward-independence properties (5)-(8). For each k ∈ Z>0 , let
+                  Ta,k = min(Coal(a, a − kead ), Coal(a, a + kead )).
+Then, E[Ta,k ] < ∞.
+Remark 3. Theorem 1.2 continues to hold under the additional assumption that
+P(c − 1 ≤ ω0,±ead ≤ c) = 1 for c > 1. Formally, letting c → ∞ suppresses the
+antidiagonal edges and recovers the case E = {e1 , e2 }. However, our upper bound
+(16) on E[Ta,k ] diverges as c → ∞. Consequently, this limiting argument does not
+yield E[Ta,k ] < ∞ for E = {e1 , e2 }.
+Acknowledgement. AI did not contribute to either the formulation or proof of any
+of these results; they were first presented at an AMS Conference in 2018. We used
+an LLM to help us draw Figure 1.
+
+                                     2. Proofs
+
+2.1. Proof of Theorem 1.1. The setup of the Burton-Keane argument considers
+a box with side length N in Z2 . A triple of walks is simply three distinct walks
+emanating from three distinct points on the lattice. We say that a triple does not
+coalesce if no pair in the triple coalesces. The classical argument first assumes,
+for the sake of contradiction, that there exist O(N 2 ) many triples of walks in the
+box that do not coalesce almost surely. As long as the outer two walks do not
+coalesce with the inner walk in a triple, they “protect” the inner walk from walks
+in other triples. In other words, protected inner walks in two distinct triples cannot
+coalesce. Thus, each protected inner walk must be associated with a unique point
+on the boundary of the box. However, there are only O(N ) many points on the
+boundary and O(N 2 ) protected inner walks, and this shows that triples of walks
+where the outer walks do not coalesce with the inner walk almost surely do not
+occur. This is the classical Burton-Keane “lack of space” argument, which was
+used by Licea and Newman [7] in their study of noncrossing geodesic families.
+We show that triples of walks cannot stay apart with no pair coalescing for too
+long, by introducing a parameter representing the coalescence time into the Burton-
+Keane argument: for a triple that is k steps away from the boundary, the protection
+from the outer walks only needs to last for k steps to ensure that the inner walk is
+associated with a unique point on the boundary. Then, applying the Burton-Keane
+6                A. KRISHNAN, F. RASSOUL-AGHA, AND T. SEPPÄLÄINEN
+
+
+argument and taking expectation completes the proof. The rigorous version of this
+argument follows.
+Let Lk be the set of vertices of Z2 on the line parallel to ead that passes through
+the point ked . Consider a box R ⊂ Z2 of vertices that has sides aligned with
+ed and ead , and n vertices on each of its sides. Precisely,
+              R = {ied + jead : i ∈ {0, . . . , n − 1}, j ∈ {0, . . . , n − 1}}.         (13)
+
+Consider the two pairs of vertices (a − e1 , a) and (a, a − e2 ) for a ∈ Z2 . Let
+                                       Ea,k = {Ta > k}
+be the event that the two pairs of walks from these three vertices do not coalesce
+for at least k + 1 steps. On this event, we must have
+                           α(a − e1 ) = e2 and α(a − e2 ) = e1 ,
+since otherwise at least one pair of vertices involved in Ea,k coalesces immediately
+and Ta = 1.
+                                                         T
+Lemma 2.1. For distinct points a and b, suppose Ea,k Eb,r occurs. Then on this
+event, either Xa takes at least k steps or Xb takes at least r steps before coalescing
+with the other. Hence, Coal(a, b) ≥ min(r, k).
+
+Proof. For i = 1 or 2, consider the open set M (a, a − ei ) ⊂ R2 formed as the
+interior of the region bounded by the following three continuous curves in R2 : the
+first two curves are formed by joining the vertices in Xa and Xa−ei with straight
+line-segments up to their coalescence point Z (a, a − ei ), and the third is the line-
+segment between a and a − ei . If Z (a, a − ei ) = ∞, then M (a, a − ei ) is an infinite
+open region boundedS by the two walks Xa and Xa−ei and the line between a and
+a − ei . Let M (a) = i=1,2 M (a, a − ei ) be the union of the two regions associated
+with the triple of points (a, a − e1 , a − e2 ).
+If b ̸∈ M (a) (even if it is on the boundary of M (a)), then Xb and Xa cannot coalesce
+before Xa has coalesced with at least one of Xa−ei . This is because there is a unique
+forward walk starting at each point. Consequently, on the event Ea,k , Xa must take
+at least k steps before coalescing with Xb , and thus Coal(a, b) ≥ k.
+Similarly, if a ̸∈ M (b) then Coal(a, b) ≥ r ≥ min(r, k).
+Assume now that b ∈ M (a) and a ∈ M (b). The first condition implies {b ≻
+a − e1 or b ≻ a − e2 } and the second implies {a ≻ b − e1 or a ≻ b − e2 }. These two
+in turn imply that b is in {a ± e1 , a ± e2 , a + ei − e3−i , i = 1, 2}. (Recall that a ̸= b.)
+But a − ei and a + ei − e3−i are not inside M (a), while if b = a + ei then a is not
+inside M (b). So in fact, b ∈ M (a) and a ∈ M (b) cannot happen simultaneously.
+Thus, on the event Ea,k ∩ Eb,r either Xa takes at least k steps or Xb takes at least
+r steps before coalescing. The proof of the lemma is complete.                              □
+
+Proof of Theorem 1.1. Consider the sum
+                                       n−1
+                                       X     X
+                                I :=                1Ea,2(n−k) .
+                                       k=0 a∈R∩Lk
+
+Suppose a ∈ Lp and b ∈ Lq are distinct points, and suppose both Ea,2(n−p) and
+Eb,2(n−q) occur. Then by Lemma 2.1, we must have that either Xa takes at least
+                  FIRST PAIR COALESCENCE AMONG THREE GEODESICS                      7
+
+
+2(n − p) steps or Xb takes at least 2(n − q) steps before the two walks can coalesce.
+But this means that Z (a, b) must lie outside of R. Let ∂R denote the set of sites
+ied + jead ∈ R such that either i ∈ {0, n − 1} or j ∈ {0, n − 1} in (13). So Xa and
+Xb intersect the boundary ∂R, but their intersections Xa ∩ ∂R and Xb ∩ ∂R must be
+disjoint. Since there are at most 3n points on ∂R the walks can exit from, we must
+have
+                                       I ≤ 3n.
+Taking expectation and using the translation covariance of Ea,k , we get
+                                     n−1
+                                     X
+                          E[I] = n         P(E0,2(n−k) ) ≤ 3n.
+                                     k=0
+
+Since E0,2(n−k) = {T0 > 2(n − k)}, reindexing the sum gives
+                                n
+                                X
+                                      P(T0 > 2k) ≤ 3.
+                                k=1
+                                                                       P
+Since this bound is independent of n, letting n → ∞ gives E[T0 /2] ≤   k≥0 P(T0 /2 >
+k) < ∞.                                                                            □
+
+
+
+
+                                  a − ead
+              0
+                                             a
+                                  Ba
+
+                                                    a + ead
+
+
+
+
+                                                         ∂R
+
+
+
+        Figure 1. The box R from the proof of Theorem 1.2 for n = 6,
+        together with the box Ba at a = 2ed + 3ead with k = 1. The black
+        dots are the vertices of R and the purplish outline is (the joined-
+        up version of) ∂R. In Ba , the red internal weights are large, and
+        taking detours along the blue exterior has lower weight than taking
+        even one red internal edge. The green paths sketch the geodesics
+        from a−kead , a and a+kead ; the ones from a and a+kead coalesce
+        at the green dot.
+8                A. KRISHNAN, F. RASSOUL-AGHA, AND T. SEPPÄLÄINEN
+
+
+2.2. Proof of Theorem 1.2. We define weights in the box of vertices
+                                        [
+  Ba := {a + jead : j ∈ {−k, . . . , k}} {a + jead − e1 : j ∈ {−k, . . . , k + 1}} . (14)
+that will protect the geodesic Xa from behind; other geodesics must first coalesce
+with Xa±kead before coalescing with Xa . Let m ∈ R be such that
+                              P(ω0,ei ≤ m) > 0,   i ∈ {1, 2}.
+Define the event Fa,k as follows: take M > (2k + 1)c + m and require that
+     (1) On the blue surrounding box, the edges from a − kead − e1 to a − kead and
+         a + kead − e2 to a + kead have weights ≤ m.
+     (2) Any e1 or e2 edge in the interior of the box has weight ωe ∈ [M, ∞).
+By our assumptions on the weights, P(Fa,k ) > 0.
+Lemma 2.2. On Fa,k , no geodesic can take an interior edge in Ba (see Figure 1).
+
+Proof. Suppose a geodesic starts on the south boundary and takes an edge in the
+interior. Then it necessarily meets the north boundary of Ba at some point a+jead ,
+and the weight of this edge is at least M . Since Ba has width 1 in the ed direction,
+any alternate path that goes entirely along the edges of the box uses at most 2k + 1
+antidiagonal edges, each of weight at most c, together with a single boundary e1
+or e2 edge, whose weight is at most m. Such a path therefore has weight at most
+(2k + 1)c + m. Since M > (2k + 1)c + m, the alternative route around the boundary
+has lower weight, and so no such geodesic can exist.                               □
+
+Proof of Theorem 1.2. To account for the presence of ead edges, let
+    R = {ied + jead : 0 ≤ i ≤ n − 1, 0 ≤ j ≤ n − 1}
+                             [
+                               {ied + jead + e1 : 0 ≤ i ≤ n − 2, 0 ≤ j ≤ n − 2}      (15)
+be a square box of vertices (see Fig. 1). Again, define Ea,j = {Ta,k > j}. Consider
+as before
+                      X ⌊(n−1)/3k⌋
+                      n−1     X
+                I :=                1Fied +3kjead ,k 1Eied +3kjead ,2(n−i) .
+                        i=0     j=1
+
+Claim 2.3. Suppose a, b ∈ R are distinct points of the form ped + 3kjead and
+qed + 3kj ′ ead , and suppose Ea,2(n−p) , Fa,k , Eb,2(n−q) and Fb,k occur. Then on this
+event, either Xa takes at least 2(n − p) e1 or e2 steps or Xb takes at least 2(n − q)
+e1 or e2 steps before coalescing with the other. Hence,
+                         Coal(a, b) ≥ min(2(n − p), 2(n − q)).
+
+Proof. The proof is analogous to that of Lemma 2.1. Define M (a) as the open region
+formed by the e1 , e2 , and southwestern ead -aligned parts of the blue boundary of
+the box Ba , and the walks Xa−kead and Xa+kead (with line segments connecting the
+vertices) all the way up to the coalescence point Z (a − kead , a + kead ) (or taken
+to be the corresponding infinite open region if they do not coalesce). Define M (b)
+similarly. See Figure 1.
+Without loss of generality, assume that p ≤ q < n. Assume we are on the intersec-
+tion of the events Ea,2(n−p) , Fa,k , Eb,2(n−q) and Fb,k . If p < q, then a ̸∈ M (b) since
+               FIRST PAIR COALESCENCE AMONG THREE GEODESICS                          9
+
+
+every point in M (b) has ed -coordinate strictly larger than p. If p = q, then a could
+in the worst case lie on Xb±kead , in which case it is on the boundary of M (b); again
+a ̸∈ M (b). The blocking event Fb,k along with Lemma 2.2 shows that Xa cannot
+enter through the boundary of the box Bb into its interior and must thus coalesce
+with either Xb−kead or Xb+kead before being able to coalesce with Xb . The event
+Eb,2(n−q) ensures that Xb takes at least 2(n − q) e1 or e2 steps before coalescing
+with either Xb−kead or Xb+kead . This proves the claim.                             □
+
+Claim 2.3 implies that Z (a, b) must lie outside of R. As in the proof of Theorem
+1.1, each walk intersects ∂R, and the sets of boundary points visited by Xa and
+Xb are disjoint. Therefore, choosing one such boundary point for each walk gives
+an injection into ∂R. Since there are at most 6n points on ∂R through which the
+geodesics can exit, we must have I ≤ 6n.
+Taking expectation and using the translation covariance of the events together with
+the independence of Ea,i and Fa,k by (8), we get
+                                                n−1
+                                                X
+                 E[I] = ⌊(n − 1)/3k⌋P(F0,k )          P(E0,2(n−i) ) ≤ 6n.
+                                                i=0
+
+Since E0,2(n−i) means {T0,k > 2(n − i)}, we get for n large enough,
+                         n−1
+                         X                                C
+                               P (T0,k > 2(n − i)) ≤                             (16)
+                         i=0
+                                                        P(F0,k )
+for some constant C that can be chosen to be close to 18k. Reindexing by m = n−i
+and letting n → ∞ as in the proof of Theorem 1.1 shows
+                                      ∞
+                                      X
+                       E[T0,k /2] ≤         P(T0,k /2 > m) < ∞.                     □
+                                      m=0
+
+
+         Appendix A. Finiteness of passage times and geodesics
+
+Lemma A.1. Let E = {e1 , e2 , ±ead } and ω̄x = {ωx,x+e : e ∈ E}, x ∈ Z2 . Sup-
+pose that {ω̄x : x ∈ Z2 } are i.i.d. and E[(ω0,ei )− ] < ∞, i ∈ {1, 2}. Assume that
+ωx,x±ead ≥ 0, P-almost surely, and P(ω0,ead + ω0,−ead > 0) > 0. Then, P-almost
+surely, simultaneously for all x, y ∈ Z2 with x ≺ y, the first-passage time G(x, y) is
+finite and attained by a finite admissible path.
+
+The intuition for the lemma was already provided in the introduction; we repeat
+it here for the reader’s convenience. Since the antidiagonal edges have positive
+mean, the law of large numbers implies that the passage time along antidiagonal
+lines increases linearly in the number of steps. For any two fixed x ≺ y, the total
+number of e1 and e2 edges on any allowable path is fixed and equal to |x − y|1 .
+Since E[(ω0,ei )− ] < ∞, the negative contributions from the e1 and e2 edges cannot
+compensate for the large positive linear growth of the antidiagonal lines passage
+time. Therefore, paths that have too many antidiagonal edges can be ignored, and
+only finitely many paths between x and y need to be considered when computing
+the first-passage time. This implies that the passage-time is finite and a geodesic
+exists.
+10                 A. KRISHNAN, F. RASSOUL-AGHA, AND T. SEPPÄLÄINEN
+
+
+Proof. It is enough to prove the claim for an arbitrary pair x ≺ y. Fix such a pair
+and set N = (y − x) · ed . Every admissible path from x to y contains exactly N
+edges in {e1 , e2 }.
+Since the weights on antidiagonal edges are nonnegative, it suffices to consider
+self-avoiding paths.
+For s, r ∈ Z, write v(s, r) = (r, s − r) ∈ Z2 . Then v(s, r) · ed = s, and v(s, r) + ead =
+v(s, r + 1). Thus r parametrizes the antidiagonal line of level s.
+Define
+            A+
+             s,r = ωv(s,r),v(s,r)+ead ∧ 1     and   A−
+                                                     s,r = ωv(s,r),v(s,r)−ead ∧ 1,
+
+and set
+                                                    −
+                      µ+ = E[A+ 0,0 ] and µ− = E[A0,0 ].
+By the assumptions on antidiagonal weights we have µ+ + µ− > 0.
+For each fixed s, the variables {A±
+                                  s,r : r ∈ Z} are i.i.d. in r. Hence the strong law
+of large numbers gives
+              r−1
+              X                                         r
+                                                        X
+          max     (A+
+                    s,j − µ+ ) = o(R)         and   max   (A−
+                                                            s,j − µ− ) = o(R),
+          |r|≤R                                     |r|≤R
+                  j=0                                       j=1
+
+P-almost surely as R → ∞, with the usual interpretation of the sum for negative
+r. Consequently, uniformly over all integers u < v with |u|, |v| ≤ R,
+     v−1
+     X                                              v
+                                                    X
+           A+
+            s,r ≥ µ+ (v − u) − o(R)       and           A−
+                                                         s,r ≥ µ− (v − u) − o(R).      (17)
+     r=u                                        r=u+1
+
+Only the finitely many levels s ∈ {x · ed , . . . , y · ed } can be visited by an admissible
+path from x to y, so these estimates hold uniformly over these s.
+Given a self-avoiding admissible path γ, let H+ (γ) and H− (γ) be the numbers of
++ead and −ead steps in γ, respectively. Set H(γ) = H+ (γ) + H− (γ).
+Let γ be a self-avoiding admissible path from x to y. On each antidiagonal level,
+the antidiagonal portion of γ is monotone: if it changed direction, it would revisit
+a vertex. Hence, summing the bounds in (17) over the finitely many levels visited
+by γ gives
+                          Wad (γ) ≥ µ+ H+ (γ) + µ− H− (γ) − o(H(γ)),                   (18)
+uniformly over all such γ, where Wad (γ) denotes the contribution of the antidiagonal
+edge weights.
+Let N1 denote the number of e1 -steps in γ. Comparing first coordinates gives
+y1 − x1 = H+ (γ) − H− (γ) + N1 . Since 0 ≤ N1 ≤ N ,
+                            |H+ (γ) − H− (γ)| ≤ |y1 − x1 | + N =: D.
+Therefore
+                                   H(γ) − D                       H(γ) − D
+                        H+ (γ) ≥              and   H− (γ) ≥               ,
+                                      2                              2
+and (18) yields
+                                      µ+ + µ−
+                          Wad (γ) ≥           (H(γ) − D) − o(H(γ)).                    (19)
+                                         2
+                                         REFERENCES                               11
+
+
+We next control the possible negative contribution of the e1 and e2 edges. Since
+there are O(2m ) candidate ei edges with antidiagonal coordinate |r| ≤ 2m on the
+finitely many relevant levels, a union bound gives
+                                            
+             max (ωv(s,r),v(s,r)+ei )− > ϵ2m ≤ Cx,y 2m P (ω0,ei )− > ϵ2m ,
+                                                                         
+        P
+          x·ed ≤s≤y·ed
+             |r|≤2m
+
+where Cx,y is a finite positive constant. By the integrability of (ω0,ei )− ,
+                   ∞
+                   X                        2
+                       2m P (ω0,ei )− > ϵ2m ≤ E[(ω0,ei )− ] < ∞.
+                   m=1
+                                             ϵ
+Hence, by the Borel-Cantelli lemma, P-almost surely,
+                               max       (ωv(s,r),v(s,r)+ei )− ≤ ϵ2m
+                          x·ed ≤s≤y·ed
+                             |r|≤2m
+
+for all sufficiently large m. Since ϵ > 0 is arbitrary, it follows that
+                         max      (ωv(s,r),v(s,r)+ei )− = o(R)         P-a.s.   (20)
+                   x·ed ≤s≤y·ed
+                      |r|≤R
+
+Every vertex of a self-avoiding admissible path γ from x to y with H antidiagonal
+                                                                           ′
+steps has antidiagonal coordinate bounded in absolute value by H + Cx,y       for a
+                         ′
+deterministic constant Cx,y . Since γ has exactly N “forward” edges ei , i ∈ {1, 2},
+(20) gives
+                                     Wf (γ) ≥ −o(H(γ)),                         (21)
+where Wf (γ) denotes the contribution of the e1 and e2 edges.
+Combining (19) and (21),
+                             µ+ + µ−
+                    W (γ) ≥          H(γ) − o(H(γ)) − Ox,y (1).
+                                 2
+Since µ+ + µ− > 0, we have almost surely
+      
+   inf W (γ) : γ self-avoiding from x to y, H(γ) ≥ m −→ ∞ as m → ∞.             (22)
+
+Fix any finite admissible path γ0 from x to y. By (22), there exists a finite random
+m0 such that W (γ) > W (γ0 ) for all admissible paths γ from x to y with H(γ) ≥ m0 .
+Hence the infimum defining G(x, y) may be restricted to self-avoiding paths with
+fewer than m0 antidiagonal edges. Every such path has at most N + m0 edges, so
+there are only finitely many of them. Consequently, G(x, y) ∈ R and the infimum
+is attained by one of these finitely many paths.                                   □
+
+                                         References
+
+[1]   Sean Groathouse, Christopher Janjigian, and Firas Rassoul-Agha. “Existence
+      of generalized Busemann functions and Gibbs measures for random walks in
+      random potentials”. In: Trans. Amer. Math. Soc. 378.12 (2025), pp. 8487–
+      8563. issn: 0002-9947,1088-6850. doi: 10 . 1090 / tran / 9452. url: https :
+      //doi.org/10.1090/tran/9452.
+12                                      REFERENCES
+
+
+[2]   Nicos Georgiou, Firas Rassoul-Agha, and Timo Seppäläinen. “Variational for-
+      mulas and cocycle solutions for directed polymer and percolation models”.
+      In: Comm. Math. Phys. 346.2 (2016), pp. 741–779. issn: 0010-3616. doi:
+      10.1007/s00220-016-2613-z. url: http://dx.doi.org/10.1007/s00220-
+      016-2613-z.
+[3]   Leandro P. R. Pimentel. “Duality between coalescence times and exit points in
+      last-passage percolation models”. In: arXiv:1307.7769 [math] (July 2013).
+      arXiv: 1307.7769. url: http : / / arxiv . org / abs / 1307 . 7769 (visited on
+      07/30/2016).
+[4]   Riddhipratim Basu, Sourav Sarkar, and Allan Sly. “Coalescence of Geodesics in
+      Exactly Solvable Models of Last Passage Percolation”. In: arXiv:1704.05219
+      [math] (Apr. 2017). arXiv: 1704.05219. url: http://arxiv.org/abs/1704.
+      05219 (visited on 11/02/2017).
+[5]   Riddhipratim Basu, Sourav Sarkar, and Allan Sly. “Coalescence of geodesics
+      in exactly solvable models of last passage percolation”. In: J. Math. Phys.
+      60.9 (2019), pp. 093301, 22. issn: 0022-2488. doi: 10.1063/1.5093799. url:
+      https://doi-org.ezp.lib.rochester.edu/10.1063/1.5093799.
+[6]   Timo Seppäläinen and Xiao Shen. “Coalescence estimates for the corner growth
+      model with exponential weights”. In: Electron. J. Probab. 25 (2020), Paper
+      No. 85, 31. doi: 10.1214/20-ejp489. url: https://doi.org/10.1214/20-
+      ejp489.
+[7]   Cristina Licea and Charles M. Newman. “Geodesics in two-dimensional first-
+      passage percolation”. In: Ann. Probab. 24.1 (1996), pp. 399–410. issn: 0091-
+      1798. doi: 10.1214/aop/1042644722. url: http://dx.doi.org/10.1214/
+      aop/1042644722.
+
+Arjun Krishnan, University of Rochester, Department of Mathematics, Rochester, NY
+14627, USA.
+Email address: arjun@shirleyarjun.net
+URL: https://shirleyarjun.net/homepage
+
+Firas Rassoul-Agha, University of Utah, Mathematics Department, 155S 1400E, Salt
+Lake City, UT 84112, USA.
+Email address: firas@math.utah.edu
+URL: https://www.math.utah.edu/~firas
+
+Timo Seppäläinen, University of Wisconsin-Madison, Mathematics Department, Van Vleck
+Hall, 480 Lincoln Dr., Madison WI 53706-1388, USA.
+Email address: seppalai@math.wisc.edu
+URL: https://people.math.wisc.edu/~seppalai/
+

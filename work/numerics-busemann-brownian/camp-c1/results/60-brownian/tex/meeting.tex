@@ -1,0 +1,96 @@
+\section{A meeting in a prescribed cell}\label{sec:meeting}
+
+We will make two selected paths meet in a particular cell by using a short interval on which the raw vector costs satisfy \eqref{eq:rank}. To force a meeting in that cell it is also necessary to keep the paths apart until they reach the cell in backward time. We do this by giving their endpoints at a later time a fixed large separation in units of the width at this duration.
+
+\subsection{Restricting a sweep}
+Consider a word in a fixed moving tube on a bounded time interval. Use finite station ranges and the convention of including limiting sites at a change of the tube. Restrict the raw paths defining $K$ to stay in this region throughout. Erase the zero components for all opportunities outside the region. As usual the entry is infinite for a pair with no path. The following facts also apply to wider common regions consisting of finitely many such tubes or their time portions.
+
+\begin{lemma}\label{le:rawlocal}
+Suppose the selected paths of one sweep to a given list of terminals stay in the region throughout the interval and have their ancestors at its beginning in a given input set. Then the raw computation on the restricted word and given input set with the initial order and relative heights there gives the same winning paths, output height differences and order on the list.
+
+If the input and output sets are contained in the respective windows of a nonexceptional restricted rectangle, the paths have one common ancestor at the initial cut. The output height differences and order on the list depend only on the restricted rectangle. For this assertion one can test nonexceptionality in a full auxiliary word agreeing in the region, provided that all existing auxiliary minimizing raw vector paths in the rectangle stay in the region.
+\end{lemma}
+
+\begin{proof}
+The restricted paths are available in the actual word. The computation \eqref{eq:vector} retains the winner and its uniqueness, since the comparisons require only the relative initial heights and order and the components at opportunities used by the paths. In particular, dropping components zero for every restricted path preserves all comparisons, including the order comparison of the final vectors. Physical crossings inside the region still give exchanges within it. Thus \eqref{eq:monge} applies and the proof of \eqref{eq:rank} gives the common ancestor and the assertion on differences and order. If all finite auxiliary minima are attained inside, the restricted entries equal the full ones there up to zero components, and no infinite entry can become finite by restriction.
+\end{proof}
+
+In particular on the second event of Lemma~\ref{le:rawlocal}, one can calculate relative terminal heights by subtracting integer costs in a single row finite at all the terminals in question. Such a row exists because there is a common winning input. One may use a fixed default outside the event where this calculation is possible.
+
+\subsection{A word shared near the meeting}
+For the moment use a full product word on $[-h,h]$ with $h$ large. Take $w_h=w(h;p)$ and use
+\begin{equation*}
+ y=(j-j_c-vu)/w_h
+\end{equation*}
+about an integer center $j_c$ at time zero. Here the origin of time is local to this word. Use $e,d$ of \eqref{eq:localunits} with $T=h$ and moving coordinate $y$.
+
+\begin{prop}\label{pr:meeting}
+There are $Z>2$, $C_*>Z+2$ and $p_*>0$ such that for all sufficiently large $h$ the following holds on an event of the full word of probability at least $p_*$. Take a sweep agreeing on a region containing $|y|\leq C_*$ throughout the interval and two of its selected paths staying in the common region. Suppose they start in $|y|\leq1$ at $-h$ and end in $|y+Z|\leq1$ and $|y-Z|\leq1$, respectively, at $h$. Then their first backward meeting is at an opportunity with
+\begin{equation}\label{eq:meeting}
+ -h/4\leq u\leq h/4\,,\qquad |y|\leq C_*\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use two single pulses of equal duration $\tau'<h/32$ centered at zero in the moving coordinate, as in Figure~\ref{fig:meeting}. End the first at $-h/4$ and start the second at $-h/8$. We first give the tests of the full word on the three intervening and outer intervals. They have lengths between $h/8$ and $2h$. All bounds on these ordinary intervals are uniform over the indicated deterministic choices of $\tau'$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.94cm,y=.85cm,>=Latex,font=\small,line cap=round,line join=round]
+\fill[teal!6] (0,2.4) rectangle (8,5.0);
+\draw[ink!50,dashed] (4,0)--(4,6.5);
+\foreach \y/\txt in {0/{-h},2.4/{-h/4},3.34/{-h/8},5/{h/4},6.5/h}{
+ \draw[ink!35] (0,\y)--(8,\y);
+ \node[left,ink] at (0,\y) {$\txt$};
+}
+\foreach \y in {2.05,3.34} {
+ \filldraw[fill=rust!12,draw=rust,line width=.75pt] (3.62,\y) rectangle (4.38,\y+.35);
+}
+\draw[ink,line width=1.3pt] (4.2,0)--(3.95,.55)--(4.09,1.2)--(3.89,1.72)--(4.02,2.13)--(3.95,2.4)--(4.08,2.78);
+\draw[teal,very thick] (4.08,2.78)--(3.83,3.08)--(3.87,3.52)--(3.75,3.84)--(3.45,4.07)--(3.13,4.52)--(2.5,4.89)--(2.22,5.53)--(1.57,5.92)--(.98,6.5);
+\draw[teal,very thick] (4.08,2.78)--(4.1,3.14)--(4.02,3.4)--(4.17,3.71)--(4.18,4.05)--(4.79,4.5)--(5.42,5.06)--(5.96,5.44)--(6.53,6.15)--(7,6.5);
+\fill[ink] (4.08,2.78) circle (2pt);
+\draw[decorate,decoration={brace,amplitude=4pt},ink] (5,3.34)--(5,2.4) node[midway,right=7pt] {test of \eqref{eq:rank}};
+\node[right,rust] at (4.46,2.06) {first pulse};
+\node[left,rust] at (3.52,3.56) {second pulse};
+\node[above,teal] at (.98,6.5) {$-Z$};
+\node[above,teal] at (7,6.5) {$Z$};
+\node[below,ink] at (4,0) {$0$};
+\end{tikzpicture}
+\caption{The two paths in the shared word, with time increasing upwards. They coincide at $-h/4$ and are separated at $h/4$. The two red rectangles indicate low costs, with durations enlarged for visibility.}\label{fig:meeting}
+\end{figure}
+
+On the final interval apply Lemma~\ref{le:secant} with $R=Z$ to paths with starting sites in $|y|\leq1$ and final sites in the prescribed windows. The window multiplier is fixed independently of $Z$ by width comparability, and the speeds lie in a common compact interval about $v$ for sufficiently large $h$ at fixed $Z$, since $w_h/h\to0$. In $y$ units the deviation of every existing minimizing raw vector path from its secant is then at most $C Z^{1-\delta}$ except with probability $C e^{-cZ^\beta}$. Choose $Z$ so large that the error is less than $Z/8$, that $Z/8>2$ and that the failure probability is at most $1/20$. At $h/4$ the interpolation fraction from the beginning of this interval is
+\begin{equation*}
+ \frac{3h/8-\tau'}{9h/8-\tau'}\geq\frac14\,.
+\end{equation*}
+Consequently the respective paths are strictly on opposite sides of zero there. All these paths stay in a fixed bounded range of $y$.
+
+On $[-h/4,-h/8]$ require nonexceptionality for the auxiliary raw vector rectangle with both windows $|y|\leq2\alpha'$ for a fixed $0<\alpha'<1/4$. By \eqref{eq:exception} the failure probability is at most $C(\alpha' w_h+1)/w(h/8;p)$, hence less than $1/20$ for sufficiently small $\alpha'$ and large $h$. Require also that every existing raw vector minimizer in this rectangle stay in a fixed bounded range of $y$, with failure probability at most $1/20$ by Lemma~\ref{le:secant} with a large fixed parameter.
+
+On each ordinary interval use \eqref{eq:lowerlocal} for all subpaths, giving
+\begin{equation}\label{eq:ordinary}
+ e(\pi)\geq c_1 d(\pi)-B_1-\gamma |y_0(\pi)|\,,
+\end{equation}
+with $y_0$ the initial position, $0<c_1\leq1$ fixed and $0<\gamma<c_1/20$. Require connections of charge at most $B_1$ for all endpoint pairs in $|y|\leq Z+2$ across each of these intervals. By \eqref{eq:Kbound} and width comparability we can choose $B_1\geq1$ so that the total failure probability for these connection and lower estimates is at most $1/10$. The connecting paths of cost at most $B_1$ are themselves confined to a fixed bounded range by \eqref{eq:ordinary}. Fix $C_*$ to contain all the preceding ranges with a two-unit margin. These choices are independent of the gain on the pulses.
+
+Now take the two pulses of Lemma~\ref{le:pulse} with radius $\alpha'$ in $y$ units and with $R=2$ and the given $\gamma$. Choose $F_0>6B_1+7$ and $M$ sufficiently large in \eqref{eq:pulsetime} at $T=h$ to ensure the duration bound and the conclusions of the lemma. The two free minima $f_1,f_2$ are at most $-F_0$. All events on the ordinary intervals hold together with probability at least $3/4$. Independence of these words and the two pulse words gives a uniform positive lower probability $p_*$ for all the events.
+
+Consider one of the specified paths. An extended competitor between its own two endpoints using both free minima with the three ordinary connections has charge at most
+\begin{equation}\label{eq:meetupper}
+ f_1+f_2+3B_1\,.
+\end{equation}
+It stays within $|y|\leq C_*$, so it is available in the actual word. The selected path itself is available in the auxiliary word by the assumed containment, and it is calibrated in its actual word. Call a pulse used if the path visits its core and stays in its tube throughout the pulse. On a used pulse the charge is at least $f_j-2\alpha' c_1+c_1d(\pi)$ for the portion there, since its diameter is at most $2\alpha'$. On an unused pulse \eqref{eq:avoids} and \eqref{eq:visits} imply \eqref{eq:ordinary} with constant one in place of $B_1$. By \eqref{eq:addlower} with starting position of absolute value at most one, the total charge is at least the sum of the used minima minus $3B_1+6$. Missing either pulse would thus exceed \eqref{eq:meetupper}, impossible by calibration. This comparison retains the same realized minimum on each used pulse in the two bounds.
+
+At the two ends of $[-h/4,-h/8]$ both paths therefore lie in $|y|\leq2\alpha'$, with rounding included. On this interval all existing auxiliary minimizing raw paths between those windows stay inside $|y|\leq C_*$. Lemma~\ref{le:rawlocal} gives one common ancestor at $-h/4$. Here each portion of a selected path is selected to its own later site by tracing the same parents. On the final interval the paths start in $|y|\leq1$ and again have the auxiliary minimizing paths between their own endpoints, since the full auxiliary minima are attained in the region and raw vector minimizers are unique. They are distinct at $h/4$. Once they meet going backwards they follow the same parents. On the interval between the two cuts they lie in the bounded ranges already used for $C_*$, or in the second pulse tube. This includes the adjacent sites of the meeting update by the chosen margin and proves \eqref{eq:meeting}.
+\end{proof}
+
+\subsection{Choice of cell dimensions}
+Fix the dyadic number $\epsilon_x\leq1/64$ in Section~\ref{sec:history}. Take $\epsilon_t\leq\epsilon_x$ dyadic sufficiently small and $h=\epsilon_t T$. By \eqref{eq:growth} we can fix $0<b_-<b_+$ with
+\begin{equation}\label{eq:cellplace}
+ b_-\leq b_T=\frac{w(h;p)}{w(T;p)}\leq b_+\,,\qquad
+ C_* b_+<\epsilon_x/10
+\end{equation}
+for all large $T$. Indeed $b_T$ is bounded above by $C\epsilon_t^\eta$ and below by $c\epsilon_t$. Use Proposition~\ref{pr:meeting} with center $(u_c,j_c)$ on the middle interval $I$ of Section~\ref{sec:exterior}. In $x$ units the initial position may be taken within $b_-/2$ of zero and the two final positions within $b_-/2$ of $-Z b_T$ and $Z b_T$, respectively. The conclusion lies strictly inside $c$. The time half-width is $h/2$, the spatial half-width in $x$ units is at least $\epsilon_x/4$, and replacing $v$ by $v_n$ over this duration costs $o(1)$ by \eqref{eq:vround}. Rounding a station costs $1/w$.
+
+For two translated boxes use common fresh clocks in $|x|\leq D$ over $I$, with $D\geq1$, and supply independent clocks outside this region to give the auxiliary full word. The extra clocks are used only for testing. The event in Proposition~\ref{pr:meeting} has probability at least $p_*$ before imposing conditions on the completions. In particular, if each of the two exteriors allows a regularity event on $I$ with fresh probability at least $1-p_*/8$, then the intersection of all three events still has probability at least $3p_*/4$. We next give the conditions ensuring that the selected paths in the two completions satisfy the hypotheses of the proposition.

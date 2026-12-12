@@ -1,0 +1,92 @@
+\section{Stationary clocks and a total order}\label{sec:sweep}
+
+\subsection{The finite system}
+Take $N\geq3$ stations and $M\geq1$ customers. For station $j$ the integer coordinates $P_j,D_j$ count completions of the first phase of service and departures, respectively. Extend the counts periodically by
+\begin{equation}\label{eq:feasible}
+ D_j\leq P_j\leq\min(D_j+1,D_{j-1})\,,\qquad
+ (P_{j+N},D_{j+N})=(P_j-M,D_j-M)\,.
+\end{equation}
+We call such a profile \textbf{feasible}. The queue at $j$ has size $D_{j-1}-D_j$, and $P_j-D_j$ is the indicator of occupation of the second phase. Write $H$ for the full vector of coordinates. We also use $P_j,D_j$ as names of sites, with the physical order
+\begin{equation*}
+ \ldots,\ P_j,\ D_j,\ P_{j+1},\ D_{j+1},\ \ldots\,.
+\end{equation*}
+Higher station indices are downstream. For a site $i$, let $j(i)$ denote its station and $\mathbf e_i$ a unit change at $i$, extended over periods.
+
+Each site in one period has an independent Poisson clock of rate $\alpha_i$, equal to $a$ for $P_j$ and $b$ for $D_j$. We will also use the same system with the two rates interchanged. Each clock point is an \textbf{opportunity}. At $i$ apply $T_i$ which replaces that coordinate by its upper bound $U_i(H)$,
+\begin{equation}\label{eq:upper}
+ U_{P_j}(H)=\min(D_{j-1},D_j+1)\,,\qquad U_{D_j}(H)=P_j\,.
+\end{equation}
+This raises the site by one if the increase is feasible, in which case we call it \textbf{enabled}, and leaves it unchanged otherwise. Each map is increasing in its input and commutes with adding a constant. We call a succession of these operations a \textbf{word}.
+
+Modulo common translations there are finitely many profiles. The constraints form a strongly connected directed graph with edges $i\to l$ for upper bounds $H_i\leq H_l+c_{il}$ in a system of period representatives. Each cycle has positive cost. Indeed the two-edge cycles at stations cost one, and one circuit upstream incurs the shift $M$. Feasible profiles exist, for example $P_j=D_j=\lfloor-Mj/N\rfloor$. The finite chain is irreducible. Given a target, translate it above the starting vector. A site still below target, if blocked, has a tight edge to another such site. Following tight edges cannot give a cycle. Thus we can raise a site and iterate until attaining the target. In the stationary law $\pi_N$ the successful rates $\alpha_i\Prob(T_iH\ne H)$ all equal a common $r_N>0$, by stationarity of differences and the absence of a cycle of tight edges.
+
+\subsection{The order of one layer}
+A \textbf{sweep} at $H$ is a total order $\prec$ on the sites of a period such that increasing each site once in this order is feasible and takes $H$ to $H+\ind$. Let
+\begin{equation*}
+ H^{[l]}=H+\sum_{i\prec l}\mathbf e_i
+\end{equation*}
+be the profile just before the step at $l$. We need a random sweep with the correct marginal at every step.
+
+\begin{prop}\label{pr:sweep}
+There is a time and station stationary process of profiles modulo translations and sweeps driven by the opportunities, with fresh clocks independent of the present state. At an opportunity at $i$, apply $T_i$ to $H$. In the old order choose the last site attaining the minimum in $U_i(H)$, delete $i$ and insert it immediately after that site. The profile law is $\pi_N$ and, modulo translations,
+\begin{equation}\label{eq:step}
+ \Prob\{H^{[l]}=h\}=\frac{\alpha_l}{r_N}\pi_N(h)\ind_{\{T_l h\ne h\}}\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Consider a path of feasible unit increases, no site repeated, possibly with no steps. Apply $T_i$ to each vertex and interpolate the images as follows. An edge $(h,h+\mathbf e_l)$ disappears if $l=i$, by idempotence. For $l\ne i$ the image is the single $l$ edge at $T_i h$, unless $i$ is blocked at $h$ and becomes enabled at $h+\mathbf e_l$. In this last case the image consists of the $l$ edge followed by the $i$ edge, starting at $h$. Indeed an enabled $i$ stays enabled if a different coordinate is raised, with its upper bound still only one above its value. The image is a path of the same kind since it is increasing and its endpoints still differ by at most $\ind$. The construction respects concatenation. For a full sweep the endpoints differ by $\ind$ after the update. The increase of the value of $U_i$ occurs exactly at the last step among the old minimizers because all higher candidates are at least one above that minimum. This proves the update rule.
+
+Assign a measure $m$ to enabled edges modulo translations by the right side of \eqref{eq:step}, with $l$ the edge coordinate. We check that applying random opportunities preserves this measure in expected edge counts. For a test function $\phi$ on edges write $\Phi(x,y)$ for its sum between $x$ and $y$ along zero steps, one step or the forced two steps above. In the two-step case the other order is blocked. By concatenation and independence of each opportunity, expected edge counts evolve by a finite linear system. At measure $m$, their derivative tested against $\phi$, times $r_N$, is
+\begin{equation*}
+ \E_{\pi_N}\sum_{l,i}\alpha_l\alpha_i
+ \big(\Phi(T_i H,T_i T_l H)-\Phi(T_i H,T_l T_i H)\big)\,.
+\end{equation*}
+For the first term we included blocked $l$ with zero contribution. The negative term uses stationarity of $\sum_l\alpha_l\Phi(H,T_lH)$. Only noncommuting pairs remain. If $l$ is enabled and enables the blocked $i$, the two orders in this sum contribute the value on the double edge minus the values on its two single edges. This is zero. The diagonal and all commuting pairs vanish as well.
+
+Start the finite measure $m$ on one-step paths and evolve them. One fixed finite word sends all inputs to the same profile modulo translations. Indeed keep one coordinate fixed and run rounds through the others. Each is bounded above by the fixed height plus its shortest directed cost to that coordinate. At termination following tight edges reaches the fixed site and proves equality with that bound. Finiteness modulo translations gives a uniform number of rounds. This word occurs with positive probability in every fresh unit interval. After its occurrence each path is empty or a full sweep, since the endpoint differences are then constant and either zero or one. Those two classes stay separate. Take a stationary limit of the time averages of the evolved measures on this finite space. The restriction to full sweeps is invariant and has edge measure $m$, so it has mass one by counting the edges at a single site. Its bottom profile has law $\pi_N$ by uniqueness, and averaging over station shifts gives the required station symmetry.
+\end{proof}
+
+
+\subsection{Backward paths and the event law}
+At each opportunity give the updated site the chosen site in Proposition~\ref{pr:sweep} as its parent. The other sites have themselves as parents. This rule applies even to blocked opportunities. The \textbf{ancestor} of an output is obtained by tracing the parents back to the input. The descendants of an input are the steps in the image of its edge under the intervening word. In particular the labels of distinct ancestors retain their order. The two children of a splitting edge have the retained site first and the new site second. A site at an earlier time also designates the edge of that site in the sweep at that time.
+
+Lift the stationary process to counts, with an arbitrary common additive constant. Take $F=D_0$ at time zero and $G=D_j$ at time $t\geq0$, write $N_j(t)=D_j(t)-D_0(0)$ and let $l$ be the ancestor of $G$ at zero. Start two further processes at $H^{[F]}$ and $H^{[F]}+\mathbf e_F$ and apply the same fresh word. Use superscripts $-,+$ for the corresponding counts, each subtracting the initial departure height at station zero of its own process. The image of the partial sweep up to $F$ gives exactly
+\begin{equation}\label{eq:within}
+ N_j^-(t)=N_j(t)+\ind_{\{l\prec F\}}\,,\qquad
+ N_j^+(t)=N_j(t)-\ind_{\{F\prec l\}}\,.
+\end{equation}
+These identities hold simultaneously for all sites and times in this coupling.
+
+The \textbf{departure law} at station zero is given on a nonnegative test by summing its values rooted at the departures there in $(0,1]$, taking the expectation and dividing by $r_N$. Rooting translates the chosen departure to time zero and its count just after departure to zero. The profile just before that departure has law \eqref{eq:step} at $F$. Its post-departure profile is obtained by increasing $F$, with independent future opportunities. To see this, distinguish one point of the departure clock and sum over the possible points. On a bounded time interval the Poisson densities for ordered times give the law of an independent clock with a point inserted at time $u$, integrated against $\alpha_F\dif u$. Keeping only enabled points gives the factor $\ind_{\{T_F H\ne H\}}$, and stationarity gives the claim. We use this insertion identity also for other clocks and longer finite intervals. Thus $N_j^+(t)$ has the law of the future counts from the departure law. The pre-departure version $N_j^-(t)$ uses the state just before departure with no forced departure.
+
+\subsection{Count and waiting time bounds}
+For this subsection write $r=r_N$, $N(t)=N_0(t)$ and use $N^\pm$ at the same station. Denote by $T_m$ the time from a typical departure to the $m$th subsequent one, with $T_0=0$. For a test $\phi$ of nonnegative integers with bounded first differences,
+\begin{equation}\label{eq:telescope}
+ \E\phi(N(t))-\phi(0)=r\int_0^t \E\Delta\phi(N^+(u))\dif u\,,
+ \qquad \Delta\phi(k)=\phi(k+1)-\phi(k)\,.
+\end{equation}
+Indeed telescope over departures in reverse time order. The argument of $\Delta\phi$ is the number of later departures up to $t$, so insertion gives the post-departure law.
+
+\begin{lemma}\label{le:count}
+In convex order, $N(t)\cx\operatorname{Poisson}(rt)$ and $T_m\cx\operatorname{Gamma}(m,\text{rate }r)$ for $m\geq1$. In particular their means are $rt$ and $m/r$ and, for a numerical $c>0$,
+\begin{align}
+ \Prob\{|N(t)-rt|\geq x\}&\leq 2\exp[-c\min(x^2/(rt),x)]\,,\label{eq:tail-count}\\
+ \Prob\{|rT_m-m|\geq x\}&\leq 2\exp[-c\min(x^2/m,x)]\label{eq:tail-time}
+\end{align}
+for $x,t>0$.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be an independent Poisson process of rate $r$. For a convex $\phi$ with bounded slope set $\phi_s(x)=\E\phi(x+Q(t-s))$. This gives $\partial_s\phi_s=-r\Delta\phi_s$ on $0\leq s\leq t$. Hence for almost every $s$,
+\begin{equation*}
+ \frac{\dd}{\dd s}\E\phi_s(N(s))
+ =r\E\big[\Delta\phi_s(N^+(s))-\Delta\phi_s(N(s))\big]\leq0\,,
+\end{equation*}
+by \eqref{eq:telescope}, \eqref{eq:within} and monotonicity of $\Delta\phi_s$. To obtain the product rule for this time-dependent test sum the product rules for the scalar count probabilities from \eqref{eq:telescope}. The Poisson bound by the whole clock at station zero makes the sums of absolute terms, even weighted by $1+N(t)$, finite on bounded intervals. Integrating proves the Poisson comparison. For $\phi(x)=(m-x)^+$ the same fixed-test identity and $N(t)\to\infty$ almost surely give
+\begin{equation}\label{eq:wait}
+ \E(m-N(t))^+=r\int_t^\infty\Prob(T_m>u)\dif u=r\E(T_m-t)^+\,.
+\end{equation}
+Here infinitely many departures follow from irreducibility with positive successful rate. The identity at zero gives the mean. The same formula for $Q$ uses the gamma waiting time by independent exponential spacings. Comparison of these positive parts and equality of means prove the second convex order. It suffices for both orders to test convex functions of bounded slope, since an arbitrary finite convex function on the line is an increasing limit of maxima of finitely many supporting affine functions. Exponential tests and the Poisson and gamma moment generating functions now give \eqref{eq:tail-count} and \eqref{eq:tail-time}. For example the log moment generating functions of the two centered quantities at $|\theta|\leq1/2$ are bounded by $Crt\theta^2$ and $Cm\theta^2$ respectively. Optimize at a small multiple of $\min(1,x/(rt))$ or $\min(1,x/m)$ with both signs.
+\end{proof}
+

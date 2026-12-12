@@ -1,0 +1,2674 @@
+                                              JOINT DISTRIBUTION OF BUSEMANN FUNCTIONS IN THE EXACTLY
+                                                           SOLVABLE CORNER GROWTH MODEL
+
+                                                                        WAI-TONG (LOUIS) FAN AND TIMO SEPPÄLÄINEN
+arXiv:1808.09069v2 [math.PR] 29 Apr 2019
+
+
+
+
+                                                   Abstract. The 1+1 dimensional corner growth model with exponential weights is a centrally im-
+                                                   portant exactly solvable model in the Kardar-Parisi-Zhang class of statistical mechanical models.
+                                                   While significant progress has been made on the fluctuations of the growing random shape, under-
+                                                   standing of the optimal paths, or geodesics, is less developed. The Busemann function is a useful
+                                                   analytical tool for studying geodesics. This paper describes the joint distribution of the Busemann
+                                                   functions, simultaneously in all directions of growth. As applications of this description we derive
+                                                   a marked point process representation for the Busemann function across a single lattice edge and
+                                                   calculate some marginal distributions of Busemann functions and semi-infinite geodesics.
+
+
+
+
+                                                                                              Contents
+                                             1. Introduction                                                                                                1
+                                             2. Preliminaries                                                                                               4
+                                             3. Joint distribution of the Busemann functions                                                               11
+                                             4. Properties of queueing mappings                                                                            15
+                                             5. Multiclass processes                                                                                       20
+                                             6. Proofs of the results for Busemann functions                                                               25
+                                             Appendix A. Queues                                                                                            34
+                                             Appendix B. Exponential distributions                                                                         38
+                                             References                                                                                                    41
+
+
+
+                                                                                          1. Introduction
+                                           The corner growth model in the Kardar-Parisi-Zhang class. The planar corner growth
+                                           model (CGM) is a directed last-passage percolation (LPP) model on the planar integer lattice Z2
+                                           whose paths are allowed to take nearest-neighbor steps e1 and e2 . In the exactly solvable case the
+                                           random weights attached to the vertices of Z2 are i.i.d. exponentially or geometrically distributed
+                                           random variables.
+
+                                              Date: Wednesday 1st May, 2019.
+                                              2000 Mathematics Subject Classification. 60K35, 65K37.
+                                              Key words and phrases. Busemann function, Catalan number, Catalan triangle, cocycle, competition interface,
+                                           corner growth model, directed percolation, geodesic, last-passage percolation, M/M/1 queue, multiclass fixed point,
+                                           rhobar distance, TASEP.
+                                              Part of this research was done while W.-T. Fan was a Van Vleck visiting assistant professor at UW-Madison. W.-T.
+                                           Fan was partially supported by National Science Foundation grant DMS-1804492.
+                                              T. Seppäläinen was partially supported by National Science Foundation grants DMS-1602486 and DMS-1854619
+                                           and by the Wisconsin Alumni Research Foundation.
+                                                                                                    1
+2                                   W.-T. FAN AND T. SEPPÄLÄINEN
+
+   The exact solvability of the exponential and geometric CGM has been fundamental to the 20-
+year progress in the study of the 1+1 dimensional Kardar-Parisi-Zhang (KPZ) universality class.
+After the initial breakthrough by Baik, Deift and Johansson [3] on planar LPP on Poisson points,
+the Tracy-Widom limit of the geometric and exponential CGM followed in Johansson’s article [37].
+This work relied on techniques that today would be called integrable probability, a subject that
+applies ideas from representation theory and integrable systems to study stochastic models. A large
+literature has followed. Recent reviews appear in [15–17].
+   A different line of work was initiated in [5] that gave a probabilistic proof of the KPZ exponents of
+the exponential CGM, following the seminal work [11] on the planar Poisson LPP. The proof utilized
+the tractable stationary version of the CGM and developed estimates by coupling perturbed versions
+of the CGM process. This opening led to the first proofs of KPZ exponents for the asymmetric simple
+exclusion process (ASEP) [9] and the KPZ equation [7], to the discovery of the first exactly solvable
+positive-temperature lattice polymer model [49], to a proof of KPZ exponents for a class of zero-
+range processes outside known exactly solvable models [6], and most recently to Doob transforms
+and martingales in random walk in random environment (RWRE) that manifest KPZ behavior [8].
+The estimates from [5] have also been applied to coalescence times of geodesics [45] and to the local
+behavior of Airy processes [46].
+
+Joint distribution of Busemann functions. The present article places the stationary CGM into
+a larger context by describing the natural coupling of all the stationary CGMs. This coupling arises
+from the joint distribution of the Busemann functions in all directions of growth.
+   Let Gx,y denote the last-passage value between points x and y on the lattice Z2 (precise definition
+                                                            ρ
+follows in (2.1) in Section 2). The Busemann function Bx,y     is the limit of increments Gvn ,y ´ Gvn ,x
+as vn is taken to infinity in the direction parametrized by ρ. In a given direction this limit exists
+almost surely. These limits are extended to a process B ‚ by taking limits in the parameter ρ. Finite-
+dimensional distributions of B ‚ are identified as the unique invariant distributions of multiclass LPP
+processes. These distributions are conveniently described in terms of mappings that represent FIFO
+(first-in-first-out) queues. Key points of the development are (i) an intertwining between two types
+of multiclass processes, called the multiline process and the coupled process, and (ii) a triangular
+array representation of the intertwining mapping.
+   Properties of the joint Busemann process B ‚ discovered here (in particular, Theorem 3.4) are
+applied in a forthcoming work [36] to describe the overall structure of the geodesics of the exponential
+corner growth model. The joint distribution is a necessary tool for a full picture because in a fixed
+direction semi-infinite geodesics are almost surely unique and coalesce (these facts are reviewed in
+Section 2.2 below) but there are exceptional random directions of non-uniqueness. Through the
+joint distribution one captures the jumps of the Busemann function as the direction varies. These
+correspond to jumps in coalescence points and non-uniqueness of geodesics. A separate line of work
+[21] develops the joint distribution of Busemann functions for the positive-temperature log-gamma
+polymer model.
+
+An analogue of the Busemann function on the Airy sheet. An interesting similarity appears
+between our paper and recent work on the universal objects that arise from LPP. Basu, Ganguly and
+Hammond [10] study an analogue of the Busemann function in the Brownian last-passage model.
+Instead of the lattice scale and all spatial directions, they look at a difference of last-passage values
+on the scale n2{3 into a fixed macroscopic direction, where universal objects such as Airy processes
+                                          CORNER GROWTH MODEL                                                  3
+
+arise. Translated to the CGM, their object of interest is the weak limit Zpzq of the scaled difference
+n´1{3 rGpn2{3 ,0q,pn`zn2{3 ,nq ´ Gp´n2{3 ,0q,pn`zn2{3 ,nq ` 4n2{3 s that they call the difference weight profile.
+In terms of the Airy sheet tW px, yq : x, y P Ru constructed recently by Dauvergne, Ortmann and
+Virág [19], the limit Zpzq “ W p1, zq ´ W p´1, zq.
+   The limit Zp¨q is a continuous process, while the Busemann process we construct is a jump process.
+But like the Busemann process, the limit Zp¨q is constant in a neighborhood of each point, except
+for a small set of exceptional points. In both settings this constancy reflects the same underlying
+phenomenon, namely the coalescence of geodesics. In our lattice setting Theorem 3.4 gives a precise
+description of these exceptional directions in terms of an inhomogeneous Poisson process.
+
+Past work. We mention related past work on queues, particle systems, and the CGM.
+   Queueing fixed points. We formulate a queueing operator as a mapping of bi-infinite sequences
+of interarrival times and service times into a bi-infinite sequence of interdeparture times (details
+in Section 2.3). When the service times are i.i.d. exponential (memoryless, or ¨{M {1 queue), it is
+classical that i.i.d. exponential times are preserved by the mapping from the interarrival process to
+the interdeparture process, subject to the stability condition that the mean interarrival time exceed
+the mean service time. Anantharam [1] proved the uniqueness of this fixed point and Chang [14] gave
+a shorter argument. ([43] cites also an unpublished manuscript of Liggett and Shiga.) Convergence
+to the fixed point was proved in [43]. These results were partially extended to general ¨{G{1 queues
+in [41, 47].
+   We look at LPP processes with multiple classes of input, but this is not the same as a multiclass
+queue that serves customers in different priority classes. In queueing terms, the present paper
+describes the unique invariant distribution in a situation where a single memoryless queueing operator
+transforms a vector of interarrival processes into a vector of interdeparture processes. It is fairly
+evident a priori that this operation cannot preserve an independent collection of interarrival processes
+because they are correlated after passing through the same queueing operator. (For example, this
+operation preserves monotonicity.) It turns out that the queueing mappings themselves provide a
+way to describe the structure of the invariant distribution.
+   Multiclass measures for particle systems. In a series of remarkable papers [23–25] P. A. Ferrari and
+J. B. Martin developed queueing descriptions of the stationary distributions of the multiclass totally
+asymmetric simple exclusion process (TASEP) and the Aldous-Diaconis-Hammersley process. The
+intertwining that establishes our Theorem 5.5 became possible after the discovery of a way to apply
+the ideas of Ferrari and Martin to the CGM. We use the terms multiline process and coupled process
+to highlight the analogy with their work.
+   Busemann functions and semi-infinite geodesics. Existence and properties of Busemann functions
+and semi-infinite geodesics are reviewed in Sections 2.1–2.2. Two strategies exist for proving the
+existence of Busemann functions for the exponential CGM.
+   (i) Proofs by Ferrari and Pimentel [27] and Coupier [18] relied on C. Newman’s approach to
+geodesics [35, 38, 44]. This strategy is feasible because the exact solvability shows that the shape
+function (2.4) satisfies the required curvature hypotheses.
+   (ii) A direct argument from the stationary growth model to the Busemann limit was introduced
+in [30] for the log-gamma polymer, and applied to the exponential CGM in the lecture notes [50].
+An application of this strategy to the CGM with general i.i.d. weights appears in [28, 29] where the
+role of the regularity of the shape function becomes explicit.
+4                                     W.-T. FAN AND T. SEPPÄLÄINEN
+
+  A sampling of other significant work on Busemann functions and geodesics can be found in [4, 12,
+13, 26, 33, 34].
+
+Organization of the paper. Section 2 collects preliminaries on the CGM and queues. The main
+results for Busemann functions and semi-infinite geodesics are stated in Section 3. Section 4 proves a
+key lemma for the queueing operator. Section 5 introduces the multiline process, the coupled process,
+and the multiclass LPP process, and then states and proves results on their invariant distributions.
+The key intertwining between the multiline process and the coupled process appears in equation
+(5.8) in the proof of Theorem 5.5 in Section 5.4. Section 6 proves the results of Section 3. For the
+proof of Theorem 3.4, Section 6.2 introduces a triangular array representation for the intertwining
+mapping. Auxiliary matters on queues and exponential distributions are relegated to Appendices A
+and B.
+
+Notation and conventions. Points x “ px1 , x2 q, y “ py1 , y2 q P R2 are ordered coordinatewise:
+x ď y iff x1 ď y1 and x2 ď y2 . The ℓ1 norm is |x|1 “ |x1 | ` |x2 |. Subscripts indicate restricted
+subsets of the reals and integers: for example Zą0 “ t1, 2, 3, . . . u. Boldface notation for vectors:
+e1 “ p1, 0q, e2 “ p0, 1q, and members of the simplex re2 , e1 s “ tte1 ` p1 ´ tqe2 : 0 ď t ď 1u are
+denoted by u.
+   For n P Zą0 , rns “ t1, 2, . . . , nu, with the convention that rns “ ∅ for n P Zď0 . A finite integer
+interval is denoted by Jm, nK “ tm, m ` 1, . . . , nu, and Jm, 8J“ tm, m ` 1, m ` 2, . . . u.
+   For 0 ă α ă 8, X „ Exppαq means that random variable X has exponential distribution with
+rate α, in other words P pX ą tq “ e´αt for t ą 0 and EpXq “ α´1 . In the discussion we parametrize
+exponential variables with their mean. For 0 ă ρ ă 8, ν ρ is the probability distribution on the space
+RZě0 of bi-infinite sequences under which the coordinates are i.i.d. exponential variables with common
+mean ρ. Higher-dimensional product measures are denoted by ν pρ1 ,ρ2 ,...,ρn q “ ν ρ1 b ν ρ2 b ¨ ¨ ¨ b ν ρn .
+   For 0 ď p ď 1, X „ Berppq means that random variable X has Bernoulli distribution with
+parameter p, in other words P pX “ 1q “ p “ 1 ´ P pX “ 0q.
+   In general, E µ represents expectation under a measure µ.
+
+                                            2. Preliminaries
+   Section 2.1 below introduces the main objects of discussion: the planar corner growth model
+(CGM), which is a special case of last-passage percolation (LPP), and Busemann functions. Sec-
+tion 2.2 explains the significance of Busemann functions in the description of directed semi-infinite
+geodesics and the asymptotic direction of the competition interface. The somewhat technical Sec-
+tion 2.3 defines FIFO (first-in-first-out) queueing mappings that are used in Section 3 to describe
+the joint distribution of the Busemann functions. To be sure, the distribution of the Busemann
+functions could be described by plain mathematical formulas without their queueing content. But
+the queueing context gives the mathematics meaning that can help comprehend the results.
+
+2.1. Busemann functions in the corner growth model. The setting for the exponential CGM
+is the following. pΩ, S, Pq is a probability space with generic sample point ω. A group of measure-
+preserving measurable bijections tθx uxPZ2 acts on pΩ, S, Pq. Measure preservation means that
+Ppθx Aq “ PpAq for all sets A P S and x P Z2 . Y “ pYx qxPZ2 is a random field of independent
+and identically distributed Exp(1) random weights defined on Ω that satisfies Yx pθy ωq “ Yx`y pωq
+for x, y P Z2 and ω P Ω.
+                                         CORNER GROWTH MODEL                                            5
+
+
+                ´6 ´5 ´4 ´3 ´2 ´1             0
+                                                    0                   ´e1
+                                                                      ρ“1
+                                                    ´1
+                                                    ´2
+                                                                            upρq
+
+                                                    ´3                                     ´e2
+                                                    ´4                                   ρ“8
+
+
+        Figure 1. Left: The thickset line segments define an element of Πp´6,´4q,p0,0q . Right: As
+        the parameter ρ increases from 1 to 8, vector upρq of (2.5) sweeps the directions from ´e1
+        to ´e2 in the third quadrant.
+
+                                                                                     2
+   The canonical choice for the sample space is the product space Ω “ RZě0 with its Borel σ-algebra
+S, generic sample point ω “ pωx qxPZ2 , translations pθx ωqy “ ωx`y , and coordinate random variables
+Yx pωq “ ωx . Then P is the i.i.d. product measure on Ω under which each Yx is an Exp(1) random
+variable.
+                                                                                                   |v´u|
+   For u ď v on Z2 (coordinatewise ordering) let Πu,v denote the set of up-right paths x‚ “ pxi qi“0 1
+from x0 “ u to x|v´u|1 “ v with steps xi ´ xi´1 P te1 , e2 u. (The left diagram of Figure 1 illustrates.)
+Define the last-passage percolation (LPP) process
+                                                   |v´u|
+                                                     ÿ1
+(2.1)                          Gu,v “ max                  Yxi   for u ď v on Z2 .
+                                        x‚ PΠu,v
+                                                    i“0
+
+For v P u ` Z2ą0 we have the inductive equation
+(2.2)                               Gu,v “ Gu,v´e1 _ Gu,v´e2 ` Yv .
+   The convention of this paper is that growth proceeds in the southwest direction (into the third
+quadrant of the plane). Thus the well-known shape theorem (Theorem 5.1 in [42], Theorem 3.5 in
+[50]) of the CGM takes the following form. With probability one,
+                                                              |Gx,0 ´ gpxq|
+(2.3)                             lim          sup                          “0
+                                 rÑ8 xPpZ        2
+                                             ď0 q : |x|1 ěr
+                                                                   |x|1
+
+with the concave, continuous and one-homogeneous shape function (known since [48])
+                               `a        a      ˘2
+(2.4)                   gpxq “    |x1 | ` |x2 |    for x “ px1 , x2 q P R2ď0 .
+   Busemann functions are limits of differences Gv,x ´Gv,y of last-passage values from two fixed points
+x and y to a common point v that is taken to infinity in a particular direction. These limits are
+described by relating the direction u that v takes to a real parameter ρ that specifies the distribution
+of the limits: a bijective mapping between directions u “ pu1 , u2 q P s´ e1 , ´e2 r in the open third
+quadrant of the plane and parameters ρ P p1, 8q is defined by the equations
+                          ˆ                            ˙                    ?         ?
+                                 1          pρ ´ 1q2                          ´u1 ` ´u2
+(2.5)      u “ upρq “ ´                 ,                 ðñ ρ “ ρpuq “          ?           .
+                            1 ` pρ ´ 1q2 1 ` pρ ´ 1q2                              ´u1
+(See the right diagram of Figure 1 for an illustration.)
+6                                    W.-T. FAN AND T. SEPPÄLÄINEN
+
+  The existence and properties of Busemann functions are summarized in the following theorem.
+By definition, a down-right lattice path tyk u satisfies yk ´ yk´1 P te1 , ´e2 u for all k.
+                                                                                      ρ
+Theorem 2.1. On the probability space pΩ, S, Pq there exists a cadlag process B ρ “ pBx,y qx,yPZ2
+                   Z2 ˆZ2
+with state space R        , indexed by ρ P p1, 8q, with the following properties.
+  (i) Path properties. There is a single event Ω0 such that PpΩ0 q “ 1 and the following properties
+hold for all ω P Ω0 , for all λ, ρ P p1, 8q and x, y, z P Z2 .
+                                       λ         ρ                   λ         ρ
+(2.6)             If   λăρ    then    Bx,x`e1
+                                              ď Bx,x`e1
+                                                            and     Bx,x`e2
+                                                                            ě Bx,x`e2
+                                                                                      .
+
+                                           ρ      ρ      ρ
+(2.7)                                     Bx,y ` By,z “ Bx,z .
+
+                                             ρ          ρ
+(2.8)                                  Yx “ Bx´e1 ,x
+                                                     ^ Bx´e2 ,x
+                                                                .
+                                ρ
+Cadlag property: the path ρ ÞÑ Bx,y is right continuous and has left limits.
+   (ii) Distributional properties. Each process B ρ is stationary under lattice shifts. The marginal
+distributions of nearest-neighbor increments are
+                        ρ                              ρ
+(2.9)                  Bx´e1 ,x
+                                „ Exppρ´1 q     and   Bx´e2 ,x
+                                                               „ Expp1 ´ ρ´1 q.
+
+Along any down-right path tyk ukPZ on Z2 , for fixed ρ P p1, 8q the increments tByρk ,yk`1 ukPZ are
+independent.
+   (iii) Limits. Fix ρ P p1, 8q and let u “ upρq be the vector determined by (2.5). Then there exists
+            pρq               pρq
+an event Ω0 such that PpΩ0 q “ 1 and the following holds: for any sequence tun u in Z2 such that
+                                              pρq
+|un |1 Ñ 8 and un {n Ñ u and for any ω P Ω0 ,
+                                      ρ
+(2.10)                               Bx,y “ lim rGun ,y ´ Gun ,x s.
+                                              nÑ8
+
+                                                                                λ      ρ
+Continuity from the left at a fixed ρ P p1, 8q holds with probability one: lim Bx,y “ Bx,y almost
+                                                                                    λÕρ
+surely.
+
+  The theorem above is proved as Theorem 4.2 in lecture notes [50]. The central point of the
+theorem is the limit (2.10), on account of which we call B ρ the Busemann function in direction u.
+We record some observations.
+                                  ρ            ρ        ρ
+  Additivity (2.7) implies that Bx,x  “ 0 and Bx,y “ ´By,x . The weights recovery property (2.8) can
+be seen from (2.2) and limits (2.10):
+                  ρ          ρ
+                 Bx´e1 ,x
+                          ^ Bx´e2 ,x
+                                     “ lim rGun ,x ´ Gun ,x´e1 s ^ rGun ,x ´ Gun ,x´e2 s
+                                        nÑ8
+                                     “ lim rGun ,x ´ Gun ,x´e1 _ Gun ,x´e2 s “ Yx .
+                                        nÑ8
+
+Lemma 2.2. With probability one, @x P Z2 there exists random ρ˚ pxq P p1, 8q such that
+                                ρ               ρ
+                               Bx´e1 ,x
+                                        “ Yx ă Bx´e2 ,x
+                                                           for    ρ P p1, ρ˚ pxqq
+(2.11)                          ρ               ρ
+                        and    Bx´e2 ,x
+                                        “ Yx ă Bx´e1 ,x
+                                                           for    ρ P pρ˚ pxq, 8q.
+
+The distribution function of ρ˚ pxq is Ptρ˚ pxq ď λu “ 1 ´ λ´1 for 1 ď λ ă 8.
+                                              CORNER GROWTH MODEL                                                 7
+
+                                                                      ρ
+Proof. Monotonicity (2.6) and the exponential rates (2.9) force Bx´e     2 ,x
+                                                                               Õ 8 almost surely as ρ Œ 1
+      ρ
+and Bx´e 1 ,x
+              Õ 8 almost  surely  as ρ Õ  8. Edges  tx ´ e 1 , xu and tx ´  e 2 , xu are part of a down-right
+                   ρ             ρ
+path, and hence Bx´e1 ,x and Bx´e2 ,x are independent exponential random variables for each fixed
+ρ. Consequently, with probability one, they are distinct for each rational ρ ą 1. By monotonicity
+again there is a unique real ρ˚ pxq P p1, 8q such that for rational λ P p1, 8q,
+                                          λ ă ρ˚ pxq implies Bx´e
+                                                              λ
+                                                                 1 ,x
+                                                                         λ
+                                                                      ă Bx´e2 ,x
+                                                                                 ,
+(2.12)
+                                   and    λ ą ρ˚ pxq implies Bx´e
+                                                              λ
+                                                                 1 ,x
+                                                                         λ
+                                                                      ą Bx´e2 ,x
+                                                                                 .
+By monotonicity the same holds for real λ. (2.11) follows from weights recovery (2.8). The distri-
+                                                     ρ            ρ
+bution function comes from (2.11), independence of Bx´e 1 ,x
+                                                             and Bx´e2 ,x
+                                                                          , and (2.9).          
+                                                 ρ                    ρ
+   In particular, for a fixed x the processes tBx´e     u
+                                                    1 ,x 1ăρă8
+                                                               and tBx´e    u
+                                                                        2 ,x 1ăρă8
+                                                                                   are not independent
+                                                                    ρ           ρ
+of each other, even though for a fixed ρ the random variables Bx´e1 ,x and Bx´e2 ,x are independent.
+Vector upρ˚ pxqq is the asymptotic direction of the competition interface emanating from x (see
+Remark 2.5 further below).
+                           ρ
+   The process B “ tBx,y     u is a Borel function of the weight configuration Y . Limits (2.10) define
+                                                                                            ρ
+B ρ as a function of Y for a countable dense set of ρ in p1, 8q. The remaining ρ-values Bx,y  can then
+be defined as right limits. Shifts θu act on the weights by pθu Y qx “ Yx`u . The limits (2.10) give
+stationarity and ergodicity of B as stated in this lemma.
+                                                                              ρ1                 ρn
+Lemma 2.3. Fix ρ1 , . . . , ρn P p1, 8q and y1 , . . . , yn P Z2 . Let Ax “ pBx,x`y 1
+                                                                                      , . . . , Bx,x`y n
+                                                                                                         q. Let
+         2               n
+0 ‰ u P Z . Then the R -valued process A “ tAx uxPZ2 is stationary and ergodic under the shift θu .
+
+Proof. Since the i.i.d. process Y is stationary and ergodic under every shift, it suffices to show that
+Ax “ A0 ˝ θx as functions of Y . Let ui P s ´ e1 , ´e2 r be associated to ρi via (2.5) and fix sequences
+tu1m u, . . . , tunm u in Z2 such that, as m Ñ 8, |uim |1 Ñ 8 and uim {m Ñ ui for each i P rns. Then
+almost surely,
+                         ρ1                ρn             `                                                        ˘
+             Ax “ pBx,x`y     1
+                                , . . . , Bx,x`y n
+                                                   q “ lim rGu1m ,x`y1 ´ Gu1m ,x s, . . . , rGunm ,x`yn ´ Gunm ,x s
+                                                      mÑ8
+                            `                                                             ˘
+                  “ lim rGu1m ´x,y1 ´ Gu1m ´x,0 s, . . . , rGunm ´x,yn ´ Gunm ´x,0 s ˝ θx
+                mÑ8
+                  ρ1               ρn
+              “ pB0,y 1
+                        , . . . , B0,y n
+                                         q ˝ θx “ A0 ˝ θx .                                                      
+
+
+2.2. Semi-infinite geodesics in the corner growth model. Let x‚ “ txk u be a finite or infinite
+south-west directed nearest-neighbor path on Z2 (xk`1 P txk ´ e1 , xk ´ e2 u). Then x‚ is a geodesic
+if it gives a maximizing path between any two of its points: for any k ă ℓ in the index set of x‚ ,
+                                                                ℓ
+                                                                ÿ
+                                                    Gxℓ ,xk “         Yxi .
+                                                                i“k
+
+   Given ρ P p1, 8q, define from each x P Z2 the semi-infinite, south-west directed path bρ,x “
+tbρ,x                           ρ,x
+   k ukPZě0 that starts at x “ b0   and chooses a step from t´e1 , ´e2 u by following the minimal
+               ρ
+increment of B : for k ě 0,
+                              $
+                              &bρ,x             ρ
+                                  k ´ e1 , if Bbρ,x
+                                                                  ρ
+                                                           ρ,x ă B ρ,x
+                        ρ,x                       k ´e1 , bk      bk ´e2 , bρ,x
+                                                                             k
+(2.13)                 bk`1 “
+                              %bρ,x ´ e2 , if B ρ ρ,x             ρ
+                                                               ď Bbρ,x ´e , bρ,x .
+                                  k             b ´e , bρ,x     k      2   k   k   1   k
+8                                                W.-T. FAN AND T. SEPPÄLÄINEN
+
+The tie-breaking rule in favor of ´e2 is chosen simply to make bρ,x a cadlag function of ρ. For a
+given ρ equality on the right-hand side happens with probability zero. Pictorially, to each point z
+attach the arrow that points from z to bρ,z1 . For each x the path b
+                                                                    ρ,x is constructed by starting at
+
+x and following the arrows.
+   The additivity (2.7) and weights recovery (2.8) imply that bρ,x is a (semi-infinite) geodesic: let
+ℓ ą k ě 0 and suppose tyi uℓi“k is a south-west directed path from yk “ bρ,x           ρ,x
+                                                                           k to yℓ “ bℓ . Then
+    ℓ
+    ÿ              ℓ´1
+                   ÿ                                                                      ℓ´1
+                                                                                          ÿ                                 ℓ
+                                                                                                                            ÿ
+          Y yi ď         Byρi`1 ,yi ` Yyℓ “ Byρℓ ,yk ` Yyℓ “ Bbρ ρ,x ,bρ,x ` Ybρ,x “              Bbρ ρ,x ,bρ,x ` Ybρ,x “         Ybρ,x
+                                                                                                                                    i
+                                                                                                                                        .
+                                                                     ℓ    k    ℓ                      i`1 i         ℓ
+    i“k            i“k                                                                    i“k                               i“k
+
+Thus
+                                                           ℓ
+                                                           ÿ
+(2.14)                                    G bρ,x ρ,x   “         Ybρ,x “ Bbρ ρ,x ,bρ,x ` Ybρ,x .
+                                             ℓ ,bk                 i          ℓ   k           ℓ
+                                                           i“k
+
+We call bρ,x a Busemann geodesic.
+ We state the key properties of semi-infinite geodesics in the next theorem.
+
+Theorem 2.4. Fix ρ P p1, 8q and let u “ upρq be the direction associated to ρ by (2.5). The
+following properties hold with probability one.
+   (i) Directedness. @x P Z2 lim bρ,x
+                                   k {k “ u.
+                                         kÑ8
+  (ii) Uniqueness. Let x‚ “ txk ukPZě0 be any semi-infinite geodesic that satisfies xk {k Ñ u as
+k Ñ 8. Then x‚ “ bρ,x0 .
+  (iii) Coalescence. @x, y P Z2 the paths bρ,x and bρ,y coalesce: Dz “ z ρ px, yq P Z2 such that
+bρ,x X bρ,y “ bρ,z .
+
+   It is clear from the construction (2.13) that once bρ,x and bρ,y come together, they stay together.
+We call z ρpuq px, yq the coalescence point of the unique u-directed semi-infinite geodesics from x and
+y. The Busemann function satisfies
+                                                ρ
+(2.15)                                         Bx,y “ Gz ρ px,yq,y ´ Gz ρ px,yq,x      a.s.
+
+It is important to note that parts (ii) and (iii) of Theorem 2.4 are true with probability one only for
+a given u and not simultaneously for all directions.
+   Theorem 2.4(i) follows from an ergodic theorem for Busemann functions and the shape theorem
+2.3 (see for example Theorem 4.3 in [28]). Theorem 2.4(ii)-(iii) were established for the exponential
+CGM in [18, 27]. Article [51] gives an alternative derivation of Theorem 2.4 based on the properties
+of the stationary exponential CGM. Versions of Theorem 2.4 for the CGM with general weights
+appear in [28].
+
+Remark 2.5 (Competition interface). The geodesic tree emanating from x consists of all the geodesics
+between x and points y P x ` Z2ď0 south and west of x. The semi-infinite geodesics bρ,x are infinite
+rays in this tree. Every geodesic to x comes through either x ´ e1 or x ´ e2 . This dichotomy splits
+the tree into two subtrees. Between the two subtrees lies a unique path tϕxn unPZě0 on the dual lattice
+p 12 , 21 q ` Z2 that starts at ϕx0 “ x ´ p 21 , 12 q. ϕxn is a.s. uniquely defined as the point in x ´ p 21 , 12 q ` Z2ď0
+that satisfies |x ´ ϕxn |1 “ n ` 1 and
+
+               Gϕxn `p´ 1 , 1 q, x´e1 ´ Gϕxn `p´ 1 , 1 q, x´e2 ą 0 ą Gϕxn `p 1 ,´ 1 q, x´e1 ´ Gϕxn `p 1 ,´ 1 q, x´e2 .
+                             2 2                    2 2                           2   2                      2   2
+                                      CORNER GROWTH MODEL                                            9
+
+(Use the convention Gx,y “ ´8 if x ď y fails.) The competition interface has a random asymptotic
+direction:
+                                       ϕx
+(2.16)                            lim n “ upρ˚ pxqq almost surely
+                                 nÑ8 n
+where the limit is described in (2.5) and Lemma 2.2. This was first proved in [27]. The limit came
+from the study of geodesics with Newman’s approach. Identification of the limit came via a mapping
+of ϕx to a second class particle in the rarefaction fan of TASEP whose limit had been identified in
+[22]. An alternative proof that relies on the stationary LPP processes was given in [28].        △
+
+
+2.3. Queues. We begin with a standard formulation of a queue that obeys FIFO (first-in-first-out)
+discipline. This treatment goes back to classic works of Lindley [39] and Loynes [40]. Modern
+references that connect queues with LPP include [2, 20, 31].
+   The inputs are two bi-infinite sequences: the arrival process I “ pIk qkPZ and the service process
+ω “ pωj qjPZ in RZě0 . They are assumed to satisfy
+                                               0
+                                               ÿ
+(2.17)                                lim           pωi ´ Ii`1 q “ ´8.
+                                    mÑ´8
+                                              i“m
+The interpretation is that Ij is the time between the arrivals of customers j ´ 1 and j and ωj is
+the service time of customer j. From these inputs three outputs Ir “ pIrk qkPZ , J “ pJk qkPZ and
+r “ pr
+ω     ωk qkPZ , also elements of RZě0 , are constructed as follows.
+   Let G “ pGk qkPZ be any function on Z that satisfies Ik “ Gk ´ Gk´1 . Define the sequence
+ r
+G “ pG rℓ qℓPZ by
+                                         !     ℓ
+                                               ÿ   )
+(2.18)                           rℓ “ sup Gk `
+                                 G               ωi ,               ℓ P Z.
+                                          k: kďℓ        i“k
+Under assumption (2.17) the supremum in (2.18) is assumed at some finite k. The interdeparture
+time between customers ℓ ´ 1 and ℓ is defined by
+(2.19)                                        Irℓ “ G
+                                                    rℓ ´ G
+                                                         rℓ´1
+
+and the sequence Ir “ pIrk qkPZ is the departure process. The sojourn time Jk of customer k is defined
+by
+(2.20)                                         rk ´ Gk ,
+                                          Jk “ G              k P Z.
+The third output
+(2.21)                                rk “ Ik ^ Jk´1 ,
+                                      ω                       k P Z,
+is the amount of time customer k ´ 1 spends as the last customer in the queue.
+   r J and ω
+   I,       r are well-defined nonnegative real sequences, and they do not depend on the choice of
+the function G as long as G has increments Ik “ Gk ´ Gk´1 . The three mappings are denoted by
+(2.22)                    Ir “ DpI, ωq,     J “ SpI, ωq,      and      r “ RpI, ωq.
+                                                                       ω
+The queueing story is good for imbuing the mathematics with meaning, but it is not necessary for
+the sequel.
+  From
+(2.23)                                    rk “ ωk ` Gk _ G
+                                          G              rk´1
+10                                           W.-T. FAN AND T. SEPPÄLÄINEN
+
+follow the useful iterative equations
+(2.24)                    Irk “ ωk ` pIk ´ Jk´1 q`             and Jk “ ωk ` pJk´1 ´ Ik q` .
+The difference of the two equations above gives a “conservation law”
+(2.25)                                             Ik ` Jk “ Jk´1 ` Irk .
+   We extend the queueing operator D to mappings D pnq : pRZě0 qn Ñ RZě0 of multiple sequences into
+a single sequence. Let ζ, ζ 1 , ζ 2 , . . . denote elements of RZě0 . Then, as long as the actions below are
+well-defined, let
+                                                        D p1q pζq “ Dpζ, 0q “ ζ,
+                                                                         `                ˘
+                                                D p2q pζ 1 , ζ 2 q “ D D p1q pζ 1 q, ζ 2 “ Dpζ 1 , ζ 2 q,
+(2.26)                                                                   `                      ˘       `             ˘
+                                          D p3q pζ 1 , ζ 2 , ζ 3 q “ D D p2q pζ 1 , ζ 2 q, ζ 3 “ D Dpζ 1 , ζ 2 q, ζ 3 ,
+                                                                         `                                    ˘
+               and in general        D pnq pζ 1 , ζ 2 , . . . , ζ n q “ D D pn´1q pζ 1 , . . . , ζ n´1 q, ζ n   for n ě 2.
+In queueing terms, D pnq pζ 1 , ζ 2 , . . . , ζ n q is the departure process that results from feeding arrival
+process ζ 1 through a series of n ´ 1 service stations. For i “ 2, 3, . . . , n, ζ i is the service process
+at station i. Departures from station i are the arrivals at station i ` 1. The final output is the
+departure process from the last station whose service process is ζ n .
+  We record some inequalities which are to be understood coordinatewise: for example, I 1 ě I
+means that Ik1 ě Ik @k P Z.
+
+Lemma 2.6. Assuming that the mappings below are well-defined, we have the following inequalities.
+(2.27)                                                   DpI, ωq ě ω.
+
+(2.28)                                   If I 1 ě I then DpI 1 , ωq ě DpI, ωq.
+
+(2.29)                 For n ě 2, D pnq pζ 1 , ζ 2 , ζ 3 , . . . , ζ n q ě D pn´1q pζ 2 , ζ 3 , . . . , ζ n q.
+
+Proof. The first part of (2.24) implies (2.27). For (2.28) observe that
+                              !          k
+                                         ÿ   )     !            k
+                                                                ÿ   )
+                      Jk “ sup Gj ´ Gk `   ωi ě sup G1j ´ G1k `   ωi “ Jk1 .
+                            j: jďk                   i“j            j: jďk                   i“j
+
+Now (2.24) gives Irk1 ě Irk .
+   Inequality (2.29) comes by induction on n. The case n “ 2 is (2.27). Then, by induction and
+(2.28),
+                                         `                                   ˘   `                                    ˘
+           D pnq pζ 1 , . . . , ζ n q “ D D pn´1q pζ 1 , . . . , ζ n´1 q, ζ n ě D D pn´2q pζ 2 , . . . , ζ n´1 q, ζ n
+                                 “ D pn´1q pζ 2 , . . . , ζ n q.                                                             
+   We record the most basic fact about M/M/1 queues. The following notation will be used in the
+sequel. Let λ “ pλ1 , . . . , λn q P p0, 8qn be an n-tuple of positive reals. Let ζ “ pζ 1 , . . . , ζ n q P pRZě0 qn
+with ζ i “ pζki qkPZ denote an n-tuple of nonnegative bi-infinite random sequences. Then ζ has
+distribution ν λ if all the coordinates ζki are mutually independent with marginal distributions ζki „
+Exppλ´1                           i
+       i q. In other words, ζ is a sequence of i.i.d. mean λi exponential variables, and the sequences
+are independent.
+                                               CORNER GROWTH MODEL                                                    11
+
+Lemma 2.7. Let n ě 2 and let λ “ pλ1 , . . . , λn q satisfy λ1 ą ¨ ¨ ¨ ą λn ą 0. Let ζ have distribution
+ν λ . Then D pnq pζ 1 , . . . , ζ n q has distribution ν λ1 , in other words, D pnq pζ 1 , . . . , ζ n q is a sequence of
+i.i.d. mean λ1 exponential random variables.
+
+Proof. The case n “ 2 is in Lemma B.2. The general case follows by induction on n.                                    
+
+                          3. Joint distribution of the Busemann functions
+   This section contains the main results on the joint distribution of the Busemann process B ‚ “
+tB ρ : 1 ă ρ ă 8u defined in Theorem 2.1. Proofs are in Section 6. The distribution of the n-tuple
+    ρ1                  ρn
+tpBx´e  1 ,x
+             , . . . , Bx´e1 ,x
+                                qux¨e2 “t on a given lattice level t P Z comes through a mapping of a product
+of exponential distributions. This mapping is developed next.
+
+3.1. Coupled exponential distributions. Fix n P Zą0 for the moment and define the following
+two spaces of n-tuples of nonnegative real sequences. The sequences themselves are denoted by
+I i “ pIki qkPZ and η i “ pηki qkPZ for i P rns.
+                         !
+                  Yn “ I “ pI 1 , I 2 , . . . , I n q P pRZě0 qn :
+(3.1)                                             1 ÿ i
+                                                       0                 0
+                                                                    1 ÿ i´1       )
+                            @ i P J2, nK,    lim          Ik ą lim          Ik ą 0 .
+                                            mÑ´8 |m|          mÑ´8 |m|
+                                                     k“´m              k“´m
+                     !
+                 Xn “ η “ pη 1 , η 2 , . . . , η n q P pRZě0 qn : η i ě η i´1 @ i P J2, nK, and
+(3.2)                                                                                1 ÿ 1
+                                                                                          0        )
+                                                                                 lim         ηk ą 0 .
+                                                                               mÑ´8 |m| k“´m
+
+The existence of the Cesàro limits as m Ñ ´8 is part of the definitions. Yn and Xn are Borel subsets
+of pRZě0 qn and thereby separable metric spaces in the product topology. We endow them with their
+Borel σ-algebras.
+   Define a mapping D pnq : Yn Ñ Xn in terms of the multiqueue mappings D pkq of (2.26) as follows:
+for I “ pI 1 , I 2 , . . . , I n q P Yn , the image η “ pη 1 , η 2 , . . . , η n q “ D pnq pIq is defined by
+(3.3)                             η i “ D piq pI i , I i´1 , . . . , I 1 q for i “ 1, . . . , n.
+In particular, the first sequence is simply copied over: η 1 “ I 1 . Then η 2 “ DpI 2 , I 1 q, η 3 “
+D p3q pI 3 , I 2 , I 1 q “ DpDpI 3 , I 2 q, I 1 q, and so on. Iterated application of Lemma A.3 from Appen-
+dix A together with the assumption I P Yn ensures that the mappings D piq pI i , I i´1 , . . . , I 1 q are
+well-defined. Furthermore, η P Xn follows from inequalities (2.27) and (2.29). Lemma A.3 implies
+also that D pnq maps Yn into itself. We do not need this feature in the sequel, which is why we did
+not define Xn as a subspace of Yn .
+   Recall that
+              for ρ “ pρ1 , . . . , ρn q P p0, 8qn , I “ pI 1 , I 2 , . . . , I n q has distribution ν ρ if
+(3.4)
+              all coordinates Iki are independent and Iki „ Exp(ρ´1
+                                                                 i ) for each k P Z and i P rns.
+
+If ρ satisfies 0 ă ρ1 ă ρ2 ă ¨ ¨ ¨ ă ρn then ν ρ is supported on Yn . For these ρ define the probability
+measure µρ on Xn as the image of ν ρ under D pnq :
+(3.5)        for ρ “ pρ1 , ρ2 , . . . , ρn q such that 0 ă ρ1 ă ρ2 ă ¨ ¨ ¨ ă ρn , define µρ “ ν ρ ˝ pD pnq q´1 .
+12                                                W.-T. FAN AND T. SEPPÄLÄINEN
+
+By Lemma 2.7, if η has distribution µρ with 0 ă ρ1 ă ρ2 ă ¨ ¨ ¨ ă ρn , then for each i P rns,
+η i “ pηki qkPZ is a sequence of i.i.d. mean ρi exponential variables. The mapping D pnq couples the
+variables ηki together so that ηki´1 ď ηki for all i P J2, nK and k P Z.
+    Translations tθℓ uℓPZ act on n-tuples of sequences by pθℓ ηqik “ ηk`ℓi for i P rns and k, ℓ P Z. A
+translation-ergodic probability measure Q on Xn is invariant under tθℓ u and satisfies QpAq P t0, 1u
+for any Borel set A Ă Xn that is invariant under tθℓ u (and similarly for any other sequence space).
+
+Theorem 3.1. The probability measures µρ are translation-ergodic and have the following properties.
+   (Continuity.) The probability measure µρ is weakly continuous as a function of ρ on the set of
+vectors that satisfy 0 ă ρ1 ă ρ2 ă ¨ ¨ ¨ ă ρn .
+   (Consistency.) If pη 1 , . . . , η n q „ µpρ1 ,...,ρn q , then pη 1 , . . . , η j´1 , η j`1 , . . . , η n q „ µpρ1 ,...,ρj´1 ,ρj`1 ,...,ρn q
+for all j P rns.
+
+   Continuity of ρ ÞÑ µρ is proved in Section 6. Translation-covariance of the queueing mappings
+(Dpθℓ I, θℓ ωq “ θℓ DpI, ωq) implies that µρ inherits the translation-ergodicity of ν ρ . We omit the
+proof of consistency. Consistency will be an indirect consequence of the uniqueness of µρ as the
+translation-ergodic invariant distribution of the so-called coupled process (Theorem 5.3).
+
+3.2. Distribution of Busemann functions. Return to the Busemann functions B ‚ defined in
+Theorem 2.1. For each level t P Z define the level-t sequence of weights Y t “ pYpk,tq qkPZ and for a
+given ρ P p1, 8q, sequences of e1 and e2 Busemann variables at level t:
+                                ρ,e1        ρ                                  ρ,e2       ρ
+                             Bt         “ pBpk´1,tq,pk,tq qkPZ      and      Bt       “ pBpk,t´1q,pk,tq qkPZ .
+
+  The next main result characterizes uniquely the distribution of the joint process pY, B ‚ q of weights
+and Busemann functions.
+
+Theorem 3.2. Let Y “ pYx qxPZ2 be i.i.d. Exp(1) variables as in Section 2.1. Let 1 ă ρ1 ă ¨ ¨ ¨ ă ρn .
+                                                                  ρ ,e              ρn ,e
+Then at each level t P Z, the pn ` 1q-tuple of sequences pY t , B t 1 1 , . . . , B t 1 q has distribution
+µp1,ρ1 ,...,ρn q .
+                                  ρ,e                                                           ρ
+   Once the process tB t´11 u1ăρă8 on a single level t ´ 1 is given, the variables Bx´e            i ,x
+                                                                                                        at higher
+levels t, t ` 1, t ` 2, . . . can be deduced by drawing independent weights Y t , Y t`1 , . . . and by applying
+queueing mappings. By stationarity the full distribution will then have been determined. The next
+lemma describes the single step of computing the e1 and e2 Busemann increments on level t from
+                   ρ,e
+the process tB t´11 u1ăρă8 and independent level-t weights Y t . The mappings D and S were specified
+in (2.22).
+
+Lemma 3.3. There exists an event of full probability on which
+         ρ,e     ` ρ,e        ˘         ρ,e     ` ρ,e      ˘
+       B t 1 “ D B t´11 , Y t   and B t 2 “ S B t´11 , Y t    for all ρ P p1, 8q and t P Z.
+
+  The remainder of this section describes some distributional properties of B ‚ restricted to horizontal
+edges and lines on Z2 . The corresponding statements for vertical edges and lines are obtained by
+                                                                        ρ            d    ρ{pρ´1q
+replacing ρ with ρ{pρ´1q. This is due to the distributional equality tBx´e     u 2 “ tBRx´e1 ,Rx uxPZ2
+                                                                           2 ,x xPZ
+where Rpx1 , x2 q “ px2 , x1 q. This follows from (2.5) and the limits (2.10), by reflecting the lattice
+across the diagonal.
+                                           CORNER GROWTH MODEL                                                   13
+
+                                    ρ
+                                   Bx´e 1 ,x
+
+
+
+
+                              Yx +Zλ
+
+                                   Yx
+                                                                                    ρ
+                                           1    λ
+                                                           ρ
+        Figure 2. A sample path of the pure jump process tBx´e    u
+                                                              1 ,x ρ P r1,8q
+                                                                             , with initial value
+         1
+        Bx´e1 ,x
+                 “ Yx . The jump times are a Poisson point process on p1, 8q with intensity s´1 ds.
+        Given that there is a jump at λ, the jump size is an independent Exppλ´1 q variable Zλ .
+
+
+3.3. Marginal distribution on a single edge. Lemma 2.2 implies that for a fixed horizontal edge
+                             ρ                                          ‚           ρ
+px ´ e1 , xq we can extend tBx´e 1 ,x
+                                      : 1 ă ρ ă 8u to a cadlag process Bx´e1 ,x
+                                                                                “ tBx´e1 ,x
+                                                                                            : 1 ď ρ ă 8u
+               1
+by setting Bx´e1 ,x “ Yx . We describe the distribution of this process in terms of a marked point
+process. Figure 2 illustrates a sample path of this process.
+   Let N be the simple point process on the interval ts : 1 ď s ă 8u that has a point at s “ 1 with
+probability 1, and on the open interval p1, 8q N is a Poisson point process with parameter measure
+s´1 ds. (We use N to denote both the random discrete set of locations and the resulting random
+point measure.) To each point t P r1, 8q of N attach an independent Exp(t´1 ) distributed weight
+Zt . Define the nondecreasing cadlag process Xp¨q “ tXpρq : ρ P r1, 8qu by
+                                                      ÿ
+(3.6)                                       Xpρq “          Zs .
+                                                       sPN Xr1,ρs
+
+Theorem 3.4. Fix x P Z2 . The nondecreasing cadlag processes Bx´e
+                                                              ‚
+                                                                 1 ,x
+                                                                      and Xp q indexed by r1, 8q
+                                                                                             ‚
+
+
+are equal in distribution.
+                                                                                                          ρ
+   A qualitative consequence of Theorem 3.4 is that for any given λ P p1, 8qzN , ρ ÞÑ Bx´e                   1 ,x
+                                                                                                                  is
+constant in an interval around λ. From identity (2.15), it is evident that this is due to the fact that
+the coalescence point function ρ ÞÑ z ρ px ´ e1 , xq is constant in an interval. This is an analogue of the
+local constancy of the difference weight profile in Theorem 1.1 of [10]. Full implications of Theorem
+3.4 for the coalescence structure of the geodesics of the CGM will be explored in the subsequent
+paper [36].
+                                                     ‚
+   Theorem 3.4 is proved by establishing that Bx´e        1 ,x
+                                                                has independent increments and by deducing
+the distribution of an increment. Independent increments means that for 1 “ ρ0 ă ρ1 ă ¨ ¨ ¨ ă ρn ,
+                               ρ0         ρ1           ρ0                  ρn         ρn´1
+the random variables Yx “ Bx´e    1 ,x
+                                       , Bx´e1 ,x
+                                                  ´ Bx´e   1 ,x
+                                                                , . . . , Bx´e1 ,x
+                                                                                   ´ Bx´e1 ,x
+                                                                                              are independent. For
+1 ď λ ă ρ ă 8, the distribution of the increment is
+                             ρ           λ
+                          PtBx´e1 ,x
+                                      ´ Bx´e1 ,x
+                                                  “ 0u “ PtN pλ, ρs “ 0u “ λρ
+(3.7)                        ρ                           `     ˘
+                          PtBx´e 1 ,x
+                                         λ
+                                      ´ Bx´e 1 ,x
+                                                  ą su “ 1 ´ λρ e´s{ρ for s ą 0.
+                   ‚
+  For the process Bx´e2 ,x
+                           on a vertical edge, the result of Theorem 3.4 is that
+                             ρ                    d   ` ρ      ˘
+(3.8)                      tBx´e2 ,x
+                                     : 1 ă ρ ă 8u “ tX p ρ´1 q` : 1 ă ρ ă 8u.
+14                                        W.-T. FAN AND T. SEPPÄLÄINEN
+
+3.4. Marginal distribution on a level of the lattice. A striking and useful property of the
+                           ρ
+Busemann process tBpk´1,tq,pk,tq         ukPZ along a horizontal line in Z2 for a fixed value ρ P p1, 8q
+                              ρ
+is that the variables tBpk´1,tq,pk,tq      ukPZ are i.i.d. (part (ii) of Theorem 2.1). For example, arti-
+cle [5] used this feature heavily to deduce the KPZ fluctuation exponents of the corner growth
+model. The next theorem shows that this property breaks down totally already for the joint pro-
+          λ              ρ
+cess tpBpk´1,tq,pk,tq , Bpk´1,tq,pk,tq qukPZ for two parameter values λ ă ρ. Namely, this pair process is
+not even a Markov chain and not reversible. However, if we restrict attention to the differences
+  ρ               λ
+Bpk´1,tq,pk,tq ´ Bpk´1,tq,pk,tq , we can recover the reversibility. The differences are of interest because
+they indicate a jump in the coalescence point z ‚ ppk ´ 1, tq, pk, tqq in (2.15) as a function of the
+direction.
+   For the statement of the theorem below, the negative part of a real number is x´ “ p´xq _ 0.
+The Markov chain Xk in part (a) below has a queueing interpretation as the difference between the
+sojourn time of customer k ´ 1 and the waiting time till the arrival of customer k. The details are
+in the proof in Lemma 6.5.
+
+Theorem 3.5. Let 1 ď λ ă ρ ă 8.
+                                         ρ                λ
+   (a) The sequence of differences tBpk´1,tq,pk,tq  ´ Bpk´1,tq,pk,tq   ukPZ is not a Markov chain, but there
+exists a stationary reversible Markov chain tXk ukPZ such that this distributional equality of processes
+holds:
+                                ρ                              (     d
+                               Bpk´1,tq,pk,tq    λ
+                                              ´ Bpk´1,tq,pk,tq   kPZ
+                                                                     “ tXk´ ukPZ .
+In particular, the process of differences is reversible:
+                  ρ               λ
+                                                (     d  ρ                  λ
+                                                                                            (
+                Bpk´1,tq,pk,tq ´ Bpk´1,tq,pk,tq   kPZ
+                                                      “ Bp´k´1,tq,p´k,tq ´ Bp´k´1,tq,p´k,tq   kPZ
+                                                                                                  .
+                                  λ                ρ
+   (b) The sequence of pairs tpBpk´1,tq,pk,tq  , Bpk´1,tq,pk,tq  qukPZ is not a Markov chain. The joint dis-
+tribution of two successive pairs
+                      ` λ                 ρ                   λ                ρ              ˘
+                       pBpk´1,tq,pk,tq , Bpk´1,tq,pk,tq q , pBpk,tq,pk`1,tq , Bpk,tq,pk`1,tq q
+is not the same as the joint distribution of its transpose
+                     ` λ                 ρ                   λ                ρ              ˘
+                      pBpk,tq,pk`1,tq , Bpk,tq,pk`1,tq q , pBpk´1,tq,pk,tq , Bpk´1,tq,pk,tq q .
+                                       λ                ρ
+In particular, the process of pairs tpBpk´1,tq,pk,tq , Bpk´1,tq,pk,tq qukPZ is not reversible.
+
+3.5. The initial segment of the Busemann geodesic. As the last application of Theorem 3.2
+we calculate the probability distribution of the length of the initial horizontal run of a semi-infinite
+geodesic.
+   Let aρx “ bρ,x                              ρ                                             ρ
+              1 ´ x be the first step of the B Busemann geodesic (2.13) started at x. tax uxPZ2 is a
+                                                                                 ρ             ρ
+random configuration with values in t´e1 , ´e2 u. By weight recovery (2.8), ax “ ´e1 iff Bx´e     1 ,x
+                                                                                                       ´
+                                                                                                      d
+Yx “ 0. Hence by Theorem 3.5(a) with λ “ 1, reversibility holds along a line: taρkei ukPZ “ taρ´kei ukPZ .
+  The first part of the theorem below gives a queueing characterization for the process taρke1 ukPZ .
+To that end, for the queueing mapping Ir “ DpI, ωq of (2.22) define the indicator variables
+(3.9)               ηk “ 1Ir “ω “ 1tcustomer k has to wait before entering serviceu.
+                             k    k
+
+     Let
+                                        ξx “ inftk P Zě0 : aρx´ke1 “ ´e2 u
+                                          CORNER GROWTH MODEL                                           15
+
+denote the number of consecutive ´e1 steps that bρ,x takes from a deterministic starting point x.
+Part (b) of the theorem gives the distribution of ξx . The Catalan triangle tCpn, kq : 0 ď k ď nu is
+given by
+                                                  pn ` kq!pn ´ k ` 1q
+(3.10)                               Cpn, kq “                        .
+                                                      k!pn ` 1q!
+Information about Cpn, kq is given above Lemma B.3 in Appendix B.
+
+Theorem 3.6. Let 1 ă ρ ă 8.
+  (a) Let the service and arrival processes satisfy pω, Iq „ ν p1,ρq and define ηk by (3.9). Then we
+                                                      d
+have the distributional equality t1taρke1 “ ´e1 uukPZ “ tηk ukPZ .
+  (b) Let x P Z2 . Then Ptξx “ 0u “ 1 ´ ρ´1 and for n P Zą0 ,
+                                                     n´1
+                                                     ÿ                       ρk
+(3.11)                     Ptξx “ nu “ p1 ´ ρ´1 q          Cpn ´ 1, kq              .
+                                                     k“0
+                                                                         pρ ` 1qn`k
+                                                   ř
+  The distribution in (3.11) is proper, that is, nPZě0 Ptξx “ nu “ 1. This follows for example from
+Theorem 2.4(i) according to which the Busemann geodesic has direction strictly off the axes.
+
+Remark 3.7. If we take pω, Iq „ ν pλ,ρq for 1 ă λ ă ρ in Theorem 3.6 and define ηk again by (3.9), we
+                                      ρ              λ                   d
+get the distributional equality t1tBpk´1,tq,pk,tq “ Bpk´1,tq,pk,tq uukPZ “ tηk ukPZ . The calculation that
+produced part (b) gives the distribution Ptξxλ,ρ “ 0u “ ρ´λ
+                                                         ρ and
+                                           n´1
+                                     ρ´λ ÿ                 ρ k λn
+                    Ptξxλ,ρ “ nu “          Cpn ´ 1, kq                        for n P Zą0 ,
+                                      ρ k“0             pλ ` ρqn`k
+
+for the random variable
+                                             ρ
+                      ξxλ,ρ “ inftk P Zě0 : Bx´pk`1qe1 ,x´ke1
+                                                                 λ
+                                                              ą Bx´pk`1qe1 ,x´ke1
+                                                                                  u.
+           ρ
+Note that Bx´e1 ,x
+                      λ
+                   “ Bx´e1 ,x
+                              tells us that bρ,x  λ,x
+                                             1 “ b1   but not which step is chosen.                     △
+
+                               4. Properties of queueing mappings
+   This section proves a property of the queueing mapping D (Lemma 4.4 below) on which the
+intertwining property that comes in Section 5.4 rests. To prove Lemma 4.4 we develop a duality
+in the queueing setting of Section 2.3: namely, an LPP process defined in terms of weights pI, ωq
+                                                   rω
+can be equivalently described in terms of weights pI, r q defined by (2.22). Routine facts about the
+queueing mappings are collected in Appendix A.
+  Fix an origin m P Z. Assume given nonnegative real weights
+(4.1)                             Jm ,    pIi qiěm`1 ,   and    pωi qiěm`1 .
+From these define iteratively for k “ m ` 1, m ` 2, . . .
+(4.2)        Irk “ ωk ` pIk ´ Jk´1 q` ,   Jk “ ωk ` pJk´1 ´ Ik q` ,        and    rk “ Ik ^ Jk´1 .
+                                                                                  ω
+  There is a duality or reversibility of sorts here. For a fixed k, equations (4.2) are equivalent to
+(4.3)               rk ` pIrk ´ Jk q` ,
+               Ik “ ω                            rk ` pJk ´ Irk q` ,
+                                          Jk´1 “ ω                         and    ωk “ Irk ^ Jk .
+16                                                 W.-T. FAN AND T. SEPPÄLÄINEN
+
+
+                                          ωi                              pm, 1q             ri pi, 1q
+                                                                                    pi-1, 1q I           pn, 1q
+            pm, 1q                                        pn, 1q
+
+           Jm                                                                                                Jn
+                                    Ii
+            pm, 0q       pi-1, 0q         pi, 0q          pn, 0q          pm, 0q       ri
+                                                                                       ω                 pn, 0q
+
+
+                                                                                   r J, ω
+          Figure 3. Illustration of the weights pI, J, ωq on the left and weights pI,   r q on the right.
+          Pairs pk, aq P Jm, nK ˆ J0, 1K mark vertices of the two-level strip.
+
+
+   We turn this reversibility into a lemma as follows. Restrict the given J, I and ω weights in (4.1)
+to the interval Jm, nK. Then on the interval J´n, ´mK define the given weights J´n1 , pI 1 q
+                                                                                        i ´n`1ďiď´m
+and pωi1 q´n`1ďiď´m as
+
+(4.4)                                    Ii1 “ Ir´i`1 ,      1
+                                                            J´n “ Jn ,   and ωi1 “ ω
+                                                                                   r´i`1 .
+
+Now apply (4.2) to these given weights to compute pIrk1 , Jk1 , ω
+                                                                rk1 q for k P J´n ` 1, ´mK. First assume
+                   1
+by induction that Jk´1 “ J´k`1 . The base case k ´ 1 “ ´n is covered by the definition in (4.4).
+Then
+
+                                          1
+                            Jk1 “ ωk1 ` pJk´1            r´k`1 ` pJ´k`1 ´ Ir´k`1 q`
+                                              ´ Ik1 q` “ ω
+                                    “ I´k`1 ^ J´k ` pJ´k ´ I´k`1 q` “ J´k .
+
+                                                r in (4.2) and the conservation law
+The third equality above used the definition of ω
+
+(4.5)                                                     Ik ` Jk “ Jk´1 ` Irk
+
+that follows from (4.2). Thus Jk1 “ J´k for all k P J´n, ´mK. Next
+
+                            Irk1 “ ωk1 ` pIk1 ´ Jk´1
+                                                 1
+                                                          r´k`1 ` pIr´k`1 ´ J´k`1 q`
+                                                     q` “ ω
+                                “ I´k`1 ^ J´k ` pI´k`1 ´ J´k q` “ I´k`1 .
+
+Finally
+                                          rk1 “ Ik1 ^ Jk´1
+                                          ω            1
+                                                           “ Ir´k`1 ^ J´k`1 “ ω´k`1
+
+as follows again from (4.2). We summarize this finding as follows.
+
+Lemma 4.1. Fix m ă n. Assume given Jm , pIi qm`1ďiďn and pωi qm`1ďiďn . Compute pIrk , Jk , ω          rk qm`1ďkďn
+                                1    1                   1
+from (4.2). Then define J´n , pIi q´n`1ďiď´m and pωi q´n`1ďiď´m by (4.4) and apply (4.2) to com-
+pute pIrk1 , Jk1 , ω
+                   rk1 q´n`1ďkď´m . The conclusion is that pIrk1 , Jk1 , ω
+                                                                         rk1 q “ pI´k`1 , J´k , ω´k`1 q for k P
+J´n ` 1, ´mK.
+
+    Next we use the weights given in (4.1) to construct a last-passage process on the two-level strip
+Jm, 8J ˆJ0, 1K in Z2 . In this construction Ii serves as a weight on the horizontal edge ppi´1, 0q, pi, 0qq
+on the lower 0-level, Jm is a weight on the vertical edge ppm, 0q, pm, 1qq, and ωi is a weight at vertex
+pi, 1q on the upper 1-level. (The left diagram of Figure 3 illustrates.) The last-passage values
+                                         CORNER GROWTH MODEL                                                  17
+
+Hpm,0q,pn,aq are defined for pn, aq P Jm, 8J ˆJ0, 1K as follows:
+                                                            n
+                                                            ÿ
+              Hpm,0q,pm,0q “ 0 and Hpm,0q,pn,0q “                  Ii    for n ą m,
+                                                          i“m`1
+
+(4.6)         Hpm,0q,pm,1q “ Jm ,
+                             !     n
+                                   ÿ   )                         ! ÿ
+                                                                   j                 n
+                                                                                     ÿ       )
+               Hpm,0q,pn,1q “ Jm `   ωi _                max                  Ii `         ωi ,    n ą m.
+                                                     m`1ďjďn
+                                       i“m`1                       i“m`1             i“j
+
+If the given weights (4.1) come from the queueing setting of Section 2.3, then Hpm,0q,pn,1q “ Grn ´ Gm .
+But this connection is not needed for the present.
+   The next lemma gives alternative formulas for H in terms of the weights calculated in (4.2).
+Pictorially, imagine Iri as a weight on the edge ppi ´ 1, 1q, pi, 1qq and ω
+                                                                          ri as a weight on the vertex
+pi ´ 1, 0q. (The right diagram of Figure 3 illustrates.) In (4.7) below, a sum expression of the form
+aj ` ¨ ¨ ¨ ` aj´1 is interpreted as zero. (4.8) makes sense also for ℓ “ n in which case the right-hand
+side simplifies to Jn .
+
+Lemma 4.2. Let m ď n. Then
+(4.7)        Hpm,0q,pn,1q “ Im`1 ` ¨ ¨ ¨ ` Ik ` Jk ` Irk`1 ` ¨ ¨ ¨ ` Irn         for each k P Jm, nK.
+For each ℓ P Jm, n ´ 1K,
+                                                     ! ÿ
+                                                       j                n
+                                                                        ÿ    ) ! ÿ
+                                                                                 n        )
+(4.8)         Hpm,0q,pn,1q ´ Hpm,0q,pℓ,0q “    max               ri `
+                                                                 ω        Iri _    ri ` Jn .
+                                                                                   ω
+                                              ℓ`1ďjďn
+                                                         i“ℓ`1          i“j                i“ℓ`1
+
+   Some observations before the proof. By the two top lines of (4.6), equivalent to (4.7) are the
+increment formulas (for all n ą m)
+(4.9)          Irn “ Hpm,0q,pn,1q ´ Hpm,0q,pn´1,1q      and Jn “ Hpm,0q,pn,1q ´ Hpm,0q,pn,0q .
+Taking ℓ “ m in (4.8) gives this dual representation for H:
+                                               ! ÿ
+                                                 j           n
+                                                             ÿ   ) ! ÿ
+                                                                     n        )
+(4.10)              Hpm,0q,pn,1q “     max              ri `
+                                                        ω      r
+                                                               Ii _    ri ` Jn .
+                                                                       ω
+                                     m`1ďjďn
+                                                i“m`1        i“j               i“m`1
+
+Proof of Lemma 4.2. Let m ă n and develop the definition (4.6). As in (2.2),
+                          !     n´1
+                                ÿ     )                          ! ÿ
+                                                                   j                 n´1
+                                                                                     ÿ       ) ! ÿ
+                                                                                                 n   )
+            Hpm,0q,pn,1q “ Jm `     ωi _             max                      Ii `         ωi _    Ii ` ω n
+(4.11)                               i“m`1
+                                                 m`1ďjďn´1
+                                                                   i“m`1             i“j           i“m`1
+                        “ Hpm,0q,pn´1,1q _ Hpm,0q,pn,0q ` ωn .
+Set temporarily
+               An “ Hpm,0q,pn,1q ´ Hpm,0q,pn´1,1q       and Bn “ Hpm,0q,pn,1q ´ Hpm,0q,pn,0q .
+Then (4.11) gives the iterative equations
+                     An “ ωn ` pIn ´ Bn´1 q`         and Bn “ ωn ` pBn´1 ´ In q` .
+Definition (4.6) gives Bm “ Jm . This starts an induction. Apply the equations above together with
+(4.2) to obtain An “ Irn and Bn “ Jn for all n ě m ` 1. This establishes (4.9). (4.7) follows.
+18                                            W.-T. FAN AND T. SEPPÄLÄINEN
+
+  We prove (4.8) by induction as ℓ decreases. The base case ℓ “ n comes from the just proved
+Bn “ Jn . Assume (4.8) for ℓ ` 1. Then for ℓ the right-hand side of (4.8) equals
+                              ! ÿ
+                                n         )      ! ÿ
+                                                   j      n
+                                                          ÿ    ) ! ÿ
+                                                                   n         )
+                     rℓ`1 `
+                     ω                 Iri _ max     ri `
+                                                     ω      Iri _    ri ` Jn
+                                                                     ω
+                                              ℓ`2ďjďn
+                               i“ℓ`1                           i“ℓ`2            i“j          i“ℓ`2
+                       “ Hpm,0q,pℓ`1,0q ^ Hpm,0q,pℓ,1q ´ Hpm,0q,pℓ,0q
+                                                           (                              (
+                            ` Hpm,0q,pn,1q ´ Hpm,0q,pℓ,1q _ Hpm,0q,pn,1q ´ Hpm,0q,pℓ`1,0q
+
+                       “ Hpm,0q,pn,1q ´ Hpm,0q,pℓ,0q .
+
+                              rℓ`1 “ Iℓ`1 ^ Jℓ , (4.9) and the induction assumption.
+In the first equality we used ω                                                                                                   
+
+  The last line of (4.6) and formula (4.10) give dual representations of the quantity Hpm,0q,pn,1q . The
+next lemma shows that equality persists if we drop the terms that involve J from both formulas.
+This statement is the crucial ingredient of Lemma 4.4 below.
+
+Lemma 4.3. Let m ď n in Z. Assume given nonnegative weights Jm´1 , pIi qmďiďn and pωi qmďiďn .
+Compute pIrk , Jk , ω
+                    rk qmďkďn from (4.2). Define
+                                     !ÿ
+                                      j             n
+                                                    ÿ          )                              !ÿ
+                                                                                               j               n
+                                                                                                               ÿ    )
+(4.12)              Tm,n “ max               Ii `         ωi           and    Trm,n “ max               ri `
+                                                                                                        ω        Iri .
+                              mďjďn                                                       mďjďn
+                                       i“m          i“j                                           i“m          i“j
+
+Then Tm,n “ Trm,n .
+
+                                                rn ` Irn that follows from (4.2).
+Proof. The case m “ n is the identity In ` ωn “ ω
+  Let n ě m ` 1 and assume by induction that Trm,n´1 ď Tm,n´1 . Develop the definitions.
+                                       !ÿ
+                                        j            n´1
+                                                     ÿ             )     !ÿ
+                                                                          n         )                      !ÿ
+                                                                                                            n          )
+(4.13)              Tm,n “     max            Ii `             ωi _                Ii ` ωn “ Tm,n´1 _                Ii ` ω n .
+                             mďjďn´1
+                                        i“m           i“j                    i“m                               i“m
+
+Similarly
+                                      !ÿ
+                                       n       )                  !ÿ
+                                                                   n             )
+                Trm,n “ Trm,n´1 _            ri ` Irn “ Trm,n´1 _
+                                             ω                       pIi ^ Ji´1 q ` ωn ` pIn ´ Jn´1 q`
+                                       i“m                                          i“m
+(4.14)                                !ÿ
+                                       n       )
+                      ď Tm,n´1 _             Ii ` ωn ` pIn ´ Jn´1 q` .
+                                       i“m
+
+The induction assumption was used in the last step.
+
+     Case 1. In ď Jn´1 . This assumption kills the last term of (4.14) and gives
+                                                                   !ÿ
+                                                                    n           )
+                                       Trm,n ď Tm,n´1 _                       Ii ` ωn “ Tm,n .
+                                                                        i“m
+
+
+  Case 2. In ą Jn´1 . For this case induction is not needed. We use the last-passage process
+Hpm´1,0q,p , q . Conservation law (4.5) and (4.9) imply
+            ‚   ‚
+
+
+
+
+                       In ą Jn´1 ðñ Irn ą Jn ðñ Hpm´1,0q,pn´1,1q ă Hpm´1,0q,pn,0q .
+                                         CORNER GROWTH MODEL                                           19
+
+Then by (4.11)
+                                                                         n
+                                                                         ÿ
+                      Hpm´1,0q,pn,1q “ Hpm´1,0q,pn,0q ` ωn “                   Ii ` ωn ď Tm,n .
+                                                                         i“m
+On the other hand, by definition (4.6)
+                                                 !       n
+                                                         ÿ   )
+                                 Hpm´1,0q,pn,1q “ Jm´1 `   ωi _ Tm,n .
+                                                                   i“m
+Hence Hpm´1,0q,pn,1q “ Tm,n . By the dual formula (4.10)
+                                                   !ÿn         )
+                          Hpm´1,0q,pn,1q “ Trm,n _      ri ` Jn ě Trm,n .
+                                                        ω
+                                                                 i“m
+
+We conclude that in Case 2, Trm,n ď Tm,n .
+  We have shown that Trm,n ď Tm,n . This suffices for the proof by the duality in Lemma 4.1 because
+the roles of Tm,n and Trm,n can be switched around.                                              
+  The next lemma is the key property of the queueing mapping D that underlies our results. Its
+proof relies on Lemma 4.3. Lemma 4.3 applies to the queueing setting described in Section 2.3
+because equations (2.21) and (2.24) ensure that the assumptions of Lemma 4.3 are satisfied.
+Lemma 4.4. Assume given three sequences I 2 , I 1 , ω 1 P RZě0 such that the queueing operations below
+are well-defined. Let ω 2 “ RpI 1 , ω 1 q as defined in (2.21). Then we have the identity
+                              `                           ˘   `                  ˘
+(4.15)                      D DpI 2 , ω 2 q, DpI 1 , ω 1 q “ D DpI 2 , I 1 q, ω 1 .
+Proof. Choose G1 and G2 so that Ikt “ Gtk ´ Gtk´1 for t “ 1, 2. Let
+                                                 !     j
+                                                       ÿ     )
+                                                   2
+                                         Hj “ sup Gℓ `   Ii1
+                                                  ℓ: ℓďj           i“ℓ
+and then
+                           !     k
+                                 ÿ    )     !          ”ÿ
+                                                        j       k
+                                                                ÿ    ı)
+(4.16)            r k “ sup Hj `
+                  H                ωi1 “ sup G2ℓ ` max    Ii1 `   ωi1 .
+                        j: jďk                      ℓ: ℓďk             j:ℓďjďk
+                                      i“j                                        i“ℓ     i“j
+                                                      `                   ˘
+The sequence pH rk ´ H
+                     r k´1 qkPZ   is the output D DpI 2 , I 1 q, ω 1
+                                                                .
+                                                       t   t
+  For the left-hand side of (4.15) define first for DpI , ω q the sequence
+                                            !     j
+                                                  ÿ     )
+                                   rtj “ sup Gt `
+                                   G                ω t
+                                                      i ,                t P t1, 2u.
+                                              ℓ
+                                         ℓ: ℓďj            i“ℓ
+                                 `                            ˘
+           r1 ´ G
+Set Irk1 “ Gk
+                r1 . The output D DpI 2 , ω 2 q, DpI 1 , ω 1 q is given by the increments of the sequence
+                 k´1
+                          !     k
+                                ÿ    )    !         ”ÿ
+                                                     j      k
+                                                            ÿ     ı)
+(4.17)            p         r 2
+                  Hk “ sup Gj `   r1        2
+                                  Ii “ sup Gℓ ` max     2
+                                                       ωi `   Iri1 .
+                        j: jďk                      ℓ: ℓďk             j:ℓďjďk
+                                       i“j                                       i“ℓ     i“j
+
+The rightmost members of lines (4.16) and (4.17) are equal because the innermost maxima over the
+                                                                               r “H
+quantities in square brackets r¨ ¨ ¨ s agree, by Lemma 4.3. We have shown that H  p and thereby
+proved the lemma.                                                                             
+  We extend Lemma 4.4 inductively.
+20                                            W.-T. FAN AND T. SEPPÄLÄINEN
+
+Lemma 4.5. Let n ě 2 and assume given n ` 1 sequences I 1 , I 2 , . . . , I n , ω 1 P RZě0 such that all the
+queueing operations below are well-defined. Define iteratively
+(4.18)                                 ω j “ RpI j´1 , ω j´1 q         for j “ 2, . . . , n.
+Then we have these identities for 1 ď k ď n ´ 1:
+               D pn`1q pI n , I n´1 , . . . , I 1 , ω 1 q
+(4.19)                                     `                                                                       ˘
+                           “ D pk`1q D pn´k`1q rI n , . . . , I k`1 , ω k`1 s, DpI k , ω k q, . . . , DpI 1 , ω 1 q .
+Proof. The case n “ 2 is Lemma 4.4.
+  Let n ě 3 and assume that the claim of the lemma holds when n is replaced by n ´ 1, for
+1 ď k ď n ´ 2. We prove the claim for n.
+  First the case k “ 1, beginning with the right-hand side of (4.19):
+                             `                                               ˘
+                        D p2q D pnq pI n , . . . , I 2 , ω 2 q, DpI 1 , ω 1 q
+                              ` “                                    ‰          ˘
+                        “ D D D pn´1q pI n , . . . , I 2 q, ω 2 , DpI 1 , ω 1 q
+                              ` “                                    ‰      ˘
+                        “ D D D pn´1q pI n , . . . , I 2 q, I 1 , ω 1
+                              `                                ˘                              ˘
+                        “ D D pnq pI n , . . . , I 1 q, ω 1 “ D pn`1q pI n , . . . , I 1 , ω 1 .
+
+The first and last two equalities above are from definition (2.26) of D pnq , and the middle equality is
+Lemma 4.4.
+   Now let 2 ď k ď n´1. The first equality below is definition (2.26) for D pk`1q . The second equality
+is the induction assumption.
+                  `                                                                              ˘
+           D pk`1q D pn´k`1q pI n , . . . , I k`1 , ω k`1 q, DpI k , ω k q, . . . , DpI 1 , ω 1 q
+                `     “                                                                             ‰               ˘
+            “ D D pkq D pn´k`1q pI n , . . . , I k`1 , ω k`1 q, DpI k , ω k q, . . . , DpI 2 , ω 2 q , DpI 1 , ω 1 q
+                `                                              ˘
+            “ D D pnq rI n , . . . , I 2 , ω 2 s, DpI 1 , ω 1 q .
+The last line above is the same as the first line of the previous display. The calculation is completed
+as was done there.                                                                                    
+
+     In particular, for k “ n ´ 1 (4.19) gives
+                                                                      `                                    ˘
+(4.20)                      D pn`1q pI n , . . . , I 1 , ω 1 q “ D pnq DpI n , ω n q, . . . , DpI 1 , ω 1 q
+and for k “ 1
+                                                               `     “                       ‰               ˘
+(4.21)                   D pn`1q pI n , . . . , I 1 , ω 1 q “ D D pnq I n , . . . , I 2 , ω 2 , DpI 1 , ω 1 q .
+
+                                                5. Multiclass processes
+                                                                                  ρ ,e            ρn ,e
+   The distribution µp1,ρ1 ,...,ρn q of the pn ` 1q-tuple pY t , B t 1 1 , . . . , B t 1 q given in Theorem 3.2
+is deduced through studying two multiclass LPP processes. Fix a positive integer n, the number
+of levels or classes. We define two discrete-time Markov processes on n-tuples of sequences, the
+multiline process and the coupled process. Their state space is
+                    !                                                                     1 ÿ i
+                                                                                               0        )
+(5.1)           An “ I “ pI 1 , I 2 , . . . , I n q P pRZě0 qn : @ i P rns,          lim          Ik ą 1 .
+                                                                                    mÑ´8 |m|
+                                                                                             k“´m
+                                          CORNER GROWTH MODEL                                                21
+
+At each step their evolution is driven by an independent sequence of i.i.d. exponential weights: so
+assume that
+(5.2)                  ω “ pωk qkPZ is a sequence of i.i.d. variables ωk „ Exp(1).
+5.1. Multiline process. At time t P Zě0 the state of the multiline process is denoted by Iptq “
+pI 1 ptq, . . . , I n ptqq P An . The one-step evolution from time t to t ` 1 is defined as follows in terms of
+the mappings (2.22). Given the time t configuration Iptq “ I “ pI 1 , I 2 , . . . , I n q in the space An and
+independent driving weights ω, define the time t ` 1 configuration Ipt ` 1q “ I¯ “ pI¯1 , I¯2 , . . . , I¯n q
+iteratively as follows:
+                              first set ω 1 “ ω and then I¯1 “ DpI 1 , ω 1 q;
+(5.3)                 then for each i “ 2, 3, . . . , n:
+                                  first ω i “ RpI i´1 , ω i´1 q and then I¯i “ DpI i , ω i q.
+Thus the driving sequence ω acts on the first line I 1 directly, and is then transformed at each stage
+before it is passed to the next line. Lemma A.3 guarantees that, for almost every ω from (5.2), the
+                           ř
+Cesàro limit lim |m|´1 0k“m ωki “ 1 holds for each i P rns and the new state I¯ lies in An .
+              mÑ´8
+
+Theorem 5.1. Assume (5.2). Then for each ρ “ pρ1 , . . . , ρn q P p1, 8qn , the product measure ν ρ
+defined in (3.4) is invariant for the multiline process pIptqqtPZě0 .
+   Theorem 5.1 follows from Lemma B.2 in Appendix B: induction on k shows that I¯1 , . . . , I¯k , ω k`1 ,
+I k`1 , . . . , I n are independent with I¯i „ ν ρi , ω k`1 „ ν 1 , I j „ ν ρj . We do not have proof that ν ρ
+is the unique translation-ergodic stationary distribution with mean vector ρ, but have no reason to
+doubt this either.
+5.2. Coupled process. At time t P Zě0 the state of the coupled process is denoted by ηptq “
+pη 1 ptq, . . . , η n ptqq P An where again η i ptq “ pηki ptqqkPZ . The evolution is simple: the queueing
+operator D acts on each sequence η i with service times ω:
+                                         `                                                   ˘
+(5.4)                          ηpt ` 1q “ Dpη 1 ptq, ωq, Dpη 2 ptq, ωq, . . . , Dpη n ptq, ωq .
+   We call ηptq the coupled process because it lives also on the smaller state space Xn X An (recall
+(3.2)) where the sequences η i are coupled so that η i´1 ď η i . This is the case relevant for the
+Busemann processes because the latter are monotone (recall (2.6)). Inequality (2.28) and Lemma
+A.1 ensure that the Markovian evolution ηp¨q is well-defined on Xn XAn . However, since the mapping
+(5.4) is well-defined for more general states, we consider it on the larger state space An of (5.1).
+   To state an invariance and uniqueness theorem for all parameter vectors ρ P p1, 8qn we extend
+µρ of (3.5), by ordering ρ and by requiring that η i “ η i`1 if ρi “ ρi`1 . This is necessary because
+the mapping D pnq in (3.5) cannot be applied if some ρi “ ρi`1 . For if I and ω are both i.i.d.
+Exppρ´1 q sequences, then G r in (2.18) is identically infinite because it equals a random constant plus
+the supremum of a symmetric random walk.
+Definition 5.2. Let ρ “ pρ1 , ρ2 , . . . , ρn q P p0, 8qn . The probability measure µρ on the space pRZě0 qn is
+defined as follows.
+  (i) If 0 ă ρ1 ă ρ2 ă ¨ ¨ ¨ ă ρn then apply (3.5).
+  (ii) If 0 ă ρ1 ď ρ2 ď ¨ ¨ ¨ ď ρn , there exist m P rns, a vector σ “ pσ1 , . . . , σm q such that
+0 ă σ1 ă ¨ ¨ ¨ ă σm , and indices 1 “ i1 ă i2 ă ¨ ¨ ¨ ă im ă im`1 “ n ` 1 such that ρiℓ “ ¨ ¨ ¨ “
+22                                          W.-T. FAN AND T. SEPPÄLÄINEN
+
+ρiℓ`1 ´1 “ σℓ for ℓ “ 1, . . . , m. Let I „ ν σ , ζ “ D pmq pIq, and then define η “ pη 1 , . . . , η n q P Xn by
+η iℓ “ ¨ ¨ ¨ “ η iℓ`1 ´1 “ ζ ℓ for ℓ “ 1, . . . , m. Define µρ to be the distribution of η.
+   (iii) For general ρ “ pρ1 , . . . , ρn q P p0, 8qn , choose a permutation π such that πρ “ pρπp1q , . . . , ρπpnq q
+satisfies ρπp1q ď ρπp2q ď ¨ ¨ ¨ ď ρπpnq . Let π act on weight configurations η “ pη 1 , . . . , η n q by
+πη “ pη πp1q , . . . , η πpnq q. Define µρ “ µπρ ˝ π ´1 , or more explicitly
+                                        ρ            πρ               πρ ˝π ´1
+                                     E µ rf s “ E µ rf pπηqs “ E µ               rf s
+for bounded Borel functions f on pRZě0 qn , where the measure µπρ is the one defined in step (ii).
+   If there is more than one ordering permutation in step (iii), there are identical sequences whose
+ordering among themselves is immaterial. If ρ P p1, 8qn then µρ is supported on the space An of
+(5.1). The next existence and uniqueness theorem is proved in Section 5.4.
+Theorem 5.3. Assume (5.2).
+   (i) Invariance. Let ρ “ pρ1 , ρ2 , . . . , ρn q P p1, 8qn . Then the probability measure µρ of Definition
+5.2 is invariant for the Markov chain pηptqqtPZě0 defined by (5.4).
+   (ii) Uniqueness. Let µ     r be a translation-ergodic probability measure on An under which coordinates
+ηki have finite means ρi “ E µr rηki s ą 1. If µ                                                r “ µρ for
+                                                      r is invariant for the process ηptq, then µ
+ρ “ pρ1 , . . . , ρn q P p1, 8qn .
+5.3. Stationary multi-class LPP on the upper half-plane. We reformulate the coupled process
+as a multiclass CGM on the upper half-plane. Fix the number n of classes. Assume given i.i.d. Exp(1)
+random weights tωx uxPZˆZą0 , and an initial configuration ηp0q “ pη 1 p0q, . . . , η n p0qq P An independent
+of ω. Define a vector of LPP processes Gx “ pG1x , . . . , Gnx q for x P Z ˆ Zě0 as follows. First choose
+initial functions tGipk,0q ukPZ with the property ηki p0q “ Gipk,0q ´ Gipk´1,0q . Then for pk, tq P Z ˆ Zą0
+define
+(5.5)                                  Gipk,tq “ sup tGipj,0q ` Gpj,1q,pk,tq u,
+                                                  j: jďk
+
+where Gx,y is the usual LPP process of (2.1) with weights Yx pωq “ ωx . Then lastly define the process
+ηptq “ pη 1 ptq, . . . , η n ptqq for t P Zą0 as the increments:
+(5.6)                         ηki ptq “ Gipk,tq ´ Gipk´1,tq   for i P rns and k P Z.
+
+Theorem 5.4. Let ρ “ pρ1 , ρ2 , . . . , ρn q P p1, 8qn . Then µρ of Definition 5.2 is an invariant measure
+of the increment process ηp¨q defined above by (5.6) in the multiclass exponential corner growth model.
+Measure µρ is the unique invariant measure for ηp¨q among translation-ergodic probability measures
+on An with means given by ρ.
+   This follows from Theorem 5.3 simply by noting that (5.6) can be reformulated inductively as
+                    `                                                                        ˘
+(5.7)         ηptq “ Dpη 1 pt ´ 1q, ω t q, Dpη 2 pt ´ 1q, ω t q, . . . , Dpη n pt ´ 1q, ω t q , t P Zą0 ,
+where ω t “ tωpk,tq ukPZ is the sequence of weights on level t.
+5.4. Invariant distribution for the coupled process. This section proves Theorem 5.3. We
+separate the invariance of µρ and the uniqueness in Theorems 5.5 and 5.6 below. Their combination
+establishes Theorem 5.3. The proof of the next theorem shows how the invariance of µρ for ηptq
+follows from the invariance of ν ρ for Iptq and the fact that the mapping D pnq intertwines the evolutions
+of Iptq and ηptq.
+                                             CORNER GROWTH MODEL                                                        23
+
+Theorem 5.5. Let ρ “ pρ1 , ρ2 , . . . , ρn q P p1, 8qn . Then µρ of Definition 5.2 is an invariant distri-
+bution for the pRZě0 qn -valued Markov chain ηptq defined by (5.4).
+
+Proof. The general claim follows from the case 1 ă ρ1 ă ρ2 ă ¨ ¨ ¨ ă ρn because permuting the tη i u
+or setting η i “ η j produces the exact same change in the image of the mapping in (5.4).
+   So assume 1 ă ρ1 ă ρ2 ă ¨ ¨ ¨ ă ρn . Given a driving sequence ω, denote by S ω and T ω the mappings
+on the state spaces that encode a single temporal evolution step of the processes Ip¨q and ηp¨q. In
+other words, the mapping from time t to t ` 1 defined by (5.3) for the multiline process is encoded
+as Ipt ` 1q “ S ω pIptqq. For the coupled process the step in (5.4) is encoded as ηpt ` 1q “ T ω pηptqq.
+Let D “ D pnq denote the mapping (3.3) that constructs the coupled configuration from the multiline
+configuration. Let Dk , Skω and Tkω denote the kth RZě0 -valued coordinates of the images of these
+mappings.
+   Let I „ ν ρ be a multiline configuration with product exponential distribution ν ρ . We need to
+show that if η has the distribution µρ of DpIq, then so does T ω pηq when ω is an independent sequence
+of i.i.d. Exp(1) weights. For the argument we can assume that η “ DpIq. As before let ω 1 “ ω and
+iteratively ω j “ RpI j´1 , ω j´1 q for j “ 2, 3, . . . , n. The fourth equality below is (4.20). The other
+equalities are consequences of definitions.
+                                           `                             ˘
+                 Tkω pηq “ Dpη k , ωq “ D D pkq pI k , . . . , I 1 q, ω 1 “ D pk`1q pI k , . . . , I 1 , ω 1 q
+                         (4.20)      `                                                    ˘
+                           “ D pkq DpI k , ω k q, DpI k´1 , ω k´1 q, . . . , DpI 1 , ω 1 q
+                                `                                    ˘
+                         “ D pkq Skω pIq, Sk´1
+                                           ω
+                                               pIq, . . . , S1ω pIq “ Dk pS ω pIqq.
+Since the above works for all coordinates k P rns, we have T ω pηq “ DpS ω pIqq. Since η “ DpIq, we
+have verified the intertwining
+(5.8)                                         T ω pDpIqq “ DpS ω pIqq.
+                             d                                      d
+By Theorem 5.1, S ω pIq “ I „ ν ρ . Consequently T ω pηq “ DpIq „ µρ .                                                  
+
+Theorem 5.6. Assume (5.2). Let µ    r be a translation-ergodic probability measure on Xn under which
+each coordinate ηki has a finite mean. If µ                                                 r “ µρ for
+                                          r is invariant for the coupled process ηptq, then µ
+the mean vector ρ of µr.
+
+  We prove Theorem 5.6 following Chang [14], by showing that the evolution contracts the ρ distance
+between stationary and ergodic sequences. Let η “ pηk qkPZ and ξ “ pξk qkPZ be stationary processes
+taking values in Rně0 . Their ρ distance is defined by
+(5.9)                                   ρpη, ξq “      inf     Er |X0 ´ Y0 |1 s,
+                                                    pX,Y qPM
+
+                                                                                                                    d
+where M is the set of jointly defined stationary sequences pX, Y q “ pXk , Yk qkPZ such that X “ η
+         d
+and Y “ ξ, E is the expectation on the probability space on which the coupling pX, Y q is defined,
+and | ¨ |1 is the ℓ1 distance on Rně0 .
+   From [32, Theorem 9.2] we know that (i) ρ induces a metric on the space of translation-invariant
+distributions and (ii) if η and ξ are both ergodic, there exists a jointly stationary and ergodic pair
+pX, Y q at which the infimum in (5.9) is attained.
+   The following is a straight-forward generalization of Theorem 2.4 of [14] to Rně0 -valued stationary
+and ergodic sequences η “ pη 1 , . . . , η n q and ξ “ pξ 1 , . . . , ξ n q where η i “ pηki qkPZ and ξ i “ pξki qkPZ are
+24                                            W.-T. FAN AND T. SEPPÄLÄINEN
+
+random elements of RZě0 . Let
+                                                                `                              ˘
+                                           η 1 , . . . , ηrn q “ Dpη 1 , ωq, . . . , Dpη n , ωq
+                                     ηr “ pr
+and similarly ξr “ pξr1 , . . . , ξrn q denote the outcome of applying the queueing map Dp¨, ωq to each
+sequence-valued coordinate.
+Proposition 5.7. Let ω satisfy (5.2). Let the Rně0 -valued stationary and ergodic processes η and ξ
+be independent of ω and have finite means that satisfy Erηki s “ Erξki s “ λi ą 1 for i P rns and k P Z.
+Then
+(5.10)                                                   ρpr   r ď ρpη, ξq.
+                                                           η , ξq
+If η and ξ have different distributions the inequality in (5.10) is strict.
+   Before the proof we complete the proof of Theorem 5.6. Let ρ “ E µr rη0 s be the mean vector of µ
+                                                                                                   r.
+          ρ                                            ρ                                     d
+Let η „ µ and ξ „ µ    r. By the known invariance of µ and the assumed invariance of µ r, ηr “ η and
+   d
+ξr “ ξ. Hence ρpr   r “ ρpη, ξq. The last statement of Proposition 5.7 forces µ
+                η , ξq                                                        r“µ . ρ
+
+
+Proof of Proposition 5.7. Let pX, Y q “ ppX 1 , . . . , X n q, pY 1 , . . . , Y n qq be an arbitrary R2n
+                                                                                                      ě0 -valued
+                                                                                d           d
+jointly stationary and ergodic process with marginals X “ η and Y “ ξ, independent of the weights
+ω, with pX, Y, ωq coupled together under a probability measure P with expectation E. As above,
+write Xr i “ pX
+              r i qkPZ “ DpX i , ωq and Yr i “ pYr i qkPZ “ DpY i , ωq for the action of the queueing operator
+               k                                  k
+on the individual sequences X i “ pXki qkPZ and Y i “ pYki qkPZ . Inequality (5.10) follows from showing
+(5.11)                                          r0 ´ Yr0 |1 s ď Er|X0 ´ Y0 |1 s.
+                                             Er|X
+     Define the process Z by Zki “ Xki _ Yki . Then
+                                                   n
+                                                   ÿ                      n
+                                                                          ÿ
+(5.12)                         |X0 ´ Y0 |1 “             |X0i ´ Y0i | “         p2Z0i ´ X0i ´ Y0i q.
+                                                   i“1                    i“1
+
+Let Zri “ DpZ i , ωq. Then Zri ě X
+                                 r i _ Yr i by monotonicity (2.28). Hence
+                               n
+                               ÿ                       n
+                                                       ÿ                                   n
+                                                         `                              ˘ ÿ  ` i               ˘
+(5.13)         r0 ´ Yr0 |1 “
+              |X                      r i ´ Yr i | “
+                                     |X                        r i _ Yr i q ´ X
+                                                             2pX              r i ´ Yr i ď    2Zr0 ´ X
+                                                                                                     r i ´ Yr i .
+                                       0      0                 0      0       0      0               0      0
+                               i“1                     i“1                                         i“1
+  The triple pX, Y, ωq is jointly stationary and ergodic because ω is an i.i.d. process independent of
+the ergodic process pX, Y q. Consequently, as translation-respecting mappings of ergodic processes,
+both pX, Y, Z, ωq and pX,r Yr , Zq
+                                 r are jointly stationary and ergodic. The queueing stability condition
+EpX0i q ą Epω0 q implies EpX r i q “ EpX i q, and by the same token EpYr i q “ EpY i q and EpZri q “ EpZ i q.
+                               0         0                              0         0            0        0
+This goes back to Loynes [40] and follows also from Lemma A.3 in Appendix A. Taking expectations
+on both sides of (5.12) and (5.13) gives (5.11).
+   For the strict inequality assume that η and ζ are not equal in distribution and let pX, Y q be a
+jointly ergodic pair that gives the minimum in (5.9). To deduce the strict inequality
+                                               n
+                                               ÿ                          n
+                                                                          ÿ
+(5.14)                                                 r0i _ Yr0i s ă
+                                                     ErX                          r0i q.
+                                                                                EpZ
+                                               i“1                        i“1
+
+we can tap directly into the proof of part (ii) of Theorem 2.4 in [14], once we show that X i and Y i
+must cross for some i P rns. X i and Y i cross if with probability one there exist k, ℓ P Z such that
+Xki ą Yki and Xℓi ă Yℓi .
+                                                CORNER GROWTH MODEL                                                       25
+
+  Suppose X i and Y i do not cross. Then PptX i ě Y i u Y tX i ď Y i uq “ 1. We show that this
+implies X i “ Y i a.s. This gives us the contradiction needed, since X i “ Y i for all i P rns implies
+       d
+that η “ ξ.
+  To show X i “ Y i a.s., write tX i “ Y i uc “ A` Y A´ a.s. for
+                                     A` “ tX i ě Y i and Xki ą Yki for some k P Zu
+                              and A´ “ tX i ď Y i and Xki ă Yki for some k P Zu.
+
+A` is a shift-invariant event. By the joint ergodicity of pX, Y q and EpX0i ´ Y0i q “ 0,
+                                 1      ÿ
+               0 “ 1A` ¨ lim                 pXki ´ Yki q
+                         nÑ8 2n ` 1
+                                     ´nďkďn
+                           1       ÿ
+                 “ lim                 pXki ´ Yki q ¨ 1θ´k A` “ ErpX0i ´ Y0i q ¨ 1A` s a.s.
+                   nÑ8 2n ` 1
+                                ´nďkďn
+
+Thus X0i “ Y0i a.s. on A` . By the shift-invariance of A` , Xki “ Yki a.s. on A` for all k P Z. But
+then it must be that PpA` q “ 0. Similarly PpA´ q “ 0.
+   To summarize, we have shown that some X i and Y i must cross. Following the proof on p. 1131-
+1132 of [14] gives the strict inequality (5.14). The connection between the notation of [14] and ours
+               1
+is Sk “ ωk , pT1,k´1    1                r i q and pT 2
+                              q “ pXki , X                    2            i ri
+                     , T2,k´1             k          1,k´1 , T2,k´1 q “ pYk , Yk q.                
+
+                         6. Proofs of the results for Busemann functions
+   We prove the theorems of Section 3 in the order in which they were stated.
+
+6.1. Continuity of µρ and distribution of the Busemann process.
+
+Proof of the continuity claim of Theorem 3.1. Fix ρ “ pρ1 , . . . , ρn q such that 0 ă ρ1 ă . . . ă ρn . Let
+tρh uhPZą0 be a sequence of parameter vectors such that ρh “ pρh1 , . . . , ρhn q Ñ pρ1 , . . . , ρn q as h Ñ 8.
+                                        h
+We construct variables η h „ µρ and η „ µρ such that η h Ñ η coordinatewise almost surely.
+   Let I “ pI 1 , . . . , I n q „ ν ρ and define Ikh,i “ pρhi {ρi qIki . Then I h “ pI h,1 , . . . , I h,n q „ ν ρ and we
+                                                                                                                  h
+
+
+have the pointwise limits Ikh,i Ñ Iki for all i P rns and k P Z as h Ñ 8. Furthermore, the assumption
+in (A.2) holds:
+                                            0
+                                  1 ÿ h,i
+(6.1)                        lim         Ij ´ ρi “ 0 almost surely                     @i P rns.
+                            mÑ´8 |m|
+                             hÑ8     j“m
+
+  Let η h “ D pnq pI h q and η “ D pnq pIq. Apply Lemma A.2 repeatedly to show that η h Ñ η coordi-
+natewise almost surely:
+  (1) η h,1 “ I h,1 Ñ I 1 “ η 1 needs no proof.
+  (2) Lemma A.2 gives the limit η h,2 “ DpI h,2 , I h,1 q Ñ DpI 2 , I 1 q “ η 2 and that DpI h,2 , I h,1 q satisfies
+the hypotheses of the lemma.
+  (3) For η h,3 “ D p3q pI h,3 , I h,2 , I h,1 q “ DpDpI h,3 , I h,2 q, I h,1 q, by case (2), DpI h,3 , I h,2 q satisfies the
+hypotheses of Lemma A.2. Then Lemma A.2 gives DpDpI h,3 , I h,2 q, I h,1 q Ñ DpDpI 3 , I 2 q, I 1 q and
+that D p3q pI h,3 , I h,2 , I h,1 q satisfies the hypotheses of Lemma A.2.
+  (4) Proceed by induction. From the case of i ´ 1 sequences, D pi´1q pI h,i , I h,i´1 , . . . , I h,2 q satisfies
+the hypotheses of Lemma A.2. Apply the Lemma to conclude that the mapping for i sequences
+26                                                  W.-T. FAN AND T. SEPPÄLÄINEN
+
+obeys the limit
+                   η h,i “ D piq pI h,i , . . . , I h,2 , I h,1 q “ DpD pi´1q pI h,i , I h,i´1 , . . . , I h,2 q, I h,1 q Ñ η i
+and also satisfies the assumptions of Lemma A.2. This is then passed on to be used for the case of
+i ` 1 sequences.
+   This completes the proof of η h Ñ η.                                                         
+Proof of Theorem 3.2. Introduce an pn ` 1qst parameter value ρ0 P p1, ρ1 q. By Lemma 2.3, the
+ n`1
+Rě0  -valued Z-indexed process
+                              ρ ,...,ρn ,e1        ρ0               ρ1                       ρn
+(6.2)                      Bt 0               “ tpBpk´1,tq,pk,tq , Bpk´1,tq,pk,tq , . . . , Bpk´1,tq,pk,tq qukPZ
+                                                                                                                 ρ ,...,ρn ,e
+is stationary and ergodic under translation of the k-index and furthermore B t 0                                             1
+                                                                                                                                has the same
+                                             ρ0 ,...,ρn ,e1                                                                        ρ ,...,ρn ,e1
+distribution as the sequence B t´1                          on the previous level t ´ 1. Lemma 3.3 gives B t 0                                   “
+      ρ0 ,...,ρn ,e1                                                                                                    ρ0 ,...,ρn ,e1
+DpB t´1              , Y t q. By the uniqueness given in Theorem 5.3, the distribution of B t                                           must be
+the invariant distribution µpρ0 ,...,ρn q .
+   Let ρ0 Œ 1. By Lemma 2.2, almost surely,
+                                   ρ ,ρ ,...,ρn ,e1         `           ρ1                       ρn            ˘(
+                             lim B t 0 1              “       Ypk,tq , Bpk´1,tq,pk,tq , . . . , Bpk´1,tq,pk,tq    kPZ
+                                                                                                                      ,
+                         ρ0 Œ1
+
+while Theorem 3.1 gives the weak convergence µpρ0 ,ρ1 ,...,ρn q Ñ µp1,ρ1 ,...,ρn q as ρ0 Œ 1.                                                  
+  The proof of Lemma 3.3 below relies on the iterative equations (2.24). Since these equations
+can have solutions other than the one coming from the queuing mapping, additional conditions are
+needed as specified in Lemma A.4 in Appendix A.
+Proof of Lemma 3.3. We show that there is an event Ω0 of full probability on which the assumptions
+                                     r J, I, ωq “ pB tρ,e1 , B tρ,e2 , B t´1
+of Lemma A.4 hold for the sequences pI,
+                                                                         ρ,e1
+                                                                              , Y t q for all ρ P p1, 8q and t P Z.
+   Assumption (A.14) requires
+                                               0
+                                               ÿ              ρ
+                                     lim           pYpk,tq ´ Bpk,t´1q,pk`1,t´1q q “ ´8 @t P Z.
+                                  mÑ´8
+                                              k“m
+
+This holds almost surely simultaneously for all ρ in a dense countable subset of p1, 8q. By the
+monotonicity (2.6) this extends to all ρ P p1, 8q on a single event of full probability.
+  Utilizing the recovery property (2.8) and additivity (2.7),
+                          ` ρ                      ρ               ˘`
+                 Ypk,tq ` Bpk´1,t´1q,pk,t´1q  ´ Bpk´1,t´1q,pk´1,tq
+                           ρ                ρ              ` ρ                ρ             ˘`
+                        “ Bpk´1,tq,pk,tq ^ Bpk,t´1q,pk,tq ` Bpk´1,tq,pk,tq ´ Bpk,t´1q,pk,tq
+                                   ρ
+                                “ Bpk´1,tq,pk,tq
+and
+                                 ` ρ                      ρ               ˘`
+                        Ypk,tq ` Bpk´1,t´1q,pk´1,tq  ´ Bpk´1,t´1q,pk,t´1q
+                                  ρ                ρ              ` ρ                ρ             ˘`
+                               “ Bpk´1,tq,pk,tq ^ Bpk,t´1q,pk,tq ` Bpk,t´1q,pk,tq ´ Bpk´1,tq,pk,tq
+                                   ρ
+                                “ Bpk,t´1q,pk,tq .
+These equations are valid for all ρ and all pk, tq on a single event of full probability because this is
+true of properties (2.8) and (2.7). Assumption (A.15) has been verified.
+                                                       CORNER GROWTH MODEL                                                                27
+
+
+                         η 1,1                                                    ξ 1,1
+                         η 2,1    η 2,2                                           ξ 2,1     ξ 2,2
+                         η 3,1    η 3,2     η 3,3                                 ξ 3,1     ξ 3,2   ξ 3,3
+                           ..       ..        ..      ..                            ..        ..      ..     ..
+                            .        .         .        .                            .         .       .       .
+                         η n,1    η n,2    η n,3      ¨¨¨    η n,n                ξ n,1     ξ n,2   ξ n,3    ¨¨¨     ξ n,n
+
+                         Figure 4. Arrays tη i,j : 1 ď j ď i ď nu and tξ i,j : 1 ď j ď i ď nu.
+
+  Lemma A.5 implies that with probability one, for all ρ in a dense countable subset of p1, 8q,
+          ρ
+Ypk,tq “ Bpk,t´1q,pk,tq for infinitely many k ă 0. Monotonicity (2.6) and recovery (2.8) extend this
+property to all ρ P p1, 8q on the same event.                                                     
+
+6.2. Triangular arrays and independent increments. To extract further properties of the dis-
+tribution µρ , we develop an alternative representation for η “ D pnq pIq of (3.3). Assume given
+I “ pI 1 , . . . , I n q P Yn . Define arrays tη i,j : 1 ď j ď i ď nu and tξ i,j : 1 ď j ď i ď nu of elements of
+RZě0 as follows. The ξ variables are passed from one i level to the next.
+  (i) For i “ 1 set η 1,1 “ I 1 “ ξ 1,1 .
+ (ii) For i “ 2, 3, . . . , n,
+                                   η i,1 “ I i
+                                   $
+                                   &η i,j “ Dpη i,j´1 , ξ i´1,j´1 q
+(6.3)                                                                                     for j “ 2, 3, . . . , i
+                                   %ξ i,j´1 “ Rpη i,j´1 , ξ i´1,j´1 q
+
+                                    ξ i,i “ η i,i .
+
+        Step i takes inputs from two sources: from the outside it takes I i , and from step i ´ 1 it takes
+        the configuration ξ i´1, ‚ “ pξ i´1,1 , ξ i´1,2 , . . . , ξ i´1,i´2 , ξ i´1,i´1 “ η i´1,i´1 q.
+   Lemma A.3 ensures that the arrays are well-defined for I P Yn . The inputs I 1 , . . . , I n enter the
+algorithm one by one in order. If the process is stopped after the step i “ m is completed for some
+m ă n, it produces the arrays for pI 1 , . . . , I m q P Ym .
+   The arrays are illustrated in Figure 4. The following properties of the arrays come from Lemmas
+6.1 and 6.2 and their proofs.
+  (i) The input of the D pnq -mapping lies on the left edge of the η-array: pη 1,1 , . . . , η n,1 q “ pI 1 , . . . , I n q.
+      The output of the D pnq -mapping lies on the right-hand diagonal edges of both arrays:
+              pη 1,1 , η 2,2 , . . . , η n,n q “ pξ 1,1 , ξ 2,2 , . . . , ξ n,n q “ D pnq pI 1 , . . . , I n q „ µpρ1 , ρ2 ,..., ρn q .
+ (ii) The jth column pη j,j , η j`1,j , . . . , η n,j q of the η-array has the product distribution ν pρj , ρj`1 ,..., ρn q .
+      It is obtained from the pj ´ 1qst column pη j,j´1 , η j`1,j´1 , . . . , η n,j´1 q by the mapping (5.3) with
+      η j´1,j´1 “ ξ j´1,j´1 as the external driving weights.
+(iii) Row pξ i,1 , ξ i,2 , . . . , ξ i,i q of the ξ-array has the product distribution ν pρ1 , ρ2 ,..., ρi q .
+
+                                                    η 1 , . . . , ηrn q “ D pnq pI 1 , . . . , I n q be given by the mapping
+Lemma 6.1. Let I “ pI 1 , . . . , I n q P Yn . Let pr
+(3.3). Let tη u be the array defined above. Then ηri “ η i,i for i “ 1, . . . , n.
+             i,j
+28                                                    W.-T. FAN AND T. SEPPÄLÄINEN
+
+Proof. It suffices to prove ηrn “ η n,n because the same proof applies to all i. The construction of
+the array can be reimagined as follows. Start with pη 1,1 , η 2,1 , . . . , η n,1 q “ pI 1 , I 2 , . . . , I n q. Then for
+ℓ “ 2, 3, . . . , n ´ 1 iterate the following step that maps the pn ´ ℓ ` 2q-vector
+                                             pη n,ℓ´1 , η n´1,ℓ´1 , . . . , η ℓ,ℓ´1 , η ℓ´1,ℓ´1 q
+to the pn ´ ℓ ` 1q-vector
+     pη n,ℓ , η n´1,ℓ , . . . , η ℓ`1,ℓ , η ℓ,ℓ q
+                 `                                                                                                         ˘
+             “ Dpη n,ℓ´1 , ξ n´1,ℓ´1 q, Dpη n´1,ℓ´1 , ξ n´2,ℓ´1 q, . . . , Dpη ℓ`1,ℓ´1 , ξ ℓ,ℓ´1 q, Dpη ℓ,ℓ´1 , η ℓ´1,ℓ´1 q .
+The ξ-variables above satisfy
+                                       ξ ℓ,ℓ´1 “ Rpη ℓ,ℓ´1 , ξ ℓ´1,ℓ´1 q “ Rpη ℓ,ℓ´1 , η ℓ´1,ℓ´1 q
+                                   ξ ℓ`1,ℓ´1 “ Rpη ℓ`1,ℓ´1 , ξ ℓ,ℓ´1 q
+                                                 ..
+                                                  .
+                                   ξ n´1,ℓ´1 “ Rpη n´1,ℓ´1 , ξ n´2,ℓ´1 q.
+Thus (4.20) implies that
+                                               `                                                  ˘
+                                      D pn´ℓ`2q η n,ℓ´1 , η n´1,ℓ´1 , . . . , η ℓ,ℓ´1 , η ℓ´1,ℓ´1
+(6.4)                                                    `                                      ˘
+                                           “ D pn´ℓ`1q η n,ℓ , η n´1,ℓ , . . . , η ℓ`1,ℓ , η ℓ,ℓ .
+In the derivation below, use the first line of (6.3) to replace each I i with η i,1 . Then iterate (6.4)
+from ℓ “ 2 to ℓ “ n ´ 1 to obtain
+                  ηrn “ D pnq pI n , I n´1 , . . . , I 3 , I 2 , I 1 q
+                              `                                               ˘
+                      “ D pnq η n,1 , η n´1,1 , . . . , η 3,1 , η 2,1 , η 1,1
+                                 `                                        ˘
+                      “ D pn´1q η n,2 , η n´1,2 , . . . , η 3,2 , η 2,2
+                      “ ¨ ¨ ¨ “ D p3q pη n,n´2 , η n´1,n´2 , η n´2,n´2 q “ Dpη n,n´1 , η n´1,n´1 q “ η n,n .                        
+     The next two lemmas describe the distributions of the arrays.
+Lemma 6.2. Fix 0 ă ρ1 ă ¨ ¨ ¨ ă ρn and let the multiline configuration I “ pI 1 , . . . , I n q have
+distribution ν pρ1 ,...,ρn q . Let tη i,j u1ďjďiďn and tξ i,j u1ďjďiďn be the arrays defined above. Then for each
+1 ď i, j ď n, configuration pη j,j , η j`1,j , . . . , η n,j q has distribution ν pρj , ρj`1 ,..., ρn q and configuration
+pξ i,1 , ξ i,2 , . . . , ξ i,i q has distribution ν pρ1 , ρ2 ,..., ρi q . In particular, each η i,j has distribution ν ρi and each
+ξ i,j has distribution ν ρj .
+Proof. First we prove the claim for pη j,j , η j`1,j , . . . , η n,j q. Recall that by definition ξ j,j “ η j,j .
+  For j “ 1, the definitions give pξ 1,1 “ η 1,1 , η 2,1 , . . . , η n,1 q “ pI 1 , I 2 , . . . , I n q „ ν pρ1 , ρ2 ,..., ρn q .
+  Let j P J2, nK. Assume inductively that
+                     ` j´1,j´1                                            ˘
+                      ξ        “ η j´1,j´1 , η j,j´1 , . . . , η n,j´1 „ ν pρj´1 , ρj ,..., ρn q .
+The mapping from pη j,j´1 , . . . , η n,j´1 q to pη j,j , . . . , η n,j q is the mapping (5.3) of the multiline process,
+with ξ j´1,j´1 as the external driving weights ω. Namely, this mapping is carried out by iterating
+                   #
+                     η j`k,j “ Dpη j`k,j´1, ξ j`k´1,j´1 q
+                                                                               for k “ 0, 1, . . . , n ´ j.
+                     ξ j`k,j´1 “ Rpη j`k,j´1, ξ j`k´1,j´1q
+                                                     CORNER GROWTH MODEL                                                           29
+
+Then pη j,j , η j`1,j , . . . , η n,j q „ ν pρj , ρj`1 ,..., ρn q follows from the invariance in Theorem 5.1.
+    Next the proof for pξ i,1 , ξ i,2 , . . . , ξ i,i q. The claim is immediate for i “ 1 because there is just one se-
+quence η 1,1 “ I 1 “ ξ 1,1 „ ν ρ1 . Let i P J2, nK and assume inductively that pξ i´1,1 , ξ i´1,2 , . . . , ξ i´1,i´1 q „
+ν pρ1 , ρ2 ,..., ρi´1 q . By construction, η i,1 “ I i „ ν ρi is independent of ξ i´1,‚ , and hence
+                                 pη i,1 , ξ i´1,1 , ξ i´1,2 , . . . , ξ i´1,i´1 q „ ν pρi , ρ1 , ρ2 ,..., ρi´1 q .
+Now we transform the sequence above by repeated application of the mapping pη i,ℓ , ξ i´1,ℓ q ÞÑ
+pξ i,ℓ , η i,ℓ`1 q defined by (6.3):
+                                 #
+                                   η i,ℓ`1 “ Dpη i,ℓ , ξ i´1,ℓ q
+                                                                 for ℓ “ 1, . . . , i ´ 1.
+                                   ξ i,ℓ “ Rpη i,ℓ , ξ i´1,ℓ q
+The pair to be transformed next slides successively to the right. The succession of sequences produced
+by this process is displayed below, beginning with the first one from above. The pair to which the
+mapping is applied next is enclosed in the box. The distribution follows from Lemma B.2.
+          ` i,1 i´1,1 i´1,2 i´1,3                           ˘
+            η ,ξ        ,ξ     ,ξ        , . . . , ξ i´1,i´1 „ ν pρi , ρ1 , ρ2 , ρ3 ,..., ρi´1 q
+          ` i,1 i,2 i´1,2                                 ˘
+           ξ , η ,ξ         , ξ i´1,3 , . . . , ξ i´1,i´1 „ ν pρ1 , ρi , ρ2 , ρ3 ,..., ρi´1 q
+                                 ..
+                                      .
+           ` i,1                                                                 ˘
+            ξ , . . . , ξ i,ℓ´1 , η i,ℓ , ξ i´1,ℓ , ξ i´1,ℓ`1 , . . . , ξ i´1,i´1 „ ν pρ1 ,...,ρℓ´1 , ρi , ρℓ , ρℓ`1 ..., ρi´1 q
+                         ..
+                          .
+           ` i,1                       ˘
+            ξ , . . . , ξ i,i´1 , η i,i „ ν pρ1 ,..., ρi´1 , ρi q .
+To complete the induction from i ´ 1 to i, set ξ i,i “ η i,i .                                                                     
+
+Remark 6.3 (Notation). To keep track of the inputs when processes are constructed by queueing
+mappings (2.22), superscripts indicate the arrival and service processes used in the construction.
+This works as follows when the arrival process is I and the service process is ω.
+      ‚ GI denotes a function that satisfies Ik “ GIk ´ GIk´1 .
+        rI, ω is the process defined by (2.18) whose increments are the output IrI, ω “ G
+      ‚ G                                                                               rI, ω ´ G
+                                                                                                rI, ω ,
+                                                                                   k     k       k´1
+        and so IrI, ω “ DpI, ωq.
+      ‚ J I, ω “ SpI, ωq is the process defined by (2.20) as JkI, ω “ G
+                                                                      rI, ω ´ GI .
+                                                                       k       k
+        r I, ω “ RpI, ωq.
+      ‚ ω                                                                                           △
+
+Lemma 6.4. Fix 0 ă ρ1 ă ¨ ¨ ¨ ă ρn and let the multiline configuration I “ pI 1 , . . . , I n q have distri-
+bution ν pρ1 ,...,ρn q . Let η “ pη 1 , . . . , η n q “ D pnq pIq and let tη i,j u and tξ i,j u be the arrays constructed
+above. Then for each m P J2, nK and k P Z, the following random variables are independent:
+     tξim,1 uiďk , tξim,2 uiďk , . . . , tξim,m´1 uiďk , tηim uiďk´1 , ηkm ´ ηkm´1 , ηkm´1 ´ ηkm´2 , . . . , ηk2 ´ ηk1 , ηk1 .
+
+Proof. Index k is fixed throughout the proof. We begin with the case m “ 2.
+   By the definitions, η 1 “ I 1 ,
+                                                                           2   1                                     2   1
+                   ξ 2,1 “ Rpη 2,1 , ξ 1,1 q “ RpI 2 , I 1 q “ ω
+                                                               r I ,I              and η 2 “ DpI 2 , I 1 q “ IrI ,I .
+30                                            W.-T. FAN AND T. SEPPÄLÄINEN
+
+                           2   1                                  2    1                                    2   1   2   1
+Hence ξi2,1 “ Ii2 ^ Ji´1
+                     I ,I                         I ,I `
+                          and ηk2 ´ ηk1 “ pIk2 ´ Jk´1  q . By Lemma B.2(a), tIriI ,I uiďk´1 , Jk´1
+                                                                                               I ,I
+                                                                                                    ,
+     2   1
+ ωiI ,I uiďk´1 , Ik2 , Ik1 are independent. To be precise, Lemma B.2(a) gives the independence of
+tr
+    2 1               2 1                   I 2 ,I 1
+ ωiI ,I uiďk´1 , tIriI ,I uiďk´1 , and Jk´1
+tr                                                   . These are functions of tIi2 , Ii1 uiďk´1 , and thereby indepen-
+          2   1
+dent of Ik , Ik . Properties of independent exponentials (Lemma B.1(i)) imply that
+                              I 2 ,I 1                   `       I 2 ,I 1 ˘`
+(6.5)        ξk2,1 “ Ik2 ^ Jk´1        and ηk2 ´ ηk1 “ Ik2 ´ Jk´1            are mutually independent.
+
+Altogether we have that tξi2,1 uiďk , tηi2 uiďk´1 , ηk2 ´ ηk1 , ηk1 are independent.
+     Let m ě 3 and make an induction assumption:
+                                   tξim´1,1 uiďk , . . . , tξim´1,m´2 uiďk , tηim´1 uiďk´1 ,
+(6.6)
+                                   ηkm´1 ´ ηkm´2 , . . . , ηk2 ´ ηk1 , ηk1 are independent.
+The previous paragraph verified this assumption for m “ 3.
+   Since η m,1 “ I m is independent of all the variables in (6.6), apply Lemma B.2(a) to the pair
+ξ m,1 “ Rpη m,1 , ξ m´1,1 q, η m,2 “ Dpη m,1 , ξ m´1,1 q to conclude the independence of
+                               tξim,1 uiďk , tηim,2 uiďk , tξim´1,2 uiďk , . . . , tξim´1,m´2 uiďk ,
+(6.7)
+                               tηim´1 uiďk´1 , ηkm´1 ´ ηkm´2 , . . . , ηk2 ´ ηk1 , ηk1 .
+This starts an induction on j “ 2, 3, . . . , m ´ 1, whose induction assumption is the independence of
+                   tξim,1 uiďk , . . . , tξim,j´1 uiďk , tηim,j uiďk , tξim´1,j uiďk , . . . , tξim´1,m´2 uiďk ,
+(6.8)
+                   tηim´1 uiďk´1 , ηkm´1 ´ ηkm´2 , . . . , ηk2 ´ ηk1 , ηk1 .
+
+The induction step is the application of Lemma B.2(a) to the pair ξ m,j “ Rpη m,j , ξ m´1,j q, η m,j`1 “
+Dpη m,j , ξ m´1,j q to conclude the independence of
+                      tξim,1 uiďk , . . . , tξim,j´1 uiďk , tξim,j uiďk , tηim,j`1 uiďk , tξim´1,j`1 uiďk ,
+(6.9)
+                      . . . , tξim´1,m´1 uiďk , tηim´1 uiďk´1 , ηkm´1 ´ ηkm´2 , . . . , ηk2 ´ ηk1 , ηk1 .
+Thus the induction assumption (6.8) for j has been advanced to j ` 1 in (6.9).
+  At the end of the j-induction we have the independence of
+                                     tξim,1 uiďk , . . . , tξim,m´2 uiďk , tηim,m´1 uiďk ,
+(6.10)
+                                     tηim´1 uiďk´1 , ηkm´1 ´ ηkm´2 , . . . , ηk2 ´ ηk1 , ηk1 .
+
+Split tηim,m´1 uiďk into the independent pieces tηim,m´1 uiďk´1 and ηkm,m´1 . Combine the former
+with tηim´1 uiďk´1 , Lemma B.2(a), and the transformations ξ m,m´1 “ Rpη m,m´1 , η m´1 q, η m “
+                                                                                       ηm,m´1 ,ηm´1
+Dpη m,m´1 , η m´1 q to form the independent variables tξim,m´1 uiďk´1 , tηim uiďk´1 , Jk´1          . Trans-
+                                                  m,m´1 ,η m´1
+form the independent pair pηkm,m´1 , Jk´1
+                                      η
+                                                                 q into the independent pair of ξkm,m´1 “ ηkm,m´1 ^
+ η   m,m´1
+        ,η   m´1                                        m,m´1    m´1
+Jk´1         and ηkm ´ηkm´1 “ pηkm,m´1 ´Jk´1
+                                         η     ,η
+                                                                       q` . Attach ξkm,m´1 to the sequence tξim,m´1 uiďk´1 .
+After these steps, we have the independence of
+                               tξim,1 uiďk , . . . , tξim,m´2 uiďk , tξim,m´1 uiďk ,
+(6.11)
+                               tηim uiďk´1 , ηkm ´ ηkm´1 , ηkm´1 ´ ηkm´2 , . . . , ηk2 ´ ηk1 , ηk1 .
+Thus the induction assumption (6.6) has been advanced from m ´ 1 to m.                                                  
+                                                CORNER GROWTH MODEL                                                  31
+
+Proof of Theorem 3.4. Fix 1 ă ρ1 ă ¨ ¨ ¨ ă ρn and let the multiline configuration I “ pI 0 , . . . , I n q
+have distribution ν p1,ρ1 ,...,ρn q . Let η “ pη 0 , . . . , η n q “ D pn`1q pIq. By Theorem 3.2 proved above,
+         ρ ,e              ρn ,e d
+pY t , B t 1 1 , . . . , B t 1 q “ η „ µp1,ρ1 ,...,ρn q . Lemma 6.4 gives the independence of the components of
+the vector
+                 pηk1 , ηk2 ´ ηk1 , . . . , ηkn ´ ηkn´1 q
+                          d `           ρ1                  ρ2          ρ1                  ρn          ρn´1 ˘
+                         “ Yx , Bx´e         1 ,x ´ Y x , B x´e1 ,x ´ B x´e1 ,x , . . . , B x´e1 ,x ´ B x´e1 ,x
+                                                                                                                .
+(Above k P Z and x P Z2 are arbitrary.)
+   The distribution of an increment ηkm ´ ηkm´1 can be computed from the 2-component mapping
+pη m´1 , η m q “ D p2q pI m´1 , I m q “ pI m´1 , DpI m , I m´1 qq where pI m´1 , I m q „ ν ρm´1 ,ρm . The first equa-
+tion of (2.24) gives
+                                                                     I ,I          m   m´1
+                                 ηkm ´ ηkm´1 “ ηkm ´ Ikm´1 “ pIkm ´ Jk´1                     q` .
+The right-hand side has the distribution in (3.7) with pλ, ρq “ pρm´1 , ρm q because, by the structure
+                                    I m ,I m´1
+of the queueing mapping, Ikm and Jk´1          are independent exponentials with parameters ρ´1m and
+ ´1       ´1
+ρm´1 ´ ρm .
+   A computation of the Laplace transform of the increment Xpρq ´ Xpλq of the process defined by
+(3.6) gives, for ρ ą λ ě 1 and α ą 0,
+                                                                          1 ` λα
+                                             Ere´αpXpρq´Xpλqq s “                .
+                                                                          1 ` ρα
+This is the Laplace transform of the distribution in (3.7). Thus ηkm ´ ηkm´1 has the same distribution
+as Xpρm q ´ Xpρm´1 q.
+                                                          ‚
+   To summarize, the nondecreasing cadlag processes Bx´e     1 ,x
+                                                                  and Xp q have identically distributed
+                                                                                             ‚
+
+                       1
+initial values (both Bx´e1 ,x “ Yx and Xp1q are Expp1q-distributed) and identically distributed
+independent increments. Hence the processes are equal in distribution.                               
+
+6.3. Bivariate Busemann process on a line. The remainder of this section proves statements
+                                     ρ
+                    λ
+for the sequence tpBpk´1,tq,pk,tq , Bpk´1,tq,pk,tq qukPZ that has distribution µpλ,ρq . We use this notation.
+
+              Let ρ ą λ ą 0, pI 1 , I 2 q „ ν pλ,ρq and pη 1 , η 2 q “ D p2q pI 1 , I 2 q “ pI 1 , DpI 2 , I 1 qq.
+(6.12)                                                      2   1
+              Then pη 1 , η 2 q „ µpλ,ρq . Let J “ J I ,I “ SpI 2 , I 1 q.
+Proof of Theorem 3.5. The next auxiliary lemma identifies a reversible Markov chain.
+
+Lemma 6.5. Let Xi “ Ji´1 ´Ii2 . Then tXi uiPZ and tXi` uiPZ are stationary reversible Markov chains.
+tXi´ uiPZ is not a Markov chain.
+
+Proof. From the second equation of (2.24),
+                                  2
+                     Xi`1 “ Ji ´ Ii`1 “ Ii1 ` pJi´1 ´ Ii2 q` ´ Ii`1
+                                                                2
+                                                                    “ Xi` ` Ii1 ´ Ii`1
+                                                                                   2
+                                                                                       .
+Since Ji´1 is a function of pIk1 , Ik2 qkďi´1 , Xi is independent of pIi1 , Ii`1
+                                                                             2 q. Schematically, we can
+
+express the transition probability as Xi`1 “ Xi` ` Exppλ´1 q ´ Exppρ´1 q, where the three terms on
+the right-hand side are independent.
+  Similarly, using conservation (2.25) and the dual equations (4.3),
+              Xi “ Ji´1 ´ Ii2 “ Ji ´ ηi2 “ ω               2
+                                           ri`1 ` pJi`1 ´ ηi`1 q` ´ ηi2 “ Xi`1
+                                                                           `
+                                                                                ri`1 ´ ηi2 .
+                                                                               `ω
+32                                       W.-T. FAN AND T. SEPPÄLÄINEN
+
+Ji and ηi2 are independent by Lemma B.2(a), and hence the triple pJi , ηi2 , Ii`1    2 q is independent.
+
+Consequently so is the triple pXi`1 , ω       2            2           2      2
+                                      ri`1 , ηi q “ pJi ´ Ii`1 , Ji ^ Ii`1 , ηi q and we can express the
+                          `
+equation above as Xi “ Xi`1 ` Exppλ´1 q ´ Exppρ´1 q where again the three terms on the right-hand
+side are independent. The transitions from Xi to Xi`1 and back are the same.
+   From the equations above we obtain equations that show Xi` as a reversible Markov chain.
+                             1 ´ I 2 , we get these equations for X ´ :
+   Writing temporarily Ui “ Ii´1    i                                   i`1
+                           ´
+                                                    `                        ˘´
+                        Xi`1  “ pXi` ` Ui`1 q´ “ pXi´1  `
+                                                           ` Ui q` ` Ui`1 .
+     Conditioned on Xi ě 0, Xi „ Exppλ´1 ´ ρ´1 q. Thus
+               ´
+                                                                                              (
+(6.13)     P pXi`1 “ 0 | Xi´ “ 0q “ P pXi` ` Ui`1 ě 0 | Xi ě 0q “ P Exppλ´1 ´ ρ´1 q ` Ui`1 ě 0 .
+                                                           `
+For the next calculation, note that Xi´1 ă 0 implies Xi “ Xi´1 `Ui “ Ui and then Xi`1 “ Ui` `Ui`1 .
+                                                                  ´
+                     ´                                        P pXi`1 “ 0, Xi´ “ 0, Xi´1
+                                                                                     ´
+                                                                                         ą 0q
+                 P pXi`1                 ´
+                         “ 0 | Xi´ “ 0, Xi´1 ą 0q “
+                                                                  P pXi´ “ 0, Xi´1
+                                                                               ´
+                                                                                   ą 0q
+(6.14)                P pUi ` Ui`1 ě 0, Ui ě 0, Xi´1 ă 0q
+                    “                                     “ P pUi ` Ui`1 ě 0 | Ui ě 0q
+                             P pUi ě 0, Xi´1 ă 0q
+                                              (
+                    “ P Exppλ´1 q ` Ui`1 ě 0 .
+We used above the independence of Xi´1 from pUi , Ui`1 q and then the conditional distribution Ui „
+Exppλ´1 q, given that Ui ě 0. The conditional distributions in (6.13) and (6.14) do not agree, and
+consequently Xi´ is not a Markov chain.                                                           
+  Since ηk2 ´ ηk1 “ ηk2 ´ Ik1 “ pIk2 ´ Jk´1 q` “ Xk´ , we conclude that ηk2 ´ ηk1 is not a Markov chain,
+but it is a function of a reversible Markov chain. Part (a) of Theorem 3.5 has been proved.
+     Two more auxiliary lemmas.
+Lemma 6.6. The process pηk1 , ηk2 qkPZ is not a Markov chain.
+Proof. The construction gives ηk`12   “ Ik`11      2
+                                               ` pIk`1 ´ Jk q` . On the right, the variables Ik`1
+                                                                                              1 , I2
+                                                                                                   k`1 are
+                                           1  2
+independent and independent of Jk , pηj , ηj qjďk . The conclusion of the lemma follows from showing
+that conditioning on ηk1 “ ηk2 gives Jk an unbounded distribution, while conditioning on ηk´1   1      2
+                                                                                                   ă ηk´1
+                              1
+and ηk1 “ ηk2 implies Jk ď ηk´1    ` ηk1 . Thus conditioning on pηk1 , ηk2 q does not completely decouple
+ 2
+ηk`1 from the earlier past.
+   From the three independent variables pJk´1 , Ik1 , Ik2 q the queueing formulas define
+(6.15)            ηk1 “ Ik1 ,    ηk2 “ Ik1 ` pIk2 ´ Jk´1 q`     and Jk “ Ik1 ` pJk´1 ´ Ik2 q` .
+The condition ηk1 “ ηk2 is equivalent to Jk´1 ě Ik2 , and conditioning on this implies Jk´1 ´ Ik2 „
+Exppλ´1 ´ ρ´1 q. Thus Jk is unbounded.
+                                                                           1 , I 2 , I 1 , I 2 q and aug-
+  For the second scenario consider the five independent variables pJk´2 , Ik´1  k´1 k k
+ment (6.15) with the equations of the prior step:
+(6.16)       1
+            ηk´1    1
+                 “ Ik´1 ,        2
+                                ηk´1    1
+                                     “ Ik´1     2
+                                            ` pIk´1 ´ Jk´2 q`        and           1
+                                                                           Jk´1 “ Ik´1            2
+                                                                                       ` pJk´2 ´ Ik´1 q` .
+       1
+Now ηk´1       2
+          ă ηk´1                     1
+                   implies Jk´1 “ Ik´1   and then ηk1 “ ηk2 implies Jk “ Ik1 ` Jk´1 ´ Ik2 “ Ik1 ` Ik´1
+                                                                                                   1   ´ Ik2 .
+                    1
+Hence Jk ď Ik1 ` Ik´1             1 . The lemma is proved.
+                        “ ηk1 ` ηk´1
+   With service process I “ η , arrival process I 2 and departure process η 2 , the queueing explanation
+                          1     1
+
+of the proof is that ηk1 “ ηk2 implies that customer k had to wait before entering service, and hence
+delays from the past can influence the next interdeparture time ηk`1  2 .                                 
+                                            CORNER GROWTH MODEL                                                       33
+
+                                     1 , η 2 qq and its transpose ppη 1 , η 2 q, pη 1 , η 2 qq are not equal
+Lemma 6.7. The pair ppηk1 , ηk2 q, pηk`1  k`1                        k`1 k`1       k k
+in distribution.
+Proof. By the queueing construction, ηk`1     1         1
+                                                   “ Ik`1   is independent of pηk1 , ηk2 q because the latter pair
+                                                                                   1 , η 2 q, write
+is a function of pIi1 , Ii2 qiďk . To see that ηk1 “ Ik1 is not independent of pηk`1       k`1
+                                                            `                              ˘ `
+                          2
+                        ηk`1        1
+                               ´ ηk`1       2
+                                       “ pIk`1  ´ Jk q` “ Ik`1 2
+                                                                  ´ Ik1 ´ rJk´1 ´ Ik2 s`
+where all four variables in the last expression are independent.                                                      
+  Part (b) of Theorem 3.5 follows from the two lemmas above.                                                          
+                                                                                    ρ
+Proof of Theorem 3.6 and Remark 3.7. Part (a) comes from translating the condition Bpk´1qe1 ,ke1
+                                                                                                 “
+Yke1 into a statement about the queueing mapping Ir “ DpI, ωq.
+  By (2.13),
+                                              ρ          ρ
+                               Ptξx “ 0u “ PtBx´e2 ,x
+                                                      ă Bx´e1 ,x
+                                                                 u “ 1 ´ ρ´1
+from the independence and exponential distributions in Theorem 2.1(ii). From (3.7),
+                                            ρ                     ρ´λ
+                         Ptξxλ,ρ “ 0u “ PtBx´e 1 ,x
+                                                       λ
+                                                    ą Bx´e1 ,x
+                                                               u“     .
+                                                                   ρ
+                                                                                                          λ,e   ρ,e   d
+   To calculate Ptξxλ,ρ “ nu for n ě 1 we put x on the x-axis and use the distribution pB 0 1 , B 0 1 q “
+pη 1 , η 2 q „ µpλ,ρq given by Theorem 3.2, with the convention from (6.12). By setting λ “ 1 the same
+                                                1,e
+calculation gives Ptξx “ nu because Y 0 “ B 0 1 .
+                                    ρ                         ρ
+                     λ,ρ
+                  Ptξne1
+                         “ nu “ P B´e 1 ,0
+                                           ą B´e   λ
+                                                      1 ,0
+                                                           , B0,e 1
+                                                                        λ
+                                                                    “ B0,e  1
+                                                                              , Beρ1 ,2e1 “ Beλ1 ,2e1 ,
+                                                        ρ                  λ
+                                                                                          (
+                                             . . . , Bpn´1qe   1 ,ne1
+                                                                      “ Bpn´1qe    1 ,ne1
+(6.17)                                                                                   (
+                              “ P η02 ą I01 , η12 “ I11 , η22 “ I21 , . . . , ηn2 “ In1
+                                                                                            (
+                              “ P I02 ą J´1 , I12 ď J0 , I22 ď J1 , . . . , In2 ď Jn´1
+The last equality used ηi2 “ Ii1 ` pIi2 ´ Ji´1 q` repeatedly: ηi2 ą Ii1 is equivalent to Ii2 ą Ji´1 .
+   Next apply repeatedly the equation Ji “ Ii1 ` pJi´1 ´ Ii2 q` inside the last probability in (6.17).
+I0 ą J´1 implies J0 “ I01 . Then I12 ď J0 implies J1 “ I11 ` J0 ´ I12 “ I11 ` I01 ´ I12 . Assume inductively
+ 2
+
+that
+(6.18)                                Ji “ Ii1 ` ¨ ¨ ¨ ` I01 ´ I12 ´ ¨ ¨ ¨ ´ Ii2 .
+      2
+Then Ii`1 ď Ji implies
+                         1           2      1
+                 Ji`1 “ Ii`1 ` Ji ´ Ii`1 “ Ii`1 ` pIi1 ` ¨ ¨ ¨ ` I01 ´ I12 ´ ¨ ¨ ¨ ´ Ii2 q ´ Ii`1
+                                                                                              2
+
+and the induction goes from i to i ` 1. Substitute (6.18) for J0 , . . . , Jn´1 in the last probability in
+(6.17). Use the independence of the variables J´1 , tIi1 , Ii2 uiě0 . Let Smα denote the sum of m i.i.d.
+                                      r
+Exppαq random variables, with S and S denoting independent sums.
+                        λ,ρ
+                     Ptξne1
+                            “ nu “ P I02 ą J´1 , I12 ď I01 , I22 ` I12 ď I11 ` I01 ,
+                                                                                                  (
+                                                 . . . , In2 ` ¨ ¨ ¨ ` I12 ď In´1
+                                                                              1
+                                                                                  ` ¨ ¨ ¨ ` I01
+                                                  (          ρ´1       λ´1
+                                                                                    (
+(6.19)                               “ P I02 ą J´1 P Sm           ď Srm     @m P rns
+                                               n´1
+                                         ρ´λ ÿ                 ρ k λn
+                                     “          Cpn ´ 1, kq            .
+                                          ρ k“0             pλ ` ρqn`k
+34                                           W.-T. FAN AND T. SEPPÄLÄINEN
+
+The last line comes from the independence of I02 and J´1 , their distributions I02 „ Exppρ´1 q and
+J´1 „ Exppλ´1 ´ ρ´1 q, and Lemma B.3.                                                            
+
+                                                  Appendix A. Queues
+  We prove elementary lemmas about the queueing mappings. Unless otherwise stated, the weights
+are real numbers without any probability distributions.
+
+Lemma A.1. Fix 0 ď a ă b. Let I “ pIk qkPZ and ω “ pωj qjPZ in RZě0 satisfy
+                                              0                                       0
+                                 1 ÿ                                      1 ÿ
+(A.1)                        lim        Ii ě b              and      lim         ωi “ a.
+                           mÑ´8 |m| i“m                             mÑ´8 |m|
+                                                                             i“m
+                                                                                 ř0
+Then Ir “ DpI, ωq is well-defined and satisfies limmÑ´8 |m|´1                              r
+                                                                                     i“m Ii ě b.
+
+Proof. Assumption (2.17) is obviously satisfied. Without loss of generality assume G0 “ 0. Let
+0 ă ε ă pb ´ aq{3. Then for large enough n,
+                               !     ´n
+                                     ÿ    )      ! 0
+                                                   ÿ      0
+                                                          ÿ   )                                     0
+                                                                                                    ÿ
+               r´n “ sup
+               G                Gk `    ωi “ sup ´   Ii `   ωi ´                                            ωi
+                         k: kď´n             i“k        k: kď´n       i“k`1           i“k          i“´n`1
+                                                           (
+                    ď sup          ´|k|pb ´ εq ` |k|pa ` εq ´ npa ´ εq “ np´b ` 3εq.
+                         k: kď´n
+
+                                                                    0
+                                                                    ÿ
+        ř0     r    r    r                                     ´1
+Since    i“m`1 Ii “ G0 ´ Gm this proves              lim |m|              Iri ě b.                               
+                                                     mÑ´8           i“m
+
+Lemma A.2. Fix 0 ď a ă b. Assume given nonnegative real sequences I “ pIi qiPZ , ω “ pωi qiPZ ,
+           phq                 phq                                                      phq
+I phq “ pIi qiPZ and ω phq “ pωi qiPZ where h P Zą0 is an index. Assume the following. Ii Ñ Ii
+       phq
+and ωi Ñ ωi as h Ñ 8 for all i P Z, and furthermore
+                                   0                                                   0
+                       1 ÿ phq                                            1 ÿ phq
+(A.2)              lim        Ii ´ b “ 0                    and      lim         ωi ´ a “ 0.
+                 mÑ´8 |m|                                           mÑ´8 |m|
+                  hÑ8     i“m                                        hÑ8     i“m
+
+Then Ir “ DpI, ωq and ω        r “ RpI, ωq are well-defined, as are Irphq “ DpI phq , ω phq q and ω
+                                                                                                  r phq “
+RpI phq , ω phq q for large enough h. We have the limits
+                                       phq                           phq
+(A.3)                         lim Iri        “ Iri    and    lim ω
+                                                                 ri        “ω
+                                                                            ri            @i P Z
+                             hÑ8                             hÑ8
+
+and
+                                   0                                                   0
+                       1 ÿ rphq                                           1 ÿ phq
+(A.4)              lim        Ii ´ b “ 0                    and      lim         ri ´ a “ 0.
+                                                                                 ω
+                 mÑ´8 |m|                                           mÑ´8 |m|
+                  hÑ8     i“m                                        hÑ8     i“m
+
+Proof. Assumption (2.17) is satisfied to make Irphq “ DpI phq , ω phq q well-defined for large enough h.
+                   phq
+  We can assume G0 “ 0. Compute Irphq “ DpI phq , ω phq q as the increments of the function
+                                                       !       ℓ
+                                                               ÿ       )
+(A.5)                                        rphq “ sup Gphq `
+                                             G                   ω
+                                                                   phq
+                                                                         .
+                                              ℓ          k         i
+                                                      kďℓ            i“k
+                                              CORNER GROWTH MODEL                                                               35
+
+                                      rℓ . Then
+  Let k0 be a maximizer in (2.18) for G
+                                          !      ℓ
+                                                 ÿ      )         ℓ
+                                                                  ÿ
+                          r    phq          phq     phq                  rℓ .
+(A.6)                 lim G ℓ        ě lim Gk0 `   ωi     “ Gk0 `   ωi “ G
+                      hÑ8               hÑ8                    i“k0                       i“k0
+
+   Let kphq be a maximizer in (A.5).                         rphq ď G
+                                                   If limhÑ8 G      rℓ fails then it must be that kphq Ñ ´8
+                                                              ℓ
+along a subsequence. But we can write
+                                      ℓ
+                                      ÿ
+                 rphq “ Gphq `
+                 G
+                                               phq
+                                              ωi
+                  ℓ      kphq
+                                     i“kphq
+(A.7)                                                                 ˆ                                              ˙
+                              0
+                              ÿ                      0
+                                                     ÿ                           ℓ
+                                                                                 ÿ                     0
+                                                                                                       ÿ
+                                        phq                  phq                        phq                    phq
+                     “´                Ii `                 ωi `          1ℓą0         ωi ´ 1ℓă0              ωi
+                            i“kphq`1               i“kphq                        i“1               i“ℓ`1
+
+which converges to ´8 as kphq Ñ ´8 by the assumptions and thereby contradicts (A.6). We have
+now proved that
+                                                   r     phq    rℓ
+(A.8)                                          lim G ℓ         “G           @ℓ P Z
+                                              hÑ8
+
+and thereby verified (A.3) for Irphq .
+  Let 0 ă ε ă pb ´ aq{3. By assumption (A.2) there exist finite n1 pεq and h1 pεq such that, when
+n ě n1 pεq and h ě h1 pεq,
+                          !     ´n
+                                ÿ       )       ! 0
+                                                  ÿ      0
+                                                         ÿ      )                                              0
+                                                                                                               ÿ
+             rphq “ sup
+             G
+                            phq
+                           Gk `
+                                    phq
+                                   ωi     “ sup ´
+                                                     phq
+                                                    Ii `
+                                                            phq
+                                                           ωi     ´
+                                                                                                                          phq
+                                                                                                                         ωi
+              ´n
+                  k: kď´n              i“k               k: kď´n          i“k`1            i“k                i“´n`1
+                                                    (
+                 ď sup      ´|k|pb ´ εq ` |k|pa ` εq ´ npa ´ εq “ np´b ` 3εq.
+                  k: kď´n
+
+From this
+                                                        phq
+                                                       rm
+                                                       G
+(A.9)                                         lim      sup  ď ´b ` 3ε.
+                                          mÑ´8 hěh pεq |m|
+                                                  1
+
+        ř0          rphq ´ G
+             rphq “ G      rphq and G
+                                    rphq ě ω phq ě 0, this proves
+Since    i“m Ii      0      m´1      0      0
+                                                                      0
+                                                     1 ÿ rphq
+(A.10)                                 lim   inf            Ii ě b ´ 3ε.
+                                      mÑ´8 hěh1 pεq |m| i“m
+
+                                                           rphq by taking k “ ℓ in (A.5).
+  For the complementary upper bound, get a lower bound for Gm´1
+                      0
+                      ÿ                                                                          0
+                                                                                                 ÿ
+                              phq rphq ´ G
+                                         rphq ď G
+                                                rphq ´ Gphq “ G
+                                                              rphq `                                    phq
+                            Iri “ G0      m´1    0      m´1    0                                       Ii .
+                     i“m                                                                         i“m
+
+Apply limit (A.8) and assumption (A.2). Limit (A.4) has been proved for Irphq .
+                 r phq follow from the other limits and the generally valid identity
+  The limits for ω
+(A.11)                                                          rk ` Irk
+                                                     ω k ` Ik “ ω
+that comes from equations (2.21) and (2.24).                                                                                    
+  For reference elsewhere in the paper we state the simple consequence of Lemma A.2 where the
+sequences are constant functions of h.
+36                                     W.-T. FAN AND T. SEPPÄLÄINEN
+
+Lemma A.3. Fix 0 ď a ă b. Let I “ pIk qkPZ and ω “ pωj qjPZ in RZě0 satisfy
+                                           0                                     0
+                                 1 ÿ                                   1 ÿ
+(A.12)                       lim        Ii “ b           and         lim      ωi “ a.
+                           mÑ´8 |m|                              mÑ´8 |m|
+                                    i“m                                   i“m
+
+Then Ir “ DpI, ωq and ω
+                      r “ RpI, ωq are well-defined and satisfy
+                                           0                                     0
+                                 1 ÿ r                                 1 ÿ
+(A.13)                       lim        Ii “ b           and         lim      ri “ a.
+                                                                              ω
+                           mÑ´8 |m|                              mÑ´8 |m|
+                                    i“m                                   i“m
+
+    For the purpose of verifying that Busemann functions obey the queueing operation Ir “ DpI, ωq,
+it is convenient to have a lemma that deduces this from assuming the iterative equations (2.24). The
+first lemma below makes a statement without randomness.
+
+Lemma A.4. Let tIrk , Jk , Ik , ωk ukPZ be nonnegative real numbers that satisfy the three assumptions
+below:
+                           0
+                           ÿ
+(A.14)               lim       pωi ´ Ii`1 q “ ´8.
+                   mÑ´8
+                           i“m
+
+(A.15)             Irk “ ωk ` pIk ´ Jk´1 q`        and     Jk “ ωk ` pJk´1 ´ Ik q`      @k P Z.
+(A.16)             Jk “ ωk       for infinitely many k ă 0.
+
+     Then Ir “ DpI, ωq and J “ SpI, ωq.
+
+Proof. Rewrite the second equation of (A.15) as follows. Let Wk “ Jk ´ ωk and Uk “ ωk ´ Ik`1 .
+Then
+
+(A.17)                                         Wk “ pWk´1 ` Uk´1 q` .
+
+This is Lindley’s recursion from queueing theory and Wk is the waiting time of customer k. Equation
+(A.17) iterates inductively to give
+                         "ˆ       ÿ ˙ łˆ
+                                  k´1                       ÿ ˙*`
+                                                           k´1
+(A.18)             Wk “      Wℓ `     Ui          max          Ui          @ ℓ ă k.
+                                                        m: ℓ`1ďmďk´1
+                                     i“ℓ                                   i“m
+
+We claim that
+                                           ˆ              k´1
+                                                          ÿ          ˙`
+(A.19)                             Wk “           sup           Ui           @ k P Z.
+                                               m: mďk´1 i“m
+
+Dropping the first term on the right in (A.18) and letting ℓ Ñ ´8 gives ě in (A.19). By assumption
+(A.16) Wℓ “ 0 for some ℓ ă k. Then (A.18) gives also ď in (A.19).
+  The proof is completed by making explicit the content of (A.19). Let G and G   r be as defined in
+the definition of the mappings D and S. Then from (A.19) and (2.23) deduce
+                    ˆ          k´1
+                               ÿ               ˙`         ˆ        !             ÿ ) ˙`
+                                                                                k´1
+         Jk “ ωk `      sup        pωi ´ Ii`1 q   “ ωk `      sup    Gm ´ Gk `      ωi
+                       m: mďk´1 i“m                                       m: mďk´1           i“m
+                     rk´1 ´ Gk q` “ ωk ` G
+             “ ωk ` pG                   rk´1 _ Gk ´ Gk “ G
+                                                          rk ´ Gk .
+                                            CORNER GROWTH MODEL                                      37
+
+Thus J “ SpI, ωq. Finally, from the first equation of (A.15) and Ik “ Gk ´ Gk´1 ,
+             Irk “ ωk ` pIk ´ Jk´1 q` “ Ik ´ Jk´1 ` ωk ` pJk´1 ´ Ik q` “ Ik ` Jk ´ Jk´1
+                          rk ´ Gk q ´ pG
+                  “ Ik ` pG            rk´1 ´ Gk´1 q “ G
+                                                       rk ´ G
+                                                            rk´1 .                                   
+  Here is a version for a random sequence.
+Lemma A.5. Let tIrk , Jk , Ik , ωk ukPZ be finite nonnegative random variables that satisfy assumptions
+(i)–(iii) below:
+              ÿ0
+  (i) lim        pωi ´ Ii`1 q “ ´8 almost surely.
+     mÑ´8
+            i“m
+ (ii) tJk , ωk ukPZ is a stationary process.
+(iii) Equations
+(A.20)                  Irk “ ωk ` pIk ´ Jk´1 q`          and   Jk “ ωk ` pJk´1 ´ Ik q`
+     are valid for all k P Z, almost surely.
+  Then Jk “ ωk for infinitely many k ă 0 with probability 1, and Ir “ DpI, ωq and J “ SpI, ωq
+almost surely.
+Proof. Lemma A.4 gives the conclusion once we verify that assumption (A.16) holds almost surely.
+Using the waiting time notation W from the previous proof, it suffices to show that
+(A.21)                             PtWℓ “ 0 for infinitely many ℓ ă 0u “ 1
+The complementary event is B “ tDm ă 0 such that Wk ą 0 @k ď mu. B is a shift-invariant event.
+On the event B, the right-hand side of (A.17) is strictly positive for all k ď m (for a random m).
+This implies, for all k ă m,
+                                                                                          m´1
+                                                                                          ÿ
+              0 ă Wm “ Wm´1 ` Um´1 “ Wm´2 ` Um´2 ` Um´1 “ ¨ ¨ ¨ “ Wk `                          Ui
+                                                                                          i“k
+                           m´1
+                           ÿ
+                  “ Wk `         pωi ´ Ii`1 q.
+                           i“k
+By assumption (i) of the lemma, Wk Ñ 8 a.s. on the event B as k Ñ ´8. Let c ă 8. By the
+shift-invariance of B and the stationarity of the process tWk “ Jk ´ ωk ukPZ ,
+                           PpW0 ě c, Bq “ PpWk ě c, Bq Ñ PpBq as k Ñ ´8.
+We conclude that W0 “ 8 a.s. on the event B, and hence PpBq “ 0. Claim (A.21) has been
+verified.                                                                           
+Remark A.6 (Non-stationary solution to Lindley’s recursion). Some result such as Lemma A.5 is
+needed, for there can be another solution to Lindley’s recursion that blows up as n Ñ ´8. Suppose
+                                                              ř
+tUk u is ergodic and EUk ă 0. Pick any random N such that N     k“m Uk ă 0 for all m ď N . Set
+                                                 N
+                                                 ÿ
+                                   Wn “ ´            Uk    for n ď N
+                                             k“n
+                                 WN `1 “ 0
+                                   Wn “ pWn´1 ` Un´1 q`            for n ě N ` 2.
+38                                      W.-T. FAN AND T. SEPPÄLÄINEN
+
+One can check that Wn “ pWn´1 ` Un´1 q` holds for all n P Z.                                                 △
+
+                               Appendix B. Exponential distributions
+  The next lemma is elementary. The mapping pI, J, W q ÞÑ pI 1 , J 1 , W 1 q in the lemma is an involution,
+that is, its own inverse.
+Lemma B.1. Let α, β ą 0. Assume given independent variables W „ Exppα ` βq, I „ Exppαq, and
+J „ Exppβq. Define
+                                               I 1 “ W ` pI ´ Jq`
+(B.1)                                         J 1 “ W ` pI ´ Jq´
+                                             W 1 “ I ^ J.
+     (i) I ´ J and I ^ J are independent.
+                       β                                                                            β
+ (ii) pI ´ Jq` „ Berp α`β q ¨ Exppαq, that is, the product of a Bernoulli with success probability α`β
+      and an independent rate α exponential.
+(iii) The triple pI 1 , J 1 , W 1 q has the same distribution as pI, J, W q.
+  We use the previous lemma to establish some facts about the queueing operators. To be consistent
+with the queueing discussion we parametrize exponentials with their means τ and ρ.
+Lemma B.2. Let 0 ă τ ă ρ. Let pIk qkPZ and pωj qjPZ be mutually independent random variables
+such that Ik „ Exppρ´1 q and ωj „ Exppτ ´1 q. Let Ir “ DpI, ωq as defined by (2.18) and (2.19),
+r “ RpI, ωq as defined by (2.21), and Jk “ G
+ω                                              rk ´ Gk as in (2.20). Let Λk “ ptIrj ujďk , Jk , tr
+                                                                                                 ωj ujďk q.
+(a) tΛk ukPZ is a stationary, ergodic process. For each k P Z, the random variables tIrj ujďk , Jk , tr
+                                                                                                      ωj ujďk
+       are mutually independent with marginal distributions
+                        Irj „ Exppρ´1 q, ω
+                                         rj „ Exppτ ´1 q and Jk „ Exppτ ´1 ´ ρ´1 q.
+(b) Ir and ω
+           r are independent sequences of i.i.d. variables.
+Proof. Part (b) follows from part (a) by dropping the Jk coordinate and letting k Ñ 8. Stationarity
+and ergodicity of tΛk u follow from its construction as a mapping applied to the independent i.i.d.
+sequences I and ω.
+  The distributional claims in part (a) are proved by coupling pIrk , Jk´1 , ω
+                                                                             rk qkPZ with another sequence
+                                                       p  p
+whose distribution we know. Construct a process pIk , Jk´1 , ω  pk qkě1 as follows. First let Jp0 be an
+      ´1    ´1
+Exppτ ´ ρ q variable that is independent of pI, ωq. Then for k “ 1, 2, 3, . . . iterate the steps
+                                            Ipk “ ωk ` pIk ´ Jpk´1 q`
+(B.2)                                      Jpk “ ωk ` pJpk´1 ´ Ik q`
+                                           pk “ Ik ^ Jpk´1 .
+                                           ω
+  We prove the following claim by induction for each m ě 1:
+         variables Ip1 , . . . , Ipm , Jpm , ω            pm are mutually independent with
+                                             p1 , . . . , ω
+(B.3)
+         marginal distributions Ipk „ Exppρ´1 q, Jpm „ Exppτ ´1 ´ ρ´1 q and ω             pj „ Exppτ ´1 q.
+     By construction the variables pI1 , Jp0 , ω1 q are independent with distributions pExppρ´1 q, Exppτ ´1 ´
+ρ´1 q, Exppτ ´1 qq. The base case m “ 1 of (B.3) comes by applying Lemma B.1 to the mapping
+                                                  CORNER GROWTH MODEL                                                               39
+
+
+(B.2) with k “ 1. Now assume (B.3) holds for m. Then pIm`1 , Jpm , ωm`1 q are independent with
+distributions pExppρ´1 q, Exppτ ´1 ´ ρ´1 q, Exppτ ´1 qq because, by construction, Jpm is a function of
+pI1 , . . . , Im , Jp0 , ω1 , . . . , ωm q and thereby independent of pIm`1 , ωm`1 q. By Lemma B.1, mapping (B.2)
+turns triple pIm`1 , Jpm , ωm`1 q into the triple pIpm`1 , Jpm`1 , ω           pm`1 q of independent variables, which is
+also independent of Ip1 , . . . , Ipm , ω                   pm . Statement (B.3) has been extended to m ` 1.
+                                               p1 , . . . , ω
+   Our next claim is that
+(B.4)          there exists (almost surely a random index) m0 ě 0 such that Jm0 “ Jpm0 .
+  Suppose first that J0 ě Jp0 . Then (2.24) and (B.2) imply that Jk ě Jpk for all k ě 0. If (B.4) fails
+then Jk ą Jpk for all k ě 0. But then for all k ą 0,
+                                                           k
+                                                           ÿ
+            Jk “ Jk´1 ` ωk ´ Ik “ ¨ ¨ ¨ “ J0 `                 pωj ´ Ij q Ñ ´8 almost surely, as k Ñ 8
+                                                           j“1
+
+which contradicts the fact that Jk ě 0 for all k. Thus in this case (B.4) happens. The case J0 ď Jp0
+is symmetric.
+   Through equations (2.24) and (B.2), (B.4) implies that Irk “ Ipk , Jk “ Jpk , and ω                            rk “ ω    pk for all
+                                                                           r
+k ą m0 . Part (a) follows from (B.3), because for any ℓ, pIℓ´n , . . . , Iℓ , Jℓ , ω  r        rℓ´n , . . . , ω  rℓ q has the same
+distribution as pIrk´n , . . . , Irk , Jk , ω              rk q which agrees with pIpk´n , . . . , Ipk , Jpk , ω
+                                            rk´n , . . . , ω                                                                  pk q with
+                                                                                                               pk´n , . . . , ω
+probability tending to one as k Ñ 8.                                                                                                 
+  Next we compute a competition probability for two independent homogeneous Poisson processes
+on r0, 8q with rates α and β. Let tσi uiě1 be the jump times of the rate α Poisson process and tτi uiě1
+the jump times of the rate β Poisson process. For n ě 1 define the events
+                                            An “ tσi ă τi for all i P rnsu
+                                  and       Bn “ tσi ă τi for all i P rn ´ 1s, σn ą τn u.
+The Catalan numbers tCn : n ě 0u are defined by
+                                                                    ˆ ˙
+                                                                  1  2n
+(B.5)                                                  Cn “             .
+                                                                 n`1 n
+The following properties of the Catalan triangle tCpn, kq : 0` ď k˘ ď` nu ˘given in (3.10) can be
+deduced with elementary arguments. Cpn, 0q “ 1, Cpn, kq “ n`k  k   ´ n`k
+                                                                       k´1 for k ą 0, Cpn, kq “
+Cpn, k ´ 1q ` Cpn ´ 1, kq,
+                                        i
+                                        ÿ
+(B.6)                                         Cpn, kq “ Cpn ` 1, iq          for 0 ď i ď n,
+                                        k“0
+and
+                                n
+                                ÿ
+(B.7)                                 Cpn, kq “ Cpn ` 1, nq “ Cpn ` 1, n ` 1q “ Cn`1 .
+                                k“0
+
+Lemma B.3. For n ě 1,
+                                                             n´1
+                                                             ÿ                       αn β k
+(B.8)                                           P pAn q “          Cpn ´ 1, kq
+                                                             k“0
+                                                                                  pα ` βqn`k
+                                                                       αn´1 β n
+(B.9)                                 and       P pBn q “ Cn´1                   .
+                                                                     pα ` βq2n´1
+40                                           W.-T. FAN AND T. SEPPÄLÄINEN
+
+Remark B.4. The generating function of the Catalan numbers is
+
+                                                               ?
+                                           ÿ              1´    1 ´ 4x
+                               f pxq “              n
+                                                 Cn x “                ,        for |x| ď 14 .
+                                           ně0
+                                                               2x
+
+
+Hence from (B.9),
+                                                                       #
+                               8
+                               ÿ                β   ` αβ ˘                 1,     if β ě α
+                                     P pBn q “ α`β f pα`βq2 “              β
+                               n“1                                         α,     if β ă α.
+
+
+In other words, the rate α process stays forever ahead of the rate β process with probability p1´ αβ q` .
+△
+
+Proof. We compute P pBn q first and then obtain P pAn q by inclusion-exclusion.
+  Since C0 “ 1, (B.9) holds for n “ 1. For n ě 2 condition on pσn , τn q:
+
+                               ż
+                                                                         (
+(B.10)             P pBn q “               Ppa,bq Ui ď Vi for i P rn ´ 1s P ppσn , τn q P dpa, bqq,
+                                   aąbą0
+
+
+where under Ppa,bq , 0 ă U1 ă ¨ ¨ ¨ ă Un´1 are the order statistics of n ´ 1 i.i.d. uniform random
+variables on r0, as and 0 ă V1 ă ¨ ¨ ¨ ă Vn´1 are the same on r0, bs, independent of the tUi u. We
+calculate the probability inside the integral.
+   Below, first use the equal probability of the permutations of txi u among themselves and tyj u
+among themselves. Note that a ą b and the conditions xi ă yi force all txi , yj u to lie in r0, bs. Then
+use the equal probability of all permutations of txi , yj u together. The Catalan number Ck is the
+number of permutations of tx1 , . . . , xk , y1 , . . . , yk u such that x1 ă ¨ ¨ ¨ ă xk , y1 ă ¨ ¨ ¨ ă yk and xi ă yi
+for all i (see Cor. 6.2.3 and item dd on Page 223 of [52]).
+
+                                                                      ż
+              `                        ˘ ppn ´ 1q!q2
+         Ppa,bq Ui ď Vi for i P rn ´ 1s “                                        1xi ăyi @iPrn´1s dx dy
+                                           pabqn´1
+                                                               x1 ă¨¨¨ăxn´1 ăa
+                                                               y1 ă¨¨¨ăyn´1 ăb
+                                                     ż
+                     ppn ´ 1q!q2                                                         ppn ´ 1q!q2 b2pn´1q
+              “ Cn´1                                                  dx dy “ Cn´1                  ¨           .
+                       pabqn´1                                                             pabqn´1    p2n ´ 2q!
+                                      x1 ă¨¨¨ăxn´1 ăy1 ă¨¨¨ăyn´1 ăb
+
+
+
+Substitute this back into (B.10). Use the gamma densities of σn and τn .
+
+                                       ż
+                           ppn ´ 1q!q2         bn´1 pαaqn´1 ´αa pβbqn´1 ´βb
+            P pBn q “ Cn´1                          ¨         αe   ¨        βe     da db
+                            p2n ´ 2q! 0ăbăaă8 an´1     Γpnq           Γpnq
+                                     ż
+                             αn β n                                       αn´1 β n
+                    “ Cn´1                   b2n´2 e´αa´βb da db “ Cn´1             .
+                           p2n ´ 2q! 0ăbăaă8                            pβ ` αq2n´1
+                                            CORNER GROWTH MODEL                                                    41
+
+  We prove (B.8). The case n “ 1 is elementary. Let n ě 2 and assume (B.8) for n ´ 1. Abbreviate
+     β            α
+p “ α`β and q “ α`β . Use below (B.6) and (B.7).
+                                             n´2
+                                             ÿ
+   P pAn q “ P pAn´1 q ´ P pBn q “ q n´1           Cpn ´ 2, kq pk ´ Cn´1 q n´1 pn
+                                             k“0
+                     n´2
+                     ÿ                                    n´2
+                                                          ÿ n´1
+                                                              ÿ
+           “ q n´1         Cpn ´ 2, kq ppk ´ pn q “ q n             Cpn ´ 2, kq pj
+                     k“0                                  k“0 j“k
+
+                  ÿ j^pn´2q
+                  n´1 ÿ                                 n´1
+                                                        ÿ                                     n´1
+                                                                                              ÿ
+           “ qn                  Cpn ´ 2, kq pi “ q n         Cpn ´ 1, j ^ pn ´ 2qqpj “ q n         Cpn ´ 1, jqpj . 
+                  j“0      k“0                          j“0                                   j“0
+
+
+
+
+                                                   References
+ [1] V. Anantharam. Uniqueness of stationary ergodic fixed point for a ¨{M {K node. Ann. Appl. Probab.,
+     3(1):154–172, 1993. Correction Ann. Appl. Probab., 4(2): 607, 1994.
+ [2] F. Baccelli, A. Borovkov, and J. Mairesse. Asymptotic results on infinite tandem queueing networks.
+     Probab. Theory Related Fields, 118(3):365–405, 2000.
+ [3] J. Baik, P. Deift, and K. Johansson. On the distribution of the length of the longest increasing subsequence
+     of random permutations. J. Amer. Math. Soc., 12(4):1119–1178, 1999.
+ [4] Y. Bakhtin, E. Cator, and K. Khanin. Space-time stationary solutions for the Burgers equation. J. Amer.
+     Math. Soc., 27(1):193–238, 2014.
+ [5] M. Balázs, E. Cator, and T. Seppäläinen. Cube root fluctuations for the corner growth model associated
+     to the exclusion process. Electron. J. Probab., 11:no. 42, 1094–1132 (electronic), 2006.
+ [6] M. Balázs, J. Komjáthy, and T. Seppäläinen. Microscopic concavity and fluctuation bounds in a class of
+     deposition processes. Ann. Inst. Henri Poincaré Probab. Stat., 48(1):151–187, 2012.
+ [7] M. Balázs, J. Quastel, and T. Seppäläinen. Fluctuation exponent of the KPZ/stochastic Burgers equation.
+     J. Amer. Math. Soc., 24(3):683–708, 2011.
+ [8] M. Balázs, F. Rassoul-Agha, and T. Seppäläinen. Large deviations and wandering exponent for random
+     walk in a dynamic beta environment. arXiv:1801.08070, 2018.
+ [9] M. Balázs and T. Seppäläinen. Order of current variance and diffusivity in the asymmetric simple
+     exclusion process. Ann. of Math. (2), 171(2):1237–1265, 2010.
+[10] R. Basu, S. Ganguly, and A. Hammond. Fractal geometry of Airy2 processes coupled via the Airy sheet.
+     arXiv:1904.01717, 2019.
+[11] E. Cator and P. Groeneboom. Second class particles and cube root asymptotics for Hammersley’s process.
+     Ann. Probab., 34(4):1273–1295, 2006.
+[12] E. Cator and L. P. R. Pimentel. Busemann functions and equilibrium measures in last passage percolation
+     models. Probab. Theory Related Fields, 154(1-2):89–125, 2012.
+[13] E. Cator and L. P. R. Pimentel. Busemann functions and the speed of a second class particle in the
+     rarefaction fan. Ann. Probab., 41(4):2401–2425, 2013.
+[14] C. S. Chang. On the input-output map of a G{G{1 queue. J. Appl. Probab., 31(4):1128–1133, 1994.
+[15] I. Corwin. The Kardar-Parisi-Zhang equation and universality class. Random Matrices Theory Appl.,
+     1(1):1130001, 76, 2012.
+[16] I. Corwin. Kardar-Parisi-Zhang universality. Notices Amer. Math. Soc., 63(3):230–239, 2016.
+[17] I. Corwin. Commentary on “Longest increasing subsequences: from patience sorting to the Baik–Deift–
+     Johansson theorem” by David Aldous and Persi Diaconis. Bull. Amer. Math. Soc. (N.S.), 55(3):363–374,
+     2018.
+42                                     W.-T. FAN AND T. SEPPÄLÄINEN
+
+[18] D. Coupier. Multiple geodesics with the same direction. Electron. Commun. Probab., 16:517–527, 2011.
+[19] D. Dauvergne, J. Ortmann, and B. Virág. The directed landscape. arXiv:1812.00309, 2018.
+[20] M. Draief, J. Mairesse, and N. O’Connell. Queues, stores, and tableaux. J. Appl. Probab., 42(4):1145–
+     1167, 2005.
+[21] W.-T. L. Fan and T. Seppäläinen. Work in progress.
+[22] P. A. Ferrari and C. Kipnis. Second class particles in the rarefaction fan. Ann. Inst. H. Poincaré Probab.
+     Statist., 31(1):143–154, 1995.
+[23] P. A. Ferrari and J. B. Martin. Multi-class processes, dual points and M {M {1 queues. Markov Process.
+     Related Fields, 12(2):175–201, 2006.
+[24] P. A. Ferrari and J. B. Martin. Stationary distributions of multi-type totally asymmetric exclusion
+     processes. Ann. Probab., 35(3):807–832, 2007.
+[25] P. A. Ferrari and J. B. Martin. Multiclass Hammersley-Aldous-Diaconis process and multiclass-customer
+     queues. Ann. Inst. Henri Poincaré Probab. Stat., 45(1):250–265, 2009.
+[26] P. A. Ferrari, J. B. Martin, and L. P. R. Pimentel. A phase transition for competition interfaces. Ann.
+     Appl. Probab., 19(1):281–317, 2009.
+[27] P. A. Ferrari and L. P. R. Pimentel. Competition interfaces and second class particles. Ann. Probab.,
+     33(4):1235–1254, 2005.
+[28] N. Georgiou, F. Rassoul-Agha, and T. Seppäläinen. Geodesics and the competition interface for the
+     corner growth model. Probab. Theory Related Fields, 169(1-2):223–255, 2017.
+[29] N. Georgiou, F. Rassoul-Agha, and T. Seppäläinen. Stationary cocycles and Busemann functions for the
+     corner growth model. Probab. Theory Related Fields, 169(1-2):177–222, 2017.
+[30] N. Georgiou, F. Rassoul-Agha, T. Seppäläinen, and A. Yilmaz. Ratios of partition functions for the
+     log-gamma polymer. Ann. Probab., 43(5):2282–2331, 2015.
+[31] P. W. Glynn and W. Whitt. Departures from many queues in series. Ann. Appl. Probab., 1(4):546–572,
+     1991.
+[32] R. M. Gray. Probability, random processes, and ergodic properties. Springer, Dordrecht, second edition,
+     2009.
+[33] C. Hoffman. Coexistence for Richardson type competing spatial growth models. Ann. Appl. Probab.,
+     15(1B):739–747, 2005.
+[34] C. Hoffman. Geodesics in first passage percolation. Ann. Appl. Probab., 18(5):1944–1969, 2008.
+[35] C. D. Howard and C. M. Newman. Geodesics and spanning trees for Euclidean first-passage percolation.
+     Ann. Probab., 29(2):577–623, 2001.
+[36] C. Janjigian, F. Rassoul-Agha, and T. Seppäläinen. Web of shocks (work in progress).
+[37] K. Johansson. Shape fluctuations and random matrices. Comm. Math. Phys., 209(2):437–476, 2000.
+[38] C. Licea and C. M. Newman. Geodesics in two-dimensional first-passage percolation. Ann. Probab.,
+     24(1):399–410, 1996.
+[39] D. V. Lindley. The theory of queues with a single server. Proc. Cambridge Philos Soc., 48:277–289, 1952.
+[40] R. M. Loynes. The stability of a queue with non-independent interarrival and service times. Proc.
+     Cambridge Philos. Soc., 58:497–520, 1962.
+[41] J. Mairesse and B. Prabhakar. The existence of fixed points for the ¨{GI{1 queue. Ann. Probab.,
+     31(4):2216–2236, 2003.
+[42] J. B. Martin. Limiting shape for directed percolation models. Ann. Probab., 32(4):2908–2937, 2004.
+[43] T. Mountford and B. Prabhakar. On the weak convergence of departures from an infinite series of ¨{M {1
+     queues. Ann. Appl. Probab., 5(1):121–127, 1995.
+[44] C. M. Newman. A surface view of first-passage percolation. In Proceedings of the International Congress
+     of Mathematicians, Vol. 1, 2 (Zürich, 1994), pages 1017–1023, Basel, 1995. Birkhäuser.
+[45] L. P. R. Pimentel. Duality between coalescence times and exit points in last-passage percolation models.
+     Ann. Probab., 44(5):3187–3206, 2016.
+                                         CORNER GROWTH MODEL                                              43
+
+[46] L. P. R. Pimentel. Local behaviour of Airy processes. arXiv:1704.01903, 2017.
+[47] B. Prabharkar. The attractiveness of the fixed points of a ¨{GI{1 queue. Ann. Probab., 31(4):2237–2269,
+     2003.
+[48] H. Rost. Nonequilibrium behaviour of a many particle process: density profile and local equilibria. Z.
+     Wahrsch. Verw. Gebiete, 58(1):41–53, 1981.
+[49] T. Seppäläinen. Scaling for a one-dimensional directed polymer with boundary conditions. Ann. Probab.,
+     40(1):19–73, 2012. Corrected version available at http://arxiv.org/abs/0911.2446.
+[50] T. Seppäläinen. The corner growth model with exponential weights. In Random growth models,
+     volume 75 of Proc. Sympos. Appl. Math., pages 133–201. Amer. Math. Soc., Providence, RI, 2018.
+     arXiv:1709.05771.
+[51] T. Seppäläinen. Existence, uniqueness and coalescence of directed planar geodesics: proof via the
+     increment-stationary growth process. 2018. arXiv:1812.02689.
+[52] R. P. Stanley. Enumerative combinatorics. Vol. 2, volume 62 of Cambridge Studies in Advanced Math-
+     ematics. Cambridge University Press, Cambridge, 1999. With a foreword by Gian-Carlo Rota and
+     appendix 1 by Sergey Fomin.
+
+  Wai-Tong (Louis) Fan, Indiana University, Mathematics Department, Rawles Hall, 831 E. Third St.,
+Bloomington, IN 47405, USA.
+  E-mail address: waifan@iu.edu
+  URL: https://sites.google.com/site/louisfanmath/
+
+   Timo Seppäläinen, University of Wisconsin-Madison, Mathematics Department, Van Vleck Hall, 480
+Lincoln Dr., Madison WI 53706-1388, USA.
+   E-mail address: seppalai@math.wisc.edu
+   URL: http://www.math.wisc.edu/~seppalai
+

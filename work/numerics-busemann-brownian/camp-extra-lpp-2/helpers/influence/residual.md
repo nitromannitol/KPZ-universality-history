@@ -1,0 +1,116 @@
+# Dispersion left after observing a natural ray
+
+Use independent uniform $[0,1]$ vertex weights on $\mathbb Z^2$. Let $g$ be the shape and $t$ the smallest maximizer of $g(t,1-t)+(t-1/2)^2$. Use the point-to-point Busemann limit $B$ in direction $(t,1-t)$ at the scope of [01, Theorem 1 and Corollary 2](../../main/results/01-moments/proof.md). In particular it is stationary, additive, dominating and recovering, and has all moments. Write
+$$
+ I_j=B(je_1,(j+1)e_1),\quad \mu=\mathbb E I_0,\quad
+ Y_n^- =\sum_{j=-n}^{-1}(I_j-\mu),\quad
+ Y_n^+ =\sum_{j=0}^{n-1}(I_j-\mu).
+$$
+The natural conditioning fields and a larger field are
+$$
+ \mathcal A^-=\sigma(I_i:i\geq0),\quad
+ \mathcal A^+=\sigma(I_i:i<0),\quad
+ \mathcal Q=\sigma(\omega_{(x,r)}:x,r\geq0).
+$$
+Here $\mathcal A^-\subset\mathcal Q$ by the point-to-point representation. Put $v(n)=\mathbb E[(Y_n^-)^2]$ and $b_n^\pm=\|\mathbb E[Y_n^\pm\mid\mathcal A^\pm]\|_2$.
+
+**Theorem 1.** Author proof using 01 and [the fixed-cone estimate (DC12)](../../main/notes/corner/REPORT.md). For each of the three choices
+$$
+ (Y_n,\mathcal A)=(Y_n^-,\mathcal Q),\ (Y_n^-,\mathcal A^-),\ (Y_n^+,\mathcal A^+)
+$$
+and each fixed $a>0$ one has
+$$
+ \sup_{x\in\mathbb R}
+ \mathbb P\big(|Y_n-x|\leq a\sqrt{\log n}\mid\mathcal A\big)
+ \longrightarrow0\qquad\text{almost surely and in every finite }L^p. \tag{FL1}
+$$
+In particular
+$$
+ \frac{\operatorname{Var}(Y_n\mid\mathcal A)}{\log n}\longrightarrow\infty
+ \quad\text{almost surely},\qquad
+ \frac{v(n)-(b_n^\pm)^2}{\log n}\longrightarrow\infty. \tag{FL2}
+$$
+For the first two choices the conditional law has density $p_n$ satisfying
+$$
+ \sqrt{\log n}\,\|p_n\|_\infty\longrightarrow0
+ \quad\text{almost surely and in every finite }L^p. \tag{FL3}
+$$
+All suprema over intervals use regular conditional laws. For the forward choice in (FL1) there is a subprobability error of arbitrarily small polynomial order in the argument below. No density estimate is asserted in that case.
+
+The proof uses scores supported on successively wider neighborhoods of one recovering path. For either orientation, the observations can be kept independent of all these scores, allowing a coupling error in the forward case. Only fixed apertures enter the path estimate.
+
+## Proof
+
+**Step 1, proved.** Denote by $\Gamma_x(l)$ the vertex after $l$ steps of the recovering path from $xe_1$. Ties have probability zero by conditioning on levels strictly later than the two successors and using the continuous independent weights at those two sites. The level of a site is the sum of its coordinates. For an integer $M>x$ write
+$$
+ H_x=B(xe_1,(0,M))=
+ \max_{\pi}\left\{\sum_{v\in\pi,\ |v|_{\rm lev}< M}\omega_v+
+      B(\pi_{\rm end},(0,M))\right\},
+ \qquad |v|_{\rm lev}=v_1+v_2.
+$$
+Here $\pi$ ranges over the finitely many up-right paths to level $M$ from $xe_1$. This follows by domination and the attaining recovering path. The terminal differences use only levels at least $M$ by the point-to-point representation. Almost surely there is a unique maximizing prefix because equality forces recovery at every step. In each weight of level below $M$ this maximum is Lipschitz, with derivative almost surely equal to the indicator that the recovering prefix visits the site. It depends on the starting weight by addition and its optimizing path is independent of that weight.
+
+Fix $0<\eta<1/4$. For $n$ large let $d$ range over powers of two satisfying
+$$
+ \lceil\sqrt n\rceil\leq d,\qquad 2d\leq n/2.
+$$
+Write $N=N(n)$ for their number, so $c\log n\leq N\leq C\log n$ for large $n$. In the reverse case use $x=-n$, and in the forward case use $x=n$. Set
+$$
+ D_d=\{v\in\mathbb Z^2:v_2\geq0,\ d\leq l=v_1+v_2-x<2d,\
+         |v_1-x-tl|\leq \eta l\},\qquad
+ D=\bigcup_d D_d.
+$$
+The sets $D_d$ are disjoint, with cardinality at most $C(\eta d^2+d)$. In the reverse case every site of $D$ is strictly to the left of column zero since $t<1$ and $l<n/2$. Take $M=2n$ in the representation for $H_x$.
+
+For $\phi(w)=w(1-w)$ define the random variables
+$$
+ R=\sum_d d^{-1}\sum_{v\in D_d}\phi(\omega_v)\mathbf1_{\{v\in\Gamma_x\}},
+ \qquad
+ U=\sum_d d^{-1}\sum_{v\in D_d}(2\omega_v-1).
+$$
+There is an absolute $c_0>0$ such that for every $A>0$
+$$
+ \mathbb P(R<c_0N)\leq C_{\eta,A}n^{-A},\qquad
+ \mathbb E U^2\leq C(\eta N+n^{-1/2}). \tag{FL4}
+$$
+Indeed (DC12) and the union bound show that the path stays in $D_d$ on all its steps $d\leq l<2d$ outside an event of the stated probability, summed over all $d$. To see the reward bound, choose $s>0$ with $8\sqrt{\mathbb P(\phi(\omega_0)<s)}<1$. If any path of $2d$ steps from $xe_1$ has at least $d/2$ sites with $\phi<s$ among the indicated $d$ steps, a union bound over at most $2^{2d}$ paths and $2^d$ subsets gives probability at most $(8\sqrt{\mathbb P(\phi(\omega_0)<s)})^d$. The counted sites of each fixed path are distinct. Sum over $d$ and take $c_0=s/2$. The second inequality uses independence, centering and the cardinality bound.
+
+**Step 2, proved.** Suppose $\mathcal D$ is generated by variables on the exterior of $D\cup\{xe_1\}$ together with possible additional independent weights. Suppose $V=H_x+L$ where $L$ is measurable on this enlarged exterior. Conditional on $\mathcal D$, the density of $V$ exists since $\omega_{xe_1}$ enters by addition, independently of every other term. We claim
+$$
+ \|p_{V\mid\mathcal D}\|_\infty
+ \leq \frac{C\sqrt{\eta N+n^{-1/2}}}{N}
+       +\mathbb P(R<c_0N\mid\mathcal D). \tag{FL5}
+$$
+For a bounded interval $J$ let $G(u)=\int_{-\infty}^u \mathbf1_J(w)\,dw$. Integration by parts in each weight of $D$ against $\phi$, fixing the other weights, gives
+$$
+ \mathbb E[\mathbf1_J(V)R\mid\mathcal D]
+    =\mathbb E[G(V)U\mid\mathcal D]
+    \leq |J|\sqrt{\mathbb E U^2}.
+$$
+There is no boundary term. The chain rule holds almost everywhere because $G$ is Lipschitz and $V$ has no mass at the endpoints of $J$. The variable $U$ is independent of $\mathcal D$. On $R\geq c_0 N$ this controls the interval probability after dividing by $c_0N$. The remaining event $R<c_0N$ is independent of $\omega_{xe_1}$ jointly with $V-\omega_{xe_1}$ and $\mathcal D$, since the path from $xe_1$ is independent of its initial weight. Thus its contribution is at most $|J|\mathbb P(R<c_0N\mid\mathcal D)$. Taking intervals with rational endpoints and then using approximation proves (FL5). The estimate holds also for $-V$ by reflection.
+
+For $Y_n^-$ take $x=-n$ and $L=-H_0-n\mu$, which is exterior measurable since $H_0$ uses only $\mathcal Q$. Use $\mathcal D=\mathcal Q$ or $\mathcal D=\mathcal A^-$. The second term in (FL5) is bounded by one and has first moment $O_{\eta,A}(n^{-A})$ for every $A$ by (FL4). Hence, multiplied by $\sqrt{\log n}$, it tends to zero almost surely and in every finite $L^p$, by Markov's inequality and Borel–Cantelli for almost sure convergence. The first term multiplied by $\sqrt{\log n}$ has limit superior at most $C\sqrt\eta$. Taking a sequence $\eta\downarrow0$ proves (FL3) and hence (FL1) in both reverse cases.
+
+**Step 3, proved.** For $Y_n^+$ take $x=n$. Form a second environment by independently resampling all weights in $D\cup\{ne_1\}$. Use primes for quantities from this environment. Put
+$$
+ Z= (I_i)_{i<0},\qquad Z'=(I'_i)_{i<0},\qquad
+ Y'_*=H'_0-H_n-n\mu .
+$$
+The terminal differences at level $2n$ are unchanged. We have
+$$
+ \mathbb P((Z,Y_n^+)\ne(Z',Y'_*))\leq C_{\eta,A} n^{-A}
+ \qquad(A>0). \tag{FL6}
+$$
+Indeed a changed site has level $n+l$ with $0\leq l<n/2$ and first coordinate at least $n+tl-\eta l$. The recovering path from zero would need to deviate to the right of $t(n+l)$ by at least $(1-t)n-\eta l$ to be at or to the right of such a site on that level. By symmetry of the shape and the smallest-maximizer choice, $t\leq1/2$, so this is at least $3n/8$. By (DC12) the probability of this event on any relevant level in either environment has the bound in (FL6). In each environment every path started at $ie_1$ for $i<0$ is to the left of or coincident with the path from zero at common nonnegative levels. This follows from the order at level zero, planarity and uniqueness. Hence on the complementary event every path from $ie_1$, $i\leq0$, avoids all changed sites in both environments. Its score in the level-$2n$ representation is unchanged. Comparing the old and new maximizing scores gives $H_i=H_i'$ simultaneously for $i\leq0$, proving (FL6).
+
+Apply (FL5) to $-Y'_*$ with $L=-H_0'+n\mu$ and $\mathcal D=\sigma(Z')$. The pair $(Z',Y'_*)$ has a regular conditional density for its second coordinate with the asserted bound. Since $Z,Z'$ have identical marginal laws, the expectation over that marginal of the total variation distance between the two conditional second-coordinate laws is bounded by the right side of (FL6). To justify this directly, for laws on the real line the supremum defining total variation can be taken over a countable algebra of finite unions of intervals with rational endpoints, by regularity. Select measurably the first set whose signed probability difference is within $\epsilon$ of the supremum, using complements if necessary. This gives a test on the joint space, and the coupling bounds its discrepancy by (FL6). Let $\epsilon$ decrease to zero. The total variation distance therefore tends to zero almost surely and in every finite $L^p$ when evaluated at $Z$, again by Markov's inequality and Borel–Cantelli. The conditional bad-event term of (FL5) evaluated at $Z$ has the same distribution as when evaluated at $Z'$, so the argument in Step 2 applies to that term as well. Use (FL5) on intervals of length $2a\sqrt{\log n}$, add the total variation error, and send $\eta$ to zero along a sequence. This proves (FL1) in the forward case.
+
+**Step 4, proved.** For any fixed positive integer $a$, take the interval in (FL1) centered at the conditional mean. Its complement gives
+$$
+ \operatorname{Var}(Y_n\mid\mathcal A)
+ \geq a^2\log n\,\big(1-o(1)\big)
+ \qquad\text{almost surely}.
+$$
+Intersecting the probability-one events over $a$ proves the first assertion in (FL2). Fatou's lemma and the variance decomposition with the natural fields give the second assertion. $\square$
+
+The lower bound concerns residual variance. The upper bounds on $b_n^\pm$ needed for (J1) or projective summability do not follow from (FL2).

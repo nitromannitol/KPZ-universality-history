@@ -1,0 +1,8 @@
+# Review status
+
+[Theorem 1](selection.md) selects a direction for the independent uniform law in every open interval of horizontal means. The selection may use the least center in each step starting, for example, with $B_0=[1,2]$. The resulting direction has strict quadratic support and the cost has lower power $1/3$ and upper power below one as a function of width. [Theorem 2](predictors.md) and [Theorem 3](covariances.md) assume just a positive lower power at one mean. Thus they apply to this selection without a hypothesis, and to the earlier $t_*$ conditionally on such a lower power, for example under (GT1). In particular the spectral density is comparable to $\Lambda(n)^2/n$ at frequency of order $1/n$. [My whole-proof check](whole-proof-check.md) covers the three results. Independent review pending.
+
+I used a first drop in the density of means in place of repeated selection at a fixed ratio of lengths. This avoids the exponent loss in the proposal from the [transition](../../HANDOFF.md). The predictor and covariance arguments build on the direction helper's [two-label predictor](../../notes/direction/predictors.md) and [random shift](../../notes/direction/decay.md), the earlier counts in [21](../21-counts/STATUS.md), the variation proof and annular estimate [checked at 24](../../checks/helper-10b.md), and the record estimates of [26](../26-records/STATUS.md). The new bracketing by fixed terminal columns and the polynomial cost estimate eliminate the extra moment hypothesis in a neighborhood of the mean.
+
+The original (B4), (AD1), (J1) and the Brownian limit all remain open.
+

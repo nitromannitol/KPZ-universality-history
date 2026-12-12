@@ -1,0 +1,152 @@
+\section{Stationary heights and path confinement}\label{sec:potential}
+
+In this and the next section either order of the rates is allowed. Fix $p\in I$ and use the corresponding parameters \eqref{eq:params}. For a time interval of length $s\geq1$ translated to $[0,s]$ let $n=w(s;p)$ and use the moving coordinate
+\begin{equation}\label{eq:moving}
+ x(u,l)=\frac{j(l)-vu}{n}\qquad(0\leq u\leq s)\,.
+\end{equation}
+A spatial translation of the reference station is always allowed, with the same probability estimates for each fixed translation. A real translation can be rounded at a cost of at most one station. For a path in these times let $d(\pi)$ be the diameter of its $x$ coordinates, including all intermediate steps and both sides of jumps. We refer to estimates that use only the opportunities of an interval as word estimates. To prove one, we may start stationary systems independently of the word at its beginning and run them using that word. Only the bound on the word event is then retained.
+
+\subsection{A stationary modulus}
+For a stationary system write
+\begin{equation*}
+ U_l(u)=H_l(u)-ru+\lambda j(l)-D_0(0)\,.
+\end{equation*}
+This notation for the potential is separate from the free maximum $U_i^m$ of Section~\ref{sec:slabs}. For every fixed $0<\alpha<1/2$ and $B\geq1$, the following bounds hold with a nonnegative random variable $X_B$ satisfying \eqref{eq:se} uniformly in $B,p,s$,
+\begin{align}
+ |U_l(u)|&\leq X_B\sqrt{Bn}
+       &&(|x(u,l)|\leq B)\,,\label{eq:potential}\\
+ |U_l(u)-U_k(u)|&\leq X_B\sqrt{Bn}
+    \left(\frac{1+|j(l)-j(k)|}{Bn}\right)^\alpha
+       &&(|x(u,l)|,|x(u,k)|\leq B)\,.\label{eq:spacemod}
+\end{align}
+The bounds hold over $0\leq u\leq s$, including left limits.
+
+We prove them with a single grid argument. Put $M=Bn$. At level $i=0,\ldots,I_*=\lceil\log_2 M\rceil$, grid the coordinates $(u/s,(j-vu)/M)$ on $[0,1]\times[-2,2]$ at time spacing $2^{-\lceil i/\eta\rceil}$ and space spacing $2^{-i}$, rounding to the nearest station and taking departures. The time grids are nested and ratios of consecutive spacings are bounded in terms of $\eta$. From \eqref{eq:at-time}, the potential difference along each grid edge has $l$-norm at most
+\begin{equation*}
+ C l^C\sqrt{M2^{-i}}\qquad(l\geq1)\,.
+\end{equation*}
+In space this uses $M2^{-i}\geq1/2$ to absorb rounding. In time the moving displacement differs by at most two stations from the characteristic. Use \eqref{eq:growth} at the time spacing $h$ in physical units for $h\geq1$, giving $w(h)\leq C n 2^{-i}$. Shorter spacings use the unit-time count bound.
+
+There are at most $C2^{i(1+1/\eta)}$ edges at level $i$. Thus the supremum of the absolute edge differences divided by $\sqrt M\,2^{-\alpha i}$ has $l$-norm at most $C l^C$. For large $l$ sum the bounds on the maxima at each level using $1/2-\alpha>(1+1/\eta)/l$ with fixed slack, and use a fixed larger norm for smaller $l$. Each point on a finer grid connects to a parent by boundedly many edges of its grid. Summing the geometric series from a given scale down to the finest grid bounds all sampled points relative to the initial origin. For two points at the same time, round their times in the same way at every level and begin at the scale of $(1+|j(l)-j(k)|)/M$, using level zero for distances at least $M$. The two rounded positions at this starting scale then need only boundedly many horizontal edges.
+
+For the last time interpolation use the nearest earlier grid time at the finest level. Its distance is bounded by a constant since $s\leq C n^2$ and $\eta\leq1/2$. At that grid time the station in question lies in the enlarged window and is represented by some rounded point since $M2^{-I_*}\leq1$. For bounded $M$ enlarge the spatial margin by a fixed constant if necessary. Moving to the grid time changes the normalized transverse position by $O(1/M)$, covered by the starting scale in the preceding comparison. The residual count at one station is bounded by its clock count over the finest time interval. The maximum over at most $C M^{1+1/\eta}$ choices has $l$-norm at most $C l^C M^{1/2-\alpha}$ for all sufficiently large $l$. This is covered even at the smallest spatial separation. Rounding errors in time centering and phase changes cost a bounded amount. The moment criterion for \eqref{eq:se} proves \eqref{eq:potential} and \eqref{eq:spacemod}.
+
+In particular for every fixed $\epsilon>0$ there is $X$ with \eqref{eq:se} such that
+\begin{equation}\label{eq:potential-global}
+ |U_l(u)|/\sqrt n\leq X+\epsilon |x(u,l)|\qquad(0\leq u\leq s,\ l\text{ arbitrary})\,.
+\end{equation}
+Apply \eqref{eq:potential} at $B=1,2,4,\ldots$ and sum the stretched exponential tails at a multiple of $(z+\epsilon B)/\sqrt B$ outside the central window, as in the proof of \eqref{eq:recover-path}.
+
+\subsection{A lower bound on all paths}
+The following estimate on the whole word will be used also on shorter words with a new moving origin.
+
+\begin{prop}\label{pr:diameter}
+There are $c,C,H>0$ and a nonnegative word variable $X$ with \eqref{eq:se} uniformly for $p\in I,s\geq1$ such that each extended path $\pi$ in each subinterval of $[0,s]$ satisfies
+\begin{equation}\label{eq:diameter}
+ E(\pi)/\sqrt n\geq c\,d(\pi)-X\log^H(2+|x_0|)\,,
+\end{equation}
+where $x_0$ may be either endpoint's moving coordinate.
+\end{prop}
+
+\begin{proof}
+For large $s$ use two stationary comparisons at labels $\widetilde p=p\pm1/\sqrt n$ in a slightly enlarged compact interval. By Lemma~\ref{le:tilt}, $\widetilde n\asymp n$, $|\widetilde v-v|s\leq C n$, $|\widetilde\lambda-\lambda|\asymp 1/\sqrt n$ and the drift error in \eqref{eq:drift} times $s$ is at most $C\sqrt n$. Hence \eqref{eq:potential-global} holds for each tilted potential $\widetilde U$ using the original coordinates and $\sqrt n$ in that formula, with a change of constants and arbitrarily small fixed $\epsilon$. For sites $l,k$ at times $u,t$ respectively, put $x=x(u,l)$ and $y=x(t,k)$. By the height inequality of Section~\ref{sec:word},
+\begin{equation*}
+ E_{u,t}(l,k)\geq
+ (\lambda-\widetilde\lambda)n(y-x)-C\sqrt n
+        +\widetilde U_k(t)-\widetilde U_l(u)\,.
+\end{equation*}
+Indeed the remaining drift is $(\widetilde r-r-v(\widetilde\lambda-\lambda))(t-u)$. Use the sign making the first term positive, since $\lambda$ decreases. If $|x|\leq1$ or $|y|\leq1$, then $|x|+|y|\leq2+|x-y|$. Take $\epsilon$ small to obtain uniformly
+\begin{equation}\label{eq:one-end}
+ E_{u,t}(l,k)/\sqrt n\geq c_1 |y-x|-X_0\qquad
+                  (|x|\leq1\ \text{or}\ |y|\leq1)\,,
+\end{equation}
+with $X_0$ satisfying \eqref{eq:se}. Take for $X_0$ the positive part of the supremum required by this inequality, measurable in the word alone. For bounded $s$ use $E\geq\lambda(j(k)-j(l))-rs$ and nonnegative displacement for finite entries. In assertions involving all times, on each finite station interval one may subdivide at the finitely many opportunities and the times at which a boundary passes a station. The costs before charging are then constant for fixed endpoint sites and consistent choices of sides. Taking suprema of the continuous deterministic terms on each part and then exhausting the station ranges proves measurability.
+
+Translate \eqref{eq:one-end} by $h n$ stations for every integer $h$. With a common $X_1$ satisfying \eqref{eq:se} the losses are bounded by $X_1\log^H(2+|h|)$ simultaneously. Indeed take $H$ large enough to make the sum of failure probabilities at $z\log^H(2+|h|)$ bounded by $C e^{-c z^\beta}$ using \eqref{eq:se}. For a path with initial coordinate $x_0$, split at a point of maximal distance from $x_0$, or approximate such a point. The sum of the two absolute displacements is at least $d(\pi)/2$, and the losses are at most $C X_1\log^H(2+|x_0|+d(\pi))$. Take the same argument from the other endpoint if desired. Absorb the term $C X_1\log^H(2+d(\pi))$ into $c_1 d(\pi)/4+C'(1+X_1)^2$ using $\log^H(2+z)\leq C_H\sqrt{1+z}$. This gives \eqref{eq:diameter}, also for a cut within a voluntary walk by the same path inequalities.
+\end{proof}
+
+\subsection{Consequences for minimizing paths}
+A sweep path between two cuts has charged cost equal to the difference of the potentials there. The same holds for an extended path realizing equality with the height difference, also called a \textbf{calibrated path}. On each of its portions equality still holds, since the inequalities on successive pieces add. Uniformly over all such paths in the word with one endpoint in $|x|\leq1$,
+\begin{equation}\label{eq:stat-local}
+ d(\pi)\leq X\,,\qquad X\text{ satisfies }\eqref{eq:se}\,.
+\end{equation}
+Indeed \eqref{eq:potential-global} at the original label gives an upper cost bound in units of $\sqrt n$ of $2X'+\epsilon(2+d(\pi))$ with $X'$ satisfying \eqref{eq:se}. Compare to \eqref{eq:diameter} with the confined endpoint and absorb the diameter term. The same assertion holds with any fixed multiple in the endpoint restriction, with constants depending on it.
+
+There is a useful localization for prescribed endpoint costs as well. Take stations with $|x|\leq B$ at times $0,s$ and $D\geq2B+4$, $B\geq1$. Restrict the extended paths to the tube $|x|\leq D$ at all times. Then
+\begin{equation}\label{eq:restrict}
+ \Prob\{\text{some } C_{0,s}(l,k)\text{ between these windows changes}\}
+    \leq C e^{-c D^\beta}\,.
+\end{equation}
+Indeed use stationary sweep paths back from departures nearest $vs\pm3D n/4$. By \eqref{eq:stat-local} with spatial translations, except for the indicated probability these lie within $D/8$ in moving units of their two lines, adjusting constants for rounding and bounded $D$. They strictly enclose both endpoint windows. An extended minimizing path between the windows can be confined between them at no extra cost. Whenever it goes outside, use the bounding path between its exit and return meetings. Such meetings exist by the nearest-neighbor rule and by taking voluntary steps successively, and the bounding paths minimize the extended costs on all portions. The two boundaries stay apart. Use a finite path in the finite station range, so that this replacement takes only finitely many operations. This proves \eqref{eq:restrict}, including the case of an infinite cost, which cannot decrease under restriction.
+
+A restricted minimum is measurable in the opportunities in the tube alone. In a finite station range split at the finitely many changes of the tube and perform voluntary walks inside the allowed sites. One may include both limiting windows at a change, since the enclosing paths above have a strict margin. Consequently for disjoint tubes in one time interval, one may replace the exterior of each by independent clocks and compare the costs in independent full words. The probability of changing a tested value is bounded by the sum of the errors in \eqref{eq:restrict} for the original and replaced words. No agreement of raw tie choices is needed for this comparison.
+
+\subsection{Charged costs on long subintervals}
+We require a spatial modulus uniform in both cut times.
+
+\begin{prop}\label{pr:kernel}
+For every $0<\alpha<1/2$ there exist $H,C,c,\beta>0$ such that for $R\geq2$, $s\geq C R^H$, the next bounds hold simultaneously except with probability $C e^{-c R^\beta}$. Take $0\leq u\leq t\leq s$ with $t-u\geq s/R$ and endpoint pairs $(l,k),(l',k')$ at times $u,t$ all within $|x|\leq R$. Then all costs are finite and
+\begin{align}
+ |E_{u,t}(l,k)|&\leq C R^H\sqrt n\,,\label{eq:Kbound}\\
+ |E_{u,t}(l,k)-E_{u,t}(l',k')|
+ &\leq C R^H\sqrt n
+ \left(\frac{1+|j(l)-j(l')|+|j(k)-j(k')|}{n}\right)^\alpha\,.\label{eq:Kmod}
+\end{align}
+The estimates include both sides of opportunities and either order of service rates.
+\end{prop}
+
+\begin{proof}
+First, $n/s\leq C s^{-\zeta}$ by \eqref{eq:subwidth}, so taking $H$ large ensures reachability. Use stationary sweeps on the word at labels $\widetilde p=p\pm A/\sqrt n$ with $A=C_0 R^L$. By \eqref{eq:speed} and \eqref{eq:change}, by taking $L,C_0$ sufficiently large and then increasing $H$ to keep the labels in a common compact interval, we have
+\begin{equation}\label{eq:bracket}
+  R^4\max(n,\widetilde n)\leq|\widetilde v-v|s\leq C R^{H'} n\,,
+ \qquad \widetilde n\geq c R^{-H'} n
+\end{equation}
+with fixed $H'$. At a grid of times $z$ of spacing at most $s/(10R)$ with at most $C R$ points consider the lines
+\begin{equation*}
+ a\longmapsto va+(\widetilde v-v)(a-z)\qquad(0\leq a\leq s)\,.
+\end{equation*}
+From the tilted departures at time $s$ nearest their endpoints trace sweep paths back through the word. By \eqref{eq:stat-local} they stay within $R\widetilde n$ stations of the respective lines throughout, except for probability $C e^{-c R^\beta}$ after summing over the grid. We may take $R$ large, replacing smaller $R$ by a fixed large constant and adjusting the duration condition.
+
+For the given $u,t$ some $z$ lies between them at distance at least $s/(3R)$ from each. By \eqref{eq:bracket} the plus path is then strictly to the left of the input window at $u$ and strictly to the right of the output window at $t$. The minus path is on the opposite sides. Consequently the tilted ancestors at $u$ of all sites in the output window at $t$ are to the left of the input window for the plus system and to its right for the minus system, by physical ordering. This holds simultaneously for all such subintervals.
+
+Let $Y^\pm_i$ denote the two tilted departure heights at station $i$ at time $t$. For a fixed input $l$ in the window and output departures $D_i,D_j$ there with $i<j$, we have
+\begin{equation*}
+ Y^-_j-Y^-_i\leq C_{u,t}(l,D_j)-C_{u,t}(l,D_i)\leq Y^+_j-Y^+_i\,.
+\end{equation*}
+For the upper bound exchange the plus path to $D_j$ with a minimizing path from $l$ to $D_i$. The former starts to the left of $l$. The exchanged candidates bound $Y^+_i$ and $C_{u,t}(l,D_j)$ by their costs with the respective initial data. For the lower bound exchange the minus path to $D_i$ with the path from $l$ to $D_j$.
+
+After charging, the change of the spatial slope is at most $C A/\sqrt n$ per station by \eqref{eq:drift}. The observation windows over all times lie inside tilted windows of radius at most $C R^{C}\widetilde n$ stations by \eqref{eq:bracket}. Apply \eqref{eq:spacemod} there with $X_B\leq R$, losing at most $C e^{-cR^\beta}$. Both the deterministic slope term and the stationary oscillation are bounded by the right side of \eqref{eq:Kmod} in the output variable, increasing $H$ for the polynomial factors and using $|j-i|\leq2Rn$. Reverse the same word and swap phases by \eqref{eq:reverse} to obtain the input comparison. The moving window is reflected up to translation, with at most one rounding unit, and every subinterval corresponds to a subinterval of this same reversed word. Each phase change costs at most one, covered by the bound since $\alpha<1/2$. This proves \eqref{eq:Kmod}.
+
+Anchor the estimate using the original stationary sweep path back from the departure nearest $vs$ at time $s$. By \eqref{eq:stat-local} it stays in the prescribed window at every time and by \eqref{eq:potential} the absolute value of the potential there is at most $C R^2\sqrt n$, except with the allowed probability. On each subinterval the cost between these endpoints is its potential difference. Comparing with this entry by \eqref{eq:Kmod} gives \eqref{eq:Kbound}, increasing $H$ once more. The resulting assertions are measurable in the word alone by the finite subdivision argument after \eqref{eq:one-end}.
+\end{proof}
+
+\subsection{A positive expected cost at a prescribed pair}
+We need a strict mean lower bound even after clipping large values. We give a comparison with one shifted input.
+
+\begin{lemma}\label{le:positive}
+For every fixed $B$ and all sufficiently large $s$, the variables $E_{0,s}(l,k)/\sqrt n$ for $|j(k)-j(l)-vs|\leq B n$ satisfy \eqref{eq:se} uniformly. There exist fixed $A<\infty,c>0$ such that uniformly in all sites $l,k$ and large $s$,
+\begin{equation}\label{eq:positive}
+ \E\min\{A,E_{0,s}(l,k)/\sqrt n\}\geq c\,.
+\end{equation}
+An infinite cost is clipped at $A$. The clipped variables have uniformly bounded second moments.
+\end{lemma}
+
+\begin{proof}
+Translate the input station to zero. For a fixed window the moment bound follows from \eqref{eq:Kbound} for $R\geq B+2$ up to the restriction $s\geq C R^H$. More explicitly this gives a stretched exponential tail at thresholds from a fixed large constant through a fixed positive multiple of $s$. At larger thresholds use the deterministic lower bound $-rs$ before scaling, and an upper bound on the unscaled charge by $C_B s$ plus the sum of the two clock counts at the output station. Indeed take an initial walk to that station, then stay in it through the substitutions. This sum is Poisson of mean $(a+b)s$. Since $\sqrt n\to\infty$ uniformly, the Poisson upper tail at a fixed multiple of $s\sqrt n$ and higher gives \eqref{eq:se} in the remaining range.
+
+For $|j(k)-j(l)-vs|\geq Bn$ the bound \eqref{eq:one-end} at the translated origin gives expectation at least $1/2$ even when clipped at one for $B$ large, since $\E(1+X_0-c_1 B)^+$ tends uniformly to zero. It also bounds the second moments of all negative parts. Fix such a $B$. For the remaining pairs take departure sites in the slower-first system. Write $M(d)=\E E_{0,s}(D_i,D_j)$ with $d=j-i\geq0$. By simultaneous translation and \eqref{eq:monge} applied to $i,i+1$ and $j,j+1$ this function is convex on the integers. It is bounded in absolute value by $C_B\sqrt n$ for $|d-vs|\leq(B+3)n$ by the first assertion. Thus on $|d-vs|\leq(B+1)n$ its successive slopes are bounded in absolute value by $C'_B/\sqrt n$, by comparison with secants to the edges of the larger window.
+
+Run an independent stationary input over this word, and abbreviate $C_{0,s}(D_i,D_j)$ by $C_{ij}$. For $i'=i+\lfloor\epsilon n\rfloor$ with fixed $0<\epsilon<1$, the excess of using input $D_i$ satisfies
+\begin{equation*}
+ D_i(0)+C_{ij}-D_j(s)
+ \geq\big(D_i(0)+C_{ij}-D_{i'}(0)-C_{i'j}\big)^+\,.
+\end{equation*}
+The left side has expectation $M(d)$ by the station and time means. Average first over the word on the right and use Jensen's inequality. Its expectation is at least
+\begin{equation*}
+ \E\big(D_i(0)-D_{i'}(0)+\lambda(i-i')\big)^+
+     -C'_B\epsilon\sqrt n
+ \geq c\sqrt{\epsilon n}-C'_B\epsilon\sqrt n\,,
+\end{equation*}
+by \eqref{eq:stationlower} and centering. Choose $\epsilon$ sufficiently small, then $s$ large. This gives a positive lower bound for $M(d)/\sqrt n$ throughout the fixed window. Uniform integrability there permits clipping at sufficiently large fixed $A$. Phase changes cost at most two before scaling and the swapped order follows by \eqref{eq:reverse}. This proves \eqref{eq:positive}.
+\end{proof}
+

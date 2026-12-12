@@ -1,0 +1,153 @@
+\section{Bounds at the selected meeting}\label{sec:annuli}
+
+The first difficulty in proving Proposition~\ref{pr:compare} is selection of the cell itself. We will need bounds on the three pieces of path incident to the meeting at most of the scales, and an upper bound on the fresh success probability $p_h$. The word estimates so far are at deterministic locations. We use them on disjoint time intervals for each possible sequence of locations, with enough probability gain to allow for all the sequences.
+
+Use the stationary pair of Section~\ref{sec:history} and write $O=(u_*,j_*)$. Consider both paths from $O$ to time zero and their common path traced from $O$ to time $u_*-\tau$. On a forward piece use the displacement
+\begin{equation*}
+ X(r)=j(u_*+r)-j_*-vr\qquad(0\leq r\leq\tau)\,,
+\end{equation*}
+where $j(u)$ is the station on that path. On the common piece put $X(r)=j(u_*-r)-j_*+vr$. At the meeting allow an error of one station for the two sides of the update. We include both sides of all opportunities in suprema and use consistent sides at cuts when taking consecutive intervals. Each of the three pieces minimizes the raw vector costs on every subinterval.
+
+For integers $m_-\leq m\leq m_+$ write $h_m=2^m$, $W_m=w(h_m;p)$. In particular at $m=\mathfrak m_i$ these are $t_i,w_i$. Throughout the proof a statement for fixed small fractions of the $K$ indices allows constants to depend on those fractions.
+
+\subsection{Counting possible failures}
+There are at most $n^{C_0}$ deterministic nested sequences of admissible cells through level $K$ for a fixed $C_0$, since the finest cell determines all preceding ones. For each sequence suppose the number of failed levels is bounded by $o(K)+\sum_m N_m$ for at most $C_1 K$ nonnegative random variables. Here the deterministic loss is uniform and the indices may include a fixed enlargement of $[m_-,m_+]$. Suppose the variables in each residue class modulo a fixed $q$ are independent on each deterministic sequence, and for every fixed $d>0$ the supremum of $\E\exp(d N_m)$ can be made arbitrarily close to one by the choice of a fixed parameter for all sufficiently large $n$. Then for every fixed $\epsilon>0$ there are choices so that with probability $1-O(n^{-2})$ at most $\epsilon K$ levels fail on every sequence.
+
+Indeed at least $\epsilon K$ failures require a sum of at least $\epsilon K/(2q)$ in one class at large $n$. For one sequence the probability is at most
+\begin{equation}\label{eq:manyseq}
+ q\exp(-d\epsilon K/(2q))\big(\sup_m\E\exp(dN_m)\big)^{C_1 K}\,.
+\end{equation}
+Choose $d$ large to pay for the polynomial number of sequences with room for a factor $n^{-3}$, using $K\asymp\log n$, and then the parameter to preserve the bound with a factor $n^{-2}$.
+
+A useful case is a word test for each level-$i$ cell using clocks only in the time intervals
+\begin{equation}\label{eq:away}
+ b_1 T\leq |u-u_c|\leq B_1 T\,,\qquad T=t_i\,,\quad
+ b_1>\epsilon_t/2,\quad B_1<\infty\,.
+\end{equation}
+For a fixed sequence these intervals are at distances between $(b_1-\epsilon_t/2)T$ and $(B_1+\epsilon_t/2)T$ from the time center of its finest cell. Thus for a sufficiently large fixed modulus the time sets in a residue class are disjoint. With an indicator for $N_{\mathfrak m_i}$ the assertion applies if the probability of failure at each deterministic cell can be made sufficiently small for these fixed time parameters. This includes a test on the conditional probability of a failure when replacing some fixed region in these intervals by independent product clocks. Its conditional probability given the exterior of the region is a function just of the remaining clocks on these intervals.
+
+\subsection{A simultaneous preliminary bound}
+Except with probability $O(n^{-2})$ we have \eqref{eq:agerange} and on all three pieces for some fixed $P$,
+\begin{equation}\label{eq:prelim}
+ \sup_{0\leq r\leq2h_m}|X(r)|\leq(\log n)^P W_m
+                \qquad(m_-\leq m\leq m_+)\,.
+\end{equation}
+First at each of the two fixed departures, apply \eqref{eq:stat-local} over dyadic durations ending at time zero through length $4n^8$, with spatial translations. By comparability of widths within a factor two, with probability at least $1-O(n^{-3})$ for all $1\leq u\leq2n^8$ the backward station at age $u$ differs from the characteristic by at most $(\log n)^{P_0}w(u;p)$ for some fixed $P_0$. On \eqref{eq:agerange} this gives $|X(\tau)|\leq C(\log n)^{P_0}w(\tau;p)$ on both forward pieces. The same bound holds on the common piece by subtraction at ages $\tau,2\tau$ for the first departure.
+
+Take $R=(\log n)^{P_1}$ with $P_1>P_0$ sufficiently large and a compact interval of speeds in $(0,1/m_0)$ with $v$ in its interior. Outside probability $O(n^{-3})$, every raw vector-minimizing segment of duration $h_{m_-}\leq H\leq n^8$ in the polynomial range $|u|,|j|\leq3n^{10}$, with end displacement within $3R w(H;p)$ of the characteristic, stays within $C R^{1-\delta} w(H;p)$ stations of its secant. To see this cover by dyadic durations $s$ with $2H\leq s<4H$ and by boxes starting at integer times and stations. Start just before the earlier endpoint and choose the origin station so the characteristic passes within one station of that endpoint. The two endpoints are then in windows of radius $C R w(s;p)$. Their secant speeds are in the chosen compact interval by \eqref{eq:subwidth} since $R w(H;p)/H=o(1)$ uniformly. Apply Lemma~\ref{le:secant} with duration fraction $1/4$, and sum over the polynomial number of boxes. For this probability bound we may extend clocks past zero independently. The bound controls the actual segments in either traversal.
+
+Choose a fixed large integer $M$ such that $w(H;p)/(M w(H/M;p))\leq1/8$ whenever $H/M\geq h_{m_-}$, by \eqref{eq:subwidth}. If $|X(H)|\leq R w(H;p)$ then
+\begin{equation*}
+ |X(r)|\leq1+(r/H)R w(H;p)+C R^{1-\delta}w(H;p)
+                   \qquad(0\leq r\leq H)\,.
+\end{equation*}
+Here the polynomial range for the segments follows from the estimates from the fixed terminals, using also \eqref{eq:stat-local} at unit duration. At $r=H/M\geq h_{m_-}$ the bound is at most $R w(H/M;p)$ for large $n$ since $M$ is fixed and $R\to\infty$. Start at $\tau$ and iterate. For each $m$ some tested duration lies in $[2h_m,2M h_m]$ by $\tau\geq\sqrt n$. The last display at that duration and \eqref{eq:growth} give \eqref{eq:prelim}.
+
+\subsection{Removing the logarithmic loss at most scales}
+For every fixed $\epsilon>0$ there is $C_2<\infty$ and, with $l=\lceil L\log\log n\rceil$ for $L$ sufficiently large, there are events $\cG_i\in\cH_{i+l}$, $0\leq i\leq K-l$, such that
+\begin{align}
+ \Prob\{\#\{i:\cG_i\text{ fails}\}>\epsilon K\}&=O(n^{-1})\,,\label{eq:Gmany}\\
+ \sup_{0\leq r\leq5t_i}|X(r)|&\leq C_2 w_i
+          \quad\text{on }\cG_i\text{ for all three pieces}\,.\label{eq:Gpaths}
+\end{align}
+The second assertion and \eqref{eq:agerange} hold simultaneously outside a single exceptional event of probability $O(n^{-1})$. The constant $C_2$ may be chosen before the box radius $D$.
+
+We first prescribe tests on a deterministic nested sequence. For each $m_-\leq m\leq m_+$ use the center $(u_m,j_m)$ of the first cell of that sequence with $\mathfrak m_i\leq m$. Its time differs from the time of a meeting in the finest cell by at most $\epsilon_t h_m$, and its displacement in the true moving coordinate from that meeting is at most $C\epsilon_x W_m$ by \eqref{eq:vround} and \eqref{eq:growth}. Use the intervals
+\begin{equation}\label{eq:annuli}
+ [u_m+h_m/2,u_m+5h_m]\,,\qquad [u_m-5h_m,u_m-h_m/2]\,.
+\end{equation}
+Let $Q_m$ be the least dyadic $R\geq2$ for which the conclusion of Lemma~\ref{le:secant} holds on both intervals for every dyadic parameter $R'\geq R$. Use subintervals of duration at least half the full duration, the same compact speed range as for \eqref{eq:prelim}, and endpoint windows of radius $C_3 R' W_m$ about the line through $(u_m,j_m)$ of speed $v$. The fixed multiplier $C_3$ can be chosen larger than the centering error in units of $W_m$ plus four, adjusting the corresponding multiplier of the lemma by \eqref{eq:growth} and rounding the starting station. By a dyadic sum
+\begin{equation}\label{eq:annulusloss}
+ \Prob(Q_m>R)\leq C\exp(-c R^\beta)\qquad(R\geq2)\,.
+\end{equation}
+These tests use only the clocks in \eqref{eq:annuli}. On the deterministic sequence the $Q_m$ are independent within each residue class modulo five, since the time intervals are disjoint there by their distance from the finest center.
+
+Now use the actual sequence on the event of \eqref{eq:agerange} and \eqref{eq:prelim}. Let $A_m$ be the maximum of $|X(r)|/W_m$ over the three pieces for $h_m\leq r\leq2h_m$. On one of the pieces put
+\begin{equation*}
+ S_m=(X(2h_m)-X(h_m))/h_m\,.
+\end{equation*}
+For $m<m_+$ the interval of distances $[h_m,4h_m]$ from the meeting fits one interval of \eqref{eq:annuli} and exceeds half its length. Its secant speed in physical forward time lies in the chosen compact interval by \eqref{eq:prelim} and \eqref{eq:subwidth}. The endpoints are within $C(1+A_m+A_{m+1})W_m$ of the prescribed line. Use the least dyadic $R'\geq Q_m$ large enough for this endpoint bound. Since $R'\leq C Q_m(1+A_m+A_{m+1})$, the deviation from the secant on this interval in units of $W_m$ is at most
+\begin{equation}\label{eq:annulusE}
+ E_m=C Q_m(1+A_m+A_{m+1})^{1-\delta}\,.
+\end{equation}
+In particular $|S_{m+1}-S_m|\leq C E_m W_m/h_m$, since the interpolation error at $2h_m$ is $2h_m|S_{m+1}-S_m|/3$. The deviation on $[h_m,2h_m]$ from its own secant is at most $2 E_m W_m$ by subtracting the linear interpolation of the two endpoint errors.
+
+For $R_*=(\log n)^P$ from \eqref{eq:prelim} and $\kappa=\min(\eta,\zeta)$ we have
+\begin{equation}\label{eq:telescopesec}
+ A_m\leq C R_*\big(2^{-\kappa(m-m_-)}+2^{-\kappa(m_+-m)}\big)
+       +C\sum_{j=m_-}^{m_+-1} 2^{-\kappa|m-j|} E_j\,.
+\end{equation}
+Indeed for $X(h_m)$ start at $X(h_{m_-})$ and sum the increments $h_i S_i$. Write each slope as $S_{m_+}$ plus a sum of differences of successive slopes. The boundary terms are bounded by
+\begin{equation*}
+ R_* W_{m_-}+C h_m R_* W_{m_+}/h_{m_+}\,.
+\end{equation*}
+The term with the difference at $j$ has magnitude at most $C\min(h_m,h_j)E_j W_j/h_j$ by summing its coefficients. Divide by $W_m$ and use \eqref{eq:growth} for $j\leq m$ and \eqref{eq:subwidth} for $j\geq m$. The same estimates up to constants cover $X(2h_m)$ when $m<m_+$. Add the error $2E_m W_m$ on that interval before dividing and maximize over the three pieces. At $m=m_+$ the boundary bound suffices.
+
+Fix $0<\kappa'<\kappa/2$ and write $D_r=\max_m 2^{-\kappa'|m-r|} A_m$ for an index $m_-\leq r\leq m_+$. By \eqref{eq:annulusE}, for every $\theta>0$,
+\begin{equation*}
+ E_j\leq\theta(A_j+A_{j+1})+C_\theta Q_j^{1/\delta}\,.
+\end{equation*}
+Multiply \eqref{eq:telescopesec} by $2^{-\kappa'|m-r|}$ and use summability of $2^{-(\kappa-\kappa')|m-j|}$, allowing an extra factor $2^{\kappa'}$ for the shift to $j+1$. Choose $\theta$ small enough to absorb the term in $D_r$. We obtain
+\begin{equation}\label{eq:decayQ}
+ D_r\leq C R_*\big(2^{-\kappa'(r-m_-)}+2^{-\kappa'(m_+-r)}\big)
+       +C\max_{m_-\leq j<m_+}2^{-\kappa'|j-r|}Q_j^{1/\delta}\,.
+\end{equation}
+
+By \eqref{eq:annulusloss} we may increase $P$ so that except with probability $O(n^{-3})$ all $Q_j$ on all admissible sequences are at most $R_*$. Choose $J=\lceil C_4\log\log n\rceil$ with $C_4$ so large that $2^{-\kappa'J}R_*^{1/\delta}\leq1$. At $r=\mathfrak m_i$ let $\cG_i$ require the ordinary flag,
+\begin{equation}\label{eq:Gtest}
+ r-m_-,\,m_+-r\geq J\,,\qquad
+ 2^{-\kappa'|j-r|}Q_j^{1/\delta}\leq M
+ \quad (m_-\leq j<m_+,\ |j-r|\leq J)\,,
+\end{equation}
+for a sufficiently large fixed $M$. For large $L$ these tests are measurable in $\cH_{i+l}$. Indeed $\mathfrak m_{i+l}\leq r-J-L_0$, so the required centers are known. The clocks in \eqref{eq:annuli} for these indices lie outside the finer box in time, since $t_{i+l}/h_{r-J}\to0$ and the time errors of the centers relative to the finer center are at most $\epsilon_t h_j$.
+
+On these tests and outside the exceptional events, \eqref{eq:decayQ} bounds $D_r$ by a constant depending on $M$. For $m\leq r$ this gives
+\begin{equation*}
+ A_m W_m\leq C_M 2^{-(\eta-\kappa')(r-m)}W_r\,.
+\end{equation*}
+For distances shorter than $h_{m_-}$ use \eqref{eq:prelim} and $R_* W_{m_-}\leq C R_*2^{-\eta(r-m_-)} W_r$. For $m=r+1,r+2$ we have bounded width ratios and the same bound up to a constant. This proves \eqref{eq:Gpaths}.
+
+For the count in \eqref{eq:Gmany} allow the $O(J+1)=o(K)$ deterministic end losses. Each $j$ can rule out at most
+\begin{equation*}
+ N_j=\ind_{\{Q_j^{1/\delta}>M\}}\left(1+\frac{2}{\kappa'}\log_2(Q_j^{1/\delta}/M)\right)
+\end{equation*}
+indices by \eqref{eq:Gtest}. For every fixed $d>0$, \eqref{eq:annulusloss} implies that $\E\exp(dN_j)$ tends uniformly to one as $M\to\infty$, since the exponential on the exceptional tail grows at most as a fixed power of $Q_j$. Apply \eqref{eq:manyseq} with $q=5$ and include the exceptional flag probability. This gives \eqref{eq:Gmany}.
+
+\subsection{The upper probability at an observed history}
+We prove \eqref{eq:phupper} at most levels. More precisely for each fixed $\epsilon>0$ one can take $D$ sufficiently large, and $L$ sufficiently large in the choice of $l$, so that for some $C$,
+\begin{equation}\label{eq:pmany}
+ \Prob\{\#\{0\leq i\leq K-l:p_i>C/\sqrt{w_i}\}>\epsilon K\}
+ \leq C n^{-1}+C l\exp(-c K/l)\,.
+\end{equation}
+Here $p_i=p_h$ at the observed history and we can set $p_i=1$ on the exceptional flag. All choices of larger fixed $D$ and $L$ are allowed with $n$ sufficiently large.
+
+Apply \eqref{eq:Gmany} with a smaller failure fraction to be fixed below. At each level-$i$ cell use the word in
+\begin{equation}\label{eq:armtest}
+ [u_c+t_i,u_c+3t_i/2]
+\end{equation}
+about the characteristic through $(u_c,j_c)$. On $\cG_i$, except on the global exceptional event of \eqref{eq:Gpaths}, both actual paths to the terminals stay in windows about this line of radius $B w(t_i/2;p)$ for a fixed $B$. Indeed the interval is after the meeting and before zero, with distances from the meeting less than $2t_i$. The center errors are bounded in units of $w_i$ and the two widths are comparable. The paths are disjoint since their first backward meeting was earlier in physical time. Both paths attain the extended minima on this interval. Take $D$ large enough to enclose the list of Corollary~\ref{co:separate} in the box, using the enlarged radius $(B+2)w(t_i/2;p)$.
+
+Require the word conclusion of the corollary on \eqref{eq:armtest} in addition to $\cG_i$. This is another test in $\cH_{i+l}$ since the time interval is outside the finer box. Its deterministic failure probability may be taken sufficiently small for \eqref{eq:manyseq} by \eqref{eq:away}, with $b_1=1$ and $B_1=3/2$ fixed. Thus for every fixed small $\epsilon_0>0$ we can use events $\cD_i\in\cH_{i+l}$ with
+\begin{equation}\label{eq:Dmany}
+ \Prob\{\#\{i:\cD_i\text{ fails}\}>\epsilon_0 K\}=O(n^{-1})\,,
+\end{equation}
+and a single event $\cE$ of probability $O(n^{-1})$ such that on $\cD_i\setminus\cE$ the two paths occupy some listed pair in the respective tubes of half radius. The lists themselves are specified by the level-$i$ cells.
+
+Fix an observed history on the ordinary flag. For one listed pair first take the fresh product law in its coarse box, then condition on all these fresh clocks outside the two tubes. The initial heights at the start of their common subinterval are known up to a common translation, by causality from the initial state. From its end the extended suffix costs to the terminals are known as well. For the physical left tube use as offsets the initial heights and suffix costs to $F$, and write $U_L$ for this restricted minimum. For the right tube use the suffix costs to $G$ to obtain $V_R$. Use all sites at the entrances and exits in each tube, omitting infinite suffixes. An empty list precludes the corresponding path.
+
+If the actual path for $F$ stays in the left tube of half radius throughout this subinterval, then $H_F=U_L$ with interior attainment. Every extended candidate bounds $H_F$ from above and the selected path attains it with its minimizing suffix. Similarly $H_G=V_R$ on the right path event. Thus success in \eqref{eq:success} with these two paths requires $U_L-V_R\in\{z,z+1\}$. Holding the right tube fixed as well and applying \eqref{eq:tubemass} on the left gives a probability bound $C/\sqrt{w_i}$, since the duration ratio is fixed and the radius and margin are comparable to the corresponding width. We did not condition on $\chi$ or success to apply the tube estimate.
+
+Sum over the bounded list and use the conditional law at the observed history. The almost sure implication of $\cD_i\setminus\cE$ for occupation of a listed pair holds in the conditional law for almost every history. Thus
+\begin{equation}\label{eq:pconditional}
+ p_i\,\Prob(\cD_i\setminus\cE\mid\cH_i)\leq C'/\sqrt{w_i}\,.
+\end{equation}
+On the exceptional flag take $\cD_i$ empty. It remains to bound the conditional probability on the left from below for most indices.
+
+Set $J_i=\ind_{\cD_i^c}$ and $q_i'=\E[J_i\mid\cH_i]$. In each residue class modulo $l$ the variables $J_i-q_i'$ are martingale differences with values in $[-1,1]$. By the bounded-difference martingale inequality, for every fixed $\gamma>0$,
+\begin{equation}\label{eq:passback}
+ \Prob\left\{\left|\sum_{i=0}^{K-l}(J_i-q_i')\right|>\gamma K\right\}
+ \leq 2l\exp(-c_\gamma K/l)\,.
+\end{equation}
+Indeed each class has at most $2K/l$ terms for large $n$. For each centered term the conditional exponential moment at $\theta$ is at most $\cosh\theta\leq e^{\theta^2/2}$ by convexity. Iterate and use exponential Markov in both directions at class threshold $\gamma K/l$.
+
+Take $\epsilon_0,\gamma<\epsilon/16$. By \eqref{eq:Dmany} and \eqref{eq:passback}, outside the indicated loss we have $\sum_i q_i'\leq\epsilon K/8$. Thus at most $\epsilon K/2$ of them exceed $1/4$. The expectation of $\sum_i\Prob(\cE\mid\cH_i)$ is at most $C K n^{-1}$, so outside probability $O(n^{-1})$ at most $\epsilon K/2$ of these latter probabilities exceed $1/4$. At the remaining indices \eqref{eq:pconditional} gives $p_i\leq2C'/\sqrt{w_i}$. This proves \eqref{eq:pmany}.

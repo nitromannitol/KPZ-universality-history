@@ -1,0 +1,157 @@
+\section{Uniform estimates on path pieces}\label{sec:paths}
+
+For $h>0$ write $\ell_p(h)$ for the length of $\{x\geq0:\psi_p(x)\leq h\}$. The next estimate controls paths with arbitrary starting and ending rows. The proof will use the displacement $j_m$ from Section~\ref{sec:slabs} first and then identify the slope by the shape theorem.
+
+\begin{prop}\label{pr:tube}
+For $p\in I$, $m\geq1$ and every contact $\rho$, put $A=A_m,w=w_m$. Then
+\begin{align}
+ w&\asymp m\ell_p(A/m)\,,& |j_m-m\rho|&\leq C w\,,\label{eq:length}\\
+ |mx-j_m|&\leq C w(1+m\psi_p(x)/A) &&(x\geq0)\,.\label{eq:deficit}
+\end{align}
+For every $b_0\in\R$ and $z\geq0$ one has
+\begin{equation}\label{eq:tube}
+ \Prob\left\{\sup_{\pi}\left(\frac{R(\pi)}A+
+ c\max_{(x,r)\in\pi}\frac{|x-\rho r-b_0|}{w}\right)>z\right\}
+ \leq C e^{-c z}\,,
+\end{equation}
+where $\pi$ ranges over all nonempty up-right paths in rows $[0,2m)$ whose first vertex satisfies $|x-\rho r-b_0|\leq w$.
+\end{prop}
+
+\subsection{Disjoint occurrence}
+We give the product estimate in a form that will also be useful for the clock system. For events of finitely many independent binary variables write $A\square B$ for the event that disjoint sets of coordinates certify $A$ and $B$. A \textbf{certificate} is a set of coordinates whose observed values force the event whatever the values elsewhere.
+
+\begin{lemma}\label{le:paired}
+For a finite list of pairs of increasing events $A_i,B_i$ of an independent binary word $\omega$ and two independent copies $\omega_1,\omega_2$,
+\begin{equation}\label{eq:paired}
+ \Prob\{\omega\in\textstyle\bigcup_i(A_i\square B_i)\}
+ \leq\Prob\{\text{some }i:\ \omega_1\in A_i,\ \omega_2\in B_i\}\,.
+\end{equation}
+In particular simultaneous disjoint occurrence of a finite list of increasing events has probability at most the product of their probabilities.
+\end{lemma}
+
+\begin{proof}
+Use the first of the two words on the left. Condition on the unordered pair of bits from the two copies at every coordinate. At coordinates where the bits agree they are fixed. At all remaining coordinates the first word is uniform and the second is its complement. A certificate for an increasing event needs only ones, since freeing a zero in it preserves the certificate property. On the left take the union over all pairs of disjoint certificates for a common index compatible with the fixed bits. In each pair let $S,T$ be the two disjoint sets of required ones in the free coordinates. For the right side it suffices to impose ones on $S$ and zeros on $T$ in the first word.
+
+For a union of binary subcubes, replacing every prescribed bit at a given coordinate by a one cannot increase the size of the union. Indeed the new one slice is the union of the two old slices. The new zero slice is the part from subcubes leaving that coordinate free, contained in the intersection of the old slices. Apply this comparison at every free coordinate to the mixed requirements sufficient on the right. This gives the all-ones requirements on the left and proves \eqref{eq:paired}. The product bound follows by induction, since disjoint occurrence for the first part of a list is increasing and certified by the union of its certificates.
+\end{proof}
+
+For increasing strict score tests, qualifying paths with disjoint vertex sets give the product bound. Represent each weight by its quantile at an independent uniform variable. Approximate these uniforms from below by finite binary truncations and exhaust the path families by finite sets. Every strict test on a finite path passes to this approximation and its vertices supply a certificate. This argument also applies when each weight is capped.
+
+\subsection{A maximum over starts}
+For an integer height $M\geq1$, $V\geq A_M$, $W=w_M[V]$ and a finite interval $J$ of integer starts, we first prove
+\begin{equation}\label{eq:search}
+ \Prob\{\max_{i\in J} U_i^M>zV\}
+ \leq C\left(\frac1z+\frac{\#J}{z^2 W}\right)\qquad (z\geq1)\,.
+\end{equation}
+A rule starting from a fixed point, stopping after a bounded positive number of independent slabs of $M$ rows and using just the slabs seen to produce a path of integrable score through them, has nonpositive expected score. Indeed repeat the rule from each new entrance within $n$ slabs as long as the deterministic maximum duration fits. The decision to start each new run is independent of its score, and the expected number of runs grows at least linearly in $n$. Fill the bounded remainder vertically at a cost bounded above by a constant. A positive expectation would contradict \eqref{eq:means} at height $nM$.
+
+Let $l$ be the first displacement counted by $W$. Each displacement in $[l,l+W]$ has expected negative part of its score at most $C_1V$, since the extra step at the end costs at most $p$ and $V\geq c$. Number the slabs from zero. Take $K=\lfloor c_0 z\rfloor$ for a small $c_0>0$ and $z$ large. In slab $j$ for $K\leq j\leq2K$ test for a free maximum above $zV$ from a column in $[jl,jl+KW]$. Such a column is reachable using $j$ displacements from $[l,l+W]$. The tests are independent with common probability $p_0$.
+
+Use just slab $K$ first, joining its maximizing start by displacements chosen from that start alone. The expected earlier cost is at most $C_1 K V$, and the negative part of the tested maximum has mean at most $d_M$. Thus $p_0\leq (1+C_1K)/z$ by nonpositive expectation. Take $c_0$ small and $z$ large to make this at most $1/2$. Now stop at the first successful test, or after slab $2K$ if none succeeds. On success connect to the maximizing start in the successful slab and take its free optimum. On failure use displacement $l$ throughout. Given the index and data of the successful slab, the earlier tested slabs have laws conditioned on failure, which increases each expected negative part bound by at most a factor two. The same bound applies given total failure. Thus
+\begin{equation*}
+ z[1-(1-p_0)^{K+1}]\leq2 C_1(2K+1)\,.
+\end{equation*}
+For $c_0$ sufficiently small and $z$ large the bracket is at most $1/2$, so $p_0\leq C/z$. Covering $J$ by translated test intervals gives \eqref{eq:search}, enlarging the constant for bounded $z$.
+
+\subsection{Extension to two fixed rows}
+Use $\nu=j_m/m$ and the transverse coordinate $u(x,r)=x-\nu r$ for now. Fix $C_1>10(1+\sup\nu)$, with the supremum over $m,p$. If $l$ is the first column counted by $w$, let $d_0=l+w/2$. Choose a large fixed $K$ with $2K+2$ a power of two. The outer rows are $-Km$ and $(2+K)m$. For $\gamma,\beta\in\R$ use columns
+\begin{equation*}
+ x_0(\gamma)=\lfloor\gamma-Kd_0\rfloor\,,\qquad
+ y_0(\beta)=\lfloor\beta+2m\nu+Kd_0\rfloor
+\end{equation*}
+in these rows respectively.
+
+For $0\leq r<2m$ and $|u(x,r)-\gamma|\leq C_1w$ we can connect from the lower point to first entrance at $(x,r)$ at expected negative part of the score at most $C A$. Indeed $x-x_0(\gamma)-k_r$ differs from $K d_0$ by at most $(C+C_1)w+1$ by \eqref{eq:connect}, with $k_0=0$. Realize this displacement through $K$ slabs of $m$ rows with displacements in $[l,l+w]$, then use the displacement $k_r$ for the remaining $r$ rows. The integer sums fill the interval with center $K d_0$ and radius $K w/2$. Choose $K$ large enough for the asserted inclusion. Each full slab costs at most $3A+p$ in expected negative part. Likewise after a last vertex $(y,s-1)$ with $|u(y,s-1)-\beta|\leq C_1w$, connect from $(y,s)$ to the upper point using $k_{2m-s}$ and $K$ full slabs. The extra error $\nu$ is bounded. Connections of height zero have score zero.
+
+At height $M=(2K+2)m$ take $V=C_2 A$ with $C_2$ sufficiently large and fixed. Then
+\begin{equation}\label{eq:outside}
+ V\geq A_M\,,\qquad w\leq w_M[V]\leq C w\,,\qquad
+ |j_M-(2K+2)j_m|\leq C w\,.
+\end{equation}
+For the first and lower width bounds use \eqref{eq:concat} and concatenate the original interval of affordable displacements. The resulting interval includes $(2K+2)j_m$. For the upper width bound iterate \eqref{eq:wdouble} at the doublings with intermediate parameters $2\cdot 2^i A$ at height $2^i m$, and the prescribed $V$ at the end. The last bound follows by convexity of the cost sequence.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=Latex,line cap=round,line join=round,font=\small]
+\fill[teal!5] (0,0) rectangle (8,3.3);
+\foreach \y/\txt in {-1.4/{-Km},0/0,3.3/{2m},4.7/{(2+K)m}} {
+ \draw[ink!50,thin] (-.2,\y)--(8.15,\y);
+ \node[anchor=east,ink] at (-.25,\y) {$\txt$};
+}
+\draw[teal!70,dotted,thick] (0,0)--(0,3.3) (8,0)--(8,3.3);
+\coordinate (a) at (2.4,.7);
+\coordinate (b) at (4.0,1.6);
+\coordinate (c) at (6.1,2.6);
+\draw[teal,line width=1.1pt] (a)--(3.2,.95)--(3.05,1.16)--(b);
+\draw[teal,dashed,thick] (b)--(3.6,2.1)--(3.9,2.33)--(3.0,3.1);
+\draw[rust,dashed,thick] (5.3,.17)--(4.9,.62)--(5.1,.9)--(b);
+\draw[rust,line width=1.1pt] (b)--(4.65,2.1)--(5.3,2.15)--(c);
+\draw[ink,thick,->] (1.5,-1.4)--(1.9,-1.05)--(1.65,-.7)--(2.36,-.12)--(2.14,.3)--(a);
+\draw[ink,thick,->] (c)--(5.92,3.1)--(6.6,3.45)--(6.32,3.9)--(6.95,4.7);
+\foreach \x/\y in {1.5/-1.4,6.95/4.7,4/1.6,2.4/.7,6.1/2.6} \fill[ink] (\x,\y) circle (2pt);
+\node[below=2pt,ink] at (1.5,-1.4) {$x_0(\gamma)$};
+\node[above=2pt,ink] at (6.95,4.7) {$y_0(\beta)$};
+\node[left=2pt,teal] at (a) {latest start};
+\node[below right=1pt,rust,fill=teal!5,inner sep=1.5pt] at (c) {earliest end};
+\end{tikzpicture}
+\caption{Two intersecting pieces in transverse coordinates. Exchanging tails gives the solid path, with connections in the rows before its start and after its end.}\label{fig:exchange}
+\end{figure}
+
+\subsection{A bound inside a tube}
+Let $Z$ be the maximum of the scores of all pieces contained in the tube $|u-\gamma|\leq D w$ in rows $[0,2m)$, where $D\geq1$. We claim
+\begin{equation}\label{eq:Z}
+ \Prob(Z>z\sqrt D\,A)\leq C e^{-c z}\qquad(z\geq0)\,.
+\end{equation}
+We first describe how to extend a large score in such a tube. In a fixed nonempty family of pieces there, let the probability of exceeding $h$ be $\eta$. On success select one qualifying path with latest starting row and another with earliest ending row, using deterministic tie rules. Given a proposed starting row, the event selecting a specified path at that row for the first choice uses only weights from that row upwards. Thus the lower connection to the selected start falls below $-H A$ jointly with success with probability at most $C\eta/H$, by summing over the choices and using the connection bound. The upper connection to the second choice has the same estimate using the reverse row order. One may take the parameters $\gamma,\beta$ of the respective outer columns to be functions of the corresponding selected vertices.
+
+With probability at least $\eta-\eta^2$ the two selected paths exist and intersect by Lemma~\ref{le:paired}. Exchange tails there, as in Figure~\ref{fig:exchange}. The unused recombination stays inside the tube, so the score between the two selected vertices is at least $2h-Z$ since exchange preserves the sum. The same argument applies to scores using capped weights with the corresponding capped $Z$, while the connections still use original weights.
+
+Cap the weights in the tube at $B=C_3(A+\log(2D))$ with $C_3$ sufficiently large. By \eqref{eq:Aprior} and \eqref{eq:wprior} there are at most $C D m^2$ sites and $A\geq c m^{1/4}$. If $V_+$ is the sum of the excesses over $B$, then $\E e^{c_1 V_+}\leq C$ uniformly. Indeed each independent factor is at most $1+C e^{-c_2 B}$ by the weight tail at a small fixed $c_1>0$. Also $B\leq C\sqrt D\, A$. Write $\widehat Z$ for the capped maximum. We have $0\leq Z-\widehat Z\leq V_+$ and
+\begin{equation}\label{eq:splitcap}
+ \Prob(\widehat Z>2z+C_4 B)\leq\Prob(\widehat Z>z)^2\qquad(z\geq0)\,.
+\end{equation}
+Indeed stop at the first prefix of a path exceeding $z$. Its overshoot is at most $B$, including for the first vertex. The remaining piece begins at the next vertex and the score defect in this split is zero at a vertical step and of magnitude $|p-q(p)|$ at a horizontal one. Thus for $C_4$ large the two pieces are nonempty and give the disjoint tests in Lemma~\ref{le:paired}.
+
+Fix $0<p_*<1/64$ and increase $C_3$ until the probability of a cap anywhere in the tube is less than $p_*^2/8$, uniformly. Every atom of $\widehat Z$ has at most this mass since $Z$ is a maximum of finitely many continuous random variables. If the upper tail at $4C_4 B$ is at most $p_*$, we can already iterate \eqref{eq:splitcap}. Otherwise choose $z_0\geq4C_4 B$ with $p_*/2\leq\Prob(\widehat Z>z_0)\leq p_*$. By \eqref{eq:splitcap} the tail at $(3/2)^2 z_0$ is at most $p_*^2$. Hence for some $h\in\{z_0,3z_0/2\}$ we have
+\begin{equation*}
+ \eta=\Prob(\widehat Z>h)\geq p_*/4\,,\qquad
+ \Prob(\widehat Z>3h/2)\leq\eta/2\,.
+\end{equation*}
+Use the two selections for this whole capped family. The recombination has score at least $h/2$ with probability at least $\eta/2-\eta^2$. Taking $H$ large and fixed, we have probability at least $\eta/4$ of a full path between outer rows of score at least $h/2-2H A$. Use the respective selected transverse coordinates for the two outer parameters. All lower starts then lie in a deterministic interval of $O(D w)$ columns. When $h/A$ is large, \eqref{eq:search} and \eqref{eq:outside} bound the probability of a score above $h/8$ there by $C(A/h+D A^2/h^2)$. Thus $z_0\leq h\leq C\sqrt D\, A$.
+
+In both cases the capped tail at $C\sqrt D\,A$ is at most $p_*$. Iterating \eqref{eq:splitcap} with thresholds at most $C'2^k\sqrt D\, A$ raises this upper bound to the power $2^k$. Adding the excess $V_+$ proves \eqref{eq:Z}.
+
+\subsection{Crossings and their iteration}
+For each sign take $J$ to be the largest score of a piece within $|u-\gamma|\leq3D w$ in the $2m$ rows, starting within $C_1w$ of $\gamma$ and ending within $C_1 w$ of $\gamma\pm D w$ in transverse coordinate. Use $-\infty$ for an empty family. We claim
+\begin{equation}\label{eq:cross-tube}
+ \lim_{D\to\infty}\sup_{m,p,\gamma}\Prob(J>-D^{3/4} A)=0\,.
+\end{equation}
+Otherwise take a fixed $\eta\in(0,1/4)$ along a sequence for which the probability is at least $\eta$. Raise the threshold to have probability exactly $\eta$ by continuity of the uncapped maximum. Use the two selections with fixed outer parameters $\gamma$ and $\gamma\pm D w$. With probability at least $\eta-\eta^2$ the recombination has score at least $-2D^{3/4} A-Z$, where $Z$ uses the larger tube. By \eqref{eq:Z} the probability that $Z>D^{3/4} A$ tends to zero. The two connection failure probabilities for $H=D^{3/4}$ also tend to zero. Thus with probability at least $\eta/2$ the two fixed outer columns are joined at score at least $-5D^{3/4} A$. Their displacement differs from $j_M$ by at least $D w/2$ for large $D$ by \eqref{eq:outside} and $|d_0-j_m|\leq w$. Negative displacement is impossible. For nonnegative displacement \eqref{eq:far} at height $M$ with $V$ as in \eqref{eq:outside} gives probability at most $C(D^{-1/4}+D^{-1/2})$, a contradiction.
+
+Let $C_5=1+\sup_{p\in I}|p-q(p)|$. Choose $\theta>0$ so small that $\exp(\theta Z/(\sqrt D A))$ has bounded second moment uniformly by \eqref{eq:Z} for the larger tube. By \eqref{eq:cross-tube} we can then fix a large $D$ with
+\begin{equation*}
+ \E\exp\left(\frac{\theta(J+C_5)}{\sqrt D A}\right)<1/4
+\end{equation*}
+uniformly in $m,p,\gamma$ and both signs. Use Cauchy--Schwarz on the exceptional event in \eqref{eq:cross-tube}, and the exponential with $J\leq-D^{3/4}A$ on its complement.
+
+Start a path at $|u-\gamma|\leq w$, and stop its first piece at the first vertex at distance at least $D w$ from $\gamma$ in transverse coordinate. Recenter by exactly $D w$ on the exit side and start a new piece at the next vertex, if present. Since each transverse step is bounded by $1+\nu$, every complete piece qualifies for the crossing family at its center and sign. The final, possibly empty, remainder stays in the last enlarged tube. After $k$ complete pieces the maximum distance from the original center over the whole path is at most $(k+3)D w$. The centers are deterministic given the sign list.
+
+For a fixed list use factors $\exp(\theta(R+C_5)/(\sqrt D A))$ for complete pieces of score $R$, and omit $C_5$ for the remainder, with factor one if empty. Their product dominates the exponential of the total score with this parameter by the bound on splitting defects. The expected supremum of these products for disjoint choices of pieces is at most the product of the expected separate suprema. Indeed integrate in positive thresholds the indicator of disjoint pieces exceeding all the corresponding thresholds. This integral dominates the product for each disjoint choice, and Lemma~\ref{le:paired} and nonnegative integration give the bound, including an empty certificate for the constant factor. Thus the expected supremum is at most $C4^{-k}$. Sum over $2^k$ sign lists and all $k$ with the extra factor $\exp(\theta c'(k+3)\sqrt D)$ for sufficiently small fixed $c'>0$. Markov's inequality proves \eqref{eq:tube} with $\nu$ as slope. Covering a bounded multiple of the starting interval uses boundedly many of these estimates and a bounded shift in the penalty.
+
+\subsection{Comparison with the shape}
+On row $l m$ use the integer columns in intervals
+\begin{equation*}
+ [l j_m+i w,l j_m+(i+1)w)\qquad(i\in\Z)\,.
+\end{equation*}
+Let $Y^{(l)}_{ij}$ be the maximum score divided by $A$ from interval $i$ there to first entrance in interval $j$ on the next such row, with $-\infty$ for an empty family. These arrays are independent over $l$. The bound \eqref{eq:tube} at slope $\nu$ gives for small fixed $\theta,\delta>0$
+\begin{equation*}
+ \E\exp(2\theta Y^{(l)}_{ij})\leq C e^{-2\delta |i-j|}\,.
+\end{equation*}
+Indeed measured from the first interval, the transverse displacement at the last counted vertex differs from $(j-i)w$ by at most $2w+\nu$.
+
+For $k$ slabs sum over all interval sequences starting at index zero the products of these exponentials weighted by $\exp(\delta\sum_l|i_{l+1}-i_l|)$. The expectation of the sum is at most $C_6^k$ by independence and the summable geometric bound. A path from zero to $y=\lfloor kmx\rfloor$ with final interval index $i_k$ uses one such sequence, and the sum of absolute changes of indices is at least $|i_k|$. Thus Jensen gives
+\begin{equation*}
+ 2\theta\E R_0^{km}(y)/A+\delta|i_k|\leq k\log C_6\,.
+\end{equation*}
+Dividing by $k$, the mean score without its coefficient tends to $-m\psi_p(x)$ by the shape theorem in mean, since the last counted vertex has row $km-1$ and adding its weight costs bounded expectation. Also $|i_k|/k\to |mx-j_m|/w$. This proves \eqref{eq:deficit} and hence $|j_m-\rho m|\leq C w$ and $m\ell_p(A/m)\leq Cw$. Conversely \eqref{eq:means} gives $w\leq1+m\ell_p(2A/m)\leq1+2m\ell_p(A/m)$ by convexity towards a contact. The extra one is absorbed since $m\ell_p(A/m)\geq A/p$ by monotonicity of $G$ to the right of a contact. The change from slope $\nu$ to $\rho$ on the $2m$ rows moves transverse coordinates by at most $2C w$, covered by the bounded enlargement of the starting interval. This proves Proposition~\ref{pr:tube}.
+

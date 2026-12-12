@@ -1,0 +1,87 @@
+\section{Departure labels and the infinite system}\label{sec:transfer}
+
+Fix an interior exposed direction $\xi$ and use the notation
+\begin{equation}\label{eq:params}
+ p=\mu_1,\qquad q(p)=\mu_2,\qquad
+ \rho=\xi_1/\xi_2,\qquad \lambda=q(p)/p,\qquad
+ r=1/p,\qquad v=\frac{r}{\rho+\lambda}=\frac{1}{g(\rho,1)}\,.
+\end{equation}
+The symbol $q(p)$ is unambiguous since $q(p)=\max_{x\geq0}\{g(x,1)-px\}$. Work along a sequence of rings with $\lambda_N=M/N\to\lambda$. The following identification uses either order of the two service phases.
+
+\begin{prop}\label{pr:line}
+The rates $r_N$ converge to $r$. The stationary process of Proposition~\ref{pr:sweep} has a subsequential local limit on the line, stationary in time and stations, with fresh future clocks, a feasible total order and the same update rule. Equations \eqref{eq:step}, \eqref{eq:within}, \eqref{eq:telescope} and \eqref{eq:wait} and Lemma~\ref{le:count} hold there, with the line profile law and rate $r$.
+
+Under the departure law on the line let $T(k,j)$ be the time of the departure with post-departure count $k$ at station $j$, with $T(0,0)=0$. These times exist simultaneously and have joint law
+\begin{equation}\label{eq:label}
+ (T(k,j))_{k,j\in\Z}\ \law\ (B((-k,-j),0))_{k,j\in\Z}\,.
+\end{equation}
+For both $i=1,2$ and all $m\geq1$, we have
+\begin{equation}\label{eq:axis-tail}
+ B(0,m e_i)\cx\operatorname{Gamma}(m,\text{rate }1/\mu_i)\,,\qquad
+ \Prob\{|S_i(m)|\geq x\mu_i\}\leq 2\exp[-c\min(x^2/m,x)]\quad(x>0)\,.
+\end{equation}
+\end{prop}
+
+\subsection{Departure arrays on a ring}
+Take a two-sided stationary system. Each station has infinitely many departures in both time directions by the ergodic theorem for the finite irreducible profile chain and the positive successful rate. Use the departure law on the ring and label its events as in the proposition, extending the station indices over $\Z$. The times satisfy
+\begin{equation}\label{eq:service}
+ T(k,j+N)=T(k+M,j)\,,\qquad
+ T(k,j)=\max\{T(k-1,j),T(k,j-1)\}+\omega'(k,j)\,.
+\end{equation}
+Indeed the first phase of service for label $k$ begins when both predecessor departures have occurred, and $\omega'(k,j)$ is the total duration of the two phases.
+
+The array of time differences and service weights is stationary under shifts of both integer indices. For fixed $u,h$ match each source departure at station zero to the departure at station $h$ with label increased by $u$. This is a time-translation covariant bijection of the two point lists independent of the additive choice of labels. Test the array rooted at the target of a matched pair. In the expectation summing over sources in $(0,1]$, split according to the unit interval $(z,z+1]$ containing the target. Translate by $-z$. Now the target is in $(0,1]$ and the source in $(-z,1-z]$. Summing over $z$ counts each target once, and station symmetry identifies this rooted law with the original one.
+
+For distinct classes modulo the period $(M,-N)$, the services are independent with the weight law of Section~\ref{sec:axis}. To see this for a finite list, represent its members using $0\leq j<N$ and translate all labels up by a common deterministic number so that each is at least three. The departure heights at the root in these representatives are between $-M$ and zero. All translated services start strictly after the root. One can assign independent exponential durations for both phases to every new service by label and station in advance. This gives the correct law under fresh clocks since an enabled phase stays enabled until success and the residual waiting times of running phases are independent exponentials at the respective rates. Shift stationarity of the array proves the claim for the original list.
+
+The mean horizontal spacing in the array is $1/r_N$ by Lemma~\ref{le:count}. The sum of $N$ consecutive vertical spacings from $(0,0)$ is $T(M,0)$ by \eqref{eq:service}. Thus the mean vertical spacing is $\lambda_N/r_N$.
+
+\subsection{Speed from deterministic data}
+Define $\alpha(d)=\max_{0\leq s\leq1} f(s)/(s+d(1-s))$ for $d>0$. This function is continuous and $\alpha(\lambda)=p$ by the supporting plane and contact at $\xi$. We show $1/r_N\to\alpha(\lambda)$.
+
+Start the ring afresh at $P_j=D_j=\lfloor-\lambda_N j\rfloor$. For this paragraph set $T(k,j)=0$ at levels $k+\lambda_N j\leq0$ and use \eqref{eq:service} on the positive side with independent weights modulo periods. This describes the process since no service is partially completed at initialization. For fixed $N$, $T(k,0)/k\to 1/r_N$ almost surely as $k\to\infty$. Indeed the accepted departure count minus its integrated intensity is a martingale of second moment bounded by $bt$ at time $t$. The maximal inequality on dyadic intervals, the ergodic theorem for the profile chain and inversion prove the assertion. The value $T(k,0)$ maximizes the sum of the weights on a path traced backwards until its first visit to the nonpositive side, omitting the final weight. The path has at most $1+k/\min(1,\lambda_N)$ steps, and all weights on it are independent because the level strictly decreases and is constant on a period class. The exponential moment bound and a union bound over paths therefore give convergence in mean too.
+
+Freeing the periodic copies to be independent can only increase the expected maximum. Indeed condition on the other weights and consider one class at a time. Each alternative using that class has the weight of just one copy plus a fixed score. For the maximum to be below a threshold one needs one upper test per used copy, along with a fixed test for alternatives avoiding the class. With a common weight the joint probability of the upper tests is their minimum, at least their product. After all classes are freed, reflect the paths. The result is bounded above by the maximum of ordinary $L(0,(u,h))$ for displacements with $k\leq u+\lambda_N h\leq k+\max(1,\lambda_N)$. The uniform shape theorem and the same moment bound give $1/r_N\leq\alpha(\lambda_N)$.
+
+For the lower bound fix integers $u,h\geq0$ with $u+h>0$ and take $N>h$. Concatenate $\lfloor k/(u+\lambda_N h)\rfloor$ consecutive maximizing backwards segments of displacement $(u,h)$ and continue to the crossing if needed. Each counted site has positive level since we omit the last vertex of each segment. Each individual rectangle has independent weights because its station span is less than $N$. Nonnegativity and convergence in mean give
+\begin{equation*}
+ 1/r_N\geq \E L(0,(u,h))/(u+\lambda_N h)\,.
+\end{equation*}
+Take a lower limit in $N$, then use large multiples of each such vector, the mean shape limit and density of rational directions.
+
+\subsection{Identification of the event limit}
+Under the departure law on the rings, the nonnegative spacings in \eqref{eq:service} have bounded first moments at every fixed edge. Extract a joint limit of these spacings, the times pinned at the origin and the services. The local recursions and stationarity of the differences pass to the limit. The services are now i.i.d. since fixed distinct indices are eventually in distinct period classes. Reflect the limit by setting
+\begin{equation*}
+ C(x,y)=T(-x)-T(-y)\,,\qquad \omega_x=\omega'(-x)\,.
+\end{equation*}
+Then $C$ is a stationary additive cocycle with nonnegative edge increments of means at most $\mu_i$, by the first moment bounds and convergence of the rates. It satisfies \eqref{eq:recovery} with $C$ in place of $B$, hence $C(x,y)\geq L(x,y)$ for $x\leq y$.
+
+Let $\cI$ be the joint translation-invariant sigma field and $\nu_i=\E[C(0,e_i)\mid\cI]$. For each nonzero $u\in\Z_+^2$ the ergodic theorem gives almost sure and first norm convergence of $C(0,nu)/n$. Its limit is invariant under each fixed translation $z$ since $(C(nu,nu+z)-C(0,z))/n$ tends to zero in first norm. Conditioning on $\cI$ now identifies the limit as $\nu\cdot u$. Take all such vectors and all fixed starting vertices simultaneously. Nonnegativity extends the estimate to
+\begin{equation}\label{eq:sublinear}
+ \max_{y\geq0,\ |y|_1=n}|C(x,x+y)-\nu\cdot y|=o(n)\quad\text{almost surely}\,.
+\end{equation}
+Indeed bracket each endpoint coordinatewise by multiples of $\lfloor n/K\rfloor$ of vectors with integer coordinates in $[0,2K+1]$ and let $n$ and then $K$ tend to infinity.
+
+The domination of passage values implies $\nu\cdot z\geq g(z)$ on the closed quadrant. Since $\E\nu_i\leq\mu_i$, equality holds at $\xi$ almost surely, and differentiability gives $\nu=\mu$. From $x$ follow a \textbf{recovering path}, choosing an edge of cost $\omega$ at each step. At every successive vertex $z_n$ we have $C(x,z_n)=L(x,z_n)$. By \eqref{eq:sublinear}, the ordinary shape theorem and exposure, every such path has direction $\xi$. Hence, for each $y$, eventually
+\begin{equation*}
+ C(x,y)\leq L(x,z_n)-L(y,z_n)\longrightarrow B(x,y)\,,
+\end{equation*}
+by the simultaneous limit \eqref{eq:buse}. A recovering path from $y$ gives the reverse inequality. This identifies every subsequential limit and proves \eqref{eq:label} for the limiting array. It also proves \eqref{eq:sublinear} with $C=B$ and $\nu=\mu$.
+
+The gamma comparison for the horizontal axis follows from Lemma~\ref{le:count}, the convergence of the means and passage to the limit for positive parts. The time $T(m,0)$ has limiting law $B(-m e_1,0)$, which is the law of $B(0,m e_1)$ by stationarity. Interchange the axes and repeat at the reflected exposed direction to get the vertical comparison. The exponential moment bounds give \eqref{eq:axis-tail}.
+
+\subsection{Construction at ordinary times}
+At station $j$ the mean queue size in ordinary time is $\lambda_N$ by station symmetry. Hence finite lists of height differences are tight. Extract a further subsequence with convergence of all such lists together with all comparisons on fixed finite sets of sites, distinct modulo the period for large $N$. Transitivity and totality pass to the limit. On the line set $H^{[l]}_i=H_i+\ind_{\{i\prec l\}}$. The profile is feasible with $l$ enabled, and \eqref{eq:step} follows by testing finite sets of differences. We call an order \textbf{feasible} when all these properties of the individual increases hold, without requiring a first element.
+
+All the finite-time dynamics pass locally. To determine comparisons and heights of finitely many sites over a bounded interval, trace dependence back through opportunities at sites needed, adding their two neighbors when required. Updates at other sites preserve comparisons among retained sites. A chain of $h$ dependencies from a fixed site in time $s$ has probability bounded after a union bound by
+\begin{equation}\label{eq:propagation}
+ (3bs)^h/h!\,.
+\end{equation}
+Indeed at each step there are at most three choices, and a prescribed list requires an ordered tuple of distinct clock points even when a clock occurs repeatedly. Its expected number is at most $(bs)^h/h!$ by integration over ordered times. This works also for forward propagation. Thus on bounded intervals every finite observation is determined by a finite random set and convergence follows by truncation and coupling the finitely many initial values and clocks. Time stationarity passes to the limit. Starting with this law at the left endpoints of successive larger windows gives a consistent two-sided process. All height differences in space and time are defined by lifting from one pinned value. The parent and image rules and \eqref{eq:within} hold by the same local argument.
+
+Finally root the line process at a departure at station zero as in Section~\ref{sec:sweep}. Its rate is $r$ by local convergence. On every bounded time window the rooted laws converge by the same coupling, since the sum over roots in $(0,1]$ for a bounded test is dominated by a constant times the clock count. In particular one can read each labeled departure in that window, including at time zero, exactly in the coupling. For fixed $k,j$, the times $T(k,j)$ on the rings are tight by the spacing bounds, so the window contains the designated departure with probability tending to one uniformly along the subsequence as its length tends to infinity. This proves simultaneous existence and the joint identification \eqref{eq:label} under the line departure law. It gives the count inverse
+\begin{equation}\label{eq:inverse}
+ N_j^+(t)\ \law\ \max\{k:T(k,j)\leq t\}\qquad(t\geq0)
+\end{equation}
+jointly for all stations and times, using the post-departure process. The formulas \eqref{eq:telescope} and \eqref{eq:wait} and Lemma~\ref{le:count} pass on fixed intervals by local convergence, the clock bound and uniform integrability of each positive waiting time. This completes the proof of Proposition~\ref{pr:line}.
+

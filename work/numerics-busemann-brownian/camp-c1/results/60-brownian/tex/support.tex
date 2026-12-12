@@ -1,0 +1,141 @@
+\section{A lower bound at every central integer}\label{sec:support}
+
+Keep the setting of \eqref{eq:V} and \eqref{eq:Vcenter} with integer offsets.
+
+\begin{prop}\label{pr:masslow}
+For fixed $B,R\geq1$ and all sufficiently large $t$, uniformly over the data and integers $m$ with $|m-m_*|\leq R\sqrt n$,
+\begin{equation}\label{eq:masslow}
+ \Prob\{V=m\}\geq c_{B,R}/\sqrt n\,.
+\end{equation}
+\end{prop}
+
+In view of \eqref{eq:insert}, we need the logarithm of the distribution function of $S_m$ to have a positive slope of order at least $1/\sqrt n$ at $t$. The main step is to show that a prescribed pair can have arbitrarily negative charged cost in the units of this scale. We do so by excluding a linear lower support at zero and then concatenating independent intervals.
+
+\subsection{No linear lower support}
+For an interval of length $h$ put $w=w(h;p)$ and write
+\begin{equation*}
+ Z_h^\theta(l,k)=E_{0,h}(l,k)/\sqrt w
+              -\theta\,(j(k)-j(l)-vh)/w\,.
+\end{equation*}
+
+\begin{lemma}\label{le:nosupport}
+For each $M<\infty$ there are $D_1<\infty,\delta_1>0$ such that for all large $h$ and $|\theta|\leq M$ some deterministic integer $j$ with $|j-vh|\leq D_1 w$ satisfies
+\begin{equation}\label{eq:nosupport}
+ \Prob\{Z_h^\theta(D_0,D_j)\leq-\delta_1\}\geq\delta_1\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If false, take failures with $D_1=i,\delta_1=1/i$ along $h_i\to\infty$ and $|\theta_i|\leq M$. The label $p$ may also vary in $I$. Write $h,\theta$ for the parameters along this sequence. For fixed $B\geq1$ let $V_B$ be the minimum of $Z_h^\theta$ over all site pairs in the windows of radius $Bw$ at this duration. Then for each fixed $d>0$,
+\begin{equation}\label{eq:below}
+ \Prob(V_B<-d)\longrightarrow0\,.
+\end{equation}
+Indeed for a fixed finite grid of scaled positions in the windows, rounded to departure stations, each pair violates the bound $-d/2$ with probability at most $1/i$ for large $i$ by translation. Let the grid mesh tend to zero, using the tight spatial moduli of \eqref{eq:Kmod} at the two ends, the bounded tilt and a cost of at most two for the two phase changes before scaling. More explicitly, one first takes the parameter in Proposition~\ref{pr:kernel} sufficiently large for arbitrarily small error and then takes the fixed mesh small enough with that modulus bound.
+
+The correction and the charge both separate as sums of endpoint terms and a constant. By \eqref{eq:massshort}, the probability of $|V_B|\leq d$ is bounded by $C_B(d+w^{-1/2})$. Combining with \eqref{eq:below} gives
+\begin{equation}\label{eq:nonzero}
+ \lim_{d\downarrow0}\limsup_{i\to\infty}\Prob(V_B\leq d)=0\,.
+\end{equation}
+Both estimates hold with simultaneous translation.
+
+Consider $N$ successive independent words of length $h$, where $N$ will be large but fixed before $i$ tends to infinity. With probability at least $9/10$ there is a path from $D_0$ to the departure nearest $vNh$ of charged cost at most $B_0\sqrt{w(Nh;p)}$ by Lemma~\ref{le:positive}, with a fixed $B_0$. By Lemma~\ref{le:variation} with $q=2$, for $N$ sufficiently large except with probability at most $1/10$ every such path has a bin list $b_0,\ldots,b_N$ with $b_0=0$ and variation at most $C_0 N$. There are at most $\exp(C_1 N)$ such lists.
+
+For a given list at least $3N/4$ steps have $|b_{j+1}-b_j|\leq 4C_0+1$. On each of these steps the two endpoints are in windows as in \eqref{eq:nonzero} with $B=4C_0+5$, translated by the nearest station to $vjh+b_j w$. Fix $\epsilon>0$ so $2e^{C_1}\epsilon^{1/4}<1/2$, then fix $d>0$ so the probability of a cost $Z_h^\theta\leq d$ anywhere in such a pair of windows is at most $\epsilon$ for large $i$. For each fixed list the tests are independent in the designated steps. The probability that some list has at least $N/4$ such failures is at most
+\begin{equation*}
+ e^{C_1 N} 2^N\epsilon^{N/4}\leq 2^{-N}\,.
+\end{equation*}
+Thus on every remaining list at least $N/2$ steps have $Z_h^\theta>d$ for every pair used on that step. Also for fixed $N$ all positions on these lists lie in windows of radius $(C_0 N+4)w$ about the original line. By \eqref{eq:below}, with probability tending to one every step cost there is at least $-d/4$ in the tilted units.
+
+The intersection has positive probability. Summing the lower bounds along the path gives at least $Nd/4$ in tilted units. But the correction telescopes, giving at most
+\begin{equation*}
+ B_0\sqrt{w(Nh;p)/w}+M/w\leq C B_0\sqrt N+M/w
+\end{equation*}
+by \eqref{eq:growth} and the rounding of the last station. This is impossible for $N$ sufficiently large after $d$ is fixed. The argument also covers a sequence with either order of the rates, by restriction to one order.
+\end{proof}
+
+\subsection{Negative costs at prescribed sites}
+For every fixed $B,F\geq1$ and all large $t$, we claim that
+\begin{equation}\label{eq:lowpair}
+ \Prob\{E_{0,t}(l,k)\leq-F\sqrt n\}\geq c_{B,F}
+ \qquad(|j(k)-j(l)-vt|\leq Bn)\,.
+\end{equation}
+
+First in a shorter word of duration $h$ use the displacements $x_j=(j-vh)/w$ and costs $Z_j=Z_h^0(D_0,D_j)$. For all sufficiently large $h$ we will have a finite list of pairs $(x_j,z_j)$ in a fixed square $[-R_1,R_1]^2$ with $\Prob(Z_j\leq z_j)\geq\epsilon_0>0$ for each pair. We allow several entries at a displacement. For some $c_0>0$ the list has the property that for every $|x|\leq c_0$, a convex combination of at most two listed points has first coordinate $x$ and second coordinate at most $-c_0$.
+
+Indeed include the stations nearest $vh\pm w$ with a common ordinate $C_2\geq1$ giving probability at least $1/2$ by Lemma~\ref{le:positive}. Take $M=4(C_2+2)$ and $D_1,\delta_1$ as in Lemma~\ref{le:nosupport}, with $D_1\geq2$ and $\delta_1\leq1$. At each point $\theta$ in a grid of $[-M,M]$ of mesh at most $\delta_1/(4D_1)$, including the ends, choose a pair with $j$ from \eqref{eq:nosupport} and $z_j=\theta x_j-\delta_1$. This gives the claimed square and probability. For every $|\theta|\leq M$ the minimum of $z_j-\theta x_j$ over the list is at most $-3\delta_1/4$. For $|\theta|>M$ the first two points bound it by $C_2-3|\theta|/4$. Thus for $|x|\leq c_0$ and $c_0$ sufficiently small,
+\begin{equation*}
+ \sup_{\theta\in\R}\big\{\theta x+\min_j(z_j-\theta x_j)\big\}\leq-c_0\,.
+\end{equation*}
+The left side is the lower boundary of the convex hull at $x$, by a supporting line there since $x$ is interior to the projection. A lower edge or a vertex gives the desired combination.
+
+Now put $h=t/N$ with $N$ large and fixed. For the required total displacement $d=j(k)-j(l)$,
+\begin{equation*}
+ \left|\frac{d-vt}{(N-1)w}\right|\leq C B N^{-\zeta}\leq c_0
+\end{equation*}
+by \eqref{eq:subwidth}. Use the combination for this signed quotient for the first $N-1$ steps, rounding the two frequencies to counts summing to $N-1$. Take the last displacement to achieve $d$ exactly. It differs from $vh$ by at most $2R_1 w$ from rounding. Its charge is at most $C_{R_1}\sqrt w$ with probability at least $1/2$ by Lemma~\ref{le:positive}. Concatenating at departure sites, with probability at least $\epsilon_0^{N-1}/2$ by independence, the charge between the original sites is at most
+\begin{equation*}
+ [-(N-1)c_0+2R_1+C_{R_1}]\sqrt w+2\,,
+\end{equation*}
+where the last two units allow the end phases. Take $N$ sufficiently large also that this is at most $-F\sqrt n$ by $n/w\leq C N$. This proves \eqref{eq:lowpair}.
+
+\begin{proof}[Proof of Proposition~\ref{pr:masslow}]
+Discard the offsets as in \eqref{eq:trunc}, at cost $O(t^{-2})$ in the mass. Apply \eqref{eq:lowpair} with window parameter $2B$ and $F=R+1$ to the pair attaining both centering minima. Since its value is $m_*+E_{0,t}(l,k)$, we have $F_m(t)\leq1-c_1$ for some $c_1>0$ depending on $B,R$. For every fixed $L$ the windows at $u=t+L\sqrt n$ still lie within $C B w(u;p)$ of the corresponding centers with $C$ independent of $L$ for $t$ sufficiently large depending on $L$. The new central level is $m_*+rL\sqrt n$. Thus taking $L$ sufficiently large, then $t$ large, gives $F_m(u)\geq1-c_1/2$ by the uniform lower bound on charges \eqref{eq:diameter}. Since $\log F_m$ is concave,
+\begin{equation*}
+ \log F_m(t)-\log F_m(t-1)
+ \geq\frac{1}{L\sqrt n}\log\left(\frac{1-c_1/2}{1-c_1}\right)\,.
+\end{equation*}
+By \eqref{eq:massearly} the value $F_m(t-1)$ is bounded below by a positive constant. Hence $F_m(t)-F_m(t-1)\geq c_{B,R}/\sqrt n$. The insertion comparison \eqref{eq:insert} and \eqref{eq:massdiff} give the claim after allowing the discarded error.
+\end{proof}
+
+\subsection{Conditioning on a value}
+We need control on both halves of the word after fixing an exact integer value of its minimum.
+
+\begin{cor}\label{co:half}
+In the setting of Proposition~\ref{pr:masslow}, if an event $G$ depends only on the opportunities in one of the two halves of the word, then
+\begin{equation}\label{eq:half}
+ \Prob(G\mid V=m)\leq C_{B,R}\Prob(G)^{1/2}\,.
+\end{equation}
+For every $\epsilon,\xi>0$ there is $\nu>0$ depending on $B,R,\epsilon,\xi$ with the following property for all sufficiently large $t$. If the input and output lists lie in subwindows of radii at most $\nu n$ within the two original windows, then with conditional probability at least $1-\epsilon$ given $V=m$,
+\begin{equation}\label{eq:prescribe}
+ |E_{0,t}(l,k)-(m-m_*)|\leq\xi\sqrt n
+\end{equation}
+for all site pairs in the two subwindows, including sites absent from the lists.
+\end{cor}
+
+\begin{proof}
+Bin midpoint stations by $b=\lfloor(j-vt/2)/n\rfloor$. If a minimizing path uses bin $b$ and $V=m$, then the value $V_b$ computed with the midpoint restricted to that bin is $m$. Conditional on either half, composition gives offsets for the calculation of $V_b$ in the other half. For example the input offset at a site $i$ in the bin after observing the first half is $\min_l(a_l+C_{0,t/2}(l,i))$. Omit infinite terms, with an empty list making the event impossible. Since $w(t/2;p)\asymp n$, the windows for the remaining computation fit a parameter $C(B+|b|+2)$. Thus by \eqref{eq:mass},
+\begin{equation}\label{eq:halfjoint}
+ \Prob(G,\ V_b=m)\leq C_B n^{-1/2}(1+|b|)^{H_0}\Prob(G)\,.
+\end{equation}
+On $V_b=m$, the two charges along some path through this bin sum to at most $R\sqrt n$, since both adjusted offsets are at least their minima. But by \eqref{eq:diameter} the charge in units of $\sqrt n$ of each half is at least $c|b|-X_i$ with $X_i$ satisfying \eqref{eq:se} and depending just on that half. Use the original input window for the first and the final window for the second, absorbing fixed constants depending on $B$. Hence at large $|b|$ at least one $X_i$ is at least $c'|b|$. Apply \eqref{eq:halfjoint} with each of these events, to obtain $\Prob(V_b=m)\leq C_{B,R}n^{-1/2}\exp(-c|b|^\beta)$ for all $b$ after adjusting constants. Take the geometric mean with \eqref{eq:halfjoint} for the given event, sum over $b$ and divide by \eqref{eq:masslow}. This proves \eqref{eq:half}.
+
+Use \eqref{eq:half} for the half-interval bounds \eqref{eq:diameter}, \eqref{eq:Kbound} and \eqref{eq:Kmod}. First use a fixed midpoint departure nearest $vt/2$ to bound every full cost between the two original windows above by $C\sqrt n$ in charged units, except with conditional probability at most $\epsilon/4$. The lower bounds $c|b|-X_i$ then force all minimizing midpoints for every such pair into a fixed larger window about $vt/2$, except with total conditional probability at most $\epsilon/2$, by taking the window sufficiently large. On this larger compact set impose the spatial moduli in both halves with remaining error at most $\epsilon/2$. Compare two full costs by using a minimizing midpoint for the first as a candidate for the second and then exchanging roles. For endpoints in the two subwindows their difference is at most $C\sqrt n(4\nu+3/n)^\alpha$ for fixed $0<\alpha<1/2$, with $C$ independent of $\nu$. On $V=m$ the number $m-m_*$ lies between the least and largest charge in these subwindows by nonnegativity of offset excesses and testing the pair attaining $A,D$. Taking $\nu$ sufficiently small and then $t$ large proves \eqref{eq:prescribe}.
+\end{proof}
+
+\subsection{A minimum in the interior of a tube}
+Let $D_2>\theta_0>0$ and restrict the extended paths in \eqref{eq:V} to $|j-c_0-vu|\leq D_2 n$ for $0\leq u\leq t$, with $c_0\in\R$. Use arbitrary nonempty finite lists with integer offsets, fixed independently of the clocks in this tube. Terms outside it have infinite cost. Let $V_{\rm tube}$ be the restricted value. An interior attainment means that some path attaining the finite value stays in the smaller tube with $D_2$ replaced by $D_2-\theta_0$, including throughout voluntary walks.
+
+\begin{lemma}\label{le:tubemass}
+For all sufficiently large $t$ and all integers $m$,
+\begin{equation}\label{eq:tubemass}
+ \Prob\{V_{\rm tube}=m,\ \text{interior attainment}\}
+ \leq C/\sqrt n\,,
+\end{equation}
+with constants uniform given an upper bound on $D_2$ and a positive lower bound on $\theta_0$.
+\end{lemma}
+
+\begin{proof}
+Fix the data. In successive disjoint intervals of durations $h_i=t2^{-i}$, $1\leq i\leq J=\lfloor(\log_2 t)/2\rfloor$, use the original clocks in the tube and supply independent fresh exterior clocks for each interval. Thus we have an independent full word on each such interval. With $w_i=w(h_i;p)$,
+\begin{equation*}
+ c 2^{\eta i}\leq n/w_i\leq C 2^i
+\end{equation*}
+by \eqref{eq:growth}. Call interval $i$ successful if the full costs there between all endpoints within the smaller tube at its cuts agree with the corresponding costs restricted to the original tube. This event uses just its full word.
+
+The failure probability is at most $C_q 2^{-qi}$ for every $q$. Indeed as for \eqref{eq:restrict}, run stationary bounding paths from departures nearest the lines at offsets $\pm(D_2-\theta_0/2)n$ from the center at the end of this interval. By \eqref{eq:stat-local} they stay within $\theta_0 n/4$ of those lines throughout except with probability $C\exp(-c(n/w_i)^\beta)$. They then enclose the tested endpoints within the tube with a strict margin, so the same splicing proves equality. Infinite costs agree automatically.
+
+Further restrict the calculation of $V_{\rm tube}$ to the smaller windows at the two ends of interval $i$. Under the tested event its value is still $m$, and on success this holds when using the full costs on that interval. Condition on all clocks outside this full word in the experiment, including the added clocks at other steps. The two outside portions of the tube calculation now provide fixed offsets at the cuts. If either list of finite offsets is empty the event is impossible. Otherwise \eqref{eq:mass} bounds the conditional probability of the full-word value $m$ by
+\begin{equation*}
+ C(1+n/w_i)^{H_0}/\sqrt{w_i}\leq C' 2^{(H_0+1)i}/\sqrt n\,.
+\end{equation*}
+Sum on the first successful interval. At $i\geq2$ the preceding failure is measurable in the conditioned data, giving an additional factor $C_q 2^{-q(i-1)}$. For no success use the failure bound at $J$. Taking $q>H_0+3$ and using $n\leq C t$ proves \eqref{eq:tubemass}. If the data use the actual exterior clocks, the auxiliary exterior clocks are still drawn independently after conditioning on the data.
+\end{proof}

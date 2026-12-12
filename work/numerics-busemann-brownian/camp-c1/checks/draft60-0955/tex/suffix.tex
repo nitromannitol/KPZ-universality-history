@@ -1,0 +1,194 @@
+\section{The outgoing paths and the adjusted integer}\label{sec:suffix}
+
+We now work in each history separately on the interval from $s_1$ to the top of the box at $2T$. Our first aim is to make the actual selected paths pass through $J_L\cup J_R$ and remain on one side each. Then one prescribed integer in a single interval will give the exact adjusted difference when the two groups win at different terminals.
+
+\subsection{Layout of the two sides}
+Use the notation from Section~\ref{sec:prefix}, including the times relative to $u_c$. Abbreviate $B=B_{\rm pre}$, so $B\geq100$ and $B_0,D<B/50$. Put $L_2=L_1+1$ with $L_1$ as in Proposition~\ref{pr:witness}. Take $0<g_0<\min(1/16,Z b_-/10)$ and a large fixed integer $N$. Define
+\begin{equation*}
+ z^{(j)}=(1-j/N)z_T+(j/N)L_2\qquad(0\leq j\leq N)\,.
+\end{equation*}
+Use $N+1$ double pulses at the pairs of centers $-z^{(j)},z^{(j)}$, with the same duration $\tau_0$ and radius $\alpha$ as in Section~\ref{sec:prefix}. Start the first pulse at $s_1$ and end the last at $2T$. The $N$ time intervals between consecutive pulses, called \textbf{links}, have common duration
+\begin{equation}\label{eq:linktime}
+ s=\frac{2T-s_1-(N+1)\tau_0}{N}\,,\qquad T/N\leq s\leq 2T/N\,,
+\end{equation}
+taking $M$ large enough in \eqref{eq:pulsetime} after choosing $N$. Write $\Lambda=w/w(s;p)$, so $cN^\eta\leq\Lambda\leq C N^{1-\zeta}$.
+
+On link $j$, $1\leq j\leq N$, use tubes of radius $g_0$ centered at $-z^{(j-1)},z^{(j-1)}$. At the two cuts of the link take windows of radius $2\alpha$ around the corresponding centers of the adjacent pulses. The displacement of a center across the link on a given side is at most $L_2/N$, hence at most $1/\Lambda$ for large $N$ by the upper power bound. These are the geometric conditions of Lemma~\ref{le:link} for fixed parameters, on taking $\alpha$ sufficiently small after $N$. The two tubes on each link are disjoint and, along with all the pulse tubes, in $|x|\leq D$. At either cut the window contains the whole corresponding end of the pulse tube, accounting for rounding. See Figure~\ref{fig:outgoing}. The two starting windows are $J_L,J_R$. All sites in the last left pulse tube at the top are strictly left of the witness site $x_F$, and all those in the last right pulse tube are strictly right of $x_G$ by the margin of one in $L_2$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.79cm,>=Latex,font=\small,line cap=round,line join=round]
+\foreach \y/\txt in {0/{s_1},6.36/{2T}}{
+ \draw[ink!60] (0,\y)--(10,\y);
+ \node[left,ink] at (0,\y) {$\txt$};
+}
+\foreach \side in {-1,1}{
+ \foreach \j in {0,1,2,3}{
+  \pgfmathsetmacro{\cx}{5+\side*(1.54+.41*\j)}
+  \pgfmathsetmacro{\yy}{1.5*\j}
+  \filldraw[fill=teal!7,draw=teal!70] (\cx-.66,\yy+.36) rectangle (\cx+.66,\yy+1.5);
+  \draw[teal,densely dashed] (\cx,\yy+.36)--(\cx,\yy+1.5);
+  \draw[ink,line width=.9pt] (\cx,\yy+.36)--(\cx-.1*\side,\yy+.61)--(\cx+.13*\side,\yy+.80)--(\cx+.19*\side,\yy+1.11)--(\cx+.41*\side,\yy+1.5);
+ }
+ \foreach \j in {0,1,2,3,4}{
+  \pgfmathsetmacro{\cx}{5+\side*(1.54+.41*\j)}
+  \pgfmathsetmacro{\yy}{1.5*\j}
+  \filldraw[fill=rust!14,draw=rust] (\cx-.155,\yy) rectangle (\cx+.155,\yy+.36);
+  \draw[ink,line width=.9pt] (\cx,\yy)--(\cx+.065*\side,\yy+.15)--(\cx,\yy+.36);
+ }
+}
+\node[below,ink] at (3.46,-.05) {$J_L$};
+\node[below,ink] at (6.54,-.05) {$J_R$};
+\foreach \x/\txt in {1.82/{-L_2},8.18/{L_2},4.5/{x_F},5.5/{x_G}}{
+ \fill[ink] (\x,6.36) circle (1.5pt);
+ \node[above,ink] at (\x,6.42) {$\txt$};
+}
+\node[teal] at (5,3.92) {link};
+\draw[teal,->] (4.42,3.93)--(3.14,3.93);
+\node[rust] at (5,1.68) {pulse};
+\draw[rust,->] (5.55,1.68)--(6.67,1.68);
+\end{tikzpicture}
+\caption{The two sides of the outgoing calculation, with four links shown schematically. Link tubes enclose both adjacent pulse ends on their side. The last pulses give exits beyond the two old sites.}\label{fig:outgoing}
+\end{figure}
+
+Require the following conditions, whose probabilities we estimate below.
+\begin{enumerate}
+\item At each pulse use \eqref{eq:pulseprice}--\eqref{eq:visits} with $\kappa=1/(N+1)$, $\gamma\leq N^{-3}$ and $R\geq2$. Denote the two free minima by $f^+_{j,L},f^+_{j,R}$ and put
+\begin{equation*}
+ Q=\sum_{j=0}^N f^+_{j,L}\,.
+\end{equation*}
+\item On each link require \eqref{eq:linkdiam}, and on every pair in the windows of the same side require equality of the full and corresponding restricted minima, with absolute charge in \eqref{eq:localunits} at most $20B/N$. Choose $N$ so large that \eqref{eq:linkdiam} makes every connection to the opposite window, or to the correct window but leaving the tube, cost more than $200B$. Indeed each such path has diameter at least $g_0/2$ and bounded initial position, while the positive coefficient tends to infinity.
+\end{enumerate}
+Take also $\alpha\leq1/(N+1)$ and $N$ large enough to have diameter coefficient at least one in \eqref{eq:linkdiam} and
+\begin{equation*}
+ (2N+1)N^{-3}<\min(b_\circ/4,1/(D+1))\,.
+\end{equation*}
+
+For each side $\iota=L,R$ the \textbf{restricted calculation} uses extended paths from sites in the corresponding first pulse tube at $s_1$ through the top, confined to the pulse and link tubes of that side in succession. The sites at each cut between a pulse and a link range over the end of the pulse tube there. Use the actual extended costs from the top to the terminal, fixed by the exterior. All these costs are integers before charging.
+
+\subsection{The selected paths}
+\begin{prop}\label{pr:routes}
+Suppose the conclusions of Proposition~\ref{pr:prefix} and Corollary~\ref{co:prefix} and the conditions on the outgoing intervals hold. For all sufficiently large $F_0$ after $N$, the actual selected paths to $F,G$ from $s_1$ through the top belong to the restricted calculations, each on one side throughout.
+\end{prop}
+
+\begin{proof}
+For a path to $Y=F,G$ with its starting height use the normalized value obtained by subtracting the witness terminal height $H_Y^{\rm old}$ and dividing by $\sqrt w$. For a candidate using the new height at $s_1$, a path through the top and the minimizing continuation, this value equals $\widehat H$ at its input plus the charges in the box from $s_1$ to the top and the price $R_Y$ at its exit. Use either side, all its free minima and optimal connections between them in the corresponding link tubes. By \eqref{eq:preheight}, \eqref{eq:oldbound}, the total charge allowance $20B$ on the links and the total mismatch at most one, this gives an upper bound
+\begin{equation}\label{eq:routeup}
+ P_*+Q+25B\,.
+\end{equation}
+It is negative for $F_0$ large. A path avoiding the box has nonnegative normalized value. For other paths it suffices to bound the portion in \eqref{eq:firstlast}.
+
+Divide that portion at $s_1$ if traversed. On its prefix part use \eqref{eq:preis}. On the suffix use the same convention for a used pulse as in \eqref{eq:preused}. Here again a partial pulse with an interior cut must have the cut at a lateral face since $s_1$ is the start of a pulse and $2T$ is the last end. Thus a piece of an unused pulse has charge at least $d(\pi)-1-N^{-3}|x_0(\pi)|$ by \eqref{eq:avoids}--\eqref{eq:visits}, and a used pulse contributes at least $f^+_{j,\iota}-2\alpha+d(\pi)$ on its piece. Use \eqref{eq:linkdiam} on every link portion, taking $K_N<\infty$ bounding its constant loss uniformly over \eqref{eq:linktime}, independently of $F_0,\alpha,M$. Omitted time intervals contribute zero.
+
+In \eqref{eq:addlower} include the possible prefix diameter with coefficient $b_\circ/2$ and no position loss there. The path starts at a contact in $|x|\leq D+1$, and the sum of remaining position coefficients is at most $(2N+1)N^{-3}$. With $J$ the set of used suffix pulses and $\iota(j)$ the side used there, \eqref{eq:firstlast} and \eqref{eq:oldbound} now bound the whole normalized value below by
+\begin{equation}\label{eq:routelow}
+ P_*+\sum_{j\in J}f^+_{j,\iota(j)}
+       - B-2B_0-4(N+1)-N K_N-2\,.
+\end{equation}
+This also covers an empty prefix or suffix part since $P_*<0$. If a pulse is missing from $J$, then the sum is at least $Q+F_0-1$. Choose $F_0>100B+10(N+1)(1+K_N)$. The lower bound would exceed \eqref{eq:routeup}, so every winning path uses every suffix pulse.
+
+Thus the path lies in $J_L\cup J_R$ at $s_1$ and exits through one of the final pulse tubes at the top. Use those cuts directly now. A link switching sides or leaving its designated tube costs more than $200B$, and on every other link the charge is at least $-20B/N$ by its endpoints. One such expensive link would give a lower bound
+\begin{equation*}
+ P_*-B+Q-1+200B-20B-B_0>P_*+Q+25B
+\end{equation*}
+by \eqref{eq:preheight}, the free minima and \eqref{eq:oldbound}. This is impossible by \eqref{eq:routeup}.
+\end{proof}
+
+\subsection{The adjusted integer}
+Use the lists $r_\ell$ of Corollary~\ref{co:prefix} as input offsets. Write $A_{\iota,Y}$ for the resulting integer minimum in the restricted calculation from side $\iota$ to $Y$. These numbers are finite by the candidates using all the free minima and the finite costs at all exits. Put
+\begin{equation*}
+ a_\iota=A_{\iota,F}\,,\qquad b_\iota=A_{\iota,G}\,.
+\end{equation*}
+They use only the lists, suffix clocks and fixed exterior. Under the hypotheses of Proposition~\ref{pr:routes} with the indicated gain, \eqref{eq:twogroups} now holds in the new completion,
+\begin{equation}\label{eq:newgroups}
+ H_F^{\rm new}=\min(U+a_L,V+a_R)\,,\qquad
+ H_G^{\rm new}=\min(U+b_L,V+b_R)\,.
+\end{equation}
+Indeed each candidate bounds the actual height above, and the proposition puts the selected raw path among those candidates with its own minimizing continuation. In a tie there is an extended minimizing input at $s_1$ from each tied group. The true selected ancestor is last among all extended minimizing inputs by Section~\ref{sec:word}. Since it is in one of these groups and the cross comparison is uniform by Corollary~\ref{co:prefix}, the later group wins. Distinct selected groups transmit their order, and in this case $F$ uses the left group and $G$ the right by preservation of physical order.
+
+Within a side the allowed paths up to the top are the same for the two destinations. Each left exit has difference $\Delta$ at most $z$ by \eqref{eq:exitineq}, and each right exit has difference at least $z+1$. Apply these inequalities before minimizing the costs on each side. This gives
+\begin{equation}\label{eq:sidegap}
+ a_L-b_L\leq z<a_R-b_R\,.
+\end{equation}
+When the same group wins both evaluations, the paths have already met by $h+\tau_0$ going backwards, too late in physical time for a meeting in the cell. With distinct groups the meeting test in every descendant $d$ is that of the reference pair, and $\chi=\chi_0$. Hence \eqref{eq:halfopen} applied to \eqref{eq:newgroups} and \eqref{eq:sidegap} gives the equivalence
+\begin{equation}\label{eq:agree}
+ \{\text{actual meeting in }d,\ Z^\#=z\}
+ \quad\Longleftrightarrow\quad
+ \{\text{reference meeting in }d,\ m^\circ=z-a_L+b_R\}\,,
+\end{equation}
+with $\chi=\chi_0$ on success. In particular no additional test of a priority at integer ties is required.
+
+\subsection{Assigning the integer}
+Take just two prescribed integer lists satisfying \eqref{eq:prelist}, independently of the suffix clocks to be sampled. Use the same restricted calculations with these lists, whether or not there is a corresponding realization of the hidden clocks. The witness has been fixed for this history. For each history let
+\begin{equation}\label{eq:integers}
+ \cI_*=\{m\in\Z: |m-\lambda(j_R-j_L)|\leq(2B+1)\sqrt w\}\,.
+\end{equation}
+
+\begin{prop}\label{pr:integer}
+One can choose the parameters of Proposition~\ref{pr:samplepre} and of the suffix and add tests on the histories discarding at most each prescribed small fraction of levels except with probability $O(n^{-1})$, with the following property. For almost every passing history, every pair of the indicated lists and every $m\in\cI_*$, there is a measure $\nu_m$ on the suffix clocks of the box after $s_1$, dominated by their product law, of mass between $c_1/\sqrt w$ and $C_1/\sqrt w$. It is carried on the suffix conditions of Proposition~\ref{pr:routes} and
+\begin{equation}\label{eq:assign}
+ z-a_L+b_R=m\,.
+\end{equation}
+The constants are uniform in the lists, $m$, $i$ and $n\leq k\leq n^2$. For given lists the measures have disjoint carrying events at different integers. They can be chosen measurably in the lists at each fixed history.
+\end{prop}
+
+\begin{proof}
+We separate the costs in the required difference. With $t_1=u_c+s_1$ the original time, put
+\begin{equation}\label{eq:barA}
+ \bar A_{\iota,Y}=
+ \frac{A_{\iota,Y}-H_Y^{\rm old}+h_{\rm pin}+r t_1-\lambda j_\iota}{\sqrt w}\,.
+\end{equation}
+This is a minimum of path sums with input term $(r_\ell+\lambda(j(\ell)-j_\iota))/\sqrt w$, charges on the pulse and link portions, and term $R_Y$ at the exit. The station terms telescope to $-\lambda j_\iota$ and the time terms to $r t_1$ before division. Thus the required equation \eqref{eq:assign} is
+\begin{equation}\label{eq:adjustreq}
+ \bar A_{L,F}-\bar A_{R,G}
+ =d_{\rm req}=\frac{z-m-(H_F^{\rm old}-H_G^{\rm old})-\lambda(j_L-j_R)}{\sqrt w}\,.
+\end{equation}
+Since $H_F^{\rm old}-H_G^{\rm old}\in\{z,z+1\}$, we have $|d_{\rm req}|\leq2B+2$ by \eqref{eq:integers}.
+
+Expose the $N+1$ suffix pulses with the stated conditions, accounting for their probability below. Compute $A^0_{\iota,Y}$ by the charged calculation of \eqref{eq:barA}, replacing all link matrices in charged units by the constant zero. This allows every pair of the prescribed sites at the two cuts of a link. Thus each pulse can be minimized independently apart from the first and last endpoint terms, bounded by \eqref{eq:prelist} and \eqref{eq:oldbound}. In particular
+\begin{equation*}
+ \left|A^0_{\iota,Y}-\sum_{j=0}^N f^+_{j,\iota}\right|\leq 2B+B_0\,.
+\end{equation*}
+Use the total mismatch at most one and set
+\begin{equation}\label{eq:adjustd}
+ d_*=d_{\rm req}-(A^0_{L,F}-A^0_{R,G})\,,\qquad |d_*|\leq12B\,.
+\end{equation}
+
+We spread this adjustment over the $N$ links. Set $\xi=N^{-3}$. Apply Lemma~\ref{le:link} on links $1,\ldots,N-1$ with ordinary prescriptions. Prescribe $d_*/N$ in the units \eqref{eq:localunits} in each left tube and zero in each right tube. Thus in \eqref{eq:linkcost} the first level is $y=d_*\sqrt w/N$, with
+\begin{equation*}
+ |y|/\sqrt{w(s;p)}\leq12B\sqrt\Lambda/N\leq1
+\end{equation*}
+for sufficiently large $N$. The tolerance $\xi$ there gives error at most $N^{-3}$ in the larger units, since $\Lambda\geq1$. The tested costs are finite and agree with the restricted costs. On the last link take the right tube with the ordinary prescription of zero.
+
+Given the last right tube, $b_R$ is now known. In the left calculation for $F$ use the ordinary integer costs, leaving the last link matrix as a variable. All earlier parts give integer offsets at the cut sites at its input and all later parts give integer offsets at the output sites by taking the respective minima. Omit sites with infinite offsets. The two finite lists are nonempty by attainment of the free minima, the preceding finite link values and the finite continuation costs at the exits. Then $a_L=V^{\rm loc}$ on this link, with target integer
+\begin{equation*}
+ m_{\rm last}=z-m+b_R\,.
+\end{equation*}
+Let $m_*$ be the centering \eqref{eq:Vcenter} for these offsets. Replacing just this last left link by zero in charged units in $\bar A_{L,F}$ gives
+\begin{equation*}
+ \frac{m_*-H_F^{\rm old}+h_{\rm pin}+r t_1-\lambda j_L}{\sqrt w}\,.
+\end{equation*}
+Indeed the corresponding entry in ordinary units from site $\ell$ to $k'$ would be $rs+\lambda(j(\ell)-j(k'))$, giving exactly the two separate minima in \eqref{eq:Vcenter}.
+
+Perturbing all entries on a link by at most $a'$ changes every finite sum through that link and its minimum by at most $a'$, independently of changes of minimizing sites. Infinite pulse entries can be kept infinite in this calculation. Thus with the last left link still zero the normalized difference in \eqref{eq:adjustreq} is within $(2N-1)N^{-3}$ of
+\begin{equation*}
+ A^0_{L,F}-A^0_{R,G}+(N-1)d_*/N\,.
+\end{equation*}
+The remaining amount needed to reach $d_{\rm req}$ is $(m_{\rm last}-m_*)/\sqrt w$ by the centering calculation and \eqref{eq:adjustreq}. By \eqref{eq:adjustd} this yields
+\begin{equation}\label{eq:last}
+ \left|\frac{m_{\rm last}-m_*}{\sqrt w}-\frac{d_*}{N}\right|\leq 2N^{-2}\,.
+\end{equation}
+This argument with restricted costs needs only the local prescription on the last right tube once the previous links have succeeded.
+
+It follows that $|m_{\rm last}-m_*|\leq2\sqrt{w(s;p)}$ for sufficiently large $N$. Use the exact prescription of Lemma~\ref{le:link} on the last left tube with tolerance $\xi$. The allowed dependence on the last right tube covers the choice of the target. By \eqref{eq:last} every tested last left charge in the larger units has absolute value at most
+\begin{equation*}
+ 12B/N+2N^{-2}+N^{-3}<20B/N\,.
+\end{equation*}
+All other entries on the link windows of each side obey the same required bound. This gives \eqref{eq:assign} together with the demanded cost and diameter estimates.
+
+We verify the simultaneous choices and probability bounds. First fix the constants through $B,\theta$ in Section~\ref{sec:prefix}, including the small exterior error tolerances there. Choose $N$ large for all deterministic comparisons above and for Lemma~\ref{le:link} with duration parameters $1,2$, the fixed $g_0,L_2$, displacement parameter one and central level parameter two. All these bounds are uniform over \eqref{eq:linktime}. The union of the exterior exceptions on the links at a deterministic cell has probability at most $C N^{-9}$, independently of $\xi$ and the final window radii. Its times lie in \eqref{eq:away} with $b_1=\epsilon_t$ and $B_1=2$. Choose $N$ large enough also for the assigned loss fraction in this test.
+
+Now set $\xi=N^{-3}$ and take $\alpha$ sufficiently small for the prefix, the pulse and tube geometry and the endpoint windows of Lemma~\ref{le:link}. For the latter, $2\alpha\Lambda$ can be made smaller than the required fixed threshold uniformly since $\Lambda\leq C N^{1-\zeta}$. Take $F_0$ larger than the thresholds in the prefix and in the comparison of \eqref{eq:routeup} and \eqref{eq:routelow}. Take $M$ sufficiently large for all pulses, their duration requirements including \eqref{eq:linktime} and the remaining exterior tests. In particular the number of suffix pulses is fixed, so their exterior failures can be made small enough in total for the loss fraction in \eqref{eq:away}, with the same time bounds. The intervals at each cell are determined before sampling clocks. These tests involve only the coarse observation, and the loss bound follows by adding the indicated fractions.
+
+At a passing history restrict the suffix law first to the pulse events, retaining a uniformly positive mass by independence and Lemma~\ref{le:pulse}. Given the pulses, take the dominated measures of Lemma~\ref{le:link} successively for the independent links. These have uniformly positive lower masses except for the last link, with lower and upper masses of order $1/\sqrt{w(s;p)}$. At fixed $N$, $w(s;p)\asymp w$. Thus the integrated measure $\nu_m$ has the claimed bounds. Successive domination gives domination by the original product law, also after forgetting all auxiliary clocks. The choices are measurable by the conditional construction on events of positive mass with given lists and targets. The lists at the start take only countably many values for a fixed history. For each such choice the equation \eqref{eq:assign} determines just one $m$ from the actual suffix clocks, proving disjointness.
+\end{proof}

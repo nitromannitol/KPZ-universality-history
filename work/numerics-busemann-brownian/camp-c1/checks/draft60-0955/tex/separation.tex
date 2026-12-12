@@ -1,0 +1,145 @@
+\section{Separation of disjoint paths}\label{sec:separation}
+
+Fix $B\geq1$, take a word of duration $T$ with $n=w(T;p)$, and measure positions in units of $n$ about the characteristic line as in Section~\ref{sec:limit}. Use the dyadic time mesh of step $2^{-J}$ in $[0,1]$. Two paths are close on this mesh when their positions differ by at most $2^{-J}$ there, including the endpoints. Let $\cF_T(B,J)$ be the event that two disjoint raw paths in the word, each with both endpoints in $[-B,B]$ and charged cost at most $B\sqrt n$, are close on this mesh. Let $\cE_T(B,J)$ be the event with the same bounds on positions, charges and closeness for an extended path in each of two independent words, without disjointness.
+
+\begin{prop}\label{pr:separation}
+For every fixed $B$,
+\begin{equation}\label{eq:separation}
+ \lim_{J\to\infty}\limsup_{T\to\infty}\Prob(\cF_T(B,J))
+ \leq\lim_{J\to\infty}\limsup_{T\to\infty}\Prob(\cE_T(B,J))=0\,.
+\end{equation}
+\end{prop}
+
+Indeed for prescribed lists of sites at the mesh times, both the proximity relation and the endpoint windows are deterministic. There are finitely many lists since station indices cannot decrease. Lemma~\ref{le:clock-BK} on coupled requirements gives the probability comparison before taking limits. We prove the assertion for the independent words, starting with the paths in Section~\ref{sec:limit}.
+
+\subsection{Repeated meetings}
+For a limiting kernel we first show that, almost surely for every dyadic interval $[a_0,b_0]$, two minimizing paths on this interval that agree on no interval of positive length meet at most six times. In fact at most five components of the open set where the paths differ can have meetings at both ends.
+
+Prescribe six dyadic times $s_1<\cdots<s_6$ strictly inside $[a_0,b_0]$. For small $h=2^{-j}$ let $t_i=s_i+h$ so the six closed intervals are strictly separated and interior. For each $i$ take two intervals $I_i,J_i$ of common rational radius $\delta>0$ with rational centers at distance at least $10\delta$. At endpoints $x,y$ consider the minimum $V_0(x,y)$ of the sum in \eqref{eq:limitpath} on the partition
+\begin{equation*}
+ a_0,s_1,t_1,\ldots,s_6,t_6,b_0\,,
+\end{equation*}
+with both positions at $s_i,t_i$ required to lie in $I_i$. Let $V_i$ be the value with just the $i$th pair changed to $J_i$. The minima are continuous in $x,y$ by compactness and continuity. For fixed $B$ we estimate the probability of the event
+\begin{equation}\label{eq:sixties}
+ V_0(x,y)=V_1(x,y)=\cdots=V_6(x,y)
+ \qquad\text{for some }|x|,|y|\leq B\,.
+\end{equation}
+
+In the product experiment of \eqref{eq:limitcouple} for these six intervals this probability is zero. Condition on all kernels on the gaps in the partition, and the six restrictions to $I_i^2$. Then $V_0$ is fixed. Each $V_i$ at a given pair of endpoints has the form in \eqref{eq:limitmass} for the independent restriction to $J_i^2$. The two offsets are the minima on the portions before $s_i$ and after $t_i$ with the remaining constraints, continuous functions of the respective positions there. Thus the six alternatives are conditionally independent at fixed endpoints.
+
+Require that the first and last gap kernels have spatial H\"older constants of exponent $2/5$ at most $R$ on the relevant compact sets. This event belongs to the conditioning data and its probability tends to one as $R\to\infty$. It controls the endpoint moduli of all seven minima by fixing the intermediate positions. For an endpoint grid of spacing at most $e$ and size $O_B(e^{-2})$, equality in \eqref{eq:sixties} would give a grid point where all six differences from $V_0$ have magnitude at most $4R e^{2/5}$. By \eqref{eq:limitmass} the conditional probability is at most
+\begin{equation*}
+ C_B e^{-2}(C' R e^{2/5})^6\,,
+\end{equation*}
+where $C'$ may depend on the fixed local tests. Let $e\downarrow0$ first at fixed $h$ and then $R\to\infty$. By \eqref{eq:limitcouple} the original probability of \eqref{eq:sixties} therefore tends to zero as $h\downarrow0$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=0.77cm,>=Latex,font=\small,line join=round,line cap=round]
+\fill[ink!4] (2.70,-1.65) rectangle (3.22,1.72);
+\draw[ink!60,->] (0,-1.82)--(8.98,-1.82) node[below right] {time};
+\foreach \x/\lab in {1/u,2.7/s_i,3.22/t_i,5/v}{
+ \draw[ink!32,dashed] (\x,-1.82)--(\x,1.70);
+ \node[below,ink] at (\x,-1.82) {$\lab$};
+}
+\draw[teal,very thick] (0,.9)--(.5,.36)--(1,0)--(1.62,.49)--(2.12,1)--(2.7,1.22)--(3.22,1.14)--(4.10,.56)--(5,0)--(5.63,.56)--(6.3,.86)--(7.1,.57)--(7.66,.02)--(8.55,.73);
+\draw[rust,very thick] (0,-.67)--(.38,-.36)--(1,0)--(1.51,-.42)--(2.16,-.91)--(2.7,-1.16)--(3.22,-1.06)--(4.18,-.53)--(5,0)--(5.60,-.58)--(6.2,-.95)--(6.91,-.75)--(7.66,.02)--(8.55,-.95);
+\draw[teal] (2.70,.98) rectangle (3.22,1.36);
+\draw[rust] (2.70,-1.30) rectangle (3.22,-.92);
+\node[teal,above] at (2.96,1.41) {$I_i$};
+\node[rust,right] at (3.32,-1.33) {$J_i$};
+\node[teal,right] at (8.55,.73) {$f$};
+\node[rust,right] at (8.55,-.95) {$g$};
+\foreach \x/\y in {1/0,5/0,7.66/.02} \fill[ink] (\x,\y) circle (2pt);
+\end{tikzpicture}
+\caption{One component between meetings at $u,v$. Switching the two intermediate positions from $I_i$ to $J_i$ preserves the endpoint minimum.}\label{fig:meet}
+\end{figure}
+
+If two minimizing paths $f,g$ have six distinct separation components with meetings at both ends, choose $s_i$ strictly inside them and $I_i,J_i$ with $f(s_i),g(s_i)$ respectively in their interiors, as in Figure~\ref{fig:meet}. A common sufficiently small rational radius is possible. Take $B$ an integer bounding the endpoints of $f$. By continuity these choices work for all sufficiently small $h=2^{-j}$. The path $f$ attains $V_0$ at its endpoints. By the switching argument of Section~\ref{sec:limit}, the two cuts strictly inside each chosen component can be changed to the positions of $g$, still attaining the unrestricted minimum. Hence all the $V_i$ there agree. This is excluded by the preceding probability bound and countability of the choices. Seven meetings without a common interval would give such components in the six gaps, proving the assertion.
+
+\subsection{Disjoint paths in a limit}
+For every fixed dyadic interval $[s,t]$ of positive length $h$, every deterministic closed interval $J_0$ of length at most $\ell(h)/2$ and each $B<\infty$, we have
+\begin{equation}\label{eq:limitBK}
+ \Prob\left\{
+ \begin{array}{l}
+  k\text{ disjoint continuous paths in }[-B,B]\text{ on }[s,t]\\
+  \text{ending in }J_0\text{ and each of cost at most }\sqrt{\ell(h)}/2
+ \end{array}\right\}
+ \leq(1-b_2)^k\,,
+\end{equation}
+where $b_2$ is from \eqref{eq:fast}. Disjointness includes the endpoints.
+
+First require pairwise distances at least $\delta$ throughout, with $0<\delta<1$. Also require oscillations at time distance $d=2^{-j}$ or less at most $\delta/1000$. Subdivide $[s,t]$ into cells of length $d$, for $j$ sufficiently large. At each step use a deterministic grid of centers covering $[-B-1,B+1]$ to distance $\delta/1000$. In a discrete approximation test, at every step and for each center, whether all costs between positions in the two windows of radius $\delta/100$ about that center agree with their restrictions to the moving tube of radius $\delta/10$, in the units of Section~\ref{sec:limit}. The probability of some failure has upper limit as $T\to\infty$ at most
+\begin{equation}\label{eq:limitlocal}
+ C_{B,\delta,q}\,d^{-1}(\ell(d)/\delta)^q\,,
+\end{equation}
+for each $q\geq1$ and all sufficiently small fixed $d$. Indeed apply \eqref{eq:restrict} with width $w(Td;p)$ and the indicated radius ratios, allowing for one station of rounding. The number of centers per step is bounded in terms of $B,\delta$.
+
+In a coupling with locally uniform convergence take positions of witnessing paths at the cuts and round to nearest departure sites. For this fixed subdivision the sums converge to the partition sums, so each discrete sum of charges is at most $\sqrt{w(Th;p)}$ for all sufficiently large $T$. The terminal interval can be rounded outward within $w(Th;p)+1$ consecutive stations. Choose centers near the starting positions of the paths at each step. The endpoints lie in the indicated windows and the associated tubes are disjoint at that step. Tubes used at successive steps for distinct paths are also disjoint at their common cut, by the path oscillation bound.
+
+Thus the limiting event under these restrictions implies eventual existence of discrete lists with these sum, window and separation requirements, using just the unrestricted mesh fields. In the original discrete experiment, outside the failure in \eqref{eq:limitlocal}, attaining extended paths for the listed positions concatenate inside the tubes. The resulting paths are disjoint also through voluntary walks at cuts. Their probability is bounded by \eqref{eq:flat-BK} at duration $Th$. No coupled realizing words are required, since the event of existence of the lists uses only the fields. It follows that the probability with the two additional restrictions is bounded by $(1-b_2)^k$ plus \eqref{eq:limitlocal}. By \eqref{eq:limitwidth} the error tends to zero as $d\downarrow0$ for $q>1/\eta$. The oscillation requirement then disappears by continuity. Finally let $\delta\downarrow0$, since disjointness of a finite family on a compact time interval gives positive minimum separation. This proves \eqref{eq:limitBK}.
+
+Almost surely there is a finite bound on the number of mutually disjoint paths on a fixed dyadic interval $[a_0,b_0]$ in $[-B,B]$ each of cost at most $B$. Indeed for a proposed count $k$ take $R=k^{1/32}$ and a dyadic integer $L$ between $k^{1/4}$ and $2k^{1/4}$. Subdivide into $L$ equal intervals of length $h$. By \eqref{eq:limitwidth}, $\ell(h)\geq c_{a_0,b_0}/L$. Outside an event of vanishing probability every path portion in the window on a dyadic subinterval costs at least $-R$, by \eqref{eq:limitlarge}. On each path let $g$ count the subintervals of cost at most $\sqrt{\ell(h)}/2$. By additivity
+\begin{equation*}
+ (L-g)\sqrt{\ell(h)}/2-Rg\leq B\,,\qquad
+ g\geq c_{a_0,b_0,B}\sqrt L/R\,,
+\end{equation*}
+for large $k$. Some time step has at least $c k/(R\sqrt L)$ such disjoint portions. Cover its output range by at most $C L$ deterministic intervals of length $\ell(h)/2$. One of them contains the ends of at least $c' k/(R L^{3/2})\geq k^{1/2}$ of the portions, for large $k$. Apply \eqref{eq:limitBK} to the $O(L^2)$ choices to bound the probability by a quantity tending to zero. Take a countable intersection over the time intervals and integer bounds $B$.
+
+\subsection{Two independent limits}
+A prescribed continuous path $f$ has infinite cost almost surely on each dyadic interval $[a_0,b_0]$ of positive length in its domain. Use the partition with $L=2^j$ equal steps of length $h=(b_0-a_0)/L$, and put $s_i=a_0+ih$. For the constant $A$ of \eqref{eq:positive} the variables
+\begin{equation*}
+ X_i=\min\{A,\cK_{s_i,s_{i+1}}(f(s_i),f(s_{i+1}))/\sqrt{\ell(h)}\}\,,
+\end{equation*}
+are independent, have expectations at least $c$ and uniformly bounded second moments. Indeed at each fixed mesh approximate the positions by nearest departures in \eqref{eq:limitkernel}. The normalization converts to $\sqrt{w(Th;p)}$ in the discrete word. The one-sided clipping and the second moment bounds of Lemma~\ref{le:positive} give uniform integrability and the claimed estimates by passage to the limit. The constants are independent of $L$. By Chebyshev's inequality the original partition sum is at least $c L\sqrt{\ell(h)}/2$ with probability tending to one. This tends to infinity by \eqref{eq:limitwidth}, proving the assertion.
+
+\begin{lemma}\label{le:no-common}
+Two independent copies of a limiting kernel almost surely have no common continuous minimizing path on a dyadic interval of positive length.
+\end{lemma}
+
+\begin{proof}
+Fix a first sample satisfying the meeting and disjointness conclusions just proved. On a given dyadic interval $[a_0,b_0]$ consider its minimizing paths in $[-B,B]$. There is a finite list among them such that every one of these paths agrees with a member of the list on some interval of positive length. Otherwise choose successively an infinite sequence in which no pair agrees on such an interval. Each pair meets at most six times. Take seven strictly separated closed dyadic subintervals of positive length inside $[a_0,b_0]$. For each pair choose the first of these on which they are disjoint. There is an infinite subsequence with one common choice for all pairs. Indeed select a first member and keep an infinite set of later ones with the same choice against it, and repeat inside that set. Among the selected members retain those with a choice repeated infinitely often, using a single such choice. On that interval the restrictions are disjoint, and their costs are bounded above by the supremum of its kernel on $[-B,B]^2$ by minimization. This contradicts the finite bound on disjoint paths.
+
+In the other sample a common minimizing path would give finite cost to the restriction of one of the fixed finite list on a positive-length dyadic subinterval. The prescribed-path assertion shows that this section of the event has probability zero. The common-path event is measurable by the compact projection argument of Section~\ref{sec:limit}. Thus we can integrate these section probabilities without choosing a list measurably. Take the countable union over integer $B$ and dyadic intervals.
+\end{proof}
+
+\subsection{From near minima to bounded costs}
+Define $\cE_T^*(B,J)$ as for $\cE_T(B,J)$ except that we replace the cost bound on each path by its own endpoint minimum plus $2^{-J}\sqrt n$. Then
+\begin{equation}\label{eq:near}
+ \lim_{J\to\infty}\limsup_{T\to\infty}\Prob(\cE_T^*(B,J))=0\,.
+\end{equation}
+Indeed suppose that along $T,J\to\infty$ the probabilities are bounded below by a positive constant. Extract a joint limit of the two families \eqref{eq:limitkernel} as in Proposition~\ref{pr:dyadic}. The two limiting fields are independent with the same law. Include the indicator of the tested event and, on the event, one witnessing list of scaled positions at the mesh times for each word, using default zeros at the other dyadic times and on the complement. Such lists are measurable by finite search through sites between the endpoint stations and use of the minima between successive cuts. At each fixed dyadic time these positions are tight. The full endpoint minima in scaled units are bounded in probability uniformly on the windows by \eqref{eq:Kbound}. Thus \eqref{eq:diameter} with a bounded starting position confines the paths with arbitrarily high probability. Pass to a further subsequence including all these countably many variables.
+
+In an almost surely converging representation the limiting indicator is one with positive probability. There the lists agree at every dyadic time, since the tolerances vanish. For each fixed dyadic partition the sum of the costs through these positions in each sample is at most its endpoint minimum. Indeed for all large indices the partition is contained in the mesh, and for each portion the cost between its two positions is at most the actual cost. Changing the phases of its endpoints to departures costs at most two before scaling, and the same comparison holds for the full endpoint minimum. The tolerance and the finitely many phase errors vanish, and locally uniform convergence yields the stated inequalities simultaneously by countability. Lemma~\ref{le:limitpaths} extends this common list to a continuous path minimizing for both samples, contradicting Lemma~\ref{le:no-common}.
+
+\begin{proof}[Proof of Proposition~\ref{pr:separation}]
+We finish by subdividing a bounded-cost path into many pieces that are close to optimal for their own endpoints. Take a large fixed power of two $M$ and use $h=T/M$ and $w=w(h;p)$. For paths in the first word apply Lemma~\ref{le:variation} at $q=2$. Except with probability $C_B M^{-2}$ there are at most $\exp(C_1 M)$ allowed bin lists from \eqref{eq:variation}. On each such list at most $M/8$ steps have $|b_{i+1}-b_i|>A_1$ for some fixed large $A_1$. On the remaining steps, if the paths are within $w$ stations at the cuts, both have endpoints in the windows of radius $(A_1+4)w$ translated to the nearest station to $vih+b_i w$ at the step's beginning.
+
+Choose $\epsilon$ so $2e^{C_1}\sqrt\epsilon<1/2$. By \eqref{eq:near} fix $J_0$ so the probability of $\cE_h^*(A_1+4,J_0)$ is at most $\epsilon$ for all large $h$. Test this event in each of the specified steps at its translated windows. For every deterministic list the tests are independent since they involve disjoint time intervals in the two words. The probability that some list has at least $M/2$ such successes is bounded by
+\begin{equation}\label{eq:lists}
+ e^{C_1 M}\,2^M\epsilon^{M/2}\leq2^{-M}\,.
+\end{equation}
+
+For each path in the two words the total excess of the step costs over the separate step minima is at most $C_2\sqrt n$ outside an event of arbitrarily small probability, uniformly for paths of the required total cost. Indeed the sum of step minima is at least the full endpoint minimum by composition, whose negative part is bounded uniformly on the windows by \eqref{eq:diameter} with a tight prefactor. Hence at most $2 C_2 2^{J_0}\sqrt{n/w}\leq C C_2 2^{J_0}\sqrt M$ steps have excess above $2^{-J_0}\sqrt w$ for at least one path. Take $M$ sufficiently large after $C_2,J_0$ to make this at most $M/8$.
+
+For $J\geq\log_2 M+J_0$ the original mesh contains all the shorter test meshes. Also $2^{-J}n\leq2^{-J_0}w$ at all sufficiently large $J$ by \eqref{eq:growth}. Thus $\cE_T(B,J)$ would imply at least $M/2$ successes outside the preceding exceptional events. Apply \eqref{eq:lists} and take the upper limit in $T$ followed by the limit in $J$. The events decrease with $J$ and the resulting bound holds for arbitrarily large $M$ and arbitrarily small loss in the choice of $C_2$. Together with the initial disjoint occurrence comparison this gives \eqref{eq:separation}.
+\end{proof}
+
+\subsection{A deterministic list of separated tubes}
+We record the form to be used around a meeting. As above $T$ is the duration, $n=w(T;p)$, and positions are in units of $n$ about a fixed characteristic line.
+
+\begin{cor}\label{co:separate}
+Fix $B\geq1$ and $\epsilon>0$. For all large $T$ there is a deterministic finite list of pairs of disjoint moving tubes on subintervals of common duration $h=T/M$, for a fixed $M$, with the following properties. The list size is bounded independently of $T$. The radii in stations are between two fixed positive multiples of $w(h;p)$, and the tubes lie within $[-B-2,B+2]$ in the original moving units. Outside a word event of probability at most $\epsilon$, every two disjoint raw paths staying in $[-B,B]$ throughout and attaining the extended minima for their respective endpoints occupy some listed pair on its subinterval, each in the tube of half the radius about the same center line.
+\end{cor}
+
+\begin{proof}
+By \eqref{eq:Kbound} and \eqref{eq:diameter}, with probability at least $1-\epsilon/3$ all such paths have charged costs at most $B_1\sqrt n$ and all their portions have charged costs at most $B_2\sqrt n$, with fixed $B_1,B_2$. Use lower bounds on the two outside pieces for the latter. Apply \eqref{eq:separation} with bound $\max(B,B_1)$ to choose $J$ so, except with further probability at most $\epsilon/3$ for large $T$, every pair is separated by more than $\delta=2^{-J}$ on at least one mesh point.
+
+Take $M\geq2^J$ a larger fixed power of two and $h=T/M$. Put $w=w(h;p)$. Apply \eqref{eq:diameter} on each interval of duration $h$ with its moving center rounded at the initial cut. All $M$ prefactors there are at most $M^{\eta/4}$ except with probability at most $C M\exp(-c M^{\eta\beta/4})$. Since the starting position in these units has magnitude at most $1+Bn/w$, on each tested path the diameter over the interval in original units is at most
+\begin{equation*}
+ C B_2\sqrt{w/n}+C (w/n) M^{\eta/4}\log^H(3+Bn/w)\,.
+\end{equation*}
+By \eqref{eq:growth} we have $c M^\eta\leq n/w\leq C M$. Thus $M$ can be fixed so that the diameter bound is at most $\delta/100$ and the added failure probability at most $\epsilon/3$.
+
+At a point of mesh separation take an adjacent interval of length $h$ in the word. From a grid covering $[-B,B]$ to distance $\delta/100$ take centers nearest the two positions there. Their distance is greater than $0.9\delta$. Tubes of radius $\delta/8$ in original units are disjoint and the two paths stay in their half-radius interiors on this interval. List all the eligible pairs of grid points and time intervals. The bounds on $n/w$ for fixed $M,J$ give the required radius comparison. These tests are on the word alone since the condition on a raw path is equality with its prescribed extended minimum.
+\end{proof}

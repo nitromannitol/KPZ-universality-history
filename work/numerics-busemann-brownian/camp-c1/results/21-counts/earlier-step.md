@@ -1,0 +1,20 @@
+# Earlier argument for (WC6), retained for reference
+
+The audited route in [Proposition 1](growth.md) uses a negative tail directly. This earlier draft used a negative mean via (SE1). It is not needed for any subsequent proof.
+
+**Step 2. Negative mean and a simultaneous event.** At the chosen $l$ we have
+$$
+ w_l\asymp w_m,\qquad A_l\asymp A_m,\qquad
+ -\mathbb E U_0^l\ge c A_m.
+ \tag{WC5}
+$$
+The last claim uses the proof of [17, Theorem 1, (SE1)](../17-variance-power/separation.md). For clarity, the record and dyadic assumptions there are unnecessary with (TU1),(TU2),(TU4). Here is the argument with those replacements.
+
+If the last claim failed along a sequence, consider the joint law of $X=U_0^l/A_l$ and $Y=(J_l-j_l)/w_l$, with $J_l$ the maximizing displacement. It has uniform exponential tails and the maximizing path stays within $R w_l$ of the line of slope $j_l/l$ except for probability $C e^{-cR}$ by (TU2),(TU4). Pass to a weak limit with $X$ centered and nonconstant by Step 1 and uniform integrability. Take two points $(x_\pm,y_\pm)$ in its support with $x_+-x_-=2b>0$. Choose a sign $\sigma$ with $\sigma(y_+-y_-)\ge0$.
+
+One can take deterministic displacements $d_l$ with $a_l(d_l)\le C A_l$ such that $\sigma(d_l-J_l)\ge \kappa w_l$ and $X\le C$ jointly have probability at least $p>0$. Indeed if the limiting displacement is constant take the more distant endpoint of the $w_l$ cheap displacements relative to $j_l$ plus $w_l$ times that constant. Take a subsequence fixing the side, and use that sign, allowed since $y_+=y_-$. If the limiting displacement varies, take an interior separator between two support points of that marginal, round its rescaled column to the nearest integer and use either tail. The mean cost of this column is bounded by $C A_l$ by the same crossing with reversal as in Step 1. Each side now offers score at least $-C A_l$ at distance at most $C w_l$ from $j_l$ with fixed positive probability. Bound the maximum over the other starting columns by (TU2) on a bounded number of intervals, then use (TU4) at the remaining positive probability.
+
+In successive independent $l$-row slabs take the free optimizer from the current column for a first path. For a second path from the same origin take displacement $d_l$ for $k$ slabs. In each with conditional probability at least $p/2$, their signed separation increases by at least $\kappa w_l$ and the cost of the second path relative to the first is at most $M A_l$. This follows by the probability just obtained for the first path and the bound $a_l(d_l)+D_l$ on the expected negative part for the second, choosing $M$ large. Now fix $B$ with $Bb>M+1$. In the next $Bk$ slabs both use free optimizers. If separated by more than $2R w_l$, with conditional probability bounded below they realize a minus neighborhood for the first and a plus neighborhood for the second, where the gain of the second is at least $b A_l$ and the signed separation drops by at most $\kappa w_l/(2B)$. Indeed first take small open neighborhoods of the two support points, then $R$ large enough that restricting to the disjoint tubes changes either pair with probability less than one sixteenth of the product of their probability lower bounds. Choose $k$ fixed with $k\kappa/2>2R$. The entire sequence of successes has probability bounded below. On it the second path gains at least $k A_l$ over the first. The first has expected score $(1+B)k\mathbb E U_0^l=o(A_l)$, so the free maximum over all the slabs has strictly positive expectation, contrary to (TU3). This proves (WC5).
+
+Apply (WC4) with $l$ in place of $m$ and a sufficiently small fixed parameter. This supplies $u\le l/2$ with $2A_u\le-\mathbb E U_0^l/2$ and $w_u\ge c w_m$. Put $h=l-u$. For each interval of at most $w_u$ columns, prepending $u$ rows to a maximizing start gives $\mathbb E\max U_i^h\le\mathbb E U_0^l+2 A_u$ over this interval. The negative part has second norm at most $C A_m$ by (TU4) and (TU1) at any one start. Cauchy–Schwarz and (WC5), then Harris's inequality over a bounded number of intervals for the decreasing events, give
+(WC6) as stated there.

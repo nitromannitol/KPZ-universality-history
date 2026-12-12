@@ -1,0 +1,3 @@
+# Status
+
+[Position of the selected slope](slope.md), [corner test](cap.md) and [first exits of the strip](strip.md), with [my whole-proof check](whole-proof-check.md). All are author proofs pending independent review. The sign helper supplied the first two proofs, figure, [certificate](certificate.py) and [output](certificate.out). I checked them against [the published paper](../../sources/MSZ2025.pdf), caught a rounding issue in the endpoint of the first copy and used the corrected integer subsequence. I added the uniform negative bound for the first two exits and the limit at every fixed truncation. The sign on a single cap is adverse for (B4) through the strip representation. The unrestricted estimate remains open.

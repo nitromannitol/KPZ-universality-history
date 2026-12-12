@@ -1,0 +1,83 @@
+\section{Counting visits to rare events}\label{sec:marks}
+
+Two estimates below concern paths whose positions are selected after seeing the randomness. In the first, a maximizing path for the vertex weights may use many vertices of one column. To erase a uniformly selected column we need to bound the mean square of the weight lost. In the second, we count the possible lists of intervals visited by a clock path of bounded cost.
+
+\subsection{A counting bound}
+For $M\geq1$ and each dyadic $U\geq1$ let there be at most $C_0 M$ successive rows of integers, with a possible mark at every integer position in each row. Suppose the probability of a mark at each specified position is at most $C_j U^{-j}$ for every $j\geq1$. For each $U$ assume the rows in each residue class modulo five are independent. We impose no independence between columns or scales. We allow some rows or scales to have no tests.
+
+Consider selections of one marked position from each of some distinct rows. Write $b_1,\ldots,b_l$ for the selected positions in time order, and require
+\begin{equation*}
+ |b_1|+\sum_{i<l}|b_{i+1}-b_i|\leq C_0 M\,.
+\end{equation*}
+For fixed $P>1,q\geq1$, there is a dyadic $U_0$ such that, except with probability $C_q M^{-q}$, simultaneously for all $U\geq U_0$ every such selection has
+\begin{equation}\label{eq:marks}
+ l\leq 5 M U^{-P}\,.
+\end{equation}
+Indeed restrict first to a single residue class. The probability of a selection of length $l$ is at most
+\begin{equation*}
+ [C'_j(M/l)^2 U^{-j}]^l\,.
+\end{equation*}
+There are at most $(e C_0 M/l)^l$ choices of rows and $2^l\binom{\lfloor C_0 M\rfloor+l}l$ choices by signed increments starting at zero. Multiply by the product bound at the specified positions. Take $l=\lceil M U^{-P}\rceil$. The probability is then at most $(C'_j U^{2P-j})^{\lceil M U^{-P}\rceil}$, and is zero if there are too few rows. Choose $j$ sufficiently large depending on $q,P$, then $U_0$ so the base is at most $1/2$. Through $U\leq M^{1/(2P)}$ the exponent is at least $\sqrt M$, while for larger $U$ the sum of the bases over dyadic choices is $O_q(M^{-q})$. Deleting entries of a list cannot increase the required variation, so summing over the five classes proves \eqref{eq:marks}.
+
+\subsection{Weight in one column}
+Fix $c_0,C_0>0$ and a vertex rectangle of side lengths at most $C_0 T$, $T\geq1$. Here paths count both end weights.
+
+\begin{lemma}\label{le:column}
+For every $q\geq1$, outside probability $C_q T^{-q}$, every maximizing path $\pi$ in the rectangle with horizontal displacement at least $c_0 T$ satisfies
+\begin{equation}\label{eq:column}
+ \sum_i\left(\sum_{(i,j)\in\pi}\omega_{i,j}\right)^2\leq C_q T\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Translate the rectangle to $[0,C_0 T]^2$. Level $u=i+j$ increases by one per step, and column $i$ stays or increases by one. Mark a position $i$ at level $u$ when its weight is at least $U$. By the exponential tail we can use \eqref{eq:marks} with $M=T$ and $P=6$, increasing the geometric constant there for the number of rows. Multiplying the bounds by $(2U)^4$ and summing over dyadic $U\geq U_0$ gives, with the required probability, simultaneously for every up-right path,
+\begin{equation}\label{eq:fourth}
+ \sum_{z\in\pi}\omega_z^4\leq C_q T\,.
+\end{equation}
+The bounded smaller weights use the length bound.
+
+We next bound the number $r_i$ of vertices of a maximizing path in each column. Choose $0<\gamma<1/8$ smaller than $c_0/(2C_0)$, so that on the whole path the horizontal fraction of the steps is at least $\gamma$. For fractions $f\in[\gamma/2,3/4]$ the labels with $\rho=f/(1-f)$ lie in a compact interval by Proposition~\ref{pr:shape}. Choose $0<\beta<\zeta$ for its exponent in \eqref{eq:subwidth}.
+
+At dyadic size $U$ now use rows $\lfloor u/U\rfloor$ and positions $\lfloor i/U\rfloor$. Mark a bin if some maximizing segment starting there, of length $L$ in steps with $U\leq L<2U$ and horizontal fraction $f$ in the indicated band, has a horizontal displacement at some step $s$ differing from $fs$ by more than $U^{1-\beta}$. Tests may use the full lattice. At each bin of row $m$ this test uses only levels $mU$ through $(m+3)U$. The probability is at most $C_j U^{-j}$ for every $j$. Indeed fix endpoints and use the label corresponding to $f$. For vertical displacement $h$ we have $h\asymp U$ and horizontal displacement $\rho h$. In the score with $h+1$ rows the end is within $O(1)$ of $\rho(h+1)$. The maximum score thus has the two tails \eqref{eq:vertex}. For relative coordinates $(i,j)$, $i-f(i+j)=(1-f)(i-\rho j)$. By \eqref{eq:tube} and $w_{h+1}\leq C U^{1-\zeta}$ such a deviation is excluded except for probability $C e^{-c U^{\zeta-\beta}}$ or a score below $-c U^{\zeta-\beta} A_{h+1}$, with the same tail bound. The union over $O(U^4)$ endpoint pairs preserves the claimed decay.
+
+For these tests \eqref{eq:marks} with $M=T,P=6$ bounds the number of visited marked bins at size $U$ by $10 T U^{-6}$. Indeed the column indices are nondecreasing within the range of length $O(T)$ and in one row the path visits at most two bins. Use just the rows visited in the rectangle.
+
+Take the vertical run of $r_i-1$ steps in a column with $r_i$ large. Enlarge it within the path by doubling the length each time until the full path is reached, making the last enlargement by a factor at most two. The first of these nested segments with horizontal fraction at least $\gamma$ has fraction at most $(1+\gamma)/2$, since its child occupies at least half the steps. Descend from it towards the run. For a parent of fraction in the band and length $L\in[U,2U)$ whose starting bin is unmarked, its child's fraction differs by at most $4U^{-\beta}$ by applying the displacement test at both ends of the child. All these parents are maximizing for their endpoints. The sum of these errors is at most $C_\beta(r_i-1)^{-\beta}$ since lengths double apart from the last enlargement. For large $r_i$ this is less than $\gamma/2$. Every smaller segment before the first crossing has fraction below $\gamma$, so without a mark the fractions would stay in the band through the vertical run, a contradiction.
+
+Assign each sufficiently large run to such a marked starting bin at scale $U\geq(r_i-1)/2$, taking the run threshold large enough for $U\geq U_0$. All runs assigned to one bin lie in at most $3U+1$ levels and have disjoint vertices, so their contribution to $\sum_i r_i^3$ is at most $C U^3$. Sum over the marked bins visited by the path, using the preceding count at each scale, and include the bounded shorter runs. This gives $\sum_i r_i^3\leq C_q T$. Finally the left side of \eqref{eq:column} is at most
+\begin{equation*}
+ \sum_{(i,j)\in\pi}r_i\omega_{i,j}^2
+ \leq\left(\sum_i r_i^3\right)^{1/2}
+      \left(\sum_{z\in\pi}\omega_z^4\right)^{1/2}\,.
+\end{equation*}
+Use \eqref{eq:fourth} to conclude.
+\end{proof}
+
+\subsection{Variation for a path of bounded cost}
+Return to words of duration $T$ and put $n=w(T;p)$. Divide the word into $M$ intervals of duration $t=T/M\geq1$ and put $w=w(t;p)$. At the cuts take stations $j_i$ on an extended path and define
+\begin{equation*}
+ b_i=\lfloor(j_i-vi t)/w\rfloor\qquad(0\leq i\leq M)\,.
+\end{equation*}
+
+\begin{lemma}\label{le:variation}
+For fixed $B,q\geq1$, except with probability $C_{B,q} M^{-q}$, every extended path with $|j_0|\leq Bn$ and total charged cost at most $B\sqrt n$ satisfies
+\begin{equation}\label{eq:variation}
+ \sum_{i=0}^{M-1}|b_{i+1}-b_i|\leq C_{B,q} M\,.
+\end{equation}
+For each fixed bound in \eqref{eq:variation} the number of such lists of integers is at most $\exp(C'_{B,q} M)$.
+\end{lemma}
+
+\begin{proof}
+At step $i$ and input bin $b$ use \eqref{eq:one-end} about a translated origin at the middle of the bin rounded to a station. Thus the charged cost on the step in units of $\sqrt w$ is bounded below by
+\begin{equation*}
+ c(|b_{i+1}-b_i|-1)-L_{i,b_i}\,,
+\end{equation*}
+where the nonnegative $L_{i,b}$ satisfy \eqref{eq:se}, independently between steps. We have $n/w\leq C M$ by \eqref{eq:growth}, so $|b_0|\leq C'_B M$.
+
+For dyadic $D\geq M$ consider lists with variation at most $D$ and this initial bound. Apply \eqref{eq:marks} with size parameter $D$, $P=2$ and marks $L_{i,b}\geq U$. The total variation of each subselection, including the first absolute value, is at most $(1+C'_B)D$. Sum the probability losses over dyadic $D\geq M$. Then simultaneously on all these lists,
+\begin{equation*}
+ \sum_{i=0}^{M-1}L_{i,b_i}\leq U_0 M+\sum_{U\geq U_0,\ U\ {\rm dyadic}}10D/U
+   \leq U_0 M+20D/U_0\,.
+\end{equation*}
+Take $D$ the least dyadic number at least the sum of $M$ and the variation. Increase $U_0$ so $40/U_0<c/2$. Comparing the sum of step lower bounds with $B\sqrt{n/w}\leq C B\sqrt M$ proves \eqref{eq:variation}. The list count follows from the same count by signed increments as in \eqref{eq:marks}.
+\end{proof}

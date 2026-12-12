@@ -1,0 +1,101 @@
+\section{Limits on dyadic time intervals}\label{sec:limit}
+
+We want to find, somewhere in a fixed word, two separate regions occupied by two disjoint paths of bounded cost. The disjoint occurrence estimate reduces this to excluding nearly coincident paths in independent words. We first do so for paths close to their individual minimum costs. We use limits on dyadic times, without requiring uniqueness of the limiting law.
+
+Let $T\to\infty$ and $n=w(T;p)$. Use the coordinate $x=(i-vTs)/n$ at station $i$ and time $Ts$, with $0\leq s\leq1$. Write $\cD$ for the dyadic numbers in $[0,1]$. For $s<t$ in $\cD$ use the functions
+\begin{equation}\label{eq:limitkernel}
+ \cK^T_{s,t}(x,y)=n^{-1/2}E_{sT,tT}(D_i,D_j)
+ \qquad (i=vTs+nx,\ j=vTt+ny)
+\end{equation}
+on their spatial meshes and interpolate linearly in each variable. For this interpolation give unreachable entries value zero. On each compact all entries are eventually reachable for fixed $s<t$ since $n=o(T)$. Here and below, a dyadic interval means an interval with dyadic endpoints.
+
+\begin{prop}\label{pr:dyadic}
+Along a subsequence, for all positive $h\in\cD$ the ratios $w(Th;p)/n$ converge to numbers $\ell(h)$ with
+\begin{equation}\label{eq:limitwidth}
+ c h^{1-\zeta}\leq\ell(h)\leq C h^\eta\,.
+\end{equation}
+Along the same subsequence the functions \eqref{eq:limitkernel} converge jointly in law in the countable product of locally uniform topologies to random continuous functions $\cK_{s,t}$ on $\R^2$. The kernels on time intervals with disjoint interiors are independent. Almost surely the following hold.
+\begin{enumerate}
+\item On each compact spatial set the kernels for $t-s\geq\epsilon$ have a common finite bound and spatial H\"older constant of exponent $2/5$ for each $\epsilon>0$.
+\item For $s<u<t$ in $\cD$ and real $x,y$,
+\begin{equation}\label{eq:compose}
+ \cK_{s,t}(x,y)=\min_{z\in\R}\{\cK_{s,u}(x,z)+\cK_{u,t}(z,y)\}\,.
+\end{equation}
+\item For every $B\geq1$ there is a finite random $L_B$ such that for all $s<t$ in $\cD$ and all $x,y$ with $|x|\leq B$ or $|y|\leq B$,
+\begin{equation}\label{eq:limitlarge}
+ \cK_{s,t}(x,y)\geq c|x-y|-L_B\,.
+\end{equation}
+For $h=2^{-j}$ with $j\geq0$ and $s$ a multiple of $h$ one also has, increasing $L_B$,
+\begin{equation}\label{eq:limitsmall}
+ \cK_{s,s+h}(x,y)\geq
+       c|x-y|/\sqrt{\ell(h)}-L_B h^{-\eta/4}\sqrt{\ell(h)}\,,
+\end{equation}
+whenever $s+h\leq1$ and $|x|\leq B$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+The scale limits follow by diagonal extraction from \eqref{eq:growth} and \eqref{eq:subwidth}. For each fixed compact set and duration lower bound take the parameter $R$ of Proposition~\ref{pr:kernel} sufficiently large for the spatial and temporal requirements. Equations \eqref{eq:Kbound} and \eqref{eq:Kmod} with $\alpha=2/5$ give tight bounds for the interpolated functions and their spatial H\"older constants. Indeed at a distance below one mesh spacing the linear increments are at most the full spacing bound times the fraction of the spacing traversed, splitting across a mesh point as needed. Larger distances absorb the extra mesh spacing. This gives tightness for each field by compactness on compacts, hence joint tightness by choosing compact sets at the countably many pairs with summable probability losses. Use weak subsequence compactness in this product of complete separable metric spaces. Independence passes from disjoint time intervals in the clock system. The simultaneous estimates for durations at least $\epsilon$ pass first to finite collections by closedness and then to all pairs by countability. Take $R$ to infinity to get the first assertion, using integer spatial radii and reciprocal integer duration thresholds.
+
+For the remaining almost sure assertions we can use the Skorokhod representation on this countable product. Include also the nonnegative word variable $X$ in \eqref{eq:diameter} at duration $T$ by further extraction, since its laws are tight. Thus it is bounded along the coupled sequence almost surely. For each fixed pair of times all mesh points in all fixed compact sets are eventually reachable. Equation \eqref{eq:diameter} at the original duration gives \eqref{eq:limitlarge} by taking limits on compact sets, with a common random bound for each $B$.
+
+For the composition take mesh endpoints converging to $x,y$. A minimizing intermediate site in the discrete word stays in a bounded random interval in scaled coordinates. Indeed for each of the two actual costs \eqref{eq:diameter} applies from its bounded endpoint, while the full endpoint cost is bounded after scaling by local convergence. One may use these conclusions in the coupling directly. The minimizing site lies between the endpoint stations and replacing its phase by departure costs at most two in total. Thus the discrete endpoint cost differs by at most $2/\sqrt n$ from the minimum over intermediate departure stations between the endpoint stations, and the lower bounds hold throughout this reachable range. All these inequalities involve only the mesh fields, the reachability ranges and $X$. Passing to convergent subsequences of the intermediate positions gives attainment. Each prescribed real $z$ can also be approximated by feasible mesh points to give the opposite inequality. These arguments work for all endpoints on the same event of locally uniform convergence and the bounds, proving \eqref{eq:compose}.
+
+Finally apply \eqref{eq:one-end} at duration $Th$ to the moving window $|x|\leq B$, covering it by intervals of the corresponding width with origins translated to integer stations. For fixed $h$ the number of tests per time interval is at most $C_B/\ell(h)$ for large $T$. Thus for the limiting costs at this duration, except with probability at most
+\begin{equation*}
+ \frac{C_B}{h\ell(h)}\exp\big(-c(z h^{-\eta/4})^\beta\big)\qquad(z\geq1)\,,
+\end{equation*}
+\eqref{eq:limitsmall} holds at all the indicated cells with $L_B=z$, allowing a fixed change of constants. This follows by the same closed inequalities on compact sets and exhaustion, using $w(Th;p)/n\to\ell(h)$ and translating the center by the characteristic displacement at each left cut. By \eqref{eq:limitwidth} this is summable over $h=2^{-j}$ with sum tending to zero as $z\to\infty$. This proves the last assertion.
+\end{proof}
+
+\subsection{Paths for a limiting kernel}
+On a dyadic interval $[a_0,b_0]$ of positive length define the cost of a continuous real path $f$ as
+\begin{equation}\label{eq:limitpath}
+ \cE(f)=\sup_{a_0=u_0<\cdots<u_m=b_0,\ u_i\in\cD}
+       \sum_{i=1}^m\cK_{u_{i-1},u_i}(f(u_{i-1}),f(u_i))\,.
+\end{equation}
+By \eqref{eq:compose} refinement can only increase the sum. Thus the supremum is the limit along refining dyadic meshes. This also gives additivity at dyadic cuts, even with infinite costs. We call $f$ minimizing when $\cE(f)=\cK_{a_0,b_0}(f(a_0),f(b_0))$. Then every dyadic subdivision sum equals this value and every restriction to a dyadic interval is minimizing.
+
+\begin{lemma}\label{le:limitpaths}
+Almost surely for every such interval and $B<\infty$, paths of cost at most $B$ and endpoint positions of absolute value at most $B$ form a compact set in uniform topology. The uniform bounds on positions and H\"older constants of exponent $\eta/2$ hold also for lists of positions on a dyadic mesh containing the two endpoints with the same bounds on the sum and the endpoints. Minimizing paths exist for every pair of endpoints.
+\end{lemma}
+
+\begin{proof}
+For a mesh list, the sum through each single intermediate position is bounded by the full sum. Equation \eqref{eq:limitlarge} from the two endpoints bounds every intermediate position by a finite random constant. On each dyadic cell $[u,u+h]$ made up of mesh steps, $h=2^{-j}$ and $u$ a multiple of $h$, the cost between the displayed positions is bounded above by $B+2L_B$ since the two outside pieces each cost at least $-L_B$. We may increase $B$ to at least one. By \eqref{eq:limitsmall} on the resulting bounded range the absolute displacement in the cell is at most
+\begin{equation*}
+ C_*\big(\sqrt{\ell(h)}+h^{-\eta/4}\ell(h)\big)
+ \leq C'_* h^{\eta/2}
+\end{equation*}
+for finite random constants. Decomposing a mesh interval into at most two dyadic cells of each length gives the H\"older estimate on the whole mesh, by a geometric sum.
+
+The same bound passes to continuous paths by restriction to meshes, and \eqref{eq:limitpath} gives a closed cost constraint. This proves compactness. For each pair of endpoints compose through refining meshes by \eqref{eq:compose} to obtain lists attaining the required minimum. Their linear interpolants have a common H\"older bound by the mesh estimate and the estimate within one step. A uniform subsequential limit has every fixed dyadic sum at most the prescribed cost, proving existence.
+\end{proof}
+
+The same argument extends a list on all dyadic times to a continuous path whenever all its mesh sums are bounded above. We describe measurability for the path events below. Impose an integer bound on the positions and on the H\"older constants in the preceding lemma. This restricts the path parameters to a deterministic compact set. Each partition sum is continuous jointly in the kernels and paths. An upper cost bound or minimization is therefore a countable intersection of closed conditions. Existence with further closed constraints on finitely many such paths is measurable, since projection along the compact parameter preserves closedness. Increase the integer bound for the full event. Distances strictly positive on a compact interval can be tested by lower bounds $1/m$ for some integer $m$. These arguments apply also to a path tested in two kernel samples.
+
+\subsection{Switching between two meetings}
+Suppose that $f,g$ minimize on $[a_0,b_0]$ and meet at two real times $u<v$ in this interval. Let a fixed dyadic partition have exactly two cuts $c,d$ strictly between $u$ and $v$, with $u<c<d<v$. Replacing the positions of $f$ at $c,d$ by those of $g$ gives the same minimum sum on the partition.
+
+Indeed add dyadic cuts $s$ decreasing to $u$ from $(u,c)$ and $t$ increasing to $v$ from $(d,v)$. At $s,t$ use the positions of $f$. The portion via $g(c),g(d)$ costs
+\begin{equation*}
+ \cK_{s,c}(f(s),g(c))+\cK_{c,d}(g(c),g(d))+\cK_{d,t}(g(d),f(t))
+ =\cK_{s,t}(g(s),g(t))+o(1)\,,
+\end{equation*}
+by minimization and the common spatial modulus for intervals bounded below in length, since the two paths meet at $u,v$. By the same comparison with roles reversed and \eqref{eq:compose}, the right side is at most $\cK_{s,t}(f(s),f(t))+o(1)$. Extending by $f$ and dropping the added cuts cannot increase the cost. The remaining sum is at least the endpoint minimum and no longer depends on $s,t$, proving equality. This argument gives the switch simultaneously at all meeting times without kernels at nondyadic times.
+
+\subsection{Two local comparisons}
+First, for a fixed dyadic $[s,t]$ of length $h>0$, compact nondegenerate intervals $I_1,I_2$ and continuous deterministic functions $A,B$ on the respective intervals, put
+\begin{equation*}
+ V=\min_{x\in I_1,y\in I_2}\{A(x)+\cK_{s,t}(x,y)+B(y)\}\,.
+\end{equation*}
+For all real $z$ and $d>0$,
+\begin{equation}\label{eq:limitmass}
+ \Prob\{|V-z|\leq d\}\leq C_{h,I_1,I_2}d\,.
+\end{equation}
+Indeed minimize over the mesh points in $I_1,I_2$ using \eqref{eq:limitkernel}. Include the charge $\lambda(j-i)-rTh$ in the two offsets together with the scaled functions $\sqrt n A,\sqrt n B$. In units of $\sqrt{w(Th;p)}$ the unscaled tolerance $2d\sqrt n$ is at most $C_h d$ by \eqref{eq:limitwidth}. After a station translation the windows are bounded in units of $w(Th;p)$ for fixed $h$. Apply \eqref{eq:massshort} and pass to the limit using convergence of the minima on the increasingly fine meshes in the almost sure representation. This proof is uniform in the functions and target, so they may be fixed by independent data.
+
+Second, for intervals $I_1,I_2$ of radius $\delta>0$ with center distance at least $10\delta$, the two restrictions of $\cK_{s,t}$ to $I_1^2,I_2^2$ admit a coupling to independent versions with mismatch probability at most
+\begin{equation}\label{eq:limitcouple}
+ C_q(\ell(h)/\delta)^q\,,
+\end{equation}
+for each $q\geq1$ when $\ell(h)/\delta$ is sufficiently small. In a discrete approximation use the two disjoint moving tubes of radius $3\delta n$ about the respective centers and independently replace the clocks outside each tube for the two versions. They use mutually independent data. Include all mesh points needed for interpolation. The endpoint windows have radii at most $\delta n+O(1)$, so \eqref{eq:restrict} bounds the error on each of four comparisons to restricted costs by $C_q(w(Th;p)/(\delta n))^q$. Here the radius ratio is large enough for the fixed margins and the translated origins are rounded to stations. Extract a further joint subsequence of the restrictions, using tightness of each marginal. Equality on each square is closed in the uniform topology, so the lower probability bound for equality passes to the limit. This proves \eqref{eq:limitcouple}. On intervals with disjoint interiors one may take independent couplings and use independent kernels on the gaps, by Proposition~\ref{pr:dyadic}.

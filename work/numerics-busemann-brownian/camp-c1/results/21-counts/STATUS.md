@@ -1,0 +1,3 @@
+# Status
+
+[Width growth](growth.md) and [count and separation](counts.md). Conditional author proofs, [checked together](whole-proof-check.md), awaiting independent review. The sole additional hypothesis (WC1) concerns the first absolute moment at a single horizontal mean. The direction helper supplied the main arguments for the growth and count estimates and the nondegeneracy helper supplied the direct negative-tail comparison. The dependence of the estimates on one slope uses 19 and 20. (WC7)–(WC8) use 07 and 20. The original helper drafts are preserved in [checks/r21](../../checks/r21). No proof of the Brownian statement or adjacent covariance bound.

@@ -1,0 +1,100 @@
+\section{A comparison of the two phases}\label{sec:order}
+
+In this section the first phase has rate $a$ and the second rate $b$. Define, for $k\geq1$,
+\begin{equation}\label{eq:mark}
+ q_k=\Prob(D_0\prec D_{-k})\,.
+\end{equation}
+The event compares two sites at a single time, with the site physically to the right appearing first in the sweep. Call its indicator the \textbf{mark} of this ordered physical pair. For different observation times we compare the earlier site with the ancestor of the later site traced to the earlier time.
+
+\begin{prop}\label{pr:phase}
+For each $k\geq1$ one has $0\leq q_k\leq a/b$. At a single station let $N=N_0$ denote the ordinary count and $N^+=N_0^+$ the count after a typical departure. For all $m\geq0$ and $t\geq0$ one has
+\begin{equation}\label{eq:R}
+ 0\leq R_m(t)\coloneqq\Prob(N^+(t)\leq m)-\Prob(N(t)\leq m)
+    \leq (a/b)\Prob(N^+(t)=m)\,.
+\end{equation}
+In particular the first-axis bounds in \eqref{eq:variance} hold with $V_1(k)$ replaced by $\Var C(0,k e_1)$ for the field in Proposition~\ref{pr:line} and with $\mu_1=p$.
+\end{prop}
+
+\subsection{Finite meetings}
+We first show that the paths from every fixed pair of sites traced backwards meet almost surely. Two backward paths are identical from the instant they meet, and preserve physical order until that time. Indeed a site at an opportunity copies its parent at a neighboring site, while all other sites keep their own parent. Thus the descendants of one input site form a physical interval at every time, finite at bounded times by \eqref{eq:propagation}.
+
+Write $J_i(t)$ for the descendants at time $t$ of an input $i$ at zero. For a translation-covariant set of bad output sites $\cB(t)$, station symmetry gives
+\begin{equation*}
+ \sum_{i=P_0,D_0}\E|J_i(t)\cap\cB(t)|
+ =\sum_{i=P_0,D_0}\Prob(i\in\cB(t))\,.
+\end{equation*}
+Indeed sum over output stations and translate each to zero, counting each output once by its unique ancestor. In particular the sum of expected sizes is two. If one input had probability $d>0$ of surviving forever then at every integer time with probability at least $d/2$ its descendants would be nonempty, have size at most $K$ and occupy only stations with queue sizes at most $R$, for some fixed $K,R$. Choose $K>8/d$ and apply the identity also to sites at stations with queue size exceeding $R$, using stationarity and tightness.
+
+On this event the whole interval can be killed in the next time unit with a probability bounded away from zero given the past. Freeze the departure immediately upstream of the occupied stations and suppress the first-phase clock just downstream of them. Drain the affected stations successively from upstream to downstream, using repeated first-phase and departure opportunities. At each station use more repetitions than the total number of customers originally in the stretch, at most $KR$. Once empty with the upstream station frozen, the next first-phase opportunity copies the upstream departure strictly in \eqref{eq:upper}, and a departure opportunity copies that first phase. Use these extra repetitions even at initially empty stations. Keep the other clocks of the stretch silent throughout each designated run. The word and the required silences use boundedly many clocks and steps, and every affected site ends with its ancestor outside the original interval. The possible extinctions in the successive unit intervals are disjoint, which contradicts the uniform lower bound on their probabilities.
+
+Every surviving interval has a single leftmost descendant. The expected number of these leftmost sites per output station equals $\sum_{i=P_0,D_0}\Prob(J_i(t)\ne\varnothing)$ by the same translation argument. This tends to zero. Two fixed outputs with distinct ancestors require such a leftmost site between them, including the right endpoint. By time stationarity their probability of still being distinct at backward age $t$ tends to zero. This proves almost sure meeting simultaneously for all pairs of sites observed at zero. It covers an additional observation at fixed $t>0$ as well, by first tracing it back to zero.
+
+\subsection{The event at the meeting}
+Fix $F=D_0$ at zero and $G=D_j$ at $t\geq0$, with $j\leq0$. Let $l_0$ be the ancestor of $G$ at zero. It is at or to the left of $F$, since an ancestor of a departure can only stay at the station or move upstream. For this pair abbreviate $N=N_j(t)$ and similarly $N^\pm$. Define
+\begin{equation*}
+ R=\Prob(N^+\leq m)-\Prob(N\leq m)\,,\qquad
+ R'=\Prob(N^->m)-\Prob(N>m)\,.
+\end{equation*}
+By \eqref{eq:within} these are the probabilities of $F\prec l_0$ with $N=m+1$ and $l_0\prec F$ with $N=m$, respectively. When $F=l_0$ neither event occurs.
+
+On the event of distinct ancestors at zero, trace to the opportunity where the two paths first meet going backwards. It occurs at time $-u$ for some $u>0$. In forward order, the edge of a site $l$ splits there into two steps at $l,i$ in that order, where $i$ is the site of the opportunity. Let $h$ be the profile just before step $l$ in the sweep just before this opportunity. A \textbf{split} $l\to i$ at $h$ means that $l$ is enabled there and increasing $l$ enables the blocked site $i$. By the image rule the three consecutive profiles at the split are
+\begin{equation*}
+ h^0=h\,,\qquad h^1=h+\mathbf e_l\,,\qquad h^2=h+\mathbf e_l+\mathbf e_i\,.
+\end{equation*}
+Evaluate $F,G$ as functions of these three inputs using the word strictly after $-u$ up to their respective observation times. Put $A_F=F(h^1)-F(h^0)$ and $B_F=F(h^2)-F(h^1)$ and similarly for $G$.
+
+The event $A_F B_G=1$ means that $F$ descends from the retained step and $G$ from the new step. It gives precisely a first meeting at this opportunity with $F\prec l_0$. The event $B_F A_G=1$ gives the other order. Indeed the images of successive edges concatenate, and paths with distinct parents at the split cannot have merged more recently. On either event,
+\begin{equation*}
+ N=G(h^0)-F(h^0)\,.
+\end{equation*}
+To see this, the initial part of the sweep ending just before the two steps has no step whose image contains either observation at its respective time. Thus evolving its endpoint gives the same two observed values as evolving the actual bottom. This reasoning uses only the finite dependence sets in \eqref{eq:propagation}, even for a sweep on the line.
+
+Inserting an opportunity at $i$ at time $-u$ and using \eqref{eq:step} for the edge at $l$ now gives
+\begin{align}
+ r R&=\int_0^\infty \E\sum_{l\to i}\alpha_l\alpha_i
+       A_F B_G\ind_{\{G(h^1)-F(h^1)=m\}}\dif u\,,\label{eq:split1}\\
+ r R'&=\int_0^\infty \E\sum_{l\to i}\alpha_l\alpha_i
+       B_F A_G\ind_{\{G(h^0)-F(h^0)=m\}}\dif u\,.\label{eq:split2}
+\end{align}
+In the integrals $h$ has the ordinary stationary profile law, the sum runs over splits at $h$, and the subsequent word is independent. In \eqref{eq:split1} passing from $h^0$ to $h^1$ increases $F$ only, since the whole two-step change affects each observation by at most one. This accounts for the middle profile in its threshold. One may first integrate over bounded times and finitely many possible split sites using Poisson insertion and then increase both ranges, since there is at most one first meeting and all terms are nonnegative.
+
+\subsection{Phase odds}
+At a fixed station $d$ let $Q=D_{d-1}-D_d$ and $z=P_d-D_d$. On $Q\geq1$ let $\pi_0,\pi_1$ be the stationary subprobability measures on all coordinates except $P_d$, modulo common translation, for $z=0,1$ respectively. We claim the measure inequality
+\begin{equation}\label{eq:odds}
+ \pi_1\leq\frac{a}{b-a}\,\pi_0\,.
+\end{equation}
+Prove it first on each ring. With the two clocks at $d$ suppressed the other coordinates have a common generator $K$, since they see only $D_d$ there, and $Q$ cannot decrease. Each new service starts with $z=0$, on either arrival to an empty station or departure leaving a nonempty queue. Writing $\nu$ for the row of these entrance fluxes, stationarity gives $\pi_0(aI-K)=\nu$ and $\pi_1(bI-K)=a\pi_0$. Thus
+\begin{align*}
+ \pi_0&=\int_0^\infty e^{-as}\nu e^{sK}\dif s\,,\\
+ \pi_1&=\frac{a}{b-a}\int_0^\infty(e^{-as}-e^{-bs})\nu e^{sK}\dif s\,.
+\end{align*}
+The second formula follows by convolution. Positivity gives \eqref{eq:odds}, which passes on cylinder events to the line and hence on the whole exterior sigma field.
+
+\subsection{Matching at the same integer}
+In \eqref{eq:split1} the step at $l$ must be physically to the right of $i$ since $F$ is to the right of $l_0$ and physical order is preserved up to the meeting. The only possibility from \eqref{eq:upper} is $D_d\to P_d$, at $Q\geq2$ and $z=1$. For the same exterior let $U^0$ denote the profile with $z=0$. Use
+\begin{equation*}
+ U^1=U^0+\mathbf e_{P_d}\,,\qquad
+ U^2=U^1+\mathbf e_{D_d}\,,\qquad
+ U^3=U^2+\mathbf e_{P_d}\,.
+\end{equation*}
+All are feasible, including for $Q=2$ at $U^0$. The last three profiles correspond to the split $D_d\to P_d$ and the first three to $P_d\to D_d$.
+
+Write $F_i=F(U^i)$ and $G_i=G(U^i)$ using the same word. If $F_2-F_1=G_3-G_2=1$, then
+\begin{equation}\label{eq:four}
+ F_0=F_1=F_2-1\,,\qquad G_0=G_1-1=G_2-1\,.
+\end{equation}
+Indeed $U^2\leq U^0+\ind$ and $U^3\leq U^1+\ind$ give $F_0=F_1$ and $G_1=G_2$. Each observation is a minimum of finitely many translated input coordinates by composition of \eqref{eq:upper} and \eqref{eq:propagation}. At $U^2$ its coordinate $P_d$ must uniquely minimize for $G$, since raising only that coordinate increases $G$. Lowering both $P_d,D_d$ by one therefore gives $G_0=G_2-1$.
+
+Consequently $G_2-F_2=G_0-F_0$ and the contribution from the last three profiles in \eqref{eq:split1} is matched by the first three in \eqref{eq:split2} for the very same $m$. The rate product is $ab$ for both. Comparing at each station and exterior by \eqref{eq:odds} gives $R\leq a R'/(b-a)$. Since $N^-\leq N^++1$ by \eqref{eq:within}, we have $R+R'\leq\Prob(N^+=m)$ and
+\begin{equation*}
+ 0\leq R\leq (a/b)\Prob(N^+=m)\,.
+\end{equation*}
+At $j=0$ this proves \eqref{eq:R}. At $t=0$ and $j=-k$ sum over all integer $m$ to get the bound on $q_k$.
+
+\subsection{Variance increments}
+Return to $j=0$. Integrating \eqref{eq:wait} over $t\geq0$ gives
+\begin{equation*}
+ \frac r2\E T_m^2=\sum_{h=0}^{m-1}\int_0^\infty \Prob(N(t)\leq h)\dif t
+  =\frac{m(m+1)}{2r}-\sum_{h=0}^{m-1}\int_0^\infty R_h(t)\dif t\,.
+\end{equation*}
+For the second equality the post-departure count integral is $\E T_{h+1}=(h+1)/r$. By \eqref{eq:R} each correction lies between zero and $(a/b)\E(T_{h+1}-T_h)=a/(br)$. Subtract the squared mean from $\E T_m^2$, take first differences in $m$ and use \eqref{eq:label} and stationarity. This gives exactly the two bounds for the horizontal increments of the field in Proposition~\ref{pr:line} and finishes Proposition~\ref{pr:phase}.

@@ -1,0 +1,5 @@
+# Review status
+
+Author proof, pending independent review. The three proof files are [uniform base estimates](basic.md), [height comparison](height.md), and [cost relative to width](proof.md). The [whole-proof check](whole-proof-check.md) covers the three files together. (TU21) holds without a hypothesis on the stationary variances. It does not prove the Brownian statement.
+
+I used the all-height connections from the [moments report](../../checks/r19/allscales.md), the exponential cell sums from [nondegeneracy](../../checks/r19/shape-width.md), and the height proof from [sign](../../checks/r19/sublinear.md). The interval event is related to [the direction calculation](../../checks/r19/barriers.md). I used two supporting planes on a selected range of cost levels, an earlier height with inflated budget at a comparison label, disjoint translates, a crossing for the singular side, and the test over groups to obtain (TU21). I checked the extensions to compact labels directly, including the original uses of the record condition in 17. [Working notes](PLAN.md) are retained separately. There is no reliance on a verdict about R36–R38.

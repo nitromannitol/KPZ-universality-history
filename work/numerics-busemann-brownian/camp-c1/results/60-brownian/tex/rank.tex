@@ -1,0 +1,147 @@
+\section{Disjoint paths and the order in a window}\label{sec:rank}
+
+We compare raw paths that minimize the full vector cost between their own two endpoints, as in \eqref{eq:vector}. Each may start from a different input site. The availability of these paths can depend on the word, and specifying a starting site need not give the extended minimum. We first bound deviations from the segment between the two endpoints, then the cost on the middle third of the path. We continue to use $s,n,x$ as in \eqref{eq:moving}.
+
+\subsection{A bound relative to the line between two endpoints}
+Fix $B<\infty$, $\epsilon>0$ and a compact interval $\cV\subset(0,1/m_0)$ of speeds. The constants in this estimate may depend on these choices. Enlarge the compact label interval to include these speeds in its interior under $v$.
+
+\begin{lemma}\label{le:secant}
+For some $\delta\in(0,1)$ and each $R\geq2$ the following holds simultaneously except with probability $C e^{-cR^\beta}$. Take a subinterval $[u,t]\subset[0,s]$ with $t-u\geq\epsilon s$, and endpoints at stations $i,j$ satisfying
+\begin{equation*}
+ |i-vu|\,,\ |j-vt|\leq B R n\,,\qquad V=(j-i)/(t-u)\in\cV\,.
+\end{equation*}
+On every existing vector-minimizing raw path between them, its station $j_a$ at every $u\leq a\leq t$ satisfies
+\begin{equation}\label{eq:secant}
+ |j_a-i-V(a-u)|\leq C R^{1-\delta} n\,.
+\end{equation}
+This includes all consistent choices of sides at the cuts.
+\end{lemma}
+
+\begin{proof}
+For the label with speed $V$ its width at duration $s$ is at most $C R^{1-\delta_0} n$ by \eqref{eq:change} since $|V-v|s\leq2B R n/\epsilon$. Extend each line between eligible endpoints to all of $[0,s]$. Its intercept and total velocity correction $(V-v)s$ are bounded by $C_{B,\epsilon} R n$. Partition the two ranges into bins of size at most $n$ and choose one deterministic representative line per pair of bins containing an eligible line. Here eligibility uses just the displayed geometric conditions. Each line differs from its representative by at most $2n$ throughout.
+
+For each representative use a stationary sweep at its label on the given word. Trace two paths back from departures nearest its final point displaced by $\pm4R^{1-\delta_0/2}n$. By \eqref{eq:stat-local} and the width comparison, both stay within $R^{1-\delta_0/2}n$ stations of their respective translated lines with the stated probability bound, adjusting constants for bounded $R$ and summing the failures over $O_{B,\epsilon}(R^2)$ representatives. They strictly enclose all tested endpoints in the corresponding bins, allowing a larger fixed translation factor for rounding. A tested path cannot leave the two enclosing paths and return, since this would give two meetings with different intervening vector-minimizing subpaths, impossible by uniqueness in Section~\ref{sec:word}. This proves \eqref{eq:secant} with $\delta=\delta_0/2$. Measurability in the word alone follows by considering finite station intervals and the finitely many constant portions of each path. The continuous endpoint constraints can be tested over each pair of cut intervals, also using each allowed side of an opportunity.
+\end{proof}
+
+\subsection{Flat initial data}
+We next give an event that excludes every raw path of low charged cost into a fixed window. Start at deterministic $D_j(0)=P_j(0)=\lfloor-\lambda j\rfloor$ and fix $F>0$. For all sufficiently large $s$ there is $b_F>0$ independent of $s,p$ such that
+\begin{equation}\label{eq:fast}
+ \Prob\{ D_j(s)\geq rs-\lambda j+F\sqrt n\text{ for }0\leq j\leq n\}\geq b_F\,.
+\end{equation}
+To prove it, put $k(j)=\lceil rs-\lambda j+F\sqrt n\rceil$. All these labels are initially unfinished. Their times are given by \eqref{eq:service} with independent vertex weights, setting the times of already departed labels to zero. Indeed no service is partly completed initially and independent exponential holding times may be assigned at activation as in Section~\ref{sec:transfer}. The predecessor graph for the fixed finite list stops in a finite range since $\lambda>0$.
+
+It suffices to bound by $s$ all path sums from unfinished $(k',j')$ to $(k(j),j)$ with both ends counted, since each such path stays in the unfinished set. Write $h=j-j'+1$. The inequalities $k'>-\lambda j'$ and $k'\leq k(j)$ give $1\leq h\leq C s$ and
+\begin{equation}\label{eq:flat-charge}
+ p(k(j)-k')+q(p)h\leq s+pF\sqrt n+C\,.
+\end{equation}
+Extend the weights independently to all sites. Reflect the paths from $(-k(j),-j)$ to $(-k',-j')$. In this orientation the charge subtracted in \eqref{eq:score} is the left side of \eqref{eq:flat-charge}. The starts in row $u=-j$ have $|x'-\rho u+rs|\leq C_0 n$ for column $x'=-k(j)$, for all large $s$. Apply \eqref{eq:tube} at a fixed sufficiently large integer multiple of $\lfloor s\rfloor$, shifting the rows to cover $[-n,Cs+1]$. The new width is comparable to $n$ and the cost scale to $\sqrt n$ by \eqref{eq:growth} and \eqref{eq:match}. A bounded cover gives a decreasing event of probability at least $3/4$ on which all these paths satisfy
+\begin{equation*}
+ R(\pi)\leq\sqrt n\left(C_1-c_1
+     \max_{(x',u)\in\pi}|x'-\rho u+rs|/n\right)\,.
+\end{equation*}
+In view of \eqref{eq:flat-charge}, paths leaving the strip of radius $A n$ here have sum at most $s$ for $A$ sufficiently large. For confined paths with $h\leq\gamma s$ the horizontal displacement is at most $\rho h+2A n$. Their deterministic charge is at most $h/v+2p A n$. Take $\gamma<\inf_I v/2$ and use $n=o(s)$ by \eqref{eq:subwidth} to get the required sum bound for them as well.
+
+All remaining paths include the slab from row $u_0=\lfloor\gamma s/4\rfloor$ up to but excluding row $u_1=\lfloor\gamma s/2\rfloor$, since the reflected starts have row in $[-n,0]$ and $n=o(s)$. Split at first entrances to these rows. Apply \eqref{eq:tube} to all pieces starting inside the strip to impose on the two outer parts scores at most $C_A\sqrt n$ with probability at least $3/4$. In the common middle slab require all free scores from starts in the strip at $u_0$ to be at most $-(2C_A+pF+2)\sqrt n$. This event has probability bounded below by \eqref{eq:low} and comparability of the scales at fixed multiples of $s$. These three decreasing events can be intersected with a uniform positive lower probability by positive association. By \eqref{eq:flat-charge} the sums are then at most $s$, proving \eqref{eq:fast}.
+
+For a path from a fixed input station to station $j$, the height inequality with these flat data bounds the output height above by $rs-\lambda j+E(\pi)$. This applies to both terminal phases and to every extended path, including when the input station is outside the window. Translating the flat profile and using $F=2$ in \eqref{eq:fast}, we see that in a window of at most $n+1$ consecutive terminal stations the probability of an extended path of charge at most $\sqrt n$ from somewhere is at most $1-b_2$. By Lemma~\ref{le:clock-BK} it follows that
+\begin{equation}\label{eq:flat-BK}
+ \Prob\{\text{there are }k\text{ disjoint raw paths of charge at most }\sqrt n
+       \text{ into the window}\}\leq(1-b_2)^k\,.
+\end{equation}
+The same bound holds for extended paths disjoint also during voluntary walks. For the input set first take finite intervals and exhaust the line. The estimates hold in both rate orders.
+
+\subsection{Cost in the middle third}
+Fix $B\geq1$. For all sufficiently large $D$ and $s\geq C D^H$, outside probability $C e^{-cD^\beta}$ every vector-minimizing raw path $P$ between sites in $|x|\leq B$ at times zero and $s$ satisfies
+\begin{equation}\label{eq:middle}
+ \begin{aligned}
+ &|x|\leq D/100\quad\text{throughout }P\,,\\
+ &E(P\text{ on }[s/3,2s/3])\leq C D^H\sqrt n\,,\qquad
+   E(P')\geq-C D^H\sqrt n\quad\text{on every portion }P'\,.
+ \end{aligned}
+\end{equation}
+Here $C,c,H,\beta$ may depend on $B$. The first bound follows from Lemma~\ref{le:secant} with $R=D$ since the endpoint speeds are in a common compact interval by \eqref{eq:subwidth}, and $C D^{1-\delta}+B\leq D/100$ for large $D$. By \eqref{eq:diameter} on $X\leq D$ we have the lower cost bound on all paths with both endpoints within $|x|\leq 2D$. We will use this also for paths other than $P$.
+
+For the upper estimate run stationary paths $Q_+,Q_-$ at the two speeds $v\pm Dn/s$. These are attained on a common compact label interval by taking $H$ large. Choose their terminal departures nearest the stations prescribed by the lines with moving coordinates
+\begin{equation}\label{eq:two-lines}
+ x_\pm(u)=D/4\pm(u/s-1/2)D\qquad(0\leq u\leq s)\,.
+\end{equation}
+By \eqref{eq:change}, the widths at the new speeds are at most $C D^{1-\delta_0} n$. Hence by \eqref{eq:stat-local} both paths stay within $D/100$ of their lines in the original moving coordinate, outside a loss of the required type. Their full charges are at most $C D^H\sqrt n$ after increasing $H$. Indeed in the tilted centering the cost is a difference of potentials. Use \eqref{eq:potential} and \eqref{eq:stat-local} about each tilted line with parameter $D$, so the absolute charge is at most $C D^2\sqrt{\widetilde n}$ except with the indicated probability. For the change of centering, $|\widetilde p-p|\leq C D^C/\sqrt n$ by \eqref{eq:speed}. At displacement $d$ with $|d-vs|\leq2Dn$ the correction is
+\begin{equation*}
+ (\lambda-\widetilde\lambda)(d-vs)
+       +(\widetilde r-r-v(\widetilde\lambda-\lambda))s\,,
+\end{equation*}
+of magnitude at most $C D^C\sqrt n$ by \eqref{eq:drift}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=0.70cm,>=Latex,font=\small,line cap=round,line join=round]
+\fill[teal!6] (0,2) rectangle (7,4);
+\foreach \y/\txt in {0/0,2/{s/3},4/{2s/3},6/s}{
+ \draw[ink!40] (0,\y)--(7,\y);
+ \node[left,ink] at (0,\y) {$\txt$};
+}
+\draw[ink!35,densely dashed] (2.1,0)--(2.1,6);
+\draw[rust,dashed,thick] (6.60,0)--(3.6,3)--(6.60,6);
+\draw[teal,very thick] (.6,0)--(3.6,3)--(.6,6);
+\draw[ink,line width=1pt] (2.12,0)--(2.02,.72)--(2.10,1.50)--(2.18,2.11)--(2.06,2.99)--(2.10,3.76)--(2.10,4.5)--(2.01,5.32)--(2.14,6);
+\foreach \x/\y in {2.1/1.5,3.6/3,2.1/4.5} \fill[ink] (\x,\y) circle (2pt);
+\node[left,teal] at (2.5,1.1) {};
+\node[left,teal] at (1.22,.72) {$Q_+$};
+\node[left,teal] at (1.22,5.28) {$Q_-$};
+\node[left,ink] at (2.02,2.94) {$P$};
+\node[right,rust] at (5.98,.72) {$Q_-$};
+\node[right,rust] at (5.98,5.28) {$Q_+$};
+\node[below,ink] at (2.1,0) {$0$};
+\node[below,ink] at (3.6,0) {$D/4$};
+\end{tikzpicture}
+\caption{The two tilted paths in moving coordinates. Their solid portions join across the middle third and meet the prescribed path before and after it.}\label{fig:middle}
+\end{figure}
+
+At $s/3,2s/3$ both $Q_\pm$ are strictly to the right of every tested $P$, since the smaller offset in \eqref{eq:two-lines} there is $D/12$. Their order reverses between these times. Exchange at a meeting in the middle third, taking $Q_+$ up to the meeting and $Q_-$ after it to form $Q$, as in Figure~\ref{fig:middle}. The complementary path costs at least $-C D^H\sqrt n$ by the lower bound, so $Q$ costs at most $C' D^H\sqrt n$. It starts and ends strictly to the left of $P$. Hence it meets $P$ before and after the middle third. Replace the part between these two meetings by $P$ there. This cannot increase the integer cost since $P$ minimizes the integer component first. All endpoint charges across the two meetings are unchanged. The first and last thirds of the recombined path each cost at least $-C D^H\sqrt n$ by their endpoints. This gives the middle upper bound in \eqref{eq:middle}, with no estimates needed at random meeting times.
+
+\subsection{Counting disjoint paths}
+Let $N_B$ denote the largest number of disjoint vector-minimizing raw paths with both endpoints in $|x|\leq B$ at times $0,s$. For the stationary sweep at $p$ let $N'_B$ be the number of distinct ancestors at zero of all sites with $|x|\leq B$ at time $s$.
+
+\begin{prop}\label{pr:countpaths}
+For fixed $B\geq1$ both $N_B$ and $N'_B$ satisfy \eqref{eq:se} uniformly in $p,s$.
+\end{prop}
+
+\begin{proof}
+Distinct ancestors give disjoint paths in the second case. These paths also satisfy \eqref{eq:middle} except with the stated probability, even without an input restriction. Indeed apply \eqref{eq:stat-local} to their terminal window and use \eqref{eq:potential} throughout the resulting window for every cost by equality. We may increase $H\geq1$ to cover both cases.
+
+If either count is at least a large $k$ then $n\geq c_B k$ by the number of terminal sites and $s\geq c'_B k$. Take $D=k^{1/(64H)}$, $R=k^{1/32}$ and $L=\lceil k^{1/4}\rceil$. The duration condition in \eqref{eq:middle} holds, and $C D^H\leq R$ for large $k$. Thus except with probability $C e^{-c k^{\beta'}}$, paths of the corresponding type stay in $|x|\leq R$, their middle thirds cost at most $R\sqrt n$ and every portion costs at least $-R\sqrt n$.
+
+Divide the middle third into $L$ equal intervals of duration $h=s/(3L)$ and set $w'=w(h;p)\geq c n/L$ by \eqref{eq:growth}. For a path let $g$ count the intervals where its charge is at most $\sqrt{w'}$. We have
+\begin{equation*}
+ (L-g)\sqrt{w'}-gR\sqrt n\leq R\sqrt n\,,
+\end{equation*}
+forcing $g\geq c\sqrt L/R$ since $\sqrt L/R\to\infty$. Thus some interval has at least $c k/(R\sqrt L)$ disjoint paths of such low cost. Cover its deterministic terminal window by $O(R L)$ intervals of at most $w'+1$ stations. One of them has at least $c k/(R^2 L^{3/2})\geq k^{1/2}$ such paths for large $k$. Apply \eqref{eq:flat-BK} to all $O(R L^2)$ deterministic choices, possible since $h\to\infty$ uniformly. The union bound gives \eqref{eq:se}.
+\end{proof}
+
+\subsection{Age of the meeting}
+Let $\tau$ be the time back to the meeting of the two sweep paths from simultaneous departure sites at distance $k\geq1$ in stations. For $s\geq1$ we have
+\begin{equation}\label{eq:age}
+ \Prob(\tau>s)\leq C k/w(s;p)\,,\qquad
+ \Prob(\tau\leq s)\leq C\exp[-c(k/w(s;p))^\beta]\,.
+\end{equation}
+Indeed in an interval of $n+1$ consecutive departures the expected number of distinct ancestors at age $s$ is bounded by Proposition~\ref{pr:countpaths} and translation. Since the ancestor map is nondecreasing in physical order, there are exactly one fewer changes of ancestor between successive departures in that interval. By station symmetry the probability for one adjacent pair is at most $C/n$. Sum over $k$ pairs. Conversely for the two paths to meet by age $s$ their ancestors at that age must coincide. At least one has then moved farther than $k/3$ stations from its predicted location, covered by \eqref{eq:stat-local} with a translation for each path, allowing for rounding and bounded $k/n$.
+
+\subsection{When a rectangle fixes the output differences}
+Let $I_0,J_0$ be nonempty finite intervals of stations at times $0,s$, respectively, and use both phases at all these stations. Call $I_0\times J_0$ \textbf{exceptional} if \eqref{eq:monge} for the raw vector costs is strict for some two inputs and two terminals of this rectangle with finite left side. There is no cost restriction.
+
+If the rectangle is not exceptional, take a list of terminals in $J_0$ whose winning inputs in \eqref{eq:vector} all lie in $I_0$. They have a single common winning input. Moreover the output height differences and the order on this list are determined by the word and rectangle alone, for all initial configurations satisfying the indicated condition. In fact for inputs $l,l'$ and terminals $k,k'$ with finite entries $K(l,k),K(l',k')$ in the rectangle, both other entries are finite and
+\begin{equation}\label{eq:rank}
+ K(l,k')-K(l,k)=K(l',k')-K(l',k)\,.
+\end{equation}
+For aligned entries this follows from nonexceptionality. For crossed ones first apply \eqref{eq:monge} to obtain finiteness of the aligned entries and then use nonexceptionality. With coincident indices the equality is automatic. Within a given configuration, apply \eqref{eq:rank} to two winning inputs. Each wins at the other terminal as well, so they coincide by uniqueness in \eqref{eq:vector}. The difference of the two output vectors now equals the cost difference from their common input. A further application of \eqref{eq:rank} compares configurations with different common inputs. This equates both the height differences and the comparisons of the remaining vector components. More generally the finite entries of a nonexceptional rectangle form a product of sets of sites, and are sums of a function of the input and a function of the terminal, as follows by fixing one finite entry in \eqref{eq:rank}.
+
+Uniformly for rectangles in the two endpoint windows $|x|\leq B$, with $m=\max(\#I_0,\#J_0)$, we have
+\begin{equation}\label{eq:exception}
+ \Prob(I_0\times J_0\text{ exceptional})\leq C_B\,m/n\,.
+\end{equation}
+Translate simultaneously in both variables by multiples of $m$ to give $1+\lfloor n/m\rfloor$ successive rectangles in the windows enlarged to $B+2$. For each exceptional one choose a witness with inputs $l<l'$ and outputs $k<k'$ and a minimizing path for its entry $K(l,k)$. These selected paths from distinct rectangles are disjoint. Indeed suppose a later selected entry $K(i,j)$ with $i>l',j>k'$ had a path intersecting this one. Then
+\begin{equation*}
+ K(l,k)+K(i,j)=K(l,j)+K(i,k)
+\end{equation*}
+with finite entries by exchange and \eqref{eq:monge}. Add $K(l',k')$ to both sides. On the right first reorder the two destinations $j,k'$ of $l,l'$ and then the destinations $j,k$ of $l',i$ by \eqref{eq:monge}. This yields a sum at least $K(l,k')+K(l',k)+K(i,j)$, with finiteness at each step. Cancelling $K(i,j)$ contradicts the strict witness in the earlier rectangle. Thus the number of exceptional translates is at most $N_{B+2}$, whose expectation is bounded by Proposition~\ref{pr:countpaths}. Taking expectations and using station translation proves \eqref{eq:exception}.
+

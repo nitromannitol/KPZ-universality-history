@@ -1,0 +1,15 @@
+# Critical exponent for natural prediction
+
+Frozen 2026-12-11 23:03 UTC from the positivity helper. The proof is an author claim after a whole-proof check by the assigned prover. No independent review has been performed. The proof file SHA-256 is 32ce59ea4b03492d4c484a07f31c0f4ee34b7881b73a46da94d2cfe92a2c93bd.
+
+Theorem 1 assumes [01](../../main/results/01-moments/proof.md) at exactly its stated scope, with the JRS version 1 preprint dependency. The slab, disjoint certification, exit-spread and profile calculations inherited from 02–04 are reproduced in the proof. The conclusion is a limsup, with no all-length assertion. Corollary 2 conditions on a predictor bound that is still open.
+
+I checked the quantitative argument and the measure change in the following order.
+
+* In Steps 1–2, first establish the integrability of the ordinary and stationary exits using (M1) and (M3). The reward comparison uses independent copies of a rule with the top profile fixed. Both inequalities $2(1/q-1/p)>7/16$ and $1/q-1/2>7/16$ hold for $q=51/50$, $p=4/3$. The lower tail of $F(K)$ is the one that needs the maximal estimate.
+* Step 3 uses (CP11) with deterministic weights only. Its proof requires neither stationarity of the viewed field nor (CP10). The first integral in (CP9) has power $7/15+(4/3-7/5)/3=4/9$. The term involving the same maximum at a smaller radius has coefficient $O(\lambda^{p/6})$, independent of $\eta$. The regularized supremum must be taken before letting $\eta$ decrease.
+* For Step 4, $h_z$ is measurable strictly above the tested row. The predecessor of the first entrance into row $m$ is $(K_m,m-1)$ and its multiplier is the desired value of $h$. In (CP12) choose the small fraction of bad weights first, its weight cutoff second, the strip width factor third and only then the small event under $P$. This permits setwise compactness and invariance for a merely measurable shift. Absolute continuity is for the translated northeast quadrant.
+* In Step 5 the two paths after finite resampling are bracketed at every large row by paths started a fixed distance apart on one common row. The mean separation stays equal to that distance. The argument transfers bounded tests to the invariant law. Uniform integrability of rewards is needed only under $P$, and passage to the limit is at fixed $k$.
+* In Steps 6–7, near-optimal exits are truncated with the true optimizing exit retained. The tube affects only levels strictly below the common reference. Each modified maximizing path has original excess at most $b n^{1/3}$, including after continuation by recovering steps. The squared density cost is $\exp(O(b^2/\epsilon))$, uniform in $n$ at each fixed target multiple. The two witness exits in Step 7 and the ordinary maximizer are selected from the slab alone. The terminal profile is still independent, so both signs of (CP15) apply.
+
+The additional endpoint input is separate from the [implication using only (P2)](../implication.md). The non-LPP control there has $v(n)$ of order $n^{2/3}$, so it does not meet (CP1).

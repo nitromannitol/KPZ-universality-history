@@ -1,0 +1,8 @@
+# Quota transition · 2026-12-12 03:32 UTC
+
+Stopped at the lead's message. All proof files are saved. See [REPORT.md](REPORT.md) final two headings, [shell-check.md](shell-check.md), [mesoscopic-check.md](mesoscopic-check.md), [log.md](log.md). Latest conditional estimates are [tails](tails.md), [mesoscopic](mesoscopic.md), [tangent](tangent.md). They require (GT1) at one mean. No claim of (GT1), (AD1), (B4) or the target. Only the lead can promote helper claims after the lead's own check.
+
+The exact two-sided gap under (GT1) is power decay in (DCu8) of [double.md](double.md) or equivalently of the primitive in (DTa7) of [tangent.md](tangent.md) when the rounding variance is positive. The spatially summed covariance bound on $H_h$ and the Gaussian tangent hold at $w_h/n\to0$. A nonvanishing error remains in block independence at $w_h$ comparable to $n$. Taking a characteristic displacement with zero rounding variance removes the unknown $c(j)$ from the equation.
+
+Next possible item, unproved. Use the monotone pair of common-weight labels $a\pm d$ to interpolate $X_i^a$ by their average. The interpolation is exact on agreement of the uncentered endpoint increments. At one site their expected difference is $2d$. To use mixed separation when testing a site at distance $D$ one needs $d\sqrt D$ large at a balanced slope. The rough interpolation error against a spatial predictor of size $D^{-1/2}$ is therefore critical at $d\simeq D^{-1/2}$. The missing gain is cancellation of the two signed angular errors conditioned on a change of the increment. The direction helper's marked response work may overlap this item. No claim that the bracketing labels are independent of the tested site.
+

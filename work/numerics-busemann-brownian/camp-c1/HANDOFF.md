@@ -1,0 +1,305 @@
+# C1 handoff · read the newest live update first
+
+**Current status.** [Uniform-law theorem](results/74-uniform/proof.md), [my check](results/74-uniform/whole-proof-check.md), [two-rate paper](results/60-brownian/brownian.pdf), [my check](results/60-brownian/whole-proof-check.md). Both give a nondegenerate Brownian limit below criticality. The original uniform law also satisfies (AD1). All are author results pending independent review.
+
+### Original quota handoff · 2026-12-12 04:00 UTC
+
+**Open at the cutoff.** No proof or disproof of the Brownian limit, no all-length (B4), no (AD1) or (J1). Ahmed requested this preservation checkpoint. All ten temporary helpers have finished. Their files and the previous 03:35 UTC snapshot are preserved. The 04:00 snapshot covers results through 27. See the live update below for later checks. Read [the checkpoint](checkpoint.md) first, then [BRIEF](BRIEF.md), [LESSONS](LESSONS.md), [the addendum](inputs/notes/2026-12-07-supervisor-addendum-primary-goal.md) and the records specified by the brief. Keep the supplied snapshots intact. No fresh referee verdict. Only use author arguments at the scopes in their checks.
+
+The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
+
+## Live update · 12:56 UTC
+
+[76](results/76-directions/proof.md), [my check](results/76-directions/whole-proof-check.md) extend 74 to all nonzero slopes and give regularity in the direction. The two routes to the main objective retain their earlier checks. [75](results/75-correlations/proof.md), [my check](results/75-correlations/whole-proof-check.md) give absolute pointwise decay off the characteristic, a bound on every down-right path, the two consequences of (I3) and the precise remaining signed sum (P12) for (B4). The prediction result is linear. I read the two outgoing agents' handoffs at 04:18 and refreshed them after restoring context. Their conclusions are used at the scopes in the later proofs. No independent review has occurred here. Next integrate the uniform proof and recheck all dependencies. The lower cost in (A2) loses its content at zero slope, and small powers in (AD1) remain too weak for (B4).
+
+## Live update · 12:35 UTC
+
+The original uniform program now has the [affirmative theorem](results/74-uniform/proof.md) and [my whole-proof check](results/74-uniform/whole-proof-check.md). Follow the dependency order there for the earlier core inputs. [71](results/71-history/STATUS.md) proves the probability upper bound for ordinary reports and handles exterior estimates for every option. [72](results/72-overlap/STATUS.md) proves overlap with the hidden weights free. [73](results/73-martingale/STATUS.md) stops on the finer band, compares the retained martingales on their principal reports and obtains a power rate of both mass convergence and decorrelation for smooth-profile tests. In [74](results/74-uniform/STATUS.md) the translated layer supplies the $d^2$ contribution and the two orders of sites in the displaced sums supply $2\delta$. The horizontal and vertical centered partial sums can be jointly projected to opposite halves of the antidiagonal, at times $(1-v)t$ and $vt$ in the limit. Thus the vector limit consists of two independent Brownian motions. Normalized variances have a quantitative rate, giving (AD1) at every pair of lengths. Independent review is pending. This proof does not assert (B4), which has a stricter one-sided exponent, or (J1). The two-rate proof is separate. Next check further exact identities for (B4) and prepare a unified bounded-law manuscript with a second pass through all dependencies.
+
+## Live update · 12:08 UTC
+
+[70](results/70-routing/STATUS.md) is checked, with the two-route density bound of Proposition 3 and the prescribed meeting construction in Proposition 4. Use deterministic terminal-difference bins of very short length $n^{-P}$ instead of conditioning on exact values. An observed successful bin is strictly between the continuation differences at the two selected top exits except with a quantified tiny error, by one independent uniform on a selected exit. An independent suffix under the two-route events yields a common random translation of these bins in the two compared experiments, with Lebesgue lower bound by Proposition 3. No disintegration at single values will be needed. Next simultaneous regularity in the nested experiment, including an arbitrary fill at the inner cells and the displaced transition. For short annuli a single free endpoint can be controlled by comparing (K1) with a stationary path through (K7), reserving a macroscopic connector for the remaining displacement.
+
+## Live update · 11:59 UTC
+
+Uniform follow-up. [65](results/65-records/STATUS.md) identifies many regular dyadic scales and establishes scale and tilt bounds there. [66](results/66-bands/STATUS.md) localizes even the maximizing paths about an observed meeting or displaced source simultaneously on most of those scales. [67](results/67-kernels/STATUS.md) gives estimates on all passage kernels, density on the fluctuation scale with arbitrary offsets, conditional half tests and interior tube density. [68](results/68-counts/STATUS.md) bounds counts of disjoint paths, gives an ordinary meeting age cutoff and bounds failure of rank one on small rectangles. [69](results/69-separation/STATUS.md) proves separation on some interval in a fixed finite list. My whole-proof checks are in each directory. All are author claims pending independent review. No uniform-law functional limit or (B4) is inferred at this stage.
+
+Next compare the positive measures of [63](results/63-shift/proof.md) to the law of a first meeting in nested cells, using a real-valued terminal difference, the construction in [61](results/61-fixed/fixed.md) adapted to the vertex array and the kernel estimates in 67. The main missing step is an overlap carrying both ordinary and displaced experiments for every hidden core. Then compare the normalized densities across independent pairs of terminal distances. On success, convergence of the mass in (S4) at a power rate and decorrelation in (S5) should give the quantitative variance estimate and a functional limit via smooth linear tests. The one-sided exponent below $1/4$ is stronger. The two-rate theorem and its check remain unchanged.
+
+## Live update · 11:28 UTC
+
+[64](results/64-lift/proof.md) settles the positive lower limit of normalized variance at the original uniform $t_*$ on both axes, using the checked [25 slope](results/25-caps/whole-proof-check.md). See [my check](results/64-lift/whole-proof-check.md). Axis upper bounds have a log-power loss and (B4), (AD1) and a uniform-law Brownian limit remain open. It also gives a polynomial truncation for the total mass in [63, (S2)](results/63-shift/proof.md). The two-rate result and follow-ups are untouched.
+
+## Live update · 11:21 UTC
+
+The [uniform translation formula](results/63-shift/proof.md) and [whole check](results/63-shift/whole-proof-check.md) give the antidiagonal variance first difference as $d^2+2\mathcal D_{0k}(1)$ where $d=\mu_1-\mu_2$ and the measure is positive. This also gives the new ordinary cost lower bound (S6). Work remains on uniform-law covariance and convergence. The complete two-rate paper and follow-ups remain in their earlier verified versions.
+
+## Live update · 11:05 UTC
+
+Beyond the complete primary proof in [60](results/60-brownian/STATUS.md), [61](results/61-fixed/STATUS.md) gives exact agreement and an algebraic spatial rate. [62](results/62-adjacent/STATUS.md) gives a rate for all variance first differences, hence the two-sided adjacent-block estimate at all lengths and its disjoint-interval version for rates $1,4$. Both have my own whole-proof checks and await independent review. This law is unbounded. [Paper package](results/60-brownian-20261212-1045UTC.zip), [10:46 archive](preservation/C1-20261212-1046UTC.tar.gz). Next the bounded problem.
+
+## Live update · 10:45 UTC
+
+Primary affirmative result, complete author proof and [whole-proof check](results/60-brownian/whole-proof-check.md) for [Theorem 1.1](results/60-brownian/brownian.pdf). At rates $1,4$ all moments exist, top mass is zero, outgoing edges are dependent and the shape has no flat intervals. For each fixed interior direction, separately on each axis, the functional limit has variance rate in $[\mu_j^2/2,\mu_j^2]$, and the normalized variance converges. Independent review is pending. I found no remaining hypothesis in this chain. Continue with the adjacent-block power estimate. Use the many-level tail in Section 25 with (18.17) at successive good levels. For a variance rate, test the order of $D_0$ at times $0,t$ by the same meeting construction to control the variance derivative in Section 9. This is a proposed extension only. The bounded uniform-law estimate is open.
+
+## Live update · 10:42 UTC
+
+[60, revised paper](results/60-brownian/brownian.pdf) and [my integrated check](results/60-brownian/whole-proof-check.md) through Sections 1–25. Checked the suffix, exact integer adjustment and both integrals in Proposition 18.1, including the use of (20.14) only in the averaged error. Read all 90 rendered pages.  No independent review. Close the dependency and scope check for Theorem 1.1, with a fresh examination of vulnerable steps before marking any conclusion proved.
+
+## Live update · 10:40 UTC
+
+[60, revised paper](results/60-brownian/brownian.pdf) and [my integrated check](results/60-brownian/whole-proof-check.md) through Sections 1–23. Checked the fixed-probability meeting test and the shared prefix, including hidden tests, relative heights and order throughout the two windows.  No independent review. Check Sections 24–25 on routing, exact integer assignment, domination of both marginals and integrated errors, then recombine with the earlier sections for a final scope check.
+
+## Live update · 10:35 UTC
+
+[60, revised paper](results/60-brownian/brownian.pdf) and [my integrated check](results/60-brownian/whole-proof-check.md) through Sections 1–21. Verified the witness bounds, first and last contact comparisons, hidden time error and the short intervals for low and prescribed costs. The final overlap and error estimates remain under review. No independent review. Check Sections 22–25, especially the uniform choice of parameters, most-level count, comparison of all minimizing inputs, and the use of (20.14) only after integrating the whole fresh coarse interior. Complete the integrated check in results/ before marking any theorem.
+
+## Live update · 10:32 UTC
+
+[60, revised paper](results/60-brownian/brownian.pdf) and [my integrated check](results/60-brownian/whole-proof-check.md) through Sections 1–19. Verified the comparison criterion (18.12)–(18.15) as sufficient for both mark limits, and (19.12) giving the upper probability input at most levels. Outstanding verification includes the common success mass and error after disintegration. No independent review. Audit Sections 20–25, especially how the geometry of a successful completion is used with a fresh interior, the exact integer prescription and the shared hidden clocks in (18.14)–(18.15). Then assess the separate adjacent-block item.
+
+## Live update · 10:28 UTC
+
+[60, revised paper](results/60-brownian/brownian.pdf) and [my integrated check](results/60-brownian/whole-proof-check.md) through Sections 1–17. The dyadic-limit argument and separation in Corollary 17.3 passed the integrated review, with no assumption of a unique limiting cost field. The [10:24 archive](preservation/C1-20261212-1024UTC.tar.gz) contains 1,503 files verified through Section 15. No independent review. Check Sections 18–19 for the exact exterior filtration, two-history comparison criterion, most-level upper bound and implications for the marks. Next check Sections 20–25 against the criterion in detail. Then assess the separate adjacent-block item.
+
+## Live update · 10:24 UTC
+
+[60, revised paper](results/60-brownian/brownian.pdf) and [my integrated check](results/60-brownian/whole-proof-check.md) through Sections 1–15. The integer upper, central lower, conditional half-interval and interior-attainment bounds passed the integrated review. No inference about the two limits of the marks until the rest is checked. No independent review. Audit Sections 16–17 for compactness, absence of a common optimizing path and separation, then Sections 18–25 for conditioning and comparison. After the full check, address the separate adjacent-block estimate.
+
+## Live update · 10:20 UTC
+
+[60, revised paper](results/60-brownian/brownian.pdf) and [my integrated check](results/60-brownian/whole-proof-check.md) through Sections 1–12. Verified the path priorities, extended cost and reversal, stationary modulus, clipped positive mean, disjoint counts, meeting ages and (12.9) for the rectangular test. The two hypotheses of Proposition 9.1 still need the later sections checked. No independent review. Review Sections 13–15 for the single-integer probability estimates, then Sections 16–25 for separation, conditioning and comparison. Check the separate adjacent-block item after this review.
+
+## Live update · 10:15 UTC
+
+[60, revised paper](results/60-brownian/brownian.pdf) and [my integrated check](results/60-brownian/whole-proof-check.md) through Sections 1–9. The shape, identification, all-length variance bounds and conditional implication of (9.3)–(9.4) passed this review. The two mark estimates still need the rest of the verification. The [10:08 archive](preservation/C1-20261212-1008UTC.tar.gz) contains 1,503 files verified through the first stage of this review. No independent review. Audit Sections 10–12 on actual and extended paths, localization, age and rank, then Sections 13–25 as a single argument. Check the separate adjacent-block item after the full review.
+
+## Live update · 10:08 UTC
+
+[60](results/60-brownian/brownian.pdf) now includes a direct derivation of the shape and point-to-point identification. The [09:55 archive](preservation/C1-20261212-0955UTC.tar.gz) has all 1,461 files from the first complete version. [New verification](results/60-brownian/whole-proof-check.md) through Sections 1–4 and Section 8.3 assuming the shape conclusions. Before strict concavity only the horizontal estimates of a recovering field may be used. Next check the full width and growth proof in Sections 5–8 and then the rest of the integrated argument. No complete verification yet.
+
+## Live update · 09:55 UTC
+
+Full candidate solution in [60](results/60-brownian/brownian.pdf), with [source](results/60-brownian/brownian.tex) and [ten local proof checks](results/60-brownian/STATUS.md), ending with [the comparison](results/60-brownian/audit/comparison.md). All 88 pages compiled and visually checked. The proposed proof now has no identified missing estimate at the chosen law. Next perform a fresh adversarial review of all dependencies together. Start with the outside inputs in §1 and the stationary representation in §§2–4. Record the whole-proof check in results/60-brownian/. Checkpoint preserves the separate uniform-law gap. No goal completion declaration or independent review yet.
+
+## Live update · 09:50 UTC
+
+The common prefix is now integrated and checked in [60](results/60-brownian/audit/prefix.md) through §23, compiled through p. 81. Next the two outgoing branches, the scalar prescription and the comparison in [58](results/58-outgoing/STATUS.md) and [59](results/59-comparison/STATUS.md). The [09:44 archive](preservation/C1-20261212-0944UTC.tar.gz) contains and verifies 1,439 files through §21. The later sections remain in the live files.
+
+## Live update · 09:44 UTC
+
+Integrated paper [60](results/60-brownian/STATUS.md) compiled through §21. The [history audit](results/60-brownian/audit/history.md) verifies the comparison criterion and (19.12) at most observed levels. The [exterior audit](results/60-brownian/audit/exterior.md) checks the local bounds needed for (18.14)–(18.15). Next integrate [56](results/56-merger/STATUS.md) through [59](results/59-comparison/STATUS.md) and check the full chain for the two-rate law. The hidden test error is averaged over the entire coarse interior at each fixed exterior. Do not use it pointwise at a revealed finer exterior. Earlier candidate proof still requires the whole integrated audit. No referee verdict.
+
+## Live update · 09:35 UTC
+
+Integrated [60](results/60-brownian/STATUS.md) through §19, [my history check](results/60-brownian/audit/history.md). The actual stationary state at time $-n^{20}$ is included in all histories. Use Proposition 18.1 for the exact two-history comparison still being integrated.
+
+## Live update · 09:27 UTC
+
+[60](results/60-brownian/STATUS.md) checked through §17 with [my audit](results/60-brownian/audit/limit.md). The [09:27 archive](preservation/C1-20261212-0927UTC.tar.gz) covers these sections. Next [50](results/50-conditional/STATUS.md) with the simpler initial-state filtration from [plan item 6](results/60-brownian/audit/plan.md).
+
+## Live update · 09:21 UTC
+
+Integrated through §15 of [60](results/60-brownian/STATUS.md) with [my check](results/60-brownian/audit/mass.md). Next the dyadic limit argument and the proof of separation in [44](results/44-limits/STATUS.md) and [45](results/45-separation/STATUS.md).
+
+## Live update · 09:12 UTC
+
+[60](results/60-brownian/STATUS.md) compiled and checked through Section 12. The [order criterion](results/60-brownian/audit/criterion.md) remains conditional on (9.3) and (9.4) until the integrated comparison proof is checked. Next, lattice mass and separation. See also the [word check](results/60-brownian/audit/word.md). The archive through this stage is [09:12](preservation/C1-20261212-0912UTC.tar.gz).
+
+## Live update · 08:55 UTC
+
+Integrated proof through §8 of [60](results/60-brownian/brownian.tex) together with my [scale check](results/60-brownian/audit/scales.md). The new tilt lemma includes the change of scale between arbitrary labels in a compact interval. Next the Gaussian criterion and clock estimates.
+
+## Live update · 08:43 UTC
+
+Integrated proof and author audit underway in [60](results/60-brownian/STATUS.md), completed through the [clock check](results/60-brownian/audit/clocks.md). See [the plan for simplifications](results/60-brownian/audit/plan.md). Next heights and widths in 32–33.
+
+## Live update · 08:28 UTC
+
+[59](results/59-comparison/STATUS.md) with [my check](results/59-comparison/whole-proof-check.md) assembles (CP3)–(CP5), a dominated conditional comparison with the right mass for (CT10). This appears to prove the full Brownian theorem with the prior inputs. Keep the project goal active pending a new whole-chain audit and compilation. Need verify the explicit law and assumptions and review the proofs at the exact used scopes. No independent verdict.
+
+## Live update · 08:26 UTC
+
+[58](results/58-outgoing/STATUS.md) with [my check](results/58-outgoing/whole-proof-check.md) supplies the actual terminal equivalence and disjoint dominated suffix experiments. Next (CT10) and whole argument audit.
+
+## Live update · 08:22 UTC
+
+[57](results/57-common/STATUS.md) with [my check](results/57-common/whole-proof-check.md) supplies the common data through $J_L,J_R$ at $s_1$ after the middle interval. Next use (CM5),(CM8), matched double pulses and (RT7)–(RT9) for the suffix cost assignment and the (CT4) equivalence. Finish (CT10).
+
+## Live update · 08:17 UTC
+
+[56](results/56-merger/STATUS.md) with [my check](results/56-merger/whole-proof-check.md) locates the merger using only two single pulses in the middle interval and (MO9) on its last portion. Need now force the common data, adjust the exterior prices and assemble the two-history coupling. Brownian statement open.
+
+## Live update · 08:14 UTC
+
+[55](results/55-center/STATUS.md) with [my check](results/55-center/whole-proof-check.md) handles the regularity estimates through the central time. Use the unequal dyadic time and space widths allowed in 55. In (CT10) retain only the two sides $Q_d(C)$ of the fine time interval in each collar, with (CX9)–(CX10) and the integrated $n^{-12}$ error. There is no need for the proposed pilot in [the plan](notes/forcing.md). Next the shared merger, the forced routes and the actual coupling.
+
+## Live update · 08:07 UTC
+
+[54](results/54-routes/STATUS.md) with [my check](results/54-routes/whole-proof-check.md) supplies the local cost assertions in [the plan](notes/forcing.md). Next prove the central estimates including stability under a hidden fine box replacement, construct the common profile, then enforce the full route and assemble (CT10). The first missing theorem implication is still (CT8) with (CT9). No referee verdict.
+
+## Live update · 07:49 UTC
+
+[53](results/53-history/STATUS.md) with [my check](results/53-history/whole-proof-check.md). (HP3) verifies (CT7) with the upper probability bound on the two histories in 50 for $l=O(\log\log n)$. (CT8)–(CT9), the comparison of the two finer conditional laws with small error, are still missing. One may restrict to a smaller collection of good histories if the number lost stays sufficiently small with high probability. The events must use only the original coarser exteriors in 50. Next develop exact comparison with common input data to the finer box. Preserve all work and check the whole argument before any complete-theorem assertion.
+
+## Live update · 07:46 UTC
+
+[52](results/52-annuli/STATUS.md) and [my check](results/52-annuli/whole-proof-check.md). The three portions at a selected merger obey the prescribed confinement at all but an arbitrarily small fixed fraction of tested scales, certified by tests observed $O(\log\log n)$ levels later, plus one global exception of probability $O(n^{-1})$. For any prescribed extra annular test use the last paragraph of [52](results/52-annuli/regular.md). For deterministic conditions that already fail with very small probability, the temporal residue classes give the exponential count estimate. The chosen large threshold and width multiplier can depend on the desired exceptional fraction.
+
+## Live update · 07:42 UTC
+
+[51](results/51-moduli/STATUS.md) and [my check](results/51-moduli/whole-proof-check.md). Stationary boxes have stretched exponential tails including ancestor motion. The word estimates (MO4)–(MO6) are simultaneous in both endpoints and the time cuts. (MO9) controls every raw vector minimizer relative to the line between its endpoints with a sublinear power of the enlargement factor. For a preliminary estimate with logarithmic losses work from the known root and terminal displacement in (OR5), using (MO9) and (SG7) down to the smallest tested time scale. The analogous estimate on brackets of annuli needs to use only clocks visible in a finer history.
+
+## Live update · 07:37 UTC
+
+[50](results/50-conditional/STATUS.md) with [my check](results/50-conditional/whole-proof-check.md). Reveal the terminal difference minus its backward-order indicator, so the eligible interval has the same orientation at either priority. (CT7)–(CT9) are a sufficient history comparison for the full theorem. (CT10) uses matched finer exteriors with common hidden clocks. This is a conditional implication. Read the [plan](notes/marked-swap.md), especially from 07:29 onward. (CT5) reveals no actual paths. The cells translate exactly using $v_n$ quantized and the boxes themselves have true speed $v$. This is important for coupling histories at two unrelated distances. Use $l\asymp\log\log n$ if stretched exponential tails suffice. For (CT7), aim for a positive fraction of indices with a deterministic good-event certificate in the history $l$ levels finer and use a bounded martingale-difference estimate for its conditional probability.
+
+## Live update · 07:25 UTC
+
+[49](results/49-arms/STATUS.md) with [my check](results/49-arms/whole-proof-check.md). Prescribed tubes admit upper and lower single-mass estimates for interior attainment. The Monge gap between two selected distinct ancestors is a positive integer. (AR7) bounds the actual two-arm probability for prescribed tubes and finite suffix costs. (AR9) gives a matching type of lower bound in the problem restricted to two tubes with fixed priority, including an inner gap of one. The gap can decrease in the lower comparison when the exit positions vary. Can expand the two exit windows away from one another using monotonicity to avoid this decrease. Other paths, the joint law with the incoming trunk, and the possibility of nonuniform odd/even selection remain to be addressed.
+
+## Live update · 07:22 UTC
+
+[48](results/48-uniform/STATUS.md) and [my check](results/48-uniform/whole-proof-check.md). (UN2) gives the single-integer upper bound at **all** levels with polynomial window dependence. (UN6) gives conditional control of either time portion after fixing a central integer level, and tightness of all minimizing positions at a fixed internal time. See the [comparison plan](notes/marked-swap.md) for a possible way to use this on the two outgoing arms of a marked merger.
+
+## Live update · 07:16 UTC
+
+[47](results/47-lattice/STATUS.md) and [my check](results/47-lattice/whole-proof-check.md). (LM5) gives matching single-integer probabilities of order $1/\sqrt{W(t)}$ in each compact central range for a minimum with arbitrary integer offsets independent of the word. The bounds use deletion and insertion of a whole column in the service representation and (LM1) for the weight lost on an optimal path. The two comparison couplings are for the marginal hitting times of the single cut. Conditional on a rare integer outcome it still takes work to enforce control of the rest of the word. The distortion for a single-unit shift is bounded, but its convergence to one is unproved.
+
+## Live update · 07:13 UTC
+
+[46](results/46-negative/STATUS.md) with [my check](results/46-negative/whole-proof-check.md). (NG1) gives negative charged cost of any prescribed fixed number of fluctuation units with uniformly positive probability at any prescribed near-characteristic pair. (NG3) rules out a lower supporting line through zero via (DS2) and anti-concentration, then a convex combination of two displacements gives the required concatenation. Use the negative event for an active input-output pair to make the cdf of a completion time uniformly less than one in any fixed central window. Its logarithm is concave in elapsed time by 43.
+
+## Live update · 07:02 UTC
+
+[45](results/45-separation/STATUS.md) with [my check](results/45-separation/whole-proof-check.md). Independent word limits have no shared path even with both costs merely finite. By (KE10), (DS5) excludes two disjoint low-cost paths in one word staying close on a whole fine mesh. The estimate tests all admissible paths simultaneously. In applying (DS5) at a chosen merger, the cost is the excess in a whole word above its linear charge. Use (KE3) and stationary potentials to control paths at deterministic locations. Need control at a source biased by macroscopic descendants as well.
+
+## Live update · 06:59 UTC
+
+[44](results/44-limits/STATUS.md) with [my check](results/44-limits/whole-proof-check.md). Any subsequential limit of the rescaled costs on dyadic times has compact sets of paths of bounded cost and a finite bound on disjoint families there. Two minimizing paths with no shared interval meet at most six times, using independent interior restrictions and (KE5). No two independent copies share a minimizing path on a dyadic interval. No identification of the limit is assumed. Use the probability of a near-optimal common piece with both endpoints in a fixed compact spatial range, then let the tolerance go to zero by compactness.
+
+## Live update · 06:52 UTC
+
+[43](results/43-kernel/STATUS.md) and [my check](results/43-kernel/whole-proof-check.md). The word kernel with extra constraint walks has uniform spatial regularity, a cost lower bound and exact duality. (KE5) is anti-concentration for arbitrary independent endpoint offsets, via log concavity in physical time and a short service rectangle. (KE9) gives a strict positive mean cost even after clipping at a constant number of fluctuation units. (KE10) compares paired disjoint paths with the same requirements in two independent words. The paired comparison is for increasing certificates in **absence** of clocks. Include voluntary constraint walks in the events. The right side retains the union over simultaneous requirements before taking probability. Next try excluding many different routes between common points by perturbing deterministic path tubes on disjoint intervals.
+
+## Live update · 06:38 UTC
+
+[42](results/42-trunks/STATUS.md) with [my check](results/42-trunks/whole-proof-check.md). (TR1) gives additivity in a neighborhood of two adaptive positions along a single path, by grouping strict witnesses and applying (RA5) twice. (TR5)–(TR8) show that terminals merged by age $s$ have identical height responses and retain their order through arbitrary bounded perturbations at all ages $\ge s+h$ simultaneously, outside a small error for comparable widths. In using the injection of [lower](checks/c2-0411/lower.md) an extra distinction between two sites in the same first child can now last to macroscopic scales only if their own merger was close to the creation of that child. Need check the resulting estimate and analyze this last possibility.
+
+## Live update · 06:35 UTC
+
+[41](results/41-priority/STATUS.md) and [my check](results/41-priority/whole-proof-check.md). On the integrated law of old splits the error of ignoring their order during a subsequent word is bounded by (PR7) at one terminal. In (PR8) the original sign only multiplies a test that uses an unmarked earlier state and fresh clocks. This gives no independence of the mark and that state. (PR2) counts extra older ancestors among all inputs minimizing the raw word. Each priority ambiguity witnessed by one terminal charges a different older merger. Do not project a very old split through a duration much greater than its current age without tracking the prefactor in (PR7).
+
+## Live update · 06:27 UTC
+
+[40](results/40-rates/STATUS.md) and [my check](results/40-rates/whole-proof-check.md). Position anti-concentration in either conditioning direction (RA5), local stability and agreement (RA7), and the separation of a window of size $m$ from the entire exterior starting at distance $d$ (RA10) have rates of type $C\exp(-c\sqrt{\log R})$ in the relevant scale ratio $R$. This is summable in dyadic ratios, weaker than any power. For (RA10) the clocks inside the tube are replaced for the exterior computation, and the same earlier input and clocks outside the tube reproduce the whole exterior when its selected paths avoid that tube.
+
+## Live update · 06:16 UTC
+
+[39](results/39-words/STATUS.md), [my check](results/39-words/whole-proof-check.md). Use (WO1) for an intrinsic word cost with ordered ties, (WO4) for additivity of this vector cost on small rectangles outside an event of relative side-length probability, (WO10) to avoid adaptive input locations chosen by a word, (WO12) for exact agreement of two coupled stationary profiles and orders on windows $o(W(s))$, and (WO16) for total variation mixing of any bounded number of blocks with much larger gaps. No claim of absolute regularity on two half-lines. A possible use is to build a gluing argument in the vicinity of an old merge, since costs on the interior agree exactly on rectangular pieces and carry the entire sign with them. Need overcome conditioning on survival to a much greater age.
+
+## Live update · 05:59 UTC
+
+[C1 38](results/38-cells/STATUS.md), [checked here](results/38-cells/whole-proof-check.md), is a separate result from the supplied R38. Use (CE11)–(CE15) in [survival](results/38-cells/survival.md) for the state of a surviving split integrated over ages at least $t$. Its mass is comparable to $1/W(t)$, and the two lengths on that scale are tight in the open quadrant even before weighting by $K_n$. The proof uses disjoint paths on clocks, anti-concentration at a crossing selected using the two outer strips and (AV14). The unweighted state cut at age $u$ evolves for a further duration by common independent clocks on all three profiles, retaining its initial orientation when surviving. The next task is to compare the conditional laws of the two orientations through this evolution. No assumption of regularity after conditioning very long survival.
+
+## Live update · 05:45 UTC
+
+Use [C1 37](results/37-avoidance/STATUS.md) with [my check](results/37-avoidance/whole-proof-check.md). (AV11) excludes concentration of the ancestor at a history-measurable position on the scale $W(s)$. The argument compares the reversed clock cut on a whole window to an independent stationary profile with label $p+K/\sqrt{W(s)}$. Positive exponential moments control bad scales simultaneously at all points of the old profile. (AV1), (AV2) then give one suitable scale of the independent profile from its fixed endpoint. This handles the earlier-boundary obstacle. (AV16) identifies the scaled sweep meeting age with that of the ordinary critical geodesics in probability. A remaining problem is the orientation of the sweep decision at that meeting, whose effect is (OR4). Do not identify it with the last ordinary step.
+
+## Live update · 05:37 UTC
+
+For positional control use [36, (SP1)–(SP2)](results/36-separation/ties.md) and [(SP5)–(SP6)](results/36-separation/meeting.md), [checked here](results/36-separation/whole-proof-check.md). The sweep path at a fixed age and the critical predecessor of the next ordinary departure both minimize the same input cut extended along all initial constraint walks. Two separated collections of indices are unlikely to have nearly equal minima, by a conditional log concave cdf argument in independent LPP strips. Thus the two positions differ by less than a power of the ordinary width with high probability. A sign of a merger can still depend on distinctions between paths at smaller distances. There is no inference of exact agreement.
+
+## Live update · 05:30 UTC
+
+The [stationary sweep](results/35-order/sweeps.md) has exactly the law before the designated activation at each coordinate. [Tracing the ancestors](results/35-order/ancestors.md) gives one order on all sites representing $q(j-i)$ and the marked tests by (OR4). An opportunity at $D_j$ copies $P_j$. At $P_j$ it copies the last in the order among the minimizers of $\min(D_{j-1},D_j+1)$. In each case put the copy immediately after its parent. Backwards, paths meeting by nearest-neighbor copying retain one path thereafter. The sign decision is made at their first meeting, with law exactly (AG7) and the mark of 30. [My check](results/35-order/whole-proof-check.md) is complete for these results. The unresolved item is the law of this orientation at large separations, including conditioning on the scaled profile.
+
+## Live update · 05:16 UTC
+
+Use [34](results/34-ages/STATUS.md) with [my check](results/34-ages/whole-proof-check.md). The exact one-time criterion is [30, (ST15)–(ST16)](results/30-stations/criterion.md). The fraction $q(n)$ of backward pairs is bounded by $1/4$ at rates $1,4$ and $|q(n+1)-q(n)|\le 1/n$, so the scalar condition is equivalent to pointwise convergence. The contribution of a given pair of lengths $x,y$ is $K_n=\min(n,x,y,(x+y-n)^+)$. Its expectation over both orientations (AG10) equals 1 for every $n$. At this weighting, $w_{\lfloor t\rfloor},x,y$ are typically comparable to $n$. One endpoint perturbation of size $d\le n/4$ costs $O_\beta((d/n)^\beta)$ in integrated difference for $\beta<1$, even with any one common bounded test. The next task is to compare the orientation across different scales. No order for the fraction over scales follows just by testing a single trapezoid.
+
+## Live update · 05:10 UTC
+
+[33](results/33-growth/STATUS.md) and [my check](results/33-growth/whole-proof-check.md) derive the two power bounds on $w_m$, and uniform simultaneous low events. A doubling inequality for the image of Lebesgue measure under $G'$ rules out atoms, giving strict concavity of the two-rate shape. The deterministic selection (SG8) has two-sided quadratic contact. Near that direction ordinary variance is comparable to $m^{2/3}$ by (SG13), whereas Busemann variance along the axis is comparable to $m$ by 29. (SG15) gives the path count at every label, including (T1) whether or not its contact is two-sided quadratic. The Brownian statement is still open.
+
+## Live update · 05:04 UTC
+
+[32](results/32-scale/STATUS.md) and [my whole-proof check](results/32-scale/whole-proof-check.md) give $A_m\asymp\sqrt{w_m}$ at all supporting labels of the two-rate sum, $a/b<1/2$, including the bounded-tolerance connection, shape and tube comparisons needed for counting disjoint stationary paths. Here $A_m$ includes the minimum mean cost. Next use the negative slab and growth methods of 21 with those new inputs. The interest in distinct entrances is that each initial changed opportunity affecting a later departure must be on a critical predecessor path of the unaltered process. This application still needs a proof.
+
+## Live update · 04:56 UTC
+
+[31](results/31-width/STATUS.md) sharpens the upper bounds in the chosen two-rate direction via comparison to slopes that are close on the scale being estimated. Use the $N^{1/3}$ characteristic moment and $N^{2/3}$ path displacement upper bounds for any fixed moment at the chosen slope. The proof of the auxiliary tilted estimates only uses singleton contacts. No claim of matching lower bounds.
+
+## Live update · 04:49 UTC
+
+[30, whole check](results/30-stations/whole-proof-check.md) reduces the two-rate theorem to a simultaneous-station scalar (ST15) and a weighted test (ST16). Read [the criterion](results/30-stations/criterion.md). In upstream coordinates $Z_i=D_{-i}$, $c_i=b(P_{-i}-D_{-i})$, $q(k)=1-r^{-1}\operatorname{Cov}(c_0,Z_k-Z_0)\in[0,1/4]$ for $k>0$. With $v=(\mu_1\rho+\mu_2)^{-1}$, $\rho=\xi_1/\xi_2$, $r=1/\mu_1$ and $\alpha=v/r$, (ST21) gives $r^2 v_B(n)/n=1-2(\alpha n)^{-1}\sum_{k\le\alpha n}q(k)+o(1)$. A uniform comparison of the order of the two discrepancies with a smooth scaled increment test would address the remaining nonlinear issue. The naive extension of (S6) to a block fails pointwise by [SF1](notes/front/commutator.md).
+
+## Live update · 04:28 UTC
+
+I read [extra 1](inputs/campaign-extras/extra-lpp-1/handoff.md) and [extra 2](inputs/campaign-extras/extra-lpp-2/handoff.md). For the full theorem I am now also working on $W=\operatorname{Exp}(1)+\operatorname{Exp}(4)$, independent rates, greatest maximizer of (T1). [29](results/29-clock/STATUS.md) contains my [check of Theorem 11](results/29-clock/check-input.md), a [new proof](results/29-clock/mixed.md) of uniform positive variance increments in both indices of $\operatorname{Var} B(0,m e_1-n e_2)$ and [my check](results/29-clock/whole-proof-check.md). Use (MC3) with its reversed negative threshold, (MC9) and (MC10)–(MC11). All diffusive limits are nondegenerate. Need a common variance and a Gaussian law. The path identity [B1–B7](checks/c2-0411/test.md) isolates a remaining marked test. The arbitrary input in the other handoff's finite-time score persists at macroscopic scales before stationarity can be used.
+
+## Live update · 04:11 UTC
+
+[28, check](results/28-strip/whole-proof-check.md) now covers growing cutoffs and the full strip. The error in (CSb) of 25, divided by the right block standard deviation, is $O_\tau((l/m)^{\tau/2})$ for $l=o(m)$ for any $0<\tau<1$. For the full strip use [WE11](results/28-strip/full.md) and [WE14–16](results/28-strip/tests.md) with $K(m,n)=\operatorname{Cov}(B(0,\lfloor m/\rho\rfloor e_2),B(0,ne_1))$. Under just a square-root first moment upper bound, $|C+K|\le C_\epsilon(m+n)^{2/3+\epsilon}$. (AD1) is equivalent to a sublinear power bound in absolute value for $K$. If $K(N,N)\le M N^\gamma$ on dyadics for some $\gamma<2/3+\eta$ from 17 and the dyadic variance ratios have finite liminf, they converge to a finite strictly positive limit. The functional limit then needs precisely (WE16). These hypotheses remain open. Next estimate the mixed covariance with the correction in (WE11) retained for (B4). The previous strategy at the cut is below.
+
+## First gap and restart
+
+The primary missing estimate is
+$$
+ C(m,n)=\tfrac12[v(m+n)-v(m)-v(n)]\ge -A(m+n)^\gamma
+ \quad(m,n\ge1,\ 0\le\gamma<1/4,\ A<\infty).
+$$
+Take $T=\lceil(m+n)^\gamma\rceil$ as in [05](results/05-slab/proof.md). Put $U_h=E[\,\cdot\mid\mathcal F_h]$ for rows at least $h$, $P_j=U_{2^jT}-U_{2^{j+1}T}$, $F=S_m$, $G=S_{m+n}-S_m$. The quantity to bound from below is
+$$
+ C_T(m,n)=E[U_T F\,U_T G]=\sum_{j\ge0} E[P_j F\,P_j G].
+$$
+This identity uses orthogonality and the trivial tail of the independent rows, as in [(SL19)](results/27-selection/predictors.md). The identity alone holds without (SL10). The error in passing back to $C$ is at most $2k_T(0)\le C T$ by (B3). The missing estimate is a **signed** lower bound uniform in the two lengths, including very different lengths.
+
+**First calculation on restart.** Use [25](results/25-caps/strip.md) and audit the common-cut calculation [CS46](notes/corner/cells.md) with its [check](notes/corner/cells-check.md). Isolate the covariance left before the cut when the cutoff on the west-strip exits grows with the block. Track this term through the sum above, especially widths comparable with the shorter block. A common cut with a small threshold error still leaves the sign of its conditional means. [CS57](notes/corner/cell-width.md) also requires (WC1). No simultaneous sign estimate is known. For a direct route to the full theorem use the spatial past in (J1). Conditioning on upper rows in (SL12) controls a different sigma field.
+
+## New checks since the 03:35 archive
+
+* [26, check](results/26-records/whole-proof-check.md) and [frozen inputs](checks/helper-12.sha256). On any fixed compact interval of means $a>1/2$, fix $B\ge1$, $0<\alpha<\min(\beta,1/3)$ in [NY2](results/26-records/record-cost.md). For every sufficiently large $H$ with $\Lambda(r)\le B(r/w_H)^\alpha A_H$ for $1\le r\le w_H$, [NY17](results/26-records/smooth.md) gives $\sum_{j\in\mathbb Z} k_{qH}(j)\ge c q w_H A_H^2$ for **every integer** $q\ge1$. The proof uses a high event simultaneously over the required entrance and exit pairs. No (WC1) assumption. At $t_*$, (NY15) gives $s(\theta)\ge c_\epsilon n^{-1-\epsilon}\Lambda(n)^2$ almost everywhere for $0<|\theta|\le1/2$, $n=\lfloor1/|\theta|\rfloor$, each $\epsilon>0$. By (NY16), $s(\theta)\ge c|\theta|^{1/3-\eta}$ almost everywhere and $E|\sum_i b_i X_i|^2\ge c\sup_{u>0}u^2\#\{i:|b_i|\ge u\}^{2/3+\eta}$ for some $\eta>0$ and all finitely supported complex vectors. This improves 24. Linear nondegeneracy is open.
+* [27, check](results/27-selection/whole-proof-check.md). [Theorem 1](results/27-selection/selection.md) selects an alternate uniform-law mean in **every** open subinterval of $(1/2,\infty)$, with a unique interior contact and strict quadratic support. The construction stops at the first drop in local density. The comparison $c(N/n)^{1/3}\le\Lambda(N)/\Lambda(n)\le C(N/n)^\beta$, $\beta<1$, holds at every such selection for $N\ge n\ge1$. We have no identification of the selected point with $t_*$.
+* [Theorem 2](results/27-selection/predictors.md) and [Theorem 3](results/27-selection/covariances.md) assume (SL10), a lower ratio $c(N/n)^\chi$ for some $0<\chi<1$ at one mean. Thus these apply at the alternate selections and conditionally at $t_*$, for example under (GT1). With $A=A_T$, $W=w_T$, the independent replacement of rows at least $T$ satisfies $\|U_T|I_i-I_i'|\|_q\le C_q A/W$, $1\le q<\infty$. We have $\|U_T X_0\|_2\asymp A/W$, $E|S_n|\asymp\Lambda(n)$, entrance count bounds (SL22), $|c(D)|\le C\Lambda(D)^2/D^2$ for $c(D)=E[X_0 X_D]$, the same bound times $(h/D)^\lambda$ up to constants for $|c(D+h)-c(D)|$, $1\le h\le D/2$, $0<\lambda<\chi$. Also $s(\theta)\asymp\Lambda(n)^2/n$ off zero for $n=\max(1,\lfloor1/|\theta|\rfloor)$. Even under (GT1) the bound $C/D$ on absolute covariances permits an order $N$ absolute sum for two adjacent blocks of length $N$.
+
+## Checked by the primary author, pending independent review
+
+The [checkpoint](checkpoint.md) lists the proof files, exact cited records, dependencies and scope for 01–27. The following distinctions matter on restart.
+
+* [01–04 check](checks/whole-proofs-01-04.md). For deterministic directions in compact interior intervals in the bounded nonconstant case, (M1) gives stretched exponential tails with all powers below $1/5$ for initial runs and below $1/3$ for both unit increments. The chosen direction has quadratic strict support with coefficient 1, using [JRS v1](sources/2611.33433v1.pdf) for differentiability. The uniform law has no top atom. The early (V2) is an every-length lower bound, (P2) a limsup result. Keep the quantifiers separate. The stronger [17](results/17-variance-power/proof.md), [check](checks/whole-proof-17.md), uses 15 and (ET2), (OT1) to obtain $v(n)\ge c n^{2/3+\eta}$ at every length here for some $\eta>0$. Linear growth remains open.
+* [05](checks/whole-proof-05.md). Conditional on rows at least $T$, let $C_T$ be the covariance of the two block predictors and $k_T(d)$ the covariance of the residuals of the vertical $T$-step increments at columns $0,d$. Then $C=C_T-k_T(0)+k_T(m)+k_T(n)-k_T(m+n)$, with $0\le k_T(d)\le k_T(0)\le CT$. This gives equivalence at the stated $T$. The correction is negative when both lengths exceed $T^{1+\epsilon}$ for large $T$. The common conditioning variable survives conditional independence at the corner. [06](results/06-idle/proof.md) (I2) gives the exact bounded, nonnegative corrections for idle times and integer parts. Thus (I3) is equivalent to (B4) for each of the three sequences. [08](checks/whole-proof-08.md) rules out a simple uniform conditional sign. [09](checks/whole-proof-09.md) controls distinct fixed labels. [16](checks/whole-proof-16.md) (SW4) treats one row with product input. The iteration (SW12) still needs a bound.
+* [25](results/25-caps/whole-proof-check.md). With $I=B(0,e_1)$, $J=B(0,e_2)$, $V_l=B(0,le_2)$ and $H_n=B(0,ne_1)$, $\mu_1>1$ and $\operatorname{Cov}(I,J\wedge r)>0$ for each $r>0$. Write $H^-_{m,l}=\max_{0\le k\le l}(G_m(k)-V_k)$ for the independent west strip in [the proof](results/25-caps/strip.md). Then $\operatorname{Cov}(I,H^-_{m,1})\le-c$ uniformly in $m$ and for fixed $l$, $\sup_{n\ge1}|\operatorname{Cov}(H_n,H^-_{m,l}+V_l)|/\sqrt{v(n)}\to0$ as $m\to\infty$. This sign is adverse for the one-sided lower bound. It neither refutes (B4) nor justifies increasing $l$ with $m$.
+* [19](results/19-tilts/whole-proof-check.md) and [20](results/20-profile/whole-proof-check.md). For compact intervals of horizontal means $a>1/2$ write $A_H$ for the ordinary cost scale, $w_H$ the width, $\Lambda(n)=A_{m(n,a)}$ at the first dyadic height with width at least $n$. Then $A_H^2w_H\ge cH$, $A_T/A_H\le C(w_T/w_H)^\beta$ for $T\ge H$ with $\beta<1$, $\|S_n\|_p\le C_p\Lambda(n)$ for finite $p\ge1$, and $k_T(j)\le C A_T^2\exp(-c(|j|/w_T)^\delta)$ for some $\delta>0$. See the original formulas for dependence on labels and constants.
+* [24](results/24-spectrum/whole-proof-check.md) and [the spatial check](checks/helper-10b.md). At $t_*$ the spectral density in $d\theta/(2\pi)$ satisfies $s(\theta)\ge c|\theta|^{2/3-\eta_1}$ almost everywhere. For arbitrary finitely supported real weights the lower bound (FS2) uses the power $1/3+\eta_1$ of the level-set cardinality. (VC1) bounds the absolute covariance sum on $[D,2D)$ plus $|v(D+1)-v(D)|$ by $C\Lambda(D)^2/D$. The two-sided (AD1), $|C(m,n)|\le M(m+n)^{1-\delta}$ for some $\delta>0$, is equivalent to a power remainder in $v(n)=\ell n+O(n^{1-\delta})$, to power decay of the absolute covariance tail, and to Hölder control at zero of a representative of $s$ (powers may differ). This allows $\ell=0$.
+* [Projective check](checks/helper-01/README.md) and [10](results/10-endpoint/critical.md). For the natural past before the block, or the reverse ordering, the missing (J1) bound $\|E[S_{2^k}\mid\mathrm{past}]\|_2\le C2^{ka}$ at every $k$ with $a\le1/3$ suffices for the entire theorem by the dyadic argument, Peligrad–Utev and (CR2).
+* [21](results/21-counts/whole-proof-check.md) needs (WC1), $E|S_n|\asymp n^\alpha$ at a single mean with $0<\alpha<1$. Under (GT1), the case $\alpha=1/2$, [22](results/22-gaussian/whole-proof-check.md) identifies any Gaussian whole-line subsequential limit as Brownian. See Corollary 2 there for the variance alternative if (GT1) fails. Gaussianity and uniqueness remain open. [23](results/23-tests/whole-proof-check.md) gives an exact alternate target. On dyadics $N$, require $v(N)/N\to d\in(0,\infty)$ and $\liminf E[S_N F(U_N)/\sqrt N]\ge0$ for each bounded coordinatewise increasing Lipschitz $F$ on each fixed dyadic number of equal preceding subblocks of $[-N,0)$, their sums divided by $\sqrt N$. The scalar limit alone follows from a bounded subsequence of dyadic variance ratios and $C(N,N)\ge-A N^\gamma$ for $\gamma<2/3+\eta$ from 17. The preceding-block tests are additional conditions.
+
+
+## Ten helper reports collected at transition
+
+All ten have saved and stopped. These are pointers to preliminary work, including hypotheses and obstacles. Each directory also has REPORT.md and log.md. The checks above govern any earlier material already incorporated. No automatic authorization for another set of helpers is assumed. The reviews of 26 and 27 above supersede the earlier pending status only where those checks explicitly apply.
+
+| Item | Saved work and exact gap |
+|---|---|
+| [Corner conditioning](notes/corner/QUOTA.md) | (CS46) in [cells](notes/corner/cells.md) bounds an integrated adverse threshold term at a common cut $s\in[T,2T)$ with lengths $\le K<T$. [CS57](notes/corner/cell-width.md) assumes (WC1). Neither controls the pre-cut predictor sign. [Four-label draft](notes/corner/separated-ranks.md) unchecked. |
+| [Sign](notes/sign/QUOTA.md) | Two provisional observations on opposite flip signs and divergent sums of expected absolute conditional changes. Test cancellation in the signed sum (SW12). Use the corrected slope file in 25. |
+| [Two-sided decorrelation](notes/diffusivity/QUOTA.md) | [Mesoscopic check](notes/diffusivity/mesoscopic-check.md) assumes (GT1). A Gaussian tangent for the characteristic current at $w_h/n\to0$ leaves $w_h\asymp n$ and the horizontal profile open. At zero rounding variance the mixed identity loses the unknown as well. |
+| [Projective](notes/projective/QUOTA.md) | Entropy and smoothing estimates do not bound (J1). The tag derivative has a singular term when a path switches just before the later site. The suggested deterministic velocities avoid the term but test random path averages only. |
+| [Idle correction](notes/idle/QUOTA.md) | Conditional late competitors, transport and admissible sets under (WC1). Missing summable control on the loss of sign in (IC3) under lower-set rotations. The convex quantile argument is separate. |
+| [Moments](notes/moments/QUOTA.md) | Conditional arc and density results through Theorem 44. A downward shift of a whole observed arc at fixed scaled size needs separation and a simultaneous change of measure. |
+| [Variance and nondegeneracy](notes/nondegeneracy/QUOTA.md) | (NY17) and (NY15)–(NY16) checked in 26. The density notes remain separate. The proposed energy transfer alone is compatible with sublinear variance. |
+| [Direction](notes/direction/QUOTA.md) | Conditional response on a label interval. The two-profile overlap argument for (DY2) is a proposal. Ergodicity of the conditional jump label remains unverified. |
+| [Alternate law](notes/law_counter/QUOTA.md) | Pareto argument unchecked. A contact sharper than the available quadratic one is missing at exponent above five. |
+| [Perturbation](notes/near_exp/REPORT.md) | [Order-two response](notes/near_exp/sums.md) leaves a Cesàro mean, identification with a stationary derivative, and passage to fixed nonzero perturbation open. |
+
+## Failed routes and remaining distinctions
+
+* Conditional independence at the corner leaves covariance of the two conditional means. The signed one-row calculation uses product input. The iteration (SW12) with actual input is missing. At a fixed exit cutoff the term in 25 can have the adverse sign. Passing that limit through the growing cutoff has no uniform bound.
+* The high event in 26 handles adaptive endpoints. A low-score event alone could leave a near-tie, and a high event at one deterministic endpoint misses the adaptive pair. Even (NY17) with all heights records would allow sublinear variance. The density selection in 27 gives no lower bound for local mass at an arbitrary prescribed mean. Bracketing by slopes at distance $A/W$ can move the comparison to a slope with a much larger width. The fixed terminal columns in 27 avoid that problem.
+* [Information about the mean](notes/direction/information.md) is a conditional helper argument. Total variation or finite-sample information bounds alone do not control the second moment of the derivative of a log density. The infinite spatial past identifies the mean by ergodicity. Differentiating the infinite-past predictor across means has no justification. [Approximate correctors](notes/projective/correctors.md) would need a nonzero innovation after projection and control of the remaining variance. The [tag calculation](notes/projective/QUOTA.md) still has singular derivatives at switches near the later site. No martingale approximation has been asserted from these proposals.
+* [Detailed log](log.md) and the ten individual logs retain failed calculations and conditional attempts. The first proposed audit and selection from the previous handoff are now covered by 26 and 27. The previous handoff remains in the 03:35 archive. Both open-list items remain unresolved.
+
+## Preservation
+
+The archive with prefix `preservation/C1-20261212-0400UTC` contains the brief, lessons, checkpoint, handoff, log, supplied inputs, results, checks, helper work under notes and source records. Its companion files give a SHA-256 manifest and the archive hash. Keep the previous 03:35 archive intact. The snapshot excludes the archive directory and local campaign state.

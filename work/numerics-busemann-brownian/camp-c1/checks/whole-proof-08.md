@@ -1,0 +1,23 @@
+# Author check of 08-sign
+
+2026-12-11 22:36 UTC. I checked the full [note](../results/08-sign/proof.md) at the version listed in [the digest](whole-proof-08.sha256), including Lemma 3. This is an author check, with independent audit pending. The previously checked inputs are [01](whole-proofs-01-04.md), [05](whole-proof-05.md) and [06](whole-proof-06.md).
+
+## The conditional signs
+
+Conditional on the upper rows the recursion in (S4) holds by the attained maximum and the upper boundary has deterministic increments. Every idle time is a decreasing function of the same independent family, and is bounded by its input coordinate. The association step only applies before integrating in the boundary. In differentiating $D_L$ the shared service derivative of $J_m$ is present through the index $m+r-1$, not through $m+r$. The same derivative of $J_0$ cancels it exactly when all preceding left edges have zero idle time. This gives the event in (S1) including its empty restriction at $r=0$. Integration by parts has the factor $1/2$, and averaging gives the difference $b_r-b_{m+r}$. In particular both the sign of the subtraction and the pointwise $-n/12$ bound agree with the one-step calculation.
+
+## The support lemma
+
+The uniform gap from one follows since $2e^{1/2}/8<1$. The maximizing direction is on the left of or at the diagonal by symmetry of the objective. Thus its horizontal derivative in the parametrization is nonnegative, giving $\mu_2<1$. This argument uses the selected smallest maximizer. It does not assume the diagonal is exposed.
+
+In the finite update at step $s$, the difference of the prescribed outputs is $s a_i/L-j_i=(s-1)a_i/L-j_{i+1}$. The vertical target is below one and both targets are nonnegative, so the minimum is an allowed weight. Continuity is sufficient even for targets exactly zero. All perturbation tolerances in the last $L$ rows are fixed before $R$ is chosen.
+
+The outside quantities are functions of the weights on rows at least $R+1$ or in columns at least $q+1$ in the upper half plane. The conditional fourth moment only uses these latter columns by (S4). Their common good event has positive probability by the union bound with a fixed $3/4$ bound and the other two failure probabilities tending to zero. Independence between those three requirements is unnecessary. None uses a prescribed weight. The right column obeys $J_q^r\geq W_q^r$, and $I_q^1$ exceeds $M+L+1$ for large $R$ by the telescope. The estimate $I_q^r\leq1+I_q^{r+1}$ then gives $I_q^r>1$ for $1\leq r\leq L$ and consequently $J_q^r=W_q^r$ there. On the other prescribed rows only the lower bound on $J_q^r$ is needed. The two stopping alternatives in Step 4 count $q+s$ weights on a column exit or at most $q+R-L$ on a row exit, with no terminal weight. The remaining horizontal sum at row $R+1$ is at most the whole nonnegative sum $H$. The inequalities on $\delta_1$ give the required input tolerance in both cases. The [render](render/support.png) shows the unmodified right region and all prescribed regions.
+
+## Passage to the essential bounds
+
+The truncation error at $q$ satisfies $\mathbb E[(J_q-W_q)^2\mid\mathcal F_1]\leq K/M^2$ since $(x-M)_+^2\leq x^4/M^2$. Each further step contributes at most $\epsilon$ to the conditional norm. At the last included coordinate the difference $-J_{q+1}$ in $I_q-A_q$ cannot be discarded in that norm. It is retained in the comparison variable and has zero covariance with the finite left sum by conditional independence. Uniform conditional bounds for all comparison variables at fixed $q,a,m,n$ justify continuity of the covariance. The approximation only claims positive probability at each fixed tolerance.
+
+For the lower example $J_m$ in the finite recursion is exactly a sum of $n$ uniforms, even at $n=1$. It is subtracted in the left block and all its weights appear in the right block. The preceding columns have inputs zero except the reset at $m-1$. This gives exactly $-n/12$. For the upper example the right sum has $W_m$, the negative part of $Z-N/2$ and the $n-1$ terms in $Y$. The shared positive and negative parts multiply to zero. Exchangeability gives $\operatorname{Cov}(U,Y)=(n-1)/24$ even for the empty $Y$. Hölder gives $(\mathbb E|Z-N/2|)^2\geq N/36$, so the essential supremum is infinite for each pair of lengths. These bounds concern the conditional covariance of the fresh layer. They do not give either sign for the original stationary covariance at a specified scale.
+
+I found no unsupported step within this scope. The remaining estimate is for the covariance of the two predictors as in (B4), after averaging over the upper rows.

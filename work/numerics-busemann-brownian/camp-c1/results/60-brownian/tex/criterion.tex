@@ -1,0 +1,126 @@
+\section{A criterion in terms of one order comparison}\label{sec:criterion}
+
+We return to the stationary line process. In this section label stations upstream by $i$ and put
+\begin{equation*}
+ Z_i(t)=D_{-i}(t)\,,\qquad c_i(t)=b(P_{-i}(t)-D_{-i}(t))
+\end{equation*}
+in the rate order $a,b$. Then $c_i$ is the departure intensity, evaluated just before a jump in a stochastic integral. We suppress time zero in the notation. For integers $n\geq1$ let $X_n$ be the linearly interpolated function on $\R$ given by
+\begin{equation*}
+ X_n(i/n)=n^{-1/2}(Z_i-Z_0-\lambda i)\,.
+\end{equation*}
+For real $\psi\in C_c^\infty(\R)$ put $\psi_i=\psi(i/n)$ and $d_i^\psi=\psi_i-\psi_{i+1}$. Use the observations
+\begin{align}
+ Y_n(\psi,t)&=\frac1{\sqrt n}\sum_i\psi_i[Z_i(t)-Z_{i-1}(t)-\lambda]
+     =\frac1{\sqrt n}\sum_i d_i^\psi[Z_i(t)-Z_0(t)-\lambda i]\,,\label{eq:test}\\
+ C_n(\psi,t)&=\frac1{\sqrt n}\sum_i\psi_i[c_i(t)-r]\,.\label{eq:current}
+\end{align}
+For $i<j$ write $\chi_{ij}=\ind_{\{D_{-i}\prec D_{-j}\}}$, the mark defined in Section~\ref{sec:order} in this indexing. Thus $\E\chi_{ij}=q_{j-i}$. We will prove the following sufficient estimates for the marks in the rest of the paper,
+\begin{align}
+ q_k&\longrightarrow\delta\,,\label{eq:qgoal}\\
+ \sup_{\,d n\leq j-i\leq D n}
+ \left|\E[(\chi_{ij}-q_{j-i})\exp(i_{\rm c}\,uY_n(\psi))]\right|
+ &\longrightarrow0
+      &&(0<d<D,\ u\in\R,\ \psi\in C_c^\infty(\R))\,.\label{eq:markgoal}
+\end{align}
+Here $i_{\rm c}$ is the imaginary unit.
+
+\begin{prop}\label{pr:criterion}
+At a fixed label $p$, estimates \eqref{eq:qgoal} and \eqref{eq:markgoal} imply \eqref{eq:variance-limit} and \eqref{eq:fclt} for the first axis, with $\sigma_1^2=p^2(1-2\delta)$.
+\end{prop}
+
+\subsection{Changing from labels to counts}
+We first give estimates valid in either rate order, uniformly for $p\in I$. For $h\in\Z$ and $t\geq0$, both
+\begin{equation}\label{eq:at-time}
+ \frac{D_h(0)-D_0(0)+\lambda h}{\sqrt{1+|h|}}\,,\qquad
+ \frac{D_{\lfloor vt\rfloor}(t)-D_0(0)-rt+\lambda\lfloor vt\rfloor}{\sqrt{w(t)}}
+\end{equation}
+satisfy \eqref{eq:se}. Indeed take $k_0$ nearest $rt-\lambda h$. In the departure law the mean of $T(k_0,h)$ is $p k_0+q(p)h$, within $C$ of $t$. At $t=0$ the centered time has \eqref{eq:se} in units of $\sqrt{1+|h|}$ by \eqref{eq:label} and the two axis bounds, decomposing at an axis. For $h=\lfloor vt\rfloor$ we have $|k_0-\rho h|\leq C$ by \eqref{eq:params}. Then \eqref{eq:recover-path} and the axis bound for the rounding error give \eqref{eq:se} in units of $\sqrt{w(t)}$, since $w_h\asymp w(t)$ for large $t$ by \eqref{eq:growth} and bounded $t$ needs only boundedly many increments.
+
+Let $K$ be the post-departure count at this station and time in \eqref{eq:inverse}. If $|K-k_0|\geq l$ with integer $l\geq3$, then either $T(k_0+l,h)\leq t$ or $T(k_0-l+1,h)>t$. Thus either $|T(k_0,h)-t|\geq p l/4$ or a centered horizontal sum over $l$ or $l-1$ labels has size at least $p l/4$. The last probabilities are exponentially small in $l$ by \eqref{eq:axis-tail}. This proves the desired moment bounds for $K$. Passing to ordinary counts costs at most one by \eqref{eq:within}.
+
+The spatial differences have mean exactly $-\lambda h$ since they are additive and stationary with an error in mean of order $\sqrt{1+|h|}$ by \eqref{eq:at-time}. For the order $a,b$ we also have, uniformly for large $|h|$,
+\begin{equation}\label{eq:stationlower}
+ \E|D_h(0)-D_0(0)+\lambda h|\geq c\sqrt{|h|}\,.
+\end{equation}
+To prove this, for $N=N_0$ at station zero \eqref{eq:telescope} applied to the square gives for almost every $t$
+\begin{equation*}
+ \frac{\dd}{\dd t}\Var N(t)
+  =r(1-2(\E N(t)-\E N^+(t)))\geq r(1-2a/b)\,.
+\end{equation*}
+Truncate the differences and use the clock count bound on bounded intervals for the identity and absolute continuity. The inequality follows by summing \eqref{eq:R} over $m$. The integrated lower bound and \eqref{eq:tail-count} give $\E|N(t)-rt|\geq c\sqrt t$ for $t\geq1$ by interpolation. Take $t=|h|/v$. Translate the second estimate in \eqref{eq:at-time} to start from station $-|h|$. This compares $N(t)-rt$ to $D_{-|h|}(0)-D_0(0)-\lambda|h|$ with error at most $C\sqrt{w(t)}=o(\sqrt{|h|})$ in first norm by \eqref{eq:subwidth}. Spatial translation gives \eqref{eq:stationlower} for both signs.
+
+\subsection{Transfer of the process limit}
+The functions $X_n$ are tight for locally uniform convergence with all fixed increment $l$-norms bounded by $C_l|x-y|^{1/2}$ by \eqref{eq:at-time} and linear interpolation. Indeed for a fraction $\gamma$ of a single cell the linear factor $\gamma$ is at most $\sqrt\gamma$, and one can add the two end errors and the increment over full cells. The fourth moment continuity criterion gives tightness. Each limit is centered, has stationary increments by grid translation, and vanishes at zero. From \eqref{eq:at-time} and \eqref{eq:subwidth} we have at every fixed $t\geq0$,
+\begin{equation}\label{eq:time-space}
+ \frac{N(nt)-rnt}{\sqrt n}-X_n(vt)\longrightarrow0\quad\text{in second norm}\,.
+\end{equation}
+The rounding costs $O(n^{-1/2})$.
+
+At $m=\lfloor nu\rfloor$ with $u\in[0,1]$, take $K=N_0^+(m/r)$ and use the departure law with the times $T(j,0)$ in \eqref{eq:inverse}. Then
+\begin{equation}\label{eq:inverse-error}
+ \frac{T(m,0)-m/r}{\sqrt n}+\frac{K-m}{r\sqrt n}\longrightarrow0
+ \quad\text{in probability}\,.
+\end{equation}
+Indeed $K-m$ in units of $\sqrt n$ is tight by \eqref{eq:within} and \eqref{eq:tail-count}. On $|K-m|\leq B\sqrt n$ use $T(K,0)\leq m/r<T(K+1,0)$. The error before division is bounded by $1/r$ plus the maximal centered time change from label $m$ in the window of radius $B\sqrt n+1$. Its expectation is $O_B(n^{1/4})$ for that deterministic window by \eqref{eq:label} and the dyadic estimate \eqref{eq:max-axis}. Let $n$ and then $B$ tend to infinity.
+
+All comparisons hold for fixed finite lists of $u$, since the post-departure and ordinary counts admit the simultaneous coupling \eqref{eq:within}. A bounded change of time at one station costs a bounded first moment by its clock. Thus if $X_n$ has a subsequential limit $X$, the corresponding centered label process on $[0,1]$ has limit $-X(vu/r)/r$. Tightness for the interpolated label process follows from the fourth moment bound in \eqref{eq:absmom} as for $X_n$. By \eqref{eq:label} and translation the forward Busemann process at mesh points is obtained in law by reversing the order of the increments of this label process. On the interpolants the map is $x(u)\mapsto x(1)-x(1-u)$. The step functions differ from their interpolants by a quantity tending to zero in probability in supremum norm by \eqref{eq:axis-tail} and a union bound. Consequently a two-sided Brownian limit for $X_n$ of variance rate $\chi$ gives the asserted functional limit of variance $v\chi/r^3$. The bounded fourth moments of the normalized endpoints also give convergence of the variance.
+
+\subsection{The current against smooth observations}
+We now show that for each bounded Lipschitz $f$ on $\R$,
+\begin{equation}\label{eq:weak}
+ \E[(C_n(\psi)-vY_n(\psi)) f(Y_n(\psi))]\longrightarrow0\,.
+\end{equation}
+Constants may depend on the fixed tests. Write $\theta=(1-\zeta)/2<1/2$ with $\zeta$ from \eqref{eq:subwidth}. By the second expression in \eqref{eq:test} and \eqref{eq:at-time}, $Y_n$ has bounded second norm uniformly for functions on a common compact support with bounded first derivative. With $h=\lfloor vt\rfloor$ we can replace $Z_i(t)$ by $Z_{i+h}(0)+rt-\lambda h$ at second norm cost $C(1+t)^\theta$ per height. Since $\sum_i|d_i^\psi|\leq\|\psi'\|_1$, and the difference of the tests with $\psi(\cdot-h/n)$ and $\psi$ has second norm at most $C h/n$, we obtain
+\begin{equation}\label{eq:move}
+ \norm{Y_n(\psi,t)-Y_n(\psi,0)}{2}
+ \leq C\left((1+t)^\theta/\sqrt n+t/n\right)\qquad(0\leq t\leq n)\,.
+\end{equation}
+For fixed $t$ the left side is $o(n^{-1/2})$. Indeed after multiplication by $\sqrt n$ the difference is a sum of the stationary sequence $Z_i(t)-Z_i(0)$ with coefficients $-\int_{i/n}^{(i+1)/n}\psi'(x)\dif x$. For a step function in place of $-\psi'$ the mean ergodic theorem in $L^2$ gives the spatially invariant projection of the sequence times the integral of the step function, using both directions of translation. Approximate in $L^1$ using the bounded second norm at fixed $t$ by the clock count. The integral of $-\psi'$ is zero. No ergodicity of the spatial law is needed.
+
+For $1\leq T\leq n$ let $\overline C_{n,T}=T^{-1}\int_0^T C_n(\psi,s)\dif s$. We have
+\begin{equation}\label{eq:current-norm}
+ \norm{\overline C_{n,T}}{2}\leq C\sqrt{n/T}\,.
+\end{equation}
+Indeed replace integrated rates by counts. The error has second norm at most $C T^{-1/2}$ because the compensated counts at distinct sites are orthogonal martingales with expected quadratic variation at most $bT$ per site. They are integrals of the predictable occupation indicators against the respective compensated clocks. Each centered count has second norm at most $C\sqrt T$ by Lemma~\ref{le:count}. Summing their bounds gives \eqref{eq:current-norm}.
+
+Choose $\alpha$ with $1/(2(1-\theta))<\alpha<1$, and $T_n$ the largest power of two at most $n^\alpha$. Then
+\begin{equation}\label{eq:averaged}
+ \norm{\overline C_{n,T_n}-v Y_n(\psi)}{2}\longrightarrow0\,.
+\end{equation}
+In the count approximation at $T=T_n$ again replace the final heights using $h=\lfloor vT\rfloor$. The second norm cost is $O(\sqrt n\,T^{\theta-1})=o(1)$. The main term is
+\begin{equation*}
+ T^{-1}\sum_{k=1}^h Y_n(\psi(\cdot-k/n))\,,
+\end{equation*}
+whose distance from $vY_n(\psi)$ is $O(T/n+1/T)$ by the derivative bound.
+
+To pass from \eqref{eq:averaged} to \eqref{eq:weak} first average for one time unit. By time stationarity the instantaneous expectation of $C_n(\psi,s) f(Y_n(\psi,s))$ does not depend on $s$. Replacing the argument of $f$ by $Y_n(\psi,0)$ for $0\leq s\leq1$ costs $o(1)$ on average by the fixed-time improvement to \eqref{eq:move}, the bound $|C_n|\leq C\sqrt n$ and dominated convergence. Next compare averages on $[0,\tau]$ and $[\tau,2\tau]$ for dyadic $\tau<T_n$, with the test at zero. In the second interval moving the test to $\tau$ makes the two expectations equal by stationarity. By \eqref{eq:current-norm} and \eqref{eq:move} the cost of doubling $\tau$ is at most
+\begin{equation*}
+ C\sqrt{n/\tau}\ \norm{Y_n(\psi,\tau)-Y_n(\psi,0)}{2}
+ \leq C(\tau^{\theta-1/2}+\sqrt{\tau/n})\,.
+\end{equation*}
+For each fixed $\tau$ the cost tends to zero. The first term on the right is summable over dyadic scales, and the second sums to $O(\sqrt{T_n/n})=o(1)$. This proves \eqref{eq:weak}.
+
+\subsection{The order identity}
+For $f$ bounded and twice continuously differentiable with bounded first and second derivatives write $Y=Y_n(\psi)$. By the step law \eqref{eq:step}, with $D_{-i}$ abbreviated to $Z_i$ also as a site,
+\begin{equation*}
+ \frac1r\E[(c_i-r)f(Y)]
+ =\E\left[f\left(Y+\frac1{\sqrt n}\sum_j d_j^\psi\ind_{\{Z_j\prec Z_i\}}\right)-f(Y)\right]\,.
+\end{equation*}
+This uses the entire profile just before the step at $Z_i$ in one sweep. Taylor expansion at $Y$ has error $O(n^{-1})$ uniformly in $i$. Multiply by $\psi_i/\sqrt n$, sum and apply \eqref{eq:weak}. For $j>i$ the indicator in the sum is $1-\chi_{ij}$, for $j<i$ it is $\chi_{ji}$, and for $j=i$ it vanishes. Since $\sum_{j>i}d_j^\psi=\psi_{i+1}$ this gives
+\begin{equation}\label{eq:stein}
+ \frac vr\E[Y f(Y)]
+ =\int\psi^2\,\E f'(Y)
+ -\frac1n\sum_{i<j}(\psi_i d_j^\psi-\psi_j d_i^\psi)\E[\chi_{ij} f'(Y)]+o(1)\,.
+\end{equation}
+In this formula $\int\psi^2$ denotes the integral over $\R$. The identity holds for complex tests by linearity.
+
+\subsection{Identification of the limit}
+Use $f(x)=\exp(i_{\rm c}\,u x)$ in \eqref{eq:stein}. The weights of the pair sum including $1/n$ are $O(n^{-2})$ on $O(n^2)$ pairs at distances at most $C_\psi n$, and the total absolute weight at distances less than $d n$ is at most $C_\psi d$. Thus \eqref{eq:qgoal} and \eqref{eq:markgoal} permit replacement of $\chi_{ij}$ by $\delta$, taking $n$ large and then $d$ small. The sum of the signed weights tends to $2\int\psi^2$ since $\sum_{j>i}d_j^\psi=\psi_{i+1}$ and $\sum_{j<i}d_j^\psi=-\psi_i$.
+
+Along a subsequence with $X_n$ converging to $X$, the identity \eqref{eq:test} gives convergence of $Y$ to $Y(\psi)=-\int \psi'(x)X(x)\dif x$ by locally uniform convergence and Riemann approximation. The bounded second norms permit passage of the expectations. Hence
+\begin{equation*}
+ \E[Y(\psi)e^{i_{\rm c}uY(\psi)}]
+  =i_{\rm c}u\frac rv(1-2\delta)\left(\int\psi^2\right)\E e^{i_{\rm c}uY(\psi)}\,.
+\end{equation*}
+The differential equation for the characteristic function with value one at zero gives a centered Gaussian law with variance $(r/v)(1-2\delta)\int\psi^2$. Applying it to linear combinations gives the joint Gaussian law for all finite lists. Convolving interval indicators with smooth compactly supported probability densities of shrinking support gives the increments of $X$ in the limit by continuity. The covariances are $(r/v)(1-2\delta)$ times the lengths of intersections, by convergence of the integrals of products of the smooth functions. Therefore $X$ is two-sided Brownian motion with variance rate $(r/v)(1-2\delta)$. All subsequences give this same law. The process transfer above proves Proposition~\ref{pr:criterion}, and Proposition~\ref{pr:phase} gives $0\leq\delta\leq a/b<1/2$.
+

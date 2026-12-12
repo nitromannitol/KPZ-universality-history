@@ -1,0 +1,7 @@
+# A rate for adjacent-block covariance for the sum of two exponentials
+
+Author proof with my own check, pending independent review. The argument uses [60](../60-brownian/STATUS.md) and [61](../61-fixed/STATUS.md). It treats $0<a<b/2$, in particular rates $1,4$. This law is unbounded. The argument gives the two-sided power estimate of R38 for this law. The bounded uniform-law question and its one-sided exponent below $1/4$ remain open.
+
+The stronger result is an algebraic rate for the variance first differences. In the time version of the comparison the adjusted integer is *exactly* the count after a typical departure. Condition on one integer with probability at least $n^{-3/4}$ before passing the tests back by a martingale argument. That permits the integration in Section 4 of 60 with a window of length $O(n^{5/8})$, small enough to discard all the other times with this integer too rare. This avoids any need to get a quantitative rate from the mean ergodic theorem in Section 9.
+
+* 11:05 UTC. [Theorem B](proof.md) and [my check](whole-proof-check.md) give an algebraic rate for $V_j(m+1)-V_j(m)$, the limiting variance per step and a two-sided bound by $C\min(m,n)^{1-\eta_*}$ for all adjacent and disjoint blocks in the two-rate model. The proof uses a temporal order comparison conditional on one integer with sufficiently large probability. The power may be small. Independent review pending.

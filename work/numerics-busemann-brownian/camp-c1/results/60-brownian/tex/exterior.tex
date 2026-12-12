@@ -1,0 +1,156 @@
+\section{Costs with an exterior held fixed}\label{sec:exterior}
+
+We start the proof of the overlap and error estimates \eqref{eq:overlap}--\eqref{eq:coupleerr}. For a level-$i$ cell $c$ write $T=t_i$, $w=w_i$, and use the moving coordinate, charge units and diameter
+\begin{equation}\label{eq:localunits}
+ x(u,j)=\frac{j-j_c-v(u-u_c)}{w}\,,\qquad e(\pi)=\frac{E(\pi)}{\sqrt w}\,,\qquad
+ d(\pi)=\diam\{x\text{ on }\pi\}\,.
+\end{equation}
+Write $x_0(\pi)$ for the initial moving position. At a site we always use its station in this coordinate. Use $e(p,q)$ between site-time points for the least extended charge in these units. We will also use \eqref{eq:localunits} at a deterministic center and large duration parameter $T$ outside the cell setting.
+
+Here is the plan of the comparison. For each observed history we can use one completion having the recorded meeting and adjusted height. The old paths control the costs of entering the box and of continuing from the box to the two terminals. We will arrange that the new minimizing paths must use prescribed portions inside the box by making costs sufficiently negative there. The controls on the new word near the time of the meeting must be compatible with keeping a finer box hidden. We first prove the required estimates for the old and the new words.
+
+\subsection{Changing the duration in a lower bound}
+For an interval of duration $1\leq s\leq C_0 T$ put $\Lambda_s=w/w(s;p)$, bounded below by a positive constant. For $A\geq2$, outside probability $C\exp(-c A^\beta)$, on every portion of every extended path in the interval and for $0<\gamma\leq1$,
+\begin{equation}\label{eq:lowerlocal}
+ e(\pi)\geq c\sqrt{\Lambda_s}\,d(\pi)
+ -\frac{C}{\sqrt{\Lambda_s}}\big(A+\log(2+\Lambda_s)+\log(1/\gamma)\big)^H
+ -\gamma|x_0(\pi)|\,.
+\end{equation}
+Constants here may depend on $C_0$. Indeed \eqref{eq:diameter} with prefactor at most $A$ at duration $s$ uses diameter $\Lambda_s d(\pi)$, and the initial absolute coordinate is at most $1+\Lambda_s|x_0|$ after rounding the center at the left end. Thus the loss apart from the factor $1/\sqrt{\Lambda_s}$ is at most a fixed power of $A+\log(2+\Lambda_s)+\log(2+|x_0|)$ times a constant. Use $\log(2+z)\leq\log(1/\gamma)+\log(2+\gamma z)$ for $z\geq0$. Bound the fixed power of the last term by a sufficiently small multiple of $\gamma z$ plus a constant using the uniform lower bound on $\Lambda_s$. This yields \eqref{eq:lowerlocal}.
+
+In summing lower bounds on concatenated pieces $\pi_j$ let $d_j=d(\pi_j)$. If the whole path has a position of absolute value at most $D_0$, and $e(\pi_j)\geq b_j+c_j d_j-\gamma_j|x_0(\pi_j)|$ with $\gamma_j\geq0$, then
+\begin{equation}\label{eq:addlower}
+ \sum_j e(\pi_j)\geq\sum_j b_j+\sum_j(c_j-\Gamma)d_j-\Gamma D_0\,,
+ \qquad\Gamma=\sum_j\gamma_j\,.
+\end{equation}
+Indeed all positions have absolute value at most $D_0+\sum_j d_j$ and the whole diameter is at most $\sum_j d_j$.
+
+\subsection{Bounds through the time of the meeting}
+Fix $B\geq1$, $0<\rho_0<1$ and $0<\gamma\leq1$. On an interval within $|u-u_c|\leq8T$ use the following two conditions, jointly denoted by $\cK(C)$ on that interval, with a fixed $c_*>0$ chosen below.
+\begin{enumerate}
+\item Every extended path on every subinterval satisfies
+\begin{equation}\label{eq:reglower}
+ e(\pi)\geq c_* d(\pi)-C-\gamma|x_0(\pi)|\,.
+\end{equation}
+\item On every subinterval of length at least $\rho_0 T$ and for every pair of endpoints with $|x|\leq B$ the minimum extended charge is finite and at most $C$ in these units.
+\end{enumerate}
+We include both sides of opportunities for compatible cuts. In this notation $\cK(C)$ denotes a word event, separate from the limiting kernels in Sections~\ref{sec:limit} and \ref{sec:separation}.
+
+\begin{prop}\label{pr:reg}
+There is $c_*>0$ depending only on the rates and label with the following property. For every $\epsilon,\delta_0>0$ there is a finite $C$ depending also on $B,\rho_0,\gamma,\epsilon,\delta_0$ and the grids, independent of the fixed spatial radius $D$ of the boxes, such that except with probability $O(n^{-1})$ all but at most $\epsilon K$ observed levels satisfy both conditions below.
+\begin{enumerate}
+\item The original word satisfies $\cK(C)$ on $|u-u_c|\leq8T$.
+\item Under fresh product clocks in the box with the actual exterior held fixed, the conditional probability of $\cK(C)$ on that same full interval is at least $1-\delta_0$.
+\end{enumerate}
+\end{prop}
+
+The second condition belongs to $\cH_i$. It is computed before conditioning the fresh clocks on \eqref{eq:success}.
+
+\begin{proof}
+Fix a deterministic nested sequence of admissible cells, with $u^\dagger$ the time center of its finest cell. Use the central time interval $[-h_{m_-},h_{m_-}]$ relative to $u^\dagger$, then $[h_m,2h_m]$ and its reflection for $m_-\leq m\leq m_++4$. Here $h_m=2^m$ and $W_m=w(h_m;p)$ as in Section~\ref{sec:annuli}, extended by four indices. Assign the central interval to $m_-$. For each $m$ test on the larger intervals $[h_m/8,8h_m]$ and its reflection, using the single interval $[-16h_m,16h_m]$ for $m=m_-,m_-+1$. Tests for different indices in each residue class modulo ten are independent on this prescribed sequence. At level $i$ only indices $m\leq\mathfrak m_i+4$ are needed, since $|u_c-u^\dagger|\leq\epsilon_t T/2$.
+
+For each such $i,m$ write $j=|\mathfrak m_i-m|$, $\Lambda=w_i/W_m$ and $R_j=R 2^{\kappa_0 j}$ with small fixed $\kappa_0>0$ and large $R$. Use \eqref{eq:lowerlocal} on the enlarged intervals with $A=R_j$ and $\gamma_m=\gamma'/(1+j)^2$, with $\gamma'>0$ sufficiently small. Since the lengths are fixed multiples of $h_m$ and $\log(2+\Lambda)\leq C(1+j)$, we obtain for every subpath
+\begin{equation}\label{eq:regm}
+ e(\pi)\geq c_1\sqrt\Lambda\,d(\pi)
+ -\frac{C_1}{\sqrt\Lambda}(R_j+1+j+|\log\gamma'|)^H
+ -\gamma_m|x_0(\pi)|\,.
+\end{equation}
+
+Use \eqref{eq:Kbound} on each enlarged interval with parameter $C_2 R_j$ on a deterministic grid of parallel translates, of spacing at most $W_m$ in station units, covering $|x|\leq B+1$. Round at the beginning of the enlarged interval. For fixed small $c_2,c_3>0$ take $C_2$ large enough that for every piece of length at least $c_2 h_m$ in this enlarged interval we have the upper bound
+\begin{equation}\label{eq:regup}
+ e(p,q)\leq C_3 R_j^H/\sqrt\Lambda
+\end{equation}
+for endpoints nearest to a common moving coordinate in $[-B-1,B+1]$, with either phase and one station of rounding allowed. Indeed these endpoints have distance at most $O(W_m)$ from one translate. Also require \eqref{eq:regup} for arbitrary pairs of endpoints in $|x|\leq B+1$ whenever $h_m\geq c_3 T$. In this case $\Lambda$ is bounded above in terms of $c_3$, so a single central comparison with a larger multiplier suffices. We choose $c_2,c_3$ below in terms of $\rho_0$ and the fixed time ranges.
+
+Take a common $H$ also for the duration requirement in Proposition~\ref{pr:kernel}, then take $\kappa_0 H<\eta/4$. All duration requirements hold uniformly at large $n$ since $h_m\geq n^{3/32}$ and $2^j\leq16 n^{1/32}$. There are at most $C_B(1+\Lambda)\leq C'_B 2^j$ translates. Hence the failure probability for the tests at one $i,m$ is at most
+\begin{equation}\label{eq:regtail}
+ C_4\exp(-c_4 R^\beta 2^{\beta' j})
+\end{equation}
+for positive $\beta,\beta'$, absorbing the translation count in the stretched exponential bound. The same holds when replacing the interior of this fixed cell's box by fresh clocks and averaging over the exterior.
+
+Assume all tests for a level pass. For the lower bound divide every path portion at the original time boundaries. Each index is used at most three times. For $m\leq\mathfrak m_i$ we have $\Lambda\geq c 2^{\eta j}$, and there are at most four larger indices where $\Lambda$ is bounded below. Thus the sum of the constant losses in \eqref{eq:regm} is bounded uniformly in $i,n$ by a convergent series. The diameter coefficients have a common positive lower bound depending only on the rates and label. Choose $0<c_*\leq1$ less than half this lower bound. Take $\gamma'$ so the sum of the position coefficients is at most $\min(\gamma,c_*)$. Equation \eqref{eq:addlower} at the initial position proves \eqref{eq:reglower}.
+
+For the upper bound take an interval of length at least $\rho_0 T$ and divide at the same boundaries. Join a partial piece at each end to the adjacent whole piece. If there is only one whole piece, join both end pieces to it, and if there is no whole piece take the interval itself. In the first two cases assign each piece obtained to the index of its whole piece. Each is inside the corresponding enlarged interval which includes both neighbors, and has length between $h_m$ and $6 h_m$. If no piece was whole, the interval meets at most two adjacent pieces in positive length. Assign one of their indices. The assigned enlarged interval contains both, and the length is at least $(\rho_0/16)h_m$ and at most $6h_m$. Thus take $c_2=\rho_0/16$. At least one assigned scale has $h_m\geq c_3 T$, for example $c_3=\rho_0/100$, since the sum of lengths with scales below $c_3 T$ is at most $36 c_3 T$ by geometric growth and the multiplicity bound. Up to such a piece follow the initial endpoint's moving coordinate by nearest departures at intervening cuts. After it follow the final endpoint's coordinate. Across the designated piece use the arbitrary endpoint comparison in \eqref{eq:regup}. The sum of the costs is bounded by the same convergent-series estimate. This proves the required upper bound, without a prescribed displacement across a very short end piece.
+
+At each $i,m$ require success on the original clocks and that the failure probability under fresh clocks in the box with that exterior be at most $c_5\delta_0/(1+j)^2$, with $c_5$ small enough that the sum over $m$ is at most $\delta_0$. Both requirements use only original clocks on the enlarged intervals at $m$. By Markov's inequality the combined failure probability still satisfies \eqref{eq:regtail} after adjusting constants. If all these requirements hold for the level, the conclusions of the proposition follow by the preceding deterministic bounds and the conditional union bound.
+
+For each $m$ put $B_m=0$ if no pair fails there, and otherwise use one plus the greatest $j$ among its failures. At most $2B_m$ levels are lost there. There are at most two choices of $i$ at each distance $j$, so \eqref{eq:regtail} gives $\sup_m\E\exp(2d B_m)\to1$ as $R\to\infty$ for every fixed $d>0$, uniformly over sequences for large $n$. The variables at $m$ in one residue class modulo ten are independent. Apply \eqref{eq:manyseq} and include the exceptional flag probability. Neither the unconditional failures nor their estimates by Markov depend on $D$. The use of the finest time center was only to bound the number of failures. The conditional probability for the whole requested interval uses just the exterior of the level-$i$ box and its center.
+\end{proof}
+
+\subsection{A completion supplying the boundary values}
+We call a completion under \eqref{eq:success} a \textbf{witness} when it gives the following bounds. Write $H^{\rm old}$ for its heights with a chosen pin in the initial state. For a site-time point $p'=(u,l)$ use the uncharged extended cost $C(p',Y)$ from that point to a terminal $Y=F,G$. For a real constant $h_{\rm pin}$ define
+\begin{align}
+ P(p')&=\big[H_l^{\rm old}(u)+\lambda j(l)-ru-h_{\rm pin}\big]/\sqrt w\,,\label{eq:oldP}\\
+ R_Y(p')&=\big[C(p',Y)-\lambda j(l)+ru+h_{\rm pin}-H_Y^{\rm old}(0)\big]/\sqrt w\,.\label{eq:oldR}
+\end{align}
+Here and below we use original time and station coordinates inside the expressions being centered. At the top time $u_c+2T$ let $x_F,x_G$ denote the two selected sites, in physical order. We use site names to compare to other sites there.
+
+\begin{prop}\label{pr:witness}
+For each fixed small fraction $\epsilon>0$ one can choose $L_1\geq1$, then take every sufficiently large fixed $D$, then choose $B_0<\infty$ with the following property. Except with probability $O(n^{-1})$, at all but at most $\epsilon K$ levels an $\cH_i$-measurable condition holds which implies existence of a witness for almost every such history. Its top sites are distinct with $|x|\leq L_1$. For some $h_{\rm pin}$ and every point $p'$ in the box enlarged by two stations in space,
+\begin{equation}\label{eq:oldbound}
+ |P(p')|+|R_F(p')|+|R_G(p')|\leq B_0\,.
+\end{equation}
+With $z$ the recorded integer, for the sites at the top in this range one has
+\begin{equation}\label{eq:exitineq}
+ \Delta(l)\leq z\quad(l\leq x_F)\,,\qquad
+ \Delta(l)>z\quad(l\geq x_G)\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+In the original realization use \eqref{eq:Gmany} and \eqref{eq:Gpaths} with sufficiently small loss. Choose $L_1$ so the three path pieces up to distances $5T$ have moving positions of absolute value at most $L_1$ about the cell line, including the centering errors. This choice precedes that of $D$. The two sites at the top are distinct since the top lies strictly after the first backward meeting and before time zero. Choose $D>L_1+2$ and use Proposition~\ref{pr:reg} on the original realization with $B>D+2$, $\rho_0<1$ and $\gamma=1$, again with sufficiently small loss.
+
+Take the point $p_-$ of the common path at $u_c-4T$ and $p_Y$ on the path to $Y$ at $u_c+4T$. Fix $h_{\rm pin}$ by $P(p_-)=0$. Then $P(p_Y)=e(p_-,p_Y)$ by calibration, bounded on both sides by the word estimates. For every $p'$ as in the statement we have
+\begin{equation*}
+ P(p_Y)-e(p',p_Y)\leq P(p')\leq e(p_-,p')\,,\qquad
+ -P(p')\leq R_Y(p')\leq e(p',p_Y)-P(p_Y)\,.
+\end{equation*}
+The first bounds use the height comparison. The lower bound on $R_Y$ uses $P(p')+R_Y(p')\geq0$ by the same comparison with the terminal. The upper bound follows by continuing at $p_Y$ on the chosen path. These connections use durations at least $2T$ and endpoints in the tested windows. This proves \eqref{eq:oldbound}, including finiteness of both suffix costs at all the sites, with compatible cuts at updates. By \eqref{eq:adjustgap} and monotonicity of $\Delta$ we have \eqref{eq:exitineq}.
+
+For an observable condition require the conditional probability of this qualifying original realization given $\cH_i$ to be positive. The qualifying event is contained in this condition up to a null set. The conditional law from \eqref{eq:success} gives existence, and the count follows since there are finitely many levels at fixed $n$.
+\end{proof}
+
+Now keep the exterior fixed and replace clocks in the box. Use the same initial height pin and set
+\begin{equation}\label{eq:newheight}
+ \widehat H(l,u)=\big[H^{\rm new}_l(u)+\lambda j(l)-ru-h_{\rm pin}\big]/\sqrt w\,.
+\end{equation}
+For an extended competitor to $Y$ with its initial height, subtract $H_Y^{\rm old}(0)$ and divide by $\sqrt w$. If the path avoids the box, this normalized value is nonnegative, by using it in the witness. If it meets the box, take its first and last contacts $p_1,p_2$. The normalized value is at least
+\begin{equation}\label{eq:firstlast}
+ P(p_1)+e(\pi|_{[p_1,p_2]})+R_Y(p_2)\,.
+\end{equation}
+Indeed the prefix and suffix are available in the witness, while the middle charge uses the new path. The terms in the centering cancel exactly. For a selected path to a point $p'$ in the box the corresponding lower bound for \eqref{eq:newheight} is $P(p_1)+e(\pi|_{[p_1,p']})$. Conversely a candidate using a selected prefix to the bottom time, an extended path through the box and a minimizing suffix above the top has normalized value equal to the sum in \eqref{eq:firstlast} evaluated at its bottom and top sites. The analogous equality holds for a candidate ending inside, with no suffix term.
+
+For the contact convention, insert cuts at all times either word has a clock in the box, allowing a dummy step in the other word. Include both sides of steps and the vertices of ordered walks in testing contact. Use the closure of the moving box at the finitely many times a boundary changes stations. At a first contact by a step at a changed opportunity one may cut before the step, and at a last contact by such a step cut after it. In particular no mandatory update in the witness at a deleted opportunity is traversed as a stay at its site in an unchanged piece. Walks can be split at the first or last vertex of contact. If a walk coincides with an opportunity present only in the witness, it may be placed on the appropriate side for the unchanged prefix or suffix, allocating the changed test to the middle whenever its site is occupied there. These choices use the corresponding one-sided heights and costs in the witness. More explicitly, in the joint ordered list of tests the first cut can be taken at the earliest vertex in the box, moved one vertex earlier if the entering edge is changed, and the last cut analogously one later. Every earlier or later test outside this part is identical for the purpose of the path, since a changed update only constrains an occupied site of the box. The same rule applies to a moving boundary encountered between tests. End contacts on a lateral face thus use stations within two units of the face, covered by \eqref{eq:oldbound}. The time faces at deterministic times have no clock almost surely.
+
+\subsection{The time interval of the hidden box}
+Use $h=\epsilon_t T$ and the middle interval $I=[u_c-h,u_c+h]$. For each level-$(i+l)$ descendant $d$ of $c$ let
+\begin{equation*}
+ I_d=[u_d-2t_{i+l},u_d+2t_{i+l}]\,.
+\end{equation*}
+This contains the entire time span of the box $\cB_d$, and both intervals left in $I$ on its sides have length at least $h/3$ for large $n$. Fix $B\geq2$, $0<\gamma\leq1$, $\rho_0<\epsilon_t/4$ positive and $0<\gamma'\leq\min(\gamma,c_*/2)/3$. Use $\cK(C)$ with parameters $B,\rho_0,\gamma'$ separately on those two side intervals. Call this event $Q_d(C)$, which with the coarse exterior fixed uses only clocks in $\cB_c\setminus\cB_d$.
+
+Define $S_d$ by the following two requirements on $I_d$. Every subpath there must have
+\begin{equation*}
+ e(\pi)\geq c_* d(\pi)-1-\gamma'|x_0(\pi)|\,,
+\end{equation*}
+and the departures nearest $x=0$ at the ends of $I_d$ must admit a connection across it with $e\leq1$.
+
+\begin{lemma}\label{le:hidden}
+For $L$ sufficiently large in the definition of $l$, except with probability $O(n^{-2})$ simultaneously for all observed levels through $K-l$ on the ordinary flag, the conditional failure probability of $S_d$ under fresh product clocks in the coarse box given the exterior is at most $n^{-12}$ for every indicated $d$. On $Q_d(C)\cap S_d$ all subpaths in $I$ satisfy
+\begin{equation}\label{eq:hidlower}
+ e(\pi)\geq(c_*/2)d(\pi)-(2C+1)-\gamma|x_0(\pi)|\,,
+\end{equation}
+and all endpoint pairs at the two outer cuts in $|x|\leq B$ have connections with $e\leq2C+1$.
+\end{lemma}
+
+\begin{proof}
+For deterministic cells apply \eqref{eq:lowerlocal} on $I_d$ with $s=4t_{i+l}$ and $A=(\log n)^{P_1}$, choosing $P_1$ large for error $O(n^{-Q})$ with arbitrarily large fixed $Q$. We have $s\geq n^{3/32}$ and
+\begin{equation*}
+ c\,2^{\eta L_0 l}\leq\Lambda_s\leq C 2^{L_0 l}
+\end{equation*}
+by \eqref{eq:growth}. Taking $L$ large makes the constant loss less than one and the diameter coefficient at least $c_*$. Use \eqref{eq:Kbound} with the same logarithmic parameter about the central line at duration $s$. Its upper bound in the units \eqref{eq:localunits} is at most $C\Lambda_s^{-1/2}(\log n)^{P_1 H}\leq1$ on increasing $L$ if needed. All duration requirements hold at large $n$.
+
+Averaging over the exterior gives the product law at each deterministic cell. Markov's inequality thus bounds the probability that the conditional failure exceeds $n^{-12}$ by $O(n^{-Q+12})$. There are only polynomially many possible cells and descendants, with exponent independent of fixed $L$ by the finest grid bound. Fix $Q$ large enough for this union before choosing $L$. This proves the assertion for observed histories. The deterministic conclusions follow from \eqref{eq:addlower} across at most three pieces and by connecting through the two prescribed central departures.
+\end{proof}
+
+In particular one full test $\cK(C)$ on $I$ implies all the $Q_d(C)$ simultaneously. When integrating over the exterior of a finer box, the failure bound for $S_d$ applies after integrating the remaining hidden clocks as well.

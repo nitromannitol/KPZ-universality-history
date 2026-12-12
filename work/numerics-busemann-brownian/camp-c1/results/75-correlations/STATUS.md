@@ -1,0 +1,3 @@
+# 75 · Summable covariance across a corner
+
+[Proof](proof.md) and [my check](whole-proof-check.md). Author result pending independent review. At the uniform law of 74, individual oriented edge covariances decay as $O(R^{-1-\theta})$ for transverse separation $R$ and layer difference at most $O(R^{3/2-\kappa})$, for each $0<\kappa<1/2$ and some $\theta>0$. This gives an all-length bound summed in absolute value on any deterministic down-right path, including both sides of the corner and separated blocks. Consequences include a spectral density bounded above and below, a power gain in linear prediction, and Brownian limits and power rates for both processes in (I3). See (P12) for the still missing sign estimate at comparable lengths.

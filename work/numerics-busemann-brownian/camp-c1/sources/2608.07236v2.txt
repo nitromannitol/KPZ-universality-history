@@ -1,0 +1,2350 @@
+                                                               Negative association of Busemann functions
+                                                                 in exponential last-passage percolation
+                                                                                         Erik Bates∗       Xiao Shen†
+
+
+                                                                                            Abstract
+                                                     One hallmark of exactly solvable KPZ random growth models is product-form invariant
+                                                 measures. In the setting of exponential last-passage percolation (LPP), this corresponds to the
+                                                 independence of Busemann increments along any down-right path. However, this independence
+                                                 breaks down when multiple asymptotic directions are considered simultaneously, owing to the fact
+arXiv:2608.07236v2 [math.PR] 10 Aug 2026
+
+
+
+
+                                                 that jointly invariant measures are not jointly product-form. This paper shows that the failure
+                                                 of independence is one-sided: Busemann increments across arbitrary directions are negatively
+                                                 associated. As an application, we derive an exponential concentration inequality for sums of
+                                                 Busemann increments on the diffusive scale, even when the increments are not independent. While
+                                                 our argument relies on a Burke property that is special to exponential weights, all other proof
+                                                 ingredients—including hidden LPP monotonicities and braid relations for queueing maps—hold
+                                                 for arbitrary weights.
+
+
+
+                                                                               B1
+
+
+
+                                                                              B2
+                                                                                    B3         B4
+
+                                                                                                              Bn
+
+                                                      Figure 1: A special case of our main result. Consider Busemann increments B1 , . . . , Bn
+                                                      along a down-right path, with n arbitrary slope parameters. Unless the slopes are
+                                                      non-decreasing, these increments are not independent. Nevertheless, our result shows
+                                                      they are negatively dependent in the sense that
+                                                            \ n            Y  n                      \ n            Yn
+                                                                                                                                     
+                                                          P      {Bi < ti } ≤      P Bi < ti    and P       {Bi > ti } ≤   P Bi > ti .
+                                                               i=1                 i=1                        i=1                i=1
+
+                                                      This roughly suggests the joint Busemann process is more concentrated than the product
+                                                      of its marginals.
+
+
+
+                                           ∗
+                                               Department of Mathematics, North Carolina State University. ebates@ncsu.edu
+                                           †
+                                               Department of Mathematics, North Carolina State University. xshen9@ncsu.edu
+                                               Date: August 11, 2026
+                                               2020 Mathematics Subject Classification: 60K35, 60K37
+                                               Keywords: last-passage percolation, Kardar–Parisi–Zhang, Busemann function, negative association, random growth
+
+
+                                                                                                       1
+Contents
+
+1 Introduction                                                                                          2
+  1.1 The corner growth model and Busemann functions . . . . . . . . . . . . . . . . . . .              3
+  1.2 Main results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    4
+  1.3 Related literature . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    7
+  1.4 Organization of the paper . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       8
+
+2 Preliminaries                                                                                         8
+  2.1 The upward queueing map . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         8
+  2.2 The downward queueing map . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          10
+  2.3 Nested property of the queueing maps . . . . . . . . . . . . . . . . . . . . . . . . . .         12
+  2.4 Preservation properties of the queueing maps . . . . . . . . . . . . . . . . . . . . . .         13
+  2.5 Braid relation of the queueing maps . . . . . . . . . . . . . . . . . . . . . . . . . . .        14
+  2.6 Monotonicity of the queueing maps . . . . . . . . . . . . . . . . . . . . . . . . . . . .        17
+  2.7 Burke property . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     17
+
+3 Results for LPP with boundary                                                                  17
+  3.1 Proof of Lemma 3.2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+  3.2 Proof of Lemma 3.3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+4 Proofs of main results                                                                               29
+  4.1 Proofs of Theorem 1.1 and Theorem 1.8 . . . . . . . . . . . . . . . . . . . . . . . . .          30
+  4.2 Proofs of the corollaries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    32
+  4.3 Proof of Proposition 1.10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      33
+
+A Technical calculations                                                                          34
+  A.1 Stability of tandem queue . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+
+References                                                                                             35
+
+
+1    Introduction
+In the study of random growth models, one of the central problems is to prove the universality of
+fluctuation statistics. In last-passage percolation (LPP), the two fluctuations of greatest interest
+are of passage time and geodesic location. A wide range of models—also including first-passage
+percolation, polymers, and many exclusion processes—are believed to belong to the Kardar–Parisi–
+Zhang (KPZ) universality class, meaning their asymptotic fluctuations admit a common scaling limit.
+Moreover, the size of fluctuations are believed to be governed by exponents whose values reflect
+certain fractal dimensions of the scaling limit. In our setting, it is common to name a fluctuation
+exponent χ for passage times, and a transversal fluctuation exponent ξ for geodesic location. The
+so-called KPZ relation says that χ = 2ξ − 1 [18, 3, 2].
+    In the two-dimensional case, a second relation ξ = 2χ is believed to be true (hence χ = 13 and
+ξ = 23 ) and has been verified for various exactly solvable directed models. Directed-ness means the
+growth dynamics are Markovian, and exact solvability means the associated invariant measures can
+be explicitly identified. When these invariant measures have independent increments, it is possible to
+confirm the KPZ fluctuation exponents using probabilistic arguments. Examples include Poissonian
+LPP [16], exponential LPP [6], the asymmetric simple exclusion process [8], the inverse-gamma
+
+                                                   2
+polymer [43], the O’Connell–Yor polymer [47, 41], the beta, inverse-beta, and strict-weak polymers
+[20], strict-strict Bernoulli LPP [21], and the KPZ equation itself [7].
+    Beyond exactly solvable models, invariant measures can be accessed indirectly via Busemann
+functions. In the setting of LPP, Busemann functions are defined as limits of differences in passage
+times from two initial points to a common terminal point that is sent to infinity in a prescribed
+direction; see (1.3). It turns out the increments of a Busemann function are those of an invariant
+measure, and the prescribed direction corresponds to a conserved quantity that (should) parameterize
+all extremal invariant measures. The solvable models mentioned above have Busemann functions
+with independent increments (see Remark 1.7), which is implicitly the key force behind those results.
+But in general this property is not believed to hold; in fact, a result to this effect is obtained in [19].
+    Nevertheless, Busemann functions have the potential to deliver fluctuation exponents for general
+models, not through independence but rather negative correlation. The latter still implies that
+fluctuations of Busemann functions scale (at most) diffusively, which is the essential component
+for showing (the ≥ direction of) ξ = 2χ. A heuristic explanation can be found in [1, Appendix B].
+The same paper identified a sufficient condition for one particular pair of Busemann increments to
+have negative correlations, along with a family of weight distributions for which the condition could
+be rigorously verified. This was not strong enough to prove ξ ≥ 2χ, because one needs negative
+correlations for many increment-pairs not covered by [1]. Even so, [1] provided some rigorous footing
+for this approach. Otherwise the evidence of negative correlations is scant, despite the potentially
+far-reaching implications.
+    Although Busemann increments might not be negatively correlated among all LPP models
+(see [1, Questions 1 and 2]), there is already a setting within exactly solvable models in which to
+approach this problem. Specifically, this paper considers Busemann increments across different
+directions, which are not necessarily independent (e.g. Proposition 1.10). The available descriptions
+of the joint law reveal a much more complicated structure, and many aspects of the joint process
+remain elusive. The main result of this paper is a negative association statement (Theorem 1.1) that
+accommodates arbitrarily many directions. This statement is more than strong enough to imply
+the type of diffusivity mentioned above, even for sums of Busemann increments with potentially
+different directions (Corollary 1.4). We only work with exponential last-passage percolation (LPP),
+but unlike for the delicate independence properties, we anticipate that some version of our main
+result holds beyond exactly solvable settings. In fact, the bulk of our proof works for general weights;
+the only use of the exponential distribution comes in the Burke property (Proposition 2.15), albeit
+a crucial ingredient.
+
+1.1    The corner growth model and Busemann functions
+Denote the standard basis vectors in R2 by e1 = (1, 0) and e2 = (0, 1). Consider a collection of i.i.d.
+Exp(1) random variables {ωv }v∈Z2 , which are regarded as weights attached to the vertices of Z2 .
+The last-passage value between two coordinate-wise ordered points u ≤ v in Z2 , is the maximum
+sum of weights along an up-right nearest-neighbor path from u to v. More precisely, let Πu,v
+                                          |v−u|
+denote the collection of paths p• = (pi )i=0 1 that start at p0 = u, end at p|v−u|1 = v, and satisfy
+pi+1 − pi ∈ {e1 , e2 } for every i. Then the last-passage value between u and v is denoted by
+                                                        |v−u|1
+                                                         X
+                                        Gu,v = max
+                                                 u,v
+                                                                 ωpi .                               (1.1)
+                                                p• ∈Π
+                                                         i=0
+
+We set Gu,v = −∞ if Πu,v is empty (i.e. u ̸≤ v). Because the weights are continuously distributed,
+there is almost surely a unique maximizing path which is called the geodesic between u and v.
+
+                                                    3
+   The regime of interest is when v → ∞. We parametrize the allowed asymptotic directions by
+the following ℓ1 -unit vectors:
+                                           1
+                                                     ρ2 , (1 − ρ)2 , ρ ∈ (0, 1).
+                                                                  
+                            ξ[ρ] = |(ρ2 ,(1−ρ)2 )|
+                                                   1
+                                                                                        (1.2)
+
+The Busemann function in direction ξ[ρ] is the following almost sure limit:
+                                          ρ
+                                         Bx,y = lim (Gx,vn − Gy,vn ),                                   (1.3)
+                                                 n→∞
+
+where (vn ) is any sequence with |vn |1 → ∞ and vn /|vn |1 → ξ[ρ] as n → ∞. The existence of this
+limit was first established in [33], and can be read from [42, Theorem 4.2(iii)] in the present notation.
+Over unit edges, the marginal distributions are
+                           ρ                                    ρ
+                          Bx,x+e 1
+                                   ∼ Exp(ρ)         and        Bx,x+e 2
+                                                                        ∼ Exp(1 − ρ).                   (1.4)
+
+When we evaluate the Busemann functions over these unit edges, we will often refer to them as
+Busemann increments. Note that the order of vertices matters, so we write [[a, b]] to refer to a unit
+edge with the orientation a → b, allowing b ∈ {a ± e1 , a ± e2 }.
+   Even though it does not directly affect this paper, we mention that the almost sure event on
+which the limit (1.3) exists depends on ρ, and in fact (1.3) does not hold simultaneously for every
+ρ ∈ (0, 1). For general i.i.d. weights (ωv )v∈Z2 , the limit (1.3) still makes sense [34, 37], but an
+explicit distribution as in (1.4) is not available. In higher dimensions, existence of the limit is not
+                                        ρ
+known, but there is still a process (Bx,y  )ρ,x,y with the correct distributional properties [35].
+
+1.2    Main results
+The setup for our central result, Theorem 1.1, is illustrated in Figure 2. Given vertices x = (x1 , x2 )
+and y = (y1 , y2 ) in Z2 , we write x ⪯ y if x1 ≤ y1 and x2 ≥ y2 , meaning x precedes y along a
+down-right path. Given x ⪯ y, let Rec[x, y] ⊂ Z2 denote the rectangle with upper left corner at
+x and lower right corner at y. Consider a sequence of vertices (xi )i∈Z such that xi−1 ⪯ xi and
+x2i − x2i−1 ∈ {e1 , −e2 } for every i. In other words, we have a sequence of unit edges ([[x2i−1 , x2i ]])i∈Z
+that lie on a common down-right path but are not necessarily adjacent. Given some direction
+parameter ρ ∈ (0, 1), denote the corresponding Busemann increments by
+
+                                                Bi = Bxρ2i−1 ,x2i .
+
+For any direction parameters λ1 , . . . , λk ∈ (0, 1), consider Busemann functions R1 , . . . , Rk defined as
+                  λ
+          Rj = Bajj,bj     for some aj ⪯ bj such that aj , bj ∈ Rec[x2i , x2i+1 ] for some i ∈ Z.
+
+The following result states that, in a probabilistic sense, increasing the values of (Bi )ni=1 tends to
+decrease the values of (Rj )kj=1 .
+
+Theorem 1.1 (Negative association). For any non-negative functions f1 , . . . , fn : R → [0, ∞) and
+g : Rk → [0, ∞) which are all coordinate-wise monotone in the same direction, we have
+                       h                   n         i   h                     n
+                                          Y                                i Y  h        i
+                      E g R1 , . . . , Rk    fi (Bi ) ≤ E g R1 , . . . , Rk      E fi (Bi ) .
+                                         i=1                                 i=1
+
+
+
+
+                                                        4
+                                                                                       ξ[ρ]
+
+
+
+
+                          R1        R2
+                                                    R4
+                                         B1
+
+                                               R3
+                                                         B2
+                                                                      R6
+                                                                  R5           R7
+
+          Figure 2: Setting of Theorem 1.1, in the case n = 2. Increasing the Busemann
+          increments B1 and B2 (shown in blue), tends to probabilistically decrease the
+          Busemann functions within any of the gray regions. This diagram shows k = 7
+          such Busemann functions (in light red), which can have any directions and any
+          vertex pairs (aj , bj ) that respect the down-right order ⪯.
+
+
+
+Remark 1.2 (Terminology disclaimer). In general, random variables X1 , . . . , XN are said to
+be negatively associated if for any disjoint subsets I, J of {1, . . . , N }, and any coordinate-wise
+non-decreasing functions f and g, one has
+                     h                     i    h          i h               i
+                   E f (Xi )i∈I g (Xj )j∈J ≤ E f (Xi )i∈I E g (Xj )j∈J .                         (1.5)
+
+Theorem 1.1 is slightly weaker than this for the collection B1 , . . . , Bn , R1 , . . . , Rk , since we are
+insisting on specific types of subsets. Nevertheless, the result is strong enough for our applications,
+discussed below. One consequence of Theorem 1.1 is that any Bi is negatively associated with
+the random vector (R1 , . . . , Rk ), in the sense that (1.5) holds with (Xi )i∈I = Bi and (Xj )j∈J =
+(R1 , . . . , Rk ).
+
+   There are several corollaries, which we present next. Let Y = (yi )i∈Z be a down-right path,
+meaning yi − yi−1 ∈ {e1 , −e2 } for every i. The following result gives control of the joint moment
+generating function of Busemann increments along Y.
+
+Corollary 1.3 (Domination of MGF by products). For any direction parameters ρ1 , . . . , ρn ∈ (0, 1),
+any down-right path Y = (yi )i∈Z , and any α1 , . . . , αn ≥ 0, we have
+                             h     n
+                                  X                n
+                                                 i Y
+                                         ρi
+                                                      E exp αi Byρii ,yi+1
+                                                                          
+                            E exp    αi Byi ,yi+1 ≤                                                            (1.6a)
+                                      i=1                             i=1
+                           h         Xn                     i       Yn
+                                            αi Byρii ,yi+1                  E exp − αi Byρii ,yi+1 .
+                                                                                                 
+                   and    E exp −                                 ≤                                            (1.6b)
+                                      i=1                             i=1
+                                                                                                       √
+    This, in turn, leads to an exponential concentration inequality at the diffusive scale                 n for sums
+of Busemann increments, even in the absence of independence.
+
+                                                             5
+Corollary 1.4 (Concentration of sums). Fix ε > 0. For any ρ1 , ρ2 , . . . , ρn ∈ [ε, 1−ε], any down-right
+path Y = (yi )i∈Z , and any t ≥ 0, we have
+                                n                         n
+                               X                        hX               i   √           2 2   √
+                           P           Byρii ,yi+1 − E         Byρii ,yi+1 ≥ t n ≤ e− min{ε t ,εt n}/4     (1.7a)
+                             i=1                         i=1
+                            n                           n
+                           X                          hX                i    √           2 2   √
+                and    P             Byρii ,yi+1 − E          Byρii ,yi+1 ≤ −t n ≤ e− min{ε t ,εt n}/4 .   (1.7b)
+                               i=1                      i=1
+
+    From Theorem 1.1, one can also determine that Busemann increments along a down-right path
+are negatively dependent in the following sense; see Figure 1 for an illustration.
+
+Corollary 1.5 (Negative dependence). For every down-right path Y = {yi }i∈Z , every choice of
+ρ1 , . . . , ρn ∈ (0, 1), and every t1 , . . . , tn ∈ R, we have
+                                            n n
+                                           \                   o Yn
+                                               Byρii ,yi+1 > ti       P Byρii ,yi+1 > ti
+                                                                                         
+                                       P                          ≤                                        (1.8a)
+                                            i=1                          i=1
+                                          n n
+                                         \                   o Yn
+                                             Byρii ,yi+1 < ti       P Byρii ,yi+1 < ti .
+                                                                                      
+                            and        P                        ≤                                          (1.8b)
+                                            i=1                          i=1
+
+Remark 1.6 (Notions of negative dependence and vector dominance). In the language of [39],
+(1.8) says that Byρ11 ,y2 , . . . , Byρnn ,yn+1 are negatively orthant dependent. In general, this is weaker than
+negative association as defined in Remark 1.2. Alternatively, in the language of [40], (1.8) says that
+                                                                                                       d
+the random vector (Byρii ,yi+1 )ni=1 is less concordant than (B          byρi ,y )n , where B
+                                                                            i i+1 i=1
+                                                                                              byρi ,y      ρi
+                                                                                                 i i+1 = Byi ,yi+1
+
+and B byρ11 ,y2 , . . . , B
+                          byρnn ,yn+1 are independent. If n = 2, this concordance domination is equivalent to
+supermodular domination, e.g. see [28, Theorem 6].
+
+Remark 1.7 (Equality in (1.8) when the direction parameters are non-increasing). It is known that
+if 1 > ρ1 ≥ ρ2 ≥ · · · ≥ ρn > 0 (as in the left of Figure 3), then the collection of random variables
+{Byρii ,yi+1 }ni=1 is independent. In the case ρ1 = ρ2 = · · · = ρn , this fact goes back to [6, 17]; see
+also [42, Theorem 4.2(i)]. When inequalities are allowed, this independence was established in [48,
+Theorem 2.1]. In Corollary 1.5 we are not assuming any ordering (see the right of Figure 3), and
+independence is replaced with negative dependence.
+
+   In addition to the corollaries just presented, the proof strategy of Theorem 1.1 allows us to
+improve the independence result from [48] stated in Remark 1.7.
+
+Theorem 1.8 (Improved independence). Fix a direction parameter λ ∈ (0, 1) and a unit edge [[a, b]],
+                                                                                               ρ
+where b ∈ {a + e1 , a − e2 }. Let F⪯ denote the σ-algebra generated by all Busemann functions Bx,y
+of the form
+
+                               ρ ≥ λ and x, y ⪯ a                or     ρ ≤ λ and x, y ⪰ b.                 (1.9)
+      λ is independent of F .
+Then Ba,b                  ⪯
+
+Remark 1.9 (Differences from earlier result). The result mentioned in Remark 1.7 gives inde-
+pendence along a single down-right path passing through {a, b}, with totally ordered direction
+parameters. By comparison, Theorem 1.8 covers the union of all such paths, and only requires the
+direction parameters to satisfy (1.9). The tradeoff is that we obtain independence only for a pair of
+objects, rather than mutual independence of many Busemann increments.
+
+                                                                  6
+          Figure 3: Illustration of Remark 1.7. On the left, the direction parameters are
+          non-increasing (ρi ≥ ρi+1 ), meaning the asymptotic slopes are non-decreasing
+          and thus cross one another. On the right, the direction parameters are allowed
+          to be non-monotone.
+
+
+
+   Finally, we state a proposition demonstrating that the inequality in Theorem 1.1 can be strict,
+which shows the correlation structure of Busemann functions across different directions is truly
+nonzero.
+                                                                            λ         ρ 
+Proposition 1.10 (Example of dependence). If 0 < λ < ρ < 1, then Cov B−e      1 ,0
+                                                                                   , B0,e 1
+                                                                                            < 0.
+
+1.3   Related literature
+To our knowledge, the only other negative correlation result for Busemann functions is due to
+Alevy and Krishnan [1], who studied adjacent increments (Beρ2 ,0 , B0,e
+                                                                     ρ
+                                                                        1
+                                                                          ) under general i.i.d. weights.
+Building on a convexity argument by Seppäläinen that provided a sufficient condition for negative
+correlation, Alevy and Krishnan identified an explicit family of weight distributions for which this
+condition can be rigorously verified. The exponential case is not included, since Beρ2 ,0 and B0,e
+                                                                                                 ρ
+                                                                                                   1
+                                                                                                     are
+independent in this setting. This makes our results effectively disjoint from theirs; nevertheless, our
+proof strategy exploits several hidden monotonicity properties of two-dimensional LPP that do not
+rely on the choice of exponential weights.
+     Despite the exactly-solvable structure of exponential LPP, the joint distribution of Busemann
+functions across different parameters is much more complicated than the distribution in a single
+parameter. The first distributional description of the full Busemann process was given in [29]. It is
+a queueing-theoretic description, making use of ideas originally developed for multiclass particle
+systems [30, 31, 32]. Besides aiding the strategy of the present paper, the distribution from [29]
+has played a role in several other developments, including geodesic coalesence estimates [44], local
+agreement between finite and semi-infinite geodesics [5], local agreement between geodesics with
+respect to different initial conditions [13], and a full description of the geometry of all infinite
+geodesics [4, 38].
+     More recently, a second description of the Busemann process was found in [9], by identifying a
+finite-volume inhomogeneous LPP (i.e. weights are still independent exponential variables, but with
+different rate parameters) whose increments have the same joint law as the Busemann increments.
+The proof leveraged a distributional symmetry under permutations of the rate parameters, as well
+as the existence and properties of Busemann functions for inhomogeneous models [27]. We too use
+manipulations of rate parameters, but in a simpler setting. Our negative association result 1.1 must
+be true for the inhomogeneous finite-volume LPP in [9, Theorem 2.4], and it would be interesting
+
+                                                   7
+to see a direct proof not passing through Busemann functions.
+    Descriptions of joint Busemann processes (also known as stationary horizons, and whose laws are
+called jointly invariant measures) have been completed in other settings, including zero-temperature
+models such Brownian LPP and the directed landscape [12, 45, 46, 15], positive-temperature models
+such as the inverse-gamma polymer [10] and the KPZ equation [36], periodic models [22], and
+half-space models [26, 23]. Moreover, these processes are related to one another by various scaling
+limits, e.g. [14]. This makes us all the more optimistic that our results can be adapted to other
+solvable settings—if not further—an endeavor we leave for future work.
+
+1.4   Organization of the paper
+In Section 2, we define relevant queueing maps and state several of their properties. In Section 3, we
+prove a negative association result for the increments in a closely related model known as increment-
+stationary LPP. Using that result, we prove in Section 4 the main theorems and corollaries.
+
+Acknowledgements. E.B. was partially supported by National Science Foundation grant DMS-
+2412473.
+
+
+2     Preliminaries
+In this section, we record several useful tools that will be needed in later proofs. Sections 2.1 through
+2.6 are purely deterministic; in particular, there is no mention of exponentially distributed weights.
+This distributional hypothesis is only invoked in Section 2.7, which discusses the Burke property.
+
+2.1   The upward queueing map
+Let ω = {ωz }z∈Z2 be a collection of non-negative numbers which can be thought of as weights
+attached to the vertices of Z2 . We will define another environment h = {hm }m∈Z which can be
+viewed as a transformation of the vertex weights to horizontal unit-edge weights. More precisely, for
+each fixed m, define the function hm : Z → R such that
+
+                   hm (0) = 0      and      hm (i) − hm (i − 1) = ω(i,m)           for i ∈ Z.          (2.1)
+
+The value hm (i)−hm (i−1) can be thought of as a weight attached to the unit edge [[(i−1, m), (i, m)]].
+For readers who are familiar with the semi-discrete and continuous models, hm can be thought of as
+the discrete version of a two-sided Brownian motion. We refer to the horizontal line {(x, m) : x ∈ Z}
+as level m, and regard hm as the environment on level m.
+    The two environments ω and h are equivalent, and the inverse map recovering ω from h is given
+directly by taking the differences in (2.1). In addition, recalling the definition of the last-passage
+value Gx,y from (1.1), we have
+                                                                     n
+                                                                     X
+             G(a,m),(b,n) = G(a,m),(b,n) (h) =         max                 hj (xj+1 ) − hj (xj − 1).   (2.2)
+                                                 a=xm ≤···≤xn+1 =b
+                                                                     j=m
+
+For an illustration of this alternative definition, see Figure 4. The notation G(a,m),(b,n) (h) indicates
+that the last-passage value G(a,m),(b,n) is computed with respect to the environment h. This will
+be especially important later when we compare G(a,m),(b,n) (h) and G(a,m),(b,n) (h′ ) for two different
+environments h and h′ .
+
+
+                                                      8
+                                                 v                                 v
+
+
+
+
+                       u                                     u
+          Figure 4: The passage value of a path is preserved when switching from vertex
+          weights ω (left) to horizontal edge weights h (right) via (2.1).
+
+
+
+    Next we define LPP with a south boundary located at level m, with boundary weights hm . The
+last-passage value will be denoted by GSm,• (h), where the superscript “S” stands for south boundary.
+For x ∈ Z and n > m, the last-passage value from level m to vertex (x, n) is given by
+                                  (
+                     S             hm (x)                                if n = m
+                   Gm,(x,n) (h) =             m
+                                                                                                (2.3)
+                                   supz≤x {h (z) + G(z,m+1),(x,n) (h)} if n > m.
+The interpretation is that the allowed paths start at (0, m), travel horizontally to (z, m) for some
+z ≤ x, and then travel to (x, n) along an up-right path. Because we allow any z ≤ x (including
+negative z), the last-passage value GSm,(x,n) could be infinite. To address this, we introduce the
+following asymptotic slope condition: for each m ∈ Z, we assume there exists a positive real number
+slopem (h) such that
+                                                 hm (x)       hm (x)
+                              slopem (h) = lim          = lim        .                            (2.4)
+                                             x→∞   x     x→−∞   x
+The following proposition gives a sufficient condition for GSm,• to be finite. It is essentially the
+condition for a queue to be stable, see Appendix A.1 for its proof.
+Proposition 2.1 (Sufficient condition for boundary LPP). Assume h satisfies the asymptotic slope
+condition. For levels n > m, if
+                           slopem (h) > max{slopem+1 (h), . . . , slopen (h)},
+then the last passage value GSm,(x,n) (h) is finite for every x ∈ Z.
+Remark 2.2 (Random weights). Ultimately we will take the vertex weights (ω(x,m) )x∈Z to be
+i.i.d. positive random variables with finite mean. In this case, the asymptotic slope condition (2.4)
+is satisfied with slopem (h) = E[ω(0,m) ]. Moreover, Proposition 2.1 says that the LPP with south
+boundary makes sense when the weights on the boundary level have a strictly larger mean than
+those on higher levels. Intuitively, this is because a long leftward journey from (0, m) to (z, m) will
+cost more asymptotically (as z → −∞) than the gain from optimizing over up-right paths from
+(z, m) to (x, n).
+                                                                         S,m
+   Once we know GSm,(x,n) is finite, we can define horizontal increments
+                                                                     b Iz (h) for z ∈ Z × Z≥m ,
+vertical increments JzS,m (h) for z ∈ Z × Z≥m+1 , and the dual weights ω z+e1 (h) for z ∈ Z × Z≥m :
+                                    IzS,m (h) = GSm,z (h) − GSm,z−e1 (h),
+                                     S,m         S           S
+                                  bJz (h) = Gm,z (h) − Gm,z−e2 (h),                               (2.5)
+                                                S,m          S,m
+                                  ω z+e1 (h) = Iz+e 1
+                                                      (h) ∧ Jz+e 2
+                                                                   (h).
+
+                                                     9
+                                       b
+Note that we index the dual weight ω by z + e1 , rather than the more conventional
+                                                                         b           z. This choice
+ensures that, when we transform these weights to the h-environment, ω z+e1 replaces the original
+  S,m
+Iz+e 1
+       weight associated with the edge [[z, z + e1 ]].
+     With these definitions, we can now introduce the upward queueing map, denoted by σ m ,
+which can be seen as a centered version of the Pitman transform. The queueing map σ m acts
+on the environment h, producing a new environment σ m h, where the two horizontal layers of
+weights (hm , hm+1 ) are replaced with transformed weights ((σ m h)m , (σ m h)m+1 ). More precisely,
+let (σ m h)m+1 (0) = (σ m h)m (0) = 0. If slopem (h) > slopem+1 (h), then complete the definition of
+(σ m h)m+1 and (σ m h)m by prescribing the increments for all i ∈ Z:
+                                                                  S,m
+                           (σ m h)m+1 (i) − (σ m h)m+1 (i − 1) = I(i,m+1) (h),
+                                                                 b                               (2.6)
+                                  m m            m m
+                                (σ h) (i) − (σ h) (i − 1) = ω (i,m) .
+
+If instead slopem (h) ≤ slopem+1 (h), then let σ m act as the identity map: σ m h = h. In either case,
+σ m acts as the identity on all other levels k ∈ Z \ {m, m + 1}: (σ m h)k = hk .
+
+2.2   The downward queueing map
+Recall the definition of the upward queueing map in the previous section, and we see σ m acts
+non-trivially on h if slopem (h) > slopem+1 (h). In addition, as stated in Lemma A.1, in this case
+σ m swaps the asymptotic slopes
+
+             slopem (σ m h) = slopem+1 (h)        and       slopem+1 (σ m h) = slopem (h).       (2.7)
+
+This motivates the definition of an “inverse” of σ m , which we call the downward queueing map and
+denote by σm , replacing the superscript m with the subscript m.
+   To define the downward queueing map, we introduce the LPP model with a north boundary.
+Fix n ∈ Z and for k ≤ n, the last-passage value with the north boundary is given by
+                                 (
+                                  −hn (x)                                   if k = n
+                 GN(x,k),n (h) =            n
+                                                                                              (2.8)
+                                  supz≥x {−h (z) + G(x+1,k),(z+1,n−1)(h) } if k < n.
+
+The interpretation is that the allowed paths start at (0, n), travel horizontally to (z, n) for some
+z ≥ x, and then travel to (x, k) along a down-left path. Note that, comparing this definition to
+(2.3), the endpoints of the point-to-point LPP appearing inside the supremum are shiftedbone unit
+to the right. This shift is a consequence of the indexing convention for the dual weights ω used in
+(2.5). Otherwise this definition matches that of south-boundary LPP after rotation by 180◦ .
+    For points z along or below level
+                                    b n, we define the I and J increments, as well as the dual weights
+ω
+b (recall the previous notation is ω), in the same manner as before:
+
+                                   IzN,n (h) = GN              N
+                                                z−e1 ,n (h) − Gz,n (h),
+                                  JzN,n (h) = GN              N
+                                               z−e2 ,n (h) − Gz,n (h),
+                                     bz (h) = IzN,n (h) ∧ JzN,n (h).
+                                     ω
+
+The downward queueing map σm is then defined as follows. To start, let (σm h)m (0) = (σm h)m+1 (0) =
+0. If slopem (h) < slopem+1 (h), then we complete the definition of (σm h)m and (σm h)m+1 by
+prescribing the following increments:
+                                                                 N,m+1
+                                (σm h)m (i) − (σm h)m (i − 1) = I(i,m) (h),
+
+                                                    10
+                              (σm h)m+1 (i) − (σm h)m+1 (i − 1) = ω
+                                                                  b(i,m+1) .
+On the other hand, if slopem (h) ≥ slopem+1 (h), we then let σm act as the identity map: σm h = h.
+In either case, σm acts as the identity on all other levels k ∈ Z \ {m, m + 1}: (σm h)k = hk .
+    Because of the equivalence between GS and GN , σm is essentially the same map as σ m but
+with a 180◦ rotation. In addition, the following proposition justifies the notion of “inverse” for our
+queueing maps.
+Proposition 2.3 (Cancellation of upward and downward queueing maps). We have
+                            (
+                              σm σ m h if slopem (h) > slopem+1 (h)
+                       h=                                                                                     (2.9)
+                              σ m σm h if slopem (h) < slopem+1 (h).
+Remark 2.4 (Invertible if actually updating). One way to interpret Proposition 2.3 is that whenever
+the queueing map σ m or σm acts non-trivially on an environment h (that is, whenever it is not the
+identity map), its action can be inverted with σm or σ m respectively.
+Remark 2.5 (Trivial extension). Although we will not use this, we note that when slopem (h) =
+slopem+1 (h), the identity h = σm σ m h = σ m σm h holds trivially since both σ m and σm act as the
+identity map in this case.
+   To justify Proposition 2.3, we exploit the following connection between LPP with a south
+boundary and LPP with a north boundary. To start, let us fix m < n and z ∈ Z × [[m, n]]. For an
+environment h with
+                       slopem (h) > max{slopem+1 (h), . . . , slopen (h)},
+we can define GSm,z (h) and construct an environment σ n−1 · · · σ m h. In particular, by the swapping
+property (2.7), we have
+        slopen (σ n−1 · · · σ m h) > max{slopem (σ n−1 · · · σ m h), . . . , slopen−1 (σ n−1 · · · σ m h)}.
+This means we can run an LPP with a north boundary along level n with respect to this new
+environment σ n−1 · · · σ m h. Often, we will refer to the two LPPs: GSm,z (h) and GN
+                                                                                    z,n (σ
+                                                                                           n−1 · · · σ m h)
+
+as the dual of each other.
+    The following proposition describes the connection between the original model and its dual. In
+particular, it states that their corresponding increments are equal.
+Proposition 2.6 (Increment duality, [42, Lemma 4.7]). Fix m < n. For each z ∈ Z × [[m, n]],
+                                       IzS,m (h) = IzN,n (σ n−1 · · · σ m h).
+And for each z ∈ Z × [[m + 1, n]],
+                                       JzS,m (h) = JzN,n (σ n−1 · · · σ m h).
+   By rotating the picture by 180◦ , we obtain the following equivalent result.
+Proposition 2.7 (Increment duality rewritten). Fix m < n. For each z ∈ Z × [[m, n]],
+                                       IzN,n (h) = IzS,m (σm · · · σn−1 h).
+And for each z ∈ Z × [[m + 1, n]],
+                                       JzN,n (h) = JzS,m (σm · · · σn−1 h).
+    Proposition 2.3 follows immediately from the two propositions above applied to the I increments
+in two neighboring horizontal levels.
+
+                                                        11
+2.3    Nested property of the queueing maps
+In this section, we will recall an important concept known as the nested LPP. By the definition of
+our queueing maps, we have
+
+                 GSm,(a,m+1) (h) − GSm,(b,m+1) (h) = (σ m h)m+1 (a) − (σ m h)m+1 (b),
+                 GN                N
+                  (a,m−1),m (h) − G(b,m−1),m (h) = (σm−1 h)
+                                                           m−1
+                                                               (a) − (σm−1 h)m−1 (b).
+
+These identities can be generalized from the levels (m − 1, m, m + 1) to (k < m < n) as follows.
+
+Proposition 2.8 (Representation of increments, [48, Proposition 3.1]). For k < m < n,
+
+                GSm,(a,n) (h) − GSm,(b,n) (h) = (σ n−1 · · · σ m h)n (a) − (σ n−1 · · · σ m h)n (b),         (2.10)
+                GN              N                              k                       k
+                 (a,k),m (h) − G(b,k),m (h) = (σk · · · σm−1 h) (a) − (σk · · · σm−1 h) (b).                 (2.11)
+
+   We now use this result to prove the following.
+
+Proposition 2.9 (Nested LPP property). Fix k < m < n. For any vertices x, y above or along
+level n, we have
+
+                  GSm,x (h) − GSm,y (h) = GSn,x (σ n−1 · · · σ m h) − GSn,y (σ n−1 · · · σ m h).             (2.12)
+
+Similarly, for any vertices a, b below or along level k, we have
+
+                   GN          N          N                        N
+                    a,m (h) − Gb,m (h) = Ga,k (σk · · · σm−1 h) − Gb,k (σk · · · σm−1 h).
+
+Proof. We will prove the result with the south boundary, and the north-boundary LPP follows
+similarly. To start, let us rewrite the difference as follows:
+
+             GSm,x (h) − GSm,y (h) = GSm,x (h) − GSm,(0,n) (h) − GSm,y (h) − GSm,(0,n) (h) .
+                                                                                       
+
+
+Then, to complete the proof, it suffices to show that
+                          S
+                          Gm,x (h) − GSm,(0,n) (h) = GSn,x (σ n−1 · · · σ m h),
+                                                  
+                                                                                                             (2.13)
+
+since (2.13) will also hold when x is replaced with y.
+    Note that when x belongs to level n, the equality (2.13) follows from Proposition 2.8 and the
+fact that (σ n−1 · · · σ m h)n (0) = 0. Next, we consider the case where x lies strictly above level n. To
+simplify the notation, let x1 = x · e1 . We have
+                                               n                                           o
+         GSm,x (h) − GSm,(0,n) (h) = sup GSm,(a,n) (h) − GSm,(0,n) (h) + G(a,n+1),x (h)
+                                            a≤x1
+                                   (2.10)
+                                               n                                                         o
+                                     =      sup (σ n−1 · · · σ m h)n (a) + G(a,n+1),x (σ n−1 · · · σ m h)
+                                            a≤x1
+
+                                     =      GSn,x (σ n−1 · · · σ m h).
+
+We have thus established (2.13), which completes the proof.
+
+
+
+
+                                                           12
+2.4    Preservation properties of the queueing maps
+The following result states that the queueing maps preserve the sum of weights across consecutive
+levels.
+Proposition 2.10 (Conservation of interior mass). For any k ≤ m < n and x, y ∈ Z, we have
+      n
+      X                  n                          n
+         i       i
+                       X   m i          m i
+                                                  X
+                                                        (σm h)i (x) − (σm h)i (y) .
+                                                                                
+         h (x) − h (y) =    (σ h) (x) − (σ h) (y) =                                                 (2.14)
+      i=k                      i=k                                   i=k
+
+Proof. We will prove the identity for the upward queueing map σ m ; the argument for the downward
+queueing map σm is analogous. Without loss of generality, assume y < x (otherwise multiply all
+terms in (2.14) by −1).
+   We begin by recalling the well-known “corner-flipping” relation
+                              S,m      S,m +                                   S,m      S,m −
+               IxS,m = ωx + (Ix−e 2
+                                    − Jx−e 1
+                                             )        and       JxS,m = ωx + (Ix−e 2
+                                                                                     − Jx−e 1
+                                                                                              ) ,   (2.15)
+
+which follows from
+                                         n                   o
+      IxS,m = GSm,x − GSx,x−e1 = ωx + max GSm,x−e1 , GSm,x−e2 − GSm,x−e1
+                                         n                      o
+                                                                          S,m      S,m +
+                               = ωx + max 0, GSm,x−e2 − GSm,x−e1 = ωx + (Ix−e 2
+                                                                                − Jx−e 1
+                                                                                         ) ,
+
+and a similar computation yields the identity for JxS,m .
+   Next, we note the general fact that
+     b
+                    (2.5),(2.15)
+                                 h                i h                         i
+                                   S,m       S,m              S,m      S,m +            S,m
+     ω x−e2 + IxS,m      =        Ix−e 2
+                                         ∧ J x−e1  +  ωx + (I x−e2 − J x−e1 )   = ωx + Ix−e 2
+                                                                                              .     (2.16)
+
+We now have
+
+      hm (x) − hm (y) + hm+1 (x) − hm+1 (y)
+             x                           x                            x
+      (2.1) X                       X                 S,m  (2.16)
+                                                                      X b          S,m     
+       =          ω(j,m) + ω(j,m+1) =        ω(j,m+1) + I(j,m)   =       ω (j,m) + I(j,m+1)
+               j=y+1                        j=y+1                                j=y+1
+       (2.6)
+        = (σ m h)m (x) − (σ m h)m (y) + (σ m h)m+1 (x) − (σ m h)m+1 (y).
+
+Finally, although the summation in the proposition ranges over levels from k to n, the operator σ m
+affects only hm and hm+1 . This observation completes the proof of the proposition.
+
+    The next proposition shows that the queueing map preserves last-passage values. This was
+previously observed independently in [29] for discrete LPP and [24] for Brownian LPP. In [29],
+the isometry was used to help identify the joint distribution of the Busemann process in the
+exponential case. In [24], the isometry was used to help construct the directed landscape, which is
+the (conjecturally) universal scaling limit of (1 + 1)-dimensional KPZ models. Recalling the notation
+Gx,y (h) introduced in (2.2), we have the following proposition.
+Proposition 2.11 (Isometric property, [29, Lemma 4.3]). For any k ≤ m < n and a, b ∈ Z,
+
+                          G(a,k),(b,n) (h) = G(a,k),(b,n) (σ m h) = G(a,k),(b,n) (σm h).
+
+As a consequence, for k < m < n,
+
+                               GSk,(b,n) (h) = GSk,(b,n) (σ m h) = GSk,(b,n) (σm h).                (2.17)
+
+                                                        13
+2.5     Braid relation of the queueing maps
+We start this section by giving an equivalent definition for the upward queueing map σ m from (2.6).
+This will be used to prove the braid relation stated further below.
+Lemma 2.12 (Queuing map as a Pitman transform). Suppose slopem (h) > slopem+1 (h) and
+recall σ m defined in (2.6). We then have the following identities:
+
+      (σ m h)m+1 (x) = hm+1 (x) + sup{hm (z) − hm+1 (z − 1)} − sup{hm (z) − hm+1 (z − 1)},                  (2.18)
+                                         z≤x                                   z≤0
+
+        (σ m h)m (x) = hm (x) − sup{hm (z) − hm+1 (z − 1)} + sup{hm (z) − hm+1 (z − 1)}.                    (2.19)
+                                      z≤x                                   z≤0
+
+Proof. To prove (2.18), we write
+                 (2.6)
+ (σ m h)m+1 (x) = GSm,(x,m+1) (h) − GSm,(0,m+1) (h)
+               (2.3)
+                     h                                 i h                              i
+                = hm+1 (x) + sup{hm (z) − hm+1 (z − 1)} − 0 + sup{hm (z) − hm+1 (z − 1)} .
+                                          z≤x                                              z≤0
+
+To prove (2.19), note that hm (x) + hm+1 (x) = (σ m h)m (x) + (σ m h)m+1 (x) by Proposition 2.10, so
+
+                               (σ m h)m (x) = hm (x) + hm+1 (x) − (σ m h)m+1 (x).                           (2.20)
+
+Inserting the rewriting of (σ m h)m+1 (x) from (2.18) into (2.20), we obtain (2.19).
+
+   The braid relation for the Pitman transform was first established in [11]. Our proof is adapted
+from the argument of [25, Lemma 4.4]. For the reader’s convenience, we include the details since
+our setting differs from theirs: the (original) weights ωz in our model are attached to vertices rather
+than edges, and our Pitman transform is defined in a centered form.
+Proposition 2.13 (Braid relation). The following properties hold:
+  (i) For i, j ∈ Z such that |i − j| ≥ 2, we have
+
+                                       σiσj h = σj σih           and       σi σj h = σj σi h.
+
+ (ii) For each i ∈ Z, we have
+
+                         σ i σ i+1 σ i h = σ i+1 σ i σ i+1 h     and       σi σi+1 σi h = σi+1 σi σi+1 h.
+
+Proof. We will work with σ i , and the result for σi follows by the equivalence of their definitions.
+Statement (i) is clear because σ i and σ j act on disjoint levels. So we turn our attention to (ii).
+Without loss of generality, assume i = 1 and consider h = (h1 , h2 , h3 ). In addition, define
+
+                                     f = σ1σ2σ1h               and     g = σ 2 σ 1 σ 2 h.
+
+To start, Proposition 2.10 gives
+
+                   f 1 (x) + f 2 (x) + f 3 (x) = g 1 (x) + g 2 (x) + g 3 (x)         for each x ∈ Z.
+
+Therefore, it suffices to show
+
+                                       f 1 = (σ 1 σ 2 σ 1 h)1 = (σ 2 σ 1 σ 2 h)1 = g 1 ,                    (2.21)
+
+                                                               14
+                                  f 3 = (σ 1 σ 2 σ 1 h)3 = (σ 2 σ 1 σ 2 h)3 = g 3 .                    (2.22)
+
+   First consider the case slope1 (h) > slope2 (h) > slope3 (h). In this case, all queueing maps act
+non-trivially. Looking at (2.22), we will show
+
+                                             f 3 = (σ 2 σ 1 h)3 = g 3 .
+
+In the display above, the equality f 3 = (σ 2 σ 1 h)3 is clear because (σ 2 σ 1 h)3 remains unchanged
+under the map σ 1 . To show (σ 2 σ 1 h)3 = g 3 , we will use the definition in Lemma 2.12. We start by
+rewriting (σ 2 σ 1 h)3 (x) as follows:
+
+  (σ 2 σ 1 h)3 (x)
+                      n                                                                                o
+  = h3 (x) + sup h2 (z1 ) + sup {h1 (z2 ) − h2 (z2 − 1)} − sup {h1 (z3 ) − h2 (z3 − 1)} − h3 (z1 − 1)
+                z1 ≤x              z2 ≤z1                             z3 ≤0
+                    n                                                                                o
+          − sup h2 (z1 ) + sup {h1 (z2 ) − h2 (z2 − 1)} − sup {h1 (z3 ) − h2 (z3 − 1)} − h3 (z1 − 1)
+            z1 ≤0               z2 ≤z1                             z3 ≤0
+                      n                                                         o
+  = h3 (x) + sup h2 (z1 ) + sup {h1 (z2 ) − h2 (z2 − 1)} − h3 (z1 − 1)
+                z1 ≤x              z2 ≤z1
+                       n                                                         o
+            − sup h2 (z1 ) + sup {h1 (z2 ) − h2 (z2 − 1)} − h3 (z1 − 1)
+                 z1 ≤0              z2 ≤z1
+              n                                                               o
+  = sup          h (z2 ) + [h (z1 ) − h2 (z2 − 1)] + [h3 (x) − h3 (z1 − 1)]
+                   1          2
+    z2 ≤z1 ≤x
+                           n                                                             o
+            − sup           h1 (z2 ) + [h2 (z1 ) − h2 (z2 − 1)] + [h3 (0) − h3 (z1 − 1)]
+                 z2 ≤z1 ≤0
+          n                                o        n                           o
+  = sup h (z2 ) + G(z2 ,2),(x,3) (h) − sup h1 (z2 ) + G(z2 ,2),(0,3) (h) .
+              1
+      z2 ≤x                                z2 ≤0
+
+Now, from the last line of calculation above, by Proposition 2.11, it holds that
+                n                           o          n                         o
+           sup h1 (z2 ) + G(z2 ,2),(x,3) (h) − sup h1 (z2 ) + G(z2 ,2),(0,3) (h)
+          z2 ≤x                                  z2 ≤0
+                  n                                  o     n                                     o
+          = sup σ 2 h1 (z2 ) + G(z2 ,2),(x,3) (σ 2 h) − sup σ 2 h1 (z2 ) + G(z2 ,2),(0,3) (σ 2 h) .
+                     z2 ≤x                                    z2 ≤0
+
+In words, this states that we can replace the h environment in the expression (σ 2 σ 1 h)3 with σ 2 h.
+This gives us the desired equality
+
+                                       (σ 2 σ 1 h)3 = (σ 2 σ 1 σ 2 h)3 = g 3 .
+
+    Next, looking at (2.21), we will show
+
+                                             f 1 = (σ 1 σ 2 h)1 = g 1 .
+
+In the display above, the equality (σ 1 σ 2 h)1 = g 1 is clear because (σ 1 σ 2 h)1 remains unchanged under
+the map σ 2 , so we just need to prove f 1 = (σ 1 σ 2 h)1 . For the last equality in the calculation below,
+we use Propositions 2.10 and 2.11:
+
+ (σ 1 σ 2 h)1 (x)
+ = h1 (x) − sup {h1 (z1 ) − (h2 (z1 − 1) −      sup {h2 (z2 ) − h3 (z2 − 1)} + sup {h2 (z3 ) − h3 (z3 − 1)})}
+               z1 ≤x                         z2 ≤z1 −1                                z3 ≤0
+
+
+                                                         15
+         + sup {h1 (z1 ) − (h2 (z1 − 1) − sup {h2 (z2 ) − h3 (z2 − 1)} + sup {h2 (z3 ) − h3 (z3 − 1)})}
+            z1 ≤0                             z2 ≤z1 −1                          z3 ≤0
+                    n                                                           o
+     1                 1          2                        2         3
+ = h (x) − sup h (z1 ) − h (z1 − 1) + sup {h (z2 ) − h (z2 − 1)}
+              z1 ≤x                             z2 ≤z1 −1
+                     n                                                          o
+            + sup h (z1 ) − h (z1 − 1) + sup {h2 (z2 ) − h3 (z2 − 1)}
+                         1         2
+               z1 ≤0                             z2 ≤z1 −1
+                n                                                                   o
+ = − sup           − h (z2 − 1) − ([h (z1 − 1) − h2 (z2 )] + [h1 (x) − h1 (z1 )])
+                       3                2
+      z2 <z1 ≤x
+                         n                                                                 o
+            + sup          − h3 (z2 − 1) − ([h2 (z1 − 1) − h2 (z2 )] + [h1 (0) − h1 (z1 )])
+               z2 <z1 ≤0
+                n                                                                       o
+ = − sup           − h3 (z2 − 2) − ([h2 (z1 − 1) − h2 (z2 − 1)] + [h1 (x) − h1 (z1 )])
+      z2 ≤z1 ≤x
+                         n                                                                     o
+            + sup          − h3 (z2 − 2) − [h2 (z1 − 1) − h2 (z2 − 1)] + [h1 (0) − h1 (z1 )])
+               z2 ≤z1 ≤0
+                n
+ = − sup           − h3 (z2 − 2) − (h2 (x) − h2 (z2 − 1) + h1 (x) − h1 (z2 − 1)−
+      z2 ≤z1 ≤x
+                                                                                                   o
+                                             ([h2 (x) − h2 (z1 − 1)] − [h1 (z2 − 1) − h1 (z1 )]))
+                         n
+            + sup          − h3 (z2 − 2) − (h2 (0) − h2 (z2 − 1) + h1 (0) − h1 (z2 − 1)−
+               z2 ≤z1 ≤0
+                                                                                                  o
+                                             ([h2 (0) − h2 (z1 − 1)] − [h1 (z2 − 1) − h1 (z1 )]))
+             n
+ = inf          h3 (z2 − 2) + h2 (x) − h2 (z2 − 1) + h1 (x) − h1 (z2 − 1)−
+   z2 ≤z1 ≤x
+                                                                                                 o
+                                             ([h2 (x) − h2 (z1 − 1)] − [h1 (z2 − 1) − h1 (z1 )])
+                         n
+            − inf          h3 (z2 − 2) + h2 (0) − h2 (z2 − 1) + h1 (0) − h1 (z2 − 1)−
+               z2 ≤z1 ≤0
+                                                                                                 o
+                                             ([h2 (0) − h2 (z1 − 1)] − [h1 (z2 − 1) − h1 (z1 )])
+         n                                                                                  o
+ = inf h3 (z2 − 2) + h2 (x) − h2 (z2 − 1) + h1 (x) − h1 (z2 − 1) − G(z2 ,1),(x,2) (h)
+   z2 ≤x
+                     n                                                                                   o
+            − inf h3 (z2 − 2) + h2 (0) − h2 (z2 − 1) + h1 (0) − h1 (z2 − 1) − G(z2 ,1),(0,2) (h)
+               z2 ≤0
+         n                                                                                                   o
+ = inf σ h (z2 − 2) + σ 1 h2 (x) − σ 1 h2 (z2 − 1) + σ 1 h1 (x) − σ 1 h1 (z2 − 1) − G(z2 ,1),(x,2) (σ 1 h)
+             1 3
+   z2 ≤x
+                     n
+            − inf σ 1 h3 (z2 − 2) + σ 1 h2 (0) − σ 1 h2 (z2 − 1) + σ 1 h1 (0) − σ 1 h1 (z2 − 1)
+               z2 ≤0
+                                                                                                          o
+                                                                                  − G(z2 ,1),(0,2) (σ 1 h) .
+
+Again, our last equality above states that one can replace the environment h in (σ 1 σ 2 h)1 with σ 1 h,
+which gives us the desired equality
+
+                                       (σ 1 σ 2 h)1 = (σ 1 σ 2 σ 1 h)1 = f 1 .
+
+With this, we have finished proving (ii) for the case when slope1 (h) > slope2 (h) > slope3 (h).
+   If slope1 (h) ≤ slope2 (h), then
+
+                                       σ 1 σ 2 σ 1 h = σ 1 σ 2 h = σ 2 σ 1 σ 2 h.
+
+
+                                                          16
+Similarly, if slope2 (h) ≤ slope3 (h), then
+
+                                     σ 1 σ 2 σ 1 h = σ 2 σ 1 h = σ 2 σ 1 σ 2 h.
+
+This completes the proof.
+
+2.6   Monotonicity of the queueing maps
+This section recalls a straightforward but important monotonicity result.
+
+Proposition 2.14 (Monotonicity of increments with respect to environment, [4, Lemma B.1]).
+Consider two environments h and e
+                                h that are identical except at level m, where instead
+
+                       hm (i) − hm (i − 1) ≤ e
+                                             hm (i) − e
+                                                      hm (i − 1)              for all i ∈ Z.
+
+For any k ∈ Z>m and i ∈ Z, we have
+                         S,m e        S,m                          S,m e        S,m
+                        I(i,k) (h) ≥ I(i,k) (h)       and         J(i,k) (h) ≤ J(i,k) (h).
+
+In addition, for any k ∈ Z<m and i ∈ Z, we have
+                         N,m e        N,m                          N,m e        N,m
+                        I(i,k) (h) ≥ I(i,k) (h)       and         J(i,k) (h) ≤ J(i,k) (h).
+
+2.7   Burke property
+In this section, we recall the well-known Burke property of the M/M/1 queue.
+
+Proposition 2.15 (Burke property, [48, Proposition 3.5]). For 0 < λ < ρ, consider two sequences
+of independent random variables, {ω(i,m) }i∈Z where ω(i,m) ∼ Exp(λ), and {ω(i,m+1) }i∈Z where
+ω(i,m+1) ∼ Exp(ρ). Using these vertex weights, define hm and hm+1 via (2.1). Then the following
+equality of joint distributions holds:
+                                                  d
+                                 (hm , hm+1 ) = ((σ m h)m+1 , (σ m h)m ).
+
+   In other words, when 0 < λ < ρ, the queueing map σ m preserves independence and swaps the
+exponential rates of levels m and m + 1.
+
+
+3     Results for LPP with boundary
+To prove our main theorems, we will use the distributional identity between the Busemann process
+and the increments of an LPP model with boundary conditions [29], which will be restated precisely
+as Proposition 4.1 in Section 4. In this section, we begin by introducing the LPP model with a
+south boundary and prove an important negative association result, as stated in Proposition 3.1.
+    The following setup for the LPP with south boundary is illustrated in Figure 5. Let k ∈ Z>0 ,
+and fix parameters 1 > ρ1 > ρ2 > · · · > ρ2k > 0. The boundary is located at level −2k, so we just
+specify the environment h (via (2.1)) at levels −2k and above. On the negative levels, we let the
+weights {ω(x,−ℓ) }x∈Z be Exp(ρℓ ) random variables, for each ℓ ∈ {1, . . . , 2k}. On the non-negative
+levels, we let the weights {ω(x,ℓ) }x∈Z,ℓ≥0 be Exp(1) random variables. Furthermore, we assume all
+weights are independent.
+    Next, let B denote the unit edge [[(−1, n), (0, n)]], where n is a fixed large integer. Then, for
+each value of j in {1, 2, . . . , 2k}, let Rj = (Rji )2k
+                                                      i=1 be a sequence of 2k unit edges contained in
+
+
+                                                        17
+                                   R
+
+                                                   B
+                                                        (0, n)
+                                          (−1, n)                 G
+
+
+
+                                                    (0, 0)
+
+
+                                                                            Exp(ρ1 )
+
+                                                                            Exp(ρ2 )
+
+
+                                                                            Exp(ρ2k )
+                                                   (0, −2k)
+
+                 Figure 5: The setup of the LPP with boundary in Proposition 3.1.
+
+
+
+(−1, n) + Z≤0 × Z≥0 . In addition, let G j = (Gij )2k
+                                                   i=1 be a sequence of 2k unit edges contained in
+(0, n) + Z≥0 × Z≤0 . We assume n is sufficiently large that all the chosen edges in {Rji , Gij }2k
+                                                                                                i,j=1 lie
+strictly above the horizontal line y = 0.
+     Next, we introduce increments associated with these unit edges. Define
+                                   G(B) = GS−k,(−1,n) (h) − GS−k,(0,n) (h).                         (3.1)
+
+For Gij = [[c, d]] with d − c ∈ {e1 , −e2 }, define
+
+                                       G(Gij ) = GS−j,c (h) − GS−j,d (h).
+
+Similarly, for edge Rji = [[e, f ]] with f − e ∈ {e1 , −e2 }, define
+
+                                       G(Rji ) = GS−j,e (h) − GS−j,f (h).
+
+Our goal in this section is to prove the following proposition.
+Proposition 3.1 (Negative association or independence in LPP with boundary). For any coordinate-
+wise monotone functions f and g that are monotone in the same direction (that is, either both are
+increasing or both are decreasing), it holds that
+                                                                     
+                         Cov f G(B) , g (G(Rji ))2k            j 2k 
+                                       
+                                                  i,j=1 , (G(G  ))
+                                                              i i,j=1   ≤ 0.                 (3.2)
+
+In addition, if we restrict the range of the index j, then we have
+                                                                            
+                                             j j=1,...,k     j j=k,...,2k 
+                      Cov f G(B) , g (G(Gi ))i=1,...,2k , (G(Ri ))i=1,...,2k   = 0.                 (3.3)
+
+Proof. We start by rewriting all of the LPP increments of h in terms of a new environment h∗ ,
+which is defined below in (3.4). To simplify the notation, for m < n − 1, let
+
+                 π m,n−1 = σ n−1 · · · σ m+1 σ m        and      πm,n−1 = σm · · · σn−2 σn−1 .
+
+                                                         18
+With this notation, define the new environment h∗ as
+
+                                         h∗ = π −k,n−1 · · · π −2,n−1 π −1,n−1 h.                                   (3.4)
+
+By the Burke property (Proposition 2.15), it will be helpful to think of each queueing map as simply
+swapping the rates of the exponential random variables along each horizontal level. With this in
+mind, we introduce the notation [a]b to indicate that the exponential random variables along level b
+have rate a. Then, the rates in the environment h on levels n, n − 1, . . . , −2k are given by
+                                                                                                  
+                        [1]n , [1]n−1 , . . . , [1]1 , [1]0 , [ρ1 ]−1 , [ρ2 ]−2 , . . . , [ρ2k ]−2k .
+
+When the first (rightmost) queueing map π −1,n−1 is applied to h in (3.4), because ρ1 < 1, by the
+Burke property (Proposition 2.15), the queueing map π −1,n−1 moves the parameter ρ1 , originally
+at level −1, up to level n through successive pairwise swaps. Thus, we obtain a new environment
+π −1,n−1 h with rates                                                                          
+                            [ρ1 ]n , [1]n−1 , . . . , [1]0 , [1]−1 , [ρ2 ]−2 , . . . , [ρ2k ]−2k .
+
+Looking back to (3.4), the next queueing map π −2,n−1 is then applied to the environment π −1,n−1 h.
+Again, because ρ2 < min{ρ1 , 1}, by the Burke property (Proposition 2.15), the new environment
+π −2,n−1 π −1,n−1 h has rates
+                                                                                                       
+                        [ρ2 ]n , [ρ1 ]n−1 , [1]n−2 , . . . , [1]−1 , [1]−2 , [ρ3 ]−3 , . . . , [ρ2k ]−2k .
+
+This is again analogous to moving the rate ρ2 , originally at level −2, up to level n through successive
+pairwise swaps. The process continues in the same manner, and in the end, we obtain the environment
+h∗ , whose rates on levels n, n − 1, . . . , −2k are given by
+                                                                                                                 
+               [ρk ]n , [ρk−1 ]n−1 , . . . , [ρ1 ]n−k+1 , [1]n−k , . . . , [1]−k , [ρk+1 ]−k−1 , . . . , [ρ2k ]−2k . (3.5)
+
+   The motivation for this definition is the following: the value of G(B) becomes a weight in this
+new environment h∗ . More precisely, it holds that
+                            (3.1)
+                     G(B) = GS−k,(−1,n) (h) − GS−k,(0,n) (h)
+                            (2.17)
+                              = GS−k,(−1,n) (π −k,n−1 · · · π −2,n−1 π −1,n−1 h)
+                                                   − GS−k,(0,n) (π −k,n−1 · · · π −2,n−1 π −1,n−1 h)                (3.6)
+                            (2.10)
+                              = (π −k,n−1 · · · π −2,n−1 π −1,n−1 h)n (−1)
+                              = (h∗ )n (−1).
+
+    Next, we rewrite G(Gij ). The steps are the same for all i ∈ {1, . . . , 2k}, but differ depending on
+the value of j. To start, we consider the case where j ∈ {k + 1, . . . , 2k}. Suppose the endpoints of
+Gij are {c, d} with d − c ∈ {e1 , −e2 }. Suppose vertex d lies on level t, where 1 ≤ t ≤ n. To proceed
+with the rewriting, we start by expressing h in terms of h∗ . This is done in the calculation below,
+and the resulting formula is given in (3.9).
+    Due to how we obtain the specific rates of h∗ described in (3.5), all the queueing maps in h∗ are
+non-trivial (i.e. not identity maps). Therefore, the cancellation described in Proposition 2.3 can be
+applied here and we obtain
+
+                                    h = π−1,n−1 π−2,n−1 . . . π−k+1,n−1 π−k,n−1 h∗ .                                (3.7)
+
+                                                           19
+     Next, we will use the braid relation, Proposition 2.13, to delay the mixing of (h∗ )n with the
+environment below level n due to the first (rightmost) queueing map π−k,n−1 in (3.7). To do this,
+first note that for any p < q ≤ r ≤ s, by Proposition 2.13, it holds that
+                               πq,r πp,s = πq,r−1 πp,r−2 (σr σr−1 σr )πr+1,s
+                                        = πq,r−1 πp,r−2 (σr−1 σr σr−1 )πr+1,s
+                                        = πq,r−2 πp,r−3 (σr−1 σr−2 σr−1 )πr,s σr−1
+                                        = πq,r−2 πp,r−3 (σr−2 σr−1 σr−2 )πr,s σr−1
+                                        = πq,r−3 πp,r−4 (σr−2 σr−3 σr−2 )πr−1,s πr−2,r−1                                  (3.8)
+                                        ..
+                                         .
+                                        = πp,q−2 (σq σq−1 σq )πq+1,s πq,r−1
+                                        = πp,q−2 (σq−1 σq σq−1 )πq+1,s πq,r−1
+                                        = πp,s πq−1,r−1 .
+Applying the above identity repeatedly to the right-hand side of (3.7), we obtain
+                          RHS of (3.7) = π−1,n−1 . . . π−k+2,n−1 (π−k+1,n−1 π−k,n−1 )h∗
+                                           = π−1,n−1 . . . (π−k+2,n−1 π−k,n−1 )π−k,n−2 h∗
+                                           ..
+                                            .
+                                           = (π−1,n−1 π−k,n−1 ) . . . π−k+1,n−2 π−k,n−2 h∗
+                                           = π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ .
+With the calculation above, equation (3.7) becomes
+                                   h = π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ .                                       (3.9)
+We note that the queueing maps π−2,n−2 · · · π−k+1,n−2 π−k,n−2 appearing on the right-hand side
+of (3.9) do not scramble the weights (h∗ )n with the environment below y = n. The mixing only
+happens when the last (leftmost) queueing map π−k,n−1 is applied.
+    Using the formula (3.9), we continue with the rewriting. Since j ≥ k + 1, Proposition 2.11 gives
+us the first equality below. In addition, note π−t,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ has rates
+                                                                                                                             
+           [1]n , . . . , [1]t+1 , [ρk ]t , [1]t−1 . . . , [1]−1 , [ρ1 ]−2 , . . . , [ρk−1 ]−k , [ρk+1 ]−k−1 , . . . [ρ2k ]−2k .
+
+Therefore, the queueing map π−k,t−1 acts non-trivially on π−t,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗
+since ρk < min{1, ρ1 , . . . , ρk−1 }. Then, Proposition 2.3 can be applied, and it gives us the last
+equality below:
+                      (2.17)
+              G(Gij ) = GS−j,c (π −k,t−1 h) − GS−j,d (π −k,t−1 h)
+                       (3.9)
+                         = GS−j,c (π −k,t−1 π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                                  − GS−j,d (π −k,t−1 π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                         = GS−j,c (π −k,t−1 π−k,t−1 πt,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )                         (3.10)
+                                  − GS−j,d (π −k,t−1 π−k,t−1 πt,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                       (2.9)
+                         = GS−j,c (πt,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                                  − GS−j,d (πt,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ ).
+
+                                                              20
+This finishes the rewriting of {G(Gij )}2k          i=1 for j = k + 1, . . . , 2k.
+    Next, let us rewrite G(Gi ) for j = 1, . . . , k − 1. Again, suppose the endpoints of Gij are [[c, d]] with
+                                    j
+
+d−c ∈ {e1 , −e2 }. To start, we note that the rates in the environment π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗
+is given by
+                                                                                                                      
+              [ρk ]n , [1]n−1 , . . . , [1]−1 , [ρ1 ]−2 , [ρ2 ]−3 , . . . , [ρk−1 ]−k , [ρk+1 ]−k−1 , . . . , [ρ2k ]−2k .
+
+In particular, for j = 1, . . . , k − 1, the queueing map π −j−1,n−2 acts non-trivially on this since
+ρj < min{1, ρ1 , . . . , ρj−1 }. Therefore, Proposition 2.3 can be applied to obtain the first equality
+below in (3.11). In addition, the rates of π−k,n−1 π −j−1,n−2 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ is given
+by                                                                                                            
+                  [ρj ]n , [1]n−1 , . . . , [1]−1 , [ρ1 ]−2 , . . . , [ρj−1 ]−j , [ρj+1 ]−j−1 . . . , [ρ2k ]−2k .
+
+Since ρj < min{1, ρ1 , . . . , ρj−1 }, π−j,n−1 acts non-trivially on this environment, and by Proposition
+2.3, we also obtain the last equality below:
+
+                π −j,n−1 π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗
+                (2.9)
+                  = π −j,n−1 π−k,n−1 (π−j−1,n−2 π −j−1,n−2 )π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗
+                (3.8)                                                                                             (3.11)
+                  = (π −j,n−1 π−j,n−1 )π−k,n−1 π −j−1,n−2 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗
+                (2.9)
+                  = π−k,n−1 π −j−1,n−2 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ .
+
+In the calculation below, the first equality follows from Proposition 2.6:
+
+               G(Gij ) = GN
+                          c,n (π
+                                 −j,n−1
+                                        h) − GN
+                                              d,n (π
+                                                     −j,n−1
+                                                            h)
+                         (3.9)      −j,n−1
+                          = GN
+                             c,n (π        π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                                            −j,n−1
+                                  − GN
+                                     d,n (π        π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )                   (3.12)
+                        (3.11)              −j−1,n−2
+                          = GN
+                             c,n (π−k,n−1 π          π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                                                    −j−1,n−2
+                                  − GN
+                                     d,n (π−k,n−1 π          π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ ).
+
+The above is the rewriting of {G(Gij )}2k
+                                       i=1 for j = 1, . . . , k − 1.
+   Finally, when j = k, we can apply Proposition 2.3 similar to (3.11) above and obtain
+                                   −k,n−1              −k,n−1
+                 G(Gik ) = GN
+                            c,n (π        h) − GN
+                                                d,n (π        h)
+                          (3.9)      −k,n−1
+                           = GN
+                              c,n (π        π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                                              −k,n−1
+                                    − GN
+                                       d,n (π        π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )                 (3.13)
+                          (2.9)                                     ∗
+                           = GN
+                              c,n (π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h )
+                                                                             ∗
+                                    − GN
+                                       d,n (π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h ).
+
+Together with (3.10) and (3.12), we have finished the rewriting of {G(Gij )}2k  i=1 for all j ∈ {1, . . . , 2k}.
+    Next, we will rewrite G(Rji ). Again, let us denote the unit edge of Rji as [[e, f ]], where f − e ∈
+{e1 , −e2 }. Note that by Proposition 2.11, for j ∈ {k + 1, . . . , 2k}, it holds that
+                                                            Prop. 2.11
+                        G(Rji ) = GS−j,e (h) − GS−j,f (h)        =       GS−j,e (h∗ ) − GS−j,f (h∗ ).             (3.14)
+
+                                                            21
+For j = k, Propositions 2.11 and 2.9 together give the second equality below:
+
+                          G(Rki ) = GS−k,e (h) − GS−k,f (h) = GSn,e (h∗ ) − GSn,f (h∗ ).                     (3.15)
+
+This finishes the rewriting for j = k, . . . , 2k, and next, we will do the rewriting for j = 1, . . . , k − 1.
+Proposition 2.9 gives us the first equality below, and the last equality follows from the fact that the
+LPP GSn,• only uses weights along and above level n:
+
+                       (2.12)
+               G(Rji ) = GSn,e (π −j,n−1 h) − GSn,f (π −j,n−1 h)
+                        (3.9)
+                         = GSn,e (π −j,n−1 π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                                  − GSn,f (π −j,n−1 π−k,n−1 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                       (3.11)                                                                                (3.16)
+                         = GSn,e (π−k,n−1 π −j−1,n−2 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                                  − GSn,f (π−k,n−1 π −j−1,n−2 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                         = GSn,e (σn−1 π −j−1,n−2 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ )
+                                  − GSn,f (σn−1 π −j−1,n−2 π−2,n−2 . . . π−k+1,n−2 π−k,n−2 h∗ ).
+
+With this, we have completed our task of rewriting G(B), G(Gij ) and G(Rji ) with respect to h∗ ,
+which appear in (3.6), (3.10), (3.12), (3.13), (3.14), (3.15), and (3.16).
+    Next, let ω ⋆ = {ωz⋆ } denote the collection of independent exponential random variables whose
+rates match the rates of h∗ . Specifically, the rates for levels n, n − 1, . . . , −2k are
+                                                                                                                 
+               [ρk ]n , [ρk−1 ]n−1 , . . . , [ρ1 ]n−k+1 , [1]n−k , . . . , [1]−k , [ρk+1 ]−k−1 , . . . , [ρ2k ]−2k ,
+
+and the rates are equal to 1 everywhere else. Suppose that the environment h⋆ is defined from ω ⋆
+via the mapping (2.1). Since the rates of ω ⋆ and h∗ match, we have
+                                                        d
+                                                    h∗ = h⋆ .                                                (3.17)
+
+Therefore, as functions of the two environments, it holds that
+                                                      
+                  G(B), (G(Gij ))2k
+                                 i,j=1 , (G(Rj 2k
+                                             i i,j=1 computed from h
+                                              ))                       ∗
+
+                                                                 
+                           d
+                          = G(B), (G(Gij ))2k  i,j=1 , (G(Rj 2k                   ⋆
+                                                           i i,j=1 computed from h .
+                                                            ))
+
+Therefore, from now on, we shall always view G(B), G(Gij ) and G(Rji ) as computed directly from
+the environment h⋆ (instead of h∗ ) using the formulas (3.6), (3.10), (3.12), (3.13), (3.14), (3.15),
+and (3.16).
+   Next, we will show that if we decrease the value of a single weight G(B) = (h⋆ )n (−1) = −ω(0,n)
+                                                                                                ⋆
+
+in the environment ω ⋆ , this action does not decrease the values of G(Rji ) and G(Gij ) for all
+i, j = 1, . . . , 2k. We will split the argument into two parts to highlight that, in some cases, changing
+the value of the single weight G(B) = (h⋆ )n (−1) = −ω(0,n)  ⋆     has no effect on G(Rji ) and G(Gij ) for
+certain values of j. These results are recorded as the two propositions below.
+                                                               ⋆
+Lemma 3.2 (Monotonicity observation). If the value of G(B) = −ω(0,n) is decreased in the
+environment ω ⋆ , this does not decrease the values of {G(Gij )}2k                                  j 2k
+                                                                i=1 for j = k+1, . . . , 2k and {G(Ri )}i=1
+for j = 1, . . . , k − 1.
+
+                                                        22
+                                                               ⋆
+Lemma 3.3 (Independence observation). If the value of G(B) = −ω(0,n) is changed in the envi-
+ronment ω ⋆ , this has no effect on the values of {G(Gij )}2k                               j 2k
+                                                           i=1 for j = 1, . . . , k and {G(Ri )}i=1 for
+j = k, . . . , 2k.
+   We postpone the proofs of these lemmas and first finish the proof of Proposition 3.1. Let F
+denote the σ-algebra generated by the all weights in ω ⋆ except ω(0,n)              ⋆     , which is equal to −G(B).
+Recall the assumption that functions      f and g are monotone in the same direction. Viewing f (G(B))
+and g (G(Rji ))2k
+               i,j=1 , (G(G   j 2k 
+                               ))
+                              i i,j=1  inside  the conditional expectation E[· · · |F], Lemmas 3.2 and 3.3
+together imply that f (G(B)) is a non-decreasing             (respectively, non-increasing) function of G(B),
+whereas g (G(Rji ))2k
+                    i,j=1  , (G(G j 2k 
+                                   ))
+                                  i i,j=1   is a  non-increasing        (respectively, non-decreasing) function of
+G(B). In this case, the Harris–FKG inequality gives us the inequality below:
+                         h                                                  i
+                       E f (G(B))g (G(Rji ))2k                 j 2k 
+                                                i,j=1 , (G(Gi ))i,j=1
+                             h h                                                     ii
+                        = E E f (G(B))g (G(Rji ))2k                     j 2k 
+                                                        i,j=1 , (G(Gi ))i,j=1 F
+                             h h             i h                                               ii
+                        ≤ E E f (G(B)) F · E g (G(Rji ))2k                        j 2k 
+                                                                     i,j=1 , (G(Gi ))i,j=1 F                   (3.18)
+                             h h          i h                                               ii
+                        = E E f (G(B)) · E g (G(Rji ))2k                        j 2k    
+                                                                i,j=1 , (G(Gi ))i,j=1 F
+                             h         i h                                            i
+                        = E f (G(B)) · E g (G(Rji ))2k      i,j=1  , (G(G    j 2k 
+                                                                            i i,j=1 .
+                                                                              ))
+
+This proves (3.2).
+    To obtain (3.3), we apply Lemma 3.3. Since changing G(B) does not affect the value of
+g (G(Gij ))j=1,...,k
+           i=1,...,2k , (G(R j j=k,...,2k 
+                             i ))i=1,...,2k , one can apply the Harris-FKG inequality in both directions,
+and the inequality in (3.18) becomes an equality in this setting. Thus, we obtain that the covariance
+is equal to zero.
+
+    In the next two subsections, we prove Lemma 3.2 and Lemma 3.3.
+
+3.1    Proof of Lemma 3.2
+Recall environment ω ⋆ , or equivalently h⋆ , defined before (3.17). Let us define a new environment
+ ⋆ , or equivalently h⋆ , where ω ⋆ = ω ⋆
+ωdec                  dec           z    dec,z except that at the vertex (0, n),
+                                               ⋆         ⋆
+                                             −ω(0,n) ≥ −ωdec,(0,n) .
+
+To simplify the notation, define
+
+                                     h = π−2,n−2 · · · π−k+1,n−2 π−k,n−2 h⋆ ,
+                                     e
+                                                                                                             (3.19)
+                                  hdec = π−2,n−2 · · · π−k+1,n−2 π−k,n−2 h⋆dec .
+                                  e
+
+Note that eh is introduced only as a simplified notation, and the underlying configuration h⋆ remains
+implicit in the background throughout.
+   Let us consider G(Gij ) for j = k + 1, . . . , 2k, which has been rewritten in (3.10). With the new
+notation eh, the formula (3.10) can be rewritten as
+
+                                 G(Gij ) = GS−j,c (πt,n−1e
+                                                         h) − GS−j,d (πt,n−1e
+                                                                            h),
+
+and our goal is to show
+
+               GS−j,c (πt,n−1e
+                             hdec ) − GS−j,d (πt,n−1e
+                                                    hdec ) ≥ GS−j,c (πt,n−1e
+                                                                           h) − GS−j,d (πt,n−1e
+                                                                                              h).            (3.20)
+
+                                                        23
+   To do this, we will split the argument into two cases, depending on whether d − c is e1 or −e2 .
+Let us look at the case where d − c = e1 . First note that in the environment πt,n−1e
+                                                                                    h, decreasing
+                ⋆
+the value of −ω(0,n) does not change the portion of the environment below level t:
+
+                                 h)r = (πt,n−1e
+                          (πt,n−1e            hdec )r             for each r ≤ t − 1.
+
+In addition, note that for each a < b, by Proposition 2.8,
+                                                         (2.11)
+                             h)t (b) − (πt,n−1e
+                      (πt,n−1e                h)t (a) = GN              N
+                                                         (a,t),n (h) − G(b,t),n (h).
+                                                                  e              e
+                              ⋆
+Note that by decreasing −ω(0,n) , Proposition 2.14 implies that the horizontal increments along the
+semi-infinite horizontal line (−∞, 0] × {t}, i.e.,
+                        N,n e
+                       I(i,t) (h) = GN          e     N
+                                     (i−1,t),n (h) − G(i,t),n (h)
+                                                               e       for each i ∈ Z≤0 ,
+
+will increase or remain unchanged; in other words, the following holds:
+                                 N,n e        N,n e
+                                I(i,t) (h) ≤ I(i,t) (hdec )    for each i ∈ Z≤0 ,                  (3.21)
+                                 N,n e        N,n e
+                                I(i,t) (h) = I(i,t) (hdec )    for each i ∈ Z>0 .                  (3.22)
+
+We note that the weights in (3.21) are seen by GS−j,(0,t) (πt,n−1e
+                                                                 h) and GS−j,(0,t) (πt,n−1e
+                                                                                          hdec ) along the
+semi-infinite horizontal line (−∞, 0] × {t}. In particular, the inequality in (3.21) implies
+
+                               GS−j,(0,t) (πt,n−1e
+                                                 h) ≤ GS−j,(0,t) (πt,n−1e
+                                                                        hdec ).
+
+                                  h)r = (πt,n−1e
+On the other hand, because (πt,n−1e            hdec )r for r ≤ t − 1, the following equality holds
+
+                             GS−j,(0,t−1) (πt,n−1e
+                                                 h) = GS−j,(0,t−1) (πt,n−1e
+                                                                          hdec ).
+
+Combining the inequality and equality from the two math displays above, it implies that the
+J-increment across the vertical edge [[(0, t − 1), (0, t)]] must increase:
+                                    S,−j                   S,−j
+                                   J(0,t)        hdec ) ≥ J(0,t)
+                                          (πt,n−1e               (πt,n−1e
+                                                                        h).                        (3.23)
+
+                                h)r = (πt,n−1e
+Now, using the fact that (πt,n−1e            hdec )r for r ≤ t − 1 again, we obtain
+                         S,−j                     S,−j
+                        I(i,t−1) (πt,n−1e
+                                        hdec ) = I(i,t−1) (πt,n−1e
+                                                                 h)      for each i ∈ Z.           (3.24)
+
+By the “corner-flipping” induction from (2.15) (where the ω’s are coming from (3.22), the J’s from
+(3.23), and the I’s from (3.24); see Figure 6), we must have
+                         S,−j                   S,−j
+                        I(i,t)        hdec ) ≥ I(i,t)
+                               (πt,n−1e               (πt,n−1e
+                                                             h)       for each i ∈ Z>0 .
+
+This is exactly (3.20) when d − c = e1 .
+   Now, let us look at the case when d − c = −e2 . To simplify notation, let s ≥ 0 be fixed so that
+
+                                  c = (s, t + 1)         and        d = (s, t).
+
+By replacing the horizontal level t in the argument for (3.21) and (3.22) with level t + 1, the same
+argument used there yields
+                              N,n            N,n
+                             I(i,t+1)  h) ≤ I(i,t+1)
+                                      (e             (e
+                                                      hdec )      for each i ∈ Z≤0 ,               (3.25)
+
+                                                        24
+                             (0, t)            IN
+
+                                 J
+                        (0, t − 1)
+                                        IS
+           Figure 6: Weights used in “corner-flipping” induction. The I N weights are
+           considered in (3.22), the J weight in (3.23), and the I S weights in (3.24).
+
+
+                                N,n            N,n
+                               I(i,t+1) (e
+                                         h) = I(i,t+1) (e
+                                                        hdec )   for each i ∈ Z>0 .                        (3.26)
+
+    Next, let us write GN,<s
+                           •,n  to denote north-boundary LPP in which the allowed paths are those
+exiting the boundary strictly to the right of (−s, n). Similarly, let GN,≥s
+                                                                         •,n   denote the north-boundary
+LPP with allowed paths exiting the boundary at or to the left of (−s, n). In the rewriting below, the
+third equality follows from decomposing the LPP depending on where the geodesic jumps up from
+level t − 1 to level t, the next three equalities follow directly from the definitions and are illustrated
+in Figure 7, and the last equality follows from the fact that (πt+1,n−1e     h)r = e
+                                                                                   hr for r ≤ t − 1:
+                           Prop. 2.11 S                            (2.9)
+    GS−j,(s,t+1) (πt,n−1e
+                        h)    =      G−j,(s,t+1) (π t,t+1 πt,n−1e
+                                                                h) = GS−j,(s,t+1) (πt+1,n−1e    h)
+             n                                       n
+    = sup GS−j,(m,t−1) (πt+1,n−1e    h) + sup          (πt+1,n−1e h)t (q) − (πt+1,n−1e  h)t (m − 1)         (3.27)
+       m≤s                                q:m≤q≤s
+                                                                              oo
+                          +(πt+1,n−1e h)t+1 (s) − (πt+1,n−1e   h)t+1 (q − 1)
+             n                                       n
+    = sup GS−j,(m,t−1) (πt+1,n−1e    h) + sup          (πt+1,n−1e h)t (q) − (πt+1,n−1e  h)t (m − 1)
+       m≤s                                q:m≤q≤s
+                                                     oo
+                                        t+1
+                          −(πt+1,n−1e h) (q − 1)         + (πt+1,n−1e  h)t+1 (s)
+             n                                              n
+    = sup GS−j,(m,t−1) (πt+1,n−1e    h) +       sup           (πt+1,n−1e h)t (q ′ + 1) − (πt+1,n−1eh)t (m − 1)
+       m≤s                                   q ′ :m−1≤q ′ ≤s−1
+                                            oo
+                    −(πt+1,n−1e h)t+1 (q ′ )              h)t+1 (s)
+                                               + (πt+1,n−1e
+         n                                                    o
+                                h) + GN,<s
+    = sup GS−j,(m,t−1) (πt+1,n−1e                  (π
+                                       (m−1,t),t+1 t+1,n−1  h)
+                                                            e               h)t+1 (s).
+                                                                 + (πt+1,n−1e                              (3.28)
+       m≤s
+
+   On the other hand, we will rewrite GS−j,(s,t) (πt,n−1e
+                                                        h) as follows. The first equality below follows
+by decomposing the LPP value along level t, and the second equality follows from Proposition 2.8,
+
+    GS−j,(s,t) (πt,n−1e
+                      h)
+                  n                 h                                    io
+      = sup GS−j,(m,t−1) (πt,n−1e           h)t (m − 1) − (πt,n−1e
+                                h) + (πt,n−1e                    h)t (s)
+              m≤s
+     (2.11)
+             n                        h                                                         io         (3.29)
+       = sup GS−j,(m,t−1) (πt,n−1e
+                                 h) + GN  (m−1,t),t+1 (π t+1,n−1 h)
+                                                                 e   − G N
+                                                                         (s,t),t+1 (π t+1,n−1 h)
+                                                                                              e
+         m≤s
+             n                                             o
+       = sup GS−j,(m,t−1) (e
+                           h) + GN                                 N
+                                  (m−1,t),t+1 (πt+1,n−1 h) − G(s,t),t+1 (πt+1,n−1 h).
+                                                        e                               e
+              m≤s
+
+In particular, in the two rewritings above, we note that the following quantities are the same for
+both e
+     h and e hdec , because by definition these quantities do not use any of the weights that are
+
+                                                          25
+                     green and blue cancels to zero here
+
+                                                                  (q − 1, t + 1)
+                                                                                            (s, t + 1)
+                        (0, t + 1)
+
+                                                     (m, t)                        (q, t)
+
+           Figure 7: Rewriting the two-line LPP (shown in dashed red) from (3.27) using
+           a sum of LPP with north boundary (shown in solid green, interior lines) and
+           the environment along level t + 1 (shown in solid blue, top line). This figure
+           essentially says “green segments + blue segment = red segments.”
+
+
+
+changed:
+                              GS−j,(m,t−1) (e
+                                            h) = GS−j,(m,t−1) (e
+                                                               hdec ),
+                                  h)t+1 (s) = (πt+1,n−1e
+                         (πt+1,n−1e                    hdec )t+1 (s) for s ≥ 0,                           (3.30)
+                       GN      (πt+1,n−1e
+                         (s,t),t+1       h) = GN       (πt+1,n−1e
+                                                      (s,t),t+1   hdec ) for s ≥ 0.
+
+In particular, we note that all these terms are the same between e          h and e hdec when we try to establish
+(3.20).
+    Using the rewritings of GS−j,(s,t+1) (πt,n−1e    h) and GS−j,(s,t) (πt,n−1eh) in (3.28) and (3.29), together
+with the observation in (3.30), we see that to prove (3.20), it suffices to show
+            n                                       o        n                                    o
+        sup rp + GN,<s
+                    (p−1,t),t+1 (π t+1,n−1  h
+                                            e dec )   −  sup  rm  + G   N,<s
+                                                                        (m−1,t),t+1 (π t+1,n−1  h)
+                                                                                                e
+        p≤s                                              m≤s
+               n                                       o        n                                    o     (3.31)
+        ≥ sup rp + GN  (p−1,t),t+1  (π t+1,n−1 h
+                                               e  dec )  − sup   rm  +   G N
+                                                                           (m−1,t),t+1  (π t+1,n−1 h)
+                                                                                                   e  ,
+            p≤s                                               m≤s
+
+where
+                                     rm = GS−j,(m,t−1) (e
+                                                        h) = GS−j,(m,t−1) (e
+                                                                           hdec ).
+The intuition behind this inequality (3.31) is that if we restrict the exit time of the north boundary,
+i.e., GN,<s , then it becomes more likely to collect the increased weights from (3.25) along the
+semi-infinite horizontal line (−∞, 0] × {t + 1} compared to GN . The rigorous argument is given
+below.
+     We will argue by cases. In the environment e   h, at least one of the two cases must happen:
+                  n                                o        n                              o
+                                                                     N,<s
+               sup rm + GN             (π
+                           (m−1,t),t+1 t+1,n−1   h)
+                                                 e   =  sup   rj + G            (π
+                                                                     (j−1,t),t+1 t+1,n−1 h)
+                                                                                         e  ,    (3.32)
+              m≤s                                       j≤s
+                  n                                o        n                              o
+                                                                     N,≥s
+               sup rm + GN (m−1,t),t+1 (πt+1,n−1 h) = sup rj + G(j−1,t),t+1 (πt+1,n−1 h) .
+                                                 e                                       e       (3.33)
+              m≤s                                                 j≤s
+
+Similarly, in the environment e hdec , at least one of the two cases must happen:
+             n                                     o       n                                      o
+                                                                   N,<s
+        sup rm + GN  (m−1,t),t+1 (πt+1,n−1 hdec ) = sup rj + G(j−1,t),t+1 (πt+1,n−1 hdec ) ,
+                                            e                                             e               (3.34)
+       m≤s                                             j≤s
+             n                                     o       n                                      o
+                                                                   N,≥s
+        sup rm + GN  (m−1,t),t+1 (π t+1,n−1 h
+                                            e dec )  = sup  rj + G (j−1,t),t+1 (π t+1,n−1 h
+                                                                                          e dec )  .      (3.35)
+        m≤s                                                j≤s
+
+There are four different combinations, and we will look at them separately:
+
+                                                          26
+ (a) (3.32) + (3.34). In this case, (3.31) holds as an equality.
+
+ (b) (3.33) + (3.35). In this case, we have
+              n                                 o         n                              o
+          sup rp + GN              (π      h
+                       (p−1,t),t+1 t+1,n−1 dec
+                                           e   )  −   sup  rm  + G N
+                                                                               (π
+                                                                   (m−1,t),t+1 t+1,n−1 h)
+                                                                                       e
+          p≤s                                         m≤s
+                 n                                  o        n                              o
+          = sup rp + GN,≥s            (π     h
+                          (p−1,t),t+1 t+1,n−1 dec
+                                             e    )   − sup   rm +  G N,≥s
+                                                                                  (π
+                                                                      (m−1,t),t+1 t+1,n−1 h)
+                                                                                          e   = 0,
+              p≤s                                        m≤s
+
+      where the last equality with zero is because the condition “≥ s” means that the LPPs inside
+      both suprema only pick up boundary weights among (3.26), but none of the changed weights
+      in (3.25). In this case, (3.31) holds because the right-hand side is zero.
+
+ (c) (3.33) + (3.34). In this case, (3.33) implies
+               n                               o    n                              o
+                        N                                  N,<s
+            sup rm + G(m−1,t),t+1 (πt+1,n−1 h) ≥ sup rm + G(m−1,t),t+1 (πt+1,n−1 h) .
+                                             e                                   e                 (3.36)
+            m≤s                                         m≤s
+
+      Then our desired inequality (3.31) follows from subtracting the inequality (3.36) from the
+      equality (3.34).
+
+ (d) (3.32) + (3.35). In this case, it suffices to assume that (3.32) holds while (3.33) fails, since
+     otherwise, case (a) applies. Here, we will argue that this case is impossible. To see the
+     contradiction, note that the first and last terms below are the same, while there is a strict
+     inequality between them:
+              n                             o (3.33) fails     n                               o
+          sup rm + GN
+                    (m−1,t),t+1 (πt+1,n−1 h)
+                                          e       >        sup rm + GN,≥s
+                                                                     (m−1,t),t+1 (π t+1,n−1 h)
+                                                                                            e
+          m≤s                                              m≤s
+                                                               n                                    o
+                                                  =        sup rm + GN,≥s
+                                                                     (m−1,t),t+1 (π t+1,n−1 h
+                                                                                            e dec )
+                                                              m≤s
+                                                   (3.35)
+                                                                  n                               o
+                                                     =        sup rm + GN          (π       h
+                                                                        (m−1,t),t+1 t+1,n−1 dec
+                                                                                            e   )
+                                                              m≤s
+                                                                  n                           o
+                                                     ≥        sup rm + GN          (π
+                                                                        (m−1,t),t+1 t+1,n−1 h)
+                                                                                            e  ,
+                                                              m≤s
+
+      where the first equality holds because none of the changed weights among (3.25) are used in
+      the LPP term.
+   This completes the proof of (3.31). Therefore, we have shown that every vertical increment is
+non-decreasing when the environment is changed from e  h to e
+                                                            hdec . We have thus established that
+             ⋆                j  2k
+decreasing −ω(0,n) makes {G(Gi )}i=1 non-decreasing for every j ∈ {k + 1, . . . , 2k}.
+   Finally, let us look at {Rji }2k
+                                 i=1 where j ∈ {1, . . . , k − 1}, with the rewriting in (3.16). Let us
+                          j
+denote the unit edge of Ri as [[e, f ]], where f − e ∈ {e1 , −e2 }. Adapting the notation e
+                                                                                          h from (3.19),
+we have
+                     G(Rji ) = GSn,e (σn−1 π −j−1,n−2eh) − GSn,f (σn−1 π −j−1,n−2e
+                                                                                 h).
+   The next part of the argument is illustrated in Figure 8. Let us note that the boundary of
+GSn,• (σn−1 π −j−1,n−2e
+                      h), namely (σn−1 π −j−1,n−2e h)n , is computed from the dual weights along level n
+of the LPP with north boundary GN    •,n
+                                         (π −j−1,n−2e
+                                                    h). By Proposition 2.14, if we decrease the value of
+    ⋆          ⋆ n
+−ω(0,n) = (h ) (−1), which corresponds to an increase of the boundary value because of the addi-
+                                                                          N,n
+tional negative sign for defining GN in (2.8), the vertical increments {J(i,n) (π −j−1,n−2e
+                                                                                          h)}i≤−1 (shown
+
+                                                   27
+                                        I ∧J                  (−1, n)         (0, n)
+
+                                    I
+                                            J
+
+
+
+           Figure 8: If the weight on the red dashed edge increases, then the blue vertical
+           increments corresponding to the LPP with north boundary decrease, while the
+           orange horizontal increments in remain unchanged. Therefore, the dual weights,
+           defined by I ∧ J, also decrease.
+
+
+                                                                                N,n
+in blue in Figure 8) will become smaller. Note that the horizontal increments {I(i,n) (π −j−1,n−2e
+                                                                                                 h)}i≤−1
+                                                                          ⋆
+(shown in orange in Figure 8) are not affected by the decrease in −ω(0,n) . Therefore, the dual weights
+                             n                                           o
+                               N,n                    N,n
+                              I(i,n) (π −j−1,n−2e
+                                                h) ∧ J(i,n) (π −j−1,n−2e
+                                                                       h)
+                                                                            i≤−1
+
+will become smaller. By definition, for i ≤ −1,
+                                                             N,n                    N,n
+    (σn−1 π −j−1,n−2e
+                    h)n (i) − (σn−1 π −j−1,n−2e
+                                              h)n (i − 1) = I(i,n) (π −j−1,n−2e
+                                                                              h) ∧ J(i,n) (π −j−1,n−2e
+                                                                                                     h),
+
+therefore we have shown
+               (σn−1 π −j−1,n−2e
+                               h)n (i) − (σn−1 π −j−1,n−2eh)n (i − 1)
+                                                                                                        (3.37)
+                ≥ (σn−1 π −j−1,n−2e
+                                  hdec )n (i) − (σn−1 π −j−1,n−2ehdec )n (i − 1)   for i ≤ −1.
+    Now, because both e and f are along or to the left of the vertical line x = −1, this means that, by
+definition, the weight (σn−1 π −j−1,n−2e
+                                       h)n (−1) must appear in the passage values GSn,e (σn−1 π −j−1,n−2e
+                                                                                                        h)
+       S
+and Gn,f (σn−1 π −j−1,n−2 h), because both of their geodesics must take a −e1 step at the start, going
+                          e
+from (0, n) to (−1, n). This means no matter what the value (σn−1 π −j−1,n−2e   h)n (−1) is, it does not
+affect the difference
+                             GSn,e (σn−1 π −j−1,n−2e
+                                                   h) − GSn,f (σn−1 π −j−1,n−2e
+                                                                              h)
+due to its cancellation. Therefore, (σn−1 π −j−1,n−2e
+                                                    h)n (−1) and (σn−1 π −j−1,n−2e
+                                                                                 hdec )n (−1) may be
+simply treated as “zero” when looking at the difference of the last-passage values.
+   This observation together with (3.37) means Proposition 2.14 can be applied here, and we obtain
+
+                        GSn,e (σn−1 π −j−1,n−2e
+                                              h) − GSn,f (σn−1 π −j−1,n−2e
+                                                                         h)
+                              S          −j−1,n−2 e         S          −j−1,n−2 e
+                        ≤ G (σn−1 π
+                             n,e                  hdec ) − G (σn−1 π
+                                                            n,f                 hdec ),
+
+which completes the argument that the increments G(Rji ) are non-decreasing for j ∈ {1, . . . , k − 1}.
+With this, we have finished the proof of Lemma 3.2.
+
+3.2    Proof of Lemma 3.3
+                                     h as in (3.19). First, let us look at G(Gij ) where j ∈ {1, . . . , k −1}.
+Again, let us use the short notation e
+In this case, our rewriting from (3.12) is
+
+                    G(Gij ) = GN
+                               c,n (π−k,n−1 π
+                                              −j−1,n−2 e
+                                                       h) − GN
+                                                             d,n (π−k,n−1 π
+                                                                            −j−1,n−2 e
+                                                                                     h).
+
+                                                      28
+Then, note that by definition, if we look at the weights to the right of the vertical line x = 0, the
+two environments are the same:
+                π−k,n−1 π −j−1,n−2e
+                                  h = π−k,n−1 π −j−1,n−2e
+                                                        hdec       to the right of x = 0.
+In addition, for the LPPs with north boundaries GN          N
+                                                   c,n and Gd,n , because both points c and d are at
+or to the right of x = 0, by defintion, the will only use weights at or to the right of x = 0. This
+means that for y ∈ {c, d},
+                                     −j−1,n−2 e                    −j−1,n−2 e
+                     GN
+                      y,n (π−k,n−1 π          h) = GN
+                                                    y,n (π−k,n−1 π          hdec ).
+
+   Next, we look at G(Gij ) where j = k. In this case, the rewriting is given in (3.13), and it follows
+from the same argument as above; that is, for y ∈ {c, d},
+                                        GN          N e
+                                         y,n (h) = Gy,n (hdec ),
+                                              e
+
+because both LPPs only use weights to the right of x = 0, which are the same for e     h and ehdec .
+                                 j
+    Next, we move on to G(Ri ) for j ∈ {k + 1, . . . , 2k}, where the rewriting is given in (3.14). The
+increments remain unchanged because the geodesics of the two LPPs in (3.14) cannot pass through
+the edge [[(−1, n), (0, n)]], whose weight was changed from e h to e
+                                                                   hdec .
+                               j
+    Lastly, we consider G(Ri ) for j = k, where the rewriting is given in (3.15). This increment also
+remains unchanged because both geodesics of the LPPs appearing in (3.15) must pass through the
+edge [[(−1, n), (0, n)]], whose weight has been modified. Consequently, when taking their difference,
+the contribution from this edge cancels out. This completes the proof of Lemma 3.3.
+
+
+4    Proofs of main results
+In this section, we use Proposition 3.1 to prove results stated in Section 1.2. In order to do this, we
+will first state the equality in distribution between the Busemann process and the increments of LPP
+with boundary. To make this connection, we rotate the original model (with independent Exp(1)
+weights) by 180◦ . In particular, we replace up-right paths with down-left paths, and we replace
+the limiting direction ξ[ρ] from (1.2) with −ξ[ρ], where ρ ∈ (0, 1). In this setting, we define
+the Busemann function as follows. Let vn be a sequence of vectors such that |vn |1 → ∞ and
+vn /|vn |1 → −ξ[ρ]. The (rotated) Busemann function with direction parameter ρ is the following
+almost sure limit
+                                     e ρ = lim Gvn ,x (e
+                                     B                  h) − Gvn ,y (e
+                                                                     h),                          (4.1)
+                                       x,y
+                                         n→∞
+
+where eh is an environment of independent Exp(1) weights.
+    With this setup, Theorem 3.2 and Lemma 3.3 of [29] give us the following distributional equality,
+which we will state below.
+    Fix any positive integer k, and recall the LPP model with boundary defined at the beginning of
+Section 3. Fix parameters {ρj }2k j=1 where 1 > ρ1 > ρ2 > · · · > ρ2k > 0. For each parameter ρj , we
+fix 2k pairs of lattice points {ai , bji } ⊂ Z × Z≥0 for i = 1, . . . , 2k.
+                                 j
+
+
+Proposition 4.1 (Joint distribution of Busemann functions, [29, Theorem 3.2 and Lemma 3.3]).
+Given parameters {ρj }2k j=1 where 1 > ρ1 > ρ2 > · · · > ρ2k > 0, let h be environment from the
+                                                             2k
+beginning of Section 3. For any lattice points (aji , bji ) i,j=1 in Z × Z≥0 , we have the following
+distributional equality of random vectors:
+                              e ρjj j 2k =   d                          2k
+                                               GS−j,aj (h) − GS−j,bj (h) i,j=1 .
+                                     
+                              B        i,j=1
+                               ai ,bi              i               i
+
+
+
+                                                  29
+4.1    Proofs of Theorem 1.1 and Theorem 1.8
+Let a, b be two nearest-neighbor lattice points such that b − a ∈ {e1 , −e2 }. This will be the new
+unit edge B = [[a, b]]. Define the collections {Rji }2k          j 2k
+                                                     i,j=1 and {Gi }i,j=1 analogously to the beginning of
+Section 3 with respect to this new edge B. Letting Bkρ (B), B ρj (Rji ), B ρj (Gij ) denote the Busemann
+functions (defined in (4.1)) across these edges with respect to their ordered endpoints, we have the
+following result.
+Proposition 4.2 (Negative association or independence with unit edges). For any coordinate-wise
+monotone functions f and g that are monotone in the same direction, it holds that
+                                                                           
+                    Cov f B ρk (B) , g (B ρj (Rji ))2k         ρj    j 2k 
+                                  
+                                                    i,j=1 , (B    (G  ))
+                                                                    i i,j=1   ≤ 0.         (4.2)
+
+In addition, if we restrict the range of the index j, then we have
+                                                                                       
+                   Cov f B ρk (B) , g (B ρj (Rji ))j=1,...,k       ρj    j j=k,...,2k 
+                                   
+                                                   i=1,...,2k , (B    (G  ))
+                                                                        i i=1...2k        = 0.           (4.3)
+
+Proof. First, note that because of the distributional equality stated in Proposition 4.1, when
+B = (a, b) with b − a = e1 , the results follow immediately from Proposition 3.1.
+   For the case when b − a = −e2 , we will use the fact that our i.i.d. environment is symmetric
+with respect to the diagonal x = y. Fix x, y in Z2 , and let xr and yr denote the reflection of x and
+y across the diagonal line, respectively. Then, jointly for all x and y,
+                                             ρ  d e 1−ρ      e 1−ρ
+                                           B    =B xr ,yr = −Byr ,xr .
+                                           ex,y
+
+Note that the second equality is motivated by the fact that if x precedes y along a down-right path,
+then, after the reflection, yr precedes xr along a down-right path.
+    Now suppose B = (a, b) with b − a = −e2 , and all other unit edges Rji and Gij are fixed. Let B,
+  j         j
+Ri , and G i denote the collections of unit edges obtained by first reflecting the original edges across
+the diagonal and then reversing the order of their endpoints. Then, it holds that
+                                                                                                          
+                                                d                           j                       j
+  B ρk (B), (B ρj (Rji ))2k        ρj j 2k
+                         i,j=1 , (B (Gi ))i,j=1 =  − B 1−ρk (B), (−B 1−ρj (Ri ))2k
+                                                                                i,j=1 , (−B
+                                                                                            1−ρj
+                                                                                                 (G i ))2k
+                                                                                                        i,j=1 .
+
+Note that B is now a horizontal edge. In addition, for any coordinate-wise monotone function
+h(t1 , . . . , tn ), putting a negative sign for each of its coordinates, h(−t1 , . . . , −tn ), preserves its
+monotonicity. Therefore, the first case for the horizontal edge that we considered can be applied
+here. Therefore, (4.2) holds as shown below:
+                                                                           
+                    Cov f B ρk (B) , g (B ρj (Rji ))2k        ρj  j 2k 
+                                  
+                                                    i,j=1 , (B (Gi ))i,j=1
+                                                                                               
+                                                                j                     j
+                     = Cov f − B 1−ρk (B) , g (−B 1−ρj (Ri ))2k               1−ρj
+                                                                                   (G i ))2k
+                                           
+                                                                  i,j=1 , (−B             i,j=1    ≤ 0.
+
+    Next, we prove the zero-covariance result in (4.3) when b − a = −e2 . To begin, note that
+in order to apply the result for the horizontal-edge case with B, the Busemann increments with
+exponential rates greater than or equal to the rate of the Busemann increment across B must lie
+above B, while the Busemann increments with rates less than or equal to that rate must lie below
+B. This condition is satisfied by the second display equation below because, after reflection, the
+rates change from ρj to 1 − ρj , while the increments above B are reflected below B, and these two
+changes exactly compensate for each other. Therefore,
+                                                                           
+           Cov f B ρk (B) , g (B ρj (Rji ))j=1...k       ρj    j j=k...2k 
+                          
+                                           i=1...2k , (B    (G  ))
+                                                              i i=1...2k
+
+
+                                                        30
+                                                                                       
+                                                j                          j j=k...2k 
+            = Cov f − B 1−ρk (B) , g (−B 1−ρj (Ri ))j=1...k        1−ρj
+                                
+                                                    i=1...2k , (−B      (G i ))i=1...2k   = 0.
+This completes the proof of the proposition.
+   We now use Proposition 4.2 to prove Theorems 1.1 and 1.8.
+Proof of Theorem 1.1. Suppose (Bi )ni=1 and (Ri )ki=1 are defined as in Theorem 1.1. First, if each of
+the Ri is a Busemann increment across a unit edge [[ai , bi ]] with bi − ai ∈ {e1 , −e2 }, then we can
+apply Proposition 4.2 iteratively, which allows us to obtain the following inequalities:
+               h                  n         i   h                   n         i 
+                                 Y                                Y                    
+             E g R1 , . . . , Rk    fi (Bi ) ≤ E g R1 , . . . , Rk    fi (Bi ) E f1 (B1 )
+                                   i=1                                               i=2
+                                                        h                   n          2
+                                                                                      iY
+                                                                           Y                      
+                                                     ≤ E g R1 , . . . , Rk    fi (Bi )   E fj (Bj )
+                                                                                     i=3           j=1
+                                                      ..
+                                                       .
+                                                                             n
+                                                                           Y          
+                                                     ≤ E g(R1 , . . . , Rk )   E fj (Bj ) .
+                                                                                      j=1
+
+   Now, consider when the Busemann function Ri has two general endpoints along a down-right
+path. Because Busemann functions are additive, this means each Ri can be written as the sum
+of Busemann increments across unit edges [[ai , bi ]] with bi − ai ∈ {e1 , −e2 }. More precisely, by
+additivity of the Busemann functions, there is a collection of Busemann increments across unit
+                   ej }ℓ , such that each Ri is a non-negative linear combination of {R
+edges, denoted by {R                                                                    ej }ℓ , i.e.,
+                       j=1                                                                  j=1
+                                            ℓ
+                                            X
+                                  Ri =            aij R
+                                                      ej     for each i ∈ {1, . . . , k},
+                                            j=1
+
+where all aij ≥ 0. Then, it holds that
+                                             ℓ
+                                            X                         ℓ
+                                                                       X           
+                  g(R1 , . . . , Rk ) = g           a1j R
+                                                        ej , . . . ,         akj R       e1 , R
+                                                                                 ej = ge(R    e2 , . . . , R
+                                                                                                           eℓ ),
+                                             j=1                       j=1
+
+and here ge is still monotone because every aij is non-negative. Thus, Proposition 3.1 can also be
+applied when the Ri ’s are Busemann functions with general endpoints along down-right paths. This
+completes the proof of Theorem 1.1.
+Proof of Theorem 1.8. First, by the additivity of the Busemann function, Proposition 4.2 implies
+       λ is jointly independent of all B ρ
+that Ba,b                               x,y for which (ρ, x, y) satisfies (1.9), with the additional
+requirement that x and y lie along a down-right path.
+   When x and y do not lie along a down-right path, we may define a new vertex
+                                                                         
+                          z = max{x · e1 , y · e1 }, min{x · e2 , y · e2 }
+and write
+                                                   ρ      ρ      ρ
+                                                  Bx,y = Bx,z − By,z .
+Note that both (ρ, x, z) and (ρ, y, z) satisfy (1.9), and the pairs x, z and y, z each lie along a
+down-right path. Therefore, from the observation at the start of the proof, we know that Ba,b λ is
+                              ρ         ρ            λ is jointly independent of all B ρ
+jointly independent with all Bx,z and By,z . Thus, Ba,b                               x,y for which
+(ρ, x, y) satisfies (1.9).
+
+                                                                31
+4.2    Proofs of the corollaries
+Proof of Corollary 1.3. We will just prove (1.6a), since the argument for (1.6b) is the same. For
+any constant L, iterative applications of Theorem 1.1 yield
+     hYn                                 n
+                        ρi
+                                 i   hY                          i 
+                                            L ∧ exp αi Byρii ,yi+1    · E L ∧ exp α1 Byρ11 ,y2
+                                                                                             
+   E        L ∧ exp αi Byi ,yi+1     ≤E
+       i=1                                          i=2
+                                                n
+                                               hY                              2
+                                                                          i Y                ρ
+                                                   L ∧ exp αi Byρii ,yi+1
+                                                                                                       
+                                             ≤E                              ·   E L ∧ exp αj Byjj ,yj+1
+                                                    i=3                          j=1
+                                             ..
+                                              .
+                                                  n
+                                                                  ρ
+                                                  Y                       
+                                             ≤      E L ∧ exp αj Byjj ,yj+1 .
+                                                  j=1
+
+Send L → ∞ and apply the monotone convergence theorem to obtain the desired result.
+Proof of Corollary 1.4. Recall from (1.4) that Byρii ,yi+1 is either an exponential random variable or
+the negative of an exponential random variable; denote its rate by λi ∈ {ρi , 1 − ρi }. Let us write
+Xi = Byρii ,yi+1 − E[Byρii ,yi+1 ]. If Bi is positive, then whenever |α| ≤ λi /2 we have
+                                                                                  ∞
+                                                                           X (α/λi )n
+                                   h  λi         i      h     1    i α
+            log E[e   αXi
+                            ] = log        e−α/λi = log             −    =            ≤ (α/λi )2 .
+                                    λi − α                1 − α/λi    λi        n
+                                                                                 n=2
+
+Similarly, if Bi is negative, then whenever |α| ≤ λi /2 we have
+                                                                   ∞
+                           h λ
+                                 i
+                                         i      h     1    i α     X (−α/λi )n
+        log E[eαXi ] = log          eα/λi = log             +    =             ≤ (α/λi )2 .
+                             λi + α               1 + α/λi    λi        n
+                                                                                n=2
+
+By assumption we have λi ≥ ε for all i. Therefore, these inequalities show that
+                                log E[eαXi ] ≤ α2 /ε2     for every i, whenever |α| ≤ ε/2.                (4.4)
+Now we convert this estimate to tail bounds. For any α ∈ (0, ε/2], we have
+      n                                           α n
+                                                   P                 Qn       αXi ] (4.4)
+               √                       √            i=1 Xi ] (1.6a)                                   √
+   X                                         E[e                     i=1 E[e
+                         Pn
+                        α i=1 Xi      αt n                                                  nα2 /ε2 −αt n
+ P       Xi ≥ t n = P(e          ≥e        )≤        √          ≤          √         ≤    e               .
+     i=1
+                                                  eαt n                 eαt n
+        √                          2
+If εt ≤ n, then we can take α = 2ε√tn to obtain
+                                    n
+                                   X       √      2 2             2 2   √
+                                  P   Xi ≥ t n ≤ e−ε t /4 = e− min{ε t ,εt n}/4 .
+                                       i=1
+                      √
+If instead εt > n, then we take α = ε/2 to obtain
+     Xn
+                √        n εt√n            εt√n εt√n        √              2 2   √
+   P      Xi ≥ t n ≤ exp     −         < exp       −       = e−εt n/4 = e− min{ε t ,εt n}/4 .
+                           4      2              4    2
+      i=1
+
+The two cases together yield (1.7a). To obtain (1.7b), but begin with
+                     n                                                 −α n
+                                                                          P
+                                 √                         √               i=1 Xi ]
+                   X                                              E[e
+                                           −α n
+                                              P
+                                                    X    αt   n
+                 P      Xi ≤ −t n = P(e         i=1  i
+                                                       ≥e       )≤         √         ,
+                    i=1
+                                                                        eαt n
+and then use (1.6b) instead of (1.6a).
+
+                                                             32
+Proof of Corollary 1.5. We just argue (1.8a), since (1.8b) is analogous. By induction, it suffices to
+show
+                   n n
+                  \                 o    n−1
+                                            \n                  o                
+                       ρi
+                 P    Byi ,yi+1 > ti    ≤P      Byρii ,yi+1 > ti P Byρnn ,yn+1 > tn .
+                    i=1                             i=1
+
+This inequality is the special case of Theorem 1.1 when
+                                            (
+                 ρ1              ρn−1       1 if Byρii ,yi+1 > ti for every i ∈ {1, . . . , n − 1}
+            g By1 ,y2 , . . . , Byn−1 ,yn =
+                                             0 otherwise,
+                                            (
+                                             1 if Byρnn ,yn+1 > tn
+                           f Byρnn ,yn+1 =
+                                         
+                                             0 otherwise.
+
+This completes the proof.
+
+4.3    Proof of Proposition 1.10
+In this case, we look at the joint distribution of two neighboring horizontal edges. Fix 0 < λ < ρ < 1,
+and consider a special case of [29, Theorem 3.2], which gives the following equality in distribution.
+Define the random variables X1 , X2 ∼ Exp(ρ), I1 , I2 ∼ Exp(λ), J ∼ Exp(ρ − λ), where all variables
+are jointly independent. Then, using the corner flipping relation (2.15), it holds that
+
+                            λ          ρ   d
+                          (B−e 1 ,0
+                                    , B0,e 1
+                                             ) = (X2 + (I2 − (X1 + (J − I1 )+ ))+ , X1 ).
+
+In addition, marginally, it holds that X1 ∼ Exp(ρ) and X2 + (I2 − (X1 + (J − I1 )+ ))+ ∼ Exp(λ).
+    Then, note that
+
+                            P(X1 > s, X2 + (I2 − (X1 + (J − I1 )+ ))+ > t)
+                             ≤ P(X1 > s, X2 + (I2 − (s + (J − I1 )+ ))+ > t)
+                             = P(X1 > s)P(X2 + (I2 − (s + (J − I1 )+ ))+ > t).
+
+Now, as s → ∞, the second probability above P(X2 + (I2 − (s + (J − I1 )+ ))+ > t) approaches e−ρt ,
+while the marginal probability is P(X2 + (I2 − (X1 + (J − I1 )+ ))+ > t) = e−λt . Thus, for any t > 0
+and all sufficiently large s, we have
+
+                           P(X1 > s, X2 + (I2 − (X1 + (J − I1 )+ ))+ > t)
+                            < P(X1 > s)P(X2 + (I2 − (X1 + (J − I1 )+ ))+ > t),
+
+This implies that for all sufficiently large values of s and t, we have
+                             ρ           λ                ρ            λ
+                          P(B0,e 1
+                                   > s, B−e1 ,0
+                                                > t) < P(B0,e 1
+                                                                > s)P(B−e 1 ,0
+                                                                               > t).
+
+Combined with Theorem 1.1, which asserts that the non-strict version of the above inequality holds
+for all s, t > 0, we obtain
+                                λ
+                            E[B−e      B ρ ] < E[B−e
+                                   1 ,0 0,e1
+                                                   λ
+                                                     1 ,0
+                                                              ρ
+                                                          ]E[B0,e 1
+                                                                    ].
+
+
+
+
+                                                          33
+A     Technical calculations
+A.1    Stability of tandem queue
+Recall that h satisfies the asymptotic slope condition if for each m ∈ Z, there exists a positive real
+number slopem (h) such that
+
+                                                hm (x)       hm (x)
+                             slopem (h) = lim          = lim        .
+                                            x→∞   x     x→−∞   x
+    The following result is a special case of our Proposition 2.1, when n = m + 1.
+
+Lemma A.1 (One level of boundary LPP, [29, Lemmas A.1 and A.3]). Assume h satisfies the
+asymptotic slope condition. If
+
+                                     slopem (h) > slopem+1 (h),                                 (A.1)
+
+then the last passage value GSm,(x,m+1) (h) is finite for every x ∈ Z. Furthermore, if (A.1) holds,
+then the upward queueing map σ m swaps the asymptotic slopes:
+
+            slopem (σ m h) = slopem+1 (h)         and       slopem+1 (σ m h) = slopem (h).
+
+    We now argue inductively to obtain Proposition 2.1.
+
+Proof of Proposition 2.1. The base case n = m + 1 is covered by Lemma A.1 above. To finish the
+induction, we will need that for n ≥ m + 2,
+
+                          GSm,(y,n) (h) = GSm+1,(y,n) (σ m h) + GSm,(0,m+1) (h).                (A.2)
+
+To see how this formula would allow us to finish the induction, recall from Lemma A.1 that
+slopem+1 (σ m h) = slopem (h). We also assume
+
+                  slopem (h) > max{slopem+1 (h), slopem+2 (h), . . . , slopen (h)}.
+
+These two facts together allow us to apply Lemma A.1 again to determine that both terms on the
+right-hand side of (A.2) are finite; therefore, the left-hand side is finite.
+    To finish the proof, we will establish (A.2). For n ≥ m + 2, we have
+
+            GSm,(x,n) (h) = sup{hm (z) + G(z,m+1)(x,n) )}
+                           z≤x
+
+                        = sup{hm (z) + sup {hm+1 (j) − hm+1 (z − 1) + G(j,m+2)(x,n) }}
+                           z≤x           z≤j≤x
+
+                        = sup{G(j,m+2)(x,n) + sup{hm (z) + (hm+1 (j) − hm+1 (z − 1))}}
+                           j≤x                   z≤j
+
+                        = sup{G(j,m+2)(x,n) + GSm,(j,m+1) }
+                           j≤x
+
+                        = sup{G(j,m+2)(x,n) + GSm,(j,m+1) − GSm,(0,m+1) } + GSm,(0,m+1)
+                           j≤x
+
+                        = sup{G(j,m+2)(x,n) + (σ m h)m+1 (j)} + GSm,(0,m+1)
+                           j≤x
+
+                        = GSm+1,(x,n) (σ m h) + GSm,(0,m+1) (h).
+
+With this, we have finished the proof.
+
+                                                   34
+References
+ [1] Alevy, I., and Krishnan, A. Negative correlation of adjacent Busemann increments. Ann. Inst.
+     Henri Poincaré Probab. Stat. 58, 4 (2022), 1942–1958. https://doi.org/10.1214/21-aihp1236. 3, 7
+ [2] Auffinger, A., and Damron, M. The scaling relation χ = 2ξ − 1 for directed polymers in a random
+     environment. ALEA Lat. Am. J. Probab. Math. Stat. 10, 2 (2013), 857–880. https://alea.impa.br/
+     articles/v10/10-36.pdf. 2
+ [3] Auffinger, A., and Damron, M. A simplified proof of the relation between scaling exponents in
+     first-passage percolation. Ann. Probab. 42, 3 (2014), 1197–1211. https://doi.org/10.1214/13-AOP854.
+     2
+ [4] Balázs, M., Busani, O., and Seppäläinen, T. Non-existence of bi-infinite geodesics in the
+     exponential corner growth model. Forum Math. Sigma 8 (2020), article no. e46, 34 pp. https:
+     //doi.org/10.1017/fms.2020.31. 7, 17
+ [5] Balázs, M., Busani, O., and Seppäläinen, T. Local stationarity in exponential last-passage
+     percolation. Probab. Theory Related Fields 180, 1-2 (2021), 113–162. https://doi.org/10.1007/
+     s00440-021-01035-7. 7
+ [6] Balázs, M., Cator, E., and Seppäläinen, T. Cube root fluctuations for the corner growth
+     model associated to the exclusion process. Electron. J. Probab. 11 (2006), article no. 42, 1094–1132.
+     https://doi.org/10.1214/EJP.v11-366. 2, 6
+ [7] Balázs, M., Quastel, J., and Seppäläinen, T. Fluctuation exponent of the KPZ/stochastic Burgers
+     equation. J. Amer. Math. Soc. 24, 3 (2011), 683–708. https://doi.org/10.1090/S0894-0347-2011-
+     00692-9. 3
+ [8] Balázs, M., and Seppäläinen, T. Order of current variance and diffusivity in the asymmetric simple
+     exclusion process. Ann. of Math. (2) 171, 2 (2010), 1237–1265. https://doi.org/10.4007/annals.
+     2010.171.1237. 2
+ [9] Bates, E., Emrah, E., Martin, J., Seppäläinen, T., and Sorensen, E. Permutation invariance in
+     last-passage percolation and the distribution of the Busemann process. Probab. Theory Related Fields, 66
+     pp. To appear (available online). https://doi.org/https://doi.org/10.1007/s00440-026-01516-7.
+     7
+[10] Bates, E., Fan, W.-T. L., and Seppäläinen, T. Intertwining the Busemann process of the directed
+     polymer model. Electron. J. Probab. 30 (2025), article no. 50, 80 pp. https://doi.org/10.1214/25-
+     ejp1310. 8
+[11] Biane, P., Bougerol, P., and O’Connell, N. Littelmann paths and Brownian paths. Duke Math.
+     J. 130, 1 (2005), 127–167. https://doi.org/10.1215/S0012-7094-05-13014-9. 14
+[12] Busani, O. Diffusive scaling limit of the Busemann process in last passage percolation. Ann. Probab.
+     52, 5 (2024), 1650–1712. https://doi.org/10.1214/24-aop1681. 8
+[13] Busani, O., and Ferrari, P. L. Universality of the geodesic tree in last passage percolation. Ann.
+     Probab. 50, 1 (2022), 90–130. https://doi.org/10.1214/21-aop1530. 7
+[14] Busani, O., Seppäläinen, T., and Sorensen, E. Scaling limit of multi-type invariant measures via
+     the directed landscape. Int. Math. Res. Not. IMRN, 17 (2024), 12382–12432. https://doi.org/10.
+     1093/imrn/rnae168. 8
+[15] Busani, O., Seppäläinen, T., and Sorensen, E. The stationary horizon and semi-infinite geodesics
+     in the directed landscape. Ann. Probab. 52, 1 (2024), 1–66. https://doi.org/10.1214/23-aop1655. 8
+[16] Cator, E., and Groeneboom, P. Second class particles and cube root asymptotics for Hammersley’s
+     process. Ann. Probab. 34, 4 (2006), 1273–1295. https://doi.org/10.1214/009117906000000089. 2
+
+
+
+
+                                                    35
+[17] Cator, E., and Pimentel, L. P. R. Busemann functions and equilibrium measures in last passage
+     percolation models. Probab. Theory Related Fields 154, 1-2 (2012), 89–125. https://doi.org/10.1007/
+     s00440-011-0363-6. 6
+[18] Chatterjee, S. The universal relation between scaling exponents in first-passage percolation. Ann. of
+     Math. 177, 2 (2013), 663–697. https://doi.org/10.4007/annals.2013.177.2.7. 2
+[19] Chaumont, H., and Noack, C. Characterizing stationary 1 + 1 dimensional lattice polymer models.
+     Electron. J. Probab. 23 (2018), article no. 38, 19 pp. https://doi.org/10.1214/18-EJP163. 3
+[20] Chaumont, H., and Noack, C. Fluctuation exponents for stationary exactly solvable lattice polymer
+     models via a Mellin transform framework. ALEA Lat. Am. J. Probab. Math. Stat. 15, 1 (2018), 509–547.
+     https://doi.org/10.30757/alea.v15-21. 3
+[21] Ciech, F., and Georgiou, N. Order of the variance in the discrete Hammersley process with
+     boundaries. J. Stat. Phys. 176, 3 (2019), 591–638. https://doi.org/10.1007/s10955-019-02314-3.
+     3
+[22] Corwin, I., Gu, Y., and Sorensen, E. Periodic Pitman Transforms and Jointly Invariant Measures.
+     Comm. Math. Phys. 407, 3 (2026), Paper No. 49, 157. https://doi.org/10.1007/s00220-025-05541-w.
+     8
+[23] Das, S., Sorensen, E., and Yang, Z. Invariant measures for half-space geometric LPP: classification
+     and the one force–one solution principle. 2026. Preprint, 61 pp. https://doi.org/10.48550/arXiv.
+     2605.22787. 8
+[24] Dauvergne, D., Ortmann, J., and Virág, B. The directed landscape. Acta Math. 229, 2 (2022),
+     201–285. https://doi.org/10.4310/acta.2022.v229.n2.a1. 13
+[25] Dauvergne, D., and Virág, B. The directed landscape from Brownian motion, 2024. Preprint, 75
+     pp. https://arxiv.org/abs/2405.00194. 14
+[26] Dauvergne, D., and Zhang, L. The directed landscape in half-space. 2026. Preprint, 94 pp.
+     https://doi.org/10.48550/arXiv.2604.10020. 8
+[27] Emrah, E., Janjigian, C., and Seppäläinen, T. Anomalous Geodesics in the Inhomogeneous Corner
+     Growth Model. Comm. Math. Phys. 406, 12 (2025), Paper No. 316, 65. https://doi.org/10.1007/
+     s00220-025-05470-8. 7
+[28] Epstein, L. G., and Tanny, S. M. Increasing generalized correlation: A definition and some economic
+     consequences. Can. J. Econ. 13, 1 (1980), 16–34. https://doi.org/10.2307/134617. 6
+[29] Fan, W.-T. L., and Seppäläinen, T. Joint distribution of Busemann functions in the exactly solvable
+     corner growth model. Probab. Math. Phys. 1, 1 (2020), 55–100. https://doi.org/10.2140/pmp.2020.
+     1.55. 7, 13, 17, 29, 33, 34
+[30] Ferrari, P. A., and Martin, J. B. Multi-class processes, dual points and M/M/1 queues. Markov
+     Process. Related Fields 12, 2 (2006), 175–201. https://math-mprf.org/journal/articles/id1076/.
+     7
+[31] Ferrari, P. A., and Martin, J. B. Stationary distributions of multi-type totally asymmetric exclusion
+     processes. Ann. Probab. 35, 3 (2007), 807–832. https://doi.org/10.1214/009117906000000944. 7
+[32] Ferrari, P. A., and Martin, J. B. Multiclass Hammersley-Aldous-Diaconis process and multiclass-
+     customer queues. Ann. Inst. Henri Poincaré Probab. Stat. 45, 1 (2009), 250–265. https://doi.org/10.
+     1214/08-AIHP168. 7
+[33] Ferrari, P. A., and Pimentel, L. P. R. Competition interfaces and second class particles. Ann.
+     Probab. 33, 4 (2005), 1235–1254. https://doi.org/10.1214/009117905000000080. 4
+[34] Georgiou, N., Rassoul-Agha, F., and Seppäläinen, T. Stationary cocycles and Busemann
+     functions for the corner growth model. Probab. Theory Related Fields 169, 1-2 (2017), 177–222.
+     https://doi.org/10.1007/s00440-016-0729-x. 4
+
+
+                                                   36
+[35] Groathouse, S., Janjigian, C., and Rassoul-Agha, F. Existence of generalized Busemann
+     functions and Gibbs measures for random walks in random potentials. Trans. Amer. Math. Soc. 378, 12
+     (2025), 8487–8563. https://doi.org/10.1090/tran/9452. 4
+[36] Groathouse, S., Rassoul-Agha, F., Seppäläinen, T., and Sorensen, E. Jointly invariant
+     measures for the Kardar–Parisi–Zhang equation. Probab. Theory Related Fields 192, 1-2 (2025), 303–372.
+     https://doi.org/10.1007/s00440-025-01362-z. 8
+[37] Janjigian, C., and Rassoul-Agha, F. Busemann functions and Gibbs measures in directed polymer
+     models on Z2 . Ann. Probab. 48, 2 (2020), 778–816. https://doi.org/10.1214/19-AOP1375. 4
+[38] Janjigian, C., Rassoul-Agha, F., and Seppäläinen, T. Geometry of geodesics through Busemann
+     measures in directed last-passage percolation. J. Eur. Math. Soc. (JEMS) 25, 7 (2023), 2573–2639.
+     https://doi.org/10.4171/jems/1246. 7
+[39] Joag-Dev, K., and Proschan, F. Negative association of random variables, with applications. Ann.
+     Statist. 11, 1 (1983), 286–295. https://doi.org/10.1214/aos/1176346079. 6
+[40] Joe, H. Multivariate concordance. J. Multivariate Anal. 35, 1 (1990), 12–30. https://doi.org/10.
+     1016/0047-259X(90)90013-8. 6
+[41] Moreno Flores, G. R., Seppäläinen, T., and Valkó, B. Fluctuation exponents for directed
+     polymers in the intermediate disorder regime. Electron. J. Probab. 19 (2014), no. 89, 28. https:
+     //doi.org/10.1214/EJP.v19-3307. 3
+[42] Seppäläinen, T. Variational formulas, Busemann functions, and fluctuation exponents for the corner
+     growth model with exponential weights. Lecture notes, 63 pp. https://doi.org/10.48550/arXiv.
+     1709.05771. 4, 6, 11
+[43] Seppäläinen, T. Scaling for a one-dimensional directed polymer with boundary conditions. Ann. Probab.
+     40, 1 (2012), 19–73. Corrected version available at arXiv:0911.2446. https://doi.org/10.1214/10-
+     AOP617. 3
+[44] Seppäläinen, T., and Shen, X. Coalescence estimates for the corner growth model with expo-
+     nential weights. Electron. J. Probab. 25 (2020), Paper No. 85, 31. Corrected version available at
+     arXiv:1911.03792. https://doi.org/10.1214/20-ejp489. 7
+[45] Seppäläinen, T., and Sorensen, E. Busemann process and semi-infinite geodesics in Brownian
+     last-passage percolation. Ann. Inst. Henri Poincaré Probab. Stat. 59, 1 (2023), 117–165. https:
+     //doi.org/10.1214/22-aihp1245. 8
+[46] Seppäläinen, T., and Sorensen, E. Global structure of semi-infinite geodesics and competition
+     interfaces in Brownian last-passage percolation. Probab. Math. Phys. 4, 3 (2023), 667–760. https:
+     //doi.org/10.2140/pmp.2023.4.667. 8
+[47] Seppäläinen, T., and Valkó, B. Bounds for scaling exponents for a 1 + 1 dimensional directed
+     polymer in a Brownian environment. ALEA Lat. Am. J. Probab. Math. Stat. 7 (2010), 451–476.
+     https://alea.impa.br/articles/v7/07-20.pdf. 3
+[48] Shen, X. Independence property of the Busemann function in exactly solvable KPZ models. Ann. Appl.
+     Probab. 35, 1 (2025), 458–480. https://doi.org/10.1214/24-aap2118. 6, 12, 17
+
+
+
+
+                                                    37
+

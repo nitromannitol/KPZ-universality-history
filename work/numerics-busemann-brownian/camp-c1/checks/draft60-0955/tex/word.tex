@@ -1,0 +1,62 @@
+\section{Path costs for a word of opportunities}\label{sec:word}
+
+We now work towards \eqref{eq:qgoal} and \eqref{eq:markgoal}. In the remaining sections use downstream stations, and order sites by physical order, writing $l<k$ for this relation. We need two kinds of path. Actual ancestors use a prescribed rule at every opportunity. For regularity estimates we allow extra steps along the constraints of a feasible profile. We give the relation between these two minima here, including how ties are resolved.
+
+\subsection{Actual paths and priority}
+For a fixed word between times $u,t$, $u\leq t$, a \textbf{raw path} is obtained by tracing the substitutions \eqref{eq:upper} backwards from a terminal site $k$. At an opportunity at the current site it must go to one of the entries of that upper bound, paying the indicated cost zero or one. At every other opportunity it stays put at cost zero. We describe such a path also from input $l$ to output $k$ in forward time. It stays at a station or moves downstream in this description. We include both sides of updates as possible cuts, allocating each opportunity to exactly one part in a subdivision.
+
+Append to the total integer cost one component per opportunity in increasing forward time, equal to $-1$ if used as a substitution on this path and zero otherwise. Minimize vectors in lexicographic order. The resulting minimum from $l$ to $k$ is denoted $K_{u,t}(l,k)$ with integer component $K^0_{u,t}(l,k)$, and is $+\infty$ if there is no path. For fixed finitely many terminals we need only a finite dependence region by \eqref{eq:propagation}. More generally we compare functions of finite support in the opportunity components at their first differing time. Intervals in subscripts are omitted when fixed.
+
+For an initial feasible profile $H$ and sweep order $\prec$, choose distinct numbers $z_l$ strictly increasing in the order on the required inputs. Insert an additional comparison component between the integer and opportunity components, zero on the paths. The terminal vectors are
+\begin{equation}\label{eq:vector}
+ V_k=\min_l\{(H_l,-z_l,0)+K(l,k)\}\,.
+\end{equation}
+The integer component is the ordinary output. The order of decreasing remaining vectors, with the integer components ignored, is the new sweep order. Indeed at an opportunity, among ties in the integer value the substitution chooses the neighbor last in the current order. Subtracting one in the newly used component places this copy just after the neighbor, without changing its relation to other retained sites. Distinct remaining vectors stay distinct. Induction proves \eqref{eq:vector}, also at blocked opportunities. The winning input is the sweep ancestor.
+
+A minimizing path for finite vector cost with prescribed endpoints is unique and minimizes on every subinterval, by splicing. For uniqueness, if two paths separate at a backward step from the same site, they must meet again before or at the common input. During this separation one uses an opportunity at a site where the other is absent, giving different components. Every portion of a sweep path is such a minimizing path by \eqref{eq:vector}. Two vector-minimizing raw paths that have two meetings must agree between them, even when obtained using different input profiles. Meetings are at a common site at a common time, possibly just before or just after an opportunity.
+
+\subsection{Including the constraints}
+Write $J(l,k)$ for the least directed walk cost from $l$ to $k$ using the inequalities $H_k\leq H_l+d_{kl}$ in \eqref{eq:upper} with edge cost $d_{kl}$. The possible edges in forward order are
+\begin{equation*}
+ D_{j-1}\to P_j\quad(0)\,,\qquad D_j\to P_j\quad(1)\,,\qquad P_j\to D_j\quad(0)\,.
+\end{equation*}
+Allow the empty walk of cost zero and use $+\infty$ for nonreachability. An \textbf{extended path} may use finite such walks at the endpoints and at intermediate times, including just before or just after an opportunity, in addition to the raw rule at the opportunity. Let $C_{u,t}(l,k)$ be the least integer cost of these paths. Put
+\begin{equation}\label{eq:charge}
+ E_{u,t}(l,k)= C_{u,t}(l,k)+\lambda(j(k)-j(l))-r(t-u)\,.
+\end{equation}
+Call this the \textbf{charged cost}. The same charge is added to an individual path cost, denoted by $E(\pi)$ after charging. Charges add across cuts. We can also use a single duration subscript for a given word.
+
+For either $J$ or $C$, and likewise for the raw integer rule, the action on heights is by minimum of the input height plus the path cost. In particular $(J H)_k=\inf_l(H_l+J(l,k))$. This is the largest feasible minorant for data finite on a finite nonempty set and $+\infty$ elsewhere, allowing $+\infty$ in the feasible profile. It fixes every feasible profile. The actions compose by adding costs and minimizing over the intermediate site, as follows by cutting and concatenating paths. For $C$, insert $J$ before and after each substitution and at each endpoint. After the initial $J$ the other insertions are redundant on heights since a substitution preserves feasibility. Consequently $C_{u,t}(l,\cdot)$ is the output from the initial profile $J(l,\cdot)$.
+
+For clarity, between two given sites the extended calculation uses only the finite interval of stations between them, since the walks and substitutions move weakly downstream. On a finite interval use $+\infty$ for a missing upstream entry. The minimum is finite exactly when $j(k)\geq j(l)$, since one can stay within a station through each substitution and use walks at the ends. Changing the phase of one endpoint costs at most one by the two constraints within a station. Inserting an opportunity cannot decrease $C$ since the rule is increasing and raises or preserves every feasible input. On an arbitrary feasible input on the line, each extended path bounds the corresponding height difference above by its cost by the successive inequalities. A raw path attains equality by \eqref{eq:propagation} and the minimum rule, so the extended minimum gives the same height.
+
+In particular a sweep path realizes the extended minimum on every portion. Moreover, its input $l_*$ is the last in the sweep order among all extended minimizing inputs for that height. Indeed raise the initial profile on all sites up through $l_*$ in the order, a feasible change. The image of this prefix raises the output by one, by the ancestor rule. A minimizing input after $l_*$ would still give the old upper bound, a contradiction.
+
+\subsection{Crossings and reversal}
+Each of $K,K^0,C,E$ satisfies the Monge inequality, written here for $K$,
+\begin{equation}\label{eq:monge}
+ K(l,k)+K(l',k')\leq K(l,k')+K(l',k)
+ \qquad(l<l',\ k<k')\,.
+\end{equation}
+If the two paths on the right exist they meet by physical order. An opportunity changes only one site by a nearest-neighbor substitution in the backward description, and voluntary walks can be performed sequentially. Exchange continuations at a meeting, preserving the sum of costs including vector components or charges as appropriate. In particular if the left side is finite and the inequality strict, minimizing paths for the two entries on the left cannot meet. Conversely, if two such minimizing paths meet then both crossed entries are finite and equality holds.
+
+For reversal let $\iota(P_j)=D_{-j}$ and $\iota(D_j)=P_{-j}$. Reverse the word in time and send the site of each opportunity to its image under $\iota$. This swaps the two clock rates. With primes for the transformed word,
+\begin{equation}\label{eq:reverse}
+ C_{u,t}(l,k)=C'_{-t,-u}(\iota k,\iota l)\,,\qquad
+ E_{u,t}(l,k)=E'_{-t,-u}(\iota k,\iota l)\,.
+\end{equation}
+To verify this, work on a finite station interval and transpose each matrix in the product of path costs, reversing the factors. This is valid for the rule of addition and minimum by interchanging inputs and outputs. Reversing all three constraint edges and renaming sites sends the transpose of $J$ back to $J$. Consider the transposed factor for $J T_i J$ before renaming. Applied to dual feasible heights $y$, so $y_l\leq y_i+d_{il}$ for constraints into $i$, the transpose of $T_i$ leaves all entries at $l\ne i$ unchanged since the extra candidates $y_i+d_{il}$ cannot lower them. It sets the entry at $i$ to $+\infty$. Closing again by the transposed $J$ restores at $i$ exactly the upper bound from its reversed neighbors. Indeed every nontrivial walk to $i$ uses one such last edge and the earlier part cannot improve the old neighbor value by feasibility. The other entries are unchanged by monotonicity of closure and the empty walks. Thus the transposed factor is the dual substitution between two dual closures, which gives \eqref{eq:reverse} since the station displacement is unchanged. We make no reversal claim for the raw vector costs.
+
+\subsection{Disjoint paths in a clock word}
+Here is the form of Lemma~\ref{le:paired} for these paths. Use a deterministic finite subdivision of a time interval. Each path requirement specifies allowed sites in finite sets at the cuts, including both endpoints, and upper bounds on its charged cost over prescribed portions between cuts, possibly also over the full interval. We may specify all actual sites at the cuts before taking a finite union.
+
+\begin{lemma}\label{le:clock-BK}
+Take a finite list of pairs of such requirements. In a single word the probability of two disjoint raw paths satisfying a pair in this list is at most the probability of two extended paths satisfying a pair in the list in two independent words, one path in each. Disjoint raw paths have distinct sites at every time, including on both sides of opportunities. For a fixed finite list of individual requirements the probability of disjoint raw paths realizing them simultaneously is at most the product of the individual probabilities for extended paths. Both assertions also hold when the paths on the single word are extended paths which occupy disjoint sites throughout, including during the walks at each cut.
+\end{lemma}
+
+\begin{proof}
+Use the finite station range between the extreme endpoints. Divide time into small bins respecting the deterministic cut times. At each site use the independent indicators of absence of opportunities in each bin, taking one opportunity at each nonempty bin in fixed site order within the bin. The extended path events are increasing in these bits, since after deletion of an opportunity the same step can be taken voluntarily. Before and after each possible opportunity, a raw path at the tested site in the backward description can certify its step or stay by prescribing the bit at that site for this test. At a test where it occupies a different site it needs no bit. Every completion preserves the path. The same applies with voluntary walks. In the ordered list of possible tests, leave the walks in their order between the actual opportunities, before or after dummy tests as needed at deterministic cuts. At each dummy test all paths stay, and a site occupied there can be certified by prescribing absence. Disjoint paths give disjoint certificates, and so Lemma~\ref{le:paired} applies to the extended events. With probability tending to one as the mesh decreases, all actual opportunities in the finite range are in distinct bins. The chronological word relative to the cuts is then reproduced, in each word under consideration. This proves the assertions.
+\end{proof}
+
+In particular the paired estimate can impose a joint condition on the two lists of locations at the deterministic cuts. The union over compatible locations is taken before the probability in the independent words. We will also use positive association of events increasing in clock insertions. This follows by the same bin approximation for finite station ranges and events determined by the word relative to finitely many cuts, and by limits for countable intersections and finite dependence cones.
+
