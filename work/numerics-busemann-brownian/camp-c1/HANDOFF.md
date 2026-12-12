@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 20:49 UTC
+
+[103](results/103-starts/proof.md), [check](results/103-starts/whole-proof-check.md) supply admissible starts. [104](results/104-reports/proof.md), [check](results/104-reports/whole-proof-check.md) establish the upper bounds (E2)–(E3) on passing densities at fixed exteriors, with tests simultaneously frequent for the selected meetings and sources. Use the departure tests and conditional small-gap bound for runs of narrow continuation gaps. Seek frequency of usable gaps, ordinary lower bounds and overlap without terminal bins. Work also on the horizontal slope and unbounded tails.
+
 ## Live update · 2026-12-12 20:41 UTC
 
 [102](results/102-seeds/proof.md) and [check](results/102-seeds/whole-proof-check.md) bound the displaced mass and the small interval test in a finite slab averaged over single starting sites. The boundary term telescopes using monotonicity in the seed. Show that near a selected split there is a whole interval of admissible starting sites at one of finitely many earlier cuts. Test competing paths that separate from the common incoming path on successive subintervals. Use this with (A2) to charge narrow continuation gaps. Continue work on the horizontal slope and unbounded tails.
