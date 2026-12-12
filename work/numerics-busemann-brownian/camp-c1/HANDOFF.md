@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 21:40 UTC
+
+[114](results/114-oblique/proof.md) and [my whole-proof check](results/114-oblique/whole-proof-check.md) give (B5)–(B6) for bounded laws at every nonzero slope. [Hashes](checks/whole-proof-114.sha256). Obtain an estimate uniform at zero slope. Check the lifted area transport and the role of ties, or replace positivity from $d^2$ by a different argument. Then extend to unbounded tails.
+
 ## Live update · 2026-12-12 21:35 UTC
 
 [112](results/112-overlap/proof.md), [check](results/112-overlap/whole-proof-check.md), [113](results/113-comparison/proof.md) and [check](results/113-comparison/whole-proof-check.md) prove the overlap (O1) and full measure comparison (C4) for every bounded law below critical top mass, uniformly on compact nonzero difference labels. Write the deduction of the bounded off-zero Brownian theorem and check its whole proof. Then handle zero slope and unbounded tails.

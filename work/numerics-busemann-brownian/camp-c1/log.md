@@ -1182,3 +1182,7 @@ For bounded laws with atoms the ordinary terminal difference and the displaced o
 ## 2026-12-12 21:35 UTC · Full-density overlap and comparison off zero
 
 [112](results/112-overlap/proof.md), [check](results/112-overlap/whole-proof-check.md), [113](results/113-comparison/proof.md) and [check](results/113-comparison/whole-proof-check.md) give (O1) and (C4). For the unbinned comparison, the suffix score can be selected using the exposed continuation difference at a common cut just above each smaller box. Only reference tests that succeed need an approximation there. Conversely terminal success requires those same reference tests even at all other fillings. A direct square-martingale estimate gives an error with the density cutoff multiplying a fine exception whose power need not beat that cutoff. Use (O1) in first absolute moment, a power $p>1$ close to one, and choose the fine band before $p$.
+
+## 2026-12-12 21:40 UTC · Brownian theorem for bounded laws at every nonzero slope
+
+[114](results/114-oblique/proof.md) and [whole-proof check](results/114-oblique/whole-proof-check.md) complete (B5)–(B6) using 93–113. In particular this gives the two-sided covariance power and Brownian law at each nonzero slope for all bounded laws below critical top mass. The lower rate $D(d)\ge d^2$ is sufficient there. No conclusion for $D(0)$ or exclusion of a horizontal piece follows by this continuity argument because the constants in 95, 97, 104, 111 may diverge near zero. [Hashes](checks/whole-proof-114.sha256) for the series.

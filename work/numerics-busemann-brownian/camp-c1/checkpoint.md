@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 21:35 UTC
+# C1 checkpoint · 2026-12-12 21:40 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -8,13 +8,13 @@
 2. Prove joint convergence of $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$, $j=1,2$, to independent Brownian motions with rates $(1-v)D,vD$ and $0<D<\infty$ on $D([0,1],\mathbb R^2)$ at every fixed $v\in(0,1)$. A counterexample to the requested statement would also resolve the goal.
 3. Write the complete solution and whole-proof check in results/. The current results are partial for this goal. The earlier one-law task is complete. The original list is preserved below.
 
-**Current statement.** For bounded laws below criticality, [93](results/93-bounded/proof.md) gives the stationary estimates, $C^{1,1/2}_{\rm loc}$ shape and point-to-point limits at every fixed interior direction. [94](results/94-rectangles/proof.md) gives the signed identity, tightness and a variance bound at singleton contacts. [95](results/95-doubling/proof.md) proves the doubling estimate away from zero. The author checks are [93](results/93-bounded/whole-proof-check.md), [94](results/94-rectangles/whole-proof-check.md) and [95](results/95-doubling/whole-proof-check.md). Independent review pending.
+**Current statement.** For bounded i.i.d. laws below criticality, [93](results/93-bounded/proof.md) gives $C^{1,1/2}_{\rm loc}$ shape and point-to-point limits at every fixed interior direction. [95](results/95-doubling/proof.md) rules out all nonhorizontal affine intervals. [114](results/114-oblique/proof.md) proves the joint Brownian theorem, with finite diffusivity $D(d)\ge d^2$ and a two-sided adjacent covariance power, at every nonzero difference label $d=f'(v)$. [My whole-proof check](results/114-oblique/whole-proof-check.md) includes the dependencies from 93–113. Independent review pending.
 
-**First unsupported step.** The deduction for bounded nonzero difference labels from (C4) needs its own full check. [95](results/95-doubling/proof.md) does not exclude a horizontal facet or establish the necessary estimates at slope zero. The shift of [93](results/93-bounded/proof.md) need not work for unbounded laws.
+**First unsupported step.** The signed comparison gives a nonnegative area correction at zero but the $d^2$ term vanishes there. In particular the two-tail estimate (D3) and the peak estimate (P1) are missing near zero. [95](results/95-doubling/proof.md) leaves a possible horizontal facet. The row comparison of [93](results/93-bounded/proof.md) need not extend by a constant shift to unbounded laws.
 
-**Latest.** [112](results/112-overlap/proof.md), [check](results/112-overlap/whole-proof-check.md), [113](results/113-comparison/proof.md) and [check](results/113-comparison/whole-proof-check.md) prove the overlap (O1) and full measure comparison (C4) for every bounded law below critical top mass, uniformly on compact nonzero difference labels.
+**Latest.** [114](results/114-oblique/proof.md) and [my whole-proof check](results/114-oblique/whole-proof-check.md) give (B5)–(B6) for bounded laws at every nonzero slope. [Hashes](checks/whole-proof-114.sha256).
 
-**Next.** Write the deduction of the bounded off-zero Brownian theorem and check its whole proof. Then handle zero slope and unbounded tails.
+**Next.** Obtain an estimate uniform at zero slope. Check the lifted area transport and the role of ties, or replace positivity from $d^2$ by a different argument. Then extend to unbounded tails.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[112](results/112-overlap/proof.md), [check](results/112-overlap/whole-proof-check.md), [113](results/113-comparison/proof.md) and [check](results/113-comparison/whole-proof-check.md) prove the overlap (O1) and full measure comparison (C4) for every bounded law below critical top mass, uniformly on compact nonzero difference labels.
 
 [110](results/110-tests/proof.md), [check](results/110-tests/whole-proof-check.md), [111](results/111-frequency/proof.md) and [check](results/111-frequency/whole-proof-check.md) give the upper estimates and the usable gaps with power exceptions. For the ordinary law (F1) holds at most levels. Both experiments avoid the logarithmic cap on passing levels.
 
