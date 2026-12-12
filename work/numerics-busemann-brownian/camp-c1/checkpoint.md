@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 21:23 UTC
+# C1 checkpoint · 2026-12-12 21:35 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -10,11 +10,11 @@
 
 **Current statement.** For bounded laws below criticality, [93](results/93-bounded/proof.md) gives the stationary estimates, $C^{1,1/2}_{\rm loc}$ shape and point-to-point limits at every fixed interior direction. [94](results/94-rectangles/proof.md) gives the signed identity, tightness and a variance bound at singleton contacts. [95](results/95-doubling/proof.md) proves the doubling estimate away from zero. The author checks are [93](results/93-bounded/whole-proof-check.md), [94](results/94-rectangles/whole-proof-check.md) and [95](results/95-doubling/whole-proof-check.md). Independent review pending.
 
-**First unsupported step.** (E3) only bounds the passing densities per cell. Summing that estimate where the ordinary densities are themselves small and proving the comparison [92, (13.1)](results/92-full/tex/criterion.tex) remain open. [95](results/95-doubling/proof.md) does not exclude a horizontal facet. The shift of [93](results/93-bounded/proof.md) need not work for unbounded laws.
+**First unsupported step.** The deduction for bounded nonzero difference labels from (C4) needs its own full check. [95](results/95-doubling/proof.md) does not exclude a horizontal facet or establish the necessary estimates at slope zero. The shift of [93](results/93-bounded/proof.md) need not work for unbounded laws.
 
-**Latest.** [109](results/109-brackets/proof.md), [check](results/109-brackets/whole-proof-check.md) prove (R1), an ordinary lower estimate strictly inside a sufficiently wide old bracket for either experiment, and the shared prefix construction for ties.
+**Latest.** [112](results/112-overlap/proof.md), [check](results/112-overlap/whole-proof-check.md), [113](results/113-comparison/proof.md) and [check](results/113-comparison/whole-proof-check.md) prove the overlap (O1) and full measure comparison (C4) for every bounded law below critical top mass, uniformly on compact nonzero difference labels.
 
-**Next.** Prove the robust upper test with descendant visibility, the jump count of the [comparison plan](notes/comparison-bounded.md), the fixed-gap overlap and power-martingale comparison. Then handle zero slope and unbounded tails.
+**Next.** Write the deduction of the bounded off-zero Brownian theorem and check its whole proof. Then handle zero slope and unbounded tails.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,10 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[110](results/110-tests/proof.md), [check](results/110-tests/whole-proof-check.md), [111](results/111-frequency/proof.md) and [check](results/111-frequency/whole-proof-check.md) give the upper estimates and the usable gaps with power exceptions. For the ordinary law (F1) holds at most levels. Both experiments avoid the logarithmic cap on passing levels.
+
+[109](results/109-brackets/proof.md), [check](results/109-brackets/whole-proof-check.md) prove (R1), an ordinary lower estimate strictly inside a sufficiently wide old bracket for either experiment, and the shared prefix construction for ties.
 
 [107](results/107-age/proof.md), [check](results/107-age/whole-proof-check.md) give the natural scale for both ages. [108](results/108-slacks/proof.md), [check](results/108-slacks/whole-proof-check.md) bound the logarithmic depths summed over strict slack changes, also on selected subsequences.
 
