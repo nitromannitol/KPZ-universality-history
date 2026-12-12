@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 22:20 UTC
+
+[117](results/117-limits/proof.md) and [my check](results/117-limits/whole-proof-check.md) give (U1)–(U3) for the full class using [JRS, Theorem 2.1](sources/2611.33433v1.pdf). The signed identity passes to the real-weight model with no mass escaping to infinite age at fixed separation. Use the exact unbounded identity and the evolution of the adjacent marked intervals to control the growth of $q_k$ beyond (U3). For zero slope revisit positivity by controlling transitions of the same two intervals.
+
 ## Live update · 2026-12-12 22:09 UTC
 
 [116](results/116-drift/proof.md) and [my check](results/116-drift/whole-proof-check.md) show $C^{2,\eta}$ with $f''<0$, $b''>0$, $A_T\asymp T^{1/3}$ and $W_T\asymp T^{2/3}$ for bounded laws locally away from zero slope. [115](results/115-tail/proof.md) covers one-edge moments for arbitrary two-sided weights with a finite moment above five. Use the new curvature mechanism to investigate a scale induction over the cutoff. Continue at zero slope by comparing the simultaneous lifting triangles with the ordinary area at a displaced source, paying attention to atoms.
