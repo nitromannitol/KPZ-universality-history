@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 22:02 UTC
+
+[115](results/115-tail/proof.md) and [check](results/115-tail/whole-proof-check.md) give (T1) for the full moment class on every compact set of labels, uniformly over all high truncations and in subsequential stationary limits. In particular the edge moments extend above order four. Extend the diffusive upper bound on blocks uniformly over the cutoff. Test conditional averaging of the row comparison, using (T1) to charge exceptional weights. Continue on the zero-slope area estimate.
+
 ## Live update · 2026-12-12 21:40 UTC
 
 [114](results/114-oblique/proof.md) and [my whole-proof check](results/114-oblique/whole-proof-check.md) give (B5)–(B6) for bounded laws at every nonzero slope. [Hashes](checks/whole-proof-114.sha256). Obtain an estimate uniform at zero slope. Check the lifted area transport and the role of ties, or replace positivity from $d^2$ by a different argument. Then extend to unbounded tails.
