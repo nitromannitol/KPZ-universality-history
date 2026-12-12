@@ -1,0 +1,33 @@
+\documentclass[11pt,tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{18354D}
+\definecolor{teal}{HTML}{00766D}
+\definecolor{rust}{HTML}{A33716}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small,text=ink]
+\fill[teal!7] (0,0) rectangle (5.5,4.6);
+\fill[ink!5] (5.5,0) rectangle (11,4.6);
+\foreach \i/\n in {0/0,5.5/l,11/T}{
+ \draw[ink!50] (\i,0)--(\i,4.6)node[above] {$\n$};
+}
+\draw[rust,thick,dashed] (5.5,4.1)--(7.3,3.9)--(8.5,3.1)--(11,2.9);
+\draw[rust,thick,dashed] (5.5,.5)--(7.4,.8)--(8.5,1.4)--(11,1.9);
+\draw[ink,thick,dashed] (5.5,.5)--(7,.95)--(8.75,2.32)--(10.3,2.75)--(11,2.9);
+\draw[ink,thick,dashed] (5.5,4.1)--(7.1,3.3)--(8.75,2.32)--(10.2,2)--(11,1.9);
+\draw[ink,very thick] (0,3.43)--(1.7,3.17)--(2.6,3.55)--(4.2,3.25)--(5.5,3.4);
+\draw[teal,very thick] (0,1)--(1.3,1.24)--(2.8,.92)--(3.9,1.5)--(5.5,1.26);
+\node[ink] at (2.55,3.99){Frozen prefix};
+\node[teal] at (2.55,.45){Free prefix};
+\foreach \j/\n in {4.1/1,.5/0}{
+\fill[rust] (5.5,\j) circle (2.65pt) node[left=4pt] {$a_\n$};
+}
+\fill[teal] (5.5,1.26) circle (2pt);
+\fill[ink] (5.5,3.4) circle (2pt);
+\fill[ink] (11,2.9) circle (2.3pt) node[right=3pt] {$j+r$};
+\fill[ink] (11,1.9) circle (2.3pt) node[right=3pt] {$j$};
+\node at (2.75,-.53) {Condition on the winner to $j+r$};
+\node at (8.25,-.53) {Bound $F-F'$ by $D_{a_1},D_{a_0}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,109 @@
+\section{Prescribing scores in short intervals}\label{sec:rewards}
+
+We will force paths through one or two specified regions during a sequence of short intervals. On some intervals we make a large reward available in a narrow tube. Between them we prescribe the values of the kernels connecting such tubes. All requirements will have probabilities bounded below under resampling inside a deterministic region, for a high-probability set of exterior weights.
+
+Use the layer convention of Section~\ref{sec:kernel} in the moving coordinates with scales $T,W,A$. Write $e(\pi)=R(\pi)/A$, $d(\pi)=\diam_x\pi$ and $x_0(\pi)$ for the initial transverse position. Here $d(\pi)$ denotes diameter, distinct from the slope $d$. The \textbf{fresh region} is a deterministic set of the counted sites on which we sample independent product weights. It may be the whole interval. A passing exterior belongs to a measurable set of the remaining weights specified before sampling. Each bound on exterior failure is for the product law.
+
+For concatenated pieces with bounds $e_i\leq f_i+C_i-b_i d_i+\gamma_i |x_{0,i}|$, $\gamma_i\geq0$, if one position is within $D$ of zero, then
+\begin{equation}\label{eq:penalties}
+ e\leq\sum_i(f_i+C_i)+D\Gamma-\sum_i(b_i-\Gamma)d_i\,,\qquad
+ \Gamma=\sum_i\gamma_i\,.
+\end{equation}
+Indeed every position is at distance at most $D+\sum_i d_i$ from zero. Endpoint displacements can replace diameters throughout if the bounded position is at a cut.
+
+For an interval of length $1\leq s\leq T$, put $M'=T/s$, $F=A_s$, $u=w_s$. By \eqref{eq:bands} for some $\eta>0$,
+\begin{equation}\label{eq:shorter}
+ c(M')^{-1+\eta}\leq \min(F/A,u/W)
+ \leq\max(F/A,u/W)\leq C(M')^{-\eta}\,,\qquad
+ (F/A)(W/u)\geq c(M')^\eta\,.
+\end{equation}
+For $0<\gamma\leq1$ there is a multiplier $X\geq1$ with \eqref{eq:se} such that all pieces in this interval satisfy
+\begin{equation}\label{eq:short-score}
+ e(\pi)\leq C(F/A)\big(X+1+\log M'+|\log\gamma|\big)^P
+                   -c (F/A)(W/u)d(\pi)+\gamma |x_0(\pi)|\,.
+\end{equation}
+Use \eqref{eq:piece} at $s$ with the same moving line. The position logarithm becomes $\log(2+(W/u)|x_0|)$. Use $W/u\leq C M'$, $\log(2+z)\leq|\log\gamma|+\log(2+\gamma z)$ and $\log(2+z)\leq C(1+\sqrt z)$, absorbing a linear term by the quadratic inequality and using $F/A\leq C$. The multiplier can be chosen from the tests on the interval alone. Bounded multiples of $T$ are allowed after adjusting constants.
+
+\subsection{A large reward inside a tube}
+Choose one or two prescribed centers in $|x|\leq L_0$ and $0<\alpha<1/8$, with center separation greater than $4\alpha$ for two centers. At the beginning of the interval round each to a nearest station using a translation-invariant tie rule. Use tubes of radius $\alpha$ in $x$ about lines of speed $v$ through these rounded sites. Let $f_z$ be the largest $e$ among paths traversing the entire interval in the tube of center $z$ with both endpoints free there.
+
+\begin{lemma}\label{le:reward}
+Fix $F_0,R\geq2$, $0<\kappa,\gamma\leq1$ and the geometric bounds above. For all sufficiently large fixed $M$ and then sufficiently large $T$ put
+\begin{equation}\label{eq:reward-length}
+ s=\lfloor T/M\rfloor\,,\quad F=A_s\,,\quad P_s=\lceil F_0 A/F\rceil\,,\quad \tau=P_s s\,.
+\end{equation}
+On an interval of length $\tau$ we can impose the following with probability bounded below by a positive constant uniform in $T$ and the allowed centers after fixing the parameters including $M$.
+\begin{enumerate}
+\item For each center $z$,
+\begin{equation}\label{eq:free-reward}
+ F_0\leq f_z\leq C(2+\log M)^P\,.
+\end{equation}
+With two centers the free maxima differ by at most $\kappa$. The upper bound has constants independent of $M,T$.
+\item For a smaller deterministic concentric tube at each center of radius at most $\alpha/4$, called its core, the following inequalities hold on every subpath of positive duration,
+\begin{align}
+ e(\pi)&\leq\gamma(1+|x_0(\pi)|)-R d(\pi)
+                 &&\text{if it avoids all cores}\,,\label{eq:avoid}\\
+ e(\pi)&\leq -R(1+d(\pi))
+                 &&\text{if it visits a core and leaves its tube}\,.\label{eq:leave}
+\end{align}
+The latter condition includes paths outside the tube before the visit.
+\end{enumerate}
+The estimates hold under sampling on every fresh region containing the tubes, outside an exterior failure set of arbitrarily small product probability on taking $M$ sufficiently large. For two passing exteriors on the same region we may impose all the conclusions simultaneously with one shared draw, still with a uniform positive lower probability.
+\end{lemma}
+
+\begin{proof}
+We have $P_s\leq C_{F_0} M^{1-\eta}$ and $\tau/T\leq C_{F_0} M^{-\eta}$ by \eqref{eq:shorter}. Divide the interval into $P_s$ slices of length $s$. On each slice and for each center require a path inside its core from the station nearest the center line at the first cut to the nearest one at the last cut with unscaled score at least $F$. Take core radius $D_0 w_s/W$. By \eqref{eq:density-lower} at $s$, integrating over $[F,2F]$, the unrestricted probability is bounded below uniformly since the rounding error in displacement is at most one station. By \eqref{eq:piece} a sufficiently large fixed $D_0$ makes the probability of a qualifying path leaving the core less than half this lower bound. Fix $D_0$, then take $M$ large so $D_0 w_s/W\leq\alpha/4$. The requirements use disjoint weights by the counting convention and spatial separation. Each probability is at least $c_0>0$. Their joint probability is at least $c_0^{2P_s}$, uniformly positive at fixed $M$, and they give $f_z\geq P_s F/A\geq F_0$.
+
+On each slice impose \eqref{eq:short-score} with position coefficient $M^{-K}$ for fixed $K>6$. With all counted core weights replaced by independent copies impose also \eqref{eq:piece} on the entire interval of length $\tau$ for all its pieces in the original $T$ units, using an extension to length $T$ to bound the probability. In all tests bound the multipliers by $(2+\log M)^{K'}$ with $K'$ sufficiently large for each product failure to be at most $C M^{-6K}$. For the exterior require each conditional failure probability over fresh and auxiliary draws to be at most $M^{-2K}$. By Markov the excluded product probability is at most $C(P_s+1)M^{-4K}$. After conditioning on all core requirements a slice failure probability increases by at most a factor $c_0^{-2}$ by independence of other slices. The replacement test is independent of the requirements. Even for two exteriors sharing the fresh region the joint failure probability is at most $C(P_s+1)M^{-2K}$ under this conditioning.
+
+An avoiding path has the same score under replacement. For its duration at most $C_{F_0} M^{-\eta} T$ the diameter coefficient in \eqref{eq:piece} eventually exceeds $R$ and the other term is at most $\gamma(1+|x_0|)$. This proves \eqref{eq:avoid}. On a path visiting a core, sum \eqref{eq:short-score} over its slice pieces by \eqref{eq:penalties} using the bounded position at the visit. Since $P_s F/A\leq F_0+F/A$, this gives
+\begin{equation*}
+ e(\pi)\leq C(2+\log M)^P-c M^\eta d(\pi)\,.
+\end{equation*}
+Leaving the tube costs diameter at least $\alpha/2$, proving \eqref{eq:leave}. The same estimates give the upper bound in \eqref{eq:free-reward}.
+
+With two centers the free maxima conditional only on the core requirements are independent and identically distributed. Indeed the tubes are integer translates and use disjoint fresh weights. Their common law gives the interval of \eqref{eq:free-reward} mass at least $1-C(P_s+1)M^{-2K}$. Partition it into at most $C_\kappa(2+\log M)^P$ bins of length at most $\kappa$. The sum of the squares of the bin probabilities is at least the square of the total mass divided by the number of bins. This exceeds twice the conditional failure bound for the other tests at large $M$. A positive mass therefore remains. Forget the auxiliary variables and multiply by the lower bound on the core probability.
+\end{proof}
+
+\subsection{Connections with a specified value}
+Let $c_1 T/N\leq s\leq c_2 T/N$ be an integer length with fixed $0<c_1<c_2$ and $N$ large. Put $u=w_s$, $F=A_s$. Use one or two connections on this interval, each with nonempty input and output windows in $|x|\leq L_0$ with centers $z,z'$ satisfying $|z-z'|\leq B u/W$, and radii at most $\nu u/W$. Here $L_0,B$ are fixed. Each tube is $|x-z|\leq g$ with $g>0$ fixed. For two connections require initial center distance at least $4g$. Take $N$ large enough that the windows lie strictly inside the tubes for $\nu\leq1$. Denote the full kernel across the interval by $K(i,j)$.
+
+\begin{lemma}\label{le:connect}
+Fix $D_0\geq2$. For all sufficiently large $N$, then $0<\xi\leq1$, sufficiently small $\nu>0$ and large $s$, the following holds under sampling on any fresh region containing the tubes. The exterior failure probability is at most $C N^{-10}$ independently of $\xi$ and of the prescriptions below.
+\begin{enumerate}
+\item Every subpath satisfies
+\begin{equation}\label{eq:connect-cost}
+ e(\pi)\leq C(F/A)(2+\log N)^P
+      -c(F/A)(W/u)d(\pi)+N^{-3}|x_0(\pi)|\,.
+\end{equation}
+On each connection all kernels between sites of its two windows agree with their restrictions to the tube.
+\item On each connection we may prescribe $|y|\leq D_0 F$ and require
+\begin{equation}\label{eq:ordinary}
+ |K(i,j)-y|\leq\xi F
+\end{equation}
+on all pairs in the windows, with lower probability $c_\xi>0$ for all requirements together.
+\item Alternatively on the last connection take nonempty lists within its two windows and arbitrary real offsets. Denote the sum of the two best offsets by $m_*$ and the maximum with offsets restricted to paths in this tube by $V^{\rm loc}$. For a Borel set $E\subset[-D_0 F,D_0 F]$ require
+\begin{equation}\label{eq:prescribed}
+ V^{\rm loc}-m_*\in E\,,\qquad
+ |K(i,j)-(V^{\rm loc}-m_*)|\leq\xi F
+\end{equation}
+for all pairs, including omitted sites. The lower probability for all requirements together is $c_\xi |E|/F$. With two connections these data for the second may depend measurably on the actual first tube. The hypotheses on the data need only hold on success of \eqref{eq:ordinary} for the first restricted kernel, using a deterministic common lower bound on $|E|$ in the probability estimate.
+\end{enumerate}
+The threshold for $N$ is independent of $\xi$.
+\end{lemma}
+
+\begin{proof}
+Take independent full reference arrays for the connections and use each inside its own actual tube. Fill the remaining fresh weights independently. Before further restrictions this gives the required product law.
+
+On each half of the actual interval impose \eqref{eq:short-score} at its duration in the original $T,W,A$ units with position coefficient $N^{-4}$. Use multiplier $(2+\log N)^{P'}$ for $P'$ large enough to give product failure at most $C N^{-32}$ for each half. Require for the exterior each conditional failure probability to be at most $N^{-12}$, with product exclusion at most $C N^{-20}$. Require the same half tests in each reference array. In each array passing both tests, summing by \eqref{eq:penalties} with $D=|x_0|$ and using comparable half scales proves \eqref{eq:connect-cost}. In particular a path from one input window to the opposite output window or to its own output window while leaving the tube has score in $A$ units bounded above by a quantity tending uniformly to $-\infty$ as $N\to\infty$. Its diameter is at least $g/2$ and its starting position is bounded.
+
+For \eqref{eq:ordinary} fix a pair in the windows and condition the reference array on its score in $[y-\xi F/3,y+\xi F/3]$. This has probability at least $c\xi$ by \eqref{eq:density-lower} at scale $s$, centering the coordinate at its initial window. For \eqref{eq:prescribed} condition instead on the full maximum with offsets satisfying $V-m_*\in E$. The probability is at least $c|E|/F$. We may assume the required lower length is positive. Use the last conditioning after the other. If the first restricted test on which the data depend fails, use default singleton lists and a central interval of the required length. With either prescription, \eqref{eq:half-density} and \eqref{eq:density-lower} give
+\begin{equation}\label{eq:condition}
+ \Prob(G\mid\text{prescription event})\leq C\Prob(G)^{1/2}
+\end{equation}
+for every event $G$ on either half of the reference array, uniformly in the lists, target and $\xi$. By \eqref{eq:osc-density} with tolerance $\xi/3$ each reference prescription on the whole windows, with full values, holds with probability at least $19/20$ after conditioning, for small enough $\nu$ and large $s$. For the last array the estimates apply conditionally on the earlier array.
+
+Each reference half test fails under these draws with probability at most $C N^{-16}$. For an actual half test of conditional failure probability $p_0\leq N^{-12}$ given this exterior, the probability of failure after the normalized draws is at most $C p_0^{1/4}$. Indeed fixing the remaining weights and first reference array gives a half test on the second array. Use \eqref{eq:condition} to remove the second conditioning and Jensen's inequality to move the square root outside the remaining average. With the second array now ordinary, the test uses only one half of the first array. Apply \eqref{eq:condition} and Jensen again. This uses that the actual half tests themselves do not depend on the prescriptions. With one connection there is only one square root.
+
+For large $N$ all requirements in the sequential experiment hold with probability at least $1/2$. On this event each reference kernel tested on its windows has absolute value at most $(D_0+1)F$. The excursion estimate forces the maximizing paths into the tube. The actual tube has the same weights, and the actual excursion estimate excludes improvements from outside. Thus the full and restricted kernels agree in the two arrays, and the default is unnecessary here. The density of the sequential experiment relative to the original draws is at most the product of reciprocals of the lower bounds on the conditioning probabilities. Returning to the original law and projecting away unused reference weights gives the stated lower probabilities.
+\end{proof}

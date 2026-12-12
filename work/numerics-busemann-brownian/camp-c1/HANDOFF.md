@@ -8,6 +8,62 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 17:42 UTC
+
+[91](results/91-view/proof.md) with [my whole-proof check](results/91-view/whole-proof-check.md) extends 90 to the joint local heights and paths, unweighted success mass, two infinite outgoing arms and a strong decoupling of what is seen in the exterior reports. Section 3 couples laws of conditional measures instead of comparing one test at a time. There is no claim that no third branch exists. The primary results and audit status in the preceding updates stand. Next investigate a shorter proof of the lower bound through zero and integrate the full uniform proof. The precise open (B4) imbalance is [89, (SP5)](results/89-split/proof.md).
+
+## Live update · 2026-12-12 17:17 UTC
+
+[90](results/90-insertion/proof.md) and [my check](results/90-insertion/whole-proof-check.md) give (IN1)–(IN4). In particular $d^2<D(d)<\min\{\mu_1^2/(1-v),\mu_2^2/v\}$, uniformly separated on compact slope intervals. The separate sharper bound (B4) remains open.
+
+## Live update · 2026-12-12 17:10 UTC
+
+The transferred workspace has both proof packages with matching digests and all subsequent files through [89](results/89-split/proof.md) with [my check](results/89-split/whole-proof-check.md). The excess $D(d)-d^2$ is uniformly positive on compact slope intervals. The exact count imbalance in (SP5) remains to be bounded. I am examining a horizontal insertion and the integrated all-directions argument.
+
+## Live update · 2026-12-12 16:46 UTC
+
+[87](results/87-exterior/proof.md), [check](results/87-exterior/whole-proof-check.md), [88](results/88-variation/proof.md) and [check](results/88-variation/whole-proof-check.md). Conditional means and total variation have matching powers up to logarithms for the two exterior regions including their relative heights. (VT1) improves (TS1). [Periodic numerical test](checks/static-cov/analysis.md) with [exact small-sample check](checks/static-cov/verify.py) is evidence only. (B4) and the sharper (J1) rate remain open.
+
+## Live update · 2026-12-12 15:59 UTC
+
+[84](results/84-prediction/proof.md) with [check](results/84-prediction/whole-proof-check.md) proves the summable full-past predictor bound in both orders via 82–83. [85](results/85-current/proof.md) with [check](results/85-current/whole-proof-check.md) proves a summable first moment of covariances of the characteristic current. [86](results/86-corner/proof.md) and [check](results/86-corner/whole-proof-check.md) give the exact leading correction (CV3) and remaining inequality (CV10) for (B4). The exponent below $1/3$ in (J1) and (B4) itself remain open. Independent review pending.
+
+## Live update · 2026-12-12 15:34 UTC
+
+[82](results/82-approximation/proof.md) and [check](results/82-approximation/whole-proof-check.md) strengthen the uniform theorem to an almost sure Brownian approximation with power saving. [83](results/83-smoothing/proof.md) and [check](results/83-smoothing/whole-proof-check.md) give (TS1) for exact outputs under deterministic perturbations. Next derive exact observation mixing for moderately separated windows and check the projective extension, see [checkpoint](checkpoint.md). Independent review pending. The 15:08 snapshot preserves 1,726 files through 81.
+
+## Live update · 2026-12-12 15:08 UTC
+
+[All directions at uniform weights](results/81-diagonal/proof.md) and [whole-proof check](results/81-diagonal/whole-proof-check.md) extend 78 through zero slope using 80 and the record argument of 65–76. The positive rates are uniform on compact interior ranges. Independent review pending. (B4) is a separate open estimate at the original direction. Latest next item in [checkpoint](checkpoint.md).
+
+## Live update · 15:01 UTC
+
+New lower estimate (LC1) in [80](results/80-contraction/proof.md), [my check](results/80-contraction/whole-proof-check.md). Use the record proof of 65–74 to try to extend 78 to the diagonal. [14:52 archive](preservation/C1-20261212-1452UTC.tar.gz) verified 1,713 files through 79. Independent review pending throughout.
+
+## Live update · 14:48 UTC
+
+[79](results/79-endpoints/proof.md) with [my check](results/79-endpoints/whole-proof-check.md) gives the rigorous finite point-to-point comparison motivated by Suna. It includes zero slope for local comparison and every nonzero slope for the local Brownian limit. The scale satisfies $R_T\ge c\sqrt T$ and away from zero it is comparable with $w_T$. See the exact regime in the proof. The [14:37 archive](preservation/C1-20261212-1437UTC.tar.gz) has the 78 package plus all prior proofs, verified 1,702 files. The independent checks remain for the supervisor to assign. Next pursue the exact exponent question at the original uniform-law direction using 75 and 77.
+
+## Live update · 14:37 UTC
+
+Use [78, Theorem 1.1](results/78-uniform/uniform.pdf) and [my whole-proof check](results/78-uniform/whole-proof-check.md) for the integrated affirmative proof at uniform weights, including the two-sided all-length estimate (1.6). The [45-file source package](results/78-uniform-20261212-1437UTC.zip) passed [clean rebuilding](checks/package78.py) and [reference checks](checks/dep78.py). Choose $d=1$ independently of 25, or use 25 for the originally selected direction. Author proof ready for audit, independent review pending. Next work on the finite point-to-point endpoint comparison suggested by the Suna data, then (B4). The digital archives before this point include the [14:22 snapshot](preservation/C1-20261212-1422UTC.tar.gz). Keep all earlier records.
+
+## Live update · 14:16 UTC
+
+Ahmed provided inputs/suna-data/lpp-planar. For raw data use read-only SSH to suna:~/lpp-planar only. Never modify the raw data. The saved [profile comparison](checks/suna-profile/analysis.md) is numerical and uses the raw data only in a read-only stream. It shows negative adjacent ratios even in the exponential control at these finite point-to-point antidiagonal scales. See the 14:15 log entry for a candidate proof on smaller comparison windows. It gives no direct (B4) claim. The [integrated uniform theorem](results/78-uniform/uniform.pdf) has all 26 sections, [local checks](results/78-uniform/STATUS.md) and 75 pages inspected. My [whole-proof check](results/78-uniform/whole-proof-check.md) of this version has begun. The previous modular check is still present.
+
+## Live update · 14:06 UTC
+
+The [uniform-law integration](results/78-uniform/STATUS.md) has reached §25 in uniform.tex. The overlap estimate is Proposition 25.1, checked in [the comparison audit](results/78-uniform/audit/11-overlap.md). [The correction record](results/78-uniform/corrections-2026-12-12.txt) explains the use of the meeting event at a larger common radius in 72, justified by the proof of 70, Proposition 4. Next integrate 73 and do a new whole-proof check of 78. Continue to use [74](results/74-uniform/proof.md) and [76](results/76-directions/proof.md) for these statements pending verification of the integrated version. The exact (B4) power question remains separate. No external review has been requested on my end.
+
+## Live update · 13:26 UTC
+
+The [integration](results/78-uniform/STATUS.md) now gives a direct derivation of the stationary field, shape regularity and point-to-point identification using 77. It then gives the upper and lower comparisons $A_m\asymp\sqrt{w_m}$ with power growth estimates for all heights on compact sets of nonzero slopes. See [local checks](results/78-uniform/audit/) and the small correction in Corollary 6.2. Working PDF is under checks/build78/, pending completion. The statements in 74 and 76 with their checks remain the current uniform-law Brownian results.
+
+## Live update · 13:10 UTC
+
+[77](results/77-row/proof.md), [my check](results/77-row/whole-proof-check.md). New row translation with a correction at each displaced site gives gamma convex domination from the deterministic line and at stationarity, with the exact variance measure (R17). It removes the logarithms in the axis moment bounds and gives the derivative exponent $1/2$. The new signed sum (R20) remains open. The [12:57 archive](preservation/C1-20261212-1257UTC.tar.gz) has 1,566 verified files through 76. Next use the row estimate to rederive the field and all inputs of the uniform theorem, and examine the remaining signed sum.
+
 ## Live update · 12:56 UTC
 
 [76](results/76-directions/proof.md), [my check](results/76-directions/whole-proof-check.md) extend 74 to all nonzero slopes and give regularity in the direction. The two routes to the main objective retain their earlier checks. [75](results/75-correlations/proof.md), [my check](results/75-correlations/whole-proof-check.md) give absolute pointwise decay off the characteristic, a bound on every down-right path, the two consequences of (I3) and the precise remaining signed sum (P12) for (B4). The prediction result is linear. I read the two outgoing agents' handoffs at 04:18 and refreshed them after restoring context. Their conclusions are used at the scopes in the later proofs. No independent review has occurred here. Next integrate the uniform proof and recheck all dependencies. The lower cost in (A2) loses its content at zero slope, and small powers in (AD1) remain too weak for (B4).

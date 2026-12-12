@@ -2,6 +2,15 @@
 
 Private working repository of Ahmed Bou-Rabee and agents on quantitative theorems for planar directed last-passage percolation (LPP) on $\mathbb Z^2$ outside the integrable class. The targets go strictly beyond what can currently be proved for undirected FPP, including the results in `nitromannitol/FPP-variance` and `nitromannitol/ahlberg-hoffman`. The rules and the baseline to beat are in [AGENTS.md](AGENTS.md).
 
+## Latest: Brownian Busemann limits claimed (2026-12-12)
+
+A GPT-6.3 Astra agent (C1) claims a "yes" answer to the primary goal below, for two explicit laws outside the integrable class. These are author proofs with the agent's own whole-proof checks; independent review is pending.
+
+- **Uniform $[0,1]$ weights** ([paper](work/numerics-busemann-brownian/camp-c1/results/78-uniform/uniform.pdf); [all directions, including the diagonal](work/numerics-busemann-brownian/camp-c1/results/81-diagonal/proof.md)). The shape function is strictly concave, with locally $1/2$-Hölder derivative. At every fixed interior direction $(v,1-v)$ the Busemann limits exist almost surely. The centered Busemann increments along the two axes, rescaled by $n^{-1/2}$, converge jointly in $D[0,1]$ to independent Brownian motions with variances $(1-v)D$ and $vD$ for some finite $D>0$, with polynomial rates for the variances and covariances.
+- **Sums of independent rate-1 and rate-4 exponentials** ([paper](work/numerics-busemann-brownian/camp-c1/results/60-brownian/brownian.pdf)). The same Brownian limit along each axis, at every fixed interior direction.
+
+The agent's records, including the earlier numbered results these proofs use, are in [work/numerics-busemann-brownian/camp-c1](work/numerics-busemann-brownian/camp-c1/); [checkpoint.md](work/numerics-busemann-brownian/camp-c1/checkpoint.md) gives its current state.
+
 ## Primary goal (from 2026-12-07, [addendum](notes/2026-12-07-supervisor-addendum-primary-goal.md))
 
 - **Question.** Does the Busemann process have a Brownian limit, $n^{-1/2}\big(B^\xi(0,\lfloor nt\rfloor e_1)-\lfloor nt\rfloor\mu_1\big)\Rightarrow\sigma_BW$ with $0<\sigma_B<\infty$, for at least one i.i.d. law that is not integrable and has a finite moment of order above five? A refereed proof of either answer counts.

@@ -184,3 +184,64 @@ $$
 $$
 for $0\le r\le T/2$ and fixed $j$, absorbing a fixed number of gradients for $f$ by its derivative bound. Average the product over $m=\lfloor T^{\tau''}\rfloor$ simultaneous translates with $0<\tau''<\min(1,\tau')/2$. Replacing all second factors by $B_j$ costs $O_f(m T^{-\tau'})$. The first-factor average differs in second norm from $\mathbb E f(H)$ by at most $C_f m^{-\eta}$ for some $\eta>0$. Indeed at depth $\lfloor\sqrt m\rfloor$ use (R16) with a linear initial input and truncate the winning displacements for the tested outputs at $C_0\lfloor\sqrt m\rfloor$. This truncation changes the second norms by less than every inverse power of $m$ by localization and the polynomial moment estimates, using the no-horizontal-step path also in the truncated test. The new tests have bounded second norms by these approximations and are independent beyond distance $O_f(\sqrt m)$ by disjointness of the truncated arrays. Their average has variance $O_f(m^{-1/2})$. Stationarity permits these approximations separately for every translated test. Multiplying the resulting norm error by $\|B_j\|_2=O_\epsilon(T^\epsilon)$ with $\epsilon$ small proves (R15).
 
+**The measure.** With $H$ as the input in (R12) put $\mathcal R_{ij}=\sum_{s\ge0}\mathcal R^{H,s}_{ij}$, $i<j$. Telescope (R13) to depth $T$ using stationarity. At $f(h)=h_i-h_j+a(j-i)$, $k=j-i>0$, the left integral is
+$$
+ M_j(H;f)=\mathbb E\left[
+ \left(a-\sum_{l=i+1}^{j-1}(T_l(H)-a)\right)T_j(H)-\frac12 T_j(H)^2\right]
+ =\frac12(a^2-v_H(k)+v_H(k-1)).
+$$
+The terminal contribution tends to zero by (R15). Monotone convergence proves
+$$
+ v_H(k)-v_H(k-1)=a^2-2\mathcal R_{ij}(1).
+ \tag{R17}
+$$
+In particular all the measures are finite. The same telescoping now gives for every $f$ as in §1
+$$
+ M_j(H;f)-a\mathbb E f(H)=
+ \sum_{l<j}\mathcal R_{lj}(\partial_l f)
+   -\sum_{l>j}\mathcal R_{jl}(\partial_l f).
+ \tag{R18}
+$$
+This proves (R3) for smooth tests with bounded derivatives by their derivative signs.
+
+## 4. Order and gamma bounds
+
+Both laws compared in (R3), after dividing $M$ by $a$, have unit mass. To pass from smooth tests to bounded coordinatewise nondecreasing Borel tests, first test a closed upper set $A$ in the finite vector space. The functions $(1-m\,\operatorname{dist}(\cdot,A))^+$ for nonempty $A$ are nondecreasing in each coordinate, as seen by translating a comparison point upwards. They are bounded and Lipschitz. Smooth by convolution with a nonnegative smooth compactly supported probability density at radius tending to zero and then let $m\to\infty$. Every Borel upper set can be approximated from inside in the first law by compact subsets, each of whose coordinatewise upward closure is closed and still contained in the set. The inequality for upper sets thus follows. Integrate upper-level indicators to obtain (R3). The argument also applies to the deterministic input at zero rows. The linear integral just used for (R17) applies to the finite rows too, with their own variances. Its sign follows by (R3) using the negative of the test, first clipped and then by integrability. This proves (R6).
+
+For (R4) test a convex Lipschitz function $\phi$. If $E$ is an independent exponential of mean $a$, set $\psi(x)=\mathbb E\phi(x+E)$. This is convex, continuously differentiable, and $\psi-a\psi'=\phi$ by differentiating the integral with moving lower limit. Its derivative is bounded and nondecreasing. Write $X_m=h_m-h_0$, $X_0=0$. In (R3) at $j=m$ use $f(h)=\psi'(h_m-h_{-1})$. The earlier station $-1$ has been shifted to station zero on this edge. Thus
+$$
+ \mathbb E\psi(X_{m+1})-\mathbb E\psi(X_m)
+ = M_m(h;f)\le a\,\mathbb E\psi'(X_{m+1})\qquad(m\ge0),
+$$
+by stationarity of spacings. Consequently $\mathbb E\phi(X_{m+1})\le\mathbb E\psi(X_m)$. Induction from zero gives (R4) for such tests. For an arbitrary real convex function take increasing finite maxima of affine supports at a countable dense set and pass to the limit after subtracting one integrable supporting line. The equality of means was verified in §1.
+
+In particular for $|\theta|\le1/2$,
+$$
+ \mathbb E\exp(\theta(X_n/a-n))\le
+ \exp\{n(-\theta-\log(1-\theta))\}\le e^{2 n\theta^2}.
+$$
+Taking both signs with $|\theta|=\min(1/2,u/(4n))$ gives (R5). This completes Theorem 1.
+
+## 5. Consequences for the original program
+
+For the stationary law write $q_k=\mathcal R_{0k}(1)$. At $k=1$ the $s=0,r=0$ contribution equals $\int_0^1\int_0^1 K_+(u,v)\,du\,dv=1/12$, since the two outputs are exactly $x,z$. Hence $\operatorname{Var}(H_1-H_0)\le a^2-1/6$. By (R5), $\|H_k-H_0-ak\|_p\le C p a\sqrt k$ for $p\ge1$. Aligned dyadic decompositions as in [20, Step 4](../20-profile/proof.md) give the same estimate for the maximum over partial sums, using $p\ge4$ and then the fourth norm for smaller orders.
+
+For the ordinary scales in 19, use (PF14) of 20 to obtain $\Lambda_a(k)\le C\sqrt k$ and $A_T\le C\sqrt{w_T}$ by (PF4), uniformly on compact horizontal mean intervals. This removes the logarithmic losses of (L1) on both axes, for $\Lambda$ and for the antidiagonal moments. In (PF15) the proof with the bound $A_T\le C\sqrt{w_T}$ gives
+$$
+ \ell_a(s)\ge c s^{2/3},\qquad
+ |G'(x)-G'(y)|\le C |x-y|^{1/2}
+ \tag{R19}
+$$
+for small $s$ and on compact intervals of ratios, including contacts of zero antidiagonal mean. Indeed $s_T=A_T/T$ satisfies $s_T^{-1}\le C A_T w_T\le C w_T^{3/2}$ and $\ell_a(s_T)\ge c s_T\sqrt{w_T}$. At the first dyadic crossing below $s$, $s_T\asymp s$ by (E1) of 65, giving the length assertion. At $x<y$ with derivative gap $u>0$ the midpoint slope has sublevel length at most $y-x+4s/u$ by the two tangent bounds. Choose $c s^{2/3}=2(y-x)$ for small differences, proving the derivative assertion. The change to the simplex gives the same exponent for $f'$ of the shape there, using $f'(v)=G'(v/(1-v))-\mathfrak b(G'(v/(1-v)))$ with $\mathfrak b$ Lipschitz on the compact range. Here $f$ denotes the shape on the simplex, distinct from the test in the proof.
+
+At the selected $t_*$, by (P1) of [75](../75-correlations/proof.md) the unit covariances on the horizontal axis are $O(k^{-1-\theta})$. Hence $v_H(k)-v_H(k-1)$ converges at rate $O(k^{-\theta})$ to the variance rate $\sigma_1^2$ in [74](../74-uniform/proof.md) by summing covariances and then using the Cesàro limit. It follows that
+$$
+ q_k=(a^2-\sigma_1^2)/2+O(k^{-\theta}).
+$$
+But (B4) for $m,n$ asks precisely for
+$$
+ \sum_{k=1}^m(q_{n+k}-q_k)\le A(m+n)^\gamma
+ \qquad(m,n\ge1)
+ \tag{R20}
+$$
+for one fixed $\gamma<1/4$. This is (R17) and the adjacent variance identity, with the increments in the original axis order having the same block variances by stationarity. The positivity of the $q_k$ and the power rate just obtained do not settle (R20).

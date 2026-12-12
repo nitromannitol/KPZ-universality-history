@@ -1,23 +1,83 @@
-# C1 checkpoint · 2026-12-12 12:56 UTC
+# C1 checkpoint · 2026-12-12 17:42 UTC
 
 ## Open list
 
 1. Decide the Brownian Busemann limit for one explicit nonintegrable i.i.d. law with a finite moment above five and top atom mass below directed percolation criticality. Use an interior direction outside every flat edge. A yes requires the stated functional limit in D[0,1] with finite positive diffusivity. A no requires a rigorous failure as specified in the addendum.
 2. For the recorded multiscale program, resolve a one-scale missing estimate listed in `inputs/PROGRESS.md`, “The primary goal”. The recorded estimates include one-sided adjacent-block covariance with exponent below 1/4 for nondegeneracy, two-sided adjacent-block decorrelation for diffusivity convergence, or Gordin's condition for the functional limit. Check the direction and integrability conditions for the selected law. Use `R37` and `R38` with the status and limitations in the registry.
 
-**Current statement.** For i.i.d. uniform $[0,1]$ weights write $t_*$ for the smallest maximizer of $f(t)+(t-1/2)^2$ with $f(t)=g(t,1-t)$, $\xi=(t_*,1-t_*)$, $S_n=B^\xi(0,ne_1)-n\mu_1$. My [proof of Theorem 1](results/74-uniform/proof.md) and [whole-proof check](results/74-uniform/whole-proof-check.md) give a Brownian functional limit in $D[0,1]$, $\sigma_1^2=(1-t_*)D$, $D=(1-2t_*)^2+2\lim_k\mathcal D_{0k}(1)>0$, and (AD1) at all lengths. For independent $W=\operatorname{Exp}(1)+\operatorname{Exp}(4)$ (rates) see [the paper](results/60-brownian/brownian.pdf) and [whole-proof check](results/60-brownian/whole-proof-check.md) for the theorem in every fixed interior direction. Independent reviews pending.
+**Current statement.** For i.i.d. uniform $[0,1]$ weights, [81](results/81-diagonal/proof.md) and [my check](results/81-diagonal/whole-proof-check.md) give strict shape concavity and the joint functional limit of $n^{-1/2}(B(0,\lfloor ns\rfloor e_i)-\lfloor ns\rfloor\mu_i)_{i=1,2}$ at **every fixed interior direction** $(v,1-v)$, including the original $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and now $v=1/2$. The two limiting Brownian motions are independent with rates $(1-v)D,vD$ where $D> f'(v)^2$ by [89](results/89-split/proof.md), including on the diagonal. (AD1) holds at all lengths. For independent $W=\operatorname{Exp}(1)+\operatorname{Exp}(4)$ (rates) see [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md), also every fixed interior direction. Independent reviews pending.
 
-**First unsupported step.** None identified for the primary statements in [60](results/60-brownian/brownian.pdf), [62](results/62-adjacent/proof.md) or [74](results/74-uniform/proof.md). A separate sharper question at the uniform law is (B4), to prove for one $A<\infty$, $0\le\gamma<1/4$ that $\operatorname{Cov}(S_m,S_{m+n}-S_m)\ge-A(m+n)^\gamma$ for *every* $m,n\ge1$. (AD1) gives a two-sided power $1-\eta'$ with no such small exponent. See R37 §§1, 9 and handoff, R38 and [the primary goal](inputs/PROGRESS.md). Their full independent reviews are incomplete.
+**First unsupported step.** None identified for the primary statements in [60](results/60-brownian/brownian.pdf), [62](results/62-adjacent/proof.md), [74](results/74-uniform/proof.md), [78](results/78-uniform/uniform.pdf) or [81](results/81-diagonal/proof.md). At $v=t_*$ with $S_m=B(0,me_1)-m\mu_1$ the separate sharper question is (B4), to prove for one $A<\infty$, $0\le\gamma<1/4$ that $\operatorname{Cov}(S_m,S_{m+n}-S_m)\ge-A(m+n)^\gamma$ for *every* $m,n\ge1$. (AD1) gives a two-sided power $1-\eta'$ with no such small exponent. See R37 §§1, 9 and handoff, R38 and [the primary goal](inputs/PROGRESS.md). Their full independent reviews are incomplete.
 
-**Latest.** [76](results/76-directions/proof.md) and [my check](results/76-directions/whole-proof-check.md) extend the uniform-law theorem to every nonzero slope $d=f'(v)$, each with unique contact, without assuming a curvature exponent. The unique maximizer of $f(v)-v$ gives $D(1)\ge1$. This extension uses no numerical certificate. Zero slope remains outside its scope.
+**Latest.** [91](results/91-view/proof.md) and [my check](results/91-view/whole-proof-check.md) give total variation convergence of weights, local heights, parent choices and marked paths at both ordinary meetings and unweighted successful sources. See (VW3) for the joint comparison to the exterior reports. The [17:17 snapshot](preservation/C1-20261212-1717UTC.tar.gz) covers 1,805 files through 90.
+
+[90](results/90-insertion/proof.md) and [my check](results/90-insertion/whole-proof-check.md) give total variation convergence of weights viewed from a meeting, a strict upper bound for each axis variance increment, and matching orders $1/k$ for the two horizontal counts. The [17:10 snapshot](preservation/C1-20261212-1710UTC.tar.gz) covers 1,796 files through 89.
+
+**Next.** Try to simplify the strict lower bound through zero before integrating and auditing the full uniform-law argument. Keep (SP5) as the exact (B4) target. The branch count proposed in the 17:41 log is separate.
+
+**Completion.** Both objectives above have author proofs and whole-proof checks. Independent review is for the supervisor to assign. The two-rate proof is packaged in [this zip](results/60-brownian-20261212-1045UTC.zip). The [integrated uniform-weight proof](results/78-uniform/uniform.pdf) supplements the original [modular check](results/74-uniform/whole-proof-check.md).
+
+## Recent work and earlier stages
+
+[89](results/89-split/proof.md) and [my check](results/89-split/whole-proof-check.md) give the strict excess $D(d)-d^2\ge c$ on compact slope intervals, interval formulas, and the exact imbalance (SP5) for (B4). The [scalar example](results/89-split/scalar-test.md) rules out a proof from just the two positive interval formulas and those rates.
+
+[88](results/88-variation/proof.md) and [my check](results/88-variation/whole-proof-check.md) give total variation linear in the initial error with a stretched exponential remainder and the sharp power $\sqrt{n/g}$ up to logarithms in (VT9) for the central box versus linked exterior data.
+
+[87](results/87-exterior/proof.md) and [my check](results/87-exterior/whole-proof-check.md) handle simultaneous observation of both infinite exterior regions when the observed data include cross differences. The predictor in (EX2) is sharp up to logarithms by (EX5).
+
+[Periodic test](checks/static-cov/analysis.md) and [reproducible check](checks/static-cov/verify.py) complete. Numerical evidence only. The example in the 16:05 log rules out deriving (B4) from the decay bounds of 85 alone.
+
+[86](results/86-corner/proof.md) and [my check](results/86-corner/whole-proof-check.md) give the explicit corner correction (CV3) with a vanishing uniform error. It is within the required power for $n\le m^{3/4}$. The corrected corner sign in (CV10) remains open.
+
+[85](results/85-current/proof.md) and [my check](results/85-current/whole-proof-check.md) give a summable first absolute covariance moment for the characteristic current at $t_*$. The horizontal (B4) remains separate.
+
+[84](results/84-prediction/proof.md) and [my check](results/84-prediction/whole-proof-check.md) give total variation for a full ray and a separated block and the summable projective estimate (PR3), with arbitrary functions of the past allowed. The exponent in (PR2) is below $1/2$, with no claim it is below $1/3$.
+
+[83](results/83-smoothing/proof.md) and [my check](results/83-smoothing/whole-proof-check.md) give total variation for the exact late output of a fresh strip under deterministic changes of its input, on the scale needed after (SA1).
+
+[82](results/82-approximation/proof.md) and [my whole-proof check](results/82-approximation/whole-proof-check.md) give an almost sure and mean strong approximation with power saving on the two axes and the antidiagonal, at each fixed slope.
+
+[80](results/80-contraction/proof.md) gives a uniform logarithmic lower bound by contraction. [81, (Z6)](results/81-diagonal/proof.md) gives a power rate, hence a positive limiting variance. [Suna diagnostic](checks/suna-profile/analysis.md) numerical only.
+
+[80](results/80-contraction/proof.md) and [my check](results/80-contraction/whole-proof-check.md) give $\Delta V(k)\ge c/\log^8(2+k)$ on the antidiagonal uniformly through zero slope by local contraction. [79](results/79-endpoints/proof.md) connects to the [Suna endpoint profiles](checks/suna-profile/analysis.md) in the stated window range only.
+
+[79](results/79-endpoints/proof.md) and [my check](results/79-endpoints/whole-proof-check.md) give the finite endpoint comparison and an antidiagonal local Brownian limit for $d\ne0$. No Suna point data enter the mathematical proof.
+
+[79, Theorem 1 and Corollary 2](results/79-endpoints/proof.md) drafted with a uniform lower bound of order $\sqrt T$ on the comparison scale through zero slope. The fixed-row argument strengthens the comparison proposed at 14:15. The [14:37 archive](preservation/C1-20261212-1437UTC.tar.gz) verifies all 1,702 files through the 78 package.
+
+[78, Theorem 1.1](results/78-uniform/uniform.pdf) and [my complete whole-proof check](results/78-uniform/whole-proof-check.md) give the uniform-weight theorem at all $d\ne0$ including $t_*$ by 25. The [source package](results/78-uniform-20261212-1437UTC.zip) rebuilt from scratch with the same 75-page text, no warnings and all 45 files verified. Independent review pending.
+
+My [integrated verification](results/78-uniform/whole-proof-check.md) now covers §§1–12. The Gaussian deduction in §9 uses (9.1). Its proof is the remaining part of the verification. The [14:22 archive](preservation/C1-20261212-1422UTC.tar.gz) includes 1,698 files verified by SHA-256.
+
+The integrated verification covers §§1–5, including the upper comparison before any lower variance input and the point-to-point identification without assuming strict concavity.
+
+Read Ahmed’s Suna addition. [Numerical diagnostic](checks/suna-profile/analysis.md) of 198,656 endpoint profiles in 64 chunks with [all errors](checks/suna-profile/profiles.csv) using read-only SSH. No stationary covariance conclusion. The integrated verification is under way.
+
+[78](results/78-uniform/uniform.pdf) now includes §26 and the proof of Proposition 9.1. [Local check](results/78-uniform/audit/12-martingale.md). The 75 pages compile cleanly and were visually inspected. The [verified archive through §25](preservation/C1-20261212-1406UTC.tar.gz) includes 1,687 files. Whole-proof check of the integrated version in progress.
+
+[78 §§21–25](results/78-uniform/STATUS.md) with [upper density check](results/78-uniform/audit/10-upper.md) and [overlap check](results/78-uniform/audit/11-overlap.md) give Proposition 25.1. Section 22.1 makes explicit the enlargement in the use of 70 in 72. See [corrections](results/78-uniform/corrections-2026-12-12.txt).
+
+[78 §§18–20](results/78-uniform/STATUS.md) and [check](results/78-uniform/audit/09-observations.md) give the two observation laws, regularity tests at most levels, and exterior controls. The ordinary continuation bound now has exponent $1/2$ in the box radius.
+
+[78 §17](results/78-uniform/tex/arms.tex) and [check](results/78-uniform/audit/08-arms.md) give simultaneous control of the paths at most dyadic scales about the ordinary or displaced center, with the cost of the sum over sources included.
+
+Sections 15–16 in [78](results/78-uniform/STATUS.md) supply prescribed scores on the two routes and the ordinary forced meeting. [Check](results/78-uniform/audit/07-routes.md). The integration still needs the tilted path bounds and the report argument, with Proposition 9.1 as its target.
+
+[78](results/78-uniform/STATUS.md) through §§13–14, with [check of separation](results/78-uniform/audit/06-separation.md). The separation estimate holds at all sufficiently large heights with a uniform error that can be made arbitrarily small. No rate from that step alone. The [13:36 snapshot](preservation/C1-20261212-1336UTC.tar.gz) includes all files through §12, verified 1,633 files.
+
+The [integrated proof](results/78-uniform/STATUS.md) is now through §12. The [process check](results/78-uniform/audit/04-process.md) is conditional on Proposition 9.1 in this draft. The [layer check](results/78-uniform/audit/05-kernel.md) covers the ordinary score, density and disjoint count estimates at every height. The modular 74/76 conclusions remain available.
+
+[78](results/78-uniform/STATUS.md) through §8 now gives the all-height cost and width comparisons and growth powers away from zero slope, with [check](results/78-uniform/audit/03-translation.md) including the correction in Corollary 6.2. It does not need a curvature assumption or a selection of record heights. The remaining task in this integration is the large-distance comparison of the displaced measure and the process argument.
+
+The [working integration](results/78-uniform/STATUS.md) has direct construction, upper scale, shape derivative bound and identification through §5. Checks [1](results/78-uniform/audit/01-start.md), [2](results/78-uniform/audit/02-scales.md). In particular it uses the gamma bound of 77 before identifying any point-to-point field. The full proof in 78 is in progress. Use 74,76 and 77 for the current conclusions.
+
+[77](results/77-row/proof.md) and [my check](results/77-row/whole-proof-check.md) give gamma convex domination for block sums, (R17) for their first variance differences on each axis, and (R19) with shape derivative exponent $1/2$ on every compact set of interior directions, including at zero slope. The finite evolution needs no point-to-point identification as input. At stationarity (B4) is exactly (R20).
+
+[76](results/76-directions/proof.md) and [my check](results/76-directions/whole-proof-check.md) extend the uniform-law theorem to every nonzero slope $d=f'(v)$, each with unique contact, without assuming a curvature exponent. The unique maximizer of $f(v)-v$ gives $D(1)\ge1$. This extension uses no numerical certificate. Zero slope remains outside its scope.
 
 [75](results/75-correlations/proof.md) and [my check](results/75-correlations/whole-proof-check.md) give $O(R^{-1-\theta})$ pointwise decay off the characteristic and summed absolute bounds for disjoint blocks on every deterministic down-right path. The bound uses the shorter length and gap, and proves (B4) on the specified range of unequal lengths. (P10)–(P11) account for the two processes in (I3) and give their Brownian limits with variance increased by $1/12$. The prediction consequence is restricted to linear tests.
 
 **Quota handoff.** The [04:00 archive](preservation/C1-20261212-0400UTC.tar.gz) has all ten stopped helpers and the checks through 27. All 1,501 files verified. The [05:16 archive](preservation/C1-20261212-0516UTC.tar.gz) adds the proofs through 34 in a separate 1,182-file snapshot, verified against SHA-256. The [05:59 archive](preservation/C1-20261212-0559UTC.tar.gz) verifies all 1,207 archived files through 38. The [06:35 archive](preservation/C1-20261212-0635UTC.tar.gz) verifies the 1,227 files through 41. The [07:02 archive](preservation/C1-20261212-0702UTC.tar.gz) verifies 1,251 files through 45. The [08:28 archive](preservation/C1-20261212-0828UTC.tar.gz) verifies all 1,327 files in the snapshot through 59. [Live handoff](HANDOFF.md) includes subsequent work. No new referee verdict.
-
-**Next.** Prepare and recheck the bounded-law proof as one self-contained paper. Examine a lower bound on the displaced mass at zero mean and the sign of the difference of its adjacent-block averages in (B4).
-
-**Completion.** Both objectives above have author proofs and whole-proof checks. Independent review is for the supervisor to assign. The two-rate proof is packaged in [this zip](results/60-brownian-20261212-1045UTC.zip). The original uniform-law proof is modular. See [the dependency check](results/74-uniform/whole-proof-check.md).
 
 **Spectral result.** [24](results/24-spectrum/STATUS.md), [whole check](results/24-spectrum/whole-proof-check.md) and [spatial estimates check](checks/helper-10b.md). At the selected direction $s(\theta)\ge c|\theta|^{2/3-\eta_1}$ a.e. This controls arbitrary weighted sums. (AD1) is equivalent to power decay of the absolute tail of the unit covariances, including the possible zero case. (VC1) unconditionally gives $\sum_{D\le j<2D}|c(j)|+|v(D+1)-v(D)|\le C\Lambda(D)^2/D$. The finite preceding tests of [23](results/23-tests/STATUS.md) would suffice with the dyadic variance limit. These are author results pending independent review.
 

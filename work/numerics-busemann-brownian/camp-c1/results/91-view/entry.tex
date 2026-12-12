@@ -1,0 +1,43 @@
+\documentclass[11pt,tikz,border=7pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{17314E}
+\definecolor{teal}{HTML}{006B65}
+\definecolor{rust}{HTML}{A33716}
+\begin{document}
+\begin{tikzpicture}[x=1.18cm,y=1.1cm,font=\small,text=ink,>=Latex]
+  \draw[ink!70,dashed] (-.3,-1.85) rectangle (10.3,1.85);
+  \filldraw[fill=teal!9,draw=teal!90] (4.7,-1.04) rectangle (9.6,1.04);
+  \filldraw[fill=ink!18,draw=ink!70] (5.3,-.54) rectangle (9.05,.54);
+  \foreach \x/\tag in {.2/{},1.4/{},1.9/{},3.5/{s_0},4/{-h},10/{h}}{
+     \draw[ink!37,densely dotted] (\x,-1.85)--(\x,1.85);
+     \node[below=1pt] at (\x,-1.85){$\tag$};
+  }
+  \foreach \x in {1.4,3.5}{
+    \filldraw[teal,fill=teal!30] (\x,-.22) rectangle (\x+.5,.22);
+  }
+  \draw[very thick,rust] (3.5,-.39)--(3.5,.39);
+  \draw[thick,ink] (.2,-.68)--(.48,-.35)--(.82,-.41)--(1.2,-.12)--(1.4,-.08)--(1.7,.04)--(1.9,.02);
+  \fill[ink] (1.9,.02) circle(2.6pt);
+  \foreach \y in {-.18,0,.18}{
+    \draw[thick,ink] (1.9,.02)--(2.45,.17)--(2.7,.12)--(3.1,\y)--(3.5,\y);
+  }
+  \draw[very thick,teal] (3.5,.18)--(3.87,-.06)--(4,-.02)--(4.32,.66)--(4.55,1.21)--(5.1,1.37)--(5.63,1.26)--(6.1,1.04);
+  \draw[very thick,teal] (6.1,1.04)--(6.4,.69)--(6.83,.47)--(7.1,.17)--(7.69,-.08);
+  \fill[teal] (7.69,-.08) circle(2.6pt);
+  \fill[rust] (6.1,1.04) circle(2.8pt);
+  \node[above right=2pt,rust] at (6.1,1.04){$P$};
+  \node[below right=1pt] at (7.69,-.08){$z$};
+  \node at (8.6,.29){$H^-$};
+  \node at (9.18,.76){$H^+$};
+  \node[rust,below=2pt] at (3.5,-.39){$J_0$};
+  \node[teal,align=center,fill=white] at (1.26,1.15){First reward};
+  \draw[teal,->] (1.44,.9)--(1.65,.27);
+  \node[teal,align=center,fill=white] at (3.64,1.36){Second\\reward};
+  \draw[teal,->] (3.7,.89)--(3.75,.27);
+  \node[align=center,fill=white] at (2.02,-1.25){Common ancestor};
+  \draw[ink,->] (1.94,-.98)--(1.9,-.09);
+  \draw[->,ink] (6.7,-1.48)--(8.75,-1.48) node[right]{time};
+\end{tikzpicture}
+\end{document}

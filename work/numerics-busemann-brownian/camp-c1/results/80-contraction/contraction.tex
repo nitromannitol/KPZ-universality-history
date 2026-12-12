@@ -1,0 +1,52 @@
+\documentclass[11pt,tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{18354D}
+\definecolor{teal}{HTML}{00766D}
+\definecolor{rust}{HTML}{A33716}
+\begin{document}
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,>=Latex,font=\small,text=ink]
+\node at (1.76,4.25) {\bfseries Two-coordinate motion};
+\node at (7.87,4.25) {\bfseries Displaced layer};
+\fill[teal!12] (1,0)--(3.6,0)--(3.6,2.6)--cycle;
+\draw[ink!40,dashed] (0,2.6)--(3.6,2.6);
+\draw[ink!40,dashed] (1,0)--(1,2.6);
+\draw[ink,->] (0,0)--(4.05,0)node[right]{$X$};
+\draw[ink,->] (0,-.15)--(0,3.5)node[above]{$Y$};
+\draw[teal,very thick,->] (0,0)--(1,0)--(3.56,2.56);
+\draw[rust,very thick,->] (1,0)--(3.6,0)--(3.6,2.56);
+\node[below] at (0,0) {$p+B$};
+\node[below] at (1,0) {$q$};
+\node[below] at (3.6,0) {$q+B$};
+\node[left] at (0,0) {$q$};
+\node[left] at (0,2.6) {$q+B$};
+\node[teal] at (2.79,.75) {$\beta<\alpha$};
+\begin{scope}[shift={(6.2,1.47)}]
+\foreach \i in {0,...,3} {
+ \draw[ink!25] (\i-.5,-1.2)--(\i,0)--(\i+.5,-1.2);
+ \draw[ink!25] (\i,1.2)--(\i+.5,2.4)--(\i+1,1.2);
+ \ifnum\i<3\draw[ink!40] (\i,0)--(\i+1,0);\fi
+}
+\draw[ink!40] (0,0)--(0,1.2)--(1,0)--(1,1.2)--(2,0);
+\draw[ink!40] (1,0)--(2,1.2)--(2,0)--(3,1.2)--(3,0);
+\draw[teal,very thick] (1,1.2)--(2,0)--(1,0)--(.5,-1.2);
+\draw[teal,very thick] (2,1.2)--(2.5,2.4);
+\foreach \i in {0,...,3} {
+ \fill[ink] (\i-.5,-1.2) circle (1.55pt);
+ \fill[ink] (\i,0) circle (1.75pt);
+ \fill[ink] (\i,1.2) circle (1.75pt);
+ \fill[ink] (\i+.5,2.4) circle (1.55pt);
+}
+\fill[ink] (4,1.2) circle (1.55pt);
+\fill[ink] (3.5,-1.2) circle (1.55pt);
+\draw[ink!25] (3,0)--(3.5,-1.2);
+\draw[ink!25] (3,0)--(4,1.2);
+\foreach \i in {1,2} {\fill[rust] (\i,1.2) circle (3.3pt);}
+\node[above=4pt,rust,fill=white,inner sep=1pt] at (1,1.2) {$x$};
+\node[above=4pt,rust,fill=white,inner sep=1pt,xshift=-2pt] at (2,1.2) {$x+1$};
+\node[below right=1.5pt,fill=white,inner sep=1pt] at (1,0) {$p$};
+\node[below right=1.5pt,fill=white,inner sep=1pt] at (2,0) {$q$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

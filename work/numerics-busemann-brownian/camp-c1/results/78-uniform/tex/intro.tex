@@ -1,0 +1,72 @@
+\section{Limits of the axis processes}\label{sec:axis}
+
+Take independent weights $\omega_x$, uniform on $[0,1]$, at the vertices of $\Z^2$. For $x\leq y$ coordinatewise let $L(x,y)$ be the maximum weight of a path from $x$ to $y$ taking steps $e_1,e_2$ and omitting the terminal vertex $y$. Write $g$ for the shape, $f(v):=g(v,1-v)$ and $m_0:=1/2$ for the weight mean.
+
+For a fixed interior direction $\xi=(v,1-v)$, $0<v<1$, use the gradient $\mu=\nabla g(\xi)$, the difference $d=\mu_1-\mu_2=f'(v)$ and the point-to-point Busemann function
+\begin{equation}\label{eq:buse}
+ B(x,y)=\lim_{n\to\infty}\big(L(x,z_n)-L(y,z_n)\big)
+ \quad\text{when}\quad
+ |z_n|_1\to\infty,\quad z_n/|z_n|_1\to\xi\,.
+\end{equation}
+Their existence is part of the result. For $j=1,2$ and integers $k\geq0$ let $S_j(k):=B(0,k e_j)-\mu_j k$ and $V_j(k):=\Var S_j(k)$. We write $X\cx Y$ for the convex order $\E\phi(X)\leq \E\phi(Y)$ for every real convex function $\phi$ on $\R$. Let $\Gamma(k,p)$ denote the law of a sum of $k$ independent exponentials of mean $p$ each.
+
+\begin{theorem}\label{thm:main}
+The function $f$ is continuously differentiable on $(0,1)$ with locally $1/2$-H\"older derivative. For each deterministic interior direction $\xi$ the limit \eqref{eq:buse} exists almost surely simultaneously for all the indicated sequences and all $x,y\in\Z^2$. For $j=1,2$ and integers $k\geq1$,
+\begin{equation}\label{eq:main-gamma}
+ B(0,k e_j)\cx\Gamma(k,\mu_j)\,,\qquad
+ \E B(0,k e_j)=k\mu_j\,,\qquad V_j(k)-V_j(k-1)\leq\mu_j^2\,.
+\end{equation}
+For each $d\ne0$ the maximum of $f(v)-dv$ on $[0,1]$ occurs at a unique $v=v(d)$. At this direction there is a finite number $D(d)\geq d^2$ such that for
+\begin{equation}\label{eq:rates}
+ \sigma_1^2=(1-v)D(d)\,,\qquad \sigma_2^2=vD(d)\,,
+\end{equation}
+the joint limit in $D([0,1],\R^2)$ with the Skorokhod $J_1$ topology is
+\begin{equation}\label{eq:fclt}
+ \left(\frac{S_1(\lfloor nt\rfloor)}{\sqrt n},\frac{S_2(\lfloor nt\rfloor)}{\sqrt n}\right)_{0\leq t\leq1}
+ \distto (\sigma_1 W_1(t),\sigma_2 W_2(t))_{0\leq t\leq1}\,,
+\end{equation}
+where $W_1,W_2$ are independent standard Brownian motions. For each compact $K\subset\R\setminus\{0\}$ there are $C(K)<\infty$ and $\eta(K)>0$ such that for $d\in K$, $j=1,2$ and all integers $m,n\geq1$,
+\begin{align}
+ |V_j(n)-\sigma_j^2 n|&\leq C(K)n^{1-\eta(K)}\,,\label{eq:main-var}\\
+ |\Cov(S_j(m),S_j(m+n)-S_j(m))|&\leq C(K)(m+n)^{1-\eta(K)}\,.\label{eq:main-ad}
+\end{align}
+The functions $v(d)$ and $D(d)$ are locally H\"older on $\R\setminus\{0\}$.
+\end{theorem}
+
+For example choose $d=1$. The maximizer gives an interior direction outside every closed linear segment of positive length, with $\sigma_1^2\geq1-v(1)>0$. Uniform weights lie outside the affine exponential and geometric families. They have sixth moment $1/7$ and no atom at the top of the support. Counting at most $2^n$ paths of length $n$ gives the lower bound $1/2$ for the directed site percolation threshold. The two outgoing Busemann increments are dependent, as we verify after identifying the limit.
+
+Differentiability follows also from \citet[Theorem~2.1]{JRS} since the weights are nonconstant, nonnegative and bounded, satisfying (A1)--(A3) there. Under their assumption (2.1), here given by the lower bound, positive variance and finite moments, \citet[Theorem~3.1(i), (3.1), (3.2) and (3.4)]{GRS} give existence and means for \eqref{eq:buse} at each fixed exposed differentiability point. We prove these assertions directly as part of the quantitative argument. The other conclusions of Theorem~\ref{thm:main} are proved below, including the positive variance and Brownian limit away from the zero slope. We leave open the zero-slope limit.
+
+\subsection{Outline}
+Two translations of the height field give inequalities in opposite directions. For one row of the field we move the heights to the values at the next sites, in increasing site order. The integral along this path compares sums of the increments to gamma variables. On an antidiagonal the same construction gives the lower bound $d^2 k$ for the variance over $k$ sites. In each case the error in transporting an integral through one layer is a signed area. The sign follows from a two-variable calculation with the weights and noncrossing of maximizing paths.
+
+The antidiagonal formula retains information beyond the variance. The extra term is a positive measure on arrays with a single altered update at the last common part of two paths. Its mass, at separation $k$, gives the correction to the first difference of the variance. We prove that this mass has a limit at a power rate, even when tested against smooth functions of large-scale height differences. The resulting integration by parts identity determines all the Gaussian limits.
+
+For this comparison we derive the scales of cost and transverse displacement from the two translation estimates. We reveal the environment outside successively smaller boxes near the meeting of two paths. At many scales two different revelations have continuations with a common test for the altered update. To obtain this overlap we prescribe the routes taken by the maximizing paths and match one real height difference. A martingale estimate then forces the ratios of the two measures observed on the larger boxes to be nearly constant. This estimate is where the power rate enters.
+
+\subsection{The shape}
+For clarity we give the shape argument for these weights. We use the terminal convention of \citet[(2.2)--(2.4)]{JRS}. There is a deterministic finite, concave, positively homogeneous $g$ on the closed quadrant, continuous up to its boundary, such that almost surely for every $x\in\Z^2$,
+\begin{equation*}
+ \lim_{n\to\infty}
+ \max_{y\in\Z_+^2,\ |y|_1=n}\frac{|L(x,x+y)-g(y)|}{n}=0\,.
+\end{equation*}
+The convergence for each starting vertex also holds in first norm, and $\E L(0,y)\leq g(y)$ on integer displacements.
+
+Indeed superadditivity gives $g(y)=\lim_{k\to\infty}\E L(0,ky)/k=\sup_{k\geq1}\E L(0,ky)/k$ at integer $y$. The bound by one on every weight gives finiteness. Integer homogeneity follows by passage to subsequences, and $g(y+z)\geq g(y)+g(z)$ follows by concatenating paths through $ky$ to $k(y+z)$. Thus $g$ extends by homogeneity to rational points and is concave there. On the unit segment its slopes between rational points are bounded on each compact interior subinterval by comparison with secants to the endpoints, giving the continuous extension there. At the axes the value per step is $m_0$. For rational $t\in(0,1)$ there are at most $\exp(n H(t))$ paths ending at $(nt,n(1-t))$ for integer $nt$, with $H(t)=-t\log t-(1-t)\log(1-t)$ by the binomial theorem. Jensen's inequality applied to the exponential with $M(\theta)=(e^\theta-1)/\theta$ and $\theta>0$ gives
+\begin{equation*}
+ m_0\leq g(t,1-t)\leq\frac{H(t)+\log M(\theta)}{\theta}\,.
+\end{equation*}
+Taking $t$ to either boundary and then $\theta$ to zero proves continuity there.
+
+For a fixed endpoint at distance $n$ the value, as a function of the independent layers $z_1+z_2=j$, changes by at most one on replacing a single layer. The bounded differences inequality gives probability at most $2\exp(-2\epsilon^2 n)$ of a deviation from its mean of at least $\epsilon n$ for every $\epsilon>0$. This proves almost sure convergence on all integer rays simultaneously. For fixed integer $K\geq2$ bracket every displacement of length $n$ coordinatewise by multiples of $\lfloor n/K\rfloor$ of vectors with coordinates in $\{0,\ldots,2K+1\}$, using the nearest lower and upper multiples. Nonnegative weights make $L$ increasing in its endpoint. Use continuity of $g$ on compact sets, taking $n$ and then $K$ to infinity, for the uniform convergence. Translation and countability give all starting vertices, and boundedness after division by length gives uniform integrability.
+
+\subsection{Supporting planes and recovering fields}
+The two extreme paths to $(n,1)$ have $n$ independent weights each apart from the common start, with disjoint interiors. Their expected maximum exceeds $m_0(n+1)$ by half the mean absolute difference of the interior sums. The central limit theorem bounds this gain below by $c\sqrt n$ for large $n$. Consequently $g(n,1)\geq m_0(n+1)+c\sqrt n$. By testing near both axes, each coefficient of every supporting plane at an interior point is strictly greater than $m_0$. Likewise both endpoints are excluded when maximizing $f(v)-dv$ for each fixed finite $d$. The gain of order $1/\sqrt n$ exceeds the change of order $1/n$ in the linear term.
+
+Put $G(x)=g(x,1)$ for $x\geq0$. For each real label $p>m_0$ set $q(p)=\max_{x\geq0}\{G(x)-px\}$ and call a maximizing $x$ a \textbf{contact}. Contacts form a nonempty compact interval inside $(0,\infty)$ since $G(x)/x\to m_0$ at infinity and $G(1/n)\geq m_0(1+1/n)+c/\sqrt n$ for large $n$ by reflection. These bounds are uniform over compact label intervals, so $q$ is continuous. At a contact $\rho$, the vector $(p,q(p))$ defines a supporting plane by homogeneity.
+
+A \textbf{recovering field} at $p$ consists of the weights and a stationary integrable additive cocycle $C(x,y)$ of means $(p,q(p))$ with
+\begin{equation}\label{eq:recovery}
+ \min\{C(x,x+\eone),C(x,x+\etwo)\}=\omega_x\,.
+\end{equation}
+Stationarity refers to joint translations, and additivity means $C(x,z)=C(x,y)+C(y,z)$. These properties give $C(x,y)\geq L(x,y)$ when $x\leq y$. Starting from each vertex we can follow a \textbf{recovering path}, choosing at every step an edge of cost $\omega$ at its initial vertex, taking the horizontal one in a tie. On all portions equality holds with the passage value. We first construct such fields with control on their horizontal increments. We identify them with \eqref{eq:buse} after the first scale estimates.

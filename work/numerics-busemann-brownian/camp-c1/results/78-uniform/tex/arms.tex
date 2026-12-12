@@ -1,0 +1,134 @@
+\section{Paths near a selected vertex}\label{sec:arms}
+
+We need bounds near a point that can be selected using the entire array. Let $n$ be a large integer, $N=\lfloor\log_2 n\rfloor$, and fix
+\begin{equation*}
+ 0<\gamma<\lambda/8
+\end{equation*}
+with $\lambda$ from \eqref{eq:bands}. In this section write $T_m=2^m$, $W_m=w_{T_m}$ and $R_m=W_m/T_m$. At a vertex $O=(i_*,t_*)$ read a path either forward or backward from $O$, with orientation $e=1$ or $-1$. Its deviation at distance $s$ is
+\begin{equation*}
+ X(s)=e(\pi(t_*+es)-i_*)-vs\,.
+\end{equation*}
+
+\begin{prop}\label{pr:arms}
+For each $K>1$, $D>0$ and $\eps>0$, there are $C<\infty$ and $\kappa>0$ such that except with probability $C n^{-D}$ the following holds at every $O$ in $[-n^K,n^K]^2$. For all but $\eps N$ of the integers $0\leq r\leq\gamma N/2$, every geodesic of either orientation starting at $O$, of length $\tau$ with
+\begin{equation}\label{eq:distant}
+ n/4\leq\tau\leq n^K\,,\qquad
+ \max_{\tau/16\leq s\leq\tau}|X(s)|\leq \tau n^{-\gamma}\,,
+\end{equation}
+satisfies
+\begin{equation}\label{eq:arm}
+ |X(s)|\leq C W_r\left(\frac{1+s}{T_r}\right)^\kappa\qquad (0\leq s\leq 8T_r)\,.
+\end{equation}
+\end{prop}
+
+The proof compares the path on successive annuli with geodesics in a range of other directions. A sufficiently large slope has to persist to the distant part of the path, where \eqref{eq:distant} excludes it. We allow a larger transverse range on the annuli where more comparisons are available.
+
+\subsection{The crossing test}
+Fix $O$ and a number $J\geq1$. For a sign $\sigma=\pm1$, an index $j\geq j_0$ and $l=m-j\geq1$ use
+\begin{equation*}
+ q_l=(1+2^{-\alpha l})R_j\,,\qquad
+ d_l=c_0\,2^{-\alpha l}R_j\,,\qquad p_l=q_l+d_l\,,
+\end{equation*}
+with $0<\alpha<\lambda/2$ and $0<c_0<(1-2^{-\alpha})/4$. Thus $q_l-d_l>p_{l+1}$. The fraction $v+\sigma q_l$ is attained by a label in a slightly enlarged compact set off zero slope for $j_0$ sufficiently large. Indeed \eqref{eq:bands} gives $R_j\to0$, and the continuous derivative, strict contact and compactness allow both changes of fraction. By Lemma~\ref{le:tilt} with $t=T_j$ and $x\leq2$, the new width at $T_j$ is comparable to $W_j$.
+
+For each $m\geq1$ there is a positive integer $U_m$ using only layers at distance between $T_m/2$ and $4T_m$ from $O$, with
+\begin{equation}\label{eq:cross-tail}
+ \Prob(U_m>L)\leq C\exp(-c\,2^{\theta L})\qquad(L\geq1)\,.
+\end{equation}
+It has the following property for every $j\geq j_0$ with $l=m-j\geq U_m$. Put $h=T_m$. Consider a geodesic segment in either orientation, with deviations measured from $O$, running from $u$ to $4h$. For
+\begin{equation*}
+ h/2\leq u<r'\leq2h\,,\qquad r'\geq h\,,\quad r'-u\geq h/2\,,\qquad
+ |X(r')|\leq 2^{Jl}W_m\,,
+\end{equation*}
+one has for both signs
+\begin{equation}\label{eq:cross}
+ \sigma\frac{X(r')-X(u)}{r'-u}\geq p_l
+ \quad\Longrightarrow\quad
+ \sigma\frac{X(4h)-X(r')}{4h-r'}>q_l-d_l\,.
+\end{equation}
+
+To construct the test, in signed position $\sigma X$ require a geodesic from $h/2$ to $4h$ within $d_l h/32$ of the line $z+q_l s$, for each $z$ on a mesh of spacing $d_l h/32$ covering $|z|\leq 2^{Jl} W_m+5h R_j$ with one extra step on each side. There are at most $C 2^{C(J)l}$ such lines, since $W_m\leq C hR_j$ by \eqref{eq:bands}. For each line use a recovering path with the new fraction starting nearest to the line on the first cut, extending the array as needed. In oriented coordinates the environment still has independent uniform weights. Counting the other endpoint leaves optimality between fixed endpoints unchanged. By \eqref{eq:recover-path} through row $4h$ the deviation has \eqref{eq:se} in units of the new width there, since the line displacement in station coordinates is $1/(1+\widetilde\rho)$ times the row displacement from the line of slope $\widetilde\rho$ at the new label. This width is at most $C 2^{-\lambda l}hR_j$ by \eqref{eq:bands}. Since $hR_j=2^l W_j$, rounding is absorbed for large $l$. Failure of a single test costs at most $C\exp(-c 2^{\theta l})$. Only the existence of each finite geodesic enters the test. Set $U_m$ above all failed indices $l$ for both orientations and signs, using a fixed lower cutoff. A union bound gives \eqref{eq:cross-tail}. Set $U_0=1$. For fixed $O$ the variables in each residue class modulo five are independent.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=0.82cm,>=Stealth,font=\small]
+ \draw[->,ink] (-.35,0)--(7.8,0) node[right]{$s$};
+ \draw[->,ink] (0,-.15)--(0,3.46) node[above]{$\sigma X$};
+ \foreach \x/\s in {1/u,3/{r'},7/{4h}}{
+   \draw[densely dotted,ink!65] (\x,0)--(\x,3.3);
+   \node[below] at (\x,0) {$\s$};
+ }
+ \fill[teal!14] (.38,.77)--(7,2.76)--(7,3.24)--(.38,1.25)--cycle;
+ \draw[teal,dashed] (.38,1.01)--(7,3) node[right]{$z+q_l s$};
+ \draw[teal,very thick] (.38,.96)--(1.54,1.23)--(2.7,1.83)--(4.25,2.07)--(5.5,2.68)--(7,2.94);
+ \draw[rust,very thick] (1,.44)--(1.54,.94)--(2.7,2.3)--(3,2.67)--(4.25,2.4)--(5.5,2.54)--(7,2.06);
+ \foreach \x/\y in {1/.44,3/2.67,7/2.06} \fill[rust] (\x,\y) circle (1.8pt);
+\end{tikzpicture}
+\caption{A failure of \eqref{eq:cross} would force the path in red to meet a comparison geodesic twice with different positions at $r'$.}\label{fig:cross}
+\end{figure}
+
+If \eqref{eq:cross} fails, choose a mesh line lying between $d_l h/8$ and $d_l h/4$ below the given path at $r'$. At $u$ the path lies at least $d_l h/4$ below the line, and this also holds at $4h$. Thus it has to meet the comparison path twice with strict separation between the meetings, as in Figure~\ref{fig:cross}. Unit steps prevent crossing without meeting. This contradicts uniqueness.
+
+\subsection{Propagation of the slope}
+Let $m_c=\lfloor\gamma N\rfloor$, $m_*=\max\{m:4T_m\leq\tau\}$ and for a path as in \eqref{eq:distant} put
+\begin{equation*}
+ b_m=\log_2\left(1+\max_{0\leq s\leq 2T_m}|X(s)|/W_m\right)\qquad(0\leq m\leq m_*)\,.
+\end{equation*}
+In particular $b_m\leq m+C$ and $m_*>m_c$ for large $n$. For $\beta=1/J$ and $0\leq m\leq m_c$ set
+\begin{equation*}
+ z_m=j_0+2+\left\lceil\max_{m\leq p\leq m_*}
+              \{U_p+\beta b_p-(p-m)\}\right\rceil,\qquad j=(m-z_m)^+\,.
+\end{equation*}
+If $j\geq j_0$, then $p-j\geq U_p+\beta b_p$ for $m\leq p\leq m_*$. Thus the position condition at $r'$ holds on each such annulus. If two times in $[T_m,2T_m]$ at distance at least $T_m/2$ have absolute secant slope of $X$ greater than $3R_j$, then choose its sign and apply \eqref{eq:cross}. The resulting interval $[r',4T_m]$ satisfies the time conditions for the next annulus. Since $q_l-d_l>p_{l+1}$ we can iterate with $j$ fixed. This gives a slope at least $R_j$ in absolute value on an interval in $[T_{m_*}/2,2T_{m_*}]$ of length at least $T_{m_*}/2$. But $T_{m_*}>\tau/8$, so \eqref{eq:distant} bounds the slope by $32n^{-\gamma}$. This contradicts $R_j\geq c\,2^{-j/2}\geq c n^{-\gamma/2}$ from \eqref{eq:upper}.
+
+Every time in $[T_m,2T_m]$ has distance at least $T_m/2$ from an endpoint. Comparing to that endpoint and comparing the two endpoints gives
+\begin{equation*}
+ \operatorname{osc}_{[T_m,2T_m]} X\leq C T_m R_j\leq C W_m\,2^{z_m}
+\end{equation*}
+by \eqref{eq:bands}. For $j<j_0$ the first bound follows from the deterministic step sizes with a larger constant. Summing these bounds and including the first step gives, by $W_m/W_p\leq C 2^{-\lambda(p-m)}$ for $m\leq p$,
+\begin{equation}\label{eq:absorb}
+ b_p\leq C+\max_{0\leq m\leq p}\{z_m-(\lambda/2)(p-m)\}
+ \qquad(0\leq p\leq m_c)\,.
+\end{equation}
+
+\subsection{Counting exceptional indices}
+Take $5\xi<\lambda/2$, $\xi>0$, and $J$ so large that $\beta<\xi/4$. For $0\leq r\leq\gamma N/2$ let
+\begin{align*}
+ U_r^*&=\max_{0\leq p\leq\lceil K\log_2 n\rceil}(U_p-\xi|p-r|)^+\,,\\
+ B_r^*&=\max_{0\leq p\leq m_c}(b_p-5\xi|p-r|)^+\,.
+\end{align*}
+For $m\leq p\leq m_c$, the expression inside the maximum defining $z_m$ is at most $U_r^*+\beta B_r^*+2\xi|m-r|$ by the triangle inequality. For $p>m_c$ the same holds up to a constant since $p\geq2r$, $b_p\leq 2|p-r|+C$ and $\xi+2\beta\leq2\xi$. Insert this bound in \eqref{eq:absorb}, using $2\xi<\lambda/2$, to obtain
+\begin{equation*}
+ B_r^*\leq C+U_r^*+\beta B_r^*\,,\qquad B_r^*\leq C(1+U_r^*)\,.
+\end{equation*}
+The number of indices where $U_r^*>M$ is bounded by
+\begin{equation*}
+ \sum_{p=0}^{\lceil K\log_2 n\rceil}
+       \ind_{\{U_p>M\}}\left(1+2(U_p-M)/\xi\right)\,.
+\end{equation*}
+For every fixed positive parameter the exponential moments of the summands tend uniformly to one as $M\to\infty$ by \eqref{eq:cross-tail}. If the sum exceeds $\eps N$, then some residue class modulo five contributes at least $\eps N/5$. Apply exponential Markov within that class, choosing first the parameter for decay faster than $n^{-D-2K-2}$ and then $M$ large enough for this decay after multiplying the moments. Sum over the classes and the possible $O$. For the remaining $r$, take $p$ such that $T_p\leq s\leq2T_p$ when $s\geq1$, using $p\leq r+2$. We have $2^{b_p}\leq C2^{5\xi|p-r|}$ and $W_p/W_r\leq C 2^{-\lambda(r-p)}$. This proves \eqref{eq:arm} with $\kappa=\lambda/2$ and finishes Proposition~\ref{pr:arms}.
+
+\subsection{Ordinary and displaced paths}
+For $n\leq k\leq n^2$ let the two terminals be $F=(0,0)$ and $G=(k,0)$. In the ordinary experiment follow their maximizing parents backward to their first common vertex, the \textbf{meeting}. This is finite by \eqref{eq:age}. In the displaced experiment at a \textbf{source} $O=(x,-s)$ use the update \eqref{eq:displaced} with the two variables equal to the ordinary weights $W_x(-s),W_{x+1}(-s)$. Write $H^O$ for the resulting profile process, with the same pin as the ordinary one before the change. The parents of child $r\leq x$ in this update are $r,r+1$. In particular the two children $x,x+1$ have the same two possible parents. Call the source \textbf{successful} if $F,G$ use the respective children. The weighted sum of these experiments with the factor $K$ of \eqref{eq:displaced-mass} on success gives exactly $\cD_{0k}$ on the output. The underlying array has the ordinary law.
+
+The parents are almost surely uniquely chosen for every site and every experiment, since differences of heights in a layer have continuous distributions by the independent weights there. Across the displaced transition the two children with the same choices use the same parent. All maximizing parents are ordered. We will also use order for paths between deterministic cuts using only ordinary steps.
+
+\begin{cor}\label{co:arms}
+Fix $K_0>4$, $D>0$ and $\eps>0$. Consider meetings and successful sources of age at most $n^{K_0}$. Use the two paths from the meeting or the two children to the corresponding terminals, and backward ordinary recovering paths for $n$ layers from the meeting or from each of the two possible parents of the children. Except with ordinary probability $C n^{-D}$, in every such experiment \eqref{eq:arm} holds simultaneously on these paths from their respective starting points for all but $\eps N$ of the indices in Proposition~\ref{pr:arms}. Failure has total displaced mass at most $C n^{-D}$ in the same age range.
+\end{cor}
+
+\begin{proof}
+All paths in the statement are ordinary geodesics between their endpoints. Their lengths are at least $n/4$ for large $n$ by the speed bound of one, which gives minimum ages $k$ and $k-1$. We may take polynomially many unions in a box of radius $n^{K_0+2}$ by using arbitrary inverse powers in the error estimates.
+
+First the change at the displaced layer is at most $C\log n$ in the box, since the maxima of adjacent pairs differ by at most the largest neighboring height difference, controlled by \eqref{eq:axis-max}. Subsequent maxima preserve this upper bound in the relevant cones. Thus a selected path of length $\tau$ to a terminal, starting at the displaced layer, has ordinary weight plus ordinary starting height within $C\log n$ of the ordinary terminal height. The ordinary paths, including the backward paths viewed in increasing time, give equality.
+
+Let $Y$ be the largest station distance along such a path from the line of fraction $v$ through its later endpoint, and $y\leq Y$ the distance at its earlier endpoint. With $A=A_\tau$ and $W=w_\tau$, \eqref{eq:piece} centered at the later endpoint gives
+\begin{equation*}
+ R(\pi)\leq A\big(C(\log n)^P-cY/W\big)\,.
+\end{equation*}
+Pin the earlier layer at the station nearest that line. The centered ordinary height increment from the pin to the later endpoint has \eqref{eq:se} in units of $A$ by \eqref{eq:recover-path} and \eqref{eq:match}, using the axis bound for rounding. From the pin to the starting station the centered height is bounded by $C\log n\sqrt{1+y}$ by \eqref{eq:axis-max}. Therefore
+\begin{equation*}
+ R(\pi)\geq -C A(\log n)^P-C\log n\sqrt{1+y}\,.
+\end{equation*}
+These comparisons hold simultaneously outside the allowed exceptional probability. Since $A\asymp\sqrt W$, they imply $Y\leq C W(\log n)^{P'}$. By \eqref{eq:bands}, $2Y\leq\tau n^{-\gamma}$ for large $n$. Measuring from either endpoint gives \eqref{eq:distant}. Apply Proposition~\ref{pr:arms} with $K=K_0+2$ and loss fraction $\eps/4$. There are at most polynomially many sources, so using a larger initial failure exponent also bounds the weighted sum.
+\end{proof}

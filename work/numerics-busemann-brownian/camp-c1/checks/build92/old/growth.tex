@@ -1,0 +1,59 @@
+\section{Growth and low passage scores}\label{sec:growth}
+
+We next bound the change of width between heights. The simultaneous bound on free scores will be used to control the number of disjoint paths.
+
+\begin{prop}\label{pr:growth}
+There is $\eta>0$ such that uniformly on each compact set specified after Proposition~\ref{pr:identity},
+\begin{equation}\label{eq:growth}
+ c(N/m)^\eta\leq w_N/w_m\leq C N/m\quad(N\geq m\geq1)\,,\qquad
+ w_m\geq c\sqrt m\,.
+\end{equation}
+For fixed $R,F>0$ there exists $\beta(R,F)>0$ such that at all sufficiently large $m$ and every interval $J$ of at most $R w_m$ consecutive starts,
+\begin{equation}\label{eq:low}
+ \Prob\{\max_{i\in J} U_i^m\leq-F A_m\}\geq\beta(R,F)\,.
+\end{equation}
+\end{prop}
+
+By \eqref{eq:Aprior} and \eqref{eq:concat}, $c A_m\leq A_N\leq C(N/m)A_m$ for $N\geq m$, rounding $N$ up to a multiple of $m$. The length function satisfies $\ell_p(Ht)\leq H\ell_p(t)$ for $H\geq1$ by convexity towards a contact. Hence \eqref{eq:length} and \eqref{eq:match} give
+\begin{equation}\label{eq:prewidth}
+ c w_m\leq w_N\leq C(N/m)w_m\,,\qquad
+ A_N\leq C\sqrt{N/m}\, A_m\,.
+\end{equation}
+Also $w_m\geq c\sqrt m$ by \eqref{eq:upper}. For each sufficiently small fixed $\delta>0$ and all sufficiently large $m$ we can choose a dyadic $s\leq m/2$ with
+\begin{equation}\label{eq:tune}
+ \delta A_m\leq A_s\leq4\delta A_m\,,\qquad
+ w_s\asymp\delta^2 w_m\,,\qquad s\geq c\delta^2 m\,.
+\end{equation}
+Indeed take the first dyadic height reaching the lower threshold. The largest dyadic at most $m/2$ reaches it by \eqref{eq:prewidth} and height one does not for large $m$. Use doubling in \eqref{eq:concat} and \eqref{eq:prewidth}.
+
+\subsection{An earlier low event}
+First we show that one of $l=s,m$ has $d_l\geq c A_m$ for a suitable fixed choice of $\delta$ in \eqref{eq:tune}. The estimate \eqref{eq:med-full} applies at every label, since it uses only the free endpoint bound from \eqref{eq:tube}, \eqref{eq:lefttail} and \eqref{eq:length}, and rotation and crossing. Cover its starts by $C_\delta$ intervals of at most $w_s$ columns. To each interval prepend $s$ independent rows from a point whose displacements to the interval all have cost at most $2A_s$. Given the original rows connect to their maximizing start in the interval, with expected negative part at most $3A_s$. Consequently the probability that its maximum exceeds $8 A_s+u$ is at most $2d_{m+s}/u$. Take $u=C'_\delta d_{m+s}$ so the union of these events has probability at most $1/32$. Applying \eqref{eq:fixed-cost} to \eqref{eq:med-full} gives
+\begin{equation*}
+ A_m\leq C(d_m+A_s)+C''_\delta d_{m+s}
+       \leq C(d_m+A_s)+2C''_\delta(d_m+d_s)\,,
+\end{equation*}
+by \eqref{eq:concat}. The coefficient of $A_s$ is independent of $\delta$. Choose $\delta$ so that $4C\delta<1/2$ and absorb this term.
+
+The resulting $l$ satisfies $c m\leq l\leq m$, $A_l\asymp A_m$ and $w_l\asymp w_m$. By \eqref{eq:lefttail} and the lower probability following it, for some fixed $\gamma,\tau>0$ one has $\Prob(U_0^l\leq-2\gamma A_m)\geq2\tau$. Apply \eqref{eq:tune} at $l$ with a further small fixed parameter to obtain $u\leq l/2$ with $w_u\geq c w_m$ and $3 A_u\leq \tau\gamma A_m$. Set $h=l-u$. For an interval of at most $w_u$ starts at height $h$, prepend $u$ rows as above. The connection to the maximizing start falls below $-\gamma A_m$ with probability at most $\tau$. Intersecting with the low event at height $l$ from the earlier fixed start shows that with probability at least $\tau$ the whole interval has maximum at most $-\gamma A_m$ at height $h$. Covering with such intervals and applying positive association for decreasing events gives, for every fixed $R>0$,
+\begin{equation}\label{eq:earlier}
+ c m\leq h\leq m\,,\qquad
+ \Prob\{\max_{i\in J}U_i^h\leq-\gamma A_m\}\geq\tau_R>0
+ \quad(\#J\leq R w_m)\,,
+\end{equation}
+where $J$ is an interval of starts. The height $h$ and $\gamma$ do not depend on $R$. For decreasing events involving unrestricted endpoints use limits of finite tests.
+
+\subsection{A lower power for width growth}
+Suppose along a sequence $N/m\to\infty$ but $A_N/A_m\leq H$ for some finite $H$. Then $m\to\infty$ by \eqref{eq:match} and \eqref{eq:Aprior} and $w_N\leq C_H w_m$ by \eqref{eq:match}. By \eqref{eq:tube} and \eqref{eq:lefttail}, with probability at least $3/4$ the free maximizing path through $N$ rows from zero has score at least $-R A_N$ and stays within $R w_N$ of $x=\rho r$ in row $r$, with $R$ large and fixed. Enlarge $R$ by a constant to include the final entrance.
+
+Divide the $N$ rows into complete consecutive groups of $B$ slabs of the height $h$ from \eqref{eq:earlier}, leaving the remainder unused. Here $B$ is a fixed integer chosen below. Call a group bad if in each of its slabs all free scores from starts in the stated tube are at most $-\gamma A_m$. By \eqref{eq:earlier} this occurs with probability bounded below uniformly for fixed $H,R,B$, since each entrance row uses at most $C_{H,R}w_m$ starts. These events are independent across groups.
+
+On the specified maximizing path event, for each bad group the score of the path outside the group is at least $z A_N$, where $z=B\gamma/H-R$. Bound the exterior score by the free maximum from zero in the earlier rows plus the maximum of the free scores in the later rows from starts in the tube, taking zero for an empty part. This upper bound is independent of the bad group event. By \eqref{eq:tube} at height $N$ with a bounded cover of the permitted starts, its probability of reaching $z A_N$ is at most $C_R e^{-c z}$ for $z>0$. Choose $B$ large enough that this is at most $1/16$.
+
+The expected number of bad groups tends to infinity and its variance is at most its mean, so with probability tending to one at least half this mean number occur. Yet the expected number that are bad and also pass the exterior test is at most $1/16$ of the mean. By Markov's inequality this contradicts the probability at least $3/4$ for the maximizing path event. Thus some uniform integer $K>1$ has $A_{Km}\geq2 A_m$ for every $m$. Iteration and \eqref{eq:prewidth} give the lower power in \eqref{eq:growth} by \eqref{eq:match}.
+
+\subsection{A prescribed height}
+Fix $R,F$ as in Proposition~\ref{pr:growth}. Take $R'$ so large that with probability at least $1/2$ all paths through $m$ rows from $J$ leaving the tube of radius $R'w_m$ about the contact line from the first column of $J$ have score at most $-F A_m$. This follows by a bounded cover and \eqref{eq:tube}, and is a decreasing event. Put $s=\lfloor m/K\rfloor$ with $K$ a large fixed integer and use \eqref{eq:earlier} at $s$ to select $h$. In each complete slab of height $h$ impose the low event there for all starts inside the tube at its first row. Each slab has at most $C(K,R')w_s$ such starts by \eqref{eq:prewidth}, and there are between $K$ and $C K$ complete slabs. In the remaining rows use \eqref{eq:tube} at height $m$ to impose a score upper bound $C_{R'} A_m$ for all starts in the tube there with probability at least $1/2$. The total score of a confined path is then at most
+\begin{equation*}
+ -K\gamma A_s+C_{R'} A_m\leq(-c\sqrt K+C_{R'}) A_m\,,
+\end{equation*}
+by \eqref{eq:prewidth}. Choose $K$ sufficiently large depending on $F,R'$ before taking $m$ large. The intersection of all these decreasing events has uniformly positive probability by positive association. This proves \eqref{eq:low}.

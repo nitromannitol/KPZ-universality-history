@@ -1,0 +1,1669 @@
+                  BROWNIAN LIMITS OF BUSEMANN PROCESSES
+                   IN UNIFORM LAST-PASSAGE PERCOLATION
+
+
+
+                                   1. Limits of the axis processes
+  Take independent weights ωx , uniform on [0, 1], at the vertices of Z2 . For x ≤ y coordinatewise let
+L(x, y) be the maximum weight of a path from x to y taking steps e1 , e2 and omitting the terminal
+vertex y. Write g for the shape, f (v) := g(v, 1 − v) and m0 := 1/2 for the weight mean.
+  For a fixed interior direction ξ = (v, 1 − v), 0 < v < 1, use the gradient µ = ∇g(ξ), the difference
+d = µ1 − µ2 = f ′ (v) and the point-to-point Busemann function
+                                                       
+(1.1)        B(x, y) = lim L(x, zn ) − L(y, zn )               when   |zn |1 → ∞,   zn /|zn |1 → ξ .
+                          n→∞
+Their existence is part of the result. For j = 1, 2 and integers k ≥ 0 let Sj (k) := B(0, kej ) − µj k and
+Vj (k) := Var Sj (k). We write X ≤ Y for the convex order Eϕ(X) ≤ Eϕ(Y ) for every real convex
+                                     cx
+function ϕ on R. Let Γ(k, p) denote the law of a sum of k independent exponentials of mean p each.
+Theorem 1.1. The function f is strictly concave and continuously differentiable on (0, 1) with
+locally 1/2-Hölder derivative. For each deterministic interior direction ξ the limit (1.1) exists almost
+surely simultaneously for all the indicated sequences and all x, y ∈ Z2 . For j = 1, 2 and integers
+k ≥ 1,
+(1.2)        B(0, kej ) ≤ Γ(k, µj ) ,     EB(0, kej ) = kµj ,            Vj (k) − Vj (k − 1) ≤ µ2j .
+                          cx
+For each d ∈ R the maximum of f (v) − dv on [0, 1] occurs at a unique v = v(d). At this direction
+there is a finite number D(d) > d2 such that for
+(1.3)                              σ12 = (1 − v)D(d) ,           σ22 = vD(d) ,
+the joint limit in D([0, 1], R2 ) with the Skorokhod J1 topology is
+                         S1 (⌊nt⌋) S2 (⌊nt⌋)
+                                              
+                                                           law
+(1.4)                       √     , √                  −−−→ (σ1 W1 (t), σ2 W2 (t))0≤t≤1 ,
+                              n         n      0≤t≤1
+where W1 , W2 are independent standard Brownian motions. For each compact K ⊂ R there are
+C(K) < ∞ and η(K) > 0 such that for d ∈ K, j = 1, 2 and all integers m, n ≥ 1,
+(1.5)                                          |Vj (n) − σj2 n| ≤ C(K)n1−η(K) ,
+(1.6)                | Cov(Sj (m), Sj (m + n) − Sj (m))| ≤ C(K)(m + n)1−η(K) .
+The difference D(d) − d2 is bounded below by a positive constant on K. The functions v(d) and
+D(d) are locally Hölder on R.
+   In particular, at the diagonal v = 1/2 the two rates are equal and strictly positive. All the
+directions in the theorem are outside every nontrivial linear segment. Uniform weights lie outside
+the affine exponential and geometric families. They have sixth moment 1/7 and no atom at the top
+of the support. Counting at most 2n paths of length n gives the lower bound 1/2 for the directed
+site percolation threshold. The two outgoing Busemann increments are dependent, as we verify
+after identifying the limit.
+   Differentiability follows also from Janjigian et al. (2026, Theorem 2.1) since the weights are
+nonconstant, nonnegative and bounded, satisfying (A1)–(A3) there. Under their assumption
+(2.1), here given by the lower bound, positive variance and finite moments, Georgiou et al. (2016,
+                                                           1
+2                               UNIFORM LAST-PASSAGE PERCOLATION
+
+
+Theorem 3.1(i), (3.1), (3.2) and (3.4)) give existence and means for (1.1) at each fixed exposed
+differentiability point. We prove these assertions directly as part of the quantitative argument. The
+comparison of the two axis processes, the power estimates and the positive variance, including on
+the diagonal, are the main points of the theorem.
+
+1.1. Outline. Two translations of the height field give inequalities in opposite directions. For one
+row of the field we move the heights to the values at the next sites, in increasing site order. The
+integral along this path compares sums of the increments to gamma variables. On an antidiagonal
+the same construction gives the lower bound d2 k for the variance over k sites. In each case the error
+in transporting an integral through one layer is a signed area. The sign follows from a two-variable
+calculation with the weights and noncrossing of maximizing paths.
+   The lower bound from the antidiagonal vanishes at d = 0. We lift the translated heights by a
+small constant. The change of area now tests two winning paths with some weights beyond the
+support of their law. A local contraction of the heights brings these weights inside the support while
+preserving all parent choices. This gives a lower bound for each variance increment above d2 with a
+logarithmic loss. A power rate of convergence of the increments will remove that loss.
+   The antidiagonal formula retains information beyond the variance. The extra term is a positive
+measure on arrays with a single altered update at the last common part of two paths. Its mass, at
+separation k, gives the correction to the first difference of the variance. We prove that this mass has
+a limit at a power rate, even when tested against smooth functions of large-scale height differences.
+The resulting integration by parts identity determines all the Gaussian limits.
+   For this comparison we use the scales of cost and transverse displacement in slabs of independent
+weights. The formula reducing the theorem to the comparison is in Section ??. The logarithmic
+bound suffices to find many heights at which both scales have power comparisons with smaller
+heights. We work at these selected heights until the end of the argument.
+   We reveal the environment outside successively smaller boxes near the meeting of two paths. At
+many scales two different revelations have continuations with a common test for the altered update.
+To obtain this overlap we prescribe the routes taken by the maximizing paths and match one real
+height difference. A martingale estimate then forces the ratios of the two measures observed on the
+larger boxes to be nearly constant. This estimate is where the power rate enters.
+
+1.2. The shape. For clarity we give the shape argument for these weights. We use the terminal
+convention of Janjigian et al. (2026, (2.2)–(2.4)). There is a deterministic finite, concave, positively
+homogeneous g on the closed quadrant, continuous up to its boundary, such that almost surely for
+every x ∈ Z2 ,
+                                                 |L(x, x + y) − g(y)|
+                               lim     max                            = 0.
+                              n→∞ y∈Z2 , |y|1 =n
+                                       +
+                                                          n
+The convergence for each starting vertex also holds in first norm, and EL(0, y) ≤ g(y) on integer
+displacements.
+   Indeed superadditivity gives g(y) = limk→∞ EL(0, ky)/k = supk≥1 EL(0, ky)/k at integer y.
+The bound by one on every weight gives finiteness. Integer homogeneity follows by passage to
+subsequences, and g(y + z) ≥ g(y) + g(z) follows by concatenating paths through ky to k(y + z).
+Thus g extends by homogeneity to rational points and is concave there. On the unit segment its
+slopes between rational points are bounded on each compact interior subinterval by comparison
+with secants to the endpoints, giving the continuous extension there. At the axes the value per step
+is m0 . For rational t ∈ (0, 1) there are at most exp(nH(t)) paths ending at (nt, n(1 − t)) for integer
+nt, with H(t) = −t log t − (1 − t) log(1 − t) by the binomial theorem. Jensen’s inequality applied to
+the exponential with M (θ) = (eθ − 1)/θ and θ > 0 gives
+                                                     H(t) + log M (θ)
+                                m0 ≤ g(t, 1 − t) ≤                    .
+                                                            θ
+                                UNIFORM LAST-PASSAGE PERCOLATION                                   3
+
+
+Taking t to either boundary and then θ to zero proves continuity there.
+   For a fixed endpoint at distance n the value, as a function of the independent layers z1 + z2 = j,
+changes by at most one on replacing a single layer. The bounded differences inequality gives
+probability at most 2 exp(−2ϵ2 n) of a deviation from its mean of at least ϵn for every ϵ > 0. This
+proves almost sure convergence on all integer rays simultaneously. For fixed integer K ≥ 2 bracket
+every displacement of length n coordinatewise by multiples of ⌊n/K⌋ of vectors with coordinates
+in {0, . . . , 2K + 1}, using the nearest lower and upper multiples. Nonnegative weights make L
+increasing in its endpoint. Use continuity of g on compact sets, taking n and then K to infinity, for
+the uniform convergence. Translation and countability give all starting vertices, and boundedness
+after division by length gives uniform integrability.
+
+1.3. Supporting planes and recovering fields. The two extreme paths to (n, 1) have n indepen-
+dent weights each apart from the common start, with disjoint interiors. Their expected maximum
+exceeds m0 (n + 1) by half the mean√absolute difference of the interior sums. The central √ limit
+theorem bounds this gain below by c n for large n. Consequently g(n, 1) ≥ m0 (n + 1) + c n. By
+testing near both axes, each coefficient of every supporting plane at an interior point is strictly
+                              √ endpoints are excluded when maximizing f (v) − dv for each fixed
+greater than m0 . Likewise both
+finite d. The gain of order 1/ n exceeds the change of order 1/n in the linear term.
+   Put G(x) = g(x, 1) for x ≥ 0. For each real label p > m0 set q(p) = maxx≥0 {G(x) − px} and
+call a maximizing x a contact. Contacts form a nonempty √    compact interval inside (0, ∞) since
+G(x)/x → m0 at infinity and G(1/n) ≥ m0 (1 + 1/n) + c/ n for large n by reflection. These bounds
+are uniform over compact label intervals, so q is continuous. At a contact ρ, the vector (p, q(p))
+defines a supporting plane by homogeneity.
+   A recovering field at p consists of the weights and a stationary integrable additive cocycle
+C(x, y) of means (p, q(p)) with
+(1.7)                           min{C(x, x + e1 ), C(x, x + e2 )} = ωx .
+Stationarity refers to joint translations, and additivity means C(x, z) = C(x, y) + C(y, z). These
+properties give C(x, y) ≥ L(x, y) when x ≤ y. Starting from each vertex we can follow a recovering
+path, choosing at every step an edge of cost ω at its initial vertex, taking the horizontal one in
+a tie. On all portions equality holds with the passage value. We first construct such fields with
+control on their horizontal increments. We identify them with (1.1) after the first scale estimates.
+
+                                  2. Translation along a row
+  Fix p > m0 . In coordinates with both axes reversed use the update of one row of a profile
+h = (hi )i∈Z by independent uniform weights Wi ,
+                                                      i
+                                                                 !
+                                                      X
+(2.1)             y = ΨW h ,       yi = max hl +            Wr       = Wi + max(hi , yi−1 ) .
+                                         l≤i
+                                                      r=l
+            [0]
+Start with hi = pi and let h[t] be the result of t successive independent updates.
+Proposition 2.1. For t ≥ 0 and h = h[t] , the spacings hi+1 − hi are stationary with mean p. For
+every integer k ≥ 1,
+                   hk − h0 ≤ Γ(k, p) ,         Var(hk − h0 ) − Var(hk−1 − h0 ) ≤ p2 .
+                           cx
+
+2.1. Ordered translation. First, at each fixed t the maximizing     inputs in the composition exist.
+For a displacement L to station i there are at most L+t
+                                                          
+                                                       t    paths with L + t weights if t ≥ 1. For L
+large compared with t each path has exponentially small probability in L of beating the value pi
+available from the vertical path, by p > m0 . This gives exponential tails at fixed t for the winning
+4                               UNIFORM LAST-PASSAGE PERCOLATION
+
+                       [t]
+displacement and for hi − pi, using bounded weights. Translation gives the same law of this excess
+process under shifts of the station index. This proves the stationarity and mean assertions.
+   For a nondecreasing profile h, join it to (hl+1 )l by changing the coordinates in increasing order.
+Write m(h) for the resulting path. Along the edge at j, with ∆j = hj+1 − hj , its coordinates are
+                                     
+                                     hl+1   l <j,
+                                     
+                                     
+                              hj,u
+                               l =    hj + u l = j ,             0 ≤ u ≤ ∆j .
+                                     
+                                     h
+                                     
+                                             l >j,
+                                        l
+
+For s ≥ 0 let Q denote a composition of s more independent updates, the identity at zero. Let F be
+continuously differentiable in finitely many coordinates with bounded first derivatives and invariant
+under adding a common constant. Define
+                                                     Z
+                                  Mj,s (h; F ) = E          F (Q) dQj .
+                                                     m(h)
+
+The integral sums the oriented integrals over all edges and includes the randomness of h in its
+expectation. All inputs on the path lie between hl and hl+1 at each l. At fixed t, s, comparing with
+hi at output i localizes the maximizing inputs uniformly over this path with an exponential tail, by
+the same path count and the excess bounds. The image path is coordinatewise nondecreasing and
+its variation at every tested coordinate has all moments by the endpoint bounds. These estimates
+give absolute summability of the expected edge integrals.
+   We prove the inequality
+(2.2)                                   Mj,0 (h; F ) ≤ p EF (h)
+when F is nondecreasing as a function of the distances from j, that is, of hj − hl for l < j and
+hl − hj for l > j. The key step compares Mj,s (y; F ) and Mj,s+1 (h; F ) for y = ΨW h.
+
+2.2. Two integration paths. Use common later updates Q in both integrals. At each r ≤ j fix h,
+all W except w = Wr+1 , and the later updates. Let U be a second independent uniform variable.
+Put c = yr , H = hr+1 and b = max(c, H). Use the profile Y (x, z) given by yl+1 at l < r, by x, z
+at r, r + 1, then by the recursion (2.1) with hl , Wl and the new left neighbor for l > r + 1. In this
+plane write Qi = Qi (Y (x, z)) and integrate Ω = F (Q) dQj .
+   The edge at r of m(y) follows
+(2.3)                              c ≤ x ≤ b+w,             z = b+w.
+For the image of the edge of m(h) we may use weights Wl+1 at l < r, followed by U at r, then Wl
+at l > r. This row has the required product law. Thus the image follows
+(2.4)                        c+U ≤x≤b+U,                 z = max(H, x) + w ,
+up to constant parts. Indeed the new predecessor at r − 1 equals c ≥ hr . Only the expected integral
+over each edge is being computed, so the coupling may vary with r.
+   Prepend to (2.4) the correction Cr moving x from c to c + U along the same graph. This raises
+site r by U and propagates the change to its right. At the end of (2.3), append Cr+1 , moving z
+from b + w to b + w + U at x = b + w. This has the required law of the next correction, since
+yr+1 = b + w and the profile at the end of (2.3) is the next initial profile.
+   The corrections cancel in the sum of differences of expected integrals. For r > j they leave Qj
+fixed. For L = j − r large the effect of Cr stops before r + k for k = ⌊L/2⌋, except with exponentially
+small probability. A strict effect requires
+                                                           r+k
+                                                           X
+                                      yr+k ≤ yr + 1 +             Wl ,
+                                                          l=r+1
+                                UNIFORM LAST-PASSAGE PERCOLATION                                        5
+
+
+which has this probability bound by the excess bounds at t + 1 and the gap p − m0 . On the correction
+all entries lie between yl and yl+1 + 1. The later winning inputs for Qj avoid the affected sites except
+for another exponential error by the localization already proved. The variation of Qj is at most one
+on the correction, by nonexpansion in the supremum norm, and the tested output differences have
+uniformly bounded second moments at fixed t, s. This proves the required absolute summability.
+   In the extended path (2.4) exchange U, w in law. The new graph from c to b + w has height
+max(H, x) + U and ends at the end of the extended path (2.3). We may insert at the start of the
+latter path the vertical from b + U to b + w at x = c. Its expected integral is zero by exchange.
+Figure 1 shows the closed curve obtained by reversing the graph.
+                           z
+
+                                               edge of m(y)                             Cr+1
+                                                                                  +
+                       b+w
+                                                 −
+                       b+U
+                                                                 z = max(H, x) + U
+                                                                                               x
+                               c                     b                             b+w
+
+        Figure 1. The row comparison when H > c and U < w. The two signs give the
+        oriented areas before averaging over w and U .
+
+  For each tested l put
+                                  Llj = ∂x Ql ∂z Qj − ∂z Ql ∂x Qj .
+The conditional expected integral of the closed curve is
+                                   Z ∞Z                  X
+(2.5)                                          K(x, z)           ∂l F (Q) Llj dz dx ,
+                                   c       R                 l
+where the expected signed multiplicity is
+                                       h                                                      i
+                    K(x, z) = Ew,U 1{x≤b+w} 1{z≤max(H,x)+U } − 1{z≤b+w}                             .
+Indeed integrate the exterior derivative of Ω between the two graphs, with a positive sign where
+the reversed graph is higher. The Ql are continuous piecewise affine with finitely many pieces on
+this bounded region for fixed data almost surely. Far left inputs are fixed there and cannot win by
+localization, using a fixed lower bound on a competing path over the region. Internal boundaries
+cancel because the restrictions of F (Q) and the tangential derivatives of Qj agree. The absolute
+integral before averaging is bounded by CF (1 + b − c) by the derivative bounds, so the exchange
+with expectation is valid.
+   For c ≤ x ≤ b the two heights have the same law and the restriction on w is void. For x = b + u
+with 0 < u < 1 put z = x + v. Only 0 ≤ v ≤ 1 contributes and there
+                K(x, z) = (1 − u)(1 − v) − (1 − u − v)+ = min{uv, (1 − u)(1 − v)} .
+For x > b + 1 there is no contribution. Thus the multiplicity is nonnegative.
+   The derivatives in x, z are zero or one almost everywhere. At the row of Y , dependence on x
+is confined to r, while dependence on z starts at r + 1. Later winning paths to ordered outputs
+have ordered origins, in the following sense. If two origins occur in reversed order then the paths
+meet and exchanging their tails gives two more winning paths. At points of differentiability this
+precludes reversed origins from distinct derivative classes. Thus Llj ≥ 0 for l < j and Llj ≤ 0 for
+l > j. For the tests of (2.2) the partial derivatives have the opposite signs. Summing (2.5) proves
+                                       Mj,s (y; F ) ≤ Mj,s+1 (h; F ) .
+6                               UNIFORM LAST-PASSAGE PERCOLATION
+
+
+2.3. Initial path and convex order. Iteration bounds Mj,0 (h[t] ; F ) by Mj,t (h[0] ; F ). On the affine
+input path the gain from the initial profile is nonincreasing in the station index. This also holds in
+the image. Indeed take a maximizing path before the change to the left output and one after the
+change to the right output. For ordered origins test the two same paths after and before the change,
+respectively. For reversed origins swap the parts after their intersection and test the resulting paths.
+Either comparison bounds the right gain by the left gain. Thus on the image path all distances
+from j are bounded above by their initial values. The total change at j is p since the final input
+is the initial one plus p. This proves (2.2). By convolution it holds also for bounded continuous
+nondecreasing functions of a single indicated distance.
+   For the variance claim put i = j − k, Xl = hl − h0 and test with F (h) = hj − hi − pk. The left
+side of (2.2) is
+                                                   
+                       j−1
+                       X                    ∆2j    1
+                                                     Var Xk − Var Xk−1 − p2 ,
+                                                                           
+                E      (∆l − p) − p ∆j +     =
+                    l=i+1
+                                            2      2
+
+and the right side vanishes.
+   For a convex Lipschitz function ϕ and an independent exponential E of mean p, put ψ(x) =
+Eϕ(x + E). Then ψ is convex with bounded continuous derivative and ψ − pψ ′ = ϕ, by differentiating
+the integral with moving lower limit. Test (2.2) with F (h) = ψ ′ (hj − h−1 ) at j ≥ 0. Site −1 has
+shifted to 0 along the integration edge. By stationarity,
+                                Eψ(Xj+1 ) − Eψ(Xj ) ≤ p Eψ ′ (Xj+1 ) .
+Thus Eϕ(Xj+1 ) ≤ Eψ(Xj ) and induction gives the desired gamma comparison. For general real
+convex tests take increasing finite maxima of affine supporting functions at a dense countable set
+and use monotone convergence after subtracting one supporting line. This finishes Proposition 2.1.
+
+2.4. A stationary recovering field.
+Proposition 2.2. For each p > m0 there is a recovering field C at p such that the conclusions of
+(1.2) hold for j = 1 with C in place of B and µ1 = p. In particular for k ≥ 1 and u ≥ 0 it satisfies
+(2.6)                   P{|C(0, ke1 ) − kp| ≥ pu} ≤ 2 exp{−c min(u, u2 /k)}
+with a numerical c > 0. Every accumulation direction along a recovering path is of the form
+(ρ, 1)/(1 + ρ) for a contact ρ of p.
+Proof. In the finite evolution, the convex comparison gives for |θ| ≤ 1/2
+                                                                                  2
+                  E exp{θ((hk − h0 )/p − k)} ≤ exp{k(−θ − log(1 − θ))} ≤ e2kθ .
+Choosing both signs at |θ| = min(1/2, u/(4k)) gives the tail in (2.6). There is also an exponential
+tail for the nonnegative vertical increment yi − hi uniform in t and on compact label intervals.
+Indeed in (2.1) split a displacement L = i − l ≥ 1 at a slope p′ strictly between m0 and p, with both
+gaps uniformly positive. The probability that its value exceeds hi + z is at most
+                                        ( i                    )
+                          ′                               ′
+                                                                   ≤ Ce−c(L+z)
+                                         X
+           P{hi − hl < p L − z/2} + P             Wr ≥ p L + z/2                   (z ≥ 0) ,
+                                            r=l
+
+by the horizontal tail and bounded differences. Sum over L and include the bounded term L = 0.
+   Extend the profiles at nonpositive times by the initial profile and include independent weights
+on all unused rows. Translate time by an independent uniform integer in {1, . . . , N } and pin the
+height at the translated origin to zero. Every finite window of heights and weights is tight by the
+increment bounds. Take a joint subsequential limit Hi (t), Wi (t) as N → ∞. The weights are i.i.d.,
+the height differences and weights are jointly stationary by horizontal invariance and time averaging,
+                                 UNIFORM LAST-PASSAGE PERCOLATION                                    7
+
+
+and the local recursion in (2.1) passes to the limit since each fixed row comes from positive times
+with probability tending to one. Set H(i, t) = Hi (t) and
+
+                        C(x, y) = H(−x) − H(−y) ,                ωx = W−x1 (−x2 ) .
+
+This gives additivity, recovery (1.7) and integrable nonnegative increments. All horizontal bounds
+pass to the limit, including the variance differences by uniform integrability and the common means,
+and the convex order by approximation with affine maxima.
+   Let I be the joint translation-invariant sigma field and νi = E[C(0, ei ) | I]. For each nonzero
+u ∈ Z2+ the ergodic theorem gives almost sure and first norm convergence of C(0, nu)/n. Its limit
+is invariant under each fixed translation z since (C(nu, nu + z) − C(0, z))/n tends to zero in first
+norm. Conditioning on I now identifies the limit as ν · u. Take all such vectors and all fixed starting
+vertices simultaneously. Nonnegativity extends the estimate to
+
+(2.7)                     max         |C(x, x + y) − ν · y| = o(n)    almost surely .
+                       y≥0, |y|1 =n
+
+
+Indeed bracket each endpoint coordinatewise by multiples of ⌊n/K⌋ of vectors with integer coordi-
+nates in [0, 2K + 1] and let n and then K tend to infinity.
+   The horizontal tail gives ν1 = p almost surely. Domination implies ν · z ≥ g(z) on the closed
+quadrant. Along a recovering path from zero, equality with the passage value and (2.7) force equality
+of the plane and shape at every accumulation direction. Such a direction exists by compactness,
+and its second coordinate must be positive since p > m0 . Consequently ν2 = q(p) almost surely.
+The same equality at accumulation directions now holds from every starting vertex. In particular
+each recovering path eventually reaches every higher row and every column to its right, since the
+contacts form a compact subset of (0, ∞).                                                          □
+
+
+
+                                3. Two scales in a slab of rows
+   We need a scale of transverse displacement at each height, uniform also over nearby directions.
+We first find it for the vertex weights, using an interval of endpoints with small expected deficit
+from the supporting plane. We derive estimates without assuming a power law for curvature.
+   Let I be a compact subinterval of (m0 , ∞). Use G, q and the contacts defined in Section 1, and
+put
+                           ψp (x) = px + q(p) − G(x)             (x ≥ 0, p ∈ I) .
+
+At each p take a recovering field from Proposition 2.2. Denote it temporarily by B to distinguish it
+from constants and put S(x, y) = B(x, y) − (p, q(p)) · (y − x).
+   Unspecified c, C > 0 may change within a proof and depend on I. We may enlarge I slightly
+inside (m0 , ∞) for a comparison at a nearby label. Write u ≍ v for cv ≤ u ≤ Cv, with any extra
+parameters affecting the constants indicated in the statement. The horizontal tail estimate (2.6)
+gives by integration
+                                                  √
+(3.1)                           ∥S(0, ke1 )∥l ≤ Cl k (k ≥ 1, l ≥ 1) .
+
+Here ∥·∥l denotes the Ll norm.
+  For a nonempty up-right path π from (x, r) to (y, s − 1) define the score
+                                           X
+(3.2)                          R(π) =            ωz − p(y − x) − q(p)(s − r) .
+                                           z∈π
+8                              UNIFORM LAST-PASSAGE PERCOLATION
+
+
+Both end vertices are counted. The charge includes the final vertical step into row s. Scores add at
+first entrances to successive rows. For m ≥ 1 define
+        Rim (y) =     max      R(π) ,         Uim = max Rim (y) ,
+                 π:(i,0)→(y,m−1)                     y≥i
+
+        am (y) = −ER0m (y) (y ≥ 0) ,          em = min am (y) ,         jm = min arg min am (y) ,
+                                                     y≥0                                 y≥0
+           dm = E|U0m | ,                     Am = em + dm .
+All columns are integers. For V ≥ Am put
+                      wm [V ] = #{y ≥ 0 : am (y) ≤ 2V } ,        wm = wm [Am ] .
+The arguments p of these quantities are suppressed. The two scales to be compared are Am and wm .
+Proposition 3.1. Uniformly on I, for 1 ≤ l ≤ m one has
+(3.3)                                   c ≤ Am ≤ Cm ,       Al ≤ CAm ,
+(3.4)                         cAm ≤ wm ≤ Cm ,           d2m wm ≥ cm .
+For V ≥ Am and z, L ≥ 1,
+(3.5)        P{some y ≥ 0 : |y − jm | ≥ Lwm [V ], R0m (y) ≥ −zV } ≤ C(z/L + L−1/2 ) .
+For fixed m the functions am (y), em , dm , Am are continuous in p.
+
+3.1. Expectations and tails. For y ≥ Cm the path count y+m−1
+                                                                       
+                                                              m−1    has logarithm at most δ(y + m)
+with arbitrarily small fixed δ > 0 by choosing C large. Both plane coefficients exceed m0 uniformly.
+Taking a small positive exponential parameter for the y + m weights and then δ small gives
+                                                            ′
+                      P{R0m (y) > −c(y + m) + t} ≤ Ce−c (y+m+t)              (t ≥ 0) .
+This holds even with both coefficients replaced by their respective minima over I. For y ≤ Cm the
+same calculation bounds the probability of a score above C1 m + t by Ce−c(m+t) for large C1 . The
+vertical path has score at least −Cm. Thus free maxima are attained and integrable, and both their
+maximizing displacements and the absolute values of the maxima have exponential tails beyond
+Cm. For fixed p the maximizing path from each site is almost surely unique by continuity and the
+distinct vertex sets of distinct paths. The estimates imply the stated continuity by truncation and
+dominated convergence, using also the linear lower bound on am (y) for y ≥ Cm and am (0) ≤ Cm.
+   We have
+(3.6)                         am (y) ≥ mψp (y/m) ≥ 0 ,          EU0m ≤ 0 .
+The first assertion follows by appending the final vertical step and using the bound in mean by the
+shape. For the second concatenate free maxima over successive independent slabs of m rows, starting
+the next at the entrance obtained from the preceding one. The pairs of scores and displacements
+are i.i.d. and integrable by stationarity of the fresh rows. The strong law, the uniform shape
+theorem and the supporting plane bound the limiting score per slab above by zero. In particular
+dm ≤ 2E(U0m )− and Am ≤ Cm.
+  The sequence am is convex. Paths from 0 to y + 1 and from 1 to y through these rows meet, so
+exchanging tails gives
+                      R0m (y) + R1m (y + 1) ≥ R0m (y + 1) + R1m (y)        (y ≥ 1) .
+Take expectations and use translation. Thus each width counts consecutive integers. Extending by
+one horizontal step costs at most p, giving wm ≥ cAm . The tail estimates give wm , jm ≤ Cm.
+                                    UNIFORM LAST-PASSAGE PERCOLATION                                     9
+
+
+3.2. Distribution functions. We use the following elementary form of log concavity. For a finite
+maximum of affine functions of independent uniform variables the distribution function is log concave.
+Indeed the product density times the indicator that every affine function is at most t is log concave
+jointly in the variables and t, since its support is convex. Integration in each variable preserves log
+concavity. To check this last fact take two nonnegative sections f1 , f2 in one variable with positive
+integrals b1 , b2 , and the section h at fraction s ∈ (0, 1) between them. Let T be the increasing
+quantile map from f1 /b1 to f2 /b2 . The positive interiors are intervals on which the sections are
+continuous, and T ′ = b2 f1 /(b1 f2 (T )) there. Integrating over the image of x 7→ (1 − s)x + sT (x) gives
+                      Z        Z
+                          h≥       f1 (x)1−s f2 (T (x))s (1 − s + sT ′ (x)) dx ≥ b1−s s
+                                                                                  1 b2 .
+
+Zero integrals require no argument, and all integrals here are finite by the product density bound.
+   For X = R0m (y) or U0m this gives log concavity of the distribution function, taking a decreasing
+limit for the unrestricted maximum. Both have continuous laws and E|X| ≥ c by the independent
+additive initial weight, since inf s∈R E|ω0 − s| > 0. Write d = E|X|. Markov’s inequality at ±4d and
+the secant of the logarithm of the distribution function between these points give
+(3.7)                                P(X < −zd) ≤ Ce−cz           (z ≥ 0) .
+If the value at −4d is zero then the conclusion follows directly. In particular P(U0m ≤ −cdm ) ≥ c by
+the lower bound on its expected negative part and the upper second moment bound for that part.
+   For h ≥ 0 and η > 0 we will use
+(3.8)                  P(R0m (y) ≥ −h) ≥ η        =⇒      am (y) ≤ C(h/η + dm /η 2 ) .
+Indeed the distribution function is at most 1 − η at −h and at least 1 − η/2 at 2dm /η by domination
+by U0m . Unless the first value vanishes, the logarithmic secant has slope at least η/(2h + 4dm /η).
+Extend this bound to the left by concavity and integrate the resulting exponential bound on the
+negative tail.
+3.3. A distant endpoint. Put W = wm [V ]. For a right exit in (3.5) let y = jm + ⌈LW ⌉, and for
+a left exit subtract the same integer, omitting the case y < 0. Convexity from the minimum to the
+first column of cost greater than 2V on that side gives am (y) ≥ LV . Indeed the distance to that
+first column is at most W and em ≤ V . Suppose the probability of a qualifying path to this side at
+or beyond y is η > 0. Intersect this event with the existence of a path from y − jm to y of score
+at least −4V . The latter has probability at least 1/2 since E(R0m (jm ))− ≤ em + dm = Am . The
+intersection has probability at least η/2 by positive association of increasing events of independent
+variables. We use the same bound for decreasing events. It follows by conditioning one coordinate
+at a time and applying the monotone covariance inequality in one variable, then taking limits from
+finite sets.
+   The order of the starts and ends forces the two paths to intersect. Exchanging tails gives
+                                       R0m (y) + Uy−j
+                                                  m
+                                                      m
+                                                        ≥ −(z + 4)V .
+Remove the event Uy−jm    > 4dm /η, of probability at most η/4. The fixed-column bound (3.8) at
+                        m
+probability η/4 gives L ≤ C(z/η + 1/η 2 ). This proves (3.5).
+3.4. The width and the random terminal. Take l ≤ h with am (l), am (h) ≤ 2Am . Two lower
+bounds on S(0, (l, m)) by additivity and domination are
+                               R0m (l) and       R0m (h) + S((h, m), (l, m)) .
+Their maximum is at least the positive part of the last centered increment less the two negative
+parts of the ordinary scores. The latter have expectations at most 3Am each. Since the left side has
+mean zero, by stationarity and centering we obtain
+(3.9)                              E|S(0, ke1 )| ≤ 12Am       (0 ≤ k < wm ) ,
+10                             UNIFORM LAST-PASSAGE PERCOLATION
+
+
+using consecutiveness of the displacements.
+   To get a lower bound involving the height, let J be the maximizing column of U0m and κz the free
+maximizing terminal column from z through the remaining rows up to row m − 1. It depends only
+on weights on later antidiagonals, since every path includes z. For a finite set E of integers, put
+                                            X
+                                   Z=                  1{κz ∈E} (2ωz − 1) .
+                                          0≤z2 <m
+                                         0≤z1 +z2 <m
+
+The terms are orthogonal by conditional centering on each antidiagonal given all later ones. On each
+row the sum of marking probabilities overR all integer columns is #E by translation, so EZ 2 ≤ m#E.
+                                           x
+  For a bounded interval J0 set F (x) = −∞     1J0 (u) du. If π is the maximizing path from zero then
+                                                                                        
+                                                                 X
+                   E[F (U0m )Z] = E 1{U0m ∈J0 , J∈E}                         ωz (1 − ωz ) .
+                                                          z∈π, 0≤z1 +z2 <m
+
+Indeed integration by parts in ωz replaces 2ωz − 1 by ωz (1 − ωz ) times differentiation of the test,
+with zero boundary term. As a function of ωz the maximum is the larger of a constant and a line of
+slope one, allowing an absent alternative. Its derivative is the visit indicator almost everywhere.
+On a visit the maximizing suffix gives κz = J. These computations also hold for the unrestricted
+column range since the maxima are finite almost surely.
+   Outside probability Ce−cm the sum on the right is at least cm on every path from zero through
+the m rows. Use an exponential Markov bound at a large negative parameter for the sum of the
+positive variables ωz (1 − ωz ) on the first m vertices and then a union bound over at most 2m step
+lists, taking the threshold constant small. By Cauchy–Schwarz,
+                                                             q
+                          P{U0m ∈ J0 , J ∈ E} ≤ C|J0 |           #E/m + Ce−cm .
+Take J0 = [−4dm , 4dm ] and E the columns within C0 wm of jm . For large fixed C0 the left side is
+at least 1/2 by Markov’s inequality and (3.5). This proves d2m wm ≥ cm using dm ≥ c at bounded
+heights.
+3.5. Connections at shorter heights. Concatenation of fixed minimizing displacements and of
+optimal free paths in successive slabs gives
+(3.10)          er+s ≤ er + es ,     dr+s ≤ 2(dr + ds ) ,          Akm ≤ 2kAm          (k ≥ 1) .
+For the last bound on a free maximum concatenate all k independent slabs before using (3.6) to
+bound the absolute moment by twice the negative one.
+  We also have
+(3.11)                w2m [V ′ ] ≤ CH wm [V ]       (V ≥ Am , A2m ≤ V ′ ≤ HV ) .
+Indeed for each column of expected cost at most 2V ′ at height 2m, its score is at least −16V ′
+with probability at least 3/4 by the expected negative part bound 2V ′ + d2m . Split the path at
+its first entrance into row m. Each part is bounded above by a free maximum from the respective
+fixed end, reading the second slab after a half turn. Both ends of each part are counted as in (3.2).
+Markov’s inequality on the two positive parts puts both scores above −CH V with probability at
+least 1/2. By (3.5), with positive probability both displacements are within CH  ′ w [V ] of j . The
+                                                                                    m         m
+total displacement is fixed, proving (3.11).
+   For 1 ≤ r < m split a maximizing path for R0m (jm ) at row r. The free maxima from its two ends
+are independent. With probability at least c the first is at most −cdr and the second nonpositive by
+(3.7) and the lower probability following it. This forces dr ≤ CAm by the negative part bound on
+R0m (jm ). Applying this comparison at height 4m and using (3.10) yields
+(3.12)                                       max dr ≤ CAm .
+                                           1≤r≤4m
+                                    UNIFORM LAST-PASSAGE PERCOLATION                                    11
+
+
+  In the rest of this section write A = Am , w = wm , ν = jm /m. We will find displacements kr such
+that
+(3.13)                |kr − νr| ≤ Cw ,              E|R0r (kr )| ≤ CA           (1 ≤ r ≤ 2m) .
+For 1 ≤ s < m let zs be an integer median of the free maximizing displacement at height s, and put
+z0 = 0. Set cr = jm − zm−r for 1 ≤ r ≤ m. For fixed H, η > 0 one has
+(3.14)              P{some y ≥ 0 : |y − cr | > C(H, η)w, R0r (y) ≥ −HA} ≤ η .
+At r = m this is (3.5). Otherwise choose a qualifying column on the right using the first r rows
+only. From there append a free optimum in the remaining independent rows. Given the first rows it
+moves at least zm−r at score at least −CA with probability at least 1/4 by the median property
+and (3.12). Apply (3.5) at height m to the resulting endpoint. For a left exit ask for displacement
+at most the median. This proves (3.14).
+   Take kr = zr for 0 < r < m, km = jm and k0 = 0. For 0 < r < m, (3.12) and (3.14) put the
+maximizing endpoint within C1 w of cr at score at least −HA with probability at least 7/8, taking
+H and then C1 large. Thus |kr − cr | ≤ C1 w. On each side of the median, including the median,
+a path with these restrictions exists with probability at least 1/4. Use the right event and rotate
+the left event by a half turn about the midpoint of (0, 0) and (kr , r − 1). The rotated paths start
+between 0 and 2C1 w and end at kr . By positive association and exchanging tails at the intersection,
+                                                                           
+(3.15)                      P       R0r (kr ) +     max       Uir ≥ −2HA        ≥ 1/16 .
+                                                  0≤i≤2C1 w
+   Cover the range of starts by boundedly many intervals of at most w consecutive integers. For
+each interval prepend m independent rows from a fixed point chosen so each displacement to the
+interval has cost at most 2A, possible since the width counts consecutive integers. Given the original
+rows, connect to their maximizing start in the interval. The negative part of the connection has
+conditional mean at most 3A. Thus with conditional probability at least 1/2 the connection costs
+at most 6A. Consequently the probability the interval maximum exceeds (6 + T )A is at most
+2dm+r /(T A). By (3.12) choose T so the combined error is at most 1/32. Now (3.15) and (3.8) yield
+ar (kr ) ≤ CA. This proves the shorter-height bound in (3.3) and finishes Proposition 3.1.
+   For r + s ≤ m concatenate the displacements kr , ks . When r + s > 0, the expected cost at this
+displacement is at most CA and the negative part has expectation at most C ′ A by (3.12). Thus
+(3.14) forces |kr + ks − cr+s | ≤ Cw. Hence |kr + ks − kr+s | ≤ Cw. Write br = kr − νr, so b0 = bm = 0.
+For r, s < m with r + s ≥ m, apply the last estimate to r + s − m, m − s and to m − s, s to get
+|br + bs − br+s−m | ≤ Cw as well. Averaging the modular relation over 0 ≤ s < m gives |br | ≤ Cw.
+For m < r ≤ 2m take kr = jm + kr−m . This proves (3.13), using the cost plus twice the expected
+positive part to bound each expected absolute score.
+
+                             4. Uniform estimates on path pieces
+   For h > 0 write ℓp (h) for the length of {x ≥ 0 : ψp (x) ≤ h}. The next estimate controls paths
+with arbitrary starting and ending rows. The proof will use the displacement jm from Section 3
+first and then identify the slope by the shape theorem.
+Proposition 4.1. For p ∈ I, m ≥ 1 and every contact ρ, take any A ≥ Am and put w = wm [A].
+Then
+(4.1)                    w ≍ mℓp (A/m) ,                                         |jm − mρ| ≤ Cw ,
+(4.2)           |mx − jm | ≤ Cw(1 + mψp (x)/A)                                              (x ≥ 0) .
+For every b0 ∈ R and z ≥ 0 one has
+                        (                                               !         )
+                            R(π)            |x − ρr − b0 |
+(4.3)                 P sup      + c max                                    >z        ≤ Ce−cz ,
+                         π   A      (x,r)∈π       w
+12                              UNIFORM LAST-PASSAGE PERCOLATION
+
+
+where π ranges over all nonempty up-right paths in rows [0, 2m) whose first vertex satisfies |x −
+ρr − b0 | ≤ w.
+4.1. Disjoint occurrence. We give the product estimate in a form that will also be needed for the
+separation estimate. For events of finitely many independent binary variables write A□B for the
+event that disjoint sets of coordinates certify A and B. A certificate is a set of coordinates whose
+observed values force the event whatever the values elsewhere.
+Lemma 4.2. For a finite list of pairs of increasing events Ai , Bi of an independent binary word ω
+and two independent copies ω1 , ω2 ,
+                       P{ω ∈       i (Ai □Bi )} ≤ P{some i :   ω1 ∈ Ai , ω2 ∈ Bi } .
+                               S
+(4.4)
+In particular simultaneous disjoint occurrence of a finite list of increasing events has probability at
+most the product of their probabilities.
+Proof. Use the first of the two words on the left. Condition on the unordered pair of bits from
+the two copies at every coordinate. At coordinates where the bits agree they are fixed. At all
+remaining coordinates the first word is uniform and the second is its complement. A certificate for
+an increasing event needs only ones, since freeing a zero in it preserves the certificate property. On
+the left take the union over all pairs of disjoint certificates for a common index compatible with the
+fixed bits. In each pair let S, T be the two disjoint sets of required ones in the free coordinates. For
+the right side it suffices to impose ones on S and zeros on T in the first word.
+   For a union of binary subcubes, replacing every prescribed bit at a given coordinate by a one
+cannot increase the size of the union. Indeed the new one slice is the union of the two old slices. The
+new zero slice is the part from subcubes leaving that coordinate free, contained in the intersection of
+the old slices. Apply this comparison at every free coordinate to the mixed requirements sufficient
+on the right. This gives the all-ones requirements on the left and proves (4.4). The product bound
+follows by induction, since disjoint occurrence for the first part of a list is increasing and certified
+by the union of its certificates.                                                                      □
+   For increasing strict score tests, qualifying paths with disjoint vertex sets give the product bound.
+Represent each weight by its quantile at an independent uniform variable. Approximate these
+uniforms from below by finite binary truncations and exhaust the path families by finite sets. Every
+strict test on a finite path passes to this approximation and its vertices supply a certificate.
+4.2. A maximum over starts. For an integer height M ≥ 1, V ≥ AM , W = wM [V ] and a finite
+interval J of integer starts, we first prove
+                                                    1    #J
+                                                             
+                                    M
+(4.5)                      P{max Ui > zV } ≤ C        +             (z ≥ 1) .
+                              i∈J                   z z2W
+A rule starting from a fixed point, stopping after a bounded positive number of independent slabs
+of M rows and using just the slabs seen to produce a path of integrable score through them, has
+nonpositive expected score. Indeed repeat the rule from each new entrance within n slabs as long as
+the deterministic maximum duration fits. The decision to start each new run is independent of its
+score, and the expected number of runs grows at least linearly in n. Fill the bounded remainder
+vertically at a cost bounded above by a constant. A positive expectation would contradict (3.6) at
+height nM .
+    Let l be the first displacement counted by W . Each displacement in [l, l + W ] has expected
+negative part of its score at most C1 V , since the extra step at the end costs at most p and V ≥ c.
+Number the slabs from zero. Take K = ⌊c0 z⌋ for a small c0 > 0 and z large. In slab j for
+K ≤ j ≤ 2K test for a free maximum above zV from a column in [jl, jl + KW ]. Such a column is
+reachable using j displacements from [l, l + W ]. The tests are independent with common probability
+p0 .
+                               UNIFORM LAST-PASSAGE PERCOLATION                                    13
+
+
+   Use just slab K first, joining its maximizing start by displacements chosen from that start alone.
+The expected earlier cost is at most C1 KV , and the negative part of the tested maximum has mean
+at most dM . Thus p0 ≤ (1 + C1 K)/z by nonpositive expectation. Take c0 small and z large to make
+this at most 1/2. Now stop at the first successful test, or after slab 2K if none succeeds. On success
+connect to the maximizing start in the successful slab and take its free optimum. On failure use
+displacement l throughout. Given the index and data of the successful slab, the earlier tested slabs
+have laws conditioned on failure, which increases each expected negative part bound by at most a
+factor two. The same bound applies given total failure. Thus
+                                z[1 − (1 − p0 )K+1 ] ≤ 2C1 (2K + 1) .
+For c0 sufficiently small and z large the bracket is at most 1/2, so p0 ≤ C/z. Covering J by
+translated test intervals gives (4.5), enlarging the constant for bounded z.
+
+4.3. Extension to two fixed rows. In the rest of this proof use A ≥ Am , w = wm [A] from
+Proposition 4.1. In particular (3.13) still holds with A, w as upper bounds in place of Am , wm . Use
+ν = jm /m and the transverse coordinate u(x, r) = x − νr for now. Fix C1 > 10(1 + sup ν), with the
+supremum over m, p. If l is the first column counted by w, let d0 = l + w/2. Choose a large fixed K
+with 2K + 2 a power of two. The outer rows are −Km and (2 + K)m. For γ, β ∈ R use columns
+                        x0 (γ) = ⌊γ − Kd0 ⌋ ,     y0 (β) = ⌊β + 2mν + Kd0 ⌋
+in these rows respectively.
+   For 0 ≤ r < 2m and |u(x, r) − γ| ≤ C1 w we can connect from the lower point to first entrance at
+(x, r) at expected negative part of the score at most CA. Indeed x − x0 (γ) − kr differs from Kd0
+by at most (C + C1 )w + 1 by (3.13), with k0 = 0. Realize this displacement through K slabs of m
+rows with displacements in [l, l + w], then use the displacement kr for the remaining r rows. The
+integer sums fill the interval with center Kd0 and radius Kw/2. Choose K large enough for the
+asserted inclusion. Each full slab costs at most 3A + p in expected negative part. Likewise after
+a last vertex (y, s − 1) with |u(y, s − 1) − β| ≤ C1 w, connect from (y, s) to the upper point using
+k2m−s and K full slabs. The extra error ν is bounded. Connections of height zero have score zero.
+   At height M = (2K + 2)m take V = C2 A with C2 sufficiently large and fixed. Then
+(4.6)            V ≥ AM ,       w ≤ wM [V ] ≤ Cw ,       |jM − (2K + 2)jm | ≤ Cw .
+For the first and lower width bounds use (3.10) and concatenate the original interval of affordable
+displacements. The resulting interval includes (2K + 2)jm . For the upper width bound iterate (3.11)
+at the doublings with intermediate parameters 2 · 2i A at height 2i m, and the prescribed V at the
+end. The last bound follows by convexity of the cost sequence.
+
+4.4. A bound inside a tube. Let Z be the maximum of the scores of all pieces contained in the
+tube |u − γ| ≤ Dw in rows [0, 2m), where D ≥ 1. We claim
+                                     √
+(4.7)                         P(Z > z D A) ≤ Ce−cz       (z ≥ 0) .
+We first describe how to extend a large score in such a tube. In a fixed nonempty family of pieces
+there, let the probability of exceeding h be η. On success select one qualifying path with latest
+starting row and another with earliest ending row, using deterministic tie rules. Given a proposed
+starting row, the event selecting a specified path at that row for the first choice uses only weights
+from that row upwards. Thus the lower connection to the selected start falls below −HA jointly
+with success with probability at most Cη/H, by summing over the choices and using the connection
+bound. The upper connection to the second choice has the same estimate using the reverse row
+order. One may take the parameters γ, β of the respective outer columns to be functions of the
+corresponding selected vertices.
+14                             UNIFORM LAST-PASSAGE PERCOLATION
+
+
+                                                                     y0 (β)
+                       (2 + K)m
+
+
+                              2m
+
+                                                                   earliest end
+
+
+                                     latest start
+                                0
+
+
+                           −Km
+                                          x0 (γ)
+
+        Figure 2. Two intersecting pieces in transverse coordinates. Exchanging tails gives
+        the solid path, with connections in the rows before its start and after its end.
+
+   With probability at least η −η 2 the two selected paths exist and intersect by Lemma 4.2. Exchange
+tails there, as in Figure 2. The unused recombination stays inside the tube, so the score between
+the two selected vertices is at least 2h − Z since exchange preserves the sum.
+   With B = 1 + supp∈I |p − q(p)| we have
+(4.8)                        P(Z > 2z + B) ≤ P(Z > z)2         (z ≥ 0) .
+Indeed stop at the first prefix of a path exceeding z. Its overshoot is at most one, including for the
+first vertex. The remaining piece begins at the next vertex and the score defect in this split is zero
+at a vertical step and of magnitude |p − q(p)| at a horizontal one. Thus the two pieces are nonempty
+and give the disjoint tests in Lemma 4.2.
+   Fix 0 < p∗ < 1/64. If the upper tail at 4B is at most p∗ , we can already iterate (4.8). Otherwise
+choose z0 ≥ 4B with P(Z > z0 ) = p∗ by continuity of the finite maximum. By (4.8) the tail at
+(3/2)2 z0 is at most p2∗ . Hence for some h ∈ {z0 , 3z0 /2} we have
+                          η = P(Z > h) ≥ p∗ /2 ,      P(Z > 3h/2) ≤ η/2 .
+Use the two selections for the whole family. The recombination has score at least h/2 with probability
+at least η/2 − η 2 . Taking H large and fixed, we have probability at least η/4 of a full path between
+outer rows of score at least h/2 − 2HA. Use the respective selected transverse coordinates for the
+two outer parameters. All lower starts then lie in a deterministic interval of O(Dw) columns. When
+h/A is large, (4.5)√and (4.6) bound the probability of a score above h/8 there by C(A/h + DA2 /h2 ).
+Thus z0 ≤ h ≤ C D A.            √
+   In both√cases the tail at C D A is at most p∗ since A ≥ c. Iterating (4.8) with thresholds at
+most C ′ 2k D A raises this upper bound to the power 2k , proving (4.7).
+4.5. Crossings and their iteration. For each sign take J to be the largest score of a piece within
+|u − γ| ≤ 3Dw in the 2m rows, starting within C1 w of γ and ending within C1 w of γ ± Dw in
+transverse coordinate. Use −∞ for an empty family. We claim
+(4.9)                               lim sup P(J > −D3/4 A) = 0 .
+                                    D→∞ m,p,γ
+
+Otherwise take a fixed η ∈ (0, 1/4) along a sequence for which the probability is at least η. Raise
+the threshold to have probability exactly η by continuity of the maximum. Use the two selections
+with fixed outer parameters γ and γ ± Dw. With probability at least η − η 2 the recombination has
+                                UNIFORM LAST-PASSAGE PERCOLATION                                      15
+
+
+score at least −2D3/4 A − Z, where Z uses the larger tube. By (4.7) the probability that Z > D3/4 A
+tends to zero. The two connection failure probabilities for H = D3/4 also tend to zero. Thus with
+probability at least η/2 the two fixed outer columns are joined at score at least −5D3/4 A. Their
+displacement differs from jM by at least Dw/2 for large D by (4.6) and |d0 − jm | ≤ w. Negative
+displacement is impossible. For nonnegative displacement (3.5) at height M with V as in (4.6) gives
+probability at most C(D−1/4 + D−1/2 ), a contradiction.                √
+   Let C5 = 1 + supp∈I |p − q(p)|. Choose θ > 0 so small that exp(θZ/( DA)) has bounded second
+moment uniformly by (4.7) for the larger tube. By (4.9) we can then fix a large D with
+                                                θ(J + C5 )
+                                                        
+                                      E exp       √          < 1/4
+                                                    DA
+uniformly in m, p, γ and both signs. Use Cauchy–Schwarz on the exceptional event in (4.9), and the
+exponential with J ≤ −D3/4 A on its complement.
+   Start a path at |u − γ| ≤ w, and stop its first piece at the first vertex at distance at least Dw
+from γ in transverse coordinate. Recenter by exactly Dw on the exit side and start a new piece at
+the next vertex, if present. Since each transverse step is bounded by 1 + ν, every complete piece
+qualifies for the crossing family at its center and sign. The final, possibly empty, remainder stays in
+the last enlarged tube. After k complete pieces the maximum distance from the original center over
+the whole path is at most (k + 3)Dw. The centers √      are deterministic given the sign list.
+   For a fixed list use factors exp(θ(R + C5 )/( DA)) for complete pieces of score R, and omit C5 for
+the remainder, with factor one if empty. Their product dominates the exponential of the total score
+with this parameter by the bound on splitting defects. The expected supremum of these products for
+disjoint choices of pieces is at most the product of the expected separate suprema. Indeed integrate
+in positive thresholds the indicator of disjoint pieces exceeding all the corresponding thresholds. This
+integral dominates the product for each disjoint choice, and Lemma 4.2 and nonnegative integration
+give the bound, including an empty certificate for the constant factor. Thus the expected supremum
+                                                                                               √
+is at most C4−k . Sum over 2k sign lists and all k with the extra factor exp(θc′ (k + 3) D) for
+sufficiently small fixed c′ > 0. Markov’s inequality proves (4.3) with ν as slope. Covering a bounded
+multiple of the starting interval uses boundedly many of these estimates and a bounded shift in the
+penalty.
+4.6. Comparison with the shape. On row lm use the integer columns in intervals
+                               [ljm + iw, ljm + (i + 1)w)      (i ∈ Z) .
+      (l)
+Let Yij be the maximum score divided by A from interval i there to first entrance in interval j on
+the next such row, with −∞ for an empty family. These arrays are independent over l. The bound
+(4.3) at slope ν gives for small fixed θ, δ > 0
+                                                  (l)
+                                     E exp(2θYij ) ≤ Ce−2δ|i−j| .
+Indeed measured from the first interval, the transverse displacement at the last counted vertex
+differs from (j − i)w by at most 2w + ν.
+   For k slabs sum over all interval sequences starting at index zero the products of these exponentials
+weighted by exp(δ l |il+1 − il |). The expectation of the sum is at most C6k by independence and
+                    P
+
+the summable geometric bound. A path from zero to y = ⌊kmx⌋ with final interval index ik uses
+one such sequence, and the sum of absolute changes of indices is at least |ik |. Thus Jensen gives
+                                  2θER0km (y)/A + δ|ik | ≤ k log C6 .
+Dividing by k, the mean score without its coefficient tends to −mψp (x) by the shape theorem in
+mean, since the last counted vertex has row km − 1 and adding its weight costs bounded expectation.
+Also |ik |/k → |mx − jm |/w. This proves (4.2) and hence |jm − ρm| ≤ Cw and mℓp (A/m) ≤ Cw.
+Conversely (3.6) gives w ≤ 1 + mℓp (2A/m) ≤ 1 + 2mℓp (A/m) by convexity towards a contact. The
+16                              UNIFORM LAST-PASSAGE PERCOLATION
+
+
+extra one is absorbed since mℓp (A/m) ≥ A/p by monotonicity of G to the right of a contact. The
+change from slope ν to ρ on the 2m rows moves transverse coordinates by at most 2Cw, covered by
+the bounded enlargement of the starting interval. This proves Proposition 4.1.
+
+                    5. An upper bound and identification of the field
+  We use the following uniform tail convention in the rest of the proof. A family has a stretched
+exponential bound if for some c, C, β > 0 it satisfies
+(5.1)                           P(|X| > z) ≤ C exp(−cz β )            (z ≥ 1) .
+Equivalently ∥X∥l ≤ ClC for all l ≥ 1, by tail integration in one direction and Markov’s inequality
+at a power of z in the other. Sums and products of a bounded number of variables and fixed
+positive powers preserve this type of bound, as follows from the moment formulation. Constants
+and exponents may change within the specified uniformity ranges.
+Proposition 5.1. Uniformly for p ∈ I and m ≥ 1,
+                                      √               √
+(5.2)                         Am ≤ C wm ,       wm ≥ c m .
+For every fixed C0 > 0 the following variables have the bound (5.1) uniformly over all heights and
+                 √
+labels satisfying wm ≤ C0 Am and all their contacts ρ,
+                            S(0, (⌊ρm⌋, m))                 1
+(5.3)                             √         ,                   max |x − ρr| ,
+                                    wm                     wm (x,r)∈πm
+where πm is the segment of the recovering path from zero through its first entrance to row m.
+5.1. Comparison with the stationary profile. Use the recovering field of Section 3. A recovering
+path with the tie convention of Section 1 reaches every higher row by the argument after (2.7). We
+need only the existence of such a path.
+    Write A = Am , w = wm , j = jm . Let Ki be the first entrance column of the recovering path from
+(i, 0) to row m and Ji the free maximizing column of Uim . Define
+                        H(y) = S((y, m), (j, m)) ,            Fi = S((i, 0), (j, m)) .
+By additivity, domination of all candidate paths and equality on the recovering path,
+(5.4)                     Fi = max{Rim (y) + H(y)} = Rim (Ki ) + H(Ki ) .
+                                 y≥i
+
+For real L ≥ 1 the axis bounds (3.1) give
+                                                                        √
+(5.5)                  max |H(y)|           + max |Fi − F0 |        ≤ Cl L        (l ≥ 1) .
+                      |y−j|≤L                  |i|≤L
+                                        l                       l
+Indeed round up to the next dyadic length. At subdivision
+                                                   √      level h the maximum centered increment
+among 2h aligned subintervals has l-norm at most Cl L 2−h(1/2−1/l) by summing their lth moments.
+Each prefix uses at most one aligned subinterval at each level. Sum over h for l ≥ 4 and use the
+fourth norm for smaller l, on each side.   √
+                            √ assume that w ≤ C0 A. In particular this holds with C0 = 1 on the
+   For the next estimates only
+tail of every sequence with w/A → 0. For fixed ϵ > 0 the variable
+                                                      |H(y)|    |y − j|
+                                                                         
+                                       V = sup               −ϵ
+                                              y         A          w
+has (5.1). Use (5.5) on the central window and on shells of radii Dw√with D = 1, 2, 4, . . .. The
+probability of exceeding z ≥ 1 in a shell is at most C exp(−cϵ (z + D)/ D)
+                                                                         √ by the √
+                                                                                  moment
+                                                                                     √ bound.
+This is summable with a stretched exponential bound in z since (z + D)/ D ≥ c( z + D).
+                                 UNIFORM LAST-PASSAGE PERCOLATION                                       17
+
+
+  The variable |J0 − j|/w has (5.1) by (4.3), (4.1) and (3.7) for U0m . To control K0 , the lower bound
+F0 ≥ R0m (j) gives the same type of estimate on F0− /A by (3.7), since E|R0m (j)| ≤ em + 2dm . The
+upper bound on the path score in (5.4) from (4.3) is
+                                                                             !
+                                                 ′
+                                        A V − c max |x − ρr|/w
+                                                       (x,r)∈πm
+
+with V ′ satisfying (5.1), allowing a bounded error to include the final entrance. The added H(K0 )/A
+is at most V + ϵ(|K0 − ρm|/w + C) by (4.1). Taking ϵ < c/2 bounds both the maximal path
+displacement in units of w and F0 /A as in (5.1).       √
+   For either Y = J0 or Y = K0 , the variable |H(Y )|/ w has (5.1) as well. For threshold z ≥ 1 first
+discard |Y − j| > zw, then use (5.5) at radius zw. Hence
+                                                                                    √
+(5.6)           U0m + H(J0 ) ≤ F0 ≤ U0m + H(K0 ) ,       ∥U0m − F0 ∥2 + |EU0m | ≤ C w .
+This controls the mean but leaves the absolute moment in A to be checked.
+                                                                √
+5.2. The upper bound for the ordinary scale. Suppose w/A → 0 along labels in I and
+heights. For fixed L ≥ 1 put l = ⌈Lw⌉. By (5.6) and translation, comparing both free scores to
+centered cocycles at displacement (j, m) and using (3.1) for the two end differences gives
+                                                       √
+                                      ∥Ulm − U0m ∥2 ≤ C Lw .
+The two free optimizers have the same terminal with probability at most C/L by the first moments
+of their displacements from the respective translated j. Otherwise they are disjoint since meeting
+forces equality of their unique optimal suffixes. Thus by Lemma 4.2, for every x ∈ R,
+                          P(U0m > Ax, Ulm > Ax) ≤ P(U0m > Ax)2 + C/L .
+Take a subsequential limit U of U0m /A, whose moments are bounded by (4.3) and (3.7). The joint
+limit for fixed L is (U, U ). Hence at every continuity point P(U > x) ≤ P(U > x)2 + C/L. Let L
+tend to infinity. This forces a constant limit, zero by (5.6) and uniform integrability. Consequently
+dm /A → 0.
+   To control em , let y be an integer median of J0 . On both sides of y, including y, there is probability
+at least 1/4 of a path to that side within Cw of y scoring at least −8dm . This follows from the
+displacement bound for J0 and Markov’s inequality. The rotation and crossing used for (3.15) give
+                                                                        
+(5.7)                        P       R0m (y) +       max   Uim ≥ −16dm       ≥ 1/16 .
+                                                 0≤i≤Cw
+
+All the free terminals Ji here lie between those of the extreme starts. Reversed endpoint order would
+force a meeting and thus equality. By the displacement estimates at these two starts the maximum √
+of |Ji − j|/w has (5.1). The preceding random-column
+                                                √         argument now gives E maxi |H(Ji )| ≤ C w.
+Since Uim ≤ Fi − H(Ji ) and E|F   √ 0 | ≤ dm + C w, (5.5) bounds the expected positive part of the
+maximum in (5.7) by C(d   √ m + w). By Markov’s inequality and (3.8) at probability 1/32 we get
+em ≤ am (y) ≤ C ′ (dm + w). Dividing by A contradicts A = em + dm .
+   This proves the upper bound for Am . The lower bound for wm in (5.2) follows by d2m wm ≥ cm in
+(3.4). On the indicated subset of heights and labels, the bounds on F0 /A, (4.1) and (5.5) now give
+(5.3).
+5.3. Differentiability including possible linear segments. We show that G is continuously
+differentiable on (0, ∞) with locally 1/2-Hölder derivative. First for p ∈ I and small s > 0 we have
+(5.8)                                                ℓp (s) ≥ cs2/3 .
+Indeed with sm = Am /m the bounds (3.4), (4.1) and (5.2) give
+                                           3/2                                    √
+                         1/sm ≤ CAm wm ≤ Cwm   ,                    ℓp (sm ) ≥ csm wm .
+18                              UNIFORM LAST-PASSAGE PERCOLATION
+
+
+We have sm → 0 uniformly by wm ≤ Cm. Take the first dyadic m with sm ≤ s. Then sm ≍ s by
+Am/2 ≤ CAm in (3.3). This proves (5.8).
+  Take 0 < x ≤ y on a compact interior interval and two supporting slopes px ≥ py of G at x, y.
+These belong to a common compact interval I ⊂ (m0 , ∞) by the endpoint estimates and concavity.
+Suppose u = px − py > 0 and let p be the midpoint. The two supporting lines show
+                                        ℓp (s) ≤ y − x + 4s/u ,
+since to the left of x and to the right of y the plane deficit grows at least at rate u/2. If x = y this
+contradicts (5.8) for small s. Thus the derivative exists, and continuity follows by concavity. For
+                                                                                    √
+x < y close enough choose cs2/3 = 2(y − x) with c from (5.8), obtaining u ≤ C y − x. The other
+pairs on the compact interval use boundedness of the slopes.
+   By homogeneity g is continuously differentiable in the open quadrant. At v = ρ/(1 + ρ) with
+p = G′ (ρ) one has µ = (p, q(p)) and f ′ (v) = p − q(p). Since q is locally Lipschitz by the compact
+contact bounds, f ′ has the same local Hölder exponent. Each contact set is an interval on which
+G′ = p, so different labels have strictly separated intervals in reverse order.
+
+5.4. Identification by crossing.
+Proposition 5.2. For each p > m0 , almost surely the limit (1.1) exists simultaneously for all the
+indicated sequences in every direction of a contact of p, and for all x, y. Every recovering field
+constructed in Proposition 2.2 at p equals this B almost surely on its own weight array. The bounds
+(1.2), (2.6) and (3.1) hold on both axes with the corresponding µj .
+Proof. Write C for a field at p and choose sequences p−                   +
+                                                              m < p < pm converging to p, all greater
+                             ±
+than m0 . Couple fields Cm from Proposition 2.2 at those labels on the same weights, by taking
+their conditional laws given the weights. These are countable arrays of real variables, so regular
+conditional laws exist. Almost surely all the conclusions on directions after (2.7) hold simultaneously.
+The accumulation fractions of the paths at p−      m are strictly larger than all the horizontal contact
+fractions for p, and those at p+ m strictly smaller, by the separation just proved.
+   Fix neighboring sites x, y = x + e1 and write D(z) = L(x, z) − L(y, z) for z ≥ y. On each level
+z1 + z2 = n this difference is nonincreasing as z1 increases. Indeed a path from x to the more
+horizontal endpoint and one from y to the other must meet, by the order at the level of y and at
+level n. Exchanging continuations of maximizing paths gives this monotonicity. On the recovering
+path from x for a field C ′ , one has D(z) ≥ C ′ (x, y) by equality for the first passage and domination
+for the second. Along its recovering path from y one has D(z) ≤ C ′ (x, y).
+   At level n take the path from x for Cm      − and the one from y for C + . Their endpoints are on
+                                                                             m
+opposite sides of every direction in some neighborhood of the whole middle interval of directions for
+all sufficiently large n, and both dominate y coordinatewise. For every target z on this level in that
+neighborhood,
+                                        −                    +
+                                      Cm  (x, y) ≤ D(z) ≤ Cm   (x, y) .
+Apply these bounds also to the endpoints of the two paths for C from x, y. The upper bound on
+the first path and the lower bound on the second show that C(x, y) is in the same interval. For
+y = x + e2 the difference is nondecreasing in the horizontal coordinate, so using Cm + at x and C − at
+                                                                                                   m
+                        +         −
+y gives the interval [Cm (x, y), Cm (x, y)] instead.
+   In the two cases the expected interval lengths are p+   −         −        +
+                                                       m −pm and q(pm )−q(pm ), respectively, tending
+to zero. The infimum over m of the random lengths is therefore zero almost surely, simultaneously
+for all neighboring pairs by countability. This proves convergence to C(x, y) along every sequence
+in (1.1) for such pairs. Telescoping along finite lattice walks, reversing signs for reversed steps,
+proves the assertion for all pairs. This convergence event for the weights alone is measurable, for
+instance by taking suprema of differences between two targets of level at least n in shrinking rational
+neighborhoods of ξ and then taking limits. Thus the auxiliary coupling can be removed.
+                                  UNIFORM LAST-PASSAGE PERCOLATION                                        19
+
+
+  Apply Proposition 2.2 for the horizontal bounds and reflect the lattice in the diagonal for the
+vertical ones. In the reflected direction the horizontal label is q(p) and the reflected array again has
+independent uniform weights.                                                                          □
+
+   Henceforth use S(x, y) = B(x, y) − µ · (y − x). The comparison just proved gives
+                                              √
+(5.9)                  max |S(0, iej )| ≤ Cl k        (k ≥ 1, l ≥ 1, j = 1, 2)
+                        0≤i≤k                  l
+
+by the dyadic argument for (5.5). The same estimate holds on the antidiagonal by using both axes
+for each increment and repeating that argument.
+   The two outgoing increments at zero are ω0 + X, ω0 + Y with X, Y ≥ 0, min(X, Y ) = 0 and
+(X, Y ) independent of ω0 . Indeed the surpluses are determined by the limiting difference from the
+two successors of zero. Each surplus is positive with positive probability since µj > m0 . Thus
+each increment exceeds one with positive probability but they cannot do so together. This verifies
+dependence.
+
+                              6. Translation along an antidiagonal
+  Fix a label p > m0 , a contact ρ and the corresponding µ = (p, q(p)) and d = p − q(p). Write
+x(j, t) = (j, t − j) and use the antidiagonals as time levels. Put
+         Hj (t) = B(−x(j, t), 0) ,          Wj (t) = ω−x(j,t) ,        (ΦW h)j = Wj + max(hj−1 , hj ) .
+Then H(t) = ΦW (t) H(t − 1) by recovery. The profile modulo translation depends only on layers
+through time t by (1.1), so the subsequent layers are independent of it. All space and time translates
+have the same law modulo translation. Write H = H(0) and set
+                     Ji = Hi+1 − Hi ,               Zi = Hi − H0 − di ,         V (k) = EZk2 .
+In particular EJi = d. We use the ordered path m(H) of Section 2 also when some Ji are negative.
+The edge then runs in the reverse direction in that coordinate. For a test F as in that section define
+                                                          Z
+                                           Mj (F ) = E            F (h) dhj .
+                                                           m(H)
+
+6.1. A positive measure. For a site x ∈ Z and an age s ≥ 0 integer take h = H(−s − 1) and
+Al = max(hl−1 , hl ). At time −s in place of the ordinary update use
+                               
+                               Al+1 + Wl (−s)
+                               
+                               
+                                                          l < x,
+                               
+                               A    +u
+                                     x+1                  l = x,
+(6.1)                   Ll =                                                0 < u, v < 1 .
+                               
+                               
+                               Ax+1 + v                  l = x + 1,
+                               
+                                 Al + Wl (−s)             l > x + 1,
+                               
+
+This update displaces the inputs to the left through site x and repeats the maximum at x + 1 as in
+Figure 3. Let Q be the output after the s following ordinary layers and P (j) the index on L used
+by the maximizing path to Qj . Paths are unique almost surely for the integration below. For i < j
+define a measure on output profiles modulo translation, initially on nonnegative functions F , by
+                              XXZ                             h                          i
+(6.2)            Dij (F ) =                        K(u, v)E F (Q)1{P (i)=x, P (j)=x+1} du dv ,
+                                           2
+                              s≥0 x∈Z (0,1)
+                 K(u, v) = min(u, v) − uv .
+Equivalently use the two original independent weights as u, v and multiply by K(u, v). Only finitely
+many terms occur at each age by the dependence cones of the outputs.
+20                                      UNIFORM LAST-PASSAGE PERCOLATION
+
+
+                                                            Ax+1
+                                                         +u          +v
+                                                                                               L
+
+
+
+
+                                                                                               h
+                                      hx−2 hx−1           hx     hx+1 hx+2 hx+3
+
+        Figure 3. The altered layer. The middle row takes maxima, and the top row adds
+        independent weights. The two marked sites have the same incoming maximum.
+
+Proposition 6.1. For k = j − i ≥ 1,
+(6.3)                                         V (k) − V (k − 1) = d2 + 2Dij (1) .
+The contribution of s ≥ T to Dij (1) is at most CkT −α for T ≥ 8k with C, α > 0 uniform on compact
+label intervals. For every continuously differentiable function F of finitely many coordinates with
+bounded partial derivatives and invariant under addition of constants,
+                                                               X                     X
+(6.4)                        Mj (F ) − d EF (H) =                    Djl (∂l F ) −         Dlj (∂l F ) .
+                                                               l>j                   l<j
+
+6.2. Transport through one layer. Let Mj,T (F ) be the expected integral of F (Q) dQj along the
+image of m(H(−T )) by the next T ordinary layers. Here Mj,0 = Mj . For every finite set of tested
+outputs only finitely many input changes matter, with all earlier ones treated as completed. This
+convention is consistent on enlarging the finite set.
+   Consider one layer ΦW with input h. At the change of coordinate r along m(h) the neighboring
+input values are hr , hr+1 . As z runs from hr to hr+1 the affected maxima are max(hr , z) and
+max(z, hr+1 ). If hr+1 ≥ hr only the first can change, and otherwise only the second. Thus the image
+path changes coordinates in increasing order, with site l going from Wl + Al through Wl + hl to
+Wl + Al+1 . Retracing cancels in a line integral even after further updates, leaving a single segment
+between the two endpoints at each site.
+   Put Xl = Wl + Al . We compare m(X) with that image. On m(X) already changed sites use
+weights shifted by one and unchanged sites use unshifted weights. At the edge changing r the initial
+weight Wr is repeated at r − 1 and the final weight Wr+1 is already present at r + 1. In the image
+path each endpoint weight is independent of the other coordinates. Integrate first to Ar , then to
+Ar+1 , then to the final value. The middle part has the same expectation in both cases. Each of the
+end parts uses only one endpoint weight, so the two repetitions can be handled separately.
+   For the pair x, x + 1 fix the input, all other weights in this layer and the subsequent layers. In the
+coordinates of (6.1) write P1 du + P2 dv for the pulled back form F (Q) dQj . The last piece of the
+edge at x and the first at x + 1 give the following total difference, subtracting the image integrals
+from those on m(X),
+                     Z           h                                                             i
+                                 (1{v≥u} − 1 + u)P1 − (1{u≥v} − 1 + v)P2 du dv
+                      (0,1)2
+                             Z
+                         =              (−Kv P1 + Ku P2 ) du dv
+                               (0,1)2
+                                 Z                X
+                         =−                   K       ∂l F (Q) (∂u Ql ∂v Qj − ∂v Ql ∂u Qj ) du dv .
+                                     (0,1)2       l
+The first coefficient compares integration up to v with integration up to an independent uniform.
+The minus sign in the second term comes from integrating back to zero. In both terms the other
+                                UNIFORM LAST-PASSAGE PERCOLATION                                       21
+
+
+sites have exactly the common law in (6.1). For the last equality integrate by parts on the polygonal
+pieces of the maximum maps, cutting also on the diagonal. The common tangential derivatives
+cancel the internal boundary terms, and K vanishes on the outer boundary.
+   The derivatives of Ql in u and v are the indicators of P (l) = x and P (l) = x+1 almost everywhere.
+Distinct paths from one input differ at a subsequent vertex with an independent continuous weight.
+Distinct inputs have their own independent continuous weights, including u, v under integration.
+Thus almost surely all paths are unique and the ancestors are ordered by crossing. This gives the
+two signs in (6.4). All integrals at fixed depth are integrable by the finite cones, unit moments
+and derivative bounds. Summing Mj,s − Mj,s+1 for 0 ≤ s < T gives (6.4) with Mj,T (F ) in place of
+d EF (H) and with both measures cut off at s < T .
+
+6.3. A comparison at five labels. For real e let
+                            b(e) = max {f (r) − er} ,         a(e) = b(e) + e .
+                                   0≤r≤1
+
+Thus a(d) = p, b(d) = q(p). The maximizing fractions for e are the contacts of a(e) in simplex
+coordinates, and the two coefficients range in compact subsets of (m0 , ∞) on compact sets of e. By
+the 1/2-Hölder estimate for f ′ , the maximizing fractions at e exceed those at e + h by at least ch2
+for h > 0 small. In particular
+(6.5)                             b(e + 2h) − 2b(e + h) + b(e) ≥ ch3 .
+Indeed at differentiability points of the convex function b its derivative is the negative of a maximizing
+fraction by the supporting inequality. Integrate the difference of the derivatives at distance h.
+   Pin the five fields of slopes d, d ± h, d ± 2h at station zero at time −T , with the same weights
+and h = T −1/12 . At time −T their mean at site l is el for the respective slope e, and at time zero
+it is el + T b(e). By (5.9) using a sufficiently high moment and both axes, except for probability
+OD (T −D ) for every D > 0 all these heights differ from their means by at most T 2/3 at both times
+on |l| ≤ 2T .
+   Use all the intermediate inputs on m(H(−T )) and the affine input l 7→ dl. They have the same
+approximation up to a fixed factor for e = d at the initial time. By nonexpansion on the cones they
+have it also at the output on |i| ≤ T /2. For a maximizing input index l at output i in such a profile
+or one of the five fields at its own slope e, compare the same path in another field of slope e′ . We
+obtain
+                                (e′ − e)(l − i) ≤ T (b(e′ ) − b(e)) + CT 2/3 .
+Apply this at e = d, d + 2h with e′ = d + h. By (6.5) the maximizing index of the upper outer
+field exceeds every index at d by at least cT h2 − CT 2/3 /h. The lower outer field has the reverse
+separation. The bounds still hold for neighboring outputs with a loss of one and tend to infinity.
+Therefore the increments from i to i + 1 of all the middle outputs are between those of the outer
+fields. Indeed the path to i + 1 in the middle and the path to i in the upper field intersect by the
+reversed origin order. Exchange tails to get the upper bound, and exchange for the other pair for
+the lower bound.
+   Write Q(τ ) for the image along the path with endpoints Q(0), Q(1) and Qlin for the affine-input
+output. For ∆i Q = Qi+1 − Qi this gives, for some ϵ > 0,
+
+(6.6)        sup |∆i Q(τ ) − ∆i Q(0)| + |∆i Qlin − ∆i Q(0)|       ≤ CT −ϵ     (|i| ≤ T /2 − 1) .
+              τ                                               2
+Indeed the expected difference of the outer increments is 4h. Contributions on the exceptional event
+are smaller than every power by the unit moments, bounded weights and the polynomial bound on
+the affine-input output. Each intermediate output differs from the initial one at most by
+                                  UT = max |Hl+1 (−T ) − Hl (−T )| ,
+                                        |l|≤2T
+22                              UNIFORM LAST-PASSAGE PERCOLATION
+
+
+which has l-norm at most Cl log(2 + T ) for fixed l by (2.6) and a union bound. This proves the
+estimate first in first norm. The same bounds and the sandwich on the good event give bounded
+fourth moments for the gradients in question. Interpolation gives (6.6).
+
+6.4. Integrating over the translated path. By translation take j = 0. At every fixed output the
+total variation along the image path is at most 4UT for large T . Indeed the output is the maximum
+of terms cl + Hl (−T ) over the finite cone before changes, with fixed cl . After each completed change
+the maximum over the already shifted terms cl + Hl+1 (−T ) is nondecreasing with the step index
+and the remaining maximum nonincreasing. Their maximum first decreases and then increases. On
+each individual segment the output is monotone. The asserted variation bound follows from the
+displacement bound UT .
+   Set Dj,T = Qj (1) − Qj (0). These variables are stationary in j and have mean d, since shifting
+the input preserves its law modulo translation independently of the later layers and increases the
+expected input pin by d. By (6.6) and Cauchy–Schwarz with the variation bound, for fixed F ,
+                     M0,T (F ) − E[F (Q(0))D0,T ] ≤ CF T −ϵ log(2 + T ) ,
+                                  ∥Dr,T − D0,T ∥2 ≤ CrT −ϵ        (0 ≤ r ≤ T /4) .
+We used invariance under additive constants to express the test in finitely many gradients. For
+F (h) = h−k − h0 + dk and 1 ≤ k ≤ T /8 the first estimate holds with CF = Ck by summing the k
+gradient errors.
+   The average of F over L successive translates of Q(0) differs from EF (H) in second norm by
+                 ′
+at most CF L−ϵ for some ϵ′ > 0.  √ To see this, use the affine-input comparison (6.6) separately at
+every translate at depth m = ⌊ L⌋. The new tests have uniformly bounded second moments by
+approximation and are independent at distances exceeding     m plus the test diameter by disjointness
+                                                 −ϵ
+                                                      p
+of the cones.√ Thus the error is at most CF (m + (1 + m)/L). For the linear test above use
+instead Ck/ L directly, since the average is a sum of k centered antidiagonal sums of length L,
+divided by L.
+   Translate both factors in the product expectation by 0 ≤ r < L and average, with L = ⌊T ϵ/2 ⌋ and
+ϵ < 1. Replacing all second factors by D0,T costs CF LT −ϵ by the second norm bound. Replacing
+                                                    ′
+the first-factor average by the mean costs CF L−ϵ log(2 + T ). For the indicated linear tests take
+CF = Ck and ϵ′ ≤ 1/2. Thus
+                                       lim Mj,T (F ) = d EF (H)
+                                       T →∞
+
+and for the linear tests the error is at most CkT −α with α > 0.
+  To finish Proposition 6.1, apply the finite identity at F (h) = hi − hj + dk, k = j − i. The left
+coordinate along the segment at j is already Hi+1 . Consequently
+                                                      
+                                 j−1
+                                 X               1       1
+            Mj (F ) = E d −      (Jr − d) Jj − Jj2  = {d2 − V (k) + V (k − 1)} .
+                              r=i+1
+                                                 2       2
+
+Here EF (H) = 0 and the finite sum on the right of the identity is minus the measure mass through
+age T − 1. Monotone convergence gives (6.3), finiteness and the age bound. Bounded partial
+derivatives now give absolute convergence for all the tests in (6.4), proving that formula as well.
+
+
+                          7. A lower bound through the diagonal
+  Use p ∈ I as in Section 3. Equivalently d = p − q(p) ranges over a compact interval of R. The
+mass in (6.3) gives a second contribution to the variance even at d = 0. We first estimate it from
+below.
+                                  UNIFORM LAST-PASSAGE PERCOLATION                                        23
+
+
+Proposition 7.1. Uniformly in these labels and all integers k, m ≥ 1,
+(7.1)                                        qk := D0k (1) ≥ c log−8 (2 + k) ,
+                                              √                 √
+(7.2)                         c log−12 (2 + m) wm ≤ Am ≤ C wm .
+If inf k qk is bounded below by a positive constant, the second estimate holds without the logarithm,
+with constants depending also on this lower bound.
+  We will obtain a uniform positive lower bound for qk after proving convergence at a power rate.
+For now we add a small constant to the translation of Section 6. The resulting paths can move two
+heights at once. Their areas give the estimate with a logarithm.
+7.1. A lifted translation. At age s ≥ 0 and station x let Dsx be the summand of qk in (6.2). For
+0 ≤ α, β ≤ B and 0 < B ≤ 1/8, write Psx (α, β) for the probability that the outputs 0, k use sites
+x, x + 1 respectively in (6.1), when the two weights u, v there are replaced by u + α, v + β. Use the
+same independent uniforms and no kernel factor in this probability. We claim that for T ≥ 8k with
+T sufficiently large,
+                                                           −1 X
+              (d + B)2 − V (k) + V (k − 1)            B 2 TX  0
+(7.3)                                      ≤ CkT −η +              sup Psx (α, β)
+                           2                          2 s=0 x=−s α,β∈[0,B]
+with constants independent of B.
+   Use the path of Section 6 with the new value at l set equal to hl+1 + B. Write Mk,s      B for the
+
+expected line integral of (Q0 − Qk + dk) dQk in the image through s further ordinary layers from
+the stationary input. At s = 0 this is the left side of (7.3). Indeed on the edge changing k the
+integrand starts at d + B − k−1l=1 (Jl − d), then decreases by the signed change of that coordinate,
+                             P
+
+which totals Jk + B. At s = T the absolute expectation is at most CkT −η by the same comparison
+leading to (6.6) and the following averaging argument. In detail, the input approximation on the
+cones changes by at most B, the displacement and total variation bounds use UT + B instead of UT ,
+and the final expected displacement is d + B against a test of mean zero. The orders in the gradient
+comparisons and the average over the translates are unchanged.
+   In the transition from time −s − 1 to −s write p′ = hx , q ′ = hx+1 . As the input at x moves from
+p to q ′ + B, the two affected heights before adding their weights follow
+ ′
+
+                          (max{p′ + B, z}, max{z, q ′ }) ,     p′ to q ′ + B in z .
+The first does not move if q ′ ≤ p′ . Otherwise both motions are nondecreasing. Replace this part by
+the path first moving the left coordinate completely and then the right one. Between the new path
+and the reverse of the old one is the positively oriented area
+            (X, Y ) = (q ′ + α, q ′ + β) ,    max(0, p′ + B − q ′ ) < α < B,          0 < β < α.
+Indeed at Y > q ′ the original first coordinate equals max{p′ + B, Y }. See Figure 4.
+   By the same polygonal integration as in Section 6, the change in the integral is the integral on this
+area of the determinant of the derivatives of (Q0 , Qk ) in (X, Y ). The determinant is the indicator of
+using the indicated two sites, by ordering. At this step the sites to the left of x still have the lift B,
+and the sites to the right of x + 1 have no lift. Removing the lift strictly to the left preserves both
+marked winners, since it lowers only other competitors. Here q ′ = max(p′ , q ′ ) so the resulting layer
+is exactly that used in Psx (α, β). Enlarge to the full triangle, dropping also the restriction on p′ , q ′ .
+Taking expectations bounds the increase by the corresponding term with factor B 2 /2 in (7.3).
+   After this replacement the output sites of the one layer move in increasing order, each through two
+successive segments, with any retracing removable. The site l goes from Al + Wl to Al+1 + B + Wl
+with Al as in (6.1). Compare the resulting integral with Mk,s B . The repeated-endpoint calculation of
+
+Section 6 applies unchanged with an additional B on sites through the left member of the tested
+pair. In fact the first endpoint part of the integrals is taken down to the corresponding unshifted
+24                             UNIFORM LAST-PASSAGE PERCOLATION
+
+
+                   Two-coordinate motion                          Displaced layer
+                   Y
+
+                                                                     x     x+1
+          q′ + B
+
+
+
+                                                                      p′       q′
+                                   β<α
+
+              q ′′                                X
+              p +B      q′               q′ + B
+
+        Figure 4. On the left p′ + B ≤ q ′ . The area between the two motions is then the
+        whole triangle. On the right the two marked sites use the same two possible parents,
+        and the edges in green illustrate constraints in the contraction below.
+
+maximum and the last one starts at the translated maximum plus B. Thus the same coefficients
+                                         B minus the replaced integral, is nonpositive by the same
+−Kv , Ku occur. The difference, taking Mk,s
+                                                                 B − MB
+derivative determinant and orientation as in (6.4). This bounds Mk,s      k,s+1 above by the added
+areas. Only −s ≤ x ≤ 0 can contribute. Summing proves (7.3).
+
+7.2. A local contraction. For an integer R ≥ 2 put θ = c0 R−4 and B = θ/8 with a sufficiently
+small numerical c0 > 0. We prove
+(7.4)                   Psx (α, β) ≤ CB −2 Dsx + Ce−cR       (0 ≤ α, β ≤ B).
+Condition on the heights at time t− = −s − 2R − 4, pinned at one site. Use the displaced parents at
+time −s and ordinary parents elsewhere. Take a finite set of sites including the two outputs, the two
+marked sites, their neighborhoods of radius R + 2 in the graph below, and all their ancestors back
+to t− . For example, use |j| ≤ M − t at time t from t− through zero with M > |x| + k + 4R + 10.
+At the initial layer keep the given heights. The map from the later weights to the later heights yz
+at the sites z preserves volume. Indeed each output is its weight plus a function of earlier heights,
+including the boost at the two marks. Thus the conditional density of these heights is one where
+each difference from the corresponding parent maximum is in [0, 1] with the two intervals translated
+by the boosts, and zero elsewhere.
+   Make an undirected graph using the two edges from each child to its parents and an edge between
+the parents, ignoring repetitions. Its degree is bounded by a numerical constant. On each edge e
+from a child to a parent put
+                                   re = dist(ychild − yparent , {0, 1}),
+and on each horizontal edge take the absolute difference of its two heights. For a small fixed
+τ ∈ (0, 1/16) let λe be zero up to re = τ , one from 2τ on and linearly interpolated in between.
+  Call an array bad if there is a simple path of R edges starting at a mark with all re < 2τ . Its
+conditional probability is at most Ce−cR . Indeed reveal the weights in time order, breaking ties
+by increasing station. For each fixed path charge each edge to the later of its two ends in this
+order. At least R/2 distinct sites have a charge, since the path is simple, and all are later than t− .
+Select one charged edge at each such site before revealing the array. At that site the newly sampled
+height is uniform on an interval of length one and the other height is known. Each selected test has
+conditional probability at most 8τ . The number of paths is at most twice a fixed constant to the
+power R. Take τ small enough.
+                                UNIFORM LAST-PASSAGE PERCOLATION                                      25
+
+
+   Let χz be one minus the minimum of one and the smallest total λe over paths of at most R edges
+from a mark to z. Use zero for χz if there is no path. Both marks have χz = 1. On a good array
+any site of positive cutoff has a simple minimizing path of fewer than R edges, since no edge with
+re ≥ 2τ can belong to it. It follows by appending an edge of length zero that the cutoffs agree across
+every edge with re ≤ τ .
+   Let z0 = (x, −s), ℓt = yz0 + (t + s)/2. Write [a]b−b for truncation to [−b, b]. Use the following map
+on all real height vectors with the initial layer fixed,
+(7.5)                        yz′ = yz + θχz [ ℓt − yz ]4R
+                                                       −4R    (z = (j, t)).
+On a good array with positive cutoff there is no truncation. Indeed the marks differ by at most
+1 + B and each edge in the minimizing path changes height by at most 1 + 2τ .
+   On every horizontal edge of re ≤ τ the height difference is multiplied by 1 − θχz with the common
+cutoff, since the reference height is constant on the layer. On every other horizontal edge each
+change has absolute value at most 4θR and 8θR < τ /2. All parent choices are preserved, including
+ties.
+   Write w for a difference across a chosen child-parent edge, including the boost if present. If
+re ≤ τ , its new value is
+                                       w′ = (1 − θχz )w + θχz /2 .
+This stays in [0, 1] at ordinary sites. At a mark, χz = 1 and 0 ≤ w ≤ 1 + B, giving w′ ∈ [B, 1 − B].
+If re > τ , we have w ∈ [τ, 1 − τ ] since B < τ . The change is less than τ /2. Thus (7.5) takes the
+good arrays into the region of the unboosted law, with both marked weights in [B, 1 − B].
+   On the whole real height space the vector of changes in (7.5) has Lipschitz constant Cτ θR2 in
+the supremum norm. Each edge length has constant 2/τ , the cutoffs have constant 2R/τ and the
+truncated factor has constant at most two. Take c0 small enough for this change to have constant
+at most 1/2. Thus the map is injective. At most CR2 output entries can change, since each edge
+changes the time and station by at most one. Order these entries first in the derivative matrix. The
+absolute row sums of the derivative of the change on this block are at most Cτ θR2 , so the absolute
+Jacobian is at least
+                                                       2
+                                        (1 − Cτ θR2 )CR ≥ c > 0 .
+Use ordinary change of variables on the interiors of the finitely many polyhedral pieces of the cutoffs
+and truncations, whose union has full Lebesgue measure. The good configurations with the two
+specified winners retain those winners and now have K ≥ B 2 . The two height densities and the bad
+probability prove (7.4) after averaging the initial layer.
+7.3. Summation. By reflection we may take d ≥ 0, since V (k) is unchanged by reflection followed
+by translation and the reflected labels belong to a compact interval. Use T = ⌈(2 + k)P ⌉ with
+P > max{1, 3/η} and R = ⌈C0 log(2 + k)⌉. Equations (6.3), (7.3) and (7.4) give
+                      B 2 /2 − qk ≤ CkT −η + Cqk + CB 2 T 2 e−cR ≤ B 2 /4 + Cqk
+for sufficiently large C0 and then large k. For the remaining bounded lengths take T sufficiently
+large and R = ⌈C1 log T ⌉ with C1 first fixed sufficiently large. The same absorption holds uniformly
+by taking one such pair of values. This √ proves (7.1).
+   Summing (6.3) now gives ∥Zk ∥2 ≥ c k/ log4 (2 + k). Interpolate with the fourth norm bound
+after (5.9) to obtain                          √
+                                     E|Zk | ≥ c k/ log12 (2 + k) .
+By stationarity this is the mean absolute centered difference between (0, k) and (k, 0). Insert the
+point (k + jk , k), using the minimizing displacement of Section 3 at height k. The horizontal leg
+has first norm at most 12Am by (3.9) if k + jk < wm . The leg from (k, 0) has first norm at most
+2Ak . Indeed the centered increment has mean zero and dominates an ordinary score of mean −ek
+whose positive part has expectation at most dk by comparison with the free optimum. Thus the
+26                              UNIFORM LAST-PASSAGE PERCOLATION
+
+
+expected negative part is at most ek + dk . For large wm choose k = ⌊c0 wm ⌋ with c0 > 0 small
+enough that k ≤ m and k + jk < wm , possible since wm ≤ Cm and jk ≤ Ck. Then Ak ≤ CAm by
+(3.3). Together with (5.2) this proves (7.2), using Am ≥ c for bounded widths. The same argument
+removes both logarithms if qk ≥ c. This proves Proposition 7.1.
+
+                            8. Two power estimates for the cost
+  The loss in (7.2) prevents direct comparison of ratios of the two scales. We show that even locally
+the cost cannot grow linearly with height or with width over a long range.
+Proposition 8.1. There are η > 0 and β ∈ (1/2, 1) such that for p ∈ I and N ≥ m ≥ 1,
+                      wN    N                  AN        n                     o
+(8.1)            c≤      ≤C   ,         c≤        ≤ C min (N/m)1−η , (wN /wm )β .
+                      wm    m                  Am
+8.1. A test using independent slabs. On rows at multiples of m take cells of width wm as in
+the last part of Section 4, with shift jm per slab or any integer shift differing by at most Cwm with
+fixed C. Let Tq,l be the maximum score divided by Am from any start in cell zero to first entrance
+in cell l after q slabs. The sum over cell lists in that section gives, with θ, δ > 0 small and fixed,
+                                              eδ|l| Ee2θTq,l ≤ C1q .
+                                        X
+(8.2)
+                                        l∈Z
+The change of shift costs a bounded amount in the displacement penalty per slab. For lists of total
+absolute jump length greater than D the probability that any gives a score above uAm is at most
+C1q e−2θu−δD by the same sum.
+   On the other hand,
+                                              X
+(8.3)                                               EeθTq,l ≥ 1 .
+                                              l∈Z
+If the sum were τ < 1, joining r groups of q independent slabs with arbitrary joining cells would
+give E exp(θU0rqm /Am ) ≤ τ r by translation and summation. But EU0h /h → 0 as h → ∞ by testing
+displacement ⌊ρh⌋ and using the mean shape limit and (3.6). This contradicts Jensen’s inequality.
+   In particular, along no sequence of labels and heights can
+(8.4)                   max Uim /Am ≤ −b0 + oP (1)              for each fixed L > 0
+                      |i|≤Lwm
+
+with fixed b0 > 0. Indeed for fixed q apply this on every slab to all starts on lists of total jump
+length at most D. Send D to infinity after the sequence limit by the preceding probability bound.
+Thus lim sup EeθTq,l ≤ e−qθb0 by uniform integrability from (8.2). Cauchy–Schwarz there bounds the
+                                  q/2
+sum in (8.3) over |l| > Lq by CC1 e−δLq/2 . Taking L large, then q large, gives the contradiction.
+
+8.2. Growth as a function of height. Write bj = E(U0j )− , Bj = ej + bj and Mj = max1≤l≤j Bl .
+Concatenation gives subadditivity for each of ej , bj , hence also for Bj , Mj . For Mj+k split at j if
+the maximizing index exceeds j. By (3.6) and (3.3),
+                                         Aj /2 ≤ Mj ≤ CAj .
+It suffices to find a fixed integer K > 1 with MKj ≤ λMj for all labels and heights with 1 < λ < K.
+Indeed one can iterate and round upwards.
+   Otherwise, for k = 2i → ∞ choose p, m with Mk2 m ≥ (1 − o(1))k 2 Mm . Write n = km, A = kMm .
+For each fixed positive dyadic rational r,
+                                   Brn /A → r ,            Mrn /A → r .
+In fact Mrn ≤ rkMm for large i, and splitting a maximizing height into pieces of height rn and a
+remainder gives Mk2 m ≤ (k/r)Brn + rA. Extract a limit bn /A → b∗ . In the preceding limits the
+                               UNIFORM LAST-PASSAGE PERCOLATION                                     27
+
+
+subadditivity defects at integer multiples of rn are o(A). As both summands have nonnegative
+defects this gives, first at r = 2−l for fixed l ≥ 0 and then at multiples,
+(8.5)                          brn /A → rb∗ ,     ern /A → r(1 − b∗ ) .
+   We get U0rn /A → −rb∗ in probability. Indeed for a fixed power of two L, concatenate optimal
+free paths in L slabs of height rn/L. Their negative parts are independent, and their sum bounds
+(U0rn )− from above with expected error o(A) by (8.5). The sum divided by A has variance at
+most CL(drn/L /A)2 by (3.7), with limit superior at most C ′ r2 /L. Let L → ∞. If b∗ = 0 use also
+drn ≤ 2brn .
+   For each fixed L > 0 we also have
+                              A−1 max Uin −→ −b∗         in probability.
+                                  |i|≤Lwn
+
+For a fixed error ϵ > 0 prepend h = τ n independent rows with τ a sufficiently small negative
+power of two. By (3.11) and (3.10), wn ≤ C(τ )wh . For any interval of wh starts there is a fixed
+column for the prepended connection to its maximizing start with expected negative part at most
+3Ah ≤ 6τ A, conditionally on the original slab. Use the interval of displacements of cost at most
+2Ah . Thus the probability of a maximum above (−b∗ + ϵ)A is bounded by twice the probability of
+U0n+h > (−b∗ + ϵ/2)A. This tends to zero by the single-start limit at r = 1 + τ . Cover by boundedly
+many intervals and use the single start zero for the opposite bound.
+   Since An ≍ A, a positive b∗ would give (8.4). If b∗ = 0 then dn = o(A). In (5.7) the maximum
+over starts divided by A tends to zero in probability, so the fixed-pair score there exceeds −ϵA with
+probability at least 1/32 for large indices. Equation (3.8) gives en ≤ C(ϵA + dn ), impossible by
+(8.5) as ϵ ↓ 0. This proves the power in N/m in (8.1).
+   Set sj = Aj /j, Qj = wj /Aj in this section. By convexity about a contact, ℓp (s) is nondecreasing
+and ℓp (s)/s is nonincreasing. Since sN ≤ Csm , (4.1) gives
+(8.6)                    wN ≤ C(N/m)wm ,          QN ≥ cQm        (N ≥ m).
+In particular wN ≥ cwm by (3.3).
+8.3. What linear growth in width would imply. Suppose along a sequence of labels and
+heights N ≥ H we have
+(8.7)                            AN /AH → ∞ ,        QN /QH ≤ C0 .
+We first find a range of scales on which the shape deficit is nearly linear on each side on which the
+rescaled sublevel interval has positive length.
+   For large fixed K take mj the first height in H, 2H, 4H, . . . with Amj ≥ K j AH , for 1 ≤ j ≤ J, J
+the largest index with K j AH ≤ c0 AN . For small fixed c0 these exist by (3.3), are at most 2N , and
+have Amj ≤ 4K j AH . Also J → ∞. Take K sufficiently large that smj+1 ≤ smj /2. This follows by
+the power in height just proved, first bounding mj+1 /mj from below by (K/(4C))1/(1−η) .
+   For σ ∈ {−1, 1} write ℓσ for the length on side σ of a chosen contact ρ in the definition of ℓp .
+Each ℓσ (t)/t is nonincreasing. At the chosen levels
+                                     ℓp (smj )/smj ≍ Qmj ≍ QH
+by (4.1), (8.6), (8.7) and Q2N ≤ CQN . Thus we can choose J/4 < j∗ < 3J/4 with the change in the
+logarithm of this length ratio on a growing interval√of indices about j∗ tending to zero. Partition the
+middle half into intervals of length comparable to J and take the middle of one with least change.
+   Put m = mj∗ , A = Am , s = A/m and W = mℓp (s) ≍ wm . Along a subsequence there are
+α+ , α− ≥ 0 with sum one such that for every fixed integer d0 , k = mj∗ +d0 and every fixed r > 0,
+                                         ℓσ (rsk ) A
+(8.8)                                                −→ ασ .
+                                           rsk W
+28                                  UNIFORM LAST-PASSAGE PERCOLATION
+
+
+Extract first at m, r = 1. The argument rsk eventually lies in the same window since the levels de-
+crease geometrically. Both summands vary in the same direction so their changes after normalization
+tend to zero.
+   Now m, A → ∞ and s → 0 by construction and (5.2). Also W/m → 0 since ℓp (rs)/ℓp (s) → r for
+every fixed r > 1 and the lengths at small arguments are uniformly bounded. The same holds at k
+as in (8.8). Moreover A/W → 0 by (5.2). Inverting (8.8), for each t > 0,
+                                                              (
+                                 ψp (ρ + σt(W/A)sk )            t/ασ     ασ > 0,
+(8.9)                                                −→
+                                          sk                    +∞       ασ = 0.
+Indeed compare t to rασ with strict inequality in either available direction. The arguments are
+interior eventually as (W/A)sk ∼ ℓp (sk ) → 0. The assertion holds also for t tending to any fixed
+positive constant.
+
+8.4. A plane with many inexpensive displacements. For each sign with ασ > 0 let p′ =
+G′ (ρ + σW/m). Convexity and (8.9) give
+(8.10)                           (p − p′ )W/A → σ/ασ ,            ψp′ (ρ) = o(s) .
+In fact the derivative in t of the rescaled deficit at k = m, t = 1 is squeezed by the secants to 1/2
+and 2. Subtract its tangent at 1 to get the second assertion. The labels p′ belong to a fixed enlarged
+compact interval. For any height h write the label as an argument when needed. The scores satisfy
+(8.11)                 Rih (y; p′ ) = Rih (y; p) + (p − p′ )(y − i − ρh) − hψp′ (ρ) .
+  For each fixed small ϵ > 0 take h = mj∗ −d0 for a sufficiently large fixed positive d0 . Then
+eventually
+(8.12)                            Ah (p′ ) ≤ ϵA,        wh [ϵA](p′ )/W −→ ∞ .
+To check the first estimate, use displacement jh at the original label. By (4.1) and (8.8),
+                       |jh − ρh| ≤ Cwh ≤ C ′ (W/A)Ah ,                hψp′ (ρ) = o(Ah )
+since sh ≥ s. Thus the expected absolute score at p′ of this fixed displacement is at most CAh with
+a constant independent of the fixed offset. It bounds eh (p′ ) and, up to a factor two, dh (p′ ) by the
+nonpositive mean of the free maximum. Use K −d0 /4 ≤ Ah /A ≤ 4K −d0 .
+   For each fixed L > 0 we have hψp′ (ρ + σLW/h) = o(A). In (8.9) take k = h and t = LA/Ah ,
+bounded above and away from zero at the fixed offset. Along any further subsequence with a limit
+for t, the leading term cancels σL(p − p′ )W by (8.10). This proves the bound, since hψp′ (ρ) = o(A).
+Thus a whole interval of length LW/h is available at deficit ϵA/h by convexity. Apply (4.1) with
+budget ϵA at label p′ to bound wh [ϵA](p′ ) below by cLW . Let L increase to get (8.12).
+
+8.5. A penalty for every crossing. For any deterministic height l between m/2 and 2m along
+this sequence, Al ≍ A, wl ≍ W by (3.3), (3.10) and (8.6). For every fixed R ≥ 1 and any interval
+J ′ of at most RW starts we claim
+                                                                            o +
+                          "                                                  #
+                                            n
+(8.13)                           sup        Ril (y)/A + c0 |y − i − ρl|/W         −→ 0
+                              i∈J ′ , y≥i
+
+in probability and every fixed finite norm, with c0 > 0 independent of R. By (4.3) with a bounded
+cover of J ′ there is a uniform exponential tail for small c0 . Using twice this coefficient there,
+the chance of a positive value at any distance |y − i − ρl| > M W tends uniformly to zero as
+M → ∞. The final entrance changes the transversal displacement by at most ρ. We may thus
+impose |y − i − ρl| ≤ M W for fixed M .
+                                 UNIFORM LAST-PASSAGE PERCOLATION                                   29
+
+
+                                                                   selected test
+               h+l
+
+
+
+
+                  h
+                                                                    possible connections
+
+
+                  0
+                  fixed start
+
+         Figure 5. Three independent tests in the last l rows. From a fixed site in the first
+         row one can reach every possible starting column in the tests at small mean cost.
+
+  For every label p′ just constructed, we have
+                                 "                                           #+
+(8.14)                                       sup            Ril (y; p′ )/A        −→ 0
+                                     i∈J ′ , |y−i−ρl|≤M W
+
+in probability, using only admissible endpoints here and below. Suppose instead with probability
+at least p0 > 0 some score at p′ exceeds uA for fixed u > 0. Its score at p is at least −C(M )A by
+(8.11). By (4.3) we can require the path to stay in a tube of width C(R, M, p0 )W around the line
+of slope ρ from the first column of J ′ , with probability still at least p0 /2.
+    Test L disjoint horizontal translates of this tube side by side. The tests are independent, and
+the starts lie in an interval of length C(R, M, p0 , L)W . On success take a qualifying path. On
+complete failure take a maximizing path from one fixed start of the first interval at displacement
+jl of the original label. Its negative part at p′ has second norm at most CA by (3.7), (8.11) and
+|jl − ρl| ≤ Cwl . The expected score at p′ of this choice is at least
+                                uA{1 − (1 − p0 /2)L } − CA(1 − p0 /2)L/2
+by Cauchy–Schwarz. Take L large so this is at least uA/2. Use (8.12) with ϵ < u/8 to prepend h
+fresh rows from one deterministic site, reaching the selected start at expected cost at most 2ϵA as
+in Figure 5. This contradicts (3.6) at label p′ and height h + l.
+   On a side with ασ > 0, equations (8.10), (8.11) and (8.14) now give (8.13) for the bounded
+displacement range and sufficiently small c0 < 1/2. For a side with ασ = 0 take fixed ϵ, T > 0. We
+show that
+                   P{∃i ∈ J ′ , y ≥ i : σ(y − i − ρl) ≥ ϵW, Ril (y) ≥ −T A} −→ 0 .
+For d1 the nearest integer to ρl + σϵW/2 we have al (d1 )/A → ∞ by (3.6) and (8.9) at k = m,
+passing to further subsequences of l/m. The argument there stays bounded away from zero and the
+column is accessible since W/m → 0. Similarly [σ(jl − ρl)]+ /W tends to zero, since the minimum
+cost is O(A).
+   Round i in direction σ to x on a mesh of spacing ⌊ϵW/4⌋ and put z = x + d1 . For large indices
+σ(x − i), σ(y − z) ≥ 0 and σ(z − x − jl ) > 0. Exchange tails first with the optimum from x to x + jl ,
+then exchange on the resulting path from x to y with the optimum from z − jl to z. The orders are
+reversed or equal at each exchange. It follows that
+                        Rxl (z) ≥ Ril (y) + Rxl (x + jl ) + Rz−j
+                                                             l
+                                                                 l
+                                                                   (z) − Uil − Uz−j
+                                                                                l
+                                                                                    l
+                                                                                      .
+The two fixed comparison scores divided by A are tight over the bounded number of mesh points by
+their first absolute moments. The subtracted terms divided by A are bounded above in probability
+uniformly over the choices by (4.3). Yet P(Rxl (z) ≥ −T ′ A) → 0 at every fixed T ′ by (3.8), proving
+30                                      UNIFORM LAST-PASSAGE PERCOLATION
+
+
+the assertion. For displacements on this side below ϵW use (8.14) for the opposite side and (8.11)
+to obtain an upper bound Cϵ + oP (1) for the positive part in (8.13). Let ϵ ↓ 0.
+
+8.6. Contradiction by grouping slabs. We have lim inf dm /A > 0. Otherwise along a further
+sequence (5.7) and (8.13) at l = m give a fixed displacement scoring at least −ϵA with probability
+at least 1/32 for each ϵ > 0 eventually. This gives em /A → 0 by (3.8), impossible since A = em + dm .
+The positive part of U0m /A tends to zero in mean by (8.13). Thus −EU0m ≥ cA eventually.
+   Choose h = mj∗ −d0 at a fixed offset large enough for 2Ah ≤ −EU0m /2. We have h ≤ m/2 and
+wh ≥ c(d0 )W by (4.1) and (8.8). Fix l = m − h. To the maximizing start for Uil in an interval of wh
+consecutive starts prepend h rows as before. This bounds the expectation of the interval maximum
+by EU0m + 2Ah ≤ −c′ A. The negative part has second norm at most CA by (3.7) at one start.
+Cauchy–Schwarz therefore gives uniformly positive probability that the maximum is at most −b0 A
+with b0 > 0. Covering by these intervals and applying positive association of decreasing events gives
+for each fixed R > 0
+                                                        
+(8.15)                        P       max′ Uil ≤ −b0 A       ≥ cR > 0    (#J ′ ≤ RW )
+                                      i∈J
+
+for intervals of starts. For unrestricted endpoints use decreasing limits of the finite tests.
+   In (8.2)–(8.3) use slabs of height l, width wl and shift ⌊ρl⌋. Take q such slabs with q fixed in the
+sequence limit. For a path with successive entrance columns x0 , . . . , xq beginning in cell zero set
+                                                   q
+                                                   X
+                                            V∗ =         |xj − xj−1 − ρl|/W .
+                                                   j=1
+
+Uniformly on lists of total absolute jump length at most fixed D, the total score divided by Al is at
+most
+(8.16)                                               −c1 V∗ + oP (1)
+by (8.13), since all possible columns at the jth cut are within C(D + 1)W of j⌊ρl⌋. On ending
+in cell t we have V∗ ≥ (wl /W )(|t| − 1) − q/W . Omitted lists have the tail bound following (8.2).
+Taking D → ∞ after the sequence limit gives, for fixed q, t and any ϵ > 0,
+                                          P{Tq,t > −c2 (|t| − 1)+ + ϵ} → 0 .
+     Also, for fixed F > 0,
+                                           lim lim sup P{Tq,t > −F } = 0 .
+                                           q→∞ sequence
+
+Indeed, on the bounded lists use (8.16) for V∗ ≥ 2F/c1 . For the other paths all columns at cut j are
+within wl + 2F W/c1 of jρl. Each slab has independent probability at least cR(F ) > 0 to give score
+at most −b0 A from this entire interval by (8.15). The positive contributions on the other slabs sum
+to oP (Al ) for fixed q by (8.13). Thus a fixed number of low slabs depending on F suffices, and the
+chance of fewer tends to zero with q. Remove the jump restriction first for each fixed q.
+   Let Eq,t = lim supsequence EeθTq,t . By (8.2) there is uniform integrability and a uniform tail bound
+                                                                +
+on the sum over t for each fixed q. Hence Eq,t ≤ e−θc2 (|t|−1) and t Eq,t ≥ 1. The contribution of
+                                                                       P
+
+Tq,t > 1 vanishes at fixed q in the sequence limit. On the complement the exponential is bounded
+by eθ , so the last probability limit gives lim supq→∞ Eq,t ≤ e−θF for every F > 0. By dominated
+convergence the sum tends to zero, a contradiction.
+   This excludes (8.7). Consequently AN ≥ LAH for N ≥ H implies QN ≥ 2QH for some fixed
+L > 1. Start at H and take successive first later heights through N at which the cost has increased
+by a factor of at least L since the preceding choice. Each increase is at most a factor CL by
+                               UNIFORM LAST-PASSAGE PERCOLATION                               31
+
+
+the height bound at consecutive heights. If there are k such increases, AN /AH ≤ L(CL)k and
+QN /QH ≥ c 2k by (8.6). Thus
+                                           1+ν
+                            wN      AN                       log 2
+                                     
+                               ≥ c′               ,   ν=           > 0.
+                            wH      AH                     log(CL)
+This proves (8.1), increasing β to be strictly above 1/2 if necessary.
+
+                                           References
+N. Georgiou, F. Rassoul-Agha and T. Seppäläinen. Stationary cocycles and Busemann functions for
+  the corner growth model. arXiv:1510.00859v2, 2016.
+C. Janjigian, F. Rassoul-Agha and T. Seppäläinen. Differentiability of the shape function in the
+  planar corner growth model. arXiv:2611.33433v1, 2026.
+

@@ -1,0 +1,44 @@
+\documentclass[11pt,tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{18354D}
+\definecolor{teal}{HTML}{00766D}
+\definecolor{rust}{HTML}{A33716}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=.96cm,>=Latex,font=\small,text=ink]
+\fill[teal!8] (-5.5,0) rectangle (0,5.3);
+\fill[ink!5] (0,0) rectangle (5.5,5.3);
+\draw[ink!50] (0,0)--(0,5.3) node[above] {$p=0$};
+\draw[ink,->] (-5.7,0)--(5.95,0) node[right] {$p$};
+\draw[ink,->] (-5.5,-.22)--(-5.5,5.65) node[above] {$s$};
+\foreach \v/\n in {2.38/{T_D/2},4.76/{T_D}}{
+\draw[ink!45,dashed] (-5.5,\v) node[left,text=ink] {$\n$}--(5.5,\v);
+}
+\node[teal] at (-1,3.5){$L$};
+\node at (1,3.5){$R_*$};
+\begin{scope}[teal,thick]
+\draw (-4.8,.4)--(-4.4,1)--(-4.6,2)--(-4.15,3)--(-4.35,4)--(-4.2,4.76);
+\draw (-4.2,.4)--(-4.07,1)--(-4.6,2);
+\draw (-3.6,.4)--(-3.9,1)--(-3.68,2)--(-4.15,3);
+\draw (-3,.4)--(-3.3,1.6)--(-2.93,2.6)--(-3.19,3.8)--(-2.93,4.76);
+\draw (-2.4,.4)--(-2.32,1.5)--(-2.93,2.6);
+\end{scope}
+\begin{scope}[ink,thick]
+\draw (2.4,.4)--(2.5,1.4)--(2.2,2.5)--(2.55,3.7)--(2.33,4.76);
+\draw (3,.4)--(2.5,1.4);
+\draw (3.6,.4)--(3.91,1.4)--(3.66,2)--(4.1,2.9)--(3.73,3.5)--(4.04,4.76);
+\draw (4.2,.4)--(4.12,1.3)--(4.48,2)--(4.1,2.9);
+\draw (4.8,.4)--(4.48,2);
+\end{scope}
+\foreach \i in {2.4,3,3.6,4.2,4.8}{
+\fill[ink] (\i,.4) circle (1.85pt);
+\fill[teal] (-\i,.4) circle (1.85pt);
+}
+\foreach \i in {-4.2,-2.93,2.33,4.04}{\fill[rust] (\i,4.76) circle (2.8pt);}
+\node[rust] at (-3.56,5.55) {Sent heights};
+\node[rust] at (3.2,5.55) {Sent heights};
+\node[below] at (-3.6,-.1) {$-2D\le i\le -D$};
+\node[below] at (3.6,-.1) {$D\le i\le2D$};
+\end{tikzpicture}
+\end{document}

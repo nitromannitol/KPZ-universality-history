@@ -1,0 +1,113 @@
+\section{Nested observations of the two measures}\label{sec:reports}
+
+In the ordinary law $\Prob$ the center of the experiment is the meeting of the two paths. In each term of the displaced measure it is the source. The goal is to compare what one can see of these two measures at distances much smaller than the terminal separation $k$. We reveal the location of the center to increasing precision and the weights outside a shrinking box around it. We include a narrow bin for the difference of the two terminal heights. Later we will vary a single height difference inside the box to match this bin.
+
+\subsection{Cells and boxes}
+Keep $n\leq k\leq n^2$ and $N,\gamma$ from Section~\ref{sec:arms}. By \eqref{eq:age}, \eqref{eq:upper} and Proposition~\ref{pr:identity}, choose $K_0>4$ so large that
+\begin{equation*}
+ \Prob\{\text{meeting age}>n^{K_0}\}
+    +\cD_{0k}(\text{source age}>n^{K_0})\leq C n^{-10}\,.
+\end{equation*}
+Here we have used the measure on the experiments themselves in \eqref{eq:displaced-mass}. Throughout the rest of the proof an event has \textbf{negligible size} if its probability or mass in the indicated measure is at most $C n^{-10}$.
+
+Use two bands of exponents in decreasing order,
+\begin{equation}\label{eq:levels}
+ [\gamma N/4,9\gamma N/20]\,,\qquad
+ [\zeta N,9\zeta N/5]\,,\qquad 0<\zeta<\gamma/16\,.
+\end{equation}
+Call them the \textbf{principal band} and the \textbf{fine band}. All choices on the principal band will be independent of $\zeta$. Fix an integer $L$ large enough and retain in each band just the multiples of $L$, denoted by $r_i$. Number the principal levels $i=0,\ldots,J$ and then the fine levels with consecutive indices starting at $J+1$. Put
+\begin{equation*}
+ T_i=2^{r_i}\,,\qquad W_i=w_{T_i}\,,\qquad A_i=A_{T_i}\,,\qquad
+ h_i=T_i/8\,,\qquad a_i=2^{\lfloor\log_2 W_i\rfloor}\,.
+\end{equation*}
+In indexed formulas on levels, $A_i$ will always mean the cost scale at $T_i$. By \eqref{eq:bands} both $T_i$ and $W_i$ decrease by factors at least eight with this choice of $L$, and by bounded factors within each band. Each band has at least $c N$ levels, with $c$ depending on $\zeta$ only for the fine band.
+
+Let $v_n$ be the nearest multiple of $2/h_J$ to $v$, breaking ties down. By \eqref{eq:upper},
+\begin{equation}\label{eq:shear}
+ \max_i |v_n-v| T_i/W_i\leq C\,2^{-\gamma N/40}\,.
+\end{equation}
+In coordinates $(t,j-v_n t)$ take a grid of half-open cells of time length $h_i$ and space length $\eps_x a_i$ with $\eps_x=1/64$ and zero on both grids. The cells are nested. On the principal band their centers have integer time and station by dyadic divisibility. On the fine band round the center station to the nearest integer for defining the box, keeping the cells unchanged.
+
+For each cell $c$ with center $(j_c,t_c)$ set
+\begin{equation}\label{eq:box}
+ s=t-t_c\,,\qquad X=(j-j_c-vs)/W_i\,,\qquad
+ \cB_c=\{-2T_i<s\leq 2T_i,\ |X|\leq D_i\}\,.
+\end{equation}
+Here $D_i\geq2$ are deterministic, bounded by a fixed constant on each band, with $D_i W_i$ decreasing by factors at least four. The choices will be made below. The bottom cut is uncounted. Every point in $c$ has $|s|\leq h_i/2$ and $|X|\leq\eps_x/2+o(1)$ by \eqref{eq:shear}. These bounds at the centers of finer cells and the scale decrease give nesting of the boxes. Translation by the difference of two same-level principal centers identifies their boxes and all principal descendant grids and boxes. Indeed the difference in the grid coordinates is a multiple of each of the two cell lengths in its coordinate, and hence also of all finer ones.
+
+A level-zero cell is \textbf{admissible} if it meets
+\begin{equation*}
+ n/4\leq-t\leq n^{K_0}\,,\qquad |j|\leq n^{K_0+1}\,.
+\end{equation*}
+Use all descendants of such cells. With $t_0'=\lceil n^{K_0+4}\rceil$ the boxes are strictly between times $-t_0'$ and zero and the numbers of cells and possible sources are bounded by fixed powers of $n$. The cones and the minimum ages in Corollary~\ref{co:arms} show that the event of an ordinary meeting outside these cells has negligible size. Give such outcomes a flag. Retain the terms of \eqref{eq:displaced-mass} for all sources in the admissible cells and write $\nu$ for this finite measure on experiments. Thus
+\begin{equation}\label{eq:omitted}
+ 0\leq\cD_{0k}(1)-\nu(1)\leq C n^{-10}\,.
+\end{equation}
+There is no further restriction on sources within each admissible cell.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+ \fill[ink!8] (-5,-2.3) rectangle (5,2.3);
+ \fill[white] (-3.6,-1.75) rectangle (3.6,1.75);
+ \draw[teal,thick] (-3.6,-1.75) rectangle (3.6,1.75);
+ \draw[teal,thick,dashed] (-.45,-.62) rectangle (1.6,.72);
+ \foreach \x in {-.85,-.425,0,.425,.85}
+    \draw[ink!60] (\x,-.25)--(\x,.25);
+ \foreach \y in {-.25,-.125,0,.125,.25}
+    \draw[ink!60] (-.85,\y)--(.85,\y);
+ \fill[rust!25] (.425,0) rectangle (.85,.125);
+ \fill[rust] (.58,.06) circle (1.8pt);
+ \draw[<-] (.66,.1)--(1.94,.96) node[right]{$c'$};
+ \draw[<-] (-.82,-.2)--(-1.83,-.94) node[left]{$c$};
+ \node[teal] at (-2.48,1.42) {$\cB_c$};
+ \node[teal] at (.03,.47) {$\cB_{c'}$};
+ \node[ink] at (0,2.01) {observed weights};
+ \draw[->] (-5.36,-1.72)--(-5.36,1.69) node[above]{$t$};
+\end{tikzpicture}
+\caption{Two levels of observation in moving coordinates, with sizes exaggerated. The center belongs to $c'\subset c$. The next observation reveals the weights in $\cB_c\setminus\cB_{c'}$.}\label{fig:reports}
+\end{figure}
+
+\subsection{Reports and densities}
+Take the ordinary stationary profile at time $-t_0'$ pinned at station zero and all subsequent independent weights through time zero. These data determine the experiments, with a flag in the ordinary case if there has been no meeting by the initial layer. Set
+\begin{equation*}
+ \ell=n^{-P_*}\,,\qquad P_*>10+20(K_0+5)\,.
+\end{equation*}
+At level $i$ report the following data off the flag,
+\begin{equation}\label{eq:report}
+ \left(\text{initial profile},\ c_i,\ z,\
+          \text{all subsequent weights outside }\cB_{c_i}\right)\,.
+\end{equation}
+Here $c_i$ is the cell of the meeting or source, and $[z,z+\ell)$ with $z\in\ell\Z$ contains the raw difference of the terminal heights at $F,G$ in that order for the corresponding experiment. On the flag give the entire ordinary data. The reports increase in information by nesting, as in Figure~\ref{fig:reports}. Write $\cH_i$ for their sigma fields and $h$ for a realized report, also called a \textbf{history}. The paths and the precise location of the center are not included off the flag.
+
+For a history $h$ off the flag with cell $c$ let $P_c$ be the fresh product law in $\cB_c$ and $\E_c$ its expectation with the given exterior. Define
+\begin{align}
+ a(h)&=P_c\{\text{meeting in }c,\ H_F-H_G\in[z,z+\ell)\}\,,\label{eq:densa}\\
+ b(h)&=\sum_{O\in c}\E_c\left[K\,\ind_{\{\text{success at }O,\ H_F^O-H_G^O\in[z,z+\ell)\}}\right]\,,\label{eq:densb}
+\end{align}
+where $K$ uses the two weights at the source and the sum uses lattice vertices. The laws of \eqref{eq:report} under $\Prob,\nu$ have respective densities $a(h),b(h)$ against counting measure on cell and bin and the common law of the initial profile and exterior for each cell. Indeed we can restrict to a given cell and bin before integrating the fresh weights. Thus the ordinary conditional law is the fresh product law conditioned on the event in \eqref{eq:densa} for almost every ordinary report off the flag. No absolute continuity of the second law with respect to the first is assumed.
+
+We have
+\begin{equation}\label{eq:source-bound}
+ b(h)\leq C T_i^2\ell\,.
+\end{equation}
+Both child weights are fresh. On success their common incoming maximum cancels. The terminal difference then equals the difference of these two weights plus the difference of the two ordinary passage values from the children to their terminals, omitting the child weights. Conditional on all other weights, one uniform suffices to give the factor $\ell$. Impossible connections give zero. The number of summands is at most $C T_i W_i\leq C T_i^2$.
+
+For a finer level $j>i$ let $y=(c',\omega')$ give a descendant cell and the additional weights. Use
+\begin{equation*}
+ M_h=\sum_{c'\subset c}\delta_{c'}\otimes P_{\cB_c\setminus\cB_{c'}}\,,
+\end{equation*}
+where the sum is over descendants at level $j$ and each weight law is product. The refinement identities are
+\begin{equation}\label{eq:refine}
+ a(h)=\int a(h,y)\dif M_h(y)\,,\qquad b(h)=\int b(h,y)\dif M_h(y)\,.
+\end{equation}
+Indeed we partition by the finer cell in each experiment, keeping the same bin, then integrate the rest of the fresh data. The regions used by different summands may overlap. These identities hold also for the second densities obtained by multiplying each summand of the full experiment by a measurable factor in $[0,1]$ and using the restriction at both levels.
+
+\subsection{Strict bracketing}
+From each station $l$ at the top cut $s=2T_i$ let $L(l,Y)$ be the continuation value to terminal $Y$ in the later weights, omitting the cut and before plane subtraction. Put $\Delta(l)=L(l,F)-L(l,G)$ on the interval where both values are finite. This is nonincreasing by \eqref{eq:monge}. For a meeting or successful source in the cell, the two selected top sites $l_F,l_G$ satisfy $l_F<l_G$, since going backward after meeting they use the same parents. If both continuations are finite there, then the difference of terminal heights is strictly between $\Delta(l_G)$ and $\Delta(l_F)$, by comparing the chosen top sites in both maxima and using uniqueness.
+
+In fact off a set of negligible size in each measure, at every reported level with this finiteness property we have
+\begin{equation}\label{eq:bracket}
+ \Delta(l_F)>z+\ell\,,\qquad \Delta(l_G)<z\,.
+\end{equation}
+Fix the cell, distinct top stations and, when applicable, a source. Condition on all but the weight at $l_F$ on the top cut. On the event of these selections the terminal difference is this uniform plus a fixed quantity. The two continuation differences do not use the uniform. Failure of either strict margin puts the difference within $\ell$ of one of them, of probability at most $4\ell$ before imposing the selections. All possible indices and times are in $[-2t_0',2t_0']$. A union over levels, cells, pairs of stations and possible sources, using $K\leq1$, costs at most $C n^{20(K_0+5)}$. This proves \eqref{eq:bracket} without conditioning on an exact real height difference.

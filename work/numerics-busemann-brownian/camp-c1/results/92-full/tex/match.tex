@@ -1,0 +1,127 @@
+\section{An upper bound and identification of the field}\label{sec:match}
+
+We use the following uniform tail convention in the rest of the proof. A family has a \textbf{stretched exponential bound} if for some $c,C,\beta>0$ it satisfies
+\begin{equation}\label{eq:se}
+ \Prob(|X|>z)\leq C\exp(-c z^\beta)\qquad(z\geq1)\,.
+\end{equation}
+Equivalently $\norm X l\leq C l^C$ for all $l\geq1$, by tail integration in one direction and Markov's inequality at a power of $z$ in the other. Sums and products of a bounded number of variables and fixed positive powers preserve this type of bound, as follows from the moment formulation. Constants and exponents may change within the specified uniformity ranges.
+
+\begin{prop}\label{pr:upper}
+Uniformly for $p\in I$ and $m\geq1$,
+\begin{equation}\label{eq:upper}
+ A_m\leq C\sqrt{w_m}\,,\qquad w_m\geq c\sqrt m\,.
+\end{equation}
+For every fixed $C_0>0$ the following variables have the bound \eqref{eq:se} uniformly over all heights and labels satisfying $\sqrt{w_m}\leq C_0 A_m$ and all their contacts $\rho$,
+\begin{equation}\label{eq:recover-path}
+ \frac{S(0,(\lfloor\rho m\rfloor,m))}{\sqrt{w_m}}\,,\qquad
+ \frac{1}{w_m}\max_{(x,r)\in\pi_m}|x-\rho r|\,,
+\end{equation}
+where $\pi_m$ is the segment of the recovering path from zero through its first entrance to row $m$.
+\end{prop}
+
+\subsection{Comparison with the stationary profile}
+Use the recovering field of Section~\ref{sec:slabs}. A recovering path with the tie convention of Section~\ref{sec:axis} reaches every higher row by the argument after \eqref{eq:sublinear}. We need only the existence of such a path.
+
+Write $A=A_m,w=w_m,j=j_m$. Let $K_i$ be the first entrance column of the recovering path from $(i,0)$ to row $m$ and $J_i$ the free maximizing column of $U_i^m$. Define
+\begin{equation*}
+ H(y)=S((y,m),(j,m))\,,\qquad F_i=S((i,0),(j,m))\,.
+\end{equation*}
+By additivity, domination of all candidate paths and equality on the recovering path,
+\begin{equation}\label{eq:boundary}
+ F_i=\max_{y\geq i}\{R_i^m(y)+H(y)\}=R_i^m(K_i)+H(K_i)\,.
+\end{equation}
+For real $L\geq1$ the axis bounds \eqref{eq:absmom} give
+\begin{equation}\label{eq:max-axis}
+ \norm{\max_{|y-j|\leq L}|H(y)|}{l}
+ +\norm{\max_{|i|\leq L}|F_i-F_0|}{l}
+ \leq C l\sqrt L\qquad(l\geq1)\,.
+\end{equation}
+Indeed round up to the next dyadic length. At subdivision level $h$ the maximum centered increment among $2^h$ aligned subintervals has $l$-norm at most $C l\sqrt L\,2^{-h(1/2-1/l)}$ by summing their $l$th moments. Each prefix uses at most one aligned subinterval at each level. Sum over $h$ for $l\geq4$ and use the fourth norm for smaller $l$, on each side.
+
+For the next estimates only assume that $\sqrt w\leq C_0 A$. In particular this holds with $C_0=1$ on the tail of every sequence with $\sqrt w/A\to0$. For fixed $\epsilon>0$ the variable
+\begin{equation*}
+ V=\sup_y\left(\frac{|H(y)|}{A}-\epsilon\frac{|y-j|}{w}\right)
+\end{equation*}
+has \eqref{eq:se}. Use \eqref{eq:max-axis} on the central window and on shells of radii $D w$ with $D=1,2,4,\ldots$. The probability of exceeding $z\geq1$ in a shell is at most $C\exp(-c_\epsilon(z+D)/\sqrt D)$ by the moment bound. This is summable with a stretched exponential bound in $z$ since $(z+D)/\sqrt D\geq c(\sqrt z+\sqrt D)$.
+
+The variable $|J_0-j|/w$ has \eqref{eq:se} by \eqref{eq:tube}, \eqref{eq:length} and \eqref{eq:lefttail} for $U_0^m$. To control $K_0$, the lower bound $F_0\geq R_0^m(j)$ gives the same type of estimate on $F_0^-/A$ by \eqref{eq:lefttail}, since $\E|R_0^m(j)|\leq e_m+2d_m$. The upper bound on the path score in \eqref{eq:boundary} from \eqref{eq:tube} is
+\begin{equation*}
+ A\left(V'-c\max_{(x,r)\in\pi_m}|x-\rho r|/w\right)
+\end{equation*}
+with $V'$ satisfying \eqref{eq:se}, allowing a bounded error to include the final entrance. The added $H(K_0)/A$ is at most $V+\epsilon(|K_0-\rho m|/w+C)$ by \eqref{eq:length}. Taking $\epsilon<c/2$ bounds both the maximal path displacement in units of $w$ and $F_0/A$ as in \eqref{eq:se}.
+
+For either $Y=J_0$ or $Y=K_0$, the variable $|H(Y)|/\sqrt w$ has \eqref{eq:se} as well. For threshold $z\geq1$ first discard $|Y-j|>z w$, then use \eqref{eq:max-axis} at radius $z w$. Hence
+\begin{equation}\label{eq:UF}
+ U_0^m+H(J_0)\leq F_0\leq U_0^m+H(K_0)\,,\qquad
+ \norm{U_0^m-F_0}{2}+|\E U_0^m|\leq C\sqrt w\,.
+\end{equation}
+This controls the mean but leaves the absolute moment in $A$ to be checked.
+
+\subsection{The upper bound for the ordinary scale}
+Suppose $\sqrt w/A\to0$ along labels in $I$ and heights. For fixed $L\geq1$ put $l=\lceil L w\rceil$. By \eqref{eq:UF} and translation, comparing both free scores to centered cocycles at displacement $(j,m)$ and using \eqref{eq:absmom} for the two end differences gives
+\begin{equation*}
+ \norm{U_l^m-U_0^m}{2}\leq C\sqrt{L w}\,.
+\end{equation*}
+The two free optimizers have the same terminal with probability at most $C/L$ by the first moments of their displacements from the respective translated $j$. Otherwise they are disjoint since meeting forces equality of their unique optimal suffixes. Thus by Lemma~\ref{le:paired}, for every $x\in\R$,
+\begin{equation*}
+ \Prob(U_0^m>A x,\ U_l^m>A x)\leq\Prob(U_0^m>A x)^2+C/L\,.
+\end{equation*}
+Take a subsequential limit $U$ of $U_0^m/A$, whose moments are bounded by \eqref{eq:tube} and \eqref{eq:lefttail}. The joint limit for fixed $L$ is $(U,U)$. Hence at every continuity point $\Prob(U>x)\leq\Prob(U>x)^2+C/L$. Let $L$ tend to infinity. This forces a constant limit, zero by \eqref{eq:UF} and uniform integrability. Consequently $d_m/A\to0$.
+
+To control $e_m$, let $y$ be an integer median of $J_0$. On both sides of $y$, including $y$, there is probability at least $1/4$ of a path to that side within $Cw$ of $y$ scoring at least $-8d_m$. This follows from the displacement bound for $J_0$ and Markov's inequality. The rotation and crossing used for \eqref{eq:median} give
+\begin{equation}\label{eq:med-full}
+ \Prob\left\{R_0^m(y)+\max_{0\leq i\leq C w}U_i^m\geq-16d_m\right\}\geq1/16\,.
+\end{equation}
+All the free terminals $J_i$ here lie between those of the extreme starts. Reversed endpoint order would force a meeting and thus equality. By the displacement estimates at these two starts the maximum of $|J_i-j|/w$ has \eqref{eq:se}. The preceding random-column argument now gives $\E\max_i|H(J_i)|\leq C\sqrt w$. Since $U_i^m\leq F_i-H(J_i)$ and $\E|F_0|\leq d_m+C\sqrt w$, \eqref{eq:max-axis} bounds the expected positive part of the maximum in \eqref{eq:med-full} by $C(d_m+\sqrt w)$. By Markov's inequality and \eqref{eq:fixed-cost} at probability $1/32$ we get $e_m\leq a_m(y)\leq C'(d_m+\sqrt w)$. Dividing by $A$ contradicts $A=e_m+d_m$.
+
+This proves the upper bound for $A_m$. The lower bound for $w_m$ in \eqref{eq:upper} follows by $d_m^2 w_m\geq c m$ in \eqref{eq:wprior}. On the indicated subset of heights and labels, the bounds on $F_0/A$, \eqref{eq:length} and \eqref{eq:max-axis} now give \eqref{eq:recover-path}.
+
+\subsection{Differentiability including possible linear segments}
+We show that $G$ is continuously differentiable on $(0,\infty)$ with locally $1/2$-H\"older derivative. First for $p\in I$ and small $s>0$ we have
+\begin{equation}\label{eq:lengthlower}
+ \ell_p(s)\geq c s^{2/3}\,.
+\end{equation}
+Indeed with $s_m=A_m/m$ the bounds \eqref{eq:wprior}, \eqref{eq:length} and \eqref{eq:upper} give
+\begin{equation*}
+ 1/s_m\leq C A_m w_m\leq C w_m^{3/2}\,,\qquad
+ \ell_p(s_m)\geq c s_m\sqrt{w_m}\,.
+\end{equation*}
+We have $s_m\to0$ uniformly by $w_m\leq C m$. Take the first dyadic $m$ with $s_m\leq s$. Then $s_m\asymp s$ by $A_{m/2}\leq C A_m$ in \eqref{eq:Aprior}. This proves \eqref{eq:lengthlower}.
+
+Take $0<x\leq y$ on a compact interior interval and two supporting slopes $p_x\geq p_y$ of $G$ at $x,y$. These belong to a common compact interval $I\subset(m_0,\infty)$ by the endpoint estimates and concavity. Suppose $u=p_x-p_y>0$ and let $p$ be the midpoint. The two supporting lines show
+\begin{equation*}
+ \ell_p(s)\leq y-x+4s/u\,,
+\end{equation*}
+since to the left of $x$ and to the right of $y$ the plane deficit grows at least at rate $u/2$. If $x=y$ this contradicts \eqref{eq:lengthlower} for small $s$. Thus the derivative exists, and continuity follows by concavity. For $x<y$ close enough choose $c s^{2/3}=2(y-x)$ with $c$ from \eqref{eq:lengthlower}, obtaining $u\leq C\sqrt{y-x}$. The other pairs on the compact interval use boundedness of the slopes.
+
+By homogeneity $g$ is continuously differentiable in the open quadrant. At $v=\rho/(1+\rho)$ with $p=G'(\rho)$ one has $\mu=(p,q(p))$ and $f'(v)=p-q(p)$. Since $q$ is locally Lipschitz by the compact contact bounds, $f'$ has the same local H\"older exponent. Each contact set is an interval on which $G'=p$, so different labels have strictly separated intervals in reverse order.
+
+\subsection{Identification by crossing}
+\begin{prop}\label{pr:identification}
+For each $p>m_0$, almost surely the limit \eqref{eq:buse} exists simultaneously for all the indicated sequences in every direction of a contact of $p$, and for all $x,y$. Every recovering field constructed in Proposition~\ref{pr:line} at $p$ equals this $B$ almost surely on its own weight array. The bounds \eqref{eq:main-gamma}, \eqref{eq:axis-tail} and \eqref{eq:absmom} hold on both axes with the corresponding $\mu_j$.
+\end{prop}
+
+\begin{proof}
+Write $C$ for a field at $p$ and choose sequences $p_m^-<p<p_m^+$ converging to $p$, all greater than $m_0$. Couple fields $C_m^\pm$ from Proposition~\ref{pr:line} at those labels on the same weights, by taking their conditional laws given the weights. These are countable arrays of real variables, so regular conditional laws exist. Almost surely all the conclusions on directions after \eqref{eq:sublinear} hold simultaneously. The accumulation fractions of the paths at $p_m^-$ are strictly larger than all the horizontal contact fractions for $p$, and those at $p_m^+$ strictly smaller, by the separation just proved.
+
+Fix neighboring sites $x,y=x+e_1$ and write $D(z)=L(x,z)-L(y,z)$ for $z\geq y$. On each level $z_1+z_2=n$ this difference is nonincreasing as $z_1$ increases. Indeed a path from $x$ to the more horizontal endpoint and one from $y$ to the other must meet, by the order at the level of $y$ and at level $n$. Exchanging continuations of maximizing paths gives this monotonicity. On the recovering path from $x$ for a field $C'$, one has $D(z)\geq C'(x,y)$ by equality for the first passage and domination for the second. Along its recovering path from $y$ one has $D(z)\leq C'(x,y)$.
+
+At level $n$ take the path from $x$ for $C_m^-$ and the one from $y$ for $C_m^+$. Their endpoints are on opposite sides of every direction in some neighborhood of the whole middle interval of directions for all sufficiently large $n$, and both dominate $y$ coordinatewise. For every target $z$ on this level in that neighborhood,
+\begin{equation*}
+ C_m^-(x,y)\leq D(z)\leq C_m^+(x,y)\,.
+\end{equation*}
+Apply these bounds also to the endpoints of the two paths for $C$ from $x,y$. The upper bound on the first path and the lower bound on the second show that $C(x,y)$ is in the same interval. For $y=x+e_2$ the difference is nondecreasing in the horizontal coordinate, so using $C_m^+$ at $x$ and $C_m^-$ at $y$ gives the interval $[C_m^+(x,y),C_m^-(x,y)]$ instead.
+
+In the two cases the expected interval lengths are $p_m^+-p_m^-$ and $q(p_m^-)-q(p_m^+)$, respectively, tending to zero. The infimum over $m$ of the random lengths is therefore zero almost surely, simultaneously for all neighboring pairs by countability. This proves convergence to $C(x,y)$ along every sequence in \eqref{eq:buse} for such pairs. Telescoping along finite lattice walks, reversing signs for reversed steps, proves the assertion for all pairs. This convergence event for the weights alone is measurable, for instance by taking suprema of differences between two targets of level at least $n$ in shrinking rational neighborhoods of $\xi$ and then taking limits. Thus the auxiliary coupling can be removed.
+
+Apply Proposition~\ref{pr:line} for the horizontal bounds and reflect the lattice in the diagonal for the vertical ones. In the reflected direction the horizontal label is $q(p)$ and the reflected array again has independent uniform weights.
+\end{proof}
+
+Henceforth use $S(x,y)=B(x,y)-\mu\cdot(y-x)$. The comparison just proved gives
+\begin{equation}\label{eq:axis-max}
+ \norm{\max_{0\leq i\leq k}|S(0,i e_j)|}{l}\leq C l\sqrt k
+ \qquad(k\geq1,\ l\geq1,\ j=1,2)
+\end{equation}
+by the dyadic argument for \eqref{eq:max-axis}. The same estimate holds on the antidiagonal by using both axes for each increment and repeating that argument.
+
+The two outgoing increments at zero are $\omega_0+X,\omega_0+Y$ with $X,Y\geq0$, $\min(X,Y)=0$ and $(X,Y)$ independent of $\omega_0$. Indeed the surpluses are determined by the limiting difference from the two successors of zero. Each surplus is positive with positive probability since $\mu_j>m_0$. Thus each increment exceeds one with positive probability but they cannot do so together. This verifies dependence.

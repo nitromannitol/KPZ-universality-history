@@ -1,0 +1,99 @@
+\section{From a measure comparison to Brownian motion}\label{sec:criterion}
+
+Recall $H,J,Z,V$ from Section~\ref{sec:shift}. The measure $\cD_{ij}$ acts on the terminal profile $Q$ in \eqref{eq:displaced-mass}. The rest of the proof will establish the following single comparison.
+
+\begin{prop}\label{pr:comparison}
+For each $d\ne0$ there is a number $\delta(d)\geq0$ with the following property. Uniformly over compact sets of such $d$, there are $C<\infty$ and $\alpha\in(0,1/2)$ such that for $i<j$, $k=j-i$, every finite sequence of coefficients $(c_l)$ with $\sum_l c_l=0$ and $\sum_l |c_l|\leq k^{-1/2}$, every $a_0\in\R$ and every function $F$ bounded by one in absolute value with Lipschitz constant at most one,
+\begin{equation}\label{eq:criterion}
+ \left|\cD_{ij}\left(F\left(a_0+\sum_l c_l Q_l\right)\right)
+       -\delta(d)\,\E F\left(a_0+\sum_l c_l H_l\right)\right|\leq C k^{-\alpha}\,.
+\end{equation}
+\end{prop}
+
+Fixed multiples in the three size bounds are allowed by rescaling the coefficients and the function, with a corresponding change of constant. The constant test gives convergence of the mass. The other tests allow us to identify the law of the limit.
+
+\subsection{Variances and projection}
+We prove Theorem~\ref{thm:main} assuming Proposition~\ref{pr:comparison}. Put $D(d)=d^2+2\delta(d)$. Equations \eqref{eq:variance} and \eqref{eq:criterion} give
+\begin{equation}\label{eq:anti-var}
+ |V(k)-V(k-1)-D(d)|\leq C k^{-\alpha}\,,\qquad
+ |V(k)-D(d) k|\leq C k^{1-\alpha}\,.
+\end{equation}
+In particular $D(d)$ is bounded on the specified compacts by \eqref{eq:axis-max}.
+
+Let $r_1(k)=\lfloor(1-v)k\rfloor$ and $r_2(k)=\lfloor v k\rfloor$. Additivity gives, with $S$ the centered field,
+\begin{align*}
+ S_1(k)+Z_{-r_1(k)}&=S((r_1(k),-r_1(k)),(k,0))\,,\\
+ S_2(k)+Z_{r_2(k)}&=S((-r_2(k),r_2(k)),(0,k))\,.
+\end{align*}
+In both cases the displacement differs from $k(v,1-v)$ by a bounded amount. Hence for each fixed $l\geq1$, by \eqref{eq:recover-path}, \eqref{eq:match} and \eqref{eq:subwidth} and boundedly many unit increments for rounding,
+\begin{equation}\label{eq:project}
+ \norm{S_1(k)+Z_{-r_1(k)}}l+\norm{S_2(k)+Z_{r_2(k)}}l
+       \leq C_l k^{(1-\zeta)/2}\,.
+\end{equation}
+The difference of the two variances compared on each axis is at most $C k^{1-\zeta/2}$ by Cauchy--Schwarz and \eqref{eq:axis-max}. Using \eqref{eq:anti-var} gives \eqref{eq:rates} and \eqref{eq:main-var} with exponent $\min(\alpha,\zeta/2)$. Since twice the adjacent covariance equals $V_j(m+n)-V_j(m)-V_j(n)$ by stationarity, this proves \eqref{eq:main-ad}.
+
+At two fixed slopes $d<d'$ on a compact set couple the point-to-point limits on the same weights. By the crossing comparison of Section~\ref{sec:match}, horizontal increments are larger in the weak sense at $d'$ since its contact has smaller horizontal fraction, and vertical increments are smaller. Each $J_i$ is a horizontal increment minus a vertical one. Thus $J_i(d')\geq J_i(d)$ almost surely and the first norm of the difference is $d'-d$. Interpolating with the uniform fourth norm gives the second norm bound $C|d'-d|^{1/3}$, also after centering. Summing $k$ differences and using the second moment bound on $Z_k$ in \eqref{eq:anti-var} yields
+\begin{equation*}
+ |D(d')-D(d)|\leq C k^{-\alpha}+C\sqrt k\,|d'-d|^{1/3}\,.
+\end{equation*}
+Taking $k=\lceil |d'-d|^{-1/3}\rceil$ for small differences proves the stated H\"older continuity.
+
+\subsection{Smooth tests}
+For a real $\psi\in C_c^2(\R)$ set $\psi_j=\psi(j/n)$, $c_j=\psi_{j-1}-\psi_j$ and
+\begin{equation*}
+ Y=Y(H)=\frac1{\sqrt n}\sum_j\psi_j(J_j-d)
+        =\frac1{\sqrt n}\left(\sum_j c_j H_j-d\sum_j\psi_j\right)\,.
+\end{equation*}
+We have $\sum c_j=0$, $\sum|c_j|\leq C_\psi$ and $\max_j|c_j|+\sum_j|c_{j+1}-c_j|\leq C_\psi/n$. For a bounded twice continuously differentiable function $F$ with bounded first two derivatives we claim
+\begin{equation}\label{eq:stein}
+ \E[Y F(Y)]=D(d)\left(\int_\R\psi(x)^2\dif x\right)\E F'(Y)+O(n^{-\alpha})\,.
+\end{equation}
+The constant may depend on $\psi$ and the indicated bounds on $F$ and its derivatives.
+
+On the edge at $j$ of $m(H)$ the argument $Y$ changes by
+\begin{equation*}
+ E_{j,s}=\frac1{\sqrt n}\left(\sum_{r<j}c_r J_r+s c_j J_j\right)\qquad(0\leq s\leq1)\,.
+\end{equation*}
+For $\psi_j\ne0$, uniformly in $s$,
+\begin{equation*}
+ \norm{E_{j,s}+d\psi_{j-1}/\sqrt n}4\leq C/n\,.
+\end{equation*}
+Indeed $\sum_{r<j}c_r=-\psi_{j-1}$, and the sum with $J_r-d=Z_{r+1}-Z_r$ has fourth norm at most $C/\sqrt n$ by summation by parts, the coefficient bounds and \eqref{eq:axis-max} on the antidiagonal. The fractional term costs $C/n$ before division by $\sqrt n$.
+
+Apply \eqref{eq:shift} with $F(Y(\cdot))$, multiply by $\psi_j/\sqrt n$ and sum. On the left we get
+\begin{align*}
+ &\frac1{\sqrt n}\sum_j\psi_j
+   \left(\E\int_0^1 J_j F(Y+E_{j,s})\dif s-d\,\E F(Y)\right)\\
+ &\qquad=\E[Y F(Y)]-\frac d n\sum_j\psi_j\psi_{j-1}\E[J_j F'(Y)]+O(n^{-1/2})\\
+ &\qquad=\E[Y F(Y)]-\frac{d^2}n\sum_j\psi_j\psi_{j-1}\E F'(Y)+O(n^{-1/2})\,.
+\end{align*}
+Here $J_j\dd s$ is signed. The Taylor remainder and the approximation of the linear term each cost at most $C/n$ per integrand in expectation by Cauchy--Schwarz and the fourth moment estimate. For the last line, summation by parts with the product coefficients of bounded total variation gives $\norm{\sum_j\psi_j\psi_{j-1}(J_j-d)}2\leq C\sqrt n$.
+
+The right side is
+\begin{equation*}
+ \frac1n\sum_{j<l}(\psi_j c_l-\psi_l c_j)\cD_{jl}\left(F'(Y(Q))\right)\,.
+\end{equation*}
+For each nonzero summand $k=l-j\leq C_\psi n$ and $\sum |c_r|/\sqrt n\leq C'_\psi/\sqrt k$. Replacing each measure test by $\delta(d)\E F'(Y)$ with \eqref{eq:criterion} costs at most $C n^{-2}\sum_{k\leq C_\psi n} n k^{-\alpha}\leq C' n^{-\alpha}$ in total. The coefficient sum is
+\begin{equation*}
+ \sum_{j<l}(\psi_j c_l-\psi_l c_j)=\sum_j\psi_j(\psi_j+\psi_{j-1})\,,
+\end{equation*}
+by telescoping. Comparing the two sides and using the Riemann sum error $O(1/n)$ proves \eqref{eq:stein}.
+
+\subsection{From tests to processes}
+For $F(y)=\exp(iu y)$ apply \eqref{eq:stein} to both parts. The characteristic function $\chi_n(u)=\E e^{iuY}$ satisfies for each fixed $R$,
+\begin{equation*}
+ \chi_n'(u)=-u D(d)\left(\int\psi^2\right)\chi_n(u)+O_{\psi,R}(n^{-\alpha})
+       \qquad(|u|\leq R)\,.
+\end{equation*}
+Multiplication by $\exp(u^2 D(d)\int\psi^2/2)$ and integration from zero give convergence to the characteristic function of the centered normal of variance $D(d)\int\psi^2$.
+
+For a compactly supported step function with finitely many jumps convolve with a nonnegative smooth probability density supported on $[-\epsilon,\epsilon]$. The difference is supported near finitely many jumps and has uniformly bounded supremum and variation in each neighborhood. For coefficients $b_j$ supported on $r$ consecutive indices starting at $l$, summation by parts with the pin $Z_l$ gives
+\begin{equation*}
+ \norm{\sum_j b_j(J_j-d)}2\leq
+        C\sqrt r\left(\sup_j |b_j|+\sum_j|b_{j+1}-b_j|\right)\,.
+\end{equation*}
+Thus the change in $Y$ costs at most $C_\psi\sqrt{\epsilon+1/n}$ in second norm. Taking $n\to\infty$ and then $\epsilon\downarrow0$ gives the same characteristic function convergence for the step tests. Bounded changes of finitely many index endpoints cost $O(n^{-1/2})$ in second norm after normalization. For $-1\leq s\leq1$ take all finite real linear combinations of $\ind_{[0,s)}$ for $s\geq0$ and $-\ind_{[s,0)}$ for $s<0$. This gives finite-dimensional convergence of $Z_{\lfloor ns\rfloor}/\sqrt n$ to $\sqrt{D(d)}$ times two-sided Brownian motion pinned at zero.
+
+The linear interpolation of this process has increments of $l$-norm at most $C_l|s-t|^{1/2}$ for each fixed $l>2$ by \eqref{eq:axis-max} on the antidiagonal. Inside a mesh interval use the one-step bound times $n|s-t|$, and otherwise also the integer increment. On dyadic grids of mesh $2^{-h}$ the probability of an adjacent increment exceeding $2^{-\gamma h}$ is at most $C_l 2^{-h(l/2-l\gamma-1)}$ for $0<\gamma<1/2-1/l$. Summing from a large index and approximating times by successive dyadic truncations gives a modulus tending to zero in probability uniformly in $n$. This proves tightness. The largest normalized jump tends to zero in probability by the unit moments and a union bound.
+
+In \eqref{eq:project} take $l>2/\zeta$. After division by $\sqrt n$ the maximum error over $k\leq n$ tends to zero in probability by the union bound, since $n^{1-l\zeta/2}\to0$. The rounded indices at $k=\lfloor nt\rfloor$ differ by at most two from those at fractions $-(1-v)t$ and $vt$. Bounded shifts of the interpolated process are negligible on this scale. Composing the interpolation with these two time maps and changing signs therefore gives \eqref{eq:fclt}. The two halves of the pinned process are independent, giving the time factors in \eqref{eq:rates}. The uniform errors vanish also in the $J_1$ topology. This completes the deduction of Theorem~\ref{thm:main} from Proposition~\ref{pr:comparison}.

@@ -1,0 +1,46 @@
+\documentclass[11pt,tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{18354D}
+\definecolor{teal}{HTML}{00766D}
+\definecolor{rust}{HTML}{A33716}
+\begin{document}
+\begin{tikzpicture}[x=1.33cm,y=1.28cm,>=Latex,font=\small,text=ink]
+\node at (1.95,4.56) {\bfseries Backward step counts};
+\draw[ink,->] (-.1,0)--(4.23,0) node[below left] {horizontal};
+\draw[ink,->] (0,-.08)--(0,4.04) node[left,rotate=90,anchor=south east] {vertical};
+\fill[teal!7] (0,1.8)--(2.5,1.8)--(.36,3.94)--(0,3.94)--cycle;
+\draw[ink!70,dashed] (2.5,0)--(2.5,1.8);
+\draw[ink] (.36,3.94)--(4.04,.26);
+\node[rotate=-44,above=2pt] at (3.24,1.06) {layer zero};
+\draw[ink] (0,1.8) node[left] {$m$} -- (4,1.8);
+\draw[teal,very thick] (0,0)--(.4,0)--(.4,.5)--(.7,.5)--(.7,1)--(1.25,1)--(1.25,1.8)--(1.55,1.8)--(1.55,2.2)--(1.78,2.2)--(1.78,2.52);
+\fill[ink] (0,0) circle(1.7pt) node[below] {$0$};
+\fill[ink] (2.5,1.8) circle(1.7pt) node[above right] {$(i,m)$};
+\fill[teal] (1.25,1.8) circle(2.1pt) node[above left] {$(z,m)$};
+\fill[teal] (1.78,2.52) circle(2.1pt);
+\draw[ink!60,->] (2.82,3.32) node[above] {ancestor} -- (1.86,2.6);
+\node at (1.94,-.83) {$z<i$ implies ancestor station $\geq0$.};
+\begin{scope}[xshift=7.7cm]
+\node at (2,4.56) {\bfseries Forward paths};
+\draw[ink,->] (-.14,0)--(4.14,0) node[below left] {station};
+\draw[ink,->] (-.14,0)--(-.14,4.04) node[above left] {time};
+\draw[ink] (-.14,3.6) node[left] {$T$} -- (4,3.6);
+\draw[teal,very thick] (1.42,0)--(1.42,.6)--(1.72,1.2)--(1.72,1.8)--(2.02,2.4)--(2.02,3)--(2.32,3.6);
+\draw[rust,very thick] (.82,0)--(1.12,.6)--(1.42,1.2)--(1.72,1.8)--(2.02,2.4)--(2.32,3)--(2.62,3.6);
+\fill[teal] (1.42,0) circle(2pt) node[below] {$l$};
+\fill[teal] (2.32,3.6) circle(2pt) node[above left] {$j$};
+\fill[rust] (.82,0) circle(2pt) node[below] {$0$};
+\fill[rust] (2.62,3.6) circle(2pt) node[above right] {$j+1$};
+\fill[ink] (1.72,1.8) circle(2pt);
+\node[anchor=west,teal] at (1.97,.65) {stationary};
+\draw[teal,thin] (2.04,.84)--(1.57,.84);
+\node[anchor=west,rust] at (2.64,2.82) {point};
+\draw[rust,thin] (2.72,2.65)--(2.17,2.65);
+\node[anchor=west] at (.06,2.38) {meeting};
+\draw[ink!65,->] (.95,2.19)--(1.63,1.86);
+\node at (2,-.83) {$l\geq0$ forces an intersection.};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,3 @@
+# Translation along a row
+
+[Proof](proof.md), [my whole-proof check](whole-proof-check.md). Author proof pending independent review. In the deterministic finite evolution and at stationarity in the uniform model, spacings have the order (R3) at a typical time versus a typical event. Every sum of consecutive spacings is dominated in convex order by the corresponding gamma sum. In particular $(R6)$ is an all-length bound on first differences, with exact positive integral (R17) at stationarity. On compact slope intervals including zero, (R19) gives the shape derivative exponent $1/2$. The signed estimate in (R20) is equivalent to (B4) and remains open.
