@@ -1204,3 +1204,19 @@ For unbounded positive weights the shifted row sign fails already for a Pareto l
 ## 2026-12-12 22:02 UTC · Edge moment bound across cutoffs
 
 [115](results/115-tail/proof.md) with [check](results/115-tail/whole-proof-check.md) gives (T1). Balancing the run bound alone with a union over all observed weights costs more than one power and misses moments above four when $r$ is close to five. The resampling in (T10) charges a large value at height $H$ jointly with the ordinary failure forced by a long vertical run. A terminal field error is charged separately just once per scale. No estimate on its conditional probability given the large weight is needed.
+
+## 2026-12-12 22:09 UTC · Drift and curvature
+
+[116](results/116-drift/proof.md) with [my check](results/116-drift/whole-proof-check.md) proves (F1) and strictly signed, locally Hölder continuous curvature for bounded weights off zero. Just weak convergence permits fixed-scale changes of drift. It gives no summable relative estimate for nested second differences. Instead extend the final test in (C4), interpolate Gaussian averages with polynomial losses and use a larger scale for the replacement than for the differentiation. Projecting a Gaussian drift using the full growing window would cost a possibly vanishing lower density on fixed nonzero slopes. Project on a fixed interval, using monotonicity of the remaining change of drift outside, to obtain the lower bound in (F9) independent of the window.
+
+The exponents of (F1) put $O(A^5)$ sites in a characteristic box, giving a positive margin for a moment above five at a *fixed* pair of curvature and diffusion constants. Uniformity of those constants as the support grows is still required.
+
+## 2026-12-12 22:15 UTC · What a local change of the marks must accomplish
+
+For the positive lift of 92 §7, take $p'=h_x<q'=h_{x+1}$, and mark weights $u+\alpha,v+\beta$ with $0<\beta<\alpha<B$. Suppress the lifted competing sites strictly to the left. If the original singleton scores downstream from the marked layer to the left and right terminals are respectively $a_l,b_l$, the remaining constraints include
+$$
+ b_x-b_{x+1}<v-u+\beta-\alpha<a_x-a_{x+1}.
+$$
+Simply lowering the two marks by the same amount to restore support preserves these two strict inequalities, but another right competitor may then win. Raising their common parent can raise the competitor at $x+2$ by just as much because that competitor also has $h_{x+1}$ as an option. Moreover for weights in $\{0,1\}$ the relative interval alone can be problematic. At $u=1,v=0$, differences $b_x-b_{x+1}=-2$, $a_x-a_{x+1}=-1$ admit the lifted difference for $B<1$ and no difference of two interior weights. This is an obstruction to the deduction from the displayed constraints alone, without asserting any frequency of that configuration.
+
+I also tested the profile interpolation $z_i(s)=\max(h_i,g_i+s)$ from a profile to its translate $g$ modulo a scalar. This commutes with updating the layer at common weights. For $g_l=h_{l+1}+B$ the parameter change $s\mapsto s+B$ removes $B$ from the path on profiles modulo a constant. For a centered translation-invariant linear test the end correction proportional to $B$ has zero expectation. Thus it loses the quadratic lower term available with the ordered translation. The scalar freedom is insufficient by itself.
