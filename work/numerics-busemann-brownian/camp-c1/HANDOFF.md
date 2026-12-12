@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 20:04 UTC
+
+[97](results/97-peaks/proof.md) and [check](results/97-peaks/whole-proof-check.md) give near-maximum localization for arbitrary independent offsets. [98](results/98-gains/proof.md) and [check](results/98-gains/whole-proof-check.md) force arbitrarily high fixed positive scores on whole windows by comparing spatial maxima. These use bounded laws below criticality and compact slopes away from zero. Use independent high-score replacements in short slabs and orthogonal projections to obtain a concentration bound on short score intervals. Work toward (13.1) without assuming a density. Maintain the full scope including zero slope and unbounded weights.
+
+## Live update · 2026-12-12 19:59 UTC
+
+[96](results/96-geometry/proof.md) and [my check](results/96-geometry/whole-proof-check.md) prove (G1)–(G11) for bounded laws off zero slope, with simultaneous score estimates and meeting probability bounds at every large duration. Seek either positive score events and control of near ties on this geometry, or a comparison avoiding such events. The other required steps include a finite-moment substitute for (BL1) and noncollapse at zero slope.
+
 ## Live update · 2026-12-12 19:55 UTC
 
 Previous turn made progress through [95](results/95-doubling/proof.md), preserved in [the snapshot](preservation/C1-20261212-1947UTC.tar.gz). The new goal expressly includes every fixed interior direction, and the entire finite moment class from the checkpoint. Continue with layer estimates using (D2).
