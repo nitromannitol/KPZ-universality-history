@@ -57,3 +57,51 @@ $$
 $$
 Here $\pi_l$ is its restriction. The last inequality uses confinement.
 
+## 3. Upper concentration bound
+
+For each piece $l$ and bin $b$ in the range of the last condition of (S5), let $H_{l,b}$ be the event of the following simultaneous gains. From every starting station in bin $b$ to every end in the bins $|b'-b|\le B$ there is a connection of score at least $(B+2)F$ inside the tube of radius $C_2 w$ about the line through bin $b$ with velocity $v$. By [98, Theorem 1](../98-gains/proof.md), with $C_2$ fixed sufficiently large, the probabilities are at least $p_*>0$ for both shorter lengths at all sufficiently large $T$. The events are increasing and use only the weights in their respective tubes and counted layers. By taking bin indices modulo a fixed integer larger than $2C_2+3$, we divide these events into a bounded number of classes of independent events.
+
+Fix a real $u$ and $0<\epsilon\le F/A$. Use the increasing event $E=\{Y>u+\epsilon\}$. On $\{u\le Y\le u+\epsilon\}$ choose a maximizing pair and path by a deterministic rule. Call $(l,b)$ available if the chosen path satisfies (S5) at $l$ and $b_{l-1}=b$ on that event. Then
+$$
+ \operatorname{Cov}(\mathbf1_E,\mathbf1_{H_{l,b}})
+                   \ge p_*\,\mathbb P\{(l,b)\text{ available}\}. \tag{S6}
+$$
+Condition on every weight outside this tube in the piece, including those in the other pieces. On each such fiber the two events are positively associated, and the conditional probability of $H_{l,b}$ is its unconditional probability. If availability has positive conditional probability, some old path as in the definition is possible. Keep its parts before and after this piece and replace the whole connection by the one on $H_{l,b}$. The old endpoints of the piece are allowed, regardless of the route of the old path inside the piece. The part before the piece counts its ending site and the part after the piece omits its starting site. Thus the sum gains at least $2F$ under every filling satisfying $H_{l,b}$ with this exterior. In particular $H_{l,b}$ implies $E$ on this fiber. The conditional covariance is then the conditional probability of $H_{l,b}$ times the conditional probability of $E^c$. This proves (S6) by averaging.
+
+The number of events is at most $C M^{1+\eta} W/w\le C M^{2+\eta-\xi}$. In each independent class the centered indicators are orthogonal with norms at most one. Hence the sum of squared covariances in a class is at most one by Bessel's inequality, omitting the zero variance indicators. By Cauchy–Schwarz the sum of all covariances is at most $C M^{1+(\eta-\xi)/2}$. From (S5)–(S6) we obtain
+$$
+ \mathbb P\{u\le Y\le u+\epsilon\}
+       \le C M^{-(\xi-\eta)/2}+C_R\exp(-c_R M^\theta).
+$$
+For sufficiently small $\epsilon$ take $M=\lceil\epsilon^{-1}\rceil$, giving $\epsilon\le F/A$ by (S3). The trivial bound suffices for larger $\epsilon$. This proves the upper estimate of (S1).
+
+## 4. Moving a cut between two independent arrays
+
+Take independent arrays of the weights and use the same $M$ pieces as in §2. Let array $l$, for $0\le l\le M$, use the first $l$ pieces from the second copy and the rest from the first. Each has the original law. Use $K^{(l)}$ for the full kernel in array $l$ and $Y_l$ for the corresponding statistic with the same fixed lists and offsets. We claim there is $\kappa>0$ depending only on the compact slopes and law such that for large $M$ and then sufficiently large $T$, except with probability $C_R\exp(-c_R M^\theta)$,
+$$
+   \max_{1\le l\le M}\ \max_{i\in I,\ j\in J}
+             |K^{(l)}(i,j)-K^{(l-1)}(i,j)|/A\le M^{-\kappa}.
+ \tag{S7}
+$$
+In particular this bounds the successive absolute differences of the $Y_l$.
+
+Here are the simultaneous estimates used in (S7). Use a sufficiently small fixed $\delta>0$. Constants $P_1,P_2,\ldots$ below are independent of $\delta$ for $0<\delta<1$. In each array require the following conditions.
+* For all the full geodesics between the indicated windows, require score at least $-M^\delta A$ and confinement to $|x|\le M^\delta$. Require (G3) with $X\le M^\delta$.
+* For all pairs of cuts at distance at least $T/4$, in $|x|\le 3M^\delta$, require the spatial modulus in (G4) with prefactor $C M^{P_1\delta}$ and exponent $\theta_1>0$.
+* In each individual piece at the shorter scale, require score at least $-C M^{P_2\delta}F$ for all connections starting with $|x|\le 2M^\delta$ and ending within one station of the line of speed $v$ from that start. Here and below a lower bound on the score of a connection means existence of such a path, equivalently a lower bound on the kernel.
+
+The first two conditions hold at the stated probability cost by (G3)–(G4). For the last, cover the starting positions by $C M^\delta W/w$ windows of width $w$ stations and apply (G4) at each individual duration in a window of radius $C M^\delta$ in short units about its own center. This gives the required prefactor and a stretched exponential error in $M$, for $T$ sufficiently large depending on $M$. All polynomial unions over pieces, arrays and positions in this cover preserve such an error after changing exponents and constants.
+
+Fix two successive arrays and a full geodesic in the first. On their differing piece its score is at least $-C M^{2\delta} A$ by subtracting the two complementary scores, using (G3) and confinement. By (G3) on the piece, for some $\theta_0>0$ its displacement in $x$ is at most $C M^{2\delta-\theta_0}$ and the score divided by $A$ is at most $C M^{2\delta-\theta_0}$. If the suffix has duration at least $T/4$, preserve the prefix, and in the new array cross the changed piece from the same beginning to the station nearest its line of speed $v$. This costs at most $C M^{P_2\delta}F$. The suffix is common to the two arrays, and the modulus changes its optimal score in units of $A$ by at most
+$$
+       C M^{P_1\delta}\big(C M^{2\delta-\theta_0}+1/W\big)^{\theta_1}.
+$$
+The new endpoint is inside the required window. If the suffix is shorter, the prefix has length at least $T/4$ for large $M$. Use the connection to the old end of the changed piece from the station nearest its backwards characteristic line. Its start is within $2M^\delta$ in the original units and the prescribed displacement tolerance is satisfied. Keep the suffix and adjust the prefix by the modulus at its final site.
+
+The errors in units of $A$ are bounded by a sum of the displayed modulus error, $C M^{2\delta-\theta_0}$ and $C M^{P_2\delta-\xi/2}$ by (S3). Choose $\delta$ so small that all powers are strictly negative and then $T$ large for fixed $M$. The same comparison starting from a geodesic in the second array proves (S7), decreasing $\kappa$ as needed.
+
+## 5. Lower interval probabilities
+
+For every fixed $R,D$ with probability at least $p_{R,D}>0$ we have both $Y_0<-D-1$ and $Y_M>D+1$ for large $T$. The first uses the all-path loss of 96. For the second apply 98 with gain $D+2$ to the two sites of maximal offsets. The two arrays are independent. Choose $M=\lceil C_{R,D}\epsilon^{-1/\kappa}\rceil$ with the constant sufficiently large so the exceptional probability in (S7) is less than $p_{R,D}/2$ and $M^{-\kappa}<\epsilon$. For every $|u|\le D$ at least one $Y_l$ then lies in $(u,u+\epsilon)$ on the intersection of the good events. Indeed take the first strict excess of $u$. The union bound and equality of the marginal laws give a lower bound $p_{R,D}/(2(M+1))$. This proves (S1).
+
+Confinement of all listed geodesics follows at a cost less than one quarter of this lower bound by (G3)–(G4) with the stretched exponential prefactor for fixed $R$, choosing the radius stated in the theorem with sufficiently large constant and power. For (S2), take the spatial modulus at cost less than another quarter of the lower bound, then reduce both window diameters so the oscillation of $K/A$ is at most $\zeta$. The variable $Y$ is between the smallest and largest listed kernel values in these units, by testing the two largest offsets together for the lower bound. This proves the remaining assertions.

@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 20:16 UTC
+
+[100](results/100-separation/proof.md) and [check](results/100-separation/whole-proof-check.md) establish the disjoint path separation estimate and finite list of disjoint tubes from the power bound (S1), with the bounded-law and nonzero-slope restrictions. Handle very small differences of continuation values in the comparison for (13.1). Explore local score regularity beyond (S1) and alternatives to the exact terminal bin. Other required work includes zero slope and unbounded weights.
+
+## Live update · 2026-12-12 20:13 UTC
+
+[99](results/99-intervals/proof.md) and [check](results/99-intervals/whole-proof-check.md) give (S1)–(S2), upper and lower powers for interval probabilities with arbitrary independent offsets. The normalized width is fixed first. Prove separation of disjoint paths without a density. For (13.1) avoid the raw difference bin of §22 or obtain an alternative treatment of its very short intervals. Keep the zero label and unbounded tails on the open list.
+
 ## Live update · 2026-12-12 20:04 UTC
 
 [97](results/97-peaks/proof.md) and [check](results/97-peaks/whole-proof-check.md) give near-maximum localization for arbitrary independent offsets. [98](results/98-gains/proof.md) and [check](results/98-gains/whole-proof-check.md) force arbitrarily high fixed positive scores on whole windows by comparing spatial maxima. These use bounded laws below criticality and compact slopes away from zero. Use independent high-score replacements in short slabs and orthogonal projections to obtain a concentration bound on short score intervals. Work toward (13.1) without assuming a density. Maintain the full scope including zero slope and unbounded weights.
