@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 22:36 UTC
+# C1 checkpoint · 2026-12-12 22:46 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** (H1) of 119 requires exponential tails. For arbitrary finite $r$-moment, $r>5$, no diffusive upper bound on long blocks in a useful moment has been proved. At zero slope neither the lower probability (D3) nor the peak bound (P1) is established for general bounded weights.
 
-**Latest.** [118](results/118-convex/proof.md) and [check](results/118-convex/whole-proof-check.md) give the reverse signed gamma convex comparison on the antidiagonal for the full class. [119](results/119-cutoffs/proof.md) and [check](results/119-cutoffs/whole-proof-check.md) give the Brownian and curvature conclusions off zero for unbounded laws with (H4), and conditionally under (H1).
+**Latest.** [120](results/120-cones/proof.md) and [check](results/120-cones/whole-proof-check.md) give conditional interval and two-tail estimates for separated small terminal sets with independent offsets. The universal stationary lower bounds are $V(k)\ge c\log(2+k)$ and expected centered maximum at least $c\log n$ on $n$ consecutive stations, including at zero slope.
 
-**Next.** Work on the universal upper and zero-slope lower estimates. Seek a variation of the area identity with correlations controlled across all scales. Apply the curvature argument when neighborhood Brownian comparison is available.
+**Next.** Seek a power gain at the central direction using adaptive sites in the terminal tests. In parallel conceptually keep the universal upper estimates and the single-cutoff transfer of 119 in view.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[118](results/118-convex/proof.md) and [check](results/118-convex/whole-proof-check.md) give the reverse signed gamma convex comparison on the antidiagonal for the full class. [119](results/119-cutoffs/proof.md) and [check](results/119-cutoffs/whole-proof-check.md) give the Brownian and curvature conclusions off zero for unbounded laws with (H4), and conditionally under (H1).
 
 [117](results/117-limits/proof.md) and [my check](results/117-limits/whole-proof-check.md) give (U1)–(U3) for the full class using [JRS, Theorem 2.1](sources/2611.33433v1.pdf). The signed identity passes to the real-weight model with no mass escaping to infinite age at fixed separation.
 

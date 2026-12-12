@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 22:46 UTC
+
+[120](results/120-cones/proof.md) and [check](results/120-cones/whole-proof-check.md) give conditional interval and two-tail estimates for separated small terminal sets with independent offsets. The universal stationary lower bounds are $V(k)\ge c\log(2+k)$ and expected centered maximum at least $c\log n$ on $n$ consecutive stations, including at zero slope. Seek a power gain at the central direction using adaptive sites in the terminal tests. In parallel conceptually keep the universal upper estimates and the single-cutoff transfer of 119 in view.
+
 ## Live update · 2026-12-12 22:36 UTC
 
 [118](results/118-convex/proof.md) and [check](results/118-convex/whole-proof-check.md) give the reverse signed gamma convex comparison on the antidiagonal for the full class. [119](results/119-cutoffs/proof.md) and [check](results/119-cutoffs/whole-proof-check.md) give the Brownian and curvature conclusions off zero for unbounded laws with (H4), and conditionally under (H1). Work on the universal upper and zero-slope lower estimates. Seek a variation of the area identity with correlations controlled across all scales. Apply the curvature argument when neighborhood Brownian comparison is available.
