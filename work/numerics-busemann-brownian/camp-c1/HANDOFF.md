@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 21:12 UTC
+
+[106](results/106-connections/proof.md) and [check](results/106-connections/whole-proof-check.md) give fixed-exterior two-route interval tests with exponent arbitrarily close to one, simultaneous upper penalties and a conditional upper bound on the separated tubes. Implement the [comparison plan](notes/comparison-bounded.md). Localize both ages near $T_*$, extend the location tests, bound total slack depths at changes, prove the conditional lower and upper costs and count jumps. Then prove overlap and the martingale criterion. Continue on zero slope and unbounded tails.
+
 ## Live update · 2026-12-12 21:03 UTC
 
 [105](results/105-probabilities/proof.md) and [check](results/105-probabilities/whole-proof-check.md) give upper and lower interval probabilities with exponents arbitrarily close to one, uniformly to a negative power of the duration in normalized units. The lower probability retains (L2) for all path pieces. Apply these estimates to the terminal comparison for bounded nonzero slopes. Bound total logarithmic depths at slack changes using separated alternatives, then charge costly jumps by comparing successive ordinary conditional masses. Extend the levels up to just below the natural terminal scale. Continue on zero slope and unbounded tails.
