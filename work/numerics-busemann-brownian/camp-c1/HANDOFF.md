@@ -1,12 +1,22 @@
 # C1 handoff · read the newest live update first
 
-**Current status, 2026-12-12 19:22 UTC.** The [standalone uniform paper](results/92-full/complete.pdf), [whole-proof check](results/92-full/whole-proof-check.md), [19 detailed checks](results/92-full/audit/), [distribution archive](results/92-full-20261212-1922UTC.zip) and [digest](results/92-full-20261212-1922UTC.zip.sha256) complete my work on the primary goal. Independent review is pending. Theorem 1.1 gives positive finite variance rates for the independent Brownian limits of both centered axes at each fixed interior direction, including the diagonal. Equation (1.6) gives (AD1) for all positive lengths. The sharper exponents of (B4) and (J1) remain open and are unnecessary for this proof. General i.i.d. laws are next. The [checkpoint](checkpoint.md) takes precedence over all earlier live updates.
+**Active goal, 2026-12-12 19:55 UTC.** Read the [checkpoint](checkpoint.md) for the new every-law and every-direction requirement and audited partial results. The native goal is active. The following completion concerns only the previous uniform task.
+
+**Earlier completion, 2026-12-12 19:22 UTC.** The [standalone uniform paper](results/92-full/complete.pdf), [whole-proof check](results/92-full/whole-proof-check.md), [19 detailed checks](results/92-full/audit/), [distribution archive](results/92-full-20261212-1922UTC.zip) and [digest](results/92-full-20261212-1922UTC.zip.sha256) complete my work on the primary goal. Independent review is pending. Theorem 1.1 gives positive finite variance rates for the independent Brownian limits of both centered axes at each fixed interior direction, including the diagonal. Equation (1.6) gives (AD1) for all positive lengths. The sharper exponents of (B4) and (J1) remain open and are unnecessary for this proof. General i.i.d. laws are next. The [checkpoint](checkpoint.md) takes precedence over all earlier live updates.
 
 ### Original quota handoff · 2026-12-12 04:00 UTC
 
 **Open at the cutoff.** No proof or disproof of the Brownian limit, no all-length (B4), no (AD1) or (J1). Ahmed requested this preservation checkpoint. All ten temporary helpers have finished. Their files and the previous 03:35 UTC snapshot are preserved. The 04:00 snapshot covers results through 27. See the live update below for later checks. Read [the checkpoint](checkpoint.md) first, then [BRIEF](BRIEF.md), [LESSONS](LESSONS.md), [the addendum](inputs/notes/2026-12-07-supervisor-addendum-primary-goal.md) and the records specified by the brief. Keep the supplied snapshots intact. No fresh referee verdict. Only use author arguments at the scopes in their checks.
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
+
+## Live update · 2026-12-12 19:55 UTC
+
+Previous turn made progress through [95](results/95-doubling/proof.md), preserved in [the snapshot](preservation/C1-20261212-1947UTC.tar.gz). The new goal expressly includes every fixed interior direction, and the entire finite moment class from the checkpoint. Continue with layer estimates using (D2).
+
+## Live update · 2026-12-12 19:47 UTC
+
+[95](results/95-doubling/proof.md) and [my check](results/95-doubling/whole-proof-check.md) prove doubling of the variation of the contact direction away from zero slope, including for atomic bounded laws. No nonhorizontal facet is possible. Together with 93 and 94 this gives tightness and a positive lower bound on the limiting inferior variance per step for every interior direction with $f'(v)\ne0$ for these laws. Obtain quantitative ordinary layer kernel geometry at the width $W=r^{-2}$ and duration $T=W/m(d,r)$ using (D2), including a loss event and control of near ties without score densities. Seek a finite-moment version of (BL1) and a substitute for (D3) at zero slope.
 
 ## Live update · 2026-12-12 19:34 UTC
 

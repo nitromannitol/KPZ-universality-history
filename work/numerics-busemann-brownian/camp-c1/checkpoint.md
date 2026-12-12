@@ -1,23 +1,33 @@
-# C1 checkpoint · 2026-12-12 19:34 UTC
+# C1 checkpoint · 2026-12-12 19:55 UTC
 
-**Next goal from Ahmed.** The Brownian Busemann problem for every i.i.d. law with a finite moment of order above five and top atom mass below $p_c$. This remains open. The original native goal is marked complete. The [checked uniform paper](results/92-full/complete.pdf) is frozen in [this archive](results/92-full-20261212-1922UTC.zip).
+**Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
 ## Open list
+
+1. Prove the existence of the stated Busemann limits and strict concavity on the full class, including zero slope and two unbounded tails.
+2. Prove joint convergence of $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$, $j=1,2$, to independent Brownian motions with rates $(1-v)D,vD$ and $0<D<\infty$ on $D([0,1],\mathbb R^2)$ at every fixed $v\in(0,1)$. A counterexample to the requested statement would also resolve the goal.
+3. Write the complete solution and whole-proof check in results/. The current results are partial for this goal. The earlier one-law task is complete. The original list is preserved below.
+
+**Current statement.** For bounded laws below criticality, [93](results/93-bounded/proof.md) gives the stationary estimates, $C^{1,1/2}_{\rm loc}$ shape and point-to-point limits at every fixed interior direction. [94](results/94-rectangles/proof.md) gives the signed identity, tightness and a variance bound at singleton contacts. [95](results/95-doubling/proof.md) proves the doubling estimate away from zero. The author checks are [93](results/93-bounded/whole-proof-check.md), [94](results/94-rectangles/whole-proof-check.md) and [95](results/95-doubling/whole-proof-check.md). Independent review pending.
+
+**First unsupported step.** For general bounded weights the comparison [92, (13.1)](results/92-full/tex/criterion.tex) and convergence of the corrections in (AR3) are open. [95](results/95-doubling/proof.md) does not exclude a horizontal facet. A fixed shift does not give the §2 sign for all unbounded laws.
+
+**Latest.** [95](results/95-doubling/proof.md) and [my check](results/95-doubling/whole-proof-check.md) prove doubling of the variation of the contact direction away from zero slope, including for atomic bounded laws. No nonhorizontal facet is possible. Together with 93 and 94 this gives tightness and a positive lower bound on the limiting inferior variance per step for every interior direction with $f'(v)\ne0$ for these laws.
+
+**Next.** Obtain quantitative ordinary layer kernel geometry at the width $W=r^{-2}$ and duration $T=W/m(d,r)$ using (D2), including a loss event and control of near ties without score densities. Seek a finite-moment version of (BL1) and a substitute for (D3) at zero slope.
+
+**Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
+
+## Original BRIEF open list, completed before the new goal
 
 1. Decide the Brownian Busemann limit for one explicit nonintegrable i.i.d. law with a finite moment above five and top atom mass below directed percolation criticality. Use an interior direction outside every flat edge. A yes requires the stated functional limit in D[0,1] with finite positive diffusivity. A no requires a rigorous failure as specified in the addendum.
 2. For the recorded multiscale program, resolve a one-scale missing estimate listed in `inputs/PROGRESS.md`, “The primary goal”. The recorded estimates include one-sided adjacent-block covariance with exponent below 1/4 for nondegeneracy, two-sided adjacent-block decorrelation for diffusivity convergence, or Gordin's condition for the functional limit. Check the direction and integrability conditions for the selected law. Use `R37` and `R38` with the status and limitations in the registry.
 
-**Current statement.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
-
-**First unsupported step.** For arbitrary bounded laws and a singleton contact with $d\ne0$ the claimed constant $\delta(d)$ and the antidiagonal measure comparison in [92, (13.1)](results/92-full/tex/criterion.tex) remain unproved. Uniform boundedness of $q_k$ does not show convergence. At zero slope positivity would need an extra argument. No fixed shift gives the §2 sign for all unbounded laws.
-
-**Latest.** [94](results/94-rectangles/proof.md) and [my check](results/94-rectangles/whole-proof-check.md) extend the exact antidiagonal identity and tightness to arbitrary bounded laws below criticality and give $\liminf V_j(n)/n\ge a_jd^2$, $a_1=1-v,a_2=v$, at every singleton contact. The lower bound is positive off zero slope, covering uncountably many directions for each such law.
-
-**Next.** Seek an argument for the distributional limit for these labels that works without a density of scores. In parallel in the mathematical plan, seek a finite-moment substitute for the shift in [93, §1](results/93-bounded/proof.md).
-
-**Completion.** Both listed objectives have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
+**Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[94](results/94-rectangles/proof.md) and [my check](results/94-rectangles/whole-proof-check.md) extend the exact antidiagonal identity and tightness to arbitrary bounded laws below criticality and give $\liminf V_j(n)/n\ge a_jd^2$, $a_1=1-v,a_2=v$, at every singleton contact. The lower bound is positive off zero slope, covering uncountably many directions for each such law.
 
 [93](results/93-bounded/proof.md) and [my check](results/93-bounded/whole-proof-check.md) give the shifted gamma comparison, nearby-slope moment estimates and $C^{1,1/2}$ shape regularity for all bounded laws with strictly subcritical top mass, including atoms. The [19:22 snapshot](preservation/C1-20261212-1922UTC.tar.gz) preserves the completed uniform paper.
 

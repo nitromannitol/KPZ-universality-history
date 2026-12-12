@@ -2,7 +2,7 @@
 
 ## Statement
 
-Use the hypotheses and the shape $f(v)=g(v,1-v)$ of [93](../93-bounded/proof.md), with a nonconstant bounded weight and upper atom mass below directed site criticality. Put
+Use the i.i.d. hypotheses and the shape $f(v)=g(v,1-v)$ of [93](../93-bounded/proof.md), with a nonconstant bounded weight and upper atom mass below directed site criticality. Put
 $$
  b(d)=\max_{0\le v\le1}\{f(v)-dv\},\qquad
  I_d=\arg\max_{0\le v\le1}\{f(v)-dv\},\qquad
@@ -53,7 +53,7 @@ For **any fixed** $K<\infty$ we have $t m(d,r)\le W$ for all integers $0\le t\le
 
 Use coordinates $(i,t)$ for the vertex $(i,t-i)$. A path increases time by one and station by zero or one. Write $u=i-vt$ for transverse coordinate, and $\Delta u$ for the change of $u$ along a path. Write
 $$
- R_e(\pi)=\sum_{\pi\text{ except end}}\omega_z-e\,\Delta i-b(e)\Delta t,\qquad
+ R_e(\pi)=\sum_{z\in\pi\text{ except end}}\omega_z-e\,\Delta i-b(e)\Delta t,\qquad
  P_e(i,t)=B^{p(e)}((i,t-i),0)+ei+b(e)t.
 $$
 Here $p(e)=e+b(e)$. A slab $[s,t]$ uses weights at times $s,\ldots,t-1$. The difference $P_e(i,s)-P_e(j,t)$ dominates $R_e$ from $(i,s)$ to $(j,t)$, with equality along every recovering path. Differences within time $t$ are independent of these slab weights by the directional limit, and all centered differences are stationary under joint spacetime translation. In positive station order the profile increments have the reflected indexing of $Z$ in §1. In particular (D3) applies to both signs of any increment over $k$ steps.
@@ -67,7 +67,7 @@ $$
 $$
 The first bound follows by writing a single increment as two axis blocks and applying the dyadic maximum argument of (BL3). For the second, choose $v_e\in I_e$. The map $e\mapsto p(e)$ has secants bounded above and away from zero on a slightly larger compact, since $1-v_e$ is bounded away from zero there. The ratios $v_e/(1-v_e)$ vary by at most $C m(d,r)$ over $|e-d|\le r$. Hence (BL2) with horizontal half-width $c r$ applies to the displacement of time $t$ at speed $v_e$, with a bounded rounding error by (BL1). Replacing $v_e$ by $v$ costs at most $C l\sqrt{1+t m(d,r)}$ by the first bound. This proves (D4).
 
-Use $R_d$ without a subscript in the estimates below only when the argument $\pi$ is specified. For fixed end times $s,s+t$ and start interval $|u-x|\le H W$, $H\ge1$ fixed, we have for some $\kappa>0$
+For fixed end times $s,s+t$ and start interval $|u-x|\le H W$, $H\ge1$ fixed, we have for some $\kappa>0$
 $$
  \left\|\left(\sup_\pi\left\{\frac{R_d(\pi)}A+\kappa\frac{|\Delta u|}W\right\}\right)^+\right\|_l
                   \le C_{H,l}. \tag{D5}
@@ -83,7 +83,7 @@ From a fixed start, for each such time length, with probability at least $3/4$ t
 $$
                  R_d(\pi)\ge-H_0 A,\qquad |\Delta u|\le H_0 W \tag{D6}
 $$
-for an absolute choice here of $H_0$ depending on the compact and law. In fact the maximum of the absolute deviation divided by $W$ over the recovering paths has bounded moments of every order. To see this, subtract the terminal profile at the nominal stop from the path equality, and use (D4) for the centered difference between start and nominal stop. The terminal increment minus $\kappa A|\Delta u|/(2W)$ has positive part at most $A$ times a variable bounded in every norm by the same shell sum. Combining with (D5) proves the deviation assertion and the lower score assertion. The same existence statement holds to a fixed end backwards, on increasing $H_0$. Reverse the spacetime coordinates about that end. The reversed score counts the other endpoint, changing the sum by at most the diameter of the weight support. Equivalently the reversed search can count the end of each reversed step so that the original slab convention on weights is retained. Its success depends only on the original half-open slab.
+for a choice of $H_0$ depending only on the compact set and law. In fact the maximum of $|\Delta u|/W$ at the final time over the recovering paths has bounded moments of every order. To see this, subtract the terminal profile at the nominal stop from the path equality, and use (D4) for the centered difference between start and nominal stop. The terminal increment minus $\kappa A|\Delta u|/(2W)$ has positive part at most $A$ times a variable bounded in every norm by the same shell sum. Combining with (D5) proves the deviation assertion and the lower score assertion. The same existence statement holds to a fixed end backwards, on increasing $H_0$. Reverse the spacetime coordinates about that end. The reversed score counts the other endpoint, changing the sum by at most the diameter of the weight support. Equivalently the reversed search can count the end of each reversed step so that the original slab convention on weights is retained. Its success depends only on the original half-open slab.
 
 ### Extending a piece to both ends of a slab
 
@@ -201,3 +201,50 @@ $$
 $$
 Here the increment from $i+a$ to $y_0$ has conditional mean zero and the maximum of $-\epsilon_n$ and a second value is at least $-\epsilon_n$ plus the positive part of that value. By (D3) at $(M+1)\sqrt{2/c_0}$ the last term is at least a fixed $\delta_0>0$. Choose $\theta$ small enough that the probability $L_\theta>\delta_0/4$ has upper limit less than $\eta/2$. This contradicts (D13) since (D7) has probability at least $\eta$. Thus (D10) holds.
 
+## 5. Independent slab groups
+
+Fix an integer $B\ge1$, then $k\ge1$, and let $t_*=k B T$, $j_*=\lfloor vt_*\rfloor$. For each of the $k$ groups of $B$ slabs of duration $T$, write $s,s+B T$ for its two cuts. Consider
+$$
+ X=A^{-1}\big(P(0,0)-P(j_*,t_*)\big)
+   =\max_{\pi:(0,0)\to(j,t_*)}
+       A^{-1}\big(R_d(\pi)+P(j,t_*)-P(j_*,t_*)\big)
+$$
+including all choices of $j$. There is a fixed $C_0$ such that eventually
+$\mathbb P(X\ge-C_0)\ge9/10$. The constant is independent of $B,k$ by (D4).
+
+Here are bounds involving only data **outside** the specified group. With probability at least $9/10$ all the following hold, where we use units $W$ for transverse positions and divide scores by $A$.
+* Every prefix from $(0,0)$ to time $s$ ending at transverse position $x$ has score at most $C_1-\kappa |x|$.
+* Every suffix from time $s+B T$ starting at transverse position $y$, including the terminal adjustment $(P(j,t_*)-P(j_*,t_*))/A$, has adjusted score at most $C_1(1+|y|)^{2/3}$.
+
+In these statements a position at station $i$ and time $t$ is $(i-vt)/W$. For the prefix use (D5). For the suffix apply (D5) to starts in each unit interval indexed by $l\in\mathbb Z$, with allowed upper bound $C(1+|l|)^{1/8}$ before subtracting $\kappa$ times the absolute displacement. The error probabilities sum to as little as desired by high moments. Simultaneously the absolute terminal adjustment at every final position $z$ is at most $C(1+|z|)^{2/3}$ by (D4) on dyadic shells, again with arbitrarily small exceptional probability. Combine these estimates using $\sup_{w\ge0}(Cw^{2/3}-\kappa w)<\infty$. These arguments allow empty time intervals. The constants depend on neither $B$ nor $k$. The event as stated uses ordinary scores on the exterior intervals and differences at $t_*$. The latter are functions only of weights from $t_*$ onwards. Thus the event is independent of the group.
+
+In each slab of the group require that every path from position $w$ to position $z$ have score at most
+$$
+                    C_2(1+|w|)^{1/8}-\kappa|z-w|.
+ \tag{D14}
+$$
+This has probability at least $1/2$ for fixed $C_2$ by the unit interval sum just used. In addition require that from $|w|\le L$ every score be at most $-\gamma$ as in (D10). Both events are decreasing, including for the fractional translation of the tube at the start of a slab. The countable constraints can be exhausted by finite sets. Thus their intersection throughout the group, denoted $E$, has probability at least $(p_L/2)^B$. Events for distinct groups are independent.
+
+On the good exterior event and $E$, for any complete path let $w_0=x,\ldots,w_B=y$ be the positions at the group cuts and put $D'=|x|+\sum_{l=1}^B|w_l-w_{l-1}|$. The total adjusted score is at most
+$$
+              C_1-\kappa D'+B C_2(1+D')^{1/8}
+                       +C_1(1+D')^{2/3}.
+$$
+Take $L=C_3 B^{8/7}$ with $C_3$ sufficiently large. For $D'\ge L$ the last display is less than $-C_0-1$. For $D'< L$ the strict loss in every slab bounds the total by
+$$
+                         C_1-B\gamma+C_1(1+L)^{2/3}.
+$$
+Since $16/21<1$, fix $B$ large enough for this also to be below $-C_0-1$. In particular for each of the $k$ group events $E_l$ we have
+$$
+   \mathbb P(X\ge-C_0\mid E_l)\le1/10,\qquad
+   \mathbb P(E_l)\ge p_*=(p_L/2)^B>0 .
+$$
+The thresholds in the sequence can depend on this fixed $B$ and on $k$.
+
+The centered indicators of these group events are pairwise orthogonal. Each has nonzero variance by the probability bounds. Project $\mathbf1_{\{X\ge-C_0\}}$ on their normalized versions. The squared norm is at least $k(4/5)^2 p_*$, which exceeds one for a sufficiently large **fixed** $k$. This is the required contradiction.
+
+## 6. Shape consequences and remaining restriction
+
+We have proved (D1). To see the upper decay in (D2), for a small radius $s$ the interval of radius $s/8$ about $e+3s/4$ is outside the central closed half interval and inside the interval of radius $s$ about $e$. Four doublings about this new center cover the original interval. Work throughout on a slightly larger compact avoiding zero. Thus the half interval has at most a fixed fraction strictly below one of the mass. Iteration gives a power upper bound. Iterating (D1) itself gives the power lower bound. The intervals at $e$ and $d$ with radius $r$ have comparable mass by inclusion in twice the radius and (D1), which completes (D2). In particular $\nu$ has no atoms away from zero, so $\# I_d=1$ there. This proves Theorem 1.
+
+The proof requires (D3). At $d=0$ the inequality of §1 only bounds $\mathbb E[Y_*\varphi(Y_*)]$ below by zero, which already follows from centering and monotonicity. The proof does not preclude a horizontal facet. No convergence of the mass correction or Gaussian limit for general bounded laws has been used or established here.
