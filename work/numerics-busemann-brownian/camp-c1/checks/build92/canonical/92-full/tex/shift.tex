@@ -1,0 +1,153 @@
+\section{Translation along an antidiagonal}\label{sec:shift}
+
+Fix a label $p>m_0$, a contact $\rho$ and the corresponding $\mu=(p,q(p))$ and $d=p-q(p)$. Write $x(j,t)=(j,t-j)$ and use the antidiagonals as time levels. Put
+\begin{equation*}
+ H_j(t)=B(-x(j,t),0)\,,\qquad W_j(t)=\omega_{-x(j,t)}\,,\qquad
+ (\Phi_W h)_j=W_j+\max(h_{j-1},h_j)\,.
+\end{equation*}
+Then $H(t)=\Phi_{W(t)}H(t-1)$ by recovery. The profile modulo translation depends only on layers through time $t$ by \eqref{eq:buse}, so the subsequent layers are independent of it. All space and time translates have the same law modulo translation. Write $H=H(0)$ and set
+\begin{equation*}
+ J_i=H_{i+1}-H_i\,,\qquad Z_i=H_i-H_0-di\,,\qquad V(k)=\E Z_k^2\,.
+\end{equation*}
+In particular $\E J_i=d$. We use the ordered path $m(H)$ of Section~\ref{sec:rows} also when some $J_i$ are negative. The edge then runs in the reverse direction in that coordinate. For a test $F$ as in that section define
+\begin{equation*}
+ M_j(F)=\E\int_{m(H)} F(h)\,\dd h_j\,.
+\end{equation*}
+
+\subsection{A positive measure}
+For a site $x\in\Z$ and an age $s\geq0$ integer take $h=H(-s-1)$ and $A_l=\max(h_{l-1},h_l)$. At time $-s$ in place of the ordinary update use
+\begin{equation}\label{eq:displaced}
+ L_l=
+ \begin{cases}
+ A_{l+1}+W_l(-s)&l<x\,,\\
+ A_{x+1}+u&l=x\,,\\
+ A_{x+1}+v&l=x+1\,,\\
+ A_l+W_l(-s)&l>x+1\,,
+ \end{cases}
+ \qquad 0<u,v<1\,.
+\end{equation}
+This update displaces the inputs to the left through site $x$ and repeats the maximum at $x+1$ as in Figure~\ref{fig:pair}. Let $Q$ be the output after the $s$ following ordinary layers and $P(j)$ the index on $L$ used by the maximizing path to $Q_j$. Paths are unique almost surely for the integration below. For $i<j$ define a measure on output profiles modulo translation, initially on nonnegative functions $F$, by
+\begin{align}
+ \cD_{ij}(F)
+  &=\sum_{s\geq0}\sum_{x\in\Z}
+     \int_{(0,1)^2} K(u,v)\E\left[F(Q)\ind_{\{P(i)=x,\ P(j)=x+1\}}\right]\dif u\dif v\,,
+ \label{eq:displaced-mass}\\
+ K(u,v)&=\min(u,v)-uv\,.\notag
+\end{align}
+Equivalently use the two original independent weights as $u,v$ and multiply by $K(u,v)$. Only finitely many terms occur at each age by the dependence cones of the outputs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small,>=Latex]
+\foreach \x in {-2,-1,0,1,2,3} {
+ \fill[ink] (\x,0) circle (1.8pt);
+ \node[below=2pt] at (\x,0) {$h_{\ifnum\x=0 x\else x\ifnum\x>0+\fi\x\fi}$};
+}
+\foreach \x in {-2,-1,0,1,2,3} {
+ \pgfmathtruncatemacro{\s}{\x>0 ? \x : \x+1}
+ \draw[ink!55,->] (\s,0.07)--(\s-.5,.86);
+ \draw[ink!55,->] (\s-1,0.07)--(\s-.5,.86);
+ \draw[ink!60,->] (\s-.5,1.08)--(\x,1.94);
+ \fill[ink!60] (\s-.5,.98) circle (1.55pt);
+ \fill[ink] (\x,2.04) circle (1.8pt);
+}
+\draw[teal,very thick,->] (.5,1.08)--(0,1.94);
+\draw[rust,very thick,->] (.5,1.08)--(1,1.94);
+\fill[ink] (.5,.98) circle (2pt);
+\draw[teal!80] (.5,1.1)--(.5,2.66);
+\node[above,ink] at (.5,2.66) {$A_{x+1}$};
+\node[above,teal] at (0,2.1) {$+u$};
+\node[above,rust] at (1,2.1) {$+v$};
+\node[anchor=west,ink] at (3.65,2.04) {$L$};
+\node[anchor=west,ink] at (3.65,0) {$h$};
+\end{tikzpicture}
+\caption{The altered layer. The middle row takes maxima, and the top row adds independent weights. The two marked sites have the same incoming maximum.}\label{fig:pair}
+\end{figure}
+
+\begin{prop}\label{pr:identity}
+For $k=j-i\geq1$,
+\begin{equation}\label{eq:variance}
+ V(k)-V(k-1)=d^2+2\cD_{ij}(1)\,.
+\end{equation}
+The contribution of $s\geq T$ to $\cD_{ij}(1)$ is at most $C k T^{-\alpha}$ for $T\geq8k$ with $C,\alpha>0$ uniform on compact label intervals. For every continuously differentiable function $F$ of finitely many coordinates with bounded partial derivatives and invariant under addition of constants,
+\begin{equation}\label{eq:shift}
+ M_j(F)-d\,\E F(H)=\sum_{l>j}\cD_{jl}(\partial_l F)
+                     -\sum_{l<j}\cD_{lj}(\partial_l F)\,.
+\end{equation}
+\end{prop}
+
+\subsection{Transport through one layer}
+Let $M_{j,T}(F)$ be the expected integral of $F(Q)\,\dd Q_j$ along the image of $m(H(-T))$ by the next $T$ ordinary layers. Here $M_{j,0}=M_j$. For every finite set of tested outputs only finitely many input changes matter, with all earlier ones treated as completed. This convention is consistent on enlarging the finite set.
+
+Consider one layer $\Phi_W$ with input $h$. At the change of coordinate $r$ along $m(h)$ the neighboring input values are $h_r,h_{r+1}$. As $z$ runs from $h_r$ to $h_{r+1}$ the affected maxima are $\max(h_r,z)$ and $\max(z,h_{r+1})$. If $h_{r+1}\geq h_r$ only the first can change, and otherwise only the second. Thus the image path changes coordinates in increasing order, with site $l$ going from $W_l+A_l$ through $W_l+h_l$ to $W_l+A_{l+1}$. Retracing cancels in a line integral even after further updates, leaving a single segment between the two endpoints at each site.
+
+Put $X_l=W_l+A_l$. We compare $m(X)$ with that image. On $m(X)$ already changed sites use weights shifted by one and unchanged sites use unshifted weights. At the edge changing $r$ the initial weight $W_r$ is repeated at $r-1$ and the final weight $W_{r+1}$ is already present at $r+1$. In the image path each endpoint weight is independent of the other coordinates. Integrate first to $A_r$, then to $A_{r+1}$, then to the final value. The middle part has the same expectation in both cases. Each of the end parts uses only one endpoint weight, so the two repetitions can be handled separately.
+
+For the pair $x,x+1$ fix the input, all other weights in this layer and the subsequent layers. In the coordinates of \eqref{eq:displaced} write $P_1\,\dd u+P_2\,\dd v$ for the pulled back form $F(Q)\,\dd Q_j$. The last piece of the edge at $x$ and the first at $x+1$ give the following total difference, subtracting the image integrals from those on $m(X)$,
+\begin{align*}
+ &\int_{(0,1)^2}\left[(\ind_{\{v\geq u\}}-1+u)P_1
+                  -(\ind_{\{u\geq v\}}-1+v)P_2\right]\dif u\dif v\\
+ &\quad=\int_{(0,1)^2}(-K_v P_1+K_u P_2)\dif u\dif v\\
+ &\quad=-\int_{(0,1)^2}K\sum_l\partial_l F(Q)
+    \left(\partial_u Q_l\,\partial_v Q_j-\partial_v Q_l\,\partial_u Q_j\right)\dif u\dif v\,.
+\end{align*}
+The first coefficient compares integration up to $v$ with integration up to an independent uniform. The minus sign in the second term comes from integrating back to zero. In both terms the other sites have exactly the common law in \eqref{eq:displaced}. For the last equality integrate by parts on the polygonal pieces of the maximum maps, cutting also on the diagonal. The common tangential derivatives cancel the internal boundary terms, and $K$ vanishes on the outer boundary.
+
+The derivatives of $Q_l$ in $u$ and $v$ are the indicators of $P(l)=x$ and $P(l)=x+1$ almost everywhere. Distinct paths from one input differ at a subsequent vertex with an independent continuous weight. Distinct inputs have their own independent continuous weights, including $u,v$ under integration. Thus almost surely all paths are unique and the ancestors are ordered by crossing. This gives the two signs in \eqref{eq:shift}. All integrals at fixed depth are integrable by the finite cones, unit moments and derivative bounds. Summing $M_{j,s}-M_{j,s+1}$ for $0\leq s<T$ gives \eqref{eq:shift} with $M_{j,T}(F)$ in place of $d\,\E F(H)$ and with both measures cut off at $s<T$.
+
+\subsection{A comparison at five labels}
+For real $e$ let
+\begin{equation*}
+ b(e)=\max_{0\leq r\leq1}\{f(r)-er\}\,,\qquad a(e)=b(e)+e\,.
+\end{equation*}
+Thus $a(d)=p$, $b(d)=q(p)$. The maximizing fractions for $e$ are the contacts of $a(e)$ in simplex coordinates, and the two coefficients range in compact subsets of $(m_0,\infty)$ on compact sets of $e$. By the $1/2$-H\"older estimate for $f'$, the maximizing fractions at $e$ exceed those at $e+h$ by at least $c h^2$ for $h>0$ small. In particular
+\begin{equation}\label{eq:secant}
+ b(e+2h)-2b(e+h)+b(e)\geq c h^3\,.
+\end{equation}
+Indeed at differentiability points of the convex function $b$ its derivative is the negative of a maximizing fraction by the supporting inequality. Integrate the difference of the derivatives at distance $h$.
+
+Pin the five fields of slopes $d,d\pm h,d\pm2h$ at station zero at time $-T$, with the same weights and $h=T^{-1/12}$. At time $-T$ their mean at site $l$ is $e l$ for the respective slope $e$, and at time zero it is $e l+T b(e)$. By \eqref{eq:axis-max} using a sufficiently high moment and both axes, except for probability $O_D(T^{-D})$ for every $D>0$ all these heights differ from their means by at most $T^{2/3}$ at both times on $|l|\leq2T$.
+
+Use all the intermediate inputs on $m(H(-T))$ and the affine input $l\mapsto d l$. They have the same approximation up to a fixed factor for $e=d$ at the initial time. By nonexpansion on the cones they have it also at the output on $|i|\leq T/2$. For a maximizing input index $l$ at output $i$ in such a profile or one of the five fields at its own slope $e$, compare the same path in another field of slope $e'$. We obtain
+\begin{equation*}
+ (e'-e)(l-i)\leq T(b(e')-b(e))+C T^{2/3}\,.
+\end{equation*}
+Apply this at $e=d,d+2h$ with $e'=d+h$. By \eqref{eq:secant} the maximizing index of the upper outer field exceeds every index at $d$ by at least $c T h^2-C T^{2/3}/h$. The lower outer field has the reverse separation. The bounds still hold for neighboring outputs with a loss of one and tend to infinity. Therefore the increments from $i$ to $i+1$ of all the middle outputs are between those of the outer fields. Indeed the path to $i+1$ in the middle and the path to $i$ in the upper field intersect by the reversed origin order. Exchange tails to get the upper bound, and exchange for the other pair for the lower bound.
+
+Write $Q(\tau)$ for the image along the path with endpoints $Q(0),Q(1)$ and $Q^{\rm lin}$ for the affine-input output. For $\Delta_i Q=Q_{i+1}-Q_i$ this gives, for some $\epsilon>0$,
+\begin{equation}\label{eq:sandwich}
+ \norm{\sup_\tau|\Delta_i Q(\tau)-\Delta_i Q(0)|
+                +|\Delta_i Q^{\rm lin}-\Delta_i Q(0)|}{2}\leq C T^{-\epsilon}
+ \qquad(|i|\leq T/2-1)\,.
+\end{equation}
+Indeed the expected difference of the outer increments is $4h$. Contributions on the exceptional event are smaller than every power by the unit moments, bounded weights and the polynomial bound on the affine-input output. Each intermediate output differs from the initial one at most by
+\begin{equation*}
+ U_T=\max_{|l|\leq2T}|H_{l+1}(-T)-H_l(-T)|\,,
+\end{equation*}
+which has $l$-norm at most $C_l\log(2+T)$ for fixed $l$ by \eqref{eq:axis-tail} and a union bound. This proves the estimate first in first norm. The same bounds and the sandwich on the good event give bounded fourth moments for the gradients in question. Interpolation gives \eqref{eq:sandwich}.
+
+\subsection{Integrating over the translated path}
+By translation take $j=0$. At every fixed output the total variation along the image path is at most $4 U_T$ for large $T$. Indeed the output is the maximum of terms $c_l+H_l(-T)$ over the finite cone before changes, with fixed $c_l$. After each completed change the maximum over the already shifted terms $c_l+H_{l+1}(-T)$ is nondecreasing with the step index and the remaining maximum nonincreasing. Their maximum first decreases and then increases. On each individual segment the output is monotone. The asserted variation bound follows from the displacement bound $U_T$.
+
+Set $D_{j,T}=Q_j(1)-Q_j(0)$. These variables are stationary in $j$ and have mean $d$, since shifting the input preserves its law modulo translation independently of the later layers and increases the expected input pin by $d$. By \eqref{eq:sandwich} and Cauchy--Schwarz with the variation bound, for fixed $F$,
+\begin{align*}
+ \big|M_{0,T}(F)-\E[F(Q(0))D_{0,T}]\big|&\leq C_F T^{-\epsilon}\log(2+T)\,,\\
+ \norm{D_{r,T}-D_{0,T}}2&\leq C r T^{-\epsilon}\qquad (0\leq r\leq T/4)\,.
+\end{align*}
+We used invariance under additive constants to express the test in finitely many gradients. For $F(h)=h_{-k}-h_0+dk$ and $1\leq k\leq T/8$ the first estimate holds with $C_F=C k$ by summing the $k$ gradient errors.
+
+The average of $F$ over $L$ successive translates of $Q(0)$ differs from $\E F(H)$ in second norm by at most $C_F L^{-\epsilon'}$ for some $\epsilon'>0$. To see this, use the affine-input comparison \eqref{eq:sandwich} separately at every translate at depth $m=\lfloor\sqrt L\rfloor$. The new tests have uniformly bounded second moments by approximation and are independent at distances exceeding $m$ plus the test diameter by disjointness of the cones. Thus the error is at most $C_F(m^{-\epsilon}+\sqrt{(1+m)/L})$. For the linear test above use instead $C k/\sqrt L$ directly, since the average is a sum of $k$ centered antidiagonal sums of length $L$, divided by $L$.
+
+Translate both factors in the product expectation by $0\leq r<L$ and average, with $L=\lfloor T^{\epsilon/2}\rfloor$ and $\epsilon<1$. Replacing all second factors by $D_{0,T}$ costs $C_F L T^{-\epsilon}$ by the second norm bound. Replacing the first-factor average by the mean costs $C_F L^{-\epsilon'}\log(2+T)$. For the indicated linear tests take $C_F=Ck$ and $\epsilon'\leq1/2$. Thus
+\begin{equation*}
+ \lim_{T\to\infty} M_{j,T}(F)=d\,\E F(H)
+\end{equation*}
+and for the linear tests the error is at most $Ck T^{-\alpha}$ with $\alpha>0$.
+
+To finish Proposition~\ref{pr:identity}, apply the finite identity at $F(h)=h_i-h_j+dk$, $k=j-i$. The left coordinate along the segment at $j$ is already $H_{i+1}$. Consequently
+\begin{equation*}
+ M_j(F)=\E\left[\left(d-\sum_{r=i+1}^{j-1}(J_r-d)\right)J_j-\frac12 J_j^2\right]
+       =\frac12\{d^2-V(k)+V(k-1)\}\,.
+\end{equation*}
+Here $\E F(H)=0$ and the finite sum on the right of the identity is minus the measure mass through age $T-1$. Monotone convergence gives \eqref{eq:variance}, finiteness and the age bound. Bounded partial derivatives now give absolute convergence for all the tests in \eqref{eq:shift}, proving that formula as well.
+

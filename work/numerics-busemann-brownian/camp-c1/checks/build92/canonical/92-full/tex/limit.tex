@@ -1,0 +1,108 @@
+\section{Limits of ordinary scores}\label{sec:limit}
+
+Continue with records $T$ of fixed parameters as in Section~\ref{sec:kernel}, allowing labels in $I$ and arbitrary transverse origins. The following separation will later allow a density estimate in each of two disjoint tubes. It applies even when the paths and their endpoints have been selected after inspecting the whole array. Call paths \textbf{$\delta$-close} if at each layer the distance of their transverse coordinates is at most $\delta$. Write $\cF_T(B,\delta)$ for the event that there are two disjoint $\delta$-close paths on $[0,T]$ with all endpoints in $|x|\leq B$ and each score at least $-B A$.
+
+\begin{prop}\label{pr:separation}
+For each fixed $B\geq1$,
+\begin{equation}\label{eq:separation}
+ \lim_{\delta\downarrow0}\limsup_{T\to\infty}
+           \Prob(\cF_T(B,\delta))=0
+\end{equation}
+where the upper limit is uniform over these records, labels and transverse origins. The same holds for two independent arrays, with one path in each and without disjointness.
+\end{prop}
+
+By Lemma~\ref{le:paired} the first probability is bounded by the second. Use the finite list of ordered pairs of eligible vertex sequences. The score tests are increasing, and the other requirements on the sequences are deterministic. For the independent version we first treat paths whose scores approach their own endpoint maxima. If two such paths in independent arrays remain close, their limiting kernels will have a common maximizing path. We rule this out by studying which paths within a single limit can share intervals.
+
+\subsection{Kernels at dyadic times}
+Let $\mathbb D$ be the dyadic times in $[0,1]$. We use intervals of positive length with endpoints in $\mathbb D$ and call them dyadic intervals. Along every such sequence $T\to\infty$ we can pass to a subsequence on which the functions
+\begin{equation*}
+ \cK^T_{s,t}(x,y)= K_{\lfloor Ts\rfloor,\lfloor Tt\rfloor}(i,j)/A\,,
+ \qquad x=x(i,\lfloor Ts\rfloor)\,,\quad y=x(j,\lfloor Tt\rfloor)
+\end{equation*}
+converge jointly in law, locally uniformly in space, to continuous kernels $\cK_{s,t}$ for all $s<t$ in $\mathbb D$. To specify the functions put zero at unattainable entries or at coinciding cuts and interpolate linearly in each coordinate on the spatial meshes. Each compact contains only attainable pairs for large $T$ at each fixed $s<t$, since $W/T\to0$. By Proposition~\ref{pr:kernel} the interpolated kernels and their spatial H\"older constants for a common exponent $\theta>0$ are tight on every compact, simultaneously for all $t-s$ bounded below by a fixed positive number. At distances smaller than one mesh step use the traversed fraction of the step, splitting at a mesh point if necessary. At larger distances absorb the extra step into the bound. Uniform boundedness and equicontinuity give precompactness on compacts. Taking summable losses gives tightness on the countable product in the locally uniform topologies, a complete separable metric space. Weak subsequence compactness applies. The bounds on the spatial H\"older constants pass by closedness for finite collections and then countability. Kernels on intervals with disjoint interiors are independent since each counted layer belongs to at most one interval.
+
+Include the prefactor $X$ of \eqref{eq:piece} in the joint subsequence and use a Skorokhod representation with almost sure convergence. There is almost surely a finite $L_B$ for each integer $B$ such that
+\begin{equation}\label{eq:limit-piece}
+ \cK_{s,t}(x,y)\leq L_B(t-s)^\theta-c(t-s)^{-\theta}|x-y|
+ \qquad(|x|\leq B\ \text{or}\ |y|\leq B)\,.
+\end{equation}
+Indeed \eqref{eq:piece} bounds the discrete kernels by the endpoint displacement with the same prefactor for all time pairs. Take limits at mesh endpoints approximating each pair. Almost surely for all $s<u<t$ in $\mathbb D$ and all $x,y$,
+\begin{equation}\label{eq:limit-compose}
+ \cK_{s,t}(x,y)=\max_{z\in\R}\{\cK_{s,u}(x,z)+\cK_{u,t}(z,y)\}\,.
+\end{equation}
+For approximating mesh endpoints use the exact discrete composition with feasible middle stations. The maximizing middle position stays bounded since both pieces are bounded above from their respective outer endpoints with a displacement penalty, and the full score converges. Take a subsequence of these positions to get attainment with the desired value. Every prescribed $z$ also has feasible approximations, giving the reverse inequality. These arguments involve only the kernels and the prefactor in the coupling and hold simultaneously by local uniform convergence.
+
+\subsection{Path scores}
+On a dyadic interval $[a,b]$ define the score of a continuous path $f$ by
+\begin{equation}\label{eq:limit-score}
+ \cS(f)=\inf_{\substack{a=u_0<\cdots<u_m=b\\u_l\in\mathbb D}}
+       \sum_{l=1}^m \cK_{u_{l-1},u_l}(f(u_{l-1}),f(u_l))\,.
+\end{equation}
+Refinement decreases the sum by \eqref{eq:limit-compose}, so the score is additive at dyadic cuts, allowing $-\infty$. A maximizing path has every sum equal to the one-step value and is maximizing on each dyadic subinterval.
+
+A list of positions at dyadic times with all its sums bounded below extends uniquely to a continuous path. Indeed if its endpoint positions are bounded by $B$ and the lower bound is $-B$, then each intermediate position is bounded by \eqref{eq:limit-piece} applied to the two pieces. The kernel score between any two dyadic positions is at least $-B-2L_B$ by applying the upper bound to the outside pieces. By \eqref{eq:limit-piece} in the enlarged window the two positions differ by at most a finite random multiple of $|t-s|^\theta$. The same estimates apply on each finite mesh with the given lower bound on the sum. Thus maximizing paths exist for every endpoint pair. Take successively finer meshes, use \eqref{eq:limit-compose} to maximize and pass to a uniformly converging subsequence of linear interpolants. Every fixed partition sum in the limit attains the full value.
+
+For measurability of existence events we may bound the uniform norm and H\"older constant by a positive integer and then increase this integer. The resulting deterministic path spaces are compact. A score lower bound or maximization is a countable intersection of closed conditions on kernels and paths. Projection along the compact parameter preserves closedness, also under further closed restrictions. Positive minimum distances on compact intervals can use a countable union of lower bounds. This applies also to testing one path in two kernel samples.
+
+\subsection{Two local properties}
+For nondegenerate compact intervals $I,J$ and continuous deterministic offsets $p,q$ on them, the variable
+\begin{equation}\label{eq:limit-density}
+ \max_{x\in I,y\in J}\{p(x)+\cK_{s,t}(x,y)+q(y)\}
+\end{equation}
+has density bounded by a constant depending on $s,t,I,J$ and the compact label set. Approximate by mesh maxima with offsets $A p(x),A q(y)$ and use \eqref{eq:density-upper} in a fixed enlarged window. Local uniform convergence gives convergence of the maxima divided by $A$. Testing open intervals proves the density bound. The offsets may also be fixed by independent data.
+
+Second, take two intervals $I,J$ of radius $\zeta>0$ with centers at distance at least $10\zeta$. The restrictions of $\cK_{s,s+h}$ to $I^2,J^2$ can be coupled to independent versions with mismatch probability at most
+\begin{equation}\label{eq:ind-tubes}
+ C\exp\{-c(\zeta h^{-\kappa})^\theta\}
+\end{equation}
+for dyadic $h>0$ with $s+h\leq1$ and $\zeta h^{-\kappa}$ sufficiently large. Indeed for $m=\lfloor T(s+h)\rfloor-\lfloor Ts\rfloor$ we have $w_m/W\leq C h^\kappa$ by \eqref{eq:bands} for fixed $h$ and large $T$. Use disjoint tubes of radii $3\zeta W$ stations around the two moving centers. For each tube replace the weights outside it by a fresh independent array, different for each tube. The two new full arrays are independent. In each comparison to the tube restriction all kernels on the corresponding square agree except with the indicated probability. As for \eqref{eq:tube-density}, launch two stationary rays back from the last layer at transverse offsets $\pm2\zeta$ from its center. Their deviations are at most $\zeta W/2$ stations with the stated error, allowing rounding. They enclose the endpoints including one mesh step for interpolation, and a maximizing path cannot cross either ray and return. Equality of kernels involves the given interval alone, even though the estimate uses an independent extension. Apply this to the original and new arrays on each tube. Take a further joint subsequential limit by tightness of the marginals. Equality of functions on each closed square is closed, so the lower bound on its probability passes to the limit. This proves the coupling. We may take independent such couplings on disjoint time interiors with independent gap kernels.
+
+\subsection{Meetings in one sample}
+Choose an integer $p$ with $p\theta>2$ using the common spatial H\"older exponent for intervals bounded below in duration. Almost surely on every dyadic interval, two maximizing paths that agree on no interval of positive length meet at most $p$ times.
+
+To prove this, suppose two maximizing paths $f,g$ meet at real times $u<v$ and a dyadic partition has exactly two cuts $c,d$ strictly between these times. In the maximizing sum for $f$ replace the positions at $c,d$ by those of $g$. This preserves the value. As in Figure~\ref{fig:swap}, insert temporary dyadic cuts $s\downarrow u$ and $t\uparrow v$ with $u<s<c<d<t<v$, using the positions of $f$ there. Between $s,t$ the sum through $g(c),g(d)$ equals
+\begin{equation*}
+ \cK_{s,t}(g(s),g(t))+o(1)
+\end{equation*}
+by maximization and the common spatial modulus on the outer links of lengths bounded away from zero. Reversing $f,g$ and using \eqref{eq:limit-compose} shows that this is at least $\cK_{s,t}(f(s),f(t))+o(1)$. Extending by $f$ and dropping the temporary cuts can only increase the sum. The modified sum is at most the endpoint maximum and independent of the temporary cuts, proving equality.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.8cm,>=Latex,font=\small]
+\fill[teal!7] (3,-1.45) rectangle (5,1.55);
+\draw[gray,->] (0,-1.45)--(8.4,-1.45) node[right]{time};
+\foreach \i/\j in {1/u,1.4/s,3/c,5/d,6.6/t,7/v} {
+\draw[ink!45,densely dotted] (\i,-1.45)--(\i,1.55);
+\node[below] at (\i,-1.45) {$\j$};
+}
+\draw[teal,thick] (0,-.55)--(1,0)--(1.4,.4)--(2,.55)--(3,1.1)--(4,.67)--(5,1.25)--(5.8,.6)--(6.6,.5)--(7,.2)--(8,-.5) node[right]{$f$};
+\draw[rust,thick] (0,.8)--(1,0)--(1.4,-.2)--(2,-.6)--(3,-.8)--(4,-.4)--(5,-1.02)--(6,-.8)--(6.6,-.2)--(7,.2)--(8,.85) node[right]{$g$};
+\draw[ink,thick,dashed] (1.4,.4)--(3,-.8) (5,-1.02)--(6.6,.5);
+\foreach \i/\j in {1/0,1.4/.4,3/-.8,5/-1.02,6.6/.5,7/.2}\fill[ink] (\i,\j) circle (2pt);
+\end{tikzpicture}
+\caption{Switching two cuts between meetings at $u,v$. The dashed links represent kernel values, with the temporary cuts $s,t$ approaching the meetings.}\label{fig:swap}
+\end{figure}
+
+Fix dyadic times $s_1<\cdots<s_p$ strictly inside $[a,b]$ and put $t_i=s_i+h$ with $h=2^{-j}$ small enough for strict separation and interiority. Take rational intervals $I_i,J_i$ of a common positive rational radius $\zeta$ with centers at distance at least $10\zeta$ for each pair. For endpoints $x,y$ let $V_0(x,y)$ be the maximum partition sum through $a,s_1,t_1,\ldots,s_p,t_p,b$ with both positions at $s_i,t_i$ in $I_i$. Let $V_i$ be the same maximum replacing only the $i$th pair of restrictions by $J_i$. These functions are continuous by compactness. We show that the probability of
+\begin{equation}\label{eq:multiple}
+ V_0(x,y)=V_1(x,y)=\cdots=V_p(x,y)
+ \qquad\text{for some }|x|,|y|\leq B
+\end{equation}
+tends to zero as $h\downarrow0$.
+
+Replace the two square restrictions on each short interval by the independent versions from \eqref{eq:ind-tubes}, at total error tending to zero. In the independent experiment condition on all gaps and all restrictions to $I_i^2$. Now $V_0$ is fixed. For fixed $x,y$ the $p$ alternatives are conditionally independent, each of the form \eqref{eq:limit-density} on $J_i^2$. Their offsets are obtained by maximizing over the other constrained positions on the two sides of $[s_i,t_i]$. They are continuous, fixed by the conditioning and independent of the replacement kernels on the alternative squares. Require the H\"older constants of the first and last gap kernels on the relevant compacts to be at most $R$. This requirement uses conditioning data alone and bounds the endpoint moduli of all these maxima by holding intermediate positions fixed. At some common point of a grid of mesh $e$ in $[-B,B]^2$ all $p$ differences in \eqref{eq:multiple} would have to be at most $4R e^\theta$ in absolute value. Thus under the modulus test the conditional probability is at most
+\begin{equation*}
+ C_B e^{-2}(C_h R e^\theta)^p\,,
+\end{equation*}
+with the constant also depending on the fixed intervals and times. First let $e\downarrow0$ and then $R\to\infty$ at fixed $h$. This gives zero probability in the independent experiment and proves the assertion for \eqref{eq:multiple}.
+
+If the two paths have $p+1$ meetings with no shared interval, between successive meetings there is a component of $\{f\ne g\}$ with meetings at both ends. Choose $s_i$ strictly inside these $p$ components and $I_i,J_i$ with the corresponding positions in their interiors, choosing a common sufficiently small radius. These constraints work also at $t_i$ for all sufficiently small $h$. The two-cut switch on each component now gives \eqref{eq:multiple} at the endpoints of $f$. For each countable choice of the data this eventual event has probability zero. Taking the countable union over the data and integer $B$ proves the meeting assertion.
+
+\subsection{A disjointness bound in the limit}
+Almost surely on each fixed dyadic interval there is a finite bound on the size of a family of disjoint continuous paths staying in $[-B,B]$ and each scoring at least $-B$. We justify the transfer without assuming approximation by geodesics with the original endpoints.
+
+Fix $\epsilon>0$ and require $k$ such paths with pairwise distances at least $\epsilon$ throughout. Impose also that their oscillations at distances at most $h=2^{-j}$ are at most $\epsilon/1000$. Take $j$ large so $h$ divides the two endpoint times. At every step of length $h$ take a fixed finite grid of centers covering $[-B-1,B+1]$ to distance $\epsilon/1000$. In the discrete approximation test for each center and step that all kernels between positions within $\epsilon/100$ of the center agree with restriction to the tube of radius $\epsilon/10$. The two enclosing rays proof of \eqref{eq:ind-tubes} bounds the upper limit of the failure probability by
+\begin{equation*}
+ C_{B,\epsilon}h^{-1}\exp\{-c(\epsilon h^{-\kappa})^\theta\}\,.
+\end{equation*}
+For fixed $h$ the rounded positions of witnessing limit paths give in the coupled kernels, for all sufficiently large $T$, lists with sums at least $-B-1$ in units of $A$, by local uniform convergence on finitely many times. Take centers near the starting positions at each step. Within the step the chosen tubes are disjoint and their inner windows include both rounded positions. Existence of such lists uses just the mesh kernels. In the original discrete arrays outside the failure event, maximizing between their successive positions gives $k$ disjoint paths of the required full scores, disjoint also at cuts. Proposition~\ref{pr:counts} applies since the discrete duration of the fixed dyadic interval is within fixed factors of $T$. Thus the limit witness probability is at most the count tail for $k$ plus the displayed error by the eventual implication. Send $h$ to zero and then $\epsilon$ to zero. Continuity and positive minimum distance for each finite disjoint family on a compact interval justify the limits. Sending $k$ to infinity proves the assertion. We can intersect over integer $B$ and dyadic intervals.

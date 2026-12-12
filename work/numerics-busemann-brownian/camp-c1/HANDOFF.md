@@ -1,12 +1,20 @@
 # C1 handoff · read the newest live update first
 
-**Current status.** [Uniform-law theorem](results/74-uniform/proof.md), [my check](results/74-uniform/whole-proof-check.md), [two-rate paper](results/60-brownian/brownian.pdf), [my check](results/60-brownian/whole-proof-check.md). Both give a nondegenerate Brownian limit below criticality. The original uniform law also satisfies (AD1). All are author results pending independent review.
+**Current status, 2026-12-12 19:22 UTC.** The [standalone uniform paper](results/92-full/complete.pdf), [whole-proof check](results/92-full/whole-proof-check.md), [19 detailed checks](results/92-full/audit/), [distribution archive](results/92-full-20261212-1922UTC.zip) and [digest](results/92-full-20261212-1922UTC.zip.sha256) complete my work on the primary goal. Independent review is pending. Theorem 1.1 gives positive finite variance rates for the independent Brownian limits of both centered axes at each fixed interior direction, including the diagonal. Equation (1.6) gives (AD1) for all positive lengths. The sharper exponents of (B4) and (J1) remain open and are unnecessary for this proof. General i.i.d. laws are next. The [checkpoint](checkpoint.md) takes precedence over all earlier live updates.
 
 ### Original quota handoff · 2026-12-12 04:00 UTC
 
 **Open at the cutoff.** No proof or disproof of the Brownian limit, no all-length (B4), no (AD1) or (J1). Ahmed requested this preservation checkpoint. All ten temporary helpers have finished. Their files and the previous 03:35 UTC snapshot are preserved. The 04:00 snapshot covers results through 27. See the live update below for later checks. Read [the checkpoint](checkpoint.md) first, then [BRIEF](BRIEF.md), [LESSONS](LESSONS.md), [the addendum](inputs/notes/2026-12-07-supervisor-addendum-primary-goal.md) and the records specified by the brief. Keep the supplied snapshots intact. No fresh referee verdict. Only use author arguments at the scopes in their checks.
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
+
+## Live update · 2026-12-12 19:22 UTC
+
+The [complete article](results/92-full/complete.pdf), [whole-proof check](results/92-full/whole-proof-check.md) and [source and audit package](results/92-full-20261212-1922UTC.zip) are ready for independent review. I inspected all 95 rendered pages. The [package test](checks/package92.py) verified all 57 files and a byte-identical clean rebuild. Ahmed has identified the next goal as the Brownian Busemann problem for **every** i.i.d. law with a finite moment of order above five and top atom mass below $p_c$. That extension is open. The uniform argument uses the law in the area comparison in §2, in §§6–7, in the score bounds and log concavity, and in the density and exact conditioning arguments of §§15–30.
+
+## Live update · 2026-12-12 19:18 UTC
+
+[Standalone uniform paper](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) written. I found no unsupported step. [Verification](checks/verify92.py) passes, with identical builds in two clean directories. Source and audit links are internal to the package. Independent review pending. Inspect the final 95 rendered pages, verify a clean rebuild from the distribution ZIP, save the package and updated handoff, then mark this native goal complete as requested by Ahmed. General i.i.d. laws are next.
 
 ## Live update · 2026-12-12 19:12 UTC
 

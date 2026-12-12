@@ -1,0 +1,216 @@
+\section{Two power estimates for the cost}\label{sec:costwidth}
+
+The loss in \eqref{eq:loglower} prevents direct comparison of ratios of the two scales. We show that even locally the cost cannot grow linearly with height or with width over a long range.
+
+\begin{prop}\label{pr:costgrowth}
+There are $\eta>0$ and $\beta\in(1/2,1)$ such that for $p\in I$ and $N\geq m\geq1$,
+\begin{equation}\label{eq:costgrowth}
+ c\leq\frac{w_N}{w_m}\leq C\,\frac{N}{m}\,,\qquad
+ c\leq\frac{A_N}{A_m}\leq C\min\left\{
+       (N/m)^{1-\eta},(w_N/w_m)^\beta\right\}.
+\end{equation}
+\end{prop}
+
+\subsection{A test using independent slabs}
+On rows at multiples of $m$ take cells of width $w_m$ as in the last part of Section~\ref{sec:paths}, with shift $j_m$ per slab or any integer shift differing by at most $C w_m$ with fixed $C$. Let $T_{q,l}$ be the maximum score divided by $A_m$ from any start in cell zero to first entrance in cell $l$ after $q$ slabs. The sum over cell lists in that section gives, with $\theta,\delta>0$ small and fixed,
+\begin{equation}\label{eq:cell-upper}
+           \sum_{l\in\Z} e^{\delta|l|}\E e^{2\theta T_{q,l}}\leq C_1^q\,.
+\end{equation}
+The change of shift costs a bounded amount in the displacement penalty per slab. For lists of total absolute jump length greater than $D$ the probability that any gives a score above $u A_m$ is at most $C_1^q e^{-2\theta u-\delta D}$ by the same sum.
+
+On the other hand,
+\begin{equation}\label{eq:cell-lower}
+                  \sum_{l\in\Z}\E e^{\theta T_{q,l}}\geq1\,.
+\end{equation}
+If the sum were $\tau<1$, joining $r$ groups of $q$ independent slabs with arbitrary joining cells would give $\E\exp(\theta U_0^{rqm}/A_m)\leq\tau^r$ by translation and summation. But $\E U_0^h/h\to0$ as $h\to\infty$ by testing displacement $\lfloor\rho h\rfloor$ and using the mean shape limit and \eqref{eq:means}. This contradicts Jensen's inequality.
+
+In particular, along no sequence of labels and heights can
+\begin{equation}\label{eq:all-low}
+      \max_{|i|\leq Lw_m} U_i^m/A_m\leq-b_0+o_{\Prob}(1)
+                    \qquad\text{for each fixed }L>0
+\end{equation}
+with fixed $b_0>0$. Indeed for fixed $q$ apply this on every slab to all starts on lists of total jump length at most $D$. Send $D$ to infinity after the sequence limit by the preceding probability bound. Thus $\limsup \E e^{\theta T_{q,l}}\leq e^{-q\theta b_0}$ by uniform integrability from \eqref{eq:cell-upper}. Cauchy--Schwarz there bounds the sum in \eqref{eq:cell-lower} over $|l|>Lq$ by $C C_1^{q/2}e^{-\delta Lq/2}$. Taking $L$ large, then $q$ large, gives the contradiction.
+
+\subsection{Growth as a function of height}
+Write $b_j=\E(U_0^j)^-$, $B_j=e_j+b_j$ and $M_j=\max_{1\leq l\leq j}B_l$. Concatenation gives subadditivity for each of $e_j,b_j$, hence also for $B_j,M_j$. For $M_{j+k}$ split at $j$ if the maximizing index exceeds $j$. By \eqref{eq:means} and \eqref{eq:Aprior},
+\begin{equation*}
+                   A_j/2\leq M_j\leq C A_j\,.
+\end{equation*}
+It suffices to find a fixed integer $K>1$ with $M_{Kj}\leq\lambda M_j$ for all labels and heights with $1<\lambda<K$. Indeed one can iterate and round upwards.
+
+Otherwise, for $k=2^i\to\infty$ choose $p,m$ with $M_{k^2m}\geq(1-o(1))k^2 M_m$. Write $n=k m$, $A=k M_m$. For each fixed positive dyadic rational $r$,
+\begin{equation*}
+             B_{rn}/A\to r\,,\qquad M_{rn}/A\to r\,.
+\end{equation*}
+In fact $M_{rn}\leq rk M_m$ for large $i$, and splitting a maximizing height into pieces of height $rn$ and a remainder gives $M_{k^2m}\leq(k/r) B_{rn}+r A$. Extract a limit $b_n/A\to b_*$. In the preceding limits the subadditivity defects at integer multiples of $rn$ are $o(A)$. As both summands have nonnegative defects this gives, first at $r=2^{-l}$ for fixed $l\geq0$ and then at multiples,
+\begin{equation}\label{eq:nearlinear}
+            b_{rn}/A\to r b_*\,,\qquad e_{rn}/A\to r(1-b_*)\,.
+\end{equation}
+
+We get $U_0^{rn}/A\to-r b_*$ in probability. Indeed for a fixed power of two $L$, concatenate optimal free paths in $L$ slabs of height $rn/L$. Their negative parts are independent, and their sum bounds $(U_0^{rn})^-$ from above with expected error $o(A)$ by \eqref{eq:nearlinear}. The sum divided by $A$ has variance at most $C L(d_{rn/L}/A)^2$ by \eqref{eq:lefttail}, with limit superior at most $C' r^2/L$. Let $L\to\infty$. If $b_*=0$ use also $d_{rn}\leq2 b_{rn}$.
+
+For each fixed $L>0$ we also have
+\begin{equation*}
+                  A^{-1}\max_{|i|\leq Lw_n}U_i^n\ \longrightarrow -b_*
+                  \quad\text{in probability}.
+\end{equation*}
+For a fixed error $\epsilon>0$ prepend $h=\tau n$ independent rows with $\tau$ a sufficiently small negative power of two. By \eqref{eq:wdouble} and \eqref{eq:concat}, $w_n\leq C(\tau)w_h$. For any interval of $w_h$ starts there is a fixed column for the prepended connection to its maximizing start with expected negative part at most $3 A_h\leq6\tau A$, conditionally on the original slab. Use the interval of displacements of cost at most $2A_h$. Thus the probability of a maximum above $(-b_*+\epsilon)A$ is bounded by twice the probability of $U_0^{n+h}>(-b_*+\epsilon/2)A$. This tends to zero by the single-start limit at $r=1+\tau$. Cover by boundedly many intervals and use the single start zero for the opposite bound.
+
+Since $A_n\asymp A$, a positive $b_*$ would give \eqref{eq:all-low}. If $b_*=0$ then $d_n=o(A)$. In \eqref{eq:med-full} the maximum over starts divided by $A$ tends to zero in probability, so the fixed-pair score there exceeds $-\epsilon A$ with probability at least $1/32$ for large indices. Equation \eqref{eq:fixed-cost} gives $e_n\leq C(\epsilon A+d_n)$, impossible by \eqref{eq:nearlinear} as $\epsilon\downarrow0$. This proves the power in $N/m$ in \eqref{eq:costgrowth}.
+
+Set $s_j=A_j/j$, $Q_j=w_j/A_j$ in this section. By convexity about a contact, $\ell_p(s)$ is nondecreasing and $\ell_p(s)/s$ is nonincreasing. Since $s_N\leq C s_m$, \eqref{eq:length} gives
+\begin{equation}\label{eq:widthcost}
+                   w_N\leq C(N/m) w_m,\qquad Q_N\geq c Q_m
+                                  \qquad(N\geq m).
+\end{equation}
+In particular $w_N\geq c w_m$ by \eqref{eq:Aprior}.
+
+\subsection{What linear growth in width would imply}
+Suppose along a sequence of labels and heights $N\geq H$ we have
+\begin{equation}\label{eq:boundedQ}
+                     A_N/A_H\to\infty\,,\qquad Q_N/Q_H\leq C_0\,.
+\end{equation}
+We first find a range of scales on which the shape deficit is nearly linear on each side on which the rescaled sublevel interval has positive length.
+
+For large fixed $K$ take $m_j$ the first height in $H,2H,4H,\ldots$ with $A_{m_j}\geq K^j A_H$, for $1\leq j\leq J$, $J$ the largest index with $K^j A_H\leq c_0 A_N$. For small fixed $c_0$ these exist by \eqref{eq:Aprior}, are at most $2N$, and have $A_{m_j}\leq4 K^j A_H$. Also $J\to\infty$. Take $K$ sufficiently large that $s_{m_{j+1}}\leq s_{m_j}/2$. This follows by the power in height just proved, first bounding $m_{j+1}/m_j$ from below by $(K/(4C))^{1/(1-\eta)}$.
+
+For $\sigma\in\{-1,1\}$ write $\ell_\sigma$ for the length on side $\sigma$ of a chosen contact $\rho$ in the definition of $\ell_p$. Each $\ell_\sigma(t)/t$ is nonincreasing. At the chosen levels
+\begin{equation*}
+             \ell_p(s_{m_j})/s_{m_j}\asymp Q_{m_j}\asymp Q_H
+\end{equation*}
+by \eqref{eq:length}, \eqref{eq:widthcost}, \eqref{eq:boundedQ} and $Q_{2N}\leq C Q_N$. Thus we can choose $J/4<j_*<3J/4$ with the change in the logarithm of this length ratio on a growing interval of indices about $j_*$ tending to zero. Partition the middle half into intervals of length comparable to $\sqrt J$ and take the middle of one with least change.
+
+Put $m=m_{j_*}$, $A=A_m$, $s=A/m$ and $W=m\ell_p(s)\asymp w_m$. Along a subsequence there are $\alpha_+,\alpha_-\geq0$ with sum one such that for every fixed integer $d_0$, $k=m_{j_*+d_0}$ and every fixed $r>0$,
+\begin{equation}\label{eq:cone-length}
+        \frac{\ell_\sigma(r s_k)}{r s_k}\frac A W\longrightarrow\alpha_\sigma\,.
+\end{equation}
+Extract first at $m,r=1$. The argument $r s_k$ eventually lies in the same window since the levels decrease geometrically. Both summands vary in the same direction so their changes after normalization tend to zero.
+
+Now $m,A\to\infty$ and $s\to0$ by construction and \eqref{eq:upper}. Also $W/m\to0$ since $\ell_p(rs)/\ell_p(s)\to r$ for every fixed $r>1$ and the lengths at small arguments are uniformly bounded. The same holds at $k$ as in \eqref{eq:cone-length}. Moreover $A/W\to0$ by \eqref{eq:upper}. Inverting \eqref{eq:cone-length}, for each $t>0$,
+\begin{equation}\label{eq:cone-limit}
+ \frac{\psi_p(\rho+\sigma t(W/A)s_k)}{s_k}\longrightarrow
+ \begin{cases}t/\alpha_\sigma&\alpha_\sigma>0,\\
+               +\infty&\alpha_\sigma=0.
+ \end{cases}
+\end{equation}
+Indeed compare $t$ to $r\alpha_\sigma$ with strict inequality in either available direction. The arguments are interior eventually as $(W/A)s_k\sim\ell_p(s_k)\to0$. The assertion holds also for $t$ tending to any fixed positive constant.
+
+\subsection{A plane with many inexpensive displacements}
+For each sign with $\alpha_\sigma>0$ let $p'=G'(\rho+\sigma W/m)$. Convexity and \eqref{eq:cone-limit} give
+\begin{equation}\label{eq:cone-plane}
+           (p-p')W/A\to\sigma/\alpha_\sigma\,,\qquad
+                       \psi_{p'}(\rho)=o(s)\,.
+\end{equation}
+In fact the derivative in $t$ of the rescaled deficit at $k=m,t=1$ is squeezed by the secants to $1/2$ and 2. Subtract its tangent at 1 to get the second assertion. The labels $p'$ belong to a fixed enlarged compact interval. For any height $h$ write the label as an argument when needed. The scores satisfy
+\begin{equation}\label{eq:tilt-form}
+     R_i^h(y;p')=R_i^h(y;p)+(p-p')(y-i-\rho h)-h\psi_{p'}(\rho)\,.
+\end{equation}
+
+For each fixed small $\epsilon>0$ take $h=m_{j_*-d_0}$ for a sufficiently large fixed positive $d_0$. Then eventually
+\begin{equation}\label{eq:wide}
+                A_h(p')\leq\epsilon A,\qquad
+                w_h[\epsilon A](p')/W\longrightarrow\infty\,.
+\end{equation}
+To check the first estimate, use displacement $j_h$ at the original label. By \eqref{eq:length} and \eqref{eq:cone-length},
+\begin{equation*}
+         |j_h-\rho h|\leq C w_h\leq C'(W/A)A_h,\qquad
+                      h\psi_{p'}(\rho)=o(A_h)
+\end{equation*}
+since $s_h\geq s$. Thus the expected absolute score at $p'$ of this fixed displacement is at most $C A_h$ with a constant independent of the fixed offset. It bounds $e_h(p')$ and, up to a factor two, $d_h(p')$ by the nonpositive mean of the free maximum. Use $K^{-d_0}/4\leq A_h/A\leq4 K^{-d_0}$.
+
+For each fixed $L>0$ we have $h\psi_{p'}(\rho+\sigma L W/h)=o(A)$. In \eqref{eq:cone-limit} take $k=h$ and $t=L A/A_h$, bounded above and away from zero at the fixed offset. Along any further subsequence with a limit for $t$, the leading term cancels $\sigma L(p-p')W$ by \eqref{eq:cone-plane}. This proves the bound, since $h\psi_{p'}(\rho)=o(A)$. Thus a whole interval of length $L W/h$ is available at deficit $\epsilon A/h$ by convexity. Apply \eqref{eq:length} with budget $\epsilon A$ at label $p'$ to bound $w_h[\epsilon A](p')$ below by $c L W$. Let $L$ increase to get \eqref{eq:wide}.
+
+\subsection{A penalty for every crossing}
+For any deterministic height $l$ between $m/2$ and $2m$ along this sequence, $A_l\asymp A$, $w_l\asymp W$ by \eqref{eq:Aprior}, \eqref{eq:concat} and \eqref{eq:widthcost}. For every fixed $R\geq1$ and any interval $J'$ of at most $R W$ starts we claim
+\begin{equation}\label{eq:hard-penalty}
+      \left[\sup_{i\in J',\ y\geq i}
+        \left\{R_i^l(y)/A+c_0 |y-i-\rho l|/W\right\}\right]^+
+                          \longrightarrow0
+\end{equation}
+in probability and every fixed finite norm, with $c_0>0$ independent of $R$. By \eqref{eq:tube} with a bounded cover of $J'$ there is a uniform exponential tail for small $c_0$. Using twice this coefficient there, the chance of a positive value at any distance $|y-i-\rho l|>M W$ tends uniformly to zero as $M\to\infty$. The final entrance changes the transversal displacement by at most $\rho$. We may thus impose $|y-i-\rho l|\leq M W$ for fixed $M$.
+
+For every label $p'$ just constructed, we have
+\begin{equation}\label{eq:new-penalty}
+      \left[\sup_{i\in J',\ |y-i-\rho l|\leq M W}
+                 R_i^l(y;p')/A\right]^+\longrightarrow0
+\end{equation}
+in probability, using only admissible endpoints here and below. Suppose instead with probability at least $p_0>0$ some score at $p'$ exceeds $u A$ for fixed $u>0$. Its score at $p$ is at least $-C(M)A$ by \eqref{eq:tilt-form}. By \eqref{eq:tube} we can require the path to stay in a tube of width $C(R,M,p_0) W$ around the line of slope $\rho$ from the first column of $J'$, with probability still at least $p_0/2$.
+
+Test $L$ disjoint horizontal translates of this tube side by side. The tests are independent, and the starts lie in an interval of length $C(R,M,p_0,L) W$. On success take a qualifying path. On complete failure take a maximizing path from one fixed start of the first interval at displacement $j_l$ of the original label. Its negative part at $p'$ has second norm at most $C A$ by \eqref{eq:lefttail}, \eqref{eq:tilt-form} and $|j_l-\rho l|\leq C w_l$. The expected score at $p'$ of this choice is at least
+\begin{equation*}
+              u A\{1-(1-p_0/2)^L\}-C A(1-p_0/2)^{L/2}
+\end{equation*}
+by Cauchy--Schwarz. Take $L$ large so this is at least $u A/2$. Use \eqref{eq:wide} with $\epsilon<u/8$ to prepend $h$ fresh rows from one deterministic site, reaching the selected start at expected cost at most $2\epsilon A$ as in Figure~\ref{fig:disjoint-tests}. This contradicts \eqref{eq:means} at label $p'$ and height $h+l$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.85cm,>=Latex,font=\small]
+ \foreach \j/\lab in {0/0,1.8/h,4/{h+l}} {
+    \draw[ink!45] (-.45,\j)--(10.1,\j);
+    \node[left,ink] at (-.45,\j) {$\lab$};
+ }
+ \foreach \x in {.6,3.5,6.4}{
+     \filldraw[teal!9,draw=teal] (\x,1.8)--(\x+1.55,1.8)--(\x+3.1,4)--(\x+1.55,4)--cycle;
+ }
+ \draw[rust,very thick] (.62,1.8)--(7.93,1.8);
+ \draw[ink,thick] (0,0)--(1.3,.3)--(2,.77)--(3.1,.96)--(3.45,1.47)--(4.14,1.8);
+ \draw[teal,very thick] (4.14,1.8)--(4.51,2.28)--(5.15,2.61)--(5.29,3.24)--(5.88,3.45)--(6.02,4);
+ \foreach \x/\y in {0/0,4.14/1.8,6.02/4}{\fill[ink] (\x,\y) circle (2pt);}
+ \node[below] at (0,0){fixed start};
+ \node[below,rust] at (6.77,1.72){possible connections};
+ \node[above,teal] at (6.02,4){selected test};
+\end{tikzpicture}
+\caption{Three independent tests in the last $l$ rows. From a fixed site in the first row one can reach every possible starting column in the tests at small mean cost.}\label{fig:disjoint-tests}
+\end{figure}
+
+On a side with $\alpha_\sigma>0$, equations \eqref{eq:cone-plane}, \eqref{eq:tilt-form} and \eqref{eq:new-penalty} now give \eqref{eq:hard-penalty} for the bounded displacement range and sufficiently small $c_0<1/2$. For a side with $\alpha_\sigma=0$ take fixed $\epsilon,T>0$. We show that
+\begin{equation*}
+ \Prob\{\exists i\in J',\,y\geq i:\ \sigma(y-i-\rho l)\geq\epsilon W,\ 
+                         R_i^l(y)\geq-TA\}\longrightarrow0\,.
+\end{equation*}
+For $d_1$ the nearest integer to $\rho l+\sigma\epsilon W/2$ we have $a_l(d_1)/A\to\infty$ by \eqref{eq:means} and \eqref{eq:cone-limit} at $k=m$, passing to further subsequences of $l/m$. The argument there stays bounded away from zero and the column is accessible since $W/m\to0$. Similarly $[\sigma(j_l-\rho l)]^+/W$ tends to zero, since the minimum cost is $O(A)$.
+
+Round $i$ in direction $\sigma$ to $x$ on a mesh of spacing $\lfloor\epsilon W/4\rfloor$ and put $z=x+d_1$. For large indices $\sigma(x-i),\sigma(y-z)\geq0$ and $\sigma(z-x-j_l)>0$. Exchange tails first with the optimum from $x$ to $x+j_l$, then exchange on the resulting path from $x$ to $y$ with the optimum from $z-j_l$ to $z$. The orders are reversed or equal at each exchange. It follows that
+\begin{equation*}
+ R_x^l(z)\geq R_i^l(y)+R_x^l(x+j_l)+R_{z-j_l}^l(z)-U_i^l-U_{z-j_l}^l\,.
+\end{equation*}
+The two fixed comparison scores divided by $A$ are tight over the bounded number of mesh points by their first absolute moments. The subtracted terms divided by $A$ are bounded above in probability uniformly over the choices by \eqref{eq:tube}. Yet $\Prob(R_x^l(z)\geq-T'A)\to0$ at every fixed $T'$ by \eqref{eq:fixed-cost}, proving the assertion. For displacements on this side below $\epsilon W$ use \eqref{eq:new-penalty} for the opposite side and \eqref{eq:tilt-form} to obtain an upper bound $C\epsilon+o_{\Prob}(1)$ for the positive part in \eqref{eq:hard-penalty}. Let $\epsilon\downarrow0$.
+
+\subsection{Contradiction by grouping slabs}
+We have $\liminf d_m/A>0$. Otherwise along a further sequence \eqref{eq:med-full} and \eqref{eq:hard-penalty} at $l=m$ give a fixed displacement scoring at least $-\epsilon A$ with probability at least $1/32$ for each $\epsilon>0$ eventually. This gives $e_m/A\to0$ by \eqref{eq:fixed-cost}, impossible since $A=e_m+d_m$. The positive part of $U_0^m/A$ tends to zero in mean by \eqref{eq:hard-penalty}. Thus $-\E U_0^m\geq c A$ eventually.
+
+Choose $h=m_{j_*-d_0}$ at a fixed offset large enough for $2A_h\leq-\E U_0^m/2$. We have $h\leq m/2$ and $w_h\geq c(d_0) W$ by \eqref{eq:length} and \eqref{eq:cone-length}. Fix $l=m-h$. To the maximizing start for $U_i^l$ in an interval of $w_h$ consecutive starts prepend $h$ rows as before. This bounds the expectation of the interval maximum by $\E U_0^m+2 A_h\leq-c' A$. The negative part has second norm at most $C A$ by \eqref{eq:lefttail} at one start. Cauchy--Schwarz therefore gives uniformly positive probability that the maximum is at most $-b_0 A$ with $b_0>0$. Covering by these intervals and applying positive association of decreasing events gives for each fixed $R>0$
+\begin{equation}\label{eq:cost-low}
+       \Prob\left\{\max_{i\in J'}U_i^l\leq-b_0 A\right\}\geq c_R>0
+                       \qquad(\#J'\leq R W)
+\end{equation}
+for intervals of starts. For unrestricted endpoints use decreasing limits of the finite tests.
+
+In \eqref{eq:cell-upper}--\eqref{eq:cell-lower} use slabs of height $l$, width $w_l$ and shift $\lfloor\rho l\rfloor$. Take $q$ such slabs with $q$ fixed in the sequence limit. For a path with successive entrance columns $x_0,\ldots,x_q$ beginning in cell zero set
+\begin{equation*}
+                   V_*=\sum_{j=1}^q|x_j-x_{j-1}-\rho l|/W\,.
+\end{equation*}
+Uniformly on lists of total absolute jump length at most fixed $D$, the total score divided by $A_l$ is at most
+\begin{equation}\label{eq:cost-chain}
+                    -c_1 V_*+o_{\Prob}(1)
+\end{equation}
+by \eqref{eq:hard-penalty}, since all possible columns at the $j$th cut are within $C(D+1) W$ of $j\lfloor\rho l\rfloor$. On ending in cell $t$ we have $V_*\geq(w_l/W)(|t|-1)-q/W$. Omitted lists have the tail bound following \eqref{eq:cell-upper}. Taking $D\to\infty$ after the sequence limit gives, for fixed $q,t$ and any $\epsilon>0$,
+\begin{equation*}
+                    \Prob\{T_{q,t}>-c_2(|t|-1)^++\epsilon\}\to0\,.
+\end{equation*}
+
+Also, for fixed $F>0$,
+\begin{equation*}
+            \lim_{q\to\infty}\limsup_{\rm sequence}
+                        \Prob\{T_{q,t}>-F\}=0\,.
+\end{equation*}
+Indeed, on the bounded lists use \eqref{eq:cost-chain} for $V_*\geq2F/c_1$. For the other paths all columns at cut $j$ are within $w_l+2 F W/c_1$ of $j\rho l$. Each slab has independent probability at least $c_{R(F)}>0$ to give score at most $-b_0 A$ from this entire interval by \eqref{eq:cost-low}. The positive contributions on the other slabs sum to $o_{\Prob}(A_l)$ for fixed $q$ by \eqref{eq:hard-penalty}. Thus a fixed number of low slabs depending on $F$ suffices, and the chance of fewer tends to zero with $q$. Remove the jump restriction first for each fixed $q$.
+
+Let $E_{q,t}=\limsup_{\rm sequence}\E e^{\theta T_{q,t}}$. By \eqref{eq:cell-upper} there is uniform integrability and a uniform tail bound on the sum over $t$ for each fixed $q$. Hence $E_{q,t}\leq e^{-\theta c_2(|t|-1)^+}$ and $\sum_t E_{q,t}\geq1$. The contribution of $T_{q,t}>1$ vanishes at fixed $q$ in the sequence limit. On the complement the exponential is bounded by $e^\theta$, so the last probability limit gives $\limsup_{q\to\infty} E_{q,t}\leq e^{-\theta F}$ for every $F>0$. By dominated convergence the sum tends to zero, a contradiction.
+
+This excludes \eqref{eq:boundedQ}. Consequently $A_N\geq L A_H$ for $N\geq H$ implies $Q_N\geq2Q_H$ for some fixed $L>1$. Start at $H$ and take successive first later heights through $N$ at which the cost has increased by a factor of at least $L$ since the preceding choice. Each increase is at most a factor $C L$ by the height bound at consecutive heights. If there are $k$ such increases, $A_N/A_H\leq L(C L)^k$ and $Q_N/Q_H\geq c\,2^k$ by \eqref{eq:widthcost}. Thus
+\begin{equation*}
+        \frac{w_N}{w_H}\geq c'\left(\frac{A_N}{A_H}\right)^{1+\nu},
+            \qquad \nu=\frac{\log 2}{\log(C L)}>0\,.
+\end{equation*}
+This proves \eqref{eq:costgrowth}, increasing $\beta$ to be strictly above $1/2$ if necessary.

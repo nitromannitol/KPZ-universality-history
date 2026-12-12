@@ -1,0 +1,143 @@
+\section{A lower bound through the diagonal}\label{sec:lift}
+
+Use $p\in I$ as in Section~\ref{sec:slabs}. Equivalently $d=p-q(p)$ ranges over a compact interval of $\R$. The mass in \eqref{eq:variance} gives a second contribution to the variance even at $d=0$. We first estimate it from below.
+
+\begin{prop}\label{pr:lift}
+Uniformly in these labels and all integers $k,m\geq1$,
+\begin{align}
+ q_k:=\cD_{0k}(1)&\geq c\log^{-8}(2+k)\,,\label{eq:logmass}\\
+ c\log^{-12}(2+m)\sqrt{w_m}\leq A_m&\leq C\sqrt{w_m}\,.\label{eq:loglower}
+\end{align}
+If $\inf_k q_k$ is bounded below by a positive constant, the second estimate holds without the logarithm, with constants depending also on this lower bound.
+\end{prop}
+
+We will obtain a uniform positive lower bound for $q_k$ after proving convergence at a power rate. For now we add a small constant to the translation of Section~\ref{sec:shift}. The resulting paths can move two heights at once. Their areas give the estimate with a logarithm.
+
+\subsection{A lifted translation}
+At age $s\geq0$ and station $x$ let $D_{sx}$ be the summand of $q_k$ in \eqref{eq:displaced-mass}. For $0\leq\alpha,\beta\leq B$ and $0<B\leq1/8$, write $P_{sx}(\alpha,\beta)$ for the probability that the outputs $0,k$ use sites $x,x+1$ respectively in \eqref{eq:displaced}, when the two weights $u,v$ there are replaced by $u+\alpha,v+\beta$. Use the same independent uniforms and no kernel factor in this probability. We claim that for $T\geq8k$ with $T$ sufficiently large,
+\begin{equation}\label{eq:liftcost}
+ \frac{(d+B)^2-V(k)+V(k-1)}2
+ \leq C k T^{-\eta}
+   +\frac{B^2}2\sum_{s=0}^{T-1}\ \sum_{x=-s}^{0}
+                \sup_{\alpha,\beta\in[0,B]}P_{sx}(\alpha,\beta)
+\end{equation}
+with constants independent of $B$.
+
+Use the path of Section~\ref{sec:shift} with the new value at $l$ set equal to $h_{l+1}+B$. Write $M^B_{k,s}$ for the expected line integral of $(Q_0-Q_k+dk)\,\dd Q_k$ in the image through $s$ further ordinary layers from the stationary input. At $s=0$ this is the left side of \eqref{eq:liftcost}. Indeed on the edge changing $k$ the integrand starts at $d+B-\sum_{l=1}^{k-1}(J_l-d)$, then decreases by the signed change of that coordinate, which totals $J_k+B$. At $s=T$ the absolute expectation is at most $C k T^{-\eta}$ by the same comparison leading to \eqref{eq:sandwich} and the following averaging argument. In detail, the input approximation on the cones changes by at most $B$, the displacement and total variation bounds use $U_T+B$ instead of $U_T$, and the final expected displacement is $d+B$ against a test of mean zero. The orders in the gradient comparisons and the average over the translates are unchanged.
+
+In the transition from time $-s-1$ to $-s$ write $p'=h_x$, $q'=h_{x+1}$. As the input at $x$ moves from $p'$ to $q'+B$, the two affected heights before adding their weights follow
+\begin{equation*}
+       (\max\{p'+B,z\},\max\{z,q'\})\,,\qquad p'\ \text{to }q'+B\text{ in }z\,.
+\end{equation*}
+The first does not move if $q'\leq p'$. Otherwise both motions are nondecreasing. Replace this part by the path first moving the left coordinate completely and then the right one. Between the new path and the reverse of the old one is the positively oriented area
+\begin{equation*}
+       (X,Y)=(q'+\alpha,q'+\beta)\,,\qquad
+       \max(0,p'+B-q')<\alpha<B,\qquad 0<\beta<\alpha\,.
+\end{equation*}
+Indeed at $Y>q'$ the original first coordinate equals $\max\{p'+B,Y\}$. See Figure~\ref{fig:lift}.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,>=Latex,font=\small,text=ink]
+\node at (1.76,4.25) {\bfseries Two-coordinate motion};
+\node at (7.87,4.25) {\bfseries Displaced layer};
+\fill[teal!12] (1,0)--(3.6,0)--(3.6,2.6)--cycle;
+\draw[ink!40,dashed] (0,2.6)--(3.6,2.6);
+\draw[ink!40,dashed] (1,0)--(1,2.6);
+\draw[ink,->] (0,0)--(4.05,0)node[right]{$X$};
+\draw[ink,->] (0,-.15)--(0,3.5)node[above]{$Y$};
+\draw[teal,very thick,->] (0,0)--(1,0)--(3.56,2.56);
+\draw[rust,very thick,->] (1,0)--(3.6,0)--(3.6,2.56);
+\node[below] at (0,0) {$p'+B$};
+\node[below] at (1,0) {$q'$};
+\node[below] at (3.6,0) {$q'+B$};
+\node[left=4pt] at (0,0) {$q'$};
+\node[left] at (0,2.6) {$q'+B$};
+\node[teal] at (2.79,.75) {$\beta<\alpha$};
+\begin{scope}[shift={(6.2,1.47)}]
+\foreach \i in {0,...,3} {
+ \draw[ink!25] (\i-.5,-1.2)--(\i,0)--(\i+.5,-1.2);
+ \draw[ink!25] (\i,1.2)--(\i+.5,2.4)--(\i+1,1.2);
+ \ifnum\i<3\draw[ink!40] (\i,0)--(\i+1,0);\fi
+}
+\draw[ink!40] (0,0)--(0,1.2)--(1,0)--(1,1.2)--(2,0);
+\draw[ink!40] (1,0)--(2,1.2)--(2,0)--(3,1.2)--(3,0);
+\draw[teal,very thick] (1,1.2)--(2,0)--(1,0)--(.5,-1.2);
+\draw[teal,very thick] (2,1.2)--(2.5,2.4);
+\foreach \i in {0,...,3} {
+ \fill[ink] (\i-.5,-1.2) circle (1.55pt);
+ \fill[ink] (\i,0) circle (1.75pt);
+ \fill[ink] (\i,1.2) circle (1.75pt);
+ \fill[ink] (\i+.5,2.4) circle (1.55pt);
+}
+\fill[ink] (4,1.2) circle (1.55pt);
+\fill[ink] (3.5,-1.2) circle (1.55pt);
+\draw[ink!25] (3,0)--(3.5,-1.2);
+\draw[ink!25] (3,0)--(4,1.2);
+\foreach \i in {1,2} {\fill[rust] (\i,1.2) circle (3.3pt);}
+\node[above=4pt,rust,fill=white,inner sep=1pt] at (1,1.2) {$x$};
+\node[above=4pt,rust,fill=white,inner sep=1pt,xshift=-2pt] at (2,1.2) {$x+1$};
+\node[below right=1.5pt,fill=white,inner sep=1pt] at (1,0) {$p'$};
+\node[below right=1.5pt,fill=white,inner sep=1pt] at (2,0) {$q'$};
+\end{scope}
+\end{tikzpicture}
+\caption{On the left $p'+B\leq q'$. The area between the two motions is then the whole triangle. On the right the two marked sites use the same two possible parents, and the edges in green illustrate constraints in the contraction below.}\label{fig:lift}
+\end{figure}
+
+By the same polygonal integration as in Section~\ref{sec:shift}, the change in the integral is the integral on this area of the determinant of the derivatives of $(Q_0,Q_k)$ in $(X,Y)$. The determinant is the indicator of using the indicated two sites, by ordering. At this step the sites to the left of $x$ still have the lift $B$, and the sites to the right of $x+1$ have no lift. Removing the lift strictly to the left preserves both marked winners, since it lowers only other competitors. Here $q'=\max(p',q')$ so the resulting layer is exactly that used in $P_{sx}(\alpha,\beta)$. Enlarge to the full triangle, dropping also the restriction on $p',q'$. Taking expectations bounds the increase by the corresponding term with factor $B^2/2$ in \eqref{eq:liftcost}.
+
+After this replacement the output sites of the one layer move in increasing order, each through two successive segments, with any retracing removable. The site $l$ goes from $A_l+W_l$ to $A_{l+1}+B+W_l$ with $A_l$ as in \eqref{eq:displaced}. Compare the resulting integral with $M^B_{k,s}$. The repeated-endpoint calculation of Section~\ref{sec:shift} applies unchanged with an additional $B$ on sites through the left member of the tested pair. In fact the first endpoint part of the integrals is taken down to the corresponding unshifted maximum and the last one starts at the translated maximum plus $B$. Thus the same coefficients $-K_v,K_u$ occur. The difference, taking $M^B_{k,s}$ minus the replaced integral, is nonpositive by the same derivative determinant and orientation as in \eqref{eq:shift}. This bounds $M^B_{k,s}-M^B_{k,s+1}$ above by the added areas. Only $-s\leq x\leq0$ can contribute. Summing proves \eqref{eq:liftcost}.
+
+\subsection{A local contraction}
+For an integer $R\geq2$ put $\theta=c_0 R^{-4}$ and $B=\theta/8$ with a sufficiently small numerical $c_0>0$. We prove
+\begin{equation}\label{eq:contract}
+ P_{sx}(\alpha,\beta)\leq C B^{-2}D_{sx}+C e^{-c R}
+                   \qquad(0\leq\alpha,\beta\leq B).
+\end{equation}
+Condition on the heights at time $t_-=-s-2R-4$, pinned at one site. Use the displaced parents at time $-s$ and ordinary parents elsewhere. Take a finite set of sites including the two outputs, the two marked sites, their neighborhoods of radius $R+2$ in the graph below, and all their ancestors back to $t_-$. For example, use $|j|\leq M-t$ at time $t$ from $t_-$ through zero with $M>|x|+k+4R+10$. At the initial layer keep the given heights. The map from the later weights to the later heights $y_z$ at the sites $z$ preserves volume. Indeed each output is its weight plus a function of earlier heights, including the boost at the two marks. Thus the conditional density of these heights is one where each difference from the corresponding parent maximum is in $[0,1]$ with the two intervals translated by the boosts, and zero elsewhere.
+
+Make an undirected graph using the two edges from each child to its parents and an edge between the parents, ignoring repetitions. Its degree is bounded by a numerical constant. On each edge $e$ from a child to a parent put
+\begin{equation*}
+        r_e=\operatorname{dist}(y_{\rm child}-y_{\rm parent},\{0,1\}),
+\end{equation*}
+and on each horizontal edge take the absolute difference of its two heights. For a small fixed $\tau\in(0,1/16)$ let $\lambda_e$ be zero up to $r_e=\tau$, one from $2\tau$ on and linearly interpolated in between.
+
+Call an array bad if there is a simple path of $R$ edges starting at a mark with all $r_e<2\tau$. Its conditional probability is at most $C e^{-c R}$. Indeed reveal the weights in time order, breaking ties by increasing station. For each fixed path charge each edge to the later of its two ends in this order. At least $R/2$ distinct sites have a charge, since the path is simple, and all are later than $t_-$. Select one charged edge at each such site before revealing the array. At that site the newly sampled height is uniform on an interval of length one and the other height is known. Each selected test has conditional probability at most $8\tau$. The number of paths is at most twice a fixed constant to the power $R$. Take $\tau$ small enough.
+
+Let $\chi_z$ be one minus the minimum of one and the smallest total $\lambda_e$ over paths of at most $R$ edges from a mark to $z$. Use zero for $\chi_z$ if there is no path. Both marks have $\chi_z=1$. On a good array any site of positive cutoff has a simple minimizing path of fewer than $R$ edges, since no edge with $r_e\geq2\tau$ can belong to it. It follows by appending an edge of length zero that the cutoffs agree across every edge with $r_e\leq\tau$.
+
+Let $z_0=(x,-s)$, $\ell_t=y_{z_0}+(t+s)/2$. Write $[a]_{-b}^b$ for truncation to $[-b,b]$. Use the following map on all real height vectors with the initial layer fixed,
+\begin{equation}\label{eq:deform}
+        y'_z=y_z+\theta\chi_z[\,\ell_t-y_z\,]_{-4R}^{4R}
+                            \qquad(z=(j,t)).
+\end{equation}
+On a good array with positive cutoff there is no truncation. Indeed the marks differ by at most $1+B$ and each edge in the minimizing path changes height by at most $1+2\tau$.
+
+On every horizontal edge of $r_e\leq\tau$ the height difference is multiplied by $1-\theta\chi_z$ with the common cutoff, since the reference height is constant on the layer. On every other horizontal edge each change has absolute value at most $4\theta R$ and $8\theta R<\tau/2$. All parent choices are preserved, including ties.
+
+Write $w$ for a difference across a chosen child-parent edge, including the boost if present. If $r_e\leq\tau$, its new value is
+\begin{equation*}
+                         w'=(1-\theta\chi_z)w+\theta\chi_z/2\,.
+\end{equation*}
+This stays in $[0,1]$ at ordinary sites. At a mark, $\chi_z=1$ and $0\leq w\leq1+B$, giving $w'\in[B,1-B]$. If $r_e>\tau$, we have $w\in[\tau,1-\tau]$ since $B<\tau$. The change is less than $\tau/2$. Thus \eqref{eq:deform} takes the good arrays into the region of the unboosted law, with both marked weights in $[B,1-B]$.
+
+On the whole real height space the vector of changes in \eqref{eq:deform} has Lipschitz constant $C_\tau\theta R^2$ in the supremum norm. Each edge length has constant $2/\tau$, the cutoffs have constant $2R/\tau$ and the truncated factor has constant at most two. Take $c_0$ small enough for this change to have constant at most $1/2$. Thus the map is injective. At most $C R^2$ output entries can change, since each edge changes the time and station by at most one. Order these entries first in the derivative matrix. The absolute row sums of the derivative of the change on this block are at most $C_\tau\theta R^2$, so the absolute Jacobian is at least
+\begin{equation*}
+                  (1-C_\tau\theta R^2)^{C R^2}\geq c>0\,.
+\end{equation*}
+Use ordinary change of variables on the interiors of the finitely many polyhedral pieces of the cutoffs and truncations, whose union has full Lebesgue measure. The good configurations with the two specified winners retain those winners and now have $K\geq B^2$. The two height densities and the bad probability prove \eqref{eq:contract} after averaging the initial layer.
+
+\subsection{Summation}
+By reflection we may take $d\geq0$, since $V(k)$ is unchanged by reflection followed by translation and the reflected labels belong to a compact interval. Use $T=\lceil (2+k)^P\rceil$ with $P>\max\{1,3/\eta\}$ and $R=\lceil C_0\log(2+k)\rceil$. Equations \eqref{eq:variance}, \eqref{eq:liftcost} and \eqref{eq:contract} give
+\begin{equation*}
+       B^2/2-q_k
+          \leq Ck T^{-\eta}+ C q_k+C B^2 T^2 e^{-cR}
+          \leq B^2/4+C q_k
+\end{equation*}
+for sufficiently large $C_0$ and then large $k$. For the remaining bounded lengths take $T$ sufficiently large and $R=\lceil C_1\log T\rceil$ with $C_1$ first fixed sufficiently large. The same absorption holds uniformly by taking one such pair of values. This proves \eqref{eq:logmass}.
+
+Summing \eqref{eq:variance} now gives $\norm{Z_k}2\geq c\sqrt k/\log^4(2+k)$. Interpolate with the fourth norm bound after \eqref{eq:axis-max} to obtain
+\begin{equation*}
+                    \E|Z_k|\geq c\sqrt k/\log^{12}(2+k)\,.
+\end{equation*}
+By stationarity this is the mean absolute centered difference between $(0,k)$ and $(k,0)$. Insert the point $(k+j_k,k)$, using the minimizing displacement of Section~\ref{sec:slabs} at height $k$. The horizontal leg has first norm at most $12A_m$ by \eqref{eq:cheap-block} if $k+j_k<w_m$. The leg from $(k,0)$ has first norm at most $2A_k$. Indeed the centered increment has mean zero and dominates an ordinary score of mean $-e_k$ whose positive part has expectation at most $d_k$ by comparison with the free optimum. Thus the expected negative part is at most $e_k+d_k$. For large $w_m$ choose $k=\lfloor c_0 w_m\rfloor$ with $c_0>0$ small enough that $k\leq m$ and $k+j_k<w_m$, possible since $w_m\leq C m$ and $j_k\leq C k$. Then $A_k\leq C A_m$ by \eqref{eq:Aprior}. Together with \eqref{eq:upper} this proves \eqref{eq:loglower}, using $A_m\geq c$ for bounded widths. The same argument removes both logarithms if $q_k\geq c$. This proves Proposition~\ref{pr:lift}.

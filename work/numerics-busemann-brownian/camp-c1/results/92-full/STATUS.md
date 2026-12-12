@@ -1,5 +1,19 @@
-# Brownian limits in uniform last-passage percolation
+# Brownian limits of Busemann processes in uniform last-passage percolation
 
-**In progress.** This is a separate integration of the [nonzero-slope paper](../78-uniform/uniform.pdf) with the [extension to every interior direction](../81-diagonal/proof.md) and the strict lower bound of [89](../89-split/proof.md). The reference statements remain those in those files pending an end-to-end check of this integration. Do not use staged TeX builds as finished proofs.
+[Paper](complete.pdf) · [LaTeX source](complete.tex) · [Whole-proof check](whole-proof-check.md) · [Corrections](corrections-2026-12-12.txt)
 
-The paper concerns i.i.d. uniform $[0,1]$ weights. The two Busemann processes have a joint functional limit in $D([0,1],\mathbb R^2)$ at each fixed interior direction. Their limits are independent Brownian motions with rates $(1-v)D,vD$ and $D>f'(v)^2$, including $v=1/2$. The covariance bound sought here is (AD1). The sharper exponent in (B4) is outside this claim. The prior dated packages are preserved separately. Independent review is pending.
+**Author proof and whole-proof check complete, 12 December 2026.** Independent review is pending. The 95-page article contains all arguments for Theorem 1.1. Page 1 states the theorem. Page 2 gives the proof outline and a linked guide. The whole-proof check links to 19 detailed checks covering all 30 sections.
+
+For i.i.d. uniform $[0,1]$ vertex weights, at each fixed interior direction $(v,1-v)$ the two centered axis processes converge jointly under diffusive scaling to independent Brownian motions. Their variance rates are $(1-v)D$ and $vD$, with $D>f'(v)^2$ finite, including at $v=1/2$. The proof gives strict shape concavity and the two-sided adjacent-block estimate (1.6) at every pair of lengths. The exponent in (1.6) is strictly below one. No exponent below $1/4$ is asserted for a one-sided bound.
+
+## Rebuild
+
+All section files, the bibliography and the TikZ drawings are included in [tex/](tex/). From the directory containing this file run
+
+```sh
+python3 rebuild.py
+```
+
+The [script](rebuild.py) uses the Python standard library and pdfLaTeX. It writes to `build/`, checks the log and compares the new PDF to [the supplied copy](complete.pdf). With a full TeX Live installation, compiling `complete.tex` repeatedly until references settle also works. The build needs no network, external data, bibliography processor or shell escape.
+
+The reference builds used pdfTeX 1.40.25 from TeX Live 2023 on Debian with a fixed build timestamp. Both clean builds settled in three passes with no warnings or box diagnostics. The PDF SHA-256 is `5024b469c7670ac1d978865086d3a2b2a1f5d051c82fb98d50172305da4370bf`. Other TeX versions or fonts can change the PDF bytes.
