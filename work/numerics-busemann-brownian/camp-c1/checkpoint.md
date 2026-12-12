@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 23:13 UTC
+# C1 checkpoint · 2026-12-12 23:31 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -10,11 +10,11 @@
 
 **Current statement.** For the full class [115](results/115-tail/proof.md) and [117](results/117-limits/proof.md) give one-edge moments above order four, existence of the directional limits at each fixed interior direction using the cited differentiability theorem, and the exact signed antidiagonal identity. For bounded i.i.d. laws below criticality, [93](results/93-bounded/proof.md) gives $C^{1,1/2}_{\rm loc}$ shape and point-to-point limits at every fixed interior direction. [95](results/95-doubling/proof.md) rules out all nonhorizontal affine intervals. [116](results/116-drift/proof.md) gives $C^{2,\eta}$ shape with $f''<0$ away from zero slope. [114](results/114-oblique/proof.md) proves the joint Brownian theorem, with finite diffusivity $D(d)\ge d^2$ and a two-sided adjacent covariance power, at every nonzero difference label $d=f'(v)$. [My whole-proof check](results/114-oblique/whole-proof-check.md) includes the dependencies from 93–113. Independent review pending.
 
-**First unsupported step.** The residual of (L7) when an upper weight atom can tie a competitor has no established cost comparison. For arbitrary finite moments above five, an upper bound on long blocks in a useful moment is still missing.
+**First unsupported step.** When the right interval of forced marked winners expands, the last row of (P15) can vanish. The sign of (T17) for two-point tests does not prove (P1). For arbitrary laws the residual upper endpoint in (L7) and the long-block upper estimate with polynomial tails remain open.
 
-**Latest.** [124](results/124-increase/proof.md) with [check](results/124-increase/whole-proof-check.md) permits a bounded random increase in the peak test. [125](results/125-all-slopes/proof.md) with [whole-proof check](results/125-all-slopes/whole-proof-check.md) gives strict concavity, $f''<0$ locally Hölder and the joint Brownian theorem at **all** interior directions under the explicit condition (W1) or the more general (P6) and (P14). This includes bounded independent additions to exponential or geometric weights. [121](results/121-lift/proof.md) gives a positive variance floor also for Pareto weights.
+**Latest.** [126](results/126-time/proof.md) and [check](results/126-time/whole-proof-check.md) give a second signed area formula (T13)–(T14) and a positive asymptotic variance floor through zero for two-point laws with $1/2\le\theta<p_c$. For $1/2<\theta<p_c$ (T16) gives both tails, strict concavity and geometry also through zero.
 
-**Next.** Attack the survival obstruction for bounded weights at zero slope and the long-block upper estimate with polynomial tails. Retain the exact cancellation in 121 and the finite-box comparison of 125.
+**Next.** Seek a peak or positive gain estimate and the two-list comparisons for the next-layer identity, and investigate a sign argument for arbitrary laws. Continue the distinct long-block upper estimate with polynomial tails.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[124](results/124-increase/proof.md) with [check](results/124-increase/whole-proof-check.md) permits a bounded random increase in the peak test. [125](results/125-all-slopes/proof.md) with [whole-proof check](results/125-all-slopes/whole-proof-check.md) gives strict concavity, $f''<0$ locally Hölder and the joint Brownian theorem at **all** interior directions under the explicit condition (W1) or the more general (P6) and (P14). This includes bounded independent additions to exponential or geometric weights. [121](results/121-lift/proof.md) gives a positive variance floor also for Pareto weights.
 
 [122](results/122-boundary/proof.md) and [check](results/122-boundary/whole-proof-check.md) prove the peak bound (P8) at all labels under (P6)–(P7). [123](results/123-seedlift/proof.md) and [check](results/123-seedlift/whole-proof-check.md) give strict concavity, (G1)–(G9), and both ordinary and displaced list estimates at all labels under (P6) and (L1), including the single-seed estimate averaged over seed locations.
 

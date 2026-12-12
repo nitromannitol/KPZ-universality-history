@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 23:31 UTC
+
+[126](results/126-time/proof.md) and [check](results/126-time/whole-proof-check.md) give a second signed area formula (T13)–(T14) and a positive asymptotic variance floor through zero for two-point laws with $1/2\le\theta<p_c$. For $1/2<\theta<p_c$ (T16) gives both tails, strict concavity and geometry also through zero. Seek a peak or positive gain estimate and the two-list comparisons for the next-layer identity, and investigate a sign argument for arbitrary laws. Continue the distinct long-block upper estimate with polynomial tails.
+
 ## Live update · 2026-12-12 23:13 UTC
 
 [124](results/124-increase/proof.md) with [check](results/124-increase/whole-proof-check.md) permits a bounded random increase in the peak test. [125](results/125-all-slopes/proof.md) with [whole-proof check](results/125-all-slopes/whole-proof-check.md) gives strict concavity, $f''<0$ locally Hölder and the joint Brownian theorem at **all** interior directions under the explicit condition (W1) or the more general (P6) and (P14). This includes bounded independent additions to exponential or geometric weights. [121](results/121-lift/proof.md) gives a positive variance floor also for Pareto weights. Attack the survival obstruction for bounded weights at zero slope and the long-block upper estimate with polynomial tails. Retain the exact cancellation in 121 and the finite-box comparison of 125.
