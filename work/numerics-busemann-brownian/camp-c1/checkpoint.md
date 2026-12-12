@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 18:49 UTC
+# C1 checkpoint · 2026-12-12 19:02 UTC
 
 ## Open list
 
@@ -9,13 +9,17 @@
 
 **First unsupported step.** None identified for the primary statements in [60](results/60-brownian/brownian.pdf), [62](results/62-adjacent/proof.md), [74](results/74-uniform/proof.md), [78](results/78-uniform/uniform.pdf) or [81](results/81-diagonal/proof.md). At $v=t_*$ with $S_m=B(0,me_1)-m\mu_1$ the separate sharper question is (B4), to prove for one $A<\infty$, $0\le\gamma<1/4$ that $\operatorname{Cov}(S_m,S_{m+n}-S_m)\ge-A(m+n)^\gamma$ for *every* $m,n\ge1$. (AD1) gives a two-sided power $1-\eta'$ with no such small exponent. See R37 §§1, 9 and handoff, R38 and [the primary goal](inputs/PROGRESS.md). Their full independent reviews are incomplete.
 
-**Latest.** In the [92 draft](results/92-full/STATUS.md) my new [checks](results/92-full/audit/) now cover §§1–5 and §§13–30 against their stated inputs. (4.9) makes the enlarged budgets explicit and (5.7) is outside the temporary comparison assumption. §§6–12 and the overall verdict are pending.
+**Latest.** All 30 sections of the [92 draft](results/92-full/STATUS.md) have [19 new local checks](results/92-full/audit/). Clarified the large-height threshold for each prescribed loss in (10.5). No gap identified in these checks. Overall composition and verdict pending.
 
-**Next.** Check §§6–12 of 92. Begin with antidiagonal translation and the lower bound, then check the deterministic cost and regularity chain. Integrate the audit, check exposition, source and rendered pages, verify a reproducible package, preserve and mark this goal complete per Ahmed. General laws are next.
+**Next.** Challenge the combined implications and exponents directly from the complete manuscript, checking the uses of the new early estimates in the comparison proof. Integrate the whole-proof record, finish the exposition and navigation, verify a clean build and all rendered pages, preserve the package and mark this goal complete per Ahmed. General laws are next.
 
 **Completion.** Both objectives above have author proofs and whole-proof checks. Independent review is for the supervisor to assign. The two-rate proof is packaged in [this zip](results/60-brownian-20261212-1045UTC.zip). The [integrated uniform-weight proof](results/78-uniform/uniform.pdf) supplements the original [modular check](results/74-uniform/whole-proof-check.md).
 
 ## Recent work and earlier stages
+
+The [92 draft](results/92-full/STATUS.md) has fresh [checks](results/92-full/audit/) through §9 and for §§13–30 against their stated inputs. The logarithmic lower bound is sufficient through the conditional covariance estimate at (9.16). §§10–12 and the overall verdict are pending.
+
+In the [92 draft](results/92-full/STATUS.md) my new [checks](results/92-full/audit/) now cover §§1–5 and §§13–30 against their stated inputs. (4.9) makes the enlarged budgets explicit and (5.7) is outside the temporary comparison assumption. §§6–12 and the overall verdict are pending.
 
 In the [92 draft](results/92-full/STATUS.md), I rechecked §§13–30 as implications against their stated inputs in [ten new records](results/92-full/audit/). The large-scale quantifier in (15.3) is now explicit. §§1–12 and the overall verdict are pending.
 

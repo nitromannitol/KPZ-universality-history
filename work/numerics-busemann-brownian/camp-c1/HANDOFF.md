@@ -8,6 +8,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 19:02 UTC
+
+All 30 sections of the [92 draft](results/92-full/STATUS.md) have [19 new local checks](results/92-full/audit/). Clarified the large-height threshold for each prescribed loss in (10.5). No gap identified in these checks. Overall composition and verdict pending. Challenge the combined implications and exponents directly from the complete manuscript, checking the uses of the new early estimates in the comparison proof. Integrate the whole-proof record, finish the exposition and navigation, verify a clean build and all rendered pages, preserve the package and mark this goal complete per Ahmed. General laws are next.
+
+## Live update · 2026-12-12 18:55 UTC
+
+The [92 draft](results/92-full/STATUS.md) has fresh [checks](results/92-full/audit/) through §9 and for §§13–30 against their stated inputs. The logarithmic lower bound is sufficient through the conditional covariance estimate at (9.16). §§10–12 and the overall verdict are pending. Check §§10–12 of 92, including the upper support lemma, variance sum, record selection and nearby labels. Integrate and challenge the whole argument. Check exposition, sources and rendered pages, verify a reproducible package, preserve and mark this goal complete per Ahmed. General laws are next.
+
 ## Live update · 2026-12-12 18:49 UTC
 
 In the [92 draft](results/92-full/STATUS.md) my new [checks](results/92-full/audit/) now cover §§1–5 and §§13–30 against their stated inputs. (4.9) makes the enlarged budgets explicit and (5.7) is outside the temporary comparison assumption. §§6–12 and the overall verdict are pending. Check §§6–12 of 92. Begin with antidiagonal translation and the lower bound, then check the deterministic cost and regularity chain. Integrate the audit, check exposition, source and rendered pages, verify a reproducible package, preserve and mark this goal complete per Ahmed. General laws are next.
