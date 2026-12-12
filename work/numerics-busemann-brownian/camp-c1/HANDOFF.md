@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 23:13 UTC
+
+[124](results/124-increase/proof.md) with [check](results/124-increase/whole-proof-check.md) permits a bounded random increase in the peak test. [125](results/125-all-slopes/proof.md) with [whole-proof check](results/125-all-slopes/whole-proof-check.md) gives strict concavity, $f''<0$ locally Hölder and the joint Brownian theorem at **all** interior directions under the explicit condition (W1) or the more general (P6) and (P14). This includes bounded independent additions to exponential or geometric weights. [121](results/121-lift/proof.md) gives a positive variance floor also for Pareto weights. Attack the survival obstruction for bounded weights at zero slope and the long-block upper estimate with polynomial tails. Retain the exact cancellation in 121 and the finite-box comparison of 125.
+
+## Live update · 2026-12-12 23:07 UTC
+
+[122](results/122-boundary/proof.md) and [check](results/122-boundary/whole-proof-check.md) prove the peak bound (P8) at all labels under (P6)–(P7). [123](results/123-seedlift/proof.md) and [check](results/123-seedlift/whole-proof-check.md) give strict concavity, (G1)–(G9), and both ordinary and displaced list estimates at all labels under (P6) and (L1), including the single-seed estimate averaged over seed locations. Extend (P8) to a random bounded increase of the competitor via two separate comparisons and a one-sided test. Use original stationary inputs and a support restriction in finite boxes to prove the Brownian theorem on this class. Continue at bounded top endpoints and with polynomial tails.
+
 ## Live update · 2026-12-12 23:01 UTC
 
 [121](results/121-lift/proof.md) with [check](results/121-lift/whole-proof-check.md) proves the finite signed cancellation (L6)–(L7) for all laws. Under $S(y-B)\le C S(y)$ for the upper tail, (L2)–(L3) give a new convex lower comparison, $V(k)-V(k-1)\ge d^2+c$ and two first-moment tails at scale $\sqrt k$, including $d=0$ and Pareto weights. Use one competing site to preserve the marked intervals in the lift and compare the peak tests. Prove the necessary finite-seed inequality and check the transfer through 119. Seek the missing estimates at a finite upper endpoint and for polynomial tails.
