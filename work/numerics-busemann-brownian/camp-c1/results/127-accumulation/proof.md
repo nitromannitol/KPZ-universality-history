@@ -2,7 +2,7 @@
 
 Use a bounded law and a compact set of labels on which the conclusions (D1)–(D3) of [95](../95-doubling/proof.md) and Theorem 1 with (G2), (G8) of [96](../96-geometry/proof.md) hold. We keep the notation there for centered profiles $Z(i,s)$, centered path scores $K$ and widths $W=W_T$, $A=A_T=\sqrt W$ in the arriving convention. We give a sufficient estimate with an allowed power loss in the span.
 
-**Theorem 1.** Assume for every fixed $R\ge2$, $\epsilon\in(0,1]$, for all sufficiently large real $w$, and for any interval of at most $Rw+1$ consecutive stations, the following upper bound holds in the upper limit as $w\to\infty$, uniformly on the compact,
+**Theorem 1.** Assume for every fixed $R\ge2$, $\epsilon\in(0,1]$, the following bound holds as real $w\to\infty$, uniformly on the compact and over intervals of at most $Rw+1$ consecutive stations.
 $$
  \limsup\mathbb P\left\{\operatorname{diam}
  \{i:Z(i,0)\ge\max Z(\cdot,0)-\epsilon\sqrt w\}>8w\right\}
@@ -74,7 +74,7 @@ $$
                   +\sum_{r<n}\mathbb E U_r^*
     =o_R(n/\sqrt R)+\sum_{r<n}\mathbb E U_r^* . \tag{P22}
 $$
-The maximum over the enlarged initial interval exceeds $N_0$ pointwise and its mean excess is exactly the difference in (P20). This is why the estimate holds for the **positive part**.
+The maximum over the enlarged initial interval is at least $N_0$ pointwise and its mean excess is exactly the difference in (P20). This is why the estimate holds for the **positive part**.
 
 ## 3. Losses on the successive steps
 
@@ -83,12 +83,12 @@ $$
            E_r=\{Z(b_r+u,rT)\ge
             \max(Z(b_r,rT),Z(b_r+l,rT))+(\delta/3)\sqrt h\}
 $$
-has probability at least $2p$. Moreover
+has probability at least $2p$. Let $E'_r$ impose the larger threshold $(\delta/2)\sqrt h$. Then
 $$
-             \mathbb P\Big(E_r\setminus\bigcap_{s<n}E_s\Big)
+             \mathbb P\Big(E'_r\setminus\bigcap_{s<n}E_s\Big)
                                \le o_R(1) \tag{P23}
 $$
-if in the leftmost $E_r$ the threshold is increased to $(\delta/2)\sqrt h$. This stronger event also has probability at least $2p$. Indeed by (G8), for each of these three stations the change from one translated cut to any other has $q$-norm at most $C q^4 A_{nT}$, with a possible rounding of one station. The ratio $\sqrt h/A_{nT}$ is at least $c\sqrt{R/n^{1-\xi}}$, so a union over $n$ cuts suffices. We use the stronger threshold at the single selected time in each application of (P23).
+and this stronger event also has probability at least $2p$. Indeed by (G8), for each of these three stations the change from one translated cut to any other has $q$-norm at most $C q^4 A_{nT}$, with a possible rounding of one station. The ratio $\sqrt h/A_{nT}$ is at least $c\sqrt{R/n^{1-\xi}}$, so a union over $n$ cuts suffices. We use the stronger threshold at the single selected time in each application of (P23).
 
 For every $s<n$, except on an event of probability $C\exp(-cR^{\eta_1})$, on $E_s$ one has
 $$

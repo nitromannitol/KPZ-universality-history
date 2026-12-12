@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 23:44 UTC
+
+[129](results/129-two-point/proof.md) with [my whole-proof check](results/129-two-point/whole-proof-check.md) proves the joint Brownian theorem and strictly signed Hölder curvature for **all** interior directions for a two-point law with $1/2<\theta<p_c$. Its §1 gives three sufficient ordinary estimates for bounded laws. [Manifest](checks/whole-proof-129.sha256). Try varying the additive shift of the time translation in 126. Account for the two opposite triangles by a second identity. Address the upper estimate for polynomial tails. Enter failures immediately in FAILED.md per Ahmed and continue backfilling older attempts.
+
+## Live update · 2026-12-12 23:41 UTC
+
+[128](results/128-double/proof.md) with [check](results/128-double/whole-proof-check.md) gives the stationary and finite single-seed interval estimates including zero with ordinary coefficient one, for $1/2<\theta<p_c$. Per Ahmed, enter each failed approach or claim immediately in [FAILED.md](FAILED.md) as well as keeping the [log](log.md) current. Check the complete Brownian and curvature proof on this two-point class from 126–128 and 99–116. Continue to arbitrary laws. Maintain FAILED.md including historical backfill.
+
+## Live update · 2026-12-12 23:36 UTC
+
+[127](results/127-accumulation/proof.md) and [check](results/127-accumulation/whole-proof-check.md) obtain the positive scores of 98 from (P17), with a square-root loss in the span. This applies to all labels for $1/2<\theta<p_c$ by (T13)–(T18). Supply the two ordered-list estimates of 123 by the time motion, checking the initial boundary of the single-seed slab carefully. Continue toward general laws.
+
 ## Live update · 2026-12-12 23:31 UTC
 
 [126](results/126-time/proof.md) and [check](results/126-time/whole-proof-check.md) give a second signed area formula (T13)–(T14) and a positive asymptotic variance floor through zero for two-point laws with $1/2\le\theta<p_c$. For $1/2<\theta<p_c$ (T16) gives both tails, strict concavity and geometry also through zero. Seek a peak or positive gain estimate and the two-list comparisons for the next-layer identity, and investigate a sign argument for arbitrary laws. Continue the distinct long-block upper estimate with polynomial tails.

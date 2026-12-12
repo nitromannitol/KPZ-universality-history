@@ -1258,3 +1258,15 @@ Remaining issues. Even a moment bound on all blocks at order above two is weaker
 [126](results/126-time/proof.md) with [check](results/126-time/whole-proof-check.md) corrects the failed direct motion of 21:47 by retaining both updated weights and adding a correction with a fresh endpoint. The two-order test gives (T15a) for two-point laws with $1/2\le\theta<p_c$, and (T16), strict concavity and geometry through zero if $1/2<\theta<p_c$. The raw polygon [ray test](results/126-time/ray.py) passed 89,100 cases independently of the proof.
 
 Obstructions. At $\theta=1/2$ the two triangles have equal absolute density. Preserving the two favorable indicators of (T17) need not preserve a nonlinear derivative when only one endpoint is marked. For $\theta<1/2$ the local positive triangle is heavier. For the one-sided test of 124, enlargement of $J$ to the right can consume a site $t>J$ that used to contribute the last row of (P15), zeroing that coefficient when both points end up in $J$. Thus a per-pair comparison of (P15) under this change has no uniform constant.
+
+## 2026-12-12 23:36 UTC · Accumulation of losses
+
+[127](results/127-accumulation/proof.md) with [check](results/127-accumulation/whole-proof-check.md) gives the positive-score result of 98 at every label for two-point weights with $1/2<\theta<p_c$. The full-span sign loses $\sqrt R$ in (P17), too costly for one step since the expansion of the initial interval already costs order $1/\sqrt R$. Accumulate losses at a high interior station over $\lfloor R^{1/4}\rfloor$ steps, paying only for one enlarged interval at the long width. Independence is used before imposing the events of boundary control at other times. This bypasses the lost last row of (P15) for this use without proving (P1).
+
+## 2026-12-12 23:41 UTC · Single-seed estimates for the time ordering
+
+[128](results/128-double/proof.md) with [check](results/128-double/whole-proof-check.md) gives (A13) and (A1)–(A2) with 1 at all labels for two-point weights with $1/2<\theta<p_c$. The two orderings at a seed have endpoints at the two adjacent pairs with one additional independent layer. Relabeling that layer separately gives a telescoping sum after averaging. For the simultaneous velocity estimates use affine outer profiles with slightly separated slopes over a short depth. Their independent averages bracket the stationary average, with enough tail for the polynomial union. I have started [FAILED.md](FAILED.md) per Ahmed and will keep it current for each failed approach.
+
+## 2026-12-12 23:44 UTC · Two-point theorem above one half
+
+[129](results/129-two-point/proof.md) and [my whole-proof check](results/129-two-point/whole-proof-check.md) give (BT1)–(BT2) and strictly signed Hölder curvature on all interior directions for $1/2<\theta<p_c$. Section 1 also isolates three sufficient estimates for arbitrary bounded laws. The [manifest](checks/whole-proof-129.sha256) covers 114 source and check files from 93 to 129. [Local link check](checks/check-general.py) passed. The active general-law goal remains open.
