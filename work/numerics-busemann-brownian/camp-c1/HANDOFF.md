@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 23:01 UTC
+
+[121](results/121-lift/proof.md) with [check](results/121-lift/whole-proof-check.md) proves the finite signed cancellation (L6)–(L7) for all laws. Under $S(y-B)\le C S(y)$ for the upper tail, (L2)–(L3) give a new convex lower comparison, $V(k)-V(k-1)\ge d^2+c$ and two first-moment tails at scale $\sqrt k$, including $d=0$ and Pareto weights. Use one competing site to preserve the marked intervals in the lift and compare the peak tests. Prove the necessary finite-seed inequality and check the transfer through 119. Seek the missing estimates at a finite upper endpoint and for polynomial tails.
+
 ## Live update · 2026-12-12 22:46 UTC
 
 [120](results/120-cones/proof.md) and [check](results/120-cones/whole-proof-check.md) give conditional interval and two-tail estimates for separated small terminal sets with independent offsets. The universal stationary lower bounds are $V(k)\ge c\log(2+k)$ and expected centered maximum at least $c\log n$ on $n$ consecutive stations, including at zero slope. Seek a power gain at the central direction using adaptive sites in the terminal tests. In parallel conceptually keep the universal upper estimates and the single-cutoff transfer of 119 in view.
