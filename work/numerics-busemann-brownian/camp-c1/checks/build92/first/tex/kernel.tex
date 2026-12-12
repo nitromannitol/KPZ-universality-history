@@ -1,0 +1,101 @@
+\section{Scores between two layers}\label{sec:kernel}
+
+We begin the proof of Proposition~\ref{pr:comparison}. We first need estimates on ordinary paths that involve no conditioning on a meeting. In the coordinates of Section~\ref{sec:shift} a path takes steps $(0,1),(1,1)$. A path $\pi$ from $(i,s)$ to $(j,t)$ has score
+\begin{equation*}
+ R(\pi)=\sum_{r=s+1}^t W_{\pi(r)}(r)-d(j-i)-b(t-s)\,,\qquad b=q(p)\,.
+\end{equation*}
+Here $\pi(r)$ is its station at time $r$. This is the layer convention, omitting the first vertex. Scores add under concatenation. Let $K_{s,t}(i,j)$ be the maximum score, with value $-\infty$ if impossible. Call a maximizing path a geodesic. Finite geodesics are unique almost surely by continuity. Under the map $(i,s)\mapsto(i,s-i)$ the graph is an ordinary up-right lattice in independent uniform weights, with the two axes reversed relative to the initial statement. For the same vertex list the layer score is the row score \eqref{eq:score} plus $b$ minus the first weight.
+
+Fix $p\in I$, write $v=v_p$ and take a record $T$ at this label with fixed parameters as in \eqref{eq:record}. For an interval of $T$ steps put $W=w_T$, $A=A_T$ using the row scales of Section~\ref{sec:slabs}. Use transverse coordinates
+\begin{equation*}
+ x(i,s)=(i-vs-c_*)/W
+\end{equation*}
+with arbitrary $c_*\in\R$. We also use $x$ for such a coordinate at an endpoint, and $\diam_x\pi$ for its range along a path. The symbol $x$ in these local coordinates differs from the lattice map of Section~\ref{sec:shift}. Recall \eqref{eq:bands} and \eqref{eq:subwidth}, and that heights within fixed factors of $T$ are records with bounded changes in constants. The cost and width there are comparable to $A$ and $W$. We use $\theta>0$ and $P<\infty$ for exponents that can change between estimates. The constants and exponents are uniform on compact label intervals and fixed record parameters. A bound by a polynomial in a parameter $R\geq2$ will be written $C R^P$.
+
+\begin{prop}\label{pr:kernel}
+The following estimates hold on every fixed interval of $T$ steps.
+\begin{enumerate}
+\item There is an $X\geq1$ with \eqref{eq:se} such that every piece $\pi$ of duration $h\geq1$ satisfies, using either endpoint $x$,
+\begin{equation}\label{eq:piece}
+ \frac{R(\pi)}A\leq X(h/T)^\theta\log(2+|x|)-c(T/h)^\theta\diam_x\pi\,.
+\end{equation}
+\item For $R\geq2$ and $T\geq C R^P$, consider all layer pairs $s<t$ at distance at least $T/R$ and all endpoints in $|x|\leq R$. All pairs communicate. Except with probability $C\exp(-cR^\theta)$,
+\begin{align}
+ |K_{s,t}(i,j)|&\leq C R^P A\,,\notag\\
+ |K_{s,t}(i,j)-K_{s,t}(i',j')|
+    &\leq C R^P A\left(\frac{|i-i'|+|j-j'|}{W}\right)^\theta\,.\label{eq:regular}
+\end{align}
+For a single fixed pair $K_{s,t}(i,j)/(C R^P A)$ has \eqref{eq:se}.
+\item At each fixed $R$ and all sufficiently large $T$ the factor $C R^P$ in the simultaneous estimates \eqref{eq:regular} can be replaced by a variable with \eqref{eq:se} depending on $R$. For fixed $D>0$ the geodesics between all these pairs and all paths between them scoring at least $-D A$ are confined to $|x|\leq X'$ with $X'$ satisfying \eqref{eq:se}, with constants depending on $R,D$.
+\end{enumerate}
+\end{prop}
+
+\subsection{Fixed endpoints}
+For a fixed pair in the stated range write $z=j-i$ and $m=t-s-z+1$. We have $m,z\geq c(t-s)$ when $T\geq C R^P$ since $W/T\leq C T^{-\omega}$ and $v$ stays away from zero and one. Also $|z-\rho m|\leq C R W$. By \eqref{eq:mean-all}, using record $2T$ if needed, $a_m(z)\leq C R^P A$. The positive part of the row score has mean at most $d_m\leq C A$, so \eqref{eq:lefttail} gives the negative tail with the asserted scale. Use \eqref{eq:tube} for the positive tail. The bounded change of convention preserves these bounds.
+
+\subsection{Arbitrary starting times}
+First, for pieces of arbitrary duration on the given interval with $|x|\leq1$ at the start,
+\begin{equation}\label{eq:basicpiece}
+ \Prob\left\{\sup_\pi\left(R(\pi)/A+c\diam_x\pi\right)>z\right\}
+       \leq C e^{-c'z}\qquad(z\geq1)\,.
+\end{equation}
+For large $T$ choose a qualifying piece with latest starting layer $s$, with a deterministic tie rule. A specified selection uses only weights after its starting layer. Prepend an optimal connection from the station nearest $x=0$ one duration $T$ before the beginning of the whole interval. By the fixed-pair bound at $2T$ its score is at least $-C A$ with probability at least $1/2$, independently of the given selection. Summing the products, we need only bound the event of a concatenated path with this fixed start, high score plus diameter penalty and duration at most $2T$. Map to rows and use \eqref{eq:tube} at $2T$. The transverse displacement in row coordinates is $1+\rho$ times that in station units and the diameter is at most twice the maximum displacement. This gives \eqref{eq:basicpiece} after reducing $c$. Bounded $T$ is immediate. Reversing space and time gives the version with $|x|\leq1$ at the end, since exchanging the counted endpoint changes a score by at most one.
+
+For $1\leq h\leq T$ there is a record $U$ with uniform parameters and
+\begin{equation}\label{eq:inner}
+                h\leq U\leq T\,,\qquad U\leq C T (h/T)^{\theta_1}\,.
+\end{equation}
+Use \eqref{eq:wide-before} with $L=c_1(T/h)^{1/P_0}$ and sufficiently small $c_1$ to have $U\geq h$ and $T\geq C L^{P_0}$. If $L<2$ take $U=T$. By \eqref{eq:bands} at $T$ and \eqref{eq:s-growth}, for some $\theta_2>0$,
+\begin{equation*}
+  A_U/A\leq C(h/T)^{\theta_2}\,,\qquad
+  \frac{A_U/w_U}{A/W}\geq c (W/w_U)^{1-\beta}\geq c'(T/h)^{\theta_2}\,.
+\end{equation*}
+For powers of two $h\leq T$ cover pieces of durations in $[h,2h)$ by at most $C T/h$ intervals of length $3U$, extending the independent array as needed. In each strip $l\leq x<l+1$ of possible starts or ends, $l\in\Z$, use at most $C T/h$ translated windows of width $w_{3U}$ by \eqref{eq:bands} and \eqref{eq:costgrowth}. With probability at least $1-C e^{-cz}$ all tests \eqref{eq:basicpiece} at these records $3U$ pass at threshold $C_2 z\log((2+|l|)2T/h)$ simultaneously, by summation for $z\geq1$. Use the displayed bounds, absorbing the time logarithm by reducing the exponent. This proves \eqref{eq:piece}.
+
+\subsection{Modulus of stationary heights}
+We give a bound also needed for a path with one free end. Let $p'$ be another label in the compact range, with fraction $v'$, intercept $b'=q(p')$, difference $d'=p'-b'$ and stationary profile $H'$. Assume $1\leq U\leq T$ is a record at $p'$ with uniform parameters, and that for fixed $C_0,P_1$,
+\begin{equation}\label{eq:moving-label}
+ \frac TU+\frac W{w_U(p')}+\frac{w_U(p')}W+
+        \frac{A_U(p')}A+\frac{|v'-v|T}W\leq C_0 R^{P_1}\,.
+\end{equation}
+Write $Z'(i,s)=(H'_i(s)-d'i-b's)/A$. For points with $|x|\leq R$ and times in the interval, there is a variable $X'$ with \eqref{eq:se} such that
+\begin{equation}\label{eq:station-mod}
+ |Z'(j,t)-Z'(i,s)|
+ \leq C X' R^P (|t-s|/T+|x(j,t)-x(i,s)|)^\theta\,.
+\end{equation}
+For a single pair first go from the earlier point a duration $r=|t-s|$ to a station nearest its $v'$ line. Omit an empty leg. The centered increment on this leg divided by $A_r(p')$ has \eqref{eq:se}. Indeed for large $r$ the vertical component of its displacement in ordinary coordinates has size comparable to $r$, with horizontal distance within a constant of $\rho(p')$ times that size. Apply \eqref{eq:localize} and \eqref{eq:costgrowth}, using unit tails for bounded $r$. The remaining difference is on one layer at station distance
+\begin{equation*}
+ l\leq W |x(j,t)-x(i,s)|+|v'-v| r+\ind_{\{r>0\}}\,.
+\end{equation*}
+For $l>0$ its scale is $\Lambda_{p'}(l)$ with the same type of tail by \eqref{eq:layer-scale}.
+
+Write $\Delta_0=r/T+|x(j,t)-x(i,s)|$. For $r\leq U$ use \eqref{eq:bands} at $U$ and \eqref{eq:moving-label} to get $A_r(p')/A\leq C R^P\Delta_0^\theta$. For $r>U$ use \eqref{eq:costgrowth} and $\Delta_0\geq U/T$. Also $l/w_U(p')\leq C R^P(\Delta_0+\ind_{\{r>0\}}/W)$, with the extra term at most $C\sqrt{\Delta_0}$ since $W\geq c\sqrt T$. By \eqref{eq:record} up to $w_U(p')$ and \eqref{eq:Lambda-ratio} beyond, $\Lambda_{p'}(l)/A\leq C R^P\Delta_0^\theta$ for $l>0$, reducing $\theta$ if necessary. This proves the pair estimate.
+
+For simultaneity use dyadic squares of side $2^{-l}$ in $(s/T,x)$ with one representative in each occupied square. Test neighboring representatives within three indices in each coordinate and all parent-child pairs, at most $C R4^l$ tests at level $l$. Test all pairs at level zero, at cost $C R^2$. At level $l$ bound the random multiplier in the pair estimate by $z R(1+l)^{P'}$ with $P'$ sufficiently large. The total failure probability is at most $C\exp(-c z^\theta)$ for $z\geq1$. Link two points through representatives at the level of their separation and the chains to finer levels, which eventually isolate each point. Summation absorbs the powers of $1+l$ by reducing $\theta$. This proves \eqref{eq:station-mod}.
+
+\subsection{Comparison by crossing}
+A stationary backward ray from a prescribed site stays within $X w_h$ of its characteristic line through duration $h$, with $X$ satisfying \eqref{eq:se}. Indeed in the original coordinates it reaches layer distance $h$ by first entrance through $h$ rows. Apply \eqref{eq:localize} at the ray's label, dividing the transverse displacement by $1+\rho$. The predecessor is unique almost surely, since the two possible predecessors have independent fresh continuous weights given earlier layers. In one field the rays therefore cannot exchange their order.
+
+Apply \eqref{eq:wide-before} at $T$ with $L=(C_1 R)^M$ for large fixed $M,C_1$. Take the record $U\in[c T L^{-P_0},T/L]$ there, so $w_U/U\geq L W/T$. Increase the threshold $T\geq C R^P$ so $U$ is sufficiently large. Apply Proposition~\ref{pr:shape} at $U$ with $l$ the first index satisfying $2^l U\geq4T$. For each $\sigma=\pm1$ this gives a label $p'$ with $v'=v+\sigma q_*$,
+\begin{equation}\label{eq:guard}
+ q_*\asymp w_U/U\,,\qquad |p'-p|\leq C A_U/w_U\,,\qquad
+                     w_{4T}(p')\leq C L^{-4\epsilon}q_* T
+\end{equation}
+by \eqref{eq:velocity-width} and \eqref{eq:costgrowth}. By the same proposition $U$ is a record at $p'$ with $A_U(p')\asymp A_U$, $w_U(p')\asymp w_U$. Thus \eqref{eq:moving-label} holds by \eqref{eq:costgrowth} and $T/U\leq C L^{P_0}$. Also $|d'-d|\leq C|p'-p|\leq C R^P A/W$ by bounded contact ratios and \eqref{eq:costgrowth}. Take $M,C_1$ sufficiently large that $q_*T/R\geq100 R W$ and $q_*T/(R w_{4T}(p'))\geq100 R$.
+
+With failure probability at most $C\exp(-cR^\theta)$ every ray in this field from $|x|\leq R$ at time $t$ reaches the side $-\sigma$ of the whole window at every earlier time $s\leq t-T/R$ in the interval. To see this use a time mesh of step $\lfloor T/(16R)\rfloor$ extended one step beyond the last layer. At every mesh time $l$ launch the ray nearest
+\begin{equation*}
+ i-vl-c_*=\sigma q_*T/(4R)\,.
+\end{equation*}
+By the ray estimate all $O(R)$ such paths stay within $q_*T/(32R)$ of their own lines for duration $2T$ with the stated error, allowing for rounding. At $t$ the ray from the next mesh time lies on the $\sigma$ side of the whole window. At $s$ it lies on the opposite side by the speed difference. Order now proves the assertion.
+
+For $i$ at $s$ and $j_1<j_2$ at $t$ in the windows use $\sigma=1$ at $j_2$. This ray starts on the left at $s$ and intersects an optimizer from $i$ to $j_1$. Exchanging tails and using the stationary value at the ray's start gives
+\begin{equation*}
+ K_{s,t}(i,j_2)-K_{s,t}(i,j_1)
+ \geq H'_{j_2}(t)-H'_{j_1}(t)-d(j_2-j_1)\,.
+\end{equation*}
+For $\sigma=-1$ use the ray at $j_1$ and the path to $j_2$ for the opposite inequality with that field. Apply \eqref{eq:station-mod} with $X'\leq R$ and absorb $|d'-d|\,|j_2-j_1|/A\leq C R^P |j_2-j_1|/W$ by enlarging the power of $R$. Reversing space and time proves the same bound for changes of input. The two endpoint convention errors are absorbed by $C A W^{-\theta}$ for distinct stations with $\theta$ sufficiently small, since $A\geq c W^\alpha$ by \eqref{eq:record} at $r=1$. This proves the spatial modulus in \eqref{eq:regular}.
+
+For the lower score bound take a geodesic on the whole interval between stations nearest $x=0$. Its score is at least $-R A$ except with the prescribed error by the fixed-pair estimate at a constant window size. Use \eqref{eq:piece} with $X\leq R$. The path stays in $|x|\leq C_2 R$, and every subpiece has score at least $-C R\log(2+R) A$ by the upper bound on its complementary portions. Apply the spatial modulus at window size $(C_2+2)R$ to compare these subpieces to all prescribed endpoint pairs. The upper bound follows directly from \eqref{eq:piece}.
+
+Finally, at fixed $R$ use \eqref{eq:regular} with parameter $R+z$ for $z\geq1$ when $T\geq C(R+z)^P$. Otherwise $T\leq C_R z^P$ and all pairs of interest still communicate for $T\geq C R^P$. The deterministic bounds $C T$ on the scores in absolute value and $W\leq C T$ then suffice with a larger power of $z$. Confinement follows by \eqref{eq:piece} and the score lower bounds. This proves Proposition~\ref{pr:kernel}.

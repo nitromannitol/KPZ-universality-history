@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 18:07 UTC
+# C1 checkpoint · 2026-12-12 18:21 UTC
 
 ## Open list
 
@@ -9,15 +9,19 @@
 
 **First unsupported step.** None identified for the primary statements in [60](results/60-brownian/brownian.pdf), [62](results/62-adjacent/proof.md), [74](results/74-uniform/proof.md), [78](results/78-uniform/uniform.pdf) or [81](results/81-diagonal/proof.md). At $v=t_*$ with $S_m=B(0,me_1)-m\mu_1$ the separate sharper question is (B4), to prove for one $A<\infty$, $0\le\gamma<1/4$ that $\operatorname{Cov}(S_m,S_{m+n}-S_m)\ge-A(m+n)^\gamma$ for *every* $m,n\ge1$. (AD1) gives a two-sided power $1-\eta'$ with no such small exponent. See R37 §§1, 9 and handoff, R38 and [the primary goal](inputs/PROGRESS.md). Their full independent reviews are incomplete.
 
-**Latest.** The integrated article compiles through §10 including conditional covariance and both signs of the passage estimates at records. Staged for the whole-proof check. The [17:58 snapshot](preservation/C1-20261212-1758UTC.tar.gz) covers the preceding 1,866 files.
+**Latest.** [92](results/92-full/STATUS.md) complete first draft compiles to 95 pages, all 30 sections with 321 unique labels and 1,061 defined references. Pending full author check.
 
-The standalone article [92](results/92-full/STATUS.md) is staged through §8. The [17:42 snapshot](preservation/C1-20261212-1742UTC.tar.gz) covers 1,814 files through 91.
+Draft compiled through §20. The new §§16.2–3 use all small shifts simultaneously and avoid assuming the sought positive variance. The article remains staged, pending whole-proof check.
 
-**Next.** Finish [92](results/92-full/STATUS.md) with a new end-to-end proof check, verify the portable package, and then mark the current goal complete, per Ahmed's 18:04 instruction. The all-law extension is for the next goal. Continue at §11 and nearby labels.
+**Next.** Fresh end-to-end verification of all 30 integrated sections in [92](results/92-full/STATUS.md), beginning with §§21–30 against the inputs from §§1–20. Resolve every issue found before packaging and marking goal complete per Ahmed. General laws are the next goal.
 
 **Completion.** Both objectives above have author proofs and whole-proof checks. Independent review is for the supervisor to assign. The two-rate proof is packaged in [this zip](results/60-brownian-20261212-1045UTC.zip). The [integrated uniform-weight proof](results/78-uniform/uniform.pdf) supplements the original [modular check](results/74-uniform/whole-proof-check.md).
 
 ## Recent work and earlier stages
+
+The integrated article compiles through §10 including conditional covariance and both signs of the passage estimates at records. Staged for the whole-proof check. The [17:58 snapshot](preservation/C1-20261212-1758UTC.tar.gz) covers the preceding 1,866 files.
+
+The standalone article [92](results/92-full/STATUS.md) is staged through §8. The [17:42 snapshot](preservation/C1-20261212-1742UTC.tar.gz) covers 1,814 files through 91.
 
 [91](results/91-view/proof.md) and [my check](results/91-view/whole-proof-check.md) give total variation convergence of weights, local heights, parent choices and marked paths at both ordinary meetings and unweighted successful sources. See (VW3) for the joint comparison to the exterior reports. The [17:17 snapshot](preservation/C1-20261212-1717UTC.tar.gz) covers 1,805 files through 90.
 

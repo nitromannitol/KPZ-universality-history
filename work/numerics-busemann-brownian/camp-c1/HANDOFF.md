@@ -8,6 +8,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 18:21 UTC
+
+The first complete integrated draft compiles at checks/build92/complete.pdf, with the baseline saved under checks/build92/first. Next fresh end-to-end verification of §§1–30 and new whole-proof check. The earlier packages are unchanged.
+
+## Live update · 2026-12-12 18:15 UTC
+
+The paper compiles to 69 pages through §20, pending full proof check. Next §21 with (11.13) of 92, [66](results/66-bands/proof.md) and the arm bounds of [81](results/81-diagonal/proof.md). See the 18:15 [log entry](log.md) for the simplification of (16.8). Subsequent sections in tex/ are unstaged copies from 78, still to adapt.
+
 ## Live update · 2026-12-12 18:07 UTC
 
 Ahmed asks for [92](results/92-full/STATUS.md) with a whole-proof check as priority. Mark the current goal complete on finishing. The next goal will be the general finite-moment class. Standalone draft compiled through §10. §11 started, not in the staged main file yet. The code and package in 78 remain untouched.

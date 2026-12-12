@@ -28,7 +28,7 @@ These properties can be required by a measurable condition on the report.
 \end{prop}
 
 \begin{proof}
-In a polynomial box containing the relevant cones back to the initial layer, every ordinary neighboring height difference is at most $C\log n$ except with arbitrarily high inverse power error by \eqref{eq:axis-max}. Use a stationary extension before the initial cut when needed. As in Corollary~\ref{co:arms}, every option changes the ordinary heights by at most $C\log n$ throughout the points of interest. This is $o(A)$ in both bands by \eqref{eq:upper}, \eqref{eq:match} and \eqref{eq:levels}.
+In a polynomial box containing the relevant cones back to the initial layer, every ordinary neighboring height difference is at most $C\log n$ except with arbitrarily high inverse power error by \eqref{eq:axis-max}. Use a stationary extension before the initial cut when needed. As in Corollary~\ref{co:arms}, every option changes the ordinary heights by at most $C\log n$ throughout the points of interest. This is $o(A)$ in both bands by \eqref{eq:upper}, \eqref{eq:loglower} and \eqref{eq:levels}.
 
 On the actual experiment use Corollary~\ref{co:arms}, increasing its age exponent by one to include boundary cells. Take $L_0$ large enough so the common earlier path at $-4T$ and the two paths to the terminals at $2T,4T$ lie in $|X|\leq L_0$ on all but an arbitrarily small fraction of the levels. Indeed each arm is used through at most $5T$ layers and $T\leq n^{9\gamma/20}$. The starting errors in moving coordinates are at most $\eps_x/2+o(1)$ including an adjacent child or parent. The two children at a source use the same parent, from which the common earlier path is ordinary. In using the corollary take its fraction small compared to the length of the band divided by $N$.
 
@@ -61,16 +61,22 @@ The earlier portion uses old weights, as does the later one excluding its initia
 Conversely a route using a maximizing input at the bottom, a given middle path and a maximizing continuation from the top has precisely the value in \eqref{eq:contacts} at these two cuts. This remains true for a middle path that leaves and returns. The estimate on changed heights used in Proposition~\ref{pr:boundary} concerned only the old array. The new weights inside may change arbitrarily.
 
 \subsection{A larger window at an earlier level}
-On the principal band we will need a bound on the ordinary continuation growing sublinearly in $D$. Fix an integer $m_0\geq1$ and take
+On the principal band we will need a bound on the ordinary continuation growing sublinearly in $D$. Fix an integer $j_0\geq1$ and take
 \begin{equation}\label{eq:radii}
- D_i=W_{i-m_0}/W_i\quad(i\geq m_0)\,,\qquad
- D_i=D_{\max}\quad(i<m_0)\,,
+ D_i=\min(D_{\max},W_{i-j_0}/W_i)\quad(i\geq j_0)\,,\qquad
+ D_i=D_{\max}\quad(i<j_0)\,,
 \end{equation}
-where $D_{\max}$ bounds the ratios by \eqref{eq:bands} and the fixed stride $L$. Thus $D_i\geq 8^{m_0}$ and $D_i W_i$ decreases by factors at least eight. On the fine band any fixed sufficiently large radius works for large $n$ by the polynomial separation of the bands.
+where $D_{\max}\geq 8^{j_0}$ is a fixed large number. Thus $D_i\geq 8^{j_0}$ and $D_i W_i$ decreases by factors at least eight, being the minimum of two such sequences after the first $j_0$ levels. At the transition to $i=j_0$ use $D_i\leq D_{\max}$. On the fine band any fixed sufficiently large radius works for large $n$, since the polynomial separation of the times in the two bands gives polynomial separation of their widths by \eqref{eq:bands} at the last principal height.
+
+For fixed $j_0$, truncation of the ratio at $D_{\max}$ in \eqref{eq:radii} costs an arbitrarily small fraction of the principal levels, deterministically, by taking $D_{\max}$ large enough. Indeed
+\begin{equation*}
+       \sum_{i=j_0}^J\log_2(W_{i-j_0}/W_i)\leq C j_0 N
+\end{equation*}
+by telescoping and \eqref{eq:wprior}, while $J\geq c N$.
 
 On the actual ordinary realization, for an arbitrarily small loss fraction, off a set of negligible size there is at each retained principal level a pin, possibly different from the previous one, with
 \begin{equation}\label{eq:small-price}
- |R_Y^\circ(p')|\leq C_* \sqrt{D_i}\quad
+ |R_Y^\circ(p')|\leq C_* D_i^\beta\quad
  \text{on } |s|\leq2T_i,\ |X|\leq D_i+2\,,\qquad \circ=\text{ordinary}\,.
 \end{equation}
-The constant $C_*$ can be fixed before $m_0$. Discard the first $m_0$ levels. At each earlier index $i-m_0$ apply the path location bounds and the test in the proof of Proposition~\ref{pr:boundary} with a fixed window covering the paths at the stated cuts and $|X|\leq5$. Use \eqref{eq:input-bound} and \eqref{eq:output-bound} there on $|X|\leq4$, $|s|\leq 2T_{i-m_0}$. The current enlarged box lies in this region by \eqref{eq:radii}, the factor of eight in time and the centering error at most $\eps_x/2+o(1)$ in the earlier units. The earlier pin gives \eqref{eq:small-price} since $A_{i-m_0}/A_i\leq C\sqrt{D_i}$ by \eqref{eq:match}. Each earlier index is used at most once.
+Here $\beta<1$ is from \eqref{eq:costgrowth} and $C_*$ can be fixed before $j_0,D_{\max}$. Discard the first $j_0$ levels and the levels with truncated ratio. At each earlier index $i-j_0$ apply the path location bounds and the test in the proof of Proposition~\ref{pr:boundary} with a fixed window covering the paths at the stated cuts and $|X|\leq5$. Use \eqref{eq:input-bound} and \eqref{eq:output-bound} there on $|X|\leq4$, $|s|\leq 2T_{i-j_0}$. The current enlarged box lies in this region by \eqref{eq:radii}, the factor of eight in time and the centering error at most $\eps_x/2+o(1)$ in the earlier units. The earlier pin gives \eqref{eq:small-price} since $A_{i-j_0}/A_i\leq C D_i^\beta$ by \eqref{eq:costgrowth}. Each earlier index is used at most once.

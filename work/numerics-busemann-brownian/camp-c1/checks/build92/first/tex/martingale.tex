@@ -1,0 +1,108 @@
+\section{A martingale on the principal levels}\label{sec:martingale}
+
+We finish the proof of Proposition~\ref{pr:comparison}. The overlap inequality uses a clipped ratio of the full densities. To obtain a martingale we will remove a small part of $\nu$ using the reports on the fine band and prove a density bound for the remaining measure on the principal reports.
+
+\subsection{Frequent comparisons and a stopping rule}
+Let $h_r$ denote the report at level $r$ and $\cH_r$ its sigma field. Fix the principal choices so that both the tests for passing in Section~\ref{sec:suffix} and the upper bound of Proposition~\ref{pr:density-report} have allowed loss fraction at most $1/16$ each. Call a principal report at $r\leq J-l_0$ good if it passes and satisfies $a(h_r)\leq C_a\delta_r$ with the constant from \eqref{eq:ordinary-upper}. In two independent ordinary experiments with $k_1,k_2\in[n,n^2]$ write $\cR_r$ for the event that both reports are good and $\cF_r$ for their joint filtration. Then
+\begin{equation}\label{eq:frequent}
+ \Prob\left\{\sum_{r=0}^{J-l_0}\ind_{\cR_r}<J/2\right\}\leq C n^{-\eta_0}
+\end{equation}
+for some $\eta_0>0$ and large $n$. Indeed we can add the four losses and the $l_0$ end indices. Goodness is measurable at the indicated level. The exponent, lower bound on $J/\log n$ and constant in \eqref{eq:overlap} are fixed before $\zeta$.
+
+For each experiment add the fine band with a fixed positive $\zeta$ to be chosen. By \eqref{eq:ordinary-lower} and the frequency of passing on that band with a loss fraction less than one half, except for negligible $\nu$-mass at least one fine report has $a(h_r)\geq c_f\delta_r$ for a fixed $c_f>0$. Retain precisely the outcomes of $\nu$ with at least one such report, giving $\nu'$ with
+\begin{equation}\label{eq:retained}
+ 0\leq\nu'\leq\nu\,,\qquad (\nu-\nu')(1)\leq C n^{-10}\,.
+\end{equation}
+Stop at the first such report. Stopping at a given level $r$ is a measurable condition on $h_r$ for both measures, since the earlier reports are functions of this report.
+
+On this stopping event \eqref{eq:source-bound} gives
+\begin{equation}\label{eq:cutoff}
+ \frac{b(h_r)}{a(h_r)}\leq C_f T_r^2 A_r\leq C_f n^{27\zeta/5}
+                 \leq L_n:=n^{6\zeta}
+\end{equation}
+for large $n$, since $T_r\leq n^{9\zeta/5}$ and $A_r\leq C T_r$. For every event of the last principal report, integrate this bound at each possible stopping level, then sum the disjoint ordinary stopping events. Thus its $\nu'$-mass is at most $L_n$ times its ordinary probability. This holds also for events at every earlier principal level.
+
+\subsection{Two ratios}
+Let $b'(h)$ be the report density for $\nu'$ obtained by including the retention indicator in \eqref{eq:densb}. On the ordinary space put
+\begin{equation*}
+ M_r=b'(h_r)/a(h_r)\,,\qquad X_r=\min\{L_n,b(h_r)/a(h_r)\}
+ \qquad(0\leq r\leq J)\,,
+\end{equation*}
+using zero at flags and zero denominators. On these reports $M_r$ is the density of the retained measure by \eqref{eq:cutoff} and the argument following it. Therefore
+\begin{equation*}
+ 0\leq M_r\leq X_r\leq L_n\,,\qquad
+ \E M_r=\nu'(1)\,,\qquad \E[M_{r'}\mid\cH_r]=M_r
+                  \quad(r\leq r'\leq J)\,,
+\end{equation*}
+by testing events in $\cH_r$. We also have
+\begin{equation}\label{eq:error-ratio}
+ \E(X_r-M_r)^2\leq L_n\,\E(X_r-M_r)
+       \leq L_n(\nu-\nu')(1)\leq C L_n n^{-10}\,.
+\end{equation}
+Indeed the first moment costs at most the integral of $b-b'$ over $\{a>0\}$. A singular part of $\nu$ on the other reports is allowed by this inequality.
+
+\subsection{Growth at good levels}
+In the two independent ordinary experiments put $D_r=M_r^1-M_r^2$. On $\cR_r$ use \eqref{eq:overlap} at $L=L_n$, $d_j=M_r^j$. The measures inside the integrals are the conditional probabilities of the finer reports by \eqref{eq:refine}. Splitting each difference through $M_{r+l_0}^j$ gives
+\begin{align*}
+ D_r^2&\leq C_1\left(\sum_{j=1}^2
+          \E[(M_{r+l_0}^j-M_r^j)^2\mid\cF_r]+R_r\right)\,,\\
+ R_r&=\sum_{j=1}^2\E[(X_{r+l_0}^j-M_{r+l_0}^j)^2\mid\cF_r]\,.
+\end{align*}
+The two increments have conditional mean zero and are conditionally independent. Thus the sum of their conditional second moments is $\E[D_{r+l_0}^2\mid\cF_r]-D_r^2$, so on $\cR_r$,
+\begin{equation}\label{eq:gain}
+ \E[D_{r+l_0}^2\mid\cF_r]\geq\Lambda D_r^2-R_r\,,\qquad
+ \Lambda=1+1/C_1>1\,.
+\end{equation}
+By \eqref{eq:error-ratio}, $\E R_r\leq C L_n n^{-10}$ even without the restriction. The factor $\Lambda$ is independent of $\zeta$.
+
+Start at index zero. At a visited $r\leq J-l_0$ where $\cR_r$ holds count one success and advance $l_0$ steps. At every other visited $r<J$ advance just one step without changing the count. Stop at $J$, holding there through a total of $J$ moves. The indices are bounded stopping times since the decisions use $\cF_r$. For the current index $r$ and success count $b$, the conditional expectation of the next value of $D^2$ divided by $\Lambda$ to the next count is at least $D_r^2/\Lambda^b$ minus $R_r$ at a success. This follows by partitioning on the reached index and count in \eqref{eq:gain}. Otherwise $D^2$ is a submartingale with no error. Each possible error can be charged at most once. Thus with $b_{\rm fin}$ the final count we obtain
+\begin{equation*}
+ \E D_0^2\leq \E[D_J^2\Lambda^{-b_{\rm fin}}]
+                      +\sum_{r=0}^{J-l_0}\E R_r\,.
+\end{equation*}
+If at least $J/2$ levels pass the joint condition, then at least $J/(2l_0)$ successes are counted. Each success accounts for at most $l_0$ passing indices, and a one-step failure skips none. Since $|D_J|\leq L_n$, \eqref{eq:frequent} gives
+\begin{equation}\label{eq:power}
+ \E D_0^2\leq L_n^2\big(C n^{-\eta_0}+\Lambda^{-J/(2l_0)}\big)
+                       +C J L_n n^{-10}\,.
+\end{equation}
+Choose $\eta_1\in(0,\min(1,\eta_0)]$ such that $\Lambda^{-J/(2l_0)}\leq n^{-\eta_1}$ for large $n$, using the lower bound on $J$. Now fix $\zeta<\min(\gamma/16,\eta_1/48)$ and the constants for the fine band. The right side of \eqref{eq:power} is $O(n^{-\eta_1/2})$. By independence this proves
+\begin{equation}\label{eq:two-variance}
+ \Var M_0^1+\Var M_0^2+|\nu_1'(1)-\nu_2'(1)|^2\leq C n^{-\eta_1/2}\,.
+\end{equation}
+
+\subsection{Convergence of the mass}
+For $q_k=\cD_{0k}(1)$, equations \eqref{eq:omitted}, \eqref{eq:retained} and \eqref{eq:two-variance} show
+\begin{equation*}
+ \sup_{n\leq k_1,k_2\leq n^2}|q_{k_1}-q_{k_2}|\leq C n^{-\eta_1/4}\,.
+\end{equation*}
+Compare $n$ to every larger integer by the chain $n,n^2,n^4,\ldots$ up to a last step within one of these intervals. For $n\geq2$ the sum is bounded by $C'n^{-\eta_1/4}$. Thus $q_k$ converges to some finite $\delta(d)\geq0$ with that power bound, uniformly on the specified compact sets. At a fixed length the mass is uniformly bounded by \eqref{eq:variance} and \eqref{eq:axis-max}, which also bounds the limit on each compact set.
+
+\subsection{Removing the box in a test}
+Take $n=k$ and the test in \eqref{eq:criterion},
+\begin{equation*}
+ \varphi(H)=F\left(a_0+\textstyle\sum_l c_l H_l\right)\,.
+\end{equation*}
+Compute an ordinary terminal layer $\bar H$ from the reported initial profile by setting all unobserved weights in the level-zero box to zero. Set $\bar\varphi=\varphi(\bar H)$, using the actual ordinary test on a flag. This is a common measurable function of the coarsest report. In the ordinary law
+\begin{equation*}
+ |\varphi(H)-\bar\varphi|\leq4T_0 k^{-1/2}\leq C k^{9\gamma/20-1/2}\,,
+\end{equation*}
+since there are $4T_0$ counted layers and each change costs at most one in supremum norm. The pin cancels since the coefficients sum to zero.
+
+For a retained source first restore the ordinary weights with the ordinary rule. The same bound applies with the reported cell, even if the ordinary meeting moves elsewhere. For the additional change to the displaced option at each fixed terminal station $l$, use the maximum $U_l$ of the absolute neighboring differences in the ordinary array over all relevant preceding layers and cones of that station, including a margin of two sites. By the comparison in Section~\ref{sec:arms} this bounds the change at $l$. For every $D'>0$,
+\begin{equation*}
+ \E\left[U_l\ind_{\{U_l>C_{D'}\log k\}}\right]\leq C_{D'} k^{-D'}
+\end{equation*}
+under the underlying ordinary law by \eqref{eq:axis-max}. Indeed for this one station there are at most polynomially many differences, with exponential tails uniformly in $l$. In the retained law use $K\leq1$ and sum this tail over the polynomially many sources, taking $D'$ sufficiently large. The part below the threshold costs at most $C\log k\,\nu'(1)$ for that station. Since the masses are now bounded, summing with the absolute coefficients gives
+\begin{equation*}
+ \int|\varphi(Q)-\bar\varphi|\dif\nu'
+           \leq C k^{-1/2}(T_0+\log k)\,.
+\end{equation*}
+There is no restriction on the span or location of the coefficient list.
+
+Finally, by \eqref{eq:two-variance},
+\begin{equation*}
+ \left|\int\bar\varphi\dif\nu'-\nu'(1)\E\bar\varphi\right|
+      =|\E[(M_0-\E M_0)\bar\varphi]|
+      \leq(\Var M_0)^{1/2}\leq C k^{-\eta_1/4}\,.
+\end{equation*}
+Add the two test errors, the omitted masses in \eqref{eq:omitted} and \eqref{eq:retained} and the bound on $|q_k-\delta(d)|$. By translation this proves \eqref{eq:criterion} for every $i<j$, with some $\alpha\in(0,1/2)$ after increasing the constant for bounded lengths. This completes Proposition~\ref{pr:comparison} and hence Theorem~\ref{thm:main}.

@@ -1,0 +1,84 @@
+\section{Density on the cost scale}\label{sec:density}
+
+Use the record $T$ and the scales and coordinates of Section~\ref{sec:kernel}. For two deterministic cuts $s,t$ with $T/R\leq t-s\leq T$, $R\geq2$, take nonempty finite lists of stations $i,j$ in $|x|\leq R$ at these cuts and arbitrary offsets $p_i,q_j$. They are fixed independently of the counted layers $(s,t]$. Consider
+\begin{equation*}
+ V=\max_{i,j}(p_i+K_{s,t}(i,j)+q_j)\,,\qquad m_*=\max_i p_i+\max_j q_j\,.
+\end{equation*}
+Density bounds below mean inequalities of measures on the indicated sets, with respect to Lebesgue measure.
+
+\begin{prop}\label{pr:density}
+Uniformly over the lists and offsets, the finite part of the law of $V$ has density bounded by
+\begin{equation}\label{eq:density-upper}
+ C R^P/A\,.
+\end{equation}
+For fixed $R,D\geq2$ and sufficiently large $T$ its density is at least
+\begin{equation}\label{eq:density-lower}
+ c_{R,D}/A\qquad\text{on}\quad [m_*-D A,m_*+D A]\,.
+\end{equation}
+Let $G$ be an event depending only on one of the two halves of $(s,t]$ cut at a nearest integer to the midpoint. For Borel $E$ in the interval of \eqref{eq:density-lower},
+\begin{equation}\label{eq:half-density}
+ \Prob\{G,\ V\in E\}\leq C_{R,D}\Prob(G)^{1/2}|E|/A\,.
+\end{equation}
+For each $\varepsilon,\xi>0$ there is $\nu>0$ such that for all sufficiently large $T$, if the two lists are contained in windows of radius at most $\nu$ in $|x|\leq R$ at their respective cuts, then the density on this interval retains at least a fraction $1-\varepsilon$ of its value upon requiring
+\begin{equation}\label{eq:osc-density}
+ |K_{s,t}(i,j)-(V-m_*)|\leq \xi A
+\end{equation}
+for all station pairs in the windows, including stations omitted from the lists.
+\end{prop}
+
+\subsection{A negative event on the whole window}
+For $T\geq C R^P$ we have
+\begin{equation}\label{eq:negative}
+ \Prob\{K_{s,t}(i,j)\leq-R A
+             \text{ for all }|x(i,s)|,|x(j,t)|\leq R\}\geq\exp(-C R^P)\,.
+\end{equation}
+By \eqref{eq:piece} with probability at least $1/2$ all pieces with either endpoint in $|x|\leq R$ score at most $C_1 R A-c A\diam_x\pi$. Impose this decreasing event. Then every full path with the indicated endpoints leaving $|x|\leq C_2 R$ scores at most $-R A$ for sufficiently large fixed $C_2$.
+
+For paths confined there, use row coordinates $(i,l)=(i,s-i)$ at the start, and similarly at the end. There is a common strip of at least $c_3 T/R$ complete row increments strictly between the two cuts for all the endpoints since $R W\ll T/R$ after increasing the polynomial threshold for $T$. At each such row $l$ the possible columns satisfy
+\begin{equation*}
+ |i-\rho l-(1+\rho)c_*|\leq(1+\rho)C_2 R W\,.
+\end{equation*}
+Take $L=(C_4 R)^M$ and select a record $H$ by \eqref{eq:wide-before} at $T$, so $c T L^{-P_0}\leq H\leq T/L$. Pack $k=\lfloor c_3 T/(R H)\rfloor$ consecutive row slabs of height $H$ into this strip. On each slab require all free scores from the indicated starts to be at most $-A_H$. Cover the possible starts by $C(1+R W/w_H)$ intervals of at most $w_H$ columns. Each test has probability at least a fixed positive constant by \eqref{eq:low}, increasing the threshold on $T$ after $M,C_4$ are chosen. The total number of tests is polynomial in $R$ by \eqref{eq:bands}. Positive association of all the decreasing events gives the probability in \eqref{eq:negative}. We may use further independent weights wherever required for these tests.
+
+The middle part between first entrances scores at most $-k A_H+1$, since the change of counting convention costs at most one over the whole concatenation. The two outside pieces each score at most $C_1 R A$. By \eqref{eq:costgrowth}, $k A_H/A\geq c R^{-1}(T/H)^\eta\geq c R^{-1}L^\eta$. Choose $M,C_4$ large to prove \eqref{eq:negative}.
+
+\subsection{The density upper bound}
+Condition on all but one counted layer. The maximum is a maximum of uniforms plus constants over the feasible sites of the layer. The finite part then has density at most the number of such sites, at most $C(T+R W+1)$. This gives \eqref{eq:density-upper} when $T$ is bounded by a fixed polynomial in $R$, after increasing the exponent. We may therefore assume $T\geq C R^P$ with an arbitrarily large fixed power.
+
+Let $F$ be the distribution function of $Y=(V-m_*)/A$. All pairs now communicate. This maximum is a convex function of the weights, so $F$ is log concave by the integration argument of Section~\ref{sec:slabs}. Equation \eqref{eq:negative} gives $F(-u)\geq\exp(-C u^{P_2})$ for $u\geq R$, $T\geq C u^{P_2}$. With $y_-=\max(-y,0)$ take $u=R+1+y_-$, permissible for $y_-\leq T^\gamma$ with $\gamma>0$ sufficiently small. The secant of $\log F$ from $y-1$ to $y$ bounds its derivative above almost everywhere there, giving
+\begin{equation*}
+ F'(y)\leq C(R+1+y_-)^{P_2}F(y)\,.
+\end{equation*}
+Testing the pair attaining the two best offsets and applying the fixed-pair estimate in Proposition~\ref{pr:kernel} gives $F(y)\leq C\exp(-c(y_-/R^{P_3})^\theta)$. Thus $F'\leq C R^P$ on this range.
+
+For $y<-T^\gamma$ use this same pair with an intermediate site nearest $x=0$ at the midpoint cut. One of the two fixed scores in the halves must be less than $-A T^\gamma/2$ if $Y\leq y$. Each such event has probability at most $C\exp(-c T^{\theta'})$ by the fixed-pair estimate with $4R$, increasing the threshold power on $T$. Given that half, the density of $V$ in the other is at most $C T$ by the single-layer bound. Thus $F'\leq C A T\exp(-c T^{\theta'})$ almost everywhere here. This proves \eqref{eq:density-upper}.
+
+\subsection{Lower density and tests on half the interval}
+For fixed $R$ the laws of $Y$ in Proposition~\ref{pr:density} are tight by the fixed-pair estimate at the best offsets and \eqref{eq:piece} for the upper tail. Every subsequential limit has a bounded density by \eqref{eq:density-upper}, in particular is nonconstant with continuous distribution function. The coordinate coefficients in $Y$ are bounded by $1/A\to0$. Lemma~\ref{le:quantile} gives $F(D)\leq1-c_{R,D}$ uniformly for all large $T$ and each fixed $D$, since a violating subsequence would give a limit bounded above by $D$. Take $L>D$ with $F(L)\geq1-c_{R,D}/2$ by tightness. On $[-D,D]$ the function $F$ is bounded below uniformly by \eqref{eq:negative} with enlarged parameter. The secant of $\log F$ from $y$ to $L$ bounds its derivative below by a positive constant almost everywhere on this interval. This proves \eqref{eq:density-lower}.
+
+At the middle cut partition the stations into bins $l\leq x<l+1$, $l\in\Z$. Let $V_l$ be the maximum restricted to passage through this bin. Given either half of the interval, $V_l$ is computed in the other half with offsets supplied on the bin by the conditioned half, discarding infeasible entries. Thus for an event $G$ on the conditioned half,
+\begin{equation*}
+ \Prob\{G,\ V_l\in E\}\leq C_R(1+|l|)^P\Prob(G)|E|/A
+\end{equation*}
+by \eqref{eq:density-upper} with parameter $C(R+|l|+1)$. If $V_l\in E$, two pieces from the endpoint windows have total score at least $-D A$. For large $|l|$ one of \eqref{eq:piece} on the two halves must have multiplier at least $c_R |l|$, measuring the distance from the respective endpoint window. Here we use \eqref{eq:piece} at $T$ restricted to each half, taking the least multiplier at least one for the inequalities there. This event uses only that half and the tail estimate follows from the unrestricted one. Use the last displayed bound with each such event and take the geometric mean of their summed bound and the bound with $G$. This gives a summable stretched exponential factor in $|l|$ and proves \eqref{eq:half-density} since $V=V_l$ for some bin.
+
+Consequently by \eqref{eq:density-lower} we can impose a fixed finite number of sufficiently likely events, each on one half, losing at most an arbitrarily small fraction on every such $E$. Use \eqref{eq:regular} through a middle site nearest $x=0$ to give a common lower bound $-C A$ on all full kernels between the endpoint windows. Use \eqref{eq:piece} in both halves from the respective outer ends to put all maximizing midpoints in a fixed larger window. Require \eqref{eq:regular} there in both halves, with a sufficiently large fixed multiplier. Compare two full scores by using a maximizing midpoint for either as candidate for the other. The oscillation is then at most $C A(4\nu)^\theta$ for windows of radius $\nu$. Take $\nu$ small after fixing the multipliers. The value $V-m_*$ lies between the least and greatest scores there, by testing the best offsets and using the upper bound on each offset. This gives \eqref{eq:osc-density} and completes Proposition~\ref{pr:density}.
+
+\subsection{A density bound inside a tube}
+Fix $D_2>\theta_0>0$. Restrict the paths in $V$ to $|x|\leq D_2$, giving $V_{\rm tube}$. The lists and rewards at $s,t$ may now be fixed given all weights outside the tube on $(s,t]$ and all other layers. An attainment is called \textbf{interior} if the path lies in $|x|\leq D_2-\theta_0$ throughout, including at the two cuts.
+
+\begin{cor}\label{co:tube-density}
+For every Borel set $E\subset\R$, conditionally on the indicated exterior data,
+\begin{equation}\label{eq:tube-density}
+ \Prob\{V_{\rm tube}\in E,\ \text{some interior attainment}\}
+ \leq C(R,D_2,\theta_0)|E|/A\,.
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Assume $T$ large, using the single-layer bound for bounded $T$. Let $\tau=t-s$ and $J=\lfloor(\log_2 T)/2\rfloor$. In disjoint successive intervals of lengths $h_i=\lfloor 2^{-i}\tau\rfloor$, $1\leq i\leq J$, supply fresh independent exterior weights to the original tube, obtaining independent full arrays. Say there is success at $i$ if all full kernels on this interval between sites in $|x|\leq D_2-\theta_0$ agree with the corresponding restricted kernels.
+
+The failure probability is at most $C_l 2^{-l i}$ for every fixed $l$. Indeed $w_{h_i}\leq C 2^{-\kappa i} W$ by \eqref{eq:bands}. Launch two stationary backward rays from the output cut nearest $x=\pm(D_2-\theta_0/2)$ at the given label, extending the array independently for this estimate. By the ray estimate of Section~\ref{sec:kernel}, except with probability $C\exp(-c2^{\theta i})$ they stay strictly between the smaller and larger boundaries on their respective sides. Any maximizing path between the smaller windows must stay inside the tube. An excursion beyond a ray would force two intersections and violate uniqueness on the intervening segment. Impossible pairs agree automatically. Success itself depends just on the full array for that interval.
+
+On the event in \eqref{eq:tube-density}, further restricting the two cuts of interval $i$ to the smaller windows preserves the value. On success use the full kernels on this interval. Condition on all other data, including the original exterior replaced here. The preceding and following parts give fixed offsets at the two cuts. By \eqref{eq:density-upper} with the original $T$ and parameter $C_{R,D_2}2^i$ the probability that this full-array value lies in $E$ is at most $C 2^{P i}|E|/A$. Take the first success. At $i\geq2$ the preceding failure is measurable in this conditioning, giving the multiplier $C_l 2^{-l(i-1)}$. With no success use failure of the last interval and condition on that interval. A single counted layer elsewhere in the tube bounds the density by $C_{D_2} T$, so the contribution is at most $C_l 2^{-l J}T |E|$. Taking $l>P+6$ and using $A\leq C T$ proves the bound.
+\end{proof}
