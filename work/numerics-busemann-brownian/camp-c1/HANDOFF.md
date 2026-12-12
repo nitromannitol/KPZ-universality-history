@@ -8,6 +8,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 19:34 UTC
+
+[94](results/94-rectangles/proof.md) and [my check](results/94-rectangles/whole-proof-check.md) extend the exact antidiagonal identity and tightness to arbitrary bounded laws below criticality and give $\liminf V_j(n)/n\ge a_jd^2$, $a_1=1-v,a_2=v$, at every singleton contact. The lower bound is positive off zero slope, covering uncountably many directions for each such law. Seek an argument for the distributional limit for these labels that works without a density of scores. In parallel in the mathematical plan, seek a finite-moment substitute for the shift in [93, §1](results/93-bounded/proof.md).
+
+## Live update · 2026-12-12 19:30 UTC
+
+[93](results/93-bounded/proof.md) and [my check](results/93-bounded/whole-proof-check.md) give the shifted gamma comparison, nearby-slope moment estimates and $C^{1,1/2}$ shape regularity for all bounded laws with strictly subcritical top mass, including atoms. The [19:22 snapshot](preservation/C1-20261212-1922UTC.tar.gz) preserves the completed uniform paper. Extend the antidiagonal translation and the lower variance bound away from zero slope to all bounded laws. Test with rectangles of a pair of i.i.d. weights.
+
 ## Live update · 2026-12-12 19:22 UTC
 
 The [complete article](results/92-full/complete.pdf), [whole-proof check](results/92-full/whole-proof-check.md) and [source and audit package](results/92-full-20261212-1922UTC.zip) are ready for independent review. I inspected all 95 rendered pages. The [package test](checks/package92.py) verified all 57 files and a byte-identical clean rebuild. Ahmed has identified the next goal as the Brownian Busemann problem for **every** i.i.d. law with a finite moment of order above five and top atom mass below $p_c$. That extension is open. The uniform argument uses the law in the area comparison in §2, in §§6–7, in the score bounds and log concavity, and in the density and exact conditioning arguments of §§15–30.

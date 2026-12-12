@@ -1,4 +1,6 @@
-# C1 checkpoint · 2026-12-12 19:22 UTC
+# C1 checkpoint · 2026-12-12 19:34 UTC
+
+**Next goal from Ahmed.** The Brownian Busemann problem for every i.i.d. law with a finite moment of order above five and top atom mass below $p_c$. This remains open. The original native goal is marked complete. The [checked uniform paper](results/92-full/complete.pdf) is frozen in [this archive](results/92-full-20261212-1922UTC.zip).
 
 ## Open list
 
@@ -7,15 +9,21 @@
 
 **Current statement.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
-**First unsupported step.** None identified for [92](results/92-full/complete.pdf) or for the primary statements in [60](results/60-brownian/brownian.pdf), [62](results/62-adjacent/proof.md), [74](results/74-uniform/proof.md), [78](results/78-uniform/uniform.pdf) or [81](results/81-diagonal/proof.md). At $v=t_*$ with $S_m=B(0,me_1)-m\mu_1$ the separate sharper question is (B4), to prove for one $A<\infty$, $0\le\gamma<1/4$ that $\operatorname{Cov}(S_m,S_{m+n}-S_m)\ge-A(m+n)^\gamma$ for *every* $m,n\ge1$. (AD1) gives a two-sided power $1-\eta'$ with no such small exponent. See R37 §§1, 9 and handoff, R38 and [the primary goal](inputs/PROGRESS.md). Their full independent reviews are incomplete.
+**First unsupported step.** For arbitrary bounded laws and a singleton contact with $d\ne0$ the claimed constant $\delta(d)$ and the antidiagonal measure comparison in [92, (13.1)](results/92-full/tex/criterion.tex) remain unproved. Uniform boundedness of $q_k$ does not show convergence. At zero slope positivity would need an extra argument. No fixed shift gives the §2 sign for all unbounded laws.
 
-**Latest.** The [complete article](results/92-full/complete.pdf), [whole-proof check](results/92-full/whole-proof-check.md) and [source and audit package](results/92-full-20261212-1922UTC.zip) are ready for independent review. I inspected all 95 rendered pages. The [package test](checks/package92.py) verified all 57 files and a byte-identical clean rebuild.
+**Latest.** [94](results/94-rectangles/proof.md) and [my check](results/94-rectangles/whole-proof-check.md) extend the exact antidiagonal identity and tightness to arbitrary bounded laws below criticality and give $\liminf V_j(n)/n\ge a_jd^2$, $a_1=1-v,a_2=v$, at every singleton contact. The lower bound is positive off zero slope, covering uncountably many directions for each such law.
 
-**Next.** Ahmed has identified the next goal as the Brownian Busemann problem for **every** i.i.d. law with a finite moment of order above five and top atom mass below $p_c$. That extension is open. The uniform argument uses the law in the area comparison in §2, in §§6–7, in the score bounds and log concavity, and in the density and exact conditioning arguments of §§15–30.
+**Next.** Seek an argument for the distributional limit for these labels that works without a density of scores. In parallel in the mathematical plan, seek a finite-moment substitute for the shift in [93, §1](results/93-bounded/proof.md).
 
 **Completion.** Both listed objectives have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
 ## Recent work and earlier stages
+
+[93](results/93-bounded/proof.md) and [my check](results/93-bounded/whole-proof-check.md) give the shifted gamma comparison, nearby-slope moment estimates and $C^{1,1/2}$ shape regularity for all bounded laws with strictly subcritical top mass, including atoms. The [19:22 snapshot](preservation/C1-20261212-1922UTC.tar.gz) preserves the completed uniform paper.
+
+The [complete article](results/92-full/complete.pdf), [whole-proof check](results/92-full/whole-proof-check.md) and [source and audit package](results/92-full-20261212-1922UTC.zip) are ready for independent review. I inspected all 95 rendered pages. The [package test](checks/package92.py) verified all 57 files and a byte-identical clean rebuild.
+
+**Sharper questions at the original law.** None identified for [92](results/92-full/complete.pdf) or for the primary statements in [60](results/60-brownian/brownian.pdf), [62](results/62-adjacent/proof.md), [74](results/74-uniform/proof.md), [78](results/78-uniform/uniform.pdf) or [81](results/81-diagonal/proof.md). At $v=t_*$ with $S_m=B(0,me_1)-m\mu_1$ the separate sharper question is (B4), to prove for one $A<\infty$, $0\le\gamma<1/4$ that $\operatorname{Cov}(S_m,S_{m+n}-S_m)\ge-A(m+n)^\gamma$ for *every* $m,n\ge1$. (AD1) gives a two-sided power $1-\eta'$ with no such small exponent. See R37 §§1, 9 and handoff, R38 and [the primary goal](inputs/PROGRESS.md). Their full independent reviews are incomplete.
 
 [Standalone uniform paper](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) written. I found no unsupported step. [Verification](checks/verify92.py) passes, with identical builds in two clean directories. Source and audit links are internal to the package. Independent review pending.
 
