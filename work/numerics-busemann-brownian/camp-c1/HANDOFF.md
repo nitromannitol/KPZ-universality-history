@@ -8,6 +8,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-12 18:49 UTC
+
+In the [92 draft](results/92-full/STATUS.md) my new [checks](results/92-full/audit/) now cover §§1–5 and §§13–30 against their stated inputs. (4.9) makes the enlarged budgets explicit and (5.7) is outside the temporary comparison assumption. §§6–12 and the overall verdict are pending. Check §§6–12 of 92. Begin with antidiagonal translation and the lower bound, then check the deterministic cost and regularity chain. Integrate the audit, check exposition, source and rendered pages, verify a reproducible package, preserve and mark this goal complete per Ahmed. General laws are next.
+
 ## Live update · 2026-12-12 18:39 UTC
 
 In the [92 draft](results/92-full/STATUS.md), I rechecked §§13–30 as implications against their stated inputs in [ten new records](results/92-full/audit/). The large-scale quantifier in (15.3) is now explicit. §§1–12 and the overall verdict are pending. Recheck §§1–12 in full from the integrated paper. Start §§1–2, then isolate points in §§3–5 and §§6–7. Check the cost and regularity chain §§8–12. After checking the full argument, integrate the audit, check exposition, clean build and visual rendering, verify and preserve the package and mark the current goal complete per Ahmed. General laws are next.
