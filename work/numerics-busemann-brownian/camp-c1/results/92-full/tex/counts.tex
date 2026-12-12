@@ -8,7 +8,7 @@ We use the moving coordinates and scales from Section~\ref{sec:kernel} on $[0,T]
 \end{enumerate}
 
 \begin{prop}\label{pr:counts}
-All three counts have the stretched exponential bound \eqref{eq:se} uniformly in $T$.
+All three counts have the stretched exponential bound \eqref{eq:se} uniformly in the record $T$.
 \end{prop}
 
 \begin{proof}
@@ -20,12 +20,12 @@ for all sufficiently large $T$. Center the window at this interval and impose th
 
 For any of the three counts the relevant paths stay in $|x|\leq Z$, score at least $-Z A$ and have every partial score at most $Z A$ with $Z\geq1$ satisfying \eqref{eq:se}. For the first two counts use Proposition~\ref{pr:kernel} for confinement and lower scores and then \eqref{eq:piece} on the resulting window. For the third take the backward rays, which are disjoint for distinct ancestors. The two rays from the extreme stations enclose all the others by order, and confine them by the estimate of Section~\ref{sec:kernel}. A score on a ray segment is a centered stationary height difference. For $z\geq B+2$ require confinement to $|x|\leq C z$ and \eqref{eq:station-mod} on this window with multiplier at most $z$. Except with probability $C\exp(-c z^\theta)$ all absolute scores on these segments are then bounded by $C z^P A$. This supplies the claimed $Z$.
 
-If $k$ paths are counted then $T\geq c_B k$ for large $k$ by $W\leq C T$. Let
+If $k$ paths are counted then $T\geq c_B k$ for large $k$ by $W\leq C T$. Choose $\delta>0$ with $P_0\delta<1/10$ and use \eqref{eq:wide-before} at $T$ with $L=k^\delta$. This gives a record $H$ between $c T k^{-P_0\delta}$ and $T k^{-\delta}$, tending uniformly to infinity. Put $M=\lfloor T/H\rfloor$, $u=w_H$, $F=A_H$. Then
 \begin{equation*}
- H=\lfloor T k^{-1/10}\rfloor\,,\qquad M=\lfloor T/H\rfloor\,,\qquad
- u=w_H\,,\qquad F=A_H\,.
+ k^\delta/2\leq M\leq C k^{P_0\delta}\,,\qquad
+ W/u\leq C M\,,\qquad A/F\leq C M^{1-\eta}
 \end{equation*}
-Then $M\asymp k^{1/10}$, $W/u\leq C M$ and $A/F\leq C\sqrt M$ by \eqref{eq:bands}. Except with a stretched exponential error $Z\leq k^{1/50}=D$. Split the first $M H$ steps into $M$ intervals of length $H$. Every path must have score at least $-F$ on at least one interval, since the total on these intervals is at least $-2D A$ and $M F>2D A$ for large $k$. At the output of each interval the range $|x|\leq D$ is covered by $C D M$ deterministic intervals of at most $u+1$ stations. One such interval at one of the times has at least $c k/(D M^2)\geq\sqrt k$ qualifying disjoint paths. The union bound over $C D M^2$ choices in \eqref{eq:count-piece} at $H$ proves the assertion.
+by \eqref{eq:costgrowth}. Take $0<\gamma<\min(\delta\eta/2,1/20)$. Except with a stretched exponential error $Z\leq k^\gamma=D$. Split the first $M H$ steps into $M$ intervals of length $H$. Every path must have score at least $-F$ on at least one interval, since the total on these intervals is at least $-2D A$ and $M F>2D A$ for large $k$. At the output of each interval the range $|x|\leq D$ is covered by $C D M$ deterministic intervals of at most $u+1$ stations. One such interval at one of the times has at least $c k/(D M^2)\geq\sqrt k$ qualifying disjoint paths. The union bound over $C D M^2$ choices in \eqref{eq:count-piece} at $H$ proves the assertion.
 \end{proof}
 
 \subsection{Meetings and additive rectangles}
@@ -34,7 +34,11 @@ Let $\tau_k$ be the first time back to a common vertex of two stationary paths f
  \Prob\{\tau_k>T\}\leq C k/W\,,\qquad
  \Prob\{\tau_k\leq T\}\leq C\exp(-c(k/W)^\theta)\,.
 \end{equation}
-Indeed among $W+1$ consecutive sites the changes of ancestor at depth $T$ between neighboring sites number one fewer than the number of distinct ancestors by order. Their expected number is bounded by Proposition~\ref{pr:counts}. By translation each neighboring pair therefore has probability at most $C/W$ of distinct ancestors. Sum over the $k$ pairs. In the opposite direction, coincidence at depth $T$ requires a deviation of at least $k/2$ from one of the two characteristic lines, so use the ray estimate. In particular $\tau_k$ is finite almost surely by $W\geq c\sqrt T$.
+Here $T$ is a record as throughout this section. Indeed among $W+1$ consecutive sites the changes of ancestor at depth $T$ between neighboring sites number one fewer than the number of distinct ancestors by order. Their expected number is bounded by Proposition~\ref{pr:counts}. By translation each neighboring pair therefore has probability at most $C/W$ of distinct ancestors. Sum over the $k$ pairs. In the opposite direction, coincidence at depth $T$ requires a deviation of at least $k/2$ from one of the two characteristic lines, so use the ray estimate. In particular $\tau_k$ is finite almost surely by $W\geq c\sqrt T$ and \eqref{eq:many}. For every $D>0$ and a sufficiently large fixed $K$ we have
+\begin{equation}\label{eq:age-poly}
+           \sup_{n\leq k\leq n^2}\Prob\{\tau_k>n^K\}\leq C_D n^{-D}\,.
+\end{equation}
+Use \eqref{eq:many} for any fixed $\lambda$ between indices $3(D+3)\log_2 n$ and $6(D+3)\log_2 n$, then apply \eqref{eq:age}.
 
 For nonempty station intervals $I,J$ within $|x|\leq B$ at the two cuts, say the kernel is \textbf{additive} there if it is finite and of the form $a(i)+b(j)$ on $I\times J$. For $m=\max(\#I,\#J)$ and all sufficiently large $T$,
 \begin{equation}\label{eq:additive}
@@ -47,6 +51,31 @@ To prove this write $K=K_{0,T}$. For $i<i',j<j'$ we have
 by intersection and exchange for the crossed paths. All entries are finite and nonadditivity is equivalent to some strict inequality. Translate both station intervals by the same shifts $0,m,2m,\ldots,\lfloor W/m\rfloor m$, staying in $|x|\leq B+2$. In each failing rectangle take a strict witness and a geodesic for its lower-index aligned entry $(i,j)$. If this path met the path chosen for a later rectangle, exchange would give equality in \eqref{eq:monge} on the larger rectangle with these two aligned entries. But its difference of the two sides is the sum of the nonnegative differences of any subdivision, which can include the original strict witness. Thus the chosen paths are disjoint. Take expectations and use translation and Proposition~\ref{pr:counts} for \eqref{eq:additive}.
 
 On such an additive rectangle, if all maximizing inputs for the outputs in $J$ lie in $I$, the output differences depend only on $b$. Under uniqueness all those outputs use the same maximizing input. The observation also applies to restricted arrays on the event that their kernels agree there with the full kernels.
+
+\subsection{A lower bound for an expected maximum}
+Write $m_p(r)=\E\max_{0\leq i\leq r}(-S_1(i))$, with $m_p(0)=0$. This quantity is nondecreasing and subadditive by additivity of increments and stationarity. By translation and centering, the expected maximum of $-S_1(i)$ over any interval of $r+1$ consecutive sites is $m_p(r)$. Also $\E|S_1(r)|\leq 2m_p(r)$.
+
+For any fixed record parameters, at sufficiently large records we have
+\begin{equation}\label{eq:expected-max}
+                        m_p(W)\geq c A\,.
+\end{equation}
+Suppose along a sequence of such records tending to infinity $m_p(W)=o(A)$. Return to the row comparison \eqref{eq:boundary} at height $T$, with $F_i$ and $H(y)$ as there. For the first entrance $K_0$ of the recovering path from zero we have
+\begin{equation*}
+              (F_0-U_0^T)^+\leq H(K_0)^+\,.
+\end{equation*}
+The right side divided by $A$ tends to zero in probability. Indeed $|K_0-j_T|/W$ is tight by \eqref{eq:localize}, and on $|y-j_T|\leq L W$ for fixed integer $L$ the expected maximum of $H(y)$ is $m_p(2 L W)=o(A)$. This maximum is nonnegative since the interval contains the pin. The normalized difference on the left is uniformly integrable by \eqref{eq:localize}, \eqref{eq:tube} and \eqref{eq:lefttail}. As $\E F_0=0\geq\E U_0^T$, this proves $\E|F_0-U_0^T|=o(A)$ and $\E U_0^T=o(A)$.
+
+For $i=L W$ the same conclusion holds for $F_i,U_i^T$ since the change of the top pin adds a centered increment of first norm at most $2m_p(i)$. Also $\E|F_i-F_0|\leq2m_p(i)$. Thus the free scores divided by $A$ have the same limit in any joint subsequential limit. As in Section~\ref{sec:match}, the two free maximizing paths are disjoint except with probability $C/L$ by the uniform displacement tails for their terminals. Indeed \eqref{eq:tube} and \eqref{eq:lefttail} suffice for these tails. By Lemma~\ref{le:paired}, for each continuity point $x$ of a subsequential limit $Y$ of $U_0^T/A$,
+\begin{equation*}
+                   \Prob(Y>x)\leq\Prob(Y>x)^2+C/L\,.
+\end{equation*}
+Let $L\to\infty$. This gives a constant limit, zero by uniform integrability. This is impossible by \eqref{eq:low}, proving \eqref{eq:expected-max}.
+
+Fix small $\epsilon>0$. As in the proof of \eqref{eq:low}, take $N=\lfloor\epsilon W\rfloor$ and choose $1\leq r\leq N$ maximizing $\Lambda(r)/r^{\alpha/2}$. Here $\alpha$ is the record exponent at $T$. Then $r\geq c_\epsilon W$, and $m(r,p)$ of \eqref{eq:Lambda} is a record with parameters independent of $\epsilon$. Its width lies between $r$ and $C r$. Apply \eqref{eq:expected-max} there and use subadditivity, \eqref{eq:Lambda-same} and \eqref{eq:Lambda-ratio} to get
+\begin{equation}\label{eq:shift-max}
+          m_p(r)\geq c\Lambda(r)\geq c'(r/W)^\beta A
+\end{equation}
+with $c,c'$ independent of $\epsilon$, once $T$ is large enough depending on $\epsilon$.
 
 \subsection{A strict expected deficit}
 \begin{lemma}\label{le:clipped}
@@ -65,23 +94,35 @@ It gives a uniform second moment for the positive part at all pairs.
 
 For $z=j-i$ write $M(z)=-\E K_{0,T}(i,j)$. Translation and \eqref{eq:monge} for neighboring stations give convexity on $[0,T]\cap\Z$. On $|z-vT|\leq(B+3)W$ we have $|M(z)|\leq C_B A$ by Proposition~\ref{pr:kernel}. Hence the successive differences on $|z-vT|\leq(B+1)W$ are at most $C'_B A/W$ in magnitude by secants to the outer window.
 
-For $|z-vT|\leq B W$ put $Z(i,s)=H_i(s)-d i-b s$ and take $1\leq l\leq W$. Testing the stationary maximum at the two starts $i,i+l$ gives
+For $|z-vT|\leq B W$ put $Z(i,s)=H_i(s)-d i-b s$. For $1\leq r\leq W$, test the stationary maximum at all starts $i-l$, $0\leq l\leq r$. This gives
 \begin{align*}
  M(z)&=\E[Z(j,T)-Z(i,0)-K_{0,T}(i,j)]\\
- &\geq \E\big[(Z(i+l,0)-Z(i,0)+K_{0,T}(i+l,j)-K_{0,T}(i,j))^+\big]\\
- &\geq \tfrac12\E|Z(i+l,0)-Z(i,0)|-C'_B A l/W\,.
+ &\geq \E\max_{0\leq l\leq r}
+   \{Z(i-l,0)-Z(i,0)+K_{0,T}(i-l,j)-K_{0,T}(i,j)\}\\
+ &\geq \E\max_{0\leq l\leq r}\{Z(i-l,0)-Z(i,0)\}-C'_B A r/W\,.
 \end{align*}
-The last line uses conditional Jensen given the initial differences, which are independent of the counted layers, and centering. By the first norm estimate in Corollary~\ref{pr:match} the first term is at least $c\sqrt l$. Take $l=\lfloor\epsilon W\rfloor$ for fixed small $\epsilon>0$. Since $A\asymp\sqrt W$, the positive term is at least $c'\sqrt\epsilon A$ for large $T$, giving $M(z)\geq c_B A$. The negative parts of the normalized scores on this window are uniformly integrable by Proposition~\ref{pr:kernel}. Thus clipping below at $-C_0$ with $C_0\geq1$ sufficiently large preserves a strictly negative mean everywhere.
+The last step is conditional Jensen given the initial differences, independent of the counted layers, followed by the secant bound. By stationarity the expectation is that of the maximum of $Z_{-l}$ of Section~\ref{sec:shift}.
+
+For $0\leq k\leq r$ set $l(k)=\lfloor(1-v)k\rfloor$. The identity
+\begin{equation*}
+                S_1(k)+Z_{-l(k)}=S((l(k),-l(k)),(k,0))
+\end{equation*}
+and \eqref{eq:localize}, \eqref{eq:subwidth} bound its right side in each fixed norm of order $q\geq1$ by $C_q(1+k)^{(1-\omega)/2}$. Use boundedly many unit increments for small $k$. Thus
+\begin{equation*}
+ \E\max_{0\leq k\leq r}|S_1(k)+Z_{-l(k)}|
+       \leq C_q W^{1/q+(1-\omega)/2}=o(A)
+\end{equation*}
+for $q>2/\omega$, by \eqref{eq:loglower} and $W\geq c\sqrt T$. Hence $M(z)\geq m_p(r)-C'_B A r/W-o(A)$. Take $r$ from \eqref{eq:shift-max}. First choose $\epsilon$ small so $C'_B r/W\leq(c'/2)(r/W)^\beta$ for $r/W\leq\epsilon$. Then take $T$ large, using $r/W\geq c_\epsilon$. This gives $M(z)\geq c_B A$. The negative parts of the normalized scores on this window are uniformly integrable by Proposition~\ref{pr:kernel}. Thus clipping below at $-C_0$ with $C_0\geq1$ sufficiently large preserves a strictly negative mean everywhere.
 \end{proof}
 
 \subsection{Variation of a path at shorter durations}
-Take $1\leq H\leq T$, $M=\lfloor T/H\rfloor$, $u=w_H$ and $F=A_H$. For a path through stations $j_i$ at times $iH$ write $b_i=\lfloor(j_i-viH-c_*)/u\rfloor$. Except with probability $C_B e^{-c M}$ every path through the whole interval with both ends in $|x|\leq B$ scoring at least $-B A$ satisfies
+Take a record $1\leq H\leq T$ with uniform parameters, $M=\lfloor T/H\rfloor$, $u=w_H$ and $F=A_H$. For a path through stations $j_i$ at times $iH$ write $b_i=\lfloor(j_i-viH-c_*)/u\rfloor$. Except with probability $C_B e^{-c M}$ every path through the whole interval with both ends in $|x|\leq B$ scoring at least $-B A$ satisfies
 \begin{equation}\label{eq:bin-var}
  \sum_{i=0}^{M-1}|b_{i+1}-b_i|\leq C_B M\,.
 \end{equation}
 There are at most $\exp(C'_B M)$ such lists, since $|b_0|\leq C_B M$ by $W/u\leq C M$ and we can sum the exponential of minus the variation over all increments.
 
-In fact at step $i$ from bin $b$ all scores in $F$ units are at most $X_{i,b}-c|b_{i+1}-b|$ with $\E e^{\theta X_{i,b}}\leq C$ by \eqref{eq:basicpiece}, using the least possible nonnegative multiplier for these inequalities on the step. For the final remainder use the version of \eqref{eq:basicpiece} from the last point over at most $H$ steps. Its maximum normalized score $X_*$ has $\E e^{\theta X_*}\leq C_B M$ by covering the output window with $O_B(M)$ bins of size $u$. Use zero for an empty remainder. For a fixed list the step variables and $X_*$ are independent since they use disjoint counted layers. By $A/F\leq C\sqrt M$ and exponential Markov, the sum of the probability bounds for all lists of variation above $D M$ is at most
+In fact at step $i$ from bin $b$ all scores in $F$ units are at most $X_{i,b}-c|b_{i+1}-b|$ with $\E e^{\theta X_{i,b}}\leq C$ by \eqref{eq:basicpiece}, using the least possible nonnegative multiplier for these inequalities on the step. For the final remainder use the version of \eqref{eq:basicpiece} from the last point over at most $H$ steps. Its maximum normalized score $X_*$ has $\E e^{\theta X_*}\leq C_B M$ by covering the output window with $O_B(M)$ bins of size $u$. Use zero for an empty remainder. For a fixed list the step variables and $X_*$ are independent since they use disjoint counted layers. By $A/F\leq C M^{1-\eta}$ from \eqref{eq:costgrowth} and exponential Markov, the sum of the probability bounds for all lists of variation above $D M$ is at most
 \begin{equation*}
  C_B M^2 \exp(C_B M-\theta c D M/2)
              \left(\sum_{l\in\Z}e^{-\theta c|l|/2}\right)^M\,.
