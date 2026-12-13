@@ -1,0 +1,1 @@
+Author checked. Under (UM1), (IP1) covers existence of any common incoming path confined on the initial subinterval. The result includes marks and ties with no assumption on the incoming heights. It requires the product slab and independently specified terminal lists. The main goal remains open. Independent review pending.

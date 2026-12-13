@@ -1636,3 +1636,23 @@ For a positive peak at station $i$ of age $s<\tau$ use $b_{s+1}$ under that cond
 ## 2026-12-13 05:46 UTC · Natural age and position
 
 [184](results/184-natural-position/proof.md), [whole-proof check](results/184-natural-position/whole-proof-check.md), [manifest](checks/whole-proof-184.sha256). Under (UM1), (NP2) now gives all of (N2) in 107, including both ages and spatial location, in both measures. (NP1) also controls every terminal arm. Upper scores use 182 strictly after the source, lower trials use disjoint strips and (FDen2), and a remote station forces a large gap at a deterministic terminal by crossing, handled by 183.
+
+## 2026-12-13 05:58 UTC · Counting middle stations does not by itself count altered sources
+
+Distinct middle stations of ordinary leftmost geodesics can be counted by two ordinary disjoint counts. If the source is changed, a path before it and a path after it are ordinary on their own intervals, but two changes can involve different times, parents and rewards. Meeting on both sides does not then force equality between the meetings. Even a bounded list of possible incoming stations from a buffer would depend on part of the very slab tested in (TL1) of 162. One cannot insert such a station as an independent deterministic seed in that estimate. I will use many alternative starts on disjoint earlier intervals instead.
+
+## 2026-12-13 05:58 UTC · Suppressing all extreme endpoints by a volume bound before curvature is known
+
+The estimate $m(d,h)\ge c h^2$ in (UM2) allows $TW$ of order $A^6$. The moment assumption alone then gives no vanishing union bound for negative costs above order $A$ at all possible end sites of the lower test in (E6) of 104 when $5<r<6$. If trying to bootstrap $m(d,h)\ge c_1 h^{1+\epsilon}$ by the same method, the old estimate reaches only $A\lesssim c_1^{-1/(1-\epsilon)}$. To make $c_1^{-1}A^{5+\epsilon-r}$ small requires $A\gg c_1^{-1/(r-5-\epsilon)}$ for $0<\epsilon<r-5$. The required start can lie well beyond the range already controlled. This argument does not establish failure of (UM1) or rule out other estimates of the actual volume.
+
+## 2026-12-13 05:59 UTC · Counting middle stations
+
+[185](results/185-middle-stations/proof.md), [whole-proof check](results/185-middle-stations/whole-proof-check.md), [manifest](checks/whole-proof-185.sha256). The number of distinct stations at a middle cut used by any family of ordinary leftmost geodesics is bounded by the product of the two disjoint counts (MC1), deterministically. For all paths confined to a fixed slab window the count and the number of restrictions between interior cuts have all finite moments under (UM1), by subdivision of each buffer.
+
+## 2026-12-13 06:02 UTC · Alternative starts with arbitrary rewards
+
+[186](results/186-free-continuations/proof.md), [whole-proof check](results/186-free-continuations/whole-proof-check.md), [manifest](checks/whole-proof-186.sha256). Under (UM1), (FS1) supplies a cut among $O_K(M)$ deterministic choices with all nearby seeds within $c_K W/M$ meeting any confined common optimizer, except for $O_K(M^{-K})$. Competitors and terminal data can be arbitrarily far away. The reward lists are fixed independently of the tested slab. (FS2) uses the reversed stationary tilt, then (GT2) and subdivision amplify 166.
+
+## 2026-12-13 06:05 UTC · An arbitrary incoming path
+
+[187](results/187-incoming-path/proof.md), [whole-proof check](results/187-incoming-path/whole-proof-check.md), [manifest](checks/whole-proof-187.sha256). Under (UM1), (IP1) bounds the ordinary probability and displaced mass with **any** seed having a common confined prefix to two separated lists. This includes the linear small-interval estimate, arbitrary incoming profiles and all maximizing paths at ties. The total bound has polynomial dependence on the width and inverse buffer fraction. (IP3) puts a geometric cost on preceding failed attempts using 186 before the independent seed averages in 162.

@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 05:46 UTC
+# C1 checkpoint · 2026-12-13 06:05 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** (ST2) of 158 still has $\beta>1/2$ while (UM1) requires $\beta=1/2$ above order two. Conditionally, (N2) is now available via 184. The first remaining gap is the adaptive report in (N3) of 107 and 104, followed by the rest of the marked comparison.
 
-**Latest.** [184](results/184-natural-position/proof.md), [whole-proof check](results/184-natural-position/whole-proof-check.md), [manifest](checks/whole-proof-184.sha256). Under (UM1), (NP2) now gives all of (N2) in 107, including both ages and spatial location, in both measures. (NP1) also controls every terminal arm. Upper scores use 182 strictly after the source, lower trials use disjoint strips and (FDen2), and a remote station forces a large gap at a deterministic terminal by crossing, handled by 183.
+**Latest.** [187](results/187-incoming-path/proof.md), [whole-proof check](results/187-incoming-path/whole-proof-check.md), [manifest](checks/whole-proof-187.sha256). Under (UM1), (IP1) bounds the ordinary probability and displaced mass with **any** seed having a common confined prefix to two separated lists. This includes the linear small-interval estimate, arbitrary incoming profiles and all maximizing paths at ties. The total bound has polynomial dependence on the width and inverse buffer fraction. (IP3) puts a geometric cost on preceding failed attempts using 186 before the independent seed averages in 162.
 
-**Next.** Attack the local reports for (N3) near the adaptive centers. Recheck 104 §§3–5, 111,113 for required error powers. Use 184 on both measures, 182 and (PP1) for ordered tests strictly later than the source, and charge selected exceptional levels from an already passing report when available. The unconditional variance/UM1 route in 175 still matters.
+**Next.** Finish the (E2)–(E3) estimates with an exterior fixed, given confinement of the three arms. Use a barrier on each side in the completed array only, shifting stations by minus one before the displacement on the left. Its conditional probability test depends only on disjoint side strips over separated scales. Then concentrate on the selected arm-confinement frequency and the price bounds in 109.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,12 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[186](results/186-free-continuations/proof.md), [whole-proof check](results/186-free-continuations/whole-proof-check.md), [manifest](checks/whole-proof-186.sha256). Under (UM1), (FS1) supplies a cut among $O_K(M)$ deterministic choices with all nearby seeds within $c_K W/M$ meeting any confined common optimizer, except for $O_K(M^{-K})$. Competitors and terminal data can be arbitrarily far away. The reward lists are fixed independently of the tested slab. (FS2) uses the reversed stationary tilt, then (GT2) and subdivision amplify 166.
+
+[185](results/185-middle-stations/proof.md), [whole-proof check](results/185-middle-stations/whole-proof-check.md), [manifest](checks/whole-proof-185.sha256). The number of distinct stations at a middle cut used by any family of ordinary leftmost geodesics is bounded by the product of the two disjoint counts (MC1), deterministically. For all paths confined to a fixed slab window the count and the number of restrictions between interior cuts have all finite moments under (UM1), by subdivision of each buffer.
+
+[184](results/184-natural-position/proof.md), [whole-proof check](results/184-natural-position/whole-proof-check.md), [manifest](checks/whole-proof-184.sha256). Under (UM1), (NP2) now gives all of (N2) in 107, including both ages and spatial location, in both measures. (NP1) also controls every terminal arm. Upper scores use 182 strictly after the source, lower trials use disjoint strips and (FDen2), and a remote station forces a large gap at a deterministic terminal by crossing, handled by 183.
 
 [183](results/183-terminal-tail/proof.md), [whole-proof check](results/183-terminal-tail/whole-proof-check.md), [manifest](checks/whole-proof-183.sha256). Under (UM1) the successful measure of a terminal difference above $u$ times the square root of the full span of three sites is at most $C\log(2+\mathrm{span})u^{-(p-2)}$ for $p>4$. The product test in (U2) chooses a primitive so both displaced terms have the same sign.
 

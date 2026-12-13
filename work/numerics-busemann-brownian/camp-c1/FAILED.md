@@ -4,6 +4,14 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 05:58 UTC · Suppressing all extreme endpoints by a volume bound before curvature is known
+
+The estimate $m(d,h)\ge c h^2$ in (UM2) allows $TW$ of order $A^6$. The moment assumption alone then gives no vanishing union bound for negative costs above order $A$ at all possible end sites of the lower test in (E6) of 104 when $5<r<6$. If trying to bootstrap $m(d,h)\ge c_1 h^{1+\epsilon}$ by the same method, the old estimate reaches only $A\lesssim c_1^{-1/(1-\epsilon)}$. To make $c_1^{-1}A^{5+\epsilon-r}$ small requires $A\gg c_1^{-1/(r-5-\epsilon)}$ for $0<\epsilon<r-5$. The required start can lie well beyond the range already controlled. This argument does not establish failure of (UM1) or rule out other estimates of the actual volume.
+
+### 2026-12-13 05:58 UTC · Counting middle stations does not by itself count altered sources
+
+Distinct middle stations of ordinary leftmost geodesics can be counted by two ordinary disjoint counts. If the source is changed, a path before it and a path after it are ordinary on their own intervals, but two changes can involve different times, parents and rewards. Meeting on both sides does not then force equality between the meetings. Even a bounded list of possible incoming stations from a buffer would depend on part of the very slab tested in (TL1) of 162. One cannot insert such a station as an independent deterministic seed in that estimate. I will use many alternative starts on disjoint earlier intervals instead.
+
 ### 2026-12-13 05:33 UTC · Incremental preservation cannot use the preceding delta as the base
 
 I passed 0435 to checks/save-increment.py as the original archive. It has only a delta relative to 0259, so the full manifest path was absent. The script stopped before writing. Use the complete 0259 archive as the base for the new increment.

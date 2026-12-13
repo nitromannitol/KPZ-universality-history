@@ -1,0 +1,1 @@
+Author checked under (UM1). Arbitrary terminal positions and rewards are allowed independently of the tested layers. Only the common path must be confined. The general-law goal is open. Independent review pending.
