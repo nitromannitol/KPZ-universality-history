@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 00:34 UTC
+
+[134](results/134-ordinary/proof.md) and [my check](results/134-ordinary/whole-proof-check.md) prove a square-wide ordinary passage error of order $\sqrt{n\log n}$ in every $p$-norm below $r$. The stationary first-norm estimate (SQ2) improves on linear growth by a power at almost every direction, and uniformly in every interior compact set for $r>6$. [Manifest](checks/whole-proof-134.sha256). Develop the averaged initial-boundary term in the area identity. Represent a spatial move as a difference of two time moves, and telescope each separately over a long stationary chain. Seek a power of the age in (U3).
+
+## Live update · 2026-12-13 00:26 UTC
+
+[133](results/133-affine/proof.md) with [my check](results/133-affine/whole-proof-check.md) bounds the first norms of affine heights about shape, and of all maximizing displacements, in terms of the spread of contacts. For $r>6$ the derivative of the shape is locally Hölder for every positive exponent $<(r-6)/(2(r+2))$, uniformly in truncations. [Manifest](checks/whole-proof-133.sha256). Use (AF2) for an approximation of stationary profiles, and seek a better finite-depth estimate than (FD2) in thin regions. At zero investigate the actual random thresholds after the signed tests.
+
 ## Live update · 2026-12-13 00:12 UTC
 
 [132](results/132-finite-depth/proof.md) with [my check](results/132-finite-depth/whole-proof-check.md) uses the one-age count in [131](results/131-large-marks/proof.md) in a closed comparison of two time motions and one spatial shift. For all laws the spatial mass through depth $t$ is at most $Ct^{2/r}$ independently of separation. From affine data the variance over length $k$ is at most $C k(1+t)^{2/r}$. [Manifest](checks/whole-proof-132.sha256). Investigate the depth dependence via the initial loop at an intermediate cut and the age sum for large marks. Seek a uniform variance bound or sharper stationary approximation.

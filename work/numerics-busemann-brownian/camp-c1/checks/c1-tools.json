@@ -1,7 +1,7 @@
 {
  "cmd": "async(cmd,max_output_tokens=5300,yield_time_ms=10000)=>{let r=await tools.exec_command({cmd,max_output_tokens,yield_time_ms});text(r.output);if(r.exit_code!==0)text([r.session_id,r.exit_code])}",
  "get": "async(file)=>{let r=await tools.exec_command({cmd:\"cat '\"+file+\"'\",max_output_tokens:90000});if(r.exit_code!==0||r.output.includes(\"Warning: truncated output\"))throw new Error(r.output.substring(0,200));return r.output}",
- "write": "async(file,content,append=false)=>{if(!/^[a-zA-Z0-9./_\\-]+$/.test(file)||file.startsWith('inputs')||file.startsWith('/')||file.includes(\"..\"))throw Error(file);let r=await tools.exec_command({cmd:\"python3 - <<'ZWRITEHERE'\\nfrom pathlib import Path\\np=Path('\"+file+\"')\\np.parent.mkdir(exist_ok=True,parents=True)\\nwith p.open('\"+(append?'a':'w')+\"') as f:f.write(\"+JSON.stringify(content).replace(/[^\\x20-\\x7e]/g,c=>'\\\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))+\")\\nZWRITEHERE\"});if(r.exit_code!==0)throw new Error(r.output)}",
+ "write": "async(file,content,append=false)=>{if(!/^[a-zA-Z0-9./_\\-]+$/.test(file)||file.startsWith('inputs')||file.startsWith('/')||file.includes(\"..\"))throw Error(file);if(JSON.stringify(content).replace(/[^\\x20-\\x7e]/g,'______').length>44000){const temp=file+'.tmp-c1';const write=eval(load(\"write\"));for(let i=0;i<content.length;i+=6000)await write(temp,content.slice(i,i+6000),i>0);let q=await tools.exec_command({cmd:\"python3 - <<'C1_TMP'\\nfrom pathlib import Path\\nx=Path('\"+temp+\"');dst=Path('\"+file+\"')\\nif \"+(append?'True':'False')+\":\\n with dst.open('ab') as f: f.write(x.read_bytes())\\n x.unlink()\\nelse: x.replace(dst)\\nC1_TMP\"});if(q.exit_code!==0)throw new Error(q.output);return}let r=await tools.exec_command({cmd:\"python3 - <<'ZWRITEHERE'\\nfrom pathlib import Path\\np=Path('\"+file+\"')\\np.parent.mkdir(exist_ok=True,parents=True)\\nwith p.open('\"+(append?'a':'w')+\"') as f:f.write(\"+JSON.stringify(content).replace(/[^\\x20-\\x7e]/g,c=>'\\\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))+\")\\nZWRITEHERE\"});if(r.exit_code!==0)throw new Error(r.output)}",
  "swap": "async(file,o,n)=>{let c=await eval(load(\"get\"))(file);if(!c.includes(o))throw new Error(\"not found \"+o);await eval(load(\"write\"))(file,c.replace(o,()=>n))}",
  "get78": "async(file)=>await eval(load(\"get\"))(\"results/78-uniform/tex/\"+file+\".tex\")",
  "archive": "async(tag)=>await eval(load(\"cmd\"))(\"python3 checks/save-c1.py \"+tag,1000,30000)",
@@ -25,7 +25,7 @@
  "p89": "async(file,content,append=true)=>await eval(load(\"write\"))(\"results/89-split/\"+file,content,append)",
  "p90": "async(file,content,append=true)=>await eval(load(\"write\"))(\"results/90-insertion/\"+file,content,append)",
  "p91": "async(file,content,append=true)=>await eval(load(\"write\"))(\"results/91-view/\"+file,content,append)",
- "alltools": "async()=>{let o=JSON.parse((await tools.exec_command({cmd:\"cat checks/c1-tools.json\"})).output);for(let k of Object.keys(o).concat('alltools seq92 p92 get92 r92 s92 w92 v92 t92 bl92 a92 stage92 labels92 newproof p93 p94 p95 p96 p97 p98 p99 p100 p101 p102 p103 p104 p105 p106 p107 p108 p109 p110 p111 p112 p113 p114 p115 p116 p117 p118 p119 p120 p121 p122 p123 p124 p125 p126 p127 p128 failed historical newstage p129 p130 p131 p132 p133 stageG'.split(' ')))if(load(k))o[k]=load(k);await eval(load(\"write\"))(\"checks/c1-tools.json\",JSON.stringify(o,null,1)+\"\\n\")}",
+ "alltools": "async()=>{let o=JSON.parse((await tools.exec_command({cmd:\"cat checks/c1-tools.json\"})).output);for(let k of Object.keys(o).concat('alltools seq92 p92 get92 r92 s92 w92 v92 t92 bl92 a92 stage92 labels92 newproof p93 p94 p95 p96 p97 p98 p99 p100 p101 p102 p103 p104 p105 p106 p107 p108 p109 p110 p111 p112 p113 p114 p115 p116 p117 p118 p119 p120 p121 p122 p123 p124 p125 p126 p127 p128 failed historical newstage p129 p130 p131 p132 p133 p134 p135 stageG'.split(' ')))if(load(k))o[k]=load(k);await eval(load(\"write\"))(\"checks/c1-tools.json\",JSON.stringify(o,null,1)+\"\\n\")}",
  "seq92": "intro rows slabs paths match shift lift costwidth profile records growth shape criterion kernel density counts limit separation rewards routes arms reports intervals boundary upper hidden prefix suffix overlap martingale",
  "p92": "async(file,content,append=true)=>await eval(load(\"write\"))(\"results/92-full/\"+file,content,append)",
  "get92": "async(file)=>await eval(load(\"get\"))(\"results/92-full/tex/\"+file+\".tex\")",
@@ -83,5 +83,7 @@
  "p130": "async(s,append=true)=>await eval(load(\"newproof\"))(\"130-three-shifts\",\"proof\",s,append)",
  "p131": "async(s,append=true)=>await eval(load(\"newproof\"))(\"131-large-marks\",\"proof\",s,append)",
  "p132": "async(s,append=true)=>await eval(load(\"newproof\"))(\"132-finite-depth\",\"proof\",s,append)",
- "p133": "async(s,append=true)=>await eval(load(\"newproof\"))(\"133-affine\",\"proof\",s,append)"
+ "p133": "async(s,append=true)=>await eval(load(\"newproof\"))(\"133-affine\",\"proof\",s,append)",
+ "p134": "async(s,append=true)=>await eval(load(\"newproof\"))(\"134-ordinary\",\"proof\",s,append)",
+ "p135": "async(s,append=true)=>await eval(load(\"newproof\"))(\"135-old-input\",\"proof\",s,append)"
 }

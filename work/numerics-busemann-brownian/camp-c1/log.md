@@ -1306,3 +1306,15 @@ I allowed arbitrary integer thresholds on the two exterior comparisons and any u
 ## 2026-12-13 00:25 UTC · Moment loss in the spread estimate
 
 In [133](results/133-affine/proof.md) the terminal test gives $c(th)^{1/3}\le t^\alpha/h+t h m(d,h)$. With $a=2/r$ from (FD2) one needs $\alpha>a$. For $5<r\le6$ the ratio of the first error to $(th)^{1/3}$ is $t^{\alpha-1/3}h^{-4/3}$, which cannot be made small for $t\ge1$ as $h\downarrow0$. The calculation gives the stated spread bound for $r>6$ only.
+
+## 2026-12-13 00:26 UTC · Affine start
+
+[133](results/133-affine/proof.md) with [check](results/133-affine/whole-proof-check.md) and [manifest](checks/whole-proof-133.sha256). I separated the affine bias at a time doubling and the centered fluctuation at two spaced stations. This gives the first-norm and terminal estimates (AF2) and, for $r>6$, the uniform derivative result (AF4). The old-age sum and zero label remain open.
+
+## 2026-12-13 00:27 UTC · Handoff writer
+
+The handoff passed the execution wrapper's size limit for the command carrying an entire update. The first attempt and a retry with the threshold still too high stopped before writing the handoff. I switched the local writing helper to short chunks and an atomic replacement, completed the 00:26 handoff, checked the updated headers and reran the link check. The mathematical record was unaffected.
+
+## 2026-12-13 00:34 UTC · Uniform ordinary error
+
+[134](results/134-ordinary/proof.md) with [check](results/134-ordinary/whole-proof-check.md). Symmetrization of independent weight copies and a conditional binary convex distance bound give (SQ1). The stationary first norms use a common target and exact centered means. I am trying to use the resulting power for the variation on a very old translated cut without having to pay the maximum of all unit increments in the cone. The verified archive at 00:27 contains the work through 133.

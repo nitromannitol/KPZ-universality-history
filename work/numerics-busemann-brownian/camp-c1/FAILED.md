@@ -4,6 +4,10 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 00:27 UTC · Sending the handoff update as a single shell argument
+
+The handoff passed the execution wrapper's size limit for the command carrying an entire update. The first attempt and a retry with the threshold still too high stopped before writing the handoff. I switched the local writing helper to short chunks and an atomic replacement, completed the 00:26 handoff, checked the updated headers and reran the link check. The mathematical record was unaffected.
+
 ### 2026-12-13 00:25 UTC · Absorbing the finite-depth error down to the fifth moment threshold
 
 In [133](results/133-affine/proof.md) the terminal test gives $c(th)^{1/3}\le t^\alpha/h+t h m(d,h)$. With $a=2/r$ from (FD2) one needs $\alpha>a$. For $5<r\le6$ the ratio of the first error to $(th)^{1/3}$ is $t^{\alpha-1/3}h^{-4/3}$, which cannot be made small for $t\ge1$ as $h\downarrow0$. The calculation gives the stated spread bound for $r>6$ only.

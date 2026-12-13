@@ -31,7 +31,7 @@ $$
                       \eta<\frac{r-6}{2(r+2)}
 \tag{AF4}
 $$
-in the open unit interval, uniformly also over the truncations. In particular $\sup_v|f'(v)|$ need only be bounded on an enlarged compact subinterval in this assertion. Under (AF3) with $a<1/3$ one may take any positive $\eta<(1-3a)/(2(1+a))$.
+in the open unit interval, uniformly also over the truncations. Under (AF3) with $a<1/3$ one may take any positive $\eta<(1-3a)/(2(1+a))$.
 
 We prove the more general assertion and use (FD2) of 132 with $a=2/r$. The affine profile at a later time does not have the same law as at the start. We estimate its bias by comparing a maximum at time $2t$ to two at time $t$, and its centered fluctuation by comparing two stations at the same time.
 
@@ -98,7 +98,7 @@ $$
                                                 +\varepsilon(G+D).
 \tag{AF9}
 $$
-At stations $0,3R$ let $X(0),X(3R)$ denote the centered affine outputs at time $t$, with $R$ a positive integer. If both have maximizing starts within distance $R$ of the respective points $-tv,3R-tv$, their selected paths are vertex disjoint. Use a common rule for parents in the affine evolution, so that meeting implies identical ancestors from there back to the initial cut. Thus for $w>0$, $u\in\mathbb R$,
+At stations $0,3R$ let $X(0),X(3R)$ denote the centered affine outputs at time $t$, with $R$ a positive integer. If all their maximizing starts lie within distance $R$ of the respective points $-tv,3R-tv$, their selected paths are vertex disjoint. Use a common rule for parents in the affine evolution, so that meeting implies identical ancestors from there back to the initial cut. Thus for $w>0$, $u\in\mathbb R$,
 $$
  \mathbb P(X(0)>u+w)\le \mathbb P(X(0)>u)^2
        +C t^a R/w^2+2\,\mathbb P\big(\max_{z\in K_t(d)}|z-tv|>R\big).
@@ -152,7 +152,7 @@ $$
 $$
 All summands have mean zero and are pairwise orthogonal by conditioning on earlier layers, and at a given layer using independence of the weights there. At any one layer the sum of marking probabilities over the whole line is $\#J$ by spatial translation of the affine evolution. Therefore $\mathbb E Z^2\le C t U/h$.
 
-Choose $C_0$ large so that with probability at least $3/4$ both the terminal ancestor is in $J$ and $|A_t(d)-tb(d)|\le C_0 U$ by the first two estimates. Let $\phi$ clip the centered height about $tb(d)$ to $[-C_0 U-\Delta,C_0 U+\Delta]$. In the expectation of $\phi(A_t(d)-tb(d))Z$ resample just the tested weight in each term. The conditional covariance equals one half the expectation of the product of the two changes times the unchanged marking indicator. This product is nonnegative by monotonicity. On the specified event, select the maximizing path from the terminal. Every visited site with $W_z\le a_0$ is marked. If the independent new weight is at least $a_1$, the old path gives a gain of at least $\Delta$, preserved up to that amount in the clipped test. The threshold indicator increases by one. Summation and the path bound give for large $t$
+Choose $C_0$ large so that with probability at least $3/4$ both the terminal ancestor is in $J$ and $|A_t(d)-tb(d)|\le C_0 U$ by the first two estimates. Let $\phi$ be the function clipping its argument to $[-C_0 U-\Delta,C_0 U+\Delta]$. In the expectation of $\phi(A_t(d)-tb(d))Z$ resample just the tested weight in each term. The conditional covariance equals one half the expectation of the product of the two changes times the unchanged marking indicator. This product is nonnegative by monotonicity. On the specified event, select the maximizing path from the terminal. Every visited site with $W_z\le a_0$ is marked. If the independent new weight is at least $a_1$, the old path gives a gain of at least $\Delta$, preserved up to that amount in the clipped test. The threshold indicator increases by one. Summation and the path bound give for large $t$
 $$
           c t \le \mathbb E\big[\phi(A_t(d)-tb(d))Z\big]
                            \le C U\sqrt{t U/h}.
