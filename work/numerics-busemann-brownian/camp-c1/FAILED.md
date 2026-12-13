@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 14:29 UTC · The volume inequality alone need not give a small comparison slope
+
+In drafting 283 I used $k^\gamma l^{\beta-1}=o(1)$ uniformly for $l\ge n$ from the condition $(2+2\beta)(1+4\tau)+\tau<r\beta(1-\tau)$ alone. For $\beta$ very close to one, $\tau(\beta-1/2)/10$ can exceed $(1-\tau)(1-\beta)$ while meeting that condition. I also impose $\tau<1-\beta$. This leaves all the desired starting powers available.
+
+[Attempt record](results/283-affine-power-step/proof.md)
+
 ### 2026-12-13 14:22 UTC · Assigning the shorter comparison variance to the earlier time
 
 In the first draft of the block deletion lemma I assigned the subtracted variance in (BD1) to time $T$. The call expansion subtracts $M_0(h)$ and $M_0(y)$ together. The term from time $T$ cancels with the mixed square cross terms, leaving the variance for the shorter spatial length at time $T+n$. I corrected the statement and the iteration to keep the final time fixed. The time-changing bound has not been proved.

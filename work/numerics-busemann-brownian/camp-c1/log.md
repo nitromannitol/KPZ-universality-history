@@ -2334,3 +2334,25 @@ To transfer to stationary (Eβ') with $\beta'=\beta-\delta$, use 275 at the new 
 ## 2026-12-13 14:25 UTC · Amplification after clipping on a single width scale
 
 [282](results/282-clipped-scores/proof.md), [whole-proof check](results/282-clipped-scores/whole-proof-check.md), [manifest](checks/whole-proof-282.sha256). Clipping where the change probability is small on one tube gives arbitrary inverse powers for affine height tests at large threshold. The coupling of the two outputs at a fixed time needs only that same tube volume.
+
+## 2026-12-13 14:29 UTC · The volume inequality alone need not give a small comparison slope
+
+In drafting 283 I used $k^\gamma l^{\beta-1}=o(1)$ uniformly for $l\ge n$ from the condition $(2+2\beta)(1+4\tau)+\tau<r\beta(1-\tau)$ alone. For $\beta$ very close to one, $\tau(\beta-1/2)/10$ can exceed $(1-\tau)(1-\beta)$ while meeting that condition. I also impose $\tau<1-\beta$. This leaves all the desired starting powers available.
+
+[Attempt record](results/283-affine-power-step/proof.md)
+
+## 2026-12-13 14:29 UTC · A strict spatial power gain on affine slabs
+
+[283](results/283-affine-power-step/proof.md), [whole-proof check](results/283-affine-power-step/whole-proof-check.md), [manifest](checks/whole-proof-283.sha256). The clipped affine spatial second moment has a strict power gain under $(E_\beta)$ when $r\beta>2+2\beta$ and $\beta>1/2$. This transfers to a probability estimate at the two required outputs for the original law.
+
+## 2026-12-13 14:30 UTC · Improved spatial and shape powers for the full class
+
+[284](results/284-stationary-power-gain/proof.md), [whole-proof check](results/284-stationary-power-gain/whole-proof-check.md), [manifest](checks/whole-proof-284.sha256). On every compact of labels, the stationary moment above two and $\sqrt{kq_k}$ are now bounded by $C_\beta k^\beta$ for each $\beta>\max(1/2,2/(r-2))$. The shape derivative is locally Hölder below $\min(1/2,(r-4)/4)$.
+
+## 2026-12-13 14:32 UTC · Testing the direct spatial deletion
+
+For two affine profiles at the same age, one can use $h_i$ on the left, $h_{i+n}-nd$ on the right. This is the shift comparison in §1 of 152 for arbitrary $n$. The mixed boundary update still relabels disjoint independent portions of a weight layer. With affine initial data there are no endpoint corrections and the price integral gives exactly $(V_t(k+n)-V_t(k))/2$. In the positive drop calculation of 281 the left score uses the unshifted profile. Each loss at a price $\lambda$ lives in a disjoint gap interval $[r_1,r_2]$ below the full maximum $M$ of the two unmodified ordinary outputs. At a participating gap $r$ the unshifted right winner exceeds the shifted right profile by at least $r$ at its station. In addition, the price lies between the equalizing price and that price plus $r$. This suggests averaging that requirement at an age selected by the loss. The age depends on the profiles. I am looking for a way to use the ordinary continuation alone or the loss process to select that age with controllable bias.
+
+## 2026-12-13 14:35 UTC · Half-line test of the displaced identity
+
+In (RL7) of 262, $\operatorname{Cov}(J_0^d,Q_1)$ uses a functional of the right profile only. The formula (U2) gives a positive mass for terminals zero and the right half-line with offsets $G^e$, minus $q_1^d$. At fixed source and marks, sum over possible translates $i$ of terminal zero by mass transport. Every successful $i$ belongs to the left mark's descendant interval $A$, and the right-side supremum strictly to its right is reached via the right mark's interval $B$. The two intervals, when nonempty, are consecutive by planarity. Therefore the right mark beats all strictly farther right starts against the full continuation field on its own layer, since any path from there going through a station $\le i$ can cross the left optimum to $i$. This relates the success measure to a right record. Next inspect the exact counting formula, including the case where the left mark's continuation beats the right one globally.

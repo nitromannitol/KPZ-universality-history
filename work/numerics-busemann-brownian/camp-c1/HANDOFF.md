@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 14:30 UTC
+
+[284](results/284-stationary-power-gain/proof.md), [whole-proof check](results/284-stationary-power-gain/whole-proof-check.md), [manifest](checks/whole-proof-284.sha256). On every compact of labels, the stationary moment above two and $\sqrt{kq_k}$ are now bounded by $C_\beta k^\beta$ for each $\beta>\max(1/2,2/(r-2))$. The shape derivative is locally Hölder below $\min(1/2,(r-4)/4)$. Address the full tube clipping obstruction below six moments and the scale losses near the square root estimate. Seek a localized version of block deletion or a new forcing of velocity variation at scales with high positive tail intensity.
+
+## Live update · 2026-12-13 14:29 UTC
+
+[283](results/283-affine-power-step/proof.md), [whole-proof check](results/283-affine-power-step/whole-proof-check.md), [manifest](checks/whole-proof-283.sha256). The clipped affine spatial second moment has a strict power gain under $(E_\beta)$ when $r\beta>2+2\beta$ and $\beta>1/2$. This transfers to a probability estimate at the two required outputs for the original law. Use (AP3) at the two outer slopes near the one-sided stationary test, then absorb the longer stationary difference by 275. Iterate the improvement and re-evaluate the volume obstruction.
+
 ## Live update · 2026-12-13 14:25 UTC
 
 [282](results/282-clipped-scores/proof.md), [whole-proof check](results/282-clipped-scores/whole-proof-check.md), [manifest](checks/whole-proof-282.sha256). Clipping where the change probability is small on one tube gives arbitrary inverse powers for affine height tests at large threshold. The coupling of the two outputs at a fixed time needs only that same tube volume. Control all short affine increments of the clipped array using a slope band and the backwards comparison at each offending interval. Then apply 281 to bootstrap (Eβ) as in the plan logged at 14:23.
