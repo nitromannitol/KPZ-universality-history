@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 14:45 UTC
+
+[286](results/286-logarithmic-width/proof.md), [whole-proof check](results/286-logarithmic-width/whole-proof-check.md), [manifest](checks/whole-proof-286.sha256). A movable slope band needs only a logarithmic loss, and the clipped upper and lower score tests allow inverse-polynomial exceptional probabilities with a logarithmic threshold. The resulting stationary estimate is uniform in the scale function. Use (LW1)–(LW2) in an absorption with asymptotic scales $k^{2/(r-2)}\log^C k$ below six moments, $\sqrt k\exp(C\sqrt{\log k\log\log k})$ at six, and $\sqrt k\exp(C(\log\log k)^2)$ above six.
+
+## Live update · 2026-12-13 14:39 UTC
+
+[285](results/285-spatial-deletion/proof.md), [whole-proof check](results/285-spatial-deletion/whole-proof-check.md), [manifest](checks/whole-proof-285.sha256). The affine variance at fixed depth is nondecreasing in length. Its increments admit a bound involving only length-$n$ differences along ordinary maximizing paths at ages selected by losses, with no auxiliary time correction. Estimate the two gap integrals of (SD4) more precisely. Away from the preference boundary also test a short difference of the continuation, independent of the past at a fixed cut. Keep the selection of the cut explicit.
+
 ## Live update · 2026-12-13 14:30 UTC
 
 [284](results/284-stationary-power-gain/proof.md), [whole-proof check](results/284-stationary-power-gain/whole-proof-check.md), [manifest](checks/whole-proof-284.sha256). On every compact of labels, the stationary moment above two and $\sqrt{kq_k}$ are now bounded by $C_\beta k^\beta$ for each $\beta>\max(1/2,2/(r-2))$. The shape derivative is locally Hölder below $\min(1/2,(r-4)/4)$. Address the full tube clipping obstruction below six moments and the scale losses near the square root estimate. Seek a localized version of block deletion or a new forcing of velocity variation at scales with high positive tail intensity.

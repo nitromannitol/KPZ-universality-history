@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 14:36 UTC · Updating the record-adjusted height as a stationary arriving profile
+
+The field $H_i^d-R_i=-G_i^e-Q_i$ of 262 has the means for label $e$ and its differences are ordered above those of $H^d$. In an update at $i+1$, the record amount transferred to the right is $D_i=(n_i-Q_{i+1}-\bar n'_{i+1})^+$. To recover the same weights one needs $D_i=\min(n_i,K_i)$. For example $H_i-H_{i+1}=3$, $C'_i-C'_{i+1}=2$, $G_{i+1}=C'_{i+1}$ and $Q_{i+1}=1$ give $D_i=2$ and $K_i=4$. The recursions alone only give an inequality, and matching the two plane means does not prove an independent-past property. The numbers illustrate the algebra, without asserting those values occur for a specified law.
+
+[Attempt record](results/262-record-levels/proof.md)
+
 ### 2026-12-13 14:29 UTC · The volume inequality alone need not give a small comparison slope
 
 In drafting 283 I used $k^\gamma l^{\beta-1}=o(1)$ uniformly for $l\ge n$ from the condition $(2+2\beta)(1+4\tau)+\tau<r\beta(1-\tau)$ alone. For $\beta$ very close to one, $\tau(\beta-1/2)/10$ can exceed $(1-\tau)(1-\beta)$ while meeting that condition. I also impose $\tau<1-\beta$. This leaves all the desired starting powers available.

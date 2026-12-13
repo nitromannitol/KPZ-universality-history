@@ -2356,3 +2356,27 @@ For two affine profiles at the same age, one can use $h_i$ on the left, $h_{i+n}
 ## 2026-12-13 14:35 UTC · Half-line test of the displaced identity
 
 In (RL7) of 262, $\operatorname{Cov}(J_0^d,Q_1)$ uses a functional of the right profile only. The formula (U2) gives a positive mass for terminals zero and the right half-line with offsets $G^e$, minus $q_1^d$. At fixed source and marks, sum over possible translates $i$ of terminal zero by mass transport. Every successful $i$ belongs to the left mark's descendant interval $A$, and the right-side supremum strictly to its right is reached via the right mark's interval $B$. The two intervals, when nonempty, are consecutive by planarity. Therefore the right mark beats all strictly farther right starts against the full continuation field on its own layer, since any path from there going through a station $\le i$ can cross the left optimum to $i$. This relates the success measure to a right record. Next inspect the exact counting formula, including the case where the left mark's continuation beats the right one globally.
+
+## 2026-12-13 14:36 UTC · Updating the record-adjusted height as a stationary arriving profile
+
+The field $H_i^d-R_i=-G_i^e-Q_i$ of 262 has the means for label $e$ and its differences are ordered above those of $H^d$. In an update at $i+1$, the record amount transferred to the right is $D_i=(n_i-Q_{i+1}-\bar n'_{i+1})^+$. To recover the same weights one needs $D_i=\min(n_i,K_i)$. For example $H_i-H_{i+1}=3$, $C'_i-C'_{i+1}=2$, $G_{i+1}=C'_{i+1}$ and $Q_{i+1}=1$ give $D_i=2$ and $K_i=4$. The recursions alone only give an inequality, and matching the two plane means does not prove an independent-past property. The numbers illustrate the algebra, without asserting those values occur for a specified law.
+
+[Attempt record](results/262-record-levels/proof.md)
+
+## 2026-12-13 14:39 UTC · One spatial shift at fixed depth and the loss measure
+
+[285](results/285-spatial-deletion/proof.md), [whole-proof check](results/285-spatial-deletion/whole-proof-check.md), [manifest](checks/whole-proof-285.sha256). The affine variance at fixed depth is nondecreasing in length. Its increments admit a bound involving only length-$n$ differences along ordinary maximizing paths at ages selected by losses, with no auxiliary time correction.
+
+## 2026-12-13 14:43 UTC · Toward a near-square-root bound at more than six moments
+
+Replace (AP4) by a band selection with logarithmic loss. Split an interval contained between $d+s/16$ and $d+s/4$ into $C\log k$ small equal bins. If the fourfold neighbor enlargement of every inner bin has much larger mass, each admits a neighbor a bounded distance away with at least twice its mass. Start centrally and iterate to contradict the lower polynomial bound (AP1). Thus one can change the center slightly and use $h\gtrsim s/\log k$. For (CA2) use stretched exponential in $L^{1-\bar\beta}$ visible directly in the proof, allowing $L$ a power of $\log k$ rather than a power of $k$. The gains of 283 and 284 now apply to variable scales $A$ with an upper power near $1/2$ (a larger controlling exponent $5/6$ for ratios). At $r>6$ one can take $n=k^{1-\tau}$, $t\le k^{2+\epsilon}$ uniformly by (PG1) at a small $\epsilon$, with a volume saving for clipping at $\sqrt n$. The early estimates cost only a logarithmic power times $A(n)$ in the clipped variance estimate, so (SD1) at the final length costs $C(k/n) A(n)^2\log^P k$.
+
+Plan an absorption with $A_*(k)=\sqrt k\exp[C_*(\log\log(C+k))^2]$. Normalize by $G_N=\max(A_*,k^{5/6}/N)$ and denote the associated moment supremum by $B$. Use the known ordinary estimates at $A=C\min((1+B)G_N,\,k^{1/2+\epsilon})$ on the enlarged interval. This meets (VQ1) with upper ratio exponent $5/6$. The attempted stationary quantile threshold is $(1+\lambda B)G_N(k)$, with an additional polynomial cost in the slope margin for bounded lengths. Use (PG2) via width $W=k\log^D k$ large enough to fit the logarithmic band and planes. Then $\sqrt{k/n}G_N(n)/G_N(k)\le\log^{-P'}k$ for $C_*$ sufficiently large, giving the desired saving. A dyadic iteration of enlargements absorbs the longer stationary test. This should also work at any $r>5$ with a stronger lower spread assumption ensuring a volume saving at diffusive width.
+
+## 2026-12-13 14:45 UTC · An improvement criterion with logarithmic losses
+
+[286](results/286-logarithmic-width/proof.md), [whole-proof check](results/286-logarithmic-width/whole-proof-check.md), [manifest](checks/whole-proof-286.sha256). A movable slope band needs only a logarithmic loss, and the clipped upper and lower score tests allow inverse-polynomial exceptional probabilities with a logarithmic threshold. The resulting stationary estimate is uniform in the scale function.
+
+## 2026-12-13 14:45 UTC · Preservation through 286
+
+Verified all 2856 files from the 02:59 full archive and 551 new or changed files in [the incremental archive](preservation/C1-20261213-1445UTC-from-20261213-0259UTC.tar.gz), with [digest](preservation/C1-20261213-1445UTC-from-20261213-0259UTC.tar.gz.sha256) and [catalog](preservation/C1-20261213-1445UTC-from-20261213-0259UTC.files.sha256). Both the proofs and FAILED.md are included in the verified records.

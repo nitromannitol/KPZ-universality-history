@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 14:30 UTC
+# C1 checkpoint · 2026-12-13 14:45 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove the square root instance of (AA1) in [277](results/277-averaged-affine/proof.md) for arbitrary unbounded laws, (OT1) of [275](results/275-one-tail/proof.md), or a bypass. Either test implies (UM1), giving the joint Brownian theorem by [253](results/253-one-condition/proof.md).
 
-**Latest.** [284](results/284-stationary-power-gain/proof.md), [whole-proof check](results/284-stationary-power-gain/whole-proof-check.md), [manifest](checks/whole-proof-284.sha256). On every compact of labels, the stationary moment above two and $\sqrt{kq_k}$ are now bounded by $C_\beta k^\beta$ for each $\beta>\max(1/2,2/(r-2))$. The shape derivative is locally Hölder below $\min(1/2,(r-4)/4)$.
+**Latest.** [286](results/286-logarithmic-width/proof.md), [whole-proof check](results/286-logarithmic-width/whole-proof-check.md), [manifest](checks/whole-proof-286.sha256). A movable slope band needs only a logarithmic loss, and the clipped upper and lower score tests allow inverse-polynomial exceptional probabilities with a logarithmic threshold. The resulting stationary estimate is uniform in the scale function.
 
-**Next.** Address the full tube clipping obstruction below six moments and the scale losses near the square root estimate. Seek a localized version of block deletion or a new forcing of velocity variation at scales with high positive tail intensity.
+**Next.** Use (LW1)–(LW2) in an absorption with asymptotic scales $k^{2/(r-2)}\log^C k$ below six moments, $\sqrt k\exp(C\sqrt{\log k\log\log k})$ at six, and $\sqrt k\exp(C(\log\log k)^2)$ above six.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,10 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[285](results/285-spatial-deletion/proof.md), [whole-proof check](results/285-spatial-deletion/whole-proof-check.md), [manifest](checks/whole-proof-285.sha256). The affine variance at fixed depth is nondecreasing in length. Its increments admit a bound involving only length-$n$ differences along ordinary maximizing paths at ages selected by losses, with no auxiliary time correction.
+
+[284](results/284-stationary-power-gain/proof.md), [whole-proof check](results/284-stationary-power-gain/whole-proof-check.md), [manifest](checks/whole-proof-284.sha256). On every compact of labels, the stationary moment above two and $\sqrt{kq_k}$ are now bounded by $C_\beta k^\beta$ for each $\beta>\max(1/2,2/(r-2))$. The shape derivative is locally Hölder below $\min(1/2,(r-4)/4)$.
 
 [283](results/283-affine-power-step/proof.md), [whole-proof check](results/283-affine-power-step/whole-proof-check.md), [manifest](checks/whole-proof-283.sha256). The clipped affine spatial second moment has a strict power gain under $(E_\beta)$ when $r\beta>2+2\beta$ and $\beta>1/2$. This transfers to a probability estimate at the two required outputs for the original law.
 
