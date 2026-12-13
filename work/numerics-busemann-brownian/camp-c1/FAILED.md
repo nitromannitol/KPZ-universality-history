@@ -4,6 +4,10 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 03:19 UTC · Sign of the proposed two-tilt score penalty
+
+I first tried to make the term $t(b(a)-b(e))+(e-a)u_e$ negative by choosing a different tilt $a$ in the upper bound on the score at the second station. For $u_e\simeq-t v(e)$ this term is nonnegative by convexity of $b$. The useful extra separation is instead obtained by requiring the stationary optimizer to the right of the far-tilt optimizer, then testing both output values with the same nearer tilt, whose optimizing origin is farther left.
+
 ### 2026-12-13 03:15 UTC · Using the continuation gradient at the extreme input station
 
 I initially stated (Y11) for all $u$. The simultaneous continuation-gradient test works at the interior input stations only. At the extreme station there is no alternative predecessor in the cone, leaving the term $C_\eta u^{1-r+\eta}$, absorbable into the displayed single power only up to $T$. I restricted (Y11) and retained this integrable term in (Y12) for the whole range.

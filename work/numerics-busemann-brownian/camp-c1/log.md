@@ -1456,3 +1456,19 @@ Archive through 153 verified with 2311 files, SHA-256 7fdca513b10a2a2bc39808ecde
 ## 2026-12-13 03:15 UTC · Extreme input in 156
 
 I initially stated (Y11) for all $u$. The simultaneous continuation-gradient test works at the interior input stations only. At the extreme station there is no alternative predecessor in the cone, leaving the term $C_\eta u^{1-r+\eta}$, absorbable into the displayed single power only up to $T$. I restricted (Y11) and retained this integrable term in (Y12) for the whole range.
+
+## 2026-12-13 03:16 UTC · Young area
+
+[156](results/156-young/proof.md), [whole-proof check](results/156-young/whole-proof-check.md), [manifest](checks/whole-proof-156.sha256). For every $\alpha>1/(r-1)$, $q_k^{<T}\le C_\alpha T^\alpha$ and $|V_T^{\rm aff}(k)-V_T^{\rm aff}(k-1)|\le C_\alpha T^\alpha$. The integrated positive gain above the cutoff $B$ costs $C_\eta B^{2-r+\eta}$ at one age via (SE1). The three mixed maxima in (Y7) leave endpoint products. At the stationary older endpoint average the ordinary gradients over the duration and retain the separate extreme input cost.
+
+## 2026-12-13 03:19 UTC · Sign in the stationary comparison
+
+I first tried to make the term $t(b(a)-b(e))+(e-a)u_e$ negative by choosing a different tilt $a$ in the upper bound on the score at the second station. For $u_e\simeq-t v(e)$ this term is nonnegative by convexity of $b$. The useful extra separation is instead obtained by requiring the stationary optimizer to the right of the far-tilt optimizer, then testing both output values with the same nearer tilt, whose optimizing origin is farther left.
+
+## 2026-12-13 03:21 UTC · Affine deviations
+
+[157](results/157-affine-concentration/proof.md), [whole-proof check](results/157-affine-concentration/whole-proof-check.md), [manifest](checks/whole-proof-157.sha256). The slope exponent is now every order below $(r-4)/(2r)$ for $f'$ and the spread exponent any $\nu>2r/(r-4)$. At $D\ge 1+t m(d,h)$, (AC3) bounds the probability of an affine deviation from the plane above $cDh$ by $C(t^\alpha/(Dh^2))^{p/2}$ with $\alpha>1/(r-1)$ and $p>2$.
+
+## 2026-12-13 03:23 UTC · Stationary power
+
+[158](results/158-stationary-power/proof.md), [whole-proof check](results/158-stationary-power/whole-proof-check.md), [manifest](checks/whole-proof-158.sha256). For each $\beta>r/(2(r-2))$ some $p_1>2$ gives $\|Z_k\|_{p_1}\le C k^\beta$, $q_k\le C k^{2\beta-1}$ uniformly on slope compacts and large clips. Use two affine origins separated beyond the tested length, with the upper one for crossing and the lower one for an independent stationary anchor. The fixed-cutoff weak norm is absorbed uniformly.
