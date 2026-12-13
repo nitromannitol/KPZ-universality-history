@@ -44,3 +44,52 @@ $$
                         A=C_1(1+B_*)G_N
 $$
 on all lengths. This passes (VQ1)–(VQ2) on $J''$ for a fixed large $C_1\ge1$, by the dyadic maximum inequality (the cost ratio at each level is at most a constant times $2^{j(1/p-1/2)}$ at level $j$). The first inequality of (WR3) also holds with $A$ on the right. Since $A(n)\ge(n/k)^{\bar\beta}A(k)$, this gives the volume test of (LW1) in 286. Its last inequality follows from the second one of (WR3).
+
+Fix $P\ge\max(7,P_0)$, $0<\lambda<1$ so small that $2^P C_0\lambda<1/2$, and use for $d\in J'$ the threshold
+$$
+               u=(C_2 s^{-P}+\lambda B_*)G_N(k),\qquad C_2\ge1.
+$$
+We have $u\ge b_0 A(k)$ with $b_0=\lambda/C_1$. Set $\eta=\eta_0/2$. Whenever the hypotheses in 286 apply, (LW2) gives the positive-sign test $\mathbb P(Z_k^d>u)\le\eta_0$ on choosing $D$ large enough. In fact the dyadic maximum bound at length $m$ is $C B_*G_N(m)$ in $p$-norm, so the longer test in (LW2) costs at most
+$$
+            C\lambda^{-p}\sum_{j\ge0}(2^j D)^{-p(1-\bar\beta)}
+$$
+as in 284. This choice precedes $C_2$ and is uniform in $B_*$, including the immediate case $B_*=0$.
+
+For sufficiently large $k$ independent of $N,J,s$, if $A(k)>k^{11/12}$ or $u>k^{1-1/20}$, then $u\ge c k^{11/12}$ and the test follows from the moment at power $\bar\beta$. Otherwise when $k\ge s^{-20}$ and above a fixed cutoff, the slope margin from $J'$ to $J''$ suffices and all tests of 286 apply. To cover the remaining $k$ enlarge $C_2$ for the same Markov bound. Indeed if $k<s^{-20}$ then $k^{\bar\beta-1/2}\le s^{-20/3}\le s^{-P}$, and bounded lengths are covered by a constant. This proves (OT3) of 275 for every label in $J'$ and every length at the common threshold function.
+
+By (OT2), $B_N(J)\le C_3 s^{-P}+C_0\lambda B_N(J'')$. Starting at $I$ enlarge with $s=2^{-j-1}$ at step $j\ge0$. The iterates fit the working compact and have a finite upper bound at each fixed $N$. The geometric sum gives $B_N(I)\le C_4$ uniformly in $N$, proving the asserted single-increment bound on letting $N\to\infty$. Apply the same dyadic maximum inequality and $(k+1)q_k^d\le\mathbb E|Z_k^d|^2$ from 284 to finish the claim.
+
+## 2. Choosing the lengths
+
+Use $F(x)=x^{\beta_*}L_B(x)$ for large $x$. The logarithmic derivative with respect to $\log x$ is between $1/2$ and $\bar\beta$ for $x\ge x_0$ sufficiently large as $\beta_*<\bar\beta$ and the added term is positive tending to zero. Extend to $1\le x\le x_0$ by the matching multiple of $x^{1/2}$. This gives (VQ1).
+
+For $5<r<6$, choose $p_1>31/(\beta_*-1/2)$ and $B$ with
+$$
+                        B(r-2)>110+p_1r\bar\beta.
+$$
+Use $n=\lfloor k/\ell^{p_1}\rfloor$. Then $F(k)^{r-2}=k^2\ell^{B(r-2)}$, sufficient for the first test. The ratio of $F(k)$ to $\sqrt{k/n}F(n)$ is at least $(k/n)^{\beta_*-1/2}$, sufficient for the second.
+
+For $r=6$ put $y=\sqrt{\ell\log\ell}$, $n=\lfloor k\exp(-y)\rfloor$. The first inequality of (WR3) follows for large $k$ from $4B>6\bar\beta$, since $\log(k/n)=y+o(1)$. For the second,
+$$
+    \sqrt{\ell\log\ell}
+           -\sqrt{(\log n)\log\log n}
+                          =(\tfrac12+o(1))\log\ell .
+$$
+This follows by the mean value theorem since $y=o(\ell)$. Thus $B>64$ suffices for both.
+
+For $r>6$ choose $0<\tau<1/100$ with $2+r\bar\beta\tau<(r-2)/2$ and take $n=\lfloor k^{1-\tau}\rfloor$. This gives the first inequality of (WR3) for all sufficiently large $k$. The difference
+$$
+       (\log\ell)^2-(\log\log n)^2
+             =\big(2\log(1/(1-\tau))+o(1)\big)\log\ell
+$$
+gives the second one on taking $2B\log(1/(1-\tau))>31$. In all three cases $n\ge k^{99/100}$ eventually. This proves (WR1).
+
+## 3. Inversion
+
+On a compact containing the slopes of the desired direction interval with fixed margin use $A=C_5 F$, with $C_5\ge1$ sufficiently large by (WR1). By (VQ7) of 273, $m(d,A(w)/w)\ge c/A(w)^2$ for large real $w$. For small $s$ choose $A(w)^2=c/(2s)$. Then $w\le C/s$ and
+$$
+                w\ge c' s^{-1/(2\beta_*)} L_B(C/s)^{-1/\beta_*}
+$$
+by the formula for $F$. A pair of directions at distance at most $s$ has slope difference at most $2A(w)/w$ by taking the midpoint in slope, using strict order from [149](../149-strict/proof.md). This implies (WR2), increasing $B'$ to absorb the exponent $1/\beta_*$ and the fixed constant in the argument of $L_B$. $\square$
+
+In particular the rate above six moments is still larger asymptotically than every fixed logarithmic power times $\sqrt k$. This does not give (UM1).

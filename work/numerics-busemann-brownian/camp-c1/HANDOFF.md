@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 14:47 UTC
+
+[287](results/287-stationary-width-rates/proof.md), [whole-proof check](results/287-stationary-width-rates/whole-proof-check.md), [manifest](checks/whole-proof-287.sha256). The new spatial and shape estimates have explicit corrections. The spatial moment is bounded at scale $k^{2/(r-2)}\log^B k$ below six moments, $\sqrt k\exp(B\sqrt{\log k\log\log k})$ at six and $\sqrt k\exp(B(\log\log k)^2)$ above six. Study a direct restriction in (SD4) using the reverse continuation displacement at the same station. Seek a uniform bound on losses from a long gap when the moving preference cut is close to the ordinary winning path, or force regular contact scales at large stationary variance.
+
 ## Live update · 2026-12-13 14:45 UTC
 
 [286](results/286-logarithmic-width/proof.md), [whole-proof check](results/286-logarithmic-width/whole-proof-check.md), [manifest](checks/whole-proof-286.sha256). A movable slope band needs only a logarithmic loss, and the clipped upper and lower score tests allow inverse-polynomial exceptional probabilities with a logarithmic threshold. The resulting stationary estimate is uniform in the scale function. Use (LW1)–(LW2) in an absorption with asymptotic scales $k^{2/(r-2)}\log^C k$ below six moments, $\sqrt k\exp(C\sqrt{\log k\log\log k})$ at six, and $\sqrt k\exp(C(\log\log k)^2)$ above six.
