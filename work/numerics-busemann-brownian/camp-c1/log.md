@@ -1412,3 +1412,7 @@ In (AM6) with threshold ratio $L\asymp A_T/A_{T/n}$ the single-link coefficient 
 ## 2026-12-13 02:31 UTC · Strict concavity for the general-law goal
 
 [149](results/149-strict/proof.md), [whole-proof check](results/149-strict/whole-proof-check.md), [manifest](checks/whole-proof-149.sha256). Strict concavity is proved in the full class, including all high integer two-sided truncations with a common inverse logarithmic modulus for the contact velocity. Jensen on two stationary inputs and (B11) give the deficit floor (SC3). Inserting two independent short connections restricts the new midpoint to a grid of size $O(W/\rho)$, where $W=m(d,h^{1/8})$ and $\rho$ is the distance to the ends at width $w=m(d,h)$. The mean recursion (SC6), (SL1) and (SC3) force $w^2\le CW/\log(1/h)$ when $w\ge 1/\log(1/h)$. No upper diffusive bound is used.
+
+## 2026-12-13 02:44 UTC · A missing class of competitors
+
+The separate terminal maximizers in the distant-cut argument for 150 cannot by themselves rule out a near winner on the other side after mixing two input profiles. The common cone localization also holds for the actual mixed maxima, even for an adaptively chosen boundary. I use that stronger localization in (EL8).

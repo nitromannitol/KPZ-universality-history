@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 02:44 UTC · Using only the two separate maximizers in the distant-cut limit
+
+Even if both unmixed maximizers prefer zero, a mixed profile can reduce the left values by the fixed shift or use a lower input on that side. A right candidate losing narrowly before the change could then win. In (EL8) I localized the maximizers of the mixed problem as well, by the same uniform plane estimate over the whole cone. The simultaneous point-to-point limit gives the same preference at every such candidate.
+
+[Attempt record](results/150-extra-layers/proof.md)
+
 ### 2026-12-13 02:07 UTC · The original independent link recursion for a power tail
 
 In (AM6) with threshold ratio $L\asymp A_T/A_{T/n}$ the single-link coefficient can cost at least $n$ before comparing tail bounds. The available powers allow $L$ as small as order $n^{\xi/2}$, and $n L^{-r}$ need not contract. For a bounded number of small times a stretched exponential bound as in (AM7) also fails, since one large negative arriving weight at a prescribed endpoint can force an algebraic tail. I will use several spatially disjoint routes over the interior links.
