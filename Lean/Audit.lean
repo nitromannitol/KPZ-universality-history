@@ -33,19 +33,111 @@ run_cmd do
 #print axioms LPP.Shape.interior_of_conditionB
 #print axioms LPP.Shape.cost_lower
 #print axioms LPP.Shape.cost_convex
+#print axioms LPP.Shape.ae_uniform_shape
+#print axioms LPP.Shape.mean_uniform_shape
+#print axioms LPP.Shape.strict_plane
+#print axioms LPP.Shape.price_price
+#print axioms LPP.LowerTail.free_estimates
+#print axioms LPP.LowerTail.randomized_stopped_path
+#print axioms LPP.LowerTail.endpoint_cost_bound
+#print axioms LPP.LowerTail.ae_unique_free_piece
+#print axioms LPP.LowerTail.freeAbsMean_add
+#print axioms LPP.LowerTail.costScale_mul
+#print axioms LPP.LowerTail.escape_bound
+#print axioms LPP.LowerTail.widthAt_double
+#print axioms LPP.LowerTail.stationary_width_bound
+#print axioms LPP.LowerTail.markSum_second_moment
+#print axioms LPP.LowerTail.window_bound
+#print axioms LPP.LowerTail.freeAbsMean_sq_mul_width_lower
+#print axioms LPP.LowerTail.scale_bounds
+#print axioms LPP.LowerTail.median_cross
+#print axioms LPP.LowerTail.displacement_estimates
+#print axioms LPP.Disjoint.term_union_le
+#print axioms LPP.Disjoint.box_pair_list_le
+#print axioms LPP.Disjoint.multiBox_le_prod
+#print axioms LPP.Disjoint.RowTest.pair_union_le
+#print axioms LPP.Disjoint.RowTest.list_le
+#print axioms LPP.LowerTail.slab_count
+#print axioms LPP.LowerTail.slab_block_bound
+#print axioms LPP.LowerTail.interval_max
+#print axioms LPP.LowerTail.outer_connections
+#print axioms LPP.Tube.selected_connections
+#print axioms LPP.Tube.tube_maximum
+#print axioms LPP.Tube.wide_limit
+#print axioms LPP.Tube.FactorFamily.mean_list_le
+#print axioms LPP.Tube.successive_crossings
+#print axioms LPP.Tube.exists_tilt
+#print axioms LPP.Tube.uniform_deviation
+#print axioms LPP.Tube.endpoint_exp_le
+#print axioms LPP.Tube.band_bound
+#print axioms LPP.Tube.contact_estimates
+#print axioms LPP.Directional.stationary_maximal_horizontal
+#print axioms LPP.Directional.stationary_entrances
+#print axioms LPP.Directional.entryScore_eq_sup
+#print axioms LPP.Directional.uniform_scoreEnvelope
+#print axioms LPP.Directional.uniform_freeTerminal_tail
+#print axioms LPP.Directional.uniform_barrierControl
+#print axioms LPP.Directional.uniform_optScore_pair
+#print axioms LPP.Directional.decorrelation_bound
+#print axioms LPP.Directional.separated_mean
+#print axioms LPP.Directional.uniform_optScore_entryScore_L2
+#print axioms LPP.Directional.costScale_le_freeAbsMean_add_sqrt_width
+#print axioms LPP.Directional.free_mean_bound
+#print axioms LPP.Directional.scale_estimates
+#print axioms LPP.Directional.sublevel_estimates
+#print axioms LPP.Directional.cross_regular
+#print axioms LPP.Directional.simplex_regular
+#print axioms LPP.Directional.ordered_contacts
+#print axioms LPP.Directional.fiber_squeeze
+#print axioms LPP.Directional.stationary_limit
+#print axioms LPP.Directional.directional_field
+#print axioms LPP.Directional.busemann_exists
+#print axioms LPP.Profile.indep_pinned_future
+#print axioms LPP.Profile.pinned_W_future_preserving
+#print axioms LPP.Profile.update_preserving
+#print axioms LPP.Profile.integral_square
+#print axioms LPP.Profile.ancestor_of_lower
 #print axioms LPP.LowerTail.affineMax_cdf_logConcave_of_conditionB
 #print axioms LPP.LowerTail.affineMax_cdf_logConcave_of_exponential
 #print axioms LPP.LowerTail.freeValue_cdf_logConcave
 #print axioms LPP.Stationary.RecoveringLaw.slope_invariant
 #print axioms LPP.Stationary.RecoveringLaw.slope_linear
 #print axioms LPP.Stationary.RecoveringLaw.shape_le_slope
+#print axioms LPP.Stationary.profile_translates
+#print axioms LPP.Stationary.average_vertical
+#print axioms LPP.Stationary.TwoSites.ordered
+#print axioms LPP.Stationary.OrderedOutputs.crossing_comparison
+#print axioms LPP.Stationary.Segments.balance_pair
+#print axioms LPP.Stationary.Coupling.pair_join
+#print axioms LPP.Stationary.Coupling.after_step
+#print axioms LPP.Stationary.profile_vertical_tail
+#print axioms LPP.Stationary.stationary_of_comparison
+#print axioms LPP.Stationary.Coupling.one_row
+#print axioms LPP.Stationary.profileComparison
+#print axioms LPP.Stationary.vertical_tail_interval
+#print axioms LPP.Stationary.stationary_increments
+#print axioms LPP.Stationary.lemma_3_1
 #print axioms LPP.Overlap.trial_maximal
 #print axioms LPP.Variance.variance_rate
 #print axioms LPP.Landscape.field_tendsto
 #print axioms LPP.Landscape.diagonalScore_tendsto
 #print axioms LPP.Landscape.gue_of_tight_represented
+#print axioms LPP.Landscape.main_of_tight_represented
 
 -- Display the outstanding internal hypotheses as well as the axiom lists.
 #check LPP.Stationary.exists_recovering_limit
+#check LPP.Stationary.lemma_3_1
+#check LPP.LowerTail.scale_bounds
+#check LPP.LowerTail.randomized_stopped_path
+#check LPP.LowerTail.interval_max
+#check LPP.Tube.band_bound
+#check LPP.Tube.contact_estimates
+#check LPP.Directional.scale_estimates
+#check LPP.Directional.sublevel_estimates
+#check LPP.Directional.cross_regular
+#check LPP.Directional.simplex_regular
+#check LPP.Directional.directional_field
+#check LPP.Directional.busemann_exists
 #check LPP.Variance.variance_rate
 #check LPP.Landscape.gue_of_tight_represented
+#check LPP.Landscape.main_of_tight_represented
