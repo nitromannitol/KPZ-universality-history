@@ -1354,3 +1354,11 @@ The direct summation of (D9) from (UM7) fails for $1<q<2$, including the dyadic 
 ## 2026-12-13 01:22 UTC · Amplification
 
 [140](results/140-amplification/proof.md), [whole-proof check](results/140-amplification/whole-proof-check.md), [manifest](checks/whole-proof-140.sha256). With exponential tails, the spatial norm at one exponent above two suffices to get polynomial growth in every norm and all of the geometry in 96. I checked (AM6) from a simultaneous lower comparison in independent time intervals and the two-age ray recursion using all geodesics from the prescribed displaced input. Both proofs allow atoms. I am checking how this combines with the all-slope insertion estimate to extend the Brownian theorem.
+
+## 2026-12-13 01:27 UTC · Single-moment comparison
+
+[141](results/141-one-moment-theorem/proof.md), [my whole-proof check](results/141-one-moment-theorem/whole-proof-check.md) and [manifest](checks/whole-proof-141.sha256). Under an exponential weight moment and (UM1), all the requested conclusions hold locally. No (P14) needed. In particular all labels for (P6) and all shifted nonnegative (OM3) laws, including Weibull with shape above one. The finite comparison uses (OM5) proved by the two alternating proofs, with one-velocity truncation on the independent affine classes and original input at the earlier pin. The full goal remains open.
+
+## 2026-12-13 01:34 UTC · Low threshold occupation
+
+The spatial comparison under a fixed terminal price has a decreasing sequence of scores, but even the common coupling admits $D_t<1$ at every age for all $0<\lambda<1$ on a finite all-zero sample, with flat input and endpoints $0,1$. A probability estimate remains necessary.

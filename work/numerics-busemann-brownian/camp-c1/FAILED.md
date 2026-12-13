@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 01:34 UTC · Deterministic control of the number of low insertion thresholds
+
+Even under the common decreasing sequence (PG1), the event $D_t<1$ can hold at every layer across a price interval of length one. With flat input, endpoints $0,1$, zero offsets and all finite-cone weights and additional weights zero, at age $m$ and price $0<\lambda<1$ the left boundary is $-m$, with competing scores $0,\lambda$ at the adjacent sites. Then $D_t=\lambda$ and all gains vanish. This occurs with positive probability at every fixed depth for an admissible two-point law. The shared coupling makes the gains telescope but cannot by itself bound the occupation independently of depth.
+
+[Attempt record](results/142-price-gains/proof.md)
+
 ### 2026-12-13 01:16 UTC · Summing a crossing estimate using just its low moment
 
 In the one-moment reduction at (UM7) we get $1<q<p/2$, possibly arbitrarily close to one. The sixth-moment proof of (D9) in 95 cannot sum the expectations over crossing counts. Even using dyadic counts and (UM7) on the entire enlarged interval would give $n\,n^{-q(\gamma-1/2)}$ for losing the truncation at $n^\gamma$, which need not decay for any $\gamma<1$. Separate the single central height and the spatial maximum before the union, then use truncated disjoint tests.

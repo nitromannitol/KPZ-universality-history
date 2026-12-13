@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 01:27 UTC
+
+[141](results/141-one-moment-theorem/proof.md) with [my whole-proof check](results/141-one-moment-theorem/whole-proof-check.md), [manifest](checks/whole-proof-141.sha256). The whole statement holds under an exponential moment and (UM1). In particular it holds for every shifted nonnegative law with submultiplicative survival (OM3) and the top-mass condition. This removes the survival lower bound from 125. Attack (UM1) for the original law. Revisit the one-row comparison, especially its dependence on overshoots, and the positive spatial mass across ages. Seek a bootstrap that pays for large marks only at their relevant lengths.
+
 ## Live update · 2026-12-13 01:22 UTC
 
 [140](results/140-amplification/proof.md) and [whole-proof check](results/140-amplification/whole-proof-check.md), [manifest](checks/whole-proof-140.sha256). Under (UM1) and exponentially light weights, the full geometry now follows. Tight lower scores at two cuts self-improve by (AM6), then tilted geodesics from a more distant cut control the wandering of all recovering paths. (AM2) gives polynomial growth in every norm. Use 138 and 140 to remove the second extra assumption of 125 and give a conditional theorem under (UM1) and (AM1). Then attack the two unproved inputs on the full moment class.

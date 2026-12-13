@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 01:22 UTC
+# C1 checkpoint · 2026-12-13 01:27 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -8,13 +8,13 @@
 2. Prove joint convergence of $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$, $j=1,2$, to independent Brownian motions with rates $(1-v)D,vD$ and $0<D<\infty$ on $D([0,1],\mathbb R^2)$ at every fixed $v\in(0,1)$. A counterexample to the requested statement would also resolve the goal.
 3. Write the complete solution and whole-proof check in results/. The current results are partial for this goal. The earlier one-law task is complete. The original list is preserved below.
 
-**Current statement.** For the entire moment class [115](results/115-tail/proof.md) and [117](results/117-limits/proof.md) give one-edge moments above order four, point-to-point limits for every fixed interior direction using the cited differentiability theorem, and the spatial identity (U2). [137](results/137-insertion/proof.md) gives the insertion inequality and [138](results/138-bounded-theorem/proof.md) the resulting lower bounds and all requested conclusions for bounded support. [125](results/125-all-slopes/proof.md) gives another class with unbounded support under its two extra hypotheses. The general-law goal is open. Independent review pending.
+**Current statement.** For the entire moment class [115](results/115-tail/proof.md) and [117](results/117-limits/proof.md) give one-edge moments above order four, point-to-point limits for every fixed interior direction using the cited differentiability theorem, and the spatial identity (U2). [137](results/137-insertion/proof.md) gives the insertion inequality and [138](results/138-bounded-theorem/proof.md) the resulting lower bounds and all requested conclusions for bounded support. [141](results/141-one-moment-theorem/proof.md) gives the result also for the unbounded class (OM3) and conditionally under the two hypotheses in its Theorem 1. The general-law goal is open. Independent review pending.
 
-**First unsupported step.** (UM1) locally on labels remains open for general weights, as does the high-moment comparison when weights have only the given moment above five.
+**First unsupported step.** There is no locally uniform diffusive upper bound (UM1) yet for general weights, and the Brownian comparison beyond (UM1) still uses stronger tails. In particular the aggregate overshoot in (H9) may cost powers when the width is small.
 
-**Latest.** [140](results/140-amplification/proof.md) and [whole-proof check](results/140-amplification/whole-proof-check.md), [manifest](checks/whole-proof-140.sha256). Under (UM1) and exponentially light weights, the full geometry now follows. Tight lower scores at two cuts self-improve by (AM6), then tilted geodesics from a more distant cut control the wandering of all recovering paths. (AM2) gives polynomial growth in every norm.
+**Latest.** [141](results/141-one-moment-theorem/proof.md) with [my whole-proof check](results/141-one-moment-theorem/whole-proof-check.md), [manifest](checks/whole-proof-141.sha256). The whole statement holds under an exponential moment and (UM1). In particular it holds for every shifted nonnegative law with submultiplicative survival (OM3) and the top-mass condition. This removes the survival lower bound from 125.
 
-**Next.** Use 138 and 140 to remove the second extra assumption of 125 and give a conditional theorem under (UM1) and (AM1). Then attack the two unproved inputs on the full moment class.
+**Next.** Attack (UM1) for the original law. Revisit the one-row comparison, especially its dependence on overshoots, and the positive spatial mass across ages. Seek a bootstrap that pays for large marks only at their relevant lengths.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[140](results/140-amplification/proof.md) and [whole-proof check](results/140-amplification/whole-proof-check.md), [manifest](checks/whole-proof-140.sha256). Under (UM1) and exponentially light weights, the full geometry now follows. Tight lower scores at two cuts self-improve by (AM6), then tilted geodesics from a more distant cut control the wandering of all recovering paths. (AM2) gives polynomial growth in every norm.
 
 [139](results/139-one-moment/proof.md), [whole-proof check](results/139-one-moment/whole-proof-check.md), [manifest](checks/whole-proof-139.sha256). A **single** diffusive antidiagonal upper moment above two, locally uniform in slope, suffices for strict concavity, contact doubling and the scale powers. This conditional result allows the original moment assumption above five and includes zero. The direct low-moment crossing summation failed. (UM9) separates the single height from the spatial maximum and caps the crossing witnesses.
 
