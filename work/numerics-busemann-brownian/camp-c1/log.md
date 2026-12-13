@@ -1374,3 +1374,11 @@ In the fixed-cut bound of 143 the first $R$ claim fails at $k=1$ and the final c
 ## 2026-12-13 01:45 UTC · One ordinary array
 
 [143](results/143-ordinary-contacts/proof.md), [whole-proof check](results/143-ordinary-contacts/whole-proof-check.md), [manifest](checks/whole-proof-143.sha256). In a single ordinary array at all cuts use the preferred terminal boundary and promote the better of the two input heights onto both boundary candidates. The cost $D_t^0$ to make both competitive in (OC1) dominates the price integral as (OC3) with a weight-difference tail. Hence fourth-power expected occupation suffices for an upper variance bound. A later opportunity gives a near-optimal continuation from one of the two stations at every earlier accessible boundary by planar exchange (OC5). The fact that its starting side can vary remains to be addressed.
+
+## 2026-12-13 01:50 UTC · Relative occupation
+
+[144](results/144-relative-occupation/proof.md), [whole-proof check](results/144-relative-occupation/whole-proof-check.md), [manifest](checks/whole-proof-144.sha256). For any original law the bounded-test loop tends to zero by two separate stationary chains and a fixed-tilt bracket. A relative occupation estimate (RO2) of fourth-power growth with factor $1+q_k$ for the mass suffices for diffusive variance. The positive-exponent version uses the normalized price weight and the corresponding weighted mass, and supplies a diffusive moment above two. (RO8) uses the large-mark sign to absorb the unknown weighted mass in the upper estimate. Hypothesis (RO2) remains open.
+
+## 2026-12-13 01:53 UTC · Moving bonus
+
+The bonus $(B-D_t^0)^+$ can grow or shrink across a step already for flat input, price near one and adjacent terminals, since the earlier deficit is $|w_0-w_1-\lambda|$ and the last one $|\lambda|$. For the minimum of the actual two neighboring values $h_t(i)+g_t(i)$ there is also no deterministic sign. At price $-1$, terminal weights zero, input $0,2,0$ at $-1,0,1$ one step earlier, the earlier minimum is $-1$ and the later one is $1$. With two steps from flat input, weights $2,0,2$ at $-1,0,1$ on the middle layer, again final weights zero and price $-1$, the initial boundary is $-1$ with values $2,1$ and the middle one is $0$ with values $0,1$. This rules out the simple pathwise monotonicity argument.

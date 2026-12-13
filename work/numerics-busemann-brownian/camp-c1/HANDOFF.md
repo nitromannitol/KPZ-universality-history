@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 01:50 UTC
+
+[144](results/144-relative-occupation/proof.md), [whole-proof check](results/144-relative-occupation/whole-proof-check.md), [manifest](checks/whole-proof-144.sha256). A bounded-test deep loop vanishes for every original law without assuming a spread power. (RO2) allows the threshold occupation to cost a factor of the unknown weighted mass itself. The signed time density positive on the large marks has a small coefficient in (RO8), permitting absorption. (RO2) at any small positive exponent gives (UM1). Try to bound the occupation (RO2) by averaging over strips and moving along the price boundary. A power strictly below r−1 is enough, so can spend up to four powers on a single contact. Look also for a different upper comparison that handles the tail contribution without counting every near-contact.
+
 ## Live update · 2026-12-13 01:45 UTC
 
 [143](results/143-ordinary-contacts/proof.md), [whole-proof check](results/143-ordinary-contacts/whole-proof-check.md), [manifest](checks/whole-proof-143.sha256). The expected time and price volume (OC2) in one ordinary array controls the variance mass by (OC3). Fourth-power growth would suffice under the original moment hypothesis. The sharp one-cut length is $2R$. Any later low-deficit cut has a near-optimal connection from a member of every earlier boundary pair by (OC5). Control the older-cut part of (OC4) by a multiscale or reciprocal inequality using (OC5). Also seek a direct route to (UM1). No assumption on admissibility of (OC4) is justified yet.
