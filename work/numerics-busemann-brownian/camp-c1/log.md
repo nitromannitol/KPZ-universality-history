@@ -1294,3 +1294,15 @@ The loop of [132](results/132-finite-depth/proof.md) has either sign before clip
 ## 2026-12-13 00:12 UTC · Finite estimates checked
 
 [131](results/131-large-marks/proof.md) and [132](results/132-finite-depth/proof.md), with [checks 131](results/131-large-marks/whole-proof-check.md) and [132](results/132-finite-depth/whole-proof-check.md). The ordered range of gaps at fixed age bounds large marks through $R^{3+\beta}$ ages. Using $s=t^{1/r}$ in the loop gives (FD1) uniformly in the separation and the variance bound (FD2) from affine data. [Manifest](checks/whole-proof-132.sha256). The dependence on depth remains.
+
+## 2026-12-13 00:16 UTC · Restriction on spatial lifts
+
+For the two-point law on $-1,0$, consider in 121 the numerical threshold tests $U>-1$, $V>j$, $-1<V-U-B<0$ where $j=0,1,\ldots$ and $q-p=1$. In this region $K=0$ and only the two top samples can contribute to $T_B$. With $t=B-\alpha$ and $\delta=\alpha-\gamma$, the region has $0<t,\delta<1$ and $t+\delta<B-j$. Its area is $[b(B-j)-2b(B-j-1)+b(B-j-2)]/2$ for $b(z)=(z^+)^2$. The sum of these areas with weights $j+1$ is $B^2/2$. Thus a finite linear combination of nonnegative lifts with a nonnegative signed density integral on every one of these threshold tests would give $\sum_B c_B B^2\le0$. This prevents a positive zero-label coefficient by the proposed pointwise test. The test was stronger than the original statement, which averages random exterior data.
+
+## 2026-12-13 00:19 UTC · Extended time thresholds
+
+I allowed arbitrary integer thresholds on the two exterior comparisons and any unit interval for the relative mark, averaging $U_x$. [The numerical test](checks/shift-lp.py) found no positive margin for the hypothetical $a_*=1-2\theta-.04$ at $\theta=.05,.10,.20,.30,.45$ for the half steps in $[-2,3]$, even exempting cases $L\le-2,R\le-1$ and relative bin $-1$ or zero. At $\theta=.05,.25,.4$ the weak sign test maximizing just the coefficient on half steps in $[-4,4]$ also returned zero to numerical precision. No impossibility theorem follows. The tests lose information about the joint distribution of the thresholds.
+
+## 2026-12-13 00:25 UTC · Moment loss in the spread estimate
+
+In [133](results/133-affine/proof.md) the terminal test gives $c(th)^{1/3}\le t^\alpha/h+t h m(d,h)$. With $a=2/r$ from (FD2) one needs $\alpha>a$. For $5<r\le6$ the ratio of the first error to $(th)^{1/3}$ is $t^{\alpha-1/3}h^{-4/3}$, which cannot be made small for $t\ge1$ as $h\downarrow0$. The calculation gives the stated spread bound for $r>6$ only.

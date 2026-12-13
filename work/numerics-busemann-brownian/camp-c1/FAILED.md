@@ -4,6 +4,20 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 00:25 UTC · Absorbing the finite-depth error down to the fifth moment threshold
+
+In [133](results/133-affine/proof.md) the terminal test gives $c(th)^{1/3}\le t^\alpha/h+t h m(d,h)$. With $a=2/r$ from (FD2) one needs $\alpha>a$. For $5<r\le6$ the ratio of the first error to $(th)^{1/3}$ is $t^{\alpha-1/3}h^{-4/3}$, which cannot be made small for $t\ge1$ as $h\downarrow0$. The calculation gives the stated spread bound for $r>6$ only.
+
+### 2026-12-13 00:19 UTC · Expanding the numerical time shifts while allowing arbitrary integer thresholds
+
+I allowed arbitrary integer thresholds on the two exterior comparisons and any unit interval for the relative mark, averaging $U_x$. [The numerical test](checks/shift-lp.py) found no positive margin for the hypothetical $a_*=1-2\theta-.04$ at $\theta=.05,.10,.20,.30,.45$ for the half steps in $[-2,3]$, even exempting cases $L\le-2,R\le-1$ and relative bin $-1$ or zero. At $\theta=.05,.25,.4$ the weak sign test maximizing just the coefficient on half steps in $[-4,4]$ also returned zero to numerical precision. No impossibility theorem follows. The tests lose information about the joint distribution of the thresholds.
+
+### 2026-12-13 00:16 UTC · Combining positive spatial lifts against arbitrary threshold tests
+
+For the two-point law on $-1,0$, consider in 121 the numerical threshold tests $U>-1$, $V>j$, $-1<V-U-B<0$ where $j=0,1,\ldots$ and $q-p=1$. In this region $K=0$ and only the two top samples can contribute to $T_B$. With $t=B-\alpha$ and $\delta=\alpha-\gamma$, the region has $0<t,\delta<1$ and $t+\delta<B-j$. Its area is $[b(B-j)-2b(B-j-1)+b(B-j-2)]/2$ for $b(z)=(z^+)^2$. The sum of these areas with weights $j+1$ is $B^2/2$. Thus a finite linear combination of nonnegative lifts with a nonnegative signed density integral on every one of these threshold tests would give $\sum_B c_B B^2\le0$. This prevents a positive zero-label coefficient by the proposed pointwise test. The test was stronger than the original statement, which averages random exterior data.
+
+[Attempt record](results/121-lift/proof.md)
+
 ### 2026-12-13 00:12 UTC · A fixed sign for the unmodified time and space loop
 
 The commutation rectangle in (FD3) can have either orientation if a weight is below $-s$. At depth zero take flat input and $l=i+2$, with $W_{i+1}<-s<W_l$. Then $B_0=-P_iN_l>0$. The finite checks also include positive unmodified loops. In 132 I clipped the negative initial moves for the sign and bounded the cost separately in (FD7).
