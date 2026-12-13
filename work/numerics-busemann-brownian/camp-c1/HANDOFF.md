@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 09:44 UTC
+
+[223](results/223-path-witnesses/proof.md), [whole-proof check](results/223-path-witnesses/whole-proof-check.md), [manifest](checks/whole-proof-223.sha256). Lowering unused weights in tilted comparisons forces a witness on a path making a large excursion. A later site pays strictly more than half the log volume of its entire affected range. Thus (PW5) gives a surplus when both disjoint outgoing arms need witnesses, including overlap of the ranges that defeated the previous count. An earlier central peak by itself still costs only one volume factor. Force a further factor for an earlier peak by 219 on a later interval. Use one outgoing arm without witnesses and the absence of earlier central peaks to bound the entire ordinary meeting by tilted paths and (PL11). See [plan](checks/ordinary-pressure-plan.md).
+
+## Live update · 2026-12-13 09:39 UTC
+
+[222](results/222-paired-lower/proof.md), [whole-proof check](results/222-paired-lower/whole-proof-check.md), [manifest](checks/whole-proof-222.sha256). Under (UM1), (PL9) and (PL11) control lower links on arbitrary cuts for most near-age levels, with both endpoint weights omitted. The only negative-tail exclusion is a pair of nearby extreme sites. Upgrade 216 to witnesses on the actual path by lowering unused weights. Use one confined outgoing path and its bounded scores to constrain the whole meeting. Count two distinct later witnesses at half cost per lost level, and early single peaks with an independent disjoint-path test on the following annulus. (VD1) remains independent work.
+
 ## Live update · 2026-12-13 09:10 UTC
 
 [221](results/221-gap-pressure/proof.md), [whole-proof check](results/221-gap-pressure/whole-proof-check.md), [manifest](checks/whole-proof-221.sha256). The single-age price representation, the averaged input shift and tests strictly after an ordinary meeting give the weighted sum (GP1) under (UM1). A lower bound on the frequency of positive normalized gaps would now control the large-weight intensities across scales. Prove frequent positive gaps in the ordinary law without (VS1). Test charging whole intervals of poor geometry to a large site and a later disjoint-continuation event. Work on (VD1) independently.

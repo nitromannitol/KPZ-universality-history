@@ -1914,3 +1914,15 @@ Verified preservation/C1-20261213-0915UTC-from-20261213-0259UTC.tar.gz through 2
 The proposed counting bound still loses on overlapping far and central ranges even with two witnesses in the central range. For example measure scales by $\log_2 W$ in large units $L$. Take $m$ proportional to $h$ in the exponent calculation. The log volume has slope $5/2$. In the single-site upper bound a peak at spatial log radius $r$, height scale $r+f$ and time up to $2^{fL}T_{r-f}$ costs $3f$ in these units, with $5f/2$ for height and $f/2$ for time. The far range is $[r-f,r)$ and the central range $[r,r+f)$. Sites $(r,f)=(2,2),(3,1)$ cover $[0,3)$ by far ranges and $[3,4)$ doubly by central ranges. The summed cost 9 is below the volume demand 10. The strict loss persists with a small improvement to the height exponent. This refutes the summation of those bounds, without asserting that such peaks actually force failures.
 
 [Attempt record](results/217-volume-count/proof.md)
+
+## 2026-12-13 09:39 UTC · Arbitrary-time lower links with both endpoint weights omitted
+
+[222](results/222-paired-lower/proof.md), [whole-proof check](results/222-paired-lower/whole-proof-check.md), [manifest](checks/whole-proof-222.sha256). Under (UM1), (PL9) and (PL11) control lower links on arbitrary cuts for most near-age levels, with both endpoint weights omitted. The only negative-tail exclusion is a pair of nearby extreme sites.
+
+## 2026-12-13 09:41 UTC · Ordinary pressure plan
+
+I saved the [new plan](checks/ordinary-pressure-plan.md). It uses separate witnesses **on** the two disjoint arms, to avoid the overlapping-span failure at 09:24. A single earlier central peak may obstruct a test, but in that case disjoint continuations in later layers can supply a further probability factor. The file separates this plan from the proved records.
+
+## 2026-12-13 09:44 UTC · Two path witnesses with overlapping ranges
+
+[223](results/223-path-witnesses/proof.md), [whole-proof check](results/223-path-witnesses/whole-proof-check.md), [manifest](checks/whole-proof-223.sha256). Lowering unused weights in tilted comparisons forces a witness on a path making a large excursion. A later site pays strictly more than half the log volume of its entire affected range. Thus (PW5) gives a surplus when both disjoint outgoing arms need witnesses, including overlap of the ranges that defeated the previous count. An earlier central peak by itself still costs only one volume factor.
