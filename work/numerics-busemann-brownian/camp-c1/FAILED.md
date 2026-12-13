@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 14:58 UTC · Pointwise nonnegative comparison by mixing positive shifts for an upper bounded law
+
+I tested the compressed maximum using $P_i=y_{i+1}$ on the left plus a shift $s$, and $h_i$ on the right in the notation of 156. For an example set $h_i=0$, $k=1$, zero later layers, terminal price $-1$, and take an upper bounded law with top atom at zero of subcritical positive mass and unbounded negative tail. Write $c=W_0$, $W=W_1$ in the update of $h$ and condition on $c$ and the next left weight $U_0=0$. With one step left to expand, the new mixed maximum equals $\max(c+s,W+s,W-1)$, while the older one in expectation equals $\max(c+s,W'+s,W-1)$ with an independent $W'$. The older boundary stays since $U_0>W-1$. For $s\ge0$ the expectation difference is $-\mathbb E(W-1-\max(c+s,W'+s))^+$, strictly negative for $c<-s-1$, and otherwise nonpositive. Any probability mixture of these shifts with finite first moment retains a strict loss at some such $c$, even after averaging the two fresh weights $W,W'$. The argument cannot discard these terms at each conditional update. The example does not rule out a bound by summation, or averaging also over continuation and exterior data.
+
+[Attempt record](results/156-young/proof.md)
+
 ### 2026-12-13 14:36 UTC · Updating the record-adjusted height as a stationary arriving profile
 
 The field $H_i^d-R_i=-G_i^e-Q_i$ of 262 has the means for label $e$ and its differences are ordered above those of $H^d$. In an update at $i+1$, the record amount transferred to the right is $D_i=(n_i-Q_{i+1}-\bar n'_{i+1})^+$. To recover the same weights one needs $D_i=\min(n_i,K_i)$. For example $H_i-H_{i+1}=3$, $C'_i-C'_{i+1}=2$, $G_{i+1}=C'_{i+1}$ and $Q_{i+1}=1$ give $D_i=2$ and $K_i=4$. The recursions alone only give an inequality, and matching the two plane means does not prove an independent-past property. The numbers illustrate the algebra, without asserting those values occur for a specified law.

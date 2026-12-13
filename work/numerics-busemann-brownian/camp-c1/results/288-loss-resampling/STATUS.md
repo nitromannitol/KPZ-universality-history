@@ -1,0 +1,1 @@
+Author checked (LR3) for negative weights strictly on the specified side under the price and loss-level measure. The weight at the maximizing ancestor itself is outside this statement. Independent review pending.

@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 15:05 UTC
+
+[289](results/289-off-path-block/proof.md), [whole-proof check](results/289-off-path-block/whole-proof-check.md), [manifest](checks/whole-proof-289.sha256). Restoration extends to decreasing events on deterministic blocks strictly beside the selected history. In particular the negative detour error along a straight run of length at most $R^\gamma$, any $\gamma<2$, has summable mass on dyadic loss shells. Isolate the bias for a large value on the selected history. Look for a second comparison that uses the nonselected side of the same loss or moves the loss when a chosen high value is lowered.
+
+## Live update · 2026-12-13 15:01 UTC
+
+[288](results/288-loss-resampling/proof.md), [whole-proof check](results/288-loss-resampling/whole-proof-check.md), [manifest](checks/whole-proof-288.sha256). At a cut selected by the price and loss level, a low weight at any prescribed offset to the right of the selected past history obeys (LR3), with no time factor. Restoration still gives at most two possible sites after changing the level. The reflected version controls the other side. Use (LR3) and its ordered-change proof for many off-path weights. Study the signed compressed time comparison to separate errors caused by negative weights from those caused by large positive values on the maximizing path.
+
 ## Live update · 2026-12-13 14:47 UTC
 
 [287](results/287-stationary-width-rates/proof.md), [whole-proof check](results/287-stationary-width-rates/whole-proof-check.md), [manifest](checks/whole-proof-287.sha256). The new spatial and shape estimates have explicit corrections. The spatial moment is bounded at scale $k^{2/(r-2)}\log^B k$ below six moments, $\sqrt k\exp(B\sqrt{\log k\log\log k})$ at six and $\sqrt k\exp(B(\log\log k)^2)$ above six. Study a direct restriction in (SD4) using the reverse continuation displacement at the same station. Seek a uniform bound on losses from a long gap when the moving preference cut is close to the ordinary winning path, or force regular contact scales at large stationary variance.
