@@ -1,0 +1,1 @@
+Author checked conditional joint Brownian limit with positive finite diffusivity and (CB4) under (CB1), and the estimate (CB9) on several averages. The first hypothesis alone suffices when $r>6$. Independent review pending.

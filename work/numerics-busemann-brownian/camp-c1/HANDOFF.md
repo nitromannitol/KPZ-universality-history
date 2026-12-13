@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 07:10 UTC
+
+[205](results/205-local-drift/proof.md), [whole-proof check](results/205-local-drift/whole-proof-check.md), [manifest](checks/whole-proof-205.sha256). (LD1) gives positive Hölder curvature of $b$ and $m(d,h)\asymp h$ locally under (CB1). The derivative bound sums changes of the Brownian optimizer over doubling windows. This works with the finite-order tails. Return to the spatial upper bound and the volume bound. Identify what can be obtained by reducing the mass of one large vertex using successive length or cutoff scales, including a possible bootstrap from the bounded-law conclusions.
+
+## Live update · 2026-12-13 07:08 UTC
+
+[204](results/204-conditional-brownian/proof.md), [whole-proof check](results/204-conditional-brownian/whole-proof-check.md), [manifest](checks/whole-proof-204.sha256). (CB1) now implies the full joint Brownian conclusion, including positivity at zero and variance estimates, with only a finite weight moment $r>5$. For $r>6$ only the first hypothesis (UM1) is needed. (CB9) gives a power error on several smooth averages. Check the drift argument of 116 with the finite-order tails via a dyadic decomposition of the derivative of the Brownian variational objective. Then use the new reduction to attack the missing hypotheses, with (UM1) central.
+
+## Live update · 2026-12-13 07:06 UTC
+
+[203](results/203-terminal-window/proof.md), [whole-proof check](results/203-terminal-window/whole-proof-check.md), [manifest](checks/whole-proof-203.sha256). (TW1) extends (PR1) to terminal tests supported in a window of radius $k^{1+\epsilon_0}$. Order at two extreme terminals and a segment replacement on two fixed cuts avoid a loss from summing over all the intermediate terminals. Use (TW1) in the summed signed identity, with the short distances treated by total mass. Check tightness separately on both axes and positivity at slope zero. Then return to (UM1),(VS1).
+
 ## Live update · 2026-12-13 07:03 UTC
 
 [202](results/202-principal-reports/proof.md), [whole-proof check](results/202-principal-reports/whole-proof-check.md), [manifest](checks/whole-proof-202.sha256). (PR1) proves power convergence of $q_k$ and comparison on common bounded first report tests under (UM1),(VS1). The fine levels control the restricted displaced density. Compare ordinary and displaced terminal heights for all sites in a slightly enlarged terminal window, then compare ordinary fillings of the first box by the two fixed cuts in [the plan](checks/near-band-plan.md). Use this to finish the conditional Brownian theorem and return to the hypotheses.

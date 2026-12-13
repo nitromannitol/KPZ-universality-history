@@ -1750,3 +1750,21 @@ The notation cleanup at (LT3) used a JavaScript replacement string, which conver
 ## 2026-12-13 07:03 UTC · Comparison on the principal reports by growth with exponent close to one
 
 [202](results/202-principal-reports/proof.md), [whole-proof check](results/202-principal-reports/whole-proof-check.md), [manifest](checks/whole-proof-202.sha256). (PR1) proves power convergence of $q_k$ and comparison on common bounded first report tests under (UM1),(VS1). The fine levels control the restricted displaced density.
+
+## 2026-12-13 07:06 UTC · A terminal window at the first principal report
+
+[203](results/203-terminal-window/proof.md), [whole-proof check](results/203-terminal-window/whole-proof-check.md), [manifest](checks/whole-proof-203.sha256). (TW1) extends (PR1) to terminal tests supported in a window of radius $k^{1+\epsilon_0}$. Order at two extreme terminals and a segment replacement on two fixed cuts avoid a loss from summing over all the intermediate terminals.
+
+## 2026-12-13 07:08 UTC · Brownian theorem under (UM1),(VS1), including slope zero
+
+[204](results/204-conditional-brownian/proof.md), [whole-proof check](results/204-conditional-brownian/whole-proof-check.md), [manifest](checks/whole-proof-204.sha256). (CB1) now implies the full joint Brownian conclusion, including positivity at zero and variance estimates, with only a finite weight moment $r>5$. For $r>6$ only the first hypothesis (UM1) is needed. (CB9) gives a power error on several smooth averages.
+
+## 2026-12-13 07:09 UTC · Direct choice of drift cutoff in 116 with finite moments
+
+In (F8) the stationary profile tail now bounds the loss of restricting starting sites to $R W$ by $C R^{1-p/2}$ with $p$ only slightly above four. Using (F9) as stated with the bound of order $R^2$ for the third derivative, an increment $u=Ah$ requires $R^2 u\ll1$ and $R^{1-p/2}/u^2\ll1$ simultaneously. This does not follow in the available range of $p$. The old step of choosing an arbitrarily large tail exponent after $R=A^\beta$ is unjustified. I will use localization of changes of the maximizing location in computing derivative differences instead.
+
+[Attempt record](results/116-drift/proof.md)
+
+## 2026-12-13 07:10 UTC · Uniform derivative bounds from changes of the Brownian optimizer
+
+[205](results/205-local-drift/proof.md), [whole-proof check](results/205-local-drift/whole-proof-check.md), [manifest](checks/whole-proof-205.sha256). (LD1) gives positive Hölder curvature of $b$ and $m(d,h)\asymp h$ locally under (CB1). The derivative bound sums changes of the Brownian optimizer over doubling windows. This works with the finite-order tails.

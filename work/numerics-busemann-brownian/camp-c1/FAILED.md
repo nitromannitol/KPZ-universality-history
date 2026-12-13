@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 07:09 UTC · Direct choice of drift cutoff in 116 with finite moments
+
+In (F8) the stationary profile tail now bounds the loss of restricting starting sites to $R W$ by $C R^{1-p/2}$ with $p$ only slightly above four. Using (F9) as stated with the bound of order $R^2$ for the third derivative, an increment $u=Ah$ requires $R^2 u\ll1$ and $R^{1-p/2}/u^2\ll1$ simultaneously. This does not follow in the available range of $p$. The old step of choosing an arbitrarily large tail exponent after $R=A^\beta$ is unjustified. I will use localization of changes of the maximizing location in computing derivative differences instead.
+
+[Attempt record](results/116-drift/proof.md)
+
 ### 2026-12-13 06:46 UTC · Multiline formula in 196 passed a delimiter count after replacement
 
 The notation cleanup at (LT3) used a JavaScript replacement string, which converted both double-dollar delimiters to single dollars. The check for an even display count missed a pair. I preserved the original text and checksum file in checks/versions/196-display, corrected just those two delimiters, and rechecked the updated stage 196 checksum file before generating 197. The inequality and proof are unchanged.
