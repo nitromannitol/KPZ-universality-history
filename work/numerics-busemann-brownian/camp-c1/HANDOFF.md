@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 00:38 UTC
+
+[135](results/135-old-input/proof.md) with [my check](results/135-old-input/whole-proof-check.md) proves $q_k^{\ge T}\le C k T^{-\kappa}$, predictive decay and polynomial point covariance decay at every label for $r>6$, also under (OI1) at a single label for $r>5$. The initial motion is averaged over two stationary update chains. [Manifest](checks/whole-proof-135.sha256). Combine the power age cut with the finite-depth motion and compare over intermediate ages. Seek a uniform diffusive upper estimate for unbounded laws and revisit the zero-label lower estimates in 129.
+
 ## Live update · 2026-12-13 00:34 UTC
 
 [134](results/134-ordinary/proof.md) and [my check](results/134-ordinary/whole-proof-check.md) prove a square-wide ordinary passage error of order $\sqrt{n\log n}$ in every $p$-norm below $r$. The stationary first-norm estimate (SQ2) improves on linear growth by a power at almost every direction, and uniformly in every interior compact set for $r>6$. [Manifest](checks/whole-proof-134.sha256). Develop the averaged initial-boundary term in the area identity. Represent a spatial move as a difference of two time moves, and telescope each separately over a long stationary chain. Seek a power of the age in (U3).

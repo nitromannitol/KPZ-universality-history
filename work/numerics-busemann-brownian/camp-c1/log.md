@@ -1318,3 +1318,7 @@ The handoff passed the execution wrapper's size limit for the command carrying a
 ## 2026-12-13 00:34 UTC · Uniform ordinary error
 
 [134](results/134-ordinary/proof.md) with [check](results/134-ordinary/whole-proof-check.md). Symmetrization of independent weight copies and a conditional binary convex distance bound give (SQ1). The stationary first norms use a common target and exact centered means. I am trying to use the resulting power for the variation on a very old translated cut without having to pay the maximum of all unit increments in the cone. The verified archive at 00:27 contains the work through 133.
+
+## 2026-12-13 00:38 UTC · The old cut
+
+[135](results/135-old-input/proof.md) and [check](results/135-old-input/whole-proof-check.md), [manifest](checks/whole-proof-135.sha256). Adding one stationary layer before the old motion gives a lower bound using only a weight selected independently of that layer. For the upper bound each endpoint displacement can be averaged in its own chain for $T$ steps with the same operator. The chain sums telescope, while the affine bracket holds for all the inputs at once. This gives (OI2), a power at all labels for $r>6$, and (OI12)–(OI13) on prediction and point covariances. The moment and spread scope is in the proof.

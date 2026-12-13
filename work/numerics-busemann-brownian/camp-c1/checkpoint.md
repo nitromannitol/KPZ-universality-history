@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 00:34 UTC
+# C1 checkpoint · 2026-12-13 00:38 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -10,11 +10,11 @@
 
 **Current statement.** For the full class [115](results/115-tail/proof.md) and [117](results/117-limits/proof.md) give one-edge moments above order four, existence of the directional limits at each fixed interior direction using the cited differentiability theorem, and the exact signed antidiagonal identity. For bounded i.i.d. laws below criticality, [93](results/93-bounded/proof.md) gives $C^{1,1/2}_{\rm loc}$ shape and point-to-point limits at every fixed interior direction. [95](results/95-doubling/proof.md) rules out all nonhorizontal affine intervals. [116](results/116-drift/proof.md) gives $C^{2,\eta}$ shape with $f''<0$ away from zero slope. [114](results/114-oblique/proof.md) proves the joint Brownian theorem, with finite diffusivity $D(d)\ge d^2$ and a two-sided adjacent covariance power, at every nonzero difference label $d=f'(v)$. [My whole-proof check](results/114-oblique/whole-proof-check.md) includes the dependencies from 93–113. Independent review pending.
 
-**First unsupported step.** The term $t^\alpha/h$ in (AF1) cannot be absorbed by the present terminal estimate when $5<r\le6$. There is no all-age spatial variance upper bound for general laws. The uniform lower signs of 129 §1 are also open for general bounded weights.
+**First unsupported step.** The factor $k$ in (OI2) still allows a power loss in the full variance. For $5<r\le6$ even the derivative condition (OI1) is open at general labels. The zero-label ordinary inequalities in 129 §1 are open for general bounded weights.
 
-**Latest.** [134](results/134-ordinary/proof.md) and [my check](results/134-ordinary/whole-proof-check.md) prove a square-wide ordinary passage error of order $\sqrt{n\log n}$ in every $p$-norm below $r$. The stationary first-norm estimate (SQ2) improves on linear growth by a power at almost every direction, and uniformly in every interior compact set for $r>6$. [Manifest](checks/whole-proof-134.sha256).
+**Latest.** [135](results/135-old-input/proof.md) with [my check](results/135-old-input/whole-proof-check.md) proves $q_k^{\ge T}\le C k T^{-\kappa}$, predictive decay and polynomial point covariance decay at every label for $r>6$, also under (OI1) at a single label for $r>5$. The initial motion is averaged over two stationary update chains. [Manifest](checks/whole-proof-135.sha256).
 
-**Next.** Develop the averaged initial-boundary term in the area identity. Represent a spatial move as a difference of two time moves, and telescope each separately over a long stationary chain. Seek a power of the age in (U3).
+**Next.** Combine the power age cut with the finite-depth motion and compare over intermediate ages. Seek a uniform diffusive upper estimate for unbounded laws and revisit the zero-label lower estimates in 129.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[134](results/134-ordinary/proof.md) and [my check](results/134-ordinary/whole-proof-check.md) prove a square-wide ordinary passage error of order $\sqrt{n\log n}$ in every $p$-norm below $r$. The stationary first-norm estimate (SQ2) improves on linear growth by a power at almost every direction, and uniformly in every interior compact set for $r>6$. [Manifest](checks/whole-proof-134.sha256).
 
 [133](results/133-affine/proof.md) with [my check](results/133-affine/whole-proof-check.md) bounds the first norms of affine heights about shape, and of all maximizing displacements, in terms of the spread of contacts. For $r>6$ the derivative of the shape is locally Hölder for every positive exponent $<(r-6)/(2(r+2))$, uniformly in truncations. [Manifest](checks/whole-proof-133.sha256).
 
