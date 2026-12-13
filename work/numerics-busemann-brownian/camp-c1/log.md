@@ -1940,3 +1940,11 @@ In checking the restricted-path test of 224 I found the tentative citation of (C
 ## 2026-12-13 09:52 UTC · A capped upper estimate on all subpieces at most levels
 
 [225](results/225-capped-pieces/proof.md), [whole-proof check](results/225-capped-pieces/whole-proof-check.md), [manifest](checks/whole-proof-225.sha256). The score bound (TU2) gives a strict loss at transverse diameter of order $D W_j$ in tilted coordinates on all but a prescribed small fraction of levels. It applies to paths after capping at $H_0 D^{1-\epsilon} A_j$. The proof counts the full range of levels affected by each large site in the central time interval.
+
+## 2026-12-13 09:57 UTC · One free arm controls all three paths
+
+[226](results/226-free-geometry/proof.md), [whole-proof check](results/226-free-geometry/whole-proof-check.md), [manifest](checks/whole-proof-226.sha256). At a free ordinary level, two tilted comparisons and the internal lower connections give (FG1)–(FG3) outside a prescribed small loss. In particular the fine-box weights needed for the localized estimate of 224 are bounded. A positive fraction of the near-age band now has all three paths and the old prices controlled under (UM1) alone.
+
+## 2026-12-13 10:05 UTC · Exterior crossing for arbitrary ordinary redraws
+
+[227](results/227-exterior-crossing/proof.md), [whole-proof check](results/227-exterior-crossing/whole-proof-check.md), [manifest](checks/whole-proof-227.sha256). At the free scales, after arbitrary ordinary changes in a box, both geodesics between inner endpoints and those continuing to either terminal stay in a fixed enlargement through the top time. The enlargement factor is independent of the required frequency error. The proof compares rapid exterior crossings to longer tilted links and includes the last departure.
