@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-12 23:49 UTC
+# C1 checkpoint · 2026-12-13 00:04 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** The shape condition of 130 fails for upper probability $\theta\le1/50$. At a general bounded law the necessary replacement for the ordinary estimates in 129 §1 is open. Arbitrary polynomial tails still require an upper bound on long blocks.
 
-**Latest.** [130](results/130-three-shifts/proof.md) with [my check](results/130-three-shifts/whole-proof-check.md) gives strict curvature and the joint Brownian theorem including zero for two-point weights whenever $\max f_{0,1}<2\theta$, with upper probability $\theta<p_c$. This includes $\theta=1/2$ and the interval (T23). It uses (T25)–(T28) with three affine shifts and [129 §1](results/129-two-point/proof.md). [Manifest](checks/whole-proof-130.sha256).
+**Latest.** [FAILED.md](FAILED.md) now contains 209 entries including the recovered attempts. The local links check passed. [130](results/130-three-shifts/proof.md) and [my check](results/130-three-shifts/whole-proof-check.md) remain the latest proof for the two-point law.
 
-**Next.** Investigate another comparison between cells, or use the representation of the low and high terms to improve the lower bound. Address the long-block upper estimate for general laws. Keep FAILED.md current per Ahmed and backfill older attempts.
+**Next.** Investigate the upper estimate for long blocks with polynomial upper tails via the row area and one exceptional weight. Continue recording failed estimates as they occur. The zero-label issue in 129–130 remains open for arbitrary bounded weights.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[130](results/130-three-shifts/proof.md) with [my check](results/130-three-shifts/whole-proof-check.md) gives strict curvature and the joint Brownian theorem including zero for two-point weights whenever $\max f_{0,1}<2\theta$, with upper probability $\theta<p_c$. This includes $\theta=1/2$ and the interval (T23). It uses (T25)–(T28) with three affine shifts and [129 §1](results/129-two-point/proof.md). [Manifest](checks/whole-proof-130.sha256).
 
 [129](results/129-two-point/proof.md) with [my whole-proof check](results/129-two-point/whole-proof-check.md) proves the joint Brownian theorem and strictly signed Hölder curvature for **all** interior directions for a two-point law with $1/2<\theta<p_c$. Its §1 gives three sufficient ordinary estimates for bounded laws. [Manifest](checks/whole-proof-129.sha256).
 

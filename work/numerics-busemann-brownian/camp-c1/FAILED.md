@@ -314,3 +314,535 @@ The moving upper constraint gives a bound on the supremum of a density without c
 
 Uniform height closeness permits changes in every exact observed increment. The comparison in 82 therefore did not justify the required conditional expectations. [Attempt of 2026-12-12 15:26 UTC](log.md#L928)
 
+### Using a linear projection to bound (J1)
+
+Arbitrary observations can exploit nonlinear tests. Linear projection in 75 does not control them, while the synchronous coupling gives a small error only on much shorter output intervals. [Attempt of 2026-12-12 15:20 UTC](log.md#L922)
+
+### Summing over every possible active cluster
+
+A union bound destroys the uniform comparison in 80. The cluster must be recovered from the changed configuration. [Attempt of 2026-12-12 15:01 UTC](log.md#L910)
+
+### Deducing the needed sign from the odd part of the covariance
+
+The stationarity equation (AD2) controls the odd part only. Contributions with the same sign remain, and the nonnegative row kernel does not sign its difference in (R20). [Attempt of 2026-12-12 14:55 UTC](log.md#L904)
+
+### Comparing terminal fields directly at five slopes
+
+The pinned field can vary by order $\sqrt T$ in this comparison, too large for the range down to order $T^{1/3}$. The replacement of 79 uses the intermediate cost and fluctuations from a deterministic pin. [Attempt of 2026-12-12 14:40 UTC](log.md#L896)
+
+### Using Suna point-to-point covariances as stationary data
+
+The endpoint profiles have both endpoints counted, a near-diagonal direction and a deterministic curvature contribution. They do not directly test the all-length stationary Busemann sign at the chosen direction. [Attempt of 2026-12-12 14:15 UTC](log.md#L886)
+
+### Conditioning on the observed cell before using fresh weights
+
+Cell selection uses information from those same weights. Their product law is available before the success indicator, not conditional on the cell having been selected. [Attempt of 2026-12-12 13:56 UTC](log.md#L874)
+
+### Bounding the centered first norm by twice a mean deficit
+
+In the initial draft of 78 §6.5 the dominating score could have nonzero positive part. The corrected bound includes that part and is $2(e_k+d_k)=2A_k$. [Attempt of 2026-12-12 13:25 UTC](log.md#L866)
+
+### Using only the row mass bound for (B4)
+
+The covariance requires the signed term in (R20). Bounding each of the positive masses individually leaves their difference uncontrolled. [Attempt of 2026-12-12 13:10 UTC](log.md#L858)
+
+### Replacing the graph maximum by a constant in the row area
+
+The claimed substitution for $\max(h,x)$ fails when $h<c$ and $x<c$. The graph must keep its actual height. [Attempt of 2026-12-12 13:05 UTC](log.md#L854)
+
+### Counting records from the global width envelopes alone
+
+The two extremal powers do not ensure enough records in a band ending before twice its first index. Enlarging the band can invalidate the grid approximation of (H2). [Attempt of 2026-12-12 12:56 UTC](log.md#L850)
+
+### Repeating the same record selection through zero
+
+The exponent deteriorates after successive selections in (E11). This loses the uniform supply of records needed for comparison across zero mean difference. [Attempt of 2026-12-12 12:43 UTC](log.md#L846)
+
+### Comparing an ordinary split pointwise to a displaced split
+
+The construction can push both marked weights outside their unboosted support. The kernel in 63 then cannot dominate the modified law. [Attempt of 2026-12-12 12:43 UTC](log.md#L844)
+
+### Ignoring the partial translation in the characteristic function test
+
+Replacing the intermediate profile by its initial one drops the deterministic correction $d^2$. The Taylor calculation in 74 retains it. [Attempt of 2026-12-12 12:35 UTC](log.md#L840)
+
+### Using the variance projection rate for the stronger sign condition
+
+Even before accounting for the mass rate, the error in 74 is $O(n^{5/6}\log^P n)$. That rate does not imply (B4). [Attempt of 2026-12-12 12:35 UTC](log.md#L840)
+
+### Clipping the full likelihood ratio and treating it as a martingale
+
+Clipping destroys the conditional expectation identity. Singular outcomes can be lost. The retained measure in 73 uses a stopping test in the fine band. [Attempt of 2026-12-12 12:30 UTC](log.md#L836)
+
+### Treating the insertion as a change of only two weights
+
+The altered predecessor rule extends outside the box. Paths leaving the observed area can still see that rule, so 72 uses each full-array option for entry and exit comparisons. [Attempt of 2026-12-12 12:25 UTC](log.md#L832)
+
+### Conditioning directly on real differences at selected histories
+
+Point conditioning gives no common choice of null sets after many changes of the hidden data. The uniform proof used short equal bins. [Attempt of 2026-12-12 12:17 UTC](log.md#L828)
+
+### Fixing both endpoints in every short nonrecord annulus
+
+The available path bound did not give a lower estimate at the prescribed displacement on such annuli. In (H15) one endpoint can move and a larger reserved piece absorbs the drift. [Attempt of 2026-12-12 12:17 UTC](log.md#L828)
+
+### Putting the entire target discrepancy on the final short link
+
+The required central density range grows as the number of links increases. This makes the choice of penalties circular. The construction in 70 divides the discrepancy among earlier links. [Attempt of 2026-12-12 12:08 UTC](log.md#L824)
+
+### Using the square-root first moment at one prescribed width
+
+The logarithmic loss at the record can exceed the cost of the comparison of two inputs. The successful test uses an earlier spatial record. [Attempt of 2026-12-12 11:55 UTC](log.md#L816)
+
+### Freely summing over starting layers
+
+A union over all layers loses a factor of the duration. The latest qualifying start in (K3) leaves an independent prefix because its first weight was omitted. [Attempt of 2026-12-12 11:52 UTC](log.md#L812)
+
+### Transferring full-score densities to a restricted tube
+
+Exterior weights can change all the optimizers. A small exceptional probability alone also loses the Lebesgue factor for arbitrary test sets. In (K16) one layer supplies that factor on failure. [Attempt of 2026-12-12 11:52 UTC](log.md#L812)
+
+### Assuming all intermediate displacements are controlled
+
+The proposed centered path test assumed the conclusion that 66 needed to prove. Instead an earlier record and tilted paths propagate an excessive slope into the last band. [Attempt of 2026-12-12 11:42 UTC](log.md#L808)
+
+### Reading uniform power comparisons from a logarithmic envelope
+
+At short relative scales the logarithmic loss still depends on the base height. The nearby-label secant comparison of 60 also required an unavailable uniform doubling estimate. [Attempt of 2026-12-12 11:37 UTC](log.md#L804)
+
+### Pointwise comparison using a descending constant sweep
+
+Nearly equal old parents can block the right child. The displaced input then fails to represent the ordinary peak. The positive spatial lift in 64 took a different route. [Attempt of 2026-12-12 11:27 UTC](log.md#L800)
+
+### Replacing opportunity times by discrete service completions
+
+The staircase crossing can bias a whole vertex completion by its incidence and move the height at the edge. The required Palm step law no longer follows. [Attempt of 2026-12-12 11:20 UTC](log.md#L796)
+
+### Applying a deterministic estimate at a chosen upstream ancestor
+
+The random ancestor is selected through the same field. Conditioning on one integer at the end would lose the obtained power. In 62 the conditioning precedes the fixed-lag comparison. [Attempt of 2026-12-12 11:05 UTC](log.md#L792)
+
+### Comparing minimality outside the shared region
+
+A bounding path in an auxiliary extension sees different weights outside the common box. Its raw optimality cannot compare a path that left that box. [Attempt of 2026-12-12 10:58 UTC](log.md#L784)
+
+### Iterating the old growing lag to obtain a power
+
+The number of separated good observations would yield only $\exp(-c\log n/\log\log n)$, and conditioning on a selected history can cost a factor $\sqrt{w_i}$. The later proof fixes the lag. [Attempt of 2026-12-12 10:53 UTC](log.md#L780)
+
+### Extracting an immediate covariance power from 60
+
+The current relation used only qualitative mean ergodic convergence, and (18.16) provided a logarithmic estimate. A fixed-lag comparison was needed for a rate. [Attempt of 2026-12-12 10:45 UTC](log.md#L776)
+
+### Identifying the stationary process by assuming strict concavity first
+
+Using that identification to prove the needed scale estimates would be circular. In 60 only the horizontal recovering field enters before strict concavity. [Attempt of 2026-12-12 10:08 UTC](log.md#L740)
+
+### Presuming differentiability in the estimates for supporting labels
+
+Those estimates themselves are used to prove differentiability. The dependency order in 60 derives them from horizontal moments and recovery. [Attempt of 2026-12-12 09:59 UTC](log.md#L736)
+
+### Revealing the actual descendant before the hidden draw
+
+The descendant and adjusted integer are determined by the hidden filling. They cannot be prescribed at the earlier observation. The overlap proof exposes a full prefix only within the integral. [Attempt of 2026-12-12 09:55 UTC](log.md#L732)
+
+### Inserting an extra age cutoff inside an admitted cell
+
+The resulting success test may no longer be partitioned by the next observations. Also a bound after fixing all visible clocks would lack the required uniformity. [Attempt of 2026-12-12 09:44 UTC](log.md#L728)
+
+### Ignoring two-step rounding in inversion of the label
+
+The correction can reach $3/2$ of a label. One unit of allowance in that inversion is insufficient. [Attempt of 2026-12-12 09:12 UTC](log.md#L716)
+
+### Using an axis lower bound for an absolute centered moment
+
+The bound is one-sided and supplies no matching fluctuation estimate for the opposite sign. [Attempt of 2026-12-12 08:55 UTC](log.md#L712)
+
+### Shrinking a connecting interval while keeping a fixed displacement bound
+
+The same allowed deviation becomes large in the shorter units. The fixed-radius estimate does not apply, and the sum of the required per-piece losses can exceed the total gain. [Attempt of 2026-12-12 08:02 UTC](log.md#L708)
+
+### Applying a fresh-clock estimate inside a chosen tube
+
+The locations were selected using interior clocks. The resulting conditional law is not the product law used in the estimate. [Attempt of 2026-12-12 07:49 UTC](log.md#L704)
+
+### Union over all pairs of times inside a box
+
+At fixed normalized tolerance the number of pairs grows with the scale. A simultaneous path estimate is needed before selecting those times. [Attempt of 2026-12-12 07:42 UTC](log.md#L696)
+
+### Assuming consecutive lattice labels carry the same mass
+
+A priority change of one need not preserve the atom in (AR9). The adjustment in 50 records the integer at both ends of the comparison. [Attempt of 2026-12-12 07:37 UTC](log.md#L692)
+
+### Forcing two restricted negative-cost arms without controlling the rest
+
+An unrestricted competitor can avoid both tubes or leave a prescribed region early. A lower bound on success requires control of all competitors. [Attempt of 2026-12-12 07:25 UTC](log.md#L688)
+
+### Resampling both tube exteriors with a fixed error
+
+A single fixed failure probability cannot be compared to the probability of one lattice mass. In 49 I used the first successful replacement on a decreasing list of intervals. [Attempt of 2026-12-12 07:22 UTC](log.md#L684)
+
+### Dropping the upper cdf factor in the log secant
+
+The remaining lower cdf bound can lose a power of the target level. In (UN5) both factors are needed. [Attempt of 2026-12-12 07:22 UTC](log.md#L684)
+
+### Using a marginal lattice mass after conditioning on interior regularity
+
+The constraints on the interior may select the level itself. Moving a phase at a rare event can change its probability, and the marginal estimate alone does not bound the ratio. [Attempt of 2026-12-12 07:16 UTC](log.md#L680)
+
+### Inferring arbitrarily high reward from positive variance at one pair
+
+A nonconstant score can have a finite upper endpoint in fluctuation units. A favorable displacement also accumulates transverse drift under repetition. In 46 the two chosen displacements compensate the drift. [Attempt of 2026-12-12 07:13 UTC](log.md#L676)
+
+### Bounding the cost of a deleted column by its first moment
+
+Averaging that bound at the required levels yields a harmonic sum. In 47 long runs are instead charged to deviations of larger enclosing segments. [Attempt of 2026-12-12 07:11 UTC](log.md#L672)
+
+### Multiplying scaled near-tie probabilities on consecutive annuli
+
+One alternative can follow the other arm for many scales. A lower bound of one lattice unit does not give a fixed fraction of the fluctuation size. [Attempt of 2026-12-12 07:11 UTC](log.md#L670)
+
+### Ruling out a merger at a selected point by one separation in a fixed region
+
+The separation for two deterministic paths in 45 leaves a choice of nearby times and spatial locations after observing the paths. The merger argument needs comparisons around the selected source. [Attempt of 2026-12-12 07:02 UTC](log.md#L666)
+
+### Extending finite-word uniqueness directly to small excess paths
+
+A minimizing vector path cannot split and rejoin. Two paths allowed small excess need not inherit this constraint in a limit. In 44–45 I used separated choices and simultaneous short-interval control instead. [Attempt of 2026-12-12 06:59 UTC](log.md#L662)
+
+### Counting common positions on every cut in a disjoint-path estimate
+
+A time mesh costs its inverse step and the choices across several cuts can grow exponentially. The paired comparison in 43 avoids summing over these positions. [Attempt of 2026-12-12 06:52 UTC](log.md#L658)
+
+### Treating paired paths as independent-copy minimizers
+
+The comparison controls their total costs. Even when both are finite, neither need be minimal. A no-common-minimizer result does not cover the case of excess in both copies. [Attempt of 2026-12-12 06:52 UTC](log.md#L658)
+
+### Union over every pair of potentially hit tiles
+
+The plan loses an inverse mesh factor in the plane. Conditioning on a single word also neglects selection through that word. In 42 I used the longest increasing chain of marked pairs. [Attempt of 2026-12-12 06:38 UTC](log.md#L654)
+
+### Removing explicit priority to deduce decorrelation
+
+The intermediate state in 41 is sampled using survival and the old priority. Its multiplier can retain a macroscopic bias, and (PR7) grows quadratically with the width ratio. [Attempt of 2026-12-12 06:35 UTC](log.md#L650)
+
+### Independently initializing every exterior box
+
+The number of boxes covering two rays grows faster than the per-box error in (RA7) decays. In 40 I changed only the central tube, keeping the same exterior. [Attempt of 2026-12-12 06:27 UTC](log.md#L646)
+
+### Applying the upper exponential estimate to negative suffix weights
+
+The dual suffix increments have no required order in that direction. In (WO11) I changed the tilt and took leftward increments. [Attempt of 2026-12-12 06:16 UTC](log.md#L642)
+
+### Using ordinary separated-block mixing under long survival
+
+A split selected by much longer survival can carry a large conditional bias. An unconditional error for the two blocks does not bound the conditional law of its mark. [Attempt of 2026-12-12 06:16 UTC](log.md#L642)
+
+### Looking for a triple crossing by testing every terminal
+
+A bound at one fixed terminal loses a factor equal to the entire width when summed. The crossing location in (CE9) is selected before revealing the middle lower strip. [Attempt of 2026-12-12 05:59 UTC](log.md#L638)
+
+### Reading the ordered merger sign off the last ordinary step
+
+The ordered process uses blocked attempts absent from the ordinary path. An estimate on the difference of ages does not recover their signs. [Attempt of 2026-12-12 05:45 UTC](log.md#L634)
+
+### Inserting selected near ancestors into a deterministic small-interval bound
+
+The locations depend on the earlier state and order. The $O(n/d)$ possible windows cancel the $O(d/n)$ gain in (OR5). [Attempt of 2026-12-12 05:37 UTC](log.md#L630)
+
+### Keeping only the length recursion of a split
+
+The sum of the two child test values is symmetric under exchanging them. It loses their order, which is essential for the priority calculation. [Attempt of 2026-12-12 05:30 UTC](log.md#L626)
+
+### Identifying an altered service array with unchanged vertex weights
+
+Opportunities in that model are fixed in physical time. Changing a service can select different opportunities later, so the inferred vertex array is not the original one. [Attempt of 2026-12-12 05:16 UTC](log.md#L622)
+
+### Using an inverse slope map before proving strict concavity
+
+There may be several maximizing velocities. Assuming a function at this stage would insert a missing conclusion. The interval argument retains the whole contact set. [Attempt of 2026-12-12 05:10 UTC](log.md#L618)
+
+### Using a bounded-overshoot path split on unbounded weights
+
+The weight crossing a prescribed threshold can have arbitrarily large overshoot. A split at that vertex need not leave an affordable remainder. [Attempt of 2026-12-12 05:04 UTC](log.md#L614)
+
+### Bootstrapping at the original slope alone
+
+Each possible exit calls for a different tilted comparison. Without a quadratic upper gap the reverse implication to a lower scale is unsupported. [Attempt of 2026-12-12 04:56 UTC](log.md#L610)
+
+### Bounding individual backward contributions by a quarter of the mass
+
+The bound alone controls the variance but does not control how the contributions change with length or how they divide between orientations. [Attempt of 2026-12-12 04:49 UTC](log.md#L606)
+
+### Using trapezoid mass for a thin and a very long interval
+
+The mass does not bound the contribution of this asymmetric pair. A bound by the total clock count in the instantaneous current also loses the needed square root. [Attempt of 2026-12-12 04:49 UTC](log.md#L604)
+
+### Extending the one-bit spatial commutator sign to a block
+
+Already at displacement two, a local pattern with two opportunities gives the opposite sign after summing over initial clocks, at arbitrary positive rates. See (SF1). [Attempt of 2026-12-12 04:34 UTC](log.md#L600)
+
+### Reversing the stations at every threshold
+
+Some order comparisons in (MC8) fail after reversal. Discarding the negative physical times loses the lower variance estimate. Their negative count threshold must be used explicitly. [Attempt of 2026-12-12 04:28 UTC](log.md#L596)
+
+### Propagating the order from cumulative counts to their differences
+
+Two ordered cumulative processes can have increments in the opposite order. Individual trapezoids in (I2) can fall after another opportunity. [Attempt of 2026-12-12 04:18 UTC](log.md#L592)
+
+### Transferring the outgoing local limit to a diffusive stationary limit
+
+Local stationarity controls fixed windows only. There is no estimate uniform in the growing diffusive window from that convergence. [Attempt of 2026-12-12 04:18 UTC](log.md#L590)
+
+### Summing absolute values before projecting onto upper rows
+
+This loses the saving from separation. The existing rate also falls short of (B4), and the local sign does not pass through conditioning on the upper rows. [Attempt of 2026-12-12 04:11 UTC](log.md#L586)
+
+### Pushing the fixed tilt strip bound to the characteristic
+
+The comparison needs a strictly larger intermediate vertical mean. At the characteristic the required intermediate tilt is unavailable, and convergence near the axis has no uniform rate here. [Attempt of 2026-12-12 04:11 UTC](log.md#L584)
+
+### Inferring squared score bounds from total variation of posteriors
+
+Small total variation does not bound the squared score. Weak limits of vectors with bounded energy may also lose norm. The infinite observed ray determines its mean, obstructing reuse of a conditional mean across labels. [Attempt of 2026-12-12 04:00 UTC](log.md#L580)
+
+### Using dyadically tilted labels for entrance separation
+
+The widths at the new slopes can be comparable with the proposed contact shift. The comparison gives no uniform gain. The resulting worst-case adjacent sum can still have order $n$. [Attempt of 2026-12-12 03:54 UTC](log.md#L574)
+
+### Selecting a heavy point by repeated fixed subdivisions
+
+Interior buffers cost a power and a heavy point need not retain uniform mass in the required inner intervals. The successful upper estimate uses a local density bound and stops at the first halving. [Attempt of 2026-12-12 03:54 UTC](log.md#L572)
+
+### Forcing strict growth by repeating record events at all labels
+
+Their probability depends on the record exponent. At intermediate nonrecords different translated free maxima may have different deterministic limits after scaling, so the quantile lemma does not force growth. [Attempt of 2026-12-12 03:41 UTC](log.md#L568)
+
+### Inverting a spatial average for characteristic current
+
+The inverse still contains correlations between different times along the characteristic. A spatial limit at one time gives no identification of those terms. [Attempt of 2026-12-12 03:35 UTC](log.md#L560)
+
+### Revealing the middle cells last to fix the sign
+
+The winning prefixes determining the derivative orientation can depend on those same cells. The ordinary passage bound is not uniform over adaptive exits. [Attempt of 2026-12-12 03:35 UTC](log.md#L559)
+
+### Closing the running-minimum recursion on the positive gaps
+
+The recursion also uses negative parts, which cannot be recovered from the positive gaps. Adding a uniform to the penalty sequence can lower an increment below one, so the simplification cannot be iterated. [Attempt of 2026-12-12 03:24 UTC](log.md#L552)
+
+### Interchanging the finite-height and long-block limits in (CSb)
+
+Every fixed height cutoff misses the actual optimizer at heights of the order of the block length. The finite-row convergence does not give the desired growing-cutoff estimate. [Attempt of 2026-12-12 03:24 UTC](log.md#L546)
+
+### Amplifying rare positive scores by concatenation
+
+This gives only a logarithmic comparison at record widths. Large maxima over many starts can be caused by sparse high values with no analogous lower bound at a prescribed start. [Attempt of 2026-12-12 03:15 UTC](log.md#L541)
+
+### Averaging many profiles before the large tilt
+
+Propagation errors in the individual replicas need not be small relative to the displacement from the tilt. The average does not make the needed comparison in each replica. [Attempt of 2026-12-12 03:15 UTC](log.md#L541)
+
+### Using scalar currents in the phase algebra
+
+After subtracting a common scalar current the equations imply $c^2FED=-\alpha c DEF$, incompatible with strictly positive word weights in the proposed parameter range. This obstruction also covers singular matrices in that ansatz. [Attempt of 2026-12-12 03:03 UTC](log.md#L532)
+
+### Adding independent site jitter to an independent-increment walk
+
+Two new differences two sites apart share one jitter with opposite conditional monotonicities. In the nondegenerate unbounded-step example this makes their covariance strictly negative, incompatible with the proposed stationary law. [Attempt of 2026-12-12 02:51 UTC](log.md#L528)
+
+### Smoothing the signed identity by shifting affine input profiles
+
+The probability cost of shifting the random profiles was unjustified. In 22 I shifted the test by a broad compact bump instead. [Attempt of 2026-12-12 02:34 UTC](log.md#L522)
+
+### Applying a Gaussian variance bound across a short slab
+
+The derivative involves indicators of random displacement intervals. The approach needs a spectral bound on the slopes and lower curvature of an expected maximum that were unavailable. [Attempt of 2026-12-12 02:25 UTC](log.md#L516)
+
+### Summing unsigned threshold contributions
+
+The upper bound by a product of two fluctuation scales can still be linear at equal lengths. The negative common-start contribution has no proved compensation in this calculation. [Attempt of 2026-12-12 02:25 UTC](log.md#L514)
+
+### Bounding both signs of the stationary maximum from a fixed column
+
+The two propagation directions control the same sign. For the opposite maximum the argument would require many possible anchor columns. [Attempt of 2026-12-12 02:14 UTC](log.md#L510)
+
+### Propagating an isolated first-moment bound through a fixed slope loss
+
+Monotonicity gives an additional $2|a-b|n$ at the next label. Repeating a fixed loss in slope cannot control a long range of labels at the desired scale. [Attempt of 2026-12-12 01:52 UTC](log.md#L496)
+
+### Using a cyclic trace with scalar clock currents
+
+The mixed equations and the trace of $RF=FL$ force a sum of positive cycle weights to vanish. The calculation does not eliminate general currents without the scalar factorization. [Attempt of 2026-12-12 01:40 UTC](log.md#L492)
+
+### Splitting the shared vertex mark into private child marks
+
+One shared innovation affects both neighboring differences. The two output excesses would need simultaneous representations with independent halves even when one loses its dependence on the neighboring input. The proposed local rule did not supply them. [Attempt of 2026-12-12 01:40 UTC](log.md#L490)
+
+### Sending the noise correlation to one in the helper comparison
+
+The estimate for two noisy profiles loses its entire gain at correlation one, which is the value needed for two tests in a common array. [Attempt of 2026-12-12 01:40 UTC](log.md#L488)
+
+### Rounding exponential heights with independent phases
+
+The induced vertex weights need not be independent. Low density alone does not remove this dependence, and a sign for one rotation does not extend to overlapping rotations. [Attempt of 2026-12-12 01:16 UTC](log.md#L480)
+
+### Marking according to lower rows already visited
+
+The selection of previous marks through their preimages uses future weights. A mark depending on lower rows then loses the required orthogonality. [Attempt of 2026-12-12 01:16 UTC](log.md#L478)
+
+### Extracting a power from the terminal angle test alone
+
+The aperture in (L1) is fixed. Shrinking it spends the gain before controlling the tangent cost without a quantitative modulus at the contact. [Attempt of 2026-12-12 01:16 UTC](log.md#L476)
+
+### Choosing a fixed-start rank proportional to the entire width
+
+At the limiting exponent the ratio required to keep the rank gap small need not diverge. Moving to an earlier record may lose an unbounded width factor. [Attempt of 2026-12-12 00:25 UTC](log.md#L464)
+
+### Treating one-edge Poisson waiting times as fresh for two combined labels
+
+The common added wait would depend on the masses above the original service in both systems. A marginal Poisson description does not give independence from the joint future. [Attempt of 2026-12-12 00:09 UTC](log.md#L446)
+
+### Using the direct (HA15) bound at a square-root fluctuation scale
+
+The term $hE_0/N^2$ need not vanish with the original fixed start and top score. The later comparison reduced both errors. [Attempt of 2026-12-12 00:02 UTC](log.md#L428)
+
+### Explaining the whole covariance sign by the conditional sign
+
+At the limiting observation in (CE3) a covariance of two conditional predictors remains. It need not have the sign established after conditioning. [Attempt of 2026-12-11 23:56 UTC](log.md#L421)
+
+### Confining a connection across the pin to a single level
+
+A qualifying child need not witness the complete connection. Detours via later levels remain possible, so a local exchange obstruction is insufficient. [Attempt of 2026-12-11 23:41 UTC](log.md#L412)
+
+### Iterating the row discrepancy identity
+
+After the next conditioning the conditional means are no longer the same discrepancies. The two predictors have an uncontrolled covariance. [Attempt of 2026-12-11 23:39 UTC](log.md#L407)
+
+### Replacing products of conditional derivatives by their pointwise sign
+
+Two disjoint increments can have a nonpositive product of derivatives with respect to a weight, while averaging the two histories separately gives conditional derivatives with positive product. Separate centering also loses cancellation. [Attempt of 2026-12-11 23:32 UTC](log.md#L400)
+
+### Regenerating after every positive gap
+
+For the Bernoulli inverse queue, inversion from the output forces independence of positive size and the previous zero run with both geometric. The resulting ratio (RN6) is impossible. [Attempt of 2026-12-12 00:16 UTC](log.md#L458)
+
+### Full-support product law of the two inverse gaps
+
+The positive equations fix geometric tails. In the output equation at zero, after dividing by the common factor the remaining dependence on the total $k$ forces $r=q$, eliminating the intended nonintegrable example. [Attempt of 2026-12-12 00:09 UTC](log.md#L452)
+
+### Using an invertible clock matrix
+
+With $D$ invertible the formal current equations force $cFE=0$. This is incompatible with positive cylinder weights. Reflection has the same issue for $E$ invertible. [Attempt of 2026-12-12 00:09 UTC](log.md#L439)
+
+### Controlling the two predictors by a common conditional error
+
+The errors for the two predictors enter with opposing signs. A bound at separated directions does not give the missing estimate for equal directions. [Attempt of 2026-12-11 23:20 UTC](log.md#L386)
+
+### Extracting a covariance sign from independence across the middle path
+
+The two exterior laws factor after conditioning, but the conditional means still covary under the random middle data. The factorization alone does not sign that covariance. [Attempt of 2026-12-11 23:05 UTC](log.md#L362)
+
+### Bounding trapezoid counts by their absolute size
+
+The unsigned count bound grows like $mn$. The criterion requires a centered sum of smaller order than the linear scale. [Attempt of 2026-12-11 23:01 UTC](log.md#L355)
+
+### Using triple survival in place of the marginal derivative product
+
+The example with hitting probabilities $(1/2,1,1/2)$ has opposite adjacent differences even without simultaneous triple survival. The cited directed-family result also does not cover the needed classical three-start estimate. [Attempt of 2026-12-11 22:54 UTC](log.md#L348)
+
+### Comparing entrance columns by quadratic support at just one label
+
+A spacing estimate for two nearby slopes needs control of their widths as well. A support bound at the central direction gives no such uniformity. [Attempt of 2026-12-11 22:46 UTC](log.md#L333)
+
+### Resampling a service to force a busy index
+
+The conditional probability in the denominator may vanish when all the relevant partial sums are nonnegative. Moreover a busy branch does not sample the tested output derivative. [Attempt of 2026-12-11 22:41 UTC](log.md#L327)
+
+### A pointwise conditional lower bound for adjacent covariance
+
+At the actual uniform direction, conditioning on the whole upper row gives essential infimum $-n/12$ and unbounded essential supremum for each fixed pair of lengths. This contradicts the required uniform conditional sign estimate, while leaving (B4) open. [Attempt of 2026-12-11 22:36 UTC](log.md#L313)
+
+### Using the original exit law for an interpolated profile
+
+Interpolating two stationary upper profiles preserves stationarity of increments but gives no stationary LPP law with the original exit estimate. The deterministic comparison of alternating extrema avoids that assumption. [Attempt of 2026-12-11 22:19 UTC](log.md#L295)
+
+### Inferring the planar sign from a fixed-total cylinder
+
+The conserved total forces negative covariance somewhere on a cylinder. The proposed size correction is heuristic and the ring mean need not match the chosen planar direction. [Attempt of 2026-12-11 22:14 UTC](log.md#L285)
+
+### Controlling prediction norms by a lower spectral bound
+
+A lower bound alone supplies no decay estimate for the projection of a long block onto the observed past. [Attempt of 2026-12-11 22:06 UTC](log.md#L261)
+
+### Dropping the fresh slab correction as nonnegative
+
+For separations beyond the slab scale the correction can be negative by at least a logarithmic amount. The slab argument of 05 still leaves the covariance of the two predictors. [Attempt of 2026-12-11 22:04 UTC](log.md#L255)
+
+### Recovering all covariance terms by conservation
+
+The boundary telescoping identity bounds the antisymmetric cross terms only. The symmetric part and horizontal autocovariance are unconstrained by it. [Attempt of 2026-12-11 21:52 UTC](log.md#L218)
+
+### Treating integer parts as independent of the fractional marks
+
+The one-step conditional mean and the support constraint on the carry allow dependence on both adjacent fractions. They supply no factorization. [Attempt of 2026-12-11 21:52 UTC](log.md#L211)
+
+### A free replica swap at a matched vertex
+
+Two equal parent heights of one with child pairs $(-0.1,0.8)$ require opposite assignments of the high labels for the uniform support condition. Flipping one subtree breaks that condition. [Attempt of 2026-12-11 21:49 UTC](log.md#L201)
+
+### Iterating a relative log-concavity correction
+
+The desired input density includes a term with an upward derivative jump at a tie after reweighting. Smoothing by the noise at the output does not preserve the required corrected inequality. [Attempt of 2026-12-11 21:39 UTC](log.md#L167)
+
+### Using the batch Burke output as the vertex interdeparture gap
+
+The recursion uses $I_n=U_n+A_{n+1}$, not the used batch service $D_n$. The telescoping adjustment makes the next input non-Bernoulli, so the cited property cannot be iterated as proposed. [Attempt of 2026-12-11 21:39 UTC](log.md#L165)
+
+### Full monotone regression in the sparse service trial
+
+In the recorded sample the conditional fraction at the chosen threshold fell from 0.935 to 0.843 across adjacent bins. This is adverse numerical evidence only. [Attempt of 2026-12-11 21:22 UTC](log.md#L140)
+
+### Likelihood-ratio ordering of two terminal response laws
+
+In the height-three Bernoulli slab the determinant $19\cdot10-9\cdot22=-8$ is negative. The stronger order fails even with ordinary cumulative order. [Attempt of 2026-12-11 21:15 UTC](log.md#L116)
+
+### Log-concavity of every response profile
+
+With the recorded deterministic boundary and a height-four Bernoulli slab the response numerators begin with $410,64,10$. They violate $64^2\ge410\cdot10$. [Attempt of 2026-12-11 21:15 UTC](log.md#L111)
+
+### Stationary cylinder weights from local factors of length three
+
+Two orbits with the same cyclic counts through length three have different stationary cofactors for $r\ne q$. This excludes that cyclic product rule. [Attempt of 2026-12-11 20:58 UTC](log.md#L91)
+
+### A one-step dissipation estimate at every age
+
+At age zero $H_0=2$ and both $A_0,A_1$ vanish. No finite constant in $H_r\le C(A_{r+1}-A_r)$ works uniformly at this endpoint. [Attempt of 2026-12-11 20:53 UTC](log.md#L74)
+
+### Flooring a stationary exponential height with one common phase
+
+The fractional parts induce strictly positive covariance of the tested service exceedances. Bounded height error and commutation with the maximum therefore do not produce i.i.d. weights. [Attempt of 2026-12-11 20:46 UTC](log.md#L59)
+
+### A finite-rank joint corner law
+
+The functions of the vertical threshold for bounded horizontal stopping indices have bounded supports extending arbitrarily far. They cannot all lie in a finite-dimensional span of hidden states. [Attempt of 2026-12-11 20:42 UTC](log.md#L54)
+
+### Taking a passage comparison directly to duration of order $N^2$
+
+At displacement $N$ the deterministic gain then has order one, below the available $\sqrt{T\log T}$ error. Even a diffusive comparison of the two terms would be insufficient. [Attempt of 2026-12-11 20:41 UTC](log.md#L47)
+
+### Correcting geometric heights while requiring fresh weights independent of the entire coupled future
+
+Rounding the corrected service after each possible future phase must preserve the same geometric law. The resulting carry thresholds require gaps in the fractional support, precluding the proposed unrestricted correction. [Attempt of 2026-12-11 20:41 UTC](log.md#L45)
+
+### Inferring an all-length estimate from the subsequence variance bound
+
+The resonance example of R19 permits the requisite subsequence control while violating the intended extrapolation. Scale comparisons using the model are needed. [Attempt of 2026-12-11 20:37 UTC](log.md#L35)
+
+### Signed negative dependence of all down-right edge tests
+
+For bounded weights the two upper exceedances at a corner are disjoint and have positive probability. The covariance of the horizontal exceedance and the complementary vertical indicator is strictly positive. [Attempt of 2026-12-11 20:34 UTC](log.md#L30)
+
+### Using signs of gradients in a shared environment for a lower bound
+
+By planar order and suffix uniqueness the gradient dot product for the two successive differences is minus the count exclusive to the middle path. This sign is unfavorable and gives no upper bound on the size of the negative contribution. [Attempt of 2026-12-11 20:25 UTC](log.md#L11)
+

@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 00:04 UTC
+
+[FAILED.md](FAILED.md) now contains 209 entries including the recovered attempts. The local links check passed. [130](results/130-three-shifts/proof.md) and [my check](results/130-three-shifts/whole-proof-check.md) remain the latest proof for the two-point law. Investigate the upper estimate for long blocks with polynomial upper tails via the row area and one exceptional weight. Continue recording failed estimates as they occur. The zero-label issue in 129–130 remains open for arbitrary bounded weights.
+
 ## Live update · 2026-12-12 23:49 UTC
 
 [130](results/130-three-shifts/proof.md) with [my check](results/130-three-shifts/whole-proof-check.md) gives strict curvature and the joint Brownian theorem including zero for two-point weights whenever $\max f_{0,1}<2\theta$, with upper probability $\theta<p_c$. This includes $\theta=1/2$ and the interval (T23). It uses (T25)–(T28) with three affine shifts and [129 §1](results/129-two-point/proof.md). [Manifest](checks/whole-proof-130.sha256). Investigate another comparison between cells, or use the representation of the low and high terms to improve the lower bound. Address the long-block upper estimate for general laws. Keep FAILED.md current per Ahmed and backfill older attempts.
