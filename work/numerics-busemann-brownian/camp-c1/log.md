@@ -2120,3 +2120,15 @@ In the proof in [92](results/92-full/tex/rows.tex), a jump to $y_{r+1}=b+w$ supp
 ## 2026-12-13 11:46 UTC · A coalescence inequality without a characteristic height estimate
 
 [255](results/255-crossed-origins/proof.md), [whole-proof check](results/255-crossed-origins/whole-proof-check.md), [manifest](checks/whole-proof-255.sha256). If two stationary paths ending across a fixed gap meet with small loss, a rectangle of adjacent slope levels must have crossed. The collision rate bounds its expected area by $R t\Lambda$ for a gap $2R$. This controls meetings at all intervening cuts without a spatial maximum or any characteristic height estimate.
+
+## 2026-12-13 11:49 UTC · Conditional medians and common-input comparison
+
+[256](results/256-fresh-profiles/proof.md), [whole-proof check](results/256-fresh-profiles/whole-proof-check.md), [manifest](checks/whole-proof-256.sha256). The conditional product bound controls height around the input-dependent median. The same collision count and a transported good level then localize all the origins in two independent slabs relative to one another, when the input is common.
+
+## 2026-12-13 11:51 UTC · A log-free spread bound at the actual spatial quantile
+
+[257](results/257-spread-quantiles/proof.md), [whole-proof check](results/257-spread-quantiles/whole-proof-check.md), [manifest](checks/whole-proof-257.sha256). One large fixed spatial quantile at four labels and one length suffices for (SQ6). In particular local square-root quantiles alone imply $m(d,h)\ge c h^2$ and local $1/2$-Hölder continuity of the derivative, with no logarithm. The proof predicts predecessors separately from each earlier profile using fresh continuations.
+
+## 2026-12-13 11:54 UTC · Preservation
+
+Verified the [increment through 257](preservation/C1-20261213-1154UTC-from-20261213-0259UTC.tar.gz) relative to the 0259 full copy, including 435 new or changed files and 2740 checked reconstruction files.

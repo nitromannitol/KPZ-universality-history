@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 11:51 UTC
+
+[257](results/257-spread-quantiles/proof.md), [whole-proof check](results/257-spread-quantiles/whole-proof-check.md), [manifest](checks/whole-proof-257.sha256). One large fixed spatial quantile at four labels and one length suffices for (SQ6). In particular local square-root quantiles alone imply $m(d,h)\ge c h^2$ and local $1/2$-Hölder continuity of the derivative, with no logarithm. The proof predicts predecessors separately from each earlier profile using fresh continuations. Use the collision rate and common-input comparison to study absolute origin displacements, spatial quantiles, doubling and the contribution of large weights to the full variance. The open step remains (UM1) or a bypass.
+
+## Live update · 2026-12-13 11:49 UTC
+
+[256](results/256-fresh-profiles/proof.md), [whole-proof check](results/256-fresh-profiles/whole-proof-check.md), [manifest](checks/whole-proof-256.sha256). The conditional product bound controls height around the input-dependent median. The same collision count and a transported good level then localize all the origins in two independent slabs relative to one another, when the input is common. Predict each winning predecessor from an independent continuation at that cut. Use this prediction in the clipped weight test to prove a log-free spread bound, then examine the conditional means.
+
 ## Live update · 2026-12-13 11:46 UTC
 
 [255](results/255-crossed-origins/proof.md), [whole-proof check](results/255-crossed-origins/whole-proof-check.md), [manifest](checks/whole-proof-255.sha256). If two stationary paths ending across a fixed gap meet with small loss, a rectangle of adjacent slope levels must have crossed. The collision rate bounds its expected area by $R t\Lambda$ for a gap $2R$. This controls meetings at all intervening cuts without a spatial maximum or any characteristic height estimate. Use the meeting bound in the disjoint occurrence comparison conditional on the input profile. Separate the fresh fluctuation and the conditional mean and try to control their total contribution to the variance.
