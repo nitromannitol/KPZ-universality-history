@@ -4,6 +4,16 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 12:04 UTC · Deducing the decrease of the mass divided by distance for a clipped triangular pulse
+
+Clipping at a height gives the correct sign in the ordered integral, but consecutive masses of a pulse of half-width $L$ have ratio $(3L-3)/L$ by the overlap of its discrete gradients. This exceeds two for $L>3$. The mass divided by distance increases from one to two. A product Laplace component below will supply the missing mass at short distances.
+
+### 2026-12-13 11:57 UTC · Centering the two-slab origin estimate at the deterministic velocity
+
+The independent continuations in (FP2) share their initial profiles. For an origin $I$ and its independent continuation copy $I'$, bounds on $I-I'$ can measure concentration given the initial field while leaving the random conditional center uncontrolled. Even for a known mean this deduction fails for the simple variables $I=I'=\pm n$ measurable on the shared data with fair sign. In the proof of 256 the corresponding unknown is the absolute location of the input cell reached by a level near the final station. The good-cell test controls a length next to it only. The marking argument of 257 avoids any deterministic centering.
+
+[Attempt record](results/256-fresh-profiles/proof.md)
+
 ### 2026-12-13 11:40 UTC · Carrying the deficit rectangle just on the two heights in the row update
 
 In the proof in [92](results/92-full/tex/rows.tex), a jump to $y_{r+1}=b+w$ supplies area in the triangle $b<x<z<b+w$. I tried to pay for this area by lowering the right height at that one station while changing the left mark. In the row calculation $z$ is an input to the recursion for every subsequent station. If $h_{r+2}<z$, the output at $r+2$ is $z+W_{r+2}$, with derivative one in $z$. A correction changing only $y_{r+1}$ leaves this coordinate constant. With the identity continuation and the pair $r,r+2$ it gives zero for an area test that counts the whole triangle when $h_{r+2}\le b$. Allowing the entire affected interval to vary restores the one-layer term, but its next image can use two different columns strictly to the right of $r$, so I have no closed recursion on one pair.

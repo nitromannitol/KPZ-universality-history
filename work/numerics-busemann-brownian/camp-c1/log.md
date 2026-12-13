@@ -2132,3 +2132,13 @@ In the proof in [92](results/92-full/tex/rows.tex), a jump to $y_{r+1}=b+w$ supp
 ## 2026-12-13 11:54 UTC · Preservation
 
 Verified the [increment through 257](preservation/C1-20261213-1154UTC-from-20261213-0259UTC.tar.gz) relative to the 0259 full copy, including 435 new or changed files and 2740 checked reconstruction files.
+
+## 2026-12-13 11:57 UTC · Centering the two-slab origin estimate at the deterministic velocity
+
+The independent continuations in (FP2) share their initial profiles. For an origin $I$ and its independent continuation copy $I'$, bounds on $I-I'$ can measure concentration given the initial field while leaving the random conditional center uncontrolled. Even for a known mean this deduction fails for the simple variables $I=I'=\pm n$ measurable on the shared data with fair sign. In the proof of 256 the corresponding unknown is the absolute location of the input cell reached by a level near the final station. The good-cell test controls a length next to it only. The marking argument of 257 avoids any deterministic centering.
+
+[Attempt record](results/256-fresh-profiles/proof.md)
+
+## 2026-12-13 12:04 UTC · Deducing the decrease of the mass divided by distance for a clipped triangular pulse
+
+Clipping at a height gives the correct sign in the ordered integral, but consecutive masses of a pulse of half-width $L$ have ratio $(3L-3)/L$ by the overlap of its discrete gradients. This exceeds two for $L>3$. The mass divided by distance increases from one to two. A product Laplace component below will supply the missing mass at short distances.
