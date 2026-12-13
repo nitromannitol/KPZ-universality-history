@@ -1632,3 +1632,7 @@ For a positive peak at station $i$ of age $s<\tau$ use $b_{s+1}$ under that cond
 ## 2026-12-13 05:44 UTC · Three terminal sites
 
 [183](results/183-terminal-tail/proof.md), [whole-proof check](results/183-terminal-tail/whole-proof-check.md), [manifest](checks/whole-proof-183.sha256). Under (UM1) the successful measure of a terminal difference above $u$ times the square root of the full span of three sites is at most $C\log(2+\mathrm{span})u^{-(p-2)}$ for $p>4$. The product test in (U2) chooses a primitive so both displaced terms have the same sign.
+
+## 2026-12-13 05:46 UTC · Natural age and position
+
+[184](results/184-natural-position/proof.md), [whole-proof check](results/184-natural-position/whole-proof-check.md), [manifest](checks/whole-proof-184.sha256). Under (UM1), (NP2) now gives all of (N2) in 107, including both ages and spatial location, in both measures. (NP1) also controls every terminal arm. Upper scores use 182 strictly after the source, lower trials use disjoint strips and (FDen2), and a remote station forces a large gap at a deterministic terminal by crossing, handled by 183.

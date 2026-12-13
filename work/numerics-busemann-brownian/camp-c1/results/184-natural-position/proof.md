@@ -7,7 +7,7 @@ $$
  \begin{split}
    \nu_k\{T\le\tau<2T,\ \exists j,\ \exists\text{ terminal path to }j:
                       \max_{0\le t\le\tau}|i_t+vt-j|> L W_{2T}\}\\
-       \le C \log(2+k+T+L)L^{-c}+C_D T^2 L^{-D}
+       \le C_D \log(2+k+T+L)L^{-c}+C_D T^2 L^{-D}
  \end{split}                                                  \tag{NP1}
 $$
 for some $c>0$ and any fixed $D>0$. In particular the exponent $D$ is free in the second term only. We use only ordinary layers strictly later than the source for the comparisons of continuation scores.
