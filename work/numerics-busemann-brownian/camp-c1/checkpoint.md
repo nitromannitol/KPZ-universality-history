@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 02:13 UTC
+# C1 checkpoint · 2026-12-13 02:20 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** (RO2) of 144 is unproved in the full moment class. The upper moment (UM1) and extension of the Brownian comparison from (AM1) to ordinary finite moments are open.
 
-**Latest.** [146](results/146-confined-lower/proof.md), [whole-proof check](results/146-confined-lower/whole-proof-check.md), [manifest](checks/whole-proof-146.sha256). Under (UM1) alone in the original moment class the lower passage cost for all endpoint pairs in two prescribed windows has bounded $r$th moment even in a fixed strip. Its tail in that moment is bounded by a stretched exponential plus $C A_T^{-\tau}$ for any $\tau<r-2$. The outer links use one transverse covering, and the separated interior strips are independent before any union. [Archive through 145](preservation/C1-20261213-0210UTC.tar.gz) verified with 2279 files, SHA-256 f11187229904c4bdb4812f94527ab836f4d884a66ac430b6bf6ac627d0fc7a6a.
+**Latest.** [147](results/147-label-crossings/proof.md), [whole-proof check](results/147-label-crossings/whole-proof-check.md), [manifest](checks/whole-proof-147.sha256). Unconditionally, increments between labels are nonnegative conserved masses moving by zero or one. Their first meeting rate for two consecutive bands of length $h$ is $h[b(d-h)+b(d+h)-2b(d)]$ by stationarity of the mixed products. Every ordered pair in a gap of the middle label's stationary ancestors has met. This gives (LC5) and the neighboring weighted means (LC8)–(LC9), without (UM1).
 
-**Next.** Use (PP2) and (CL1) for score and ancestry tail estimates above order two. In particular test tilt comparisons against the width-dependent cost $T h m$. Keep track of power-exception estimates when $T W / A^r$ decays. The separate search for (UM1) by the relative criterion (RO2) remains important.
+**Next.** Test whether the crossing rate or the stationary weighted means can bound the spatial variance or force a quantitative contact spread without (UM1). A direct (LC5) argument needs a lower bound on mass in a skipped interval. Continue also with finite moment ancestry and localization estimates after 145–146.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[146](results/146-confined-lower/proof.md), [whole-proof check](results/146-confined-lower/whole-proof-check.md), [manifest](checks/whole-proof-146.sha256). Under (UM1) alone in the original moment class the lower passage cost for all endpoint pairs in two prescribed windows has bounded $r$th moment even in a fixed strip. Its tail in that moment is bounded by a stretched exponential plus $C A_T^{-\tau}$ for any $\tau<r-2$. The outer links use one transverse covering, and the separated interior strips are independent before any union. [Archive through 145](preservation/C1-20261213-0210UTC.tar.gz) verified with 2279 files, SHA-256 f11187229904c4bdb4812f94527ab836f4d884a66ac430b6bf6ac627d0fc7a6a.
 
 [145](results/145-power-passage/proof.md), [whole-proof check](results/145-power-passage/whole-proof-check.md), [manifest](checks/whole-proof-145.sha256). Under (UM1) without exponential tails, the upper weight bound (PP1) has inverse volume $1/(T W)$, and the score plus diameter penalty over arbitrary subpieces has tail power above three. The two-window refinement (PP7) and two tilted crossing paths give the lower estimate (PP3) for every pair of endpoints in prescribed cut windows, and the confinement error (PP4) has power $p/2>1$.
 

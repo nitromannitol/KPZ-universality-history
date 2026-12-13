@@ -1400,3 +1400,7 @@ In (AM6) with threshold ratio $L\asymp A_T/A_{T/n}$ the single-link coefficient 
 ## 2026-12-13 02:13 UTC · Finite-moment lower tails
 
 [146](results/146-confined-lower/proof.md), [whole-proof check](results/146-confined-lower/whole-proof-check.md), [manifest](checks/whole-proof-146.sha256). Under (UM1) alone in the original moment class the lower passage cost for all endpoint pairs in two prescribed windows has bounded $r$th moment even in a fixed strip. Its tail in that moment is bounded by a stretched exponential plus $C A_T^{-\tau}$ for any $\tau<r-2$. The outer links use one transverse covering, and the separated interior strips are independent before any union. [Archive through 145](preservation/C1-20261213-0210UTC.tar.gz) verified with 2279 files, SHA-256 f11187229904c4bdb4812f94527ab836f4d884a66ac430b6bf6ac627d0fc7a6a.
+
+## 2026-12-13 02:20 UTC · Ordered label increments
+
+[147](results/147-label-crossings/proof.md), [whole-proof check](results/147-label-crossings/whole-proof-check.md), [manifest](checks/whole-proof-147.sha256). Unconditionally, increments between labels are nonnegative conserved masses moving by zero or one. Their first meeting rate for two consecutive bands of length $h$ is $h[b(d-h)+b(d+h)-2b(d)]$ by stationarity of the mixed products. Every ordered pair in a gap of the middle label's stationary ancestors has met. This gives (LC5) and the neighboring weighted means (LC8)–(LC9), without (UM1).
