@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 08:30 UTC · Forcing a near contact to win by a steeper stationary left profile
+
+The best left-restricted score at the cut of age $m$ in the price experiment is nonincreasing with age if evaluated from any stationary profile at label $e>d$, pinned at the left terminal. Forcing a win near the right end of the left interval by this tilt has a cost. At a station $i=-v(d)m+O(1)$, the expectation of the difference of the two profiles pinned at the terminal is $-m[b(e)-b(d)+(e-d)v(d)]+O(1)$, strictly decreasing to $-\infty$ for each fixed $e>d$. A fixed bonus does not uniformly restore the contact. Repinning at the moving boundary does not keep the comparison monotone. The relative height $H^e-H^d$ there changes from one step to the next by minus the moving mass or by the staying mass of (SC5) in the forward orientation, with the choice depending on boundary motion.
+
+[Attempt record](results/208-slope-collisions/proof.md)
+
+### 2026-12-13 08:30 UTC · Dropping doubling in (VD5) while keeping the four fixed tilts
+
+The lower time check $T\ge T_0$ uses only inclusion of the middle interval. The upper width check needs $m(\ell,h)/m_1=O(1)$ when the natural radius at width $k$ is near $h$. A lower power for every interval does not give that. For instance a decreasing continuous velocity with speed density $|x|^2$ on the negative side of zero and $1$ on the positive side has a cubic lower mass bound on a small compact but the ratio diverges at $d=-2h,\ell=d+3h$. This is a test of the implications for measures, not an asserted LPP velocity. Increasing the comparison time alone makes the affine height bound larger.
+
+[Attempt record](results/215-variance-doubling/proof.md)
+
 ### 2026-12-13 08:16 UTC · Bounding a running maximum by summing the shift formula
 
 In (U2) test the increment at $i$ against the maximum of the centered profile before $i$, relative to the initial pin. The derivative selects a maximizing station $l<i$ under the displaced measure. On a left winner interval of length $a$ and a right one of length $b$, the count of pairs at any fixed lag is at most $\min(a,b)$. A running maximum may select the same $l$ throughout the right interval, charging $b$ positions even for $a=1$. Thus a bound on each fixed-lag $q_k$ does not directly control the sum at selected lags by this counting argument.
