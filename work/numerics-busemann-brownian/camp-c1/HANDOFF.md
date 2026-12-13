@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 08:22 UTC
+
+[215](results/215-variance-doubling/proof.md), [whole-proof check](results/215-variance-doubling/whole-proof-check.md), [manifest](checks/whole-proof-215.sha256). (UM1) is equivalent to (VD1), namely $V_d(k)\le C k$ and $m(d,2h)\le C m(d,h)$ locally uniformly. The sublinear-threshold estimate (VD2) holds unconditionally. The converse in this criterion uses 213–214 and a repeated exponent improvement with summable losses of label margin. Try to obtain doubling directly from linear variance or remove doubling from the moment argument. Also attack the uniform boundedness of $q_k$ through either the signed identity or the separated label covariances.
+
+## Live update · 2026-12-13 08:20 UTC
+
+[214](results/214-affine-scales/proof.md), [whole-proof check](results/214-affine-scales/whole-proof-check.md), [manifest](checks/whole-proof-214.sha256). The confined lower costs and centered affine heights cost $C s^{-\nu-1} A_T$ in $L^{5/2}$ under 213. The induction has a base uniform over both the label margin $s$ and the input constant $B$. Use the two affine origins for thresholds between $C B k^\beta$ and $c s k$. Control larger thresholds by ordinary slope tests. Interpolate between a spatial $p$-moment and a putative linear variance bound to reduce the power repeatedly.
+
+## Live update · 2026-12-13 08:19 UTC
+
+[213](results/213-enlarged-scales/proof.md), [whole-proof check](results/213-enlarged-scales/whole-proof-check.md), [manifest](checks/whole-proof-213.sha256). Under doubling (ES1) and $\|Z_k\|_p\le B k^\beta$ locally, $p(1-\beta)>1$, the enlarged scales $A=B W^\beta$, $T=W/m(d,A/W)$ have a uniform upper tail of exponent $8/3$ and lower confinement error with exponent above one. This includes the dependence on shrinking label margins and growing $B$. Use the separated routes of 146 to obtain a common affine $5/2$ moment on these scales, then use the two tilted origins to improve the spatial exponent by interpolation with linear variance.
+
 ## Live update · 2026-12-13 08:02 UTC
 
 [212](results/212-orthogonal-strips/proof.md), [whole-proof check](results/212-orthogonal-strips/whole-proof-check.md), [manifest](checks/whole-proof-212.sha256). Orthogonal tests on separated time scales give $R_h/R_T\le C(h/T)^\eta$ for $R_T=A_T^4/T$ under (UM1). Hence $m(d,u)\ge c u^{2-\delta}$ with some locally uniform $\delta>0$. This removes the volume hypothesis even at a finite sixth moment under (UM1), and below six where $r>6-\delta$. Look for a stronger scale comparison from temporal tests or from a tilt coupling. Work in parallel conceptually on the bounded deficit in 211 and on the need for a moment above two.

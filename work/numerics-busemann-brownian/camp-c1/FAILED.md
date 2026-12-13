@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 08:16 UTC · Bounding a running maximum by summing the shift formula
+
+In (U2) test the increment at $i$ against the maximum of the centered profile before $i$, relative to the initial pin. The derivative selects a maximizing station $l<i$ under the displaced measure. On a left winner interval of length $a$ and a right one of length $b$, the count of pairs at any fixed lag is at most $\min(a,b)$. A running maximum may select the same $l$ throughout the right interval, charging $b$ positions even for $a=1$. Thus a bound on each fixed-lag $q_k$ does not directly control the sum at selected lags by this counting argument.
+
+[Attempt record](results/94-rectangles/proof.md)
+
 ### 2026-12-13 08:15 UTC · Using just the second moment in the two-window proof
 
 At exponent two the dyadic maximum estimate (UM3) costs $O(\sqrt k)$ at each depth, hence this proof loses a logarithm. Even if the maximal estimate held, the location error of (UM6) at $R\asymp u/h$ yields only the bound $C/(hu)$, whose integral diverges at infinity. The centering and first moment step for (UM4) does not follow.

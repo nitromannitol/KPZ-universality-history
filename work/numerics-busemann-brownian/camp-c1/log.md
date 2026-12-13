@@ -1818,3 +1818,25 @@ For $I=(a,b]$ use the level measure of 209. At time zero let $G=H_1^b-u-H_0^a$. 
 At exponent two the dyadic maximum estimate (UM3) costs $O(\sqrt k)$ at each depth, hence this proof loses a logarithm. Even if the maximal estimate held, the location error of (UM6) at $R\asymp u/h$ yields only the bound $C/(hu)$, whose integral diverges at infinity. The centering and first moment step for (UM4) does not follow.
 
 [Attempt record](results/139-one-moment/proof.md)
+
+## 2026-12-13 08:16 UTC · Bounding a running maximum by summing the shift formula
+
+In (U2) test the increment at $i$ against the maximum of the centered profile before $i$, relative to the initial pin. The derivative selects a maximizing station $l<i$ under the displaced measure. On a left winner interval of length $a$ and a right one of length $b$, the count of pairs at any fixed lag is at most $\min(a,b)$. A running maximum may select the same $l$ throughout the right interval, charging $b$ positions even for $a=1$. Thus a bound on each fixed-lag $q_k$ does not directly control the sum at selected lags by this counting argument.
+
+[Attempt record](results/94-rectangles/proof.md)
+
+## 2026-12-13 08:16 UTC · Increment verified
+
+`preservation/C1-20261213-0816UTC-from-20261213-0259UTC.tar.gz` through 212 and first 08:05 failure. Checked full reconstruction of 2557 files from source, 252 new/changed.
+
+## 2026-12-13 08:19 UTC · Passage bounds from a spatial moment of variable power
+
+[213](results/213-enlarged-scales/proof.md), [whole-proof check](results/213-enlarged-scales/whole-proof-check.md), [manifest](checks/whole-proof-213.sha256). Under doubling (ES1) and $\|Z_k\|_p\le B k^\beta$ locally, $p(1-\beta)>1$, the enlarged scales $A=B W^\beta$, $T=W/m(d,A/W)$ have a uniform upper tail of exponent $8/3$ and lower confinement error with exponent above one. This includes the dependence on shrinking label margins and growing $B$.
+
+## 2026-12-13 08:20 UTC · Affine height estimates independent of the spatial moment constant
+
+[214](results/214-affine-scales/proof.md), [whole-proof check](results/214-affine-scales/whole-proof-check.md), [manifest](checks/whole-proof-214.sha256). The confined lower costs and centered affine heights cost $C s^{-\nu-1} A_T$ in $L^{5/2}$ under 213. The induction has a base uniform over both the label margin $s$ and the input constant $B$.
+
+## 2026-12-13 08:22 UTC · A purely second-moment and spread criterion for (UM1)
+
+[215](results/215-variance-doubling/proof.md), [whole-proof check](results/215-variance-doubling/whole-proof-check.md), [manifest](checks/whole-proof-215.sha256). (UM1) is equivalent to (VD1), namely $V_d(k)\le C k$ and $m(d,2h)\le C m(d,h)$ locally uniformly. The sublinear-threshold estimate (VD2) holds unconditionally. The converse in this criterion uses 213–214 and a repeated exponent improvement with summable losses of label margin.

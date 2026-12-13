@@ -1,0 +1,1 @@
+Author checked. Local (UM1) is equivalent to linear spatial variance and doubling of the contact spread, both locally uniform. The sublinear-threshold estimate (VD2) is unconditional. Independent review pending.
