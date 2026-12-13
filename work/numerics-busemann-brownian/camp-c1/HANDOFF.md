@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 06:34 UTC
+
+[193](results/193-change-layer/proof.md), [whole-proof check](results/193-change-layer/whole-proof-check.md), [manifest](checks/whole-proof-193.sha256). (CH1) compares a modified layer with the actual base graph at a fixed terminal for the ordinary law (all tested ages) or the displaced measure (its own age). The cost $k^{1/2-\chi/4}$ is below the height scale in (NA1). The proof uses a common parent and a short continuation from its alternate child. (CH6) excludes gains from remote candidates. Transfer 108 via (IB9) on (NA1). Prove frequent ordinary slab upper bounds and macroscopic lower bounds there for use in 109. In (R3) use the terminal bound (CH1) and join to the two selected end stations, with zero placeholders for options on hidden sites. In 113 restrict to passing finer realizations for the density bound, and compare first report tests using a controlled ordinary completion.
+
+## Live update · 2026-12-13 06:28 UTC
+
+[192](results/192-near-age-arms/proof.md), [whole-proof check](results/192-near-age-arms/whole-proof-check.md), [manifest](checks/whole-proof-192.sha256). (NA1) gives (EU1) frequency under (UM1) and (VS1) for $t_* k^{-g}\le T\le t_* k^{-b}$ with $0<b<g/2$ small. Thus (EU2) applies there. The extra loss after (CS1) and (BT3) can have arbitrary power. Use tilted comparisons with independent lower trials, a restricted strip and two initial annuli extended to time zero. Check 108 on (NA1), then 109 and 110. Isolate any need for arbitrary powers on the globally omitted realizations. Keep widths, durations and cap exponents in 111–114 on a common shorter band.
+
 ## Live update · 2026-12-13 06:24 UTC
 
 [191](results/191-through-source/proof.md), [whole-proof check](results/191-through-source/whole-proof-check.md), [manifest](checks/whole-proof-191.sha256). Under (UM1) and (VS1), (CS1) extends the $k^{1+\eta}$ position control to the common ancestry past the source. At a first exit exchange with a trial to an auxiliary terminal on the appropriate side of the alteration. (TT1) rules out the resulting difference in displaced terminal heights. Prove a frequency estimate for (EU1) on a band of powers just below the natural age. Use (CS1) to stop the secant argument of 180. Replace the polynomial-probability comparison failures there by tests on annuli using the weight cutoff of (BT3) for very high powers.

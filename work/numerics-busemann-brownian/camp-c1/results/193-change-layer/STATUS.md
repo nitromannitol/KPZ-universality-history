@@ -1,0 +1,1 @@
+Author checked under (UM1) and (VS1). The one-layer comparison uses a common parent and short ordinary links. A fixed terminal may be chosen throughout the indicated window. The general-law goal remains open. Independent review pending.

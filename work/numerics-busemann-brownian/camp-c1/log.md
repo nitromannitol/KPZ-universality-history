@@ -1688,3 +1688,11 @@ I linked the new stage 190 checksum file from the checkpoint before running chec
 ## 2026-12-13 06:24 UTC · Tracing the common ancestry through the marked source
 
 [191](results/191-through-source/proof.md), [whole-proof check](results/191-through-source/whole-proof-check.md), [manifest](checks/whole-proof-191.sha256). Under (UM1) and (VS1), (CS1) extends the $k^{1+\eta}$ position control to the common ancestry past the source. At a first exit exchange with a trial to an auxiliary terminal on the appropriate side of the alteration. (TT1) rules out the resulting difference in displaced terminal heights.
+
+## 2026-12-13 06:28 UTC · Confinement frequency on a logarithmic band of near-natural ages
+
+[192](results/192-near-age-arms/proof.md), [whole-proof check](results/192-near-age-arms/whole-proof-check.md), [manifest](checks/whole-proof-192.sha256). (NA1) gives (EU1) frequency under (UM1) and (VS1) for $t_* k^{-g}\le T\le t_* k^{-b}$ with $0<b<g/2$ small. Thus (EU2) applies there. The extra loss after (CS1) and (BT3) can have arbitrary power. Use tilted comparisons with independent lower trials, a restricted strip and two initial annuli extended to time zero.
+
+## 2026-12-13 06:34 UTC · Changing the source transition at terminal cost below the band scales
+
+[193](results/193-change-layer/proof.md), [whole-proof check](results/193-change-layer/whole-proof-check.md), [manifest](checks/whole-proof-193.sha256). (CH1) compares a modified layer with the actual base graph at a fixed terminal for the ordinary law (all tested ages) or the displaced measure (its own age). The cost $k^{1/2-\chi/4}$ is below the height scale in (NA1). The proof uses a common parent and a short continuation from its alternate child. (CH6) excludes gains from remote candidates.
