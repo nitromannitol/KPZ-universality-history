@@ -1498,3 +1498,13 @@ See [FAILED.md](FAILED.md) for the early gap-mean substitution and seed-boundary
 [163](results/163-positive-scores/proof.md), [whole-proof check](results/163-positive-scores/whole-proof-check.md), [manifest](checks/whole-proof-163.sha256). Under (UM1) and finite moments, the confined positive score event of 98 holds. (PG3) compares every excursion outside a moving interval and back with an initial boundary value uniformly over all prefixes. This makes $R$ steps of accumulation at spatial length $RW$ possible, with $A_{RT}=o_R(\sqrt R A)$, using only fixed-cut comparisons for (PG6).
 
 Failed union over all intermediate times logged in [FAILED.md](FAILED.md).
+
+## 2026-12-13 04:02 UTC · Travel in shorter intervals
+
+[164](results/164-grid-travel/proof.md), [whole-proof check](results/164-grid-travel/whole-proof-check.md), [manifest](checks/whole-proof-164.sha256). Under (UM1), (GT1)–(GT2) bound variation and positive scores across $M$ pieces with failure $O(M^{-2-c})$. After removing large weights the count of strict crossings is exponential. For the rest, the sums of excesses in cells have a moment above four by (PP1) and admit a connected-set estimate by a tree traversal. Together with 163 this gives (GT3), a power upper bound on concentration.
+
+The zero-extra-layer charging attempt fails with the random shift in [FAILED.md](FAILED.md) at 03:56.
+
+## 2026-12-13 04:06 UTC · Short-link estimates and one-sided limits
+
+[165](results/165-short-links/proof.md), [whole-proof check](results/165-short-links/whole-proof-check.md), [manifest](checks/whole-proof-165.sha256). Conditional on (UM1), (SL2) bounds every short score with a growing diameter penalty and a separately paid largest positive weight. (SL4) gives vanishing maxima on limiting intervals approaching any time strictly from one side. (SL5) is the resulting spatial comparison from the inner side of arbitrary meeting times. It uses short links at tilted velocities and confined nominal paths with costs summed along standard dyadic subdivisions. No joint time continuity of kernel scores is asserted.

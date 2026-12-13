@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 03:56 UTC · Charging every large extra-layer gain to a bounded shift with no extra layer
+
+At fixed data with $a<b$ in (EL1) write $P=y_x+a$, $L_y=\max_{i<x}(y_i+z_i)$, $R_f=\max_{i\ge x}(f_i+z_i)$. The one-step gain at $-B$ equals $(P-\max(L_y,R_h+B))^+$. With zero steps and input $y$ it is $(P-\max(L_y,R_y-s))^+$ at shift $s$. Equality asks for the random shift $R_y-R_h-B$, which can be arbitrarily large through $W_x$ itself. For adjacent endpoints and continuation length zero, $P$ can beat $R_h+B$ with the gap $b-a$ arbitrarily large while $R_y\ge y_x+b$. A fixed $s$ has no charge there. The exact integrated identity (EL10) for fixed $s$ supplies no tail of the shift at those selected opportunities.
+
+[Attempt record](results/150-extra-layers/proof.md)
+
 ### 2026-12-13 03:49 UTC · A union over every intermediate cut in the longer accumulation
 
 Taking $n=R$ steps makes $A_{nT}=o(\sqrt R A)$ and hence controls the expected exterior gain. But applying (CM1) separately at all $n$ translated cuts to preserve an initial boundary gap costs $C R^{1-\xi q/2}$, which is not small for the available exponents. Instead compare every path visiting a side of the moving interval directly to the corresponding initial boundary, and only transfer the gap between the one tested cut and time zero.
