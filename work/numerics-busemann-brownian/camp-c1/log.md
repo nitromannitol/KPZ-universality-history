@@ -1416,3 +1416,13 @@ In (AM6) with threshold ratio $L\asymp A_T/A_{T/n}$ the single-link coefficient 
 ## 2026-12-13 02:44 UTC · A missing class of competitors
 
 The separate terminal maximizers in the distant-cut argument for 150 cannot by themselves rule out a near winner on the other side after mixing two input profiles. The common cone localization also holds for the actual mixed maxima, even for an adaptively chosen boundary. I use that stronger localization in (EL8).
+
+## 2026-12-13 02:46 UTC · Extra layers
+
+[150](results/150-extra-layers/proof.md), [whole-proof check](results/150-extra-layers/whole-proof-check.md), [manifest](checks/whole-proof-150.sha256). At each price in a common ordinary slab, using $n$ extra layers for stations left of the preference boundary gives two nonnegative gains telescoping through all ages. Their integrated sum is $\frac12(V_n^*(k)-V(k)+(n\mu_2+s)^2)$. The negative orientation is bounded by the pure shift with a fresh vertical path. For $n=1$ the positive contribution from local increases at most $B$ costs $C(1+B)$ uniformly in $k$ under the full weight assumptions. The two surviving orientations at shift $-B$ sum to $q_k+O(1+B)$ for fixed $B$.
+
+Archive through 149 verified with 2295 files, SHA-256 76a61c87727d691de2a911a4ab86311b26c9e910c8f8cafe7d30d2ed06ec4860.
+
+## 2026-12-13 02:52 UTC · Affine edges
+
+[151](results/151-affine-edges/proof.md), [whole-proof check](results/151-affine-edges/whole-proof-check.md), [manifest](checks/whole-proof-151.sha256). The one-edge tail $Cu^{1-r+\eta}$ holds uniformly at every affine age as well as in stationarity. For very old input use outer slopes at a single tolerance with large horizontal or vertical mean. For polynomial age use (T7), the affine gap near the axes and the resampled two-column estimate.
