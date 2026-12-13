@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 14:08 UTC
+# C1 checkpoint · 2026-12-13 14:25 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove the square root instance of (AA1) in [277](results/277-averaged-affine/proof.md) for arbitrary unbounded laws, (OT1) of [275](results/275-one-tail/proof.md), or a bypass. Either test implies (UM1), giving the joint Brownian theorem by [253](results/253-one-condition/proof.md).
 
-**Latest.** [280](results/280-moving-record/proof.md), [whole-proof check](results/280-moving-record/whole-proof-check.md), [manifest](checks/whole-proof-280.sha256). The excess of the independent past and future equals a time supremum on the right of a transported lower level. At a fixed gap below the tested slope, the mean differs from the ordinary one by a bounded amount independent of the small upper tilt. The ordered separation estimate of 210 now allows arbitrary Lipschitz functions of a right half-line.
+**Latest.** [282](results/282-clipped-scores/proof.md), [whole-proof check](results/282-clipped-scores/whole-proof-check.md), [manifest](checks/whole-proof-282.sha256). Clipping where the change probability is small on one tube gives arbitrary inverse powers for affine height tests at large threshold. The coupling of the two outputs at a fixed time needs only that same tube volume.
 
-**Next.** Exploit the exact motion or seek a fresh path comparison for the time covariance. In parallel reconsider the heavy upper tail at the deletion layer via a block perturbation confined to the moving boundary.
+**Next.** Control all short affine increments of the clipped array using a slope band and the backwards comparison at each offending interval. Then apply 281 to bootstrap (Eβ) as in the plan logged at 14:23.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,10 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[281](results/281-block-deletion/proof.md), [whole-proof check](results/281-block-deletion/whole-proof-check.md), [manifest](checks/whole-proof-281.sha256). A block of $n$ extra layers gives $V_t(k)\le C(1+k/n)\mathbb E(C_n+C'_n)^2$ for affine input. The two costs are maxima of short increments and of $n$-step free scores. There is no multiplicative cost in the duration.
+
+[280](results/280-moving-record/proof.md), [whole-proof check](results/280-moving-record/whole-proof-check.md), [manifest](checks/whole-proof-280.sha256). The excess of the independent past and future equals a time supremum on the right of a transported lower level. At a fixed gap below the tested slope, the mean differs from the ordinary one by a bounded amount independent of the small upper tilt. The ordered separation estimate of 210 now allows arbitrary Lipschitz functions of a right half-line.
 
 [279](results/279-stationary-endpoint/proof.md), [whole-proof check](results/279-stationary-endpoint/whole-proof-check.md), [manifest](checks/whole-proof-279.sha256). The stationary spatial estimate at exponent $r/(2(r-2))$ now has summable dyadic normalized errors to power $2(r-2)$, and the shape derivative at exponent $(r-4)/(2r)$ to power $r$. Both normalized rates tend to zero.
 

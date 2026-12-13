@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 14:25 UTC
+
+[282](results/282-clipped-scores/proof.md), [whole-proof check](results/282-clipped-scores/whole-proof-check.md), [manifest](checks/whole-proof-282.sha256). Clipping where the change probability is small on one tube gives arbitrary inverse powers for affine height tests at large threshold. The coupling of the two outputs at a fixed time needs only that same tube volume. Control all short affine increments of the clipped array using a slope band and the backwards comparison at each offending interval. Then apply 281 to bootstrap (Eβ) as in the plan logged at 14:23.
+
+## Live update · 2026-12-13 14:23 UTC
+
+[281](results/281-block-deletion/proof.md), [whole-proof check](results/281-block-deletion/whole-proof-check.md), [manifest](checks/whole-proof-281.sha256). A block of $n$ extra layers gives $V_t(k)\le C(1+k/n)\mathbb E(C_n+C'_n)^2$ for affine input. The two costs are maxima of short increments and of $n$-step free scores. There is no multiplicative cost in the duration. Use 273 to control these maxima for a law clipped at the scale of the short increment. Transfer from the clipped slab in tubes of volume $k^{2+2\beta+o(1)}$, and bootstrap the stationary power toward $\max(1/2,2/(r-2))$.
+
 ## Live update · 2026-12-13 14:08 UTC
 
 [280](results/280-moving-record/proof.md), [whole-proof check](results/280-moving-record/whole-proof-check.md), [manifest](checks/whole-proof-280.sha256). The excess of the independent past and future equals a time supremum on the right of a transported lower level. At a fixed gap below the tested slope, the mean differs from the ordinary one by a bounded amount independent of the small upper tilt. The ordered separation estimate of 210 now allows arbitrary Lipschitz functions of a right half-line. Exploit the exact motion or seek a fresh path comparison for the time covariance. In parallel reconsider the heavy upper tail at the deletion layer via a block perturbation confined to the moving boundary.

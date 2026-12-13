@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 14:22 UTC · Assigning the shorter comparison variance to the earlier time
+
+In the first draft of the block deletion lemma I assigned the subtracted variance in (BD1) to time $T$. The call expansion subtracts $M_0(h)$ and $M_0(y)$ together. The term from time $T$ cancels with the mixed square cross terms, leaving the variance for the shorter spatial length at time $T+n$. I corrected the statement and the iteration to keep the final time fixed. The time-changing bound has not been proved.
+
+[Attempt record](results/281-block-deletion/proof.md)
+
 ### 2026-12-13 14:15 UTC · Integrating the row multiplicity on upper rays before testing its sign
 
 At fixed relative mark $v$ I tried to use only the sign of upper integrals in the other mark $u$, since increasing the two marked heights together preserves success. With $S$ the survival of a nonnegative weight and $L(x)=\int_x^\infty S(t)\,dt$, the resulting requirement after a fixed shift is $L(u+v+s)\le S(v)L(u)$ for $u,v\ge0$. This still implies the shifted survival inequality. Choose $v_0$ with $S(v_0)<1$. Then $(1-S(v_0)) L(u)\le L(u)-L(u+v_0+s)\le(v_0+s) S(u)$, taking $s\ge0$. With $C=(v_0+s)/(1-S(v_0))$ we obtain $S(u+v+s+C)\le L(u+v+s)/C\le S(u)S(v)$. Thus this relaxation cannot go beyond the shifted class already covered in 141.
