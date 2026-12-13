@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 09:10 UTC
+
+[221](results/221-gap-pressure/proof.md), [whole-proof check](results/221-gap-pressure/whole-proof-check.md), [manifest](checks/whole-proof-221.sha256). The single-age price representation, the averaged input shift and tests strictly after an ordinary meeting give the weighted sum (GP1) under (UM1). A lower bound on the frequency of positive normalized gaps would now control the large-weight intensities across scales. Prove frequent positive gaps in the ordinary law without (VS1). Test charging whole intervals of poor geometry to a large site and a later disjoint-continuation event. Work on (VD1) independently.
+
 ## Live update · 2026-12-13 09:05 UTC
 
 [220](results/220-central-peaks/proof.md), [whole-proof check](results/220-central-peaks/whole-proof-check.md), [manifest](checks/whole-proof-220.sha256). Under (UM1), for every fixed exponent loss in the size of a box about the actual center a smaller positive power is saved on the largest positive background weight relative to $\sqrt k$. For earlier sites visited by the common path, (TL1) applies after averaging over the positions of a single seed. This does not show a cutoff below the height scale of that box. Develop a lower bound for the mass from large integrating marks via the ordinary price boundary. Try to combine the positive confinement fraction with a lower gap and pressure on the weight tail. Study the change of layer by controlling two nearby exceptional weights, without a cutoff on the full region. Keep (VD1) in view.

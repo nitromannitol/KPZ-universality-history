@@ -1894,3 +1894,7 @@ For a prescribed ordinary weight the cost of two disjoint continuations from a s
 ## 2026-12-13 09:05 UTC · Positive background peaks near an actual center
 
 [220](results/220-central-peaks/proof.md), [whole-proof check](results/220-central-peaks/whole-proof-check.md), [manifest](checks/whole-proof-220.sha256). Under (UM1), for every fixed exponent loss in the size of a box about the actual center a smaller positive power is saved on the largest positive background weight relative to $\sqrt k$. For earlier sites visited by the common path, (TL1) applies after averaging over the positions of a single seed. This does not show a cutoff below the height scale of that box.
+
+## 2026-12-13 09:10 UTC · A weighted upper-tail sum from ordinary gaps
+
+[221](results/221-gap-pressure/proof.md), [whole-proof check](results/221-gap-pressure/whole-proof-check.md), [manifest](checks/whole-proof-221.sha256). The single-age price representation, the averaged input shift and tests strictly after an ordinary meeting give the weighted sum (GP1) under (UM1). A lower bound on the frequency of positive normalized gaps would now control the large-weight intensities across scales.
