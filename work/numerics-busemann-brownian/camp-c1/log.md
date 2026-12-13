@@ -2216,3 +2216,21 @@ The direct time doubling argument from 263 gives a term $\sum_{l\ge0}m(d,h 2^{-l
 ## 2026-12-13 13:04 UTC · The Brownian criterion from spatial tightness and two nonvanishing tails
 
 [269](results/269-tight-criterion/proof.md), [whole-proof check](results/269-tight-criterion/whole-proof-check.md), [manifest](checks/whole-proof-269.sha256). A purely probabilistic criterion now suffices for the Brownian theorem. Require tightness of the upper spatial maxima in square-root units and nonvanishing tails at every fixed threshold on both sides for single increments. This is equivalent to (UM1), also to uniform integrability of just the normalized upper maxima. After 268, absorption in length needs only 158's initial sublinear power.
+
+## 2026-12-13 13:07 UTC · Localizing the one-sided Stein inequality with a compactly supported vector test
+
+I tried to avoid uniform integrability of $Z_k/\sqrt k$ in 138 by choosing tests $F_i$ of a finite list of heights in (U2) with compact support in all height gaps. The sufficient pointwise sign for arbitrary positive displaced measures is $\partial_j F_i-\partial_i F_j\ge0$ for $i<j$. Summing across each cut gives the derivative of $\sum_i F_i$ in that gap, by invariance under common shifts. Compact support forces every such derivative to vanish, hence every signed coefficient to vanish. In the scalar version a nonconstant nondecreasing compactly supported test is already impossible. This cannot by itself eliminate the large-increment contribution.
+
+[Attempt record](results/138-bounded-theorem/proof.md)
+
+## 2026-12-13 13:08 UTC · Affine height moments without doubling
+
+[270](results/270-affine-stop/proof.md), [whole-proof check](results/270-affine-stop/whole-proof-check.md), [manifest](checks/whole-proof-270.sha256). A first crossing of a large deficit leaves an independent shorter affine problem at the selected station. This gives the affine negative tail of order $r$ and two-sided moments below three, from one fixed upper maximum quantile alone. There is no doubling assumption.
+
+## 2026-12-13 13:12 UTC · Separated cheap origins at a single prescribed output
+
+[271](results/271-separated-inputs/proof.md), [whole-proof check](results/271-separated-inputs/whole-proof-check.md), [manifest](checks/whole-proof-271.sha256). If the small-radius velocity variation permits a long enough slab, two paths from starting stations at least $Lk$ apart reach the same prescribed output at cost $C_L s k$, with probability bounded below uniformly in $s\sqrt k$. A stationary maximal inequality extracts the crossing, and positive association places it at the prescribed output.
+
+## 2026-12-13 13:14 UTC · Reduction from moments to one fixed quantile of the upper maximum
+
+[272](results/272-one-quantile/proof.md), [whole-proof check](results/272-one-quantile/whole-proof-check.md), [manifest](checks/whole-proof-272.sha256). One fixed upper spatial maximum quantile with sufficiently small error suffices. Rapid growth of velocity variation allows repeated independent trials for two separated cheap inputs. Otherwise affine secants work at a logarithmically enlarged width. The same spatial tail absorption then proves (UM1), so no lower probability test remains.

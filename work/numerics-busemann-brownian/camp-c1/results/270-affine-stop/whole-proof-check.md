@@ -1,0 +1,11 @@
+# Author check of 270
+
+I checked the argument from the stationary hypothesis through all of (AS5)–(AS6).
+
+* The signed single-increment test follows by translating the two signs separately. Choose the fixed error small enough for the sum of the two to satisfy 257. That result on an enlargement gives the required $T\le C A^4$ without any additional order of growth of $m$.
+* The lower quantile for one full score is the prescribed-end, free-start test before the search in 266 §3. Its hypotheses match the arriving convention here. The first use of the positive supremum controls the diameter of such a path, and the second uses only finitely many deterministic bins, no independence. Subtracting a prefix bounded above bounds each suffix below on a common event.
+* At length $s-1$ the first station and optimum are measurable in layers strictly later than $T-s+1$. Extending by a zero-displacement step inserts exactly one weight from that layer. The union over $T$ single tests costs $C A^{4-r}z^{-r}$. This avoids a union over a transverse window for the negative tail.
+* At the stopping time, the first station of the winning suffix is uncharged by that suffix. Conditional on the stopped data, earlier layers including the one at this first station's time are fresh. The bound by the shorter test therefore holds after dropping the overshoot restriction. Any crossing of $zA$ must be at or after the first crossing of $zA/4$. Without an overshoot the crossing forces a fresh deficit greater than $zA/2$. This gives the stated recurrence with no independence condition on two optima in the same layers.
+* The fixed starting probability is strictly below one. The square and then the contraction below $4^{-r}$ give the indicated tail, including small thresholds by increasing the constant. The positive supremum in (MQ3) applies to every suffix separately and simultaneously, and bounding its value minus the minimum normalized score bounds the diameter of all minimizers of the deficit. Integrating to $p<3$ is valid in both signs. The affine identity uses exactly the free start and deterministic starting plane.
+
+This provides no fixed-pair lower moment or unconditional spatial estimate. I find the proof valid for the stated affine and diameter bounds.

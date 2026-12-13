@@ -1,0 +1,1 @@
+Author checked. One fixed quantile of the normalized upper spatial maximum is equivalent to (UM1) and suffices for the joint Brownian theorem. The required quantile remains open for arbitrary unbounded laws. Independent review pending.

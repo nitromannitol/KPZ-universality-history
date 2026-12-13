@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 13:14 UTC
+
+[272](results/272-one-quantile/proof.md), [whole-proof check](results/272-one-quantile/whole-proof-check.md), [manifest](checks/whole-proof-272.sha256). One fixed upper spatial maximum quantile with sufficiently small error suffices. Rapid growth of velocity variation allows repeated independent trials for two separated cheap inputs. Otherwise affine secants work at a logarithmically enlarged width. The same spatial tail absorption then proves (UM1), so no lower probability test remains. Seek (OQ1) unconditionally. First try to remove the spatial maximum using only a single-increment quantile and fresh continuation comparisons, then pursue quantitative estimates at scales with growing quantiles.
+
+## Live update · 2026-12-13 13:12 UTC
+
+[271](results/271-separated-inputs/proof.md), [whole-proof check](results/271-separated-inputs/whole-proof-check.md), [manifest](checks/whole-proof-271.sha256). If the small-radius velocity variation permits a long enough slab, two paths from starting stations at least $Lk$ apart reach the same prescribed output at cost $C_L s k$, with probability bounded below uniformly in $s\sqrt k$. A stationary maximal inequality extracts the crossing, and positive association places it at the prescribed output. Use independent fresh slabs until separated origins succeed, then stop with initial differences still fresh. Combine with deterministic affine secants when the available number of trials is small.
+
+## Live update · 2026-12-13 13:08 UTC
+
+[270](results/270-affine-stop/proof.md), [whole-proof check](results/270-affine-stop/whole-proof-check.md), [manifest](checks/whole-proof-270.sha256). A first crossing of a large deficit leaves an independent shorter affine problem at the selected station. This gives the affine negative tail of order $r$ and two-sided moments below three, from one fixed upper maximum quantile alone. There is no doubling assumption. Use the affine stopping estimate to control spatial tails even if $m$ changes rapidly to one side. Look for a direct deduction of doubling or a spatial comparison avoiding it.
+
 ## Live update · 2026-12-13 13:04 UTC
 
 [269](results/269-tight-criterion/proof.md), [whole-proof check](results/269-tight-criterion/whole-proof-check.md), [manifest](checks/whole-proof-269.sha256). A purely probabilistic criterion now suffices for the Brownian theorem. Require tightness of the upper spatial maxima in square-root units and nonvanishing tails at every fixed threshold on both sides for single increments. This is equivalent to (UM1), also to uniform integrability of just the normalized upper maxima. After 268, absorption in length needs only 158's initial sublinear power. Seek an unconditional proof of spatial tightness or uniform integrability of the upper maxima using the new localization and passage estimates. Examine alternatives that yield (TD1) from weaker probability estimates.

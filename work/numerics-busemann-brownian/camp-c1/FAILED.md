@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 13:07 UTC · Localizing the one-sided Stein inequality with a compactly supported vector test
+
+I tried to avoid uniform integrability of $Z_k/\sqrt k$ in 138 by choosing tests $F_i$ of a finite list of heights in (U2) with compact support in all height gaps. The sufficient pointwise sign for arbitrary positive displaced measures is $\partial_j F_i-\partial_i F_j\ge0$ for $i<j$. Summing across each cut gives the derivative of $\sum_i F_i$ in that gap, by invariance under common shifts. Compact support forces every such derivative to vanish, hence every signed coefficient to vanish. In the scalar version a nonconstant nondecreasing compactly supported test is already impossible. This cannot by itself eliminate the large-increment contribution.
+
+[Attempt record](results/138-bounded-theorem/proof.md)
+
 ### 2026-12-13 12:42 UTC · Adding median displacement errors indefinitely at the original slope
 
 The direct time doubling argument from 263 gives a term $\sum_{l\ge0}m(d,h 2^{-l/4})$ after division by duration. Continuity and the current inverse-logarithmic upper bound do not make that series finite. A finite nonatomic measure with mass $1/\log(1/h)$ on the small symmetric intervals at a chosen point has a divergent series there. The repair in 264 will average on each side of $d$ before using the order in the label.
