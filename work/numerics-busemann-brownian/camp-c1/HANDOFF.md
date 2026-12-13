@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 08:02 UTC
+
+[212](results/212-orthogonal-strips/proof.md), [whole-proof check](results/212-orthogonal-strips/whole-proof-check.md), [manifest](checks/whole-proof-212.sha256). Orthogonal tests on separated time scales give $R_h/R_T\le C(h/T)^\eta$ for $R_T=A_T^4/T$ under (UM1). Hence $m(d,u)\ge c u^{2-\delta}$ with some locally uniform $\delta>0$. This removes the volume hypothesis even at a finite sixth moment under (UM1), and below six where $r>6-\delta$. Look for a stronger scale comparison from temporal tests or from a tilt coupling. Work in parallel conceptually on the bounded deficit in 211 and on the need for a moment above two.
+
 ## Live update · 2026-12-13 07:55 UTC
 
 [211](results/211-pair-occupation/proof.md), [whole-proof check](results/211-pair-occupation/whole-proof-check.md), [manifest](checks/whole-proof-211.sha256). The product in (DB8) is exactly a past occupation of the two levels at a first meeting. It is also the expected loss $c\,\mathbb E_{I\cup L}(F_0-F_k)$ under sampling of one level of the two outer slopes. Both count representations have the correct leading order. A bounded error from below is still missing. Use the time dynamics of $F_k$ and the outer level to bound its centered mean. Look for a comparison that preserves the mean plane without an error growing with the spatial separation. The weight law is still allowed two unbounded tails.

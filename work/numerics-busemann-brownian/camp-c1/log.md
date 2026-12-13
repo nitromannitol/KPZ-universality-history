@@ -1802,3 +1802,13 @@ Even in a product example one cannot discard the effect of the move selection. F
 ## 2026-12-13 07:55 UTC · Two occupation formulas for the shared endpoint
 
 [211](results/211-pair-occupation/proof.md), [whole-proof check](results/211-pair-occupation/whole-proof-check.md), [manifest](checks/whole-proof-211.sha256). The product in (DB8) is exactly a past occupation of the two levels at a first meeting. It is also the expected loss $c\,\mathbb E_{I\cup L}(F_0-F_k)$ under sampling of one level of the two outer slopes. Both count representations have the correct leading order. A bounded error from below is still missing.
+
+## 2026-12-13 08:02 UTC · A strict power improvement of the contact spread under (UM1)
+
+[212](results/212-orthogonal-strips/proof.md), [whole-proof check](results/212-orthogonal-strips/whole-proof-check.md), [manifest](checks/whole-proof-212.sha256). Orthogonal tests on separated time scales give $R_h/R_T\le C(h/T)^\eta$ for $R_T=A_T^4/T$ under (UM1). Hence $m(d,u)\ge c u^{2-\delta}$ with some locally uniform $\delta>0$. This removes the volume hypothesis even at a finite sixth moment under (UM1), and below six where $r>6-\delta$.
+
+## 2026-12-13 08:05 UTC · Identifying a transported level with the boundary of terminal preferences
+
+For $I=(a,b]$ use the level measure of 209. At time zero let $G=H_1^b-u-H_0^a$. On a stay at station zero we have $G>0$ up to null sets. At the next cut give terminal 1 price $\lambda=H_0^a(1)-(H_1^b(1)-u)$. The predecessor at zero then compares the two fresh scores $W_0(1)$ and $W_1(1)+\lambda$. Their difference is $G-n_{-1}^a(0)$, which can be negative. Indeed the stay has positive probability $1-v_I$. With input profiles pinned one layer earlier the stay levels and their $G$ values are independent of $W_{-1}(0)$. For an unbounded upper tail this weight can make $n_{-1}^a(0)>G$ with positive conditional probability. Thus the terminal preference boundary moves to $-1$ going back a step although the level was at zero. A direct use of the level stationarity to sample the price boundary in 150 or 174 is invalid.
+
+[Attempt record](results/209-selected-level/proof.md)

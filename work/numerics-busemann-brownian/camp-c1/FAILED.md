@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 08:05 UTC · Identifying a transported level with the boundary of terminal preferences
+
+For $I=(a,b]$ use the level measure of 209. At time zero let $G=H_1^b-u-H_0^a$. On a stay at station zero we have $G>0$ up to null sets. At the next cut give terminal 1 price $\lambda=H_0^a(1)-(H_1^b(1)-u)$. The predecessor at zero then compares the two fresh scores $W_0(1)$ and $W_1(1)+\lambda$. Their difference is $G-n_{-1}^a(0)$, which can be negative. Indeed the stay has positive probability $1-v_I$. With input profiles pinned one layer earlier the stay levels and their $G$ values are independent of $W_{-1}(0)$. For an unbounded upper tail this weight can make $n_{-1}^a(0)>G$ with positive conditional probability. Thus the terminal preference boundary moves to $-1$ going back a step although the level was at zero. A direct use of the level stationarity to sample the price boundary in 150 or 174 is invalid.
+
+[Attempt record](results/209-selected-level/proof.md)
+
 ### 2026-12-13 07:46 UTC · Independence of the right profile after selecting a lower slope
 
 Even in a product example one cannot discard the effect of the move selection. For $I\le e$ in the sense $\sup I\le e$, (SC4) gives $\mathbb E[D_0(I)p_1^e]/\mathbb E D_0(I)=P(e)+(1-v_I)N(e)/v_I>P(e)$. Thus the profile just to the right of a moving lower level is biased. The two fresh weights in (SL1) are independent of that selection, but the profile entering the step need not be. I also checked right block sums on finite rings by [this diagnostic](checks/level-cov.cpp), with [outputs](checks/level-cov.txt) for arguments 8192 7200 0 5. Columns after JZ are the products of the centered right sum with $S_0(I)/|I|$, then with $M_0(I)/|I|$ (the original heading 'conditional' is a shorthand, the $S$ columns are unnormalized by the probability of a stay). Bias grows at short separations near the tested slope, with both signs seen for wider slope separations. This is finite-time evidence only. The first combined invocation was blocked because it included forced binary cleanup. Recompiling and running without that clause succeeded.
