@@ -4,6 +4,10 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 11:40 UTC · Carrying the deficit rectangle just on the two heights in the row update
+
+In the proof in [92](results/92-full/tex/rows.tex), a jump to $y_{r+1}=b+w$ supplies area in the triangle $b<x<z<b+w$. I tried to pay for this area by lowering the right height at that one station while changing the left mark. In the row calculation $z$ is an input to the recursion for every subsequent station. If $h_{r+2}<z$, the output at $r+2$ is $z+W_{r+2}$, with derivative one in $z$. A correction changing only $y_{r+1}$ leaves this coordinate constant. With the identity continuation and the pair $r,r+2$ it gives zero for an area test that counts the whole triangle when $h_{r+2}\le b$. Allowing the entire affected interval to vary restores the one-layer term, but its next image can use two different columns strictly to the right of $r$, so I have no closed recursion on one pair.
+
 ### 2026-12-13 11:33 UTC · Subtracting the entire cap of the second output before the interchange
 
 In (CP9) of [175](results/175-caps/proof.md) the term obtained by replacing $K_s(z)$ by $(G-z)^+$ sums to an endpoint difference of half-squares of deletion costs. This eliminates the example of §3 there. But the corrected conditional sign is still false. With fair binary weights, $s=k=1$, take the input on stations $-3,\ldots,1$ equal to $(1,1,1,0,0)$ and continuation weights $(1,0)$ at the two terminals. The parent maxima are $(1,1,1,0)$. Enumerating all $2^8$ assignments of the two intervening layers gives $32/512$ for the expected oriented integral of $K_s-(G-z)^+$, with the subtracted term contributing zero. The two deletion endpoints when unequal differ by one, so midpoint quadrature is exact for these integer data. Such an input is possible after a fresh binary layer from flat input, also using the finite plateau construction in 175. See [enumeration](checks/cap-swap-reference.py) and [output](checks/cap-swap-reference.txt).

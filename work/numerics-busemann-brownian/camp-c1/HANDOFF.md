@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 11:46 UTC
+
+[255](results/255-crossed-origins/proof.md), [whole-proof check](results/255-crossed-origins/whole-proof-check.md), [manifest](checks/whole-proof-255.sha256). If two stationary paths ending across a fixed gap meet with small loss, a rectangle of adjacent slope levels must have crossed. The collision rate bounds its expected area by $R t\Lambda$ for a gap $2R$. This controls meetings at all intervening cuts without a spatial maximum or any characteristic height estimate. Use the meeting bound in the disjoint occurrence comparison conditional on the input profile. Separate the fresh fluctuation and the conditional mean and try to control their total contribution to the variance.
+
 ## Live update · 2026-12-13 11:29 UTC
 
 [254](results/254-variance-windows/proof.md), [whole-proof check](results/254-variance-windows/whole-proof-check.md), [manifest](checks/whole-proof-254.sha256). A deterministic-station tilt works for location. With the logarithmic loss retained in the height comparison this gives (VW1)–(VW3) at actual finite-range variance and, given its uniform bound, spread at least h squared divided by a sixth power of the logarithm. Use the finite-range inequality to investigate ordinary height scales, slope variation and large weight contributions. Pursue an upper bound for the normalized variance or direct (UM1).

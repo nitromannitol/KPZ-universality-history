@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 11:29 UTC
+# C1 checkpoint · 2026-12-13 11:46 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** For arbitrary unbounded positive tails and two-sided laws, prove (UM1) on the whole slope line, equivalently (VD1) of [215](results/215-variance-doubling/proof.md), or bypass it. No further volume hypothesis is needed by [253](results/253-one-condition/proof.md).
 
-**Latest.** [254](results/254-variance-windows/proof.md), [whole-proof check](results/254-variance-windows/whole-proof-check.md), [manifest](checks/whole-proof-254.sha256). A deterministic-station tilt works for location. With the logarithmic loss retained in the height comparison this gives (VW1)–(VW3) at actual finite-range variance and, given its uniform bound, spread at least h squared divided by a sixth power of the logarithm.
+**Latest.** [255](results/255-crossed-origins/proof.md), [whole-proof check](results/255-crossed-origins/whole-proof-check.md), [manifest](checks/whole-proof-255.sha256). If two stationary paths ending across a fixed gap meet with small loss, a rectangle of adjacent slope levels must have crossed. The collision rate bounds its expected area by $R t\Lambda$ for a gap $2R$. This controls meetings at all intervening cuts without a spatial maximum or any characteristic height estimate.
 
-**Next.** Use the finite-range inequality to investigate ordinary height scales, slope variation and large weight contributions. Pursue an upper bound for the normalized variance or direct (UM1).
+**Next.** Use the meeting bound in the disjoint occurrence comparison conditional on the input profile. Separate the fresh fluctuation and the conditional mean and try to control their total contribution to the variance.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[254](results/254-variance-windows/proof.md), [whole-proof check](results/254-variance-windows/whole-proof-check.md), [manifest](checks/whole-proof-254.sha256). A deterministic-station tilt works for location. With the logarithmic loss retained in the height comparison this gives (VW1)–(VW3) at actual finite-range variance and, given its uniform bound, spread at least h squared divided by a sixth power of the logarithm.
 
 [253](results/253-one-condition/proof.md), [whole-proof check](results/253-one-condition/whole-proof-check.md), [manifest](checks/whole-proof-253.sha256). Under (UM1) alone, the Brownian theorem and positive Hölder curvature hold everywhere in the open slope set. The logarithm of the symmetric second difference changes by o(n) between the dyadic height indices n/2 and n. This forces the volume bound including for every r just above five.
 
