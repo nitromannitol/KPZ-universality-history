@@ -2234,3 +2234,21 @@ I tried to avoid uniform integrability of $Z_k/\sqrt k$ in 138 by choosing tests
 ## 2026-12-13 13:14 UTC · Reduction from moments to one fixed quantile of the upper maximum
 
 [272](results/272-one-quantile/proof.md), [whole-proof check](results/272-one-quantile/whole-proof-check.md), [manifest](checks/whole-proof-272.sha256). One fixed upper spatial maximum quantile with sufficiently small error suffices. Rapid growth of velocity variation allows repeated independent trials for two separated cheap inputs. Otherwise affine secants work at a logarithmically enlarged width. The same spatial tail absorption then proves (UM1), so no lower probability test remains.
+
+## 2026-12-13 13:17 UTC · Using only the base tilt when the height scale grows faster than the square root
+
+For a height scale increasing at power $\beta$, the volume comparison in 266 gives a single-step exponent $2/\beta$. Summing over excursions with diameter comparable to the score threshold loses one power in the box count. With $\beta$ near $5/6$ the resulting $2/\beta-1$ is below two, too small to integrate in the input absorption in 272. The repair uses the additional tilt permitted at each threshold by the actual slab duration. It charges large diameters at that larger rate.
+
+[Attempt record](results/272-one-quantile/proof.md)
+
+## 2026-12-13 13:19 UTC · Excursion control using the larger tilt at the tested threshold
+
+[273](results/273-variable-quantile/proof.md), [whole-proof check](results/273-variable-quantile/whole-proof-check.md), [manifest](checks/whole-proof-273.sha256). A height scale between growth powers $1/2$ and $\beta<1$ still gives an upper probability exponent above two at the tilt permitted by the duration. Use the base tilt on a slowly growing box and a larger one on excursions. This permits a length cutoff starting from the unconditional bound in 158.
+
+## 2026-12-13 13:21 UTC · Linear moment estimate at a variable quantile
+
+[274](results/274-quantile-moments/proof.md), [whole-proof check](results/274-quantile-moments/whole-proof-check.md), [manifest](checks/whole-proof-274.sha256). The spatial moment of some order above two is bounded linearly by a variable upper maximum quantile scale with powers between $1/2$ and any fixed $\beta\in(r/(2(r-2)),1)$. The cost of shrinking the slope interval is additive and has square root growth.
+
+## 2026-12-13 13:22 UTC · One one-sided quantile of a single increment suffices
+
+[275](results/275-one-tail/proof.md), [whole-proof check](results/275-one-tail/whole-proof-check.md), [manifest](checks/whole-proof-275.sha256). It suffices to bound one fixed one-sided quantile of a single centered increment in square root units. The sign can vary with length and label. No maximum, moment, or geometric condition remains in this test. The general estimate (OT2) is linear in a scale with growth powers between $1/2$ and $5/6$.

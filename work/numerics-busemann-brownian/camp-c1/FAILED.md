@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 13:17 UTC · Using only the base tilt when the height scale grows faster than the square root
+
+For a height scale increasing at power $\beta$, the volume comparison in 266 gives a single-step exponent $2/\beta$. Summing over excursions with diameter comparable to the score threshold loses one power in the box count. With $\beta$ near $5/6$ the resulting $2/\beta-1$ is below two, too small to integrate in the input absorption in 272. The repair uses the additional tilt permitted at each threshold by the actual slab duration. It charges large diameters at that larger rate.
+
+[Attempt record](results/272-one-quantile/proof.md)
+
 ### 2026-12-13 13:07 UTC · Localizing the one-sided Stein inequality with a compactly supported vector test
 
 I tried to avoid uniform integrability of $Z_k/\sqrt k$ in 138 by choosing tests $F_i$ of a finite list of heights in (U2) with compact support in all height gaps. The sufficient pointwise sign for arbitrary positive displaced measures is $\partial_j F_i-\partial_i F_j\ge0$ for $i<j$. Summing across each cut gives the derivative of $\sum_i F_i$ in that gap, by invariance under common shifts. Compact support forces every such derivative to vanish, hence every signed coefficient to vanish. In the scalar version a nonconstant nondecreasing compactly supported test is already impossible. This cannot by itself eliminate the large-increment contribution.

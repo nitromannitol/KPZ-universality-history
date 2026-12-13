@@ -1,0 +1,1 @@
+Author checked. One fixed, sufficiently small upper probability at a single displacement suffices, choosing either sign at each label and length. The unconditional bound is open. Independent review pending.

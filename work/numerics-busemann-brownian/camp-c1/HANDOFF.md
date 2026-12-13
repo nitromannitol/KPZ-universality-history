@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 13:22 UTC
+
+[275](results/275-one-tail/proof.md), [whole-proof check](results/275-one-tail/whole-proof-check.md), [manifest](checks/whole-proof-275.sha256). It suffices to bound one fixed one-sided quantile of a single centered increment in square root units. The sign can vary with length and label. No maximum, moment, or geometric condition remains in this test. The general estimate (OT2) is linear in a scale with growth powers between $1/2$ and $5/6$. Attack (OT1) directly and derive necessary properties of a sequence violating it. Explore propagation in the slope coupling and bounds for the actual displaced masses using the new quantitative moment estimates.
+
+## Live update · 2026-12-13 13:21 UTC
+
+[274](results/274-quantile-moments/proof.md), [whole-proof check](results/274-quantile-moments/whole-proof-check.md), [manifest](checks/whole-proof-274.sha256). The spatial moment of some order above two is bounded linearly by a variable upper maximum quantile scale with powers between $1/2$ and any fixed $\beta\in(r/(2(r-2)),1)$. The cost of shrinking the slope interval is additive and has square root growth. Eliminate the maximum using first-norm interpolation and the exact zero mean at each length. Try to retain only one fixed one-sided quantile at each length and slope.
+
+## Live update · 2026-12-13 13:19 UTC
+
+[273](results/273-variable-quantile/proof.md), [whole-proof check](results/273-variable-quantile/whole-proof-check.md), [manifest](checks/whole-proof-273.sha256). A height scale between growth powers $1/2$ and $\beta<1$ still gives an upper probability exponent above two at the tilt permitted by the duration. Use the base tilt on a slowly growing box and a larger one on excursions. This permits a length cutoff starting from the unconditional bound in 158. Prove a uniform linear estimate of spatial moments in terms of this scale. Use it with interpolation or fixed tail probabilities to remove the spatial maximum from the criterion.
+
 ## Live update · 2026-12-13 13:14 UTC
 
 [272](results/272-one-quantile/proof.md), [whole-proof check](results/272-one-quantile/whole-proof-check.md), [manifest](checks/whole-proof-272.sha256). One fixed upper spatial maximum quantile with sufficiently small error suffices. Rapid growth of velocity variation allows repeated independent trials for two separated cheap inputs. Otherwise affine secants work at a logarithmically enlarged width. The same spatial tail absorption then proves (UM1), so no lower probability test remains. Seek (OQ1) unconditionally. First try to remove the spatial maximum using only a single-increment quantile and fresh continuation comparisons, then pursue quantitative estimates at scales with growing quantiles.
