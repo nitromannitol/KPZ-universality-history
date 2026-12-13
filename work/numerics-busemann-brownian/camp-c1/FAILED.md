@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 09:24 UTC · Requiring two later high weights for a simultaneous score error
+
+The proposed counting bound still loses on overlapping far and central ranges even with two witnesses in the central range. For example measure scales by $\log_2 W$ in large units $L$. Take $m$ proportional to $h$ in the exponent calculation. The log volume has slope $5/2$. In the single-site upper bound a peak at spatial log radius $r$, height scale $r+f$ and time up to $2^{fL}T_{r-f}$ costs $3f$ in these units, with $5f/2$ for height and $f/2$ for time. The far range is $[r-f,r)$ and the central range $[r,r+f)$. Sites $(r,f)=(2,2),(3,1)$ cover $[0,3)$ by far ranges and $[3,4)$ doubly by central ranges. The summed cost 9 is below the volume demand 10. The strict loss persists with a small improvement to the height exponent. This refutes the summation of those bounds, without asserting that such peaks actually force failures.
+
+[Attempt record](results/217-volume-count/proof.md)
+
+### 2026-12-13 09:12 UTC · Charging the two directions of lost scales separately to the same weight
+
+In log width, take a site at radius $R$ with height of order $\sqrt{R D}$. It can obstruct a small-tilt comparison below this radius at width $R/D$, since the required height there has order $D\sqrt{R/D}$. The same site is above the nominal height all the way up to width $RD$. The cost from the tail and the smaller time window in (VC6) is not the product of costs for the two intervals. Treating both effects as independent would count the large value twice. This blocks a direct extension of (VC2) to center-crossing upper-score tests.
+
+[Attempt record](results/217-volume-count/proof.md)
+
 ### 2026-12-13 09:00 UTC · Using a rare pair of disjoint paths to discard large integrating marks
 
 For a prescribed ordinary weight the cost of two disjoint continuations from a small cell can multiply its tail probability, since the event can use only later layers. For the integrating marks the per-age bound (LM4) already sums all source locations. Splitting into small cells to test the two paths loses the number of possible cells. In the price representation, the length of the allowed price interval at a source is a neighboring difference of continuations, so the sum across source positions can stay of order the full oscillation even if only a small fraction of positions allow two disjoint paths. The fork probability alone gives no gain on (LM4).
