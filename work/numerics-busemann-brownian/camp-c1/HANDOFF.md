@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 07:55 UTC
+
+[211](results/211-pair-occupation/proof.md), [whole-proof check](results/211-pair-occupation/whole-proof-check.md), [manifest](checks/whole-proof-211.sha256). The product in (DB8) is exactly a past occupation of the two levels at a first meeting. It is also the expected loss $c\,\mathbb E_{I\cup L}(F_0-F_k)$ under sampling of one level of the two outer slopes. Both count representations have the correct leading order. A bounded error from below is still missing. Use the time dynamics of $F_k$ and the outer level to bound its centered mean. Look for a comparison that preserves the mean plane without an error growing with the spatial separation. The weight law is still allowed two unbounded tails.
+
+## Live update · 2026-12-13 07:51 UTC
+
+[210](results/210-diverging-blocks/proof.md), [whole-proof check](results/210-diverging-blocks/whole-proof-check.md), [manifest](checks/whole-proof-210.sha256). For two blocks whose labels are strictly increasing in spatial order, the covariance of Lipschitz functions is $O_\epsilon((1+g)^{5-r+\epsilon})$ uniformly in the block lengths at gap $g$. At one label (DB8) identifies $q_{k+1}$ up to bounded error with the deficit from the mean product of two masses of adjacent slope intervals in 208. Count the approaching ordered pairs in (DB8) by their future first meeting. Derive the exact occupation law under the collision measure and seek a uniform bound for its deficit, including the touching-label limit.
+
 ## Live update · 2026-12-13 07:43 UTC
 
 [209](results/209-selected-level/proof.md), [whole-proof check](results/209-selected-level/whole-proof-check.md), [manifest](checks/whole-proof-209.sha256). Under the level sampling of 208 both selected height changes have their plane means on the indicated side of the slope. The two selected arrivals are independent fresh weights at each step. The stationarity of the selected field transfers simultaneous ordinary estimates to the level, giving (SL3)–(SL8) uniformly even for arbitrarily short sampling intervals. Use the selected paths to control the correlations of a slope derivative with a spatial sum. Develop estimates that are uniform under this bias. Check the identity for heights selected by a spatial translation, where the extra terms in the transfer need to be accounted for.

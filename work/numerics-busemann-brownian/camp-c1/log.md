@@ -1788,3 +1788,17 @@ Subtracting $N_x=H_x(1)-H_x(0)$ in the advanced half when expanding one more lay
 ## 2026-12-13 07:43 UTC · Selected heights and uniform local Palm moments
 
 [209](results/209-selected-level/proof.md), [whole-proof check](results/209-selected-level/whole-proof-check.md), [manifest](checks/whole-proof-209.sha256). Under the level sampling of 208 both selected height changes have their plane means on the indicated side of the slope. The two selected arrivals are independent fresh weights at each step. The stationarity of the selected field transfers simultaneous ordinary estimates to the level, giving (SL3)–(SL8) uniformly even for arbitrarily short sampling intervals.
+
+## 2026-12-13 07:46 UTC · Independence of the right profile after selecting a lower slope
+
+Even in a product example one cannot discard the effect of the move selection. For $I\le e$ in the sense $\sup I\le e$, (SC4) gives $\mathbb E[D_0(I)p_1^e]/\mathbb E D_0(I)=P(e)+(1-v_I)N(e)/v_I>P(e)$. Thus the profile just to the right of a moving lower level is biased. The two fresh weights in (SL1) are independent of that selection, but the profile entering the step need not be. I also checked right block sums on finite rings by [this diagnostic](checks/level-cov.cpp), with [outputs](checks/level-cov.txt) for arguments 8192 7200 0 5. Columns after JZ are the products of the centered right sum with $S_0(I)/|I|$, then with $M_0(I)/|I|$ (the original heading 'conditional' is a shorthand, the $S$ columns are unnormalized by the probability of a stay). Bias grows at short separations near the tested slope, with both signs seen for wider slope separations. This is finite-time evidence only. The first combined invocation was blocked because it included forced binary cleanup. Recompiling and running without that clause succeeded.
+
+[Attempt record](results/209-selected-level/proof.md)
+
+## 2026-12-13 07:51 UTC · Ordered mixed-slope covariance with a power of the spatial gap
+
+[210](results/210-diverging-blocks/proof.md), [whole-proof check](results/210-diverging-blocks/whole-proof-check.md), [manifest](checks/whole-proof-210.sha256). For two blocks whose labels are strictly increasing in spatial order, the covariance of Lipschitz functions is $O_\epsilon((1+g)^{5-r+\epsilon})$ uniformly in the block lengths at gap $g$. At one label (DB8) identifies $q_{k+1}$ up to bounded error with the deficit from the mean product of two masses of adjacent slope intervals in 208.
+
+## 2026-12-13 07:55 UTC · Two occupation formulas for the shared endpoint
+
+[211](results/211-pair-occupation/proof.md), [whole-proof check](results/211-pair-occupation/whole-proof-check.md), [manifest](checks/whole-proof-211.sha256). The product in (DB8) is exactly a past occupation of the two levels at a first meeting. It is also the expected loss $c\,\mathbb E_{I\cup L}(F_0-F_k)$ under sampling of one level of the two outer slopes. Both count representations have the correct leading order. A bounded error from below is still missing.
