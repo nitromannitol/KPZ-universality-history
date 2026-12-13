@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 12:56 UTC
+
+[266](results/266-maximum-quantile/proof.md), [whole-proof check](results/266-maximum-quantile/whole-proof-check.md), [manifest](checks/whole-proof-266.sha256). A single high quantile of the upper spatial maximum (MQ1) gives characteristic quantiles and the ordinary upper passage estimates before doubling. At threshold proportional to the width of the containing box, successive bisections at strict score crossings use the disjoint occurrence inequality in that same box. Prove doubling via the crossing in 265 and the fixed-box estimates in 266 using only tight upper maxima and suitable single-interval lower probabilities. Try to eliminate any residual higher moment requirements.
+
+## Live update · 2026-12-13 12:50 UTC
+
+[265](results/265-one-sided-origins/proof.md), [whole-proof check](results/265-one-sided-origins/whole-proof-check.md), [manifest](checks/whole-proof-265.sha256). A one-sided velocity barrier holds with the endpoint velocity itself. Testing successively shorter slope intervals, in proportion to the increasing velocity difference raised to a negative power, avoids assuming doubling. In (OB5) two stationary inputs with any dependence on a common slab give ordered output increments throughout a window, at a controlled error. Use (OB5) with two independent inputs to bound the entire profile error on a window after replacing the earlier layers. Explore a doubling proof without maximal moments. Keep (RL5) and (MX16) as the general targets.
+
 ## Live update · 2026-12-13 12:43 UTC
 
 [264](results/264-characteristic-center/proof.md), [whole-proof check](results/264-characteristic-center/whole-proof-check.md), [manifest](checks/whole-proof-264.sha256). The median gap in 263 is closed. Compose two slabs using only deterministic endpoints. Average the telescoping median errors over a slope interval on each side before applying monotonicity. One fixed square-root quantile now gives absolute localization at width $h^{-2}+tm(d,h)$, and a weak second moment gives a first-power tail there. No doubling or logarithms are needed. Use (AC2)–(AC3) with the swept slope intervals to obtain the ordinary estimates and the doubling contradiction using only quantiles or the weak second moment. Keep pursuing (MX16) for arbitrary laws.

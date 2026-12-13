@@ -2196,3 +2196,11 @@ The direct time doubling argument from 263 gives a term $\sum_{l\ge0}m(d,h 2^{-l
 ## 2026-12-13 12:43 UTC · Absolute localization at the characteristic from quantiles
 
 [264](results/264-characteristic-center/proof.md), [whole-proof check](results/264-characteristic-center/whole-proof-check.md), [manifest](checks/whole-proof-264.sha256). The median gap in 263 is closed. Compose two slabs using only deterministic endpoints. Average the telescoping median errors over a slope interval on each side before applying monotonicity. One fixed square-root quantile now gives absolute localization at width $h^{-2}+tm(d,h)$, and a weak second moment gives a first-power tail there. No doubling or logarithms are needed.
+
+## 2026-12-13 12:50 UTC · One-sided velocity barriers without doubling
+
+[265](results/265-one-sided-origins/proof.md), [whole-proof check](results/265-one-sided-origins/whole-proof-check.md), [manifest](checks/whole-proof-265.sha256). A one-sided velocity barrier holds with the endpoint velocity itself. Testing successively shorter slope intervals, in proportion to the increasing velocity difference raised to a negative power, avoids assuming doubling. In (OB5) two stationary inputs with any dependence on a common slab give ordered output increments throughout a window, at a controlled error.
+
+## 2026-12-13 12:56 UTC · Upper passage estimates from one fixed spatial maximum quantile
+
+[266](results/266-maximum-quantile/proof.md), [whole-proof check](results/266-maximum-quantile/whole-proof-check.md), [manifest](checks/whole-proof-266.sha256). A single high quantile of the upper spatial maximum (MQ1) gives characteristic quantiles and the ordinary upper passage estimates before doubling. At threshold proportional to the width of the containing box, successive bisections at strict score crossings use the disjoint occurrence inequality in that same box.
