@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 15:44 UTC
+
+[294](results/294-lower-tail-coupling/proof.md), [whole-proof check](results/294-lower-tail-coupling/whole-proof-check.md), [manifest](checks/whole-proof-294.sha256). Under a stretched exponential upper tail, clipping at $\pm U$ gives stationary differences within $O(U^{1-r/p})$ in $p$-norm through distances $\exp(c U^\eta)$ for every $2<p<r-1$. The terminal proof uses the actual number of defects. (TC3) gives a polylogarithmic correction to $\sqrt k$ and the matching logarithmic modulus for $f'$. Test whether a fixed negative mark on a pair of disjoint winning paths can be charged locally, using the terminal detours and the signed one-layer identity. Keep the upper-tail volume issue separate.
+
+## Live update · 2026-12-13 15:40 UTC
+
+[293](results/293-negative-interior/proof.md), [whole-proof check](results/293-negative-interior/whole-proof-check.md), [manifest](checks/whole-proof-293.sha256). Two cutoff environments and $N+1$ possible routes around sparse defects give (NI1)–(NI2). Away from the terminal window a weight below $-U$ is avoided on every affine optimizer, except for a stretched exponential error times a polynomial in the duration and a separate upper-tail event. Transfer the agreement to stationary spatial increments by 153, obtaining a polylogarithmic loss for upper bounded or stretched exponential upper tails. Then test how to charge the upper-tail event or improve the remaining cutoff dependence.
+
 ## Live update · 2026-12-13 15:35 UTC
 
 [292](results/292-separate-clip/proof.md), [whole-proof check](results/292-separate-clip/whole-proof-check.md), [manifest](checks/whole-proof-292.sha256). Raising low weights in an optimized score costs only path length. (AC4) separates the two tail costs, so the rates of 287 now use any polynomial exponent of the positive tail alone, keeping some absolute moment above five. Apply conditional one-sided estimates to the contacts still unpaid in 291. Seek a way of controlling a large central weight or reducing the cost of a high positive alteration in (AC4).

@@ -2448,3 +2448,21 @@ In (AC3) the use indicator is increasing in the site's weight. This pays for a l
 ## 2026-12-13 15:35 UTC · Path length suffices for the lower clipping error
 
 [292](results/292-separate-clip/proof.md), [whole-proof check](results/292-separate-clip/whole-proof-check.md), [manifest](checks/whole-proof-292.sha256). Raising low weights in an optimized score costs only path length. (AC4) separates the two tail costs, so the rates of 287 now use any polynomial exponent of the positive tail alone, keeping some absolute moment above five.
+
+## 2026-12-13 15:38 UTC · Centering both clipped arrays by the original shape at all lengths
+
+The crude error from changing the shape over length $s$ at cutoff $U$ is $O(sU^{1-r/2})$. This is not bounded by $s^{1-\epsilon}$ up to exponential lengths in $U$. I keep each clipped shape throughout the long-path direction tests, using the uniform constants of 153 and 154. The comparison between the two environments in the short detour only needs an exact score loss at a low vertex.
+
+[Attempt record](results/293-negative-interior/proof.md)
+
+## 2026-12-13 15:40 UTC · A route avoiding all very low interior sites in a long slab
+
+[293](results/293-negative-interior/proof.md), [whole-proof check](results/293-negative-interior/whole-proof-check.md), [manifest](checks/whole-proof-293.sha256). Two cutoff environments and $N+1$ possible routes around sparse defects give (NI1)–(NI2). Away from the terminal window a weight below $-U$ is avoided on every affine optimizer, except for a stretched exponential error times a polynomial in the duration and a separate upper-tail event.
+
+## 2026-12-13 15:44 UTC · Coupling up to stretched exponential lengths and polylogarithmic loss
+
+[294](results/294-lower-tail-coupling/proof.md), [whole-proof check](results/294-lower-tail-coupling/whole-proof-check.md), [manifest](checks/whole-proof-294.sha256). Under a stretched exponential upper tail, clipping at $\pm U$ gives stationary differences within $O(U^{1-r/p})$ in $p$-norm through distances $\exp(c U^\eta)$ for every $2<p<r-1$. The terminal proof uses the actual number of defects. (TC3) gives a polylogarithmic correction to $\sqrt k$ and the matching logarithmic modulus for $f'$.
+
+## 2026-12-13 15:45 UTC · Increment saved
+
+Verified 2888 files through 294 including 583 new or changed relative to 02:59. Archive `preservation/C1-20261213-1545UTC-from-20261213-0259UTC.tar.gz`, SHA-256 `2dce9db7bdc94358e44eaac35f5873b767a7ecb4e75e1cf36ae184ac209b983c`.

@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 15:38 UTC · Centering both clipped arrays by the original shape at all lengths
+
+The crude error from changing the shape over length $s$ at cutoff $U$ is $O(sU^{1-r/2})$. This is not bounded by $s^{1-\epsilon}$ up to exponential lengths in $U$. I keep each clipped shape throughout the long-path direction tests, using the uniform constants of 153 and 154. The comparison between the two environments in the short detour only needs an exact score loss at a low vertex.
+
+[Attempt record](results/293-negative-interior/proof.md)
+
 ### 2026-12-13 15:34 UTC · Using path length for the upper clipping event as well
 
 In (AC3) the use indicator is increasing in the site's weight. This pays for a lower-tail test, but for an upper-tail test the product inequality goes in the opposite direction. For two one-site paths with weights taking $0,2$ independently, each equal to 2 with probability $p\in(0,p_c)$, clipping above at 1 changes the maximum with probability $2p-p^2>p$ even though the path length is one. The upper volume term remains in (AC4).
