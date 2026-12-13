@@ -1568,3 +1568,11 @@ I recorded the saturation problem for a monotone common-station minimum and the 
 ## 2026-12-13 05:03 UTC · Selecting the cost at a price level
 
 [174](results/174-loss-levels/proof.md), [whole-proof check](results/174-loss-levels/whole-proof-check.md), [manifest](checks/whole-proof-174.sha256). The exact all-age representation (PL3) charges the positive gain at the single layer selected by (PL1). For nonnegative weights the event at zero shift is exactly a one-terminal deletion exceeding the level. For signed weights there is a one-terminal upper bound in (PL4). The power tail (PL6) in the two orientations would give $V(k)\le Ck$. (DL1) gives (PL5) only. The finite checks include cases showing the need for a correction for signed weights.
+
+## 2026-12-13 05:10 UTC · Conditional sign and the deletion thresholds
+
+After converting (PL7) to a clipped profile that pays a chosen maximum to one terminal, summation by parts leaves an oriented integral between two deletion scores. A Bernoulli perturbation with a common high site gives the wrong conditional sign. See FAILED.md. I will record the exact formula and account for common continuations.
+
+## 2026-12-13 05:13 UTC · A clipped terminal and exchange of adjacent layers
+
+[175](results/175-caps/proof.md), [whole-proof check](results/175-caps/whole-proof-check.md), [manifest](checks/whole-proof-175.sha256). Capping the second output gives (CP5) in one ordinary array. The signed sum (CP8) is equivalent to the second-moment bound for nonnegative weights, with necessary and sufficient versions for signed weights. The old endpoint has a bounded cost along a sequence by 173. One positive conditional example shows that the two-layer exchange has no general nonpositive sign, as recorded in FAILED.md.
