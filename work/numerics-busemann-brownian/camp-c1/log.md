@@ -2204,3 +2204,15 @@ The direct time doubling argument from 263 gives a term $\sum_{l\ge0}m(d,h 2^{-l
 ## 2026-12-13 12:56 UTC · Upper passage estimates from one fixed spatial maximum quantile
 
 [266](results/266-maximum-quantile/proof.md), [whole-proof check](results/266-maximum-quantile/whole-proof-check.md), [manifest](checks/whole-proof-266.sha256). A single high quantile of the upper spatial maximum (MQ1) gives characteristic quantiles and the ordinary upper passage estimates before doubling. At threshold proportional to the width of the containing box, successive bisections at strict score crossings use the disjoint occurrence inequality in that same box.
+
+## 2026-12-13 12:58 UTC · Tight upper maxima and nonvanishing tails suffice for doubling
+
+[267](results/267-tight-doubling/proof.md), [whole-proof check](results/267-tight-doubling/whole-proof-check.md), [manifest](checks/whole-proof-267.sha256). Tightness of the upper spatial maxima and two nonvanishing single-increment tails imply doubling, without a moment assumption on those maxima. The proof uses the shrinking slope intervals of 265, the ordinary bounds of 266 and a full-duration test constrained to a fixed strip. Weak second moments together with tight upper maxima now suffice for the Brownian theorem.
+
+## 2026-12-13 13:02 UTC · Lower passage moments via two short tilted connections
+
+[268](results/268-tilted-routes/proof.md), [whole-proof check](results/268-tilted-routes/whole-proof-check.md), [manifest](checks/whole-proof-268.sha256). Under (TD1) alone, tightness gives the affine height moment of order $5/2$. Each of two routes uses short tilted outer links to reach disjoint long middle strips. The natural width of those short links tends to zero relative to the main width, giving a squaring inequality for the limiting lower-tail errors at prescribed endpoints.
+
+## 2026-12-13 13:04 UTC · The Brownian criterion from spatial tightness and two nonvanishing tails
+
+[269](results/269-tight-criterion/proof.md), [whole-proof check](results/269-tight-criterion/whole-proof-check.md), [manifest](checks/whole-proof-269.sha256). A purely probabilistic criterion now suffices for the Brownian theorem. Require tightness of the upper spatial maxima in square-root units and nonvanishing tails at every fixed threshold on both sides for single increments. This is equivalent to (UM1), also to uniform integrability of just the normalized upper maxima. After 268, absorption in length needs only 158's initial sublinear power.

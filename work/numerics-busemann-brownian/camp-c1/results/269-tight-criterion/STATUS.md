@@ -1,0 +1,1 @@
+Author checked the equivalence of (TD1), the stated uniform integrability criteria and (UM1), and the conditional Brownian conclusion. The general tightness and lower probability conditions remain open. Independent review pending.
