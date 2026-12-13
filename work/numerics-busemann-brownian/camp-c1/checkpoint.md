@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 01:50 UTC
+# C1 checkpoint · 2026-12-13 02:13 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** (RO2) of 144 is unproved in the full moment class. The upper moment (UM1) and extension of the Brownian comparison from (AM1) to ordinary finite moments are open.
 
-**Latest.** [144](results/144-relative-occupation/proof.md), [whole-proof check](results/144-relative-occupation/whole-proof-check.md), [manifest](checks/whole-proof-144.sha256). A bounded-test deep loop vanishes for every original law without assuming a spread power. (RO2) allows the threshold occupation to cost a factor of the unknown weighted mass itself. The signed time density positive on the large marks has a small coefficient in (RO8), permitting absorption. (RO2) at any small positive exponent gives (UM1).
+**Latest.** [146](results/146-confined-lower/proof.md), [whole-proof check](results/146-confined-lower/whole-proof-check.md), [manifest](checks/whole-proof-146.sha256). Under (UM1) alone in the original moment class the lower passage cost for all endpoint pairs in two prescribed windows has bounded $r$th moment even in a fixed strip. Its tail in that moment is bounded by a stretched exponential plus $C A_T^{-\tau}$ for any $\tau<r-2$. The outer links use one transverse covering, and the separated interior strips are independent before any union. [Archive through 145](preservation/C1-20261213-0210UTC.tar.gz) verified with 2279 files, SHA-256 f11187229904c4bdb4812f94527ab836f4d884a66ac430b6bf6ac627d0fc7a6a.
 
-**Next.** Try to bound the occupation (RO2) by averaging over strips and moving along the price boundary. A power strictly below r−1 is enough, so can spend up to four powers on a single contact. Look also for a different upper comparison that handles the tail contribution without counting every near-contact.
+**Next.** Use (PP2) and (CL1) for score and ancestry tail estimates above order two. In particular test tilt comparisons against the width-dependent cost $T h m$. Keep track of power-exception estimates when $T W / A^r$ decays. The separate search for (UM1) by the relative criterion (RO2) remains important.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,12 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[145](results/145-power-passage/proof.md), [whole-proof check](results/145-power-passage/whole-proof-check.md), [manifest](checks/whole-proof-145.sha256). Under (UM1) without exponential tails, the upper weight bound (PP1) has inverse volume $1/(T W)$, and the score plus diameter penalty over arbitrary subpieces has tail power above three. The two-window refinement (PP7) and two tilted crossing paths give the lower estimate (PP3) for every pair of endpoints in prescribed cut windows, and the confinement error (PP4) has power $p/2>1$.
+
+Continuing [144](results/144-relative-occupation/proof.md). Both pathwise and fresh averaged signs for the moving bonus failed, including for a stationary input, as logged in [FAILED](FAILED.md). I am working in parallel on removing (AM1) after (UM1). The route in progress is to use (UM7) on single vertices for upper tails, sharpen the two-window bound and cross tilted paths for lower tails, then use independent interior strips for amplification. No new implication beyond 144 marked yet.
+
+[144](results/144-relative-occupation/proof.md), [whole-proof check](results/144-relative-occupation/whole-proof-check.md), [manifest](checks/whole-proof-144.sha256). A bounded-test deep loop vanishes for every original law without assuming a spread power. (RO2) allows the threshold occupation to cost a factor of the unknown weighted mass itself. The signed time density positive on the large marks has a small coefficient in (RO8), permitting absorption. (RO2) at any small positive exponent gives (UM1).
 
 [143](results/143-ordinary-contacts/proof.md), [whole-proof check](results/143-ordinary-contacts/whole-proof-check.md), [manifest](checks/whole-proof-143.sha256). The expected time and price volume (OC2) in one ordinary array controls the variance mass by (OC3). Fourth-power growth would suffice under the original moment hypothesis. The sharp one-cut length is $2R$. Any later low-deficit cut has a near-optimal connection from a member of every earlier boundary pair by (OC5).
 

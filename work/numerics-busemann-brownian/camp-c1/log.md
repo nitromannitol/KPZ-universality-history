@@ -1386,3 +1386,17 @@ The bonus $(B-D_t^0)^+$ can grow or shrink across a step already for flat input,
 ## 2026-12-13 02:00 UTC · Averaging the moving bonus
 
 At adjacent terminals and at the last cut $(B-D^0_0)^+=(B-|\lambda|)^+$. One step earlier put $a=W_0,b=W_1+\lambda$. The continued values at $-1,0,1$ are $a,\max(a,b),b$, and the earlier deficit is at least $|a-b|$, with equality if the input at 0 dominates its two neighbors. For a Pareto law of exponent above $r$, that event has positive probability at every stationary slope by raising just the fresh weight of the central input, independently of the terminal weights. For each $B>0$ the earlier expected bonus is strictly smaller for prices close to zero by the bound using $|a-b|$. It is strictly larger for prices in $(B,2B)$ by the equality event. This rules out a sign for the fresh average at fixed price even with a stationary input.
+
+## 2026-12-13 02:07 UTC · Lower tails at a finite moment
+
+In extending (AM6) to algebraic tails an unconfined lower estimate in probability plus the diameter estimate only supplies an unspecified $o_B(1)$ escape error at fixed strip radius $B$. At cost threshold $z\to\infty$ the bound on escape of a path with score below $-zA$ has no force. At threshold $-cBA$ the lower error remains. I need a power strictly above one in $B$. I will use two tilted crossing paths and a sharper two-window inequality.
+
+In (AM6) with threshold ratio $L\asymp A_T/A_{T/n}$ the single-link coefficient can cost at least $n$ before comparing tail bounds. The available powers allow $L$ as small as order $n^{\xi/2}$, and $n L^{-r}$ need not contract. For a bounded number of small times a stretched exponential bound as in (AM7) also fails, since one large negative arriving weight at a prescribed endpoint can force an algebraic tail. I will use several spatially disjoint routes over the interior links.
+
+## 2026-12-13 02:10 UTC · Power passage estimates
+
+[145](results/145-power-passage/proof.md), [whole-proof check](results/145-power-passage/whole-proof-check.md), [manifest](checks/whole-proof-145.sha256). Under (UM1) without exponential tails, the upper weight bound (PP1) has inverse volume $1/(T W)$, and the score plus diameter penalty over arbitrary subpieces has tail power above three. The two-window refinement (PP7) and two tilted crossing paths give the lower estimate (PP3) for every pair of endpoints in prescribed cut windows, and the confinement error (PP4) has power $p/2>1$.
+
+## 2026-12-13 02:13 UTC · Finite-moment lower tails
+
+[146](results/146-confined-lower/proof.md), [whole-proof check](results/146-confined-lower/whole-proof-check.md), [manifest](checks/whole-proof-146.sha256). Under (UM1) alone in the original moment class the lower passage cost for all endpoint pairs in two prescribed windows has bounded $r$th moment even in a fixed strip. Its tail in that moment is bounded by a stretched exponential plus $C A_T^{-\tau}$ for any $\tau<r-2$. The outer links use one transverse covering, and the separated interior strips are independent before any union. [Archive through 145](preservation/C1-20261213-0210UTC.tar.gz) verified with 2279 files, SHA-256 f11187229904c4bdb4812f94527ab836f4d884a66ac430b6bf6ac627d0fc7a6a.
