@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 04:31 UTC · Summing separate logarithmic upper tests over every short connection
+
+I tried to retain (T3) of 106 directly by applying the short-scale simultaneous score estimate with a power of $\log N$ and summing the product errors over $N$ connections. At a single arrival (PP1) only gives polynomial tails. The order-three estimate of (PP2) applied that way does not give an error of order $N^{-20}$, and converting (SW3) to the position coefficient $N^{-3}$ can cost a growing constant. I will use one joint exterior test over the intervals, separate the switching loss, and fix a finite upper constant after $N$ but before the large reward.
+
+[Attempt record](results/106-connections/proof.md)
+
 ### 2026-12-13 04:17 UTC · An unrestricted interval upper bound by counting only the nearby tests of 105
 
 For tests in $|x|\le M^\eta$, the number bound in (L11) uses $\eta<\xi$. Replacing exponential confinement by (PP2) leaves an additive $O(M^{-3\eta})$ probability of missing the selected optimizer. This need not be small compared with $F/A$ at (L15). Likewise (GT2) in its original form does not give an arbitrary exceptional power for a weighted lower iteration from (SW2). For the needed upper application I will strengthen the conditional tube test to include a fixed bound on the global cutoff and a fixed kernel lower bound. For either comparison the cutoff bounds all individual arrivals on the relevant paths, allowing a truncated version of the connected-set estimate.

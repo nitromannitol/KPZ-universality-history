@@ -1532,3 +1532,19 @@ The unweighted (L13) argument cannot ignore optimizer escape at the tail power g
 ## 2026-12-13 04:25 UTC · Available tests
 
 [169](results/169-available/proof.md), [whole-proof check](results/169-available/whole-proof-check.md), [manifest](checks/whole-proof-169.sha256). Under (UM1), (AV2) gives travel control with arbitrary polynomial error on the cutoff event, (AV5) ensures the conditional probability of a positive test after retaining the two tails is bounded below on most retained data, and (AV6)–(AV7) give the counts and centered sum.
+
+## 2026-12-13 04:28 UTC · Interval test with controlled completions
+
+[170](results/170-intervals/proof.md), [whole-proof check](results/170-intervals/whole-proof-check.md), [manifest](checks/whole-proof-170.sha256). Assuming (UM1), (IB1) gives almost linear lower and upper interval bounds with a global cutoff, including (SW4) for the lower test. (IB9) gives the upper estimate for accepted tubes with exterior fixed, and a bounded deterministic list of pairs passing for every disjoint pair except on arbitrarily small error. The upper bound without a cutoff is not claimed.
+
+## 2026-12-13 04:31 UTC · High rewards under finite moments
+
+[171](results/171-rewards/proof.md), [whole-proof check](results/171-rewards/whole-proof-check.md), [manifest](checks/whole-proof-171.sha256). Conditional on (UM1), the high-reward construction of 92 §19 works for one or two tubes including two passing exteriors with a shared draw. (HR4) uses a moment above one uniform in the slice count by paying separately for the part containing the visits in each slice and for the remainders at their dyadic lengths.
+
+## 2026-12-13 04:31 UTC · Separate logarithmic connection estimates
+
+The direct (T3) and a sum of errors as in 106 are unsupported under (PP2). Logged in FAILED.md. The later forcing inequalities allow a general upper constant depending on $N$ since the large reward is chosen subsequently.
+
+## 2026-12-13 04:34 UTC · Conditional connections and routes
+
+[172](results/172-routes/proof.md), [whole-proof check](results/172-routes/whole-proof-check.md), [manifest](checks/whole-proof-172.sha256). Under (UM1), Lemma 1 gives conditional connections on a fresh region for an entire family of disjoint intervals and Theorem 2 gives the two prescribed routes with almost linear interval lower probability. The general constant $K_N$ in (CR1) may depend on $N$. The loss for a switch is obtained separately. The choices in 109 allow this since $F_0$ is fixed afterwards.
