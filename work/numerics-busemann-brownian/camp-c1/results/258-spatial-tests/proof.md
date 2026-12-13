@@ -54,3 +54,38 @@ For $j<l$ the determinant is nonnegative. Indeed, while $j$ moves below $a$ and 
 
 For either example take $j=0,F=H_k-H_0$ as a function of the tested coordinates. Integrating along the move gives $\mathcal D_{0k}(1)=(V(k)-V(k-1))/2$ by stationarity of increments.
 
+## 2. Choosing the mixture to obtain the counts
+
+With probability $1/2$ use the independent Laplace gaps. Otherwise take $a_0=\lceil n^{2/3}\rceil$ and
+$$
+ \alpha_L=L^{-2}-(L+1)^{-2}\quad (a_0\le L<n),
+ \qquad \alpha_{2n}=8/n^2 ,
+ \qquad S=\sum_L L^2\alpha_L,\qquad M=\sqrt{P S}.
+$$
+Unlisted weights $\alpha_L$ are zero. Draw $L$ with probability $L^2\alpha_L/S$ and then use the pulse with those data. Since $S\asymp\log n$, the pulse gradients have size at most $M/a_0=o(1)$.
+
+For $0\le k<n$ the covariance of two pulse increments at lag $k$, averaged over the pulse component, is
+$$
+  \gamma(k)=\sum_L\alpha_L g_L(k),\qquad
+  g_L(k)=
+     \begin{cases}
+      2L-3k & 0\le k\le L,\\
+      k-2L  & L< k\le 2L,\\
+      0     & k>2L .
+     \end{cases}
+$$
+Indeed two length-$L$ stretches of opposite gradients give $2(L-k)^+$ equal-sign and $\min(k,L,(2L-k)^+)$ opposite-sign overlaps. The coefficient is $(L^2\alpha_L/S) M^2/(P L^2)$. At $2\le k<n$,
+$$
+ \gamma(k)-\gamma(k-1)=
+          \sum_{L\ge\lceil k/2\rceil}\alpha_L-4\sum_{L\ge k}\alpha_L\le0
+$$
+by telescoping, since the tail at $1\le j\le n$ is $\max(a_0,j)^{-2}+7/n^2$. At lag $n-1$ the $2n$ term contributes at least $8/n$, while the possible negative contributions have sum in absolute value at most $n\lceil(n-1)/2\rceil^{-2}<8/n$. Thus the slopes $\gamma(k)$, $1\le k<n$, are nonnegative and nonincreasing.
+
+For the full mixture, put $q_0=0$. We have $q_1=1/2+\gamma(0)/4$, $q_{k+1}-q_k=\gamma(k)/2$ for $1\le k<n$. Since $\gamma(1)\le\gamma(0)=O(1/a_0)$, the first difference at zero dominates the next one. Also $V(n)\le C n$. For the latter bound use, in the pulse component,
+$$
+ \mathbb E(H_n-H_0)^2\le4\mathbb E H_0^2
+                 \le C\sum_L L^3\alpha_L\le C' n.
+$$
+Thus $q$ is increasing weakly and concave on $\{0,\ldots,n\}$ with $q_n\le V(n)/n$ by the chord from zero. Taking $\lambda_r$ equal to the drop in slope at $r$ with zero slope beyond $n$ gives (FT1), since $N_k(r,n)=\min(k,r)$ there.
+
+The positive-part lower bounds follow from the Laplace component alone by the classical central limit theorem for large $k$ and the positive density on the line for each remaining $k$. Finally with conditional probability tending to one in the pulse component, $L\le n/8$, by the size of $S$. A center in $[n/4,3n/4]$ then forces the maximum in (FT2) to reach $M$. This phase event has probability bounded below. For the last bound in (FT2) take $L=2n$, of conditional probability $32/S$. When zero is within distance $n/8$ of a center, $|H_n-H_0|\ge 3M/8$, on a set of phases of fixed positive probability. This gives (FT2). $\square$

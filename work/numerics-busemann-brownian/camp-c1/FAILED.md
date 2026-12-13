@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 12:06 UTC · Using only finite-window signed integrals and interval masses for the moment upgrade
+
+The mixture in 258 meets the positive integral formula at zero slope and the interval-count representation for the masses, with all constants uniform up to the window size, $V(k)\asymp k$, and single-step moments of every order. A pulse whose height is of order $\sqrt{n\log n}$ has sufficient probability to violate both tightness of the maximum and any uniform terminal moment above two at scale $\sqrt n$. This rules out that local inference. The altered-layer dynamics and the joint slope coupling remain available for LPP.
+
+[Attempt record](results/258-spatial-tests/proof.md)
+
 ### 2026-12-13 12:04 UTC · Deducing the decrease of the mass divided by distance for a clipped triangular pulse
 
 Clipping at a height gives the correct sign in the ordered integral, but consecutive masses of a pulse of half-width $L$ have ratio $(3L-3)/L$ by the overlap of its discrete gradients. This exceeds two for $L>3$. The mass divided by distance increases from one to two. A product Laplace component below will supply the missing mass at short distances.

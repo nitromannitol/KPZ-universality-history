@@ -1,0 +1,1 @@
+Author checked finite-window example with the spatial identity and interval mass conditions, linear variance, and failure of the maximal and higher-moment upgrades. No LPP counterexample. Independent review pending.

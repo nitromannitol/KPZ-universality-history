@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 12:06 UTC
+
+[258](results/258-spatial-tests/proof.md), [whole-proof check](results/258-spatial-tests/whole-proof-check.md), [manifest](checks/whole-proof-258.sha256). A finite-window mixture satisfies the spatial integral formula at slope zero, even with the interval representation for its masses, and linear variance. Its normalized maximum fails tightness and its normalized endpoint moments above two diverge. This tests only the stated spatial data and gives no LPP counterexample. Use the growth recursion and multi-slope information in 255–257 to control the spatial moments, spread or doubling required by 215. In particular seek absolute displacement bounds and price occupation estimates.
+
 ## Live update · 2026-12-13 11:51 UTC
 
 [257](results/257-spread-quantiles/proof.md), [whole-proof check](results/257-spread-quantiles/whole-proof-check.md), [manifest](checks/whole-proof-257.sha256). One large fixed spatial quantile at four labels and one length suffices for (SQ6). In particular local square-root quantiles alone imply $m(d,h)\ge c h^2$ and local $1/2$-Hölder continuity of the derivative, with no logarithm. The proof predicts predecessors separately from each earlier profile using fresh continuations. Use the collision rate and common-input comparison to study absolute origin displacements, spatial quantiles, doubling and the contribution of large weights to the full variance. The open step remains (UM1) or a bypass.
