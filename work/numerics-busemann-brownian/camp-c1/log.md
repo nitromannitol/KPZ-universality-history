@@ -1852,3 +1852,17 @@ The lower time check $T\ge T_0$ uses only inclusion of the middle interval. The 
 The best left-restricted score at the cut of age $m$ in the price experiment is nonincreasing with age if evaluated from any stationary profile at label $e>d$, pinned at the left terminal. Forcing a win near the right end of the left interval by this tilt has a cost. At a station $i=-v(d)m+O(1)$, the expectation of the difference of the two profiles pinned at the terminal is $-m[b(e)-b(d)+(e-d)v(d)]+O(1)$, strictly decreasing to $-\infty$ for each fixed $e>d$. A fixed bonus does not uniformly restore the contact. Repinning at the moving boundary does not keep the comparison monotone. The relative height $H^e-H^d$ there changes from one step to the next by minus the moving mass or by the staying mass of (SC5) in the forward orientation, with the choice depending on boundary motion.
 
 [Attempt record](results/208-slope-collisions/proof.md)
+
+## 2026-12-13 08:39 UTC · Extending the row sweep below the lower support
+
+The zero-area strip of the shifted row proof fails for weights unbounded below. Write $c=y_r,\ H=h_{r+1},\ b=\max(c,H)$ and $w,U$ for fresh weights. At $c<x<b=H$ the oriented sweep includes
+$E[1_{w\ge x-b}(1_{z\le b+U}-1_{z\le b+w})]$.
+For $z\ge x$ this is $-P(w<x-b)P(U\ge z-b)$, strictly negative with both tails present. Shifting by a fixed constant cannot remove that term. This precludes the proposed direct reuse of the bounded row proof for two unbounded tails.
+
+## 2026-12-13 08:43 UTC · Variance contraction by alternating new rows and columns
+
+Even granting an order $n$ conditional variance bound after exposing a strip, the conditional mean over $n$ new columns still sees a vertical input over a length about $n(1-v)/v$. Reflecting to treat this input multiplies the required length by $v/(1-v)$ again. The lengths do not contract. No strict contraction of the fluctuations of the conditional mean was proved either.
+
+## 2026-12-13 08:53 UTC · Tilted comparisons in outer half-spaces
+
+[216](results/216-side-comparisons/proof.md), [whole-proof check](results/216-side-comparisons/whole-proof-check.md), [manifest](checks/whole-proof-216.sha256). Under (UM1) alone (SX2) uses a half-space disjoint from the starting vertex instead of a mesh over later intercepts. A failure needs one large weight (SX3) away from the center or a local event of stretched exponentially small probability. (SX6) confines the path from a single origin by these tests.

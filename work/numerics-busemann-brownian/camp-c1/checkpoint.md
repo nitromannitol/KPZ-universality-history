@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 08:22 UTC
+# C1 checkpoint · 2026-12-13 08:53 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove (VD1), equivalently (UM1), unconditionally. With it, the possible zero-curvature labels of [207](results/207-regular-labels/proof.md) still need attention at $5<r<6$ outside the improvement in 212.
 
-**Latest.** [215](results/215-variance-doubling/proof.md), [whole-proof check](results/215-variance-doubling/whole-proof-check.md), [manifest](checks/whole-proof-215.sha256). (UM1) is equivalent to (VD1), namely $V_d(k)\le C k$ and $m(d,2h)\le C m(d,h)$ locally uniformly. The sublinear-threshold estimate (VD2) holds unconditionally. The converse in this criterion uses 213–214 and a repeated exponent improvement with summable losses of label margin.
+**Latest.** [216](results/216-side-comparisons/proof.md), [whole-proof check](results/216-side-comparisons/whole-proof-check.md), [manifest](checks/whole-proof-216.sha256). Under (UM1) alone (SX2) uses a half-space disjoint from the starting vertex instead of a mesh over later intercepts. A failure needs one large weight (SX3) away from the center or a local event of stretched exponentially small probability. (SX6) confines the path from a single origin by these tests.
 
-**Next.** Try to obtain doubling directly from linear variance or remove doubling from the moment argument. Also attack the uniform boundedness of $q_k$ through either the signed identity or the separated label covariances.
+**Next.** Charge each weight in (SX3) for the scales where it obstructs the comparisons, and compare this cost with the number of possible fine cells. The immediate goal is confinement at a positive proportion of scales without (VS1). Retain the unconditional (VD1) problem.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[215](results/215-variance-doubling/proof.md), [whole-proof check](results/215-variance-doubling/whole-proof-check.md), [manifest](checks/whole-proof-215.sha256). (UM1) is equivalent to (VD1), namely $V_d(k)\le C k$ and $m(d,2h)\le C m(d,h)$ locally uniformly. The sublinear-threshold estimate (VD2) holds unconditionally. The converse in this criterion uses 213–214 and a repeated exponent improvement with summable losses of label margin.
 
 [214](results/214-affine-scales/proof.md), [whole-proof check](results/214-affine-scales/whole-proof-check.md), [manifest](checks/whole-proof-214.sha256). The confined lower costs and centered affine heights cost $C s^{-\nu-1} A_T$ in $L^{5/2}$ under 213. The induction has a base uniform over both the label margin $s$ and the input constant $B$.
 
