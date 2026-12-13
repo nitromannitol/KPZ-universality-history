@@ -1738,3 +1738,15 @@ The notation cleanup at (LT3) used a JavaScript replacement string, which conver
 ## 2026-12-13 06:54 UTC · A lower probability at the old bracket and a common prefix for aligned histories
 
 [199](results/199-fresh-bracket/proof.md), [whole-proof check](results/199-fresh-bracket/whole-proof-check.md), [manifest](checks/whole-proof-199.sha256). (FB1) proves the ordinary fresh lower probability in the old continuation bracket. (FB3)–(FB8) give the shared prefix and terminal comparison including arbitrary hidden fillings and marks for aligned ordinary-witness histories. Tested intervals use ordinary disjoint layers and the inside comparison uses 194.
+
+## 2026-12-13 06:56 UTC · Ordinary visibility and positive continuation gaps on the near-age progression
+
+[200](results/200-positive-gap/proof.md), [whole-proof check](results/200-positive-gap/whole-proof-check.md), [manifest](checks/whole-proof-200.sha256). Ordinary upper events are visible after a fixed number of refinements by (VG2). (VG1) gives a positive normalized continuation gap on most ordinary levels in the shorter band. Both experiments avoid the cap on passing levels. This gives the gap inputs of 111, including zero slope.
+
+## 2026-12-13 06:59 UTC · Full hidden integrals in the overlap of two ordinary qualifying histories
+
+[201](results/201-aligned-overlap/proof.md), [whole-proof check](results/201-aligned-overlap/whole-proof-check.md), [manifest](checks/whole-proof-201.sha256). (AO1) gives the first-absolute-moment overlap estimate of 112 for two aligned histories with ordinary passing witnesses. (AO2) works for arbitrary hidden data on each reference test via (SL8) on a fixed finite collection of cuts. (AO3) then identifies the full densities on a shared part of the refinement.
+
+## 2026-12-13 07:03 UTC · Comparison on the principal reports by growth with exponent close to one
+
+[202](results/202-principal-reports/proof.md), [whole-proof check](results/202-principal-reports/whole-proof-check.md), [manifest](checks/whole-proof-202.sha256). (PR1) proves power convergence of $q_k$ and comparison on common bounded first report tests under (UM1),(VS1). The fine levels control the restricted displaced density.

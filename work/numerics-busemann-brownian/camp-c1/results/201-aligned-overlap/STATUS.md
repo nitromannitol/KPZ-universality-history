@@ -1,0 +1,1 @@
+Author checked under (UM1) and (VS1). The refined densities in (AO3) and the overlap (AO1) are full densities at two qualifying ordinary histories. The general-law Brownian goal remains open. Independent review pending.
