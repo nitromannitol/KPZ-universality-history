@@ -4,6 +4,16 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 11:33 UTC · Subtracting the entire cap of the second output before the interchange
+
+In (CP9) of [175](results/175-caps/proof.md) the term obtained by replacing $K_s(z)$ by $(G-z)^+$ sums to an endpoint difference of half-squares of deletion costs. This eliminates the example of §3 there. But the corrected conditional sign is still false. With fair binary weights, $s=k=1$, take the input on stations $-3,\ldots,1$ equal to $(1,1,1,0,0)$ and continuation weights $(1,0)$ at the two terminals. The parent maxima are $(1,1,1,0)$. Enumerating all $2^8$ assignments of the two intervening layers gives $32/512$ for the expected oriented integral of $K_s-(G-z)^+$, with the subtracted term contributing zero. The two deletion endpoints when unequal differ by one, so midpoint quadrature is exact for these integer data. Such an input is possible after a fresh binary layer from flat input, also using the finite plateau construction in 175. See [enumeration](checks/cap-swap-reference.py) and [output](checks/cap-swap-reference.txt).
+
+### 2026-12-13 11:27 UTC · Using monotonicity of two profiles for the entire two-window comparison
+
+At a distant winning origin, monotonicity of the height difference of two ordered labels does replace the random station by one fixed station in the tilt inequality. In the disjoint-occurrence step the initial height correction is instead the centered profile at just one label. It is not monotone in the station. The fixed-station estimate alone leaves the spatial maximum there uncontrolled. I will retain the logarithmic maximal estimate for this step and check exactly what it gives.
+
+[Attempt record](results/139-one-moment/proof.md)
+
 ### 2026-12-13 11:05 UTC · Paying for individual sources on a band of order log log k
 
 The union in 197 for (SB3) fixed an actual meeting vertex or a displaced child. The price can grow like a power of $k$, while the depth-count bound now gives only arbitrary inverse powers of $M=\log_2 k$. Even a union restricted to a polynomial number of cells in $M$ leaves this price inside one cell. I will start both constrained candidates at a rounded station on a later deterministic cut and use a short path through it with a cost below every retained tolerance.

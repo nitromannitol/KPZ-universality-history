@@ -2098,3 +2098,17 @@ The union in 197 for (SB3) fixed an actual meeting vertex or a displaced child. 
 ## 2026-12-13 11:14 UTC · Removal of the volume hypothesis at every slope
 
 [253](results/253-one-condition/proof.md), [whole-proof check](results/253-one-condition/whole-proof-check.md), [manifest](checks/whole-proof-253.sha256). Under (UM1) alone, the Brownian theorem and positive Hölder curvature hold everywhere in the open slope set. The logarithm of the symmetric second difference changes by o(n) between the dyadic height indices n/2 and n. This forces the volume bound including for every r just above five.
+
+## 2026-12-13 11:27 UTC · Using monotonicity of two profiles for the entire two-window comparison
+
+At a distant winning origin, monotonicity of the height difference of two ordered labels does replace the random station by one fixed station in the tilt inequality. In the disjoint-occurrence step the initial height correction is instead the centered profile at just one label. It is not monotone in the station. The fixed-station estimate alone leaves the spatial maximum there uncontrolled. I will retain the logarithmic maximal estimate for this step and check exactly what it gives.
+
+[Attempt record](results/139-one-moment/proof.md)
+
+## 2026-12-13 11:29 UTC · Two-window estimate using only finite-range variance
+
+[254](results/254-variance-windows/proof.md), [whole-proof check](results/254-variance-windows/whole-proof-check.md), [manifest](checks/whole-proof-254.sha256). A deterministic-station tilt works for location. With the logarithmic loss retained in the height comparison this gives (VW1)–(VW3) at actual finite-range variance and, given its uniform bound, spread at least h squared divided by a sixth power of the logarithm.
+
+## 2026-12-13 11:33 UTC · Subtracting the entire cap of the second output before the interchange
+
+In (CP9) of [175](results/175-caps/proof.md) the term obtained by replacing $K_s(z)$ by $(G-z)^+$ sums to an endpoint difference of half-squares of deletion costs. This eliminates the example of §3 there. But the corrected conditional sign is still false. With fair binary weights, $s=k=1$, take the input on stations $-3,\ldots,1$ equal to $(1,1,1,0,0)$ and continuation weights $(1,0)$ at the two terminals. The parent maxima are $(1,1,1,0)$. Enumerating all $2^8$ assignments of the two intervening layers gives $32/512$ for the expected oriented integral of $K_s-(G-z)^+$, with the subtracted term contributing zero. The two deletion endpoints when unequal differ by one, so midpoint quadrature is exact for these integer data. Such an input is possible after a fresh binary layer from flat input, also using the finite plateau construction in 175. See [enumeration](checks/cap-swap-reference.py) and [output](checks/cap-swap-reference.txt).
