@@ -4,6 +4,10 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 05:21 UTC · Using only the input side of a shifted stationary path at large errors
+
+A loss at a cut may be tested by shifting the ordinary maximizing path on its older side. At error $u$ and comparison length $h$, a single extreme weight in the test box costs $C h^2 u^{-r+\eta}$. Counting along an adapted path by the chain estimate costs the square root of this probability. At $h\simeq u^{4/3}$ this gives an exponent only slightly above $7/6$ when $r$ is close to five. It does not give a moment above two. The second detour must inspect the opposite side of the cut, or one needs a different argument. The same problem occurs when one simply tests the stationary gradient at the winning station.
+
 ### 2026-12-13 05:10 UTC · A conditional sign for swapping adjacent layers at the clipped terminal
 
 In the proposed cap formula of 175 take $s=2$, $k=1$, flat earlier input. Put a single weight 10 at station zero one layer before the outputs and zeros elsewhere in the continuation. For the two fresh binary layers $W,U$ let $W$ be later. If $U_{-1}=U_0=0$ and $\max(W_{-1},W_0)=1$, the deletion thresholds are 10 and 11. On this interval the clipped first output is the level itself in either ordering. The actual first output is $11+W_{-1}U_{-2}$ with $W$ later, and 11 after interchange. Averaging the oriented integral gives a strictly positive term $p^2(1-p)^2$ for Bernoulli parameter $p$. The sign persists with a sufficiently small positive third probability at 10, making that continuation admissible. Hence the hoped-for pointwise upper sign after averaging the two fresh layers fails, even with an ordinary two-terminal continuation.

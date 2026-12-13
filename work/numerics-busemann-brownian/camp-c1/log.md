@@ -1576,3 +1576,11 @@ After converting (PL7) to a clipped profile that pays a chosen maximum to one te
 ## 2026-12-13 05:13 UTC · A clipped terminal and exchange of adjacent layers
 
 [175](results/175-caps/proof.md), [whole-proof check](results/175-caps/whole-proof-check.md), [manifest](checks/whole-proof-175.sha256). Capping the second output gives (CP5) in one ordinary array. The signed sum (CP8) is equivalent to the second-moment bound for nonnegative weights, with necessary and sufficient versions for signed weights. The old endpoint has a bounded cost along a sequence by 173. One positive conditional example shows that the two-layer exchange has no general nonpositive sign, as recorded in FAILED.md.
+
+## 2026-12-13 05:21 UTC · Spatial shifts of an input through a future slab
+
+For the conditional problem 104,107 try to estimate the density of all earlier successful sources given deterministic later layers by integrating a pair of terminal values along translated stationary inputs. A one-sided large-error test at the selected ancestor has insufficient power, recorded in FAILED.md. I am writing the two-sided replacement with a comparison horizon bounded by $u^{4/3}$, then will handle moderate errors under (UM1) by local barrier tests.
+
+## 2026-12-13 05:23 UTC · Large shift errors
+
+[176](results/176-shift-large/proof.md), [whole-proof check](results/176-shift-large/whole-proof-check.md), [manifest](checks/whole-proof-176.sha256). An input shift of $l$ sites through the remaining ordinary layers has centered error with averaged tail at most $C u^{-2-\delta}$ at thresholds $Cu$, $u\ge l$. The two alternatives at distance $\lceil u^{4/3}\rceil$ require errors on disjoint sets of counted layers. No (UM1) for this part.
