@@ -1508,3 +1508,15 @@ The zero-extra-layer charging attempt fails with the random shift in [FAILED.md]
 ## 2026-12-13 04:06 UTC · Short-link estimates and one-sided limits
 
 [165](results/165-short-links/proof.md), [whole-proof check](results/165-short-links/whole-proof-check.md), [manifest](checks/whole-proof-165.sha256). Conditional on (UM1), (SL2) bounds every short score with a growing diameter penalty and a separately paid largest positive weight. (SL4) gives vanishing maxima on limiting intervals approaching any time strictly from one side. (SL5) is the resulting spatial comparison from the inner side of arbitrary meeting times. It uses short links at tilted velocities and confined nominal paths with costs summed along standard dyadic subdivisions. No joint time continuity of kernel scores is asserted.
+
+## 2026-12-13 04:09 UTC · Conditional path separation
+
+[166](results/166-separation/proof.md), [whole-proof check](results/166-separation/whole-proof-check.md), [manifest](checks/whole-proof-166.sha256). Under (UM1), the disjoint and independent separation assertions of 100 and the alternative-start assertion of 103 hold. The one-sided exchange in limiting kernels uses (SL5) and the simultaneous tube restrictions use equal-transverse-endpoint outer geodesics with (CL1) and (SL2). (GT2) supplies the variation bound and (GT3) the concentration exponent.
+
+## 2026-12-13 04:12 UTC · Time-interface sweep fails for the seed
+
+(S7) allows no directly justified small steps here since (SL2) retains large individual weights. See FAILED.md. Use common spatial shifts within the middle third instead.
+
+## 2026-12-13 04:15 UTC · Polynomial seed by translating the middle weights
+
+[167](results/167-sideways/proof.md), [whole-proof check](results/167-sideways/whole-proof-check.md), [manifest](checks/whole-proof-167.sha256). Under (UM1), a spatial translation of the entire central third through a deterministic grid gives the interval seed (SW2), with cutoff on all pieces and side test (SW4). The upper envelope (SW3) uses a power $a\in(1/3,1/2)$ of the starting position. The attempt with a time interface failed at (S7) and is in FAILED.md.

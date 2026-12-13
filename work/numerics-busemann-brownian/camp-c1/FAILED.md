@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 04:12 UTC · Moving a time interface one short piece at a time in the interval test
+
+To transfer (L7) of 105 I tried to use (S7) of 99 for two independent full arrays. Its short upper bound vanishing in full score units is unavailable. At height $A$, (PP1) of 145 bounds the expected number of marked sites over the $TW$ window only by a constant. (SL2) retains their maximum on every short piece. Replacing a piece containing such a point need not have a negligible estimated cost. This breaks the small-step crossing argument even at the polynomial seed stage. I am using spatial translations of the middle slab with fixed sides.
+
+[Attempt record](results/105-probabilities/proof.md)
+
 ### 2026-12-13 03:56 UTC · Charging every large extra-layer gain to a bounded shift with no extra layer
 
 At fixed data with $a<b$ in (EL1) write $P=y_x+a$, $L_y=\max_{i<x}(y_i+z_i)$, $R_f=\max_{i\ge x}(f_i+z_i)$. The one-step gain at $-B$ equals $(P-\max(L_y,R_h+B))^+$. With zero steps and input $y$ it is $(P-\max(L_y,R_y-s))^+$ at shift $s$. Equality asks for the random shift $R_y-R_h-B$, which can be arbitrarily large through $W_x$ itself. For adjacent endpoints and continuation length zero, $P$ can beat $R_h+B$ with the gap $b-a$ arbitrarily large while $R_y\ge y_x+b$. A fixed $s$ has no charge there. The exact integrated identity (EL10) for fixed $s$ supplies no tail of the shift at those selected opportunities.
