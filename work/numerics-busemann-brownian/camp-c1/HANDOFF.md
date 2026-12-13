@@ -10,6 +10,26 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 11:14 UTC
+
+[253](results/253-one-condition/proof.md), [whole-proof check](results/253-one-condition/whole-proof-check.md), [manifest](checks/whole-proof-253.sha256). Under (UM1) alone, the Brownian theorem and positive Hölder curvature hold everywhere in the open slope set. The logarithm of the symmetric second difference changes by o(n) between the dyadic height indices n/2 and n. This forces the volume bound including for every r just above five. Attack (UM1) unconditionally. Reassess (VD1), the stationary signed formula and the possible contribution of large positive weights using the new estimates for multiple contacts. Keep the whole target and author check open until this last input is resolved.
+
+## Live update · 2026-12-13 11:12 UTC
+
+[252](results/252-selected-maxima/proof.md), [whole-proof check](results/252-selected-maxima/whole-proof-check.md), [manifest](checks/whole-proof-252.sha256). For retained log heights the variance parameter (SM1) is positive and comparable at neighboring labels. The expected maximum can be replaced by the Brownian one with inverse-power error in the log height on a growing window. Differentiate the auxiliary Brownian drift with fixed variance. Telescope the log of the symmetric second difference, paying bounded errors at the o(n) discarded heights. Check that this implies the volume bound under (UM1) and return to (VD1).
+
+## Live update · 2026-12-13 11:11 UTC
+
+[251](results/251-selected-reports/proof.md), [whole-proof check](results/251-selected-reports/whole-proof-check.md), [manifest](checks/whole-proof-251.sha256). (SRa) compares the displaced masses at two comparable tested lengths and (SRb) gives a terminal test comparison on a window enlarged by a power of log length. There is no summation over untested lengths. Use (ST3) on the retained heights, check the quantitative Gaussian comparison and curvature estimates with powers of log length, and deduce the volume condition under (UM1) before attacking (VD1).
+
+## Live update · 2026-12-13 11:09 UTC
+
+[250](results/250-short-band-gaps/proof.md), [whole-proof check](results/250-short-band-gaps/whole-proof-check.md), [manifest](checks/whole-proof-250.sha256). The upper interval test (SG2) is visible after a fixed refinement even with low negative arrivals. Both experiments avoid the cap at passing levels and ordinary gaps are at least a fixed multiple of their scale at all but an arbitrary fixed fraction of levels. Compare q and terminal tests for two comparable lengths meeting (ST4). Use scale-by-scale curvature comparisons on the retained heights of 232, then continue toward (VD1).
+
+## Live update · 2026-12-13 11:07 UTC
+
+[249](results/249-rounded-start/proof.md), [whole-proof check](results/249-rounded-start/whole-proof-check.md), [manifest](checks/whole-proof-249.sha256). (RC3) counts the depths at all changes on all passing subsequences and (RC4) controls short intervals at the next report. A replacement through a later grid station is cheaper than the smallest threshold. Thus the product comparison has no individual source count and is visible outside a finer cell. Establish ordinary visibility and both frequency estimates. Adapt the principal-report comparison to two comparable selected lengths, then the single-radius curvature calculation, and continue toward (VD1).
+
 ## Live update · 2026-12-13 11:04 UTC
 
 [248](results/248-selected-overlap/proof.md), [whole-proof check](results/248-selected-overlap/whole-proof-check.md), [manifest](checks/whole-proof-248.sha256). The comparison (SO1) controls the difference of two constants by the ordinary mean errors for the full capped ratios at aligned refinements. An auxiliary long optimizer to the actual fixed cut gives the trial even for an arbitrary last exit. Check the continuation slack counts without a union over individual source positions. Adapt the visibility and frequency argument on bands of order log log k, then the principal comparison and curvature. Continue toward (VD1).

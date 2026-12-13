@@ -1,0 +1,1 @@
+Author checked for the full moment and upper-atom class under (UM1) alone on an open set of slopes. This eliminates the separate volume hypothesis and the exceptional labels of 207. The spatial hypothesis is open for general unbounded laws. Independent review pending.

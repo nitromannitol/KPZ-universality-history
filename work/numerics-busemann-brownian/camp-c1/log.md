@@ -2078,3 +2078,23 @@ The attempt above refers to [199](results/199-fresh-bracket/proof.md), with the 
 The union in 197 for (SB3) fixed an actual meeting vertex or a displaced child. The price can grow like a power of $k$, while the depth-count bound now gives only arbitrary inverse powers of $M=\log_2 k$. Even a union restricted to a polynomial number of cells in $M$ leaves this price inside one cell. I will start both constrained candidates at a rounded station on a later deterministic cut and use a short path through it with a cost below every retained tolerance.
 
 [Attempt record](results/197-slack-band/proof.md)
+
+## 2026-12-13 11:07 UTC · Rounding the common start of the slack comparisons
+
+[249](results/249-rounded-start/proof.md), [whole-proof check](results/249-rounded-start/whole-proof-check.md), [manifest](checks/whole-proof-249.sha256). (RC3) counts the depths at all changes on all passing subsequences and (RC4) controls short intervals at the next report. A replacement through a later grid station is cheaper than the smallest threshold. Thus the product comparison has no individual source count and is visible outside a finer cell.
+
+## 2026-12-13 11:09 UTC · Visible upper tests and ordinary gap frequency
+
+[250](results/250-short-band-gaps/proof.md), [whole-proof check](results/250-short-band-gaps/whole-proof-check.md), [manifest](checks/whole-proof-250.sha256). The upper interval test (SG2) is visible after a fixed refinement even with low negative arrivals. Both experiments avoid the cap at passing levels and ordinary gaps are at least a fixed multiple of their scale at all but an arbitrary fixed fraction of levels.
+
+## 2026-12-13 11:11 UTC · Comparison at two selected lengths
+
+[251](results/251-selected-reports/proof.md), [whole-proof check](results/251-selected-reports/whole-proof-check.md), [manifest](checks/whole-proof-251.sha256). (SRa) compares the displaced masses at two comparable tested lengths and (SRb) gives a terminal test comparison on a window enlarged by a power of log length. There is no summation over untested lengths.
+
+## 2026-12-13 11:12 UTC · Gaussian replacement for maxima on the retained heights
+
+[252](results/252-selected-maxima/proof.md), [whole-proof check](results/252-selected-maxima/whole-proof-check.md), [manifest](checks/whole-proof-252.sha256). For retained log heights the variance parameter (SM1) is positive and comparable at neighboring labels. The expected maximum can be replaced by the Brownian one with inverse-power error in the log height on a growing window.
+
+## 2026-12-13 11:14 UTC · Removal of the volume hypothesis at every slope
+
+[253](results/253-one-condition/proof.md), [whole-proof check](results/253-one-condition/whole-proof-check.md), [manifest](checks/whole-proof-253.sha256). Under (UM1) alone, the Brownian theorem and positive Hölder curvature hold everywhere in the open slope set. The logarithm of the symmetric second difference changes by o(n) between the dyadic height indices n/2 and n. This forces the volume bound including for every r just above five.
