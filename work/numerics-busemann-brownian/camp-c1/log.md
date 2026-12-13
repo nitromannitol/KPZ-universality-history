@@ -1866,3 +1866,31 @@ Even granting an order $n$ conditional variance bound after exposing a strip, th
 ## 2026-12-13 08:53 UTC · Tilted comparisons in outer half-spaces
 
 [216](results/216-side-comparisons/proof.md), [whole-proof check](results/216-side-comparisons/whole-proof-check.md), [manifest](checks/whole-proof-216.sha256). Under (UM1) alone (SX2) uses a half-space disjoint from the starting vertex instead of a mesh over later intercepts. A failure needs one large weight (SX3) away from the center or a local event of stretched exponentially small probability. (SX6) confines the path from a single origin by these tests.
+
+## 2026-12-13 08:56 UTC · Weight tail versus the number of possible fine cells
+
+[217](results/217-volume-count/proof.md), [whole-proof check](results/217-volume-count/whole-proof-check.md), [manifest](checks/whole-proof-217.sha256). In the product law the large-weight cost for lost scales beats the ratio of volumes of possible center cells. This gives a positive proportion of confined scales uniformly in the origin, via (VC2)–(VC4), under (UM1) alone.
+
+## 2026-12-13 08:58 UTC · Transfer of positive confinement frequency to successful sources
+
+[218](results/218-positive-frequency/proof.md), [whole-proof check](results/218-positive-frequency/whole-proof-check.md), [manifest](checks/whole-proof-218.sha256). Under (UM1) alone, at a positive proportion of near-age levels in a full band, both experiments satisfy the three-path confinement (EU1) and the report tests (EU2). The count uses (VC3) in a finer cell, where the full displaced integral over passing outcomes is bounded.
+
+## 2026-12-13 08:56 UTC · Arbitrary small loss by a single union over the fine cells
+
+The product of weight bounds in (VC8) decays as $2^{-(1+\gamma)u}$ for a lost log volume $u$, with a small error in the exponent. At the finest cells the union costs $2^{\mathcal H(m,n)}$. If only a small proportion of the levels failed, $u$ may be below $\mathcal H(m,n)/(1+\gamma)$ and this union gives no saving. The proved replacement is a positive proportion of passing levels.
+
+[Attempt record](results/217-volume-count/proof.md)
+
+## 2026-12-13 09:00 UTC · Using a rare pair of disjoint paths to discard large integrating marks
+
+For a prescribed ordinary weight the cost of two disjoint continuations from a small cell can multiply its tail probability, since the event can use only later layers. For the integrating marks the per-age bound (LM4) already sums all source locations. Splitting into small cells to test the two paths loses the number of possible cells. In the price representation, the length of the allowed price interval at a source is a neighboring difference of continuations, so the sum across source positions can stay of order the full oscillation even if only a small fraction of positions allow two disjoint paths. The fork probability alone gives no gain on (LM4).
+
+[Attempt record](results/131-large-marks/proof.md)
+
+## 2026-12-13 09:03 UTC · Disjoint outgoing paths from a prescribed small window
+
+[219](results/219-two-continuations/proof.md), [whole-proof check](results/219-two-continuations/whole-proof-check.md), [manifest](checks/whole-proof-219.sha256). (TC1) gives a common vertex for all leftmost geodesics from a small deterministic window to a large final window with high probability. (TC3) uses only the later product layers at a prescribed cut.
+
+## 2026-12-13 09:05 UTC · Positive background peaks near an actual center
+
+[220](results/220-central-peaks/proof.md), [whole-proof check](results/220-central-peaks/whole-proof-check.md), [manifest](checks/whole-proof-220.sha256). Under (UM1), for every fixed exponent loss in the size of a box about the actual center a smaller positive power is saved on the largest positive background weight relative to $\sqrt k$. For earlier sites visited by the common path, (TL1) applies after averaging over the positions of a single seed. This does not show a cutoff below the height scale of that box.

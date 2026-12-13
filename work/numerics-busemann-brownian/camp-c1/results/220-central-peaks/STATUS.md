@@ -1,0 +1,1 @@
+Author checked under (UM1). Large positive ordinary weights in a smaller polynomial neighborhood of a meeting or successful source obey (CPe1). No bound of that form on the marks is asserted. Independent review pending.

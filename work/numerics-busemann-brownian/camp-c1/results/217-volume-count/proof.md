@@ -76,3 +76,32 @@ $$
 $$
 The countable product is justified first on finite sets and then by monotone convergence. The argument charges for all effects of one site simultaneously, without treating repeated use of its weight as independent.
 
+## 2. The remaining errors
+
+For any fixed $\eta>0$ and $K>0$, by choosing $L$ sufficiently large we have
+$$
+ \mathbb P\{\#\{j\in[m,n):\text{some error in (SX4) at }j\}
+                                  \ge\eta H\}\le C\,2^{-K H}. \tag{VC9}
+$$
+In fact for fixed $l,q$, taking the union over signs and orientations at each $j$, the tests defining the errors in (SX4) use the sites with
+$$
+    c 2^{(1-\lambda)l} W_j
+              \le |i-vt-y_0|\le C 2^{l+q} W_j .
+$$
+Their indicators have probabilities at most $C\exp(-c 2^{\theta(l+q)})$. They are independent within each residue class of $j$ modulo $J_{lq}=\lceil C_0(l+q+1)\rceil$ by (G2), choosing $C_0$ sufficiently large. Write $N_{lq}$ for their sum over $j$. For a small fixed $c_3>0$ use $\eta_{lq}=c_3\eta/(1+l+q)^4$ with $\sum_{l,q}\eta_{lq}<\eta$. One residue class must have count at least $\eta_{lq} H/J_{lq}$ if $N_{lq}\ge\eta_{lq}H$. Exponential Markov in this class with parameter $c 2^{\theta(l+q)}/2$ gives, after summing over classes,
+$$
+ \mathbb P(N_{lq}\ge\eta_{lq}H)
+  \le J_{lq}\exp\left(C H e^{-c 2^{\theta(l+q)}/2}
+       - c\,2^{\theta(l+q)}\eta_{lq} H/(2J_{lq})\right).
+$$
+Summation for $l\ge L,q\ge0$ proves (VC9).
+
+Finally, on the event of (VC2) outside the exceptions in (VC9), we have
+$$
+              \sum_x Z_x\ge\mathcal H(m,n)-2(c+\eta)H
+$$
+by 216. Since $\mathcal H(m,n)\ge H$, choose $c,\eta$ so small that $2(1+\gamma)(c+\eta)<\gamma/4$. Apply Markov in (VC8), increasing $L$ to absorb its last term by $\gamma(\log 2)H/4$. Taking $K>3+\gamma$ in (VC9) proves (VC2).
+
+## 3. Uniform interpretation
+
+For origins in any one rectangle $|t-t_*|\le T_n,\ |i-vt-y_*|\le W_n$, cover by at most $C V_n/V_m$ rectangles (VC1), using the same $m$ throughout. By (VC2), outside probability $C 2^{-c'H}$, for every such origin, some set of at least $cH$ levels works in (VC4), simultaneously for all the indicated paths from that origin. The same set works for origins in a common covering rectangle. One may enlarge the covering rectangles by a fixed factor for small shifts of origin by adjusting their spacing and using (VC1) as stated. This is a positive proportion assertion for a full interval of levels. It does not give arbitrarily small loss of levels uniformly over the origins. $\square$

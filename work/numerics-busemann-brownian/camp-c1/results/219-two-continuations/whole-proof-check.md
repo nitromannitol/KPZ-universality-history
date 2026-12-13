@@ -1,0 +1,5 @@
+# Author check of 219
+
+I checked that 181 proves both required events, including the meeting of the two tilted paths. The argument in §3 there bounds no meeting using disjointness until the tested time and (OA6). Each selected segment is physically leftmost between its endpoints. Two ordered endpoint pairs give pointwise order even if they have a common endpoint, by the same no-double-meeting argument. Consequently the common vertex assertion uses the stronger event in 181 and does not require uniqueness of all maximizing paths.
+
+In reversing time $i-t$ increments by $1-\Delta i$ along a reversed step. The transverse coordinate becomes $(i-t)-(1-v)(-t)=i-vt$. Endpoint weight changes cannot alter a fixed-pair choice, and the map preserves leftmost station order. Exchange of axes negates the label and gives the necessary reflected moment bound. For (TC3), $\chi<\xi b/2$ gives a ratio of at least a fixed multiple of $k^{\xi b/2}$, and we take $5\chi/4<\delta\xi b/2$ as well. No extra charge for conditioning on auxiliary paths occurs.

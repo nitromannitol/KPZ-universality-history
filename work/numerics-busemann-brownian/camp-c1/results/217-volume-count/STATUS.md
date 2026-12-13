@@ -1,0 +1,1 @@
+Author checked under (UM1). (VC2) gives positive-proportion confinement for every possible origin in an ordinary product rectangle with exponentially small exception in the number of levels. Independent review pending.

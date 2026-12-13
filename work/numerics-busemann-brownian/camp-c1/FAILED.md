@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 09:00 UTC · Using a rare pair of disjoint paths to discard large integrating marks
+
+For a prescribed ordinary weight the cost of two disjoint continuations from a small cell can multiply its tail probability, since the event can use only later layers. For the integrating marks the per-age bound (LM4) already sums all source locations. Splitting into small cells to test the two paths loses the number of possible cells. In the price representation, the length of the allowed price interval at a source is a neighboring difference of continuations, so the sum across source positions can stay of order the full oscillation even if only a small fraction of positions allow two disjoint paths. The fork probability alone gives no gain on (LM4).
+
+[Attempt record](results/131-large-marks/proof.md)
+
+### 2026-12-13 08:56 UTC · Arbitrary small loss by a single union over the fine cells
+
+The product of weight bounds in (VC8) decays as $2^{-(1+\gamma)u}$ for a lost log volume $u$, with a small error in the exponent. At the finest cells the union costs $2^{\mathcal H(m,n)}$. If only a small proportion of the levels failed, $u$ may be below $\mathcal H(m,n)/(1+\gamma)$ and this union gives no saving. The proved replacement is a positive proportion of passing levels.
+
+[Attempt record](results/217-volume-count/proof.md)
+
 ### 2026-12-13 08:43 UTC · Variance contraction by alternating new rows and columns
 
 Even granting an order $n$ conditional variance bound after exposing a strip, the conditional mean over $n$ new columns still sees a vertical input over a length about $n(1-v)/v$. Reflecting to treat this input multiplies the required length by $v/(1-v)$ again. The lengths do not contract. No strict contraction of the fluctuations of the conditional mean was proved either.

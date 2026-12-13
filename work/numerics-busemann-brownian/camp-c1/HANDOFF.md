@@ -10,6 +10,22 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 09:05 UTC
+
+[220](results/220-central-peaks/proof.md), [whole-proof check](results/220-central-peaks/whole-proof-check.md), [manifest](checks/whole-proof-220.sha256). Under (UM1), for every fixed exponent loss in the size of a box about the actual center a smaller positive power is saved on the largest positive background weight relative to $\sqrt k$. For earlier sites visited by the common path, (TL1) applies after averaging over the positions of a single seed. This does not show a cutoff below the height scale of that box. Develop a lower bound for the mass from large integrating marks via the ordinary price boundary. Try to combine the positive confinement fraction with a lower gap and pressure on the weight tail. Study the change of layer by controlling two nearby exceptional weights, without a cutoff on the full region. Keep (VD1) in view.
+
+## Live update · 2026-12-13 09:03 UTC
+
+[219](results/219-two-continuations/proof.md), [whole-proof check](results/219-two-continuations/whole-proof-check.md), [manifest](checks/whole-proof-219.sha256). (TC1) gives a common vertex for all leftmost geodesics from a small deterministic window to a large final window with high probability. (TC3) uses only the later product layers at a prescribed cut. Combine (TC3) with (PF1) to estimate a high ordinary weight near the actual center even under the displaced measure. For a raised weight earlier than the source, drop the incoming history on paths using that weight and average over the possible seeds. For later weights use the density with a replacement.
+
+## Live update · 2026-12-13 08:58 UTC
+
+[218](results/218-positive-frequency/proof.md), [whole-proof check](results/218-positive-frequency/whole-proof-check.md), [manifest](checks/whole-proof-218.sha256). Under (UM1) alone, at a positive proportion of near-age levels in a full band, both experiments satisfy the three-path confinement (EU1) and the report tests (EU2). The count uses (VC3) in a finer cell, where the full displaced integral over passing outcomes is bounded. Replace the arbitrary-loss, price and graph-change estimates of 191–200. Try to bound large weights close to the actual center by testing for two separate outgoing paths. Retain the unconditional (VD1) issue.
+
+## Live update · 2026-12-13 08:56 UTC
+
+[217](results/217-volume-count/proof.md), [whole-proof check](results/217-volume-count/whole-proof-check.md), [manifest](checks/whole-proof-217.sha256). In the product law the large-weight cost for lost scales beats the ratio of volumes of possible center cells. This gives a positive proportion of confined scales uniformly in the origin, via (VC2)–(VC4), under (UM1) alone. Use (VC3) and the upper report bound (EU2) at the first passing level below a long stretch of failures. This should transfer the positive frequency to displaced sources without (VS1). Then seek better frequency and control of prices. (VD1) is still needed unconditionally.
+
 ## Live update · 2026-12-13 08:53 UTC
 
 [216](results/216-side-comparisons/proof.md), [whole-proof check](results/216-side-comparisons/whole-proof-check.md), [manifest](checks/whole-proof-216.sha256). Under (UM1) alone (SX2) uses a half-space disjoint from the starting vertex instead of a mesh over later intercepts. A failure needs one large weight (SX3) away from the center or a local event of stretched exponentially small probability. (SX6) confines the path from a single origin by these tests. Charge each weight in (SX3) for the scales where it obstructs the comparisons, and compare this cost with the number of possible fine cells. The immediate goal is confinement at a positive proportion of scales without (VS1). Retain the unconditional (VD1) problem.

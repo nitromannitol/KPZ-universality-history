@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 08:53 UTC
+# C1 checkpoint · 2026-12-13 09:05 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove (VD1), equivalently (UM1), unconditionally. With it, the possible zero-curvature labels of [207](results/207-regular-labels/proof.md) still need attention at $5<r<6$ outside the improvement in 212.
 
-**Latest.** [216](results/216-side-comparisons/proof.md), [whole-proof check](results/216-side-comparisons/whole-proof-check.md), [manifest](checks/whole-proof-216.sha256). Under (UM1) alone (SX2) uses a half-space disjoint from the starting vertex instead of a mesh over later intercepts. A failure needs one large weight (SX3) away from the center or a local event of stretched exponentially small probability. (SX6) confines the path from a single origin by these tests.
+**Latest.** [220](results/220-central-peaks/proof.md), [whole-proof check](results/220-central-peaks/whole-proof-check.md), [manifest](checks/whole-proof-220.sha256). Under (UM1), for every fixed exponent loss in the size of a box about the actual center a smaller positive power is saved on the largest positive background weight relative to $\sqrt k$. For earlier sites visited by the common path, (TL1) applies after averaging over the positions of a single seed. This does not show a cutoff below the height scale of that box.
 
-**Next.** Charge each weight in (SX3) for the scales where it obstructs the comparisons, and compare this cost with the number of possible fine cells. The immediate goal is confinement at a positive proportion of scales without (VS1). Retain the unconditional (VD1) problem.
+**Next.** Develop a lower bound for the mass from large integrating marks via the ordinary price boundary. Try to combine the positive confinement fraction with a lower gap and pressure on the weight tail. Study the change of layer by controlling two nearby exceptional weights, without a cutoff on the full region. Keep (VD1) in view.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,14 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[219](results/219-two-continuations/proof.md), [whole-proof check](results/219-two-continuations/whole-proof-check.md), [manifest](checks/whole-proof-219.sha256). (TC1) gives a common vertex for all leftmost geodesics from a small deterministic window to a large final window with high probability. (TC3) uses only the later product layers at a prescribed cut.
+
+[218](results/218-positive-frequency/proof.md), [whole-proof check](results/218-positive-frequency/whole-proof-check.md), [manifest](checks/whole-proof-218.sha256). Under (UM1) alone, at a positive proportion of near-age levels in a full band, both experiments satisfy the three-path confinement (EU1) and the report tests (EU2). The count uses (VC3) in a finer cell, where the full displaced integral over passing outcomes is bounded.
+
+[217](results/217-volume-count/proof.md), [whole-proof check](results/217-volume-count/whole-proof-check.md), [manifest](checks/whole-proof-217.sha256). In the product law the large-weight cost for lost scales beats the ratio of volumes of possible center cells. This gives a positive proportion of confined scales uniformly in the origin, via (VC2)–(VC4), under (UM1) alone.
+
+[216](results/216-side-comparisons/proof.md), [whole-proof check](results/216-side-comparisons/whole-proof-check.md), [manifest](checks/whole-proof-216.sha256). Under (UM1) alone (SX2) uses a half-space disjoint from the starting vertex instead of a mesh over later intercepts. A failure needs one large weight (SX3) away from the center or a local event of stretched exponentially small probability. (SX6) confines the path from a single origin by these tests.
 
 [215](results/215-variance-doubling/proof.md), [whole-proof check](results/215-variance-doubling/whole-proof-check.md), [manifest](checks/whole-proof-215.sha256). (UM1) is equivalent to (VD1), namely $V_d(k)\le C k$ and $m(d,2h)\le C m(d,h)$ locally uniformly. The sublinear-threshold estimate (VD2) holds unconditionally. The converse in this criterion uses 213–214 and a repeated exponent improvement with summable losses of label margin.
 
