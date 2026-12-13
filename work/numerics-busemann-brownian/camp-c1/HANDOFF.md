@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 03:51 UTC
+
+[163](results/163-positive-scores/proof.md), [whole-proof check](results/163-positive-scores/whole-proof-check.md), [manifest](checks/whole-proof-163.sha256). Under (UM1) and finite moments, the confined positive score event of 98 holds. (PG3) compares every excursion outside a moving interval and back with an initial boundary value uniformly over all prefixes. This makes $R$ steps of accumulation at spatial length $RW$ possible, with $A_{RT}=o_R(\sqrt R A)$, using only fixed-cut comparisons for (PG6). Examine how to replace the multiscale comparison of 104–113 under finite moments. Assess if recent results imply a sharper direct control of (UM1).
+
+## Live update · 2026-12-13 03:48 UTC
+
+[162](results/162-translated-lists/proof.md), [whole-proof check](results/162-translated-lists/whole-proof-check.md), [manifest](checks/whole-proof-162.sha256). Under (UM1), the two-list mass and interval estimates now hold in the fixed windows of 102 and 107, with coefficient one at all slopes including zero. Divide the seed interval into blocks of translates, expand the product on a dyadic tree and use simultaneous velocity averages from 153 on long blocks. The gap mean remains inside the multiplier until after the list term is replaced. Adapt the positive gain argument of 127 to power tails, then address disjoint separation, cell comparison and (UM1).
+
 ## Live update · 2026-12-13 03:44 UTC
 
 [161](results/161-conditional-motion/proof.md), [whole-proof check](results/161-conditional-motion/whole-proof-check.md), [manifest](checks/whole-proof-161.sha256). Under (UM1), finite moments now suffice for characteristic and path bounds above order two, a spatial modulus of the kernel at fixed cuts, strict losses, a moment above one of the three disjoint counts and (CM3)–(CM4). For displacements of order $B W$ and scores above $-BD A$ the count costs $BD^2=z^2$ by adding the positive parts of the scores at subdivision scale $A/D$. The failure bound $Cz^{-p}$ with $p>4$ makes the count summable. (CM13)–(CM14) control simultaneous increments for all seeds in a fixed window. Give finite-moment versions of (OM5) via dyadic summation of translated tests, retaining the spatial or velocity average on each block, (CM14) and prediction from 153. Prove positive probability of gains via accumulation with an improved exterior budget. Then address comparison and (UM1).

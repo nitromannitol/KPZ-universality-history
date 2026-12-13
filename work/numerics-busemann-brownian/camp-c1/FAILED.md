@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 03:49 UTC · A union over every intermediate cut in the longer accumulation
+
+Taking $n=R$ steps makes $A_{nT}=o(\sqrt R A)$ and hence controls the expected exterior gain. But applying (CM1) separately at all $n$ translated cuts to preserve an initial boundary gap costs $C R^{1-\xi q/2}$, which is not small for the available exponents. Instead compare every path visiting a side of the moving interval directly to the corresponding initial boundary, and only transfer the gap between the one tested cut and time zero.
+
+[Attempt record](results/127-accumulation/proof.md)
+
+### 2026-12-13 03:45 UTC · Replacing the gap mean before the list velocity
+
+Directly applying power convergence of $\overline V$ from prediction to the product in (B15) of 138 leaves a factor $W^{1/p}$ for the velocity selected by the list weights. The available convergence power need not exceed $1/p$. Also shifting by $k$ near $W^{1-\lambda}$ and returning at the two boundaries of the whole seed interval costs up to $W^{1/p-\lambda}$. The method in 162 partitions the seed interval exactly and keeps the gap mean inside the multiplier until after the list sum has been evaluated.
+
+[Attempt record](results/162-translated-lists/proof.md)
+
 ### 2026-12-13 03:42 UTC · One-scale return of all translated list tests in (A6)
 
 Using the finite moment in (FM2) in place of the logarithmic maxima of 102 §3 costs a factor up to $W^{1/p}$ at each of two changes. In the final error $B_T^2/\sqrt a$ with $a\le W^{1/2}$ this bound cannot give decay for $p$ near four. The separate expansion with the cube of the largest velocity in 138 §3 also costs too much. Pursue a dyadic summation of products of block changes and keep the gap average separate from the maximum.

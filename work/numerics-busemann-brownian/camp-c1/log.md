@@ -1486,3 +1486,15 @@ I first tried to make the term $t(b(a)-b(e))+(e-a)u_e$ negative by choosing a di
 [161](results/161-conditional-motion/proof.md), [whole-proof check](results/161-conditional-motion/whole-proof-check.md), [manifest](checks/whole-proof-161.sha256). Under (UM1), finite moments now suffice for characteristic and path bounds above order two, a spatial modulus of the kernel at fixed cuts, strict losses, a moment above one of the three disjoint counts and (CM3)–(CM4). For displacements of order $B W$ and scores above $-BD A$ the count costs $BD^2=z^2$ by adding the positive parts of the scores at subdivision scale $A/D$. The failure bound $Cz^{-p}$ with $p>4$ makes the count summable. (CM13)–(CM14) control simultaneous increments for all seeds in a fixed window.
 
 Two failures in [FAILED.md](FAILED.md). The one-piece count and one-scale translation bound both lose too many powers.
+
+## 2026-12-13 03:49 UTC · Power-tail two-list bounds
+
+[162](results/162-translated-lists/proof.md), [whole-proof check](results/162-translated-lists/whole-proof-check.md), [manifest](checks/whole-proof-162.sha256). Under (UM1), the two-list mass and interval estimates now hold in the fixed windows of 102 and 107, with coefficient one at all slopes including zero. Divide the seed interval into blocks of translates, expand the product on a dyadic tree and use simultaneous velocity averages from 153 on long blocks. The gap mean remains inside the multiplier until after the list term is replaced.
+
+See [FAILED.md](FAILED.md) for the early gap-mean substitution and seed-boundary errors.
+
+## 2026-12-13 03:51 UTC · Confined gains
+
+[163](results/163-positive-scores/proof.md), [whole-proof check](results/163-positive-scores/whole-proof-check.md), [manifest](checks/whole-proof-163.sha256). Under (UM1) and finite moments, the confined positive score event of 98 holds. (PG3) compares every excursion outside a moving interval and back with an initial boundary value uniformly over all prefixes. This makes $R$ steps of accumulation at spatial length $RW$ possible, with $A_{RT}=o_R(\sqrt R A)$, using only fixed-cut comparisons for (PG6).
+
+Failed union over all intermediate times logged in [FAILED.md](FAILED.md).
