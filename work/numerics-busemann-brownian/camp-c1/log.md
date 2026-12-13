@@ -1584,3 +1584,35 @@ For the conditional problem 104,107 try to estimate the density of all earlier s
 ## 2026-12-13 05:23 UTC · Large shift errors
 
 [176](results/176-shift-large/proof.md), [whole-proof check](results/176-shift-large/whole-proof-check.md), [manifest](checks/whole-proof-176.sha256). An input shift of $l$ sites through the remaining ordinary layers has centered error with averaged tail at most $C u^{-2-\delta}$ at thresholds $Cu$, $u\ge l$. The two alternatives at distance $\lceil u^{4/3}\rceil$ require errors on disjoint sets of counted layers. No (UM1) for this part.
+
+## 2026-12-13 05:27 UTC · Moderate shift errors and local tests
+
+[177](results/177-shift-moderate/proof.md), [whole-proof check](results/177-shift-moderate/whole-proof-check.md), [manifest](checks/whole-proof-177.sha256). Assuming (UM1), (MS1) gives a diffusive moment above two for an arbitrary spatial shift of the inputs through ordinary future layers, averaged over depth. (MS2) counts local failed tests along a stationary path with cost a square root in probability. At the last crossing of either transverse threshold, the actual segment lies inside the test strip, so a leftmost strip comparison suffices.
+
+## 2026-12-13 05:29 UTC · Short rectangles at old cuts
+
+The direct union using (CM4) with one known small output window and variable initial bin has order one. See FAILED.md. Try to get terminal equality on a whole starting window using tilted stationary paths, a separated-cut test with (TL1), and the finite moment version of location on many deterministic annuli.
+
+## 2026-12-13 05:30 UTC · Plan for the early side of (N2)
+
+For $W_m\ll k$, replace the later layers leading to the two outputs in the area formula with independent copies on disjoint strips. The entire dyadic expansion should compare at a power by (MS1) and confinement in each of the constantly many translated inputs per expectation. With independent copies the cross integral is the one for the conditional mean profiles, which are spatially equivariant. On disjoint strips the left motion finishes before the right one. Thus the integral should give the variance increment of the conditional means up to a small error. Since the conditional variance removed is $O(W_m)$ by (CM1), averaging over separations in $[k/2,k]$ and (U5) should give the desired power for early displaced ages.
+
+## 2026-12-13 05:31 UTC · Comparing the successful mass through an ordinary cut
+
+[178](results/178-future-density/proof.md), [whole-proof check](results/178-future-density/whole-proof-check.md), [manifest](checks/whole-proof-178.sha256). (FDen3) gives the earlier-success density on later layers as a stationary input line integral. Assuming (UM1), its moment at order above one over layers and depths costs $C\log(2+k)$ by (FDen4) and 177. (FDen6) and (FDen7) compare the mass directly via rare events under ordinary inputs.
+
+## 2026-12-13 05:33 UTC · Early exception at the natural age
+
+[179](results/179-young-age/proof.md), [whole-proof check](results/179-young-age/whole-proof-check.md), [manifest](checks/whole-proof-179.sha256). Assuming (UM1), (YA1) proves the early exception in (N2), including at zero. Two disjoint strips permit independent continuations in (FDen7). The expected integral then gives a conditional mean variance increment up to a power error. Summing in separation and (U5) convert this to the recent mass bound.
+
+## 2026-12-13 05:34 UTC · Preservation base
+
+The 0435 delta is not a full archive. I am using the 0259 base for the new increment, as recorded in FAILED.md.
+
+## 2026-12-13 05:34 UTC · Archive verified
+
+The [0534 delta](preservation/C1-20261213-0534UTC-from-20261213-0259UTC.tar.gz) and complete 0259 base verified all 2,417 files through stage 179, including 111 updated records.
+
+## 2026-12-13 05:36 UTC · Deterministic origins
+
+[180](results/180-annuli/proof.md), [whole-proof check](results/180-annuli/whole-proof-check.md), [manifest](checks/whole-proof-180.sha256). Under (UM1), (An1) controls the locations at all but a small fraction of levels starting at a deterministic vertex in either time direction. The annulus tests have an exponential tail in their level gap by (CM6), and $J=3/2$ suffices to absorb the displacement. This supplies a power for logarithmic bands.

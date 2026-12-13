@@ -4,6 +4,16 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 05:33 UTC · Incremental preservation cannot use the preceding delta as the base
+
+I passed 0435 to checks/save-increment.py as the original archive. It has only a delta relative to 0259, so the full manifest path was absent. The script stopped before writing. Use the complete 0259 archive as the base for the new increment.
+
+### 2026-12-13 05:28 UTC · A union of short-rectangle nonadditivity tests over the initial window
+
+For a deterministic pair of output sites at distance at most $\delta W$, (CM4) of 161 bounds the probability of kernel nonadditivity from a specified input bin of length $\delta W$ by $C\delta$. The starting station for the two-path comparison is selected. A union over order $\delta^{-1}$ such bins gives only order one. Subdividing time without another condition leaves the same power cancellation from the additional unknown intermediate positions. I will instead bracket by two tilted stationary paths and test their separation on many annuli.
+
+[Attempt record](results/161-conditional-motion/proof.md)
+
 ### 2026-12-13 05:21 UTC · Using only the input side of a shifted stationary path at large errors
 
 A loss at a cut may be tested by shifting the ordinary maximizing path on its older side. At error $u$ and comparison length $h$, a single extreme weight in the test box costs $C h^2 u^{-r+\eta}$. Counting along an adapted path by the chain estimate costs the square root of this probability. At $h\simeq u^{4/3}$ this gives an exponent only slightly above $7/6$ when $r$ is close to five. It does not give a moment above two. The second detour must inspect the opposite side of the cut, or one needs a different argument. The same problem occurs when one simply tests the stationary gradient at the winning station.

@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 05:23 UTC
+# C1 checkpoint · 2026-12-13 05:36 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** (ST2) of 158 still has $\beta>1/2$ while (UM1) requires $\beta=1/2$ above order two. Conditionally, the multiscale reports of 104 and 107, then the remainder of the marked comparison, are unsupported under finite moments.
 
-**Latest.** [176](results/176-shift-large/proof.md), [whole-proof check](results/176-shift-large/whole-proof-check.md), [manifest](checks/whole-proof-176.sha256). An input shift of $l$ sites through the remaining ordinary layers has centered error with averaged tail at most $C u^{-2-\delta}$ at thresholds $Cu$, $u\ge l$. The two alternatives at distance $\lceil u^{4/3}\rceil$ require errors on disjoint sets of counted layers. No (UM1) for this part.
+**Latest.** [180](results/180-annuli/proof.md), [whole-proof check](results/180-annuli/whole-proof-check.md), [manifest](checks/whole-proof-180.sha256). Under (UM1), (An1) controls the locations at all but a small fraction of levels starting at a deterministic vertex in either time direction. The annulus tests have an exponential tail in their level gap by (CM6), and $J=3/2$ suffices to absorb the displacement. This supplies a power for logarithmic bands.
 
-**Next.** Under (UM1), for $u=z\sqrt l$ up to $cl$ use tilt $h=z/\sqrt l$, slabs of lengths $2^j l/m(d,h)$, and local leftmost comparisons to transfer the $p>4$ estimates along a stationary path at cost a square root of the failure probability. Then calculate the antisymmetric integral from (U2) for two maxima to estimate the density of earlier successes given ordinary future layers. The unconditional variance/UM1 gap in 175 remains.
+**Next.** Compare selected paths to the terminals at labels $d\pm D/A$ for $D$ a small power of $W/k$. Apply 180 at the two origins and 166 separation on a band, then (TL1) of 162 at one separating cut, since the two tilted profiles and the terminal values differ by little there on the scale. If the paths meet the terminal difference is constant across the interval of starts by order. Use (FDen6). Unconditional variance and (UM1) remain open.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,14 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[179](results/179-young-age/proof.md), [whole-proof check](results/179-young-age/whole-proof-check.md), [manifest](checks/whole-proof-179.sha256). Assuming (UM1), (YA1) proves the early exception in (N2), including at zero. Two disjoint strips permit independent continuations in (FDen7). The expected integral then gives a conditional mean variance increment up to a power error. Summing in separation and (U5) convert this to the recent mass bound.
+
+[178](results/178-future-density/proof.md), [whole-proof check](results/178-future-density/whole-proof-check.md), [manifest](checks/whole-proof-178.sha256). (FDen3) gives the earlier-success density on later layers as a stationary input line integral. Assuming (UM1), its moment at order above one over layers and depths costs $C\log(2+k)$ by (FDen4) and 177. (FDen6) and (FDen7) compare the mass directly via rare events under ordinary inputs.
+
+[177](results/177-shift-moderate/proof.md), [whole-proof check](results/177-shift-moderate/whole-proof-check.md), [manifest](checks/whole-proof-177.sha256). Assuming (UM1), (MS1) gives a diffusive moment above two for an arbitrary spatial shift of the inputs through ordinary future layers, averaged over depth. (MS2) counts local failed tests along a stationary path with cost a square root in probability. At the last crossing of either transverse threshold, the actual segment lies inside the test strip, so a leftmost strip comparison suffices.
+
+[176](results/176-shift-large/proof.md), [whole-proof check](results/176-shift-large/whole-proof-check.md), [manifest](checks/whole-proof-176.sha256). An input shift of $l$ sites through the remaining ordinary layers has centered error with averaged tail at most $C u^{-2-\delta}$ at thresholds $Cu$, $u\ge l$. The two alternatives at distance $\lceil u^{4/3}\rceil$ require errors on disjoint sets of counted layers. No (UM1) for this part.
 
 [175](results/175-caps/proof.md), [whole-proof check](results/175-caps/whole-proof-check.md), [manifest](checks/whole-proof-175.sha256). Capping the second output gives (CP5) in one ordinary array. The signed sum (CP8) is equivalent to the second-moment bound for nonnegative weights, with necessary and sufficient versions for signed weights. The old endpoint has a bounded cost along a sequence by 173. One positive conditional example shows that the two-layer exchange has no general nonpositive sign, as recorded in FAILED.md.
 

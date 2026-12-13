@@ -80,7 +80,7 @@ Take $b>0$ small. We have $q_j\asymp\Delta$ and
 $$
             q_j-q_{j+1}\ge c_b 2^{-\beta b j}\Delta
 $$
-by applying (UM2) at the midpoint of the intervening interval. Choose a small $a>0$ with $(2+\beta)a<1/2$, then $b$ sufficiently small that $\lambda=\beta b<\alpha a$ and $\lambda<1/4$. Put $\delta_j=c_*2^{-\lambda j}$ with $c_*$ sufficiently small so $(q_j-q_{j+1})s_j\ge100\delta_j w_j$. In these choices $H$ may be taken at least 3.
+by applying (UM2) at the midpoint of the intervening interval. Choose a small $a_0>0$ with $(2+\beta)a_0<1/2$, then $b$ sufficiently small that $\lambda=\beta b<\alpha a_0$ and $\lambda<1/4$. Put $\delta_j=c_*2^{-\lambda j}$ with $c_*$ sufficiently small so $(q_j-q_{j+1})s_j\ge100\delta_j w_j$. In these choices $H$ may be taken at least 3.
 
 For this sign, mark a crossing at scale $j$ if
 $$
@@ -102,9 +102,9 @@ $$
 $$
 The path is required to be the leftmost maximizing path between its own endpoints **in this strip**, that is, at every time it occupies the lowest station among such maximizers. There is no prescribed earlier station. The tilt $e'$ lies between $e_j$ and $e_{j+1}$. By the same intervening-interval bound, decreasing $c_*$ further ensures that $q'=\sigma(v(e')-v)$ is below $q_j$ and above $q_{j+1}$ by at least $40\delta_j\Delta$ on each side. Take $C_8$ large for (MS8) and the full tube (MS9).
 
-A stationary path at label $e'$ supplies the required comparison whenever it stays in the tube. Its selection is by the lower parent, hence it is leftmost between its endpoints by the splicing argument of [104 §2](../104-reports/proof.md). Confining to any strip containing the selected path preserves this property and the optimal value. Rounding costs less than $\delta_j w_j$ by taking $z_0$ large. Use (MS6) with $r_0=c'2^{-a j}h$ for a small fixed $c'>0$. The bound on the displacement there is at most $\delta_j w_j$ by $\alpha a>\lambda$ and the upper spread bound. Moreover
+A stationary path at label $e'$ supplies the required comparison whenever it stays in the tube. Its selection is by the lower parent, hence it is leftmost between its endpoints by the splicing argument of [104 §2](../104-reports/proof.md). Confining to any strip containing the selected path preserves this property and the optimal value. Rounding costs less than $\delta_j w_j$ by taking $z_0$ large. Use (MS6) with $r_0=c'2^{-a_0 j}h$ for a small fixed $c'>0$. The bound on the displacement there is at most $\delta_j w_j$ by $\alpha a_0>\lambda$ and the upper spread bound. Moreover
 $$
-         (z')^2\ge c\, 2^{(1-(2+\beta)a)j} z^2
+         (z')^2\ge c\, 2^{(1-(2+\beta)a_0)j} z^2
                          \ge c\,2^{j/2}z^2 .
 $$
 Thus the probability of a failed test at this bin in either sign, including all the small intervals, is at most
@@ -117,3 +117,36 @@ The event tested is existence of finite paths with the stated strip properties. 
 At a last crossing in sign $\sigma$, take the interval containing $y_m$. In the coordinate $\sigma(y_m-\widetilde y(t))$ the comparison starts strictly above zero, stays within $3\delta_j w_j$ of $6\delta_j w_j+q' t$, and is strictly below $\sigma Y(t)$ at the time of the indicated exceedance by $t\le s_j$. It is strictly above $\sigma Y(2s_j)$ by absence of the next crossing. With the unit steps there must be a meeting on each side of the exceedance. Both pieces lie in the strip by (MS8)–(MS9). Between the two meetings they are leftmost maximizing paths in that strip. This is impossible since they differ at the exceedance. For this argument, subpieces of a leftmost maximizer are leftmost with their own endpoints, by replacement in the same strip. Existence and uniqueness of the leftmost path follow by taking the pointwise minimum of maximizers between fixed endpoints, using exchanges between meetings, or by tracing lower maximizing parents from the end. The actual selected path on this piece is leftmost by the same splicing argument as for the comparison.
 
 Consequently the bin of $y_m$ must fail a test at such a $j$. Apply (MS2) at $s_j,w_j$ and sum the square roots of (MS10), which are summable since $p/4>\lambda$. Taking $C_6$ larger than both $q_0/\Delta$ proves the stated estimate for (MS7).
+
+## 4. A local comparison for the cost of a shift
+
+For a fixed width-$w_0$ bin $I$ at age $m$ take the output window of stations at that cut within transverse distance $2w_0$ of $I$, and the input window at age $m+s$ within transverse distance $(C_6+2)w_0$ of $I$. Let $K^*$ be the centered kernel from the latter to the former, charging arrivals and constrained to the strip of radius $C_9 w_0$ about $I$. Require all communication in this rectangle of endpoints and
+$$
+       |K^*(i,j')-K^*(i,j)|\le C_{10} z\sqrt l
+ \tag{MS11}
+$$
+for every such input $i$ and both outputs $j,j'$ in the window with $|j-j'|\le l$.
+
+We verify failure probability at most $C z^{-p}$ for this local test. Use stationary paths from the two extreme outputs for each of the two labels $e=d\pm Hh$ with large fixed $H$. By (UM2) the velocities differ from $v$ by at least $c H^\alpha\Delta$ in the appropriate direction. Indeed apply the upper ratio bound from $Hh$ to $h$ and the one-sided lower comparison at scale $Hh$ with absolute constants. Choose $H$ so the characteristic displacements relative to the moving frame over the interval exceed $(2C_6+20) w_0$. The upper comparison is a fixed multiple of $w_0$ as well. These choices precede taking $h_0$ small and $z_0$ large. By (MS6) at $j=0$, $S=s$, $r_0=c_H h$ with a sufficiently small constant, the four paths stay within $w_0$ of their respective lines except with probability $C z^{-p}$. Thus with $C_9$ sufficiently large they all stay inside the strip. By order at each label all selected paths from the output window stay there, and their input stations are strictly to the left of the entire input window at the faster velocity, strictly to the right at the slower one. For communication one may use rounded linear interpolation, since $w_0/s=\Delta$ is uniformly small by shrinking $h_0$ and the velocities stay in an interior compact.
+
+Let $j<j'$. At the faster velocity the selected path to $j'$ crosses a constrained maximizer from $i$ to $j$. Exchanging at a meeting gives a path from $i$ to $j'$ in the strip, and the other path, with its stationary starting height, scores at most the stationary height at $j$. Thus $K^*(i,j')-K^*(i,j)$ is at least
+$$
+              Z_e(j',-m)-Z_e(j,-m)+(e-d)(j'-j).
+$$
+At the slower velocity exchange using the selected path to $j$ to get the corresponding upper bound. The two centered oscillations on the output interval are at most $C z\sqrt l$ except with probability $C z^{-p}$ by [160, (FM2)](../160-four-plus/proof.md) and $w_0\asymp l$. The tilt cost is at most $H h l=H z\sqrt l$. This proves the probability claim. As in §3 only the constrained kernel test is imposed, independently of any auxiliary profiles.
+
+Apply (MS2) to the failures of (MS11), using the bin of $y_m$. If (MS7) does not occur, the selected piece from age $m+s$ to age $m$ stays inside the strip and attains $K^*$ between its endpoints. Its earlier station $i=i_{m+s}$ is in the input window. The output $i_m+a$ is in the output window since $l\le w_0$. By the variational update,
+$$
+ \begin{split}
+     E_a(m)&\ge H_{i_m+a}(-m)-H_{i_m}(-m)-ad\\
+            &\ge K^*(i,i_m+a)-K^*(i,i_m).
+ \end{split}
+$$
+The first inequality tests the original winning station of the future continuation, the second uses the common earlier height and the centered planes. Thus the averaged probability of $E_a(m)<-C z\sqrt l$ is at most $C z^{-p/2}$. Use the sign switch from 176 for the other tail.
+
+Together with (LS2) in 176 this gives
+$$
+      \frac1N\sum_{0\le m<N}\mathbb P\{|E_a(m)|>C z\sqrt l\}
+               \le C z^{-\min(p/2,2+\delta)},\qquad z\ge1 .
+$$
+Use (LS2) at $u=z\sqrt l$ with $c=h_0$ above the range in (MS5), enlarging the common threshold constant as needed, and increase constants below $z_0$. Integration gives (MS1) for any $2<q_1<\min(p/2,2+\delta)$. $\square$
