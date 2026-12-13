@@ -1472,3 +1472,11 @@ I first tried to make the term $t(b(a)-b(e))+(e-a)u_e$ negative by choosing a di
 ## 2026-12-13 03:23 UTC · Stationary power
 
 [158](results/158-stationary-power/proof.md), [whole-proof check](results/158-stationary-power/whole-proof-check.md), [manifest](checks/whole-proof-158.sha256). For each $\beta>r/(2(r-2))$ some $p_1>2$ gives $\|Z_k\|_{p_1}\le C k^\beta$, $q_k\le C k^{2\beta-1}$ uniformly on slope compacts and large clips. Use two affine origins separated beyond the tested length, with the upper one for crossing and the lower one for an independent stationary anchor. The fixed-cutoff weak norm is absorbed uniformly.
+
+## 2026-12-13 03:33 UTC · Linear deviations
+
+[159](results/159-linear-tail/proof.md), [whole-proof check](results/159-linear-tail/whole-proof-check.md), [manifest](checks/whole-proof-159.sha256). For every pair at distance at most $k$ and $u\ge\max(1,c k)$, the centered Busemann difference exceeds $u$ in absolute value with probability at most $C_{c,\eta}k u^{1-r+\eta}$ uniformly in the target family. Follow a recovering path to its $k$-th horizontal step, use a thin rectangle and resample exceptionally large weights on distant rows.
+
+## 2026-12-13 03:36 UTC · Conditional higher moments
+
+[160](results/160-four-plus/proof.md), [whole-proof check](results/160-four-plus/whole-proof-check.md), [manifest](checks/whole-proof-160.sha256). Conditional on (UM1) of 139 and only the given weight assumptions, the stationary spatial maximum has a diffusive bound at some order above four. At time of order $k/m(d,z/\sqrt k)$ a positive affine deviation of order $z\sqrt k$ costs $C z^{-4-2\alpha}$ by changing the tilt on excursions and keeping the single large weight term at its own scale. The two affine origins of 158 and an absorption with truncated powers give (FM2).
