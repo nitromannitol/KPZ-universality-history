@@ -1,6 +1,6 @@
 # Strong KPZ universality for LPP · Lean 4 实施路线
 
-**Heuristic · 2026-12-13。** 目标是由[原稿](../work/zongrui/Strong%20universality%20LPP%20173pgs.pdf)的权重条件推出第 3 页 Theorem 1.1 的全部结论。页码及命题以 173 页版本为准。本文记录接口和验收顺序，实际进度见 [STATUS.md](STATUS.md)。
+**Heuristic · 2026-12-13。** 目标是由[原稿](../work/zongrui/LPP%20paper%20version%20173pgs.pdf)的权重条件推出第 3 页 Theorem 1.1 的全部结论。页码及命题以 173 页版本为准。本文记录接口和验收顺序，实际进度见 [STATUS.md](STATUS.md)。
 
 ## 证明路线
 

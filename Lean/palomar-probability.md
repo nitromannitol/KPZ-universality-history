@@ -2,7 +2,7 @@
 
 **实施更新。** 下文是立项时的筛选记录。目前已将 FPP-Geodesics、kls-lean、rhone-theory 的八个模块移植到本项目并编译通过。实际调用情况见[来源与修改](LPP/Vendor/README.md)及[验证进度](STATUS.md)。
 
-[概率论索引](palomar-index.html) · [外部依赖清单](dependencies.md) · [Barraquand 单独评估](qssep-reuse.md) · [173 页稿](../work/zongrui/Strong%20universality%20LPP%20173pgs.pdf)
+[概率论索引](palomar-index.html) · [外部依赖清单](dependencies.md) · [Barraquand 单独评估](qssep-reuse.md) · [173 页稿](../work/zongrui/LPP%20paper%20version%20173pgs.pdf)
 
 **Heuristic · 第一个试点选第 35 页。** [FPP-Geodesics](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000015&version=1) 已经把可数积紧性、极限的平移不变性、边缘律和一致可积下的期望收敛写在同一文件里。可先在“环境和增量的联合律”上做这个试点，再处理 §3 的更新规则和 Busemann 识别。每次只补一个接口，能较早测出移植到本地工具链的代价。
 

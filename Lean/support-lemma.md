@@ -1,6 +1,6 @@
 # Lemma 5.1 的依赖能否降到有限概率和 CLT
 
-[返回评估](README.md) · [外部输入](dependencies.md) · [原稿第 63–65 页](../work/zongrui/Strong%20universality%20LPP%20173pgs.pdf#page=63)
+[返回评估](README.md) · [外部输入](dependencies.md) · [原稿第 63–65 页](../work/zongrui/LPP%20paper%20version%20173pgs.pdf#page=63)
 
 **Heuristic · 备选证明草案。** 以下是针对形式化成本提出的改写，尚无 Lean 验证或独立审稿。只尝试替换第 64–65 页的连续时间变测度。第 63 页的确定性半凸估计仍须证明。§§13–14 的 Brownian 运动不受影响。
 

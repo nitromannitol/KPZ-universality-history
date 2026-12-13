@@ -1,6 +1,6 @@
 # Lean 验证进度
 
-**Conditional · 2026-12-13。** 目标为 [173 页原稿](../work/zongrui/Strong%20universality%20LPP%20173pgs.pdf) 第 3 页 Theorem 1.1。全篇证明尚未完成。中间结果按下表区分。`proved` 指列出的具体命题已有 Lean 证明，`conditional` 指推论已通过 Lean，但仍需证明其稿内前提。每项的完整量词见源文件。
+**Conditional · 2026-12-13。** 目标为 [173 页原稿](../work/zongrui/LPP%20paper%20version%20173pgs.pdf) 第 3 页 Theorem 1.1。全篇证明尚未完成。中间结果按下表区分。`proved` 指列出的具体命题已有 Lean 证明，`conditional` 指推论已通过 Lean，但仍需证明其稿内前提。每项的完整量词见源文件。
 
 ## 已验证的结果
 

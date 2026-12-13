@@ -1,6 +1,6 @@
 # Barraquand 的 QSSEPtoKPZ 对 Zongrui 稿有什么用
 
-[返回评估](README.md) · [外部依赖](dependencies.md) · [173 页稿](../work/zongrui/Strong%20universality%20LPP%20173pgs.pdf) · 2026-12-13
+[返回评估](README.md) · [外部依赖](dependencies.md) · [173 页稿](../work/zongrui/LPP%20paper%20version%20173pgs.pdf) · 2026-12-13
 
 **Heuristic · 建议先试 Doob 极大不等式。** 它直接服务第 135、141、151 页，还可以处理第 159、166 页的 Brownian 振幅。第二步用停时定理试做第 167 页的三路径估计。第 147 页若只需要子列表示，直接用 `skorokhod_subseq`。如已引入 AEPLean 的 Atlas 全序列版本，先复用那个版本，避免维护两套证明。
 
