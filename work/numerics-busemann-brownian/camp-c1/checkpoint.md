@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 00:38 UTC
+# C1 checkpoint · 2026-12-13 00:50 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -10,11 +10,11 @@
 
 **Current statement.** For the full class [115](results/115-tail/proof.md) and [117](results/117-limits/proof.md) give one-edge moments above order four, existence of the directional limits at each fixed interior direction using the cited differentiability theorem, and the exact signed antidiagonal identity. For bounded i.i.d. laws below criticality, [93](results/93-bounded/proof.md) gives $C^{1,1/2}_{\rm loc}$ shape and point-to-point limits at every fixed interior direction. [95](results/95-doubling/proof.md) rules out all nonhorizontal affine intervals. [116](results/116-drift/proof.md) gives $C^{2,\eta}$ shape with $f''<0$ away from zero slope. [114](results/114-oblique/proof.md) proves the joint Brownian theorem, with finite diffusivity $D(d)\ge d^2$ and a two-sided adjacent covariance power, at every nonzero difference label $d=f'(v)$. [My whole-proof check](results/114-oblique/whole-proof-check.md) includes the dependencies from 93–113. Independent review pending.
 
-**First unsupported step.** The factor $k$ in (OI2) still allows a power loss in the full variance. For $5<r\le6$ even the derivative condition (OI1) is open at general labels. The zero-label ordinary inequalities in 129 §1 are open for general bounded weights.
+**First unsupported step.** Without lattice separation the three-shift area argument of 136 need not give a positive coefficient in (R15). For the unbounded upper estimate the factor $k$ in (OI2) allows a power loss, and when $5<r\le6$ the condition (OI1) remains open at general labels.
 
-**Latest.** [135](results/135-old-input/proof.md) with [my check](results/135-old-input/whole-proof-check.md) proves $q_k^{\ge T}\le C k T^{-\kappa}$, predictive decay and polynomial point covariance decay at every label for $r>6$, also under (OI1) at a single label for $r>5$. The initial motion is averaged over two stationary update chains. [Manifest](checks/whole-proof-135.sha256).
+**Latest.** [136](results/136-reversed-time/proof.md) with [my check](results/136-reversed-time/whole-proof-check.md) proves the shape and Brownian conclusions in all directions for **all subcritical two-point laws**, and for every bounded subcritical lattice law whose maximum unit shape lies strictly between successive lattice points $l,u$. It gives $D(0)\ge 2(u-b(0))(b(0)-l)$. The new reversed time ordering has an exact area of one sign for real weights. Signed averaging of three shifts in unit squares gives the needed negative second moment on this lattice class. [Manifest](checks/whole-proof-136.sha256).
 
-**Next.** Combine the power age cut with the finite-depth motion and compare over intermediate ages. Seek a uniform diffusive upper estimate for unbounded laws and revisit the zero-label lower estimates in 129.
+**Next.** Use the real-weight form of (R5) to seek a signed comparison after conditional averaging or a different motion near the centered time translation. Keep the unbounded upper diffusive estimate as a parallel mathematical item.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[135](results/135-old-input/proof.md) with [my check](results/135-old-input/whole-proof-check.md) proves $q_k^{\ge T}\le C k T^{-\kappa}$, predictive decay and polynomial point covariance decay at every label for $r>6$, also under (OI1) at a single label for $r>5$. The initial motion is averaged over two stationary update chains. [Manifest](checks/whole-proof-135.sha256).
 
 [134](results/134-ordinary/proof.md) and [my check](results/134-ordinary/whole-proof-check.md) prove a square-wide ordinary passage error of order $\sqrt{n\log n}$ in every $p$-norm below $r$. The stationary first-norm estimate (SQ2) improves on linear growth by a power at almost every direction, and uniformly in every interior compact set for $r>6$. [Manifest](checks/whole-proof-134.sha256).
 

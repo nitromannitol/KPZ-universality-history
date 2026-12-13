@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 00:50 UTC
+
+[136](results/136-reversed-time/proof.md) with [my check](results/136-reversed-time/whole-proof-check.md) proves the shape and Brownian conclusions in all directions for **all subcritical two-point laws**, and for every bounded subcritical lattice law whose maximum unit shape lies strictly between successive lattice points $l,u$. It gives $D(0)\ge 2(u-b(0))(b(0)-l)$. The new reversed time ordering has an exact area of one sign for real weights. Signed averaging of three shifts in unit squares gives the needed negative second moment on this lattice class. [Manifest](checks/whole-proof-136.sha256). Use the real-weight form of (R5) to seek a signed comparison after conditional averaging or a different motion near the centered time translation. Keep the unbounded upper diffusive estimate as a parallel mathematical item.
+
 ## Live update · 2026-12-13 00:38 UTC
 
 [135](results/135-old-input/proof.md) with [my check](results/135-old-input/whole-proof-check.md) proves $q_k^{\ge T}\le C k T^{-\kappa}$, predictive decay and polynomial point covariance decay at every label for $r>6$, also under (OI1) at a single label for $r>5$. The initial motion is averaged over two stationary update chains. [Manifest](checks/whole-proof-135.sha256). Combine the power age cut with the finite-depth motion and compare over intermediate ages. Seek a uniform diffusive upper estimate for unbounded laws and revisit the zero-label lower estimates in 129.
