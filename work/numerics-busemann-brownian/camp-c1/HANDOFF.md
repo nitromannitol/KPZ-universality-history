@@ -10,6 +10,22 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 10:35 UTC
+
+[237](results/237-shorter-localization/proof.md), [whole-proof check](results/237-shorter-localization/whole-proof-check.md), [manifest](checks/whole-proof-237.sha256). At ages in $[T,2T)$ with center in a window $C_0 L W_T$ and $k\le C_0 L W_T$, the mass of selected paths leaving radius $L W_T$ is at most $C L^{-c}$ for $2\le L\le T^{\epsilon_0}$. Only layers strictly after a finer passing cell are used for the score tests. Combine this with the coarse bound of 184 on dyadic age slabs and (OA1) on a later slab to obtain both age tails at logarithmic powers. Then prove the good-radius comparison and address (VD1).
+
+## Live update · 2026-12-13 10:33 UTC
+
+[236](results/236-ordered-response/proof.md), [whole-proof check](results/236-ordered-response/whole-proof-check.md), [manifest](checks/whole-proof-236.sha256). The cost for a whole interval of tested weights is now additive in its length and the replacement second moment. A one-site change has a response with interval superlevel sets and bounded spatial variation. Thus the large-weight bound (WR2) on a characteristic slab is uniform even for widths much larger than $k$. Combine 235 and 236 with terminal tests from 233 for age and position localization. Pay for annuli of product errors around each proposed cell by integrating at finer passing cells. Then use the good radii of 232 in the fresh comparisons, and continue toward (VD1).
+
+## Live update · 2026-12-13 10:30 UTC
+
+[235](results/235-outside-cells/proof.md), [whole-proof check](results/235-outside-cells/whole-proof-check.md), [manifest](checks/whole-proof-235.sha256). At a deterministic set of centers satisfying (XC1), (XC2) controls arbitrary band lengths by summing over the last finer passing cell. The exterior bound (XC3) transfers small product errors without a factor counting all individual source locations. Use (XC3) with time annuli about the source, and with a few large weights counted separately, for log-free age and position tails. Then handle the shorter report bands at the good radii of 232. Continue also toward the unconditional (VD1).
+
+## Live update · 2026-12-13 10:27 UTC
+
+[234](results/234-uniform-sides/proof.md), [whole-proof check](results/234-uniform-sides/whole-proof-check.md), [manifest](checks/whole-proof-234.sha256). The fixed-exterior bounds of 188 can use two product tests with arbitrarily small failure at one cell, common to every source in the cell. Their supports are a transverse annulus and a later time slab. Uniform lower connections with the endpoint penalty hold in product probability at arbitrary macroscopic cut times. Integrate down to the first finer passing cell, using 217 and the common product tests. Use the resulting estimate for short bands to remove the absolute logarithm from the young and old age estimates, then establish the fresh comparisons at the scales of 232.
+
 ## Live update · 2026-12-13 10:25 UTC
 
 [233](results/233-terminal-sum/proof.md), [whole-proof check](results/233-terminal-sum/whole-proof-check.md), [manifest](checks/whole-proof-233.sha256). For the displaced output the centered terminal difference at scale $\sqrt k$ has tail $C u^{2-p}$, and a difference at two arbitrary stations at distance at most $n\ge k$ has tail $C u^{-(p-2)/(p-1)}$ at scale $\sqrt n$. Both bounds are independent of the absolute scale under (UM1). Localize source ages and positions using these tests, (ST1), and the integration over a finer passing center cell. Control ordinary product tests outside that cell without counting individual source sites. Continue toward the comparison on the good radii of 232 and keep (VD1) separate.

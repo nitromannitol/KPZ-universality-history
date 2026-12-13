@@ -1982,3 +1982,31 @@ Verified preservation/C1-20261213-1015UTC-from-20261213-0259UTC.tar.gz through 2
 ## 2026-12-13 10:25 UTC · Logarithm-free testing between the terminals
 
 [233](results/233-terminal-sum/proof.md), [whole-proof check](results/233-terminal-sum/whole-proof-check.md), [manifest](checks/whole-proof-233.sha256). For the displaced output the centered terminal difference at scale $\sqrt k$ has tail $C u^{2-p}$, and a difference at two arbitrary stations at distance at most $n\ge k$ has tail $C u^{-(p-2)/(p-1)}$ at scale $\sqrt n$. Both bounds are independent of the absolute scale under (UM1).
+
+## 2026-12-13 10:26 UTC · The all-site lower cutoff does not follow from the positive intensity
+
+Trying to repeat (BT3) of 190 using the small intensities of 230 fails on the negative side. The product union bound there has size $t_* k^{1-r/2}$ before any widening. The spatial estimate and the available lower spread give no negative power for all $5<r<6$, and the bound of 230 tests only the positive tail. No counterexample to the theorem follows. In 232 I retained very low single background weights, paid for pairs using the one-age bound and treated a low winning mark by a separate comparison with a neighbor.
+
+[Attempt record](results/232-separate-tails/proof.md)
+
+## 2026-12-13 10:27 UTC · A side test covering all layer options
+
+[234](results/234-uniform-sides/proof.md), [whole-proof check](results/234-uniform-sides/whole-proof-check.md), [manifest](checks/whole-proof-234.sha256). The fixed-exterior bounds of 188 can use two product tests with arbitrarily small failure at one cell, common to every source in the cell. Their supports are a transverse annulus and a later time slab. Uniform lower connections with the endpoint penalty hold in product probability at arbitrary macroscopic cut times.
+
+## 2026-12-13 10:30 UTC · An exterior bound at arbitrary band lengths
+
+[235](results/235-outside-cells/proof.md), [whole-proof check](results/235-outside-cells/whole-proof-check.md), [manifest](checks/whole-proof-235.sha256). At a deterministic set of centers satisfying (XC1), (XC2) controls arbitrary band lengths by summing over the last finer passing cell. The exterior bound (XC3) transfers small product errors without a factor counting all individual source locations.
+
+## 2026-12-13 10:32 UTC · The width factor in a direct use of (LT1) for old sources
+
+For an age $T$ with $W_T\gg k$, applying 231 on a window of width $L W_T$ to a threshold $L^a A_T$ gives a second-moment term of order $(W_T/k)L^{1-a(2+\alpha)}$ using (PP1). It need not be small at the small power $L=(W_T/k)^\delta$ allowed by (OA1). The loss comes from treating the responses at all replacement positions as large. The ordered response estimate in 236 removes this factor.
+
+[Attempt record](results/231-one-layer-tilt/proof.md)
+
+## 2026-12-13 10:33 UTC · Wide spatial windows at every age
+
+[236](results/236-ordered-response/proof.md), [whole-proof check](results/236-ordered-response/whole-proof-check.md), [manifest](checks/whole-proof-236.sha256). The cost for a whole interval of tested weights is now additive in its length and the replacement second moment. A one-site change has a response with interval superlevel sets and bounded spatial variation. Thus the large-weight bound (WR2) on a characteristic slab is uniform even for widths much larger than $k$.
+
+## 2026-12-13 10:35 UTC · Displaced paths on a specified age slab
+
+[237](results/237-shorter-localization/proof.md), [whole-proof check](results/237-shorter-localization/whole-proof-check.md), [manifest](checks/whole-proof-237.sha256). At ages in $[T,2T)$ with center in a window $C_0 L W_T$ and $k\le C_0 L W_T$, the mass of selected paths leaving radius $L W_T$ is at most $C L^{-c}$ for $2\le L\le T^{\epsilon_0}$. Only layers strictly after a finer passing cell are used for the score tests.

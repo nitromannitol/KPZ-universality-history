@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 10:32 UTC · The width factor in a direct use of (LT1) for old sources
+
+For an age $T$ with $W_T\gg k$, applying 231 on a window of width $L W_T$ to a threshold $L^a A_T$ gives a second-moment term of order $(W_T/k)L^{1-a(2+\alpha)}$ using (PP1). It need not be small at the small power $L=(W_T/k)^\delta$ allowed by (OA1). The loss comes from treating the responses at all replacement positions as large. The ordered response estimate in 236 removes this factor.
+
+[Attempt record](results/231-one-layer-tilt/proof.md)
+
+### 2026-12-13 10:26 UTC · The all-site lower cutoff does not follow from the positive intensity
+
+Trying to repeat (BT3) of 190 using the small intensities of 230 fails on the negative side. The product union bound there has size $t_* k^{1-r/2}$ before any widening. The spatial estimate and the available lower spread give no negative power for all $5<r<6$, and the bound of 230 tests only the positive tail. No counterexample to the theorem follows. In 232 I retained very low single background weights, paid for pairs using the one-age bound and treated a low winning mark by a separate comparison with a neighbor.
+
+[Attempt record](results/232-separate-tails/proof.md)
+
 ### 2026-12-13 10:11 UTC · Using absence of full freedom between consecutive reports
 
 A path can have a witness after the stopping cut of 224 §3. A level where the full arm has such a witness can still be free for the stopped segment. Thus absence of full freedom cannot by itself force the local annulus event (NG5). The needed geometric and density tests use freedom only to obtain confinement up to a fixed local time. I select by these consequences and allow any sufficiently long qualifying stopped segment for the path comparison.
