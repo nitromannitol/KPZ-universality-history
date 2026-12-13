@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 15:13 UTC
+
+[290](results/290-fresh-strip/proof.md), [whole-proof check](results/290-fresh-strip/whole-proof-check.md), [manifest](checks/whole-proof-290.sha256). An independent strip along the price boundary gives an exact price integral (FS2) for all widths and lifts. (FS5) pays the relative fourth-power bound of 144 for contacts that a strip of width $O(R^2)$ can improve by $R$ within $O(R^3)$ steps with fixed positive probability. Test conditional strip paths or two consecutive cuts against (OC1), especially the complementary contacts with small conditional improvement probability. Seek bounds that pay for the changing moment scale and for a thin price interval.
+
 ## Live update · 2026-12-13 15:05 UTC
 
 [289](results/289-off-path-block/proof.md), [whole-proof check](results/289-off-path-block/whole-proof-check.md), [manifest](checks/whole-proof-289.sha256). Restoration extends to decreasing events on deterministic blocks strictly beside the selected history. In particular the negative detour error along a straight run of length at most $R^\gamma$, any $\gamma<2$, has summable mass on dyadic loss shells. Isolate the bias for a large value on the selected history. Look for a second comparison that uses the nonselected side of the same loss or moves the loss when a chosen high value is lowered.

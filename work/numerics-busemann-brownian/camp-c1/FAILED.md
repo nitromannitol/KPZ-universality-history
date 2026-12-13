@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 15:12 UTC · Telescoping two different translations in one time average
+
+In drafting (FS6) I first averaged both the advanced and translated profiles over a time parameter $u$. Translating the chain spatially by $u$ for the translated comparison preserves each summand's law but changes the joint law of the summands, so this does not prove convergence of that average in second norm. I use the joint average over a square of starting stations and times instead. Both translation vectors then leave only a boundary of order the side length.
+
+[Attempt record](results/290-fresh-strip/proof.md)
+
+### 2026-12-13 15:09 UTC · Using the one-site compression in 142 over an overlap of two stations
+
+I tried to replace the left heights in (PG3) by $H_t(i+2)$ while retaining the right heights $H_t(i)$. The lost predecessor can have no substitute. With the last two scores at $0,1$ equal to $0,1$ and all available weights zero on the layer, take preceding heights zero except $H_{t-1}(2)=10$. The mixed maximum at the last cut is 10. The older boundary is $-1$ and its maximum is 1, with station 2 unavailable to either group. This algebraic test uses overlapping compressed outputs. For ordered compressed outputs take terminals $0,3$, right price $-1$ and two remaining all-zero layers. The continuations at $-2,-1,0$ equal zero and at $1,2,3$ equal $-1$. Use the same preceding heights and zero ordinary update. Give the ordinary weights at overlap stations $1,2$ to $-1,0$ by their higher continuations, and let the two fresh samples at $1,2$ be $2,0$. The boundary moves to $-1$ and the mixed value goes from $10$ to $9$ because the height at 2 now sees continuation $-1$. The one-step argument cannot use the preferred child to cover all the overlap. I am using a gap between the inputs as in 285, which permits fresh weights at all gap stations.
+
+[Attempt record](results/142-price-gains/proof.md)
+
 ### 2026-12-13 14:58 UTC · Pointwise nonnegative comparison by mixing positive shifts for an upper bounded law
 
 I tested the compressed maximum using $P_i=y_{i+1}$ on the left plus a shift $s$, and $h_i$ on the right in the notation of 156. For an example set $h_i=0$, $k=1$, zero later layers, terminal price $-1$, and take an upper bounded law with top atom at zero of subcritical positive mass and unbounded negative tail. Write $c=W_0$, $W=W_1$ in the update of $h$ and condition on $c$ and the next left weight $U_0=0$. With one step left to expand, the new mixed maximum equals $\max(c+s,W+s,W-1)$, while the older one in expectation equals $\max(c+s,W'+s,W-1)$ with an independent $W'$. The older boundary stays since $U_0>W-1$. For $s\ge0$ the expectation difference is $-\mathbb E(W-1-\max(c+s,W'+s))^+$, strictly negative for $c<-s-1$, and otherwise nonpositive. Any probability mixture of these shifts with finite first moment retains a strict loss at some such $c$, even after averaging the two fresh weights $W,W'$. The argument cannot discard these terms at each conditional update. The example does not rule out a bound by summation, or averaging also over continuation and exterior data.

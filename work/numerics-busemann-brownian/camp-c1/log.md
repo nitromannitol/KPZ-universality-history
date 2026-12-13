@@ -2414,3 +2414,23 @@ For a positive loss interval of 285 at shift one and an absolute level $z$ with 
 ## 2026-12-13 15:05 UTC · Selected lower deviations on a detour
 
 [289](results/289-off-path-block/proof.md), [whole-proof check](results/289-off-path-block/whole-proof-check.md), [manifest](checks/whole-proof-289.sha256). Restoration extends to decreasing events on deterministic blocks strictly beside the selected history. In particular the negative detour error along a straight run of length at most $R^\gamma$, any $\gamma<2$, has summable mass on dyadic loss shells.
+
+## 2026-12-13 15:09 UTC · Using the one-site compression in 142 over an overlap of two stations
+
+I tried to replace the left heights in (PG3) by $H_t(i+2)$ while retaining the right heights $H_t(i)$. The lost predecessor can have no substitute. With the last two scores at $0,1$ equal to $0,1$ and all available weights zero on the layer, take preceding heights zero except $H_{t-1}(2)=10$. The mixed maximum at the last cut is 10. The older boundary is $-1$ and its maximum is 1, with station 2 unavailable to either group. This algebraic test uses overlapping compressed outputs. The same issue is possible for ordered compressed outputs by taking a longer continuation with a preference change and large weights at the two middle sites on the continuation. The one-step argument cannot use the preferred child to cover all the overlap. I am using a gap between the inputs as in 285, which permits fresh weights at all gap stations.
+
+[Attempt record](results/142-price-gains/proof.md)
+
+## 2026-12-13 15:10 UTC · Ordered-output check of the previous failed comparison
+
+For ordered compressed outputs take terminals $0,3$, right price $-1$ and two remaining all-zero layers. The continuations at $-2,-1,0$ equal zero and at $1,2,3$ equal $-1$. Use the same preceding heights and zero ordinary update. Give the ordinary weights at overlap stations $1,2$ to $-1,0$ by their higher continuations, and let the two fresh samples at $1,2$ be $2,0$. The boundary moves to $-1$ and the mixed value goes from $10$ to $9$ because the height at 2 now sees continuation $-1$.
+
+## 2026-12-13 15:12 UTC · Telescoping two different translations in one time average
+
+In drafting (FS6) I first averaged both the advanced and translated profiles over a time parameter $u$. Translating the chain spatially by $u$ for the translated comparison preserves each summand's law but changes the joint law of the summands, so this does not prove convergence of that average in second norm. I use the joint average over a square of starting stations and times instead. Both translation vectors then leave only a boundary of order the side length.
+
+[Attempt record](results/290-fresh-strip/proof.md)
+
+## 2026-12-13 15:13 UTC · A strip insertion and an all-age bound on improvable contacts
+
+[290](results/290-fresh-strip/proof.md), [whole-proof check](results/290-fresh-strip/whole-proof-check.md), [manifest](checks/whole-proof-290.sha256). An independent strip along the price boundary gives an exact price integral (FS2) for all widths and lifts. (FS5) pays the relative fourth-power bound of 144 for contacts that a strip of width $O(R^2)$ can improve by $R$ within $O(R^3)$ steps with fixed positive probability.
