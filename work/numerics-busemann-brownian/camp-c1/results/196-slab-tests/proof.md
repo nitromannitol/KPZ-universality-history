@@ -27,11 +27,11 @@ Only (BT3) and the position and age restrictions of 194 cost a possibly limited 
 ## 1. The base duration and deterministic vertices
 
 Take $n_0=2^{m_0}$ with $n_0\le t_* k^{-\chi}<2n_0$, and write $F_l=A_{2^l}$, $w_l=W_{2^l}$ for the dyadic quantities. By (G2),
-$
+$$
  F_{m_0}\ge c k^{1/2-\chi/2},\qquad
            F_{m_0}/A\le C k^{-\xi(\chi-g)/2},\qquad
                         W\le k .                           \tag{LT3}
-$
+$$
 For some fixed small $\epsilon>0$ and $n_0\le u\le C t_*$, $U u^\epsilon\le A_u$, by $t_*\le C k^2$. Consequently [195, (CL11)](../195-cutoff-lower/proof.md) gives a stretched exponential test at the usual height scale when intersected with the cutoff on the testing strip.
 
 Fix a possible actual meeting or source vertex $O=(i',t')$ with

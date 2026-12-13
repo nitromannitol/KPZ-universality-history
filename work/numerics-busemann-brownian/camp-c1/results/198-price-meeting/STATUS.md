@@ -1,0 +1,1 @@
+Author checked. (PM1)–(PM2) cover the graphs needed at an old exterior. (PM3) is a product-law central meeting event. The full resampling lower bound and the general-law goal are still open. Independent review pending.

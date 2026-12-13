@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 06:46 UTC · Multiline formula in 196 passed a delimiter count after replacement
+
+The notation cleanup at (LT3) used a JavaScript replacement string, which converted both double-dollar delimiters to single dollars. The check for an even display count missed a pair. I preserved the original text and checksum file in checks/versions/196-display, corrected just those two delimiters, and rechecked the updated stage 196 checksum file before generating 197. The inequality and proof are unchanged.
+
+[Attempt record](results/196-slab-tests/proof.md)
+
 ### 2026-12-13 06:36 UTC · Using the fine-band density bound without changing its numerator
 
 The crude bound $b(h)\le C T^2$ of 113 gives a large power of $k$ on every level of (NA1), where $T$ is still close in power to $t_*$. With this power in (C9) the gain in (C14) need not dominate even as $p$ decreases to one, since both exponents contain $p-1$. Instead use only the mass on realizations passing (EU2) at a suitable finer level. This bounds the numerator by a constant. A sum over the finer levels costs just a logarithm.

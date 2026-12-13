@@ -1720,3 +1720,21 @@ The crude bound $b(h)\le C T^2$ of 113 gives a large power of $k$ on every level
 ## 2026-12-13 06:45 UTC · Simultaneous slab estimates with interior resampling
 
 [196](results/196-slab-tests/proof.md), [whole-proof check](results/196-slab-tests/whole-proof-check.md), [manifest](checks/whole-proof-196.sha256). (LT1) and (LT2) give the local upper bound with a diameter penalty and confined lower connections between arbitrary cuts separated by a fixed fraction of $T$. They hold frequently on (NA1), on actual arrays and with high probability on new interior draws. The proof groups dyadic links by time annuli and treats the shortest endpoints by extension.
+
+## 2026-12-13 06:46 UTC · Multiline formula in 196 passed a delimiter count after replacement
+
+The notation cleanup at (LT3) used a JavaScript replacement string, which converted both double-dollar delimiters to single dollars. The check for an even display count missed a pair. I preserved the original text and checksum file in checks/versions/196-display, corrected just those two delimiters, and rechecked the updated stage 196 checksum file before generating 197. The inequality and proof are unchanged.
+
+[Attempt record](results/196-slab-tests/proof.md)
+
+## 2026-12-13 06:47 UTC · Changes of slack and intervals at fixed finer exteriors
+
+[197](results/197-slack-band/proof.md), [whole-proof check](results/197-slack-band/whole-proof-check.md), [manifest](checks/whole-proof-197.sha256). (SB3) transfers the sum over changes in continuation slacks to the band (NA1), using (IB9). (SB4) supplies (U2),(U3) of 110 for the two measures including at zero slope. The formula delimiters of (LT3) were corrected in 196 with the initial version saved.
+
+## 2026-12-13 06:49 UTC · Old input and continuation prices and a forced meeting
+
+[198](results/198-price-meeting/proof.md), [whole-proof check](results/198-price-meeting/whole-proof-check.md), [manifest](checks/whole-proof-198.sha256). (PM1) bounds both prices by lower connections to the two common time cuts and the terminal estimates of 194. (PM2) confines optimizing contact portions under arbitrary new fillings. (PM3) forces a central meeting in a common region with positive probability, including ties, using 161, 171 and 172.
+
+## 2026-12-13 06:54 UTC · A lower probability at the old bracket and a common prefix for aligned histories
+
+[199](results/199-fresh-bracket/proof.md), [whole-proof check](results/199-fresh-bracket/whole-proof-check.md), [manifest](checks/whole-proof-199.sha256). (FB1) proves the ordinary fresh lower probability in the old continuation bracket. (FB3)–(FB8) give the shared prefix and terminal comparison including arbitrary hidden fillings and marks for aligned ordinary-witness histories. Tested intervals use ordinary disjoint layers and the inside comparison uses 194.

@@ -27,6 +27,7 @@ for p in files+[Path("FAILED.md"),Path("checkpoint.md")]:
         count+=1
     if p.name=="proof.md":
         assert doc.count("$$")%2==0,p
+        assert not any(line.strip()=="$" for line in doc.splitlines()),p
         tags=re.findall(r"\\tag\{(.*?)\}",doc)
         assert len(set(tags))==len(tags), p
 def digest(p):return sha256(p.read_bytes()).hexdigest()

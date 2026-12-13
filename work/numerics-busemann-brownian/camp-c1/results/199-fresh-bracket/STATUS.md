@@ -1,0 +1,1 @@
+Author checked under (UM1) and (VS1). (FB1) applies after a passing ordinary or displaced witness. The shared prefix for arbitrary hidden marks is proved for two histories with passing ordinary witnesses. The general-law Brownian goal remains open. Independent review pending.

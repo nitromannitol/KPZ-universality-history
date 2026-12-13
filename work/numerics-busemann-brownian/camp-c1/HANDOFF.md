@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 06:54 UTC
+
+[199](results/199-fresh-bracket/proof.md), [whole-proof check](results/199-fresh-bracket/whole-proof-check.md), [manifest](checks/whole-proof-199.sha256). (FB1) proves the ordinary fresh lower probability in the old continuation bracket. (FB3)–(FB8) give the shared prefix and terminal comparison including arbitrary hidden fillings and marks for aligned ordinary-witness histories. Tested intervals use ordinary disjoint layers and the inside comparison uses 194. Establish (U4) of 110 with (IB9), then (F1) of 111 on the shorter progression. For 112 combine (SL8) with the weight cutoff on the auxiliary product array. Use the adjusted report-martingale proof and first-report comparison in [the plan](checks/near-band-plan.md).
+
+## Live update · 2026-12-13 06:49 UTC
+
+[198](results/198-price-meeting/proof.md), [whole-proof check](results/198-price-meeting/whole-proof-check.md), [manifest](checks/whole-proof-198.sha256). (PM1) bounds both prices by lower connections to the two common time cuts and the terminal estimates of 194. (PM2) confines optimizing contact portions under arbitrary new fillings. (PM3) forces a central meeting in a common region with positive probability, including ties, using 161, 171 and 172. Finish the shared prefix and terminal routes of 109 at these laws, then 110–112 and the first-report comparison. For (O2), combine the mesh-uniform (SL8) from 165 with the cutoff of 190, and use the short free path method of 196 on the auxiliary product slab.
+
+## Live update · 2026-12-13 06:47 UTC
+
+[197](results/197-slack-band/proof.md), [whole-proof check](results/197-slack-band/whole-proof-check.md), [manifest](checks/whole-proof-197.sha256). (SB3) transfers the sum over changes in continuation slacks to the band (NA1), using (IB9). (SB4) supplies (U2),(U3) of 110 for the two measures including at zero slope. The formula delimiters of (LT3) were corrected in 196 with the initial version saved. Extend 109 with (LT1)–(LT2) and the exterior barrier argument. Check the old prices, central meeting, common prefix and terminal routes. Then prove ordinary visibility (110), frequency (111), overlap (112) and the martingale comparison in [the working plan](checks/near-band-plan.md).
+
 ## Live update · 2026-12-13 06:45 UTC
 
 [196](results/196-slab-tests/proof.md), [whole-proof check](results/196-slab-tests/whole-proof-check.md), [manifest](checks/whole-proof-196.sha256). (LT1) and (LT2) give the local upper bound with a diameter penalty and confined lower connections between arbitrary cuts separated by a fixed fraction of $T$. They hold frequently on (NA1), on actual arrays and with high probability on new interior draws. The proof groups dyadic links by time annuli and treats the shortest endpoints by extension. Transfer 108, prove the lower report comparison (109) using 194 and 196, check visibility (110) and frequency (111). Then prove overlap, the martingale argument and the first-report replacement as in [the working plan](checks/near-band-plan.md).
