@@ -1,0 +1,9 @@
+# Author check of 230
+
+I checked the use of the ordinary event in (GP2). The event used in 229 may depend on the full ordinary array. The integral in (GP2) is nonnegative in exactly that array, and the cut intervals used in 221 are disjoint simultaneously. The only input required from the geometric event is confinement at the listed cuts and the station bounds between them, which are covered by (FG1) with the cell offset. The additional tests in 221 can be required with the specified small loss for each fixed geometry. The translation estimate controls the whole time range first and then bounds the number of failures in any subinterval, including an interval selected by the ordinary center.
+
+For (MI4) the height comparison requires shifting the band **downwards** by a fixed $H$, then using a level no coarser than that shifted one. This order ensures monotonicity of the weight threshold in the stated direction. Each serving level has bounded multiplicity, paid explicitly, and the cost on omitted levels is bounded independently of the chosen allowed loss. The size of the bound in (MI5) can depend on all choices as we divide by $N$ before decreasing the loss.
+
+For (MI1) the chosen separation tends uniformly to infinity, so (MI4) applies even when it depends on the label. The width power avoids loss of the length of the final fraction of indices. The low and high portions for (MI2) use the fixed height ratio before taking the limit. For (MI3) I checked the direction of the inclusion of tilt intervals, the time-volume ratio, the integer rounding and the distinctness and upper bound of the selected indices.
+
+The result is uniform convergence of scale averages under (UM1). It gives no pointwise smallness at every scale or polynomial rate for the individual intensities. Its scope concerns the positive weight tail.

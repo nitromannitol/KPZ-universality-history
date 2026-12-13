@@ -1948,3 +1948,25 @@ In checking the restricted-path test of 224 I found the tentative citation of (C
 ## 2026-12-13 10:05 UTC · Exterior crossing for arbitrary ordinary redraws
 
 [227](results/227-exterior-crossing/proof.md), [whole-proof check](results/227-exterior-crossing/whole-proof-check.md), [manifest](checks/whole-proof-227.sha256). At the free scales, after arbitrary ordinary changes in a box, both geodesics between inner endpoints and those continuing to either terminal stay in a fixed enlargement through the top time. The enlargement factor is independent of the required frequency error. The proof compares rapid exterior crossings to longer tilted links and includes the last departure.
+
+## 2026-12-13 10:09 UTC · Lower and visible upper report bounds using ordinary weights
+
+[228](results/228-ordinary-reports/proof.md), [whole-proof check](results/228-ordinary-reports/whole-proof-check.md), [manifest](checks/whole-proof-228.sha256). At a free level the ordinary lower and visible upper estimates (OR2)–(OR3) and the depth sum for strict changes now follow from (UM1). The upper uses a later strip to locate the price interval and an earlier strip to measure its probability in the same fresh draw.
+
+## 2026-12-13 10:11 UTC · Using absence of full freedom between consecutive reports
+
+A path can have a witness after the stopping cut of 224 §3. A level where the full arm has such a witness can still be free for the stopped segment. Thus absence of full freedom cannot by itself force the local annulus event (NG5). The needed geometric and density tests use freedom only to obtain confinement up to a fixed local time. I select by these consequences and allow any sufficiently long qualifying stopped segment for the path comparison.
+
+[Attempt record](results/229-nearby-gaps/proof.md)
+
+## 2026-12-13 10:13 UTC · Nearby levels with a normalized positive gap
+
+[229](results/229-nearby-gaps/proof.md), [whole-proof check](results/229-nearby-gaps/whole-proof-check.md), [manifest](checks/whole-proof-229.sha256). Except for an arbitrarily small fraction of a near-age band, each level has a nearby finer level with a positive normalized gap and the ordinary geometric tests. This uses eligibility by stopped path segments, a volume saving on long intervals and the ordinary visible report bound.
+
+## 2026-12-13 10:14 UTC · The mean intensity vanishes
+
+[230](results/230-mean-intensity/proof.md), [whole-proof check](results/230-mean-intensity/whole-proof-check.md), [manifest](checks/whole-proof-230.sha256). The average of $T_j W_j\mathbb P(\omega>c A_j)$ over dyadic levels tends to zero for every fixed $c>0$, uniformly on compact label intervals under (UM1). The same holds for the moment-weighted version and the comparable height and label tests (MI3). This uses the price sum of 221 and the nearby-level result of 229.
+
+## 2026-12-13 10:15 UTC · Preservation
+
+Verified preservation/C1-20261213-1015UTC-from-20261213-0259UTC.tar.gz through 230 against the base archive, 2630 files including 325 new or changed. SHA-256 f0a11ba700e388899216af0f25a7392f42ed426fe08b67cf77120e1b546bd8ab.

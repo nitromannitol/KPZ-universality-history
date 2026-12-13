@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 10:05 UTC
+# C1 checkpoint · 2026-12-13 10:14 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove (VD1), equivalently (UM1), unconditionally. With it, the possible zero-curvature labels of [207](results/207-regular-labels/proof.md) still need attention at $5<r<6$ outside the improvement in 212.
 
-**Latest.** [227](results/227-exterior-crossing/proof.md), [whole-proof check](results/227-exterior-crossing/whole-proof-check.md), [manifest](checks/whole-proof-227.sha256). At the free scales, after arbitrary ordinary changes in a box, both geodesics between inner endpoints and those continuing to either terminal stay in a fixed enlargement through the top time. The enlargement factor is independent of the required frequency error. The proof compares rapid exterior crossings to longer tilted links and includes the last departure.
+**Latest.** [230](results/230-mean-intensity/proof.md), [whole-proof check](results/230-mean-intensity/whole-proof-check.md), [manifest](checks/whole-proof-230.sha256). The average of $T_j W_j\mathbb P(\omega>c A_j)$ over dyadic levels tends to zero for every fixed $c>0$, uniformly on compact label intervals under (UM1). The same holds for the moment-weighted version and the comparable height and label tests (MI3). This uses the price sum of 221 and the nearby-level result of 229.
 
-**Next.** Derive the ordinary (FB1) and (VG2) at free scales using this crossing bound, the honest old prices in 226 and a fresh middle test whose exterior is restricted to a fixed-ratio spatial annulus. Then combine with 224 §3 to count the lost scales. See [plan](checks/ordinary-pressure-plan.md).
+**Next.** Obtain a fixed-error comparison on a sufficiently long finite band of small positive intensities. Remove losses depending on the absolute scale, and deal separately with negative extremes. Then good curvature ratios on most scales would force $m(d,h)=h^{1+o(1)}$ and complete the removal of (VS1) under (UM1). (VD1) remains independent work.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,12 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[229](results/229-nearby-gaps/proof.md), [whole-proof check](results/229-nearby-gaps/whole-proof-check.md), [manifest](checks/whole-proof-229.sha256). Except for an arbitrarily small fraction of a near-age band, each level has a nearby finer level with a positive normalized gap and the ordinary geometric tests. This uses eligibility by stopped path segments, a volume saving on long intervals and the ordinary visible report bound.
+
+[228](results/228-ordinary-reports/proof.md), [whole-proof check](results/228-ordinary-reports/whole-proof-check.md), [manifest](checks/whole-proof-228.sha256). At a free level the ordinary lower and visible upper estimates (OR2)–(OR3) and the depth sum for strict changes now follow from (UM1). The upper uses a later strip to locate the price interval and an earlier strip to measure its probability in the same fresh draw.
+
+[227](results/227-exterior-crossing/proof.md), [whole-proof check](results/227-exterior-crossing/whole-proof-check.md), [manifest](checks/whole-proof-227.sha256). At the free scales, after arbitrary ordinary changes in a box, both geodesics between inner endpoints and those continuing to either terminal stay in a fixed enlargement through the top time. The enlargement factor is independent of the required frequency error. The proof compares rapid exterior crossings to longer tilted links and includes the last departure.
 
 [226](results/226-free-geometry/proof.md), [whole-proof check](results/226-free-geometry/whole-proof-check.md), [manifest](checks/whole-proof-226.sha256). At a free ordinary level, two tilted comparisons and the internal lower connections give (FG1)–(FG3) outside a prescribed small loss. In particular the fine-box weights needed for the localized estimate of 224 are bounded. A positive fraction of the near-age band now has all three paths and the old prices controlled under (UM1) alone.
 

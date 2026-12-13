@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 10:14 UTC
+
+[230](results/230-mean-intensity/proof.md), [whole-proof check](results/230-mean-intensity/whole-proof-check.md), [manifest](checks/whole-proof-230.sha256). The average of $T_j W_j\mathbb P(\omega>c A_j)$ over dyadic levels tends to zero for every fixed $c>0$, uniformly on compact label intervals under (UM1). The same holds for the moment-weighted version and the comparable height and label tests (MI3). This uses the price sum of 221 and the nearby-level result of 229. Obtain a fixed-error comparison on a sufficiently long finite band of small positive intensities. Remove losses depending on the absolute scale, and deal separately with negative extremes. Then good curvature ratios on most scales would force $m(d,h)=h^{1+o(1)}$ and complete the removal of (VS1) under (UM1). (VD1) remains independent work.
+
+## Live update · 2026-12-13 10:13 UTC
+
+[229](results/229-nearby-gaps/proof.md), [whole-proof check](results/229-nearby-gaps/whole-proof-check.md), [manifest](checks/whole-proof-229.sha256). Except for an arbitrarily small fraction of a near-age band, each level has a nearby finer level with a positive normalized gap and the ordinary geometric tests. This uses eligibility by stopped path segments, a volume saving on long intervals and the ordinary visible report bound. Use the nearby levels in (GP1) of 221 to bound the mean of the deterministic large-weight intensities. Then seek a finite-band comparison under small intensities in place of (SR3) to treat the possible zero-curvature labels.
+
+## Live update · 2026-12-13 10:09 UTC
+
+[228](results/228-ordinary-reports/proof.md), [whole-proof check](results/228-ordinary-reports/whole-proof-check.md), [manifest](checks/whole-proof-228.sha256). At a free level the ordinary lower and visible upper estimates (OR2)–(OR3) and the depth sum for strict changes now follow from (UM1). The upper uses a later strip to locate the price interval and an earlier strip to measure its probability in the same fresh draw. Combine the report bounds with (AC3) of 224 between passing levels. Aim to show arbitrarily small fractional loss in frequency of positive normalized gaps and use (GP1) of 221. Check the upper and lower ends of the band, cap, and the visibility lag separately.
+
 ## Live update · 2026-12-13 10:05 UTC
 
 [227](results/227-exterior-crossing/proof.md), [whole-proof check](results/227-exterior-crossing/whole-proof-check.md), [manifest](checks/whole-proof-227.sha256). At the free scales, after arbitrary ordinary changes in a box, both geodesics between inner endpoints and those continuing to either terminal stay in a fixed enlargement through the top time. The enlargement factor is independent of the required frequency error. The proof compares rapid exterior crossings to longer tilted links and includes the last departure. Derive the ordinary (FB1) and (VG2) at free scales using this crossing bound, the honest old prices in 226 and a fresh middle test whose exterior is restricted to a fixed-ratio spatial annulus. Then combine with 224 §3 to count the lost scales. See [plan](checks/ordinary-pressure-plan.md).

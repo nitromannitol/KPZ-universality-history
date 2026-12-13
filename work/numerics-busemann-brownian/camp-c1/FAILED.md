@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 10:11 UTC · Using absence of full freedom between consecutive reports
+
+A path can have a witness after the stopping cut of 224 §3. A level where the full arm has such a witness can still be free for the stopped segment. Thus absence of full freedom cannot by itself force the local annulus event (NG5). The needed geometric and density tests use freedom only to obtain confinement up to a fixed local time. I select by these consequences and allow any sufficiently long qualifying stopped segment for the path comparison.
+
+[Attempt record](results/229-nearby-gaps/proof.md)
+
 ### 2026-12-13 09:47 UTC · Using the stationary path part of (CM1) to localize the disjoint pair test
 
 In checking the restricted-path test of 224 I found the tentative citation of (CM1) too broad. Its diameter supremum is over recovering paths of a stationary profile. The paths selected between prescribed endpoints in (AC2) can be ordinary geodesics outside this family. I used (PP2) for the diameter penalty and the separate third-moment bound for the values of all the endpoint pairs.
