@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 10:14 UTC
+# C1 checkpoint · 2026-12-13 10:25 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove (VD1), equivalently (UM1), unconditionally. With it, the possible zero-curvature labels of [207](results/207-regular-labels/proof.md) still need attention at $5<r<6$ outside the improvement in 212.
 
-**Latest.** [230](results/230-mean-intensity/proof.md), [whole-proof check](results/230-mean-intensity/whole-proof-check.md), [manifest](checks/whole-proof-230.sha256). The average of $T_j W_j\mathbb P(\omega>c A_j)$ over dyadic levels tends to zero for every fixed $c>0$, uniformly on compact label intervals under (UM1). The same holds for the moment-weighted version and the comparable height and label tests (MI3). This uses the price sum of 221 and the nearby-level result of 229.
+**Latest.** [233](results/233-terminal-sum/proof.md), [whole-proof check](results/233-terminal-sum/whole-proof-check.md), [manifest](checks/whole-proof-233.sha256). For the displaced output the centered terminal difference at scale $\sqrt k$ has tail $C u^{2-p}$, and a difference at two arbitrary stations at distance at most $n\ge k$ has tail $C u^{-(p-2)/(p-1)}$ at scale $\sqrt n$. Both bounds are independent of the absolute scale under (UM1).
 
-**Next.** Obtain a fixed-error comparison on a sufficiently long finite band of small positive intensities. Remove losses depending on the absolute scale, and deal separately with negative extremes. Then good curvature ratios on most scales would force $m(d,h)=h^{1+o(1)}$ and complete the removal of (VS1) under (UM1). (VD1) remains independent work.
+**Next.** Localize source ages and positions using these tests, (ST1), and the integration over a finer passing center cell. Control ordinary product tests outside that cell without counting individual source sites. Continue toward the comparison on the good radii of 232 and keep (VD1) separate.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,12 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[232](results/232-separate-tails/proof.md), [whole-proof check](results/232-separate-tails/whole-proof-check.md), [manifest](checks/whole-proof-232.sha256). On all but $o(n)$ log heights $l\in[n/2,n]$ the positive cutoff in a widening region and both integrating marks are controlled with power error in $M=\log_2 k$, uniformly at label and height changes (ST3). Large negative marks and close pairs of negative weights have a power bound in $k$ at every scale under (UM1).
+
+[231](results/231-one-layer-tilt/proof.md), [whole-proof check](results/231-one-layer-tilt/whole-proof-check.md), [manifest](checks/whole-proof-231.sha256). The sum of the successful-source masses testing a weight in $E$ over any length-$k$ interval on a prescribed layer at age $s\le k^2$ is at most $C\mathbb E[(k+|\omega|^2)\mathbf1_E]$ under (UM1). The proof changes the law on an interval, controls two boundary switches and telescopes over terminal pairs.
+
+[230](results/230-mean-intensity/proof.md), [whole-proof check](results/230-mean-intensity/whole-proof-check.md), [manifest](checks/whole-proof-230.sha256). The average of $T_j W_j\mathbb P(\omega>c A_j)$ over dyadic levels tends to zero for every fixed $c>0$, uniformly on compact label intervals under (UM1). The same holds for the moment-weighted version and the comparable height and label tests (MI3). This uses the price sum of 221 and the nearby-level result of 229.
 
 [229](results/229-nearby-gaps/proof.md), [whole-proof check](results/229-nearby-gaps/whole-proof-check.md), [manifest](checks/whole-proof-229.sha256). Except for an arbitrarily small fraction of a near-age band, each level has a nearby finer level with a positive normalized gap and the ordinary geometric tests. This uses eligibility by stopped path segments, a volume saving on long intervals and the ordinary visible report bound.
 

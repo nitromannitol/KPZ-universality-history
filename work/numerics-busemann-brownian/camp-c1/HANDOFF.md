@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 10:25 UTC
+
+[233](results/233-terminal-sum/proof.md), [whole-proof check](results/233-terminal-sum/whole-proof-check.md), [manifest](checks/whole-proof-233.sha256). For the displaced output the centered terminal difference at scale $\sqrt k$ has tail $C u^{2-p}$, and a difference at two arbitrary stations at distance at most $n\ge k$ has tail $C u^{-(p-2)/(p-1)}$ at scale $\sqrt n$. Both bounds are independent of the absolute scale under (UM1). Localize source ages and positions using these tests, (ST1), and the integration over a finer passing center cell. Control ordinary product tests outside that cell without counting individual source sites. Continue toward the comparison on the good radii of 232 and keep (VD1) separate.
+
+## Live update · 2026-12-13 10:24 UTC
+
+[232](results/232-separate-tails/proof.md), [whole-proof check](results/232-separate-tails/whole-proof-check.md), [manifest](checks/whole-proof-232.sha256). On all but $o(n)$ log heights $l\in[n/2,n]$ the positive cutoff in a widening region and both integrating marks are controlled with power error in $M=\log_2 k$, uniformly at label and height changes (ST3). Large negative marks and close pairs of negative weights have a power bound in $k$ at every scale under (UM1). Prove age and position localization at power errors in $M$, using finer constrained center cells and the area bound of 188. Then adapt the fresh comparisons to positive weights and pair exclusions using 222 and 232, and run the curvature argument at the good radii. (VD1) remains open.
+
+## Live update · 2026-12-13 10:21 UTC
+
+[231](results/231-one-layer-tilt/proof.md), [whole-proof check](results/231-one-layer-tilt/whole-proof-check.md), [manifest](checks/whole-proof-231.sha256). The sum of the successful-source masses testing a weight in $E$ over any length-$k$ interval on a prescribed layer at age $s\le k^2$ is at most $C\mathbb E[(k+|\omega|^2)\mathbf1_E]$ under (UM1). The proof changes the law on an interval, controls two boundary switches and telescopes over terminal pairs. Use (LT1) and a sharper negative-mark test to get a one-sided cutoff at scales of small positive intensity. Remove the absolute scale losses in localization and the report comparison, then use 230 for the curvature ratios. Continue the independent attack on (VD1).
+
 ## Live update · 2026-12-13 10:14 UTC
 
 [230](results/230-mean-intensity/proof.md), [whole-proof check](results/230-mean-intensity/whole-proof-check.md), [manifest](checks/whole-proof-230.sha256). The average of $T_j W_j\mathbb P(\omega>c A_j)$ over dyadic levels tends to zero for every fixed $c>0$, uniformly on compact label intervals under (UM1). The same holds for the moment-weighted version and the comparable height and label tests (MI3). This uses the price sum of 221 and the nearby-level result of 229. Obtain a fixed-error comparison on a sufficiently long finite band of small positive intensities. Remove losses depending on the absolute scale, and deal separately with negative extremes. Then good curvature ratios on most scales would force $m(d,h)=h^{1+o(1)}$ and complete the removal of (VS1) under (UM1). (VD1) remains independent work.

@@ -1970,3 +1970,15 @@ A path can have a witness after the stopping cut of 224 §3. A level where the f
 ## 2026-12-13 10:15 UTC · Preservation
 
 Verified preservation/C1-20261213-1015UTC-from-20261213-0259UTC.tar.gz through 230 against the base archive, 2630 files including 325 new or changed. SHA-256 f0a11ba700e388899216af0f25a7392f42ed426fe08b67cf77120e1b546bd8ab.
+
+## 2026-12-13 10:21 UTC · Window of prescribed weights without a logarithm
+
+[231](results/231-one-layer-tilt/proof.md), [whole-proof check](results/231-one-layer-tilt/whole-proof-check.md), [manifest](checks/whole-proof-231.sha256). The sum of the successful-source masses testing a weight in $E$ over any length-$k$ interval on a prescribed layer at age $s\le k^2$ is at most $C\mathbb E[(k+|\omega|^2)\mathbf1_E]$ under (UM1). The proof changes the law on an interval, controls two boundary switches and telescopes over terminal pairs.
+
+## 2026-12-13 10:24 UTC · A quantitative one-sided cutoff on most scales
+
+[232](results/232-separate-tails/proof.md), [whole-proof check](results/232-separate-tails/whole-proof-check.md), [manifest](checks/whole-proof-232.sha256). On all but $o(n)$ log heights $l\in[n/2,n]$ the positive cutoff in a widening region and both integrating marks are controlled with power error in $M=\log_2 k$, uniformly at label and height changes (ST3). Large negative marks and close pairs of negative weights have a power bound in $k$ at every scale under (UM1).
+
+## 2026-12-13 10:25 UTC · Logarithm-free testing between the terminals
+
+[233](results/233-terminal-sum/proof.md), [whole-proof check](results/233-terminal-sum/whole-proof-check.md), [manifest](checks/whole-proof-233.sha256). For the displaced output the centered terminal difference at scale $\sqrt k$ has tail $C u^{2-p}$, and a difference at two arbitrary stations at distance at most $n\ge k$ has tail $C u^{-(p-2)/(p-1)}$ at scale $\sqrt n$. Both bounds are independent of the absolute scale under (UM1).
