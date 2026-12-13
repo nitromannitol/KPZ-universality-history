@@ -2434,3 +2434,7 @@ In drafting (FS6) I first averaged both the advanced and translated profiles ove
 ## 2026-12-13 15:13 UTC · A strip insertion and an all-age bound on improvable contacts
 
 [290](results/290-fresh-strip/proof.md), [whole-proof check](results/290-fresh-strip/whole-proof-check.md), [manifest](checks/whole-proof-290.sha256). An independent strip along the price boundary gives an exact price integral (FS2) for all widths and lifts. (FS5) pays the relative fourth-power bound of 144 for contacts that a strip of width $O(R^2)$ can improve by $R$ within $O(R^3)$ steps with fixed positive probability.
+
+## 2026-12-13 15:24 UTC · Three-path domination and the forward detour
+
+[291](results/291-loss-paths/proof.md), [whole-proof check](results/291-loss-paths/whole-proof-check.md), [manifest](checks/whole-proof-291.sha256). Three chosen paths at a loss give upper-deviation bounds everywhere off those paths. Increasing weights to the right of the future arm preserves the crossing within the changed layers. (LP8) excludes right winners at distances $1$ to $R^\rho$ with initial run at most $R^\gamma$ for $\gamma<2,\ \gamma+\rho<r-2$, apart from summable errors.

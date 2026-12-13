@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 15:24 UTC
+
+[291](results/291-loss-paths/proof.md), [whole-proof check](results/291-loss-paths/whole-proof-check.md), [manifest](checks/whole-proof-291.sha256). Three chosen paths at a loss give upper-deviation bounds everywhere off those paths. Increasing weights to the right of the future arm preserves the crossing within the changed layers. (LP8) excludes right winners at distances $1$ to $R^\rho$ with initial run at most $R^\gamma$ for $\gamma<2,\ \gamma+\rho<r-2$, apart from summable errors. Use the loss event to control the other alternatives in (LP8), with priority on the through-station $x$ case. Test whether the past and future one-sided orders can move a very large central spike without losing the crossing.
+
 ## Live update · 2026-12-13 15:13 UTC
 
 [290](results/290-fresh-strip/proof.md), [whole-proof check](results/290-fresh-strip/whole-proof-check.md), [manifest](checks/whole-proof-290.sha256). An independent strip along the price boundary gives an exact price integral (FS2) for all widths and lifts. (FS5) pays the relative fourth-power bound of 144 for contacts that a strip of width $O(R^2)$ can improve by $R$ within $O(R^3)$ steps with fixed positive probability. Test conditional strip paths or two consecutive cuts against (OC1), especially the complementary contacts with small conditional improvement probability. Seek bounds that pay for the changing moment scale and for a thin price interval.
