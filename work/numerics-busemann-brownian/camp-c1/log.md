@@ -2264,3 +2264,15 @@ In the column convention let $h_j$ and $c_j$ be the independent arriving and rev
 In (EL3) at shift $-B$ one would need the bound on the negative mass to have the linear coefficient $-n\mu_2 B$ after subtracting $B^2/2$. The independent vertical candidate in (EL4) gives only $-n m_0 B$, leaving $n(\mu_2-m_0)B$ which is positive at interior directions. Using the optimizer of an inserted layer instead produces an insertion at the cut selected by a price loss. Its mean is not given by the unconditioned plane mean, so this does not yield a uniform bound as $B$ grows.
 
 [Attempt record](results/150-extra-layers/proof.md)
+
+## 2026-12-13 13:36 UTC · Applying the extra-layer identity after advancing along the characteristic
+
+For $n$ extra layers, translating the advanced profile forward by $l\approx nv(d)$ would give a better candidate than a vertical path. The independence in (EL7) of 150 uses the first layer strictly right of the price boundary $x$ for the old side. The new left profile through station $x+l$ already uses some of those same weights on the first layer. For $n=l=1$ the new terminal at $x$ even uses $W_{x+1}$ itself. The two mixed profiles cannot be updated by the claimed fresh independent layer.
+
+[Attempt record](results/150-extra-layers/proof.md)
+
+## 2026-12-13 13:36 UTC · Two near contacts at different depths and a disjoint occurrence bound
+
+I tried to use the disjoint arms from the older price interface and a common near-winning path at the younger interface to gain a power of the score tolerance in (OC4). Even for two disjoint witnesses to one objective, the direct BK bound gives $p(u)^2$ at a fixed threshold $u$. If the full maximum lies in a short bin about $u$, this is not small relative to the bin probability, even when the maximum has a bounded density. Using a threshold selected by the observed maximum is not a BK estimate. In the price test there is additionally a moving station at each depth. I did not obtain a bound on the time spent near the two optima this way.
+
+[Attempt record](results/143-ordinary-contacts/proof.md)
