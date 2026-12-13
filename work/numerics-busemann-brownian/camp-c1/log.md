@@ -2478,3 +2478,30 @@ I fixed $w=v-a-s>0$ in (LM2)–(LM3), normalized the upper endpoint to zero and 
 For the event in the 14:53 note I tested (SD3) with left input $H_{i+1}$ and right input $H_i$ without recentering. Even after duplicating the repeated layer weight independently, the positive gains in the expansion are identically zero. At $a<b$, the competitor $H_{x+1}+z_{x+1}$ beats the omitted $H_{x+1}+a$. At $a>b$, $H_x+z_{x-1}$ beats $H_x+b$. The change in the comparison with the original shared sample is the spatial area itself. Introducing a lift recovers the signed correction in 121, whose sign is uncontrolled here. Also the actual later ordinary comparison on the right includes a new incoming option from the shifted neighbor. It can exceed a bound on $y_i+g_i$ despite every $U_i\le0$. For example at $i>x+1$ one can take $y_{i+1}=0$, $y_i=-M$, $g_i=0$, $g_{i+1}=-M$ and $U_i=0$ in this algebraic comparison.
 
 [Attempt record](results/285-spatial-deletion/proof.md)
+
+## 2026-12-13 15:57 UTC · A selected-cut estimate using the preference region on both sides of the cut
+
+[295](results/295-preference-resampling/proof.md), [whole-proof check](results/295-preference-resampling/whole-proof-check.md), [manifest](checks/whole-proof-295.sha256). Raising any collection of weights on the right-preference side before and after a selected cut leaves a nearby strict loss. By counting resampled sites in absolute coordinates, (AR1) pays only the box area. (AR5) gives a simultaneous pair of ordinary score tests around that cut, with the specified side and path restrictions.
+
+## 2026-12-13 16:05 UTC · Propagating an arbitrary winning direction from (AR5) at the selected loss
+
+I tried to run the successive slope comparisons in 154 along the full maximizing path for the priced right terminal. (AR5) pays for an upper score only on a segment avoiding the three paths of 291. The right winner may go through the selected station $x$ and follow the chosen right suffix, or merge into it at a later step. The segment then need not satisfy the upper test. On the lower side, preference of the endpoints does not put every route joining them in the right region. Thus the ordinary two-sided premise of (SLP4) has not been established for the successive doublings.
+
+[Attempt record](results/295-preference-resampling/proof.md)
+
+## 2026-12-13 16:05 UTC · Replacing the square root constant by a growing normalization in the conditional theorem
+
+I considered using $A=C_k\sqrt w$ on a band of widths with a growing constant from 287 or 294. In the strict loss proof of 139 §4 the lower bound for the expected positive part of a spatial increment over a cost $MA$ needs a fixed positive multiple of $A$ uniformly along the sequence. The lower bounds of 138 are for fixed multiples of $\sqrt w$ with constants depending on the multiple. A large second moment at a single record width would not provide those lower tails at all the other widths. I did not obtain the uniform strict loss, hence cannot invoke the conditional proof with that normalization.
+
+[Attempt record](results/139-one-moment/proof.md)
+
+## 2026-12-13 16:05 UTC · Inferring bounded pair deficit from the inverse level representation and its first-order limit
+
+The attempted last step from (PO2)–(PO3) of 211 to a uniform upper bound in (PO4) fails already for the spatial counting argument. Here is a check on that implication alone. For each $n\ge1$ independently, make a stationary sign process $\xi_i^n$ by replacing its sign with a fair independent sign at each integer site with probability $2^{-n}$ and otherwise retaining it. Use the last replacement in the infinite past, so all processes together are a factor of spatial i.i.d. data. Set $Y_i=c_0\sum_{n\ge1}2^{-n/4}\xi_i^n$, with $c_0>0$ small enough that $|Y_i|\le1/2$. Use stationary masses $1+Y_i,1-Y_i$ for the two level partitions, pinning their sums at zero. Both have mean one and their sum is identically two. Thus the spatial change of variables in 211 §3 applies, and ergodicity gives the first-order inverse limits there. But the count $P_k$ has deficit
+$$
+                    k-P_k=c_0^2\sum_{j=1}^k\sum_{n\ge1}
+                              2^{-n/2}(1-2^{-n})^j .
+$$
+This follows by independence and the probability of no replacement over $j$ steps. The deficit is $o(k)$ by dominated convergence and Cesàro averaging, yet at least $c\sqrt k$ by taking $n=\lceil\log_2(2k)\rceil$, since $(1-2^{-n})^j\ge1/2$ for $j\le k$. The two partitions satisfy the spatial inverse calculation and have bounded increments. They have no asserted LPP dynamics or meeting law. In the actual problem the unresolved error comes from optimizing the crossing index using the same two random partitions.
+
+[Attempt record](results/211-pair-occupation/proof.md)

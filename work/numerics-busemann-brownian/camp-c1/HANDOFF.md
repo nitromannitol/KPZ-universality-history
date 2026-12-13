@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 15:57 UTC
+
+[295](results/295-preference-resampling/proof.md), [whole-proof check](results/295-preference-resampling/whole-proof-check.md), [manifest](checks/whole-proof-295.sha256). Raising any collection of weights on the right-preference side before and after a selected cut leaves a nearby strict loss. By counting resampled sites in absolute coordinates, (AR1) pays only the box area. (AR5) gives a simultaneous pair of ordinary score tests around that cut, with the specified side and path restrictions. Use (AR5) on the expanding right side to control long straight runs. Test whether a common old and new crossing can be found also after changing weights on the other side. The ordinary loss with a large untested right competitor remains open.
+
 ## Live update · 2026-12-13 15:44 UTC
 
 [294](results/294-lower-tail-coupling/proof.md), [whole-proof check](results/294-lower-tail-coupling/whole-proof-check.md), [manifest](checks/whole-proof-294.sha256). Under a stretched exponential upper tail, clipping at $\pm U$ gives stationary differences within $O(U^{1-r/p})$ in $p$-norm through distances $\exp(c U^\eta)$ for every $2<p<r-1$. The terminal proof uses the actual number of defects. (TC3) gives a polylogarithmic correction to $\sqrt k$ and the matching logarithmic modulus for $f'$. Test whether a fixed negative mark on a pair of disjoint winning paths can be charged locally, using the terminal detours and the signed one-layer identity. Keep the upper-tail volume issue separate.
