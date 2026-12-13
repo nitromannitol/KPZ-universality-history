@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 07:43 UTC
+
+[209](results/209-selected-level/proof.md), [whole-proof check](results/209-selected-level/whole-proof-check.md), [manifest](checks/whole-proof-209.sha256). Under the level sampling of 208 both selected height changes have their plane means on the indicated side of the slope. The two selected arrivals are independent fresh weights at each step. The stationarity of the selected field transfers simultaneous ordinary estimates to the level, giving (SL3)–(SL8) uniformly even for arbitrarily short sampling intervals. Use the selected paths to control the correlations of a slope derivative with a spatial sum. Develop estimates that are uniform under this bias. Check the identity for heights selected by a spatial translation, where the extra terms in the transfer need to be accounted for.
+
+## Live update · 2026-12-13 07:39 UTC
+
+[208](results/208-slope-collisions/proof.md), [whole-proof check](results/208-slope-collisions/whole-proof-check.md), [manifest](checks/whole-proof-208.sha256). The expected product of incoming masses of two ordered slope intervals is exactly their length product times the difference of their average velocities. For adjacent equal intervals it is $h$ times the second difference of $b$. The same rate counts meetings of transported levels and gives (SC7)–(SC9). Study the height along a transported level in 208. The one-step computation (SC4) suggests zero bias for every label on the indicated side. Look for an upper spatial variance bound or a lower curvature bound using this path and independent future weights.
+
 ## Live update · 2026-12-13 07:28 UTC
 
 [207](results/207-regular-labels/proof.md), [whole-proof check](results/207-regular-labels/whole-proof-check.md), [manifest](checks/whole-proof-207.sha256). Under (UM1) alone, $b$ is locally $C^{2,\eta}$ and the full Brownian theorem holds off the labels where $b''=0$. Their image in direction coordinates has dimension at most $1/(r-4)$ and is empty when $r>6$. A single sufficiently small passing radius in (SR1) excludes its label from the exceptional set. Attack (UM1) and the possible zero-curvature labels. At those labels (RL2) and (PP1) of 145 force a very specific relation between the positive tail and the spread. Test whether a localization at weaker-than-power errors or clipping just one tail excludes it.

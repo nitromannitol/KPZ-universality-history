@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 07:28 UTC
+# C1 checkpoint · 2026-12-13 07:43 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove (UM1) unconditionally. For $5<r\le6$ also exclude or resolve the zero-curvature labels of [207](results/207-regular-labels/proof.md) under (UM1).
 
-**Latest.** [207](results/207-regular-labels/proof.md), [whole-proof check](results/207-regular-labels/whole-proof-check.md), [manifest](checks/whole-proof-207.sha256). Under (UM1) alone, $b$ is locally $C^{2,\eta}$ and the full Brownian theorem holds off the labels where $b''=0$. Their image in direction coordinates has dimension at most $1/(r-4)$ and is empty when $r>6$. A single sufficiently small passing radius in (SR1) excludes its label from the exceptional set.
+**Latest.** [209](results/209-selected-level/proof.md), [whole-proof check](results/209-selected-level/whole-proof-check.md), [manifest](checks/whole-proof-209.sha256). Under the level sampling of 208 both selected height changes have their plane means on the indicated side of the slope. The two selected arrivals are independent fresh weights at each step. The stationarity of the selected field transfers simultaneous ordinary estimates to the level, giving (SL3)–(SL8) uniformly even for arbitrarily short sampling intervals.
 
-**Next.** Attack (UM1) and the possible zero-curvature labels. At those labels (RL2) and (PP1) of 145 force a very specific relation between the positive tail and the spread. Test whether a localization at weaker-than-power errors or clipping just one tail excludes it.
+**Next.** Use the selected paths to control the correlations of a slope derivative with a spatial sum. Develop estimates that are uniform under this bias. Check the identity for heights selected by a spatial translation, where the extra terms in the transfer need to be accounted for.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,10 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[208](results/208-slope-collisions/proof.md), [whole-proof check](results/208-slope-collisions/whole-proof-check.md), [manifest](checks/whole-proof-208.sha256). The expected product of incoming masses of two ordered slope intervals is exactly their length product times the difference of their average velocities. For adjacent equal intervals it is $h$ times the second difference of $b$. The same rate counts meetings of transported levels and gives (SC7)–(SC9).
+
+[207](results/207-regular-labels/proof.md), [whole-proof check](results/207-regular-labels/whole-proof-check.md), [manifest](checks/whole-proof-207.sha256). Under (UM1) alone, $b$ is locally $C^{2,\eta}$ and the full Brownian theorem holds off the labels where $b''=0$. Their image in direction coordinates has dimension at most $1/(r-4)$ and is empty when $r>6$. A single sufficiently small passing radius in (SR1) excludes its label from the exceptional set.
 
 [206](results/206-single-radius/proof.md), [whole-proof check](results/206-single-radius/whole-proof-check.md), [manifest](checks/whole-proof-206.sha256). Under (UM1), a single instance of $m(d,h)\ge h^{r-4-\delta}$ gives a power comparison of the symmetric second differences over $[h/4,4h]$. This uses no limiting diffusivity as input.
 

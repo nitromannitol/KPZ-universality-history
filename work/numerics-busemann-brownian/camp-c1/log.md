@@ -1780,3 +1780,11 @@ Subtracting $N_x=H_x(1)-H_x(0)$ in the advanced half when expanding one more lay
 ## 2026-12-13 07:28 UTC · Propagation from one radius and the exceptional directions under (UM1)
 
 [207](results/207-regular-labels/proof.md), [whole-proof check](results/207-regular-labels/whole-proof-check.md), [manifest](checks/whole-proof-207.sha256). Under (UM1) alone, $b$ is locally $C^{2,\eta}$ and the full Brownian theorem holds off the labels where $b''=0$. Their image in direction coordinates has dimension at most $1/(r-4)$ and is empty when $r>6$. A single sufficiently small passing radius in (SR1) excludes its label from the exceptional set.
+
+## 2026-12-13 07:39 UTC · Stationary flux and the ordered pair of slope intervals
+
+[208](results/208-slope-collisions/proof.md), [whole-proof check](results/208-slope-collisions/whole-proof-check.md), [manifest](checks/whole-proof-208.sha256). The expected product of incoming masses of two ordered slope intervals is exactly their length product times the difference of their average velocities. For adjacent equal intervals it is $h$ times the second difference of $b$. The same rate counts meetings of transported levels and gives (SC7)–(SC9).
+
+## 2026-12-13 07:43 UTC · Selected heights and uniform local Palm moments
+
+[209](results/209-selected-level/proof.md), [whole-proof check](results/209-selected-level/whole-proof-check.md), [manifest](checks/whole-proof-209.sha256). Under the level sampling of 208 both selected height changes have their plane means on the indicated side of the slope. The two selected arrivals are independent fresh weights at each step. The stationarity of the selected field transfers simultaneous ordinary estimates to the level, giving (SL3)–(SL8) uniformly even for arbitrarily short sampling intervals.
