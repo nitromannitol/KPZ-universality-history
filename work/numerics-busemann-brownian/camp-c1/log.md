@@ -2052,3 +2052,29 @@ For the universal side comparison in 242 I initially used meeting at every order
 ## 2026-12-13 10:55 UTC · Preservation through 245
 
 Verified preservation/C1-20261213-1055UTC-from-20261213-0259UTC.tar.gz against the full base with 2690 files including 385 new or changed. SHA-256 67514ca48a44a5a21396edc577a66dc67c56d9184404755fc9bc79d49fcdb581.
+
+## 2026-12-13 10:57 UTC · Old prices with an explicit endpoint payment
+
+[246](results/246-new-prices/proof.md), [whole-proof check](results/246-new-prices/whole-proof-check.md), [manifest](checks/whole-proof-246.sha256). On the shorter bands, prices obey (NP6) for ordinary and placeholder comparisons. The entrance price pays an explicit negative part at arbitrary sites, while both continuation bounds are fixed constants. The contact bound (NP7) remains valid for arbitrary hidden fillings with the appropriate exterior graph.
+
+## 2026-12-13 10:59 UTC · Charging a lateral entry from the avoiding link
+
+The middle maximum in 199 uses an uncharged initial station. Its old lower comparison attaches a path including that arrival. Under (ST4) the new connection (RS2) omits the arrival at an arbitrary time, and an isolated negative can be much larger than the unit $A$. Thus this attachment gives no fixed lower bound. Include the entering weight in the middle maximum and cut the upper comparison one step earlier.
+
+[Attempt record](results/199-brackets/proof.md)
+
+The attempt above refers to [199](results/199-fresh-bracket/proof.md), with the corrected directory name.
+
+## 2026-12-13 11:02 UTC · Shared prefix with the full entrance cost
+
+[247](results/247-inclusive-entrance/proof.md), [whole-proof check](results/247-inclusive-entrance/whole-proof-check.md), [manifest](checks/whole-proof-247.sha256). For selected radii under (UM1), the lower fresh probability (IE1) and the common reference comparisons hold for all hidden fillings with unrestricted real marks. The middle score includes its entry even on a zero-step visit.
+
+## 2026-12-13 11:04 UTC · Aligned refinement with unrestricted area variables
+
+[248](results/248-selected-overlap/proof.md), [whole-proof check](results/248-selected-overlap/whole-proof-check.md), [manifest](checks/whole-proof-248.sha256). The comparison (SO1) controls the difference of two constants by the ordinary mean errors for the full capped ratios at aligned refinements. An auxiliary long optimizer to the actual fixed cut gives the trial even for an arbitrary last exit.
+
+## 2026-12-13 11:05 UTC · Paying for individual sources on a band of order log log k
+
+The union in 197 for (SB3) fixed an actual meeting vertex or a displaced child. The price can grow like a power of $k$, while the depth-count bound now gives only arbitrary inverse powers of $M=\log_2 k$. Even a union restricted to a polynomial number of cells in $M$ leaves this price inside one cell. I will start both constrained candidates at a rounded station on a later deterministic cut and use a short path through it with a cost below every retained tolerance.
+
+[Attempt record](results/197-slack-band/proof.md)

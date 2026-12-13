@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 11:05 UTC · Paying for individual sources on a band of order log log k
+
+The union in 197 for (SB3) fixed an actual meeting vertex or a displaced child. The price can grow like a power of $k$, while the depth-count bound now gives only arbitrary inverse powers of $M=\log_2 k$. Even a union restricted to a polynomial number of cells in $M$ leaves this price inside one cell. I will start both constrained candidates at a rounded station on a later deterministic cut and use a short path through it with a cost below every retained tolerance.
+
+[Attempt record](results/197-slack-band/proof.md)
+
+### 2026-12-13 10:59 UTC · Charging a lateral entry from the avoiding link
+
+The middle maximum in 199 uses an uncharged initial station. Its old lower comparison attaches a path including that arrival. Under (ST4) the new connection (RS2) omits the arrival at an arbitrary time, and an isolated negative can be much larger than the unit $A$. Thus this attachment gives no fixed lower bound. Include the entering weight in the middle maximum and cut the upper comparison one step earlier.
+
+[Attempt record](results/199-fresh-bracket/proof.md)
+
 ### 2026-12-13 10:47 UTC · An arbitrary displaced pair can spoil strict order of two comparing steps
 
 For the universal side comparison in 242 I initially used meeting at every order exchange. At the changed layer the two marked children share the same two predecessors. The two crossing assignments can therefore reverse order without sharing a vertex. I now choose the trial farther from the marks out of two separated trial lines on each side, so every possible crossing near it has the ordinary or translated step rule.

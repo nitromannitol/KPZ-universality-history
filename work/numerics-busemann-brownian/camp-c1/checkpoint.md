@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 10:55 UTC
+# C1 checkpoint · 2026-12-13 11:04 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove (VD1), equivalently (UM1), unconditionally. With it, the possible zero-curvature labels of [207](results/207-regular-labels/proof.md) still need attention at $5<r<6$ outside the improvement in 212.
 
-**Latest.** [245](results/245-report-slabs/proof.md), [whole-proof check](results/245-report-slabs/whole-proof-check.md), [manifest](checks/whole-proof-245.sha256). The fixed score tests of 196 are available on the shorter band, using the endpoint convention of 222. Upper estimates and lower links hold for every option and at arbitrary cut times, except on a small fraction of levels, also with high conditional probability on redraw. Single large negative weights are retained.
+**Latest.** [248](results/248-selected-overlap/proof.md), [whole-proof check](results/248-selected-overlap/whole-proof-check.md), [manifest](checks/whole-proof-248.sha256). The comparison (SO1) controls the difference of two constants by the ordinary mean errors for the full capped ratios at aligned refinements. An auxiliary long optimizer to the actual fixed cut gives the trial even for an arbitrary last exit.
 
-**Next.** Prove the corresponding old prices and contact inequalities with an explicit correction for any low endpoint. Audit 199 and 201 for all uses of endpoint charges and price brackets, and 197 and 200 for the shorter band. Then use the comparison at the radii of 232 and move to (VD1).
+**Next.** Check the continuation slack counts without a union over individual source positions. Adapt the visibility and frequency argument on bands of order log log k, then the principal comparison and curvature. Continue toward (VD1).
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,12 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[247](results/247-inclusive-entrance/proof.md), [whole-proof check](results/247-inclusive-entrance/whole-proof-check.md), [manifest](checks/whole-proof-247.sha256). For selected radii under (UM1), the lower fresh probability (IE1) and the common reference comparisons hold for all hidden fillings with unrestricted real marks. The middle score includes its entry even on a zero-step visit.
+
+[246](results/246-new-prices/proof.md), [whole-proof check](results/246-new-prices/whole-proof-check.md), [manifest](checks/whole-proof-246.sha256). On the shorter bands, prices obey (NP6) for ordinary and placeholder comparisons. The entrance price pays an explicit negative part at arbitrary sites, while both continuation bounds are fixed constants. The contact bound (NP7) remains valid for arbitrary hidden fillings with the appropriate exterior graph.
+
+[245](results/245-report-slabs/proof.md), [whole-proof check](results/245-report-slabs/whole-proof-check.md), [manifest](checks/whole-proof-245.sha256). The fixed score tests of 196 are available on the shorter band, using the endpoint convention of 222. Upper estimates and lower links hold for every option and at arbitrary cut times, except on a small fraction of levels, also with high conditional probability on redraw. Single large negative weights are retained.
 
 [244](results/244-window-bridge/proof.md), [whole-proof check](results/244-window-bridge/whole-proof-check.md), [manifest](checks/whole-proof-244.sha256). Changing a layer of the allowed age and with bounded marks costs at most $\sqrt k M^{-\beta_*}$ simultaneously on $|j|\le k M^{\eta/2}$. Two admissible ordinary fillings of the same report also give terminal heights within $\sqrt k M^{-\xi b/4}$. These comparisons omit common endpoint weights and then restore them unchanged.
 

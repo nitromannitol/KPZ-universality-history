@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 11:04 UTC
+
+[248](results/248-selected-overlap/proof.md), [whole-proof check](results/248-selected-overlap/whole-proof-check.md), [manifest](checks/whole-proof-248.sha256). The comparison (SO1) controls the difference of two constants by the ordinary mean errors for the full capped ratios at aligned refinements. An auxiliary long optimizer to the actual fixed cut gives the trial even for an arbitrary last exit. Check the continuation slack counts without a union over individual source positions. Adapt the visibility and frequency argument on bands of order log log k, then the principal comparison and curvature. Continue toward (VD1).
+
+## Live update · 2026-12-13 11:02 UTC
+
+[247](results/247-inclusive-entrance/proof.md), [whole-proof check](results/247-inclusive-entrance/whole-proof-check.md), [manifest](checks/whole-proof-247.sha256). For selected radii under (UM1), the lower fresh probability (IE1) and the common reference comparisons hold for all hidden fillings with unrestricted real marks. The middle score includes its entry even on a zero-step visit. Prove the aligned refinement overlap using an auxiliary long trial from a lateral exit to the cut h and a finite-family spatial comparison. Check the slack and visibility arguments, compare selected radii, then continue toward (VD1).
+
+## Live update · 2026-12-13 10:57 UTC
+
+[246](results/246-new-prices/proof.md), [whole-proof check](results/246-new-prices/whole-proof-check.md), [manifest](checks/whole-proof-246.sha256). On the shorter bands, prices obey (NP6) for ordinary and placeholder comparisons. The entrance price pays an explicit negative part at arbitrary sites, while both continuation bounds are fixed constants. The contact bound (NP7) remains valid for arbitrary hidden fillings with the appropriate exterior graph. Check the shared hidden filling of 199 with an entrance charge included in its middle maximum. Audit the overlap of 201 and visibility and slack tests of 197 and 200 with the new endpoint convention. Use the comparison for curvature and continue toward (VD1).
+
 ## Live update · 2026-12-13 10:55 UTC
 
 [245](results/245-report-slabs/proof.md), [whole-proof check](results/245-report-slabs/whole-proof-check.md), [manifest](checks/whole-proof-245.sha256). The fixed score tests of 196 are available on the shorter band, using the endpoint convention of 222. Upper estimates and lower links hold for every option and at arbitrary cut times, except on a small fraction of levels, also with high conditional probability on redraw. Single large negative weights are retained. Prove the corresponding old prices and contact inequalities with an explicit correction for any low endpoint. Audit 199 and 201 for all uses of endpoint charges and price brackets, and 197 and 200 for the shorter band. Then use the comparison at the radii of 232 and move to (VD1).
