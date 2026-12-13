@@ -4,6 +4,24 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 05:03 UTC · Replacing the selected deletion layer by an average over depths
+
+In (PL8) the selection weights are random even after the terminal separation and level are fixed. Bounding them by one up to depth $N$ and applying (DL1) gives $C N t^{-a}$, which is not uniform in $N$. Also, for signed weights the simpler equality using only $D_s$ can fail in a finite slab. The calculation in the whole-proof check has seven cases with $\Gamma_s>t\ge D_s$. I use the upper bound $C_s$ in (PL4) instead.
+
+[Attempt record](results/174-loss-levels/proof.md)
+
+### 2026-12-13 04:59 UTC · Centering the mixed left profile by its boundary weight at each cut
+
+In (EL7) a random subtraction depending increasingly on the extra $W_x$ can cap the winning value at $x$ in the positive gain. When the boundary decreases to $x-1$ the subtraction using $W_x$ is independent of the remaining left values. The next cut instead subtracts a function of the weight of its last left candidate. This decreases the expected maximum, so replacing it by an independent subtraction misses a positive term in the loss. Already $\mathbb E\max(W-W',0)>0=\mathbb E\max(W-W,0)$ for independent copies of a nonconstant nonnegative weight. The reduction does not control that term over the ages.
+
+[Attempt record](results/150-extra-layers/proof.md)
+
+### 2026-12-13 04:52 UTC · The minimum of the two continuations at one common station
+
+The payoff $\max_i\{h_t(i)+\min(l_t(i),r_t(i)+\lambda)\}$ does increase towards the past. Each candidate at the later cut can use its maximizing predecessor for both paths. However as soon as the ordinary optimizers meet it attains the minimum of the two full scores and can never increase again. Low deficits in (OC1) are still possible at older cuts, for instance throughout any fixed finite all-zero cone with flat input, adjacent terminals and a small positive price. A strict increase cannot be charged for each such opportunity by this potential.
+
+[Attempt record](results/143-ordinary-contacts/proof.md)
+
 ### 2026-12-13 04:47 UTC · Counting a straight run just once for the deletion of a layer
 
 I first tried to charge the excess for each deleted horizontal step to a following vertical run up to the next horizontal step. For sites $z+e_1,z+e_2$ the comparison instead bounds the vertical edge out of $z+e_1$ by following the horizontal steps until the next vertical one. Many deleted layers can therefore use the same large weight. The bound from summing one untruncated run cost at every step with a bad-box probability $L^{2-r}$ would require $p+1<r/2$ after a chain count. I will also use a comparison before the deleted step. These two detours use disjoint portions of the run.

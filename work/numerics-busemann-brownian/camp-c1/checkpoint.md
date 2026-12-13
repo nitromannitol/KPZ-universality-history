@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 04:49 UTC
+# C1 checkpoint · 2026-12-13 05:03 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** (ST2) of 158 still has $\beta>1/2$ while (UM1) requires $\beta=1/2$ above order two. Conditionally, the multiscale reports of 104 and 107, then the remainder of the marked comparison, are unsupported under finite moments.
 
-**Latest.** [173](results/173-deletion/proof.md), [whole-proof check](results/173-deletion/whole-proof-check.md), [manifest](checks/whole-proof-173.sha256). In the full class (DL1) bounds the cost of deleting a single layer in every moment below $r/2$, averaged over the depth, both in stationarity and from an affine line at a fixed total duration. Two detours use disjoint parts of a horizontal run. This removes the growing old-end cost in stationary (Y8) of 156 at some duration in each dyadic range. It leaves (Y5) open for all ages.
+**Latest.** [174](results/174-loss-levels/proof.md), [whole-proof check](results/174-loss-levels/whole-proof-check.md), [manifest](checks/whole-proof-174.sha256). The exact all-age representation (PL3) charges the positive gain at the single layer selected by (PL1). For nonnegative weights the event at zero shift is exactly a one-terminal deletion exceeding the level. For signed weights there is a one-terminal upper bound in (PL4). The power tail (PL6) in the two orientations would give $V(k)\le Ck$. (DL1) gives (PL5) only. The finite checks include cases showing the need for a correction for signed weights.
 
-**Next.** Attack the large positive gains in 150 and 156, using the two detours and averaging over terminal pairs where helpful. For conditional (UM1), address adaptive heavy weights in 104 and 107 then carry out 108–114.
+**Next.** Work on (PL8), especially the bias in the layer chosen by the price loss. Seek a uniform bound for the corresponding weighted integral and then a moment above two at diffusive scale. Under (UM1) keep 104 and 107 as the first conditional gap.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[173](results/173-deletion/proof.md), [whole-proof check](results/173-deletion/whole-proof-check.md), [manifest](checks/whole-proof-173.sha256). In the full class (DL1) bounds the cost of deleting a single layer in every moment below $r/2$, averaged over the depth, both in stationarity and from an affine line at a fixed total duration. Two detours use disjoint parts of a horizontal run. This removes the growing old-end cost in stationary (Y8) of 156 at some duration in each dyadic range. It leaves (Y5) open for all ages.
 
 [172](results/172-routes/proof.md), [whole-proof check](results/172-routes/whole-proof-check.md), [manifest](checks/whole-proof-172.sha256). Under (UM1), Lemma 1 gives conditional connections on a fresh region for an entire family of disjoint intervals and Theorem 2 gives the two prescribed routes with almost linear interval lower probability. The general constant $K_N$ in (CR1) may depend on $N$. The loss for a switch is obtained separately. The choices in 109 allow this since $F_0$ is fixed afterwards.
 

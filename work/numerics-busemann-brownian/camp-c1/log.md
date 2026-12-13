@@ -1560,3 +1560,11 @@ The proposed single run count had the wrong orientation and can repeat one extre
 ## 2026-12-13 04:49 UTC · An averaged layer cost
 
 [173](results/173-deletion/proof.md), [whole-proof check](results/173-deletion/whole-proof-check.md), [manifest](checks/whole-proof-173.sha256). In the full class (DL1) bounds the cost of deleting a single layer in every moment below $r/2$, averaged over the depth, both in stationarity and from an affine line at a fixed total duration. Two detours use disjoint parts of a horizontal run. This removes the growing old-end cost in stationary (Y8) of 156 at some duration in each dyadic range. It leaves (Y5) open for all ages.
+
+## 2026-12-13 05:00 UTC · Two price comparisons
+
+I recorded the saturation problem for a monotone common-station minimum and the sign problem when centering by the last left weight in FAILED.md. I will instead use the pure loss measure at all shifts to keep track of the selected layer of a deletion.
+
+## 2026-12-13 05:03 UTC · Selecting the cost at a price level
+
+[174](results/174-loss-levels/proof.md), [whole-proof check](results/174-loss-levels/whole-proof-check.md), [manifest](checks/whole-proof-174.sha256). The exact all-age representation (PL3) charges the positive gain at the single layer selected by (PL1). For nonnegative weights the event at zero shift is exactly a one-terminal deletion exceeding the level. For signed weights there is a one-terminal upper bound in (PL4). The power tail (PL6) in the two orientations would give $V(k)\le Ck$. (DL1) gives (PL5) only. The finite checks include cases showing the need for a correction for signed weights.
