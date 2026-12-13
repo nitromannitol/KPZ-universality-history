@@ -1426,3 +1426,21 @@ Archive through 149 verified with 2295 files, SHA-256 76a61c87727d691de2a911a4ab
 ## 2026-12-13 02:52 UTC · Affine edges
 
 [151](results/151-affine-edges/proof.md), [whole-proof check](results/151-affine-edges/whole-proof-check.md), [manifest](checks/whole-proof-151.sha256). The one-edge tail $Cu^{1-r+\eta}$ holds uniformly at every affine age as well as in stationarity. For very old input use outer slopes at a single tolerance with large horizontal or vertical mean. For polynomial age use (T7), the affine gap near the axes and the resampled two-column estimate.
+
+## 2026-12-13 02:56 UTC · Price-tail correction
+
+The proposed $L^{-4}$ direct estimate in the draft of 152 would require a sixth degree product. At duration $T$ the first layer maximum instead saves a strict power using the given $r$th moment. At duration zero use the fourth moment with $L^{-2}$. See FAILED.md.
+
+## 2026-12-13 02:58 UTC · Finite-depth spatial exponent
+
+[152](results/152-affine-variance/proof.md), [whole-proof check](results/152-affine-variance/whole-proof-check.md), [manifest](checks/whole-proof-152.sha256). For the full class at compact slopes the affine spatial variance satisfies $|V_t(k)-V_t(k-1)|\le C(1+t)^{13/40}$. The proof cancels the quadratic cutoff cost at the old input, uses a single price boundary in (FV7), controls distant prices by the telescoped gains and compares the two orientations by four maxima. This crosses the $1/3$ threshold of 133.
+
+## 2026-12-13 02:59 UTC · Shape regularity and old input
+
+[153](results/153-spread/proof.md), [whole-proof check](results/153-spread/whole-proof-check.md), [manifest](checks/whole-proof-153.sha256). For the general class $f'$ is locally Hölder of every order below $1/106$, $m(d,h)\ge c_\nu h^\nu$ for each $\nu>106$, and the two one-sided second differences in (OI1) have the corresponding powers. All conclusions of 135 about old input, prediction and covariance are now unconditional. The powers need not give summable errors.
+
+## 2026-12-13 03:04 UTC · Moving column
+
+I tried to use a copy of the stationary profile recomputed with the entire current boundary column refreshed. When $a<b$ the boundary decreases from $x$ to $x-1$. The retained left inputs at $x-1$ still use the original column, while the proposed next cut refreshes that column. The new maximum can be strictly larger. For example, after two arriving layers from a zero affine line with Bernoulli weights of parameter $0<p<p_c$, take two adjacent outputs $0,1$ and refresh just column zero on the left. Before refreshing, the probability that both heights are zero is $(1-p)^5$. Afterwards it is $(1-p)^6$. Conditional on the common weight at station zero of the first layer, the two original outputs are independent and both increase with that weight. Thus the other threshold probabilities for a common upper bound on the two heights also cannot increase on refresh. The expected maximum increases strictly, also at a small nonzero relative price by continuity. Retaining the old column does not give the desired marginal at the next cut and the missing term has the costly sign.
+
+Archive through 153 verified with 2311 files, SHA-256 7fdca513b10a2a2bc39808ecded1192a1d06acdd08349fc27043eb9cadf9aa50.

@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 03:04 UTC · Refreshing only the moving boundary column in (EL7)
+
+I tried to use a copy of the stationary profile recomputed with the entire current boundary column refreshed. When $a<b$ the boundary decreases from $x$ to $x-1$. The retained left inputs at $x-1$ still use the original column, while the proposed next cut refreshes that column. The new maximum can be strictly larger. For example, after two arriving layers from a zero affine line with Bernoulli weights of parameter $0<p<p_c$, take two adjacent outputs $0,1$ and refresh just column zero on the left. Before refreshing, the probability that both heights are zero is $(1-p)^5$. Afterwards it is $(1-p)^6$. Conditional on the common weight at station zero of the first layer, the two original outputs are independent and both increase with that weight. Thus the other threshold probabilities for a common upper bound on the two heights also cannot increase on refresh. The expected maximum increases strictly, also at a small nonzero relative price by continuity. Retaining the old column does not give the desired marginal at the next cut and the missing term has the costly sign.
+
+[Attempt record](results/150-extra-layers/proof.md)
+
+### 2026-12-13 02:56 UTC · Attempt to gain a fourth inverse power in the price tail of (FV10)
+
+Keeping the multiplier $R$ and directly using $L^{-4}$ on the remaining tail needs $\mathbb E[R(E+2R)^5]$, beyond the moments in this problem. Even a uniform fifth moment for $R$ at $m=0$ is unavailable from (AE1). Use $L^{-2}$ there. At $m=T$ use $L^{-3}$ and improve the maximum norm by $T^{1/r}$ with $r>5$, which absorbs the two logarithms.
+
+[Attempt record](results/152-affine-variance/proof.md)
+
 ### 2026-12-13 02:44 UTC · Using only the two separate maximizers in the distant-cut limit
 
 Even if both unmixed maximizers prefer zero, a mixed profile can reduce the left values by the fixed shift or use a lower input on that side. A right candidate losing narrowly before the change could then win. In (EL8) I localized the maximizers of the mixed problem as well, by the same uniform plane estimate over the whole cone. The simultaneous point-to-point limit gives the same preference at every such candidate.

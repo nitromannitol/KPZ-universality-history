@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 02:59 UTC
+
+[153](results/153-spread/proof.md), [whole-proof check](results/153-spread/whole-proof-check.md), [manifest](checks/whole-proof-153.sha256). For the general class $f'$ is locally Hölder of every order below $1/106$, $m(d,h)\ge c_\nu h^\nu$ for each $\nu>106$, and the two one-sided second differences in (OI1) have the corresponding powers. All conclusions of 135 about old input, prediction and covariance are now unconditional. The powers need not give summable errors. Use (FV7) for stationary inputs. Seek an integrated bound for large increases at a price-selected site, separating large fresh weights from inherited gradients, and compare subevents to masses at other prices or lengths.
+
+## Live update · 2026-12-13 02:58 UTC
+
+[152](results/152-affine-variance/proof.md), [whole-proof check](results/152-affine-variance/whole-proof-check.md), [manifest](checks/whole-proof-152.sha256). For the full class at compact slopes the affine spatial variance satisfies $|V_t(k)-V_t(k-1)|\le C(1+t)^{13/40}$. The proof cancels the quadratic cutoff cost at the old input, uses a single price boundary in (FV7), controls distant prices by the telescoped gains and compares the two orientations by four maxima. This crosses the $1/3$ threshold of 133. Apply 133–135 with the new exponent. Then localize the stationary gains by the quantitative old input estimate, seeking to reduce the contribution of rare large increases relative to the total mass in (EL6).
+
 ## Live update · 2026-12-13 02:52 UTC
 
 [151](results/151-affine-edges/proof.md), [whole-proof check](results/151-affine-edges/whole-proof-check.md), [manifest](checks/whole-proof-151.sha256). The one-edge tail $Cu^{1-r+\eta}$ holds uniformly at every affine age as well as in stationarity. For very old input use outer slopes at a single tolerance with large horizontal or vertical mean. For polynomial age use (T7), the affine gap near the axes and the resampled two-column estimate. Apply (EL1) at finite depth with the pure negative-shift comparison retained at the lower cut. Prices in $|\lambda+kd|\le T^{5/8}$ use (AE1). For the complement use (SQ1) and the two endpoint terms in (EL7). Compare the two reflected time changes with one spatial shift. Seek an exponent below $1/3$ for (AF3) of 133 and hence a uniform lower power bound on the contact spread.

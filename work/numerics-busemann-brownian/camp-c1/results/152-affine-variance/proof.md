@@ -43,7 +43,7 @@ $$
 $$
 We also use $C_m^b=C_m(h+b,h)$ for a **pure** constant shift $b$, indicated by a numeric superscript or the word pure.
 
-For each type denote by $\Delta_m$ the difference of its expectations at duration $m$ and duration $m+1$ for $0\le m<T$, so the affine age decreases by one. For type zero this is zero. For each other type $\Delta_m$ is the expectation of a nonnegative gain. Indeed the calculation (EL7) in 150 uses no stationarity if the input age is changed in this way. In (EL1) the $h,y$ to use for $\Delta_m^N(s)$ have ages $T-m-1,T-m$ respectively, and the expansion uses one extra independent array $w$. For the pure shift take both input profiles of age $T-m-1$ with the left shifted by $b$. The same proof gives $\Delta_m^P$ by reflecting station (and advancing the reflection by one on each later layer), exchanging the two terminals and reversing the price up to a common additive constant. Reflection changes $d$ to $-d$, with a possible deterministic pin that cancels in the comparison.
+For each type denote by $\Delta_m$ the difference of its expectations at duration $m$ and duration $m+1$ for $0\le m<T$, so the affine age decreases by one. For type zero this is zero. For each other type $\Delta_m$ is the expectation of a nonnegative gain. Indeed the calculation (EL7) in 150 uses no stationarity if the input age is changed in this way. In (EL1) the $h,y$ to use for $\Delta_m^N(s)$ have ages $T-m-1,T-m$ respectively, and the expansion uses one extra independent array $w$. For the pure shift take both input profiles of age $T-m-1$ with the left shifted by $b$. The same proof gives $\Delta_m^P$ by reflecting station (and advancing the reflection by one on each later layer), exchanging the two terminals and reversing the price up to a common additive constant. Explicitly at affine age $u$ use $i\mapsto k-T+u-i$ and at age $u+1$ use $i\mapsto k-T+u+1-i$. Thus $p_i$ becomes the same-station extra layer in the reflected experiment. Advance the reflection from age $u$ through the continuation, ending with $i\mapsto k-i$. Reflection changes $d$ to $-d$ with a deterministic pin $d(k-T)$ independent of $m$.
 
 For $\Delta_m^S$, take the common earlier profile $H(T-m)$ at the additional input layer. On expansion, the last weights for $y_i$ on $i\le x$ have indices $\le x$ and those for $p_i$ on $i>x$ have indices $>x+1$. Relabel the latter one position to the left to obtain a common product array $w$. The two earlier profiles are $H_i(T-m)$ on the left and $H_{i+1}(T-m)$ on the right. After expanding, at predecessor $x$ both choices are possible, while at $m+1$ only the candidate with the preferred continuation survives. This gives the same nonnegativity. All differences are computed at fixed price off null sets as in 150. No joint law of all the expansion couplings is needed.
 
@@ -144,12 +144,11 @@ $$
     R=\max_{i\in[-m,0]\cup[k-m,k]}|y_i-h_i|,\quad
     E=\max_{l=h,y}|\Phi_k(l)-\Phi_0(l)-kd|.
 $$
-These variables are independent of price. At either endpoint, $\mathbb E D=\mathbb E N_0(T)$ since the two marginal evolutions have durations $T+1,T$. Also
+These variables are independent of price. At either endpoint, $\mathbb E D=\mathbb E N_0(T)$ since the two marginal evolutions have durations $T+1,T$. By (FV9) we have
 $$
-        \|R\|_5\le C(1+T)^{1/5},\qquad
-        \|E\|_5\le C\sqrt{(1+T)\log(2+T)} .
+    \|E\|_5\le C\sqrt{(1+T)\log(2+T)} .
 $$
-At $m=T$ the input is affine and $y_i-h_i=(-d)^++W_i$, so the bound on $R$ follows by summing fifth moments. At $m=0$ the one-edge fifth moment need not be available from (AE1). For this endpoint use instead $\|R\|_4\le C$ by (AE1). The bound on $E$ in both cases is (FV9).
+At $m=T$ the input is affine and $y_i-h_i=(-d)^++W_i$, so $\|R\|_5\le\|R\|_r\le C(1+T)^{1/r}$ by summing $r$th powers over both cones. At $m=0$ we have $\|R\|_4\le C$ by (AE1).
 
 We give a bound taking account of the mixed maximum. Write $C=C_m^N(0)$, $M=C_m^0$. When $r_\lambda>E+2R$ the two full problems prefer the right, and the mixed maximum equals $M$. Indeed $M$ has a right maximizer, and the entire advanced left score is below it. When $r_\lambda<-E-2R$, both full problems prefer the left and $C=\Phi_0(y)$ since that maximizer is in the left group and the right alternative is lower. Always $|C-M|\le R$ and $|D|\le R$. Hence
 $$
@@ -159,6 +158,89 @@ $$
 At the two endpoints the subtracted terms cancel in expectation. At $m=T$ the integral of the right side on the distant prices has expectation at most
 $$
              C L^{-3} \|R\|_5\,\|E+2R\|_5^4
-                      \le C T^{13/40}\log^2(2T).
+                      \le C T^{1/r+2-15/8}\log^2(2T)
+                      \le C T^{13/40}
 $$
-We use the sharper estimate with $L^{-4}$ and a fifth power only after separating the product from the tail, as detailed below.
+since $1/r<1/5$. At $m=0$ use instead
+$$
+           C L^{-2}\|R\|_4\,\|E+2R\|_4^3
+                      \le C T^{3/2-10/8}\log^{3/2}(2T)
+                      \le C T^{13/40}.
+$$
+These estimates use $(z-L)^+\le z^j L^{1-j}$ with $j=4,3$ after integrating the price. Thus (FV6), (FV8), (FV10), and reflection give
+$$
+                         \Sigma_N(0)+\Sigma_P\le C T^{13/40}.
+\tag{FV11}
+$$
+
+## 5. Combining the two changes
+
+At a fixed endpoint let $L,L'$ be the left maxima using $h,y$ respectively and $R,R'$ the right maxima using $h,p$ respectively. (Here $L,R$ are local notation.) Write
+$$
+ \begin{split}
+ K_m &= C_m^N(0)+C_m^P-C_m^S-C_m^0\\
+     &= \max(L',R)+\max(L,R')-\max(L',R')-\max(L,R).
+ \end{split}
+$$
+If one side is absent this is zero. Otherwise $K_m$ is nonpositive for opposite signs of $L'-L,R'-R$ and nonnegative for matching signs. Indeed
+$$
+                   K_m=\int_L^{L'}(\mathbf1_{z>R}-\mathbf1_{z>R'})\,dz .
+$$
+At $m=0$, $L'-L=N_0(T)$, $R'-R=P_k(T)=H_{k+1}(T+1)-H_k(T)$, independent of price, and $R=h_k+\lambda$. Integrating the display first in price gives
+$$
+     \int K_0\,d\lambda=N_0(T)P_k(T),\qquad
+     \mathbb E\int |K_0|\,d\lambda\le C
+\tag{FV12}
+$$
+by (AE1).
+
+At $m=T$, with the unpriced optima and $r_*$ of (FV2), let
+$$
+        D_L=\Phi_0(y)-\Phi_0(h),\quad D_R=\Phi_k(p)-\Phi_k(h),
+        \quad Z_L=|y_i-h_i|,\quad Z_R=|p_j-h_j|,
+$$
+where $i,j$ are maximizers for the two separate unpriced problems with input $h$, selected before the independent update to $y$. In particular $\mathbb E (Z_L^2+Z_R^2)\le C$, and $D_L\ge-Z_L,D_R\ge-Z_R$.
+
+If $r_*>0$, $R=\lambda+\Phi_k(h)$ and $L\le\Phi_0(h)$. With both changes nonnegative,
+$$
+                 K_T\le(L'-R)^+\le(D_L-r_*)^+ ,
+$$
+since every member of the left group uses a continuation to zero. With both changes nonpositive,
+$$
+                 K_T\le(L-R')^+\le(Z_R-r_*)^+ ,
+$$
+since $j$ belongs to the right group. At $r_*<0$ interchange sides, using $(D_R+r_*)^+$ or $(Z_L+r_*)^+$. These bounds also apply to $K_T^+$ in the respective cases. They imply
+$$
+       \int K_T^+\,d\lambda
+              \le \tfrac12\left((D_L^+)^2+(D_R^+)^2+Z_L^2+Z_R^2\right).
+\tag{FV13}
+$$
+All four variables are independent of price. Both $D$'s have bounded means by (AE1), since their expectations equal those of $N_0(T),P_k(T)$ respectively. Thus $\mathbb E D^+\le C$ for either. By nonexpansion, $|D|$ is at most the largest absolute input change on at most $T+1$ sites of the affine line, giving $\mathbb E|D|^5\le C T$. Consequently
+$$
+     \mathbb E(D^+)^2\le(\mathbb E D^+)^{3/4}(\mathbb E|D|^5)^{1/4}
+                          \le C T^{1/4}.
+$$
+The signed integrals here are well defined by the finite-cone argument of Section 1. The four half-line subtractions cancel in $K_m$. Hence
+$$
+      0\le\Sigma_S=\Sigma_N(0)+\Sigma_P
+               -\mathbb E\int K_0\,d\lambda+\mathbb E\int K_T\,d\lambda
+                      \le C T^{13/40} .
+\tag{FV14}
+$$
+
+## 6. The spatial variance
+
+Compare $C_m^S$ with $M_m(y)$. The latter expectation is independent of $m$. Subtract $d\mathbf1_{r_\lambda>0}$ from the difference at each endpoint. At $m=0$ the expected integral is
+$$
+           \tfrac12\big[V_{T+1}(k+1)-V_{T+1}(k)+d^2\big].
+$$
+Indeed the difference before subtraction is
+$(r_\lambda+X_{k+1}^{T+1}+d)^+-(r_\lambda+X_k^{T+1})^+$, and for each real $z$ the integral of $(r+z)^+-r^+-z\mathbf1_{r>0}$ in $dr$ is $z^2/2$. Centered linear terms vanish in expectation.
+
+At $m=T$ condition on the continuation, which fixes $x$. The variables $y_i=di+(-d)^++W_i$ entering the left group have indices $\le x$. Those entering the right group as $p_i=y_{i+1}$ have indices $>x+1$. The law of $C_T^S$ conditional on the continuation is therefore the law of $C_T(y,y+d)$, with a pure right shift $d$. The proof of (FV2) applied to this shift and the unshifted profile $y$ bounds the expected integral after subtraction between $0$ and $d^2/2$. Here $\mathbb E[\Phi_k(y)-\Phi_0(y)]=kd$, as required to center the lower indicator. Relabeling at each price suffices for this expectation.
+
+Taking the difference between the endpoints and applying (FV14) proves
+$$
+          -d^2\le V_{T+1}(k+1)-V_{T+1}(k)\le C T^{13/40}.
+$$
+The missing increment from $0$ to $1$ is bounded by (AE1). At $t=0,1$ the claim follows directly from the affine input and independent weights. This gives (FV1) after summation. $\square$
