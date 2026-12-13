@@ -64,3 +64,14 @@ $$
 on choosing $\lambda$ sufficiently small. A bounded ratio is covered by the total mass. All constants used in choosing $\lambda$ came from fixed estimates independent of it.
 
 Summing (RA4) for the lower age event, and (RA5) above $T\ge U t_*/4$ for the upper one, gives a bound $C U^{-c}$ by (G2) and geometric summation. For $P_*>U k$, first use these age estimates at $U^{1/2}$ and retain the remaining $O(1+\log U)$ slabs. On them $W\le C U^{1/2} k$ by $W_t/t$ decreasing, so (RA3) with $L=U k/W$ gives $C U^{-c_2/2}$ at each for large $U$. Sum, absorb bounded $U$ and restore the discarded portion of (RA2) once. This proves (RA1) for $U\le k^\rho$.
+
+## 3. Other ranges and ordinary paths
+
+For $k^\rho<U\le (k+2)^3$ apply the bound at $k^\rho$ and monotonicity of the event in $U$, decreasing the exponent. Bounded $k$ with bounded $U$ need only the total mass bound. When $U>(k+2)^3$, $t_*\le C k^2$ excludes the young event apart from a bounded parameter range. This inequality holds also at bounded $k$ since the spread is continuous and positive on compact sets by 117 and [149](../149-strict/proof.md). Path speeds give $P_*\le\tau$. Thus the other two events require $\tau\ge\lfloor U k/2\rfloor$ for large $U$. By (OA2) of 181 the mass is at most
+$$
+          C\log(2+k)(k/W_{\lfloor U k/2\rfloor})^{c'}
+                                                  \le C U^{-c}
+$$
+by (G2), since $U k/t_*\ge c U/k\ge c U^{2/3}$. At bounded $k$ the same comparison uses $W_T\ge c\sqrt T$ for large $T$ from 139. This proves the full displaced estimate.
+
+For the ordinary experiment the age tails follow immediately by (CM3) of [161](../161-conditional-motion/proof.md) and (G2) with the same rounding conventions, using the large-$T$ power bounds also at bounded $k$. For the young event, if $t_*/U\le1$ it is empty, and otherwise taking the ceiling changes the time by at most a factor two. For $P_*$ retain $\tau\le t_* U^{1/2}$ at a decaying power cost. Apply (CM1) to the two stationary paths up to the ceiling of that duration from their respective fixed terminals, with $W_{\lceil t_* U^{1/2}\rceil}\le C k U^{1/2}$. Markov gives the required power bound. This completes the proof. $\square$

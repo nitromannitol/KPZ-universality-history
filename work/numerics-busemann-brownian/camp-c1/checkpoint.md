@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 10:35 UTC
+# C1 checkpoint · 2026-12-13 10:45 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove (VD1), equivalently (UM1), unconditionally. With it, the possible zero-curvature labels of [207](results/207-regular-labels/proof.md) still need attention at $5<r<6$ outside the improvement in 212.
 
-**Latest.** [237](results/237-shorter-localization/proof.md), [whole-proof check](results/237-shorter-localization/whole-proof-check.md), [manifest](checks/whole-proof-237.sha256). At ages in $[T,2T)$ with center in a window $C_0 L W_T$ and $k\le C_0 L W_T$, the mass of selected paths leaving radius $L W_T$ is at most $C L^{-c}$ for $2\le L\le T^{\epsilon_0}$. Only layers strictly after a finer passing cell are used for the score tests.
+**Latest.** [241](results/241-slab-baseline/proof.md), [whole-proof check](results/241-slab-baseline/whole-proof-check.md), [manifest](checks/whole-proof-241.sha256). Uniform upper estimates with a diameter penalty and lower ordinary links extend to every duration in (BL1) with a loss $M^\delta$ for each fixed $\delta>0$. They hold for polynomially many in $M$ prescribed redraws and allow the time interval of the hidden box.
 
-**Next.** Combine this with the coarse bound of 184 on dyadic age slabs and (OA1) on a later slab to obtain both age tails at logarithmic powers. Then prove the good-radius comparison and address (VD1).
+**Next.** Obtain uniform confinement of terminal candidates and a common bound for the output change under all layer options. Use transverse side tests for (EU1) and exterior barriers, then adapt the fresh report proof to the shorter bands. (VD1) remains open.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,14 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[240](results/240-short-pieces/proof.md), [whole-proof check](results/240-short-pieces/whole-proof-check.md), [manifest](checks/whole-proof-240.sha256). On the selected scales, all pieces of length up to $8 h_0$ have small upper scores with a diameter penalty, even with one layer option, and ordinary links at length comparable to $h_0$ have small lower costs with the endpoint penalty. Here $h_0$ is a fixed sufficiently large logarithmic factor below $t_*$. The checks include simultaneous use for the redraws.
+
+[239](results/239-tiny-windows/proof.md), [whole-proof check](results/239-tiny-windows/whole-proof-check.md), [manifest](checks/whole-proof-239.sha256). For $M=\log_2 k$ and every fixed $K$, on every time interval of length at most $t_* M^{-P}$ in the enlarged characteristic region there are at most $C(1+\log M)$ weights above $\sqrt k M^{-K}$, for sufficiently large fixed $P$ with power error in $M$. This holds in both experiments including for the background in the fresh box.
+
+[238](results/238-relative-age/proof.md), [whole-proof check](results/238-relative-age/whole-proof-check.md), [manifest](checks/whole-proof-238.sha256). The center age relative to $t_*=k/m(d,1/\sqrt k)$ has both power tails, and the maximum transverse displacement of the selected paths divided by $k$ has a power tail. These statements now hold without a logarithmic factor in either experiment.
+
+[237](results/237-shorter-localization/proof.md), [whole-proof check](results/237-shorter-localization/whole-proof-check.md), [manifest](checks/whole-proof-237.sha256). At ages in $[T,2T)$ with center in a window $C_0 L W_T$ and $k\le C_0 L W_T$, the mass of selected paths leaving radius $L W_T$ is at most $C L^{-c}$ for $2\le L\le T^{\epsilon_0}$. Only layers strictly after a finer passing cell are used for the score tests.
 
 [236](results/236-ordered-response/proof.md), [whole-proof check](results/236-ordered-response/whole-proof-check.md), [manifest](checks/whole-proof-236.sha256). The cost for a whole interval of tested weights is now additive in its length and the replacement second moment. A one-site change has a response with interval superlevel sets and bounded spatial variation. Thus the large-weight bound (WR2) on a characteristic slab is uniform even for widths much larger than $k$.
 

@@ -2010,3 +2010,19 @@ For an age $T$ with $W_T\gg k$, applying 231 on a window of width $L W_T$ to a t
 ## 2026-12-13 10:35 UTC · Displaced paths on a specified age slab
 
 [237](results/237-shorter-localization/proof.md), [whole-proof check](results/237-shorter-localization/whole-proof-check.md), [manifest](checks/whole-proof-237.sha256). At ages in $[T,2T)$ with center in a window $C_0 L W_T$ and $k\le C_0 L W_T$, the mass of selected paths leaving radius $L W_T$ is at most $C L^{-c}$ for $2\le L\le T^{\epsilon_0}$. Only layers strictly after a finer passing cell are used for the score tests.
+
+## 2026-12-13 10:36 UTC · Relative age and position tails
+
+[238](results/238-relative-age/proof.md), [whole-proof check](results/238-relative-age/whole-proof-check.md), [manifest](checks/whole-proof-238.sha256). The center age relative to $t_*=k/m(d,1/\sqrt k)$ has both power tails, and the maximum transverse displacement of the selected paths divided by $k$ has a power tail. These statements now hold without a logarithmic factor in either experiment.
+
+## 2026-12-13 10:40 UTC · Large weights inside short time intervals
+
+[239](results/239-tiny-windows/proof.md), [whole-proof check](results/239-tiny-windows/whole-proof-check.md), [manifest](checks/whole-proof-239.sha256). For $M=\log_2 k$ and every fixed $K$, on every time interval of length at most $t_* M^{-P}$ in the enlarged characteristic region there are at most $C(1+\log M)$ weights above $\sqrt k M^{-K}$, for sufficiently large fixed $P$ with power error in $M$. This holds in both experiments including for the background in the fresh box.
+
+## 2026-12-13 10:42 UTC · Uniform short connections and scores, including redraws
+
+[240](results/240-short-pieces/proof.md), [whole-proof check](results/240-short-pieces/whole-proof-check.md), [manifest](checks/whole-proof-240.sha256). On the selected scales, all pieces of length up to $8 h_0$ have small upper scores with a diameter penalty, even with one layer option, and ordinary links at length comparable to $h_0$ have small lower costs with the endpoint penalty. Here $h_0$ is a fixed sufficiently large logarithmic factor below $t_*$. The checks include simultaneous use for the redraws.
+
+## 2026-12-13 10:45 UTC · Larger durations through an unrevealed time interval
+
+[241](results/241-slab-baseline/proof.md), [whole-proof check](results/241-slab-baseline/whole-proof-check.md), [manifest](checks/whole-proof-241.sha256). Uniform upper estimates with a diameter penalty and lower ordinary links extend to every duration in (BL1) with a loss $M^\delta$ for each fixed $\delta>0$. They hold for polynomially many in $M$ prescribed redraws and allow the time interval of the hidden box.
