@@ -1444,3 +1444,15 @@ The proposed $L^{-4}$ direct estimate in the draft of 152 would require a sixth 
 I tried to use a copy of the stationary profile recomputed with the entire current boundary column refreshed. When $a<b$ the boundary decreases from $x$ to $x-1$. The retained left inputs at $x-1$ still use the original column, while the proposed next cut refreshes that column. The new maximum can be strictly larger. For example, after two arriving layers from a zero affine line with Bernoulli weights of parameter $0<p<p_c$, take two adjacent outputs $0,1$ and refresh just column zero on the left. Before refreshing, the probability that both heights are zero is $(1-p)^5$. Afterwards it is $(1-p)^6$. Conditional on the common weight at station zero of the first layer, the two original outputs are independent and both increase with that weight. Thus the other threshold probabilities for a common upper bound on the two heights also cannot increase on refresh. The expected maximum increases strictly, also at a small nonzero relative price by continuity. Retaining the old column does not give the desired marginal at the next cut and the missing term has the costly sign.
 
 Archive through 153 verified with 2311 files, SHA-256 7fdca513b10a2a2bc39808ecded1192a1d06acdd08349fc27043eb9cadf9aa50.
+
+## 2026-12-13 03:10 UTC · Slope of an optimal prefix
+
+[154](results/154-slope-control/proof.md), [whole-proof check](results/154-slope-control/whole-proof-check.md), [manifest](checks/whole-proof-154.sha256). Using (SP1), a dyadic prefix Jensen gap controls differences of supporting slopes clipped on a compact. The power is summable across doublings. Thus a straight run of length $K$ in a stationary or affine optimizer forces an ordinary error at a dyadic scale at least $K$, with no distant stationary-height exception.
+
+## 2026-12-13 03:13 UTC · Price selection
+
+[155](results/155-selected-edges/proof.md), [whole-proof check](results/155-selected-edges/whole-proof-check.md), [manifest](checks/whole-proof-155.sha256). Integrated over prices within $L$ of any ordinary two-list gap, a selected edge exceeding $u$ costs at most $C_\eta(L+u)u^{1-r+\eta}$ uniformly at all affine ages and in stationarity. The station may depend arbitrarily on price and independent continuation data. This follows by resampling the local certificates of 154, with an explicit charge for the change of the gap.
+
+## 2026-12-13 03:15 UTC · Extreme input in 156
+
+I initially stated (Y11) for all $u$. The simultaneous continuation-gradient test works at the interior input stations only. At the extreme station there is no alternative predecessor in the cone, leaving the term $C_\eta u^{1-r+\eta}$, absorbable into the displayed single power only up to $T$. I restricted (Y11) and retained this integrable term in (Y12) for the whole range.

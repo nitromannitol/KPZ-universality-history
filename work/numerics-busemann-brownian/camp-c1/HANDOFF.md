@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 03:13 UTC
+
+[155](results/155-selected-edges/proof.md), [whole-proof check](results/155-selected-edges/whole-proof-check.md), [manifest](checks/whole-proof-155.sha256). Integrated over prices within $L$ of any ordinary two-list gap, a selected edge exceeding $u$ costs at most $C_\eta(L+u)u^{1-r+\eta}$ uniformly at all affine ages and in stationarity. The station may depend arbitrarily on price and independent continuation data. This follows by resampling the local certificates of 154, with an explicit charge for the change of the gap. Apply (SE1) to the large inherited gradients in (FV7), with a separate fresh-weight estimate. Target $CT^{1/(r-1)+\eta}$ for both affine and stationary young variance mass. For the older cut use the fact that a large additional-layer output needs either a large fresh weight or simultaneous large input and continuation gradients. Average the latter gradients over the duration.
+
+## Live update · 2026-12-13 03:10 UTC
+
+[154](results/154-slope-control/proof.md), [whole-proof check](results/154-slope-control/whole-proof-check.md), [manifest](checks/whole-proof-154.sha256). Using (SP1), a dyadic prefix Jensen gap controls differences of supporting slopes clipped on a compact. The power is summable across doublings. Thus a straight run of length $K$ in a stationary or affine optimizer forces an ordinary error at a dyadic scale at least $K$, with no distant stationary-height exception. Prove a bound $C_\eta(L+u)u^{1-r+\eta}$ for the price integral of a large edge at $x(\lambda)$ restricted to prices within $L$ of the ordinary gap, via resampling the local certificates from 154. Use it for the inherited gradient part in (FV7).
+
 ## Live update · 2026-12-13 02:59 UTC
 
 [153](results/153-spread/proof.md), [whole-proof check](results/153-spread/whole-proof-check.md), [manifest](checks/whole-proof-153.sha256). For the general class $f'$ is locally Hölder of every order below $1/106$, $m(d,h)\ge c_\nu h^\nu$ for each $\nu>106$, and the two one-sided second differences in (OI1) have the corresponding powers. All conclusions of 135 about old input, prediction and covariance are now unconditional. The powers need not give summable errors. Use (FV7) for stationary inputs. Seek an integrated bound for large increases at a price-selected site, separating large fresh weights from inherited gradients, and compare subevents to masses at other prices or lengths.

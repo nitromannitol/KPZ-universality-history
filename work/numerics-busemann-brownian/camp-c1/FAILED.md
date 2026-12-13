@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 03:15 UTC · Using the continuation gradient at the extreme input station
+
+I initially stated (Y11) for all $u$. The simultaneous continuation-gradient test works at the interior input stations only. At the extreme station there is no alternative predecessor in the cone, leaving the term $C_\eta u^{1-r+\eta}$, absorbable into the displayed single power only up to $T$. I restricted (Y11) and retained this integrable term in (Y12) for the whole range.
+
+[Attempt record](results/156-young/proof.md)
+
 ### 2026-12-13 03:04 UTC · Refreshing only the moving boundary column in (EL7)
 
 I tried to use a copy of the stationary profile recomputed with the entire current boundary column refreshed. When $a<b$ the boundary decreases from $x$ to $x-1$. The retained left inputs at $x-1$ still use the original column, while the proposed next cut refreshes that column. The new maximum can be strictly larger. For example, after two arriving layers from a zero affine line with Bernoulli weights of parameter $0<p<p_c$, take two adjacent outputs $0,1$ and refresh just column zero on the left. Before refreshing, the probability that both heights are zero is $(1-p)^5$. Afterwards it is $(1-p)^6$. Conditional on the common weight at station zero of the first layer, the two original outputs are independent and both increase with that weight. Thus the other threshold probabilities for a common upper bound on the two heights also cannot increase on refresh. The expected maximum increases strictly, also at a small nonzero relative price by continuity. Retaining the old column does not give the desired marginal at the next cut and the missing term has the costly sign.
