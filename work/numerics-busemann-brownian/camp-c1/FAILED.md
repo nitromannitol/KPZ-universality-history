@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 15:54 UTC · Using a one-site overlap as a second ordinary loss to constrain the omitted right competitor
+
+For the event in the 14:53 note I tested (SD3) with left input $H_{i+1}$ and right input $H_i$ without recentering. Even after duplicating the repeated layer weight independently, the positive gains in the expansion are identically zero. At $a<b$, the competitor $H_{x+1}+z_{x+1}$ beats the omitted $H_{x+1}+a$. At $a>b$, $H_x+z_{x-1}$ beats $H_x+b$. The change in the comparison with the original shared sample is the spatial area itself. Introducing a lift recovers the signed correction in 121, whose sign is uncontrolled here. Also the actual later ordinary comparison on the right includes a new incoming option from the shifted neighbor. It can exceed a bound on $y_i+g_i$ despite every $U_i\le0$. For example at $i>x+1$ one can take $y_{i+1}=0$, $y_i=-M$, $g_i=0$, $g_{i+1}=-M$ and $U_i=0$ in this algebraic comparison.
+
+[Attempt record](results/285-spatial-deletion/proof.md)
+
+### 2026-12-13 15:54 UTC · Cancelling the upper bounded time density at every fixed relative mark
+
+I fixed $w=v-a-s>0$ in (LM2)–(LM3), normalized the upper endpoint to zero and tried to dominate the positive terms by negative ones at other shifts with this same $w$. When $q=A$, $a+s<0$ gives the nonnegative spatial density with its cutoff. When $a+s>0$, $v>w>0$ so both survivals in (LM10) vanish. With an unbounded negative tail, $y_x$ sufficiently low and a nontrivial upper part of the law the first case gives positive mass on a set of marks. Mixing positive shifts at this fixed relative mark and fixed $U_x$ cannot cancel that contribution. This leaves comparisons that change $U_x$ or use the continuation.
+
+[Attempt record](results/131-large-marks/proof.md)
+
 ### 2026-12-13 15:38 UTC · Centering both clipped arrays by the original shape at all lengths
 
 The crude error from changing the shape over length $s$ at cutoff $U$ is $O(sU^{1-r/2})$. This is not bounded by $s^{1-\epsilon}$ up to exponential lengths in $U$. I keep each clipped shape throughout the long-path direction tests, using the uniform constants of 153 and 154. The comparison between the two environments in the short detour only needs an exact score loss at a low vertex.
