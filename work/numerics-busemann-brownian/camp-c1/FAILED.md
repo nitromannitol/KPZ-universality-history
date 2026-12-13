@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 09:47 UTC · Using the stationary path part of (CM1) to localize the disjoint pair test
+
+In checking the restricted-path test of 224 I found the tentative citation of (CM1) too broad. Its diameter supremum is over recovering paths of a stationary profile. The paths selected between prescribed endpoints in (AC2) can be ordinary geodesics outside this family. I used (PP2) for the diameter penalty and the separate third-moment bound for the values of all the endpoint pairs.
+
+[Attempt record](results/224-two-arm-count/proof.md)
+
 ### 2026-12-13 09:24 UTC · Requiring two later high weights for a simultaneous score error
 
 The proposed counting bound still loses on overlapping far and central ranges even with two witnesses in the central range. For example measure scales by $\log_2 W$ in large units $L$. Take $m$ proportional to $h$ in the exponent calculation. The log volume has slope $5/2$. In the single-site upper bound a peak at spatial log radius $r$, height scale $r+f$ and time up to $2^{fL}T_{r-f}$ costs $3f$ in these units, with $5f/2$ for height and $f/2$ for time. The far range is $[r-f,r)$ and the central range $[r,r+f)$. Sites $(r,f)=(2,2),(3,1)$ cover $[0,3)$ by far ranges and $[3,4)$ doubly by central ranges. The summed cost 9 is below the volume demand 10. The strict loss persists with a small improvement to the height exponent. This refutes the summation of those bounds, without asserting that such peaks actually force failures.

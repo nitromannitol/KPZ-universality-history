@@ -1926,3 +1926,17 @@ I saved the [new plan](checks/ordinary-pressure-plan.md). It uses separate witne
 ## 2026-12-13 09:44 UTC · Two path witnesses with overlapping ranges
 
 [223](results/223-path-witnesses/proof.md), [whole-proof check](results/223-path-witnesses/whole-proof-check.md), [manifest](checks/whole-proof-223.sha256). Lowering unused weights in tilted comparisons forces a witness on a path making a large excursion. A later site pays strictly more than half the log volume of its entire affected range. Thus (PW5) gives a surplus when both disjoint outgoing arms need witnesses, including overlap of the ranges that defeated the previous count. An earlier central peak by itself still costs only one volume factor.
+
+## 2026-12-13 09:47 UTC · Using the stationary path part of (CM1) to localize the disjoint pair test
+
+In checking the restricted-path test of 224 I found the tentative citation of (CM1) too broad. Its diameter supremum is over recovering paths of a stationary profile. The paths selected between prescribed endpoints in (AC2) can be ordinary geodesics outside this family. I used (PP2) for the diameter penalty and the separate third-moment bound for the values of all the endpoint pairs.
+
+[Attempt record](results/224-two-arm-count/proof.md)
+
+## 2026-12-13 09:48 UTC · The earlier central peak and two later paths
+
+[224](results/224-two-arm-count/proof.md), [whole-proof check](results/224-two-arm-count/whole-proof-check.md), [manifest](checks/whole-proof-224.sha256). At a positive proportion of the near-age levels there is no earlier central peak and one outgoing path has no later witness. When earlier peaks dominate the count, a disjoint path test in later layers supplies the extra probability factor. The same cost applies between prescribed reports under the endpoint and fine-box bounds in §3.
+
+## 2026-12-13 09:52 UTC · A capped upper estimate on all subpieces at most levels
+
+[225](results/225-capped-pieces/proof.md), [whole-proof check](results/225-capped-pieces/whole-proof-check.md), [manifest](checks/whole-proof-225.sha256). The score bound (TU2) gives a strict loss at transverse diameter of order $D W_j$ in tilted coordinates on all but a prescribed small fraction of levels. It applies to paths after capping at $H_0 D^{1-\epsilon} A_j$. The proof counts the full range of levels affected by each large site in the central time interval.
