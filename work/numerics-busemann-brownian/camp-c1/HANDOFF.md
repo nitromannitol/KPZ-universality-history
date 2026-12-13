@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 04:25 UTC
+
+[169](results/169-available/proof.md), [whole-proof check](results/169-available/whole-proof-check.md), [manifest](checks/whole-proof-169.sha256). Under (UM1), (AV2) gives travel control with arbitrary polynomial error on the cutoff event, (AV5) ensures the conditional probability of a positive test after retaining the two tails is bounded below on most retained data, and (AV6)–(AV7) give the counts and centered sum. Combine 167–169 for the near-linear interval probabilities. On the upper side require a successful completion with a fixed cutoff in (T1). Continue to comparison and (UM1).
+
+## Live update · 2026-12-13 04:22 UTC
+
+[168](results/168-replacement/proof.md), [whole-proof check](results/168-replacement/whole-proof-check.md), [manifest](checks/whole-proof-168.sha256). Conditional on (UM1), (RP2) controls the change after resampling the moderate weights in one local tube. The upper part uses a secant velocity and a sparse set of retained positive marks. The lower part uses dyadic links and disjoint routes for the short ends. Very short pairs use symmetric swaps. Paths must satisfy (RP1) on subpieces inside the slab. Establish the conditional gain probabilities and the test counts on the support of (SW1) for the near-linear interval estimate, using (RP2). Require a successful full completion including a fixed cutoff in (T1). Then address marked comparison and (UM1).
+
 ## Live update · 2026-12-13 04:15 UTC
 
 [167](results/167-sideways/proof.md), [whole-proof check](results/167-sideways/whole-proof-check.md), [manifest](checks/whole-proof-167.sha256). Under (UM1), a spatial translation of the entire central third through a deterministic grid gives the interval seed (SW2), with cutoff on all pieces and side test (SW4). The upper envelope (SW3) uses a power $a\in(1/3,1/2)$ of the starting position. The attempt with a time interface failed at (S7) and is in FAILED.md. Control changes of a maximum and of the cutoff under one local replacement for the near-linear interval test. Try separating a small number of exceptional marks and comparing between visits using the plane at the secant velocity. Then address the marked comparison and (UM1).

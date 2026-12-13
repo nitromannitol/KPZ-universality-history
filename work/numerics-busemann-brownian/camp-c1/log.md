@@ -1520,3 +1520,15 @@ The zero-extra-layer charging attempt fails with the random shift in [FAILED.md]
 ## 2026-12-13 04:15 UTC · Polynomial seed by translating the middle weights
 
 [167](results/167-sideways/proof.md), [whole-proof check](results/167-sideways/whole-proof-check.md), [manifest](checks/whole-proof-167.sha256). Under (UM1), a spatial translation of the entire central third through a deterministic grid gives the interval seed (SW2), with cutoff on all pieces and side test (SW4). The upper envelope (SW3) uses a power $a\in(1/3,1/2)$ of the starting position. The attempt with a time interface failed at (S7) and is in FAILED.md.
+
+## 2026-12-13 04:17 UTC · Unweighted range issue
+
+The unweighted (L13) argument cannot ignore optimizer escape at the tail power guaranteed by (PP2). See FAILED.md. Only (T1) is needed, permitting an acceptance test on a completion with the cutoff bounded.
+
+## 2026-12-13 04:22 UTC · Local replacement
+
+[168](results/168-replacement/proof.md), [whole-proof check](results/168-replacement/whole-proof-check.md), [manifest](checks/whole-proof-168.sha256). Conditional on (UM1), (RP2) controls the change after resampling the moderate weights in one local tube. The upper part uses a secant velocity and a sparse set of retained positive marks. The lower part uses dyadic links and disjoint routes for the short ends. Very short pairs use symmetric swaps. Paths must satisfy (RP1) on subpieces inside the slab.
+
+## 2026-12-13 04:25 UTC · Available tests
+
+[169](results/169-available/proof.md), [whole-proof check](results/169-available/whole-proof-check.md), [manifest](checks/whole-proof-169.sha256). Under (UM1), (AV2) gives travel control with arbitrary polynomial error on the cutoff event, (AV5) ensures the conditional probability of a positive test after retaining the two tails is bounded below on most retained data, and (AV6)–(AV7) give the counts and centered sum.

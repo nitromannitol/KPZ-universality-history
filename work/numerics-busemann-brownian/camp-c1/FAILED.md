@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 04:17 UTC · An unrestricted interval upper bound by counting only the nearby tests of 105
+
+For tests in $|x|\le M^\eta$, the number bound in (L11) uses $\eta<\xi$. Replacing exponential confinement by (PP2) leaves an additive $O(M^{-3\eta})$ probability of missing the selected optimizer. This need not be small compared with $F/A$ at (L15). Likewise (GT2) in its original form does not give an arbitrary exceptional power for a weighted lower iteration from (SW2). For the needed upper application I will strengthen the conditional tube test to include a fixed bound on the global cutoff and a fixed kernel lower bound. For either comparison the cutoff bounds all individual arrivals on the relevant paths, allowing a truncated version of the connected-set estimate.
+
+[Attempt record](results/164-grid-travel/proof.md)
+
 ### 2026-12-13 04:12 UTC · Moving a time interface one short piece at a time in the interval test
 
 To transfer (L7) of 105 I tried to use (S7) of 99 for two independent full arrays. Its short upper bound vanishing in full score units is unavailable. At height $A$, (PP1) of 145 bounds the expected number of marked sites over the $TW$ window only by a constant. (SL2) retains their maximum on every short piece. Replacing a piece containing such a point need not have a negligible estimated cost. This breaks the small-step crossing argument even at the polynomial seed stage. I am using spatial translations of the middle slab with fixed sides.
