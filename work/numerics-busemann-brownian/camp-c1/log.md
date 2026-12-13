@@ -2184,3 +2184,15 @@ A JavaScript replacement string converted both display delimiters around the sel
 ## 2026-12-13 12:29 UTC · Transport and a remaining covariance for the independent-future maximum
 
 [262](results/262-record-levels/proof.md), [whole-proof check](results/262-record-levels/whole-proof-check.md), [manifest](checks/whole-proof-262.sha256). The half-line record levels form a stationary transport with mean speed $(b(d)-b(e))/(e-d)$. Their selected law has uniform local moments without a fresh half-plane. (MX16) is equivalent to an upper bound on the covariance of $U_1-U_0$ with $Q_1$, where $Q_1$ is the excess of the right maximum over $U_1$.
+
+## 2026-12-13 12:40 UTC · A deterministic center for the origins using independent inputs
+
+[263](results/263-median-origin/proof.md), [whole-proof check](results/263-median-origin/whole-proof-check.md), [manifest](checks/whole-proof-263.sha256). With independent inputs and one common slab, reversal of the order of two tilted origins would contradict the strict order of two measured output increments. The collision bound controls the change of origins within one input. Combining this with 256 gives (MC1)–(MC3) around a deterministic median, removing the random input center.
+
+## 2026-12-13 12:42 UTC · Adding median displacement errors indefinitely at the original slope
+
+The direct time doubling argument from 263 gives a term $\sum_{l\ge0}m(d,h 2^{-l/4})$ after division by duration. Continuity and the current inverse-logarithmic upper bound do not make that series finite. A finite nonatomic measure with mass $1/\log(1/h)$ on the small symmetric intervals at a chosen point has a divergent series there. The repair in 264 will average on each side of $d$ before using the order in the label.
+
+## 2026-12-13 12:43 UTC · Absolute localization at the characteristic from quantiles
+
+[264](results/264-characteristic-center/proof.md), [whole-proof check](results/264-characteristic-center/whole-proof-check.md), [manifest](checks/whole-proof-264.sha256). The median gap in 263 is closed. Compose two slabs using only deterministic endpoints. Average the telescoping median errors over a slope interval on each side before applying monotonicity. One fixed square-root quantile now gives absolute localization at width $h^{-2}+tm(d,h)$, and a weak second moment gives a first-power tail there. No doubling or logarithms are needed.

@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 12:43 UTC
+
+[264](results/264-characteristic-center/proof.md), [whole-proof check](results/264-characteristic-center/whole-proof-check.md), [manifest](checks/whole-proof-264.sha256). The median gap in 263 is closed. Compose two slabs using only deterministic endpoints. Average the telescoping median errors over a slope interval on each side before applying monotonicity. One fixed square-root quantile now gives absolute localization at width $h^{-2}+tm(d,h)$, and a weak second moment gives a first-power tail there. No doubling or logarithms are needed. Use (AC2)–(AC3) with the swept slope intervals to obtain the ordinary estimates and the doubling contradiction using only quantiles or the weak second moment. Keep pursuing (MX16) for arbitrary laws.
+
+## Live update · 2026-12-13 12:40 UTC
+
+[263](results/263-median-origin/proof.md), [whole-proof check](results/263-median-origin/whole-proof-check.md), [manifest](checks/whole-proof-263.sha256). With independent inputs and one common slab, reversal of the order of two tilted origins would contradict the strict order of two measured output increments. The collision bound controls the change of origins within one input. Combining this with 256 gives (MC1)–(MC3) around a deterministic median, removing the random input center. Control the difference between the median in 263 and the characteristic displacement. Use the order argument with weighted level masses to improve tail integrability. Also continue with (RL5) and the equivalent mean (MX16).
+
 ## Live update · 2026-12-13 12:29 UTC
 
 [262](results/262-record-levels/proof.md), [whole-proof check](results/262-record-levels/whole-proof-check.md), [manifest](checks/whole-proof-262.sha256). The half-line record levels form a stationary transport with mean speed $(b(d)-b(e))/(e-d)$. Their selected law has uniform local moments without a fresh half-plane. (MX16) is equivalent to an upper bound on the covariance of $U_1-U_0$ with $Q_1$, where $Q_1$ is the excess of the right maximum over $U_1$. Use the time recursion and collision identities in 262 to study (RL5). Also seek a direct reduction via weaker spatial estimates and ordinary upper passage tests.

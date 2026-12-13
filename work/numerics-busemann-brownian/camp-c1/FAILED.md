@@ -4,6 +4,10 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 12:42 UTC · Adding median displacement errors indefinitely at the original slope
+
+The direct time doubling argument from 263 gives a term $\sum_{l\ge0}m(d,h 2^{-l/4})$ after division by duration. Continuity and the current inverse-logarithmic upper bound do not make that series finite. A finite nonatomic measure with mass $1/\log(1/h)$ on the small symmetric intervals at a chosen point has a divergent series there. The repair in 264 will average on each side of $d$ before using the order in the label.
+
 ### 2026-12-13 12:29 UTC · Delimiter failure in the box-count simplification of 262
 
 A JavaScript replacement string converted both display delimiters around the selected gradient tail to single dollar signs. The manifest check stopped before writing the stage. I restored the display with a replacement callback, which leaves the dollar signs literal.
