@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 13:28 UTC · Using the negative insertion bound to cancel the full linear price cost
+
+In (EL3) at shift $-B$ one would need the bound on the negative mass to have the linear coefficient $-n\mu_2 B$ after subtracting $B^2/2$. The independent vertical candidate in (EL4) gives only $-n m_0 B$, leaving $n(\mu_2-m_0)B$ which is positive at interior directions. Using the optimizer of an inserted layer instead produces an insertion at the cut selected by a price loss. Its mean is not given by the unconditioned plane mean, so this does not yield a uniform bound as $B$ grows.
+
+[Attempt record](results/150-extra-layers/proof.md)
+
+### 2026-12-13 13:28 UTC · Subtracting the two queue square identities to remove the workload covariance
+
+In the column convention let $h_j$ and $c_j$ be the independent arriving and reverse profiles on the two sides of one fresh column, and set $y_j=W_j+\max(h_j,y_{j-1})$, $z_j=W_j+\max(c_j,z_{j+1})$. For the excess of a past supremum over the current value, let $Q^+$ use $y+c$ and $Q^-$ use $h+z$. Expanding paths in that column gives $Q^-=I+(Q^+-J)^+$ with $I=(y_{j-1}-h_j)^+$ and $J=(z_{j+1}-c_j)^+$. The two excesses have the same law and $I,J$ are independent of each other. The difference of the squares still contains $2\mathbb E[(I-J)Q^+]$. The selected workload uses the history of $y$ and the history of $c$, which see the same data as $I$ and $J$ respectively. Independence between the two services does not eliminate this term or bound it uniformly at small slope separation.
+
+[Attempt record](results/262-record-levels/proof.md)
+
 ### 2026-12-13 13:17 UTC · Using only the base tilt when the height scale grows faster than the square root
 
 For a height scale increasing at power $\beta$, the volume comparison in 266 gives a single-step exponent $2/\beta$. Summing over excursions with diameter comparable to the score threshold loses one power in the box count. With $\beta$ near $5/6$ the resulting $2/\beta-1$ is below two, too small to integrate in the input absorption in 272. The repair uses the additional tilt permitted at each threshold by the actual slab duration. It charges large diameters at that larger rate.
