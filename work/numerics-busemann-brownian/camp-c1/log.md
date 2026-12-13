@@ -1548,3 +1548,7 @@ The direct (T3) and a sum of errors as in 106 are unsupported under (PP2). Logge
 ## 2026-12-13 04:34 UTC · Conditional connections and routes
 
 [172](results/172-routes/proof.md), [whole-proof check](results/172-routes/whole-proof-check.md), [manifest](checks/whole-proof-172.sha256). Under (UM1), Lemma 1 gives conditional connections on a fresh region for an entire family of disjoint intervals and Theorem 2 gives the two prescribed routes with almost linear interval lower probability. The general constant $K_N$ in (CR1) may depend on $N$. The loss for a switch is obtained separately. The choices in 109 allow this since $F_0$ is fixed afterwards.
+
+## 2026-12-13 04:38 UTC · Verification and the annular gap
+
+[Preservation delta](preservation/C1-20261213-0435UTC-from-20261213-0259UTC.tar.gz) and base at 02:59 together verified 2,388 files, 82 new or changed, by checks/save-increment.py. The direct substitution of the polynomial tails in 104 fails at the union over random center locations. See FAILED.md.

@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 04:38 UTC · Using the original annular union in 104 with only a polynomial tail
+
+In (E5) and the construction of (E6) a failure in annulus $p$ may spoil $O(U_p)$ successive levels. With the stretched exponential comparison in 104, $U_p$ has exponential moments at every order. (CM1) and (PP2) alone only give a fixed power for a large multiplier, hence at best a fixed exponential rate for its logarithm. Increasing the cutoff cannot manufacture the required exponential moments at arbitrary order. An extreme site close to the candidate center can affect many nested boxes. The union over all polynomially many centers, including the displaced sum, does not follow. The $O(\log n)$ simultaneous one-edge estimates used for (N4) also lack that justification.
+
+[Attempt record](results/104-reports/proof.md)
+
 ### 2026-12-13 04:31 UTC · Summing separate logarithmic upper tests over every short connection
 
 I tried to retain (T3) of 106 directly by applying the short-scale simultaneous score estimate with a power of $\log N$ and summing the product errors over $N$ connections. At a single arrival (PP1) only gives polynomial tails. The order-three estimate of (PP2) applied that way does not give an error of order $N^{-20}$, and converting (SW3) to the position coefficient $N^{-3}$ can cost a growing constant. I will use one joint exterior test over the intervals, separate the switching loss, and fix a finite upper constant after $N$ but before the large reward.
