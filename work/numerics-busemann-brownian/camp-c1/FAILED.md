@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 14:15 UTC · Integrating the row multiplicity on upper rays before testing its sign
+
+At fixed relative mark $v$ I tried to use only the sign of upper integrals in the other mark $u$, since increasing the two marked heights together preserves success. With $S$ the survival of a nonnegative weight and $L(x)=\int_x^\infty S(t)\,dt$, the resulting requirement after a fixed shift is $L(u+v+s)\le S(v)L(u)$ for $u,v\ge0$. This still implies the shifted survival inequality. Choose $v_0$ with $S(v_0)<1$. Then $(1-S(v_0)) L(u)\le L(u)-L(u+v_0+s)\le(v_0+s) S(u)$, taking $s\ge0$. With $C=(v_0+s)/(1-S(v_0))$ we obtain $S(u+v+s+C)\le L(u+v+s)/C\le S(u)S(v)$. Thus this relaxation cannot go beyond the shifted class already covered in 141.
+
+[Attempt record](results/141-one-moment-theorem/proof.md)
+
 ### 2026-12-13 14:02 UTC · Using the centered spacetime determinant alone to bound the mean workload
 
 Write $a=dH$, $b=-dG$, $A=\mathbb E a$, $B=\mathbb E b$ in the notation of 262. I tried to bound $(A\wedge B)\mathbb E Q$ by estimating the mixed centered term $\mathbb E[Q(a-A)\wedge(b-B)]$ under dyadic coarsening. Even granting bounded errors in $\mathbb E[Q a\wedge b]$ and $\mathbb E[Q(a-b)]$ from the record relation, the centered expression is then $-(\mathbb E[Q a]-A\mathbb E Q)\wedge(B-A)$ up to those errors. The term with $\mathbb E Q$ cancels exactly against the linear terms. A norm estimate on this determinant would control a component of the covariance multiplied by the small tilt, leaving (RL5) open.

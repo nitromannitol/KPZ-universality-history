@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 13:54 UTC
+# C1 checkpoint · 2026-12-13 14:08 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove the square root instance of (AA1) in [277](results/277-averaged-affine/proof.md) for arbitrary unbounded laws, (OT1) of [275](results/275-one-tail/proof.md), or a bypass. Either test implies (UM1), giving the joint Brownian theorem by [253](results/253-one-condition/proof.md).
 
-**Latest.** [279](results/279-stationary-endpoint/proof.md), [whole-proof check](results/279-stationary-endpoint/whole-proof-check.md), [manifest](checks/whole-proof-279.sha256). The stationary spatial estimate at exponent $r/(2(r-2))$ now has summable dyadic normalized errors to power $2(r-2)$, and the shape derivative at exponent $(r-4)/(2r)$ to power $r$. Both normalized rates tend to zero.
+**Latest.** [280](results/280-moving-record/proof.md), [whole-proof check](results/280-moving-record/whole-proof-check.md), [manifest](checks/whole-proof-280.sha256). The excess of the independent past and future equals a time supremum on the right of a transported lower level. At a fixed gap below the tested slope, the mean differs from the ordinary one by a bounded amount independent of the small upper tilt. The ordered separation estimate of 210 now allows arbitrary Lipschitz functions of a right half-line.
 
-**Next.** Attack the duration factor in the recent mass bound. Seek a sharper estimate for near-optimal occupation at the moving price interface or a multiscale use of the one-sided gain rather than paying the tail cost on every layer.
+**Next.** Exploit the exact motion or seek a fresh path comparison for the time covariance. In parallel reconsider the heavy upper tail at the deletion layer via a block perturbation confined to the moving boundary.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[279](results/279-stationary-endpoint/proof.md), [whole-proof check](results/279-stationary-endpoint/whole-proof-check.md), [manifest](checks/whole-proof-279.sha256). The stationary spatial estimate at exponent $r/(2(r-2))$ now has summable dyadic normalized errors to power $2(r-2)$, and the shape derivative at exponent $(r-4)/(2r)$ to power $r$. Both normalized rates tend to zero.
 
 [278](results/278-summable-edge/proof.md), [whole-proof check](results/278-summable-edge/whole-proof-check.md), [manifest](checks/whole-proof-278.sha256). The price-selected edge has a summable coefficient at order $r-1$. The recent mass and affine variance increments are at most $CB+a_j T B^{2-r}$ for every $B=2^j$ with $\sum a_j<\infty$, hence uniformly $o(T^{1/(r-1)})$.
 
