@@ -1404,3 +1404,11 @@ In (AM6) with threshold ratio $L\asymp A_T/A_{T/n}$ the single-link coefficient 
 ## 2026-12-13 02:20 UTC · Ordered label increments
 
 [147](results/147-label-crossings/proof.md), [whole-proof check](results/147-label-crossings/whole-proof-check.md), [manifest](checks/whole-proof-147.sha256). Unconditionally, increments between labels are nonnegative conserved masses moving by zero or one. Their first meeting rate for two consecutive bands of length $h$ is $h[b(d-h)+b(d+h)-2b(d)]$ by stationarity of the mixed products. Every ordered pair in a gap of the middle label's stationary ancestors has met. This gives (LC5) and the neighboring weighted means (LC8)–(LC9), without (UM1).
+
+## 2026-12-13 02:28 UTC · Translation and bit changes
+
+[148](results/148-variance-log/proof.md), [whole-proof check](results/148-variance-log/whole-proof-check.md), [manifest](checks/whole-proof-148.sha256). $\operatorname{Var}L_n(j)\le Cn/\log(2n)$ through fractions at distance $n^{-\gamma}$ or more from the axes. The initial run argument applies to all such finite targets by one additional comparison from the last dyadic level. Summing powers of the bit oscillations of the quantile along paths allows arbitrary two-sided tails of finite moment above five. The small degree estimate uses only the elementary fourth moment inequality on the cube. Next use two short inserted slabs at the middle of a path for a finite grid bound on mean bias if the shape is nearly flat.
+
+## 2026-12-13 02:31 UTC · Strict concavity for the general-law goal
+
+[149](results/149-strict/proof.md), [whole-proof check](results/149-strict/whole-proof-check.md), [manifest](checks/whole-proof-149.sha256). Strict concavity is proved in the full class, including all high integer two-sided truncations with a common inverse logarithmic modulus for the contact velocity. Jensen on two stationary inputs and (B11) give the deficit floor (SC3). Inserting two independent short connections restricts the new midpoint to a grid of size $O(W/\rho)$, where $W=m(d,h^{1/8})$ and $\rho$ is the distance to the ends at width $w=m(d,h)$. The mean recursion (SC6), (SL1) and (SC3) force $w^2\le CW/\log(1/h)$ when $w\ge 1/\log(1/h)$. No upper diffusive bound is used.
