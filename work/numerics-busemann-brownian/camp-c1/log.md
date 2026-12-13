@@ -1656,3 +1656,19 @@ The estimate $m(d,h)\ge c h^2$ in (UM2) allows $TW$ of order $A^6$. The moment a
 ## 2026-12-13 06:05 UTC · An arbitrary incoming path
 
 [187](results/187-incoming-path/proof.md), [whole-proof check](results/187-incoming-path/whole-proof-check.md), [manifest](checks/whole-proof-187.sha256). Under (UM1), (IP1) bounds the ordinary probability and displaced mass with **any** seed having a common confined prefix to two separated lists. This includes the linear small-interval estimate, arbitrary incoming profiles and all maximizing paths at ties. The total bound has polynomial dependence on the width and inverse buffer fraction. (IP3) puts a geometric cost on preceding failed attempts using 186 before the independent seed averages in 162.
+
+## 2026-12-13 06:07 UTC · Exterior upper estimates
+
+[188](results/188-exterior-upper/proof.md), [whole-proof check](results/188-exterior-upper/whole-proof-check.md), [manifest](checks/whole-proof-188.sha256). Under (UM1) the fixed-exterior (E2)–(E3) are now proved for confined arms (EU1), including at zero. The losses from all additional tests have arbitrary inverse power. Side-restricted barriers in the completed array preserve even a wrong mark, so original confined witnesses and 187 suffice. No all-times lower regularity is used for these upper estimates.
+
+## 2026-12-13 06:15 UTC · Charging a large mark at the source by small-window coalescence
+
+For an ordinary designated site the additivity test (OA1) can make a branch from two neighboring inputs unlikely. The displaced marks are paid by the width of a price interval at each interface change. Summing the adjacent differences can give the whole oscillation, of order $A$, even if only a small fraction of adjacent pairs have nonzero difference. In (LM8) this allows total area of order $A^2$ at one depth. In a natural band the positive tail estimate (PP1) only gives $T A^2\mathbb P(W>cA)=O(1)$, with no power saving. Ignoring this weighting or multiplying (LM8) by a fixed-site coalescence probability is unjustified.
+
+## 2026-12-13 06:15 UTC · Independent row lifts in the multiplicity test for heavy tails
+
+For nonnegative weights the row comparison conditioned on a fixed nonnegative lift $S$ gives $B(u-S)B(v)-B(u+v)$ at positive $u,v$, with $B$ the survival probability. At $u=v\to\infty$ for a Pareto tail the ratio $B(2u)/B(u)$ stays away from zero. Averaging $B(u-S)$ over any independent finite lift gives a limit of zero by dominated convergence. Even if the test factor were unchanged by this lift, the averaged multiplicity would have the wrong sign. Earlier competitors in fact also change.
+
+## 2026-12-13 06:15 UTC · Using the simultaneous spatial modulus at one fixed station pair
+
+For the shifted location of a high weight, (CM14) alone loses $(W/l)^{1/p}$ on an increment of length $l$. In the bracket proof with a prescribed pair the stationary part loses no such factor. But using just the third norm of the maximum kernel at the last failure still costs $A T^{-p/12}$ at second norm, which need not be bounded under (G2) for small $\xi$ and $p$ near four. Use an absolute cost bound of order $T$ plus the separate large-deviation tail on the last event.

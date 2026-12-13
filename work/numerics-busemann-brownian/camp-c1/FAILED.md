@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 06:15 UTC · Using the simultaneous spatial modulus at one fixed station pair
+
+For the shifted location of a high weight, (CM14) alone loses $(W/l)^{1/p}$ on an increment of length $l$. In the bracket proof with a prescribed pair the stationary part loses no such factor. But using just the third norm of the maximum kernel at the last failure still costs $A T^{-p/12}$ at second norm, which need not be bounded under (G2) for small $\xi$ and $p$ near four. Use an absolute cost bound of order $T$ plus the separate large-deviation tail on the last event.
+
+### 2026-12-13 06:15 UTC · Independent row lifts in the multiplicity test for heavy tails
+
+For nonnegative weights the row comparison conditioned on a fixed nonnegative lift $S$ gives $B(u-S)B(v)-B(u+v)$ at positive $u,v$, with $B$ the survival probability. At $u=v\to\infty$ for a Pareto tail the ratio $B(2u)/B(u)$ stays away from zero. Averaging $B(u-S)$ over any independent finite lift gives a limit of zero by dominated convergence. Even if the test factor were unchanged by this lift, the averaged multiplicity would have the wrong sign. Earlier competitors in fact also change.
+
+### 2026-12-13 06:15 UTC · Charging a large mark at the source by small-window coalescence
+
+For an ordinary designated site the additivity test (OA1) can make a branch from two neighboring inputs unlikely. The displaced marks are paid by the width of a price interval at each interface change. Summing the adjacent differences can give the whole oscillation, of order $A$, even if only a small fraction of adjacent pairs have nonzero difference. In (LM8) this allows total area of order $A^2$ at one depth. In a natural band the positive tail estimate (PP1) only gives $T A^2\mathbb P(W>cA)=O(1)$, with no power saving. Ignoring this weighting or multiplying (LM8) by a fixed-site coalescence probability is unjustified.
+
 ### 2026-12-13 05:58 UTC · Suppressing all extreme endpoints by a volume bound before curvature is known
 
 The estimate $m(d,h)\ge c h^2$ in (UM2) allows $TW$ of order $A^6$. The moment assumption alone then gives no vanishing union bound for negative costs above order $A$ at all possible end sites of the lower test in (E6) of 104 when $5<r<6$. If trying to bootstrap $m(d,h)\ge c_1 h^{1+\epsilon}$ by the same method, the old estimate reaches only $A\lesssim c_1^{-1/(1-\epsilon)}$. To make $c_1^{-1}A^{5+\epsilon-r}$ small requires $A\gg c_1^{-1/(r-5-\epsilon)}$ for $0<\epsilon<r-5$. The required start can lie well beyond the range already controlled. This argument does not establish failure of (UM1) or rule out other estimates of the actual volume.

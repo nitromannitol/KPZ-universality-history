@@ -1,0 +1,1 @@
+Author checked under (UM1). The fixed-exterior estimates (E2)–(E3) follow when confinement of the three selected paths is imposed. The other tests have the required frequency with arbitrary power error. Frequency of the confinement condition at selected centers and the main goal remain open. Independent review pending.
