@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 03:42 UTC · One-scale return of all translated list tests in (A6)
+
+Using the finite moment in (FM2) in place of the logarithmic maxima of 102 §3 costs a factor up to $W^{1/p}$ at each of two changes. In the final error $B_T^2/\sqrt a$ with $a\le W^{1/2}$ this bound cannot give decay for $p$ near four. The separate expansion with the cube of the largest velocity in 138 §3 also costs too much. Pursue a dyadic summation of products of block changes and keep the gap average separate from the maximum.
+
+[Attempt record](results/102-seeds/proof.md)
+
+### 2026-12-13 03:39 UTC · Selecting only one favorable shortened interval in the power-tail count
+
+At the parameters in (CM5) there are order $z^2$ shorter intervals and order $z^2$ spatial bins at each. The argument of 96 §5 picking one favorable interval pays $z^4$ choices. With only a third norm for the simultaneous bound and a $z^{-p}$ exceptional estimate for $p$ arbitrarily close to four, this estimate fails to give a summable first moment. Summing the positive parts of the scores with their time scales and dividing by the sum of those scales in (CM12) removes the temporal factor.
+
+[Attempt record](results/161-conditional-motion/proof.md)
+
 ### 2026-12-13 03:19 UTC · Sign of the proposed two-tilt score penalty
 
 I first tried to make the term $t(b(a)-b(e))+(e-a)u_e$ negative by choosing a different tilt $a$ in the upper bound on the score at the second station. For $u_e\simeq-t v(e)$ this term is nonnegative by convexity of $b$. The useful extra separation is instead obtained by requiring the stationary optimizer to the right of the far-tilt optimizer, then testing both output values with the same nearer tilt, whose optimizing origin is farther left.

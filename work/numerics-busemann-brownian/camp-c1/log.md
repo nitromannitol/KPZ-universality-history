@@ -1480,3 +1480,9 @@ I first tried to make the term $t(b(a)-b(e))+(e-a)u_e$ negative by choosing a di
 ## 2026-12-13 03:36 UTC · Conditional higher moments
 
 [160](results/160-four-plus/proof.md), [whole-proof check](results/160-four-plus/whole-proof-check.md), [manifest](checks/whole-proof-160.sha256). Conditional on (UM1) of 139 and only the given weight assumptions, the stationary spatial maximum has a diffusive bound at some order above four. At time of order $k/m(d,z/\sqrt k)$ a positive affine deviation of order $z\sqrt k$ costs $C z^{-4-2\alpha}$ by changing the tilt on excursions and keeping the single large weight term at its own scale. The two affine origins of 158 and an absorption with truncated powers give (FM2).
+
+## 2026-12-13 03:44 UTC · Fixed-cut geometry
+
+[161](results/161-conditional-motion/proof.md), [whole-proof check](results/161-conditional-motion/whole-proof-check.md), [manifest](checks/whole-proof-161.sha256). Under (UM1), finite moments now suffice for characteristic and path bounds above order two, a spatial modulus of the kernel at fixed cuts, strict losses, a moment above one of the three disjoint counts and (CM3)–(CM4). For displacements of order $B W$ and scores above $-BD A$ the count costs $BD^2=z^2$ by adding the positive parts of the scores at subdivision scale $A/D$. The failure bound $Cz^{-p}$ with $p>4$ makes the count summable. (CM13)–(CM14) control simultaneous increments for all seeds in a fixed window.
+
+Two failures in [FAILED.md](FAILED.md). The one-piece count and one-scale translation bound both lose too many powers.
