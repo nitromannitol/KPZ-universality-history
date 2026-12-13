@@ -1,6 +1,55 @@
-# C1 handoff · read the newest live update first
+# C1 handoff · 2026-12-13 16:07 UTC
 
-**Active goal, 2026-12-12 19:55 UTC.** Read the [checkpoint](checkpoint.md) for the new every-law and every-direction requirement and audited partial results. The native goal is active. The following completion concerns only the previous uniform task.
+**Paused at Ahmed's request on 13 December 2026.** The general goal is open. Result [295](results/295-preference-resampling/proof.md) is the last author-checked proof. Independent review is pending. The earlier uniform task is complete. The historical updates below retain their original dates and scopes.
+
+## Open list at the pause
+
+The setting is planar directed vertex LPP with i.i.d. real weights, $\mathbb E|\omega|^r<\infty$ for some $r>5$ and mass at the essential supremum below directed $p_c$. Count the initial vertex and omit the last. Write $f(v)=g(v,1-v)$, $d=f'(v)$, $b(d)=\max_v(f(v)-dv)$ and $\mu=(b(d)+d,b(d))$.
+
+1. **Strict concavity is author checked for this whole class.** See [149](results/149-strict/proof.md) and [check](results/149-strict/whole-proof-check.md).
+2. **The general joint Brownian limit remains open.** At every fixed $0<v<1$ the target is convergence of $(B^d(0,\lfloor nt\rfloor e_j)-\lfloor nt\rfloor\mu_j)/\sqrt n$, $j=1,2$, on $D([0,1],\mathbb R^2)$ with $J_1$, to independent Brownian motions with variance rates $(1-v)D(d)$ and $vD(d)$, where $0<D(d)<\infty$. No counterexample law was obtained.
+3. A complete general proof or disproof and its own whole-proof check in results/ remain due. The earlier [standalone uniform paper](results/92-full/complete.pdf), [whole-proof check](results/92-full/whole-proof-check.md) and [detailed checks](results/92-full/audit/) cover that completed task.
+
+## First unsupported step
+
+Put $Z_k^d=B^d((-k,k),0)-kd$ and $V_d(k)=\mathbb E|Z_k^d|^2$. A sufficient target, for each compact interval of labels and every $k\ge1$, is
+$$
+                         V_d(k)\le C k .
+$$
+Indeed [117, (U2)](results/117-limits/proof.md) gives $V_d(k)-V_d(k-1)=d^2+2q_k^d$, $q_k^d\ge0$ and $q_k^d/k$ nonincreasing. Thus $(k+1)q_k^d\le V_d(k)$, and conversely bounded $q_k^d$ implies the displayed estimate by summation. Chebyshev gives the fixed small tail test (OT1) of [275](results/275-one-tail/proof.md) from that estimate. By 275 even a **single sign** at each length and label suffices. It gives (UM1), a locally uniform $\|Z_k^d\|_p\le C\sqrt k$ for some $p>2$. [253](results/253-one-condition/proof.md) and its [check](results/253-one-condition/whole-proof-check.md) then give the entire Brownian conclusion and positive locally Hölder $b''$. This chain needs no separate doubling or volume hypothesis. An alternative sufficient test is the averaged affine estimate (AA1) of [277](results/277-averaged-affine/proof.md) with $A(w)=\sqrt w$, label radius $w^{-1/2}$, lengths $w$ through $2w-1$ and durations $1$ through $w^2$.
+
+## Latest result and next item if resumed
+
+[295](results/295-preference-resampling/proof.md), [author check](results/295-preference-resampling/whole-proof-check.md), [manifest](checks/whole-proof-295.sha256). At a strict loss of the left maximum, raising weights at sites preferring the right terminal, or unable to reach the left one, preserves a nearby loss at the same price and absolute level. Counting absolute changed sites costs the box area. (AR5) controls lower scores only when every charged site of every candidate path is on that side. Its upper scores apply only to paths avoiding the three paths selected in [291](results/291-loss-paths/proof.md).
+
+**Next if reopened.** Use the shift by one in (SD3) of [285](results/285-spatial-deletion/proof.md) and its stationary version in [290](results/290-fresh-strip/proof.md). First address a right winner through $x$ itself, the station at which the preference changes. Seek an estimate on the contribution of those levels at dyadic gaps $R\le\mathcal M-u\le2R$ that is summable in $R$, uniformly in terminal separation and locally in the slope. This needs control of the history to $x$ under the loss selection. For winners strictly beyond $x$, (LP8) of 291 still leaves distant stations and long initial runs. Reflect for the other gain. The full sum in both orientations at zero lift equals $(V_d(k+1)-V_d(k))/2$ by (FS2), so a uniform bound closes the first step.
+
+**Last attempted comparison.** In [211, (PO4)](results/211-pair-occupation/proof.md) the needed upper bound is $k\alpha\beta-P_k=O(1)$ for the two adjacent slope intervals with gaps bounded below. The first-order inverse level limit supplies only $o(k)$. The final entry in [FAILED.md](FAILED.md) gives bounded stationary example masses with a deficit at least $c\sqrt k$. It tests the inference from spatial counting alone. It does not realize the LPP update. See [log.md](log.md) for the dated attempts.
+
+## Scope of the checked results
+
+* [115](results/115-tail/proof.md) and [117](results/117-limits/proof.md) give one-edge moments of all orders below $r-1$, directional point-to-point limits at every fixed interior direction and the spatial identity. The differentiability input in 117 is [Janjigian, Rassoul-Agha and Seppäläinen, Theorem 2.1, v1](sources/2611.33433v1.pdf). [149](results/149-strict/proof.md) uses the variance bound [148](results/148-variance-log/proof.md) and the general-law lower bound in [138, Theorem 2](results/138-bounded-theorem/proof.md). [153](results/153-spread/proof.md) gives a power rate for prediction and dependence on old inputs.
+* [138, Theorem 1](results/138-bounded-theorem/proof.md) and [check](results/138-bounded-theorem/whole-proof-check.md) give the full conclusion for bounded support. [141, Corollary 2](results/141-one-moment-theorem/proof.md) includes weights admitting a nonnegative translation with submultiplicative survival as in (OM3). [253](results/253-one-condition/proof.md) is conditional for the remaining laws. Earlier [204](results/204-conditional-brownian/proof.md) uses the extra condition (VS1), removed under (UM1) in 253.
+* [287](results/287-stationary-width-rates/proof.md) and [292](results/292-separate-clip/proof.md) bound $\|\max_{|j|\le k}|Z_j^d|\|_p+\sqrt{k q_k^d}$ by $C k^\beta L_B(k)$ for some $p>2$. For an upper tail bounded by $C u^{-q}$ with $q\ge r$, take $\beta=\max(1/2,2/(q-2))$. The factors for $q<6$, $q=6$, $q>6$ are $(\log k)^B$, $\exp(B\sqrt{\log k\log\log k})$, $\exp(B(\log\log k)^2)$ respectively. One may always take $q=r$. The derivative modulus has power $(1-\beta)/(2\beta)$ with the corresponding correction.
+* [293](results/293-negative-interior/proof.md) and [294](results/294-lower-tail-coupling/proof.md) with its [check](results/294-lower-tail-coupling/whole-proof-check.md) improve the spatial and both axis maximal bounds to $C\sqrt k\log^D(2+k)$ under a stretched exponential upper tail, including bounded upper support. For $2<p<r-1$, the supremum of the $p$-norms of differences between the original and clipped stationary cocycles at the same slope is $O(U^{1-r/p})$ over displacements through $\exp(cU^\eta)$ at cutoff $\pm U$. The comparison uses a common affine starting line and telescopes before estimating the two endpoint scores. No cutoff-uniform diffusivity bound follows.
+
+## Where the attempts broke
+
+* In [288](results/288-loss-resampling/proof.md) the total loss measure on a shell is at most $2R^2$. A contributing positive gain forces $h_y-h_{y+1}>R/2-d$ at the first high right station $y$. [289](results/289-off-path-block/proof.md) controls lower deviations to the right of its history. The high weights on that history and the exceptional possibilities in 291 survive. Applying the unrestricted doubling argument of [154](results/154-slope-control/proof.md) to the selected path would exceed the two scopes of (AR5).
+* The fresh strip test (FS5) in 290 only pays for contacts with a fixed positive conditional probability of improvement. The complementary contacts remain unpaid. The time comparison at 14:53 in the log misses an incoming option at the right competitor. A one-site overlap yields zero gains after independent duplication, leaving the original area cost. Fixed relative marks also prevent pointwise cancellation by positive shifts. See the 15:54 entries.
+* A lower clipping error can be priced by the length of one optimizer in (AC3). An upper alteration can attract a different maximizing path, leaving the volume term in (AC4). The gamma bound at the growing cutoff in 294 retains a logarithmic power. Rescaling the proof of [139](results/139-one-moment/proof.md) by a growing factor loses the uniform positive lower test at the strict loss step. The last three entries at 16:05 record the failed deductions.
+
+The proof folders from 93 through 295 each contain a proof, my whole-proof check and status. To verify the saved files run `python3 checks/check-general.py 295` and `sha256sum --check --quiet checks/whole-proof-295.sha256`. These check record integrity. Independent mathematical review is pending. The earlier private workspace snapshots and the older updates are preserved. The live failures file and attempt log are included in the pause archive.
+
+The pause snapshot uses [the base catalog](preservation/C1-20261213-0259UTC.files.sha256) and the changes saved under `preservation/C1-20261213-1607UTC-from-20261213-0259UTC`. See [the preservation script](checks/save-increment.py) for restoration and validation.
+
+The matching [checkpoint](checkpoint.md) includes the previous open list and the running statement.
+
+## Historical record through 15:57 UTC
+
+The dated record below predates the pause. The status above supersedes its instructions to continue.
+
+**Historical goal update, 2026-12-12 19:55 UTC.** Read the [checkpoint](checkpoint.md) for the new every-law and every-direction requirement and audited partial results. At that time the native goal was active. The following completion concerns only the previous uniform task.
 
 **Earlier completion, 2026-12-12 19:22 UTC.** The [standalone uniform paper](results/92-full/complete.pdf), [whole-proof check](results/92-full/whole-proof-check.md), [19 detailed checks](results/92-full/audit/), [distribution archive](results/92-full-20261212-1922UTC.zip) and [digest](results/92-full-20261212-1922UTC.zip.sha256) complete my work on the primary goal. Independent review is pending. Theorem 1.1 gives positive finite variance rates for the independent Brownian limits of both centered axes at each fixed interior direction, including the diagonal. Equation (1.6) gives (AD1) for all positive lengths. The sharper exponents of (B4) and (J1) remain open and are unnecessary for this proof. General i.i.d. laws are next. The [checkpoint](checkpoint.md) takes precedence over all earlier live updates.
 

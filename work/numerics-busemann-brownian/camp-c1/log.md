@@ -2505,3 +2505,7 @@ $$
 This follows by independence and the probability of no replacement over $j$ steps. The deficit is $o(k)$ by dominated convergence and Cesàro averaging, yet at least $c\sqrt k$ by taking $n=\lceil\log_2(2k)\rceil$, since $(1-2^{-n})^j\ge1/2$ for $j\le k$. The two partitions satisfy the spatial inverse calculation and have bounded increments. They have no asserted LPP dynamics or meeting law. In the actual problem the unresolved error comes from optimizing the crossing index using the same two random partitions.
 
 [Attempt record](results/211-pair-occupation/proof.md)
+
+## 2026-12-13 16:07 UTC · Pause at Ahmed's request
+
+Finished checking the obstruction in 211 and recorded the example in FAILED.md. The general goal is paused and open. Strict concavity has its author proof in 149. The general linear spatial variance bound and the Brownian conclusion are unresolved. Result 295 is the last checked proof. [HANDOFF.md](HANDOFF.md) and [checkpoint.md](checkpoint.md) give the first unsupported step, precise proof scopes, failed approaches and the next test if resumed. The preservation increment for this pause is `preservation/C1-20261213-1607UTC-from-20261213-0259UTC.tar.gz` with its catalog and digest.
