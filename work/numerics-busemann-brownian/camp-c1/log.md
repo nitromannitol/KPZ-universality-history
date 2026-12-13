@@ -2276,3 +2276,23 @@ For $n$ extra layers, translating the advanced profile forward by $l\approx nv(d
 I tried to use the disjoint arms from the older price interface and a common near-winning path at the younger interface to gain a power of the score tolerance in (OC4). Even for two disjoint witnesses to one objective, the direct BK bound gives $p(u)^2$ at a fixed threshold $u$. If the full maximum lies in a short bin about $u$, this is not small relative to the bin probability, even when the maximum has a bounded density. Using a threshold selected by the observed maximum is not a BK estimate. In the price test there is additionally a moving station at each depth. I did not obtain a bound on the time spent near the two optima this way.
 
 [Attempt record](results/143-ordinary-contacts/proof.md)
+
+## 2026-12-13 13:46 UTC · Preservation
+
+Verified 2,812 files through 275 against the 02:59 full source and 507 new or changed files in `preservation/C1-20261213-1346UTC-from-20261213-0259UTC.tar.gz`, SHA-256 `92a8421bb2041bca749c2f1895cbc91b28a44843347d61f59134b48e2b820722`.
+
+## 2026-12-13 13:48 UTC · Separation without a bound on the shape derivative
+
+[276](results/276-affine-separation/proof.md), [whole-proof check](results/276-affine-separation/whole-proof-check.md), [manifest](checks/whole-proof-276.sha256). A single length of spatial quantiles for deterministic affine starts forces the maximizing inputs at two nearby slopes to separate by that length with high probability by time $C k(1+hk)^2$. The proof uses disjoint witnesses to pin three heights on a close-pair event, then predictable level crossings and fresh weights.
+
+## 2026-12-13 13:51 UTC · An averaged affine criterion at parabolic duration
+
+[277](results/277-averaged-affine/proof.md), [whole-proof check](results/277-averaged-affine/whole-proof-check.md), [manifest](checks/whole-proof-277.sha256). An averaged affine test implies the stationary moments with a linear dependence on the scale. At square root scale only one fixed quantile averaged over slopes of width $w^{-1/2}$, lengths in $[w,2w)$ and times $1$ to $w^2$ is needed.
+
+## 2026-12-13 13:53 UTC · Summability at the exact selected-edge exponent
+
+[278](results/278-summable-edge/proof.md), [whole-proof check](results/278-summable-edge/whole-proof-check.md), [manifest](checks/whole-proof-278.sha256). The price-selected edge has a summable coefficient at order $r-1$. The recent mass and affine variance increments are at most $CB+a_j T B^{2-r}$ for every $B=2^j$ with $\sum a_j<\infty$, hence uniformly $o(T^{1/(r-1)})$.
+
+## 2026-12-13 13:54 UTC · Endpoint powers and summable dyadic errors
+
+[279](results/279-stationary-endpoint/proof.md), [whole-proof check](results/279-stationary-endpoint/whole-proof-check.md), [manifest](checks/whole-proof-279.sha256). The stationary spatial estimate at exponent $r/(2(r-2))$ now has summable dyadic normalized errors to power $2(r-2)$, and the shape derivative at exponent $(r-4)/(2r)$ to power $r$. Both normalized rates tend to zero.

@@ -10,6 +10,22 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 13:54 UTC
+
+[279](results/279-stationary-endpoint/proof.md), [whole-proof check](results/279-stationary-endpoint/whole-proof-check.md), [manifest](checks/whole-proof-279.sha256). The stationary spatial estimate at exponent $r/(2(r-2))$ now has summable dyadic normalized errors to power $2(r-2)$, and the shape derivative at exponent $(r-4)/(2r)$ to power $r$. Both normalized rates tend to zero. Attack the duration factor in the recent mass bound. Seek a sharper estimate for near-optimal occupation at the moving price interface or a multiscale use of the one-sided gain rather than paying the tail cost on every layer.
+
+## Live update · 2026-12-13 13:53 UTC
+
+[278](results/278-summable-edge/proof.md), [whole-proof check](results/278-summable-edge/whole-proof-check.md), [manifest](checks/whole-proof-278.sha256). The price-selected edge has a summable coefficient at order $r-1$. The recent mass and affine variance increments are at most $CB+a_j T B^{2-r}$ for every $B=2^j$ with $\sum a_j<\infty$, hence uniformly $o(T^{1/(r-1)})$. Use the adjustable scale in (SA2) with 277 to obtain a summable normalized stationary estimate at the precise exponent and revisit the rate required for (AA1).
+
+## Live update · 2026-12-13 13:51 UTC
+
+[277](results/277-averaged-affine/proof.md), [whole-proof check](results/277-averaged-affine/whole-proof-check.md), [manifest](checks/whole-proof-277.sha256). An averaged affine test implies the stationary moments with a linear dependence on the scale. At square root scale only one fixed quantile averaged over slopes of width $w^{-1/2}$, lengths in $[w,2w)$ and times $1$ to $w^2$ is needed. Remove the losses in the selected-edge and recent area bounds in 155–156, transfer to the exact endpoint via (AA3), then attack the square root version of (AA1).
+
+## Live update · 2026-12-13 13:48 UTC
+
+[276](results/276-affine-separation/proof.md), [whole-proof check](results/276-affine-separation/whole-proof-check.md), [manifest](checks/whole-proof-276.sha256). A single length of spatial quantiles for deterministic affine starts forces the maximizing inputs at two nearby slopes to separate by that length with high probability by time $C k(1+hk)^2$. The proof uses disjoint witnesses to pin three heights on a close-pair event, then predictable level crossings and fresh weights. Transfer (AS2) to (OT1) and to variable scales by testing two tilted affine starts and absorbing the cost of a longer stationary increment. Seek better rates on the affine test.
+
 ## Live update · 2026-12-13 13:22 UTC
 
 [275](results/275-one-tail/proof.md), [whole-proof check](results/275-one-tail/whole-proof-check.md), [manifest](checks/whole-proof-275.sha256). It suffices to bound one fixed one-sided quantile of a single centered increment in square root units. The sign can vary with length and label. No maximum, moment, or geometric condition remains in this test. The general estimate (OT2) is linear in a scale with growth powers between $1/2$ and $5/6$. Attack (OT1) directly and derive necessary properties of a sequence violating it. Explore propagation in the slope coupling and bounds for the actual displaced masses using the new quantitative moment estimates.
