@@ -2026,3 +2026,29 @@ For an age $T$ with $W_T\gg k$, applying 231 on a window of width $L W_T$ to a t
 ## 2026-12-13 10:45 UTC · Larger durations through an unrevealed time interval
 
 [241](results/241-slab-baseline/proof.md), [whole-proof check](results/241-slab-baseline/whole-proof-check.md), [manifest](checks/whole-proof-241.sha256). Uniform upper estimates with a diameter penalty and lower ordinary links extend to every duration in (BL1) with a loss $M^\delta$ for each fixed $\delta>0$. They hold for polynomially many in $M$ prescribed redraws and allow the time interval of the hidden box.
+
+## 2026-12-13 10:47 UTC · An arbitrary displaced pair can spoil strict order of two comparing steps
+
+For the universal side comparison in 242 I initially used meeting at every order exchange. At the changed layer the two marked children share the same two predecessors. The two crossing assignments can therefore reverse order without sharing a vertex. I now choose the trial farther from the marks out of two separated trial lines on each side, so every possible crossing near it has the ordinary or translated step rule.
+
+[Attempt record](results/242-global-locality/proof.md)
+
+## 2026-12-13 10:47 UTC · Confinement including arbitrary changes
+
+[242](results/242-global-locality/proof.md), [whole-proof check](results/242-global-locality/whole-proof-check.md), [manifest](checks/whole-proof-242.sha256). For every bounded layer option in the relevant age range, all maximizing paths into the terminal window stay in the prescribed larger window. After arbitrary further changes in the interior, maximizing paths between contacts still cannot travel outside the larger strip. The barrier chooses a trial avoiding the doubled parent transition.
+
+## 2026-12-13 10:51 UTC · Frequent confinement and control from arbitrary origins
+
+[243](results/243-local-comparisons/proof.md), [whole-proof check](results/243-local-comparisons/whole-proof-check.md), [manifest](checks/whole-proof-243.sha256). The three arms at the actual center satisfy the needed fixed-width confinement and upper report tests except on any small fraction of the shorter band. At all candidate origins a factor $M^\epsilon$ suffices at every level for each fixed $\epsilon>0$. Both conclusions use $M=\log_2 k$ under the hypotheses of 241.
+
+## 2026-12-13 10:53 UTC · Comparing a changed layer and different box fillings
+
+[244](results/244-window-bridge/proof.md), [whole-proof check](results/244-window-bridge/whole-proof-check.md), [manifest](checks/whole-proof-244.sha256). Changing a layer of the allowed age and with bounded marks costs at most $\sqrt k M^{-\beta_*}$ simultaneously on $|j|\le k M^{\eta/2}$. Two admissible ordinary fillings of the same report also give terminal heights within $\sqrt k M^{-\xi b/4}$. These comparisons omit common endpoint weights and then restore them unchanged.
+
+## 2026-12-13 10:55 UTC · Fixed-cost report tests with negative single sites retained
+
+[245](results/245-report-slabs/proof.md), [whole-proof check](results/245-report-slabs/whole-proof-check.md), [manifest](checks/whole-proof-245.sha256). The fixed score tests of 196 are available on the shorter band, using the endpoint convention of 222. Upper estimates and lower links hold for every option and at arbitrary cut times, except on a small fraction of levels, also with high conditional probability on redraw. Single large negative weights are retained.
+
+## 2026-12-13 10:55 UTC · Preservation through 245
+
+Verified preservation/C1-20261213-1055UTC-from-20261213-0259UTC.tar.gz against the full base with 2690 files including 385 new or changed. SHA-256 67514ca48a44a5a21396edc577a66dc67c56d9184404755fc9bc79d49fcdb581.

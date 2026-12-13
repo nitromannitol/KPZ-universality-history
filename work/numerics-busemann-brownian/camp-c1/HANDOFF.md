@@ -10,6 +10,22 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 10:55 UTC
+
+[245](results/245-report-slabs/proof.md), [whole-proof check](results/245-report-slabs/whole-proof-check.md), [manifest](checks/whole-proof-245.sha256). The fixed score tests of 196 are available on the shorter band, using the endpoint convention of 222. Upper estimates and lower links hold for every option and at arbitrary cut times, except on a small fraction of levels, also with high conditional probability on redraw. Single large negative weights are retained. Prove the corresponding old prices and contact inequalities with an explicit correction for any low endpoint. Audit 199 and 201 for all uses of endpoint charges and price brackets, and 197 and 200 for the shorter band. Then use the comparison at the radii of 232 and move to (VD1).
+
+## Live update · 2026-12-13 10:53 UTC
+
+[244](results/244-window-bridge/proof.md), [whole-proof check](results/244-window-bridge/whole-proof-check.md), [manifest](checks/whole-proof-244.sha256). Changing a layer of the allowed age and with bounded marks costs at most $\sqrt k M^{-\beta_*}$ simultaneously on $|j|\le k M^{\eta/2}$. Two admissible ordinary fillings of the same report also give terminal heights within $\sqrt k M^{-\xi b/4}$. These comparisons omit common endpoint weights and then restore them unchanged. Establish the fixed-cost connection and upper score tests of 196 on the shorter bands with arbitrary negative single sites. Use them with 243 and 244 for report prices, the fresh bracket, and aligned overlap, then prove the curvature ratios and continue to (VD1).
+
+## Live update · 2026-12-13 10:51 UTC
+
+[243](results/243-local-comparisons/proof.md), [whole-proof check](results/243-local-comparisons/whole-proof-check.md), [manifest](checks/whole-proof-243.sha256). The three arms at the actual center satisfy the needed fixed-width confinement and upper report tests except on any small fraction of the shorter band. At all candidate origins a factor $M^\epsilon$ suffices at every level for each fixed $\epsilon>0$. Both conclusions use $M=\log_2 k$ under the hypotheses of 241. Use a local connection across each changed transition to compare the full terminal window, and similarly compare two fillings of the first report. Establish the fixed-constant slab tests at most levels and adapt the fresh report comparison. Then use the good scales of 232 for curvature and continue toward (VD1).
+
+## Live update · 2026-12-13 10:47 UTC
+
+[242](results/242-global-locality/proof.md), [whole-proof check](results/242-global-locality/whole-proof-check.md), [manifest](checks/whole-proof-242.sha256). For every bounded layer option in the relevant age range, all maximizing paths into the terminal window stay in the prescribed larger window. After arbitrary further changes in the interior, maximizing paths between contacts still cannot travel outside the larger strip. The barrier chooses a trial avoiding the doubled parent transition. Obtain confinement near any possible origin by the side comparisons of 216 and the tail estimates of 236, paying for distant tests once. Replace the part of each maximizing path around the altered step to compare outputs. Then adapt the report tests using 241 and 242.
+
 ## Live update · 2026-12-13 10:45 UTC
 
 [241](results/241-slab-baseline/proof.md), [whole-proof check](results/241-slab-baseline/whole-proof-check.md), [manifest](checks/whole-proof-241.sha256). Uniform upper estimates with a diameter penalty and lower ordinary links extend to every duration in (BL1) with a loss $M^\delta$ for each fixed $\delta>0$. They hold for polynomially many in $M$ prescribed redraws and allow the time interval of the hidden box. Obtain uniform confinement of terminal candidates and a common bound for the output change under all layer options. Use transverse side tests for (EU1) and exterior barriers, then adapt the fresh report proof to the shorter bands. (VD1) remains open.

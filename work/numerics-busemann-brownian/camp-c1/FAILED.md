@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 10:47 UTC · An arbitrary displaced pair can spoil strict order of two comparing steps
+
+For the universal side comparison in 242 I initially used meeting at every order exchange. At the changed layer the two marked children share the same two predecessors. The two crossing assignments can therefore reverse order without sharing a vertex. I now choose the trial farther from the marks out of two separated trial lines on each side, so every possible crossing near it has the ordinary or translated step rule.
+
+[Attempt record](results/242-global-locality/proof.md)
+
 ### 2026-12-13 10:32 UTC · The width factor in a direct use of (LT1) for old sources
 
 For an age $T$ with $W_T\gg k$, applying 231 on a window of width $L W_T$ to a threshold $L^a A_T$ gives a second-moment term of order $(W_T/k)L^{1-a(2+\alpha)}$ using (PP1). It need not be small at the small power $L=(W_T/k)^\delta$ allowed by (OA1). The loss comes from treating the responses at all replacement positions as large. The ordered response estimate in 236 removes this factor.

@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 10:45 UTC
+# C1 checkpoint · 2026-12-13 10:55 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** Prove (VD1), equivalently (UM1), unconditionally. With it, the possible zero-curvature labels of [207](results/207-regular-labels/proof.md) still need attention at $5<r<6$ outside the improvement in 212.
 
-**Latest.** [241](results/241-slab-baseline/proof.md), [whole-proof check](results/241-slab-baseline/whole-proof-check.md), [manifest](checks/whole-proof-241.sha256). Uniform upper estimates with a diameter penalty and lower ordinary links extend to every duration in (BL1) with a loss $M^\delta$ for each fixed $\delta>0$. They hold for polynomially many in $M$ prescribed redraws and allow the time interval of the hidden box.
+**Latest.** [245](results/245-report-slabs/proof.md), [whole-proof check](results/245-report-slabs/whole-proof-check.md), [manifest](checks/whole-proof-245.sha256). The fixed score tests of 196 are available on the shorter band, using the endpoint convention of 222. Upper estimates and lower links hold for every option and at arbitrary cut times, except on a small fraction of levels, also with high conditional probability on redraw. Single large negative weights are retained.
 
-**Next.** Obtain uniform confinement of terminal candidates and a common bound for the output change under all layer options. Use transverse side tests for (EU1) and exterior barriers, then adapt the fresh report proof to the shorter bands. (VD1) remains open.
+**Next.** Prove the corresponding old prices and contact inequalities with an explicit correction for any low endpoint. Audit 199 and 201 for all uses of endpoint charges and price brackets, and 197 and 200 for the shorter band. Then use the comparison at the radii of 232 and move to (VD1).
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,14 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[244](results/244-window-bridge/proof.md), [whole-proof check](results/244-window-bridge/whole-proof-check.md), [manifest](checks/whole-proof-244.sha256). Changing a layer of the allowed age and with bounded marks costs at most $\sqrt k M^{-\beta_*}$ simultaneously on $|j|\le k M^{\eta/2}$. Two admissible ordinary fillings of the same report also give terminal heights within $\sqrt k M^{-\xi b/4}$. These comparisons omit common endpoint weights and then restore them unchanged.
+
+[243](results/243-local-comparisons/proof.md), [whole-proof check](results/243-local-comparisons/whole-proof-check.md), [manifest](checks/whole-proof-243.sha256). The three arms at the actual center satisfy the needed fixed-width confinement and upper report tests except on any small fraction of the shorter band. At all candidate origins a factor $M^\epsilon$ suffices at every level for each fixed $\epsilon>0$. Both conclusions use $M=\log_2 k$ under the hypotheses of 241.
+
+[242](results/242-global-locality/proof.md), [whole-proof check](results/242-global-locality/whole-proof-check.md), [manifest](checks/whole-proof-242.sha256). For every bounded layer option in the relevant age range, all maximizing paths into the terminal window stay in the prescribed larger window. After arbitrary further changes in the interior, maximizing paths between contacts still cannot travel outside the larger strip. The barrier chooses a trial avoiding the doubled parent transition.
+
+[241](results/241-slab-baseline/proof.md), [whole-proof check](results/241-slab-baseline/whole-proof-check.md), [manifest](checks/whole-proof-241.sha256). Uniform upper estimates with a diameter penalty and lower ordinary links extend to every duration in (BL1) with a loss $M^\delta$ for each fixed $\delta>0$. They hold for polynomially many in $M$ prescribed redraws and allow the time interval of the hidden box.
 
 [240](results/240-short-pieces/proof.md), [whole-proof check](results/240-short-pieces/whole-proof-check.md), [manifest](checks/whole-proof-240.sha256). On the selected scales, all pieces of length up to $8 h_0$ have small upper scores with a diameter penalty, even with one layer option, and ordinary links at length comparable to $h_0$ have small lower costs with the endpoint penalty. Here $h_0$ is a fixed sufficiently large logarithmic factor below $t_*$. The checks include simultaneous use for the redraws.
 
