@@ -4,6 +4,10 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 04:47 UTC · Counting a straight run just once for the deletion of a layer
+
+I first tried to charge the excess for each deleted horizontal step to a following vertical run up to the next horizontal step. For sites $z+e_1,z+e_2$ the comparison instead bounds the vertical edge out of $z+e_1$ by following the horizontal steps until the next vertical one. Many deleted layers can therefore use the same large weight. The bound from summing one untruncated run cost at every step with a bad-box probability $L^{2-r}$ would require $p+1<r/2$ after a chain count. I will also use a comparison before the deleted step. These two detours use disjoint portions of the run.
+
 ### 2026-12-13 04:38 UTC · Using the original annular union in 104 with only a polynomial tail
 
 In (E5) and the construction of (E6) a failure in annulus $p$ may spoil $O(U_p)$ successive levels. With the stretched exponential comparison in 104, $U_p$ has exponential moments at every order. (CM1) and (PP2) alone only give a fixed power for a large multiplier, hence at best a fixed exponential rate for its logarithm. Increasing the cutoff cannot manufacture the required exponential moments at arbitrary order. An extreme site close to the candidate center can affect many nested boxes. The union over all polynomially many centers, including the displaced sum, does not follow. The $O(\log n)$ simultaneous one-edge estimates used for (N4) also lack that justification.

@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 04:49 UTC
+
+[173](results/173-deletion/proof.md), [whole-proof check](results/173-deletion/whole-proof-check.md), [manifest](checks/whole-proof-173.sha256). In the full class (DL1) bounds the cost of deleting a single layer in every moment below $r/2$, averaged over the depth, both in stationarity and from an affine line at a fixed total duration. Two detours use disjoint parts of a horizontal run. This removes the growing old-end cost in stationary (Y8) of 156 at some duration in each dyadic range. It leaves (Y5) open for all ages. Attack the large positive gains in 150 and 156, using the two detours and averaging over terminal pairs where helpful. For conditional (UM1), address adaptive heavy weights in 104 and 107 then carry out 108–114.
+
 ## Live update · 2026-12-13 04:34 UTC
 
 [172](results/172-routes/proof.md), [whole-proof check](results/172-routes/whole-proof-check.md), [manifest](checks/whole-proof-172.sha256). Under (UM1), Lemma 1 gives conditional connections on a fresh region for an entire family of disjoint intervals and Theorem 2 gives the two prescribed routes with almost linear interval lower probability. The general constant $K_N$ in (CR1) may depend on $N$. The loss for a switch is obtained separately. The choices in 109 allow this since $F_0$ is fixed afterwards. Handle the multiscale histories and reports of 104 and 107. Identify which old/displaced comparison bounds require a new argument under finite moments, then carry 108–114 through and address (UM1).

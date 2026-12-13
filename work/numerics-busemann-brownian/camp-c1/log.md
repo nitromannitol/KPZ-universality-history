@@ -1552,3 +1552,11 @@ The direct (T3) and a sum of errors as in 106 are unsupported under (PP2). Logge
 ## 2026-12-13 04:38 UTC · Verification and the annular gap
 
 [Preservation delta](preservation/C1-20261213-0435UTC-from-20261213-0259UTC.tar.gz) and base at 02:59 together verified 2,388 files, 82 new or changed, by checks/save-increment.py. The direct substitution of the polynomial tails in 104 fails at the union over random center locations. See FAILED.md.
+
+## 2026-12-13 04:47 UTC · Deleting an internal layer
+
+The proposed single run count had the wrong orientation and can repeat one extreme weight, recorded in FAILED.md. I will compare the two possible detours and count the occurrence of two large weights in the same narrow strip. The target is a uniform averaged moment of the change at the old end of (Y8).
+
+## 2026-12-13 04:49 UTC · An averaged layer cost
+
+[173](results/173-deletion/proof.md), [whole-proof check](results/173-deletion/whole-proof-check.md), [manifest](checks/whole-proof-173.sha256). In the full class (DL1) bounds the cost of deleting a single layer in every moment below $r/2$, averaged over the depth, both in stationarity and from an affine line at a fixed total duration. Two detours use disjoint parts of a horizontal run. This removes the growing old-end cost in stationary (Y8) of 156 at some duration in each dyadic range. It leaves (Y5) open for all ages.
