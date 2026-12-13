@@ -10,6 +10,18 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 12:24 UTC
+
+[261](results/261-maximum-criterion/proof.md), [whole-proof check](results/261-maximum-criterion/whole-proof-check.md), [manifest](checks/whole-proof-261.sha256). The first-moment assertions (MX1) and (MX16) are each equivalent to (UM1). In (MX16) take $U=H^d+G^{d+h}$, the independent past and future at one cut with mean gradient $-h$. It suffices to bound $h\mathbb E\sup_{j\ge0}(U_j-U_0)$ locally. The implication uses 259–260 and an upgrade of weak second moments in 215. Study the record levels of (MX15), the queue along a column and the mean of $Q$ in (MX16). Seek further reductions to bounded quantiles or first moments at a fixed length.
+
+## Live update · 2026-12-13 12:23 UTC
+
+[260](results/260-doubling-maximum/proof.md), [whole-proof check](results/260-doubling-maximum/whole-proof-check.md), [manifest](checks/whole-proof-260.sha256). The first-moment upper maximum (MX1) implies doubling. Exchanging a crossing with a path from a fixed grid puts both path comparisons at the same start. Summing the bounded count of positive gains over a fixed number of slabs handles rare negative errors without higher moments. Complete the equivalence of (MX1) and (UM1) via the weak second-moment version of 215. Then study the height difference with an independent future at shifted slope and its record paths.
+
+## Live update · 2026-12-13 12:20 UTC
+
+[259](results/259-one-sided-maximum/proof.md), [whole-proof check](results/259-one-sided-maximum/whole-proof-check.md), [manifest](checks/whole-proof-259.sha256). From (MX1), the bound $C/s$ for one expected upper spatial maximum with linear penalty $s$, I get (MX2) and the positive ordinary passage bound (MX3) without assuming doubling. Wide bins make the first-moment estimate sufficient for the sum of crossing tests. Prove doubling from (MX1) by path exchange near deterministic centers, then upgrade the weak second moment to (UM1). Relate (MX1) to a maximum for past and future profiles with different slopes and study its level paths.
+
 ## Live update · 2026-12-13 12:06 UTC
 
 [258](results/258-spatial-tests/proof.md), [whole-proof check](results/258-spatial-tests/whole-proof-check.md), [manifest](checks/whole-proof-258.sha256). A finite-window mixture satisfies the spatial integral formula at slope zero, even with the interval representation for its masses, and linear variance. Its normalized maximum fails tightness and its normalized endpoint moments above two diverge. This tests only the stated spatial data and gives no LPP counterexample. Use the growth recursion and multi-slope information in 255–257 to control the spatial moments, spread or doubling required by 215. In particular seek absolute displacement bounds and price occupation estimates.

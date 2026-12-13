@@ -2152,3 +2152,19 @@ The mixture in 258 meets the positive integral formula at zero slope and the int
 ## 2026-12-13 12:06 UTC · Testing the scope of signed spatial identities
 
 [258](results/258-spatial-tests/proof.md), [whole-proof check](results/258-spatial-tests/whole-proof-check.md), [manifest](checks/whole-proof-258.sha256). A finite-window mixture satisfies the spatial integral formula at slope zero, even with the interval representation for its masses, and linear variance. Its normalized maximum fails tightness and its normalized endpoint moments above two diverge. This tests only the stated spatial data and gives no LPP counterexample.
+
+## 2026-12-13 12:20 UTC · First moment of a one-sided spatial maximum before doubling
+
+[259](results/259-one-sided-maximum/proof.md), [whole-proof check](results/259-one-sided-maximum/whole-proof-check.md), [manifest](checks/whole-proof-259.sha256). From (MX1), the bound $C/s$ for one expected upper spatial maximum with linear penalty $s$, I get (MX2) and the positive ordinary passage bound (MX3) without assuming doubling. Wide bins make the first-moment estimate sufficient for the sum of crossing tests.
+
+## 2026-12-13 12:22 UTC · Discarding rare negative conditional height errors in the first-moment strict-loss argument
+
+A bound on the first absolute moment in (MX2) does not imply that the negative part has vanishing expectation on failure of a near-zero path test of probability tending to one. For example a value $-n$ with probability $1/n$ keeps unit cost. In the proof of 260 I will repeat the height test at deterministic centers and sum only bounded gains on the event of simultaneous success for a fixed number of slabs, before increasing that number.
+
+## 2026-12-13 12:23 UTC · Doubling from the one-sided first moment
+
+[260](results/260-doubling-maximum/proof.md), [whole-proof check](results/260-doubling-maximum/whole-proof-check.md), [manifest](checks/whole-proof-260.sha256). The first-moment upper maximum (MX1) implies doubling. Exchanging a crossing with a path from a fixed grid puts both path comparisons at the same start. Summing the bounded count of positive gains over a fixed number of slabs handles rare negative errors without higher moments.
+
+## 2026-12-13 12:24 UTC · A first-moment problem equivalent to the spatial moment hypothesis
+
+[261](results/261-maximum-criterion/proof.md), [whole-proof check](results/261-maximum-criterion/whole-proof-check.md), [manifest](checks/whole-proof-261.sha256). The first-moment assertions (MX1) and (MX16) are each equivalent to (UM1). In (MX16) take $U=H^d+G^{d+h}$, the independent past and future at one cut with mean gradient $-h$. It suffices to bound $h\mathbb E\sup_{j\ge0}(U_j-U_0)$ locally. The implication uses 259–260 and an upgrade of weak second moments in 215.
