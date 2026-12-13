@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 14:02 UTC · Using the centered spacetime determinant alone to bound the mean workload
+
+Write $a=dH$, $b=-dG$, $A=\mathbb E a$, $B=\mathbb E b$ in the notation of 262. I tried to bound $(A\wedge B)\mathbb E Q$ by estimating the mixed centered term $\mathbb E[Q(a-A)\wedge(b-B)]$ under dyadic coarsening. Even granting bounded errors in $\mathbb E[Q a\wedge b]$ and $\mathbb E[Q(a-b)]$ from the record relation, the centered expression is then $-(\mathbb E[Q a]-A\mathbb E Q)\wedge(B-A)$ up to those errors. The term with $\mathbb E Q$ cancels exactly against the linear terms. A norm estimate on this determinant would control a component of the covariance multiplied by the small tilt, leaving (RL5) open.
+
+[Attempt record](results/262-record-levels/proof.md)
+
 ### 2026-12-13 13:36 UTC · Two near contacts at different depths and a disjoint occurrence bound
 
 I tried to use the disjoint arms from the older price interface and a common near-winning path at the younger interface to gain a power of the score tolerance in (OC4). Even for two disjoint witnesses to one objective, the direct BK bound gives $p(u)^2$ at a fixed threshold $u$. If the full maximum lies in a short bin about $u$, this is not small relative to the bin probability, even when the maximum has a bounded density. Using a threshold selected by the observed maximum is not a BK estimate. In the price test there is additionally a moving station at each depth. I did not obtain a bound on the time spent near the two optima this way.

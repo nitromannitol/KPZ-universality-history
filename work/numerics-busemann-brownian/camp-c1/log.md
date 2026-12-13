@@ -2296,3 +2296,9 @@ Verified 2,812 files through 275 against the 02:59 full source and 507 new or ch
 ## 2026-12-13 13:54 UTC · Endpoint powers and summable dyadic errors
 
 [279](results/279-stationary-endpoint/proof.md), [whole-proof check](results/279-stationary-endpoint/whole-proof-check.md), [manifest](checks/whole-proof-279.sha256). The stationary spatial estimate at exponent $r/(2(r-2))$ now has summable dyadic normalized errors to power $2(r-2)$, and the shape derivative at exponent $(r-4)/(2r)$ to power $r$. Both normalized rates tend to zero.
+
+## 2026-12-13 14:02 UTC · Using the centered spacetime determinant alone to bound the mean workload
+
+Write $a=dH$, $b=-dG$, $A=\mathbb E a$, $B=\mathbb E b$ in the notation of 262. I tried to bound $(A\wedge B)\mathbb E Q$ by estimating the mixed centered term $\mathbb E[Q(a-A)\wedge(b-B)]$ under dyadic coarsening. Even granting bounded errors in $\mathbb E[Q a\wedge b]$ and $\mathbb E[Q(a-b)]$ from the record relation, the centered expression is then $-(\mathbb E[Q a]-A\mathbb E Q)\wedge(B-A)$ up to those errors. The term with $\mathbb E Q$ cancels exactly against the linear terms. A norm estimate on this determinant would control a component of the covariance multiplied by the small tilt, leaving (RL5) open.
+
+[Attempt record](results/262-record-levels/proof.md)
