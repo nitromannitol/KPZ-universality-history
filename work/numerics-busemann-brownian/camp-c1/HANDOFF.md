@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 07:28 UTC
+
+[207](results/207-regular-labels/proof.md), [whole-proof check](results/207-regular-labels/whole-proof-check.md), [manifest](checks/whole-proof-207.sha256). Under (UM1) alone, $b$ is locally $C^{2,\eta}$ and the full Brownian theorem holds off the labels where $b''=0$. Their image in direction coordinates has dimension at most $1/(r-4)$ and is empty when $r>6$. A single sufficiently small passing radius in (SR1) excludes its label from the exceptional set. Attack (UM1) and the possible zero-curvature labels. At those labels (RL2) and (PP1) of 145 force a very specific relation between the positive tail and the spread. Test whether a localization at weaker-than-power errors or clipping just one tail excludes it.
+
+## Live update · 2026-12-13 07:27 UTC
+
+[206](results/206-single-radius/proof.md), [whole-proof check](results/206-single-radius/whole-proof-check.md), [manifest](checks/whole-proof-206.sha256). Under (UM1), a single instance of $m(d,h)\ge h^{r-4-\delta}$ gives a power comparison of the symmetric second differences over $[h/4,4h]$. This uses no limiting diffusivity as input. Convert the comparison into a bound for $m(d,h/2)$ by convexity and iterate. Describe the possible exceptional set and check Brownian convergence for all remaining directions under (UM1).
+
 ## Live update · 2026-12-13 07:10 UTC
 
 [205](results/205-local-drift/proof.md), [whole-proof check](results/205-local-drift/whole-proof-check.md), [manifest](checks/whole-proof-205.sha256). (LD1) gives positive Hölder curvature of $b$ and $m(d,h)\asymp h$ locally under (CB1). The derivative bound sums changes of the Brownian optimizer over doubling windows. This works with the finite-order tails. Return to the spatial upper bound and the volume bound. Identify what can be obtained by reducing the mass of one large vertex using successive length or cutoff scales, including a possible bootstrap from the bounded-law conclusions.

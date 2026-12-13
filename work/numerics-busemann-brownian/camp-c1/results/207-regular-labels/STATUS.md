@@ -1,0 +1,1 @@
+Author checked under (UM1) alone on an open set. The joint Brownian theorem holds there except possibly on a set of directions of Hausdorff dimension at most $1/(r-4)$. The exceptional labels are zeros of the locally Hölder $b''$. Independent review pending.

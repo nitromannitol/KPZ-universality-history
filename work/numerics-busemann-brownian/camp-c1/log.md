@@ -1772,3 +1772,11 @@ In (F8) the stationary profile tail now bounds the loss of restricting starting 
 ## 2026-12-13 07:23 UTC · Centering the seam by the full preceding vertical increment and imposing a one-step convex order
 
 Subtracting $N_x=H_x(1)-H_x(0)$ in the advanced half when expanding one more layer cancels the central branch discrepancy in (EL7). For the comparison at the next seam this exposes a comparison between $X=P_i(t)-N_i(t)$ and $Y=P_i(t-1)-N_i(t)$ at a single neighbor, where $P_i(t)=H_{i+1}(t+1)-H_i(t)$ and $N_i(t)=H_i(t+1)-H_i(t)$. They need not be ordered by the local algebra. In fact $P_i(t)=P_i(t-1)-\min(P_i(t-1),N_i(t-1))+W_{i+1}(t+1)$, so even the difference of stationary second moments is twice a covariance with the removed minimum. Fresh noise alone does not determine this covariance. The finite-ring [diagnostic](checks/seam-gauge.py) at slope zero gives negative differences for uniform weights and positive ones for a Pareto exponent of 5.1, also for the call at 0.5 in [the output](checks/seam-gauge.txt). These numerical results do not disprove the infinite-volume order. I have no valid uniform sign to justify the proposed step.
+
+## 2026-12-13 07:27 UTC · Second difference comparison from one spread estimate
+
+[206](results/206-single-radius/proof.md), [whole-proof check](results/206-single-radius/whole-proof-check.md), [manifest](checks/whole-proof-206.sha256). Under (UM1), a single instance of $m(d,h)\ge h^{r-4-\delta}$ gives a power comparison of the symmetric second differences over $[h/4,4h]$. This uses no limiting diffusivity as input.
+
+## 2026-12-13 07:28 UTC · Propagation from one radius and the exceptional directions under (UM1)
+
+[207](results/207-regular-labels/proof.md), [whole-proof check](results/207-regular-labels/whole-proof-check.md), [manifest](checks/whole-proof-207.sha256). Under (UM1) alone, $b$ is locally $C^{2,\eta}$ and the full Brownian theorem holds off the labels where $b''=0$. Their image in direction coordinates has dimension at most $1/(r-4)$ and is empty when $r>6$. A single sufficiently small passing radius in (SR1) excludes its label from the exceptional set.
