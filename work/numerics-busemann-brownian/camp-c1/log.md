@@ -1326,3 +1326,19 @@ The handoff passed the execution wrapper's size limit for the command carrying a
 ## 2026-12-13 00:50 UTC · Reversing both time orders
 
 [136](results/136-reversed-time/proof.md) and [my check](results/136-reversed-time/whole-proof-check.md) with [manifest](checks/whole-proof-136.sha256). The increasing order for the vertical displacement pairs the two consecutive one-coordinate moves through a conditional primitive. This gives the positive planar area (R4) for either direction of a height change. Splitting into squares of the height and relative mark values gives (R11), with area independent of the other integer thresholds within each square. The three shifted inequalities give a positive coefficient whenever the lattice brackets the maximum shape strictly. This gives the full conclusion for two points at every subcritical upper probability. I checked all three ordinary inputs of 129, the dependence on the remaining argument and the finite calculation in 136. This is progress on the full goal. General zero slope and the unbounded upper estimate remain open.
+
+## 2026-12-13 00:57 UTC · A backward selection of independent weights
+
+Draft [137](results/137-insertion/proof.md). At a fixed price for the right terminal list, (I2) scans independent weights according to which list an optimal continuation prefers. The cut maximum loses exactly one candidate between times. Mapping a path from a right-preferring seed to the left list inserts a new independent weight. I predict that in an exact finite check the assignments never conflict, every observed change in (I3) matches (I4), and every right-preferring seed has the insertion lower bound. The single-seed integral inequality should hold in direct finite sums, including a zero gap with ties. I am also checking the analytic passage to stationarity, including its shape error and averaging.
+
+## 2026-12-13 00:59 UTC · Insertion lower bound
+
+[137](results/137-insertion/proof.md) with [my check](results/137-insertion/whole-proof-check.md) and [manifest](checks/whole-proof-137.sha256). In the finite check 16000 selected arrays, 7170 insertions and all seven direct finite sums passed. Analytically the price coordinate has unit Jacobian, and the range of common heights is the decrease in a scalar maximum at the selected cut. A single-seed competitor supplies an independent weight. Averaging over shrinking linear neighborhoods of a seed direction, exchange with two separated supporting labels and truncation give (I6) for all laws. I am applying this to replace (R15) at the zero slope.
+
+## 2026-12-13 01:03 UTC · All bounded weights
+
+[138](results/138-bounded-theorem/proof.md) with [my whole-proof check](results/138-bounded-theorem/whole-proof-check.md) and [manifest](checks/whole-proof-138.sha256). For real bounded laws the shifted velocities at zero have both means zero. The independent insertion in 137 contributes a strictly positive coefficient to the limiting derivative term. I checked all three hypotheses of 129, including smoothing the actual list maxima and the uniform exponent for the fresh slab, and the remaining implications through 114 and 116. For the full moment class the bounded-test calculation still works, giving (B11) by uniform integrability of just the hypothesized small sign. The verified archive through 137 is preservation/C1-20261213-0059UTC.tar.gz, 2247 files, SHA-256 f1ecd59ef186e6dbb0ff83ff8911970b6470f2c628104b3a1a0f71583f5548ed.
+
+## 2026-12-13 01:04 UTC · Upper time comparison
+
+The finite shift averaging attempt fails for real Pareto weights. At $a=w=R$ in (LM10), $w=v-a-s$, any fixed signed combination summing to one leaves $(1+o(1))S(2R)>0$, the wrong sign. I am trying to use the dual description to control the rare positive region over many successive ages.

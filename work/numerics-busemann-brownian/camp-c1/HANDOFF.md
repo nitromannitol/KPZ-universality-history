@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 01:03 UTC
+
+[138](results/138-bounded-theorem/proof.md) and [my whole-proof check](results/138-bounded-theorem/whole-proof-check.md) give the full conclusion for **every bounded law** below critical top mass, including zero slope, with $D(0)\ge\mathbb E[((W-b(0))^+)^2]$. For every law of the full moment class (B11) gives two-sided excesses at diffusive scale, and (B10) bounds the variance rate from below in the limit inferior. [Manifest](checks/whole-proof-138.sha256). Seek a uniform diffusive upper estimate for the unbounded laws. Use the insertion construction or its analogue for the spatial upper terms, recheck the known upper hypotheses, and seek thresholds compatible with the finite moment above five.
+
+## Live update · 2026-12-13 00:59 UTC
+
+[137](results/137-insertion/proof.md) and [my check](results/137-insertion/whole-proof-check.md) give the finite-seed insertion bound (I1) and stationary (I6) for **real weights**, including the full class of 117 for the stationary version. Conditional on the new ordinary array the mapped path uses a fresh weight at its unique change of preferred list. For smooth tests (I9) gives the limiting coefficient $\mathbb E[((W+s)^+)^2]$, strictly positive at $s=-b(0)$. [Manifest](checks/whole-proof-137.sha256). Apply (I1), (I6), (I9) to all three inputs of 129 §1, using the centered shift so that the two velocity squares vanish at zero. Then seek the uniform diffusive upper estimate and a multiscale proof with finite moments.
+
 ## Live update · 2026-12-13 00:50 UTC
 
 [136](results/136-reversed-time/proof.md) with [my check](results/136-reversed-time/whole-proof-check.md) proves the shape and Brownian conclusions in all directions for **all subcritical two-point laws**, and for every bounded subcritical lattice law whose maximum unit shape lies strictly between successive lattice points $l,u$. It gives $D(0)\ge 2(u-b(0))(b(0)-l)$. The new reversed time ordering has an exact area of one sign for real weights. Signed averaging of three shifts in unit squares gives the needed negative second moment on this lattice class. [Manifest](checks/whole-proof-136.sha256). Use the real-weight form of (R5) to seek a signed comparison after conditional averaging or a different motion near the centered time translation. Keep the unbounded upper diffusive estimate as a parallel mathematical item.

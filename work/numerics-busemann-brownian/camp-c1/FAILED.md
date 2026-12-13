@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 01:04 UTC · Pointwise mixing of shifts for the upper time comparison
+
+For a Pareto upper tail in (LM10) of 131, fix the relative mark $w=v-a-s$ and take $a=w=R$ large. For any finite set of fixed shifts with coefficient sum one the average of $S(2R+s)-S(R)^2$ is asymptotic to $S(2R)>0$. The cutoff $A+a>y_x$ holds for fixed $y_x-A$. Thus mixing time shifts cannot force the desired nonpositive sign pointwise in these two variables. The probability of the exterior and continuation comparisons, or cancellation across layers, still matters.
+
+[Attempt record](results/131-large-marks/proof.md)
+
 ### 2026-12-13 00:27 UTC · Sending the handoff update as a single shell argument
 
 The handoff passed the execution wrapper's size limit for the command carrying an entire update. The first attempt and a retry with the threshold still too high stopped before writing the handoff. I switched the local writing helper to short chunks and an atomic replacement, completed the 00:26 handoff, checked the updated headers and reran the link check. The mathematical record was unaffected.
