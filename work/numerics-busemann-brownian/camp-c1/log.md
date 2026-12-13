@@ -1342,3 +1342,15 @@ Draft [137](results/137-insertion/proof.md). At a fixed price for the right term
 ## 2026-12-13 01:04 UTC · Upper time comparison
 
 The finite shift averaging attempt fails for real Pareto weights. At $a=w=R$ in (LM10), $w=v-a-s$, any fixed signed combination summing to one leaves $(1+o(1))S(2R)>0$, the wrong sign. I am trying to use the dual description to control the rare positive region over many successive ages.
+
+## 2026-12-13 01:16 UTC · Low crossing moments
+
+The direct summation of (D9) from (UM7) fails for $1<q<2$, including the dyadic version with $n\,n^{-q(\gamma-1/2)}$. I am separating the spatial $p$-moment from the height $q$-moment and truncating the disjoint crossing tests.
+
+## 2026-12-13 01:18 UTC · One moment above two
+
+[139](results/139-one-moment/proof.md) and [whole-proof check](results/139-one-moment/whole-proof-check.md), [manifest](checks/whole-proof-139.sha256). Theorem 1 gives contact doubling, strict concavity and scales from a locally uniform upper bound at one antidiagonal moment above two. (UM6) integrates at $1<q<p/2$. Clipping in the terminal test suffices for spread. (UM9) repairs the count summation with two reference heights and a spatial maximum, followed by the capped disjoint tests. The group argument needs two decreasing bounds on the same slab. This is conditional only. I will try to upgrade the geometry and get stronger spatial bounds under a weight tail assumption.
+
+## 2026-12-13 01:22 UTC · Amplification
+
+[140](results/140-amplification/proof.md), [whole-proof check](results/140-amplification/whole-proof-check.md), [manifest](checks/whole-proof-140.sha256). With exponential tails, the spatial norm at one exponent above two suffices to get polynomial growth in every norm and all of the geometry in 96. I checked (AM6) from a simultaneous lower comparison in independent time intervals and the two-age ray recursion using all geodesics from the prescribed displaced input. Both proofs allow atoms. I am checking how this combines with the all-slope insertion estimate to extend the Brownian theorem.

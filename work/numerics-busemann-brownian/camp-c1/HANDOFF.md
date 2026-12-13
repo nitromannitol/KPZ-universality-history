@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 01:22 UTC
+
+[140](results/140-amplification/proof.md) and [whole-proof check](results/140-amplification/whole-proof-check.md), [manifest](checks/whole-proof-140.sha256). Under (UM1) and exponentially light weights, the full geometry now follows. Tight lower scores at two cuts self-improve by (AM6), then tilted geodesics from a more distant cut control the wandering of all recovering paths. (AM2) gives polynomial growth in every norm. Use 138 and 140 to remove the second extra assumption of 125 and give a conditional theorem under (UM1) and (AM1). Then attack the two unproved inputs on the full moment class.
+
+## Live update · 2026-12-13 01:18 UTC
+
+[139](results/139-one-moment/proof.md), [whole-proof check](results/139-one-moment/whole-proof-check.md), [manifest](checks/whole-proof-139.sha256). A **single** diffusive antidiagonal upper moment above two, locally uniform in slope, suffices for strict concavity, contact doubling and the scale powers. This conditional result allows the original moment assumption above five and includes zero. The direct low-moment crossing summation failed. (UM9) separates the single height from the spatial maximum and caps the crossing witnesses. Amplify the ordinary lower tail by splitting time into independent slabs. Seek stronger spatial moments via ordered geodesics to a much earlier cut at a biased velocity. First use exponentially light weights, then remove the extra hypotheses.
+
 ## Live update · 2026-12-13 01:03 UTC
 
 [138](results/138-bounded-theorem/proof.md) and [my whole-proof check](results/138-bounded-theorem/whole-proof-check.md) give the full conclusion for **every bounded law** below critical top mass, including zero slope, with $D(0)\ge\mathbb E[((W-b(0))^+)^2]$. For every law of the full moment class (B11) gives two-sided excesses at diffusive scale, and (B10) bounds the variance rate from below in the limit inferior. [Manifest](checks/whole-proof-138.sha256). Seek a uniform diffusive upper estimate for the unbounded laws. Use the insertion construction or its analogue for the spatial upper terms, recheck the known upper hypotheses, and seek thresholds compatible with the finite moment above five.

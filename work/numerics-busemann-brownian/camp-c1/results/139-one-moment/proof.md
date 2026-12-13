@@ -28,7 +28,7 @@ $$
  \left\|\max_{|j-i|\le l}|Z_j-Z_i|\right\|_p\le C\sqrt l,\qquad l\ge1 .
                                                        \tag{UM3}
 $$
-Indeed the dyadic maxima at depth $n$ cost $C\sqrt l\,2^{-n(1/2-1/p)}$ by summing $p$th moments. Also (D3) holds on the compact by [138, (B11)](../138-bounded-theorem/proof.md) and Cauchy–Schwarz. These uses of (UM1) are on spatial increments only.
+Indeed the dyadic maxima at depth $n$ cost $C\sqrt l\,2^{-n(1/2-1/p)}$ by summing $p$th moments. Also [95, (D3)](../95-doubling/proof.md) holds on the compact by [138, (B11)](../138-bounded-theorem/proof.md) and Cauchy–Schwarz. These uses of (UM1) are on spatial increments only.
 
 Use integer duration $t\ge1$, $0<h\le h_0$, $v\in I_d$, $j=\lfloor tv\rfloor$, and put
 $$
@@ -96,4 +96,102 @@ Consequently (UM7) holds also for arbitrary subpieces in the slab, with the allo
 
 ## 3. A crossing at bounded cost
 
-We establish (D7) of 95. Let $T=\lceil K N\rceil$, using $K+1$ in §2 when needed. For either sign $\sigma$ and integers $j\ge0$ test crossings from the interval of radius $1/W$ centered at $\sigma jD_0$ to that centered at $\sigma(j+1)D_0$ at arbitrary times in the slab, with $D_0=20$. Write $C_j^\sigma$ for the supremum of the normalized scores there and $U_j^\sigma\ge0$ for the corresponding supremum with free end. Let $M_0=20D_0$ and $Y_j^\sigma=(C_j^\sigma+M_0)^+$. If some crossing probability at score $>-M_0$ is at least a fixed $\epsilon>0$, the extension in §2 gives (D7) after translating, starting with $D_0$ enlarged if necessary so $D_0>4H_0$. Equivalently fix $D_0=\max(20,4H_0+2)$ from the outset and use that choice in $M_0$. Otherwise by (UM7) and Hölder we have $\mathbb E Y_j^\sigma\le D_0$ on choosing $\epsilon$ small, since $q>1$.
+We establish (D7) of 95. Let $T=\lceil K N\rceil$, using $K+1$ in §2 when needed. For either sign $\sigma$ and integers $j\ge0$ test crossings from the interval of radius $1/W$ centered at $\sigma jD_0$ to that centered at $\sigma(j+1)D_0$ at arbitrary times in the slab, with $D_0=\max(20,4H_0+2)$. Write $C_j^\sigma$ for the supremum of the normalized scores there and $U_j^\sigma\ge0$ for the corresponding supremum with free end. Let $M_0=20D_0$ and $Y_j^\sigma=(C_j^\sigma+M_0)^+$. If some crossing probability at score $>-M_0$ is at least a fixed $\epsilon>0$, the extension in §2 gives (D7) after translating. Indeed the two extensions lose at most $2H_0$ in displacement and in score. Otherwise by (UM7) and Hölder we have $\mathbb E Y_j^\sigma\le D_0$ on choosing $\epsilon$ small, since $q>1$.
+
+We show that this last possibility implies
+$$
+ \mathbb E G\le C_*,\qquad G=\left(\sup_{\pi:(0,0)\to(\cdot,T)}
+                   \{R_d(\pi)/A+5|\Delta x|\}\right)^+ , \tag{UM8}
+$$
+independently of $K$. Take $\gamma_0<1$ close enough to one that
+$$
+               b_*=\min(\gamma_0 q,p(\gamma_0-1/2))>1 .
+$$
+For dyadic integers $n\ge1$ we have
+$$
+ \mathbb P(F_n)\le C n^{-b_*},\qquad
+ F_n=\{\max_{0\le j\le2n,\ \sigma=\pm1}U_j^\sigma>n^{\gamma_0}\}.
+                                                             \tag{UM9}
+$$
+Indeed apply the extension to the whole start interval of radius $2nD_0+1$. For large $n$ the extension costs less than half the threshold. Repeat the fixed-cut proof of (UM7) with $L=2nD_0+2H_0+1$. At the single reference station for each of the two tilts the centered height costs probability $C n^{-\gamma_0 q}$. On intervals of radius $2L$ at either cut the spatial maxima cost $C n^{-p(\gamma_0-1/2)}$ by (UM3). On the remaining dyadic shells the linear penalty alone gives a sum at most $C n^{-p/2}$. This yields (UM9) even though (UM7) alone would give a smaller exponent.
+
+Let $G_n$ be the positive part with the same supremum restricted to $n\le l<2n$, $l=\lfloor|\Delta x|/D_0\rfloor$, taking zero if the class is empty. Since $G_n\le 10D_0 n+U_0^+$, where the superscript $+$ here denotes the positive direction, the contribution of $F_n$ is at most $C(n^{1-b_*}+n^{-b_*(1-1/q)})$ by Hölder. On $F_n^c$ the successive first crossings of the levels $\sigma jD_0$, $1\le j\le l$, followed by the remainder, give a bound by
+$$
+ -M_0 l+5(l+1)D_0+
+  \sum_{j<l}\min(Y_j^\sigma,n^{\gamma_0}+M_0)
+                  +\min(U_l^\sigma,n^{\gamma_0})
+$$
+for the uncut expression inside $G_n$. The charged sets in this partition are disjoint, and the step in $x$ is at most $1/W$. The probability that such a path gives strict positive excess on $F_n^c$ is bounded, for each fixed $l,\sigma$, by the probability that the last display is positive with independent copies in the sum and remainder. Indeed drop $F_n^c$ after obtaining the strict tests of the capped terms. For lower thresholds below a cap they are the original increasing strict tests, and beyond the cap impossible. Use finite lists of tuples of rational lower thresholds, then take their union by increasing limits, applying the paired disjoint occurrence argument of [95 §3](../95-doubling/proof.md) to the finite lists. Empty pieces require no certificate for a negative lower threshold.
+
+For $B_n=n^{\gamma_0}+M_0$, any one of these nonnegative independent terms $V$ satisfies
+$\mathbb E\exp(V/B_n)\le\exp((\exp(1)-1)\mathbb E V/B_n)$ by convexity. The sum of their means is at most $lD_0+C$. The probability is consequently at most $C\exp(-c n^{1-\gamma_0})$. Sum over the two signs and at most $n$ values of $l$ and use the deterministic bound $10D_0 n+n^{\gamma_0}$ on $F_n^c$. Both contributions sum over dyadic $n$. The class $l=0$ costs at most $5D_0+\mathbb E U_0^+$. This proves (UM8).
+
+Now one sign $e=d\pm4h$ satisfies $b(e)-b(d)+(e-d)v\ge h R_*$ by the supporting lines at $d\pm2h$. Recovery at $e$ as in 95 §3 gives
+$$
+ K\le (T/A)[b(e)-b(d)+(e-d)v]\le\mathbb E G+C.
+$$
+Indeed the linear adjustment has absolute value $4|\Delta x|$ in our units. The positive part of the supremum of the absolute centered terminal increment from $\lfloor vT\rfloor$ divided by $A$, less $|\Delta x|$, has bounded mean by (UM3) and $\sum_{j\ge0}2^{j(1-p/2)}<\infty$. This comparison uses no time estimate at $e$. Choose $K$ fixed and larger than $C_*+C$. Thus for this $T$ there are fixed $L_0,c_0,M,\eta>0$ for which, with probability at least $\eta$, there is a full path with
+$$
+          |x_{\rm start}|\le L_0,\qquad
+          c_0\le|\Delta x|\le L_0,\qquad R_d/A>-M.              \tag{UM10}
+$$
+
+## 4. A strict loss
+
+In the physical convention put $P=P_d$ for the centered profile, with $R_d\le P(i,s)-P(j,t)$ for every path. Differences on a cut are independent of the layers before it. We prove (D10) of 95, that for some $\gamma>0$ and every fixed $L$ there is probability at least $p_L>0$ eventually that
+$$
+  R_d/A\le-\gamma\quad\text{for all full paths from }|x|\le L.
+                                                            \tag{UM11}
+$$
+Decreasing events have probability of intersection at least the product under independent weights, by the one-coordinate covariance identity and induction, also for countable intersections by limits. It suffices to use $L=\gamma$ by covering. If this fails we can pass to a subsequence with $\epsilon_n\downarrow0$ such that with probability tending to one a path from $|x|\le\epsilon_n$ has normalized score $>-\epsilon_n$. Choose the best path using just the slab. With $a=\lfloor vT\rfloor$, let $D_n$ be its terminal station minus $a$, divided by $W$. These variables are tight by (UM7).
+
+For fixed $k$ repeat the selection over $k$ successive independent slabs, centering the next start interval at the preceding end. The terminal station is $Y_k=ka+W\sum_{j=1}^k D_{n,j}$ with independent copies. The changes of $P/A$ between each center and the chosen start vanish in probability by (UM3) and independence of the profile differences from the preceding slabs. Hence
+$$
+ A^{-1}(P(0,0)-P(ka,kT))\ge
+ A^{-1}(P(Y_k,kT)-P(ka,kT))-o_{\mathbb P}(1).
+$$
+The left hand side has limiting upper $q$-norm at most a common constant for all fixed $k$, by (UM4) and the rounding cost $O(\sqrt k/A)$ by (UM3). Whenever $|\sum D_{n,j}|>B$ for fixed $B>0$ the displayed terminal increment after scaling exceeds $\sqrt B$ with conditional probability bounded below using (D3) at $M=1$ and independence from these slabs. Thus for each subsequential weak limit $D_\infty$ and its independent copies,
+$$
+            \mathbb P(|\textstyle\sum_{j=1}^k D_{\infty,j}|>B)
+                            \le C B^{-q/2}.
+$$
+Use the lower limit for the open set and Markov at $\sqrt B/2$ on the left hand side. Tight partial sums force $D_\infty=0$ almost surely by the characteristic function argument in 95 §4. In particular $D_n\to0$ in probability.
+
+Given the slab $\mathcal S$, write $U_i=A^{-1}\mathbb E[P(i,0)-P(i+a,T)\mid\mathcal S]$. For every deterministic center $i$ the negative part tends to zero in probability by the near-zero path at $i$, since its terminal adjustment has conditional mean zero and the expected start error vanishes by (UM3). The common $q$-moment bound gives convergence of this negative part in first norm, thus of $U_i$ by centering. On a fixed interval $|i|\le H'W$ the expected maximal change of $P/A$ within distance $2\theta W$ at either cut has upper limit at most $C_{H'}\theta^{1/2-1/p}$ by (UM3), using $O_{H'}(1/\theta)$ intervals of radius $4\theta W$. This bound applies also to conditional expected changes. Therefore $\max_{|i|\le H'W}|U_i|\to0$ in probability by taking a fixed grid, then $\theta\downarrow0$.
+
+On (UM10), select the path by the slab and call its ends $i,y_1$. Take $H'>L_0+2$. At the grid center nearest $i$ use the near-zero path of score $>-\epsilon_n$, with ends $i',y_0$. For fixed sufficiently small $\theta$ all these grid paths succeed and have terminal offset from center plus $a$ at most $c_0 W/8$ with probability tending to one. Then $|y_1-y_0|\ge c_0 W/2$ and $|i-i'|\le2\theta W$. Taking the better of the two inequalities for $P(i,0)$ gives
+$$
+ U_i\ge-\epsilon_n-L_\theta+
+        \mathbb E\big[((P(y_1,T)-P(y_0,T))/A-M)^+\mid\mathcal S\big]
+$$
+where $L_\theta$ is the conditional expected maximal change at the first cut just estimated. The last term is at least a fixed $\delta>0$ by (B11) on both signs, or (D3) at $(M+1)\sqrt{2/c_0}$. Choose $\theta$ with limiting upper probability of $L_\theta>\delta/4$ less than $\eta/2$. This contradicts the uniform convergence just proved, establishing (UM11).
+
+## 5. Groups of slabs
+
+Take $k$ groups of $B$ consecutive slabs as in 95 §5 and $t_*=k B T$. The centered height $X=(P(0,0)-P(\lfloor vt_*\rfloor,t_*))/A$ is at least $-C_0$ with probability at least $9/10$ for a common constant eventually for each fixed $B,k$ by (UM4). By recovery it is the maximum of the normalized full scores adjusted by the normalized centered terminal increment from $\lfloor vt_*\rfloor$.
+
+For any one group, outside probability $1/10$ the following hold using only exterior data. Every prefix to the group with position $x$ at its entrance scores at most $C_1-\kappa |x|$ after normalization. Every suffix from position $y$ at its exit, including the terminal adjustment, scores at most $C_1(1+|y|)^{2/3}$. Use (UM7) on the prefix and, for all starts of the suffix of magnitude at most $2^j$, use (UM7) with threshold $C 2^{2j/3}$. The error sums by $\sum_{j\ge0}2^{-jq/6}<\infty$. By (UM3) the terminal adjustment at all positions $z$ has absolute value at most $C(1+|z|)^{2/3}$ except for an arbitrarily small probability by the same dyadic argument. Absorb the change of the power term using $\sup_{w\ge0}(C w^{2/3}-\kappa w)<\infty$. The required event concerns only ordinary exterior scores and profile differences at $t_*$. This verifies independence of the group and permits empty intervals.
+
+In every slab of the chosen group require three decreasing events on the ordinary scores. With $w,z$ the endpoint positions impose
+$$
+ \begin{array}{lll}
+ R_d/A+\kappa|z-w|\le C_2(1+|w|)^{2/3} & &\text{everywhere},\\
+ R_d/A+\kappa|z-w|\le C_2 && |w|\le H_B,\\
+ R_d/A\le-\gamma && |w|\le L.
+ \end{array}
+$$
+The first costs probability at most $1/2$ of failure by the preceding dyadic estimate, for large enough $C_2$. The second is an intersection over $O(H_B+1)$ unit intervals on each of which the probability is at least $1/2$ by (UM7) with the same enlarged $C_2$. The third has probability at least $p_L$ by (UM11). Integer translations and enlargements by one unit allow arbitrary real centers here. Thus for fixed $B,H_B,L$ the group event $E$ has probability bounded below by a positive constant, uniformly in the group and eventually along the sequence. Distinct groups have independent events.
+
+Let $D'$ be $|x|$ plus the sum of the absolute transverse displacements inside the group over its $B$ slabs. On $E$ and the good exterior event any total adjusted score is at most
+$$
+ C_1-\kappa D'+(B C_2+C_1)(1+D')^{2/3}.
+$$
+For $D'> H_B=C_3(B+1)^3$ this is below $-C_0-1$ for $C_3$ sufficiently large. For $D'\le H_B$ use the second requirement, replacing $B C_2(1+D')^{2/3}$ by $B C_2$. This makes the bound also below $-C_0-1$ for $D'\ge L=C_4(B+1)$ with large enough $C_4$. For $D'<L$ use the third requirement to bound the total by
+$$
+                  C_1-B\gamma+C_1(1+L)^{2/3}.
+$$
+Now fix $B$ large so this too is below $-C_0-1$. Thus for each group $E_l$ we have $\mathbb P(X\ge-C_0\mid E_l)\le1/10$, with $\mathbb P(E_l)\ge p_*>0$. Bessel's inequality for the centered independent indicators as in 95 §5 gives $1\ge k(4/5)^2p_*$, impossible for large enough fixed $k$. This proves doubling.
+
+## 6. Consequences
+
+The masses in this proof are those of the positive measure $b''$ on closed intervals, by the left and right derivatives of the convex intercept. Doubling makes the masses at centers within one radius comparable, and iteration gives the power lower bound. The interval of radius $h/8$ about $d+3h/4$ has mass comparable from below to that of the entire interval of radius $h$ at $d$ by four doublings, and misses its closed middle half. Thus halving contracts by a fixed factor, giving the upper power and absence of atoms locally. This proves (UM2), including singleton contacts. With the continuous strictly increasing function $A^2/m(d,1/A)$ for large $A$, the estimates (G1)–(G2) follow exactly as in 96 §1. This completes Theorem 1.

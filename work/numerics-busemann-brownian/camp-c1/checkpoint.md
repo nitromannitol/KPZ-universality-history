@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 01:03 UTC
+# C1 checkpoint · 2026-12-13 01:22 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -10,11 +10,11 @@
 
 **Current statement.** For the entire moment class [115](results/115-tail/proof.md) and [117](results/117-limits/proof.md) give one-edge moments above order four, point-to-point limits for every fixed interior direction using the cited differentiability theorem, and the spatial identity (U2). [137](results/137-insertion/proof.md) gives the insertion inequality and [138](results/138-bounded-theorem/proof.md) the resulting lower bounds and all requested conclusions for bounded support. [125](results/125-all-slopes/proof.md) gives another class with unbounded support under its two extra hypotheses. The general-law goal is open. Independent review pending.
 
-**First unsupported step.** For unbounded weights the known upper estimates require additional tail assumptions, or lose powers of the scale. The constants of 138 for bounded truncations do not yet give a uniform upper estimate or vanishing normalized error on the unbounded law.
+**First unsupported step.** (UM1) locally on labels remains open for general weights, as does the high-moment comparison when weights have only the given moment above five.
 
-**Latest.** [138](results/138-bounded-theorem/proof.md) and [my whole-proof check](results/138-bounded-theorem/whole-proof-check.md) give the full conclusion for **every bounded law** below critical top mass, including zero slope, with $D(0)\ge\mathbb E[((W-b(0))^+)^2]$. For every law of the full moment class (B11) gives two-sided excesses at diffusive scale, and (B10) bounds the variance rate from below in the limit inferior. [Manifest](checks/whole-proof-138.sha256).
+**Latest.** [140](results/140-amplification/proof.md) and [whole-proof check](results/140-amplification/whole-proof-check.md), [manifest](checks/whole-proof-140.sha256). Under (UM1) and exponentially light weights, the full geometry now follows. Tight lower scores at two cuts self-improve by (AM6), then tilted geodesics from a more distant cut control the wandering of all recovering paths. (AM2) gives polynomial growth in every norm.
 
-**Next.** Seek a uniform diffusive upper estimate for the unbounded laws. Use the insertion construction or its analogue for the spatial upper terms, recheck the known upper hypotheses, and seek thresholds compatible with the finite moment above five.
+**Next.** Use 138 and 140 to remove the second extra assumption of 125 and give a conditional theorem under (UM1) and (AM1). Then attack the two unproved inputs on the full moment class.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,10 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[139](results/139-one-moment/proof.md), [whole-proof check](results/139-one-moment/whole-proof-check.md), [manifest](checks/whole-proof-139.sha256). A **single** diffusive antidiagonal upper moment above two, locally uniform in slope, suffices for strict concavity, contact doubling and the scale powers. This conditional result allows the original moment assumption above five and includes zero. The direct low-moment crossing summation failed. (UM9) separates the single height from the spatial maximum and caps the crossing witnesses.
+
+[138](results/138-bounded-theorem/proof.md) and [my whole-proof check](results/138-bounded-theorem/whole-proof-check.md) give the full conclusion for **every bounded law** below critical top mass, including zero slope, with $D(0)\ge\mathbb E[((W-b(0))^+)^2]$. For every law of the full moment class (B11) gives two-sided excesses at diffusive scale, and (B10) bounds the variance rate from below in the limit inferior. [Manifest](checks/whole-proof-138.sha256).
 
 [137](results/137-insertion/proof.md) and [my check](results/137-insertion/whole-proof-check.md) give the finite-seed insertion bound (I1) and stationary (I6) for **real weights**, including the full class of 117 for the stationary version. Conditional on the new ordinary array the mapped path uses a fresh weight at its unique change of preferred list. For smooth tests (I9) gives the limiting coefficient $\mathbb E[((W+s)^+)^2]$, strictly positive at $s=-b(0)$. [Manifest](checks/whole-proof-137.sha256).
 

@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 01:16 UTC · Summing a crossing estimate using just its low moment
+
+In the one-moment reduction at (UM7) we get $1<q<p/2$, possibly arbitrarily close to one. The sixth-moment proof of (D9) in 95 cannot sum the expectations over crossing counts. Even using dyadic counts and (UM7) on the entire enlarged interval would give $n\,n^{-q(\gamma-1/2)}$ for losing the truncation at $n^\gamma$, which need not decay for any $\gamma<1$. Separate the single central height and the spatial maximum before the union, then use truncated disjoint tests.
+
+[Attempt record](results/139-one-moment/proof.md)
+
 ### 2026-12-13 01:04 UTC · Pointwise mixing of shifts for the upper time comparison
 
 For a Pareto upper tail in (LM10) of 131, fix the relative mark $w=v-a-s$ and take $a=w=R$ large. For any finite set of fixed shifts with coefficient sum one the average of $S(2R+s)-S(R)^2$ is asymptotic to $S(2R)>0$. The cutoff $A+a>y_x$ holds for fixed $y_x-A$. Thus mixing time shifts cannot force the desired nonpositive sign pointwise in these two variables. The probability of the exterior and continuation comparisons, or cancellation across layers, still matters.
