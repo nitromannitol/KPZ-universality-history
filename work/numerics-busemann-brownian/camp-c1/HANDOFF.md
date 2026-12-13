@@ -10,6 +10,10 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 15:35 UTC
+
+[292](results/292-separate-clip/proof.md), [whole-proof check](results/292-separate-clip/whole-proof-check.md), [manifest](checks/whole-proof-292.sha256). Raising low weights in an optimized score costs only path length. (AC4) separates the two tail costs, so the rates of 287 now use any polynomial exponent of the positive tail alone, keeping some absolute moment above five. Apply conditional one-sided estimates to the contacts still unpaid in 291. Seek a way of controlling a large central weight or reducing the cost of a high positive alteration in (AC4).
+
 ## Live update · 2026-12-13 15:24 UTC
 
 [291](results/291-loss-paths/proof.md), [whole-proof check](results/291-loss-paths/whole-proof-check.md), [manifest](checks/whole-proof-291.sha256). Three chosen paths at a loss give upper-deviation bounds everywhere off those paths. Increasing weights to the right of the future arm preserves the crossing within the changed layers. (LP8) excludes right winners at distances $1$ to $R^\rho$ with initial run at most $R^\gamma$ for $\gamma<2,\ \gamma+\rho<r-2$, apart from summable errors. Use the loss event to control the other alternatives in (LP8), with priority on the through-station $x$ case. Test whether the past and future one-sided orders can move a very large central spike without losing the crossing.

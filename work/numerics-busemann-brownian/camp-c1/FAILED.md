@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 15:34 UTC · Using path length for the upper clipping event as well
+
+In (AC3) the use indicator is increasing in the site's weight. This pays for a lower-tail test, but for an upper-tail test the product inequality goes in the opposite direction. For two one-site paths with weights taking $0,2$ independently, each equal to 2 with probability $p\in(0,p_c)$, clipping above at 1 changes the maximum with probability $2p-p^2>p$ even though the path length is one. The upper volume term remains in (AC4).
+
+[Attempt record](results/292-separate-clip/proof.md)
+
 ### 2026-12-13 15:12 UTC · Telescoping two different translations in one time average
 
 In drafting (FS6) I first averaged both the advanced and translated profiles over a time parameter $u$. Translating the chain spatially by $u$ for the translated comparison preserves each summand's law but changes the joint law of the summands, so this does not prove convergence of that average in second norm. I use the joint average over a square of starting stations and times instead. Both translation vectors then leave only a boundary of order the side length.

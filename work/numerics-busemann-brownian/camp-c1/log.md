@@ -2438,3 +2438,13 @@ In drafting (FS6) I first averaged both the advanced and translated profiles ove
 ## 2026-12-13 15:24 UTC · Three-path domination and the forward detour
 
 [291](results/291-loss-paths/proof.md), [whole-proof check](results/291-loss-paths/whole-proof-check.md), [manifest](checks/whole-proof-291.sha256). Three chosen paths at a loss give upper-deviation bounds everywhere off those paths. Increasing weights to the right of the future arm preserves the crossing within the changed layers. (LP8) excludes right winners at distances $1$ to $R^\rho$ with initial run at most $R^\gamma$ for $\gamma<2,\ \gamma+\rho<r-2$, apart from summable errors.
+
+## 2026-12-13 15:34 UTC · Using path length for the upper clipping event as well
+
+In (AC3) the use indicator is increasing in the site's weight. This pays for a lower-tail test, but for an upper-tail test the product inequality goes in the opposite direction. For two one-site paths with weights taking $0,2$ independently, each equal to 2 with probability $p\in(0,p_c)$, clipping above at 1 changes the maximum with probability $2p-p^2>p$ even though the path length is one. The upper volume term remains in (AC4).
+
+[Attempt record](results/292-separate-clip/proof.md)
+
+## 2026-12-13 15:35 UTC · Path length suffices for the lower clipping error
+
+[292](results/292-separate-clip/proof.md), [whole-proof check](results/292-separate-clip/whole-proof-check.md), [manifest](checks/whole-proof-292.sha256). Raising low weights in an optimized score costs only path length. (AC4) separates the two tail costs, so the rates of 287 now use any polynomial exponent of the positive tail alone, keeping some absolute moment above five.
