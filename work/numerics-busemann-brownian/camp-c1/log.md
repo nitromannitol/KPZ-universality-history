@@ -1696,3 +1696,27 @@ I linked the new stage 190 checksum file from the checkpoint before running chec
 ## 2026-12-13 06:34 UTC · Changing the source transition at terminal cost below the band scales
 
 [193](results/193-change-layer/proof.md), [whole-proof check](results/193-change-layer/whole-proof-check.md), [manifest](checks/whole-proof-193.sha256). (CH1) compares a modified layer with the actual base graph at a fixed terminal for the ordinary law (all tested ages) or the displaced measure (its own age). The cost $k^{1/2-\chi/4}$ is below the height scale in (NA1). The proof uses a common parent and a short continuation from its alternate child. (CH6) excludes gains from remote candidates.
+
+## 2026-12-13 06:36 UTC · Deleting paths outside the large strip in the area comparison
+
+(CS1) confines the terminal ancestries with polynomial loss under the successful-source measure. This does not justify defining all experiments by deleting paths outside the same strip. A pair that was unsuccessful can become successful when competing paths are deleted. No bound on the added mass follows from a high-probability statement under the original measure. For the fixed-exterior resampling comparison I need a pathwise reason that the removed excursions cannot compete, even with a different filling. I will use maximizers to remote auxiliary terminals.
+
+[Attempt record](results/191-through-source/proof.md)
+
+## 2026-12-13 06:36 UTC · Using the fine-band density bound without changing its numerator
+
+The crude bound $b(h)\le C T^2$ of 113 gives a large power of $k$ on every level of (NA1), where $T$ is still close in power to $t_*$. With this power in (C9) the gain in (C14) need not dominate even as $p$ decreases to one, since both exponents contain $p-1$. Instead use only the mass on realizations passing (EU2) at a suitable finer level. This bounds the numerator by a constant. A sum over the finer levels costs just a logarithm.
+
+[Attempt record](results/113-comparison/proof.md)
+
+## 2026-12-13 06:39 UTC · Remote optimal paths as barriers against arbitrary new fillings
+
+[194](results/194-ordinary-barriers/proof.md), [whole-proof check](results/194-ordinary-barriers/whole-proof-check.md), [manifest](checks/whole-proof-194.sha256). (BA2) gives remote exterior paths that strictly beat every excursion past $7M$ between inner contacts, even after arbitrary new box fillings and both new marks. This uses (CH1) and all optimizers at auxiliary terminals. Placeholder options for displaced replacements are required only under the ordinary old law. The working plan is [here](checks/near-band-plan.md).
+
+## 2026-12-13 06:42 UTC · Joint cutoff and confined lower deviation
+
+[195](results/195-cutoff-lower/proof.md), [whole-proof check](results/195-cutoff-lower/whole-proof-check.md), [manifest](checks/whole-proof-195.sha256). For an absolute cutoff $U$ the probability of a confined lower deviation above $z A_T$ together with all strip weights of magnitude at most $U$ is bounded by $C\exp(-c\min(z,z A_T/(U T^\epsilon))^\theta)$ under (UM1). This follows from the two alternatives of the 146 recursion.
+
+## 2026-12-13 06:45 UTC · Simultaneous slab estimates with interior resampling
+
+[196](results/196-slab-tests/proof.md), [whole-proof check](results/196-slab-tests/whole-proof-check.md), [manifest](checks/whole-proof-196.sha256). (LT1) and (LT2) give the local upper bound with a diameter penalty and confined lower connections between arbitrary cuts separated by a fixed fraction of $T$. They hold frequently on (NA1), on actual arrays and with high probability on new interior draws. The proof groups dyadic links by time annuli and treats the shortest endpoints by extension.

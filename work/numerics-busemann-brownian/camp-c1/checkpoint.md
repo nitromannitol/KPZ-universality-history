@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 06:34 UTC
+# C1 checkpoint · 2026-12-13 06:45 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** The unconditional (UM1) diffusive moment above two is unsupported by the power in 158. Under (UM1) and (VS1) the checked band now reaches (EU2). The price and resampling estimates from 108 onward still need extension to these laws.
 
-**Latest.** [193](results/193-change-layer/proof.md), [whole-proof check](results/193-change-layer/whole-proof-check.md), [manifest](checks/whole-proof-193.sha256). (CH1) compares a modified layer with the actual base graph at a fixed terminal for the ordinary law (all tested ages) or the displaced measure (its own age). The cost $k^{1/2-\chi/4}$ is below the height scale in (NA1). The proof uses a common parent and a short continuation from its alternate child. (CH6) excludes gains from remote candidates.
+**Latest.** [196](results/196-slab-tests/proof.md), [whole-proof check](results/196-slab-tests/whole-proof-check.md), [manifest](checks/whole-proof-196.sha256). (LT1) and (LT2) give the local upper bound with a diameter penalty and confined lower connections between arbitrary cuts separated by a fixed fraction of $T$. They hold frequently on (NA1), on actual arrays and with high probability on new interior draws. The proof groups dyadic links by time annuli and treats the shortest endpoints by extension.
 
-**Next.** Transfer 108 via (IB9) on (NA1). Prove frequent ordinary slab upper bounds and macroscopic lower bounds there for use in 109. In (R3) use the terminal bound (CH1) and join to the two selected end stations, with zero placeholders for options on hidden sites. In 113 restrict to passing finer realizations for the density bound, and compare first report tests using a controlled ordinary completion.
+**Next.** Transfer 108, prove the lower report comparison (109) using 194 and 196, check visibility (110) and frequency (111). Then prove overlap, the martingale argument and the first-report replacement as in [the working plan](checks/near-band-plan.md).
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,12 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[195](results/195-cutoff-lower/proof.md), [whole-proof check](results/195-cutoff-lower/whole-proof-check.md), [manifest](checks/whole-proof-195.sha256). For an absolute cutoff $U$ the probability of a confined lower deviation above $z A_T$ together with all strip weights of magnitude at most $U$ is bounded by $C\exp(-c\min(z,z A_T/(U T^\epsilon))^\theta)$ under (UM1). This follows from the two alternatives of the 146 recursion.
+
+[194](results/194-ordinary-barriers/proof.md), [whole-proof check](results/194-ordinary-barriers/whole-proof-check.md), [manifest](checks/whole-proof-194.sha256). (BA2) gives remote exterior paths that strictly beat every excursion past $7M$ between inner contacts, even after arbitrary new box fillings and both new marks. This uses (CH1) and all optimizers at auxiliary terminals. Placeholder options for displaced replacements are required only under the ordinary old law. The working plan is [here](checks/near-band-plan.md).
+
+[193](results/193-change-layer/proof.md), [whole-proof check](results/193-change-layer/whole-proof-check.md), [manifest](checks/whole-proof-193.sha256). (CH1) compares a modified layer with the actual base graph at a fixed terminal for the ordinary law (all tested ages) or the displaced measure (its own age). The cost $k^{1/2-\chi/4}$ is below the height scale in (NA1). The proof uses a common parent and a short continuation from its alternate child. (CH6) excludes gains from remote candidates.
 
 [192](results/192-near-age-arms/proof.md), [whole-proof check](results/192-near-age-arms/whole-proof-check.md), [manifest](checks/whole-proof-192.sha256). (NA1) gives (EU1) frequency under (UM1) and (VS1) for $t_* k^{-g}\le T\le t_* k^{-b}$ with $0<b<g/2$ small. Thus (EU2) applies there. The extra loss after (CS1) and (BT3) can have arbitrary power. Use tilted comparisons with independent lower trials, a restricted strip and two initial annuli extended to time zero.
 

@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 06:36 UTC · Using the fine-band density bound without changing its numerator
+
+The crude bound $b(h)\le C T^2$ of 113 gives a large power of $k$ on every level of (NA1), where $T$ is still close in power to $t_*$. With this power in (C9) the gain in (C14) need not dominate even as $p$ decreases to one, since both exponents contain $p-1$. Instead use only the mass on realizations passing (EU2) at a suitable finer level. This bounds the numerator by a constant. A sum over the finer levels costs just a logarithm.
+
+[Attempt record](results/113-comparison/proof.md)
+
+### 2026-12-13 06:36 UTC · Deleting paths outside the large strip in the area comparison
+
+(CS1) confines the terminal ancestries with polynomial loss under the successful-source measure. This does not justify defining all experiments by deleting paths outside the same strip. A pair that was unsuccessful can become successful when competing paths are deleted. No bound on the added mass follows from a high-probability statement under the original measure. For the fixed-exterior resampling comparison I need a pathwise reason that the removed excursions cannot compete, even with a different filling. I will use maximizers to remote auxiliary terminals.
+
+[Attempt record](results/191-through-source/proof.md)
+
 ### 2026-12-13 06:22 UTC · Manifest link before generation
 
 I linked the new stage 190 checksum file from the checkpoint before running checks/check-general.py. The script checks all links before creating a new manifest, so the first run refused the missing file. I temporarily omitted just that new link for the creation pass, restored the checkpoint, and verified all links and checksums. Create new manifests before linking them.

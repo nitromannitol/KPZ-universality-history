@@ -1,0 +1,1 @@
+Author checked with (UM1) and (VS1). The barriers cover all interior fillings for the specified graph comparisons. Only ordinary replacements are needed from displaced old outcomes. The general-law Brownian statement is open. Independent review pending.

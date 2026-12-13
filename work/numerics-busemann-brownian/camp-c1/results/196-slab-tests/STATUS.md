@@ -1,0 +1,1 @@
+Author checked on (NA1) under (UM1) and (VS1). (LT1)–(LT2) cover the actual array and a high probability of new draws at fixed exterior. The general-law Brownian goal remains open. Independent review pending.

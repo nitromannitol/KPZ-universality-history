@@ -1,0 +1,1 @@
+Author checked. (CL11) gives a stretched exponential bound on the joint event of a large confined lower cost and a fixed absolute cutoff, assuming (UM1). The general-law goal is open. Independent review pending.
