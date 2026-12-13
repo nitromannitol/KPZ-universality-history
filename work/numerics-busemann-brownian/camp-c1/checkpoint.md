@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 05:36 UTC
+# C1 checkpoint · 2026-12-13 05:44 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** (ST2) of 158 still has $\beta>1/2$ while (UM1) requires $\beta=1/2$ above order two. Conditionally, the multiscale reports of 104 and 107, then the remainder of the marked comparison, are unsupported under finite moments.
 
-**Latest.** [180](results/180-annuli/proof.md), [whole-proof check](results/180-annuli/whole-proof-check.md), [manifest](checks/whole-proof-180.sha256). Under (UM1), (An1) controls the locations at all but a small fraction of levels starting at a deterministic vertex in either time direction. The annulus tests have an exponential tail in their level gap by (CM6), and $J=3/2$ suffices to absorb the displacement. This supplies a power for logarithmic bands.
+**Latest.** [183](results/183-terminal-tail/proof.md), [whole-proof check](results/183-terminal-tail/whole-proof-check.md), [manifest](checks/whole-proof-183.sha256). Under (UM1) the successful measure of a terminal difference above $u$ times the square root of the full span of three sites is at most $C\log(2+\mathrm{span})u^{-(p-2)}$ for $p>4$. The product test in (U2) chooses a primitive so both displaced terms have the same sign.
 
-**Next.** Compare selected paths to the terminals at labels $d\pm D/A$ for $D$ a small power of $W/k$. Apply 180 at the two origins and 166 separation on a band, then (TL1) of 162 at one separating cut, since the two tilted profiles and the terminal values differ by little there on the scale. If the paths meet the terminal difference is constant across the interval of starts by order. Use (FDen6). Unconditional variance and (UM1) remain open.
+**Next.** Use (LP2) from 182, (GT4) from 164, (FDen2) from 178 and several disjoint lower routes to force the terminal gap of 183 in the event of a spatial excursion of any arm. Aim to finish (N2) spatially, then extend to tests near a selected center. (UM1) remains unsupported for general weights.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,12 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[182](results/182-later-peaks/proof.md), [whole-proof check](results/182-later-peaks/whole-proof-check.md), [manifest](checks/whole-proof-182.sha256). Under (UM1), (LP2) transfers the upper peak bound to the successful measure for weights strictly later than the source, with just a logarithm. Conditioning the first arriving layer upward adds the larger of two fixed input heights to each list, and centering by the affine output removes the size of the new offset.
+
+[181](results/181-old-age/proof.md), [whole-proof check](results/181-old-age/whole-proof-check.md), [manifest](checks/whole-proof-181.sha256). Assuming (UM1), a single terminal increment holds on a whole interval of distant starts off a power error (OA1). The tilted paths meet by 180, 166 and a two-list short interval test. (FDen6) gives the old mass power (OA2). Thus both age bounds in (N2) of 107 are now proved conditionally.
+
+[180](results/180-annuli/proof.md), [whole-proof check](results/180-annuli/whole-proof-check.md), [manifest](checks/whole-proof-180.sha256). Under (UM1), (An1) controls the locations at all but a small fraction of levels starting at a deterministic vertex in either time direction. The annulus tests have an exponential tail in their level gap by (CM6), and $J=3/2$ suffices to absorb the displacement. This supplies a power for logarithmic bands.
 
 [179](results/179-young-age/proof.md), [whole-proof check](results/179-young-age/whole-proof-check.md), [manifest](checks/whole-proof-179.sha256). Assuming (UM1), (YA1) proves the early exception in (N2), including at zero. Two disjoint strips permit independent continuations in (FDen7). The expected integral then gives a conditional mean variance increment up to a power error. Summing in separation and (U5) convert this to the recent mass bound.
 

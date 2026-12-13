@@ -1616,3 +1616,19 @@ The [0534 delta](preservation/C1-20261213-0534UTC-from-20261213-0259UTC.tar.gz) 
 ## 2026-12-13 05:36 UTC · Deterministic origins
 
 [180](results/180-annuli/proof.md), [whole-proof check](results/180-annuli/whole-proof-check.md), [manifest](checks/whole-proof-180.sha256). Under (UM1), (An1) controls the locations at all but a small fraction of levels starting at a deterministic vertex in either time direction. The annulus tests have an exponential tail in their level gap by (CM6), and $J=3/2$ suffices to absorb the displacement. This supplies a power for logarithmic bands.
+
+## 2026-12-13 05:40 UTC · Late age and equality of terminal increments
+
+[181](results/181-old-age/proof.md), [whole-proof check](results/181-old-age/whole-proof-check.md), [manifest](checks/whole-proof-181.sha256). Assuming (UM1), a single terminal increment holds on a whole interval of distant starts off a power error (OA1). The tilted paths meet by 180, 166 and a two-list short interval test. (FDen6) gives the old mass power (OA2). Thus both age bounds in (N2) of 107 are now proved conditionally.
+
+## 2026-12-13 05:41 UTC · A way to control the spatial position without testing the source layer
+
+For a positive peak at station $i$ of age $s<\tau$ use $b_{s+1}$ under that conditioned layer. Couple to the ordinary weight there conditioned below a fixed threshold. The increasing replacement adds one candidate maximum from two adjacent inputs. Its shifts and variation still satisfy (FDen5). In (FDen4) center at the deterministic affine outputs for the fixed lists and take $M\asymp N+k$ to pay no dependence on peak size. Sum over $s$ and over $O(W_T)$ stations at each age. This should restore the original upper peak order times a logarithm under the successful measure in all later layers. For a left source much farther left than $-L W_T$ in the moving frame, compare its continuation to terminal zero with one to $a=-\lfloor L W_T\rfloor$ by crossing from a station near the line of $a$. This forces a large centered $Q_a-Q_0$ unless the continuation upper bound fails or a lower route fails. Use several disjoint routes from the cut to age $T/2$ plus (FDen2) at that fixed later cut. Bound the terminal event via (U2) at station 0 with a product of increasing functions of $Q_a-Q_0$ and $Q_k-Q_0$, the second nonpositive. Both displaced terms have good sign. Use the dyadic expansion of 178 to exploit the low probability of the first test on ordinary profiles.
+
+## 2026-12-13 05:43 UTC · Positive peaks in the later layers
+
+[182](results/182-later-peaks/proof.md), [whole-proof check](results/182-later-peaks/whole-proof-check.md), [manifest](checks/whole-proof-182.sha256). Under (UM1), (LP2) transfers the upper peak bound to the successful measure for weights strictly later than the source, with just a logarithm. Conditioning the first arriving layer upward adds the larger of two fixed input heights to each list, and centering by the affine output removes the size of the new offset.
+
+## 2026-12-13 05:44 UTC · Three terminal sites
+
+[183](results/183-terminal-tail/proof.md), [whole-proof check](results/183-terminal-tail/whole-proof-check.md), [manifest](checks/whole-proof-183.sha256). Under (UM1) the successful measure of a terminal difference above $u$ times the square root of the full span of three sites is at most $C\log(2+\mathrm{span})u^{-(p-2)}$ for $p>4$. The product test in (U2) chooses a primitive so both displaced terms have the same sign.
