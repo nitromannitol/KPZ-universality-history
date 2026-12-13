@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 02:00 UTC · Averaging the moving bonus before comparing
+
+At adjacent terminals and at the last cut $(B-D^0_0)^+=(B-|\lambda|)^+$. One step earlier put $a=W_0,b=W_1+\lambda$. The continued values at $-1,0,1$ are $a,\max(a,b),b$, and the earlier deficit is at least $|a-b|$, with equality if the input at 0 dominates its two neighbors. For a Pareto law of exponent above $r$, that event has positive probability at every stationary slope by raising just the fresh weight of the central input, independently of the terminal weights. For each $B>0$ the earlier expected bonus is strictly smaller for prices close to zero by the bound using $|a-b|$. It is strictly larger for prices in $(B,2B)$ by the equality event. This rules out a sign for the fresh average at fixed price even with a stationary input.
+
+[Attempt record](results/143-ordinary-contacts/proof.md)
+
 ### 2026-12-13 01:53 UTC · Telescoping a moving height bonus at the two boundary sites
 
 The idea was to charge a near contact in 143 to the monotone loss of a bonus carried by the two neighboring sites of the price boundary. The candidate $(B-D_t^0)^+$ can change in either direction. At adjacent terminals $0,1$, price $\lambda=1$, the final deficit is 1. From a flat previous layer and terminal weights $w_0,w_1$ the earlier deficit is $|w_0-w_1-1|$ by evaluating both continuations. A law on $0,1,2$ with small mass at two permits earlier deficit zero (a tie, removable by taking $\lambda$ just below one) or three. For the unmodified minimum of the actual two competing heights there is also no deterministic sign, as recorded in the log.
