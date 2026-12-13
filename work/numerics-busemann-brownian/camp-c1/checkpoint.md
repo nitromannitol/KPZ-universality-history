@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 01:27 UTC
+# C1 checkpoint · 2026-12-13 01:45 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -10,11 +10,11 @@
 
 **Current statement.** For the entire moment class [115](results/115-tail/proof.md) and [117](results/117-limits/proof.md) give one-edge moments above order four, point-to-point limits for every fixed interior direction using the cited differentiability theorem, and the spatial identity (U2). [137](results/137-insertion/proof.md) gives the insertion inequality and [138](results/138-bounded-theorem/proof.md) the resulting lower bounds and all requested conclusions for bounded support. [141](results/141-one-moment-theorem/proof.md) gives the result also for the unbounded class (OM3) and conditionally under the two hypotheses in its Theorem 1. The general-law goal is open. Independent review pending.
 
-**First unsupported step.** There is no locally uniform diffusive upper bound (UM1) yet for general weights, and the Brownian comparison beyond (UM1) still uses stronger tails. In particular the aggregate overshoot in (H9) may cost powers when the width is small.
+**First unsupported step.** The expected occupation (OC4) beyond $R^3$ ages and a uniform variance bound are open. (UM1) asks for an exponent above two, and the Brownian comparison still uses an exponential moment.
 
-**Latest.** [141](results/141-one-moment-theorem/proof.md) with [my whole-proof check](results/141-one-moment-theorem/whole-proof-check.md), [manifest](checks/whole-proof-141.sha256). The whole statement holds under an exponential moment and (UM1). In particular it holds for every shifted nonnegative law with submultiplicative survival (OM3) and the top-mass condition. This removes the survival lower bound from 125.
+**Latest.** [143](results/143-ordinary-contacts/proof.md), [whole-proof check](results/143-ordinary-contacts/whole-proof-check.md), [manifest](checks/whole-proof-143.sha256). The expected time and price volume (OC2) in one ordinary array controls the variance mass by (OC3). Fourth-power growth would suffice under the original moment hypothesis. The sharp one-cut length is $2R$. Any later low-deficit cut has a near-optimal connection from a member of every earlier boundary pair by (OC5).
 
-**Next.** Attack (UM1) for the original law. Revisit the one-row comparison, especially its dependence on overshoots, and the positive spatial mass across ages. Seek a bootstrap that pays for large marks only at their relevant lengths.
+**Next.** Control the older-cut part of (OC4) by a multiscale or reciprocal inequality using (OC5). Also seek a direct route to (UM1). No assumption on admissibility of (OC4) is justified yet.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,10 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[142](results/142-price-gains/proof.md), [whole-proof check](results/142-price-gains/whole-proof-check.md), [manifest](checks/whole-proof-142.sha256). At each fixed terminal price the spatial area is the sum of nonnegative gains (PG1) from one fresh sample per layer, assigned to the worse candidate at the preference boundary. The all-age formula (PG5) is exact. The deterministic occupation bound fails on an all-zero finite cone.
+
+[141](results/141-one-moment-theorem/proof.md) with [my whole-proof check](results/141-one-moment-theorem/whole-proof-check.md), [manifest](checks/whole-proof-141.sha256). The whole statement holds under an exponential moment and (UM1). In particular it holds for every shifted nonnegative law with submultiplicative survival (OM3) and the top-mass condition. This removes the survival lower bound from 125.
 
 [140](results/140-amplification/proof.md) and [whole-proof check](results/140-amplification/whole-proof-check.md), [manifest](checks/whole-proof-140.sha256). Under (UM1) and exponentially light weights, the full geometry now follows. Tight lower scores at two cuts self-improve by (AM6), then tilted geodesics from a more distant cut control the wandering of all recovering paths. (AM2) gives polynomial growth in every norm.
 

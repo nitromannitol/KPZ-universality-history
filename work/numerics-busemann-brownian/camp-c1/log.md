@@ -1362,3 +1362,15 @@ The direct summation of (D9) from (UM7) fails for $1<q<2$, including the dyadic 
 ## 2026-12-13 01:34 UTC · Low threshold occupation
 
 The spatial comparison under a fixed terminal price has a decreasing sequence of scores, but even the common coupling admits $D_t<1$ at every age for all $0<\lambda<1$ on a finite all-zero sample, with flat input and endpoints $0,1$. A probability estimate remains necessary.
+
+## 2026-12-13 01:36 UTC · Telescoping gains
+
+[142](results/142-price-gains/proof.md), [whole-proof check](results/142-price-gains/whole-proof-check.md) and [manifest](checks/whole-proof-142.sha256). At each price on two lists, compress one site at the boundary of preferred continuations. The common weight goes to the higher continuation and the other receives an independent extra weight. The gains (PG1) are nonnegative, telescope, and integrate to the exact spatial area. The count $N_k(w)$ of thresholds below $w$ satisfies (PG5) and (PG7), with all-age bound (PG8) open. The archive through 141 has 2263 files, preservation/C1-20261213-0127UTC.tar.gz, SHA-256 95d431c83945eb26e098e26322f2087e565cfadeb9e05ce525a3954066633e8d.
+
+## 2026-12-13 01:44 UTC · Price length
+
+In the fixed-cut bound of 143 the first $R$ claim fails at $k=1$ and the final cut, where the price set is $[-R,R]$. Both signs are necessary. I corrected the proof to $2R$.
+
+## 2026-12-13 01:45 UTC · One ordinary array
+
+[143](results/143-ordinary-contacts/proof.md), [whole-proof check](results/143-ordinary-contacts/whole-proof-check.md), [manifest](checks/whole-proof-143.sha256). In a single ordinary array at all cuts use the preferred terminal boundary and promote the better of the two input heights onto both boundary candidates. The cost $D_t^0$ to make both competitive in (OC1) dominates the price integral as (OC3) with a weight-difference tail. Hence fourth-power expected occupation suffices for an upper variance bound. A later opportunity gives a near-optimal continuation from one of the two stations at every earlier accessible boundary by planar exchange (OC5). The fact that its starting side can vary remains to be addressed.

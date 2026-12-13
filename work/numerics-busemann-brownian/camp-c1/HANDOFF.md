@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 01:45 UTC
+
+[143](results/143-ordinary-contacts/proof.md), [whole-proof check](results/143-ordinary-contacts/whole-proof-check.md), [manifest](checks/whole-proof-143.sha256). The expected time and price volume (OC2) in one ordinary array controls the variance mass by (OC3). Fourth-power growth would suffice under the original moment hypothesis. The sharp one-cut length is $2R$. Any later low-deficit cut has a near-optimal connection from a member of every earlier boundary pair by (OC5). Control the older-cut part of (OC4) by a multiscale or reciprocal inequality using (OC5). Also seek a direct route to (UM1). No assumption on admissibility of (OC4) is justified yet.
+
+## Live update · 2026-12-13 01:36 UTC
+
+[142](results/142-price-gains/proof.md), [whole-proof check](results/142-price-gains/whole-proof-check.md), [manifest](checks/whole-proof-142.sha256). At each fixed terminal price the spatial area is the sum of nonnegative gains (PG1) from one fresh sample per layer, assigned to the worse candidate at the preference boundary. The all-age formula (PG5) is exact. The deterministic occupation bound fails on an all-zero finite cone. Study the expected price-integrated occupation of thresholds below a given cost. Look for a comparison to true contacts in a bounded number of neighboring layers or an averaged lower estimate for repeated opportunities. Continue toward (UM1) at the full moment threshold.
+
 ## Live update · 2026-12-13 01:27 UTC
 
 [141](results/141-one-moment-theorem/proof.md) with [my whole-proof check](results/141-one-moment-theorem/whole-proof-check.md), [manifest](checks/whole-proof-141.sha256). The whole statement holds under an exponential moment and (UM1). In particular it holds for every shifted nonnegative law with submultiplicative survival (OM3) and the top-mass condition. This removes the survival lower bound from 125. Attack (UM1) for the original law. Revisit the one-row comparison, especially its dependence on overshoots, and the positive spatial mass across ages. Seek a bootstrap that pays for large marks only at their relevant lengths.

@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 01:44 UTC · One radius for the fixed-cut price length
+
+The proposed $R$ bound is missing a factor two. For terminals $0,1$ at cut zero the two central candidates share the higher input and $D^0_0=|\lambda|$, so the set of prices has length $2R$. Comparing the two opposite competitors gives the corrected sharp $2R$ in 143.
+
+[Attempt record](results/143-ordinary-contacts/proof.md)
+
 ### 2026-12-13 01:34 UTC · Deterministic control of the number of low insertion thresholds
 
 Even under the common decreasing sequence (PG1), the event $D_t<1$ can hold at every layer across a price interval of length one. With flat input, endpoints $0,1$, zero offsets and all finite-cone weights and additional weights zero, at age $m$ and price $0<\lambda<1$ the left boundary is $-m$, with competing scores $0,\lambda$ at the adjacent sites. Then $D_t=\lambda$ and all gains vanish. This occurs with positive probability at every fixed depth for an admissible two-point law. The shared coupling makes the gains telescope but cannot by itself bound the occupation independently of depth.
