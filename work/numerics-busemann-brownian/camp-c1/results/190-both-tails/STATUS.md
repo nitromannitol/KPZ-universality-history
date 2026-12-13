@@ -1,0 +1,1 @@
+Author checked. (BT1) controls a prescribed background condition averaged under the successful-source measure, assuming (UM1). The polynomial exclusion in (BT3) also assumes (VS1). The general-law goal remains open. Independent review pending.

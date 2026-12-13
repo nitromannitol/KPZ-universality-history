@@ -1672,3 +1672,19 @@ For nonnegative weights the row comparison conditioned on a fixed nonnegative li
 ## 2026-12-13 06:15 UTC · Using the simultaneous spatial modulus at one fixed station pair
 
 For the shifted location of a high weight, (CM14) alone loses $(W/l)^{1/p}$ on an increment of length $l$. In the bracket proof with a prescribed pair the stationary part loses no such factor. But using just the third norm of the maximum kernel at the last failure still costs $A T^{-p/12}$ at second norm, which need not be bounded under (G2) for small $\xi$ and $p$ near four. Use an absolute cost bound of order $T$ plus the separate large-deviation tail on the last event.
+
+## 2026-12-13 06:18 UTC · One exceptional weight before the source
+
+[189](results/189-one-peak/proof.md), [whole-proof check](results/189-one-peak/whole-proof-check.md), [manifest](checks/whole-proof-189.sha256). Under (UM1), at deterministic ages and positions in a moving window with $k\le L W_T$, (EP1) sums over weights strictly earlier than the source. The mass for any one-site condition costs the product-law union bound times $C L^P\log T$. Two ordered translations move the distinguished site. (EP2) gives a fixed-pair kernel increment moment above two at the square root of the endpoint shift.
+
+## 2026-12-13 06:22 UTC · Both tails through the moving window
+
+[190](results/190-both-tails/proof.md), [whole-proof check](results/190-both-tails/whole-proof-check.md), [manifest](checks/whole-proof-190.sha256). Under (UM1), (BT1) covers both tails before, on and after the source. With the additional (VS1), (BT3) excludes all weights and marks larger in magnitude than $k^{1/2-\chi}$ in the deterministic window of width $k^{1+\chi}$ and duration $t_* k^\chi$ with polynomially small loss under both experiments. (VS1) follows under (UM1) for $r>6$.
+
+## 2026-12-13 06:22 UTC · Manifest order
+
+I linked the new stage 190 checksum file from the checkpoint before running checks/check-general.py. The script checks all links before creating a new manifest, so the first run refused the missing file. I temporarily omitted just that new link for the creation pass, restored the checkpoint, and verified all links and checksums. Create new manifests before linking them.
+
+## 2026-12-13 06:24 UTC · Tracing the common ancestry through the marked source
+
+[191](results/191-through-source/proof.md), [whole-proof check](results/191-through-source/whole-proof-check.md), [manifest](checks/whole-proof-191.sha256). Under (UM1) and (VS1), (CS1) extends the $k^{1+\eta}$ position control to the common ancestry past the source. At a first exit exchange with a trial to an auxiliary terminal on the appropriate side of the alteration. (TT1) rules out the resulting difference in displaced terminal heights.

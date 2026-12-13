@@ -1,0 +1,1 @@
+Author checked. Under (UM1), (EP1) covers one tested weight strictly earlier than a successful source, summed over a deterministic moving window. (EP2) concerns fixed kernel endpoints. The general-law goal remains open. Independent review pending.

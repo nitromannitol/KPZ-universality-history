@@ -4,6 +4,10 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 06:22 UTC · Manifest link before generation
+
+I linked the new stage 190 checksum file from the checkpoint before running checks/check-general.py. The script checks all links before creating a new manifest, so the first run refused the missing file. I temporarily omitted just that new link for the creation pass, restored the checkpoint, and verified all links and checksums. Create new manifests before linking them.
+
 ### 2026-12-13 06:15 UTC · Using the simultaneous spatial modulus at one fixed station pair
 
 For the shifted location of a high weight, (CM14) alone loses $(W/l)^{1/p}$ on an increment of length $l$. In the bracket proof with a prescribed pair the stationary part loses no such factor. But using just the third norm of the maximum kernel at the last failure still costs $A T^{-p/12}$ at second norm, which need not be bounded under (G2) for small $\xi$ and $p$ near four. Use an absolute cost bound of order $T$ plus the separate large-deviation tail on the last event.

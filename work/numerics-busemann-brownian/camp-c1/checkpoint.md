@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 06:07 UTC
+# C1 checkpoint · 2026-12-13 06:24 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** The unconditional (UM1) diffusive moment above two remains unsupported by the power in 158. Under (UM1) the first unproved part of (N3) is the arm confinement frequency for (EU1) of 188. The fixed-exterior upper estimates and (N2) are checked.
 
-**Latest.** [188](results/188-exterior-upper/proof.md), [whole-proof check](results/188-exterior-upper/whole-proof-check.md), [manifest](checks/whole-proof-188.sha256). Under (UM1) the fixed-exterior (E2)–(E3) are now proved for confined arms (EU1), including at zero. The losses from all additional tests have arbitrary inverse power. Side-restricted barriers in the completed array preserve even a wrong mark, so original confined witnesses and 187 suffice. No all-times lower regularity is used for these upper estimates.
+**Latest.** [191](results/191-through-source/proof.md), [whole-proof check](results/191-through-source/whole-proof-check.md), [manifest](checks/whole-proof-191.sha256). Under (UM1) and (VS1), (CS1) extends the $k^{1+\eta}$ position control to the common ancestry past the source. At a first exit exchange with a trial to an auxiliary terminal on the appropriate side of the alteration. (TT1) rules out the resulting difference in displaced terminal heights.
 
-**Next.** Work on (EU1) frequency near the adaptive centers. Check if large-displacement runs have a uniform summable conditional cost by using a good incoming path at the larger scale and 187 in windows after the offending interval. Also need the pricing estimates from 109,110 and the later comparisons.
+**Next.** Prove a frequency estimate for (EU1) on a band of powers just below the natural age. Use (CS1) to stop the secant argument of 180. Replace the polynomial-probability comparison failures there by tests on annuli using the weight cutoff of (BT3) for very high powers.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,12 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[190](results/190-both-tails/proof.md), [whole-proof check](results/190-both-tails/whole-proof-check.md), [manifest](checks/whole-proof-190.sha256). Under (UM1), (BT1) covers both tails before, on and after the source. With the additional (VS1), (BT3) excludes all weights and marks larger in magnitude than $k^{1/2-\chi}$ in the deterministic window of width $k^{1+\chi}$ and duration $t_* k^\chi$ with polynomially small loss under both experiments. (VS1) follows under (UM1) for $r>6$.
+
+[189](results/189-one-peak/proof.md), [whole-proof check](results/189-one-peak/whole-proof-check.md), [manifest](checks/whole-proof-189.sha256). Under (UM1), at deterministic ages and positions in a moving window with $k\le L W_T$, (EP1) sums over weights strictly earlier than the source. The mass for any one-site condition costs the product-law union bound times $C L^P\log T$. Two ordered translations move the distinguished site. (EP2) gives a fixed-pair kernel increment moment above two at the square root of the endpoint shift.
+
+[188](results/188-exterior-upper/proof.md), [whole-proof check](results/188-exterior-upper/whole-proof-check.md), [manifest](checks/whole-proof-188.sha256). Under (UM1) the fixed-exterior (E2)–(E3) are now proved for confined arms (EU1), including at zero. The losses from all additional tests have arbitrary inverse power. Side-restricted barriers in the completed array preserve even a wrong mark, so original confined witnesses and 187 suffice. No all-times lower regularity is used for these upper estimates.
 
 [187](results/187-incoming-path/proof.md), [whole-proof check](results/187-incoming-path/whole-proof-check.md), [manifest](checks/whole-proof-187.sha256). Under (UM1), (IP1) bounds the ordinary probability and displaced mass with **any** seed having a common confined prefix to two separated lists. This includes the linear small-interval estimate, arbitrary incoming profiles and all maximizing paths at ties. The total bound has polynomial dependence on the width and inverse buffer fraction. (IP3) puts a geometric cost on preceding failed attempts using 186 before the independent seed averages in 162.
 
