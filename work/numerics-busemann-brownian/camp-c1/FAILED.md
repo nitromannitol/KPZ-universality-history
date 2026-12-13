@@ -4,6 +4,12 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 08:15 UTC · Using just the second moment in the two-window proof
+
+At exponent two the dyadic maximum estimate (UM3) costs $O(\sqrt k)$ at each depth, hence this proof loses a logarithm. Even if the maximal estimate held, the location error of (UM6) at $R\asymp u/h$ yields only the bound $C/(hu)$, whose integral diverges at infinity. The centering and first moment step for (UM4) does not follow.
+
+[Attempt record](results/139-one-moment/proof.md)
+
 ### 2026-12-13 08:05 UTC · Identifying a transported level with the boundary of terminal preferences
 
 For $I=(a,b]$ use the level measure of 209. At time zero let $G=H_1^b-u-H_0^a$. On a stay at station zero we have $G>0$ up to null sets. At the next cut give terminal 1 price $\lambda=H_0^a(1)-(H_1^b(1)-u)$. The predecessor at zero then compares the two fresh scores $W_0(1)$ and $W_1(1)+\lambda$. Their difference is $G-n_{-1}^a(0)$, which can be negative. Indeed the stay has positive probability $1-v_I$. With input profiles pinned one layer earlier the stay levels and their $G$ values are independent of $W_{-1}(0)$. For an unbounded upper tail this weight can make $n_{-1}^a(0)>G$ with positive conditional probability. Thus the terminal preference boundary moves to $-1$ going back a step although the level was at zero. A direct use of the level stationarity to sample the price boundary in 150 or 174 is invalid.
