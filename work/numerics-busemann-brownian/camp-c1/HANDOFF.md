@@ -10,6 +10,14 @@
 
 The selected law is i.i.d. uniform $[0,1]$. Put $f(t)=g(t,1-t)$ and take $t_*$ the smallest maximizer of $f(t)+(t-1/2)^2$, $\xi=(t_*,1-t_*)$. Write $X_i=B^\xi(ie_1,(i+1)e_1)-\mu_1$, $S_n=\sum_{i=0}^{n-1}X_i$, $v(n)=E S_n^2$. The goal is $n^{-1/2}S_{\lfloor n\,\cdot\rfloor}\Rightarrow\sigma_B W$ in $D[0,1]$ with $0<\sigma_B<\infty$, or a rigorous failure as in the addendum. A complete proof and my whole-proof check must go in results/. Other admissible directions or laws remain possible.
 
+## Live update · 2026-12-13 00:12 UTC
+
+[132](results/132-finite-depth/proof.md) with [my check](results/132-finite-depth/whole-proof-check.md) uses the one-age count in [131](results/131-large-marks/proof.md) in a closed comparison of two time motions and one spatial shift. For all laws the spatial mass through depth $t$ is at most $Ct^{2/r}$ independently of separation. From affine data the variance over length $k$ is at most $C k(1+t)^{2/r}$. [Manifest](checks/whole-proof-132.sha256). Investigate the depth dependence via the initial loop at an intermediate cut and the age sum for large marks. Seek a uniform variance bound or sharper stationary approximation.
+
+## Live update · 2026-12-13 00:08 UTC
+
+[131](results/131-large-marks/proof.md) with [my check](results/131-large-marks/whole-proof-check.md) gives a uniform single-age large-mark bound by ordering the ranges of successful terminal differences. At size $R$ the contribution through ages $R^{3+\beta}$ is $O(R^{5+\beta-r})$ for any $0\le\beta<r-5$. [Manifest](checks/whole-proof-131.sha256). Use (LM4) in a finite-depth comparison. Investigate how to control the contribution of older marks, including what happens under iteration of the translation formula.
+
 ## Live update · 2026-12-13 00:04 UTC
 
 [FAILED.md](FAILED.md) now contains 209 entries including the recovered attempts. The local links check passed. [130](results/130-three-shifts/proof.md) and [my check](results/130-three-shifts/whole-proof-check.md) remain the latest proof for the two-point law. Investigate the upper estimate for long blocks with polynomial upper tails via the row area and one exceptional weight. Continue recording failed estimates as they occur. The zero-label issue in 129–130 remains open for arbitrary bounded weights.

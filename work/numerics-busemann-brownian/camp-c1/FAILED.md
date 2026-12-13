@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 00:12 UTC · A fixed sign for the unmodified time and space loop
+
+The commutation rectangle in (FD3) can have either orientation if a weight is below $-s$. At depth zero take flat input and $l=i+2$, with $W_{i+1}<-s<W_l$. Then $B_0=-P_iN_l>0$. The finite checks also include positive unmodified loops. In 132 I clipped the negative initial moves for the sign and bounded the cost separately in (FD7).
+
+[Attempt record](results/132-finite-depth/proof.md)
+
+### 2026-12-13 00:08 UTC · Summing disjoint ranges of gaps over different ages
+
+In (LM7) the disjointness is across stations at the same cut. Take a zero input and all ordinary weights zero, with singleton terminals $0,1$ and spatial marks $1<a<v<2$ at $0,1$. For every age, only station zero of the two can reach terminal zero and the higher mark wins at terminal one. The same gap $a-v$ is available each time. On a finite cone this environment is possible for a two-point law $0,2$ with positive mass at zero, and the mark kernel is positive. Thus (LM8) cannot be summed over arbitrarily many ages by the same deterministic argument. This leaves the old-age expectation open.
+
+[Attempt record](results/131-large-marks/proof.md)
+
 ### 2026-12-12 23:55 UTC · Charging both low time triangles to the spatial rectangle at the same site
 
 For cell $L$ of 130 with $U_x=-1$ and shift zero, one can raise both marks by one. Each earlier competitor in the spatial experiment gains at most one relative to the time experiment, since $y_{l+1}\ge A_{l+1}-1$. This change is unavailable at $U_x=0$. There $X\in(A-1,A)$ already, and a winning comparison with value $A-1$ on the earlier side may need to survive a new exterior value $A$. The new mark cannot reach it. A move to the next layer does not force adjacent descendants, since the two paths can use children $x$ and $x+2$.

@@ -1282,3 +1282,15 @@ The exact three-shift calculation [130](results/130-three-shifts/proof.md) produ
 ## 2026-12-12 23:55 UTC · First comparison at a time triangle
 
 In the low cell of 130, [the direct comparison](FAILED.md) with a spatial rectangle works at bottom $U_x$ and breaks on a left obstruction at top $U_x$. Simply moving the comparison to the next layer can give children two stations apart. Investigate a global comparison using order of weights, or other translated experiments.
+
+## 2026-12-13 00:08 UTC · Counting at a cut
+
+[131](results/131-large-marks/proof.md) counts successful gap ranges, using the weights left unused in each experiment. At mark size $R$ the resulting one-age bound $CR^{2-r}$ permits $R^{3+\beta}$ ages, $0\le\beta<r-5$. Extending disjointness to multiple ages fails on the all-zero input and environment with marks $1<a<v<2$ at stations $0,1$ and outputs there. The common gaps persist as long as that region lasts. See [FAILED.md](FAILED.md).
+
+## 2026-12-13 00:12 UTC · Finite-depth sign
+
+The loop of [132](results/132-finite-depth/proof.md) has either sign before clipping the first-layer motions. At zero depth with flat input $W_{i+1}<-s<W_{i+2}$ gives a positive loop at separation two. [2,800 finite checks](results/132-finite-depth/loops.py) included 363 positive raw loops. The clipped sign and variation estimates passed. The expected clipping cost is controlled by the independent first layer and opposite monotonicity.
+
+## 2026-12-13 00:12 UTC · Finite estimates checked
+
+[131](results/131-large-marks/proof.md) and [132](results/132-finite-depth/proof.md), with [checks 131](results/131-large-marks/whole-proof-check.md) and [132](results/132-finite-depth/whole-proof-check.md). The ordered range of gaps at fixed age bounds large marks through $R^{3+\beta}$ ages. Using $s=t^{1/r}$ in the loop gives (FD1) uniformly in the separation and the variance bound (FD2) from affine data. [Manifest](checks/whole-proof-132.sha256). The dependence on depth remains.
