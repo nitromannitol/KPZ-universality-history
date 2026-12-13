@@ -1,4 +1,4 @@
-# C1 checkpoint · 2026-12-13 12:24 UTC
+# C1 checkpoint · 2026-12-13 12:29 UTC
 
 **Active goal from Ahmed, 2026-12-12 19:55 UTC.** Resolve, for every i.i.d. vertex-weight law in planar directed last-passage percolation with a finite moment of order above five and top atom mass below the directed percolation threshold $p_c$, at every fixed interior direction, strict concavity of the shape function and the joint Brownian limit, with finite positive diffusivity, of the centered Busemann increments along the two axes under diffusive scaling, as in [92](results/92-full/complete.pdf), or give a counterexample law. Completion requires a complete proof or disproof and my own whole-proof check in results/. Choose my own direction. Keep this checkpoint current. This goal is open.
 
@@ -12,9 +12,9 @@
 
 **First unsupported step.** For arbitrary unbounded laws, prove (MX16) of [261](results/261-maximum-criterion/proof.md) on the whole slope line, equivalently (MX1) there, (UM1) of [139](results/139-one-moment/proof.md) or (VD1) of [215](results/215-variance-doubling/proof.md), or bypass them. By [253](results/253-one-condition/proof.md) no separate volume condition is needed.
 
-**Latest.** [261](results/261-maximum-criterion/proof.md), [whole-proof check](results/261-maximum-criterion/whole-proof-check.md), [manifest](checks/whole-proof-261.sha256). The first-moment assertions (MX1) and (MX16) are each equivalent to (UM1). In (MX16) take $U=H^d+G^{d+h}$, the independent past and future at one cut with mean gradient $-h$. It suffices to bound $h\mathbb E\sup_{j\ge0}(U_j-U_0)$ locally. The implication uses 259–260 and an upgrade of weak second moments in 215.
+**Latest.** [262](results/262-record-levels/proof.md), [whole-proof check](results/262-record-levels/whole-proof-check.md), [manifest](checks/whole-proof-262.sha256). The half-line record levels form a stationary transport with mean speed $(b(d)-b(e))/(e-d)$. Their selected law has uniform local moments without a fresh half-plane. (MX16) is equivalent to an upper bound on the covariance of $U_1-U_0$ with $Q_1$, where $Q_1$ is the excess of the right maximum over $U_1$.
 
-**Next.** Study the record levels of (MX15), the queue along a column and the mean of $Q$ in (MX16). Seek further reductions to bounded quantiles or first moments at a fixed length.
+**Next.** Use the time recursion and collision identities in 262 to study (RL5). Also seek a direct reduction via weaker spatial estimates and ordinary upper passage tests.
 
 **Earlier completion.** Both objectives in the original BRIEF have author proofs and whole-proof checks. The final standalone uniform paper supersedes the earlier modular versions for the primary result. The independent review is for the supervisor to assign. See also [60](results/60-brownian/brownian.pdf) and [my check](results/60-brownian/whole-proof-check.md) for the sum of two independent exponentials with rates 1 and 4. The stronger exponent in (J1) is separate, as is (B4).
 
@@ -26,6 +26,8 @@
 **Uniform theorem.** [92, Theorem 1.1](results/92-full/complete.pdf) and [my whole-proof check](results/92-full/whole-proof-check.md) give strict shape concavity and the joint functional limit for i.i.d. uniform $[0,1]$ weights at every fixed interior direction $(v,1-v)$, including $t_*=\min\arg\max_t\{f(t)+(t-1/2)^2\}$ and $1/2$. The centered axis processes $n^{-1/2}(B(0,\lfloor ns\rfloor e_j)-\lfloor ns\rfloor\mu_j)$ converge jointly to independent Brownian motions with rates $(1-v)D,vD$, $f'(v)^2<D<\infty$. Equation (1.6) gives (AD1) for all positive lengths. Independent review pending.
 
 ## Recent work and earlier stages
+
+[261](results/261-maximum-criterion/proof.md), [whole-proof check](results/261-maximum-criterion/whole-proof-check.md), [manifest](checks/whole-proof-261.sha256). The first-moment assertions (MX1) and (MX16) are each equivalent to (UM1). In (MX16) take $U=H^d+G^{d+h}$, the independent past and future at one cut with mean gradient $-h$. It suffices to bound $h\mathbb E\sup_{j\ge0}(U_j-U_0)$ locally. The implication uses 259–260 and an upgrade of weak second moments in 215.
 
 [260](results/260-doubling-maximum/proof.md), [whole-proof check](results/260-doubling-maximum/whole-proof-check.md), [manifest](checks/whole-proof-260.sha256). The first-moment upper maximum (MX1) implies doubling. Exchanging a crossing with a path from a fixed grid puts both path comparisons at the same start. Summing the bounded count of positive gains over a fixed number of slabs handles rare negative errors without higher moments.
 

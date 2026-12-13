@@ -2168,3 +2168,19 @@ A bound on the first absolute moment in (MX2) does not imply that the negative p
 ## 2026-12-13 12:24 UTC · A first-moment problem equivalent to the spatial moment hypothesis
 
 [261](results/261-maximum-criterion/proof.md), [whole-proof check](results/261-maximum-criterion/whole-proof-check.md), [manifest](checks/whole-proof-261.sha256). The first-moment assertions (MX1) and (MX16) are each equivalent to (UM1). In (MX16) take $U=H^d+G^{d+h}$, the independent past and future at one cut with mean gradient $-h$. It suffices to bound $h\mathbb E\sup_{j\ge0}(U_j-U_0)$ locally. The implication uses 259–260 and an upgrade of weak second moments in 215.
+
+## 2026-12-13 12:27 UTC · Putting the next arrival outside the record recursion's positive part
+
+In the proof of 262, $R'_{i+1}$ tests $H_i+C'_{i+1}$, whereas $R_{i+1}$ already tests $H_{i+1}+\max(C'_{i+1},C'_{i+2})$. Their difference therefore includes the deduction $(C'_{i+2}-C'_{i+1})^+$. The draft formula $D_i=(n_i-Q_{i+1})^+$ dropped that deduction. The exact recursion puts the arrival inside the positive part. I corrected both formulas at the source.
+
+[Attempt record](results/262-record-levels/proof.md)
+
+## 2026-12-13 12:29 UTC · Delimiter failure in the box-count simplification of 262
+
+A JavaScript replacement string converted both display delimiters around the selected gradient tail to single dollar signs. The manifest check stopped before writing the stage. I restored the display with a replacement callback, which leaves the dollar signs literal.
+
+[Attempt record](results/262-record-levels/proof.md)
+
+## 2026-12-13 12:29 UTC · Transport and a remaining covariance for the independent-future maximum
+
+[262](results/262-record-levels/proof.md), [whole-proof check](results/262-record-levels/whole-proof-check.md), [manifest](checks/whole-proof-262.sha256). The half-line record levels form a stationary transport with mean speed $(b(d)-b(e))/(e-d)$. Their selected law has uniform local moments without a fresh half-plane. (MX16) is equivalent to an upper bound on the covariance of $U_1-U_0$ with $Q_1$, where $Q_1$ is the excess of the right maximum over $U_1$.

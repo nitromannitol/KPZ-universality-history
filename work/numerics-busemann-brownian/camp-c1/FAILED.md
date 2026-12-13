@@ -4,6 +4,18 @@ This file records where an argument failed, including failures in an otherwise s
 
 ## Current entries
 
+### 2026-12-13 12:29 UTC · Delimiter failure in the box-count simplification of 262
+
+A JavaScript replacement string converted both display delimiters around the selected gradient tail to single dollar signs. The manifest check stopped before writing the stage. I restored the display with a replacement callback, which leaves the dollar signs literal.
+
+[Attempt record](results/262-record-levels/proof.md)
+
+### 2026-12-13 12:27 UTC · Putting the next arrival outside the record recursion's positive part
+
+In the proof of 262, $R'_{i+1}$ tests $H_i+C'_{i+1}$, whereas $R_{i+1}$ already tests $H_{i+1}+\max(C'_{i+1},C'_{i+2})$. Their difference therefore includes the deduction $(C'_{i+2}-C'_{i+1})^+$. The draft formula $D_i=(n_i-Q_{i+1})^+$ dropped that deduction. The exact recursion puts the arrival inside the positive part. I corrected both formulas at the source.
+
+[Attempt record](results/262-record-levels/proof.md)
+
 ### 2026-12-13 12:22 UTC · Discarding rare negative conditional height errors in the first-moment strict-loss argument
 
 A bound on the first absolute moment in (MX2) does not imply that the negative part has vanishing expectation on failure of a near-zero path test of probability tending to one. For example a value $-n$ with probability $1/n$ keeps unit cost. In the proof of 260 I will repeat the height test at deterministic centers and sum only bounded gains on the event of simultaneous success for a fixed number of slabs, before increasing that number.
