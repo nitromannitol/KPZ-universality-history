@@ -1,0 +1,92 @@
+module
+
+public import LPP.ConnectionScale.Height
+public import LPP.ConnectionScale.Window
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+
+/-! # The short height and the connection estimates, (8.8), pp. 106–108 -/
+
+@[expose] public section
+noncomputable section
+open Set Filter MeasureTheory
+
+namespace LPP.ConnectionScale
+open Layer RewardScale Slab LowerTail Directional Contact Shape Priced BlockDensity RewardTubes
+
+variable {μ : Measure ℝ} [IsProbabilityMeasure μ] {p₀ p₁ α B₀ K : ℝ}
+
+/-- K bounds the ratio of a connection's duration to T/N in either direction.
+The common radius works for every N at fixed Q. The bounds control all segments
+of the connection and enforce a strict loss for any excursion of diameter g/2
+or larger from the input window. -/
+theorem connection_scale (hμ : ConditionB μ) (hp₀ : (∫ x,x ∂μ) < p₀)
+    (hI : p₀ ≤ p₁) (hα : α ∈ Ioo (0:ℝ) 1) (hB : 1 ≤ B₀)
+    (hK : 1 ≤ K) :
+    ∃ B' P C c : ℝ, 1 ≤ B' ∧ 0 < P ∧ 0 < C ∧ 0 < c ∧
+      ∀ {L B g : ℝ}, 0 < L → 2 ≤ B → 0 < g →
+      ∀ᶠ Q : ℝ in atTop, 2 ≤ Q ∧
+      ∀ {ν : ℝ}, 0 < ν → ∃ a₀ : ℝ, 0 < a₀ ∧
+      ∀ {a : ℝ}, 0 < a → a ≤ a₀ →
+      ∀ H₀ : ℤ, 0 < H₀ → ∃ T₀ : ℤ, 0 < T₀ ∧
+      ∀ p ∈ Icc p₀ p₁, ∀ {T : ℤ} (hT : 0 < T), T₀ ≤ T → IsRecord μ p hT α B₀ →
+      ∃ (H : ℤ) (hH : 0 < H) (N : ℕ), IsRecord μ p hH (α/2) B' ∧
+        N = ⌊(T:ℝ)/H⌋₊ ∧ Q-1 ≤ (N:ℝ) ∧ (N:ℝ) ≤ 2*Q^P ∧ 2 ≤ N ∧
+        a ≤ 1/((N:ℝ)+1) ∧ 1/(2*(width μ p hT:ℝ)) ≤ a ∧ 2*a+L/N ≤ g/2 ∧
+        ∀ {h : ℤ} (hh : 0 < h), (T:ℝ)/(K*N) ≤ h → (h:ℝ) ≤ K*T/N →
+          H₀ ≤ h ∧ h ≤ T ∧ IsRecord μ p hh (α/2) B' ∧
+          let W := (width μ p hT:ℝ)
+          let A := costScale μ p hT
+          let u := (width μ p hh:ℝ)
+          let F := costScale μ p hh
+          L/N ≤ u/W ∧ 2*a*W/u ≤ min 1 ν ∧ 10*B/N ≤ F/A ∧ F/A ≤ 1 ∧
+          ∀ {s t : ℤ}, t-s = h → ∀ c₀ : ℝ, ∃ G₀ G₁ : Set ArrayEnv,
+            Reads (layers s (midpoint s t)) G₀ ∧ Reads (layers (midpoint s t) t) G₁ ∧
+            (iid μ).real G₀ᶜ ≤ ((N:ℝ)^(-8:ℝ))^4 ∧
+            (iid μ).real G₁ᶜ ≤ ((N:ℝ)^(-8:ℝ))^4 ∧
+            ∀ ω ∈ G₀ ∩ G₁, Control ω s t (fraction (ρ μ p)) c₀ W
+              (Shape.slope μ p) (price μ p) A F u N C c B L g := by
+  obtain ⟨B',P,hB',hP,hheight⟩ := height hμ hp₀ hI hα hB hK
+  have hα' : α/2 ∈ Ioo (0:ℝ) 1 := ⟨half_pos hα.1,by linarith only [hα.2]⟩
+  obtain ⟨C,c,hC,hc,htests⟩ := half_tests hμ hp₀ hI hα hB hα' hB'
+  obtain ⟨η,b,D,hη,hb,hD,hbounds⟩ := scale_bounds hμ hp₀ hI hα hB
+  let b' := min (b*K^(-1+η)) (b/K^η)
+  let D' := max (D*K^η) (D*K)
+  have hk := zero_lt_one.trans_le hK
+  have hd := zero_lt_one.trans_le hD
+  have hb' : 0 < b' := by unfold b'; positivity
+  have hD' : 0 < D' := by unfold D'; positivity
+  refine ⟨B',P,2*C,c,hB',hP,by positivity,hc,?_⟩
+  intro L B g _hL hB₂ hg
+  obtain ⟨N₀,hgood⟩ := eventually_atTop.mp (eventually_ready
+    (B:=B) (L:=L) hη.1 hb' hD' hC hc hg)
+  filter_upwards [eventually_ge_atTop (3*K+1),eventually_ge_atTop (N₀+1),
+    eventually_ge_atTop (4*L/g+1)] with Q hQ hQ₀ hQ₁
+  have hQ' : 2 ≤ Q := by linarith only [hQ,hK]
+  have hq := (by norm_num : (0:ℝ)<2).trans_le hQ'
+  refine ⟨hQ',?_⟩
+  intro ν hν
+  obtain ⟨a₀,ha₀,hr⟩ := choose_radius (L:=L) hg hD' (by positivity : 0 < 2*Q^P) hν
+  refine ⟨a₀,ha₀,?_⟩
+  intro a ha ha' H₀ hH₀
+  obtain ⟨T₀,hT₀,ht⟩ := hheight Q (by linarith only [hQ]) H₀ hH₀
+  obtain ⟨T₁,_,hw⟩ := width_large hμ hp₀ hI (1/a)
+  refine ⟨max T₀ T₁,hT₀.trans_le (le_max_left ..),?_⟩
+  intro p hp T hT ht₀ hrec
+  obtain ⟨H,hH,N,hhr,hfl,hl,hu,hn,hrow⟩ :=
+    ht p hp hT ((le_max_left ..).trans ht₀) hrec
+  have hn' : 0 < (N:ℝ) := by exact_mod_cast (show 0 < N by omega)
+  obtain ⟨ha₁,ha₂,ha₃⟩ := hr ha ha' N hn' (by linarith only [hQ₁,hl]) hu
+  refine ⟨H,hH,N,hhr,hfl,hl,hu,hn,ha₁,
+    rounding ha (hw p hp hT ((le_max_right ..).trans ht₀)),ha₂,?_⟩
+  intro h hh h₁ h₂
+  obtain ⟨hh₀,hh₂,hht,hhr',hhi,hlo,hN⟩ := hrow hh h₁ h₂
+  have ht' : 0 < (T:ℝ) := Int.cast_pos.mpr hT
+  have hh' : 0 < (h:ℝ) := Int.cast_pos.mpr hh
+  have hscale := comparable (hbounds p hp hT hrec hh hht)
+    hn' (div_pos ht' hh') hη hb hD hK hhi hlo
+  have hready := hgood N (by linarith only [hQ₀,hl]) hscale
+  refine ⟨hh₀,hht,hhr',hready.step,ha₃ hscale.width,hready.target,hready.cost,?_⟩
+  exact htests p hp hT hrec hh hh₂ hht hhr' (by exact_mod_cast hn) hN hB₂ hready
+
+end LPP.ConnectionScale

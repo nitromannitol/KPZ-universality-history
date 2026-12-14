@@ -97,6 +97,36 @@ run_cmd do
 #print axioms LPP.Profile.update_preserving
 #print axioms LPP.Profile.integral_square
 #print axioms LPP.Profile.ancestor_of_lower
+#print axioms LPP.Profile.Dij_eq
+#print axioms LPP.Profile.Dij_one_zero
+#print axioms LPP.Profile.lift_prob_le
+#print axioms LPP.Profile.green_rectangle
+#print axioms LPP.Profile.replacement_green
+#print axioms LPP.Profile.TwoSite.ae_curl_test
+#print axioms LPP.Profile.endpoint_identity
+#print axioms LPP.Profile.M_zero_Tk
+#print axioms LPP.Profile.realization_exists
+#print axioms LPP.Profile.busemann_moment_bound
+#print axioms LPP.Profile.TwoSite.endpoint_test
+#print axioms LPP.Profile.endpoint_zero
+#print axioms LPP.Profile.lift_bound
+#print axioms LPP.Profile.integral_Dstar
+#print axioms LPP.Profile.abs_translateIntegral_sub_le
+#print axioms LPP.Profile.translation_of_remote
+#print axioms LPP.Profile.recurrence_of_remote
+#print axioms LPP.Profile.integral_relabel_ends_state
+#print axioms LPP.Profile.Realization.mass_identity
+#print axioms LPP.Profile.Realization.test_step
+#print axioms LPP.Profile.Realization.translation_identity_of_limits
+#print axioms LPP.Profile.gradient_control
+#print axioms LPP.Profile.remote_linear
+#print axioms LPP.Profile.Realization.mass_finite
+#print axioms LPP.Profile.Realization.variance_recurrence
+#print axioms LPP.Profile.Realization.tail_and_lift
+#print axioms LPP.Profile.Realization.rate
+#print axioms LPP.Profile.realization_family
+#print axioms LPP.Profile.general_tendsto
+#print axioms LPP.Profile.Realization.translation_identity
 #print axioms LPP.LowerTail.affineMax_cdf_logConcave_of_conditionB
 #print axioms LPP.LowerTail.affineMax_cdf_logConcave_of_exponential
 #print axioms LPP.LowerTail.freeValue_cdf_logConcave
@@ -119,6 +149,530 @@ run_cmd do
 #print axioms LPP.Stationary.lemma_3_1
 #print axioms LPP.Overlap.trial_maximal
 #print axioms LPP.Variance.variance_rate
+#print axioms LPP.Density.lower_of_comparison
+#print axioms LPP.Density.PerturbScale.density_bound
+#print axioms LPP.Density.boostedHeight_integral
+#print axioms LPP.Profile.Realization.exists_nonnegative_slope
+#print axioms LPP.Density.variance_and_integral_lower
+#print axioms LPP.Density.Retained.boostedDensity_le
+#print axioms LPP.Density.Cone.realization_event
+#print axioms LPP.Density.HeightGraph.Valid.compare
+#print axioms LPP.Density.local_comparison
+#print axioms LPP.Density.two_site_lower
+#print axioms LPP.Density.profile_lower
+#print axioms LPP.Density.split_Z
+#print axioms LPP.Density.width_scale_bounds
+#print axioms LPP.Support.gaussianLog_second_le_bound
+#print axioms LPP.Support.Interpolation.scalar
+#print axioms LPP.Support.Interpolation.ScalarComparison.tensor
+#print axioms LPP.Support.affine_transfer
+#print axioms LPP.Support.lemma_5_1
+#print axioms LPP.Growth.no_collapse
+#print axioms LPP.Growth.freeStartMax_connection
+#print axioms LPP.Growth.positive_contradiction
+#print axioms LPP.Growth.zero_contradiction
+#print axioms LPP.Growth.incompatible
+#print axioms LPP.Growth.height_contraction
+#print axioms LPP.Growth.height_power
+#print axioms LPP.Growth.flat_seq
+#print axioms LPP.Growth.FlatSeq.shape_limit
+#print axioms LPP.Growth.FlatSeq.reach
+#print axioms LPP.Growth.FlatSeq.empty_side
+#print axioms LPP.Growth.originTube_tendsto
+#print axioms LPP.Growth.free_limit
+#print axioms LPP.Growth.ratio_doubling
+#print axioms LPP.Growth.width_power
+#print axioms LPP.Growth.proposition_5_2
+#print axioms LPP.Slab.height_bounds
+#print axioms LPP.Slab.Λ_bounds
+#print axioms LPP.Slab.Λ_power
+#print axioms LPP.Slab.Λ_width
+#print axioms LPP.Slab.nearby_labels
+#print axioms LPP.Slab.Λ_nearby
+#print axioms LPP.Slab.rows_step
+#print axioms LPP.Slab.exists_parameters
+#print axioms LPP.Slab.iterate_classes
+#print axioms LPP.Slab.signed_tail
+#print axioms LPP.Slab.lemma_6_2
+#print axioms LPP.Slab.row_family
+#print axioms LPP.Slab.shell_tail
+#print axioms LPP.Slab.localization
+#print axioms LPP.Slab.entrance_tail
+#print axioms LPP.Slab.layer_ratio_tail
+#print axioms LPP.Slab.record_scale_le
+#print axioms LPP.Slab.record_dyadic
+#print axioms LPP.Slab.record_mean
+#print axioms LPP.Slab.one_low_height
+#print axioms LPP.Slab.repeat_scale
+#print axioms LPP.Slab.tube_low
+#print axioms LPP.Slab.stack_probability
+#print axioms LPP.Slab.repeat_count
+#print axioms LPP.Slab.low_at_record
+#print axioms LPP.Slab.lemma_6_4
+#print axioms LPP.Slab.compare_height
+#print axioms LPP.Slab.tilt_cost_midpoint
+#print axioms LPP.Slab.tilt_cost_lower
+#print axioms LPP.Slab.deriv_at_record
+#print axioms LPP.Slab.outside_tail
+#print axioms LPP.Slab.deficit_neighborhood
+#print axioms LPP.Slab.mean_at_record
+#print axioms LPP.Slab.lemma_6_5
+#print axioms LPP.Slab.endpoint_support
+#print axioms LPP.Slab.nonvanishing_tail
+#print axioms LPP.Slab.high_at_record
+#print axioms LPP.Slab.high_score
+#print axioms LPP.Slab.tree_parameters
+#print axioms LPP.Slab.tree_connections
+#print axioms LPP.Slab.middle_parameters
+#print axioms LPP.Slab.tree_pair
+#print axioms LPP.Slab.pair_cover
+#print axioms LPP.Slab.high_connections
+#print axioms LPP.Slab.high_tube
+#print axioms LPP.Slab.lemma_6_6
+#print axioms LPP.Record.exchange_preserving
+#print axioms LPP.Record.terminal_eq
+#print axioms LPP.Record.localized_eq
+#print axioms LPP.Record.fourth_of_stretched
+#print axioms LPP.Record.sum_variance
+#print axioms LPP.Record.variation_score_bound
+#print axioms LPP.Record.good_sum
+#print axioms LPP.Record.gain_covariance
+#print axioms LPP.Record.test_gain
+#print axioms LPP.Record.bessel_sum
+#print axioms LPP.Record.multiple_growth
+#print axioms LPP.Record.proposition_6_7_uniform
+#print axioms LPP.Record.proposition_6_7
+#print axioms LPP.Frequency.scale_ratios
+#print axioms LPP.Frequency.record_of_mem
+#print axioms LPP.Frequency.ratio_bounds
+#print axioms LPP.Frequency.gap_log
+#print axioms LPP.Frequency.count_records
+#print axioms LPP.Frequency.record_count
+#print axioms LPP.Frequency.dyadic_expansion
+#print axioms LPP.Frequency.dyadic_width_lower
+#print axioms LPP.Frequency.record_height_power
+#print axioms LPP.Contact.sublinear
+#print axioms LPP.Contact.contacts_eq
+#print axioms LPP.Contact.holderOnWith_ρ
+#print axioms LPP.Contact.strictAntiOn_ρ
+#print axioms LPP.Contact.strictConcaveOn_crossSection
+#print axioms LPP.Contact.strictConcaveOn_simplex
+#print axioms LPP.Contact.hasDerivAt_intercept
+#print axioms LPP.Contact.plane_identities
+#print axioms LPP.Frequency.select_height
+#print axioms LPP.Frequency.long_cost
+#print axioms LPP.Nearby.ν_Icc
+#print axioms LPP.Nearby.sublevel_bounds
+#print axioms LPP.Nearby.nearby_record
+#print axioms LPP.Nearby.lower_mass_compare
+#print axioms LPP.Nearby.centers
+#print axioms LPP.Nearby.separation
+#print axioms LPP.Nearby.nearby_width
+#print axioms LPP.Nearby.mass_bounds
+#print axioms LPP.Nearby.zone
+#print axioms LPP.Nearby.lemma_6_12
+#print axioms LPP.Layer.ae_unique_arrival
+#print axioms LPP.Layer.ScoreEvent.independent
+#print axioms LPP.Layer.K_superadditive
+#print axioms LPP.Layer.layer_tail
+#print axioms LPP.Layer.upper_tail
+#print axioms LPP.Layer.upper_variable
+#print axioms LPP.Layer.prescribed
+#print axioms LPP.Layer.chain_tail
+#print axioms LPP.Layer.stationary_pair
+#print axioms LPP.Layer.stationary_window
+#print axioms LPP.Layer.stationary_window_variable
+#print axioms LPP.Layer.choose_direction_full
+#print axioms LPP.Layer.track_tail
+#print axioms LPP.Layer.mesh
+#print axioms LPP.Layer.output_tail
+#print axioms LPP.Layer.spatial
+#print axioms LPP.Layer.uniform_pairs
+#print axioms LPP.Layer.bounded_uniform
+#print axioms LPP.Layer.fixed_variable
+#print axioms LPP.Layer.confinement
+#print axioms LPP.Priced.Prices.Vreal_attained
+#print axioms LPP.Priced.Prices.InWindow.close_Yreal
+#print axioms LPP.Priced.independent_hit
+#print axioms LPP.Priced.condExp_hit
+#print axioms LPP.Priced.measure_le_of_increments
+#print axioms LPP.Priced.increment_upper
+#print axioms LPP.Priced.increment_lower
+#print axioms LPP.Priced.Prices.cdf_Yreal
+#print axioms LPP.LowScore.low_score
+#print axioms LPP.BlockDensity.exists_regular
+#print axioms LPP.BlockDensity.exists_bounded_density
+#print axioms LPP.BlockDensity.tube_density
+#print axioms LPP.BlockDensity.hit_density
+#print axioms LPP.Priced.exterior_hit
+#print axioms LPP.Priced.priced_positive
+#print axioms LPP.Priced.lower_density
+#print axioms LPP.Priced.central_increments
+#print axioms LPP.Priced.far_density
+#print axioms LPP.Priced.small_density
+#print axioms LPP.Priced.upper_density
+#print axioms LPP.Priced.density_bounds
+#print axioms LPP.Priced.half_conditional
+#print axioms LPP.LocalKernel.bad_probability
+#print axioms LPP.LocalKernel.innerHit_iff
+#print axioms LPP.LocalKernel.middle_le_local
+#print axioms LPP.LocalKernel.local_le_middle
+#print axioms LPP.LocalKernel.successful
+#print axioms LPP.Priced.oscillation_windows
+#print axioms LPP.LocalKernel.schedule
+#print axioms LPP.LocalKernel.coarse_inner
+#print axioms LPP.LocalKernel.successful_block
+#print axioms LPP.LocalKernel.scaled_density
+#print axioms LPP.LocalKernel.corollary_7_3
+#print axioms LPP.HighPaths.many_tail
+#print axioms LPP.Ancestors.count_tail
+#print axioms LPP.Ancestors.meeting_tail
+#print axioms LPP.Ancestors.time_tail
+#print axioms LPP.Ancestors.polynomial_time
+#print axioms LPP.Rectangles.count_tail
+#print axioms LPP.Rectangles.additive_probability
+#print axioms LPP.Deficit.walk_gain
+#print axioms LPP.Deficit.separate
+#print axioms LPP.Deficit.indep_next
+#print axioms LPP.Deficit.pair_moment
+#print axioms LPP.Deficit.attachments
+#print axioms LPP.Deficit.chains_gap
+#print axioms LPP.Deficit.mean_comparison
+#print axioms LPP.Deficit.pair_deficit
+#print axioms LPP.Deficit.lemma_7_5
+#print axioms LPP.Deficit.lemma_7_5_stations
+#print axioms LPP.Alternation.regularity
+#print axioms LPP.Alternation.endpoint_blocks
+#print axioms LPP.Alternation.Covers.bound
+#print axioms LPP.Alternation.witnesses
+#print axioms LPP.Alternation.agrees_of_witnesses
+#print axioms LPP.Comparison.comparisons
+#print axioms LPP.Alternation.lemma_7_6
+#print axioms LPP.Deficit.moving_list_bound
+#print axioms LPP.ApproxScale.select_for_lists
+#print axioms LPP.Approximation.net
+#print axioms LPP.Approximation.path_net
+#print axioms LPP.Approximation.lemma_7_7
+#print axioms LPP.Separation.short_small
+#print axioms LPP.ShortSegments.many_short
+#print axioms LPP.Variation.variation_bound
+#print axioms LPP.ShortProduct.short_bound
+#print axioms LPP.ShortProduct.short_union
+#print axioms LPP.Separation.disjoint_le_pair
+#print axioms LPP.Separation.lemma_7_8
+#print axioms LPP.Reward.sum_estimates
+#print axioms LPP.Tubes.corollary_7_9
+#print axioms LPP.Reward.slices
+#print axioms LPP.Reward.core_lower
+#print axioms LPP.Reward.free_lower
+#print axioms LPP.Reward.upper_reward
+#print axioms LPP.Reward.outside_tail
+#print axioms LPP.RewardTrial.slice_trial
+#print axioms LPP.RewardTubes.allCores_close
+#print axioms LPP.Reward.pair_close
+#print axioms LPP.Reward.joint_reward
+#print axioms LPP.Reward.lemma_8_1
+#print axioms LPP.Reward.reads_success
+#print axioms LPP.Connection.one_connection
+#print axioms LPP.ConnectionScale.connection_scale
+#print axioms LPP.Routes.Plan.V0_close
+#print axioms LPP.Routes.Plan.offer_close
+#print axioms LPP.Routes.Plan.V_close
+#print axioms LPP.Targets.Frame.conditional
+#print axioms LPP.RouteScale.connection_ii
+#print axioms LPP.RouteScale.proposition_8_2
+#print axioms LPP.SeparationLaw.displaced_Dij
+#print axioms LPP.SeparationLaw.input_law
+#print axioms LPP.SeparationPosition.segment_bound
+#print axioms LPP.Annulus.mesh_decay
+#print axioms LPP.Annulus.alarms_bound
+#print axioms LPP.Deviation.lemma_9_1
+#print axioms LPP.ReportGrid.observation_grids
+#print axioms LPP.ReportAges.retained_estimate
+#print axioms LPP.Reports.score_density
+#print axioms LPP.Reports.ordinary_density
+#print axioms LPP.Reports.displaced_density
+#print axioms LPP.Reports.score_bound
+#print axioms LPP.Reports.refinement
+#print axioms LPP.Reports.conditional_one
+#print axioms LPP.Reports.conditional_test
+#print axioms LPP.Reports.information_mono
+#print axioms LPP.ReportLaw.ordinary_cells
+#print axioms LPP.ReportLaw.displaced_cells
+#print axioms LPP.StrictCut.strict_cut
+#print axioms LPP.StrictCut.measurableSet_allCuts
+#print axioms LPP.Reports.usual_law
+#print axioms LPP.Reports.shifted_law
+#print axioms LPP.Walk.Valid.ordinary
+#print axioms LPP.Walk.energy_splice
+#print axioms LPP.Old.measurableSet_test
+#print axioms LPP.Old.exists_filling
+#print axioms LPP.Old.ordinary_pass
+#print axioms LPP.Old.displaced_pass
+#print axioms LPP.TestLayers.central_rare
+#print axioms LPP.TestLayers.separated_rare
+#print axioms LPP.TestPieces.regular
+#print axioms LPP.Walk.all_options
+#print axioms LPP.Walk.ShortSetup.terminal
+#print axioms LPP.Walk.small_option
+#print axioms LPP.Walk.Bridges.option
+#print axioms LPP.Walk.across_pairs
+#print axioms LPP.InnerBox.auxiliary_probability
+#print axioms LPP.InnerBox.Auxiliary.force_cell
+#print axioms LPP.BoundaryData.old_bounds
+#print axioms LPP.BoundaryData.Good.scores
+#print axioms LPP.BoundaryData.attain_exterior
+#print axioms LPP.BoundaryData.measurableSet_good
+#print axioms LPP.InnerBox.Frame.Completion.lower
+#print axioms LPP.InnerBox.Frame.Completion.upper
+#print axioms LPP.PieceTest.both_ends
+#print axioms LPP.PieceTest.fiber_bound
+#print axioms LPP.PieceTest.input_tail
+#print axioms LPP.PieceTest.witness_bound
+#print axioms LPP.PieceTest.budget
+#print axioms LPP.ReportMartingale.Trials.count_tail
+#print axioms LPP.PieceTest.witness_tail
+#print axioms LPP.PieceTest.piece_tail
+#print axioms LPP.PieceTest.regularity
+#print axioms LPP.BoundaryTest.boundary_test
+#print axioms LPP.BoundaryTest.exists_old
+#print axioms LPP.BoxChecks.measurableSet_check
+#print axioms LPP.BoxChecks.proposition
+#print axioms LPP.Finer.finer_test
+#print axioms LPP.Finer.output_rare
+#print axioms LPP.ReportMartingale.upper_ordered
+#print axioms LPP.CommonPrefix.Plan.Tested.upper
+#print axioms LPP.CommonPrefix.Plan.Input.force_all
+#print axioms LPP.ReportRadius.nested_uniform
+#print axioms LPP.ReportMartingale.actual_good
+#print axioms LPP.Refinements.View.probability
+#print axioms LPP.Refinements.threshold_law
+#print axioms LPP.Refinements.View.ordinary_lower
+#print axioms LPP.Refinements.Reference.refined_eq
+#print axioms LPP.Refinements.Reference.covers
+#print axioms LPP.Refinements.Prefix.common
+#print axioms LPP.InnerBox.Inside.exchange
+#print axioms LPP.InnerBox.Auxiliary.bounds_two
+#print axioms LPP.ReportMartingale.ordinary_upper
+#print axioms LPP.TerminalRoute.Old.decision
+#print axioms LPP.TerminalRoute.Old.fresh_law
+#print axioms LPP.CommonPrefix.Plan.covers
+#print axioms LPP.PrefixTests.joint
+#print axioms LPP.PrefixTests.point_mem
+#print axioms LPP.PrefixTests.Level.lower
+#print axioms LPP.PrefixTests.Level.overlap
+#print axioms LPP.PlanChoice.choose
+#print axioms LPP.PrefixMove.qualified
+#print axioms LPP.PrefixMove.reward_tests
+#print axioms LPP.PrefixFrequency.separated_cost
+#print axioms LPP.CentralChecks.choice
+#print axioms LPP.PlanChoice.band
+#print axioms LPP.PrefixCells.Coherent.report_common
+#print axioms LPP.Passing.choose
+#print axioms LPP.ReportRatio.most_control
+#print axioms LPP.OverlapLemma.lemma10_1
+#print axioms LPP.InitialRatio.Saving.error
+#print axioms LPP.OrderedTests.control_eighth
+#print axioms LPP.ReportRatio.comparison
+#print axioms LPP.ReportRatio.uniform_rate
+#print axioms LPP.InitialRatio.estimate
+#print axioms LPP.ReportCoupling.comparison
+#print axioms LPP.InitialRatio.initial
+#print axioms LPP.InitialRatio.local_rate
+#print axioms LPP.RecoveryBox.zero_fill
+#print axioms LPP.RecoveryError.profile_error
+#print axioms LPP.RecoveryShift.displaced_shift_of_le
+#print axioms LPP.RecoveryBox.mass_bound
+#print axioms LPP.ProfileRate.directional_rate
+#print axioms LPP.ProfileRate.V_rate
+#print axioms LPP.ProfileRate.sq_lt_D
+#print axioms LPP.ProfileRate.scale_bounds
+#print axioms LPP.ProfileRate.holderOnWith_D
+#print axioms LPP.SmoothMax.smooth
+#print axioms LPP.SmoothMax.approximation
+#print axioms LPP.Profile.Realization.law_eq
+#print axioms LPP.Profile.uniform_realizations
+#print axioms LPP.RecoveryBox.compact
+#print axioms LPP.RecoveryBox.proposition11_1
+#print axioms LPP.GaussianMax.maximum_comparison
+#print axioms LPP.NeighborWidth.slope_power
+#print axioms LPP.NeighborWidth.variation
+#print axioms LPP.NeighborWidth.neighbor
+#print axioms LPP.NeighborWidth.crossing
+#print axioms LPP.BlockMaximum.sizes
+#print axioms LPP.BlockMaximum.Control.error
+#print axioms LPP.BrownianGrid.interval_law
+#print axioms LPP.BrownianGrid.bound
+#print axioms LPP.BlockMaximum.selected
+#print axioms LPP.StartLaw.pair_tail
+#print axioms LPP.StartLaw.start_tail
+#print axioms LPP.StartLaw.stationary_max
+#print axioms LPP.SelectedCoordinates.gaussian_error
+#print axioms LPP.BlockMaximum.proposition11_2
+#print axioms LPP.GaussianProjection.independent
+#print axioms LPP.GaussianProjection.F_eq
+#print axioms LPP.GaussianProjection.s_sq
+#print axioms LPP.GaussianProjection.lipschitz_H
+#print axioms LPP.FixedSlope.pointwise
+#print axioms LPP.FixedSlope.gaussian_eq
+#print axioms LPP.Truncated.truncation
+#print axioms LPP.FixedSlope.approximation
+#print axioms LPP.GaussianCurvature.regular_F
+#print axioms LPP.DualRatio.geometry
+#print axioms LPP.Truncated.second_lower
+#print axioms LPP.GaussianCurvature.center_lower
+#print axioms LPP.Curvature.intercept_regular
+#print axioms LPP.Curvature.simplex_regular
+#print axioms LPP.Curvature.scales
+#print axioms LPP.DualRatio.local_ratio
+#print axioms LPP.DualRatio.proposition12_1
+#print axioms LPP.DualRatio.scales
+#print axioms LPP.Landscape.shape_regular
+#print axioms LPP.Landscape.main_of_field_inputs
+#print axioms LPP.TightGrid.fixed_short
+#print axioms LPP.TightGrid.connect
+#print axioms LPP.TightGrid.modulus
+#print axioms LPP.TightWindow.uniform
+#print axioms LPP.TightWindow.actual_tight
+#print axioms LPP.TightWindow.main_of_represented
+#print axioms LPP.LimitCut.composition
+#print axioms LPP.FieldIndep.independent
+#print axioms LPP.FieldLimit.translation
+#print axioms LPP.FieldLimit.reversal
+#print axioms LPP.ParabolicBox.lemma_13_2
+#print axioms LPP.ParabolicPoint.prescribed
+#print axioms LPP.StripGrid.good
+#print axioms LPP.StripLaw.t4
+#print axioms LPP.Landscape.limit_properties
+#print axioms LPP.TwoSided.isBrownian_law
+#print axioms LPP.ProfileCompare.converge
+#print axioms LPP.Drift.initial_limit
+#print axioms LPP.Drift.weak
+#print axioms LPP.Evolution.localized
+#print axioms LPP.StationaryOutput.start_tight
+#print axioms LPP.StationaryOutput.output_second
+#print axioms LPP.OutputMean.mean_limit
+#print axioms LPP.Evolution.transpose_preserves
+#print axioms LPP.Drift.equilibrium
+#print axioms LPP.Drift.scalar
+#print axioms LPP.OutputMean.mean_of_limit
+#print axioms LPP.Landscape.limit_t3
+#print axioms LPP.Landscape.theorem13_1
+#print axioms LPP.Evolution.transition_add
+#print axioms LPP.ProfileMeasure.Symmetric.adjoint
+#print axioms LPP.ProfileMeasure.symmetric_of_limit
+#print axioms LPP.ProfileMeasure.evolution_preserving
+#print axioms LPP.Landscape.operator_laws
+#print axioms LPP.Landscape.main_of_narrow
+#print axioms LPP.Wedge.tendsto_out
+#print axioms LPP.Wedge.law_ae_eq
+#print axioms LPP.Wedge.narrow_of_joint
+#print axioms LPP.BrownianSupport.pinned_pos
+#print axioms LPP.BrownianSupport.measure_pos
+#print axioms LPP.Wedge.identify
+#print axioms LPP.Wedge.main_of_joint
+#print axioms LPP.Burke.reversal
+#print axioms LPP.TwoSided.IsBrownian.gaussian_process
+#print axioms LPP.LandscapeBounds.Bounds.t2
+#print axioms LPP.LandscapeBounds.Bounds.exit_tail
+#print axioms LPP.DV.Input.field_limit
+#print axioms LPP.DV.Input.t1
+#print axioms LPP.Cylinder.recover
+#print axioms LPP.Cylinder.main_of_comparison
+#print axioms LPP.Replacement.main_of_estimate
+#print axioms LPP.HeightChange.localization
+#print axioms LPP.DVStrip.good
+#print axioms LPP.Burke.symmetric_spread
+#print axioms LPP.Burke.input_limit
+#print axioms LPP.ExpStart.tight
+#print axioms LPP.ExpJoint.pair_limit
+#print axioms LPP.ExpJoint.symmetric
+#print axioms LPP.ReferenceEquilibrium.t3
+#print axioms LPP.Replacement.reference_properties
+#print axioms LPP.Replacement.adjoint
+#print axioms LPP.Replacement.main_of_local_comparison
+#print axioms LPP.LocalChange.exact_of_good
+#print axioms LPP.BarrierTransfer.equation_14_6
+#print axioms LPP.LocalChange.controls
+#print axioms LPP.NormalizedEquilibrium.mean_change
+#print axioms LPP.SlopeCycle.clipped_mean
+#print axioms LPP.SlopeCycle.clipped_product
+#print axioms LPP.SlopeTransform.equation_14_3
+#print axioms LPP.FourierBox.Compares.bound
+#print axioms LPP.EdgeTests.lemma14_2
+#print axioms LPP.Switching.Grid.accepted_compare
+#print axioms LPP.Switching.finite_comparison
+#print axioms LPP.ScaledTests.lemma14_3
+#print axioms LPP.ThreeBrownian.ordered
+#print axioms LPP.BarrierLength.equation_14_5
+#print axioms LPP.BarrierLength.near_bound
+#print axioms LPP.BarrierLength.reduction
+#print axioms LPP.ScaledTests.check_prob
+#print axioms LPP.ScaledTests.replacement
+#print axioms LPP.Landscape.narrow_laws
+#print axioms LPP.Landscape.theorem14_1
+#print axioms LPP.Landscape.represented_limits
+#print axioms LPP.Landscape.field_limit
+#print axioms LPP.Landscape.theorem1_1_of_inputs
+#print axioms LPP.AiryNormalization.Bn_isGreatest
+#print axioms LPP.AiryNormalization.eventually_maximum
+#print axioms LPP.AiryNormalization.reverse_preserving
+#print axioms LPP.AiryNormalization.IsAiry.unique
+#print axioms LPP.GUENormalization.matrixLaw_density
+#print axioms LPP.GUENormalization.ae_top
+#print axioms LPP.GUENormalization.edgeLaw_matrix
+#print axioms LPP.GUENormalization.IsGUE.unique
+#print axioms LPP.DV.Windows.converges
+#print axioms LPP.DV.measurableSet_windows
+#print axioms LPP.DV.WindowInput.input
+#print axioms LPP.DV.windowInput_of_coupling
+#print axioms LPP.DV.measurableSet_converges
+#print axioms LPP.DV.windowInput_iff_input
+#print axioms LPP.AffineWeights.section_limit
+#print axioms LPP.AffineWeights.transport_limit
+#print axioms LPP.AffineWeights.horizontal_rate
+#print axioms LPP.AffineWeights.scales
+#print axioms LPP.AffineWeights.normalizedLaw_eq
+#print axioms LPP.ParabolicBox.lemma_13_2_single
+#print axioms LPP.EdgeTests.lemma14_2_local
+#print axioms LPP.Examples.Density.conditionB
+#print axioms LPP.Examples.power_cdf
+#print axioms LPP.Examples.power_memLp
+#print axioms LPP.Examples.power_conditionB
+#print axioms LPP.Examples.step_conditionB
+#print axioms LPP.Landscape.growth_limit
+#print axioms LPP.Landscape.growth_constants
+#print axioms LPP.Paper.DOV22
+#print axioms LPP.Paper.DV26
+#print axioms LPP.Paper.DZ25
+#print axioms LPP.Paper.theorem14_1
+#print axioms LPP.Paper.theorem1_1
+#print axioms LPP.Paper.main_for
+#print axioms LPP.Paper.universal
+#print axioms LPP.Paper.examples
+#print axioms LPP.Paper.affine_limit
+#print axioms LPP.Landscape.busemann_moments
+#print axioms LPP.Landscape.eventually_grid_ordered
+#print axioms LPP.Alternation.lemma_7_6_of_spatial
+#print axioms LPP.SelectedScales.short_of_bounds
+#print axioms LPP.SelectedScales.exists_short
+#print axioms LPP.Reward.lemma_8_1_of_short
+#print axioms LPP.RouteScale.proposition_8_2_of_short
+#print axioms LPP.Landscape.t3_iff_tests
+#print axioms LPP.StripLaw.LocalT4.full_fields
+#print axioms LPP.StripLaw.localT4_iff
+#print axioms LPP.Landscape.limitProperties_iff_local
+#print axioms LPP.Landscape.theorem14_1_local
+#print axioms LPP.Paper.theorem13_1
+#print axioms LPP.Paper.characterization
+#print axioms LPP.Landscape.deficit_quadratic_eq
+#print axioms LPP.Landscape.deficit_quadratic
+#print axioms LPP.Examples.Density.concaveOn_cdf
+#print axioms LPP.Examples.power_concaveOn_cdf
+#print axioms LPP.Examples.step_concaveOn_cdf
+#print axioms LPP.RewardScale.scale_bounds
+#print axioms LPP.RewardScale.change_height
+#print axioms LPP.Profile.Realization.rate_of_mass_convergence
 #print axioms LPP.Landscape.field_tendsto
 #print axioms LPP.Landscape.diagonalScore_tendsto
 #print axioms LPP.Landscape.gue_of_tight_represented
@@ -138,6 +692,557 @@ run_cmd do
 #check LPP.Directional.simplex_regular
 #check LPP.Directional.directional_field
 #check LPP.Directional.busemann_exists
+#check LPP.Profile.busemann_moment_bound
+#check LPP.Profile.endpoint_identity
+#check LPP.Profile.translation_of_remote
+#check LPP.Profile.recurrence_of_remote
+#check LPP.Profile.gradient_control
+#check LPP.Profile.remote_linear
+#check LPP.Profile.Realization.variance_recurrence
+#check LPP.Profile.Realization.tail_and_lift
+#check LPP.Profile.Realization.rate
+#check LPP.Profile.realization_family
+#check LPP.Profile.general_tendsto
+#check LPP.Profile.Realization.translation_identity
 #check LPP.Variance.variance_rate
+#check LPP.Density.lower_of_comparison
+#check LPP.Density.PerturbScale.density_bound
+#check LPP.Density.boostedHeight_integral
+#check LPP.Profile.Realization.exists_nonnegative_slope
+#check LPP.Density.variance_and_integral_lower
+#check LPP.Density.Retained.boostedDensity_le
+#check LPP.Density.Cone.realization_event
+#check LPP.Density.HeightGraph.Valid.compare
+#check LPP.Density.local_comparison
+#check LPP.Density.two_site_lower
+#check LPP.Density.profile_lower
+#check LPP.Density.split_Z
+#check LPP.Density.width_scale_bounds
+#check LPP.Support.gaussianLog_second_le_bound
+#check LPP.Support.Interpolation.scalar
+#check LPP.Support.Interpolation.ScalarComparison.tensor
+#check LPP.Support.affine_transfer
+#check LPP.Support.lemma_5_1
+#check LPP.Growth.no_collapse
+#check LPP.Growth.freeStartMax_connection
+#check LPP.Growth.positive_contradiction
+#check LPP.Growth.zero_contradiction
+#check LPP.Growth.incompatible
+#check LPP.Growth.height_contraction
+#check LPP.Growth.height_power
+#check LPP.Growth.flat_seq
+#check LPP.Growth.FlatSeq.shape_limit
+#check LPP.Growth.FlatSeq.reach
+#check LPP.Growth.FlatSeq.empty_side
+#check LPP.Growth.originTube_tendsto
+#check LPP.Growth.free_limit
+#check LPP.Growth.ratio_doubling
+#check LPP.Growth.width_power
+#check LPP.Growth.proposition_5_2
+#check LPP.Slab.height_bounds
+#check LPP.Slab.Λ_bounds
+#check LPP.Slab.Λ_power
+#check LPP.Slab.Λ_width
+#check LPP.Slab.nearby_labels
+#check LPP.Slab.Λ_nearby
+#check LPP.Slab.rows_step
+#check LPP.Slab.exists_parameters
+#check LPP.Slab.iterate_classes
+#check LPP.Slab.signed_tail
+#check LPP.Slab.lemma_6_2
+#check LPP.Slab.row_family
+#check LPP.Slab.shell_tail
+#check LPP.Slab.localization
+#check LPP.Slab.entrance_tail
+#check LPP.Slab.layer_ratio_tail
+#check LPP.Slab.record_scale_le
+#check LPP.Slab.record_dyadic
+#check LPP.Slab.record_mean
+#check LPP.Slab.one_low_height
+#check LPP.Slab.repeat_scale
+#check LPP.Slab.tube_low
+#check LPP.Slab.stack_probability
+#check LPP.Slab.repeat_count
+#check LPP.Slab.low_at_record
+#check LPP.Slab.lemma_6_4
+#check LPP.Slab.compare_height
+#check LPP.Slab.tilt_cost_midpoint
+#check LPP.Slab.tilt_cost_lower
+#check LPP.Slab.deriv_at_record
+#check LPP.Slab.outside_tail
+#check LPP.Slab.deficit_neighborhood
+#check LPP.Slab.mean_at_record
+#check LPP.Slab.lemma_6_5
+#check LPP.Slab.endpoint_support
+#check LPP.Slab.nonvanishing_tail
+#check LPP.Slab.high_at_record
+#check LPP.Slab.high_score
+#check LPP.Slab.tree_parameters
+#check LPP.Slab.tree_connections
+#check LPP.Slab.middle_parameters
+#check LPP.Slab.tree_pair
+#check LPP.Slab.pair_cover
+#check LPP.Slab.high_connections
+#check LPP.Slab.high_tube
+#check LPP.Slab.lemma_6_6
+#check LPP.Record.exchange_preserving
+#check LPP.Record.terminal_eq
+#check LPP.Record.localized_eq
+#check LPP.Record.fourth_of_stretched
+#check LPP.Record.sum_variance
+#check LPP.Record.variation_score_bound
+#check LPP.Record.good_sum
+#check LPP.Record.gain_covariance
+#check LPP.Record.test_gain
+#check LPP.Record.bessel_sum
+#check LPP.Record.multiple_growth
+#check LPP.Record.proposition_6_7_uniform
+#check LPP.Record.proposition_6_7
+#check LPP.Frequency.scale_ratios
+#check LPP.Frequency.record_of_mem
+#check LPP.Frequency.ratio_bounds
+#check LPP.Frequency.gap_log
+#check LPP.Frequency.count_records
+#check LPP.Frequency.record_count
+#check LPP.Frequency.dyadic_expansion
+#check LPP.Frequency.dyadic_width_lower
+#check LPP.Frequency.record_height_power
+#check LPP.Contact.sublinear
+#check LPP.Contact.contacts_eq
+#check LPP.Contact.holderOnWith_ρ
+#check LPP.Contact.strictAntiOn_ρ
+#check LPP.Contact.strictConcaveOn_crossSection
+#check LPP.Contact.strictConcaveOn_simplex
+#check LPP.Contact.hasDerivAt_intercept
+#check LPP.Contact.plane_identities
+#check LPP.Frequency.select_height
+#check LPP.Frequency.long_cost
+#check LPP.Nearby.ν_Icc
+#check LPP.Nearby.sublevel_bounds
+#check LPP.Nearby.nearby_record
+#check LPP.Nearby.lower_mass_compare
+#check LPP.Nearby.centers
+#check LPP.Nearby.separation
+#check LPP.Nearby.nearby_width
+#check LPP.Nearby.mass_bounds
+#check LPP.Nearby.zone
+#check LPP.Nearby.lemma_6_12
+#check LPP.Layer.ae_unique_arrival
+#check LPP.Layer.ScoreEvent.independent
+#check LPP.Layer.K_superadditive
+#check LPP.Layer.layer_tail
+#check LPP.Layer.upper_tail
+#check LPP.Layer.upper_variable
+#check LPP.Layer.prescribed
+#check LPP.Layer.chain_tail
+#check LPP.Layer.stationary_pair
+#check LPP.Layer.stationary_window
+#check LPP.Layer.stationary_window_variable
+#check LPP.Layer.choose_direction_full
+#check LPP.Layer.track_tail
+#check LPP.Layer.mesh
+#check LPP.Layer.output_tail
+#check LPP.Layer.spatial
+#check LPP.Layer.uniform_pairs
+#check LPP.Layer.bounded_uniform
+#check LPP.Layer.fixed_variable
+#check LPP.Layer.confinement
+#check LPP.Priced.Prices.Vreal_attained
+#check LPP.Priced.Prices.InWindow.close_Yreal
+#check LPP.Priced.independent_hit
+#check LPP.Priced.condExp_hit
+#check LPP.Priced.measure_le_of_increments
+#check LPP.Priced.increment_upper
+#check LPP.Priced.increment_lower
+#check LPP.Priced.Prices.cdf_Yreal
+#check LPP.LowScore.low_score
+#check LPP.BlockDensity.exists_regular
+#check LPP.BlockDensity.exists_bounded_density
+#check LPP.BlockDensity.tube_density
+#check LPP.BlockDensity.hit_density
+#check LPP.Priced.exterior_hit
+#check LPP.Priced.priced_positive
+#check LPP.Priced.lower_density
+#check LPP.Priced.central_increments
+#check LPP.Priced.far_density
+#check LPP.Priced.small_density
+#check LPP.Priced.upper_density
+#check LPP.Priced.density_bounds
+#check LPP.Priced.half_conditional
+#check LPP.LocalKernel.bad_probability
+#check LPP.LocalKernel.innerHit_iff
+#check LPP.LocalKernel.middle_le_local
+#check LPP.LocalKernel.local_le_middle
+#check LPP.LocalKernel.successful
+#check LPP.Priced.oscillation_windows
+#check LPP.LocalKernel.schedule
+#check LPP.LocalKernel.coarse_inner
+#check LPP.LocalKernel.successful_block
+#check LPP.LocalKernel.scaled_density
+#check LPP.LocalKernel.corollary_7_3
+#check LPP.HighPaths.many_tail
+#check LPP.Ancestors.count_tail
+#check LPP.Ancestors.meeting_tail
+#check LPP.Ancestors.time_tail
+#check LPP.Ancestors.polynomial_time
+#check LPP.Rectangles.count_tail
+#check LPP.Rectangles.additive_probability
+#check LPP.Deficit.walk_gain
+#check LPP.Deficit.separate
+#check LPP.Deficit.indep_next
+#check LPP.Deficit.pair_moment
+#check LPP.Deficit.attachments
+#check LPP.Deficit.chains_gap
+#check LPP.Deficit.mean_comparison
+#check LPP.Deficit.pair_deficit
+#check LPP.Deficit.lemma_7_5
+#check LPP.Deficit.lemma_7_5_stations
+#check LPP.Alternation.regularity
+#check LPP.Alternation.endpoint_blocks
+#check LPP.Alternation.Covers.bound
+#check LPP.Alternation.witnesses
+#check LPP.Alternation.agrees_of_witnesses
+#check LPP.Comparison.comparisons
+#check LPP.Alternation.lemma_7_6
+#check LPP.Deficit.moving_list_bound
+#check LPP.ApproxScale.select_for_lists
+#check LPP.Approximation.net
+#check LPP.Approximation.path_net
+#check LPP.Approximation.lemma_7_7
+#check LPP.Separation.short_small
+#check LPP.ShortSegments.many_short
+#check LPP.Variation.variation_bound
+#check LPP.ShortProduct.short_bound
+#check LPP.ShortProduct.short_union
+#check LPP.Separation.disjoint_le_pair
+#check LPP.Separation.lemma_7_8
+#check LPP.Reward.sum_estimates
+#check LPP.Tubes.corollary_7_9
+#check LPP.Reward.slices
+#check LPP.Reward.core_lower
+#check LPP.Reward.free_lower
+#check LPP.Reward.upper_reward
+#check LPP.Reward.outside_tail
+#check LPP.RewardTrial.slice_trial
+#check LPP.RewardTubes.allCores_close
+#check LPP.Reward.pair_close
+#check LPP.Reward.joint_reward
+#check LPP.Reward.lemma_8_1
+#check LPP.Reward.reads_success
+#check LPP.Connection.one_connection
+#check LPP.ConnectionScale.connection_scale
+#check LPP.Routes.Plan.V0_close
+#check LPP.Routes.Plan.offer_close
+#check LPP.Routes.Plan.V_close
+#check LPP.Targets.Frame.conditional
+#check LPP.RouteScale.connection_ii
+#check LPP.RouteScale.proposition_8_2
+#check LPP.SeparationLaw.displaced_Dij
+#check LPP.SeparationLaw.input_law
+#check LPP.SeparationPosition.segment_bound
+#check LPP.Annulus.mesh_decay
+#check LPP.Annulus.alarms_bound
+#check LPP.Deviation.lemma_9_1
+#check LPP.ReportGrid.observation_grids
+#check LPP.ReportAges.retained_estimate
+#check LPP.Reports.score_density
+#check LPP.Reports.ordinary_density
+#check LPP.Reports.displaced_density
+#check LPP.Reports.score_bound
+#check LPP.Reports.refinement
+#check LPP.Reports.conditional_one
+#check LPP.Reports.conditional_test
+#check LPP.Reports.information_mono
+#check LPP.ReportLaw.ordinary_cells
+#check LPP.ReportLaw.displaced_cells
+#check LPP.StrictCut.strict_cut
+#check LPP.StrictCut.measurableSet_allCuts
+#check LPP.Reports.usual_law
+#check LPP.Reports.shifted_law
+#check LPP.Walk.Valid.ordinary
+#check LPP.Walk.energy_splice
+#check LPP.Old.measurableSet_test
+#check LPP.Old.exists_filling
+#check LPP.Old.ordinary_pass
+#check LPP.Old.displaced_pass
+#check LPP.TestLayers.central_rare
+#check LPP.TestLayers.separated_rare
+#check LPP.TestPieces.regular
+#check LPP.Walk.all_options
+#check LPP.Walk.ShortSetup.terminal
+#check LPP.Walk.small_option
+#check LPP.Walk.Bridges.option
+#check LPP.Walk.across_pairs
+#check LPP.InnerBox.auxiliary_probability
+#check LPP.InnerBox.Auxiliary.force_cell
+#check LPP.BoundaryData.old_bounds
+#check LPP.BoundaryData.Good.scores
+#check LPP.BoundaryData.attain_exterior
+#check LPP.BoundaryData.measurableSet_good
+#check LPP.InnerBox.Frame.Completion.lower
+#check LPP.InnerBox.Frame.Completion.upper
+#check LPP.PieceTest.both_ends
+#check LPP.PieceTest.fiber_bound
+#check LPP.PieceTest.input_tail
+#check LPP.PieceTest.witness_bound
+#check LPP.PieceTest.budget
+#check LPP.ReportMartingale.Trials.count_tail
+#check LPP.PieceTest.witness_tail
+#check LPP.PieceTest.piece_tail
+#check LPP.PieceTest.regularity
+#check LPP.BoundaryTest.boundary_test
+#check LPP.BoundaryTest.exists_old
+#check LPP.BoxChecks.measurableSet_check
+#check LPP.BoxChecks.proposition
+#check LPP.Finer.finer_test
+#check LPP.Finer.output_rare
+#check LPP.ReportMartingale.upper_ordered
+#check LPP.CommonPrefix.Plan.Tested.upper
+#check LPP.CommonPrefix.Plan.Input.force_all
+#check LPP.ReportRadius.nested_uniform
+#check LPP.ReportMartingale.actual_good
+#check LPP.Refinements.View.probability
+#check LPP.Refinements.threshold_law
+#check LPP.Refinements.View.ordinary_lower
+#check LPP.Refinements.Reference.refined_eq
+#check LPP.Refinements.Reference.covers
+#check LPP.Refinements.Prefix.common
+#check LPP.InnerBox.Inside.exchange
+#check LPP.InnerBox.Auxiliary.bounds_two
+#check LPP.ReportMartingale.ordinary_upper
+#check LPP.TerminalRoute.Old.decision
+#check LPP.TerminalRoute.Old.fresh_law
+#check LPP.CommonPrefix.Plan.covers
+#check LPP.PrefixTests.joint
+#check LPP.PrefixTests.point_mem
+#check LPP.PrefixTests.Level.lower
+#check LPP.PrefixTests.Level.overlap
+#check LPP.PlanChoice.choose
+#check LPP.PrefixMove.qualified
+#check LPP.PrefixMove.reward_tests
+#check LPP.PrefixFrequency.separated_cost
+#check LPP.CentralChecks.choice
+#check LPP.PlanChoice.band
+#check LPP.PrefixCells.Coherent.report_common
+#check LPP.Passing.choose
+#check LPP.ReportRatio.most_control
+#check LPP.OverlapLemma.lemma10_1
+#check LPP.InitialRatio.Saving.error
+#check LPP.OrderedTests.control_eighth
+#check LPP.ReportRatio.comparison
+#check LPP.ReportRatio.uniform_rate
+#check LPP.InitialRatio.estimate
+#check LPP.ReportCoupling.comparison
+#check LPP.InitialRatio.initial
+#check LPP.InitialRatio.local_rate
+#check LPP.RecoveryBox.zero_fill
+#check LPP.RecoveryError.profile_error
+#check LPP.RecoveryShift.displaced_shift_of_le
+#check LPP.RecoveryBox.mass_bound
+#check LPP.ProfileRate.directional_rate
+#check LPP.ProfileRate.V_rate
+#check LPP.ProfileRate.sq_lt_D
+#check LPP.ProfileRate.scale_bounds
+#check LPP.ProfileRate.holderOnWith_D
+#check LPP.SmoothMax.smooth
+#check LPP.SmoothMax.approximation
+#check LPP.Profile.Realization.law_eq
+#check LPP.Profile.uniform_realizations
+#check LPP.RecoveryBox.compact
+#check LPP.RecoveryBox.proposition11_1
+#check LPP.GaussianMax.maximum_comparison
+#check LPP.NeighborWidth.slope_power
+#check LPP.NeighborWidth.variation
+#check LPP.NeighborWidth.neighbor
+#check LPP.NeighborWidth.crossing
+#check LPP.BlockMaximum.sizes
+#check LPP.BlockMaximum.Control.error
+#check LPP.BrownianGrid.interval_law
+#check LPP.BrownianGrid.bound
+#check LPP.BlockMaximum.selected
+#check LPP.StartLaw.pair_tail
+#check LPP.StartLaw.start_tail
+#check LPP.StartLaw.stationary_max
+#check LPP.SelectedCoordinates.gaussian_error
+#check LPP.BlockMaximum.proposition11_2
+#check LPP.GaussianProjection.independent
+#check LPP.GaussianProjection.F_eq
+#check LPP.GaussianProjection.s_sq
+#check LPP.GaussianProjection.lipschitz_H
+#check LPP.FixedSlope.pointwise
+#check LPP.FixedSlope.gaussian_eq
+#check LPP.Truncated.truncation
+#check LPP.FixedSlope.approximation
+#check LPP.GaussianCurvature.regular_F
+#check LPP.DualRatio.geometry
+#check LPP.Truncated.second_lower
+#check LPP.GaussianCurvature.center_lower
+#check LPP.Curvature.intercept_regular
+#check LPP.Curvature.simplex_regular
+#check LPP.Curvature.scales
+#check LPP.DualRatio.local_ratio
+#check LPP.DualRatio.proposition12_1
+#check LPP.DualRatio.scales
+#check LPP.Landscape.shape_regular
+#check LPP.Landscape.main_of_field_inputs
+#check LPP.TightGrid.fixed_short
+#check LPP.TightGrid.connect
+#check LPP.TightGrid.modulus
+#check LPP.TightWindow.uniform
+#check LPP.TightWindow.actual_tight
+#check LPP.TightWindow.main_of_represented
+#check LPP.LimitCut.composition
+#check LPP.FieldIndep.independent
+#check LPP.FieldLimit.translation
+#check LPP.FieldLimit.reversal
+#check LPP.ParabolicBox.lemma_13_2
+#check LPP.ParabolicPoint.prescribed
+#check LPP.StripGrid.good
+#check LPP.StripLaw.t4
+#check LPP.Landscape.limit_properties
+#check LPP.TwoSided.isBrownian_law
+#check LPP.ProfileCompare.converge
+#check LPP.Drift.initial_limit
+#check LPP.Drift.weak
+#check LPP.Evolution.localized
+#check LPP.StationaryOutput.start_tight
+#check LPP.StationaryOutput.output_second
+#check LPP.OutputMean.mean_limit
+#check LPP.Evolution.transpose_preserves
+#check LPP.Drift.equilibrium
+#check LPP.Drift.scalar
+#check LPP.OutputMean.mean_of_limit
+#check LPP.Landscape.limit_t3
+#check LPP.Landscape.theorem13_1
+#check LPP.Evolution.transition_add
+#check LPP.ProfileMeasure.Symmetric.adjoint
+#check LPP.ProfileMeasure.symmetric_of_limit
+#check LPP.ProfileMeasure.evolution_preserving
+#check LPP.Landscape.operator_laws
+#check LPP.Landscape.main_of_narrow
+#check LPP.Wedge.tendsto_out
+#check LPP.Wedge.law_ae_eq
+#check LPP.Wedge.narrow_of_joint
+#check LPP.BrownianSupport.pinned_pos
+#check LPP.BrownianSupport.measure_pos
+#check LPP.Wedge.identify
+#check LPP.Wedge.main_of_joint
+#check LPP.Burke.reversal
+#check LPP.TwoSided.IsBrownian.gaussian_process
+#check LPP.LandscapeBounds.Bounds.t2
+#check LPP.LandscapeBounds.Bounds.exit_tail
+#check LPP.DV.Input.field_limit
+#check LPP.DV.Input.t1
+#check LPP.Cylinder.recover
+#check LPP.Cylinder.main_of_comparison
+#check LPP.Replacement.main_of_estimate
+#check LPP.HeightChange.localization
+#check LPP.DVStrip.good
+#check LPP.Burke.symmetric_spread
+#check LPP.Burke.input_limit
+#check LPP.ExpStart.tight
+#check LPP.ExpJoint.pair_limit
+#check LPP.ExpJoint.symmetric
+#check LPP.ReferenceEquilibrium.t3
+#check LPP.Replacement.reference_properties
+#check LPP.Replacement.adjoint
+#check LPP.Replacement.main_of_local_comparison
+#check LPP.LocalChange.exact_of_good
+#check LPP.BarrierTransfer.equation_14_6
+#check LPP.LocalChange.controls
+#check LPP.NormalizedEquilibrium.mean_change
+#check LPP.SlopeCycle.clipped_mean
+#check LPP.SlopeCycle.clipped_product
+#check LPP.SlopeTransform.equation_14_3
+#check LPP.FourierBox.Compares.bound
+#check LPP.EdgeTests.lemma14_2
+#check LPP.Switching.Grid.accepted_compare
+#check LPP.Switching.finite_comparison
+#check LPP.ScaledTests.lemma14_3
+#check LPP.ThreeBrownian.ordered
+#check LPP.BarrierLength.equation_14_5
+#check LPP.BarrierLength.near_bound
+#check LPP.BarrierLength.reduction
+#check LPP.ScaledTests.check_prob
+#check LPP.ScaledTests.replacement
+#check LPP.Landscape.narrow_laws
+#check LPP.Landscape.theorem14_1
+#check LPP.Landscape.represented_limits
+#check LPP.Landscape.field_limit
+#check LPP.Landscape.theorem1_1_of_inputs
+#check LPP.AiryNormalization.Bn_isGreatest
+#check LPP.AiryNormalization.eventually_maximum
+#check LPP.AiryNormalization.reverse_preserving
+#check LPP.AiryNormalization.IsAiry.unique
+#check LPP.GUENormalization.matrixLaw_density
+#check LPP.GUENormalization.ae_top
+#check LPP.GUENormalization.edgeLaw_matrix
+#check LPP.GUENormalization.IsGUE.unique
+#check LPP.DV.Windows.converges
+#check LPP.DV.measurableSet_windows
+#check LPP.DV.WindowInput.input
+#check LPP.DV.windowInput_of_coupling
+#check LPP.DV.measurableSet_converges
+#check LPP.DV.windowInput_iff_input
+#check LPP.AffineWeights.section_limit
+#check LPP.AffineWeights.transport_limit
+#check LPP.AffineWeights.horizontal_rate
+#check LPP.AffineWeights.scales
+#check LPP.AffineWeights.normalizedLaw_eq
+#check LPP.ParabolicBox.lemma_13_2_single
+#check LPP.EdgeTests.lemma14_2_local
+#check LPP.Examples.Density.conditionB
+#check LPP.Examples.power_cdf
+#check LPP.Examples.power_memLp
+#check LPP.Examples.power_conditionB
+#check LPP.Examples.step_conditionB
+#check LPP.Landscape.growth_limit
+#check LPP.Landscape.growth_constants
+#check LPP.Paper.DOV22
+#check LPP.Paper.DV26
+#check LPP.Paper.DZ25
+#check LPP.Paper.theorem14_1
+#check LPP.Paper.theorem1_1
+#check LPP.Paper.main_for
+#check LPP.Paper.universal
+#check LPP.Paper.examples
+#check LPP.Paper.affine_limit
+#check LPP.Landscape.busemann_moments
+#check LPP.Landscape.eventually_grid_ordered
+#check LPP.Alternation.lemma_7_6_of_spatial
+#check LPP.SelectedScales.short_of_bounds
+#check LPP.SelectedScales.exists_short
+#check LPP.Reward.lemma_8_1_of_short
+#check LPP.RouteScale.proposition_8_2_of_short
+#check LPP.Landscape.t3_iff_tests
+#check LPP.StripLaw.LocalT4.full_fields
+#check LPP.StripLaw.localT4_iff
+#check LPP.Landscape.limitProperties_iff_local
+#check LPP.Landscape.theorem14_1_local
+#check LPP.Paper.theorem13_1
+#check LPP.Paper.characterization
+#check LPP.Landscape.deficit_quadratic_eq
+#check LPP.Landscape.deficit_quadratic
+#check LPP.Examples.Density.concaveOn_cdf
+#check LPP.Examples.power_concaveOn_cdf
+#check LPP.Examples.step_concaveOn_cdf
+#check LPP.RewardScale.scale_bounds
+#check LPP.RewardScale.change_height
+#check LPP.Profile.Realization.rate_of_mass_convergence
 #check LPP.Landscape.gue_of_tight_represented
 #check LPP.Landscape.main_of_tight_represented
+
+-- Show the boundaries of the main theorem as well as its dependencies.
+#print LPP.ConditionB
+#print LPP.Paper.DOV22
+#print LPP.Paper.DV26
+#print LPP.Paper.DZ25
+#print LPP.AiryNormalization.IsAiry
+#print LPP.GUENormalization.IsGUE
+#print LPP.Landscape.IsLandscape
+#print LPP.Landscape.MainConclusion
+#print LPP.Landscape.ShapeRegularity
+#print LPP.Landscape.DirectionalConclusion
+#print LPP.Landscape.DirectionalRate
+#print LPP.Landscape.BusemannLimit
+#print LPP.Landscape.DiagonalLimit

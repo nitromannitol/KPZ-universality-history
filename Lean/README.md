@@ -1,10 +1,14 @@
 # Zongrui 173 页稿的 Lean 形式化
 
-Lean 4.36.0 工程入口是 [LPP.lean](LPP.lean)。请先看[实施路线](PLAN.md)和[验证进度](STATUS.md)。最终目标允许 DOV22、DV26、DZ25 三组文献输入。Theorem 1.1 仍在证明中。
+**Conditional · 2026-12-14。** [Theorem 1.1](LPP/Paper.lean) 已在 Lean 4.36.0 中由 (B) 和 DOV22、DV26、DZ25 三组文献输入推出。[工作总结和编号索引](PAPER.md)列出主证明、核对范围和差异。[文献核对](external-audit.md)说明每个假设的出处和归一化。完整入口是 [LPP.lean](LPP.lean)。
 
 在本目录的 PowerShell 中运行 `.\Verify-Lean.ps1` 可复现编译并检查公理依赖。新环境设置见[复现与检查](STATUS.md#复现与检查)。
 
-评估对象为 [Strong KPZ universality for the last-passage percolation](../work/zongrui/LPP%20paper%20version%20173pgs.pdf) 的 Theorem 1.1，见第 3、171 页。下文按 2026-12-13 的本地版本编写，PDF 对应 LPP 提交 `df6e62b`。
+[cjanjigi/KPZ 的可选验证](kpz-reuse.md)使用 PathLaws 拼接第 13 节的紧窗口。检查命令和已验证的定理列在该页。
+
+## 立项评估存档
+
+评估对象为 [Strong KPZ universality for the last-passage percolation](../work/zongrui/LPP%20paper%20version%20173pgs.pdf) 的 Theorem 1.1，见第 3、171 页。下文及[原实施路线](PLAN.md)保留 2026-12-13 的立项判断，PDF 对应 LPP 提交 `df6e62b`。
 
 **建议先做 Proposition 4.1，再推进到 §11.2 和 Proposition 12.1。** 第一个里程碑给出定向 Busemann 极限和矩估计。第二个里程碑给出方差率、严格曲率和两个 KPZ 尺度。做到这里可以独立交付主要数学结论，避开 Airy sheet、指数 LPP 到 directed landscape 的收敛和 KPZ fixed point 的刻画。走到 §12 仍须处理文中最难的条件分布比较。
 

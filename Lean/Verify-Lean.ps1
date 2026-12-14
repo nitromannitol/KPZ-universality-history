@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch] $Cache)
+param([switch] $Cache, [switch] $Replay)
 
 $ErrorActionPreference = "Stop"
 $oldPath = $env:Path
@@ -35,6 +35,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "LPP build failed." }
     & lake env lean Audit.lean
     if ($LASTEXITCODE -ne 0) { throw "LPP axiom audit failed." }
+    if ($Replay) {
+        & lake env lean --run Replay.lean
+        if ($LASTEXITCODE -ne 0) { throw "LPP kernel replay failed." }
+    }
 }
 finally {
     $env:Path = $oldPath
