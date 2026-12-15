@@ -16,6 +16,9 @@ J.~van den Berg and H.~Kesten.
 D.~Boivin and C.~Rau.
 \emph{Existence of the harmonic measure for random walks on graphs and in random environments}.
 \href{https://arxiv.org/abs/1111.5326v2}{arXiv:1111.5326v2}, 2012.
+\bibitem[Bollob\'as and Riordan(2005)]{BoR}
+B.~Bollob\'as and O.~Riordan. \emph{A short proof of the Harris--Kesten theorem}.
+\href{https://arxiv.org/abs/math/0410359v3}{arXiv:math/0410359v3}, 2005.
 \bibitem[Bou-Rabee et al.(2026a)]{Bu}
 A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 \emph{Convergence from the Burgers equation to the directed landscape}.

@@ -3,13 +3,13 @@
 
 To prove a variance estimate for the row, we compare two minima with different starting vertices. A lag added at the second vertex makes the choice of starting vertex strict at all other sites for almost every lag. A change of one starting vertex will later be realized by moving only a part of the environment. The errors involve contacts between the two regions where the respective starting vertices win. We need a bound on the number of contacts integrated over lags, independently of the separation and the height of the rectangle.
 
-Our argument in Sections~\ref{sec:contacts}--\ref{sec:translate} follows the proof for bounded useful costs in \citet[Section F12]{U}. We use geometric distance for locating contacts, and test separately whether the two regions are also near in passage cost. We give the details since errors that grow with the cap in this part would affect the exponents in the proof below.
+The contact and translation arguments follow the proof for bounded useful costs in \citet[Section F12]{U}. We use geometric distance for locating contacts, and test separately whether the two regions are also near in passage cost. We give the details since errors that grow with the cap in this part would affect the exponents in the proof below.
 
 \subsection{Set-up in a closed rectangle}
 
 Take $k$ large, $B$ admissible at $k$, a label $d$ at margin $\rho_*$ and $L=\lceil k^b\rceil$ for fixed $b>4$. Increase the lower bound on $b$ when indicated. Write coordinates in order of station and depth, so that depth increases downwards. Use the induced graph on
 \begin{equation*}
- \Lambda=[-L^2,L^2]\times[0,L]\cap\Z^2
+ \Lambda=\big([-L^2,L^2]\times[0,L]\big)\cap\Z^2
 \end{equation*}
 with the same undirected costs at cap $B$, and denote its distance by $T$. For $k^{1/4}\leq j\leq k$, start at one of the two \emph{roots} $o=(0,0)$ and $z=(j,0)$, with prices $0$ and $dj+s$, respectively. The lag $s$ will be integrated over $[-\kappa j,\kappa j]$ for fixed $0<\kappa<\rho_*/8$. End anywhere on the side at depth $L$ with additional price $-d i$ at station $i$. Put
 \begin{align*}
@@ -47,7 +47,7 @@ By \eqref{lowuniform}, $T(o,z)>(|d|+2\kappa)j$ with rapid error, so all sites wi
 
 \subsection{Ordering and a change in a small box}
 
-\begin{lemma}\label{uorder}
+\begin{lemma}\label{ordercontact}
 Suppose $p,q$ satisfy $D+V\leq U+H$ and each has both colors within $T$-distance $H$. Then
 \begin{equation}\label{corder}
  T(p,q)\leq |D(p)-D(q)|+20H\,.
