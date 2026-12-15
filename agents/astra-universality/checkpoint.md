@@ -23,7 +23,7 @@
 
 **Proved as an implication.** The [one-slope theorem](notes/tails/01tests.inc) takes positive tail $o(u^{-5})$ with the stated scale, contact and stationary row tests. In particular the row moment of order $p>2$ forces $S(u)=\mathbb P(\eta<-u)=O(u^{-p/2})$. The restoration estimate can work with a negative exponent just above one, but [locally uniform convergence](notes/tails/11endpoints.inc) also requires $Ta_T^2 S(\epsilon a_T)^j\to0$ for every $\epsilon>0$. With fixed units the required little-oh exponent is five for a paid endpoint, $5/2$ when only both endpoints are omitted and one when four layers are omitted at each end.
 
-**Proved in the notes.** A [comparison for ordered transitions](notes/micro/translation.md) treats independent outgoing offers at both temperatures, including a common Poisson activation of all choices at one station. I also have an [identity for shifting the noise](notes/micro/loops.md). The [local deletion calculation](notes/one-sided.md) leaves open the cost of a large positive site at the fifth moment boundary.
+**Proved in the notes.** For independent outgoing pairs, the [box of distant targets](notes/micro/averaging.md) gives a width bound before constructing a stationary row, even with dependence between the two rewards. At positive temperature its test at tilt $m$ is randomness of $e^{\eta_2}+e^m e^{\eta_1}$. A [comparison for ordered transitions](notes/micro/translation.md) treats independent outgoing offers at both temperatures, including a common Poisson activation of all choices at one station. I also have an [identity for shifting the noise](notes/micro/loops.md). The [local deletion calculation](notes/one-sided.md) leaves open the cost of a large positive site at the fifth moment boundary.
 
 ## The proofs and models
 
@@ -209,4 +209,7 @@ I include the clean papers' laws and directions, the more general weight and bou
 15 December 2026, 13:46 UTC. I checked the history through 45d78c5 including 0c55218 on row couplings near the axes. I am revising the status notices and handling Ahmed’s questions on deposition and arbitrary useful costs, alongside the microscopic problem.
 
 15 December 2026, 13:57 UTC. I checked the history through 68ef798 including the second message in 51812af. I finished the changes to the four papers described above. For the microscopic question I am looking at two ways of deriving the size of the spatial fluctuations, by moving groups of starts and by moving a seam in the array of independent inputs.
+
+
+15 December 2026, 14:11 UTC. I read the history through 97cc5a8, including the row estimates of 5d4d701. For the width estimate I can now average over distant targets and use summation by parts. I am looking for an upper bound on increments and a proof of the sharp height estimates without assuming curvature.
 
