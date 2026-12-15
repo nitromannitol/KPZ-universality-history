@@ -71,14 +71,10 @@
 \maketitle
 
 {\small
-\noindent\textbf{Proved here.} A direction test and an exclusion of
-affine intervals for independent edge pairs, with no association
-assumption in the shape argument. Field conclusions use the stated
-additional conditions.
+\noindent\textbf{Proved here.} A criterion for the geometry below. The proof reduces it to
+independent local actions and uses our companion papers.
 
-\smallskip\noindent\textbf{Project inputs.} We use the companion
-papers \citep{M,Apps,CLT}. Results attributed to unverified project
-drafts are marked conditional.
+\smallskip\noindent\textbf{Project inputs.} The extensions using Yang's Gaussian draft are conditional. No unverified draft is a premise of the theorem on this page.
 
 \smallskip\noindent\textbf{Independent verification.} None. The check
 is the author's.\par}

@@ -71,17 +71,230 @@
 \maketitle
 
 {\small
-\noindent\textbf{Proved here.} A direction test and an exclusion of
-affine intervals for independent edge pairs, with no association
-assumption in the shape argument. Field conclusions use the stated
-additional conditions.
+\noindent\textbf{Proved here.} A criterion for the geometry below. The proof reduces it to
+independent local actions and uses our companion papers.
 
-\smallskip\noindent\textbf{Project inputs.} We use the companion
-papers \citep{M,Apps,CLT}. Results attributed to unverified project
-drafts are marked conditional.
+\smallskip\noindent\textbf{Project inputs.} The extensions using Yang's Gaussian draft are conditional. No unverified draft is a premise of the theorem on this page.
 
 \smallskip\noindent\textbf{Independent verification.} None. The check
 is the author's.\par}
+
+\smallskip
+\begin{principal}[Planar growth with isolated events]\label{maintheorem}
+Use a stationary planar path rule on a line, with independent inputs.
+Add rewards along a path and take the maximum over paths, or on a
+directed lattice take the log sum of their exponentials. Denote the
+score by $G$. Impose the following local restrictions.
+
+\smallskip\noindent
+\textbf{Geometry.} On $\Z^2$ use a connected simple translation-invariant
+straight-line planar graph without triangles. Edges either advance time or are all
+reversible. In continuous time use independent homogeneous Poisson
+events of positive intensity. Between events wait on integer lanes,
+or on the real line pay the integral of a strictly convex cost of
+velocity whose translates differ from it by affine functions.
+At an event update just its station by a maximum. Read that station
+and, on lanes, allow entry from both sides without crossing a waiting
+path. Use an interior velocity $v$ of the reachable range.
+
+\smallskip\noindent
+\textbf{Law.} Use the same law everywhere. A point reward is positive
+bounded. On lanes the three gains are constants with central gain
+positive and mean lateral gain between zero and the central gain.
+On reversible edges use minus a finite nonnegative cost $\tau$.
+On directed edges use i.i.d.\ pairs $(\eta_0,\eta_1)$ at departures
+or arrivals in the two generating directions. Assume an absolute exponential
+moment, relaxed for $\eta_i=\eta+c_i$ with constants $c_i$ to
+$\PP(\eta>u)=O(u^{-6})$. Require association (nonnegative covariance
+of increasing bounded functions) or the local balance condition below.
+
+\smallskip\noindent
+\textbf{Nondegeneracy.} Exclude saturation at $v$, in all directions
+for reversible motion. Write $w$ for the fraction of steps of type one giving velocity $v$ on directed edges. For maxima with finite upper endpoints $b_i$, require some $\epsilon>0$ such that the chance of a path from zero of $h$ steps with $\lfloor hw\rfloor$ steps of type one and total loss $\sum (b_i-\eta_i)\le\epsilon h$ tends to zero. For sums exclude an identity $e^{\eta_0}+e^{m+\eta_1}=c$ a.s.\ with $\E e^{m+\eta_1}=cw$ for constants $m,c$. For reversible motion
+the atom at the minimum must be below $1/2$ if the minimum is zero
+and below the oriented bond threshold otherwise. Events in continuous
+time pass automatically.
+
+\smallskip\noindent
+\textbf{Local balance if needed.} A common independent shift with an absolute exponential moment makes the pair entries independent. For independent nonconstant $I,J$ with absolute exponential moments independent of the pair, let $X=I-J$ and $T=\eta_0\oplus(\eta_1+X)$, using the chosen operation $\oplus$. Require $(T,T-X)\law(I,J)$ and $w=\Var I/\Var X$.
+
+\smallskip\noindent
+\textbf{Conclusion.} Put $B=\max(-\eta,0)$ for the common reward,
+$B=\min_{1\le i\le4}\tau_i$ for independent incident costs, and $B=0$
+otherwise. Then the following convergence in law holds exactly when
+$u^5\PP(B>u)\to0$ as $u\to\infty$. With $f$ the limiting score
+per unit time, some $A,H>0$ and $p_n(x,s)=(nvs+A n^{2/3}x,ns)$,
+\[
+ \frac{G(p_n(x,s),p_n(y,t))-nf(v)(t-s)-f'(v)A n^{2/3}(y-x)}
+           {H n^{1/3}}\ \tod\ \DL(x,s;y,t)
+\]
+locally uniformly on $\D=\{(x,s,y,t)\in\R^4:s<t\}$.
+Here $\DL$ is the standard directed landscape. Use grid interpolation
+as below. The shape and its strictly negative second derivative at
+$v$ follow under the test.
+\end{principal}
+\clearpage
+
+\section*{Conventions and proof of the criterion}
+
+This is a criterion for an elementary class of local rules. The
+classification below is part of its proof. In particular, it
+restricts both the allowable motion and the law inside a cell.
+The section on Gaussian forcing gives a separate extension and the
+section on general ordered rules explains limitations. We use
+\citet[Definition 10.1 and Theorem 10.9]{DOV} for the normalization
+of $\DL$. In the necessity statement one may try any finite constants
+in place of $f(v),f'(v)$. For lattice paths grid stations are the
+ends of edges. Grid evaluation is extended by interpolation affine
+in each of the four coordinates separately on unit boxes, with zero
+assigned to infeasible grid entries before interpolation.
+
+\begin{proof}[Proof of the theorem on page one]
+\step{The lattice geometry}
+Planarity means that elementary segments meet only at common
+endpoints, with no site inside an edge. Connectivity refers to
+the underlying undirected graph. Translations preserve all allowed
+moves. Use unsigned generators first, identifying a vector with
+its negative. Take two nonparallel generators $g_0,g_1$, which
+exist by connectivity. They form a basis of $\Z^2$. Otherwise
+write a site outside their integer span in this basis and subtract
+the integer parts. The resulting lattice site is $r g_0+s g_1$
+with $0\le r,s<1$, at least one positive. Neither can vanish by
+the interior-site restriction. But the edge from zero along $g_0$
+then intersects the edge from the resulting site along $-g_1$
+in both interiors. This is impossible. Any third generator cannot
+be parallel to an existing one, again by the interior-site
+restriction. Applying the basis assertion to each pair shows that
+the third generator has both coefficients in $\{-1,1\}$, creating
+a triangle. Thus there are exactly two.
+
+For directed motion orient the two generators in increasing time,
+order them by their spatial velocity and use the linear map $L$
+sending them to $(0,1),(1,1)$ in that order. The interior velocities
+are those strictly between their two velocities. For reversible
+motion map them, in a suitable order and with suitable signs, to
+the coordinate unit vectors, choosing positive determinant and
+positive time component for the direction of travel. Use the plane
+convention for the reversible assertion on page one. The strip
+versions in generating coordinates are in Theorem~\ref{allfpp}.
+Both maps preserve the full lattice.
+
+\step{The law in generating coordinates}
+The transformed directed speed $w$ belongs to $(0,1)$. For absolute
+exponential moments, Corollary~\ref{assoc} applies to associated
+pairs. In its test the occurrence of a finite integral in
+\eqref{law} can replace the long path test. If using the balance
+alternative, the independent shift gives Definition~\ref{orient}
+by the last construction in Section~\ref{sec:product}, and
+Theorem~\ref{product} applies. It already implies nonsaturation,
+so the direction exclusion is redundant in that alternative.
+The shape conclusion in the associated case follows from
+\citet[Theorem 38.2 and Section 41.3]{M}.
+
+For a common reward remove the deterministic step bonuses,
+whose sum is a linear function of the total displacement. The
+tail test on $B$ implies all adverse moments of order below five.
+The nonsaturation criterion is unchanged by the bonuses. Under
+these moments, in the maximum case it agrees with exclusion of the
+closed oriented site cone by \citet[Theorem 2.10 and Remark 2.11]{GRS},
+as checked in \citet[Sections 41.3 and 45]{M}. Indeed a bounded upper
+endpoint allows a shift to one and the limiting score is strictly
+below it exactly off the indicated set. A constant common reward
+would be excluded in either rule. The homogeneous theorem on page
+one of \citet{M} now gives the conclusion, including necessity of
+the endpoint tail when the law is in its direction range.
+Even without that range, an adverse tail that fails the test
+precludes a continuous field limit. We give the direct argument
+below. For reversible edges use Theorem~\ref{allfpp} under its
+atom condition.
+
+\step{Returning to physical time}
+Write $L(v,1)=(\gamma w,\gamma)$, $L(1,0)=(a,b)$, $d=a-bw$.
+Then $\gamma>0$, $d=\det(L)/\gamma>0$. Use tildes in the new
+coordinates, including any step bonuses. The appropriate conversion is
+\begin{equation}\label{changebasis}
+ \begin{gathered}
+ f(v)=\gamma\tilde f(w),\qquad
+ f'(v)=b\tilde f(w)+d\tilde f'(w),\qquad
+ f''(v)=d^2\tilde f''(w)/\gamma,\\
+ H=\gamma^{1/3}\tilde H,\qquad A=\gamma^{2/3}\tilde A/d .
+ \end{gathered}
+\end{equation}
+Indeed $w'=d/\gamma$ and $\gamma'=b$. A physical transverse
+displacement $z$ gives transverse displacement $dz$ and a time
+shift $bz$. Use duration scale $\gamma n$ in the new coordinates,
+rounding it if necessary. The time change in scaled arguments is
+$O(n^{-1/3})$ on compacts. On grid arguments the centerings agree
+by the first two identities. For interpolation, every corner changes
+the new arguments by $o(1)$ and the linear centering interpolates
+exactly. Tight uniform moduli on slightly larger compacts thus give
+the same convergence. The same reasoning with $L^{-1}$ transfers
+any purported continuous field limit back to the grid for testing
+necessity. A positive change of units preserves all the local
+continuity tests.
+
+\step{Direct necessity at a paid site}
+For departure payments use a box of starts, as in
+Theorem~\ref{allfpp}, and a distant common terminal. At a start
+with $\eta<-u$, each successor has another parent, one station
+from the given start. If both other parents have rewards in a
+fixed bounded interval of positive probability, their better score
+exceeds the given score by at least $u-C$. Indeed compare through
+the better of the two successors and allow $\log2$ for combining
+two terms. Step bonuses are bounded. The events on a separated
+sublattice are independent with probability at least
+$c\PP(\eta<-u)$. The same count as in Theorem~\ref{allfpp}
+gives the necessary test at $u=\epsilon n^{1/3}$.
+Reverse for arrivals.
+
+\step{Isolated events}
+Continuing to wait past an event is allowed. Gains attach only to
+using an event. Count marks from the starting time inclusive to the
+final time exclusive. The integer-lane rule is the arrival update
+at the marked station. Any entering jump from distance greater than
+one would cross a waiting lane, so only the two neighbors are
+possible. With central gain $c>0$ and gains $r_\pm$ for jumps of
+increment $\pm1$, subtract $(r_+-r_-)/2$ times net displacement.
+Divide the scores by $c$. The resulting rule has gain one for a
+stay and $(r_++r_-)/(2c)\in[0,1]$ for either move. Scale time by
+the rate $\lambda$ of each independent clock. The reachable interior
+is $|v|<\lambda$, since the successive first rings needed to move
+outwards give a Poisson count in each direction.
+
+On the real line paths are absolutely continuous, so an isolated point
+earns its mark only on a visit. If $L_0$ is the finite strictly convex
+running cost, write $L_0(x+y)-L_0(x)=a(y)x+b(y)$. Comparison of two
+successive translations shows $a$ is additive. It is continuous by
+evaluation at $0,1$. Thus $a(y)=c y$, and subtracting $cx^2/2$
+from $L_0$ leaves a continuous function with constant increments.
+It is affine and $c>0$. Remove the resulting linear score terms
+and divide scores and marks by $c$. This gives the quadratic kinetic
+rule. Every real velocity is reachable.
+
+In both cases arbitrarily many profitable visits in a bounded region
+have positive probability. On lanes wait through as many rings as
+desired at the start before making the required jumps in the remaining
+time. On the line, for a fixed number of visits place disjoint small
+boxes in order along the straight segment, with every mark above a
+fixed positive threshold of positive probability. Make the boxes
+small enough that straight joins cost at most one more in total
+than the original segment, by continuity. Requiring a suitable mark
+in each box has positive probability. In particular the best
+compatible score has unbounded support. The number of marks in
+a bounded cell has all exponential moments, and the possible earnings
+from that cell are bounded by a constant times that count.
+
+Use \citet[Theorems 38.2, 40.2 and Section 41.3]{M} for these
+normalized rules, with the application to the global Burgers solution
+in Section 42 there. To specify the grid for continuous time use
+integer stations and integer times in the normalized variables
+and interpolate back. For the lane rule put zero at unavailable
+grid pairs when interpolating. After the time change use velocity
+$v/\lambda$ and multiply the normalized height unit by $c\lambda^{1/3}$
+and the space unit by $\lambda^{2/3}$. On the real line take
+$\lambda=1$. The shape is $c\lambda$ times the normalized shape at
+$v/\lambda$, plus the removed affine term. This proves the claim.
+\end{proof}
 
 \section{Testing a direction from the law of one pair}\label{sec:pair}
 
@@ -976,8 +1189,571 @@ The logarithmic beta obstruction is therefore present even when the
 shape has a finite strictly negative second derivative. Its deterministic
 tilt identity costs only one speed.
 
+\section{When all directions are required in first passage}\label{sec:cost}
+
+Give unoriented edges of $\Z^2$ i.i.d.\ finite nonnegative costs $\tau$.
+The score $G$ is minus the least cost. In the plane all finite paths
+are allowed. For closed strips every vertex lies between the endpoint
+times, inclusively. For open strips every vertex except the two ends
+has time strictly between the two times. The two coordinates can be
+exchanged to work in an arbitrary direction. Write
+\[
+  a=\operatorname{ess\,inf}\tau,\qquad
+  j=\begin{cases}4&\text{plane},\\3&\text{closed},\\1&\text{open},
+  \end{cases}
+  \qquad B=\min_{1\le i\le j}\tau_i
+\]
+for independent copies $\tau_i$. Let $\vec p_c$ denote the oriented
+bond threshold with two positive coordinate steps.
+
+\begin{theorem}\label{allfpp}
+For each convention, the fixed-unit landscape limit holds in every
+direction if and only if
+\begin{equation}\label{useful}
+ \PP(\tau=a)<
+      \begin{cases}1/2 & a=0,\\ \vec p_c & a>0,\end{cases}
+ \qquad
+        u^5\PP(B>u)\longrightarrow0 .
+\end{equation}
+In fact the direction $(1,1)$ alone is equivalent to these conditions.
+The atom test is also equivalent to a strictly positive loss per
+unit distance relative to the best allowed medium, uniformly in
+direction, for the plane time constant.
+\end{theorem}
+
+\begin{proof}
+Sufficiency follows from \citet[Corollary 41.1]{M}. We give necessity
+without assuming usefulness.
+
+\step{A local bypass}
+Use a physical box of possible starting sites, in moving coordinates
+of fixed positive rescaled area, separated in time from a fixed
+terminal site. Keep a sublattice of mesh ten, giving at least
+$c n^{5/3}$ sites. At each retained site $z$ ask for every permitted
+first edge to have cost greater than $u$ and every other edge with
+both ends within lattice distance three to have cost at most $K$.
+Choose fixed $K$ with $\PP(\tau\le K)>0$. The events are independent
+and each has probability at least $c_K\PP(B>u)$.
+
+At such a site, from the first neighbor of any trial we can continue
+the same trial from some start one station to the left or right,
+with the same time as $z$, saving at least $u-2K$. Indeed a horizontal
+first neighbor itself serves. For a vertical neighbor use a vertical
+step from the adjacent start and a horizontal one into that neighbor.
+This stays strictly inside after the first vertex in the open case.
+Tails of the trial remain admissible, allowing repetitions or deleting
+loops. Taking infima gives a difference at least $u-2K$ with one of
+the two adjacent start scores. For $u=\epsilon n^{1/3}$ the centering
+difference is bounded and the spatial separation after scaling tends
+to zero. A continuous limit therefore forces the probability of at
+least one such event to tend to zero. Independence implies
+$n^{5/3}\PP(B>\epsilon n^{1/3})\to0$. Monotonicity gives the full
+test, which forces $\E\tau<\infty$ since $5/j>1$.
+
+\step{Loss from the best medium}
+Let $\mu$ be the plane time constant. For general finite costs use
+convergence in probability in each lattice direction by
+\citet[Theorems 1, 2 and 4]{CT}. The deterministic best cost per
+unit displacement is $a|z|_1$. This follows by the length bound and
+a prescribed shortest path with all costs arbitrarily close to $a$.
+For useful costs,
+\[
+               \mu(z)-a|z|_1\ge c|z|_1 .
+\]
+It suffices to apply \citet[Lemma 2.2]{AP} after capping at any
+finite level strictly above $a$, preserving usefulness, and then
+use monotonicity. That lemma uses Jacquet's pattern theorem in
+the law with raised heavy edges. If $a=0$ and usefulness fails,
+$\mu=0$ by \citet[Theorem 2]{CT}. If $a>0$ and usefulness fails,
+\[
+                         \mu(1,1)=2a
+\]
+by Marchand's flat-edge theorem, including the critical point
+\citep[Theorem 1.2, parts 3--4]{AD}. Apply this result after division
+by $a$ to finite caps above $a$, and then use
+\citet[Theorem 1.5]{GMPT} to remove the caps. The case of an atom
+of mass one is immediate. This proves the assertion about uniform
+loss independently of any moment assumption.
+
+\step{Putting the diagonal trial in a strip}
+Under the necessary endpoint test the plane distances divided by
+length on the diagonal converge also in mean. Indeed the costs of
+the designated shortest paths divided by length are uniformly
+integrable by truncating single costs and bounding the expected
+tail excess. Suppose the atom test fails. Given $\epsilon>0$ choose
+a fixed integer $L$ such that the plane mean to $(L,L)$ is at most
+$(2a+\epsilon)L$. A finite box about the origin of radius $R>L$
+in maximum norm suffices for the same bound with $2\epsilon$,
+by monotone approximation of the infimum and domination by the
+designated path. Repeat this trial by translations by $(L,L)$ inside
+the open strip to $(n,n)$, discarding the first and last blocks whose
+boxes might reach either time face. Join the remaining chain to the
+two ends by deterministic shortest paths, starting and finishing with
+a vertical edge. Their total mean is bounded in $n$ at fixed $L,R$.
+The boxes may overlap since only expectations are added. The strip
+mean divided by $n$ has upper limit at most $2a+2\epsilon$. All
+three costs have deterministic lower bound $2an$, so their ratios
+to $n$ tend to $2a$ in probability. A tight affine centering must
+therefore use time rate $-2a$. The centered score on that exact
+diagonal is nonpositive for every $n$, excluding the landscape.
+\end{proof}
+
+This is an all-direction equivalence. With a positive minimum it leaves
+open the full limit in a specified direction outside the saturated cone
+of a nonuseful law. The supercritical example in \citet[Section 1.1,
+Scope]{AP} already has bounded diagonal variance with costs one
+and two. In the useful case the exponent on the individual cost is
+$5/4$, $5/3$ or $5$ according to the convention. The theorem concerns
+local uniform convergence, with no moment requirement on the scaled
+norms.
+
+\section{Smoothed Gaussian forcing}\label{sec:spde}
+
+We use the current guide, lines 62--188 of \citet{SP}, and the
+theorems named there, since its chronological summary describes
+earlier results. The comparison with that draft is conditional on
+its proofs.
+
+Consider the planar evolution
+\begin{equation}\label{pde}
+  dh=(\nu h_{xx}+F(h_x))\,dt+dZ,\qquad \nu>0 ,
+\end{equation}
+where for $\sigma>0$, $W$ space-time white noise, either
+$dZ=\sigma\rho*_x dW$ or $dZ=\sigma(\psi*_{t,x}W)\,dt$.
+The real kernels are smooth, compactly supported and have integral
+one. A raw input is white noise on a unit square. Distinct squares
+are independent, the convolution has finite range, and the laws
+are translation invariant. Pairwise independence of adjacent smoothed
+squares is not asserted.
+
+\subsection{Which local operation?}
+
+\begin{proposition}\label{viscous}
+For $\nu>0$, preservation of logarithmic summation of initial profiles
+with common parameter $\beta\ne0$, at every time for common additive
+forcing, requires
+\[
+                     F(q)=\nu\beta q^2+\alpha q+\gamma .
+\]
+Here it suffices that the integrated forcing be continuous in time
+with two continuous spatial derivatives and zero at the initial time,
+and that solutions after removal of this forcing have the classical
+initial time derivative for smooth initial data. Conversely the
+indicated equation in exponential coordinates is linear. An exact
+maximum operation is impossible for evolutions smoothing in space
+at positive times and continuous at zero in local $C^1$ for smooth
+data.
+\end{proposition}
+\begin{proof}
+Take two affine initial profiles with slopes $q,r$ and arbitrary
+relative height at the point tested. Their logarithmic combination
+$\beta^{-1}\log(e^{\beta h_1}+e^{\beta h_2})$ has derivative
+$u=\lambda q+(1-\lambda)r$ and second derivative
+$\beta\lambda(1-\lambda)(q-r)^2$ there, for an arbitrary
+$0<\lambda<1$. Subtracting the integrated forcing commutes with this
+combination. Differentiation at time zero yields
+\[
+ F(u)+\nu\beta\lambda(1-\lambda)(q-r)^2=
+                              \lambda F(q)+(1-\lambda)F(r).
+\]
+Thus $F(q)-\nu\beta q^2$ is affine. Substitution gives the converse,
+using the scalar It\^o correction for temporal white noise. For the
+maximum take two transversely crossing affine inputs. The crossing
+persists for a short time with different derivatives, and their
+pointwise maximum then has a corner.
+\end{proof}
+
+\subsection{A local calculation for quadratic growth}
+
+Reverse height and noise if needed so $\beta>0$. Consider the bridge
+kernel in \citet[UQK1 and the start of its proof]{SP}. For duration
+$h=t-s>0$ and endpoints $x,y$, its score is
+\[
+ G=\gamma h+\beta^{-1}\log p^\nu_h(y-x+\alpha h)
+       +\beta^{-1}\log\mathbf E_{\rm br}e^{\beta W(H_\pi)} ,
+ \qquad p^\nu_h(u)=(4\pi\nu h)^{-1/2}e^{-u^2/(4\nu h)} ,
+\]
+with a Brownian bridge $\pi$ of variance rate $2\nu$ independent
+of the noise. Here $W(H)$ is the centered Gaussian integral of
+the square integrable function $H$, with variance $\|H\|_2^2$.
+For spatial and space-time smoothing respectively put
+\[
+ H_\pi(r,z)=\sigma\ind_{\{s<r<t\}}\rho(\pi_r-z),
+ \qquad H_\pi(r,z)=\sigma\int_s^t\psi(u-r,\pi_u-z)\,\dd u .
+\]
+The first formula for $G$ uses the unsubtracted Gaussian integral in
+the white-time case. The positive It\^o drift from exponentiating the
+height cancels the subtraction in the stochastic exponential.
+
+\begin{lemma}\label{cellsp}
+For every one of these bridge scores, replacing the raw noise of one
+unit cell by an independent copy changes the score by a random
+variable with a conditional Gaussian tail uniformly in $s,t,x,y$,
+given the exterior. The score at fixed endpoints has infinite upper
+support. For unit duration its absolute value on any compact set of
+endpoint positions, at a fixed starting time, has a supremum with
+all moments.
+\end{lemma}
+
+\begin{proof}
+The norm of $H_\pi$ on the whole plane is bounded by a deterministic
+constant depending on duration, by translation and the triangle
+inequality. On a unit square it is bounded by $C$ independent of
+duration, since the temporal support of the integrand in the second
+formula has bounded length. The same bounds hold for derivatives
+in $x,y$ with the bridge realized by translation of its chord.
+
+Condition on the exterior of a square and weight the bridge law by
+the exterior exponential, normalizing it to a probability $\Pi$.
+This is legitimate by the Gaussian exponential moment and Fubini.
+Let $W_0$ denote the noise integral restricted to the square and
+$L=\beta^{-1}\log\int e^{\beta W_0(H_\pi)}\Pi(\dd\pi)$.
+By Jensen and the Gaussian moments,
+\[
+        \E_0 e^{\pm a L}\le\exp(C^2 a^2/2)\qquad(a\ge\beta)
+\]
+since $u\mapsto u^{\pm a/\beta}$ is convex for either sign.
+Take two conditional copies and apply exponential Markov to their
+difference. This is a conditional statement for each given score.
+It does not bound a supremum over arbitrarily fast oscillating paths.
+
+For the whole kernel, the logarithm divided by $\beta$ is bounded
+below by $W(\mathbf E_{\rm br} H_\pi)$ by Jensen and Gaussian
+Fubini. This deterministic integrand is nonzero since its integral
+is $\sigma h$ by the mass normalization, proving unbounded support
+even for signed kernels. At unit duration write
+$Z(x,y)=\mathbf E_{\rm br} e^{\beta W(H_\pi)}$. By the same Jensen
+argument $Z$ and $Z^{-1}$ have uniformly bounded moments of all
+orders. The difference of $Z$ between endpoint pairs at distance
+$r$ has $L^q$ norm at most $C_q r$ for every fixed $q\ge1$ by the
+norm bound on the integrand derivatives, the Gaussian moment formula
+and $|e^a-e^b|\le|a-b|(e^a+e^b)$. Thus $\log Z$ has the same
+increment bound by H\"older. On a bounded two-dimensional dyadic
+grid the largest neighboring increment at level $j$ has $L^q$ norm
+at most $C_q 2^{-j+2j/q}$. Summing for $q>2$ gives the continuous
+version and the asserted bound on its supremum.
+\end{proof}
+
+The bridge kernels compose by integration of the exponentials
+before taking the logarithm divided by $\beta$, by conditioning a
+bridge on its intermediate station. Ordered endpoint kernels have a
+nonnegative two by two determinant by swapping the two continuations
+at a first meeting, as in \citet[UQK1]{SP}. In the white-time
+integrals, a pair of paths before and after swapping gives the same
+\emph{sum} of integrands in $L^2$ in the noise coordinates.
+Consequently the identity holds for almost all paths and noise by
+Fubini, which is enough for disintegration. This is a comparison of
+two endpoints, not an assumption on the sign of the spatial
+covariance.
+
+\subsection{Exactly what the Gaussian draft gives}
+
+\noindent\textbf{Conditional on \citet{SP}.}
+Let $V(p)$ be the asymptotic rate from initial height $px$, observed
+at station zero. GU2 gives the rate. Assume at the chosen $p$
+\begin{equation}\label{expansion}
+   V(p+u)=V(p)+c_1u+\kappa u^2/2+o(u^2),\qquad
+                    0<|\kappa|<\infty .
+\end{equation}
+Use velocity $-c_1$, reverse height if $\kappa<0$ and take
+$H^3=|\kappa|\mathsf A^2/2$, $A^2=2|\kappa|H$ with positive
+roots. Here $\mathsf A$ is the limiting variance per unit length of
+the stationary height increments in that draft.
+\begin{enumerate}
+\item NPS17 (source label \texttt{nps4:seventeen}, line 403490)
+gives $\mathsf A\in(0,\infty)$ and the fixed-unit conclusions for
+every convex or concave $C^3$ flux with bounded second and third
+derivatives in either smoothing, subject to \eqref{expansion}.
+GV52c (line 157760) gives the expansion at almost every label for
+each nonaffine such flux. Strong convexity on compact intervals
+does not by itself give the expansion at a prescribed label.
+\item For quadratics, UQK1 (line 332428) gives the actual log kernel
+in four arguments. Subtract $p(y-x)+(t-s)V(p)$ in physical
+coordinates. For white time no extra expansion test is needed.
+Indeed in
+$F(q)=\lambda q^2/2+\alpha q+\gamma$ subtract $px$ and
+$t(\lambda p^2/2+\alpha p)$ from the affine-start solution.
+This changes the drift by $\lambda p$. Removing it by spatial
+translation at that velocity preserves the white-time noise law,
+by the covariance of the Gaussian integral. Spatial stationarity
+from the constant initial profile then gives
+$V(p)=V(0)+\lambda p^2/2+\alpha p$. For the space-time convolution
+such a shear need not preserve the law.
+\item For other fluxes the conclusion concerns the evolution and
+a common landscape recovered by narrow cones. Proposition~\ref{viscous}
+explains the lack of an exact microscopic kernel of the stated form.
+NPS18 (line 412855) also covers nonaffine fluxes of mixed curvature
+with three bounded derivatives, under \eqref{expansion} and one of
+the five smallness tests \texttt{rtg4:hyp}, \texttt{rtg4:budget},
+\texttt{rtg4:finite}, \texttt{crp4:cond}, \texttt{ghc4:hyp} there.
+The general mixed case remains open.
+\end{enumerate}
+The bounds of Lemma~\ref{cellsp} alone do not prove a positive
+limiting spatial variance. The sign and the comparison of separated
+prices in NPS17 are substantial additional steps.
+
+\section{Intrinsic units and Brownian prices}\label{sec:units}
+
+\subsection{What the second difference determines}
+
+Use a concave finite shape $f$ near $v$ and set
+\[
+ d_v(u)=f(v)-\tfrac12(f(v+u)+f(v-u)).
+\]
+For a positive height $Q_n$ and a width $W_n$ the intrinsic equations
+of \citet[(1.3)--(1.4)]{AP} in the score convention are
+\begin{equation}\label{intrinsic}
+                 n d_v(W_n/n)=Q_n,\qquad W_n=Q_n^2 .
+\end{equation}
+For a variant calibrated to Brownian variance $D>0$ put instead
+$W_n=\alpha Q_n^2$ with $\alpha=2/D$.
+
+\begin{lemma}\label{intrin}
+Let $\alpha>0$. If $v$ belongs to the interior of no affine interval
+of $f$, then for all large $n$ the equations with
+$W_n=\alpha Q_n^2$ have exactly one positive solution in the domain
+of $d_v$. We have $W_n/n\to0$. For $a>0$,
+\[
+ \frac{d_v(u)}{u^2}\longrightarrow a\quad(u\downarrow0)
+ \quad\Longleftrightarrow\quad
+ \frac{Q_n}{n^{1/3}}\longrightarrow (a\alpha^2)^{-1/3}.
+\]
+The equivalence holds also for two-sided comparability with positive
+finite constants.
+\end{lemma}
+
+\begin{proof}
+The function $d_v$ is convex, positive for $u>0$ and vanishes
+at zero. Thus $d_v(u)/\sqrt u$ increases strictly from zero, since
+$d_v(u)/u$ is nondecreasing and locally bounded on the right
+of zero. For $u_n=W_n/n$ the ratio must be $(\alpha n)^{-1/2}$,
+giving the assertions about solutions, with continuity at interior
+arguments. Further
+\[
+ \frac{d_v(u_n)}{u_n^2}=\frac{n}{\alpha^2 Q_n^3},
+ \qquad
+ 1\le \sqrt{u_n/u_{n+1}}\le \sqrt{(n+1)/n}.
+\]
+Interpolate by monotonicity of $d_v$ between these arguments.
+\end{proof}
+
+Only symmetric loss occurs in this lemma. For example, different
+negative multiples of $u^2$ to the left and right of zero give a
+concave shape with the displayed limit but no second derivative
+there. A corner can even give bounded $Q_n$. At a twice differentiable
+velocity with $-f''(v)>0$, $a=-f''(v)/2$. Thus for the calibrated
+variant the multipliers are
+\[
+       H^3=\frac{D^2}{-2 f''(v)},\qquad A=\frac{2H^2}{D}.
+\]
+They solve $(-f''(v))A^2/(2H)=1$ and $DA/H^2=2$.
+For \citet[Theorem 40.2, (40.3)]{M}, take $D=2\Gamma^{\rm rev}$
+from the reversed boundary experiment. For Theorem~\ref{product}
+take $D=\Var(I-J)$. In these theorems the calibrated $Q_n,W_n$
+can replace $H n^{1/3}, A n^{2/3}$ by deterministic changes tending
+to the identity on the scaled compact sets. If the boundary variance
+is zero the calibration is unavailable, even if \eqref{intrinsic}
+still gives the two powers. Proposition~\ref{betacurv} gives precisely
+such a warning about using shape alone.
+
+\step{The comparison with the public first-passage proof}
+In \citet{AP} the exponential moment and usefulness enter without
+curvature. Lemma 2.2 locates heavy traversals on sufficiently cheap
+paths by comparison with the raised law. Proposition 11.2 gains by
+inserting fresh edges between separated starts. Theorem 13.1 proves
+a power lower bound on the tangent cost, then Theorem 14.1 gives
+$\Var T_{n,t}\asymp R(n,t)^2$ uniformly for $|t|\le1$, with the
+uncalibrated choice $\alpha=1$. This is a pair of inequalities with
+constant factors. Section 23 proves uniform positive curvature and
+H\"older regularity of the second derivative. Theorem A concerns
+fluctuations and curvature. The public paper links the separate
+\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261214T084954Z/landscape.pdf}{landscape proof}
+and \href{https://github.com/scottnarmstrong/FPP-fluctuations}{formalization repository}
+on its first page. No verification of the present paper by those
+files is claimed.
+
+For unbounded costs \eqref{intrinsic} need not even be comparable
+to an actual standard deviation. For example in the stress test of
+\citet[Section 25.1]{Apps} the tail of the cheapest of four costs
+has exponent $1/2$, so even the mean of a nontrivial distance is
+infinite. The norm and its curvature still exist by
+\citet[Corollary 41.1]{M}.
+
+\subsection{A replacement theorem on the boundary}\label{sec:replacement}
+
+There is a precise Lindeberg argument here. Its summands are
+successive pieces of \emph{distance between starts}. Its noise acts
+on prices, and is common to a whole group. We give an equivalence in
+which neither independence nor a priori tightness of the boundary
+increments is needed. It is a result about the boundary comparison,
+not yet an input-law criterion.
+
+Let $X_n$ be an integrable real process of mean zero on $\R$ or
+on a mesh $h_n\Z$, $h_n\downarrow0$, with $X_n(0)=0$.
+Fix $D\ge0$. Use an ordered finite list $x_1\le\cdots\le x_j$
+of available stations in $[-M,M]$, with repeats allowed. Choose
+$1\le i<j$ and arbitrary real prices $p_k$. For an available
+displacement $d\ge0$ form
+\[
+ L=\max_{k\le i}(p_k+X_n(x_k)),\qquad
+ R_d=\max_{k>i}(p_k+X_n(x_k+d)),\qquad
+ V_d(c)=\E\max(L,R_d+c).
+\]
+Test with real Lipschitz $\phi$ such that
+$\|\phi\|_1+\|\phi\|_\infty+\Lip(\phi)\le1$, with Lebesgue first
+norm. Use $B$ for standard two-sided Brownian motion pinned at zero.
+
+\begin{theorem}[Replacement of distances by prices]\label{prices}
+The following are equivalent.
+\begin{enumerate}
+\item For every finite list of convergent station sequences, the
+values converge jointly in law to $\sqrt D B$ at the limiting stations,
+with convergence of the first absolute moments.
+\item For some $r_n\downarrow0$ with $r_n/h_n\to\infty$ in the mesh
+case, for every fixed $M,j$, uniformly over these comparisons
+with $0\le d\le r_n$,
+\begin{equation}\label{replacement}
+ \left|\int_{\R}\phi(c)\big(V_d(c)-V_0(c)\big)\,\dd c
+       -\frac{D d}2\,\E\phi(L-R_0)\right|=o(r_n).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First suppose \eqref{replacement}. Place a smoothing variable of
+law $N(0,\epsilon^2)$ at each gap, independent of the process and
+of the other variables. Add it to every price to its right. This
+changes the expected maximum by at most $j\epsilon$. Shorten one gap
+by $d\le r_n$, without changing the others. Use the shorter list
+as the list in \eqref{replacement}. In the shorter problem add an
+independent $N(0,D d)$ variable to all prices after that gap.
+
+Condition on the other added variables, including all the previous
+price replacements, leaving the initial smoothing at this gap
+unconditioned. Its density $\phi_\epsilon$ has finite norm in our
+test space. Thus shortening costs
+\[
+            \tfrac12 D d\,\E\phi_\epsilon(L-R_0)
+                       +o_\epsilon(r_n)
+\]
+in expected smoothed maximum. The smoothed maximum as a function of
+a further lag has second derivative at zero
+$\E\phi_\epsilon(L-R_0)$ and second derivative of Lipschitz
+constant at most $\Lip(\phi_\epsilon)$. Indeed the unsmoothed
+first derivative jumps by one at $L-R_0$ before averaging.
+Taylor's formula shows that the added normal increases the expectation
+by the same main term with error $O_{D,\epsilon}(d^{3/2})$.
+Uniformity over prices permits conditioning in every move.
+
+Shorten every gap to zero, taking steps $r_n$ rounded down on the
+mesh and a last step of the remaining length. This takes at most
+$4M/r_n+j$ moves for large $n$. The errors sum to $o_\epsilon(1)$.
+The common final value of the process has mean zero. The new normals
+give independent increments with variance $D$ times each original
+gap, so their price maximum agrees in expectation with the Brownian
+one. Subtracting the value of Brownian motion at the first station
+does not change this expectation. Removing the initial smoothing
+and sending $\epsilon$ to zero gives
+\begin{equation}\label{maxconv}
+ \sup_{x,p}
+ \left|\E\max_k(p_k+X_n(x_k))-
+       \E\max_k(p_k+\sqrt D B(x_k))\right|\longrightarrow0
+\end{equation}
+for each $M,j$.
+
+Include the pin zero at price $c$. As a convex function of $c$,
+the expected maximum then has right derivative equal to the
+probability that all other offers are at most $c$. Along converging
+station sequences the Brownian expectations converge by continuity
+in first norm. Bound right derivatives by the two adjacent secants
+and take the limit at continuity points of the law of the other
+maximum. Choosing the other prices to be minus the desired individual
+thresholds gives the joint distribution functions at thresholds
+with no marginal atoms. These determine joint convergence, including
+degenerate coordinates by approximation. With just one other point
+at zero price we have convergence of its positive-part expectation
+and hence its absolute first moment by centering.
+
+Conversely the first assertion gives \eqref{maxconv}. Otherwise
+pass to a subsequence with converging locations and prices converging
+in $[-\infty,0]$ after subtracting the largest price. At least one
+price is zero and first absolute moments converge, so the maxima
+are uniformly integrable and terms going to $-\infty$ may be dropped
+in the limit. This is a contradiction. Likewise the error in
+$\E\phi(L-R_0)$ under Brownian substitution tends uniformly to zero.
+Here subtract the largest price in each group, absorb their difference
+in the argument of $\phi$ and pass to a further subsequence on which
+these translated tests converge uniformly on compact intervals.
+Use tightness of the two normalized maxima.
+
+For Brownian motion the expected displaced maximum equals the one
+obtained by a fresh centered Gaussian price of variance $Dd$. This
+follows from independent increments after subtracting the first
+value, also across zero. Integrate the difference against $\phi$.
+For a fixed gap value $z=L-R_0$, a further lag $a$ gives the integral
+of
+\[
+          (c+a-z)^+-(c-z)^+
+\]
+against $\phi(c)$. It vanishes at $a=0$ and has second derivative
+$\phi(z-a)$. Taylor's formula at zero thus gives the main term in
+\eqref{replacement} and error at most $C_D d^{3/2}$, even without a
+finite first moment of the test density. Choose $r_n$ tending to zero so slowly that the error in
+\eqref{maxconv} and the mesh are both $o(r_n)$.
+A single decreasing choice follows by diagonalization over integer
+$M,j$. The first-norm bound on $\phi$ and the uniform test comparison
+give \eqref{replacement}.
+\end{proof}
+
+\begin{remark}[Relation to the response proof]\label{priceuse}
+The forward argument also works if only one move size is allowed
+and the comparison requires a minimum spacing $\delta_n\downarrow0$.
+In that case assume in addition that increments at distances tending
+to zero have vanishing first norm uniformly on compact intervals.
+Use a move of size $r_n$ (in the grid if present). First displace
+any coincident or too close points in order by at most $j\delta_n$.
+Stop when the gaps are in $[\delta_n,\delta_n+r_n)$. Replacing the
+remaining values by the first costs $o(1)$ in first norm, and the
+missing Gaussian increments cost $O_{j,D}(\sqrt{\delta_n+r_n})$.
+
+In \citet[Theorem 22.1 and Proposition 22.4]{AP} and
+\citet[Theorem 35.1, (35.1), and Section 36]{M} the size of a move
+and the minimum spacing are chosen in just this way. For the latter
+paper use space $w=W_t$, height $\sqrt w$, displacement $\rho$ in
+physical units, so $r_n=\rho/w$. The density of the smoothing in
+physical units is $w^{-1/2}\phi_\epsilon(c/\sqrt w)$. The error
+in the smoothed expectation after dividing by $\sqrt w$ is
+$O_\epsilon(r_n n^{-c})$ by the bound following (36.1) in the
+proof of the Brownian comparison there. The coefficient for that
+orientation is $D=2\Gamma(m)$. The near-spacing cost comes from
+the short profile bound there. The companion proves a stronger
+quantitative comparison with a growing number of stations.
+Its main work is to estimate the response for \emph{arbitrary}
+prices by exchanging two small regions of the medium where paths
+approach each other, without biasing the choice of these regions.
+The rate is used again for curvature.
+
+Replacing one raw reward at a time by a Gaussian with its first two
+moments is a different operation. For example, a Bernoulli vertex
+maximum above the oriented threshold and a Gaussian of the same
+mean and variance at velocity $1/2$ have contrasting behavior
+by \citet[Section 41.3]{M}. Both pass every polynomial tail test.
+A replacement using only these moments and negligibility would miss
+saturation. Even away from saturation a maximum has an atom of
+second derivative as a function of a price, and a raw change can
+change the maximizing path. The price smoothing and the uniform
+comparison for two groups are what justify adding the Gaussian
+variance in the theorem.
+\end{remark}
+
 \small\raggedright
 \begin{thebibliography}{99}
+\bibitem[Armstrong(2026)]{AP}
+S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. 14 December 2026.
+\href{https://hexagonmath.org/2612.02098v1}{hexagon:2612.02098v1}.
+\bibitem[Auffinger and Damron(2013)]{AD}
+A.~Auffinger and M.~Damron. \emph{Differentiability at the edge of the percolation cone and related results in first-passage percolation}.
+\href{https://arxiv.org/abs/1105.4172}{arXiv:1105.4172}.
 \bibitem[Benjamini et al.(2003)]{BKS}
 I.~Benjamini, G.~Kalai and O.~Schramm. \emph{First passage percolation
 has sublinear distance variance}. \href{https://arxiv.org/abs/math/0203262}{arXiv:math/0203262}.
@@ -985,21 +1761,38 @@ has sublinear distance variance}. \href{https://arxiv.org/abs/math/0203262}{arXi
 S.~Boucheron, O.~Bousquet, G.~Lugosi and P.~Massart.
 \emph{Moment inequalities for functions of independent random variables}.
 \href{https://arxiv.org/abs/math/0503651}{Ann. Probab. 33}, 514--560, 2005.
+\bibitem[Cerf and Th\'eret(2014)]{CT}
+R.~Cerf and M.~Th\'eret.
+\emph{Weak shape theorem in first passage percolation with infinite passage times}.
+\href{https://arxiv.org/abs/1404.4539v2}{arXiv:1404.4539v2}, 2014.
 \bibitem[Chaumont and Noack(2017)]{CN}
 H.~Chaumont and C.~Noack.
 \emph{Characterizing stationary $1+1$ dimensional lattice polymer models}.
 \href{https://arxiv.org/abs/1708.07187v1}{arXiv:1708.07187v1}, 2017.
+\bibitem[Dauvergne et al.(2022)]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+\emph{The directed landscape}.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[Garet et al.(2017)]{GMPT}
+O.~Garet, R.~Marchand, E.~B.~Procaccia and M.~Th\'eret.
+\emph{Continuity of the time and isoperimetric constants in supercritical percolation}.
+\href{https://arxiv.org/abs/1512.00742}{arXiv:1512.00742}.
+\bibitem[Georgiou et al.(2026)]{GRS}
+N.~Georgiou, F.~Rassoul-Agha and T.~Sepp\"al\"ainen.
+\emph{Stationary cocycles for the corner growth model}.
+\href{https://arxiv.org/abs/1404.7786v4}{arXiv:1404.7786v4}, 2026.
 \bibitem[NIST(2026)]{NIST}
 NIST. \emph{Digital Library of Mathematical Functions},
 \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}.
-\bibitem[Planar growth project(2026a)]{CLT}
-Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026c)]{Apps}
 Planar growth project. \emph{Checking an invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026e)]{M}
 Planar growth project. \emph{Planar growth and convergence to the directed landscape}. Companion paper, 2026.
+\bibitem[Yang(2026)]{SP}
+Z.~Yang's project draft. \emph{General SPDE update Dec 15 9am.tex},
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/4207c75/work/zongrui/General\%20SPDE\%20update\%20Dec\%2015\%209am.tex}{work/zongrui at 4207c75}, 2026. Unverified.
 \end{thebibliography}
 \end{document}

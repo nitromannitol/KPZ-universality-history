@@ -125,3 +125,61 @@ grid the largest neighboring increment at level $j$ has $L^q$ norm
 at most $C_q 2^{-j+2j/q}$. Summing for $q>2$ gives the continuous
 version and the asserted bound on its supremum.
 \end{proof}
+
+The bridge kernels compose by integration of the exponentials
+before taking the logarithm divided by $\beta$, by conditioning a
+bridge on its intermediate station. Ordered endpoint kernels have a
+nonnegative two by two determinant by swapping the two continuations
+at a first meeting, as in \citet[UQK1]{SP}. In the white-time
+integrals, a pair of paths before and after swapping gives the same
+\emph{sum} of integrands in $L^2$ in the noise coordinates.
+Consequently the identity holds for almost all paths and noise by
+Fubini, which is enough for disintegration. This is a comparison of
+two endpoints, not an assumption on the sign of the spatial
+covariance.
+
+\subsection{Exactly what the Gaussian draft gives}
+
+\noindent\textbf{Conditional on \citet{SP}.}
+Let $V(p)$ be the asymptotic rate from initial height $px$, observed
+at station zero. GU2 gives the rate. Assume at the chosen $p$
+\begin{equation}\label{expansion}
+   V(p+u)=V(p)+c_1u+\kappa u^2/2+o(u^2),\qquad
+                    0<|\kappa|<\infty .
+\end{equation}
+Use velocity $-c_1$, reverse height if $\kappa<0$ and take
+$H^3=|\kappa|\mathsf A^2/2$, $A^2=2|\kappa|H$ with positive
+roots. Here $\mathsf A$ is the limiting variance per unit length of
+the stationary height increments in that draft.
+\begin{enumerate}
+\item NPS17 (source label \texttt{nps4:seventeen}, line 403490)
+gives $\mathsf A\in(0,\infty)$ and the fixed-unit conclusions for
+every convex or concave $C^3$ flux with bounded second and third
+derivatives in either smoothing, subject to \eqref{expansion}.
+GV52c (line 157760) gives the expansion at almost every label for
+each nonaffine such flux. Strong convexity on compact intervals
+does not by itself give the expansion at a prescribed label.
+\item For quadratics, UQK1 (line 332428) gives the actual log kernel
+in four arguments. Subtract $p(y-x)+(t-s)V(p)$ in physical
+coordinates. For white time no extra expansion test is needed.
+Indeed in
+$F(q)=\lambda q^2/2+\alpha q+\gamma$ subtract $px$ and
+$t(\lambda p^2/2+\alpha p)$ from the affine-start solution.
+This changes the drift by $\lambda p$. Removing it by spatial
+translation at that velocity preserves the white-time noise law,
+by the covariance of the Gaussian integral. Spatial stationarity
+from the constant initial profile then gives
+$V(p)=V(0)+\lambda p^2/2+\alpha p$. For the space-time convolution
+such a shear need not preserve the law.
+\item For other fluxes the conclusion concerns the evolution and
+a common landscape recovered by narrow cones. Proposition~\ref{viscous}
+explains the lack of an exact microscopic kernel of the stated form.
+NPS18 (line 412855) also covers nonaffine fluxes of mixed curvature
+with three bounded derivatives, under \eqref{expansion} and one of
+the five smallness tests \texttt{rtg4:hyp}, \texttt{rtg4:budget},
+\texttt{rtg4:finite}, \texttt{crp4:cond}, \texttt{ghc4:hyp} there.
+The general mixed case remains open.
+\end{enumerate}
+The bounds of Lemma~\ref{cellsp} alone do not prove a positive
+limiting spatial variance. The sign and the comparison of separated
+prices in NPS17 are substantial additional steps.
