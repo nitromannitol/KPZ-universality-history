@@ -3,6 +3,9 @@
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
 \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
+\bibitem[Boyd and Vandenberghe(2004)]{BV}
+S.~Boyd and L.~Vandenberghe.
+\href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{\emph{Convex Optimization}}. Cambridge University Press, 2004.
 \bibitem[Dauvergne et al.(2022)]{DOV}
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.
@@ -16,14 +19,17 @@ S.~P.~Lalley. \emph{L\'evy processes, stable processes, and subordinators}.
 \bibitem[Last and Penrose(2017)]{LP}
 G.~Last and M.~Penrose. \emph{Lectures on the Poisson Process}.
 \href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Version of 21 August 2017}.
-\bibitem[Planar growth project(2026)]{CLT}
+\bibitem[Planar growth project(2026a)]{CLT}
 Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
+\bibitem[Planar growth project(2026b)]{Uref}
+Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 14 December 2026.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/52fd00815164493afeeb8a7c756ef3142c3b5f64/unified/kpz-unified-proof.tex}{Revision 52fd008}. References to source labels use this version.
 \bibitem[Pollard(2002)]{Pol}
 D.~Pollard. \emph{A User's Guide to Measure Theoretic Probability}.
 Cambridge University Press, 2002. \href{https://www.stat.yale.edu/~pollard/Courses/312.fall2016/Handouts/Convexity-UGMTP.pdf}{Appendix on convexity}.
 \bibitem[Sepp\"al\"ainen(1999)]{Sep}
 T.~Sepp\"al\"ainen. \emph{Strong law of large numbers for the interface in ballistic deposition}.
-\href{https://arxiv.org/abs/math/9906193v1}{arXiv:math/9906193v1}, 1999.
+Preprint, \href{https://arxiv.org/abs/math/9906193v1}{arXiv:math/9906193v1}, 28 June 1999.
 \bibitem[van den Berg(1996)]{vdB}
 J.~van den Berg. A note on disjoint-occurrence inequalities for marked Poisson point processes.
 \href{https://ir.cwi.nl/pub/2208/2208D.pdf}{\emph{J. Appl. Probab.} 33}, 420--426, 1996.

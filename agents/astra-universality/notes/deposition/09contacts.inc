@@ -150,8 +150,8 @@ Indeed sample integer times in the band spaced $\lceil 3(C_8+1)\ell\rceil$ apart
 \fill[gray!9] (4.7,-1.85) rectangle (8.4,2.1);
 \draw[gray,dashed] (4.7,-1.85)--(4.7,2.1) (8.4,-1.85)--(8.4,2.1);
 \draw[<->] (4.7,1.75)--node[above] {$R$}(8.4,1.75);
-\draw[blue!70!black,thick] (-1,.9)--(.6,.2)--(1.7,.45);
-\draw[orange!80!black,thick,dashed] (-1,-1.25)--(.8,-.38)--(1.7,.45);
+\draw[blue!70!black,thick] (-1,-1.25)--(.8,-.38)--(1.7,.45);
+\draw[orange!80!black,thick,dashed] (-1,.9)--(.6,.2)--(1.7,.45);
 \draw[gray] (.2,-.6) rectangle (1.2,.4);
 \node[below] at (.65,-.61) {$p$};
 \draw[thick] (1.7,.45)--(3.9,.85)--(5.8,-.35);
