@@ -1,6 +1,6 @@
 {\small
 \noindent\textbf{Proved here.} The criterion below in the range specified on page two, using the companion papers.
-\par\noindent\textbf{Open.} The extension to general planar rules. The Gaussian application is conditional on Yang's unverified draft.
+\par\noindent\textbf{Also proved.} No bounded number of observations suffices for a tail test in general (Theorem~\ref{thm:wall}). The Gaussian extension uses Yang's unverified draft.
 \par\noindent\textbf{Independent checks.} None. A whole-proof check by the author accompanies this paper.\par}
 
 \medskip
@@ -52,7 +52,9 @@ charged even if it can be avoided in the interior.
 \textsc{Scope.}
 The same test (N) detects percolation and conservation of probability.
 Neither curvature nor a trial of the fluctuation scale enters the tests.
-The proof requires the restrictions on the next page. In particular it
-does not settle sufficiency at a bare fifth moment of a favorable
-vertex reward. Section~\ref{sec:guide} lists the applications.
+Outside the range on page two, two laws with likelihood ratio
+between $1/2$ and $2$ can give opposite answers despite (N)
+and the same shape. Theorem~\ref{prop:circuit} gives a sharp test
+there with a random sample size. A bare favorable fifth moment
+at vertices remains open. See Section~\ref{sec:guide} for the applications.
 \clearpage

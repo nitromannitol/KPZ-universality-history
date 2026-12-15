@@ -72,7 +72,7 @@
 
 {\small
 \noindent\textbf{Proved here.} The criterion below in the range specified on page two, using the companion papers.
-\par\noindent\textbf{Open.} The extension to general planar rules. The Gaussian application is conditional on Yang's unverified draft.
+\par\noindent\textbf{Also proved.} No bounded number of observations suffices for a tail test in general (Theorem~\ref{thm:wall}). The Gaussian extension uses Yang's unverified draft.
 \par\noindent\textbf{Independent checks.} None. A whole-proof check by the author accompanies this paper.\par}
 
 \medskip
@@ -124,9 +124,11 @@ charged even if it can be avoided in the interior.
 \textsc{Scope.}
 The same test (N) detects percolation and conservation of probability.
 Neither curvature nor a trial of the fluctuation scale enters the tests.
-The proof requires the restrictions on the next page. In particular it
-does not settle sufficiency at a bare fifth moment of a favorable
-vertex reward. Section~\ref{sec:guide} lists the applications.
+Outside the range on page two, two laws with likelihood ratio
+between $1/2$ and $2$ can give opposite answers despite (N)
+and the same shape. Theorem~\ref{prop:circuit} gives a sharp test
+there with a random sample size. A bare favorable fifth moment
+at vertices remains open. See Section~\ref{sec:guide} for the applications.
 \clearpage
 \section*{Range proved and elementary checks}
 
@@ -2583,6 +2585,295 @@ which fails, since the conditional supremum agrees with the
 original score. For the spur with the costly bridge it is (T)
 which fails. No test on the raw upper tails or on a cheapest
 incident edge explains all three outcomes.
+
+\section{Why a bounded number of observations cannot suffice}\label{sec:barriers}
+
+\begin{theorem}\label{thm:wall}
+There is a \emph{single} homogeneous planar maximum rule with
+i.i.d.\ inputs on faces of the square lattice and two laws
+$\mu,\nu$ of one input with
+\[
+                         \tfrac12\le\frac{\dd\nu}{\dd\mu}\le 2 .
+\]
+Both have the same strictly curved shape, satisfy \textup{(N)}
+in every direction, even \eqref{oneblock}, and pass \textup{(T)}
+for every fixed choice of radii. Each finite nonnegative edge
+cost reads just the two adjacent cells. Every fixed-distance
+free escape cost is deterministically bounded and distances
+between neighbors have moments of all orders below five.
+Yet $\nu$ gives the directed landscape at every velocity and
+$\mu$ fails local uniform tightness at every velocity with every
+affine centering and fixed positive units.
+
+Consequently no tail test
+\begin{equation}\label{boundedreads}
+                  \lim_{u\to\infty}\E \Phi_u=0,\qquad \Phi_u\ge0,
+\end{equation}
+using a bounded number of input cells by a formula independent
+of their law, can be necessary and sufficient under
+\textup{(S,I,N)} in general. This holds also for any collection
+of such tests. In particular it holds for (T) with \emph{any}
+such local variable $Z$.
+\end{theorem}
+
+\begin{proof}
+\step{The rule and two laws}
+At each face of the primal lattice, centered at a dual vertex,
+take four independent bits of success probability $b=1/128$,
+one assigned to each side. Give the primal edge base cost zero
+if either incident bit succeeds, and one otherwise. The base
+costs are independent with common zero probability $2b-b^2$.
+Write $T_0$ for their distances.
+
+The face input also includes a label. For each
+integer $m\ge4$ list the successive vertices
+$z_{m,0},\ldots,z_{m,4m-1}$ of the boundary of $[0,m]^2$
+counterclockwise, starting at the lower left corner, in unit
+steps. Read the indices cyclically. Under $\mu$ give each
+label $(m,i)$ for $0\le i<4m$ unconditional probability
+$q_m=2^{-m-40}$. Allow a nonblank label only on four successes.
+Thus on four successes use probabilities $q_m/b^4$ per label,
+with remaining probability on a blank. Their sum is less than
+one half. In all other cases use a blank. For $\nu$ halve each
+nonblank probability and add the difference to the blank.
+Use i.i.d.\ face inputs in each law. This gives the stated
+density bounds. Mark an oriented dual edge from $z$
+to $z'$ if the labels there are $(m,i),(m,i+1)$ and
+\[
+                   z'-z=z_{m,i+1}-z_{m,i}.
+\]
+One cell controls at most one incoming and one outgoing mark.
+In a connected marked component the type $m$ and the translation
+$z-z_{m,i}$ are fixed. Thus a component is an arc of one such
+square or the whole boundary. All components are vertex disjoint.
+Under $\mu$ a specified translated square is complete with
+probability $p_m=q_m^{4m}$. Under $\nu$ this becomes $2^{-4m}p_m$.
+Two distinct candidate squares either have disjoint boundary data
+or cannot both be complete, since the label at any shared vertex
+specifies the entire square.
+
+Charge the additional toll
+\begin{equation}\label{tolls}
+                H_m=(m^4/p_m)^{1/5}
+\end{equation}
+on each primal edge crossed by a mark of type $m$, keeping these
+same numerical values under both laws. Use negative passage times
+as scores and all walks in the plane. Large terms have only the
+adverse sign.
+
+\step{An exact distance formula}
+Every face of a marked component has all four sides of base cost
+zero. For marked arcs the two ends of any crossed edge can be
+joined at zero cost without using a marked crossing. Indeed
+the unit
+primal faces centered on consecutive dual vertices share the
+crossed edge. On the two sides of the arc join the respective
+endpoints of consecutive crossed edges around that face. For
+opposite edges of a face these joins use the two remaining edges.
+For adjacent edges one join has length zero and the other length
+two. At the last face the two sides join along the three edges
+other than the entering one. All the joins are unmarked by the
+degree bound. This constructs a walk along the two sides to the
+tip and back. On a complete circuit the endpoints on each one side of the
+circuit are connected to one another in the same way, without
+using the join at a tip.
+
+It follows that for all primal stations $x,y$ simultaneously
+\begin{equation}\label{walldistance}
+ T(x,y)=T_0(x,y)+\sum_{Q\text{ complete separating }x,y} H_{m(Q)},
+\end{equation}
+where $m(Q)$ is the side length and separation means that just
+one endpoint is strictly inside. Indeed every walk pays each
+separating toll. Take a base minimizing walk, which exists by
+integrality. Remove any crossing of an arc by the zero-cost
+detour. For any two successive crossings of the same complete
+square, replace the walk from just before the first to just after
+the second by the join on that side. These changes introduce no
+new marked crossings and never increase the base cost. They
+terminate since the number of marked crossings decreases. The
+remaining crossings occur exactly once on each separating circuit
+by parity. This proves \eqref{walldistance}.
+
+At a fixed point $x$ the number of size-$m$ squares enclosing it
+is at most $m^2$. Thus almost surely finitely many complete squares
+enclose it. The sum of their tolls has finite moment of each
+order $1\le s<5$ by the $L^s$ triangle inequality, since
+$\sum_{m\ge4} m^2 H_m p_m^{1/s}<\infty$. This proves the
+neighbor moment claim. It also gives agreement of the limiting
+shapes in probability and mean with the bounded useful base law,
+since the excess is bounded by the sums at the two ends. The
+strict curvature of this shape follows from the first-page
+theorem for the base costs.
+
+\step{Every bounded escape test passes}
+Fix an integer $r\ge1$. Delete primal edges crossed by marks
+of types $m>2r+2$. Every starting vertex can reach distance
+$r$ in maximum norm using undeleted edges. Otherwise its reachable
+component would lie in the open square. The duals of edges leaving
+the component form a nonempty finite graph with even degrees,
+since membership in the component changes an even number of
+times around each primal face. This graph contains a cycle. It
+lies within distance $r+1$ of the start, whereas any cycle of
+the deleted edges in the dual has side greater than $2r+2$.
+This is impossible. A simple path stopped at the boundary uses
+at most $(2r+1)^2$ edges, each of cost at most
+$1+\max_{4\le m\le 2r+2} H_m$. The same bound holds in reverse.
+Since $U_R=0$, the variable $Z$ has bounded support for every
+fixed $r,R$.
+
+\step{Strict linear loss}
+The base costs are useful. By the exponential lower deviation
+in the proof of Proposition~\ref{prop:oneblock}, the random
+cost grows at least linearly with a uniform positive rate,
+except with exponentially small probability. The conditional
+best cost is $O_{\PP}(1)$ at fixed collar size. Prescribe a
+shortest lattice path and make all free incident faces blank
+with four successes. The finitely many edges affected by frozen
+cells cost a tight amount, since their costs are finite and a
+blank cannot form a mark. Moreover $b(d)=0$ for every direction
+in \eqref{onelimit}. Take $p=0$ and $\lambda=1$ in
+\eqref{oneblock}, using the same deviation bound. This proves
+both versions of the strict test.
+
+\step{The two limits}
+Under $\nu$ the sum of tolls on complete squares enclosing a
+fixed point even has finite fifth moment since
+\[
+              \sum_{m\ge4}m^2 H_m(2^{-4m}p_m)^{1/5}<\infty .
+\]
+The union bound at the $O(n^{5/3})$ possible ends in any compact
+in moving coordinates makes the extra term in \eqref{walldistance}
+uniformly $o_{\PP}(n^{1/3})$. Apply the base limit and interpolate.
+Under $\mu$ take $n_m=\lfloor H_m^3\rfloor$. In a fixed compact box of starts
+of positive area in the moving coordinates retain at least
+$c n_m^{5/3}/m^2$ size-$m$ square placements with disjoint
+boundary data. Indeed a smaller box contains this many disjoint
+squares by a grid of mesh $2m+2$, since $m=o(n_m^{2/3})$.
+The probability none is complete is at most
+$\exp(-c n_m^{5/3}p_m/m^2)\to0$. Use an interior primal point
+as start with a common distant terminal later by order $n_m$.
+Any shortest path to the terminal leaves the complete square
+by an edge of cost at least $H_m$. At the first station just
+outside it the score to that terminal is therefore better by
+at least $H_m$. Both stations are within $2m+2$ of one another.
+All tested pairs lie in one fixed compact in $\D$. Their scaled
+separation tends to zero, their centering difference is $O(m)$
+and their height difference after scaling stays bounded below.
+This contradicts tightness for continuous limits.
+
+\step{Any fixed number of observations}
+If at most $k$ cells are read then
+$2^{-k}\E_\mu\Phi_u\le\E_\nu\Phi_u\le 2^k\E_\mu\Phi_u$
+by the product density bound. The conclusion still holds for
+independent randomization or adaptive choices. Expose a fresh
+cell whenever one is first requested, using at most $k$ draws.
+Thus even a family of vanishing tests, each with its own fixed
+bound on the number of draws, gives identical answers for the
+two laws. This proves the claimed impossibility.
+\end{proof}
+
+\subsection{Counting each circuit once}
+
+For these rules an exact input criterion is possible if the
+sample size is allowed to depend on what we see. Allow arbitrary
+finite tolls $H_m\ge0$ and any probabilities $0\le q_m\le 2^{-m-40}$
+per label with the same bit construction. Use $p_m=q_m^{4m}$ as before. At the dual origin read
+its label. If this is $(m,0)$ check the one indicated square and
+record $Y=H_m$ if complete. Record $Y=0$ in every other case.
+This experiment reads an almost surely finite number of inputs
+with an exponential tail on their number. There is no fixed
+bound on that number.
+
+Take the grid points $K_n$ in a fixed positive-area rectangle of
+moving coordinates $(x,s)$ with the scalings of the theorem,
+and a common terminal $w_n$ at a later rescaled time separated
+by a fixed gap. Write $x\sim y$ for lattice neighbors and put
+\[
+ \Delta_n=\max_{x\sim y,\ x,y\in K_n}
+            |T(x,w_n)-T(y,w_n)|.
+\]
+The same comparison holds with any fixed affine centering.
+
+\begin{theorem}\label{prop:circuit}
+At any fixed velocity the following are equivalent.
+\begin{enumerate}
+\item The fixed-unit directed landscape limit holds.
+\item $n^{-1/3}\Delta_n\to0$ in probability.
+\item $u^5\PP(Y>u)=u^5\sum_{m:H_m>u}p_m\to0$.
+\end{enumerate}
+When the test passes the limit is joint with the base rule,
+in the same units and with the same limiting field.
+\end{theorem}
+
+\begin{proof}
+Continuity gives the second assertion from the first, enlarging
+the compact for any change of units. For necessity of the third
+take $n=\lfloor u^3\rfloor$. Ignore $m>\sqrt u$
+since $u^5\sum_{m>\sqrt u}p_m\to0$. Count complete squares with
+$H_m>u$ at the remaining sizes, using all lower left corners
+in a strictly smaller moving rectangle. The expectation is at
+least $c u^5\sum_{m\le\sqrt u:H_m>u}p_m$. Distinct indicators
+have nonpositive covariance by the disjointness or incompatibility
+of the data. The probability of a positive count is therefore at
+least the expectation divided by one plus the expectation, by
+Cauchy--Schwarz. At the two ends of the first exit edge of an
+optimal path from inside such a square the difference of the
+two costs to $w_n$ is exactly the cost of that edge. Both ends
+are in $K_n$. Thus a positive count forces $\Delta_n>u$,
+proving necessity.
+
+Suppose now that the third assertion holds. Take $u=n^{1/3}$,
+$L=\lceil\log(2+u)\rceil$ and $S(t)=\sum_{m:H_m>t}p_m$.
+The probability of any complete square of side larger than $L$
+enclosing a station of interest is at most
+$Cu^5\sum_{m>L}m^2p_m=o(1)$. For the remaining sizes possible
+origins lie in a box enlarged by $L$, with $O(u^5)$ sites in
+total. Thus the chance of any single toll above $\epsilon u$
+is at most $C u^5 S(\epsilon u)\to0$.
+The probability a station of interest is inside two distinct
+complete squares each of toll above $u/L^2$ is bounded, after
+summing over stations, by
+\[
+           C u^5 L^4 S(u/L^2)^2=o(1).
+\]
+Indeed each specified side length permits at most $L^2$ origins
+per station, and joint probabilities are bounded by products.
+Two different squares of the same size enclosing the same station
+would meet at a dual vertex and cannot both be complete. Thus at
+most $L$ tolls contribute at each station on the remaining event.
+Their sum is at most $\epsilon u+u/L$. Let $\epsilon$ tend to
+zero in \eqref{walldistance}, using the result on both endpoint
+boxes. This proves the first assertion.
+\end{proof}
+
+\step{Two ways of overcounting or undercounting}
+Even $u^5\PP(T(0,e_1)>u)\to0$ would demand too much for the
+landscape limit. Keep the original $q_m$ and change the toll
+to $(m p_m)^{-1/5}$. The tail test of
+Theorem~\ref{prop:circuit} holds. Indeed the tolls increase,
+$p_{m+1}/p_m<1/2$ and the tail starting with the first toll above
+$u$ is at most twice the corresponding $p_m$. But for a fixed
+primal edge there are $2m$ mutually exclusive placements of a
+complete square of size $m$ crossing it. Such a square separates
+the two neighbors and forces their distance to be at least $H_m$.
+At $u=H_m/2$ the test on this distance fails.
+
+In the other direction, independently randomizing the radius of
+the escape test with an exponential tail still misses the original
+obstruction \eqref{tolls}. For fixed radius $k$ put $b=(2k+1)^2$.
+If the escape cost exceeds $u>4b$, deleting crossings of toll
+above $u/(2b)$ must prevent escape. The even-degree argument
+gives a complete square of side at most $2k+2$ inside the
+enlarged box. Hence
+\[
+ u^5\PP(E_k^- >u)
+     \le C(1+k)^2 b^5\sum_{m\le 2k+2}p_m H_m^5
+     \le C'(1+k)^{17}.
+\]
+The bound also holds for $u\le 4b$ by increasing the constant.
+At any fixed $k$ the left side vanishes eventually. Dominated
+convergence now proves the claim. The stopping rule defining $Y$
+uses the input itself to decide where to look.
 
 \clearpage
 \section{Which local rules pass?}\label{sec:guide}
