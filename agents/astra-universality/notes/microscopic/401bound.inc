@@ -59,7 +59,11 @@ at all possible destinations $y$ in \eqref{UT}. Require also
  \qquad D=\max(|M_A|,|M_B|,|M_B^+|)\,.
 \end{equation}
 One way to obtain the first two estimates in \eqref{exterior} is to verify stability under a single independent redraw. For example if the probability of a change exceeding $g$ in a given $M_J$ is at most $\xi'$, then its conditional median differs from the actual value by more than $g$ with probability at most $2\xi'$. Given the actual value outside this band, an independent redraw lies on the other side of the median with probability at least one half. Projecting the median to $[-L/4,L/4]$ costs at most the failure probability in \eqref{tailsL} with factor $16$.
-\item For offsets $(0,m)$ impose the certificate implication of Lemma~\ref{twolevels} throughout $\mathcal D_L$, with $\E\xi_i\leq\xi$.
+\item For offsets $(0,m)$ impose the certificate implication of Lemma~\ref{twolevels} with $\E\xi_i\leq\xi$ on just the following part of $\mathcal D_L$, fixed off slab $i$,
+\begin{equation}\label{nearbox}
+             |l-\Delta^0|\leq 8g\,,\quad |u-M_A^0|\leq 11g\,,
+       \qquad\Delta^0=M_A^0-M_B^0\,.
+\end{equation}
 \end{enumerate}
 
 
@@ -91,11 +95,7 @@ Condition off slab $i$. Write $\zeta$ for the conditional failure probability of
  M^0-2g\leq \max_J T_J\leq \max_J U_J\leq M^0+2g\,,\qquad
  U_J\leq M_J^0+l\ind_{\{J=B\}}+2g\,.
 \end{equation*}
-The positive part in \eqref{level} is bounded by $d_i$ and by $\PP_i(F_A\cap F_B)$. Also $d_i\leq\PP_i(E_A^c\cap E_B^c)$ by taking both complements. Thus this positive part is at most $\zeta$ for $u<M^0-2g$ or $u>M^0+2g$. For the remaining levels it is also at most $\zeta$ if $|l-\Delta^0|>8g$. Apply Lemma~\ref{twolevels} on the intersection with
-\begin{equation*}
-             |l-\Delta^0|\leq 8g\,,\qquad |u-M_A^0|\leq 11g\,.
-\end{equation*}
-This bounds the expected integrated correction by $C(\xi L^2+\eta G)$. No translation is made in this term.
+The positive part in \eqref{level} is bounded by $d_i$ and by $\PP_i(F_A\cap F_B)$. Also $d_i\leq\PP_i(E_A^c\cap E_B^c)$ by taking both complements. Thus this positive part is at most $\zeta$ for $u<M^0-2g$ or $u>M^0+2g$. For the remaining levels it is also at most $\zeta$ if $|l-\Delta^0|>8g$. Apply Lemma~\ref{twolevels} on \eqref{nearbox}. This bounds the expected integrated correction by $C(\xi L^2+\eta G)$. No translation is made in this term.
 
 \step{Only levels close to the optimum contribute}
 Translate the continuation separately in the assigned $B$ term of \eqref{weight} as described before \eqref{X}. Use the same rectangle and deterministic test of $l$. Recompute \eqref{exterior} in the ordinary field for each offset convention. The assigned group now has $U_J=C_i^J(l)\leq M$, so its weight is zero at $u\geq M$. Restrict to $u\geq M-G$. The discarded expectation is $O(\xi L^2)$ after integration for each slab. Indeed the contribution on failures of \eqref{exterior} satisfies this bound. On success, for $u<M-G$ one has $u<M^0-2g$. The first term of \eqref{weight} vanishes and the conditional expectation of the entire second term is bounded by $d_i\leq\zeta$ at each such level. Here the last deterministic level test is made with $M^0$, which is fixed under the conditional integral.
