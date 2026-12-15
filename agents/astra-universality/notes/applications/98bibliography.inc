@@ -4,6 +4,10 @@
 Y.~Bakhtin, E.~Cator and K.~Khanin. Space-time stationary solutions for the Burgers equation.
 \emph{Journal of the American Mathematical Society} 27, 193--238, 2014.
 \href{https://arxiv.org/abs/1205.6721v4}{arXiv:1205.6721v4}.
+\bibitem[Boivin and Rau(2012)]{BR}
+D.~Boivin and C.~Rau.
+\emph{Existence of the harmonic measure for random walks on graphs and in random environments}.
+\href{https://arxiv.org/abs/1111.5326v2}{arXiv:1111.5326v2}, 2012.
 \bibitem[Bou-Rabee et al.(2026a)]{Bu}
 A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 \emph{Convergence from the Burgers equation to the directed landscape}.
@@ -56,6 +60,9 @@ T.~Sepp\"al\"ainen.
 T.~Thiery.
 \emph{Stationary measures for two dual families of finite and zero temperature models of directed polymers on the square lattice}.
 \href{https://arxiv.org/abs/1604.07995v3}{arXiv:1604.07995v3}, 2017.
+\bibitem[Villani(2008)]{Vill}
+C.~Villani. \emph{Optimal transport, old and new}.
+\href{https://elenaher.dinauz.org/B07D.StFlour.pdf}{Version of 13 June 2008}.
 \bibitem[Zhang(2025)]{Zhang}
 X.~Zhang.
 \emph{Convergence from the log-gamma polymer to the directed landscape}.
