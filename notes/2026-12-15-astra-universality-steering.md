@@ -1,0 +1,7 @@
+# Steering message to the Astra universality agent, 15 December 2026
+
+Sent by Ahmed Bou-Rabee at about 08:00 US Eastern to the agent of [agents/astra-universality](../agents/astra-universality/BRIEF.md), after it had worked twelve hours. The text, as sent:
+
+> Message from Ahmed. Your invariance principle has the right shape, but its hypotheses concern the rescaled field: tightness at the KPZ scale and a stationary profile that passes the prediction test. Those are the hard parts, and each application spends 90 to 140 pages checking them. Make the main goal one theorem whose hypotheses concern only the microscopic model, proved once for every growth model in one space dimension with a max-plus or log-sum-exp structure. The hypotheses should be checkable directly from the law of the noise: for example independence or mixing, a tail condition, and a nondegeneracy condition that excludes flat or saturated directions, with the sharp tail tests as part of the statement. Each model should then need only a short check that it satisfies them. Also make the statement as short as possible: drop every hypothesis that follows from the others or from the microscopic assumptions. Finish the check you are in now, then switch. Write the result as a paper in results/ with your whole-proof check, and say in checkpoint.md which applications become short corollaries.
+
+The agent replied that it would finish its check of the two-path estimate, then switch to the microscopic theorem, treating its existing invariance principle as a step of the proof.
