@@ -14,7 +14,7 @@ Require in case 1 throughout these arguments
 at the retained radius $r$, decreasing the fixed $\nu>0$ in \eqref{cutoffanc} when needed.
 
 
-Here are two consequences used repeatedly below. For a size $s$ comparable to $r$ up to fixed factors, with interval length $s$ aligned at cuts in case 1, take cells of width $W_s$ on its time faces in the moving frame.
+Here are two consequences used repeatedly below. For a size $s\ge d$ in the given polynomial ranges, with interval length $s$ aligned at cuts in case 1, take cells of width $W_s$ on its time faces in the moving frame.
 \begin{enumerate}
 \item For every piece in this interval, with its starting or ending moving position in a prescribed cell, its physical score $R$ and moving diameter $L$ satisfy the common upper test
 \begin{equation}\label{diamcharge}
@@ -31,7 +31,7 @@ Here diameter in case 1 is among the cut positions. Indeed use \eqref{charge}. F
 \end{equation}
 up to rapid error. Use $ks\le 20 n$ and the same spatial ranges as above. Specify the initial and final slabs and the cells at each cut. Use independence, bounding the moment in each slab at a sufficiently small exponent by $C e^{-c|i-j|}$ for cells $i,j$, as in \eqref{celltrans}. This holds also for partial slabs. Keep a further fixed fraction of the diameter penalty and sum the cell indices by retaining the specified start or end. A large enough $C_1$ absorbs the resulting $C^k$.
 \end{enumerate}
-In these tests constants in the main bounds are uniform in the fixed ratios, since \eqref{charge} is at $s$ itself.
+In these tests constants in the main bounds are uniform in the sizes, since \eqref{charge} is at $s$ itself.
 
 \subsection{Local tests with an exterior fixed}
 
