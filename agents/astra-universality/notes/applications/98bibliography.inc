@@ -23,6 +23,10 @@ D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[Georgiou et al.(2026)]{GRS}
+N.~Georgiou, F.~Rassoul-Agha and T.~Sepp\"al\"ainen.
+\emph{Stationary cocycles for the corner growth model}.
+\href{https://arxiv.org/abs/1404.7786v4}{arXiv:1404.7786v4}, 2026.
 \bibitem[NIST(2026)]{NIST}
 NIST. \emph{Digital Library of Mathematical Functions},
 \href{https://dlmf.nist.gov/5.2\#E2}{Section 5.2} and \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}. Accessed 2026.

@@ -47,17 +47,10 @@ Theorem P13.1 of \citet{U} gives their (P4.3) for bounded energies. For assumpti
 
 Here are two details on using this estimate. In the proof of Theorem P13.1 one can retain whole initial cells meeting the common cone between the time cutoffs in Section P11. Give impossible sites zero weight. The first meeting cannot precede the distance of the starts. Beyond the upper cutoff $n^{K_0}$ both the probability and the integrated marked mass are at most $C n^{1-cK_0}$ by Proposition P4.1 there, negligible on choosing $K_0$ large. Thus the refinement uses the full translated lists of descendants in the comparison of two histories. In the signed case the truncation of the changed weights in the proof in Section P14.4 uses the absolute maximum $V$ of the fresh energies on a polynomial number of sites. Its conditional tail given the exterior is at most $Cn^C e^{-cu}$. On exteriors with the polynomial bound on the terminal gradients there, the squared difference of the two log offers is bounded by $n^{C_1}(1+V)^2$ by \eqref{rec} and the visible cutoff $(\log n)^2$. Consequently excluding a fresh event of probability $p$ costs at most $Cn^{C_2}\sqrt p$ in the integral before normalizing by a report probability. The arbitrary inverse powers used there suffice for this loss.
 
-Theorem P5.1 of \citet{U} applied to (P4.3) gives $0<P''$, with locally H\"older continuous second derivative, and
-\begin{equation*}
- \sup_{(b_j)}
- \left|\E\max_{j\in J}\{H^m_0(j)-H^m_0(0)-mj+b_j\}
-       -\E\max_{j\in J}\{B_{D(m)}(j)+b_j\}\right|
- \leq C n^{1/2-\xi}
-\end{equation*}
-for all integer intervals $J$ of length $n$ containing zero and some $\xi>0$ on each compact slope interval. Here $D(m)$ is positive, finite and continuous. In using the pressure calculation in P5 the discarded part of the window has expected cost $O(T^{-2})$ also under the stated tails. Use the final proof in P14 and its signed version at the end of the proof of Theorem P15.1. The trial replacing a discarded path has second norm $O(T)$ by the triangle inequality for a single deterministic path. This suffices by Cauchy--Schwarz with the arbitrary power error there.
+The first paragraph of the proof of Theorem P5.1 of \citet{U} applies Proposition P4.2 and Lemma C9.1 there to obtain \eqref{pricepower}, using (P4.3) and the centered tail bound. The rate $D(m)$ in (P4.3) is finite and strictly positive by their Proposition P4.3, which uses the variance increment bound of Theorem P3.2. Theorem~\ref{fromprices} now gives local H\"older continuity and strict positivity of $P''$.
 
 \step{Parameters}
-The bound on $f$ implies $P'(m)\to0$ as $m\to-\infty$ and $P'(m)\to1$ as $m\to\infty$. For example a maximizing velocity with $v\leq1-\eps$ for $m>0$ would give $m\eps\leq \max f-f(1)$. Thus every $v\in(0,1)$ is $P'(m)$ at a unique $m$. The identity $f(v)=P(m)-mv$ gives $f'(v)=-m$ and $f''(v)=-1/P''(m)$, with the indicated local regularity. The one-point convergence in Theorem P5.1 and uniform integrability from \eqref{momrow} give $D_v=D(m)$. For $m_N\to m$ apply the price bound to $J=[-\lfloor MN^{2/3}\rfloor,\lfloor MN^{2/3}\rfloor]\cap\Z$. Its error is $o(N^{1/3})$, and replacing $D(m_N)$ by $D(m)$ has this same bound by the Brownian comparison in Section~\ref{sec:vertex}. Thus \eqref{prices} holds and Corollary~\ref{price} applies.
+The bound on $f$ implies $P'(m)\to0$ as $m\to-\infty$ and $P'(m)\to1$ as $m\to\infty$. For example a maximizing velocity with $v\leq1-\eps$ for $m>0$ would give $m\eps\leq \max f-f(1)$. Thus every $v\in(0,1)$ is $P'(m)$ at a unique $m$. The identity $f(v)=P(m)-mv$ gives $f'(v)=-m$ and $f''(v)=-1/P''(m)$, with the indicated local regularity. For $m_N\to m$ use Theorem~\ref{fromprices}. The Brownian identification in Corollary~\ref{price} applied with $m_N=m$ and uniform integrability give $D_v=D(m)$ by taking $N$ nearest $k^{3/2}$, which changes the station by at most one.
 \end{proof}
 
 \subsection{Examples}\label{sec:examples}
