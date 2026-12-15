@@ -101,3 +101,66 @@ by taking the repeated profitable visits in the proof below in
 the middle of the time interval, clear of both collars. On the
 lanes one can wait at each end. On the line the straight trial
 can ignore all other marks. This proves the assertion for them.
+
+\step{Reversible edges}
+Here $b(d)=-a|d|_1$, with $a$ the essential infimum of the
+cost, since $|q(e_i)|\le a$ for both unit vectors. The conditional
+best score differs from $-a$ times the lattice distance by
+$O_{\PP}(1)$ at fixed $l$. On one shortest path only boundedly
+many payments are frozen. Use all others arbitrarily close to
+$a$. The characterization of (N) now follows from
+Theorem~\ref{allfpp} and its proof.
+
+For a useful law, for some $c,C>0$,
+\[
+   \PP\{T(0,y)<(a+c)|y|_1\}\le C e^{-c|y|_1}
+\]
+for the unrestricted minimum cost $T$. Indeed, use
+\citet[Definition 1.2 and Theorem 1.5]{Jaq} with a single
+horizontal edge costing at least $a+\delta$, for $\delta>0$
+of positive exceedance probability. Its ends have distinct
+external normals along the edge. This is the single-edge argument
+of \citet[Lemma 2.2]{AP}, applied directly to the original law.
+A minimizing path exists. Choose $\rho>0$ with
+$\PP(\tau\le\rho)<1/2$. Almost surely no infinite self-avoiding
+path has finite cost since its tail would be in a finite cluster
+of such edges. Arbitrarily long simple trials of bounded cost
+would give such a path by taking successive subsequences with
+common prefixes. Delete loops to minimize. Except on the stated
+event of exponentially small probability, every minimizer thus
+pays a positive density of the indicated excesses on top of at
+least $|y|_1$ minimum costs. Take a plane $p$ attaining $b(d)$.
+For $|y|_1=h$ we have $K_h(y)\le-T(0,y)\le-ah\le p(y)$.
+With $\lambda=1$ the sum in \eqref{oneblock} is bounded by
+$4h(C+1)e^{-ch}$ after decreasing $c$, proving strict inequality.
+
+For the converse use $d=(1,1)$. Color the minimum-cost edges
+open, with probability $q_0$. If $a>0$ consider the expected
+number $F_h(q_0)$ of sites reached at level $h$ by open paths
+using just the positive coordinate steps. If $a=0$ count sites
+reached by open paths at their first visit to the distance-$h$
+sphere without restricting the steps. Each such site has
+$K_h(y)=-ah$. For $a>0$ average the exponential factors
+$e^{\lambda(-ah-p(y))}$ for $y$ and the site with coordinates
+interchanged. The exponents are opposite by $p(1,1)=-2a$.
+For $a=0$ average instead at $y,-y$. In both cases probabilities
+match by symmetry, so the sum in \eqref{oneblock} is at least
+$F_h(q_0)$.
+
+If $F_h(q_0)<1$, also $F_h(q')<1$ for some $q'>q_0$, by the
+finite polynomial formula and $F_h(1)\ge1$. There is then no
+infinite open path from the origin at $q'$. Indeed, in the
+oriented case condition on the first $h$ levels and bound the
+survival probability $\theta$ by $F_h(q')\theta$. In the
+unoriented case explore the open component of zero strictly
+inside the sphere, exposing all edges incident on this component.
+The reached boundary sites are exactly the exterior ends of
+its exposed open edges to the sphere. An infinite simple open
+path must leave this component for the last time at one of these
+sites. Its remaining edges are unexposed, with independent
+original laws conditional on the exploration. Its conditional
+chance at any one such site is at most $\theta$, by comparison
+with the full lattice. This gives the same inequality. Thus the
+original atom is strictly subcritical, including when survival
+at criticality is unknown to the argument.
+\end{proof}

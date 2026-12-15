@@ -34,16 +34,18 @@ Compare the original score from the origin to $(nv,n)$, rounded on
 the grid, with its conditional essential supremum over fresh copies
 of all remaining inputs. The difference, best minus original, must
 exceed $\epsilon n$ for some $\epsilon>0$ for every sufficiently
-large fixed distance. Test each direction requested.
+large fixed distance. Equivalently, test one finite product of the
+input law by \eqref{oneblock} in the range on page two.
 
 \smallskip
 \noindent
-For (T) take a box of independent radius $r\ge1$ of probability
-$2^{-r}$, with ordinary inputs and bounded exterior data. Toss a
-fair coin. Record the largest positive score through the box
-between exterior stations, or minus the largest absolute score
-of escape from its center in either orientation with a free exit.
-The conventions below make both experiments precise.
+For (T) take two squares of fixed radii $r$ and $2r$ about a
+station, with $r=3$ for the elementary rules. Toss a fair coin for
+passage out of or into the station with the other end free on the
+inner boundary. Cap this score by the best score between points on the
+outer boundary, allowing zero there. The result
+is $Z$. A gain must survive continuation. A debt at an end is
+charged even if it can be avoided in the interior.
 
 \smallskip
 \noindent

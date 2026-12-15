@@ -49,6 +49,12 @@ O.~Garet, R.~Marchand, E.~B.~Procaccia and M.~Th\'eret.
 N.~Georgiou, F.~Rassoul-Agha and T.~Sepp\"al\"ainen.
 \emph{Stationary cocycles for the corner growth model}.
 \href{https://arxiv.org/abs/1404.7786v4}{arXiv:1404.7786v4}, 2026.
+\bibitem[Jacquet(2025)]{Jaq}
+A.~Jacquet.
+\emph{Geodesics cross any pattern in first-passage percolation
+without any moment assumption and with possibly infinite passage times}.
+\href{https://doi.org/10.1016/j.spa.2024.104496}{Stochastic Processes and their Applications 179 (2025), 104496}.
+\href{https://arxiv.org/abs/2310.04091v1}{arXiv:2310.04091v1}.
 \bibitem[NIST(2026)]{NIST}
 NIST. \emph{Digital Library of Mathematical Functions},
 \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}.
