@@ -1,6 +1,6 @@
 
 \section{Counting locations before a meeting}\label{sec:locations}
-We need estimates near a site chosen by the competing paths. A probability bound at a fixed site cannot just be conditioned on this selection. We first count possible locations at one scale, following \citet[Proposition \texttt{e:moment}, Lemmas \texttt{e:make} and \texttt{e:effect}]{AP}.
+We need estimates near a site chosen by the competing paths. A probability bound at a fixed site cannot just be conditioned on this selection. We first count possible locations at one scale, following \citet[Proposition 26.1, Lemmas 26.3 and 26.4]{AP}.
 
 \subsection{Adding marks}
 For later use we specify the change of measure for an increasing event $E$ of positive probability depending on the clocks in a bounded region. We may change just the clocks there, retaining all old marks, so that the new field has the law conditioned on $E$ and density bounded by $1/\PP(E)$. Secondary rewards of old transitions can be kept, with independent ones attached at new marks, if $E$ uses only the clocks.

@@ -1,7 +1,7 @@
 
 \section{Repeated meetings near a contributing site}\label{sec:nested}
 
-Use the same two ordinary problems as in Proposition~\ref{keep}, one for each group with its own offers. We now use \eqref{twomom} to obtain many good radii for a site selected by either weight. The argument uses the nested conditional tests of \citet[Lemmas \texttt{o:cylinder}, \texttt{o:renew} and \texttt{o:project}]{AP}, as in \citet[Section 27]{BD}.
+Use the same two ordinary problems as in Proposition~\ref{keep}, one for each group with its own offers. We now use \eqref{twomom} to obtain many good radii for a site selected by either weight. The argument uses the nested conditional tests of \citet[Lemmas 27.2, 27.3 and 27.4]{AP}, as in \citet[Section 27]{BD}.
 
 \begin{proposition}\label{manymeet}
 Fix $D_0\ge2$, $0<\epsilon<1/4$ and $\delta>0$. There exists $\vartheta>0$ such that, except with probability $C n^{-c}$, at every positive site of \eqref{sites} at least a fraction $1-\delta$ of the radii of \eqref{exradii} have the following property. In the coordinates \eqref{coordinates} at that site take the ordinary paths of each group of slack at most $\vartheta$ and staying within $|y|\le D_0$ over $|u|\le8$. Within each group, for every two such paths,

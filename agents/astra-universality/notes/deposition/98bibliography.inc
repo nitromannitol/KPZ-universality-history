@@ -5,8 +5,8 @@ D.~J.~Aldous.
 \href{https://alea.impa.br/articles/v13/13-35.pdf}{Weak concentration for first passage percolation times on graphs and general increasing set-valued processes}.
 \emph{ALEA} 13, 925--940, 2016.
 \bibitem[Armstrong(2026)]{AP}
-S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
-\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
+S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. 14 December 2026.
+\href{https://hexagonmath.org/2612.02098v1}{hexagon:2612.02098v1}.
 \bibitem[Bang-Jensen and Gutin(2009)]{BG}
 J.~Bang-Jensen and G.~Z.~Gutin. \emph{Digraphs: Theory, Algorithms and Applications}. Second edition, Springer, 2009.
 \bibitem[Boyd and Vandenberghe(2004)]{BV}

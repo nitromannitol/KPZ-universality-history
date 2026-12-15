@@ -2,7 +2,7 @@
 \date{}
 \maketitle
 
-\noindent\textbf{Proved here.} We derive the deposition estimates from the clock rule. We use the response, exchange and curvature arguments of Armstrong's archived planar manuscript \citep{AP}, with proofs for the present process.
+\noindent\textbf{Proved here.} We derive the deposition estimates from the clock rule. We use the response, exchange and curvature arguments of Armstrong's planar paper \citep{AP}, with proofs for the present process.
 
 \smallskip\noindent\textbf{Project inputs.} The field conclusion uses the companion invariance principle \citep[Theorem 1.1]{CLT}. The division of paths in Section~\ref{sec:pieces} adapts the unverified unified draft \citep{Uref}. We assume no estimate on a model from that draft, the clean papers or Zongrui Yang's drafts.
 

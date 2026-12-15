@@ -1,6 +1,6 @@
 
 \section{A rectangle estimate and strict concavity}\label{sec:curvature}
-The logarithmic loss at slope zero in Proposition~\ref{sweeptest} can now be removed. We adapt the terminal penalty and averaging in \citet[Lemma \texttt{p:same} and Proposition \texttt{p:small}]{AP}, with a fixed penalty.
+The logarithmic loss at slope zero in Proposition~\ref{sweeptest} can now be removed. We adapt the terminal penalty and averaging in \citet[Lemma 12.2 and Proposition 12.1]{AP}, with a fixed penalty.
 
 \begin{lemma}\label{pinlemma}
 Let $n\to\infty$ and $w\to\infty$, and let $I,J$ be intervals of consecutive stations each with at least $w$ stations. Take bounded $b$, $p\in P$, with all velocities $(j-i)/n$ for $i\in I$, $j\in J$ in $V$ and
@@ -69,7 +69,7 @@ throughout it. Consequently $I_d$ is a singleton for every $d\in\bD$, and for so
 uniformly on each compact interior interval for large $t$.
 \end{proposition}
 \begin{proof}
-We use the shrinkage argument in \citet[equation \texttt{f:shrinkbd}]{AP}. For $q\in P$ set
+We use the shrinkage argument in \citet[equation (13.8)]{AP}. For $q\in P$ set
 \begin{equation*}
  [v_-(l),v_+(l)]=\{y\in(-1,1): |f'(y)-q|\leq e^{-l}\}\,,\qquad
  U_q(l)=v_+(l)-v_-(l)\,.

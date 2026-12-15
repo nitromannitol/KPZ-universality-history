@@ -9,7 +9,7 @@ Fix $1\leq L\leq(\log t)^C$ with the exponent fixed. Write $w=w_L(t,d)$, $W=W_L(
 \end{equation}
 Thus $w_1(t,d)=w_t(d)$. The comparisons \eqref{nearwidth} apply with $c_0 W/w$ as the allowed slope change, by the same proof. The linear lower bound on the deficit outside $|y-v|\leq w/t$ now has coefficient $W/w$. Sublevels at fixed multiples of the budget remain a fixed distance from the boundary for large $t$ since $W/t\to0$ uniformly and the contact graph over $P$ is compact in the interior.
 
-For prescribed velocities use the symmetric second difference as in \citet[equations \texttt{intro:second} and \texttt{u:width}]{AP}. Put
+For prescribed velocities use the symmetric second difference as in \citet[equations (1.3) and (6.15)]{AP}. Put
 \begin{align}
  g_v(u)&=f(v)-\frac{f(v-u)+f(v+u)}2\,,\qquad
  p_v(u)=\frac{f(v+u)-f(v-u)}{2u}\,,\nonumber\\

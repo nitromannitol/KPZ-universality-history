@@ -10,7 +10,7 @@ For $R_0\geq4$, $D_0\geq1$, $0<\eta<1/4$, consider each class separately at $o\i
 For every $\delta_0>0$ there is $\sigma\in(0,1]$ such that, except with probability $C n^{-c}$ for some $c>0$, every positive retained site passes both tests at a fraction at least $1-\delta_0$ of $\D_n$.
 \end{proposition}
 \begin{proof}
-We adapt the conditional counting argument of \citet[Lemmas \texttt{o:cylinder}, \texttt{o:renew} and \texttt{o:project}]{AP}. We use the same pair of paths supplied by a positive weight for all radii at that site. They have no common mark before the contributing clock and meet there. Their individual class slacks are at most $G$.
+We adapt the conditional counting argument of \citet[Lemmas 27.2, 27.3 and 27.4]{AP}. We use the same pair of paths supplied by a positive weight for all radii at that site. They have no common mark before the contributing clock and meet there. Their individual class slacks are at most $G$.
 
 \step{Deterministic regions}
 Let $B=R_0+2$. At each radius round the site to $z=z_r(o)$ by taking time nearest on the grid of step $r$ and station nearest on the grid of step $\lfloor W_r\rfloor$ to the line through $o$ at the rounded time. Set

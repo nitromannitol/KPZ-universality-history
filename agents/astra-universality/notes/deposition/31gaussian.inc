@@ -1,6 +1,6 @@
 
 \section{The law of the spatial profile}\label{sec:gauss}
-The next comparison follows \citet[Lemma \texttt{h:kappa} and Proposition \texttt{h:gauss}]{AP}. Throughout the last sections take the constants for a slightly larger compact interval of velocities than the one under consideration. We write $v_q$ for the contact at slope $q\in\bD$. By Proposition~\ref{strict} and the subgradient description in Section~\ref{sec:rough}, $b'(q)=-v_q$ and $f'(v_q)=q$. In particular $b'$ is continuous and strictly increasing there. Write $B$ for standard two-sided Brownian motion starting at zero. We use Brownian scaling \citep[Section 7.1, (7.1.1)]{Dur}.
+The next comparison follows \citet[Lemma 22.3 and Proposition 22.4]{AP}. Throughout the last sections take the constants for a slightly larger compact interval of velocities than the one under consideration. We write $v_q$ for the contact at slope $q\in\bD$. By Proposition~\ref{strict} and the subgradient description in Section~\ref{sec:rough}, $b'(q)=-v_q$ and $f'(v_q)=q$. In particular $b'$ is continuous and strictly increasing there. Write $B$ for standard two-sided Brownian motion starting at zero. We use Brownian scaling \citep[Section 7.1, (7.1.1)]{Dur}.
 
 \subsection{The variance per unit length}
 Let $N$ satisfy \eqref{groups} and let $F=F_{N,p}$ as in \eqref{profile}. Put

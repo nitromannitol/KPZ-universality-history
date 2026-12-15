@@ -1,6 +1,6 @@
 
 \section{Adding arrivals along one or two lines}\label{sec:lines}
-We will now modify clocks in a fixed time interval to make paths of a specified high score follow a line. A second, separated line can carry a different score. The construction follows the two levels of conditioning and the estimate for changing lines in \citet[Proposition \texttt{v:main}, Lemmas \texttt{v:diff} and \texttt{v:switch}]{AP}.
+We will now modify clocks in a fixed time interval to make paths of a specified high score follow a line. A second, separated line can carry a different score. The construction follows the two levels of conditioning and the estimate for changing lines in \citet[Proposition 29.1, Lemmas 29.2 and 29.3]{AP}.
 
 Use the units \eqref{coord} with the time origin moved to the start of an interval of length $\alpha_0\in\{1/2,1\}$. Take $d\geq2$, $0<\delta<1$ and either one or two affine functions $f_i$ of time, bounded by $d$ in absolute value with slopes bounded by $d$. For two functions take $f_2-f_1\geq\delta$. Choose offsets $|\omega_i|\leq d$. Round the transverse positions to nearest physical stations with a common convention. Use either one field or two fields with the same clocks on $|y|\leq d+1$, independent there of the joint exterior. Each field separately has product law.
 

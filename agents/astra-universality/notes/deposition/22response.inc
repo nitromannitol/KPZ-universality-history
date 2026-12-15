@@ -36,7 +36,7 @@ There are fixed choices of $\xi,\tau_0$ as above, $\theta>0$ and numbers $\Gamma
 \end{equation}
 \end{theorem}
 
-The response strategy is due to Armstrong. We adapt the comparison in his archived planar manuscript \citep[Theorem \texttt{h:response}]{AP}. Its proof occupies the following sections. First we express the left experiment as an integral of losses at individual marks. Their total on one realization has moments bounded by powers of a logarithm. We compare it with a second experiment which marks the first meeting of optimizers. We will show how to exchange the two marks in independent realizations. The endpoint offers and time horizons in that exchange need not agree. The Poisson calculation requires just the same tangent in the two problems.
+The response strategy is due to Armstrong. We adapt the comparison in his planar paper \citep[Theorem 22.1]{AP}. Its proof occupies the following sections. First we express the left experiment as an integral of losses at individual marks. Their total on one realization has moments bounded by powers of a logarithm. We compare it with a second experiment which marks the first meeting of optimizers. We will show how to exchange the two marks in independent realizations. The endpoint offers and time horizons in that exchange need not agree. The Poisson calculation requires just the same tangent in the two problems.
 
 Normalize $\max f_A=\max f_B=0$, which only translates the lag and the test in \eqref{responseeq}. All maxima then have fixed moments bounded polynomially in $n$ by \eqref{word} and staying from a start with zero offer. Use lag $l$ on $B$ and let $M=\max(M_A,M_B+l)$. A path of an individual class is evaluated without lag unless indicated.
 
@@ -72,7 +72,7 @@ For some $c>0$ and every fixed $k\geq1$,
 \end{align}
 \end{proposition}
 \begin{proof}
-We use \eqref{call} in the reversed orientation, with the separation into two weights as in \citet[Proposition \texttt{i:tel}]{AP}.
+We use \eqref{call} in the reversed orientation, with the separation into two weights as in \citet[Proposition 24.2]{AP}.
 
 \step{Moving through a mark}
 At a cut take the maximum of $D(x)+H(x+e_{\alpha(x)})$ with $e=(0,1)$. Its initial and final values are the two maxima of \eqref{callint} in their stated order. Between marks it stays constant since the time centerings of prefix and suffix add to a constant. The expectation of its total decrease is

@@ -9,7 +9,7 @@ For a full matrix slab of duration $r$ let $\mathcal Y_r(D,\lambda)$ be the set 
 For each $D,\epsilon>0$ there is $K$ such that, for every $b>0$, at large enough $n$ and sufficiently small $\lambda\ge0$, with probability at least $1-\epsilon$ this set is covered by $K$ intervals of length $b W_r$. For two independent samples the probability that the two sets have points within distance $b W_r$ of each other tends to zero uniformly as $n\to\infty$, $b,\lambda\to0$.
 \end{lemma}
 \begin{proof}
-This is the averaging argument from \citet[Lemma \texttt{a:net} and Corollary \texttt{a:ind}]{AP} with intervals instead of vertices of a graph. Use $r$ units throughout the first part of the proof. On a control event of probability at least $1-\epsilon/4$ every path tested with $\lambda\le1$ stays in a bounded window and has absolute scores of all pieces bounded by a fixed $C_1$. This follows from \eqref{singlefreq} and both bounds of Proposition~\ref{compact}, first applying the lower bound on the endpoint pair. Use the same control for the endpoint modulus of best scores between any two positions of magnitude at most $C_1+2$ at durations between $1/4$ and one, increasing the modulus constant if needed. Indeed choose a fixed level $Z$ and apply that proposition twice in succession.
+This is the averaging argument from \citet[Lemma 21.6 and Corollary 21.7]{AP} with intervals instead of vertices of a graph. Use $r$ units throughout the first part of the proof. On a control event of probability at least $1-\epsilon/4$ every path tested with $\lambda\le1$ stays in a bounded window and has absolute scores of all pieces bounded by a fixed $C_1$. This follows from \eqref{singlefreq} and both bounds of Proposition~\ref{compact}, first applying the lower bound on the endpoint pair. Use the same control for the endpoint modulus of best scores between any two positions of magnitude at most $C_1+2$ at durations between $1/4$ and one, increasing the modulus constant if needed. Indeed choose a fixed level $Z$ and apply that proposition twice in succession.
 
 On the two slabs $[1/8,1/4]$, $[3/4,7/8]$ apply Proposition~\ref{smallcover} to the paths with the indicated endpoint and score bounds. Each cover uses intervals of radius $\alpha$ to be chosen. Off an exception of probability $\epsilon/4$ their product mass is below a fixed $K_1$ independent of $\alpha$ and $b$. Use the measurable covers, taking zero weights on failure.
 
@@ -34,7 +34,7 @@ For an interval of length $3b W_r$, translate it and the entire search by every 
 Under the assumptions of Proposition~\ref{separate}, fix also a closed band $J'$ of positive length strictly inside $J$. With a possibly larger $L$ the same conclusion holds with the additional requirement that every pair of tested paths has a meeting in $J'$.
 \end{proposition}
 \begin{proof}
-Use the argument with two copies from \citet[Proposition \texttt{a:twin} and Lemma \texttt{a:decouple}]{AP}. Take a subinterval of $J'$ of fixed positive dyadic length times $r$ in physical units, on cuts. Call its physical length $t$. Let $l$ be retained with
+Use the argument with two copies from \citet[Proposition 21.8 and Lemma 21.9]{AP}. Take a subinterval of $J'$ of fixed positive dyadic length times $r$ in physical units, on cuts. Call its physical length $t$. Let $l$ be retained with
 \begin{equation}\label{twosmall}
                      H^{A_1}\le r/l\le H^{A_2}
 \end{equation}

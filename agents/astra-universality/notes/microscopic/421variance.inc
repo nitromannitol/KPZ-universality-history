@@ -1,7 +1,7 @@
 \addtocontents{toc}{\protect\clearpage}
 \section{The free profile on a short interval}\label{sec:shortprofile}
 
-We use the passage from a displacement comparison to a Gaussian profile in \citet[Lemma \texttt{h:kappa} and Proposition \texttt{h:gauss}]{AP}, as in \citet[Section 31]{BD}. In our setting the displacement grows, the underlying matrices change with $n$, and the units are determined only up to subpolynomial factors. We first recover an intrinsic variance from measurements of the true field.
+We use the passage from a displacement comparison to a Gaussian profile in \citet[Lemma 22.3 and Proposition 22.4]{AP}, as in \citet[Section 31]{BD}. In our setting the displacement grows, the underlying matrices change with $n$, and the units are determined only up to subpolynomial factors. We first recover an intrinsic variance from measurements of the true field.
 
 \subsection{Two starts}
 

@@ -12,7 +12,7 @@ For each fixed $M>0$, all large $t$ and $|z-vt|\leq 2$,
 In particular $\Var\capK_t(0,z)\asymp Q_t(v)^2$ at such displacements.
 \end{theorem}
 
-We follow the separation and covariance arguments of \citet[Proposition \texttt{w:cheap}, Lemmas \texttt{n:support}, \texttt{n:nomeet} and subsection \texttt{q:test}]{AP}. We will use only probabilities of prescribed displacements, together with the finite trials and sorting comparison of Section~\ref{sec:better}.
+We follow the separation and covariance arguments of \citet[Proposition 14.2, Lemmas 15.1, 15.2 and subsection 17.2]{AP}. We will use only probabilities of prescribed displacements, together with the finite trials and sorting comparison of Section~\ref{sec:better}.
 
 At large real $n$ put
 \begin{equation*}

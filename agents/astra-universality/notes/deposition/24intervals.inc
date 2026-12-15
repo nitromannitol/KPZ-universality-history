@@ -5,7 +5,7 @@ For a fixed site $o=(t_o,x_o)$ write $P_o(x,t)=x-x_o-v(t-t_o)$ and at radius $r\
  u=(t-t_o)/r\,,\qquad y=P_o(x,t)/W_r\,,\qquad
  \text{score}=A/Q_r\,.
 \end{equation}
-These units use the actual time and position, with no rounding unless specified. The estimates in this section follow the nested intervals and contraction arguments of \citet[Lemmas \texttt{l:joined}, \texttt{l:freq}, \texttt{l:center}, \texttt{x:freq} and Proposition \texttt{l:compact}]{AP}. We detail how to join the estimates when short connections need not exist.
+These units use the actual time and position, with no rounding unless specified. The estimates in this section follow the nested intervals and contraction arguments of \citet[Lemmas 25.2, 25.3, 25.6, 31.1 and Proposition 25.4]{AP}. We detail how to join the estimates when short connections need not exist.
 
 Write $\chi(s,r)=\max(s/r,r/s)$. Choose
 \begin{equation*}

@@ -1,6 +1,6 @@
 
 \section{Moving two sets of starts apart}\label{sec:move}
-In the transposed rule every used mark has its source at the ringing station. We can therefore transfer a prefix using only types determined immediately before the mark. The next comparison adapts the saving at a switch of \citet[Propositions \texttt{c:shift} and \texttt{s:save}]{AP}. It uses the two rows of \eqref{cases} separately.
+In the transposed rule every used mark has its source at the ringing station. We can therefore transfer a prefix using only types determined immediately before the mark. The next comparison adapts the saving at a switch of \citet[Propositions 3.6 and 11.2]{AP}. It uses the two rows of \eqref{cases} separately.
 
 \subsection{Assigning the clocks}
 Work in the setting of Section~\ref{sec:contact} with $\BK$. Translate the first family by a fixed integer $u$ and leave the second fixed. Translate both offers of the first family with it, including the terminal function. Thus an old route if translated exactly would have unchanged total. The two terminal functions in the new problem may differ. Keep the lag. Write $U'$ for the new optimum.

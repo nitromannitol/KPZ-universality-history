@@ -1,7 +1,7 @@
 
 \section{Covering crossings of a short slab}\label{sec:pack}
 
-Here and in the next sections work at a retained $r$ as in Lemma~\ref{negative}, always including its earlier retained sizes in the tests of Section~\ref{sec:compact} when needed. Take a slab of duration $c_* r$ for fixed positive dyadic rational $c_*$, at cuts, with positions measured about a fixed line of velocity $v$. We use the counting argument of \citet[Theorem \texttt{k:crowd} and Lemma \texttt{k:dual}]{AP}. In our matrices distinct cut stations need not have independent data for their steps. We obtain a cover by small intervals by taking limits in a deterministic argument with paths. This will require no uniform rate for the probability of close positions in two independent samples.
+Here and in the next sections work at a retained $r$ as in Lemma~\ref{negative}, always including its earlier retained sizes in the tests of Section~\ref{sec:compact} when needed. Take a slab of duration $c_* r$ for fixed positive dyadic rational $c_*$, at cuts, with positions measured about a fixed line of velocity $v$. We use the counting argument of \citet[Theorem 20.1 and Lemma 20.3]{AP}. In our matrices distinct cut stations need not have independent data for their steps. We obtain a cover by small intervals by taking limits in a deterministic argument with paths. This will require no uniform rate for the probability of close positions in two independent samples.
 
 \begin{lemma}\label{packing}
 Fix $H\ge1$ and $\epsilon>0$. There exists an integer $k$ independent of $n$ such that with probability at least $1-\epsilon$ there do not exist $k$ pairwise nonmeeting matrix crossings from the initial window of radius $H W_r$ with total score at least $-k H S_r$.

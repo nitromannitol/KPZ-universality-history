@@ -1,6 +1,6 @@
 
 \section{Separation of two paths with small slack}\label{sec:compare}
-We use the box comparison and averaging over two covers from \citet[Proposition \texttt{a:compare}, Lemmas \texttt{a:box}, \texttt{a:separate} and \texttt{a:net}, Corollary \texttt{a:ind}]{AP}. We obtain the comparison by a covariance with the event of exceeding one fixed level.
+We use the box comparison and averaging over two covers from \citet[Proposition 21.4, Lemmas 21.3, 21.5 and 21.6, Corollary 21.7]{AP}. We obtain the comparison by a covariance with the event of exceeding one fixed level.
 
 For each fixed $B\geq1$, with probability at least $p_B>0$ uniformly at large $l$, every pair of stations on the faces of a slab of length $l$ with $|P|\leq(B+2)W_l$ has a crossing with
 \begin{equation}\label{goodbox}

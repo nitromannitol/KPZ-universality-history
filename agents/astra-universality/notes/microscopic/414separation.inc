@@ -1,7 +1,7 @@
 
 \section{Separating two nearly optimal paths}\label{sec:separation}
 
-We use the comparison with an exterior price from \citet[Proposition \texttt{a:compare} and Lemmas \texttt{a:box}, \texttt{a:separate}]{AP}. It will suffice to improve the score inside one of a large number of small boxes. The number of boxes in space is controlled by the growth of $1/u$, without an identification of the exponents.
+We use the comparison with an exterior price from \citet[Proposition 21.4 and Lemmas 21.3, 21.5]{AP}. It will suffice to improve the score inside one of a large number of small boxes. The number of boxes in space is controlled by the growth of $1/u$, without an identification of the exponents.
 
 \subsection{The optimization problems}
 

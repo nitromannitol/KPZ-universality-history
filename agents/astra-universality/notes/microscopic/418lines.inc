@@ -1,7 +1,7 @@
 
 \section{High scores along prescribed lines}\label{sec:lines}
 
-We make increasing changes on a finite list of boxes. Two levels of gain and the estimate on switching between lines follow \citet[Proposition \texttt{v:main}, Lemmas \texttt{v:diff} and \texttt{v:switch}]{AP} and \citet[Section 28]{BD}. We will designate a step by its region of data, even if a change there leaves its entry unchanged.
+We make increasing changes on a finite list of boxes. Two levels of gain and the estimate on switching between lines follow \citet[Proposition 29.1, Lemmas 29.2 and 29.3]{AP} and \citet[Section 28]{BD}. We will designate a step by its region of data, even if a change there leaves its entry unchanged.
 
 Use a retained $r\in\D_n$ with coordinates as in \eqref{coordinates}, moving the time origin to the beginning of a row of length $\alpha r$ for $\alpha=1/2$ or $1$. The row begins at a fine cut and uses the common spacing $d$. Let $D_1\ge2$ and $0<\delta<1$. In the scaled coordinates take one or two affine functions $f_i$ on this time interval bounded by $D_1$ in absolute value with slopes bounded by $D_1$, and offsets $|\omega_i|\le D_1$. For two lines require $f_2-f_1\ge\delta$. Round every specified anchor to a nearest station on the cut, consistently under grid translations. We may have two fields each of the original law, with common coordinates on $|y|\le D_1+1$, independent there of their joint exterior.
 

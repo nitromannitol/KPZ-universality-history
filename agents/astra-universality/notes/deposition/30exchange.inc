@@ -1,6 +1,6 @@
 
 \section{Exchanging the weights}\label{sec:swap}
-We prove \eqref{toswap}. We use Armstrong's exchange argument and his choice of radius in the archived planar manuscript \citep[Lemmas \texttt{x:decision}, \texttt{x:first}, \texttt{x:protect}, \texttt{x:preserve}, \texttt{x:exp} and Proposition \texttt{x:typical}]{AP}. It is essential that a change at a successful radius preserve the failures already tested. We distinguish the interchange, which preserves the measure, from the additions of Section~\ref{sec:match}, which are used to bound the chance of finding no interchange.
+We prove \eqref{toswap}. We use Armstrong's exchange argument and his choice of radius in the planar paper \citep[Lemmas 31.2, 31.3, 31.4, 31.6, 31.7 and Proposition 31.5]{AP}. It is essential that a change at a successful radius preserve the failures already tested. We distinguish the interchange, which preserves the measure, from the additions of Section~\ref{sec:match}, which are used to bound the chance of finding no interchange.
 
 Use the two independent problems in Section~\ref{sec:transfer}. Return to physical score units. Put $\Lambda_o=X_o+Y_o$ and, for nonnegative measurable functions of the fields and sites, set
 \begin{equation*}

@@ -1,6 +1,6 @@
 
 \section{Estimates for moving endpoints}\label{sec:moving}
-Choose $0<u_*<u_0/100$ uniformly small. Extend $e$ by its two tangent lines at $\pm u_*$ outside $[-u_*,u_*]$, and use $D(t,y)=te(y/t)$ with this extension, continued by right limits at $t=0$. In $D$, the argument $y$ is always a transverse increment. We adapt the estimates in \citet[Lemmas \texttt{g:strip} and \texttt{g:cost}, Proposition \texttt{g:root}]{AP}. The construction below treats time endpoints on the two sides of an arrival separately.
+Choose $0<u_*<u_0/100$ uniformly small. Extend $e$ by its two tangent lines at $\pm u_*$ outside $[-u_*,u_*]$, and use $D(t,y)=te(y/t)$ with this extension, continued by right limits at $t=0$. In $D$, the argument $y$ is always a transverse increment. We adapt the estimates in \citet[Lemmas 19.1 and 19.2, Proposition 19.3]{AP}. The construction below treats time endpoints on the two sides of an arrival separately.
 
 \begin{proposition}\label{moving}
 Fix $\eps\in(0,1/2)$, a line of velocity $v$ for the origin of $P$, and a time interval $I$ of length $h\geq1$. There is $Z_I\geq1$ with a uniform stretched exponential tail, depending only on the clocks on $I$, with the following properties. For states $X,Y$ at times in $I$ let

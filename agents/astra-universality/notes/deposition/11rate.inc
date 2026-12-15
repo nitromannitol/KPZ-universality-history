@@ -1,6 +1,6 @@
 
 \section{The rate near the shape}\label{sec:better}
-We use the first row of \eqref{cases} to remove the growing cutoff. If the rate of exceeding the shape were too large, a common plane would almost bound all scores above on a polynomial box. We show that in this case many displacements would have scores unusually close to the plane, contradicting Proposition~\ref{sweeptest}. The meeting test here is a finite version of the comparison of zeros in \citet[Lemma \texttt{n:nomeet}]{AP}.
+We use the first row of \eqref{cases} to remove the growing cutoff. If the rate of exceeding the shape were too large, a common plane would almost bound all scores above on a polynomial box. We show that in this case many displacements would have scores unusually close to the plane, contradicting Proposition~\ref{sweeptest}. The meeting test here is a finite version of the comparison of zeros in \citet[Lemma 15.2]{AP}.
 
 \begin{proposition}\label{allrates}
 For every $K>0$ the estimate $\mathcal I(K)$ holds.

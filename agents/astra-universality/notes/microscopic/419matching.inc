@@ -1,7 +1,7 @@
 
 \section{Matching the exterior prices}\label{sec:match}
 
-We adapt Armstrong's construction in \citet[Proposition \texttt{y:main}, Lemmas \texttt{y:sep}, \texttt{y:hit}, \texttt{y:outside} and \texttt{y:restore}]{AP} and the four rows in \citet[Section 29]{BD}. Here we need agreement to an error much smaller than $G$, and confinement under the conditional redraw used to compute a weight.
+We adapt Armstrong's construction in \citet[Proposition 30.1, Lemmas 30.2, 30.4, 30.5 and 30.6]{AP} and the four rows in \citet[Section 29]{BD}. Here we need agreement to an error much smaller than $G$, and confinement under the conditional redraw used to compute a weight.
 
 Take two independent experiments of Section~\ref{sec:retain}, each with a specified retained site. Fix $r\in\D_n$ and write all positions, scores, slacks and times in the coordinates \eqref{coordinates} at the respective sites unless indicated otherwise. Identify them by translation. This maps cut stations to cut stations in the common portion at the sites. Write
 \begin{equation}\label{fourwindows}

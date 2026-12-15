@@ -1,7 +1,7 @@
 
 \section{Counting possible first meetings}\label{sec:meeting}
 
-We give a common version of the counting argument of \citet[Proposition \texttt{e:moment}, Lemmas \texttt{e:make} and \texttt{e:effect}]{AP}, see also \citet[Section 26]{BD}. In the matrix case equality of stations would be too stringent. We need a meeting defined in terms of the sets of data used for a step.
+We give a common version of the counting argument of \citet[Proposition 26.1, Lemmas 26.3 and 26.4]{AP}, see also \citet[Section 26]{BD}. In the matrix case equality of stations would be too stringent. We need a meeting defined in terms of the sets of data used for a step.
 
 \subsection{Meetings and scores}
 

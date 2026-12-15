@@ -1,7 +1,7 @@
 
 \section{Exchanging two site weights}\label{sec:swap}
 
-We use Armstrong's selection of the interchange in \citet[Lemmas \texttt{x:decision}, \texttt{x:first}, \texttt{x:protect}, \texttt{x:preserve}, \texttt{x:exp} and Proposition \texttt{x:typical}]{AP}, as in \citet[Section 30]{BD}. The interchange must preserve the earlier decisions in the test. Here the weights themselves are preserved only approximately.
+We use Armstrong's selection of the interchange in \citet[Lemmas 31.2, 31.3, 31.4, 31.6, 31.7 and Proposition 31.5]{AP}, as in \citet[Section 30]{BD}. The interchange must preserve the earlier decisions in the test. Here the weights themselves are preserved only approximately.
 
 \begin{theorem}\label{responsemain}
 With the choices of Section~\ref{sec:retain}, there is a nonnegative $\Gamma_n$ common to all experiments with \eqref{target} and \eqref{groups} at this label and cap, for which

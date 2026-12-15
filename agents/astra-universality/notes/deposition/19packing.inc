@@ -11,7 +11,7 @@ For a prescribed interval of initial columns of length $W_s$, some $k_0,c,\eps_0
 For $H\geq1$, the crossings from a prescribed interval of length $H W_s$ with $A\geq-H Q_s$ have a fractional vertex cover of mass of $q$-norm at most $C_q(1+H)^3$ for each fixed $q\geq1$. This bound applies also to the supremum of minimum masses over finite windows.
 \end{proposition}
 \begin{proof}
-We use the argument of \citet[Theorem \texttt{k:crowd}, Lemma \texttt{k:dual} and Corollary \texttt{k:mass}]{AP}. For some fixed small $\delta,\eta,\lambda,b>0$ and all large $l$, on crossings from a cell of width $\delta W_l$ with unrestricted ends,
+We use the argument of \citet[Theorem 20.1, Lemma 20.3 and Corollary 20.4]{AP}. For some fixed small $\delta,\eta,\lambda,b>0$ and all large $l$, on crossings from a cell of width $\delta W_l$ with unrestricted ends,
 \begin{equation}\label{mgf}
  \E\sup_\pi \exp\Big(\lambda\big(A(\pi)/Q_l+\eta|w(\pi)|/W_l\big)\Big)\leq e^{-b}\,,
 \end{equation}

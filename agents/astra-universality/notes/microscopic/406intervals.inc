@@ -1,7 +1,7 @@
 
 \section{Estimates on independent time intervals}\label{sec:intervaltests}
 
-The next estimates will be used at centers selected by two paths. We want uniform constants at most of the scales in a long list. We cannot first condition the environment on the positions of those paths. The method of testing independent time intervals and joining their bounds follows \citet[Lemmas \texttt{l:joined}, \texttt{l:freq} and \texttt{l:center}]{AP}, also used in \citet[Sections 24 and 25]{BD}. Here the shape estimates are available only at selected sizes. Short pieces will require connections with one end free.
+The next estimates will be used at centers selected by two paths. We want uniform constants at most of the scales in a long list. We cannot first condition the environment on the positions of those paths. The method of testing independent time intervals and joining their bounds follows \citet[Lemmas 25.2, 25.3 and 25.6]{AP}, also used in \citet[Sections 24 and 25]{BD}. Here the shape estimates are available only at selected sizes. Short pieces will require connections with one end free.
 
 \subsection{Two settings}
 

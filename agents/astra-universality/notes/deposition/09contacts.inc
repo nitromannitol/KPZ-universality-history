@@ -1,6 +1,6 @@
 
 \section{Locating competition between two families}\label{sec:contact}
-Here we adapt \citet[Proposition \texttt{d:imp} and Section \texttt{redraw}]{AP}. We must allow changes that prevent a connection in a directed diagram. We first prove the local estimates needed for replacement, then give the argument that detects a competing pair after replacement.
+Here we adapt \citet[Proposition 5.1 and Section 5]{AP}. We must allow changes that prevent a connection in a directed diagram. We first prove the local estimates needed for replacement, then give the argument that detects a competing pair after replacement.
 
 Use either orientation on $[0,T]$ with $N\geq\max(3,T)$. Fix two nonempty finite sets of initial offers at integer stations in $[-N^D,N^D]$ for fixed $D\geq1$. At an initial station one can add its offer to the score of a path started there. Add a common lag $l\in\R$ to all offers of the second family. Require for every lag that among strictly preferred offers all first-family stations precede all second-family stations. Use the same terminal offer $-dj+e(j)$ at every station $j$ for both families, where $d\in P$ and $\Lip e\leq\eps_0$. The positive constant $\eps_0$ is sufficiently small in terms of the slope interval. Write $U_1,U_2$ for the individual best totals before lag and $U=\max(U_1,U_2+l)$.
 

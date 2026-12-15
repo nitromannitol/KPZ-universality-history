@@ -1,6 +1,6 @@
 \section{A short slab with independent continuation}\label{sec:calibration}
 
-Here we adapt the expectation identity of \citet[Lemmas \texttt{j:loc} and \texttt{j:join} and Proposition \texttt{j:BM}]{AP}. The identity will first compare $S_t^2/W_t$ to the variance coefficient and then determine the curvature. In particular we do not yet assume that this ratio is bounded.
+Here we adapt the expectation identity of \citet[Lemmas 23.1 and 23.2 and Proposition 23.3]{AP}. The identity will first compare $S_t^2/W_t$ to the variance coefficient and then determine the curvature. In particular we do not yet assume that this ratio is bounded.
 
 Fix a large integer $t$ and use $n=\lceil t^{1/(1-\lambda)}\rceil$ in \eqref{target}. Write
 \begin{equation*}

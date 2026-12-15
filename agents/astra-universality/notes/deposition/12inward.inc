@@ -9,7 +9,7 @@ For every $T\geq0$, $d\in P$, integer $k\geq1$ and real $p\geq1$, for both rules
 \end{equation}
 \end{proposition}
 \begin{proof}
-We use the clock assignment in Section~\ref{sec:move} for a shift of one towards the other start, following the comparison in \citet[Proposition \texttt{c:shift}]{AP}. Conflicts may now occur. We bound their effect using only the last loss on a winning path.
+We use the clock assignment in Section~\ref{sec:move} for a shift of one towards the other start, following the comparison in \citet[Proposition 3.6]{AP}. Conflicts may now occur. We bound their effect using only the last loss on a winning path.
 
 \step{Control of a loss}
 Start the transposed rule at $0,k$ with offers $0,-dk+l$, and terminal offer $dj$ at station $j$. This uses terminal slope $-d$ in Section~\ref{sec:contact}, allowed by symmetry. Let $D_k=U_2-U_1$ be the difference of the totals before lag. By reversal it has the law of $H_T^d(k)-H_T^d(0)-dk$ for ordinary heights. Use $u=1$ for the first family with priority always to the family of higher old initial offer, including lag. If $k=1$ the new starts coincide. Give them their prescribed individual offers.

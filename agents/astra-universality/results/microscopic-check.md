@@ -1,11 +1,13 @@
 # Author's review of Planar growth and convergence to the directed landscape
 
-**Whole-proof check by the author, 15 December 2026.** I reviewed the proof through Section 56 and Appendices A–F and returned to the theorem at the front. No independent check of this paper has been made. The frozen partial reviews of two companion papers are recorded in [the checkpoint](../checkpoint.md).
+**Whole-proof check by the author, 15 December 2026.** I reviewed the proof through Section 58 and Appendices A–F and returned to the theorem at the front. No independent check of this paper has been made. The frozen partial reviews of two companion papers are recorded in [the checkpoint](../checkpoint.md).
 
 **Statement checked.** Page one states the fixed-law theorem. It covers the favorable fifth-moment converse at both temperatures, sufficiency under a moment above five and the curvature test, all useful finite first-passage laws, deposition and bounded positive Poisson marks. The array statements and the strip example are in the appendix. The exact endpoint test concerns adverse costs and local uniform convergence on this domain. The favorable envelope is not claimed sharp. The proof of the separate extension between powers five and six requires a directional criterion away from an almost-everywhere set.
 
 **Dependencies.** The paper invokes the author's companion invariance principle in Theorem 1.1 of universality.pdf. The other two companions supply specific earlier lemmas. I checked those dependencies against their assumptions, including where the new paper replaces inputs they took from project drafts. No conclusion of an unverified version of a clean paper, the unified paper or Yang's papers can serve as a premise for the main theorem.
 
+
+**Public citation check.** The paper now uses the printed numbers in [Armstrong’s public paper](https://hexagonmath.org/2612.02098v1). I checked all 40 cited source labels against its TeX and PDF. The [concordance](../notes/armstrong-labels.md) gives the pages and the old labels.
 
 ## Array proposition and converse
 

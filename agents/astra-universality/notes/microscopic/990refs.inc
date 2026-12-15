@@ -1,8 +1,8 @@
 \small\raggedright
 \begin{thebibliography}{99}
 \bibitem[Armstrong(2026)]{AP}
-S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
-\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
+S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. 14 December 2026.
+\href{https://hexagonmath.org/2612.02098v1}{hexagon:2612.02098v1}.
 \bibitem[Bakhtin et al.(2014)]{BCK}
 Y.~Bakhtin, E.~Cator and K.~Khanin. Space-time stationary solutions for the Burgers equation.
 \emph{Journal of the American Mathematical Society} 27, 193--238, 2014.

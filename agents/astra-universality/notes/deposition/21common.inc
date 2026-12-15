@@ -1,6 +1,6 @@
 
 \section{Common marks}\label{sec:common}
-In the transposed rule two paths using a common mark have a common state just before that mark. We now force a common mark for paths with small slack in a single optimization. The proof follows \citet[Proposition \texttt{a:twin} and Lemma \texttt{a:decouple}]{AP}. It also applies in the ordinary rule, with the common state just after the mark.
+In the transposed rule two paths using a common mark have a common state just before that mark. We now force a common mark for paths with small slack in a single optimization. The proof follows \citet[Proposition 21.8 and Lemma 21.9]{AP}. It also applies in the ordinary rule, with the common state just after the mark.
 
 \begin{lemma}\label{twins}
 Let $\gamma$ be as in Lemma~\ref{smallball}. For integers $m$ large and $n\geq C m^2$, consider crossings over duration $n$ satisfying \eqref{controlled} with $H=m^\gamma$. The probability of two such crossings with disjoint sets of used marks staying within $m^{-2}W$ of one another at all times has a stretched exponential bound in $m$.

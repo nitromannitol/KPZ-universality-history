@@ -1,6 +1,6 @@
 \section{Curvature and the two exponents}\label{sec:exponents}
 
-We determine the power laws in three steps. We use the Gaussian coordinate and the iteration of second differences from \citet[Proposition \texttt{j:CM} and Subsection \texttt{j:iterate}]{AP}, as in \citet[Section 32]{BD}. Here only selected scales give a controlled second difference. They suffice for the iteration. Once curvature is known we return to the count of selected indices.
+We determine the power laws in three steps. We use the Gaussian coordinate and the iteration of second differences from \citet[Proposition 23.4 and Subsection 23.4]{AP}, as in \citet[Section 32]{BD}. Here only selected scales give a controlled second difference. They suffice for the iteration. Once curvature is known we return to the count of selected indices.
 
 \begin{lemma}\label{smoothJ}
 At every sufficiently large retained $t$, $J_t$ has three continuous derivatives on $|x|\le x_0/2$, and

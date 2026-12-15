@@ -1,7 +1,7 @@
 
 \section{Comparison of the weights in two problems}\label{sec:transfer}
 
-The formulas in Section~\ref{sec:intervals} use prefix comparisons and maxima. We next give a stability estimate with no hypothesis on how often prices are tied. It uses integration in the two variables $l,u$ and the regularization $z>0$. For the comparison of additive constants in the exterior data we follow \citet[Lemma \texttt{i:transfer}]{AP}.
+The formulas in Section~\ref{sec:intervals} use prefix comparisons and maxima. We next give a stability estimate with no hypothesis on how often prices are tied. It uses integration in the two variables $l,u$ and the regularization $z>0$. For the comparison of additive constants in the exterior data we follow \citet[Lemma 24.5]{AP}.
 
 \subsection{The candidates at one slab}
 

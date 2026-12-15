@@ -1,7 +1,7 @@
 
 \section{The comparison after summing over slabs}\label{sec:bound}
 
-We give the estimates needed to turn Lemma~\ref{onelevel} into an identity with a small error. The first is a version of the passage to independent copies in \citet[Lemma \texttt{a:decouple}]{AP}. Our witnesses can be entire sets of variables in tubes.
+We give the estimates needed to turn Lemma~\ref{onelevel} into an identity with a small error. The first is a version of the passage to independent copies in \citet[Lemma 21.9]{AP}. Our witnesses can be entire sets of variables in tubes.
 
 \subsection{Disjoint sets of variables}
 
