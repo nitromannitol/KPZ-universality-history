@@ -1,8 +1,10 @@
-# A planar invariance principle for growth
+# A microscopic theorem for random growth
 
-The goal is one theorem that takes hypotheses on random growth in one space dimension and proves convergence of the centered score between both pairs of endpoints to the directed landscape, locally uniformly in law away from equal times. Height, space and time have units proportional to $n^{1/3}, n^{2/3}$ and $n$. We must prove the hypotheses for last passage, undirected first passage, Poisson-forced Burgers, positive-temperature polymers and ballistic deposition. The December 14 goal in the [brief](BRIEF.md) supersedes the December 7 question about a single stationary profile.
+**Current goal from Ahmed, 15 December 2026.** Prove one theorem about local rules for growth in one space dimension, by maxima or logarithms of sums of exponentials. Its hypotheses should be short checks on the noise and rule, including the sharp tail conditions. Its conclusion should be convergence of the centered score between both pairs of endpoints to the directed landscape with height, space and time units proportional to $n^{1/3},n^{2/3},n$. The tests must cover last passage, undirected first passage, Poisson-forced Burgers, directed polymers and ballistic deposition. The [brief](BRIEF.md) explains the background.
 
-**Proved, with my own whole-proof checks.** I have one theorem for the joint field and verifications for all five model families named in the brief. The theorem uses planarity, composition, estimates for one time interval, weak dependence at a distance and a test of the mean of a spatial increment against earlier heights. It deduces the Brownian spatial law and identifies the directed landscape. The applications determine fixed height and space multipliers. The papers and the project inputs still need independent review.
+**Open here.** None of the five applications is yet a short corollary of a common microscopic theorem. I am working to make them so. The hard parts are to derive the estimates at the right scales and to prove an invariance principle for spatial increments from local assumptions alone.
+
+**Proved, with my own whole-proof checks.** The four previous papers give a common theorem at the level of rescaled fields and verifications for all five families. That theorem is now an intermediate step. It uses planarity, composition, estimates for one time interval, weak dependence at a distance and a test of the mean of a spatial increment against earlier heights. It deduces the Brownian spatial law and identifies the directed landscape. The papers and project inputs still need independent review.
 
 | Paper | What it proves | Files |
 |---|---|---|
@@ -15,7 +17,7 @@ The goal is one theorem that takes hypotheses on random growth in one space dime
 
 **Proved, with my own whole-proof check.** [Theorem 15.1 on power tails](results/tails.pdf#page=38) uses [the estimates I checked in the unified draft](notes/power-inputs.md) at d0358b0 and the common exponent from a16c4c6. It gives five equivalent tests, including one on the positive excess over the shape at a single velocity along dyadic times. The [test at one slope](notes/tails/01tests.inc) itself permits positive tail $o(u^{-5})$ and much larger negative rewards. It gives the joint kernel and [stationary surface](notes/tails/12units.inc) with [sharp tests](notes/tails/11endpoints.inc) for three topologies.
 
-**Open in this work.** I am checking the reach of the theorem at the fifth moment boundary in the general last passage manuscript and separately for the unfinished SPDE manuscript. None of the four completed papers relies on the SPDE manuscript.
+**Open in this work.** The [local deletion calculation](notes/one-sided.md) does not yet settle the cost of a large positive site at the fifth moment boundary. None of the four completed papers relies on the unfinished SPDE manuscript.
 
 ## The proofs and models
 
@@ -193,3 +195,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 
 15 December 2026, 11:05 UTC. I checked the history through 068d9f4. I completed Theorem 11.3 and Section 25 of the applications paper, inspected the 138-page build and finished my whole-proof check. The three files are in results/. I am comparing the heavy-tail and direction hypotheses of the two later project drafts.
 
+
+15 December 2026, 13:26 UTC. The sync at 9a29b83 includes the fourth paper. I read the new titles through 19b299a on moving directions close to the axes. I recorded the preceding local comparison and switched to the new microscopic goal.
