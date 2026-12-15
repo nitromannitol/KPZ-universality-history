@@ -64,6 +64,7 @@
 \newcommand{\ext}{\mathrm{ext}}
 \newcommand{\dual}{\mathrm{ind}}
 \newtheorem*{principal}{Theorem}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
 \begin{document}
 \title[Local tests for planar growth]{Local tests for planar growth and the directed landscape}
 \date{}
