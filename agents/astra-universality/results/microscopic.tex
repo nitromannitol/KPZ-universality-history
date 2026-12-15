@@ -8099,6 +8099,479 @@ proposition.
 \end{proof}
 
 
+\section{Competitors far from a meeting}\label{sec:farshift}
+
+Changing a single layer can change the competition far from a
+selected station. In particular, if the winning paths in one
+sample are charged with an extra move and those in another are
+not, we will need control of the extra options in the latter
+sample too. We prove a location bound before making a change.
+
+Take two ordered groups $A,B$ of initial stations at time zero
+and one terminal at station $a$ at time $T$. Allow fixed real
+offers on the initial stations and aggregate over the choice
+of station too. Keep the window assumption with constant $D$ in
+Section~\ref{sec:twoarms}. The following results are uniform for
+at most $j_0$ initial stations and arbitrary offers, provided
+\begin{equation}\label{startaspect}
+       \diam(A\cup B)\le C_0(\min B-\max A),\qquad
+                                \max A<\min B ,
+\end{equation}
+for a fixed $C_0$. Use centered departure scores with the terminal
+row unpaid. Let $M_J$ be the score in group $J$, for $J=A,B$.
+For $0\le t\le T$ write $L_J(t,x)$ for its prefix up to station
+$x$ excluding the reward there, $U(t,x)$ for the continuation
+including that reward if $t<T$. Take zero-duration kernels equal
+to zero between identical stations and $-\infty$ otherwise.
+For any integer $e$ put
+\[
+              F_J(t,x,e)=L_J(t,x)+U(t,x+e).
+\]
+In particular $F_J(t,x,0)$ is the score through $(x,t)$.
+A free jump of size $e$ changes the centering relative to the
+whole chord by $-me$, immaterial below for $|e|\le1$.
+
+Fix $b_0\ge1$. Consider any point $o=(z,t)$ satisfying both
+requirements:
+\begin{enumerate}
+\item At distance at most one from $z$ on row $t$ there is a
+position counted in $N_{b_0}$ of an initial pair $i\in A,j\in B$,
+with the common end $a$ and without offers.
+\item For each $J$ we have $F_J(t,z,0)\ge M_J-b_0$.
+\end{enumerate}
+Call such points eligible. The number of eligible points is
+uniformly integrable by Proposition~\ref{nearUI}.
+
+\begin{proposition}\label{remoteoption}
+With probability tending to one as $R_0\to\infty$, uniformly for
+large $T$, every eligible point satisfies
+\begin{equation}\label{faroption}
+    F_J(t,x,e)\le M_J-|x-z|^{.46}
+       \quad\text{for both $J$, all $|x-z|\ge R_0$ and $|e|\le1$.}
+\end{equation}
+Thus the expected number of eligible points with any failure
+tends to zero as well.
+\end{proposition}
+
+
+\subsection{Limits on outside prices at a growing location}
+
+Use $\gamma_0=10^{-6}$ and write $g=\gamma_0$ within the proof.
+Take a dyadic $h$ between a large constant and
+$h_{\rm end}=T^{1/(3+6g)}$, and in addition take $h=h_{\rm end}$.
+We will sum errors bounded by $C h^{-c}$ with a fixed $c>0$,
+possibly quite small. Set
+\[
+           Q=h^{1+10g},\qquad d_h=\lfloor h^{3-.002}\rfloor .
+\]
+About $o=(z,t)$ use the moving box of time radius $10d_h$
+and moving spatial radius $20h^2$, intersected with the experiment.
+At the last scale $h=h_{\rm end}$ we will allow spatial radius
+$h^{2+10g}$ instead.
+
+\begin{lemma}\label{outercaps}
+Outside probability $C h^{-c}$, for every eligible point there is
+a number $c_o$ such that throughout the indicated box, for
+$J=A,B$,
+\begin{equation}\label{endcaps}
+          L_J(u,y)\le M_J-c_o+Q,\qquad U(u,y)\le c_o+Q .
+\end{equation}
+Here $u,y$ are a row and a physical station. Also, except with
+probability $C h^{-c}$, one may require at all these points
+a fixed list of local tests of the following kind. About each
+point, use a deterministic grid of mesh $d_h$ in time, $h^2/1000$
+in moving position. In any grid rectangle within distance
+$10d_h,20h^2$ of the point, with the enlarged spatial range at
+the last scale, require a test with failure probability at most
+$C h^{-.0025}$ conditional on its exterior. The rectangle may be
+enlarged to radii $10d_h,20h^2$ for the test. One may also test
+on a larger deterministic box containing the points as specified
+below.
+\end{lemma}
+
+\begin{proof}
+At the last scale use \eqref{fifthcharge} from every start
+and to the terminal for all pieces, and Lemma~\ref{fivereg}
+for each full pair. These imply \eqref{endcaps} with $c_o=0$:
+the maximum offer in each group is at most $M_J+Q/3$, since
+the full value from each single start is at least $-Q/3$,
+and the same upper allowance works for all prefix and suffix
+scores before offers. Keep also the linear diameter penalty
+$c T^{-1/3}$ per unit moving diameter in the upper estimates.
+All these claims fail with probability at most $C h^{-c}$
+as $T^{1/3}=h^{1+2g}$. We can use the smaller allowance
+$h^{1+4g}$ for these estimates. Thus eligible positions are
+within moving distance $C h^{2+6g}$ of the origin. Moreover
+\eqref{faroption} already holds for $|x-z|\ge h^{2+10g}/10$:
+the diameter penalty dominates both the allowances and
+$|x-z|^{.46}$ there. The grid tests apply by a union over
+$O(h^{.002+16g})$ rectangles, including fixed enlargements.
+
+
+At the earlier scales apply Proposition~\ref{nearcount} to each
+initial pair in the first eligibility condition. Stop with the
+last $N$ at which $h_N\ge h^{1+g}$, and take
+$l=\lfloor g\log_R h/5\rfloor$. By \eqref{stepbounds} and
+\eqref{fifthsizecon}, $N>l$ for large $h$, and on
+$N-l\le i<N$ we have
+\[
+          h^{1+g}\le h_i\le h^{1+2g},\qquad
+          w_i\asymp h_i^2,\qquad t_i\asymp h_i^3 .
+\]
+Except with probability $C h^{-c}$ we have an ordinary or
+boundary comparison on this list at every required point.
+Indeed the bound $C e^{-cl}$ of that proposition is already
+on the existence of a cell, and there are boundedly many choices
+of the starts.
+
+At an ordinary comparison use Corollary~\ref{ordinarytransfer}
+at its index. All indicated rectangles fit in the refill region
+$E$, even with the stated enlargements, by the rounding margins,
+$h^2=o(w_i)$ and $d_h=o(t_i)$. There are $O(h^{.002+10g})$
+rectangles per grid element. Multiply by the necessary exterior
+event for the comparison and sum over elements and $O(\log h)$
+indices. We can also include a test directly on each $E$ with
+conditional failure probability $C h^{-.01}$. The exterior
+probability multiplier is used only on tests entirely inside $E$.
+In particular the conditional probabilities for the smaller
+rectangles can keep all other data fixed, including off $E$.
+
+Use the anchor estimates before \eqref{smallpiece} at the two
+cuts in Corollary~\ref{ordinarytransfer}. Write $c_o$ for the
+first suffix value there with its anchor payment. By the lower
+link to this anchor followed by that suffix, every group prefix
+satisfies the first bound of \eqref{endcaps} with error $C h_i$.
+For the second bound use the first initial anchor of the pair,
+without an offer. Its prefix and $c_o$ sum to within $C h_i$
+of the corresponding single-start optimum. Attaching from it
+to the indicated station gives the upper bound with this error.
+The endpoint payment conventions are covered by the absolute
+bound at the comparison. We have $C h_i\le Q$ for large $h$.
+
+
+\step{A comparison near a boundary}
+For a boundary comparison the moving center is within $C w_i$
+of one of the prescribed outside ends and the time within
+$2t_i$ of that outside time. This gives deterministic boxes of
+the same orders as above. The grid tests again follow, together
+with any test on a fixed enlargement of these deterministic
+boxes having failure probability $C h^{-.01}$. For an initial
+boundary comparison both selected starts must fit. Hence by
+\eqref{startaspect} all the starts lie in a single deterministically
+specified window of radius $C w_i$. We need only check this case
+when that deterministic condition holds.
+
+We give the estimate near time zero. Put $d=\lceil 8 t_i\rceil$
+and let $y_0$ be the rounded station on row $d$ on the moving line
+from the first start. We have $d=o(T)$ uniformly, since
+$h_i\le C h^{1+1.4g}$ by the step bounds used above. Take
+$c_o=U(d,y_0)$. At all starts the initial link to this pin scores
+at least $-C h^g h_i$ by Lemma~\ref{fivereg}, outside probability
+$C h^{-c}$. Use \eqref{fifthcharge} for paths with initial end
+in the enlarged moving window up to time $d$, with the diameter
+penalty. These paths from any such station have score at most
+$C h^g h_i$ with the same exception bound. This gives the group
+prefix assertion since the maximum offer is at most
+$M_J-c_o+C h^g h_i$.
+
+For the second assertion split at row $d$. On the preceding events
+the first piece ending at $y$ there has score at most
+\[
+                   C h^g h_i-c |y-y_0|/h_i .
+\]
+We show that the excess of the continuation at $y$ over $c_o$
+is at most $C h^{3g}h_i+c|y-y_0|/(2h_i)$ except with probability
+$C h^{-c'}$, simultaneously for reachable $y$. Up to distance
+$\lceil w(T)\rceil$ the increments of the continuation have
+second moments at most $C$ times distance by \eqref{actualgap}.
+For integer $r\le\lceil w(T)\rceil$ this gives
+\[
+   \left\|\max_{|y-y_0|\le r}|U(d,y)-c_o|\right\|_2
+                              \le C\sqrt r\log(2+r).
+\]
+Indeed bisect the window to singletons, using $O(2^k)$ increments
+at level $k$ with lengths $O(r/2^k)$, and bound the squared maximum
+by the sum of squares. Apply Markov at radii doubling from
+$\lceil h_i^2\rceil$, ending with the last radius if shorter.
+The sum of the failure bounds is at most
+\[
+       C\sum_{k\ge0}\frac{2^k(\log h+k)^2}{(h^{3g}+c'2^k)^2}
+                         \le C h^{-2g},
+\]
+using the first term also for the inner interval.
+
+
+Beyond $w(T)$ use \eqref{fifthcharge} from the terminal and
+Lemma~\ref{fivereg} to bound the excess by $C h^g T^{1/3}$,
+again with exception $C h^{-c'}$. This suffices since
+\[
+    C h^g T^{1/3}\le C' h^{2g} h_i+c w(T)/(2h_i)
+\]
+by completing a square. Combining and summing at the cut costs
+only $O(\log h)$ since the short piece reaches at most $d+1$
+stations. This gives the desired upper bound. For a terminal
+boundary comparison apply the same argument with the two ends
+reversed separately to every single start, taking the pin
+a distance $d$ before the terminal on its moving line.
+The resulting short suffixes are at most $C h^g h_i$. The long
+prefixes are at most the full single-start scores plus
+$C h^{3g}h_i$, by the estimate from the pin and the short
+connection from it to the terminal. Add the respective offers,
+giving \eqref{endcaps} with $c_o=0$. All probability estimates
+allow the sum over the boundary indices. This completes the proof.
+\end{proof}
+
+
+\subsection{Erasing the extra move}
+
+Use \eqref{endcaps}. At scale $h$ look for a violation of
+\eqref{faroption} with
+$h^2\le |x-z|\le4h^2$, and at the last scale use
+$h^2\le|x-z|\le h^{2+10g}/10$. These ranges cover the required
+distances up to the part already checked in Lemma~\ref{outercaps},
+starting with the largest power of two below $\sqrt{R_0}$.
+Write $\ell=\lceil h^{1.1}\rceil$.
+
+\begin{lemma}\label{erasejump}
+Except with probability $C h^{-c}$, any such violation gives a
+station $x'$ with $|x'-x|\le1$ and
+\[
+                     F_J(t,x',0)\ge M_J-h^{.95}.
+\]
+\end{lemma}
+\begin{proof}
+Work on the larger testing boxes in Lemma~\ref{outercaps}.
+Their volume in sites is $O(h^{5+30g})$, including at the last
+scale. In each require that no two sites of absolute reward
+above $h^{.9}$ be within $5\ell$ of each other in both physical
+coordinates. This has failure probability at most
+$C h^{5+30g}\ell^2 h^{-9}$ by \eqref{weakfive}. Clip at
+$\pm h^{.9}$ just for a second test. Require that every path
+of length at most $\ell$ using at most one step different from
+one of the two axial steps has payment sum for the clipped
+rewards within $h^{.92}$ of its length times $\E\eta$.
+Include segments with payments on departure. The mean error
+from clipping is $O(\ell h^{-3.6})$. Use the bounded exponential
+estimate as in Lemma~\ref{axcount}, with parameter $c h^{-.9}$,
+so the error per segment is at most $C\exp(-c h^{.02})$.
+There are only polynomially many segments in a testing box.
+These two tests satisfy the probability requirement there, and
+all segments used below fit with room to spare.
+
+For $e\ne0$ and a violation, both $t$ and $T-t$ exceed $\ell$
+at large $h$. Indeed the last duration allows both $z$ and
+$x+e$ to reach the terminal. For the first duration the selected
+initial pair has separation at most $t+1$ by the definition
+of $N_{b_0}$. Since $z,x$ are reached from the same initial
+group, \eqref{startaspect} gives
+$|x-z|\le C_0(t+1)+t$. At least one of the two neighborhoods
+of all possible final $\ell$ paid rows of prefixes ending at $x$
+and first $\ell$ paid rows of suffixes from $x+e$, with a
+one-station margin, has no reward of absolute value above
+$h^{.9}$. These neighborhoods use disjoint rows and their union
+has physical diameter at most $5\ell$.
+
+
+If it is the prefix side, change the last zero step there to one
+for $e=1$, or the last one to zero for $e=-1$. If the required
+step is absent the final segment is axial and scores at most
+$-c\ell$ since the centered mean per step of either axis is
+strictly negative. Thus its contribution to the full score
+through the jump is at most $M_J+2Q-c\ell+O(1)$ by
+\eqref{endcaps}, using the pin for both outer pieces.
+The exponential sum has no entropy at this segment since its
+end and word are specified. Otherwise the part changed is axial
+except for at most one step, both before and after. The second
+test gives cost at most $2h^{.92}+O(1)$. The corrected paths
+now join at $x+e$ and for a given corrected path there are at most
+$\ell$ preimages, specifying the step changed.
+If instead the clear neighborhood is on the suffix side, start
+the suffix at $x$ and change the first suitable step in the
+same manner, keeping the rest after it fixed. An entirely axial
+initial word is again excluded by \eqref{endcaps}. Since
+$|x-z|^{.46}\le h^{.93}$ and $Q=o(\ell)$, deleting the axial
+contribution and paying also $\log\ell$ for multiplicity gives
+the claim. For $e=0$ no correction is needed.
+\end{proof}
+
+
+\subsection{An interval estimate with a power error}
+
+We need two elementary estimates on the band of length $d_h$.
+They apply with all sites outside a fixed rectangle held fixed
+provided the crossings in the tests use only the interior. We
+use the first also on bands of length up to $8d_h$ by embedding
+in a deterministic interval of that length.
+
+\step{Motion in the band}
+Over all pieces starting or ending in any fixed moving interval
+of width $C h^2$, a moving diameter of $h^2/1000$ or more costs
+at least $10Q$ in centered score, except with probability
+$C h^{-.0025}$. This bounds the whole restricted aggregate for
+specified endpoints. Indeed in \eqref{simplecharge} the ratio
+$h^2/d_h^{2/3}\asymp h^{.004/3}$ dominates $Q/d_h^{1/3}$.
+We have $O(h^{.004/3})$ cells at that scale, and the tail of order
+minus three there gives $O(h^{-.008/3})$ after this union.
+Use a fixed mesh of time origins spaced by $d_h$ for intervals
+containing the desired pieces, and positions on the grid in
+Lemma~\ref{outercaps}.
+
+\step{Variation in the band}
+Divide $d_h$ into $m_0=\lfloor h^{.118}\rfloor$ nearly equal
+parts of lengths $l$ up to rounding. In the corresponding units
+\[
+           s=l^{1/3}\asymp h^{.96},\qquad
+           w_*=l^{2/3}\asymp h^{1.92}
+\]
+we have \eqref{roughvar} with a constant independent of $h$,
+with $m_0$ in place of $m$, for all lists of score at least
+$-m_0s$ starting in a given interval of width $C h^2$,
+except with probability $C h^{-.1}$. This needs a proof since
+the number of parts is now growing.
+
+Clip from above at $\epsilon_0 s$ with a sufficiently small
+fixed $\epsilon_0$. The strip estimate \eqref{charge} at length
+$l$ is exponential at this ceiling, with constants uniform as
+$\epsilon_0$ decreases, by the clipped estimate in the proof of
+Proposition~\ref{powerstrip} and the comparison
+\eqref{fifthsizecon}. On one part let $K_i(j)$ denote the
+clipped centered score with specified ends and moving diameter
+between $j w_*$ and $(j+1)w_*$. For a fixed starting cell of
+width $w_*$ this score in units $s$ plus $c j$ is bounded above,
+simultaneously for all ends, by a variable with positive part
+of uniformly bounded small exponential moment. Thus with
+exception $C h^{.08}e^{-c m_0}$, for all lists and diameter
+choices,
+\begin{equation}\label{multivar}
+          \sum_i\big(K_i(j_i)+K_i(j_i)^+\big)
+                        \le C m_0 s-c' s\sum_i j_i .
+\end{equation}
+Indeed apply exponential Markov on each list of starting
+\emph{cells}, using independence of parts and at most
+$2j_i+5$ choices of the next cell. Reserve half the penalty for
+summing over $j_i$ and take $C$ sufficiently large. There are
+$O(h^{.08})$ initial cells.
+
+
+Restore the upper excesses by the walk estimate
+\eqref{pathpower}, in cells of lengths $l$ and widths $w_*$.
+The argument there permits the two adjacent row counts. Here
+$l w_* \PP(\eta>\epsilon_0 s)=o(1)$ and at all larger levels
+the same estimate holds with the inverse fifth power of the
+level ratio, uniformly, by \eqref{weakfive}. Thus at
+$u=m_0$ the exception after summing over initial cells is
+$O(h^{.08} m_0^{-3})$. On every realization of the specified
+diameters the additional total is bounded by
+$C'\epsilon_0 s(m_0+\sum_i j_i)$. In \eqref{multivar} charge
+twice this amount. For logarithmic sums, the same estimate holds
+by multiplying the separate aggregates first. Indeed the left
+sum uses each factor once or twice, choosing multiplicities to
+maximize it. For a product of such families split the factors
+into the first and second copies. The second uses only some parts,
+but can be completed to a whole crossing with the same endpoints
+and diameters by choices from the first in the remaining parts.
+Use the excess estimate in each resulting list. Empty factors
+can be omitted from consideration. Take $\epsilon_0$ small enough
+to retain half the penalty.
+
+For the unclipped scores without diameter restrictions choose
+a largest class at each link, costing $O(m_0\log h)=o(m_0s)$
+on both sums. This is possible since the number of diameter
+classes is polynomial in $h$ by speed. The index steps are
+at most $j_i+2$, so the condition on the sum of the scores
+gives \eqref{roughvar} with a changed constant.
+
+
+\begin{proof}[Proof of Proposition~\ref{remoteoption}]
+Assume a violation and use Lemmas~\ref{outercaps}
+and \ref{erasejump}. We have two stations $z,x'$ on the
+same row with through scores for the same group within
+$2h^{.95}$ of $M_J$, at distance at least $h^2-1$.
+Take a whole grid band of length $d_h$ either just before or
+just after $t$, with all its rows at distance at most $3d_h$
+from $t$. This is possible even near an end since
+$T\ge h^{3+6g}$.
+
+Each of the two contributions can be restricted, at additional
+cost $o(1)$, to paths staying within $h^2/500$ of its own
+moving position between $t$ and the farther face of the band.
+To see this, take the first exit going away from $t$.
+Up to this exit the path uses only a testing rectangle of
+Lemma~\ref{outercaps} and the motion estimate gives an upper
+score $-10Q$. The other two pieces are bounded by
+\eqref{endcaps} since their adjoining stations are still in
+the stated windows. Thus the excluded score is at most
+$M_J-8Q+O(\log h)$, counting all exit times and positions.
+The grid tests for the motion estimate cost only the indicated
+power error by Lemma~\ref{outercaps}. This reasoning in particular
+does not require an estimate for a path chosen independently
+of the data.
+
+Use the nearest grid center in moving position to $z$ and in
+this band take the box of moving radius $h^2/20$ there. The
+second contribution avoids it. The first crosses it inside
+half its radius, and there is a list of stations on the
+$m_0$-part subdivision in that half with the following properties.
+Through this list, restricting the band crossings to the half
+box, the group score is at least $M_J-3h^{.95}$. The sum of
+the band crossing scores before adding the exterior terms
+is at least $-3Q$. Indeed the entropy of listing the stations
+is at most $C m_0\log h=o(h^{.95})$, and the exterior terms are
+bounded using \eqref{endcaps} at the two faces. In particular
+$3Q<m_0s$ for large $h$.
+
+Now test for this possibility using only that grid box and
+conditioning on its complement. As in the proof of
+Proposition~\ref{fixedcommon}, write $Z$ for the group score
+avoiding the box. We require $M_J\le Z+3h^{.95}$ and a list
+as above. The choice of $z,t,x'$ and all other events about
+the scores or the selected location are no longer required.
+Use the variation estimate on the $m_0$ parts, with conditional
+failure probability $O(h^{-.1})$. It applies also to the
+restricted scores by domination. Exactly as in the separation
+proof, at least $m_0/2$ changes on crossing boxes of radius
+$C_* w_*$ raise $\ind_{\{M_J>Z+3h^{.95}\}}$ from zero to one,
+because $s>6h^{.95}$. There are $O(m_0 h^{.08})$ candidates,
+with bounded overlap. Thus \eqref{project} gives conditional
+failure probability at most
+\[
+               C h^{-.1}+C\sqrt{h^{.08}/m_0}
+                              \le C h^{-.019}
+\]
+for this last test. Here failure means existence of the
+indicated list and avoiding contribution. This is within the
+conditional testing allowance of Lemma~\ref{outercaps}.
+Consequently the violation costs at most $C h^{-c}$ at each
+scale. Sum over the scales and use Proposition~\ref{nearUI}.
+\end{proof}
+
+
+\begin{corollary}\label{extrafresh}
+Attach to an eligible position an independent row of copies
+$P_x$ of the reward. At each station $x$ one may use the ordinary
+link or one free move of size at most one and add $P_x$.
+For $|x-z|\ge R_0$, the aggregate of all these offers is at most
+$M_J-R_0^{.46}/4$ except on a set whose expected number of
+eligible positions tends to zero with $R_0$, uniformly for large
+$T$. The bound holds simultaneously for any subsets of the offers.
+\end{corollary}
+\begin{proof}
+For completeness, a failure in Proposition~\ref{remoteoption}
+requires $T\ge R_0-1$ by reach from both stations to the
+terminal. Thus even the last scale in that proof tends to
+infinity on any potentially nonempty range. Given the old array
+and an eligible position,
+\[
+ \PP\{\exists x,\ |x-z|\ge R_0,\ P_x>|x-z|^{.46}/2\}
+                 \le C\sum_{k\ge R_0} k^{-2.3}\to0
+\]
+by \eqref{weakfive}. This costs a vanishing amount multiplied
+by the expected count. Apply \eqref{faroption} and sum the
+exponentials of the remaining bounds, using
+$\sum_{k\ge1}e^{-k^{.46}/4}<\infty$.
+\end{proof}
+
+
 \clearpage
 \appendix
 

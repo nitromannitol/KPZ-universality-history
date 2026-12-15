@@ -83,7 +83,7 @@ point, use a deterministic grid of mesh $d_h$ in time, $h^2/1000$
 in moving position. In any grid rectangle within distance
 $10d_h,20h^2$ of the point, with the enlarged spatial range at
 the last scale, require a test with failure probability at most
-$C h^{-.01}$ conditional on its exterior. The rectangle may be
+$C h^{-.0025}$ conditional on its exterior. The rectangle may be
 enlarged to radii $10d_h,20h^2$ for the test. One may also test
 on a larger deterministic box containing the points as specified
 below.
@@ -199,4 +199,25 @@ The sum of the failure bounds is at most
                          \le C h^{-2g},
 \]
 using the first term also for the inner interval.
+
+
+Beyond $w(T)$ use \eqref{fifthcharge} from the terminal and
+Lemma~\ref{fivereg} to bound the excess by $C h^g T^{1/3}$,
+again with exception $C h^{-c'}$. This suffices since
+\[
+    C h^g T^{1/3}\le C' h^{2g} h_i+c w(T)/(2h_i)
+\]
+by completing a square. Combining and summing at the cut costs
+only $O(\log h)$ since the short piece reaches at most $d+1$
+stations. This gives the desired upper bound. For a terminal
+boundary comparison apply the same argument with the two ends
+reversed separately to every single start, taking the pin
+a distance $d$ before the terminal on its moving line.
+The resulting short suffixes are at most $C h^g h_i$. The long
+prefixes are at most the full single-start scores plus
+$C h^{3g}h_i$, by the estimate from the pin and the short
+connection from it to the terminal. Add the respective offers,
+giving \eqref{endcaps} with $c_o=0$. All probability estimates
+allow the sum over the boundary indices. This completes the proof.
+\end{proof}
 
