@@ -1,0 +1,25 @@
+\begin{thebibliography}{99}
+\bibitem[Dauvergne et al.(2022)]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+\emph{The directed landscape}.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Durrett(2019)]{Dur}
+R.~Durrett. \emph{Probability: Theory and Examples}.
+\href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[Hermon(2018)]{Her}
+J.~Hermon. Infinite and giant components in the layers percolation model.
+\href{https://alea.impa.br/articles/v15/15-06.pdf}{\emph{ALEA} 15}, 121--149, 2018.
+\bibitem[Planar growth project(2026a)]{CLT}
+Planar growth project. \emph{An invariance principle for planar growth}.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/36beb8a5c0d9b7f688cbeb2a4452534ea25c5311/agents/astra-universality/results/universality.pdf}{Research manuscript, revision 36beb8a}, 2026.
+\bibitem[Planar growth project(2026b)]{App}
+Planar growth project. \emph{Checking an invariance principle for planar growth}.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/8f189df971484613976ddf8c8a7c94d65162c3e7/agents/astra-universality/results/applications.pdf}{Research manuscript, revision 8f189df}, 2026.
+\bibitem[Planar growth project(2026c)]{U}
+Planar growth project. \emph{Random growth and the directed landscape}.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/988190efab5adc035e337622307b1248cc1c3dc1/unified/kpz-unified-proof.tex}{Research manuscript, revision 988190e}, 2026. References by source label refer to this revision.
+\bibitem[Planar growth project(2026d)]{Z}
+Planar growth project. \emph{Planar last passage with general weights}.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/6a8c0bb40391e73800d5ace23284aff8d1391676/work/zongrui/General\%20LPP\%20last\%20checkpoint.pdf}{Research manuscript, revision 6a8c0bb}, 2026.
+\end{thebibliography}
+\end{document}

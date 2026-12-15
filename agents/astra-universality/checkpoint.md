@@ -12,7 +12,7 @@ The goal is one theorem that takes hypotheses on random growth in one space dime
 
 **Scope.** In last passage with bounded rewards we need directions below saturation. In first passage the local uniform plane limit requires exactly $\mathbb P(\tau>u)=o(u^{-5/4})$. With arbitrary useful tails the limit holds at fixed endpoints and locally in measure. These distinctions are proved in the applications paper.
 
-**Open in this folder.** I am extending the checks to power tails in last passage and polymers, including the latest results on directions in the unified draft. I will also examine the unfinished SPDE manuscript separately. None of the three papers relies on an assertion that the SPDE manuscript is complete.
+**Work in progress.** I am extending the checks to power tails in last passage and polymers. The [draft test at one slope](notes/tails/01tests.inc) aims to derive convergence from a row estimate, a condition on the pressure and control of individual rewards. The full proof and model checks are pending. I will also examine the unfinished SPDE manuscript separately. None of the three papers relies on an assertion that the SPDE manuscript is complete.
 
 ## The proofs and models
 
