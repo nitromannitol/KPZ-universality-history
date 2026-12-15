@@ -18,7 +18,7 @@ Use all lattice neighbors in $\Z^2$ and independent copies of a finite nonnegati
  \vec p_c &\text{if }a>0\,,
  \end{cases}
 \end{equation*}
-where $\vec p_c$ is the critical probability of oriented bond percolation on the square lattice. We study $G$ with costs capped at $B$, ordinarily on an \textbf{open strip}, meaning every vertex except the two ends has time in $(s,t)$. A \textbf{closed strip} permits times in $[s,t]$. For the plane there is no restriction. Vertices may be repeated, and deleting loops cannot decrease the score.
+where $\vec p_c$ is the critical probability of oriented bond percolation on the square lattice. We study $G$ with costs capped at $B$ (a cap, distinct from the endpoint variable on the first page), ordinarily on an \textbf{open strip}, meaning every vertex except the two ends has time in $(s,t)$. A \textbf{closed strip} permits times in $[s,t]$. For the plane there is no restriction. Vertices may be repeated, and deleting loops cannot decrease the score.
 
 \step{Clocks}
 Take independent rate-one Poisson clocks at integer stations. Waiting is free. At a mark of clock $x$ a path can stay at $x$ earning one, or move there from $x-1$ or $x+1$ earning $a$ for a fixed $0\leq a\leq1$. This is the deposition rule. A path can ignore a mark. Reversal of both axes and the paths gives the rule in which the lateral moves leave the marked station. Use the same convention at every mark.

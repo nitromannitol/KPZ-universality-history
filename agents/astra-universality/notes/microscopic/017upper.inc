@@ -36,7 +36,7 @@ For fixed index and sign take the supremum $V_1$ of these completed piece scores
 \begin{equation*}
  j_1=\lceil (V_1+H)^+/(2H)\rceil\,,\qquad j_2=\lceil V/(2H)\rceil\,.
 \end{equation*}
-The tail of $j_1$ at integers $k\geq1$ is at most $\epsilon^{\max(1,k-1)}$ by \eqref{tests} and \eqref{bandhigh}. That of $j_2$ is at most $\epsilon^{k-1}$. For an actual decomposition take the charges for its actual pieces, using the restricted logarithmic sum at each pair of cut stations in the directed sum case. If these charges attain prescribed positive lower bounds then the corresponding tests on the suprema occur disjointly. In the sum case each restricted sum uses only its own layers.
+The tail of $j_1$ at integers $k\geq1$ is at most $\epsilon^{\max(1,k-1)}$ by \eqref{tests} and \eqref{bandhigh}. That of $j_2$ is at most $\epsilon^{k-1}$. For an actual decomposition take the charges for its actual pieces (including the option of value zero in the last supremum), using the restricted logarithmic sum at each pair of cut stations in the directed sum case. If these charges attain prescribed positive lower bounds then the corresponding tests on the suprema occur disjointly. In the sum case each restricted sum uses only its own layers.
 
 For $l$ completed pieces and charges $j_i$ including the last charge, each list has value divided by $H$ at most $-l+2\sum_i j_i$. Take $\lambda>0$ with $2e^{-\lambda/2}<1/4$, then $\epsilon$ so small that
 \begin{equation*}

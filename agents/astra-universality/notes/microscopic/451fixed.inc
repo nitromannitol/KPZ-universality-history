@@ -27,7 +27,7 @@ There is a local version. We may require both the disjoint paths and their separ
 \end{proof}
 
 
-\begin{lemma}\label{internal}
+\begin{lemma}\label{intervalsforce}
 Consider a deterministic collection of $s$ disjoint intervals of indices $[a,b]\subset[1,N-1]$, totaling $n$ indices, with $t_P$ more than $h_a^3$ from both outside times for each interval. Fix $q$ individual rewards at arbitrary prescribed values. Consider the following requirements, with the same center $P$ throughout:
 \begin{enumerate}
 \item On each interval the descent of Section~\ref{sec:twoarms} starts in $\mathcal I_M$ and is in $\mathcal I_M$ at $b$, with a good step at both ends. The tests are those stated before Lemma~\ref{contractpair}. Throughout each interval at most one of the prescribed rewards is large in any tested box.
