@@ -1,6 +1,6 @@
 # No test on a bounded number of samples in the general planar class
 
-**Proved.** See [the two theorems and proofs](../results/criterion.pdf#page=31), Theorems 10.1 and 10.2. No independent verification.
+**Proved.** See [the two theorems and proofs](../results/criterion.pdf#page=33), Theorems 10.1 and 10.2. No independent verification.
 
 Every face carries four independent Bernoulli bits and a label. Each bit belongs to one incident edge. The base edge cost is zero if either of its two bits succeeds, and one otherwise. These costs are i.i.d. and useful. A nonblank label requires four successes. It specifies one location on a square boundary. Add a toll $H_m$ across each dual edge whose two labels are successive locations on the same square of side $m$. The four bits and the label form one input, repeated independently at every face. No edge reads beyond its two incident faces.
 
@@ -11,4 +11,3 @@ A given translated square is complete with probability $p_m=q_m^{4m}$ for per-la
 The one-input likelihood ratio is bounded in both directions. This preserves vanishing expectations of nonnegative statistics on any fixed number of inputs, even with adaptive sampling. It preserves finite moments and weak fifth tails. Thus no such law-independent statistic can give the general test. A statistic that uses an unbounded number of observations or an explicit computation from the whole input law is outside the obstruction.
 
 **Exact repair for this family.** Read the label at the origin, test its one designated circuit only if the label specifies the lower left corner, and return the toll $Y$ if complete, zero otherwise. The observation count has an exponential tail. For arbitrary finite nonnegative tolls and $0\le q_m\le2^{-m-40}$, the limit holds exactly when $u^5\mathbb P(Y>u)\to0$. Counting all pairs of neighboring endpoints separated by the circuit would give the wrong test. The proof controls the sum over all nested circuits and includes both directions.
-

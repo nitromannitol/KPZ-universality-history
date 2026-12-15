@@ -58,6 +58,14 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 &\cell{Bounded above scores, $T(\min_{i\le j}\tau_i)$}
 &\cell{Usefulness, all directions. $j=4,3,1$}
 &\cell{P, Theorem~\ref{allfpp}, M 41.1}\\
+\cell{Local changes at endpoints}
+&\cell{\eqref{cobtest} and weak fifth cost for the entrance}
+&\cell{Underlying lattice test}
+&\cell{P, Theorem~\ref{thm:nested} and Corollary~\ref{cor:windowchanges}}\\
+\cell{Local tolls inside zero circuits}
+&\cell{First test of \eqref{windowtest}}
+&\cell{Useful base, all directions}
+&\cell{P, Theorem~\ref{thm:holes}}\\
 \cell{Lane clocks, independent Poisson}
 &\cell{Bounded per mark}
 &\cell{Positive center, $|v|<1$ at rate one}

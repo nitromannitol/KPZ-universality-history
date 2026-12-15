@@ -1,6 +1,6 @@
 \section*{Range proved and elementary checks}
 
-We prove the first-page statement with the following restrictions.
+We first describe the elementary rules covered by the theorem.
 Use the plane convention for reversible edges and request every
 direction there. For directed motion one may request a single
 interior velocity.
@@ -26,7 +26,7 @@ increasing functions) or the local balance below. For $\eta_i=\eta+c_i$
 with constant $c_i$ require only $\PP(\eta>u)=O(u^{-6})$.
 
 \smallskip\noindent
-\textbf{Nondegeneracy.} On reversible edges the atom at the minimum
+\textbf{Evaluation of (N) under (T).} On reversible edges the atom at the minimum
 is below $1/2$ for minimum zero and below the oriented bond threshold
 otherwise. On directed edges let $w$ be the fraction of type one steps
 at $v$. For associated maxima with finite upper endpoints $b_i$ require
@@ -44,10 +44,7 @@ $(T,T-X)\law(I,J)$ and $w=\Var I/\Var X$.
 
 
 \smallskip\noindent
-\textbf{Logical role of these restrictions.} The paragraph on
-nondegeneracy gives the evaluation of (N). The additional restrictions
-on the geometry and on the law, including balance if needed, are
-hypotheses of the proof. In this range (T) says $u^5\PP(B>u)\to0$
+\textbf{Evaluation of (T).} In this range (T) says $u^5\PP(B>u)\to0$
 for $B=\max(-\eta,0)$ with a common reward, $B=\min_{1\le i\le4}\tau_i$
 for independent incident costs, and $B=0$ otherwise. When the tests
 pass we also obtain $0<-f''(v)<\infty$.
@@ -55,4 +52,15 @@ pass we also obtain $0<-f''(v)<\infty$.
 For a common reward a finite fifth moment of the positive part is
 necessary. With a moment strictly above five, the endpoint test together
 with $0<-f''(v)<\infty$ is exact. The twelve solvable pairs, including
-beta, are in Section~\ref{sec:twelve}. See Section~\ref{sec:guide} for the full comparison.
+beta, are in Section~\ref{sec:twelve}. The restrictions on the
+geometry and on the law, including balance if needed, are hypotheses
+of the proof.
+
+\smallskip\noindent
+\textbf{Further rules with the same test.} Allow local terms which
+telescope and finite entrance networks as in
+Corollary~\ref{cor:windowchanges}. On the reversible lattice also allow
+arbitrary local increases of useful i.i.d.\ costs inside zero-cost
+circuits as in Theorem~\ref{thm:holes}. The two extensions are
+proved separately. The latter needs the random-box test. No theorem
+for arbitrary planar rules is asserted.

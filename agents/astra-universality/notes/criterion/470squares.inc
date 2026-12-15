@@ -9,7 +9,7 @@ $\mu,\nu$ of one input with
                          \tfrac12\le\frac{\dd\nu}{\dd\mu}\le 2 .
 \]
 Both have the same strictly curved shape, satisfy \textup{(N)}
-in every direction, even \eqref{oneblock}, and pass \textup{(T)}
+in every direction, even \eqref{oneblock}, and pass \textup{(F)}
 for every fixed choice of radii. Each finite nonnegative edge
 cost reads just the two adjacent cells. Every fixed-distance
 free escape cost is deterministically bounded and distances
@@ -26,7 +26,7 @@ using a bounded number of input cells by a formula independent
 of their law, can be necessary and sufficient under
 \textup{(S,I,N)} in general. This holds also for any collection
 of such tests. In particular it holds for (T) with \emph{any}
-such local variable $Z$.
+such choice of $W$.
 \end{theorem}
 
 \begin{proof}

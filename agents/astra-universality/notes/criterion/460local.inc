@@ -17,14 +17,14 @@ vertices. Set $C=0$ in the absence of attachments.
 
 No independence of the changes and the original rewards is
 assumed. Take $r=2l+3$ where all data at a station read cells
-at distance at most $l$, including cells of incident edges. Then (N) is unchanged, and (T) for the new rule is
+at distance at most $l$, including cells of incident edges. Then (N) is unchanged, and (F) for the new rule is
 equivalent to
 \[
-       \text{\rm (T) for $G$}\quad\text{and}\quad
+       \text{\rm (F) for $G$}\quad\text{and}\quad
             u^5\PP(|\chi(0)|+C(0)>u)\to0.
 \]
 In fact \eqref{necessaryZ} for the new rule is equivalent to
-the same conditions with \eqref{necessaryZ} in place of (T)
+the same conditions with \eqref{necessaryZ} in place of (F)
 for $G$. In particular the first-page theorem extends to these
 rules under the restrictions on the underlying geometry and law
 on page two. There is no prior tail assumption on the change.
@@ -57,7 +57,7 @@ moment use
      (Z')^+\le E_r^++U_R+\min(V_0+V_r,2V_R).
 \]
 The original positive terms have finite fifth moments under
-(T) by the direct upper bounds in Proposition~\ref{prop:escape}.
+(F) by the direct upper bounds in Proposition~\ref{prop:escape}.
 The two arguments of the minimum are independent by separation. Each has tail at most $C_l(1+r)u^{-5}$ under the
 endpoint test. The product bound is integrable against
 $5u^4\,\dd u$ on $[1,\infty)$.
@@ -149,11 +149,11 @@ $2u$. For a sufficiently large fixed radius the boundary
 event is independent of the central one and has probability
 tending to one. Packing separated centers as in
 Theorem~\ref{th:localnecessary} proves the needed weak tests,
-which here are exactly (T).
+which here are exactly (F).
 \end{proof}
 
 For example, the uniform vertex rule with the independent
-$u^{-5}/\log u$ potential above passes (T), although omitting the
+$u^{-5}/\log u$ potential above passes (F), although omitting the
 cap on $E_r$ would make it fail. Indeed at radius three a specified
 exit can have arbitrarily large potential independently of
 a bounded starting potential. Using the same radius for the two
@@ -163,6 +163,60 @@ through the center gives the same lower bound up to a constant
 in both trials. The larger square removes the common endpoint.
 For the pure Gaussian potential on the entropy rule it is (N)
 which fails, since the conditional supremum agrees with the
-original score. For the spur with the costly bridge it is (T)
+original score. For the spur with the costly bridge it is (F)
 which fails. No test on the raw upper tails or on a cheapest
 incident edge explains all three outcomes.
+
+\begin{corollary}\label{cor:windowchanges}
+In Theorem~\ref{thm:nested} the same equivalences hold with (T)
+in place of (F) and the first limit in \eqref{windowtest} in
+place of \eqref{necessaryZ}.
+\end{corollary}
+\begin{proof}
+Use primed letters for the changed field. In the lattice without
+attachments, $M'_i\le h$ bounds all fixed-radius absolute free
+scores at centers in $Q_{r/2}$ by $2h$ for large $i$. Use the
+first exit and last entrance inequalities of
+Theorem~\ref{th:localnecessary} with the large free boundary
+profiles themselves as $H,J$. The small square lies within
+$Q_r$. Packing $c r^2$ independent small trials thus gives
+\eqref{necessaryZ} for the changed rule by the same minimum
+bound as for \eqref{weakpair}. With attachments the direct
+comparison at the end of Theorem~\ref{thm:nested} works with
+these same profiles in place of the distant terminals. Again
+the independent tests use only a fixed neighborhood of each
+center. This proves necessity of all the original weak tests.
+In particular $\chi$ and $C$ have weak fifth tails.
+
+Conversely for these weak tests, $M_i'$ is at most $M_i$ plus
+twice the maximum magnitude of potentials and attachment costs
+on $Q_{2r}$, enlarging the factor to three if needed. A union
+bound and Theorem~\ref{thm:windowtest} give the weak test.
+Under the strong positive test, the event
+$M_i'>h,\ U_{4r}'>h$ is contained in the union of
+\begin{enumerate}
+\item a positive original through score above $h/2$, and
+\item $M_i'>h$ together with a potential on $\partial Q_{4r}$
+of magnitude above $h/4$.
+\end{enumerate}
+The first term has summable weighted probabilities by the
+one-large-or-two-moderate estimate in the proof of
+Theorem~\ref{thm:windowtest} for pairs, and is absent for costs.
+For large $i$ the two events in the second term are independent.
+Their product is $O(r^4 h^{-10})$, sufficient for summation.
+
+For necessity of the positive moment take a central directed
+entry above $10h$ at any site in $Q_{r/2}$. Use the two pieces
+to $\partial Q_{2r}$ of the path of the safer type through
+this step as in Theorem~\ref{thm:windowtest}, and extend it to
+$\partial Q_{4r}$. The chance that any other station is unsafe
+in this type tends to zero independently of the central event.
+Also require potentials on both boundaries to have magnitude at
+most $h$. Their conditional failure probability tends to zero
+by separation from the center and the weak tail. The original
+sum of the two free scores exceeds $9h$, as does the through
+trial. In the changed trial the free sum and the outer trial
+therefore both exceed $7h$ by cancellation at the central site.
+The same two-site subtraction as for the original gain gives
+the necessary fifth moment. Reversible costs require none.
+\end{proof}

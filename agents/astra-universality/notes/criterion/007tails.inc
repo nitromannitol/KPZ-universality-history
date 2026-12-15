@@ -1,5 +1,5 @@
 
-\step{The signed passage in (T)}
+\step{A fixed-box test (F)}
 Use maximum norm in generating coordinates. In the same environment
 take two concentric squares of fixed radii $r$ and $R=2r$.
 Use $r=3$ for the elementary rules. For data read within $l$ cells
@@ -20,8 +20,8 @@ The local variable is
 \end{equation}
 Equivalently, the adverse variable is $B=E_r^-$ and the favorable
 one is $Z^+=\min(E_r^+,U_R)$. Here $a^\pm=\max(\pm a,0)$, with
-an empty family scoring $-\infty$. The nonnegative terms in (T)
-say exactly $\E (Z^+)^5<\infty$ and $u^5\PP(B>u)\to0$. The cap
+an empty family scoring $-\infty$. Write (F) for the page-one tail test applied to $Z$ in
+place of $W$, equivalently $\E (Z^+)^5<\infty$ and $u^5\PP(B>u)\to0$. The cap
 avoids charging a gain confined to one end as a gain along a
 path. Section~\ref{sec:ordered} will show why the gap between
 the two boundaries matters. The elementary evaluations below
@@ -37,7 +37,7 @@ included as specified by the visit convention, with continuous
 straight-join costs for positive durations.
 \begin{proposition}\label{prop:escape}
 For directed i.i.d.\ real pairs with \emph{any} joint law let
-$\hat\eta$ be an independent copy. Test (T) is exactly
+$\hat\eta$ be an independent copy. Test (F) is exactly
 \begin{equation}\label{pairtail}
  \begin{gathered}
  \E\max(0,\eta_0,\eta_1)^5<\infty,\qquad
@@ -48,7 +48,7 @@ $\hat\eta$ be an independent copy. Test (T) is exactly
 \end{equation}
 For a common reward up to two constants these are the positive
 fifth moment and $u^5\PP(\eta<-u)\to0$. For reversible edges
-(T) reduces to $u^5\PP(\min_{i\le4}\tau_i>u)\to0$ on independent
+(F) reduces to $u^5\PP(\min_{i\le4}\tau_i>u)\to0$ on independent
 copies. The isolated events of page two always pass.
 \end{proposition}
 
