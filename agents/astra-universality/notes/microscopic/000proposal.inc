@@ -7,11 +7,11 @@ On a planar network with one space coordinate and ordered time layers, update ea
  D_n(R)&=\{(x,t):|t|\le Rn,\ |x-vt|\le R n^{2/3}\}\,,\\
  p_{n,z}(\epsilon)&=\PP\{\|X_{n,z}\|_\infty>\epsilon n^{1/3}\}\,.
 \end{align*}
-Is the single condition
-\begin{equation}\tag{L}\label{Lindeberg}
+Is the vector version of \eqref{Lindeberg}, namely
+\[
                   \sum_{z\in D_n(R)}p_{n,z}(\epsilon)\longrightarrow0
                    \qquad (R,\epsilon>0)
-\end{equation}
+\]
 sufficient for locally uniform convergence in law of the centered scores to the directed landscape in deterministic units of time $n$, space $n^{2/3}$ and height $n^{1/3}$? Is it necessary under uniform negligibility $\max_{D_n(R)}p_{n,z}(\epsilon)\to0$?
 
 \medskip

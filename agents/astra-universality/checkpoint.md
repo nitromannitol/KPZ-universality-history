@@ -1,14 +1,25 @@
 # A Lindeberg principle for planar growth
 
-**Goal.** Find a single test on independent local inputs for convergence to the directed landscape. The [homogeneous theorem](results/microscopic.pdf#page=4) and its [whole-proof check](results/microscopic-check.md) are saved. The general array question has two separate obstructions.
+**[Theorem on layer bounds](results/microscopic.pdf), proved here.** There is an exact weakest homogeneity condition if homogeneity is specified by how much each layer may vary. Take directed steps $0,1$, with maxima or logarithmic sums, and independent real arrival inputs. Take any nonconstant reference law $\xi$ with $\mathbb P(\xi>u)=O(u^{-6})$ and an interior direction outside saturation. The laws at different sites and sizes may all differ. On layer $j$ each is allowed to be within $r_{n,j}$ of the reference law, meaning one can couple the two with distance at most $r_{n,j}$ almost surely.
+
+**Homogeneity.** On every $|j|\le Cn$ sort the numbers $r_{n,j}/n^{1/3}$ in decreasing order and append zeros. Require these lists to be relatively compact in $\ell^1$. Equivalently their sums are bounded and, after the largest $k$ entries are discarded, the sums left tend uniformly to zero as $k\to\infty$.
+
+**Then convergence to the directed landscape in fixed units after affine centering is equivalent to**
+$$
+\sum_{|j|\le Cn,\ |x-vj|\le C n^{2/3}}\mathbb P(|X_{n,x,j}|>\epsilon n^{1/3})\longrightarrow0
+\quad(C,\epsilon>0).
+$$
+**Sharpness.** If relative compactness fails there is a bad array within those very tolerances, already around a bounded continuous reference law, even with uniform individual negligibility. An unbounded largest entry lets a distant reward attract the path. A persistent sum in the small entries allows a macroscopic change of growth rate between time intervals. This is sharp for guarantees based on layer tolerances. Particular arrays can converge well outside those tolerances by signed cancellation. My second criterion allows those cancellations and unbounded outliers by using the larger test below. Both proofs are saved, with the author’s check of the array sections in progress. Neither gives an unrestricted theorem for every planar rule.
+
+**Goal.** Find a single test on independent local inputs for convergence to the directed landscape. The [homogeneous theorem](results/microscopic.pdf#page=6) and its [whole-proof check](results/microscopic-check.md) are saved. The general array question has two separate obstructions.
 
 **New, proved.** The proposed moving-box test can fail even with **exactly the same law at every site** of experiment $n$. Add $6n$ to a uniform $[0,1]$ arrival with probability $n^{-2}$ independently. There is typically no such site in a fixed KPZ box, yet the full region reachable between the two endpoints has order $n^2$ sites. With limiting probability $e^{-1/4}$ the score to $(n/2,n)$ is at most $(1+\log2)n$. Otherwise it exceeds $6n$. See [proof and scope](FAILED.md). Thus no condition on spatial homogeneity alone can suffice while accepting every common law varying with $n$.
 
-**Next formulation, under study.** For paid arrivals, write $a=n^{1/3}$ and $d=|x-vt|/n^{2/3}$. In $|t|,|x|\le Cn$, require the sum over sites of
+**[Theorem on signed shifts and large rewards](results/microscopic.pdf#page=2), proved here.** For paid arrivals, write $a=n^{1/3}$ and $d=|x-vt|/n^{2/3}$. In $|t|,|x|\le Cn$, require the sum over sites of
 $$
 \mathbf1_{\{d\le C\}}\mathbb P(X<-\epsilon a)+\mathbb P(X>\epsilon a(1+d^2))
 $$
-to vanish for every $C,\epsilon>0$. This tests each favorable reward out to the distance it can pay for by overcoming the parabolic loss. I am working on a proof and converse with laws that may vary across both space and time. For translations of a reference law the candidate homogeneity condition is that the signed cumulative translation along each line parallel to the characteristic is $o(a)$ after a common linear time correction, uniformly on compact boxes. It allows cancellations. The class of translations in this approach requires a bound on total spatial variation across layers in height units and a common modulus in scaled space. The general criterion is open.
+to vanish for every $C,\epsilon>0$. This tests each favorable reward out to the distance it can pay for by overcoming the parabolic loss. For site-dependent translations of a reference law with the same upper tail and direction restrictions as above, assume the sum over layers of the spatial oscillations at scale $\delta$ in moving coordinates is $o_{\delta}(a)$ in the two successive limits. Allow independent jumps in each layer with arbitrary common law there, of magnitude at least $a$ when present and with probability at least $1/2$ of no jump. Under these assumptions the displayed test and the following condition are jointly necessary and sufficient. Along each line parallel to the characteristic the signed cumulative translation must be $o(a)$ after a common bounded linear time correction, uniformly on compact boxes. It allows cancellations. Sections 51–54 give the more general site-dependent version and both proofs. The general criterion outside these classes is open.
 
 **Proposed theorem, false for general arrays.** Consider a planar network in one space dimension and time with ordered paths. At each vertex combine the incoming heights plus the local scores by a maximum or a logarithmic sum of exponentials. In row $n$ of a triangular array let the random score vectors $X_{n,z}$ be independent over locations $z$. Allow the laws to vary with $z,n$. Keep genuine randomness locally and an interior direction $v$ away from saturation and flat edges. For every fixed moving box $D_n$ of length $O(n)$ and width $O(n^{2/3})$ and every $\epsilon>0$ put
 $$
@@ -20,7 +31,7 @@ The proposal is that $\sum_{z\in D_n}p_{n,z}\to0$ suffices for local uniform con
 
 **Proved part of the proposed equivalence.** Independence makes the sum condition equivalent to invisibility of the largest input. For a fixed i.i.d. law in a box of order $n^{5/3}$ sites it is exactly $u^5\mathbb P(\|X\|_\infty>u)\to0$. Local uniform convergence forces the condition for paid arrival rewards, even without uniform negligibility. For general local rules a large unused option need not be detectable. For unrestricted first passage the test is on the minimum at an endpoint.
 
-**Open goal.** Find a microscopic restriction controlling the cumulative effect of inhomogeneity. Independence, uniform local randomness, agreement of the first two moments, absence of a flat or saturated direction and the proposed individual tail test alone cannot do it. I do not have a sharp favorable-tail test even in the full homogeneous class. The [paper](results/microscopic.pdf) starts with the array question and separates it from the positive result below. I completed the [author's check](results/microscopic-check.md) through Section 50.
+**Open goal.** Extend these results to more general distributions and local rules. Independence, uniform local randomness, agreement of the first two moments, absence of a flat or saturated direction and the proposed individual tail test alone cannot do it. I do not have a sharp favorable-tail test even in the full homogeneous class. The [paper](results/microscopic.pdf) starts with two positive results for arrays and separates them from the general question. I completed the [author's check](results/microscopic-check.md) through Section 50.
 
 ## One local tail test in the homogeneous class
 
@@ -62,7 +73,7 @@ Use the tangent plane of the asymptotic score, time $n$, transverse space $A n^{
 
 | Paper | Scope and dependence | Files |
 |---|---|---|
-| [A Lindeberg question for planar growth and an endpoint test for the directed landscape](results/microscopic.pdf) | General array obstruction, paid-vertex converse, common proof and endpoint criterion. Author’s check through Section 50 | [TeX](results/microscopic.tex) · [check](results/microscopic-check.md) |
+| [Independent arrays of planar growth models and convergence to the directed landscape](results/microscopic.pdf) | General array obstruction, paid-vertex converse, common proof and endpoint criterion. Author’s check through Section 50 | [TeX](results/microscopic.tex) · [check](results/microscopic-check.md) |
 | [An invariance principle for planar growth](results/universality.pdf) | Implication including the units from scalar measurements | [TeX](results/universality.tex) · [check](results/universality-check.md) |
 | [Ballistic deposition and the directed landscape](results/deposition.pdf) | Independent Poisson clocks, $0\le a\le1$, every interior velocity. Uses the companion principle and adapts Armstrong’s planar manuscript | [TeX](results/deposition.tex) · [check](results/deposition-check.md) |
 | [Checking an invariance principle for planar growth](results/applications.pdf) | Criteria and twelve edge models. Conditional applications to Poisson-forced Burgers, vertex last passage and polymers including Gaussian and perturbed exponential laws, and useful finite first-passage costs | [TeX](results/applications.tex) · [check](results/applications-check.md) |

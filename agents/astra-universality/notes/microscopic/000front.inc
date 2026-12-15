@@ -65,11 +65,11 @@
 \newcommand{\dual}{\mathrm{ind}}
 \newtheorem*{principal}{Theorem}
 \begin{document}
-\title[Planar growth and the directed landscape]{A Lindeberg question for planar growth\\and an endpoint test for the directed landscape}
+\title[Planar growth and the directed landscape]{Independent arrays of planar growth models\\and convergence to the directed landscape}
 \date{}
 \maketitle
 
-\noindent\textbf{Proved here.} We disprove the general array assertion, prove its converse for paid vertices and give a common positive theorem for homogeneous laws. The accompanying check is the author's own.
+\noindent\textbf{Proved here.} Two array criteria and a common theorem for homogeneous laws. The new array sections are under author review.
 
 \smallskip\noindent\textbf{Project inputs.} We use the companion arguments \citep{CLT,Apps,BD} with replacements here for their unverified inputs. We adapt ideas from \citet{AP,U,YV} and prove the estimates used from the project drafts.
 

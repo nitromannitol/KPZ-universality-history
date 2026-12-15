@@ -1,3 +1,4 @@
+\small\raggedright
 \begin{thebibliography}{99}
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.

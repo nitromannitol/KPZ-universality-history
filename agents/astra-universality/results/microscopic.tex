@@ -65,15 +65,79 @@
 \newcommand{\dual}{\mathrm{ind}}
 \newtheorem*{principal}{Theorem}
 \begin{document}
-\title[Planar growth and the directed landscape]{A Lindeberg question for planar growth\\and an endpoint test for the directed landscape}
+\title[Planar growth and the directed landscape]{Independent arrays of planar growth models\\and convergence to the directed landscape}
 \date{}
 \maketitle
 
-\noindent\textbf{Proved here.} We disprove the general array assertion, prove its converse for paid vertices and give a common positive theorem for homogeneous laws. The accompanying check is the author's own.
+\noindent\textbf{Proved here.} Two array criteria and a common theorem for homogeneous laws. The new array sections are under author review.
 
 \smallskip\noindent\textbf{Project inputs.} We use the companion arguments \citep{CLT,Apps,BD} with replacements here for their unverified inputs. We adapt ideas from \citet{AP,U,YV} and prove the estimates used from the project drafts.
 
 \smallskip\noindent\textbf{Independent checks.} No part of this paper has had an independent check.
+
+
+\section*{Independent arrays with a sharp bound on variation}
+
+Take steps $(0,1),(1,1)$ on $\Z^2$. Pay a real reward at each arrival. Use the largest sum along a path, or the logarithm of the sum over paths of the exponentials of their sums. Fix $0<v<1$ and put
+\[
+     a=n^{1/3},\qquad
+     D_n(C)=\{(x,j): |j|\le Cn,\ |x-vj|\le C a^2\}.
+\]
+
+\begin{principal}[Layer bounds]
+In experiment $n$ the $X_{n,x,j}$ are independent. Each can be coupled to a fixed nonconstant law $\xi$ within distance $r_{n,j}$ almost surely. Assume $\PP(\xi>u)=O(u^{-6})$ and for maxima exclude the percolation cone \eqref{badcone} of maximal rewards of $\xi$.
+
+For each $C>0$ arrange the numbers $r_{n,j}/a$, $|j|\le Cn$, in decreasing order, appending zeros. Suppose these lists form a relatively compact subset of $\ell^1$. Then the field converges in law locally uniformly to the directed landscape if and only if
+\begin{equation}\tag{L}\label{Lindeberg}
+             \sum_{(x,j)\in D_n(C)}\PP(|X_{n,x,j}|>\epsilon a)
+                        \longrightarrow0
+                     \qquad(C,\epsilon>0).
+\end{equation}
+
+The compactness condition is the weakest one on the layer bounds giving this guarantee for all choices of site laws. For \emph{every} array of bounds violating it, even around a fixed uniform law, some allowed choice satisfies \eqref{Lindeberg} and fails to converge under any bounded affine centering and fixed positive units.
+\end{principal}
+
+Use time $n$, moving space $A a^2$ and height $H a$, with the plane and multipliers of the fixed law under the test. The precise field convention is given in the homogeneous theorem below. For the converse any bounded coefficients, possibly depending on $n$, are allowed. For an i.i.d.\ law \eqref{Lindeberg} reads $u^5\PP(|\xi|>u)\to0$.
+
+Relative compactness here means bounded sums and uniformly small sums after deletion of the $k$ largest entries as $k\to\infty$. This includes arbitrary bounded changes on $o(a)$ layers. The next theorem gives an exact test for signed changes beyond these bounds. The favorable tail restriction on the fixed law remains a limitation in both theorems.
+\clearpage
+
+
+\section*{A criterion for independent arrays}
+
+Consider paths on $\Z^2$ with steps $(0,1),(1,1)$. Pay a real reward at each arrival. Use the maximum total reward or the log of the sum of exponentials of total rewards. Write $a=n^{1/3}$, $u=(x-vj)/a^2$ at site $(x,j)$ and $0<v<1$.
+
+\begin{principal}[Signed shifts and large rewards]
+Take independent inputs of laws
+\[
+               X_{n,x,j}\ \law\ \xi+b_{n,j}(u)+J_{n,j}
+\]
+with independent summands. The notation specifies a fresh draw at \emph{each site}. Take any fixed nonconstant law $\xi$ with $\PP(\xi>y)=O(y^{-6})$. Exclude the percolation cone \eqref{badcone} for maxima. The law of $J_{n,j}$ may vary arbitrarily on $\{0\}\cup\{|y|\ge a\}$ with mass at least $1/2$ at zero.
+
+For the deterministic shifts $b_j=b_{n,j}$ require just a spatial modulus, for each $C>0$,
+\begin{equation}\tag{S}\label{spatialmod}
+  \lim_{\delta\downarrow0}\limsup_n
+  \frac1a\sum_{|j|\le Cn}\sup_{|u-w|\le\delta}
+                   |b_j(u)-b_j(w)|=0 .
+\end{equation}
+The field converges locally uniformly in law to the directed landscape in fixed KPZ units after subtraction of a plane with bounded coefficients if and only if the following hold for all $C,\epsilon>0$.
+\begin{enumerate}
+\item For some bounded real sequence $c_n$ the cumulative shifts satisfy
+\begin{equation}\tag{H}\label{homarray}
+ \sup_{\substack{-Cn\le l<k\le Cn\\ |u|\le C}}
+          \left|\sum_{l<j\le k}(b_j(u)-c_n)\right|=o(a).
+\end{equation}
+\item No individual input can give a visible change, counting favorable inputs out to the distance their value can pay for.
+\begin{equation}\tag{L$^*$}\label{arraycount}
+ \sum_{|x|,|j|\le Cn}
+ \left[\ind_{\{|u|\le C\}}\PP(X_{n,x,j}<-\epsilon a)
+       +\PP(X_{n,x,j}>\epsilon a(1+u^2))\right]\longrightarrow0 .
+\end{equation}
+\end{enumerate}
+Use the units of the fixed law and add $c_n$ to its growth rate.
+\end{principal}
+Here $J_{n,j}$ has the same law at every station in layer $j$. Sections~\ref{sec:array}--\ref{sec:signed} also allow the law of the large rewards to depend on the station. We prove the theorem on layer bounds in Section~\ref{sec:layers}.
+\clearpage
 
 
 \section*{A Lindeberg question}
@@ -84,11 +148,11 @@ On a planar network with one space coordinate and ordered time layers, update ea
  D_n(R)&=\{(x,t):|t|\le Rn,\ |x-vt|\le R n^{2/3}\}\,,\\
  p_{n,z}(\epsilon)&=\PP\{\|X_{n,z}\|_\infty>\epsilon n^{1/3}\}\,.
 \end{align*}
-Is the single condition
-\begin{equation}\tag{L}\label{Lindeberg}
+Is the vector version of \eqref{Lindeberg}, namely
+\[
                   \sum_{z\in D_n(R)}p_{n,z}(\epsilon)\longrightarrow0
                    \qquad (R,\epsilon>0)
-\end{equation}
+\]
 sufficient for locally uniform convergence in law of the centered scores to the directed landscape in deterministic units of time $n$, space $n^{2/3}$ and height $n^{1/3}$? Is it necessary under uniform negligibility $\max_{D_n(R)}p_{n,z}(\epsilon)\to0$?
 
 \medskip
@@ -135,7 +199,7 @@ Indeed the mean of a score at fixed duration is concave in the integer displacem
 
 Over the first $l$ steps there is a path ending at $l/2$ with score at least $7l/2$ with probability tending to one. At even times use the middle site, and in each intervening odd row take the better of the two special sites by $Y$. These choices are feasible in every two-step interval. The selected odd $Y$ has mean $8$, the even one mean zero and each selected $W$ mean zero. Apply the law of large numbers to the independent two-step rewards.
 
-In contrast, a path using at most $l/16$ special sites earns at most $(5/4+16/16)l$ up to time $l$. There are at most $2^l$ prefixes. Including their continuations, even the logarithm of their summed weights in the sum rule is at most
+A path using at most $l/16$ special sites earns at most $(5/4+16/16)l$ up to time $l$. There are at most $2^l$ prefixes. Including their continuations, even the logarithm of their summed weights in the sum rule is at most
 \[
           F_{l/2}+(9/4+\log 2+1/4)l < F_{l/2}+13l/4
 \]
@@ -153,7 +217,7 @@ $\|g(\cdot-d_n)-g\|_2\le d_n\|g'\|_2$ by integration. For $k\le2l$ copies the in
 The proposed theorem gives identical eligibility to the ordinary i.i.d.\ array and the changed array. The former has the limit by the theorem below, and even its first two moments at each input agree with those in the latter. A replacement by Gaussians with matching means and variances would lead to the very same Gaussian array. No estimate which makes the total replacement error vanish from these hypotheses can hold, even allowing separate deterministic centerings and fixed positive height units. The calculation exhibits the reason. Over just $l$ layers the score is sensitive to a simultaneous shift on $O(l)$ sites by order $l$ times that shift. The single-input tail condition gives no control of this cumulative sensitivity. This objection does not rule out replacements with extra control of the spatial distribution of the laws.
 
 \step{Why the converse needs a visible input}
-For a planar network allowing parallel steps, replace every incoming step of the ordinary law at $z$ by two copies. With independent $J_z$ equal to $n$ with probability $1/n$ and $1$ otherwise, give them the scores $\eta_z$ and $\eta_z-J_z$ for maxima. For sums subtract $\log(1+e^{-J_z})$ from both. Aggregation gives exactly the original kernel in both cases. The local vectors are independent over vertices and uniformly negligible in single-site probability. Their tail sum in \eqref{Lindeberg} grows as $n^{2/3}$, although the field converges by the next theorem. Thus a converse for arbitrary local vectors must identify what the update actually measures. An example without parallel edges is the first-passage rule below, where all the choices out of a vertex must be expensive.
+For a planar network allowing parallel steps, replace every incoming step of the ordinary law at $z$ by two copies. With independent $J_z$ equal to $n$ with probability $1/n$ and $1$ otherwise, give them the scores $\eta_z$ and $\eta_z-J_z$ for maxima. For sums subtract $\log(1+e^{-J_z})$ from both. Aggregation gives exactly the original kernel in both cases. The local vectors are independent over vertices and uniformly negligible in single-site probability. Their tail sum in \eqref{Lindeberg} grows as $n^{2/3}$, although the field converges by the homogeneous theorem below. Thus a converse for arbitrary local vectors must identify what the update actually measures. An example without parallel edges is the first-passage rule below, where all the choices out of a vertex must be expensive.
 \clearpage
 \noindent\textsc{Homogeneous inputs.} For a fixed law the following statement uses one test at the adverse endpoint. The favorable bound in the first rule is a sufficient restriction. Its sharp replacement is open here.
 
@@ -5484,6 +5548,334 @@ For small $h>0$ take $t=\lceil (2(C''+1)/h)^3\rceil$ to obtain $q(h)\ge c h^2$. 
 Openness follows from Proposition~\ref{extendroom} and local inversion using \eqref{curvp}. On any compact interval of admissible labels let $v(m)$ denote the contact. It is continuous by the closed contact graph and increasing by the supporting inequalities. For $1<\sigma<r-4$, failure of item 1 implies that at infinitely many $h=2^{-i}$ the symmetric pressure difference at distance $2h$ is less than $h^{1+\sigma}$. This difference is at least $h(v(m+h)-v(m-h))$ by the supporting inequalities. Hence each failing $m$ lies infinitely often in a dyadic interval of length $h$ whose image has length at most $h^\sigma$. On each compact interval only $O(1/h)$ intervals are needed at that scale. The sum over all large $i$ of the $d$-th powers of the image lengths is finite for $\sigma d>1$. Cover by countably many compact intervals in the open label range and increase $\sigma$ to $r-4$ to conclude.
 \end{proof}
 
+
+\section{The array criterion}\label{sec:array}
+
+We prove the assertion at the front and allow further changes of the individual laws. We explain first two decisions in its formulation. Throughout these sections $a=n^{1/3}$ and
+\[
+              u_z=(x-vj)/a^2,\qquad z=(x,j),\qquad
+              D_n(C)=\{z: |j|\le Cn,\ |u_z|\le C\}.
+\]
+Take the field as in the homogeneous theorem, with a time coefficient $b^{\,0}_n$ and a spatial coefficient $d^{\,0}_n$ allowed to depend on $n$, both bounded. We keep $v$ fixed throughout. When we use the \emph{preliminary units}, take $A=H=1$ there. Thus the target with general fixed multipliers $A,H>0$ reads $H\DL(x/A,s;y/A,t)$ in preliminary units.
+
+\step{How far to test}
+At distance $r$ in the $u$ coordinate a detour of duration of order $n$ has deterministic loss of order $a r^2$. An input of size $y>a$ must therefore be tested out to distance of order $\sqrt{y/a}$. This can be much larger than a fixed window. For example, add $6n$ to a uniform $[0,1]$ reward independently with probability $n^{-2}$ at each site. These laws are identical throughout each experiment and \eqref{Lindeberg} holds. For even $n$, between $(0,0)$ and $(n/2,n)$ the set of possible paid sites has size $(1+n/2)^2-1$, by counting the two kinds of step. With probability tending to $e^{-1/4}$ none has the addition and the score is at most $(1+\log 2)n$. Otherwise it is at least $6n$. Thus no deterministic centering gives tightness. No condition comparing the laws at different sites of the same experiment that accepts all constant arrays can repair this example.
+
+\step{What homogeneity means here}
+A change constant on a time layer adds exactly that amount to any score crossing the layer, for either operation. Thus one must allow cancellation of successive changes. The question is whether cancellation on straight lines still works when a path can change station to profit by the changes. The spatial modulus in the statement will let us compare a path on each short time interval to a single line. The proof of necessity also uses short intervals, in the opposite order of limits. We take $n$ to infinity before summing errors over a partition and refining it.
+
+\subsection{More general individual laws}
+
+Here are precise allowances in the proof. Set $j$-th layer shifts $b_j(u)$ as in the statement. At each site sample a coupling of $\xi_z$ with a real error $E_z$, independently over sites. The $\xi_z$ have the fixed law $\xi$. Independently of all these pairs sample independent real $J_z$ with $J_z=0$ or $|J_z|\ge a$, requiring $\PP(J_z=0)$ bounded below by a positive constant on each $D_n(C)$. Use
+\begin{equation}\label{sitecouple}
+                    X_{n,z}=\xi_z+b_j(u_z)+E_z+J_z\,.
+\end{equation}
+For the shifts one can weaken \eqref{spatialmod}. Take the supremum there over $|u|,|w|\le C$ only and assume, writing $V_j(R)=\sup_{|u|\le R}|b_j(u)-b_j(0)|$, that
+\begin{equation}\label{subquadratic}
+ \lim_{R_0\to\infty}\limsup_n\sup_{R_0\le R\le C a}
+      \frac1{a R^2}\sum_{|j|\le Cn} V_j(R)=0 .
+\end{equation}
+Indeed \eqref{spatialmod} gives a bound $O_C(a(1+R))$ for the numerator sum by subdivision at any fixed sufficiently small mesh. With just the local modulus this sum is still $O_{C,R}(a)$ for each fixed $R$.
+
+For \eqref{sitecouple} all that is required is existence of these couplings of the individual laws. They may change with $z$ and $n$. We use the conventions
+\[
+ B_n(C)=\{(x,j):|x|,|j|\le C n\},\qquad
+ q_z=\PP(J_z<0).
+\]
+For every fixed $C\ge1$ impose the following conditions.
+\begin{enumerate}
+\item For deterministic bounds $e_z\ge0$,
+\begin{equation}\label{thinerror}
+ \sum_{z\in B_n(C)}\PP(|E_z|>e_z)=o(1),\qquad
+     \sup_{\pi\subset B_n(C)}\sum_{z\in\pi}e_z=o(a).
+\end{equation}
+Use all directed paths in the box, including singletons.
+\item For every $y\ge a$ put $r=\sqrt{y/a}$ and $p_z=\PP(y\le J_z<2y)$. Require uniformly
+\begin{equation}\label{bandcompare}
+   \sum_{z\in B_n(C),\, |u_z|>r}\frac{r^2}{u_z^2}p_z
+              \le C'\sum_{z\in B_n(C'),\, |u_z|\le r}p_z
+\end{equation}
+for a fixed $C'\ge C$ depending on $C$. It suffices to use $y=2^i a$, $i=0,1,\ldots$.
+\item Whenever the sum in \eqref{Lindeberg} tends to zero on every fixed box, assume
+\begin{equation}\label{clearway}
+              \liminf_n\inf_{\pi\subset B_n(C)}\prod_{z\in\pi}(1-q_z)>0.
+\end{equation}
+\end{enumerate}
+The conclusions are unchanged. Only sufficiency uses \eqref{bandcompare}. Only necessity uses \eqref{clearway}. For the laws at the front, \eqref{thinerror} holds with zero error. For \eqref{bandcompare}, at each $j$ there are at most $C_1 a^2 2^k r$ sites at distances between $2^k r$ and $2^{k+1}r$. The estimate follows by summing $2^{-k}$, since the inner sum can use the $c a^2 r$ sites at distance at most $r$, enlarging the box by a fixed factor. If the outer sum is nonzero then $r\le 2Ca$. We verify \eqref{clearway} below.
+
+
+\subsection{Separating the tests}
+
+Write
+\[
+       \mathcal T_n(C,\epsilon)=
+       \sum_{z\in B_n(C)}
+           \PP\{J_z>\epsilon a(1+u_z^2)\}.
+\]
+In the setting of \eqref{sitecouple} and \eqref{thinerror}, condition \eqref{arraycount} is equivalent to
+\begin{align}
+ y^5\PP(\xi^- >y)&\longrightarrow0,\label{basetest}\\
+ \sum_{z\in D_n(C)}\PP(J_z\ne0)&\longrightarrow0,\label{nearjump}\\
+             \mathcal T_n(C,\epsilon)&\longrightarrow0\label{farjump}
+\end{align}
+for all fixed $C,\epsilon>0$. Indeed even \eqref{Lindeberg} alone implies \eqref{nearjump}. First, uniformly for $z\in D_n(C)$, $b_j(u_z)=o(a)$. Otherwise at a violating site take $J_z=0$, $|\xi_z|$ at most a large fixed constant and $|E_z|\le e_z$. This has probability bounded away from zero, contrary to \eqref{Lindeberg}. Thus $b_j(0)=o(a)$ uniformly as well, by rounding to a grid position and using the local spatial modulus. On $J_z\ne0$ and $|\xi_z|\le a/4$, $|X_{n,z}|>a/2$ for large $n$, outside the exceptional events of \eqref{thinerror}. By independence the first two events have intersection probability at least $\PP(J_z\ne0)/2$. Here $D_n(C)\subset B_n(2C)$ for $C\ge1$ and large $n$. The triangle inequality on this box and the fixed-law equivalence following \eqref{Lindeberg} give \eqref{basetest}. When the $J_z$ have common law on each layer, \eqref{nearjump} implies even $\sum_{|j|\le Cn}\PP(J_{n,j}\ne0)=o(a^{-2})$, proving \eqref{clearway}.
+
+Over $B_n(C)$ we now have $\sup_z|b_j(u_z)|/(a(1+u_z^2))\to0$, by using \eqref{subquadratic} with $R=|u_z|$ off any large fixed window. For \eqref{farjump} use the same independence argument on the event $|\xi_z|\le\epsilon a/4$ and halve $\epsilon$ in \eqref{arraycount}. Conversely the only remaining contribution to \eqref{arraycount} outside compact moving windows comes from the positive tail of $\xi$. Its sum even over all stations with $|j|\le Cn$ is at most
+\[
+           C_{\epsilon,C} n a^2 a^{-6}=o(1)
+\]
+by summing $(1+u_z^2)^{-6}$. On the compact windows use \eqref{basetest} and \eqref{nearjump}. These arguments use $\max_{z\in B_n(C)}e_z=o(a)$, a consequence of \eqref{thinerror}.
+
+In particular for any fixed law of the inputs on the lattice, with no prior tail assumption, \eqref{arraycount} is precisely the weak fifth-power test
+\[
+                        y^5\PP(|X|>y)\longrightarrow0 .
+\]
+For sufficiency use the last summation with exponent five and a vanishing prefactor. For necessity restrict to the inner box.
+If the input law is common on each layer but can change with $n,j$, the positive part of \eqref{arraycount} is equivalent to
+\begin{equation}\label{halfpower}
+ a^2 \sum_{|j|\le Cn}\E\left[
+    \ind_{\{X_{n,0,j}>\epsilon a\}}
+       \min\left(a,\sqrt{X_{n,0,j}^+/a}\right)\right]\longrightarrow0
+                \qquad(C,\epsilon>0).
+\end{equation}
+To see this, at any given value $y>\epsilon a$ the number of stations satisfying $y>\epsilon a(1+u_z^2)$ in the box is at most $C_{\epsilon,C}a^2\min(a,\sqrt{y/a})$. Replacing $\epsilon$ by $\epsilon/2$ and $C$ by $2C+2$ in the test, the reverse bound with a positive constant holds as well. Integrate using the common law on that layer. The negative term uses just $a^2$ times the sum of the corresponding probabilities.
+
+\begin{lemma}\label{smallexcess}
+Under \eqref{bandcompare} and \eqref{farjump}, for every fixed $C$,
+\begin{equation}\label{jumpbudget}
+       \sum_{z\in B_n(C)}\frac{J_z^+}{a(1+u_z^2)}
+                              \pto 0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Truncate each summand at one. On $y\le J_z<2y$, $y=2^i a$, its expectation is at most $p_z$ on $|u_z|\le r$ and $2p_z r^2/u_z^2$ outside. Sum \eqref{bandcompare} over $i$. On the inner set $J_z\ge a r^2\ge a(1+u_z^2)/2$, and the mark bands are disjoint. Thus the sum of the truncated expectations is at most $(1+2C')\mathcal T_n(C',1/3)$. The probability of any truncation and the truncated sum both tend to zero.
+\end{proof}
+
+
+\section{Paths in a moving window}\label{sec:escape}
+
+In preliminary units take a fixed compact set of endpoints with the time gap bounded away from zero. Equivalently we can take all grid pairs satisfying
+\[
+ |u_z|,|u_{z'}|\le C,\qquad |j|,|j'|\le Cn,\qquad j'-j\ge n/C .
+\]
+Use $C>1$. Every possible path lies in $B_n(C_1)$ for a fixed $C_1$. We use the centered aggregate of a family of paths with specified endpoints, with value $-\infty$ on the empty set. The logarithmic aggregate of a union of $k$ families is at most the largest aggregate plus $\log k$. We use this also as an upper bound for maxima.
+
+\subsection{A consequence of convergence}
+
+\begin{lemma}\label{escapeconverse}
+For any real arrival array with the field limit in the array theorem, and any $M<\infty$, the probability that some grid pair as above has paths leaving $|u|\le R$ with centered aggregate above $-Ma$ tends to zero as $n\to\infty$ and then $R\to\infty$, in the sense of an upper limit. In particular with arbitrarily high probability restricting to this window changes no maximum, and changes each logarithmic sum by at most $e^{-a}$ for sufficiently large $n$ and fixed sufficiently large $R$.
+\end{lemma}
+\begin{proof}
+Take two extra grid points on the moving axis by rounding, at times nearest to $-(C+2)n$ and $(C+2)n$. Write $P,Q$ for them. The centered scores $K(P,z)$ and $K(z',Q)$ are bounded below by $-La$ simultaneously except with arbitrarily small probability for large fixed $L$, by tightness. The same holds for all the original pairs.
+
+At first exit a path visits a vertex $w$ with $R<|u_w|\le R+1/a^2$. Its contribution, aggregated with those having the same exit for this pair, is at most
+\[
+               K(P,w)+K(w,Q)-K(P,z)-K(z',Q).
+\]
+Indeed append arbitrary paths over the two extra intervals, and cut at $w$. The affine centering cancels exactly. In a logarithmic sum the appendings multiply the partition function and count distinct paths since the cuts are fixed. The possible exit vertices cost only $O(\log n)$ in the logarithm. At each fixed $R$ the two upper scores involve only compact sets away from equal times. By convergence and continuity their normalized sum is bounded above in the limit by the supremum of the corresponding landscape sum over $|u_w|=R$ and the compact time interval. Formally use the closed event inequality with $R\le |u_w|\le R+1$ and slightly enlarged time intervals. This upper bound tends to $-\infty$ almost surely as $R$ grows, by the parabolic bound of \citet[Corollary 10.7]{DOV}. Thus the asserted probability tends to zero. Taking $M>L+2$ proves also the restriction assertion, since a proportion at most $e^{-2a}$ can be discarded.
+\end{proof}
+
+This argument uses no estimate on scores at a time gap tending to zero. A split at first exit without the two extensions would require just such an estimate.
+
+\begin{corollary}\label{tinyescape}
+Under the same convergence assumption, take any one grid pair in a fixed bounded moving window of duration in $[\delta n/2,\delta n]$ and with moving positions tending to a common $u$, allowing the same varying $u$ at both ends up to $o(1)$. For fixed $\rho>0$, restricting to moving distance at most $\rho$ from $u$ changes the normalized score by at most $e^{-a}$ except with upper limiting probability at most $C_{m,\rho}\delta^m$ for every $m>0$. The upper limit is in $n$ at each fixed small $\delta$, uniformly over the indicated deterministic choices.
+\end{corollary}
+\begin{proof}
+Extend the two faces as in the lemma, now by $\lfloor\delta n\rfloor$ layers each and at moving positions nearest $u$. The endpoints, times and scaled duration have convergent subsequences at fixed $\delta$. On such a subsequence each of the two exit scores, in the limit in preliminary units, has a parabolic term at most $-c\rho^2/\delta$ uniformly over possible exit times. For either join and for the whole pair the limiting parabolic term is zero. By \citet[Corollary 10.7]{DOV} the remaining terms are bounded by $Z C\delta^{1/3}(1+|\log\delta|)^2$ simultaneously, where $Z$ has all positive moments. Thus outside an event of probability $O_{m,\rho}(\delta^m)$ there is a gap greater than four for small enough $\delta$. Use the closed event inequality as before, leaving a gap of two, then absorb the entropy of the possible exit vertices. This proves the assertion also for moving choices, by subsequences. Constants may depend on the fixed window and the units.
+\end{proof}
+
+\subsection{Bounds for the fixed law}
+
+Assume \eqref{basetest}. Use the basic scores of $\xi$ centered at $b=f(v), d=f'(v)$ and call them $K^0$. Thus $m=-d$. The homogeneous theorem applies. In fact \eqref{tailpower} holds with $r=6$ and $4<p<5$. We use the results of Sections~\ref{sec:powerlaw}--\ref{sec:powerfield}, in particular the uniform quadratic expansion and the bounds in a neighborhood of this label. They give the following estimates.
+\begin{lemma}\label{paydistance}
+With the grid pairs above the following hold.
+\begin{enumerate}
+\item There is $c_C>0$ such that, except with arbitrarily small upper limiting probability as $R_0\to\infty$, simultaneously for all dyadic $R\ge R_0$, paths reaching $|u|\ge R$ have centered aggregate at most $-c_C a R^2$ at every pair.
+\item For fixed $M>0,\rho>0$ the aggregate of paths having two positions at most $\delta n$ time steps apart and at distance at least $\rho$ in moving coordinates is at most $-Ma$ at all pairs, with upper limiting failure probability tending to zero as $\delta\downarrow0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\step{Excursions over the whole duration}
+For $R>2C+2$ and $R\le C_2 a$, split at a first visit with $|u|\ge R$. Distances larger than $C_2 a$ are impossible for large fixed $C_2$ by bounded steps. At a positive visit tilt the prefix by $z=\kappa R/a$ with small fixed $\kappa>0$, and at a negative visit use $z=-\kappa R/a$. Uniformly for these changes the new label stays in the enlarged regular interval. Its velocity differs from $v$ by at most $C_3|z|$. Returning to the original label subtracts at least
+\[
+        |z|(R-C)a^2-C_4 n z^2\ \ge c_C a R^2
+\]
+by \eqref{qdef}, \eqref{curvp} and small enough $\kappa$. The starting interval over the possible times is covered at this tilt by at most $C_5(1+R)$ intervals of width $W_{\lceil 3Cn\rceil}$ at the new label. Indeed the shift of the frame is at most $C_6 R a^2$ and all widths are comparable to $a^2$. Use the upper estimate \eqref{chargepower} for all prefixes, at an allowance of a small fixed fraction of $c_C aR^2$. Use it at the original label for suffixes at their terminal ends. The combined probability of failure at $R$ is at most
+\[
+              C_7(1+R)\big(e^{-c_7 R^2}+n^{-\chi}R^{-6}\big).
+\]
+If needed reduce the exponent $\chi$ by a fixed factor. These bounds sum over dyadic $R\ge R_0$, and $O(\log n)$ for the cut is absorbed on decreasing $c_C$. Empty prefixes or suffixes have zero score.
+
+\step{Short movements}
+For item 2 first exclude large excursions at level $-(M+1)a$ by item 1, leaving room to combine the two path families. On the remaining fixed window cover time by overlapping slabs of length $\lceil 3\delta n\rceil$ so that every interval in question lies in at least one. Cover the moving positions by intervals of width comparable to $(\delta n)^{2/3}$. This takes $O_{R_0,C}(\delta^{-5/3})$ tests. On a piece with the two given positions, the diameter penalty in \eqref{chargepower} in units of $(\delta n)^{1/3}$ is at least $c\rho\delta^{-2/3}$. Thus in units of $a$ the upper bound is $-c'\rho\delta^{-1/3}$, except with upper limiting probability at most
+\[
+             C_{R_0,C}\delta^{-5/3}\exp(-c'\rho\delta^{-2/3}) .
+\]
+Here the polynomial tail term vanishes first at each fixed $\delta$. The two complementary pieces have normalized upper bounds tight from above by the same estimate at the whole duration with one end specified in its window. A union over the positions and times of the cuts costs $O(\log n)$ in the logarithm. This proves item 2.
+\end{proof}
+
+
+\section{The individual tail test}\label{sec:jump}
+
+Set $b_j^*=b_j(0)$ and write $G^0,G^b,G^X$ for the uncentered aggregates in the fixed law, with the shifts added, and with all changes in \eqref{sitecouple}, respectively. From $G^b$ on a layer interval $(l,k]$ subtract the sum of the $b_j^*$ there. Relative to $G^0$ the remaining change on a path in $|u|\le R$ has absolute value at most
+\begin{equation}\label{sumshiftvar}
+                      \sum_{l<j\le k} V_j(R).
+\end{equation}
+This comparison applies to the aggregate on any family restricted to that window.
+
+\begin{proposition}\label{jumps}
+Under the assumptions of Section~\ref{sec:array}, if \eqref{arraycount} holds, then, uniformly on compact sets of grid pairs,
+\begin{equation}\label{compactagree}
+                          (G^X-G^b)/a\pto0 .
+\end{equation}
+Conversely if the field of $X$ has the asserted limit under any of the indicated centerings and units, then \eqref{arraycount} and \eqref{compactagree} hold.
+\end{proposition}
+\begin{proof}
+The errors $E_z$ can be omitted throughout the argument. By \eqref{thinerror} and the deterministic speed bound they change all the relevant scores by $o(a)$ with probability tending to one, including all restrictions to specified families. The same is true with any fixed enlargement of the time and space box.
+
+\step{Sufficiency}
+We have \eqref{basetest}--\eqref{farjump}. Subtract the plane for the fixed law and the sum of the $b_j^*$ over each interval. On compact moving windows there are no jumps with probability tending to one by \eqref{nearjump}. By Lemma~\ref{paydistance} and the basic homogeneous limit, restricting the fixed-law problem to a sufficiently large fixed window leaves the aggregate at least $-La$ with arbitrarily high probability for suitable $L$. Thus by \eqref{sumshiftvar}, the shifted field restricted to that window has the same lower bound with a larger fixed constant. On this window the full problem has this lower bound too, by \eqref{nearjump}.
+
+For all large dyadic $R$, paths of maximal absolute moving position in $[R,2R)$ have aggregate in the shifted field at most $-c_C a R^2/2$ with arbitrarily high probability simultaneously. Indeed use Lemma~\ref{paydistance} and absorb \eqref{sumshiftvar} at $2R$ by \eqref{subquadratic}, enlarging the box constant there to cover all possible radii. By \eqref{jumpbudget} the additional gain in the full field is at most $o_{\PP}(1)a(1+4R^2)$ simultaneously. Both fields can therefore discard all paths leaving a second sufficiently large fixed window at a loss of $o(a)$ by geometric summation, choosing its size after the lower bound. Inside this window use \eqref{nearjump} again. This proves \eqref{compactagree}.
+
+\step{Necessity inside fixed windows}
+Suppose the limit holds. The paid-vertex recursion in the answer to the first question gives \eqref{Lindeberg}, and therefore \eqref{basetest} and \eqref{nearjump}. By Lemma~\ref{escapeconverse}, the full and restricted scores agree up to $o_{\PP}(a)$ in the two limits there. With fixed radius there are no jumps inside with probability tending to one. The identical restriction of $G^b$ can be undone by Lemma~\ref{paydistance} as above without using \eqref{jumpbudget}. This proves \eqref{compactagree} already. In particular, by using \eqref{sumshiftvar} on a sufficiently large fixed window, for any one fixed pair of limiting arguments the full score minus the fixed-law plane and the sum of $b_j^*$ is tight in units of $a$, independently of the centering used for the assumed limit.
+
+\step{Necessity outside fixed windows}
+Suppose now that \eqref{farjump} fails along a subsequence for $C,\epsilon$ fixed. By \eqref{nearjump} and independence, there are $R_n\to\infty$ and $p>0$ such that with probability at least $p$ there is a site $z=(x,j)\in B_n(C)$ satisfying
+\[
+               |u_z|\ge R_n,\qquad J_z>\epsilon a(1+u_z^2).
+\]
+Indeed remove each fixed inner window in turn, using $1-\prod(1-p_i)\ge1-\exp(-\sum p_i)$. We keep all these tests, writing $I_z$ for the event at the individual site and $\mu=\sum_z\PP(I_z)\ge p$.
+
+Take the endpoints at times $\pm Tn$ at stations nearest to $\pm v Tn$ with $T$ a sufficiently large fixed integer. Both chords through $z$ have velocities in the regular neighborhood of $v$. Indeed their deviations are at most $(a^2|u_z|+1)/((T-C)n)$ and $|u_z|\le 2Ca$. In the fixed law the centered aggregate through this site is bounded below by
+\begin{equation}\label{detourfar}
+           -C_2 a(1+u_z^2)/(T-C)-O_{\PP,T}(a)
+\end{equation}
+uniformly in a deterministic $z$ conditional just on $I_z$, which leaves the fixed-law array fresh. For each chord take the tangent at its actual velocity, using the uniform limit on deterministic pairs in Theorem~\ref{powerresult}. The change back costs at most the squared moving displacement divided by duration times an absolute constant, by the local bound on $|f''|$. We may require each of the two paths to stay within $|u_z|$ in moving units of the straight line between its ends. In the frame of each actual velocity, translate to start at zero and apply Lemma~\ref{escapeconverse} to the fixed law. Its assertion holds uniformly for these pairs by the same proof, or by taking subsequences of the velocities and durations and using the uniform field limit on the regular neighborhood. Since $|u_z|\ge R_n\to\infty$, this restriction does not affect \eqref{detourfar}. Composition at $z$ counts its arrival just once. In particular $C_2$ is independent of large $T$.
+
+For each fixed $z$, conditional on $I_z$ and on the fixed-law data, a fixed path through $z$ has probability at least $p_T>0$ of avoiding all negative jumps, by \eqref{clearway} in a larger box. For maxima take a fixed choice of optimizer through $z$ within the indicated tubes in the fixed law. For sums the expected surviving fraction of the corresponding partition function is at least $p_T$, so with probability at least $p_T/2$ at least $p_T/2$ survives. In either case impose this survival test and \eqref{detourfar} with a fixed error constant, the latter chosen so that its conditional probability given $I_z$ is at least half.
+
+The number $N$ of sites passing all three tests has $\E N\ge p_T\mu/4$ and $\E N^2\le\mu+\mu^2$, the latter by dropping all requirements except the independent $I_z$. Cauchy--Schwarz gives $\PP(N>0)\ge c_{p,T}>0$. No estimates for an optimizer chosen after observing the field of jumps are needed.
+
+Thus after subtracting also the sum of $b_j^*$, we can add at least $J_z-o(a u_z^2)+\log(p_T/2)$ to \eqref{detourfar} for the full score. Indeed use \eqref{sumshiftvar} at $2|u_z|+2$ and \eqref{subquadratic} for each fixed $T$. Choose $T$ with $C_2/(T-C)<\epsilon/2$ before taking the limit. With probability bounded away from zero the centered score divided by $a$ then exceeds every fixed constant as $n\to\infty$. This contradicts the tightness just obtained and proves the proposition.
+\end{proof}
+
+
+\section{Signed sums of the shifts}\label{sec:signed}
+
+For an interval $I=(l,k]$ of layers and a number $u$ define
+\[
+  B(I,u)=a^{-1}\sum_{j\in I}(b_j(u)-c_n),\quad
+  \Omega(I,\rho)=a^{-1}\sum_{j\in I}
+        \sup_{\substack{|w|,|w'|\le C'\\ |w-w'|\le\rho}}
+                    |b_j(w)-b_j(w')|.
+\]
+Here $C'$ is a fixed enlargement, chosen as needed. In \eqref{homarray} one may use real or integer endpoints, with the same meaning for the sum. The bounds in the theorem apply on every fixed enlargement.
+
+\begin{proposition}\label{signedlaw}
+Assume \eqref{basetest}. For $G^b$, the field convergence of the array criterion holds exactly under \eqref{homarray}. More precisely if it holds using a plane with bounded coefficients $b^{\,0}_n,d^{\,0}_n$ and fixed positive multipliers $A',H'$, then
+\[
+  c_n=b^{\,0}_n-f(v)\ \text{ works in \eqref{homarray}},\qquad
+       a(d^{\,0}_n-f'(v))\to0,\quad A'=A,\quad H'=H,
+\]
+where $A,H$ are those for the fixed law.
+\end{proposition}
+
+\begin{proof}
+\step{Sufficiency}
+Take the fixed-law plane with $c_n$ added to its time coefficient. We prove convergence of the difference from the normalized fixed-law score to zero in probability uniformly over each compact family of grid pairs. First restrict to paths in $|u|\le R$, with $R$ fixed and large. This costs $o(1)$ in both normalized scores with arbitrarily high probability by the restriction argument in Proposition~\ref{jumps} with no jumps, since $B(I,0)=o(1)$. Within this window the absolute gain over the fixed law in units of $a$ is at most $o(1)+L_{C,R}$, for some fixed $L_{C,R}$, by \eqref{sumshiftvar}. For any fixed $\rho>0$ use item 2 of Lemma~\ref{paydistance} with sufficiently small $\delta$. We may keep just the paths whose positions within $\delta n$ time steps always differ by less than $\rho$ in moving coordinates. Indeed take $M$ greater than twice $L_{C,R}$ plus four and a high-probability lower loss bound for the restricted fixed-law score. This gives the assertion for both aggregations.
+
+Divide the layers of each remaining path into at most $2+4C/\delta$ intervals of length at most $\delta n$. In each, evaluate its shifts at the first moving position of that piece. The sum of all errors divided by $a$ is at most $\Omega(I,\rho)$ with $C'>R+1$. The sum of the resulting $B$ terms tends uniformly to zero by \eqref{homarray} at fixed $\delta$. The same comparison holds for a logarithmic sum by bounding the ratio of the weights of every kept path. Take $\rho$ small using the spatial modulus after $R$ has been chosen, then $\delta$ small, and finally $n$ large. This proves the assertion. Interpolation preserves the comparison after a fixed enlargement.
+
+\step{Necessity. Short intervals}
+Put $c_n=b^{\,0}_n-f(v)$ and $\Delta_n=a(d^{\,0}_n-f'(v))$. Let $Y$ and $Y^0$ denote the centered scores in preliminary units using respectively the assumed plane for $G^b$ and the fixed-law plane for $G^0$. At both ends of an interval $I$ of length between $\delta n/2$ and $\delta n$, take grid positions nearest the same $|u|\le C$ in moving coordinates, using $|l|,|k|\le Cn$. For every fixed $0<\rho<1$, Corollary~\ref{tinyescape} applies to both problems. With upper limiting exception probability $O_{C,\rho}(\delta^{12})$, on their original coupling we therefore have
+\begin{equation}\label{centeredcompare}
+             |Y-Y^0-B(I,u)|\le\Omega(I,\rho)+o(1)
+\end{equation}
+with $C'=C+2$. The spatial plane correction is $O(|\Delta_n|/a^2)=o(1)$ by boundedness of the coefficients. Every kept path can be compared individually, since the two restrictions are identical.
+
+Let $\chi=\DL(0,0;0,1)$. All its positive absolute moments are finite by \citet[Corollary 10.7]{DOV} and its variance is positive. Indeed $\PP(\chi>0)>0$ by Section~\ref{sec:original}. A positive constant law is impossible since composition dominates the sum at the two half durations through station zero, with each term equal to $2^{-1/3}$ times that constant by scaling.
+
+For $t=|I|/n$ we claim, uniformly as above at fixed $\rho$ and fixed sufficiently small $\delta$,
+\begin{align}
+   |H'-H|t^{1/3}\sqrt{\Var\chi}
+      &\le \Omega(I,\rho)+C_{C,\rho}\delta^3+o(1),\label{recoverunits}\\
+   |B(I,u)-(H'-H)t^{1/3}\E\chi|
+      &\le \Omega(I,\rho)+C_{C,\rho}\delta^3+o(1).\label{recoverinterval}
+\end{align}
+Here is the justification without a moment assumption on $Y$. Take any sequence of intervals and positions and pass to a subsequence on which the times, $u$, $t$ and $\Omega(I,\rho)$ converge. The latter is bounded uniformly for all small $\rho$ by the local modulus. Also pass to joint distributional limits $Y_*,Y_*^0$, whose marginal laws are $H't_*^{1/3}\chi$ and $Ht_*^{1/3}\chi$ by \citet[Lemma 10.2]{DOV}, with $t_*$ the limiting duration. By tightness and \eqref{centeredcompare}, $B(I,u)$ stays bounded. Its subsequential limits are bounded by a constant independent of small $\delta$, by the common marginal tail bounds in the limit and success probability above $3/4$. Call one limit $B_*$. The closed event inequality gives $|Y_*-Y_*^0-B_*|\le\lim\Omega(I,\rho)$ outside probability $O_{C,\rho}(\delta^{12})$. On the exception the second norm with its indicator is at most $C_{C,\rho}\delta^3$ by the marginal fourth moments and H\"older's inequality. Thus the second norm of the difference is bounded by the sum of the two errors. This bounds both the absolute mean and the difference of the standard deviations, since standard deviation is distance in second norm to constants. This proves both estimates by subsequences.
+
+\step{Necessity. Summing before refining}
+For $\delta=1/m$ divide $[0,n]$ into $2m-1$ almost equal integer intervals, for $m\ge2$. At fixed sufficiently small $\rho$ the sum of the $\Omega$ terms is bounded uniformly. Use \eqref{recoverunits} on an interval where this term is at most $C/m$. Send $n$ to infinity and then $m$ to infinity. Since $t\ge1/(2m)$, we get $H'=H$.
+
+For any requested endpoints in \eqref{homarray}, subtract two sums from a common initial layer nearest $-(C+2)n$. Partition each longer interval into almost equal pieces of lengths in $[\delta n/2,\delta n]$ for $n$ large, using $\delta<1/2$ and the enlarged time window. This is possible, for example by taking the number of pieces nearest to the total length divided by $3\delta n/4$. There are $O_C(1/\delta)$ pieces. In summing \eqref{recoverinterval} each layer enters at most twice. The $\delta^3$ errors cost $O_{C,\rho}(\delta^2)$. Send $n$ to infinity, then $\delta$ to zero and then $\rho$ to zero, using the local spatial modulus. This proves \eqref{homarray}, including for endpoints depending on $n$.
+
+Sufficiency now gives the limit centered with the same time coefficient and spatial coefficient $f'(v)$. Comparing it with the assumed limit at moving displacements $1,-1$ and duration one first gives $\Delta_n=O(1)$ by tightness. For any limiting value $\Delta$ the marginal laws must agree:
+\[
+             H\chi-H/A^2\mp\Delta
+                    \ \law\ H\chi-H/(A')^2 ,
+\]
+by the skew symmetry of \citet[Lemma 10.2]{DOV}. Hence $\Delta=0$ and $A'=A$.
+\end{proof}
+
+\begin{proof}[Proof of the independent array theorem]
+Proposition~\ref{jumps} allows the jumps and coupling errors to be removed in either direction, with \eqref{basetest} in force. Proposition~\ref{signedlaw} then proves both implications. This also proves the version with \eqref{sitecouple}--\eqref{clearway}. No assumption of uniform negligibility at a single site was needed.
+\end{proof}
+
+
+\section{The weakest condition on layer bounds}\label{sec:layers}
+
+\subsection{Proof of the theorem on layer bounds}
+
+Only the sizes of the tolerances in individual layers are given. A homogeneity condition on these data is sufficient if it gives the claimed equivalence for \emph{every} independent array within the tolerances. We prove optimality in this order. It is essential to distinguish this assertion from necessity on any one array of laws.
+
+\begin{proof}
+Fix $C$ and write $s_{n,i}$ for the nonincreasing rearrangement of $r_{n,j}/a$, $|j|\le Cn$, padded by zeros. The compactness condition reads
+\begin{equation}\label{layerbudget}
+  \sup_n\sum_i s_{n,i}<\infty,\qquad
+             \lim_{k\to\infty}\sup_n\sum_{i>k}s_{n,i}=0 .
+\end{equation}
+Indeed the two tests give finite nets by truncation and finite-dimensional boundedness. Conversely a finite net gives uniform smallness of the tails by taking a common truncation of its finitely many elements. We assume the individual tolerances are finite and nonnegative.
+
+\step{Sufficiency}
+Couple independently at all sites to copies $\xi_z$ of the reference law. By \eqref{layerbudget}, for each fixed $\epsilon>0$ at most a bounded number of layers have $r_{n,j}>\epsilon a$. Thus \eqref{Lindeberg} implies $y^5\PP(|\xi|>y)\to0$. Indeed on the remaining layers each site has probability of absolute reward above $\epsilon a$ at least $\PP(|\xi|>2\epsilon a)$, and there are still order $a^5$ such sites in a fixed window. Use the fixed-law equivalence in Section~\ref{sec:array}. The homogeneous limit applies to $\xi$.
+
+On any fixed moving window let
+\[
+            M_n=a^{-1}\max_z|X_{n,z}-\xi_z|.
+\]
+Then $M_n\pto0$ by \eqref{Lindeberg} for both arrays. The absolute scaled change on all paths in the window is bounded by
+\begin{equation}\label{cutlist}
+                 k M_n+\sum_{i>k}s_{n,i}
+\end{equation}
+for every $k$, hence tends to zero in probability. This transfers the restricted aggregates simultaneously for all pairs. On unrestricted paths the total change is at most $a\sum_i s_{n,i}$. Thus Lemma~\ref{escapeconverse} for the fixed law and its tight lower bound on any compact set of separated pairs allow both fields to be restricted to a common fixed window with arbitrarily small limiting error. Indeed use a negative threshold larger in magnitude than that lower loss bound plus twice the bound on the sum and two. This proves sufficiency by interpolation. Necessity is the paid update argument at the front.
+
+\step{An unbounded largest entry}
+For both failures of \eqref{layerbudget} take independent uniform $[0,1]$ reference rewards. Use $v=1/2$ or any other fixed interior velocity. Work on subsequences witnessing failure at a fixed $C$. Elsewhere leave the array unchanged.
+
+First let $r_{n,j_n}/a\to\infty$ at some $|j_n|\le Cn$. Pass to a subsequence so $j_n/n$ converges. Choose $R_n\to\infty$ with $R_n=o(a)$ and $a R_n^2=o(r_{n,j_n})$. Use the points nearest the moving axis at layers $j_n-n,j_n+n$ as endpoints. On layer $j_n$ use the sites with $R_n\le u_z\le R_n+1$. Independently at each such site add $K a R_n^2$ with probability $a^{-2}$, otherwise zero, for a fixed $K$ chosen below. This respects the bounds for large $n$. Condition \eqref{Lindeberg} holds since the modified sites leave each compact moving window. Even over the entire plane the maximum individual exceedance probability tends to zero.
+
+With probability tending to $e^{-1}$ no addition occurs, leaving the original tight score in the usual units. If at least one occurs choose the first by station using only the addition variables. Conditional on these variables the original field is fresh. The aggregate through the chosen site, before the addition and after subtracting the original plane, is at least
+\[
+                     -C_1 a R_n^2-O_{\PP}(a)
+\]
+by the same two-chord estimate as in \eqref{detourfar}, since $R_n/a\to0$. Choose $K>C_1+1$. The two alternatives, each of probability bounded away from zero, then preclude tightness at these converging arguments for any deterministic centering whatsoever. The addition on any path is $o(n)$, so even the macroscopic shape is unchanged.
+
+\step{A persistent sum in small entries}
+Suppose now the largest entries are bounded but \eqref{layerbudget} fails. On a subsequence there are $\epsilon_n\downarrow0$ and $c>0$ such that
+\begin{equation}\label{diffuse}
+                \sum_{|j|\le Cn}\min(r_{n,j}/a,\epsilon_n)\ge 2c.
+\end{equation}
+Indeed if the full sums are unbounded, truncation at any fixed $\epsilon>0$ retains a positive fraction of the total by the bound on the largest entry. Otherwise, for arbitrarily large $k$ the sum after $k$ entries is bounded below on a subsequence while $s_{n,k+1}\le C_2/(k+1)$ by the bounded full sums. This proves \eqref{diffuse} by diagonal choice.
+
+Use deterministic additions constant throughout their respective layers, between zero and $\min(r_{n,j},\epsilon_n a)$, summing to $c a$, and zero outside the indicated interval. They preserve \eqref{Lindeberg}, the individual variances and the macroscopic shape. Take one pair on the moving axis with time interval containing all these layers, for example the interval of layers from $-\lceil(C+1)n\rceil$ to $\lceil(C+1)n\rceil$. Take a second pair with identical integer displacement translated far enough along the moving axis that it encounters no additions, shifting by a bounded multiple of $n$ in time and rounding the corresponding spatial shift. The original scores at the two pairs have identical laws. Their new scores differ in law by exactly the deterministic translation $ca$. This difference survives subtraction of any plane and any fixed positive multipliers. The target landscape gives identical marginals to the two limiting pairs by translation invariance, an impossibility.
+\end{proof}
+
+For small tolerances this has a simple form. If $\max_{|j|\le Cn} r_{n,j}=o(a)$ for each $C$, the exact guarantee is $\sum_{|j|\le Cn}r_{n,j}=o(a)$. Indeed the first $k$ terms in \eqref{layerbudget} then vanish at every fixed $k$. For a single common bound $r_n$ this says $r_n=o(n^{-2/3})$. The obstruction in \eqref{diffuse} already applies at a nonzero constant times $n^{-2/3}$.
+
+\small\raggedright
 \begin{thebibliography}{99}
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.

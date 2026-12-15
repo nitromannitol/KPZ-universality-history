@@ -3,20 +3,19 @@
 
 Consider paths on $\Z^2$ with steps $(0,1),(1,1)$. Pay a real reward at each arrival. Use the maximum total reward or the log of the sum of exponentials of total rewards. Write $a=n^{1/3}$, $u=(x-vj)/a^2$ at site $(x,j)$ and $0<v<1$.
 
-\begin{principal}[Independent arrays, proof in preparation]
+\begin{principal}[Signed shifts and large rewards]
 Take independent inputs of laws
 \[
                X_{n,x,j}\ \law\ \xi+b_{n,j}(u)+J_{n,j}
 \]
-with independent summands. The notation specifies a fresh draw at \emph{each site}. Take any fixed nonconstant law $\xi$ with $\PP(\xi>y)=O(y^{-6})$. Exclude the percolation cone \eqref{badcone} for maxima. Allow arbitrary laws for $J_{n,j}$ supported on $\{0\}\cup\{|y|\ge a\}$.
+with independent summands. The notation specifies a fresh draw at \emph{each site}. Take any fixed nonconstant law $\xi$ with $\PP(\xi>y)=O(y^{-6})$. Exclude the percolation cone \eqref{badcone} for maxima. The law of $J_{n,j}$ may vary arbitrarily on $\{0\}\cup\{|y|\ge a\}$ with mass at least $1/2$ at zero.
 
-Write $b_j=b_{n,j}$. On $|j|\le Cn$ require $\sup_{j,u}|b_j(u)|=o(a)$ and
-\[
-  \sum_j\sup_u|b_j(u)-b_j(0)|=O_C(a),\qquad
+For the deterministic shifts $b_j=b_{n,j}$ require just a spatial modulus, for each $C>0$,
+\begin{equation}\tag{S}\label{spatialmod}
   \lim_{\delta\downarrow0}\limsup_n
-  \frac1a\sum_j\sup_{\substack{|u|,|w|\le C\\|u-w|\le\delta}}
+  \frac1a\sum_{|j|\le Cn}\sup_{|u-w|\le\delta}
                    |b_j(u)-b_j(w)|=0 .
-\]
+\end{equation}
 The field converges locally uniformly in law to the directed landscape in fixed KPZ units after subtraction of a plane with bounded coefficients if and only if the following hold for all $C,\epsilon>0$.
 \begin{enumerate}
 \item For some bounded real sequence $c_n$ the cumulative shifts satisfy
@@ -33,4 +32,6 @@ The field converges locally uniformly in law to the directed landscape in fixed 
 \end{enumerate}
 Use the units of the fixed law and add $c_n$ to its growth rate.
 \end{principal}
+Here $J_{n,j}$ has the same law at every station in layer $j$. Sections~\ref{sec:array}--\ref{sec:signed} also allow the law of the large rewards to depend on the station. We prove the theorem on layer bounds in Section~\ref{sec:layers}.
+\clearpage
 
