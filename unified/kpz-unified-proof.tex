@@ -186,7 +186,7 @@ For useful nonnegative costs $Y$ with a moment above one, local uniform converge
 The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with the stationary surface and backward geodesics, also for planar first passage. For the directed recursions see Corollary~\ref{tails:paths}.
 
 \textbf{Exponential tails.}
-For polymers see Theorem~\ref{sg:full} at each positive temperature and Theorem~\ref{sx:full} for uniformity down to zero under stronger assumptions. All four models use \eqref{e:replfour} for concentration and Theorem~\ref{axis:deviations} for scores, paths and rows. \par\smallskip\textbf{Both directed models.} Above tail exponent four, Theorem~\ref{tails:direction} gives $C^{1,\nu}$ shapes and Busemann limits in all admissible directions. For open kernels with tail exponents $p>4$ on the left and $5<q\le6$ on the right, Theorem~\ref{tails:opensites} gives regularity outside a set of dimension at most $1/(q-4)$, everywhere for $q>q_*$. Curvature has a positive lower bound on compact regular velocity sets. To pay either endpoint require $u^5\Prob(\eta<-u)\to0$, replacing five by $5r/(5+r)$ in local $L^r$. For stability, slow sets and sparse tails see \ref{tails:stable}, \ref{tails:spectrum} and \ref{tails:sparseupper}. The comparisons in \eqref{e:positiveflux} and \eqref{e:directedarea} lead to tests using occupied bands (\ref{tails:actual}), a row (\ref{tails:gaptest}--\ref{tails:tent}) or finite arrays (\eqref{tails:threeprices}--\eqref{tails:rankloss}). Near both axes see \ref{axis:separate}--\ref{thm:fine-axis} for curvature and couplings and \ref{axis:thin} for thin rectangles. Corollary~\ref{tails:envelope} treats all tilts under one fifth-moment envelope.
+For polymers see Theorem~\ref{sg:full} at each positive temperature and Theorem~\ref{sx:full} for uniformity down to zero under stronger assumptions. All four models use \eqref{e:replfour} for concentration and Theorem~\ref{axis:deviations} for scores, paths and rows. \par\smallskip\textbf{Both directed models.} Above tail exponent four, Theorem~\ref{tails:direction} gives $C^{1,\nu}$ shapes and Busemann limits in all admissible directions. For open kernels with tail exponents $p>4$ on the left and $5<q\le6$ on the right, Theorem~\ref{tails:opensites} gives regularity outside a set of dimension at most $1/(q-4)$, everywhere for $q>q_*$. Curvature has a positive lower bound on compact regular velocity sets. To pay either endpoint require $u^5\Prob(\eta<-u)\to0$, replacing five by $5r/(5+r)$ in local $L^r$. For stability, slow sets and sparse tails see \ref{tails:stable}, \ref{tails:spectrum} and \ref{tails:sparseupper}. The comparisons in \eqref{e:positiveflux} and \eqref{e:directedarea} lead to tests using occupied bands (\ref{tails:actual}), a row (\ref{tails:gaptest}--\ref{tails:threegroups}) or finite arrays (\eqref{tails:threeprices}--\eqref{tails:rankloss}). Near both axes see \ref{axis:separate}--\ref{thm:fine-axis} for curvature and couplings and \ref{axis:thin} for thin rectangles. Corollary~\ref{tails:envelope} treats all tilts under one fifth-moment envelope.
 
 \textbf{Stationary rows.}
 At each fixed label Theorem~\ref{strong:as} gives one Brownian path at all radii with an $L^2$ error constant in all four models. In Theorem~\ref{axis:conetail} the exact $L^r$ test is $\E U^r+\E(\eta_+)^{r+1}<\infty$, with $U=\eta_-$ for departures and the smaller of two independent copies for open rows. See \ref{axis:sharpopen}--\ref{axis:rowprice} for exact tails and curvature.
@@ -38069,13 +38069,27 @@ priority at ties. Regularity is equivalent to
 \end{equation}
 for every $l$. The supremum can be essential.
 
-For almost all offsets, $D_z(t)$ is the expected count of
-events on the horizontal triangles for shift $a$, at most one
-per row. Only two possible columns per row need be considered,
-chosen before seeing its rewards. For any reward set of probability
-$\pi$, discarding events through row $R-1$ with such a reward
-within $n$ rows and $n$ columns of the event or its translate
-by $a$ has expected cost at most
+For almost all offsets, $D_z(t)$ is the probability of a
+single event, counted over \emph{all} rows together. More
+precisely there is a coupling of two arrays of iid rewards
+$\eta,\eta'$ and nonincreasing bits $Q_r$ such that
+\begin{equation}\label{tails:deletions}
+ \E[Q_0\mid\eta]=1-p_1^{(3)}-p_3^{(2,3)},\qquad
+ \E[Q_\infty\mid\eta']=p_2(\eta').
+\end{equation}
+Row $r$ of $\eta'$ is obtained by deleting $a$ consecutive
+rewards of $\eta$ and closing the gap to the left. The deleted
+lists are iid and independent of $\eta'$ and $Q_\infty$.
+The difference $B_r=Q_r-Q_{r+1}$ counts a switch on the
+horizontal triangles of row $r$ in the array with rows through
+$r$ from $\eta'$ and later rows from $\eta$. At each fixed $r$
+this array and the draws defining the switch have the ordinary
+law. Only two possible columns need be considered, chosen
+before seeing the row.
+
+For any reward set of probability $\pi$, discarding switches
+through row $R-1$ with such a reward within $n$ rows and
+$n$ columns of the switch or its translate by $a$ costs at most
 \begin{equation}\label{tails:hole}
                      C(R+n)n\pi \qquad(n\ge1).
 \end{equation}
@@ -38101,55 +38115,84 @@ At cut $r$ use the full prefix scores plus terminal prices,
 making the right-to-left shift of \eqref{tails:blockmark}.
 For polymers add to each column an independent variable of
 distribution $\exp(-e^{-x})$, kept throughout this sweep.
-Record the winning label. Let $N_r$ count switches $1\to3$
-less switches $3\to1$. The winner among unchanged columns moves
-left, as does the winner among changed ones, and the latter
-takes over at most once. Hence $|N_r|\le1$. At zero first
-move group 3, then 2, then 1. The first stage counts the loss
-of the group 1 indicator, the middle counts zero and the last
-counts the gain of the group 3 indicator. Since the final row
-after repinning has the original law, $\E N_0=D_z(t)$.
-
-Compare the two cuts about row $r$. Give each edge from parent
-to child its own offer consisting of the prefix through the
-paid parent and the child's terminal price, adding independent
-perturbations as above for polymers. Move both offers of a
-child together, then compare with moving the right one first.
-In the joint move this is the experiment at $r+1$. Indeed the
-maximum of perturbed scores has the law of their log sum plus
-one such perturbation, independently of the winning index,
-by multiplying the distribution functions and differentiating.
-Thus we may use the winning incoming edges to continue the
-labels. In the split move the two changes at each parent are
-consecutive. Only its own label can enter or leave at those
-changes, so its net contribution depends only on the two end
-winners. At each resulting vertex the shifted suffix uses the
-original parent rewards instead of those $a$ places to the
-right. These laws agree after averaging row $r$ as in
-\eqref{tails:blockmark}. In particular writing $B_r$ for the split
-count minus the joint count,
+Write $I_i$ for the winning indicators in this sweep with
+the same superscript convention applied to whole labels.
+Put $Q_r=1-I_1^{(3)}-I_3^{(2,3)}$. The two subtracted events
+are disjoint since the outer labels compete at the same prices
+in both. Compare the best old 1 with the best shifted 3.
+If 1 wins, $Q_r$ tests whether the best old 2 beats it.
+If 3 wins, test the shifted 2 instead. Also
 \[
- \E[\ind_E B_r]=\E[\ind_E(N_r-N_{r+1})]
+ N_r=I_1+I_3^{(1,2,3)}-1+Q_r ,
 \]
-for any event exterior to row $r$, including earlier label draws.
-Here auxiliary draws on the row are averaged as well.
+where $N_r$ counts switches $1\to3$ less switches $3\to1$.
+Indeed moving label 3 counts the loss of the 1 indicator,
+moving 2 counts zero, and moving 1 counts the gain of the 3
+indicator.
 
-In fact $B_r\in\{0,1\}$. A difference at one child requires
-three distinct winning labels before, between and after the changes.
-Writing $i<j$ for the parent labels and $h$ for the best
-outside label, their order must be $h,j,i$ on an increase
-or $j,i,h$ on a decrease. If all three labels occur then
-$h$ is outside $[i,j]$ by planarity. Each case adds one.
-Only boundaries $2|3$ and $1|2$ can contribute. If $2|3$
-contributes on an increase, its changed 2 beats all 3's which
-are now fixed. On a decrease the unchanged winning 1 beats
-all 3's and also the unchanged right offer at $1|2$. It
-still beats these offers until at least the second change there. Thus neither
-order at $1|2$ can contribute after a contribution at $2|3$.
+Start with $\eta$ and independent column perturbations at zero,
+giving the first identity of \eqref{tails:deletions}. At cut $r$
+we have the updated prefix before $r$ with its labels, independent
+of the original rows from $r$ on. Given both, the current column
+perturbations are independent standard Gumbels for polymers.
+Write $c,e$ for the last reached columns with label at most
+1 and 2 respectively. The extreme labels persist since the
+extreme children have unique parents. If the old 1 wins the
+outer comparison set $h=e$, otherwise $h=c$. Write $P$ for
+row $r$ of $\eta$ and use in $\eta'$ the row
+\[
+ P'_j=P_j\quad(j\le h),\qquad P'_j=P_{j+a}\quad(j>h).
+\]
+Given the prefix, rows after $r$ and column perturbations, $h$
+uses only $P_j$ with $j\le c$ or $j>e+a$. Of the remaining
+$e-c+a$ iid entries either end block of length $a$ can therefore
+be deleted. The retained row has its original product law,
+and the deleted block is independent of it and of the conditioning
+data. In the comparison for $Q_r$ this gives every required
+parent its correct reward.
+
+Give each edge its prefix through the paid parent $j$ plus its
+child's terminal price, either old or shifted. In the polymer
+case draw two edge Gumbels per parent conditional on reproducing
+its column Gumbel. That is, in the regime old for $j\le h$ and
+shifted otherwise, the perturbed maximum must equal the log sum
+of the unperturbed offers plus the column Gumbel. Add these
+same noises in both regimes. Given the updated prefix through
+$P'$ and the remaining rows, the edge noises have product law.
+Indeed first sample the outer labels, whose regimes are fixed.
+Their column Gumbels still have product law, so integrating them
+restores independent edge noises. Now the regime of label 2
+is fixed without using its column Gumbels, and the same argument
+applies. No conditioning on $h$ is needed for the outer draws.
+
+Sweep the children from right to left, changing their two
+incoming offers together, and compare with changing the right
+one first. In the split sweep parents change consecutively,
+so its bit is exactly $Q_r$ by the matched comparisons above.
+In the joint sweep each child keeps its best incoming edge,
+since its terminal price is common. This gives the next labels
+and column perturbations and the joint bit $Q_{r+1}$. Indeed
+the perturbed maximum has the log sum location and standard
+Gumbel noise independent of the winning edge, which has the
+required proportions, by multiplying the distribution functions
+and differentiating. Thus the induction continues. Each deleted
+block is independent of the state passed on and all previous
+deletions, proving the asserted independence by taking limits.
+Earlier bits may have used later deleted rewards.
+
+The two sweeps have identical initial and final winners, so
+the split count less the joint count equals $Q_r-Q_{r+1}$.
+At one child a difference requires three distinct winning
+labels before, between and after its changes. Writing $i<j$
+for the parent labels and $g$ for the best outside label,
+their order must be $g,j,i$ on an increase or $j,i,g$ on
+a decrease. Then $g$ lies outside $[i,j]$ by planarity.
+Each case adds one. Thus $Q_r$ cannot increase, and a switch
+can occur only at $1|2$ or $2|3$.
 
 To send the cut to infinity, in the polymer case the expected
-net count given the environment equals the integral along the
-move of
+net count given the rows $\eta'_{<r},\eta_{\ge r}$ at the cut
+equals the integral along the move of
 \[
  \omega=p_1\,dp_3-p_3\,dp_1,\qquad
  d\omega=-2p_1p_2p_3\,d(F_2-F_1)\wedge d(F_3-F_2)
@@ -38168,37 +38211,41 @@ averaged variation bound in the proof of \eqref{tails:blockmark}
 the integral tends to zero in probability along a subsequence,
 by replacing the two coefficients by their initial values.
 It is bounded by one. For maxima gap convergence alone freezes
-the winner with probability tending to one off ties. Hence
-$D_z(t)=\sum_r\E B_r$. Taking limits of offsets implementing
-the priority gives the probability inequality also at ties.
+the winner with probability tending to one off ties.
 
-In particular, on an interval of rows the expected count
-on an exterior event is at most twice its probability by
-telescoping. For events in the prefix including labels
-even the factor two drops out for the whole remaining tail.
-Indeed condition at any fixed cut $s$ on the prefix including
-its labels. Restart with the finitely many reached columns as
-sources with their full prefix scores and assigned groups.
-The future is independent and the same argument for a distant
-cut works for any three ordered finite groups, giving conditional
-mean zero in the limit along a subsequence. With a missing group
-the count vanishes or is an endpoint difference of mean zero.
-Thus $\E[N_s\mid\text{prefix}]=\E[\sum_{r\ge s} B_r\mid
-\text{prefix}]\in[0,1]$ by conditional telescoping.
-In particular the sum of the conditional probabilities of $B_r=1$
-given their respective prefixes has $j$th moment at most $j!$.
-Order the indices in the expansion and sum the last one
-conditionally, then repeat.
+Test the identity for $N_r$ against any bounded function of
+finitely many initial rows of $\eta'$, all before $r$.
+For each endpoint indicator use the ordinary law given these
+rows, since the original suffix, also after shifting and
+repinning, is fresh. Their conditional expectations sum to
+that of $1-p_2(\eta')$. The net count contributes $o(1)$
+along the subsequence just found. This proves the second
+identity of \eqref{tails:deletions} and hence
+$D_z(t)=\Prob(Q_0>Q_\infty)$. Approximate priority at ties
+by offsets for the probability inequality.
 
-To prove \eqref{tails:hole} fix a possible bad row $s$. For events on row $s$ itself test within $n+1$ of
-both boundaries and their translates, using independence and
-$B_s\le1$. For all later events test the earlier boundaries on row
-$s$ itself using the prefix bound, enlarging to $2n+2$ for
-the first $n$ rows. For earlier events use the boundaries at $(s-n)_+$ instead. Indeed each
-threshold between labels moves by at most one column per row
-since labels are inherited from parents. Use the last column
-of label at most the threshold even across unreachable gaps.
-Sum over $s$. For the positive tail take $h$ dyadic of order
+In particular let $f_r\ge0$ test the rewards through $r$
+and $g_r\ge0$ test those strictly after $r$. In the ordinary
+switch experiment at each row,
+\[
+ \sum_r\E[B_r(f_r+g_r)]
+ \le \E[(1-p_2)\sup_r f_r+
+             (1-p_1^{(3)}-p_3^{(2,3)})\sup_r g_r].
+\]
+Indeed use $\eta'$ for all first tests and $\eta$ for all
+second tests. The same argument with weights one works with
+the prefix labels. Also the sum of the conditional switch
+probabilities given the respective prefixes before each row,
+including labels, has $j$th moment at most $j!$. Order the
+indices in the expansion and sum the last one conditionally
+using the single switch, then repeat.
+
+For \eqref{tails:hole} test every row $s<R+n$ within $2n+2$
+of both boundaries in the updated prefix and their translates,
+in \emph{both} arrays. These boundaries precede the rewards
+on row $s$ of either array. Each moves by at most one per
+step by inheritance, even across unreachable gaps. A union
+bound proves the claim. For the positive tail take $h$ dyadic of order
 $d S^{-64\epsilon}$. Then $s_h\lesssim S^{1-2\epsilon}$ and
 $W/w_h\lesssim(d/h)\log^2(2d/h)$, so \eqref{tails:volbasic}
 gives $d W F_+(S^{1-\epsilon})\lesssim S^{129\epsilon}$.
@@ -38235,6 +38282,88 @@ limit has no mass on finite threshold boundaries and its
 two future increments have zero conditional means. This
 proves uniformity and the equivalence.
 \end{proof}
+
+\paragraph{Two groups and unit shifts.}
+For starts $x<y$ give the first offset $u$. Delete after
+the last left label at every step, now with no outer comparison.
+In the same coupling let $M_r$ be the highest perturbed offer
+at the cut with just the right labels shifted by $a$, keeping
+consistent terminal pins by recursion. Then
+\begin{equation}\label{tails:deletedarea}
+ D_r(u)=M_r-M_{r+1}\ge0,\qquad
+ \int_\R\E[D_r(u)\mid\text{array at the switch}]\,du=T_r(y-x,a).
+\end{equation}
+Evaluate the conditional means at the same array for all $u$,
+conditioning on $\eta'_{\le r},\eta_{>r}$ with their common iid law.
+The mixed offer in the split sweep is $M_r$. In the joint
+sweep each child retains only its winning incoming offer,
+so its mixed maximum cannot increase. Only the child at the
+label boundary can cause loss, at most the absolute change
+of its terminal price.
+
+For the identity subtract the common all-old maximum in
+each sweep. The expected change up to the mixed state is
+the integral of $p_2\,dF_2$ on the full sweep, with $p_2$
+the right weight against $F_1+u$. Indeed the right labels
+form a suffix. Multiply the change at each offer by its
+right-source prefix proportion, since in the split sweep its
+parent label is independent of the edge noises, and in the
+joint sweep its child label is independent of the child noises.
+This gives the integral by differentiation of the aggregate,
+also for maxima off ties. The clockwise triangles therefore
+give the integral of $p_1p_2$ against the area measure for
+polymers. Integrating in $u$ removes this factor. For maxima
+first average in $u$ against a smooth density, obtaining that
+density at $F_2-F_1$ in place of $p_1p_2$ by the same primitive
+calculation. Increase the test to one.
+
+Let $\mathcal F_s$ be generated by the updated prefix before
+$s$ and its labels. Write $X_s$ for the original centered terminal
+row. For $4<p_*<\min(p,q-1)$ and almost every $u$,
+\[
+ \E\left[\sum_{r\ge s}D_r(u)\mid\mathcal F_s\right]
+ \le\E\max_{x\le j\le y+s}|X_s(j+a)-X_s(j)|
+ \lesssim a(1+y-x+s)^{1/p_*}.
+\]
+Indeed at each cut subtract the all-old maximum with original
+suffix starting at that cut. Its expected
+change between cuts given $\mathcal F_s$ is zero by the
+ordinary suffix law, using the same final pin. At the distant
+cut the expected mixed excess vanishes along a subsequence.
+Use the integral of $p_2\,dF_2$ there with the reached columns
+at $s$ as sources grouped by label. Freeze $p_2$ by gap
+convergence and use the conditional centering argument of
+Lemma~\ref{tails:horizlemma} as in \eqref{tails:blockmark}.
+This works given almost every fixed prefix for almost every
+$u$ by Fubini, since each fixed label assignment uses the
+original prefix scores and in the maximum case opposite labels
+have different offset coefficients. The remaining excess at
+$s$ is bounded by the displayed maximum. Use the gradient
+moment before \eqref{tails:sparebox}.
+
+Consequently at selected records sum the unit areas for
+$y$ in any integer interval in $(x,x+CW]$ and $r<Cd$.
+In representation \eqref{tails:deletedarea} one can discard
+losses with a reward above $S^{1-\epsilon}$ on \emph{any}
+row through $r$ in at most $S^\delta$ columns per row
+chosen from its preceding updated prefix and labels, with
+total error $O(S^{2-c})$ for some $c>0$ and small $\delta,\epsilon>0$.
+The choices may depend on $x,y,u$ and test the updated array.
+Indeed for $|u|\le S^{1+\delta}$ apply the conditional bound
+after each bad row. On that row itself the next terminal
+gradient is fresh. The cost is at most
+\[
+ C S^{1+\delta} W d^{1/p_*} d S^\delta F_+(S^{1-\epsilon})
+ \lesssim S^{1+2\delta+4/p_*+129\epsilon}.
+\]
+Outside the offset range sum first over all rows. The expected
+loss equals the increase of $\E\mathcal A(X(x)+u,X(y))$ as
+$y$ advances one step by the same subtraction at zero.
+Telescope in $y$. On either tail subtract the dominant linear
+term in expectation, independent of $y$. Integrating costs
+$O(S^2 S^{-\kappa\delta})$ by the moment of order $2+\kappa$
+in \eqref{tails:slowmoment}, with an exponentially small
+additional error for polymers.
 
 \subsection{A logarithmic pressure bound and the size of slow sets}
 
@@ -38481,40 +38610,65 @@ constant is at most $2N$. The cutoff depends on the family
 and is not explicit.
 
 \paragraph{Three finite prices.}
-At dyadic $R$ put $L=\lceil R^{2(q-3)}\rceil$. Use $P_L$
-for the original rewards or their clipping to $[-R,R]$,
-or the infinite pressure of $\eta\wedge R$. Write $Q_R$
-for the corresponding symmetric difference as in
-Proposition~\ref{tails:pressure}. On any compact set of
-admissible tilts, including a singleton, regularity throughout
-is equivalent to the uniform bound for some $0<\gamma<q-5$
+Fix $3\le\theta\le q-2$. At dyadic $R$ take
+$L=\lceil R^\theta\rceil$. Use $P_L$ for the original
+rewards or their clipping to $[-R,R]$, or the infinite price
+of $\eta\wedge R$. Write $Q_R$ for the corresponding symmetric
+difference as in Proposition~\ref{tails:pressure}. On any compact
+set of admissible tilts regularity throughout is equivalent to
 \begin{equation}\label{tails:threeprices}
-                   R^2 Q_R(1/R)\ge R^{-\gamma}
-                   \quad\text{for all sufficiently large }R .
+ R^2 Q_R(1/R)\ge R^{-\gamma}
+ \quad\text{eventually uniformly},\qquad
+ 0<\gamma<\theta-1-2\theta/(q-2)
 \end{equation}
-For the original or capped infinite prices regularity gives a
-uniform positive lower bound by openness and continuity of
-curvature in Theorem~\ref{tails:opensites}. Using finite arrays
-and optionally flooring capped rewards changes the left side by
-$O(R^2\sqrt{\log(2L)/L}+R^{3-p})=o(R^{-\gamma})$
-by the block bound and association for the floor.
+for some such $\gamma$. For finite prices one may instead test
+$R|j_\pm-j_0|/L$ for either prescribed sign, with any maximizing
+mean columns at $m\pm1/R$ and $m$. Thus two optimizations at
+duration $R^3$ suffice. Taking $\theta=q-2$ allows every
+$\gamma<q-5$.
 
-Conversely take $R$ dyadic comparable to $C_*S(T)$ with
-$C_*$ large. Capping decreases $P(m)$ by at most $CS(T)/T$.
-Indeed the preferred link at $T$ passes its lower probability
-test in a fixed multiple of its width by charged tightness
-after \eqref{tails:volbasic}. The tube contains a changed site
-with probability $O(C_*^{-2})$ by that same bound. Thus the
-negative bands with original centering and floor restoration
-at $-S(T)$ still give negative first norm $O(S(T))$. Repeat
-this link. At the other two tilts capping only decreases the
-prices. Hence for either infinite price the left side is at most
-$C S(T)^3\log^2(2T)/T$ by Proposition~\ref{tails:spectrum}.
-The test gives $T\lesssim S(T)^{3+\gamma}\log^2(2T)$,
-sufficient by Theorem~\ref{tails:opensites}. At every exceptional
-tilt all versions therefore have left side at most $R^{5-q+o(1)}$
-along the same sequence. On intervals a mesh $R^{-3}$ suffices
-after decreasing the margin since the left side is
+On compact regular sets the price statistic tends uniformly to
+$\Gamma(m)$ and each column statistic to $2\Gamma(m)$. Indeed
+Theorem~\ref{tails:opensites} gives local uniformity also for
+the clipped laws. At each of the three tilts the finite price
+differs from its infinite price by
+$L^{-2/3}(\mu_*a+o(1))$ (finite minus infinite), and the maximizing
+column differs from the contact times $L$ by $o(L^{2/3})$.
+Use the parabolic mean as in \emph{Units from finite observations}
+with the fixed-pair bounds of Theorem~\ref{tails:opensites}.
+By concavity compare the contact column with the two columns
+$\epsilon L^{2/3}$ away, then send $\epsilon$ to zero.
+The leading bias cancels by continuity of $a$, even at $\theta=3$.
+Apply continuity of $P''=2\Gamma$.
+
+At an exceptional tilt take $T\to\infty$ with
+$S=S(T)\le T^{1/(q-2)+o(1)}$. Choose dyadic
+$R\asymp\max(C_*S,T^{1/\theta})$ rounding up, so $L\ge T$.
+At the central tilt the loss in price is at most $CS/T$.
+Indeed every preferred link of length $h\le T$ passes its
+lower probability test in a fixed multiple of its width by
+charged tightness after \eqref{tails:volbasic}. The tube
+contains an upper clipping with probability $O(C_*^{-2})$
+by the same bound. Thus negative bands in the original centering
+and floor restoration at $-S(h)$ give negative first norm
+$O(S(h))$ with the ceiling. Concatenate $T$-links and a
+remainder. At other tilts only flooring can increase the price
+above the original infinite price, by $O(R^{1-p})$ by association.
+
+Write $W=W_T$. At $A=cS/W\ge 2/R$ for $C_*$ large,
+Proposition~\ref{tails:spectrum} now gives
+$Q_R(A)\lesssim S\log^2(2T)/T+R^{1-p}$. By convexity both
+statistics are bounded by
+\[
+ C R Q_R(A)/A
+ \lesssim R W\log^2(2T)/T+R^{3-p}
+ \le R^{1+2\theta/(q-2)-\theta+o(1)} .
+\]
+Here $R=T^{1/\theta+o(1)}$ and $3-p<-1\le 5-q$.
+For columns use the two outer secants from $\pm1/R$ to
+$\pm A$ to bound the spread of subgradients. This proves the
+claims. For prices on intervals a mesh $R^{-3}$ suffices
+after decreasing the margin since the statistic is
 $2R^2$-Lipschitz.
 
 \paragraph{Changing the law at a single tilt.}
