@@ -1,0 +1,42 @@
+## Suspected errors in the mathematics
+- p. 77-91, symbol reuse within Section 7: $b$ is the path-count constant on pp. 77-78, then $b\coloneqq t$ on p. 81, then an endpoint on p. 90 (besides $b(d)$, $b_0$, $b_1$); $C_2$ is the launch-displacement constant on p. 78, a counting constant in the proof of Lemma 7.4 (p. 83), the constant of the claim in the proof of Lemma 7.5 (p. 85) and a length constant in the proof of Lemma 7.6 (p. 87); $C_5$ is a radius constant on p. 78 and a boundary-cost constant on p. 85; $B_0,B$ are exponents on pp. 77-78 and squares on p. 83 (the text announces this); $R$ is $\lceil2C_5L_0\rceil$ on p. 78 and a large integer on p. 83; $D$ is a vertex set on p. 79 and the constant of Lemma 7.4 in Sections 7.6-7.9 (announced on p. 83); $D'$ is a vertex set on p. 87 and a reduction amount on p. 89; $r$ is a path length on p. 77, $\lfloor b_0m/100\rfloor$ on p. 79, a gate index on p. 86 and a number of redraws on p. 88; $r_l$ is a radius on p. 85 and a number of exceptions on p. 87; $\eta$ is the ball radius parameter on p. 79 and a failure fraction on p. 85; $\xi$ is a cost threshold on p. 78 and a fraction in Lemma 7.4; $E$ is a Borel set of tables on p. 81 and a union of intervals on p. 86; $j$ is a root, a level index, and a direction index on p. 91; $U$ is a cost bound on p. 77 and a uniform variable on p. 88. The arguments are unaffected. Transcribed as printed.
+- p. 83, proof of Lemma 7.4: "Taking $T_0$ large makes all bad components intersecting the box of size $O(l)$ with the stated accuracy" lacks a verb; the intended meaning is apparently that these components have size $O(l)$. Transcribed as printed.
+- p. 84, before Lemma 7.5's subsection: "the Lebesgue measure of ineligible points ... tends to zero by the proof of (7.7)" refers to a definition display; the argument meant is apparently the paragraph on the probability of eligibility on p. 81. Transcribed as printed.
+- p. 84, after the counts (i) and (ii): the justification that arcs counted in (ii) stay above $c'$ ends with "regular reductions vanish", although a regular reduction is the fixed amount $\delta$; the intended meaning is apparently that $\delta\to0$. Transcribed as printed.
+- p. 89, proof of Lemma 7.7: "For a red neighbor of such $y$" is followed by a display in $z$; the red neighbor is apparently the vertex $z$ of the preceding sentences. Transcribed as printed.
+
+## Reproved standard results
+- p. 82, after (7.8): the parenthetical sketch proving continuity of translations in $L^1$ (approximation by continuous compactly supported functions and uniform continuity) reproves a standard fact of real analysis (no locator checked). Kept, rewritten into the sentence.
+- p. 83, proof of Lemma 7.4: the bound $C^n$ on the number of connected sets of size $n$ containing a given vertex, by a depth-first traversal of a spanning tree, is the standard lattice-animal count. The construction of the outer boundary circuit of a finite star-connected set reproves the standard fact that the outer boundary of a finite $*$-connected set is a connected circuit, as in Kesten's and Timar's boundary lemmas (no locators checked).
+- p. 85, proof of Lemma 7.5: bounding the failure probability of a boundary by truncation, the variance of the bounded independent sum, uniform integrability and Markov's inequality is the truncation proof of the weak law of large numbers.
+
+## Renamings
+- p. 80 and p. 89: the coined name "tie price" for $s_*$, used only on these pages, is removed. p. 80 now reads "We define $s_*\coloneqq q_i-q_j-dk$." and p. 89 reads "at its own value of $s_*$".
+- pp. 77-91, proposed, not applied: the other names coined on these pages are kept. Ordered table, transposed table, row, strict root, ancestral path, eligible, regular, moderate, admissible, opportunity and red or blue request are introduced in Definition paragraphs, which the structure must keep; eligible, opportunity, forest, request and price integral are also used in the overview. Gates, reserved arcs, record, active tail, witness, redraw and bad site are used throughout the argument and have no short direct description. "Star-connected" is the standard $*$-connectivity and "settle" is standard terminology for Dijkstra's algorithm.
+
+## Uncertain formulas
+None.
+
+## Other changes
+- p. 77, Theorem 7.1: "$C<\infty$, $C>0$" now reads "$C<\infty$ with $C>0$" (rule 7).
+- p. 77, opening of Section 7: "we use this construction to" followed by the verb excluded by rule 16 and "the two minima" now reads "to bound the difference between the two minima".
+- p. 80, Section 7.2: the opening verb excluded by rule 16 in the sentence on the search in $W$ is replaced by "relate"; it now reads "We relate this search to one in $W$".
+- pp. 77-91: future tense changed to present tense ("we integrate", "We couple", "We use the exploration", "we work first", "We construct their coupling", "We need two properties", "we subsequently vary", "We compensate", "These symbols for squares are used", "This allows us", "We fix it", "We prove that this happens", "This lets us choose", "We need to specify", "we decrease one further cost", "We obtain the coupling").
+- p. 79, Section 7.2: forward reference kept: the coupling of the two tables is constructed in Section 7.12.
+- p. 81, Section 7.4: forward reference kept: the factor $2/A_0$ is compensated in Section 7.9. p. 82: the sequences $\lambda_k$ and $\epsilon_k$ are "to be chosen below".
+- p. 83, Section 7.6: forward reference kept: $R$ is "to be specified" (it is fixed in the proof of Lemma 7.6). p. 84: $m_s$ is fixed in Section 7.8. p. 85: success within the list of pairs is proved in Lemma 7.6.
+- p. 81, Section 7.4: [Fol99, Theorems 3.20-3.21] is a textbook cited for the Lebesgue differentiation theorem, first proved by Lebesgue; citation kept.
+- p. 90, proof of Lemma 7.8: [Mun00, Section 63] is a textbook cited for planar separation (Jordan curve theorem type result), first proved elsewhere; citation kept.
+- p. 78, directional control: "For some $\epsilon>0$, $0<b_0<1$, $|\nabla\mu(e)-p_d|\le6\epsilon$ ..." now reads "For some $\epsilon>0$ and $0<b_0<1$ the bound $|\nabla\mu(e)-p_d|\le6\epsilon$ ..." (rule 7).
+- p. 80, Lemma 7.2: "a strict descendant of $v$, $w$ belongs to red" now reads "a strict descendant of $v$, the vertex $w$ belongs to red" (rule 7).
+- p. 87, proof of Lemma 7.6: "at active tails in $B$, $Y_f'-Y_f^*=\delta$" now reads "at active tails in $B$ we have $Y_f'-Y_f^*=\delta$" (rule 7).
+- p. 90, proof of Lemma 7.8: "reading backwards from endpoint $b$, (7.4) implies ..." reordered to "(7.4) implies ... for every visited $z$, reading backwards from endpoint $b$" (rule 7).
+- p. 82, after (7.8): the parenthetical "(approximate the density ...)" rewritten as "which follows by approximating the density in $L^1$ by continuous compactly supported functions and using uniform continuity" (rule 6).
+- p. 83, proof of Lemma 7.4: the parenthetical "(the side length is nonintegral)" moved into the sentence: "since the side length is nonintegral and hence on the grid of sides there can be no corner ..." (rule 6).
+- p. 85, proof of Lemma 7.5: the parenthetical "(round the midpoint of each coordinate range)" rewritten as the sentence "For this we round the midpoint of each coordinate range." (rule 6).
+- p. 83, proof of Lemma 7.4: added step sentences "We first show that all bad components intersecting the box have size $O(l)$.", "We next enclose each finite star-connected set by a closed walk.", "We now prove the first assertion." and "We now prove the second assertion."
+- p. 88, proof of Lemma 7.6: added the step sentence "We now show that the two paths in $\Gamma$ remain optimal in $Y'$."
+- p. 89, proof of Lemma 7.7: added step sentences "We next make the opportunity the last one on the winner." and "Finally we bound the image measure."
+- p. 91, proof of Theorem 7.1: added step sentences "We next bound $G(s)$ from below." and "Finally we bound the probability of success and complete the proof."
+- pp. 77-91: italic run-in headings ("Intersection before the launch row.", "The probability of eligibility.", and so on) are typeset with `\emph`; the headings of Section 7.9 and Section 7.12 become the optional titles of the proof environments ("Completion of the proof of Lemma 7.3", "Proof of Theorem 7.1").
+- Figure 4 (p. 84) is rebuilt in TikZ with the colors sampled from the original (dark blue, rust and teal).
