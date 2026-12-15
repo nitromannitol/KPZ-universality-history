@@ -54,7 +54,7 @@ Planar growth project. \emph{Random growth and the directed landscape}. Research
 \bibitem[Zhang's group(2026)]{Unew}
 L.~Zhang's group. Updates to \emph{Random growth and the directed landscape}, \texttt{unified/kpz-unified-proof.tex},
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/c31d8f39477b99a11c9130e13ab1e0a1604e970f/unified/kpz-unified-proof.tex}{c31d8f3} and
-\href{https://github.com/nitromannitol/KPZ-universality-history/blob/df13ff42277bab4b8fbad17b2be3281ff262cf5e/unified/kpz-unified-proof.tex}{df13ff4}, 15 December 2026.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/df13ff42277bab4b8fbad17b2be3281ff262cf5e/unified/kpz-unified-proof.tex}{df13ff4}, with \href{https://github.com/nitromannitol/KPZ-universality-history/blob/6f8a05dc55db33ed70f518eaf94c0e023444a0ed/unified/kpz-unified-proof.tex}{6f8a05d} of 15 December 2026.
 \bibitem[Planar growth project(2026c)]{Apps}
 Planar growth project. \emph{Checking an invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026d)]{BD}

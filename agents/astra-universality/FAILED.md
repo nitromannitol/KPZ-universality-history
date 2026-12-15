@@ -2,6 +2,12 @@
 
 This record distinguishes an invalid inference from an open estimate. The current target is in [checkpoint.md](checkpoint.md).
 
+## A box of width $n^{2/3}$ can miss a single input, even for i.i.d. rows of the array
+
+**Proved obstruction.** Use steps $0,1$, arrival rewards and either operation. At each site independently put a uniform $[0,1]$ reward plus $6n$ times an independent Bernoulli variable of parameter $n^{-2}$. In any fixed moving box of length $O(n)$ and width $O(n^{2/3})$ the expected number of large inputs tends to zero. Yet for even $n$ the union of sites on paths from $(0,0)$ to $(n/2,n)$ contains $(n/2+1)^2-1$ paid sites, by identifying them with the nonzero pairs of step counts in $[0,n/2]^2$. With limiting probability $e^{-1/4}$ none is marked and the score is at most $(1+\log2)n$. Otherwise it is at least $6n$. The two intervals have distance much larger than $n^{1/3}$, precluding tightness after any deterministic centering. Local variances are bounded above and below. A common fixed negative shift or small smooth independent bounded noise changes none of the conclusions.
+
+This disproves sufficiency of the moving-box test even with exactly identical laws everywhere in each experiment. No homogeneity restriction comparing only sites in the same experiment and accepting every common law can resolve it. One must also control the allowed change of the common law with $n$ or test a larger region for large favorable rewards. The fixed-law test is a separate question.
+
 ## No single-input tail criterion for general arrays
 
 **Proved obstruction.** See [the array proposition](results/microscopic.pdf#page=2) for an explicit pair of bounded smooth laws and a direct proof for maxima and log sums. Replace the ordinary law by the second one on at most $2l$ sites in the first $l\sim n^{3/4}$ rows about the chord. Every input keeps its mean zero and its variance. A choice between two rewards every other step gains $4l+o_{\mathbb P}(l)$ and the continuation loses at most $l/4$ by ordered paths, symmetry and bounded differences. Thus all winning paths or all but exponentially little weight use at least $l/16$ altered sites. A shift of their common smooth noise by $n^{-19/48}$ changes total variation by $O(n^{-1/48})$ and height in fluctuation units by at least $c n^{1/48}$ with high probability. This contradicts tightness for any deterministic centering although all individual tails in the proposed test vanish identically for large sizes. Even the limiting shape is unchanged by the modification.

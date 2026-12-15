@@ -69,7 +69,7 @@
 \date{}
 \maketitle
 
-\noindent\textbf{Proved here.} We disprove the general array assertion, prove its converse for paid vertices and give a common positive theorem for homogeneous laws. The author's review of the proof is in progress.
+\noindent\textbf{Proved here.} We disprove the general array assertion, prove its converse for paid vertices and give a common positive theorem for homogeneous laws. The accompanying check is the author's own.
 
 \smallskip\noindent\textbf{Project inputs.} We use the companion arguments \citep{CLT,Apps,BD} with replacements here for their unverified inputs. We adapt ideas from \citet{AP,U,YV} and prove the estimates used from the project drafts.
 

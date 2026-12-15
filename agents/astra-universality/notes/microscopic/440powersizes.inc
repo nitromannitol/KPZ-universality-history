@@ -7,7 +7,7 @@ Suppose for a fixed $c_0>0$ and $\epsilon_0>0$, $\beta+\epsilon_0<1/3$, that up 
 \begin{equation}\label{room}
                   S_l\ge c_0 l^{\beta+\epsilon_0}\qquad(1\le l\le H)\,.
 \end{equation}
-In this section $H$ may be infinite. We can decrease either constant. All estimates will be uniform with these constants fixed, including when the label varies. Two sufficient conditions at one label for $H=\infty$ are:
+In this section $H$ may be infinite. We can decrease either constant. All estimates will be uniform with these constants fixed, including when the label varies. Either of the following conditions at one label suffices for $H=\infty$.
 \begin{enumerate}
 \item $r\ge6$, by Proposition~\ref{strictsix} after choosing $\beta$ sufficiently close to $1/4$ from above.
 \item For some $1\le\sigma<r-4$,

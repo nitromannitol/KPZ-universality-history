@@ -31,7 +31,7 @@ We give details for the restoration. At this stage the gap between $B_+$ and $B_
 by positive powers. In this display $\ll$ means that the ratio tends to zero. We use arrival scores, and superscript $c$ for the double clipping.
 
 \begin{lemma}\label{splitavoid}
-Except with rapid error, simultaneously for all pairs in the rectangles, every optimizer uses no reward with $\eta\le -B_-$ at time distance at least $2h_0$ from both endpoints. Its displacements to cuts at time distances in $[3h_0,4h_0]$ from either endpoint have velocities in a fixed compact subset of $(0,1)$. For logarithmic sums these conclusions hold on a set of paths of mass at least $1-O_A(n^{-A})$ for every $A$, for each pair.
+Except with rapid error, simultaneously for all pairs in the rectangles, every optimizer for the clipped arrival score avoids every site with $\eta\le -B_-$ at time distance at least $2h_0$ from both endpoints. Its displacements to cuts at time distances in $[3h_0,4h_0]$ from either endpoint have velocities in a fixed compact subset of $(0,1)$. For logarithmic sums these conclusions hold on a set of paths of clipped Gibbs mass at least $1-O_A(n^{-A})$ for every $A$, for each pair.
 \end{lemma}
 \begin{proof}
 We detail the estimates for the argument of Lemma~\ref{polyskip}, since exponential tails of the original positive rewards are no longer available. Decrease a fixed $\nu>0$ in the course of the proof, depending on the law and $\tau$.
