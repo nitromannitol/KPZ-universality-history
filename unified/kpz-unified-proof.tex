@@ -184,7 +184,7 @@ For nonnegative costs $Y$ with a density and a moment above one, local uniform c
 The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with the stationary surface and backward geodesics, also for planar first passage.
 
 \textbf{Positive temperature.}
-Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} includes Gaussian energies plus bounded independent noise and two-sided exponentials with left rate above one. Theorem~\ref{po:one} needs only a right residual rate above one for nonnegative energies. For weaker tails see Section~\ref{tails:finite} and the conditional moment estimates of Proposition~\ref{tails:global} at both temperatures.
+Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} includes Gaussian energies plus bounded independent noise and two-sided exponentials with left rate above one. Theorem~\ref{po:one} needs only a right residual rate above one for nonnegative energies. For weaker tails see Section~\ref{tails:finite} and the sharp conditional moment test of Proposition~\ref{tails:critical} at both temperatures.
 
 \textbf{Stationary rows.}
 Section~\ref{sec:poisson-one} uses one two-sided Brownian path over all radii at a fixed label. Theorem~\ref{strong:as} gives almost sure approximation at all radii for all four models.
@@ -24536,24 +24536,29 @@ by the two fifth-tail bounds.
 
 \begin{proposition}\label{tails:clip}
 Assume $u^5\Prob(|\eta|>u)\to0$. At each dyadic $n$ clip to
-$[-M_n,M_n]$, where
+$[-L_n,M_n]$, where $1\le L_n\le M_n\le S_n$ and
 \[
- M_n\le S_n,\qquad n^{4/3}\E(|\eta|-M_n)_+\longrightarrow0 .
+ n^{4/3}\E(\eta-M_n)_+\to0,\qquad n^{2/3}\E(-\eta-L_n)_+\to0 .
 \]
+In particular $L_n=n^{1/6}$ suffices under the vanishing fifth tail.
+
 One may take $M_n=o(S_n)$ sufficiently slowly relative to $S_n$,
 or $M_n=n^\gamma$ when $\Prob(|\eta|>u)=O(u^{-\rho})$,
-$\rho>5$ and $4/[3(\rho-1)]<\gamma<1/3$.
+$\rho>5$ and $4/[3(\rho-1)]<\gamma<1/3$, taking $L_n=\min(M_n,n^{1/6})$.
 Convergence of the original fields to $\cL$ with some fixed linear
 centering is equivalent to convergence of these clipped fields on
 dyadic scales with bounded, possibly varying linear centering and the
-same $a,b,v$. In either case the two fields on the common array,
-with the same centering, differ by $o_{\Prob}(1)$ on compacts.
+same $a,b,v$. On the clipped side it suffices to check the finite
+maxima in Theorem~\ref{tails:rank} at each positive scaled duration,
+allowing durations converging to it and using the same centering at
+all durations of one scale. In either case the fields on the common
+array, with the same centering, differ by $o_{\Prob}(1)$ on compacts.
 \end{proposition}
 \begin{proof}
 The choices follow by tail integration and a diagonal argument.
 In a fixed time window of $O(n)$ layers split moving space into
 columns of width $W_n$, rounded by taking integer offsets and an
-integer width. Let $Y_i$ be the sum of the excesses in column $i$
+integer width. Let $Y_i$ be the sum of positive excesses $(\eta-M_n)_+$ in column $i$
 divided by $S_n$. These variables are identically distributed and
 independent with $\E Y_i=o(1)$. Simultaneously for every $k\ge1$,
 \[
@@ -24563,10 +24568,10 @@ Indeed averages of an i.i.d.\ list form a reverse martingale given
 each partial sum and the subsequent entries. Apply the nonnegative
 maximal inequality to finite lists on either side and increase the
 list lengths. Thus for paths starting in a fixed scaled compact set,
-changing the rewards costs at most $o_{\Prob}(1)(1+D)$ in scaled units,
+restoring the upper tail costs at most $o_{\Prob}(1)(1+D)$ in scaled units,
 where $D$ is their moving diameter in the same space units.
 
-Suppose either field converges. For any fixed $q>0$ the clipped
+First suppose the clipped tests hold. For any fixed $q>0$ the clipped
 kernel over paths with $D\ge r$ satisfies
 \begin{equation}\label{tails:env}
        \sup\{K^{\rm clip,res}/S_n+qr\}
@@ -24579,15 +24584,27 @@ charge $H=c_0 B^2 S_n$, where $c_0>0$ is sufficiently small depending
 only on the window duration. The two required bad tests in the
 enlarged cell are a score above $H/100$ or one above $-H$ at
 displacement at least $B W_n$. Always restrict to paths in that
-enlargement. In the converging field extend endpoints outward to
-fixed times one scaled unit beyond the window at their own moving
-positions. Subtract the two connectors. The extended pair has
-parabolic penalty at least $c B^2$ in the second test, and all
-parabolically corrected errors for these three terms are
-$O_{\Prob}(\log(2+B))$ in the limit. The bounded-window clipping
-error tends to zero for restricted paths by the column estimate.
-This proves the small bad-test probabilities by choosing $B$ large
-and then $n$ large, uniformly by translation. In the positive bands
+enlargement. The following two stops use just singleton tests. Stop at
+the earliest possible ending row of a bad connection, select one
+measurably and append an unrestricted link to a fixed row one
+scaled unit beyond the window at the nearest moving spatial mesh
+point of spacing one in scaled units. With conditional probability
+at least $1/2$ this costs at most $C S_n$, uniformly by singleton
+convergence over compact sets of displacement and duration. Now
+test for an unrestricted connection to such a final mesh point
+with the relaxed threshold and displacement requirement, from
+any point in the enlarged cell. Stop backwards at the latest
+possible starting row and prepend a link to the preceding outer
+mesh in the same way. The two stopping arguments are separate,
+using fresh departure layers in their respective directions.
+Thus the probability is at most four times that of a test for
+$O(B^2)$ fixed outer pairs with threshold reduced by $2C S_n$
+and displacement reduced by at most three scaled units. In the
+second test the parabolic penalty is at least $cB^2$. By (K20)
+a union bound now suffices, first choosing $B$ large, then $n$
+large.
+
+In the positive bands
 of Section~\ref{pc:strip} single jumps are at most $S_n+O(1)$, an
 arbitrarily small fraction of $H$ for this choice. The proof by
 backward sampling works for maxima by tracing an optimizer.
@@ -24612,10 +24629,15 @@ Rounding the outermost pair changes its parabola by $O(B^{-2})$.
 
 Now the column estimate absorbs half the linear penalty in
 \eqref{tails:env}, grouping diameters in unit intervals and summing
-a geometric series at positive temperature. Both kernels on compact
-sets off the time diagonal have a tight lower bound from the converging
-one, first restricting it to a large fixed diameter, then comparing.
-Hence the full kernels agree up to $o_{\Prob}(1)$ there.
+a geometric series at positive temperature. At any fixed finite list of pairs off the time diagonal the
+clipped lower values are tight, so restriction to a large fixed
+diameter and restoration change the normalized scores by
+$o_{\Prob}(1)$. Finally lowering the floor costs at most
+$Cn\E(-\eta-L_n)_+$ in expectation per pair. Indeed use the
+path selected with the floor, or its Gibbs measure and Jensen's
+inequality. As in \eqref{tails:lower} the expected loss is bounded
+by that of a deterministic path. This works with or without the
+ceiling. Thus all finite tests transfer to the original array.
 
 Write the dyadic centerings as $p_n\Delta t+d_n\Delta(i-vt)$.
 The original field at scale $2n$, read at scale $n$ with its own
@@ -24626,11 +24648,36 @@ line cannot equal a nonzero translate. Two distinct displacements
 give $p_{2n}-p_n=o(n^{-2/3})$, $d_{2n}-d_n=o(n^{-1/3})$.
 Dyadic summation yields fixed coefficients with the same errors.
 Intermediate scales follow by dilation from the preceding dyadic one.
+Theorem~\ref{tails:rank} gives field convergence.
+
+Conversely, suppose the original fields converge. First clip at
+$\pm S_n$. The column bound now holds for both tails, also for paths
+confined to an enlarged cell. Hence the two bad tests transfer from
+the original field to this clipping by relaxing thresholds by
+$o_{\Prob}(S_n)$ on each such cell. Apply the same two stops in the
+original field. This gives \eqref{tails:env} for the symmetric clipping.
+By the column bound and the diameter restriction the fields agree to
+$o_{\Prob}(1)$ on compacts in scaled units. Indeed both have negligible
+large-diameter contributions on first taking the diameter cutoff large,
+and the original values are bounded below in probability on compacts.
+Now lower the ceiling to $M_n$, using that same restriction and the
+positive column bound. Raising the floor to $-L_n$ now increases all entries by amounts tending to
+zero on finite lists in scaled units. The convergence is uniform
+on compact sets. Indeed for any pair inside a compact set extend
+both ends out to the nearest grid points at time gaps in
+$[\delta,2\delta]$ and moving displacements $O(\delta)$ in scaled
+units. The increase is at most the increase at the outer grid
+pair plus the old difference between its score and the score
+through the original pair, using the two old connectors.
+At fixed $\delta$ all old terms converge locally uniformly.
+The limiting difference vanishes uniformly in probability as
+$\delta\downarrow0$ by continuity and the connection estimate
+following \eqref{tails:env} at scale $\delta$. This proves both
+directions, including agreement on the common array.
 \end{proof}
 
-The comparison requires convergence along the indicated varying
-bounded laws. Separate convergence for each fixed bound does not
-supply that hypothesis.
+The clipped tests concern a sequence of changing laws. Convergence
+for each fixed bounded law gives no uniform starting scale for them.
 
 \subsection{A sharp test for local H\"older convergence}
 
@@ -24965,6 +25012,122 @@ This gives $C e^{-cz}+C m^{1-\rho/3}z^{-\rho}$ in that display.
 Since $\nu\le\rho$, uniform integrability gives the moment claim.
 \end{proof}
 
+\begin{proposition}[Sharp moment test]\label{tails:critical}
+Assume the field convergence of Theorem~\ref{tails:rank}.
+Write $F_\pm(u)=\Prob(\pm\eta>u)$. At any deterministic arguments
+converging to a point off the time diagonal, for rounded or interpolated
+values in any of the three conventions, convergence of absolute moments
+of order $q\ge9/2$ to the limiting moment is equivalent to
+$\E(\eta_-)^q<\infty$ and the applicable condition below.
+\[
+ \begin{array}{cl}
+ q=9/2 & \displaystyle\int_x^{x^3} u^4 F_+(u)\,du\to0,\\[3pt]
+ 9/2<q<6 & x^{2+2q/3}F_+(x)\to0,\\
+ q\ge6 & \E(\eta_+)^q<\infty .
+ \end{array}
+\]
+\end{proposition}
+\begin{proof}
+Use departures over $n$ steps with moving displacement $O(n^{2/3})$.
+Put $x=n^{1/3}$ and $V=x^5\min(\sqrt z,x)$. For fixed $A>q+2$
+and all sufficiently large $n,z$ we have
+\begin{align*}
+ \Prob(K<-zx)&\le C z^{-A}+ CnF_-(czx),\\
+ cV F_+(Czx)\ \le\ \Prob(K>zx)
+    &\le C z^{-A}+CV\sum_{j\ge0}4^j F_+(c2^jzx).
+\end{align*}
+Constants may depend on $A$ and the displacement bound.
+
+For the first line use the clipped path comparison proving
+\eqref{tails:lower}. On the deterministic path the count below
+$-S_n$ has bounded mean, that below $-\sqrt z S_n$ has mean
+$O(z^{-5/2})$. Except with probability $O(z^{-A})$ these counts
+are at most $z^{1/4}$ and $h_A$, respectively, by the binomial
+bound with $h_A$ sufficiently large. Thus a path loss above $zx/4$
+requires a site below $-czx$. This controls score losses above
+$zx/2$ by the mass comparison there, and the clipped lower tail
+is exponential.
+
+For the upper bound use the proof of Proposition~\ref{tails:global}
+with $\rho=5$. In restoring the upper tail only positive excesses
+need be charged. In its walk estimate the probability of exceeding
+$\epsilon J$ is bounded by
+\[
+       C J^{-A}+C J^2 m^{5/3} F_+(cJ S_m).
+\]
+Indeed for cells with positive excess sum in $S_m$ units at most
+$\sqrt J$, use the same allowances with budget $\epsilon J/2$.
+The first excluded count on each bin is at least $c J^{1/4}$,
+so the error is $O(J^{-A})$. Among $O(J^2)$ accessible independent
+cells the expected number above $\sqrt J$ is $O(J^{-1/2})$, hence
+at most $h_A$ occur outside that error. One of these must then
+exceed $\epsilon J/(2h_A)$ to violate the budget. In each cell
+the counts above $S_m$ and $\sqrt J S_m$ have means $O(1)$ and
+$O(J^{-5/2})$. As in the first line, with exponent $A+2$ per cell,
+such a sum requires a site above $cJ S_m$ outside the stated error.
+
+For $z\le C_0 x^2$ use $N=\lfloor c_1z^{3/2}\rfloor$,
+$m=\lfloor n/N\rfloor$ there, with $c_1$ small after $C_0$.
+Take $c_1$ small enough that the resulting aggregate bound
+$CNS_m$ is below $zx$. Sum at $J=2^j N$, since $NS_m\asymp zx$ and
+$N^2 m^{5/3}\asymp V$. For $z>C_0x^2$ use the individual-site
+count there with threshold $H=zx$. The bins up to $\sqrt H$
+again cost error $O(H^{-A})$ because the excluded counts exceed
+$cH^{1/4}$. Above $\sqrt H$ the expected count in the entire
+cone is $O(n^2H^{-5/2})=O(H^{-1/2})$. Hence a site above $cH$
+is required outside that error, taking $C_0$ large to absorb
+the linear cost. Here $V=n^2$.
+
+For the lower bound use the $\asymp V$ sites in the middle third
+within $\gamma x^2\min(\sqrt z,x)$ of the chord. Prescribe the
+outgoing step at each candidate separately. Connect on both sides
+of this step, splitting each connection along its rounded chord
+into $r=\lceil\gamma'\min(z^{3/2},n)\rceil$ nearly equal pieces.
+For small fixed $\gamma$ the chord speeds are uniformly interior,
+so small fixed $\gamma'$ ensures reachability after rounding.
+Each piece has moving displacement $O((n/r)^{2/3})$. By
+\eqref{tails:lower} the expected sum of the negative parts of the
+piece scores is at most $Cr(n/r)^{1/3}\le C'zx$, independently
+of the chosen reward. Consequently each site with reward above
+$Czx$ has conditional probability at least $1/2$ of giving a
+score above $zx$. Drop the connection tests for pair intersections
+and use $VF_+(Czx)=O(z^{-9/2})$ to obtain the lower bound.
+
+All three conditions on $F_+$ imply $\E(\eta_+)^q<\infty$.
+Conversely finiteness of a single absolute moment requires
+$\E|\eta|^q<\infty$, even for interpolation. Fix a vertex of
+positive coefficient and an endpoint reward in every path there.
+Condition on all other relevant rewards being bounded. The chosen
+value has slope one in that reward before scaling, and all others
+are nondecreasing. With finite site moments endpoint changes
+vanish in scaled $L^q$, and the first tail bound gives uniform
+integrability of the negative parts to power $q$ by integration.
+For necessity under interpolation take a vertex of largest coefficient,
+at least $1/16$. Its positive part is at most sixteen times the sum
+of the absolute interpolated value and the weighted negative parts.
+Thus it suffices to test positive parts at vertices, where
+$n\sim\kappa l$ for field scale $l\to\infty$ and fixed $\kappa>0$.
+
+Integrate the positive tail bounds against $z^{q-1}$ from $T$ to
+infinity. Since $V(z)\le C V(c2^jz)$ and
+$\sum_j 2^{(2-q)j}<\infty$, rescaling $T$ by
+constants shows that uniform integrability is equivalent to
+$\lim_{T\to\infty}\limsup_{l\to\infty} I=0$, where for $x^2>T$
+\[
+ I=\int_T^\infty z^{q-1} V F_+(zx)\,dz
+ =x^{9/2-q}\int_{Tx}^{x^3} u^{q-1/2} F_+(u)\,du
+  +x^{6-q}\int_{x^3}^\infty u^{q-1} F_+(u)\,du .
+\]
+At $q=9/2$ the second term and the omitted interval $[x,Tx]$
+vanish for fixed $T$ by $u^5 F_+(u)\to0$. This also permits
+arbitrary $x\to\infty$ by taking $l$ nearest $x^3/\kappa$.
+For $9/2<q<6$ put $s=2+2q/3$. Since $q<s<q+1/2$, integration
+gives $I\le C_q\sup_{u\ge Tx}u^s F_+(u)$, while the interval
+$[x^3,2x^3]$ gives $I\ge c_q(x^3)^sF_+(2x^3)$. Monotonicity and
+$l=\lfloor u/(3\kappa)\rfloor$ give necessity for all $u$.
+For $q\ge6$ use $V\le x^6$ and the finite positive moment.
+\end{proof}
+
 \paragraph{Recovering the shape from the finite tests.}\label{tails:recover}
 Under the field convergence in Theorem~\ref{tails:rank} write
 the centering over $r$ steps as $pr+d(i-vr)$ for displacement
@@ -25035,12 +25198,42 @@ contrary to nondegeneracy and the finite moments in (K20).
 Thus $2^{1/3}\mu>2\mu$. Nondegeneracy
 gives the last assertion.
 
-Consequently at the diagonal both mean tests exceed $cn^\alpha$
-eventually for every fixed $\alpha<1/3$. The argument gives the
-necessary direction. For a law with only
-$\Prob(|\eta|>u)=O(u^{-\rho})$, $\rho>5$, deducing the finite tests
-of Theorem~\ref{tails:rank} from a lower bound on one mean, or from
-this tail bound alone, remains a separate problem.
+The same limits hold at a column maximizing the tilted mean.
+Indeed the bound in Proposition~\ref{tails:global} puts every
+maximizing column within $O(W_n)$ of $nv$. Each subsequential scaled
+displacement $y$ there must maximize $\mu-y^2$ by convergence of
+first moments at moving pairs. Hence $y=0$. Use $G_n-d(i-nv)$
+at the maximizing column $i$ in the three limits above.
+In particular both growth tests exceed $cn^\alpha$ eventually
+for every fixed $\alpha<1/3$.
+
+\paragraph{How often the dual shape can be too flat.}
+Independently of any convergence hypothesis, take a finite concave
+shape $f$ and $m=-f'(v)$ at a differentiability point. Put
+$Q(u)=(P(m+u)+P(m-u))/2-P(m)$. For $\rho>5$, outside a set of
+velocities of Hausdorff dimension at most $1/(\rho-4)$ there is
+some $2<r<\rho-3$ with $Q(u)\ge c_v u^r$ for all small $u>0$.
+Indeed fix such an $r$. If $Q(u)<u^r$, both one-sided remainders
+after subtracting the tangent with slope $v$ are at most $2u^r$.
+At $w=v+4u^{r-1}$, testing $P(m+u)$ at $w$ gives
+\[
+ f(w)-f(v)+m(w-v)\le -u(w-v)/2 .
+\]
+Thus the locally finite measure $-f''$ charges $[v,w]$ by at least
+$u/2$. At points with arbitrarily small such intervals, cover on
+compact subintervals by their fivefold enlargements after disjoint
+selection. The sum of lengths to power $1/(r-1)$ is bounded by
+a constant times the local mass. Send $r$ up to $\rho-3$ and
+include the countably many corners. Moreover at almost every $v$
+the same argument with $r=2$ and a sufficiently small coefficient
+gives $Q(u)\ge c_v u^2$. Indeed if $Q(u)<\epsilon u^2$,
+use $w=v+4\epsilon u$. The resulting density bound from below
+$1/(8\epsilon)$ contradicts finite upper density for small $\epsilon$.
+
+These are separate statements about means and convexity. Under a
+tail bound of order $\rho>5$ alone, deriving the clipped tests
+from a lower bound on one mean or on $Q$ remains open in this
+argument.
 
 \begin{corollary}[Coupled profiles]\label{tails:profiles}
 Under the field convergence of Theorem~\ref{tails:rank}, the rounded
