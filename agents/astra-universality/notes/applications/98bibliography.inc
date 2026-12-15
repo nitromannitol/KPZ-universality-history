@@ -8,6 +8,10 @@ Y.~Bakhtin, E.~Cator and K.~Khanin. Space-time stationary solutions for the Burg
 A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 \emph{Convergence from the Burgers equation to the directed landscape}.
 \href{https://github.com/nitromannitol/KPZ-universality/blob/e5941953286343c2624426cf16a023ba45ff8ba9/burgers/paper.pdf}{Research manuscript, revision e594195}, 2026.
+\bibitem[Chaumont and Noack(2017)]{CN}
+H.~Chaumont and C.~Noack.
+\emph{Characterizing stationary $1+1$ dimensional lattice polymer models}.
+\href{https://arxiv.org/abs/1708.07187v1}{arXiv:1708.07187v1}, 2017.
 \bibitem[Dauvergne et al.(2022)]{DOV}
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.
@@ -15,11 +19,26 @@ D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[NIST(2026)]{NIST}
+NIST. \emph{Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/5.2\#E2}{Section 5.2} and \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}. Accessed 2026.
 \bibitem[Planar growth project(2026a)]{CLT}
 Planar growth project. \emph{An invariance principle for planar growth}.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/36beb8a5c0d9b7f688cbeb2a4452534ea25c5311/agents/astra-universality/results/universality.pdf}{Research manuscript, revision 36beb8a}, 2026.
 \bibitem[Planar growth project(2026b)]{U}
 Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 14 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/7c388582eeefc13773eaab92440b78072650a8fb/unified/kpz-unified-proof.tex}{Revision 7c38858}.
+\bibitem[Sepp\"al\"ainen(2015)]{Log}
+T.~Sepp\"al\"ainen.
+\emph{Scaling for a one-dimensional directed polymer with boundary conditions (revised)}.
+\href{https://arxiv.org/abs/0911.2446v4}{arXiv:0911.2446v4}, 2015.
+\bibitem[Thiery(2017)]{Thiery}
+T.~Thiery.
+\emph{Stationary measures for two dual families of finite and zero temperature models of directed polymers on the square lattice}.
+\href{https://arxiv.org/abs/1604.07995v3}{arXiv:1604.07995v3}, 2017.
+\bibitem[Zhang(2025)]{Zhang}
+X.~Zhang.
+\emph{Convergence from the log-gamma polymer to the directed landscape}.
+\href{https://arxiv.org/abs/2505.05685v2}{arXiv:2505.05685v2}, 2025.
 \end{thebibliography}
 \end{document}
