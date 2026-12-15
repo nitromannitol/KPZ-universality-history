@@ -21,6 +21,8 @@ S.~P.~Lalley. \emph{L\'evy processes, stable processes, and subordinators}.
 \bibitem[Last and Penrose(2017)]{LP}
 G.~Last and M.~Penrose. \emph{Lectures on the Poisson Process}.
 \href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Version of 21 August 2017}.
+\bibitem[Lindvall(1999)]{Lin}
+T.~Lindvall. On Strassen's theorem on stochastic domination. \href{https://doi.org/10.1214/ECP.v4-1005}{\emph{Electron. Commun. Probab.} 4}, 51--59, 1999.
 \bibitem[Planar growth project(2026a)]{CLT}
 Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026b)]{Uref}

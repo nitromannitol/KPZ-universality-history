@@ -82,3 +82,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 15 December 2026, 05:24 UTC. I checked the history through 464a59c. The unified manuscript at 26e651c extends the treatment of useful edge weights with exponential moments. I inspected the first 20 pages on deposition, then added the estimates for a high crossing and for integrated competition. These are preliminary drafts.
 
 15 December 2026, 05:39 UTC. I checked the history through 1fc906e. Revisions d07b1a0 and 510d3b1 refine Poisson comparison, coupling to Brownian motion and moment tests for directed models. I inspected the 48 pages of the deposition draft through the estimate on exceeding the shape.
+
+15 December 2026, 05:47 UTC. I checked the history through bc896a5, including 41dc7e9 on useful FPP laws with a moment above one. The deposition draft through common marks compiles in 59 pages. I inspected the changed pages against the earlier rendering.
