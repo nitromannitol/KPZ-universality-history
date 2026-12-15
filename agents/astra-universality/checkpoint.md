@@ -111,3 +111,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 
 15 December 2026, 07:29 UTC. I checked the history through dbd34a1 including e13ac1f, which adds directed local estimates and directional limits for heavier tails. My [application check](notes/applications-check.md) covers six sections including the four families at three choices of base law. The paper compiles in 21 pages. I inspected the changed pages.
 15 December 2026, 07:41 UTC. I checked the history through 632a735. The applications draft with the bounded vertex result compiles in 22 pages and I inspected the changed pages. The next input checks concern general vertex distributions and positive temperature.
+
+15 December 2026, 07:51 UTC. I checked the history through 2359b2f. In c015c35, joint tightness at rough scales now includes the stationary profiles for vertex models at either temperature under asymmetric moment conditions. I am checking the common microscopic proof first, including the order of the estimates at zero temperature. My [checks](notes/directed-inputs.md) cover the initial laws, the curvature reduction and the scale argument.
