@@ -185,7 +185,7 @@ For useful nonnegative costs $Y$ with a moment above one, local uniform converge
 The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with the stationary surface and backward geodesics, also for planar first passage.
 
 \textbf{Positive temperature.}
-Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} includes Gaussian energies plus bounded independent noise and two-sided exponentials with left rate above one. Theorem~\ref{po:one} needs only a right residual rate above one for nonnegative energies. Theorem~\ref{sx:full} also allows arbitrary positive rates for both exponential tails under its hypotheses, at every fixed temperature. For power tails Proposition~\ref{tails:pressure} gives lower bounds on the height scale. Field convergence still requires the tests of Section~\ref{tails:finite}.
+Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} includes Gaussian energies plus bounded independent noise and two-sided exponentials with left rate above one. Theorem~\ref{po:one} needs only a right residual rate above one for nonnegative energies. Theorem~\ref{sx:full} also allows arbitrary positive rates for both exponential tails under its hypotheses, at every fixed temperature. For power tails Proposition~\ref{tails:pressure} gives lower bounds on the height scale. Proposition~\ref{tails:finitegrowth} tests growth without the pressure. The power-tail field result remains conditional.
 
 \textbf{Stationary rows.}
 Section~\ref{sec:poisson-one} uses one two-sided Brownian path over all radii at a fixed label. Theorem~\ref{strong:as} gives almost sure approximation at all radii for all four models.
@@ -24711,7 +24711,7 @@ applying the proof to $\beta Y$ at inverse temperature one
 when $\beta<1$.
 \end{proof}
 
-\renewcommand{\runningtitle}{Criteria for directed fields}
+\clearpage\renewcommand{\runningtitle}{Criteria for directed fields}
 \section{A finite test for both directed models}\label{tails:finite}
 
 Use independent, identically distributed real departure rewards $\eta$.
@@ -26012,8 +26012,165 @@ holds with $s=1$ by differentiation of measures, yielding $r=2$.
 For $\rho>6$ the same reasoning with $s=1$ applies as well.
 \end{proof}
 
-The passage from the growth bound of
-Proposition~\ref{tails:pressure} to the finite tests of
+\subsection{Testing growth without the limiting pressure}
+
+Use the hypotheses and notation of Proposition~\ref{tails:pressure}.
+For each duration $h$ take a deterministic maximizing column $j_h$ in
+$M_h=\max_j\{\E G_h(j)+mj\}$ and set $Z_h=G_h(j_h)+mj_h$.
+Form three \emph{independent} observations in the test
+\[
+ R(T)=1+\max_{h=2^i\le T,\ i\ge0}
+                   \E|Z_{2h}-Z'_h-Z''_h|.
+\]
+At zero tilt one can use the central column at even durations by symmetry
+and discrete concavity. The initial odd duration can be dropped.
+Writing $J_h=M_{2h}-2M_h$ and $D_h=\E|Z_h-M_h|$, the test inside
+the maximum is between $\max(J_h,D_h/2)$ and $J_h+2D_h+D_{2h}$,
+by conditioning and the triangle inequality.
+
+\begin{proposition}\label{tails:finitegrowth}
+For any $1/(\rho-2)<a<1$, put $A(T)=T^a+S(T)$. There is $\delta>0$
+such that
+\[
+ A(T)\le C(T/n)^{1-\delta}A(n)\quad(1\le n\le T),\quad
+ R(T)\le C S(T),\qquad S(T)\le C_a(T^a+\log(2T)R(T)).
+\]
+Consequently $S$ has lower logarithmic growth exponent strictly
+above $1/(\rho-2)$ exactly when $R$ does. Here the exponent is
+$\liminf_{T\to\infty}\log S(T)/\log T$ and likewise for $R$.
+The exponents then coincide by taking $a$ below the larger exponent. In particular at almost every
+admissible velocity $R(T)\ge c_v T^{1/3}/\log(2T)$.
+\end{proposition}
+
+\begin{proof}
+Put $e_h=\E U_h^-$ and
+$B(T)=T^a+1+\max_{h\le T}(b_h+e_h)$.
+Both summands under the maximum are subadditive. For $e_h$
+follow a best endpoint or sample from the free endpoint
+distribution in each of two independent slabs. The total free
+score dominates the conditional mean of the sum of the two free
+scores by composition and Jensen. The sampled scores are independent
+before conditioning. Thus $A\le B\le2A$, and $B$ is nondecreasing
+and subadditive.
+
+We show $B(kn)\le(1-\epsilon)k B(n)$ for one integer $k>1$,
+all $n$ and some $\epsilon>0$, which suffices by iteration.
+Otherwise there are $k\to\infty$ with $B(kn)\sim kB(n)$.
+Set $s=l n$ with $l\sim\sqrt k$ a multiple of $2^{\lfloor(\log_2 k)/4\rfloor}$, $H=B(s)$. For each fixed
+positive dyadic rational $r$,
+\[
+ B(rs)\sim rH,\qquad
+ b_{rs}+e_{rs}\sim rH .
+\]
+Indeed the upper bound follows by division into $n$-blocks.
+A duration attaining the maximum in $B(kn)$ is asymptotic to
+$kn$ by the same division, since $(kn)^a+1=o(kB(n))$.
+Divide that duration into blocks of length $rs$
+and a remainder of cost $O_r(\sqrt k B(n))$ to get the lower
+bound. This also gives $s^a=o(H)$. On passing to a subsequence
+the two terms divided by $H$ tend to $(1-d)r,dr$ respectively
+for some $0\le d\le1/2$. Indeed along dyadic subdivisions equality
+holds asymptotically in both subadditivities, and $rs$ is eventually integral.
+Use Proposition~\ref{tails:pressure} at duration $rs$ with
+budget $2B(rs)$, comparable to $rH$ for each fixed $r$.
+It is admissible since $S(t)\ge c t^{1/4}$ and $a(\rho-2)>1$.
+Its width is comparable to $rW$, $W$ the width at $s$, by
+\eqref{pc:width} and dilation. The same proof there gives uniform
+integrability of $U_{rs}/(rH)$, with bounds independent of fixed
+$r$ in the limit. For the positive part use the walk tail, and
+for the negative part the preferred endpoint, the negative bands
+and the $o(rH)$ mean restoration cost.
+
+If $d=0$, let $\tau$ be a small fixed dyadic fraction. At time
+$(1-\tau)s$ the free score is $o_{\Prob}(H)$. A score at least
+$-o(H)$ therefore occurs somewhere with probability tending to one
+for a suitable deterministic error, since $\log s=o(H)$.
+Outside a fixed multiple of $W$ about the moving center this event
+has probability at most $1/2$ by the charged bound in the preceding
+proof. Cover the remaining interval by $O_\tau(1)$ translates of
+the reflected hull at time $\tau s$. One deterministic translate
+has success probability tending to one by positive association
+of all failures, including the exterior failure. Select a successful
+endpoint and append the corresponding hull displacement to the fixed
+target. Its mean negative cost is $O(\tau H)$ independently of
+the selected endpoint by the hull estimate in the preceding proof.
+On failure the target's negative part costs $o(H)$ in expectation.
+Indeed it already passes a fixed lower probability test at scale
+$H$ and hence has the same uniform integrability by the negative
+bands. This contradicts $b_s\sim H$ on sending $\tau$ to zero.
+
+If $d>0$, for every such $r$ we claim $U_{rs}/H\to-dr$ in first
+norm. In the two-slab comparison the negative part of a sum of two
+independent copies has expectation at least $e_{2rs}$, asymptotic
+to twice $e_{rs}$. Thus each subsequential limit is nonpositive,
+since opposite signs would cost a strict loss. Now subdivide
+into $2^j$ pieces. For any convex decreasing test the free score
+is bounded in this test by a sum of independent shorter free scores,
+by the same conditional Jensen argument. Use the test
+$(-dr-x)_+$ in $H$ units. First pass to limits at fixed $j$.
+The sum of the limiting copies tends in first norm to $-dr$
+as $j\to\infty$ by uniform integrability in the piece units
+(truncate in those units and use the variance of the average).
+The means converge to $-dr$, proving the claim.
+
+Fix a large integer $q$. With probability tending to one every
+free score of duration $qs$ from a given cell of $W$ starts is at
+most $-dqH/2$. Otherwise prepend an independent slab of duration
+$s$ to the best start using the hull test with probability bounded
+below and cost $O(H)$, contradicting the claim at $r=q+1$.
+
+Here is the pressure contradiction with the tail errors included.
+Clip above at $H$. For a block of duration $qs$, charge $\gamma H$
+times the sum of rounded moving diameters in the $q$ consecutive
+$s$-slabs, in $W$ units with speed $c_s/s$. Write $Y^\gamma_{ij}$
+for the resulting clipped aggregate in $H$ units over initial and
+final cells $i,j$ of width $W$. By \eqref{pc:envelope}, for small
+fixed $\theta,\gamma_0>0$,
+\[
+        \E e^{2\theta Y^{\gamma_0}_{ij}}
+                           \le C^q e^{-c|i-j|}.
+\]
+Indeed sum the independent slab bounds over cut cells as in
+\eqref{pc:width}, reserving half the diameter penalty for the cell
+displacements. All cell cardinality costs are $O(q\log s/H)$.
+For $\gamma=0$ the preceding all-start estimate gives
+$Y^0_{ij}\le-dq/3$ with probability tending to one. Interpolate
+pathwise between $0,\gamma_0$ by convexity. For a sufficiently
+small fixed $\gamma>0$,
+\[
+            \sup_i\sum_j \E e^{\theta Y^\gamma_{ij}}
+                             \le e^{-c' q}
+\]
+for large fixed $q$ and then large $s$. Indeed beyond $C_1q$
+cells use the exponential bound, choosing $C_1$ large. For the
+$O(q)$ remaining terms use the good event and H\"older, absorbing
+$C^{q\gamma/\gamma_0}$ by the negative exponential. The exceptional
+terms tend to zero by Cauchy--Schwarz. Iterating over $N$ blocks
+therefore bounds the charged score from zero by $-c''qNH$
+with high probability. Restore the ceiling by the walk estimate
+of Proposition~\ref{tails:pressure} in $s$-slabs, with error at
+most half the charge plus $c''qNH/2$. For fixed large $s$ send
+$N$ to infinity. Repeating a rational block arbitrarily close to
+the pressure as there contradicts this negative linear bound.
+
+Finally set $L_h=hP(m)-M_h$. Then $0\le L_h\le b_h$,
+$0\le J_h=2L_h-L_{2h}\le2b_h$ and
+$D_h\le2(\E U_h^++L_h)\le4b_h$, giving the bound on $R$.
+For dyadic $h\le T$ iterate this recursion up to the first
+dyadic time above $T$ to obtain
+$L_h\le R(T)+C(h/T)S(T)$.
+To avoid the last term at the largest times, apply this estimate
+only to $h\le T/K$ for a fixed large $K$. Binary decomposition,
+$b_h\le L_h+D_h/2$ and subadditivity give
+$S(\lfloor T/K\rfloor)\le C\log(2T)R(T)+C S(T)/K$.
+Use the power bound for $A$ to return to $T$ and absorb
+$O(K^{-\delta})S(T)$, proving the result.
+\end{proof}
+
+\paragraph{Scope.}
+The growth test combines two statistics. A power bound for
+either one separately suffices for the same lower bound on $S$.
+The implication from growth to the finite field tests of
 Theorem~\ref{tails:rank} under a power tail alone remains open
 in this argument.
 
