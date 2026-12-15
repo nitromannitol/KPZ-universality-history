@@ -41472,21 +41472,22 @@ result removes the exceptional radii with a different coupling.
 \begin{theorem}\label{strong:as}
 For any one fixed label of Theorem~\ref{thm:directed-window},
 Theorem~\ref{strong:fpp-window} (including Theorem~\ref{gf:expfield})
-or Proposition~\ref{strong:bur-window} (including shears), and
-any $\epsilon>0$, one can couple the row to one standard
+or Proposition~\ref{strong:bur-window} (including shears),
+one can couple the row to one standard
 two-sided Brownian motion so that
 \[
   C_*=\sup_{R\ge e^e}
    \frac{\sqrt{\log R}\,|X/\sqrt D-B|_R}
-        {\sqrt R\,(\log\log R)^{2+\epsilon}}
+        {\sqrt R\,(\log\log R)\sqrt{1+\log\log\log R}}
 \]
 is finite almost surely and in $L^p$ for every $1\le p<\infty$
 admitting a power saving in $L^p$ on prescribed windows.
 In particular this holds for $p=2$ in all four models, for all
 finite $p$ for Poisson action, and for FPP exactly when the
 minimum of four independent costs has finite $p$th moment.
-The coupling can depend on the label and $\epsilon$, and differs
-from the one for the preceding mean bounds.
+The coupling can depend on the label and works simultaneously
+for all indicated moments. It may differ from that for the
+preceding mean bounds.
 \end{theorem}
 \begin{proof}
 Divide the row by $\sqrt D$ throughout. At index $j$ use the two
@@ -41503,23 +41504,28 @@ Here $a=2^l,b=2^h$ in the preceding proofs. We show how to use
 cuts without sacrificing the annuli next to them.
 
 \paragraph{Finite vectors.}
-Use $j^4$ equal intervals on each annulus, orienting increments
-outwards and dividing by the square root of the interval length.
-Let $U_j$ be this vector for the slab with indices
-$\lfloor 4j/5\rfloor,\lceil 6j/5\rceil$, clipping each entry
-to $[-j^2,j^2]$. Start at a sufficiently large fixed index.
-For $0\le t\le1$ apply independent Gaussian transitions
+Use $N_j$ equal intervals on each annulus, where $N_j$ is the
+next power of two at least $j^4$. Orient increments outwards,
+divide by the square root of their interval length and use the
+orthonormal Haar basis separately on each side. Let $U_j$ be
+this vector for the slab with indices
+$\lfloor 4j/5\rfloor,\lceil 6j/5\rceil$, clipping each coefficient
+to $[-j^2,j^2]$. Start at a sufficiently large fixed $j_0$.
+Use levels $d=1,2,4,\ldots,N_j/2$, with $d$ Haar contrasts on
+supports of length $N_j/d$ and the constant included at level one.
+For a coordinate $i$ of index $j$ and level $d$ put
 \[
- V_j(t)=e^{-a_j(t)}U_j+\sqrt{1-e^{-2a_j(t)}}\,G_j,\qquad
- a_j(t)=j^{-2}+t\,\lambda_j,\qquad
- \lambda_j=j^{-1}\log^{3+2\epsilon} j ,
+ \lambda_j=j^{-1}(\log j)\log\log j,\quad
+ \lambda_i^*=\lambda_j d^{1/8},\quad
+ a_i=j^{-2}+t\lambda_i^*,\quad
+ V_i(t)=e^{-a_i}U_i+\sigma_iG_i,\quad \sigma_i^2=1-e^{-2a_i}.
 \]
-where the $G_j$ are independent standard normal vectors independent
-of the slabs. Let $H_{m,n}(t)$ be the relative entropy of
-$(V_j(t))_{m\le j\le n}$ with respect to standard product Gaussian
-measure. Write $H_{m,n}=0$ for $n<m$.
-
-We record three bounds uniform in $t$. First $H_{m,n}\le C n^{12}$
+Here $U_i$ denotes the individual coefficient, $G_i$ are independent
+standard normals independent of the slabs and $t\ge0$. Write
+$H_{m,n}(t)$ for the entropy of these coordinates of $V(t)$ at
+indices $m$ through $n$ relative to standard product Gaussian law.
+The following three bounds allow separate times at each index.
+First $H_{m,n}\le C n^{12}$
 by conditioning on the clipped input and the Gaussian entropy formula.
 Second, for some fixed $q<1$ close to one,
 \[
@@ -41532,7 +41538,8 @@ Gaussian formula with common covariance and forget the conditioning
 by convexity. Couple the true row at $2^n$ to Brownian motion and
 retain the slabs conditionally on the row. Before clipping, the mean
 absolute difference on each standardized increment from the corresponding
-Gaussian is at most $Cj^2(2^{-cj}+2^{(n-j)/2-cn})$. Clip both
+Gaussian is at most $Cj^4(2^{-cj}+2^{(n-j)/2-cn})$, including
+the Haar transform by Cauchy--Schwarz. Clip both
 to obtain a second moment bound at cost $2j^2$, then restore the
 Gaussian using its tail. Polynomial factors are absorbed in the
 exponential. The Gaussian input is invariant under the transitions.
@@ -41545,30 +41552,40 @@ deleted interval at that midpoint, rounded to an integer, retaining
 the side containing their own index. The shortened slabs still have
 $h\le2l$. Changed indices satisfy $j\ge c n$, with distance at least
 $g/3$ to both new ends. By the second input and clipping, each
-changed coordinate has expected squared change at most $C n^4 2^{-cg}$.
+changed coordinate has expected squared change at most $C n^6 2^{-cg}$.
 The smoothed shortened vectors have product law across the cut.
 The same conditional Gaussian bound gives the assertion since
 relative entropy to any product dominates mutual information.
 
 \paragraph{Dissipation across many cuts.}
-For $m<\lceil qn\rceil$ put $b=\lfloor(1+q)n/2\rfloor$.
-Use a maximal consecutive list of disjoint blocks of length $g$
-in $[\lceil qn\rceil,b]$. If $H=H_{m,n}$ and $H_{-I}$ is the
-entropy after deleting one such block $I$, the chain rule and
-the last two bounds give
+Choose $q<q'<\sqrt q$. For $m<\lceil qn\rceil$ put
+$b=\lfloor q'n\rfloor$. Vary only the times in the band
+$J=[\lceil qn\rceil,b]$, together from zero to $t$. All times
+strictly to its left are $t$. Those to its right can be arbitrary.
+Let $H(s)$ be the entropy on $[m,n]$ during this variation and
+$P$ the entropy on $[m,b]$ with $J$ at zero. For any block $I$
+of length $g$ in $J$ the entropy after deleting $I$ is at most
+$P+C_A n^{-A}$. Indeed the suffix has exponentially small entropy,
+the mutual information satisfies the third bound and the prefix
+entropy is at most $P$ by Gaussian smoothing and projection.
+
+Delete only levels $d\ge D$ in $I$ for dyadic $D\ge1$.
+This adds at most $C gD\log n$ for $D>1$ to the last bound.
+In the chain rule for the retained levels condition further
+on $U$. Each coordinate costs $O(\log n)$ by the Gaussian
+formula since $\sigma_i\ge c/n$ and $\E U_i^2\le C$. The
+latter follows by the preceding clipped Gaussian comparison
+with $m=n=j$. Put $E=H-P-C_A n^{-A}$. Using $\asymp n/g$
+disjoint such blocks gives
 \[
-                  H_{-I}\le H_{m,b}+C_A n^{-A}.
+ -E'(s)\ge c_K(\log\log n)D^{1/8}
+          (E-CgD(\log n)\ind_{\{D>1\}}).
 \]
-Indeed the suffix has small entropy and the prefix is contained
-in $[m,b]$. Gaussian entropy dissipation gives
-\[
- -H'(t)\ \ge\ 2\sum_I\min_{j\in I}\lambda_j\,(H-H_{-I})
- \ \ge\ c_K\log^{2+2\epsilon} n\, (H-H_{m,b}-C_A n^{-A}).
-\]
-In detail, for density $f$ relative to product Gaussian measure
-$\gamma$, integration by parts gives the derivative with opposite
-sign as $\sum_j\lambda_j\int|\nabla_j f|^2/f\,d\gamma$.
-On each block the integral summed without rates is at least twice
+Indeed for the relative density $f$ with respect to product
+Gaussian law $\gamma$, integration by parts gives
+$-H'=\sum_{i:\,j\in J}\lambda_i^*\int|\partial_i f|^2/f\,d\gamma$,
+where $j$ denotes the index of $i$.
+On each deleted set the integral summed without rates is at least twice
 the conditional entropy, averaged over its complement. To see this,
 run the unit-rate Gaussian transition $P_u$ on the conditional
 density $p$ alone. The gradient identity
@@ -41580,55 +41597,101 @@ of bounded means and fixed diagonal covariance at most identity,
 including the conditional laws here. Convergence of entropy follows
 also by conditioning on the means.
 
-Integrate the differential inequality for time
-$\Delta_n=(\log n)^{-1-\epsilon}$. By monotonicity and the crude initial
-bound, at any $t\ge\Delta_n$,
+While $E>4Cg\log n$, choose $D$ between $E/(4Cg\log n)$
+and $E/(2Cg\log n)$. Integrating the resulting inequality for
+$E^{-1/8}$ gives $E(1)\le C_K\log^2 n$ irrespective of the
+initial value. Then use $D=1$. Thus for $t\ge2$,
 \[
- H_{m,n}(t)\le H_{m,b}(t-\Delta_n)
-        +C_A n^{-A}+C n^{12}e^{-c_K\log^{1+\epsilon} n}.
+ H(t)\le P+C_A n^{-A}+C_K(\log n)^{2-c_K t}.
 \]
-Iterate from $t=1$ until the second bound applies. The successive
-right indices decrease geometrically, so the total time spent is
-$O_{q,\epsilon}((\log m)^{-\epsilon})<1$ for large $m$. Consequently
-$\sup_{n\ge m} H_{m,n}(1)=O_A(m^{-A})$ for every $A$.
-Only $K$ in the proof depends on $A$.
+Repeat on $P$ with right index $b$. The next band lies strictly
+to the left of $J$ since $(q')^2<q$. Thus each step has the full
+time $t$ available. Stop at the second bound. The right indices
+decrease geometrically, so at common time $t$ for $m$ large
+and $t\ge T_A$,
+\[
+ \sup_{n\ge m}H_{m,n}(t)\le C_A m^{-A}+C_K(\log m)^{3-c_K t}.
+\]
+Consequently $\sup_{n\ge j_0}H_{j_0,n}(t)=O_A(t^{-A})$ as
+$t\to\infty$ for every $A$. Split at $\lceil\sqrt t\rceil$
+and use twice the power on the suffix. Bound the conditional
+entropy of the prefix by conditioning further on $U$. Below
+$\sqrt t$ the Gaussian formula costs only a polynomial in $t$
+times $e^{-c\sqrt t}$ since $t\lambda_i^*\ge c\sqrt t$.
 
-\paragraph{One path.}
-Couple $V_j(1)$ to independent standard vectors $Z_j$ so that almost
-surely $V_j(1)=Z_j$ for every sufficiently large $j$.
-Indeed on a finite list first match the common part of the two
-laws on the whole list. On unmatched mass project away the first
-index and match the common part of the remaining suffix, lifting
-by conditional laws. Continue. At each step the difference of the
-two remaining measures is the original difference projected onto
-that suffix. Thus the probability of a mismatch anywhere from $m$
-through $n$ is at most $\sqrt{H_{m,n}(1)/2}$ by Pinsker's inequality.
-Extend by conditional laws and take a weak limit of couplings
-as $n\to\infty$, using tightness of the fixed marginals. Equality
-on each finite suffix segment is closed. The same bounds therefore
-hold in the limit and give the assertion. Restore the original
-slabs and noises conditionally. Use $Z_j$ as Brownian increments
-in the stated units and fill in independent Brownian bridges and
-the central interval.
+\paragraph{Transport to one Brownian path.}
+For $j_0\le j\le n$ let $M_j(x)$ be the largest absolute partial
+sum on either side after inverting the Haar transform at index
+$j$, divided by $\sqrt{N_j}$. Then
+\[
+       M_j(x)\le C\sum_d d^{-1/2}\max_{i\text{ at }j,d}|x_i|.
+\]
+Only one contrast per level contributes at each cut. Both
+$\max_i |G_i|/\sqrt{\log j}$ and $\max_i |U_i|/\sqrt{\log j}$
+(with $j$ the index of $i$) have bounded moments of all finite
+orders uniformly in $n$. For the first use Gaussian tails. For
+the second couple separately at each $j$ as above. The expected
+distance between clipped vectors is exponentially small and
+their lengths are polynomially bounded. Thus the errors have
+exponentially small norms at every finite order. Use the Gaussian
+union bound for the maxima and sum these marginal error bounds.
 
-At index $j$, mismatch, active clipping or a difference
-above $2^{-c'j}$ in any standardized entry between slab and
-row have combined probability $O_A(j^{-A})$ for every $A$.
-Use the entropy bound, both inputs and Gaussian tails. Off
-these events solve the transition formula for $U_j$.
-In units $2^{j/2}$ the discrepancy of mesh increments from
-the inner endpoint is bounded by $C\sqrt{\lambda_j}$ times
-the largest absolute partial sum of $Z_j,G_j$ on each side
-in the same units, plus an exponentially small error. These
-maxima have bounded Gaussian tails by reflection. Between mesh
-points the Brownian interpolation error is at most
-$C j^{-2}\sqrt{\log j}$ in these units except with probability
-$O_A(j^{-A})$ on choosing $C=C_A$. The same marginal bound
-holds for the row by the window coupling and Markov's inequality.
-Thus the total normalized error from each inner endpoint
-is at most $C_A j^{-1/2}(\log j)^{2+\epsilon}$ off an event
-$E_j$ of probability $O_A(j^{-A})$.
+Let $f_t$ denote the relative density of $V(t)$ on this finite
+list. Starting with $Y(0)=V(0)$ solve
+\[
+                    \dot Y_i=-\lambda_i^*\partial_i\log f_t(Y).
+\]
+Then $Y(t)$ has density $f_t$ relative to $\gamma$. Indeed the
+Gaussian evolution $\partial_t f_t=\sum_i\lambda_i^*
+(\partial_i^2-x_i\partial_i)f_t$ is its continuity equation.
+Uniqueness follows by characteristics since the velocity is
+globally Lipschitz on bounded time intervals at fixed $n$.
+Differentiating the mixture formula gives a constant matrix
+plus a scaled conditional covariance of bounded means for the
+Hessian of the log density, with variances bounded away from zero.
 
+Put $b_j=\sqrt{\lambda_j\log j}$ and
+$W(t)=\max_j M_j(\dot Y)/b_j$. By Cauchy--Schwarz over levels,
+using $\sum_d d^{-1+1/8}<\infty$ over dyadic $d$,
+\[
+ \E W(t)^2\le C\sum_i\lambda_i^*\E|\partial_i\log f_t(Y)|^2
+             =-C H_{j_0,n}'(t).
+\]
+Also $\|W(t)\|_p\le C_p(1+t^{-1/2})$ for every finite $p\ge1$.
+Indeed evaluate the gradient under its marginal law using
+\[
+ \partial_i\log f_t(V)=\E[V_i-G_i/\sigma_i\mid V].
+\]
+Use conditional Jensen, the two coordinate maximum bounds and
+$\sqrt{\lambda_i^*}/\sigma_i\le C(1+t^{-1/2})$ since
+$\lambda_i^*\le C$. The remaining level factors
+$d^{-1/2+1/16}$ sum. Hence $\int_0^\infty\|W(t)\|_p\,dt\le C_p$.
+Above time one the integral of $\E W^2$ on each dyadic interval
+decays faster than any power by the entropy bound. Interpolate
+there with the bounded $2p$ norms and apply H\"older in time.
+
+Thus the flow has a limit of product standard Gaussian law
+and $\max_j M_j(Y(\infty)-U)/b_j$ has all moments uniformly in
+$n$. The initial difference uses $\sigma_i(0)\le C/j$ and the
+same maximum bounds. Take a weak subsequential limit of these
+couplings, retaining the original row and $U$ by disintegration.
+Tightness follows from the fixed marginals, and the bounds pass
+first on each finite list then by monotone convergence. Invert
+the Haar transforms and use the resulting independent normals as
+Brownian increments in the stated units. Fill the intervals with
+independent bridges and the center with independent Brownian motion.
+
+\paragraph{Returning to the row.}
+In units $2^{j/2}$ the error from the inner endpoint on annulus
+$j$ is bounded by $C_*' b_j$ on the mesh for the clipped slab
+vector, where $C_*'$ has all moments. Replacing that vector by
+the actual row increments has exponentially small mean error by
+the two inputs and the clipping estimate. Between mesh points
+the Brownian interpolation error is at most
+$C_A j^{-2}\sqrt{\log j}$ except with probability $O_A(j^{-A})$
+for every $A$. The row has the same marginal estimate by the
+window coupling. Thus the normalized error is at most
+$(C_*'+C_A)b_j$ off an event $E_j$ of probability $O_A(j^{-A})$.
 For any indicated $p$ the normalized discrepancy times
 $\ind_{E_j}$ has $p$th norm at most $C_p(2^{-c_p j}+\Prob(E_j)^{1/(2p)})$.
 Indeed attach another Brownian path by the prescribed-window
