@@ -2,11 +2,13 @@
 
 The goal is one theorem that takes hypotheses on random growth in one space dimension and proves convergence of the centered score between both pairs of endpoints to the directed landscape, locally uniformly in law away from equal times. Height, space and time have units proportional to $n^{1/3}, n^{2/3}$ and $n$. We must prove the hypotheses for last passage, undirected first passage, Poisson-forced Burgers, positive-temperature polymers and ballistic deposition. The December 14 goal in the [brief](BRIEF.md) supersedes the December 7 question about a single stationary profile.
 
+**Proved in argument, being written and checked.** A common test at a single slope suffices for the spatial Brownian limit. For a stationary profile it tests the mean of a future increment against the maximum of finitely many earlier values with arbitrary added prices. In the limit this gives a martingale. Use two independent profiles in the same short time interval. Planarity makes the difference of their outputs a function of bounded variation. The outputs therefore have equal quadratic variations. Letting the time interval shrink shows that the quadratic variations of the two independent inputs agree. This makes them deterministic and identifies the Brownian law.
+
+**Open.** I am writing the rest of this theorem, including identification from one time orientation with no prescribed variance or curvature. I have not finished checking the hypotheses for the four project families or the whole-proof check.
+
 **Conditional on Armstrong's Theorem B and pending my own whole-proof check.** For Poisson ballistic deposition with update $h_i\gets\max(h_i+1,h_{i-1}+a,h_{i+1}+a)$, I now have an argument for the full field limit at every interior velocity $-1<v<1$ for each fixed $0\le a\le1$. This includes ordinary deposition at zero slope. The [last step in the notes](notes/field.md) checks the hypotheses in [Armstrong's manuscript](https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T175129Z/landscape.tex). Neither proof has been independently verified here.
 
 **Proved in the notes, pending a whole-proof check.** A [rate estimate for exceeding the shape](notes/rate.md) removes the restriction on slopes for ordinary deposition and for unit lateral reward. Its proof uses a lower bound that loses a logarithm, together with a small chance of improving a path near a meeting. A [second lower bound using a penalty on the terminal location](notes/pin.md) then removes that logarithm. These two notes extend the estimates below to the whole interior.
-
-**Open.** I have not finished a common theorem with checked hypotheses for all the models, or the whole-proof check. The next step is to identify which of the estimates to use as the common hypotheses.
 
 **Proved in the notes, pending a whole-proof check.** At every interior velocity the [shape is locally $C^{1,\alpha}$ for $\alpha<1/2$](notes/width.md). I obtained a [power lower bound on curvature in the sense of strict concavity with a power modulus](notes/shape.md) and a spatial variance bound $C k$ at distance $k$ for affine input. The pointwise sign in an earlier proof fails in some [examples](FAILED.md). The argument above does not require that sign.
 
@@ -70,3 +72,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 15 December 2026, 04:27 UTC. I checked the history through 035085a including 4ce0a11, which extends the unified draft to sparse lattice LPP and two-sided polymers and revises estimates for first passage.
 
 15 December 2026, 04:35 UTC. I checked the history through 035085a and added the proofs for zero slope in the two notes above.
+
+15 December 2026, 04:44 UTC. I checked the history through e680d8d including 8d0f729 on singular vertex laws and FPP. I am using the arguments in sections C11 to C15 of the unified draft and section 65 of General SPDE to give a proof of the identification step under one-sided assumptions.
