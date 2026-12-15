@@ -1,25 +1,24 @@
-\noindent\textsc{Homogeneous inputs.} For a fixed law the following statement uses one test at the adverse endpoint. The favorable bound in the first rule is a sufficient restriction. Its sharp replacement is open here.
-
 \medskip
 \begin{principal}
-Take one of the following scores $G$ between two points of the plane. Use independent identically distributed rewards or costs, or the stated Poisson law. Fix an indicated velocity $v$. Define $B$ as follows.
+Let $G$ be the score between two points for one of the following growth rules. Use independent identically distributed inputs. Fix a velocity $v$.
 \begin{enumerate}
-\item \textbf{Directed paths.} Take steps $(0,1),(1,1)$ on $\Z^2$. Maximize the sum of the arrival rewards, or take the logarithm of the sum of its exponentials over paths. Use nonconstant real rewards $\eta$ with $\PP(\eta>u)=O(u^{-6})$. Take $0<v<1$, excluding for maxima the oriented percolation cone of maximal rewards, including its boundary \eqref{badcone}. Put $B=\eta^-$.
-\item \textbf{First passage.} Take minus the minimum total edge cost on the square lattice, with finite nonnegative costs $\tau$. The atom at the lower endpoint is below $1/2$ for endpoint zero and below the oriented bond threshold otherwise. Use any direction. For unrestricted paths put $B=\min_{1\le i\le4}\tau_i$ with independent copies. Use three copies for a closed strip and one for an open strip.
-\item \textbf{Deposition.} At each ring of independent rate-one clocks on $\Z$, replace the height by the maximum of itself plus one and both neighbors plus $a$, $0\le a\le1$. Use the score from a single initial site and $|v|<1$. Put $B=0$.
-\item \textbf{Poisson action.} Maximize the sum of bounded positive i.i.d. marks on visited points of an independent homogeneous Poisson process of positive intensity, less half the integral of squared velocity. Take any $v\in\R$ and put $B=0$.
+\item \textbf{Directed paths.} On $\Z^2$ take steps $(0,1),(1,1)$ with nonconstant real arrival rewards $\eta$. Maximize the sum of rewards, or take the logarithm of the sum of its exponentials over paths. Take $0<v<1$, excluding for maxima the velocities of oriented percolation of top rewards, including both edges. Exclude just $1/2$ at criticality and nothing below it \eqref{badcone}.
+\item \textbf{First passage.} On the square lattice take minus the minimum total edge cost. Costs $\tau$ are finite and nonnegative. The atom at their infimum is below $1/2$ if the infimum is zero and below the oriented bond threshold otherwise. Use any direction with velocity $v\in\R$ after interchanging axes or reflecting as needed. Put $B$ equal to the minimum of four independent costs, three for paths confined between the endpoint times, one for paths strictly between them except at the ends.
+\item \textbf{Deposition.} At each ring of independent rate-one Poisson clocks on $\Z$, take the maximum of the current height plus one and both neighboring heights plus $a$, $0\le a\le1$. Use the height from a single initial site of height zero, all others at $-\infty$. Take $|v|<1$.
+\item \textbf{Poisson action.} On $\R^2$ maximize the sum of bounded positive marks visited on an independent homogeneous Poisson process of positive intensity, less half the integral of squared velocity. Take $v\in\R$.
 \end{enumerate}
-The field converges in law locally uniformly to the directed landscape if and only if
+Write $p_n(x,s)=(nvs+A n^{2/3}x,ns)$. Consider convergence in law, locally uniformly on $\{(x,s,y,t)\in\R^4:s<t\}$, for some $b,d\in\R$ and $A,H>0$, to the directed landscape $\DL$,
 \[
-                         u^5\PP(B>u)\longrightarrow0\,.
+ \frac{G(p_n(x,s),p_n(y,t))-nb(t-s)-d A n^{2/3}(y-x)}
+      {H n^{1/3}} \ \tod\ \DL(x,s;y,t)\,.
 \]
-Precisely, for some real $b,d$ and $A,H>0$, with $p_n(x,s)=(nvs+A n^{2/3}x,ns)$,
+Interpolate linearly in each physical coordinate on the unit grid, using zero at unavailable entries.
+
+For either Poisson rule convergence holds. In first passage it is equivalent to $u^5\PP(B>u)\to0$ as $u\to\infty$. For directed paths it requires
 \[
-  \left(\frac{G(p_n(x,s),p_n(y,t))-nb(t-s)-d A n^{2/3}(y-x)}
-      {H n^{1/3}}\right)_{s<t}
-                      \ \tod\ (\DL(x,s;y,t))_{s<t}\,.
+     \E[(\eta^+)^5]<\infty,\qquad u^5\PP(\eta<-u)\to0,\qquad
+                         0<-f''(v)<\infty ,
 \]
-Use linear interpolation in each physical coordinate on the unit grid. Under the test one can take $b=f(v)$ and $d=f'(v)$ for the asymptotic score $f$, with $f''$ locally H\"older and strictly negative.
+where $\eta^+=\max(\eta,0)$ and $f(w)$ is the limit in probability of $G((0,0),(\lfloor nw\rfloor,n))/n$ under the two tail tests. These conditions suffice if $\E[(\eta^+)^{5+\epsilon}]<\infty$ for some $\epsilon>0$. If $\PP(\eta>u)=O(u^{-6})$, the adverse tail test alone suffices. In all cases use $b=f(v)$ and $d=f'(v)$ with the same limiting-score convention.
 \end{principal}
 \clearpage
-

@@ -7,7 +7,7 @@ We continue under the assumptions made after \eqref{weakfive}. Take a duration $
        \Delta_a=X(a,i)-X(a,j).
 \]
 
-We use the finite version of the mixed update of \citet[Lemma \texttt{lem:r4-finitebudget}]{YV}. Here it is stated in the orientation used for the disjoint pair bound. At row $t=0,\ldots,T-1$ put
+For the finite mixed update see \citet[Lemma \texttt{lem:r4-finitebudget}]{YV}. We state it in the orientation used for the disjoint pair bound. At row $t=0,\ldots,T-1$ put
 \[
             y_k=Z_{t+1}(k),\qquad Y_k=y_k\oplus y_{k+1}\,.
 \]
@@ -93,7 +93,7 @@ Use uncentered quantities for the Jacobian. Put $P_z=\eta_{t,z}$ and write $A_1(
  b_z(\lambda)=\partial_\lambda c_z(\lambda),\qquad
  G_k(\lambda)=b_k(\lambda)-b_{k-1}(\lambda).
 \]
-The $b_z$ are nondecreasing by ordering, with range in $[0,1]$. Use only adjacent columns reachable from the two starts together, as otherwise the Jacobian vanishes. Put $U_-=u\oplus r$, $U_+=s\oplus w$ in the triangle, and
+The $b_z$ are nondecreasing by ordering, with range in $[0,1]$. Use only adjacent columns each reachable from at least one start, as otherwise the Jacobian vanishes. Inaccessible columns may be bridged by any nondecreasing extension of the $b_z$. Put $U_-=u\oplus r$, $U_+=s\oplus w$ in the triangle, and
 \[
  V_-=c_{k-1}+P_{k-1}+U_-,\qquad
  V_+=c_k+P_k+U_+ .

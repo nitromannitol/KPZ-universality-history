@@ -24,7 +24,7 @@ Then $M_n\pto0$ by \eqref{Lindeberg} for both arrays. The absolute scaled change
 \begin{equation}\label{cutlist}
                  k M_n+\sum_{i>k}s_{n,i}
 \end{equation}
-for every $k$, hence tends to zero in probability. This transfers the restricted aggregates simultaneously for all pairs. On unrestricted paths the total change is at most $a\sum_i s_{n,i}$. Thus Lemma~\ref{escapeconverse} for the fixed law and its tight lower bound on any compact set of separated pairs allow both fields to be restricted to a common fixed window with arbitrarily small limiting error. Indeed use a negative threshold larger in magnitude than that lower loss bound plus twice the bound on the sum and two. This proves sufficiency by interpolation. Necessity is the paid update argument at the front.
+for every $k$, hence tends to zero in probability. This transfers the restricted aggregates simultaneously for all pairs. On unrestricted paths the total change is at most $a\sum_i s_{n,i}$. Thus Lemma~\ref{escapeconverse} for the fixed law and its tight lower bound on any compact set of separated pairs allow both fields to be restricted to a common fixed window with arbitrarily small limiting error. Indeed use a negative threshold larger in magnitude than that lower loss bound plus twice the bound on the sum and two. This proves sufficiency by interpolation. Necessity is the paid update argument in the Lindeberg question.
 
 \step{An unbounded largest entry}
 For both failures of \eqref{layerbudget} take independent uniform $[0,1]$ reference rewards. Use $v=1/2$ or any other fixed interior velocity. Work on subsequences witnessing failure at a fixed $C$. Elsewhere leave the array unchanged.

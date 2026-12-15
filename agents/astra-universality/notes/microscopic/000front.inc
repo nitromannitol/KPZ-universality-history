@@ -65,13 +65,13 @@
 \newcommand{\dual}{\mathrm{ind}}
 \newtheorem*{principal}{Theorem}
 \begin{document}
-\title[Planar growth and the directed landscape]{Independent arrays of planar growth models\\and convergence to the directed landscape}
+\title[Planar growth and the directed landscape]{Planar growth and the directed landscape}
 \date{}
 \maketitle
 
-\noindent\textbf{Proved here.} Two array criteria and a common theorem for homogeneous laws. The accompanying check is the author's own.
+\noindent\textbf{Proved here.} A fixed-law theorem, a fifth-moment converse at both temperatures, and two results for arrays in the appendix.
 
-\smallskip\noindent\textbf{Project inputs.} We use the companion arguments \citep{CLT,Apps,BD} with replacements here for their unverified inputs. We adapt ideas from \citet{AP,U,YV} and prove the estimates used from the project drafts.
+\smallskip\noindent\textbf{Project inputs.} We use \citet{CLT,Apps,BD}, replacing unverified inputs. We adapt arguments of \citet{AP,U,YV} with proofs here.
 
-\smallskip\noindent\textbf{Independent checks.} No part of this paper has had an independent check.
+\smallskip\noindent\textbf{Independent checks.} None. The accompanying check is the author's.
 

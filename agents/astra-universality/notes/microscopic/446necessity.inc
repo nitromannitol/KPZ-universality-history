@@ -7,6 +7,10 @@ For independent identically distributed real vertex rewards on the directed latt
                \E(\eta^+)^5<\infty\,,\qquad
                x^5\PP(\eta<-x)\longrightarrow0\,.
 \end{equation}
+At a nonsaturated interior velocity of a nonconstant law, the plane must be tangent and, in the notation of the opening theorem,
+\begin{equation}\label{curvneed}
+                              -f''(v)=2H/A^2\,.
+\end{equation}
 \end{theorem}
 
 We prove the theorem over the following sections. In fact for the first assertion we use only the order of the fluctuations, the one-point upper support of the limit and the second estimate in \eqref{fifth}, together with $x^5\PP(\eta>x)\to0$. The extra summation on the positive side is essential. We use the two-site integral and the descent towards a first meeting from \citet[Sections \texttt{sec:price} and \texttt{sec:r4-sparse}]{YV}, and the method of counting disjoint pairs in \citet[Section \texttt{tails:pairs}]{U}. For the earlier arguments of Kwak and Zong see also the credits in \citet[Section \texttt{tails:pairs}]{U}. The proof below gives the estimates for both aggregations. The logarithmic sum requires control of an additional area swept out during a row update, as well as a way of following a cancellation of two positive masses. We include the argument for maxima throughout so that ties need no additional hypothesis.
@@ -17,7 +21,7 @@ Write the centering as in \eqref{basicK}, for now with any constant in place of 
 \begin{equation}\label{weakfive}
                           x^5\PP(|\eta|>x)=o(1)\,.
 \end{equation}
-It remains to handle the case of unbounded positive support.
+For bounded positive parts this proves the tail assertion. For the curvature assertion in that case apply Corollary~\ref{poweriff} and the homogeneous limit in the units \eqref{mult}. Indeed, the two centerings must agree by tightness first at $y=x$ and then at $y=x+1$. The two height units agree by unbounded upper support of the limit at $x=y$ (references below), and then the two spatial units by the parabolic shift of \citet[Lemma 10.2]{DOV}. In the remainder we may therefore suppose the upper support unbounded.
 
 Now the shape argument in Section~\ref{sec:powerlaw} applies, including the exclusion of axial contacts. In particular at the tested velocity $v$ the plane agrees with $f(v)$ by tightness. To see that the label is supporting, fix the same slope in the plane and take nearest integers to $vt\pm t^{2/3}$. If $-m$ is outside the interval of supporting slopes at $v$, on one of the two sides the centered mean shape is negative of order at least $t^{2/3}$. This by itself would not rule out tightness. We first give the required mean control.
 
@@ -63,8 +67,32 @@ For a prescribed chord of velocity $y$ with $|y-v|\le D J/l$ we have
 \begin{equation}\label{meanangle}
     -d\psi_m(y)-C_D V(l,J)\le \E K_d(dy)\le-d\psi_m(y)\,.
 \end{equation}
-Indeed use precisely the convexity argument for \eqref{dualg}. In physical units the conjugate of the interpolated negative mean, in moving position, is between $d q(z)-C_{D'} V(l,J)$ and $d q(z)$ on $|z|\le D' J/l$. The upper bound is the mean shape bound, the lower uses a preferred station at the indicated tilt. Choose $D'$ large compared with $D$ by \eqref{weakquad}. For $J$ sufficiently large in terms of $D,D'$, at both extreme arguments of this interval the expression in the reverse conjugate is then negative, whereas it is nonnegative at zero. This proves \eqref{meanangle} there. On a bounded range of $J$ use tightness on the corresponding compact set in \eqref{fieldresult} followed by \eqref{lowpower}. This is the last use of the assumed convergence. A supporting slope $p$ to $\psi_m$ at $y$ has $|p|\le C_D J/l$ by \eqref{weakquad}. So after adding $p$ to the label the expected negative part is at most $C_D V(l,J)$ by \eqref{smallangle}, \eqref{meanangle} and Lemma~\ref{firstcosts}. All these statements hold when the constants implicit in $d\asymp l^3$ are fixed in advance.
+Indeed use precisely the convexity argument for \eqref{dualg}. In physical units the conjugate of the interpolated negative mean, in moving position, is between $d q(z)-C_{D'} V(l,J)$ and $d q(z)$ on $|z|\le D' J/l$. The upper bound is the mean shape bound, the lower uses a preferred station at the indicated tilt. Choose $D'$ large compared with $D$ by \eqref{weakquad}. For $J$ sufficiently large in terms of $D,D'$, at both extreme arguments of this interval the expression in the reverse conjugate is then negative, whereas it is nonnegative at zero. This proves \eqref{meanangle} there. On a bounded range of $J$ use tightness on the corresponding compact set in \eqref{fieldresult} followed by \eqref{lowpower}. A supporting slope $p$ to $\psi_m$ at $y$ has $|p|\le C_D J/l$ by \eqref{weakquad}. So after adding $p$ to the label the expected negative part is at most $C_D V(l,J)$ by \eqref{smallangle}, \eqref{meanangle} and Lemma~\ref{firstcosts}. All these statements hold when the constants implicit in $d\asymp l^3$ are fixed in advance.
 
+
+\subsection{The curvature forced by the limit}
+
+Here is a differentiability observation that will also be useful without the convergence hypothesis.
+
+\begin{lemma}\label{fiveC}
+Under \eqref{weakfive}, for a nonconstant law, $f$ is continuously differentiable on the nonsaturated interior.
+\end{lemma}
+\begin{proof}
+If two different labels support the same velocity, their midpoint label satisfies \eqref{sat} in the maximum case by Section~\ref{sec:floor}. At this label $\psi_m(y)\ge c|y-v|$ by testing both supports. Use $t^{3/10}$ as the artificial summand of $S_t$. Equation \eqref{lowpower} with $p=9/2$ gives an expected loss at most $C S_t$ at both ends of $I_t$. The point mean bound thus gives $w_t\le C S_t$. In particular \eqref{pastloss} holds with $r=5$ and $B=t^{-.01} S_t$ since $t w_t B^{-5}\le C t^{1.05}S_t^{-4}$. This is the only use of the strict inequality involving $r$ in the proof of Proposition~\ref{powerstrip}. We have all its conclusions at this label. In particular $W_t\asymp S_t$ and \eqref{volume} gives $S_t\ge c t^{1/3}$.
+
+Take the profiles of Section~\ref{sec:profiles} on the dyadic indices $[k,6k]$, $k\to\infty$. The artificial summand is negligible. The second slope vanishes almost surely since $W_t/S_t$ stays between constants. The first slope has mean at least $1/5$, by the height lower bound at $6k$, the linear upper bound at $k$, and telescoping. This contradicts the positivity of the second slope at a recurrent profile with positive first slope in that section. This part of the proof needs only a single label, with the changes in Lemma~\ref{powermark} for the positive trial and second moments. Uniqueness of supports gives differentiability and continuity of the derivative by concavity.
+\end{proof}
+
+To prove \eqref{curvneed}, put $l=d^{1/3}$. For fixed $J\ge1$ take an end at the nearest integer to $(v\pm J/l)d$. Then $K_d/l$ converges to a variable of law $H(\DL(0,0;0,1)-J^2/A^2)$ by \citet[Lemma 10.2]{DOV}. Its mean converges too by \eqref{fifthcharge} and \eqref{lowpower}, the latter using tightness first at this fixed $J$. Thus \eqref{meanangle} and bounded supporting slopes give
+\[
+ \limsup_{d\to\infty}
+ \left|\frac{\psi_m(v\pm J/l)}{(J/l)^2}-\frac H{A^2}\right|
+          \le C J^{-\gamma}\,.
+\]
+Here $\E|\DL(0,0;0,1)|<\infty$ by \citet[Corollary 10.7]{DOV}. For each $J$ this controls the limsup over \emph{all} arguments decreasing to zero on the same side by rounding $(J/|z|)^3$ to $d$ and using \eqref{weakquad} and convexity. Let $J\to\infty$. Squeeze the derivative at $v+z$ between secants to $v+(1\pm\rho)z$ for fixed $0<\rho<1$, and then let $\rho\downarrow0$. Lemma~\ref{fiveC} gives the ordinary second derivative as claimed.
+
+
+\subsection{Bypassing one site}
 
 \begin{lemma}\label{onehole}
 For the chord of \eqref{meanangle} take the open link (neither end paid), restricted to distance $C_D Jl^2$ of its chord, with an arbitrary \emph{prescribed} interior site forbidden. Suppose $l$ is large. The following lower estimates concern this link. They hold also without a forbidden site.

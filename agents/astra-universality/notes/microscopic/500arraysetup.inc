@@ -1,7 +1,7 @@
 
 \section{The array criterion}\label{sec:array}
 
-We prove the assertion at the front and allow further changes of the individual laws. We explain first two decisions in its formulation. Throughout these sections $a=n^{1/3}$ and
+We prove the assertion on signed shifts and allow further changes of the individual laws. We explain first two decisions in its formulation. Throughout these sections $a=n^{1/3}$ and
 \[
               u_z=(x-vj)/a^2,\qquad z=(x,j),\qquad
               D_n(C)=\{z: |j|\le Cn,\ |u_z|\le C\}.
@@ -51,7 +51,7 @@ for a fixed $C'\ge C$ depending on $C$. It suffices to use $y=2^i a$, $i=0,1,\ld
               \liminf_n\inf_{\pi\subset B_n(C)}\prod_{z\in\pi}(1-q_z)>0.
 \end{equation}
 \end{enumerate}
-The conclusions are unchanged. Only sufficiency uses \eqref{bandcompare}. Only necessity uses \eqref{clearway}. For the laws at the front, \eqref{thinerror} holds with zero error. For \eqref{bandcompare}, at each $j$ there are at most $C_1 a^2 2^k r$ sites at distances between $2^k r$ and $2^{k+1}r$. The estimate follows by summing $2^{-k}$, since the inner sum can use the $c a^2 r$ sites at distance at most $r$, enlarging the box by a fixed factor. If the outer sum is nonzero then $r\le 2Ca$. We verify \eqref{clearway} below.
+The conclusions are unchanged. Only sufficiency uses \eqref{bandcompare}. Only necessity uses \eqref{clearway}. For the laws in that assertion, \eqref{thinerror} holds with zero error. For \eqref{bandcompare}, at each $j$ there are at most $C_1 a^2 2^k r$ sites at distances between $2^k r$ and $2^{k+1}r$. The estimate follows by summing $2^{-k}$, since the inner sum can use the $c a^2 r$ sites at distance at most $r$, enlarging the box by a fixed factor. If the outer sum is nonzero then $r\le 2Ca$. We verify \eqref{clearway} below.
 
 
 \subsection{Separating the tests}
