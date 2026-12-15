@@ -22,7 +22,7 @@ over fixed endpoints and subintervals with one designated end in the window sati
 \begin{equation}\label{highcost}
  \E e^{\theta V}\leq C(1+l)(1+N)^2 e^{C N}\,.
 \end{equation}
-By increasing $m$ one may take any prescribed $\theta$. For fixed $N,l,m$ the ceiling excess per cell of dimensions $N T$ by $l w$, in units $a$, satisfies \eqref{walk}.
+For each prescribed $\theta>0$ one may take $m,C$ depending also on $\theta$. For fixed $N,l,m$ the ceiling excess per cell of dimensions $N T$ by $l w$, in units $a$, satisfies \eqref{walk}.
 \end{lemma}
 \begin{proof}
 Take a grid of blocks of length $h=\lfloor T/m\rfloor$, including the part of one beyond the slab. In units $a_h,a_h^2$ the exponential estimate of Lemma~\ref{upper} holds with payment $\delta'>0$ per unit diameter by Proposition~\ref{squares}. The requested payment is $D_1 a_h/a$ in these units, and the exponential parameter becomes $\theta a_h/a$. By \eqref{rel} one can take $m$ sufficiently large to retain half the diameter coefficient and use an exponential parameter in the available range. For summing lists of cells the remaining coefficient times the parameter is bounded below by a positive constant depending on $m,\theta$.

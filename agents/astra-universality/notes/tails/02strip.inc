@@ -3,7 +3,7 @@
 Constants $C,c$ in the proof can change from one occurrence to the next. They depend on the law, the operation, the row and the fixed parameters of the tests at $m,v$. Other dependences are given where used. Fix $1<\sigma<\min(6/5,p/2)$, so $\E|\eta|^\sigma<\infty$ by \eqref{tails} and \eqref{implied}. All bounds with an unspecified lower cutoff on a lattice scale hold for every sufficiently large value of that scale.
 
 \subsection{Free ends and a window of displacements}
-For any $l$ the expectations in \eqref{press} are superadditive before division by $h$. Indeed, choose the maximizing endpoint in the first slab or sample it with the exponential weights determining the first free score. In the second case the conditional mean of the next free score is bounded above by the logarithm of the weighted mean of its exponential. Independence proves superadditivity in both cases. Also
+For every $l$ the expectations in \eqref{press} are superadditive before division by $h$. Indeed, choose the maximizing endpoint in the first slab or sample it with the exponential weights determining the first free score. In the second case the conditional mean of the next free score is bounded above by the logarithm of the weighted mean of its exponential. Independence proves superadditivity in both cases. Also
 \begin{equation}\label{count}
  \PP\{\text{some path from zero in $h$ steps sees at least $k$ rewards above $u$}\}
  \leq (C h\sqrt{\PP(\eta>u)}/k)^{2k}

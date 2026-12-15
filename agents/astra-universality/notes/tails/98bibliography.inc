@@ -21,5 +21,8 @@ Planar growth project. \emph{Random growth and the directed landscape}.
 \bibitem[Planar growth project(2026d)]{Z}
 Planar growth project. \emph{Planar last passage with general weights}.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/6a8c0bb40391e73800d5ace23284aff8d1391676/work/zongrui/General\%20LPP\%20last\%20checkpoint.pdf}{Research manuscript, revision 6a8c0bb}, 2026.
+\bibitem[Warnke(2012)]{War}
+L.~Warnke. \emph{On the method of typical bounded differences}.
+\href{https://arxiv.org/abs/1212.5796v1}{arXiv:1212.5796v1}, 2012.
 \end{thebibliography}
 \end{document}
