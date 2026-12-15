@@ -12,7 +12,7 @@ Fix $D_0\ge2$, $0<\epsilon<1/4$ and $\delta>0$. There exists $\vartheta>0$ such 
 \end{proposition}
 
 \begin{proof}
-Take the paths of item 1 of Proposition~\ref{keep}, the same pair at all radii. At each radius round the site $o$ to $z=z_r(o)$ on a grid of time spacing $r$ and station spacing $\lfloor W_r\rfloor$, rounding the station on the line through the site at the new time. Use \eqref{cylinder} for the distinct resulting centers with $a=6r$ and a fixed $D$ to be chosen. These centers obey the multiplicity and time margins in Proposition~\ref{countmeet}. Every cylinder and the larger local time windows in the proof are in the part of the experiment with common fine spacing $d$ by \eqref{sites} and \eqref{exradii}.
+Take the paths of item 1 of Proposition~\ref{keep}, the same pair at all radii. At each radius round the site $o$ to $z=z_r(o)$ on a grid of time spacing $r$ and station spacing $\lfloor W_r\rfloor$, rounding the station on the line through the site at the new time. Use \eqref{cylinder} for the distinct resulting centers with $a=6r$ and a fixed $D$ to be chosen. These centers obey the multiplicity and time margins in Proposition~\ref{countmeet}. Every cylinder and the larger local time windows in the proof are in the part of the experiment with common fine spacing $d$ by \eqref{sites} and \eqref{exradii}. For applications of the constant-spacing estimates we may end both problems at $q$ with the matrix continuations as terminal offers, conditioning on the later data. Their possible terminal stations form finite lists. A path of the specified slack retains at most that slack on this restriction with the best continuation, and ordinary witnesses continuing together can use the same best continuation.
 
 
 \step{Regular occurrences}

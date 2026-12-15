@@ -51,6 +51,10 @@ Planar growth project. \emph{An invariance principle for planar growth}. Compani
 \bibitem[Planar growth project(2026b)]{U}
 Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 15 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/d3b8fd169b5f5c7c0e060268345dddd3ded543a2/unified/kpz-unified-proof.tex}{Revision d3b8fd1}. References to source labels use this version.
+\bibitem[Zhang's group(2026)]{Unew}
+L.~Zhang's group. Updates to \emph{Random growth and the directed landscape}, \texttt{unified/kpz-unified-proof.tex},
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/c31d8f39477b99a11c9130e13ab1e0a1604e970f/unified/kpz-unified-proof.tex}{c31d8f3} and
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/df13ff42277bab4b8fbad17b2be3281ff262cf5e/unified/kpz-unified-proof.tex}{df13ff4}, 15 December 2026.
 \bibitem[Planar growth project(2026c)]{Apps}
 Planar growth project. \emph{Checking an invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026d)]{BD}
@@ -78,5 +82,6 @@ L.~Warnke. \emph{On the method of typical bounded differences}.
 Z.~Yang's group. \emph{Planar last-passage percolation with general weights}. General LPP last checkpoint, 2682-page research draft, 2026.
 \bibitem[Yang's group(2026b)]{YV}
 Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Stationary contrasts, curvature and landscape limits}. Volume IV, Run 05, research draft of 15 December 2026.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/160e32fe90e8e980c35bbbd8a232d2e726b64082/work/zongrui/General\%20LPP\%20update\%20Dec\%2015\%209am.tex}{\texttt{work/zongrui/General LPP update Dec 15 9am.tex}}, revision 160e32f.
 \end{thebibliography}
 \end{document}

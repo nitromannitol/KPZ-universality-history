@@ -25,7 +25,7 @@ There is $\zeta>0$ such that Lemma~\ref{polyskip} holds in boxes of diameter $\e
 \end{equation}
 \end{lemma}
 \begin{proof}
-The simultaneous estimates in the first paragraph of the proof of Lemma~\ref{polyskip} hold in the enlarged box with probability of failure at most $C e^{-c B^{\nu_2}}$ for some $\nu_2>0$. Indeed each estimate before the union has a fixed power of $B$ in the exponent. Use $\zeta$ smaller than all those powers, including $1/16$ in \eqref{prefixink}.
+The simultaneous estimates in the first paragraph of the proof of Lemma~\ref{polyskip} hold in the enlarged box with probability of failure at most $C e^{-c B^{\nu_2}}$ for some $\nu_2>0$. Indeed each estimate before the union has a fixed power of $B$ in the exponent. Use $\zeta$ smaller than all those powers, including $1/16$ in \eqref{prefixink}, and decrease $\zeta$ further so that $\zeta\le\nu_2$.
 
 We now compare a parent of length $l$ with a child of length $h\ge l/4$, at lengths at least $B^{1/2}/2$. The same proof as for \eqref{jumpbound} bounds the deficit at $y$ by $C l^{-\nu}$, and first puts $y$ in a compact interior interval. If the parent label $m_0$ stays in the first enlargement, any label at $y$ is within $C l^{-\nu\alpha/(1+\alpha)}$ of $m_0$. In fact if a label at $y$ is at least $m_0+r$ for $r>0$ within the remaining margin, take a contact $u$ at $m_0+r/2$ and a contact $u'$ at $m_0+3r/4$. By Proposition~\ref{floorgradient}, $y-u\ge u'-u\ge c r^{1/\alpha}$. Use the supporting line at $u$ to see that the deficit for $m_0$ at $y$ is at least $r(y-u)/2$. The same argument to the left bounds a smaller label. First test a fixed margin, and then all smaller $r$.
 

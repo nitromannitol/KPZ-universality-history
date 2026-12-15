@@ -1,6 +1,6 @@
 \subsection{A finite test for a directed reward pair}\label{sec:finite}
 
-Suppose we are given the law of the pair and $0<v<1$, and wish to check the direction condition without knowing the shape. At positive temperature no test is needed. Here is one for maxima. It uses only finite path problems, one-dimensional integrals and inequalities between piecewise linear functions.
+Suppose we are given the law of the pair and $0<v<1$, and wish to check the direction condition without knowing the shape. At positive temperature just require that the pair is nonconstant. Here is one for maxima. It uses only finite path problems, one-dimensional integrals and inequalities between piecewise linear functions.
 
 For each integer $k\ge2$ put $M=k^{1/8}$ and let $L_k$ be the least concave majorant on $[0,1]$ of the $k+1$ numbers $k^{-1}\E G(0,0;j,k)$ at $j/k$. Write $L_k^M$ for the same function computed with both rewards clipped to $[-M,M]$. Put
 \begin{align*}
