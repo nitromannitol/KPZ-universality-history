@@ -22,6 +22,7 @@ Beta & $(U-W,V-W)$ & $(0,\infty)$ & $\phi_r-\phi_{\kappa+b+r}$ & $\phi_{\kappa+r
 Inverse beta & $(W-U,V-U)$ & $(0,\kappa)$ & $\phi_r-\phi_{\kappa-r}$ & $\phi_{\kappa+b-r}-\phi_{\kappa-r}$\\
 \bottomrule
 \end{tabular}
+\vspace{3pt}
 \caption{Rewards and centering for the three choices of the base law. In the last two rows $W=U\oplus V$.}\label{tab:families}
 \end{table}
 
@@ -47,7 +48,7 @@ The velocity ranges in the table orientation are $(0,1)$ in both inverse familie
 \end{equation*}
 \end{theorem}
 
-At positive temperature these are the four laws in \citet[(1.7)--(1.10)]{CN}, up to choice of axes and the common rate. Their local stationary identities are given there with references. The inverse gamma family gives the log-gamma polymer. For its landscape convergence see \citet[Definition 1.4 and Theorem 1.6]{Zhang} in the diagonal direction and \citet[Part P, theorem on the log-gamma polymer]{U} in interior directions. At zero temperature the inverse gamma family gives exponential and geometric vertex last passage. The inverse beta family with geometric base gives the negatives of the energies in \citet[(III.11)--(III.15)]{Thiery}, with $q=e^{-\kappa}$ and $q'=e^{-b}$. With exponential base these energies are in (V.8) there. Indeed $V-U$ is a difference of waiting times. For the geometric base, the probability of a nonnegative difference is $(1-e^{-b})/(1-e^{-\kappa-b})$ by summing the geometric series. The conditional nonnegative difference has law $-U$ and the conditional negative difference has law $V-1$ by memorylessness. For the exponential base the corresponding probability is $b/(\kappa+b)$ and the conditional laws are $-U$ and $V$. The first reward is the positive part in both cases.
+At positive temperature these are the four laws in \citet[(1.7)--(1.10)]{CN}, up to choice of axes and the common rate. Their local stationary identities are given there with references. The inverse gamma family gives the log-gamma polymer. For its landscape convergence see \citet[Definition 1.4 and Theorem 1.6]{Zhang} in the diagonal direction and \citet[Part P, theorem labelled \texttt{pol:loggamma}]{U} in interior directions. At zero temperature the inverse gamma family gives exponential and geometric vertex last passage. The inverse beta family with geometric base gives the negatives of the energies in \citet[(III.11)--(III.15)]{Thiery}, with $q=e^{-\kappa}$ and $q'=e^{-b}$. With exponential base these energies are in (V.8) there. Indeed $V-U$ is a difference of waiting times. For the geometric base, the probability of a nonnegative difference is $(1-e^{-b})/(1-e^{-\kappa-b})$ by summing the geometric series. The conditional nonnegative difference has law $-U$ and the conditional negative difference has law $V-1$ by memorylessness. For the exponential base the corresponding probability is $b/(\kappa+b)$ and the conditional laws are $-U$ and $V$. The first reward is the positive part in both cases.
 
 We check the four rows in one calculation. It uses the independence of a total and a difference. This gives the local stationarity tests and the coupling for the beta family. We only need independent differences within each equilibrium row. There is no formula for a passage distribution in the argument.
 
@@ -144,4 +145,29 @@ respectively, by integral comparison for the series of powers and the first term
 \step{Field convergence}
 The first two rows use case 1 of Proposition~\ref{edges}, the third uses case 3 by \eqref{split}, and the fourth uses case 2 by $(U\oplus V)-U=0\oplus(V-U)$. Lemma~\ref{rowlemma} therefore gives all required row properties and both tests. For reflected models exchange $I,J$ and negate $\Delta$ in \eqref{localstat}. This gives the same independent output laws in exchanged order, since adding $-\Delta$ to the first original expression gives the second. Now $\E J=P(\mu)-\mu$ and the variance and second derivative in \eqref{Dforms} are unchanged. Apply Proposition~\ref{edges}.
 \end{proof}
+
+
+\subsection{The missing interior speeds}
+In the following result include both orientations for a given law when determining the range in Theorem~\ref{twelve}. In particular for beta the range from the second orientation starts at $1-v_*(b,\kappa)$, with the parameters exchanged.
+
+\begin{proposition}\label{missing}
+For each model of Theorem~\ref{twelve} and each $v\in(0,1)$ outside the stated ranges, the score from $[0,0]$ to $[n,\lfloor nv\rfloor]$ is nonpositive and divided by $n$ tends to zero in probability. For these velocities no fixed affine centering in time and displacement and positive constant multipliers of the $1:2:3$ scales can give the field conclusion at $v$.
+\end{proposition}
+\begin{proof}
+It suffices to use departure pairs, since reversal and translation give the same fixed-pair law for arrival pairs. The relevant models are gamma with geometric base and beta with each base, including their reflections. At zero temperature at least one reward is zero and neither is positive. In the positive-temperature beta model the two exponentials sum to one, giving a transition probability and total endpoint mass one.
+
+Use these probabilities at positive temperature. At zero temperature choose an edge of reward zero, resolving ties with independent coins of fixed bias. In the environment averaged law the station increases by independent Bernoulli steps, by freshness of each new layer. We may take their mean exactly $v$.
+\begin{itemize}
+\item With gamma and geometric base the possible means form $[e^{-\kappa},1]$.
+\item For beta with gamma base the probability of an increase averages to $b/(\kappa+b)$ by the gamma proportion law. For beta with exponential base the probability of $V>U$ equals $b/(\kappa+b)$.
+\item For beta with geometric base the interval is $[\PP\{V>U\},1-\PP\{U>V\}]$. The left endpoint is $e^{-\kappa}(1-e^{-b})/(1-e^{-\kappa-b})$ by the geometric series. The right endpoint is $1-v_*(b,\kappa)$.
+\end{itemize}
+Reflections exchange increases and stays.
+
+Take $h=\lfloor(1-\delta)n\rfloor$ with $0<\delta<1/2$. The mass at layer $h$ within distance $\delta n\min(v,1-v)/2$ of $vh$ tends to one in probability. Indeed the expectation of the mass outside tends to zero by the Bernoulli variance bound. With probability tending to one some station there has mass at least $1/(2h+2)$. Choose it measurably from the first $h$ layers. Its score is at least $-\log(2h+2)$ in both cases and it can reach the target for large $n$. From there take a prescribed feasible continuation determined by the station and target. The continuation uses independent fresh layers with bounded first absolute moments. Its expected absolute cost on the success event is at most $C(\delta n+1)$. Superadditivity, Markov's inequality and then $\delta\downarrow0$ prove the first assertion.
+
+An affine centering with nonzero linear growth along $v$ therefore destroys tightness. Otherwise the centered score is bounded above by a constant for these endpoints. After division by a positive multiple of $n^{1/3}$ every possible limit is supported in $(-\infty,0]$. The landscape at $(0,0;0,1)$ has the GUE Tracy--Widom law \citep[Definitions 1.2 and 10.1 and Theorem 2.3]{DOV} with unbounded right support \citep[Theorems 1.1 and 1.3 with $\beta=2$]{RRV}. The rounded endpoints tend to the specified arguments, contradicting the field conclusion.
+\end{proof}
+
+This obstruction concerns the fixed affine centering and the field limit. It leaves the fluctuation scale at the separating speeds undetermined here.
 

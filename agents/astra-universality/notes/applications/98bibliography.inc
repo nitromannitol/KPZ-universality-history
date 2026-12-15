@@ -28,6 +28,10 @@ Planar growth project. \emph{An invariance principle for planar growth}.
 \bibitem[Planar growth project(2026b)]{U}
 Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 14 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/7c388582eeefc13773eaab92440b78072650a8fb/unified/kpz-unified-proof.tex}{Revision 7c38858}.
+\bibitem[Ram\'irez et al.(2009)]{RRV}
+J.~A.~Ram\'irez, B.~Rider and B.~Vir\'ag.
+\emph{Beta ensembles, stochastic Airy spectrum, and a diffusion}.
+\href{https://arxiv.org/abs/math/0607331v4}{arXiv:math/0607331v4}, 2009.
 \bibitem[Sepp\"al\"ainen(2015)]{Log}
 T.~Sepp\"al\"ainen.
 \emph{Scaling for a one-dimensional directed polymer with boundary conditions (revised)}.

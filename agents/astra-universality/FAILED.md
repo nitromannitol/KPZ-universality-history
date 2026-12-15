@@ -24,3 +24,7 @@ It suffices to require the displayed words in columns $i-2$ through $i+3$, with 
 
 
 **Update.** The [rate argument](notes/rate.md) bypasses the problem with the sum at small radii. It uses only the comparison at the larger cutoff to obtain the stronger rate estimate at all slopes.
+
+## Extension of the beta and gamma laws to every interior velocity
+
+**Proved obstruction.** [Proposition 6.3](notes/applications/06gamma.inc) rules out the field conclusion with affine centering in the gaps between curved velocity intervals, including their endpoints. For beta with gamma base the score is the logarithm of the probability of the target. For zero temperature beta and geometric strict-weak growth all rewards are nonpositive and there is always a zero-reward choice. The corresponding random path is an ordinary Bernoulli walk after averaging the environment, with mean velocity in the gap. At a fraction $1-\delta$ of the total time, with probability tending to one, some reachable station within $o(n)$ of the mean has conditional path probability at least $1/(2n+2)$. Continue from this station for $\delta n+O(1)$ steps on prescribed edges. Only $O(\delta n+1)$ is lost in expectation on this event, in addition to a logarithm. Hence the linear growth is zero in probability, yet no score is positive. This is incompatible with the unbounded right support of the landscape at the origin with unit duration. The nearby problem is to describe the fluctuations exactly at transition velocities.
