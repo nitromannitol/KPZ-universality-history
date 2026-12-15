@@ -1,6 +1,6 @@
 
 \section{Which data determine a site weight}\label{sec:transfer}
-For a given class and site allow, besides the original problem, the following options. Choose a mark of that site and permit a displacement by $e\in\{-1,0,1\}$ immediately after it, at any station, for zero centered score. Keep the same earlier and later rules and offers. The option is allowed without a label test. Call a route \textbf{relevant} if its total before lag in the original or one of these option problems is at least $M_J-4L_*$. This includes option values above the original maximum.
+For a given class and site allow, besides the original problem, the following options. Choose a mark of that site and permit a displacement by $e\in\{-1,0,1\}$ immediately after it, at a freely chosen station, for zero centered score. Keep the same earlier and later rules and offers. The option is allowed without a label test. Call a route \textbf{relevant} if its total before lag in the original or one of these option problems is at least $M_J-4L_*$. This includes option values above the original maximum.
 
 \subsection{An exact comparison}
 Take two problems with the same $n,v$ and identify sites by translation of time and space. Suppose their time cells lie strictly inside the experiments. Use two common cuts bracketing these cells in relative coordinates, with corresponding nonempty finite windows of stations. The next observation is the analogue of \citet[Lemma \texttt{i:transfer}, Proposition \texttt{i:equal}]{AP} for the two weights in \eqref{pathmass}.
@@ -15,7 +15,7 @@ Suppose all relevant paths in both problems visit both windows and between them 
 \begin{proof}
 For each fixed intervening piece with the required window ends and common data, using the best exterior portions gives a total difference of $a_J+a_H$. Applying this in both directions to optimizers proves the equality on $M_J$ and identifies the selected intervening pieces by the secondary comparison. Since selected paths continue identically from a common state, the first meeting test inside the site is determined by these pieces. This proves the equality for $Y_o$.
 
-For the original or any option problem, under a constraint on its intervening part, if the best total reaches $M_J-4L_*$ in either sample relative to its own maximum, the two excesses over their respective $M_J$ agree. Indeed a maximizing constrained route transfers using the windows, so the reverse transfer applies too. Use constraints specifying an instantaneous step with source and destination, followed by one prescribed displacement. Compare $l=\Delta+u$ with $\bar l=\bar\Delta+u$ for $|u|\leq L_*$. The transferred lagged values differ by the same $a_A+a_H$ for both classes.
+In each original or option problem, under a constraint on its intervening part, if the best total reaches $M_J-4L_*$ in either sample relative to its own maximum, the two excesses over their respective $M_J$ agree. Indeed a maximizing constrained route transfers using the windows, so the reverse transfer applies too. Use constraints specifying an instantaneous step with source and destination, followed by one prescribed displacement. Compare $l=\Delta+u$ with $\bar l=\bar\Delta+u$ for $|u|\leq L_*$. The transferred lagged values differ by the same $a_A+a_H$ for both classes.
 
 A candidate in \eqref{prepost} at or above $M-L_*$ has value before lag at least $M_J-L_*$. To test its pre-mark label allow the rival at the same source to take exactly the same step and displacement. If it ties or beats that value, it too transfers. Thus eligibility for $P_J$ is identical up to null lags. For $T$, take the best incoming step of a class at the specified destination and test the rival there with the same displacement. This tests just the post-mark label, since the winning prefix necessarily had the same pre-mark label. Consequently both truncated maxima defining each $\widehat R^J$ transfer up to the common constant. This also covers an empty test above the truncation. Integrating in $u$ gives the equality for $X_o$.
 \end{proof}
@@ -49,7 +49,7 @@ Outside probability $C n^{-c}$, simultaneously at all retained sites with $X_o+Y
 \begin{proof}
 By \eqref{spatialmax} on the initial window, $|\Delta|\leq L_n n^{\tau_0/2}Q$ outside an error smaller than every power, testing the zero offers. Hence the two paths supplied by a positive weight have slack at most $G+|\Delta|< n^{-\xi/40}Q_N$ in the combined problem by \eqref{timepower}. For $j\geq N/2$ this contradicts the common mark just proved with $\vartheta=\xi/40$, except on its error event, since their prefixes are disjoint. The same test gives a meeting of the two selected optimizers before $N/2$. For $j<n^{1-h_0/16}$ the transverse changes up to the contributing mark are at most
 \begin{equation*}
- L_n W_{2 n^{1-h_0/16}}\leq C L_n n^{-h_0/80} W
+ L_n W_{2 n^{1-h_0/16}}\leq C L_n n^{-h_0/80} W\,,
 \end{equation*}
 by \eqref{coarsebd} at duration $2 n^{1-h_0/16}$ including its span. This precludes adjacent positions by \eqref{groups}. The word bound excludes $|i|>n^3$. Thus \eqref{fullresponse} and \eqref{totalmass} give \eqref{reduction} by Cauchy--Schwarz, decreasing the power to absorb logarithms.
 
@@ -58,9 +58,9 @@ For each class separately use the separation estimate with $\vartheta=1/1000$ on
 
 \subsection{Reduction to two independent samples}
 Take an independent barred experiment at the same $n,v$, with $\bar N=n^{1+\xi}$, starts $0,\lfloor W\rfloor$ and zero offers. Put
-\begin{equation}\label{Gamman}
+\begin{equation*}
  \Gamma_{n,v}=\sum_{\bar o\in\bar{\mathcal O}}\E\bar X_{\bar o}\,.
-\end{equation}
+\end{equation*}
 By \eqref{totalmass} and \eqref{reduction}, Theorem~\ref{response} follows once we prove, for some $c>0$,
 \begin{equation}\label{toswap}
  \left|\sum_{o\in\mathcal O,\ \bar o\in\bar{\mathcal O}}

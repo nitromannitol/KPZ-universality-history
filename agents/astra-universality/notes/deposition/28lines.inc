@@ -34,7 +34,7 @@ For the first assertion use Proposition~\ref{moving} with origin on the box line
 
 Generate changes in each candidate separately at two levels $H_i$ for $i=1,2$ by the coupling in Section~\ref{sec:locations}, using fresh randomness. For each change alone in each field require also
 \begin{equation}\label{linecap}
- A_{\mathrm{new}}\leq B_i Q_s
+ A_{\mathrm{new}}\leq B_i Q_s\,,
 \end{equation}
 on all segments in that interval between states of the enlarged box, allowing excursions. By the density bound and \eqref{slabupper} this fails with probability at most $C e^{C H_i^2-c B_i}$. Choose $H_1=P_K^2$ and $B_1\geq H_1$ for failure probability at most $K^{-20}$. Take $H_2=20 B_1$ and choose $B_2\geq H_2$ in the same way. These choices grow at most as fixed powers of $\log K$. Require the original tests and conditional probability at least $1/2$ that all the individual changes meet their crossing and upper bounds. This input event has probability at least $1-\eta$ by summation and Markov's inequality.
 
@@ -78,7 +78,7 @@ Choose level one if $U_{j-1}\geq\theta_{j-1}$ and level two otherwise. The targe
 \end{figure}
 
 \step{Competitors}
-On any segment using added marks, group consecutive such uses together when on the same line with the intervening path staying inside its tube. A group includes the first and last steps at its added marks. If these are in intervals $a_j,b_j$ on line $i$, attach old connections at both ends inside that tube. By \eqref{tracking} the group scores at most
+On each segment using added marks, group consecutive such uses together when on the same line with the intervening path staying inside its tube. A group includes the first and last steps at its added marks. If these are in intervals $a_j,b_j$ on line $i$, attach old connections at both ends inside that tube. By \eqref{tracking} the group scores at most
 \begin{equation}\label{groupcost}
  U_{b_j}-U_{a_j-1}+2P_K Q_s\leq
  (S+\omega_i)Q_r(b_j-a_j+1)/K+C B_2 Q_s\,.
@@ -100,6 +100,6 @@ By \eqref{groupcost} and the length identity the total is at most
 \end{equation*}
 Since $B_2 Q_s=o_K(Q_r)$, a score at least $(S-H)Q_r$ forces just one group and $m_0+2,m_J+2<K^{3/4}$. Keeping the offset in \eqref{groupcost} now gives the claimed upper score up to $o_K(1)$ scaled error, as the fraction of missing intervals is at most $2K^{-1/4}$.
 
-Split that group at any two consecutive uses of added points and apply \eqref{groupcost} separately to the two groups so formed. The old piece between them, and each end piece, must have $G_j\geq-C_{H,d} Q_r$ by the same total upper bound. Therefore $m_j+2<K^{3/4}$ and its old score is at least $-C'_{H,d} Q_r$, allowing $m_j=-1$. Its transverse span is at most $C_{H,d}(Q_r Q_z+P_K Q_z^2)=o_K(W_r)$ by \eqref{lineold}. This proves closeness to the line on every piece including the ends, and the end lengths give the required time bounds. Finally \eqref{tracking} gives a crossing in its tube with score at least $S+\omega_i-o_K(1)$ in scaled units. It uses an added point since otherwise \eqref{lineold} with $m=K$ would bound it by $P_K$, while $S\geq c B_1\sqrt K$. It thus satisfies the closeness assertion for its own line since the tubes are disjoint. Choose $K$ large in terms of the fixed parameters and then $r$ sufficiently large.
+Split that group at two arbitrary consecutive uses of added points and apply \eqref{groupcost} separately to the two groups so formed. The old piece between them, and each end piece, must have $G_j\geq-C_{H,d} Q_r$ by the same total upper bound. Therefore $m_j+2<K^{3/4}$ and its old score is at least $-C'_{H,d} Q_r$, allowing $m_j=-1$. Its transverse span is at most $C_{H,d}(Q_r Q_z+P_K Q_z^2)=o_K(W_r)$ by \eqref{lineold}. This proves closeness to the line on every piece including the ends, and the end lengths give the required time bounds. Finally \eqref{tracking} gives a crossing in its tube with score at least $S+\omega_i-o_K(1)$ in scaled units. It uses an added point since otherwise \eqref{lineold} with $m=K$ would bound it by $P_K$, while $S\geq c B_1\sqrt K$. It thus satisfies the closeness assertion for its own line since the tubes are disjoint. Choose $K$ large in terms of the fixed parameters and then $r$ sufficiently large.
 \end{proof}
 

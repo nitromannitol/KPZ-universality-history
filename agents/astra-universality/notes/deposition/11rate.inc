@@ -15,7 +15,7 @@ Take a supporting affine function of $J_0$ at $(v,f(v)+1/s)$ by the supporting h
 \end{equation*}
 Two short secants and Corollary~\ref{cfirst} give $p-f'(v)=o(1)$ uniformly. Thus $p$ stays in a compact subinterval of $\bD$. Write
 \begin{equation*}
- A(x,y;t)=\BK_t(x,y)-tb(p)-p(y-x)
+ A(x,y;t)=\BK_t(x,y)-tb(p)-p(y-x)\,,
 \end{equation*}
 and allow the same notation on a specified translated slab. For every integer duration $t\geq1$, displacement arbitrary and $h\geq0$ we have
 \begin{equation}\label{tiltplane}
@@ -64,11 +64,11 @@ To see this take disjoint integer translates $I_i$ of $I$ by amounts at most $W/
 \end{equation*}
 Each event $F_i=\{S_i\geq-2P_1\}$ has probability at least $p_0$. Choose a maximizing path for each test. Impose \eqref{lowceiling} and the word event keeping all paths from the allowed starts within the larger box. A hit then has its ends within $3P_1/\theta$ of the two specified intervals, hence suffices for \eqref{manyhits} by \eqref{chooseq}.
 
-When $I_i$ is to the left of $I_j$, the probability of both hits and a meeting of the two selected paths is smaller than $L^{-D}$ for every fixed $D$, for large $n$. To check this integrate in the lag of test $j$ over $[-5P_1,5P_1]$. The initial offers are $px$ minus the respective penalties, and the terminal offers agree. The difference of the two distance functions is monotone, giving the required ordering. On the two hits with a meeting and the imposed bounds, every lag
+When $I_i$ is to the left of $I_j$, the probability of both hits and a meeting of the two selected paths is smaller than $L^{-D}$ for every fixed $D$, for large $n$. To check this integrate in the lag of test $j$ over $[-5P_1,5P_1]$. The initial offers are $px$ minus the respective penalties, and the terminal offers agree. The difference of the two distance functions is monotone, giving the required ordering. On the two hits with a meeting and the imposed bounds, for every lag
 \begin{equation*}
- S_i-S_j-2<l<S_i-S_j-1
+ S_i-S_j-2<l<S_i-S_j-1\,,
 \end{equation*}
-belongs to the integration interval. The first path wins. The second starts at a strict second offer, and all strict first starts are at least $n^{1/4}$ away from it by the separation of the intervals, since $W/L^{A_0}\gg n^{1/4}+P_1/\theta$. It reaches a strict first station at the meeting and scores within two of the winning total.
+we are inside the integration interval. The first path wins. The second starts at a strict second offer, and all strict first starts are at least $n^{1/4}$ away from it by the separation of the intervals, since $W/L^{A_0}\gg n^{1/4}+P_1/\theta$. It reaches a strict first station at the meeting and scores within two of the winning total.
 
 Use Proposition~\ref{save} with $K_0=2$, $N=n$, $r=\lceil L/(\log L)^4\rceil$ and $m$ a sufficiently large fixed multiple of $r$. The expected increase at every lag is at most $2\theta m+O(n^{-10})$. Indeed in comparing the two expectations in an ordinary field, translation of both first-family offers cancels the two affine changes, leaving only changes of at most $\theta m$ each away from the artificial starting boundary. The extra starts have penalty at least $\theta n^4/2$ and a stay near $I_i$ gives a lower bound $-Cn$, so \eqref{word} gives the negligible expectation error. The conditional increases in the coupling are nonnegative. Comparing the integrated upper and lower bounds and using the lag interval of length one, the meeting probability is bounded by
 \begin{equation*}

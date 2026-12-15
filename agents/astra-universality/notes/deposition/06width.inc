@@ -1,11 +1,11 @@
 
 \section{The width defined by a support line}\label{sec:width}
 For a slope $d\in P$ and a time $t\geq1$ define the deficit, the length of its sublevel interval and the width by
-\begin{equation}\label{width}
+\begin{equation*}
  \psi_d(y)=b(d)+dy-f(y)\,,\qquad
  \ell_d(s)=|\{y\in[-1,1]:\psi_d(y)\leq s\}|\,,\qquad
  w_t(d)=t\ell_d\left(\frac{\sqrt{w_t(d)}}t\right)\,.
-\end{equation}
+\end{equation*}
 Use the positive solution. Contraction towards a contact gives $\ell_d(Cs)\leq C\ell_d(s)$ for $C\geq1$. Thus the ratio of the right side of the last equation to the left, on multiplying the trial width by $B\geq1$, is reduced by a factor at least $\sqrt B$. The ratio is continuous since positive sublevels have boundaries of zero length and $f$ is continuous on the closed interval by concavity and upper semicontinuity. The bounds $\ell_d(s)\geq c\min(s,1)$ by interior Lipschitz continuity and $\ell_d(s)\leq2$ give existence, uniqueness and $c\leq w_t(d)\leq2t$. The width is continuous, nondecreasing in $t$ by contraction, with $w_t(d)/t$ nonincreasing by testing proportional widths.
 
 If $w=w_t(d)$, $v\in I_d$ and $|e-d|\leq c_0/\sqrt w$ for small $c_0$, then
@@ -43,7 +43,7 @@ Start with $a_0=N^{12}$, $\delta_0=N^{-3}$, $p_0=\exp(-(\log N)^5)$ by \eqref{wo
 \end{equation*}
 Indeed for the lower bound test a nearest displacement to a contact times $t$ by Proposition~\ref{rough}, using staying on absence. For the upper bound use the law of $U_t^{-d}$ from Section~\ref{sec:model}, which dominates $H^d_t(0)-C$ in distribution, and superadditivity.
 
-Take $d\in P_{i+1}$ and $v\in I_d$. Set $w=w_t(d)$, $\theta=c/(J\sqrt w)$ and $A=a_i\sqrt w+\delta_i t$. By translation use \eqref{affit} for $d\pm\theta$ on all integer subintervals up to $t$ with every terminal in $[-N^{30},N^{30}]$. The smaller widths there are at most $Cw$ by \eqref{nearwidth}. For any path there of duration $h\leq t$ and displacement $z$ this gives
+Take $d\in P_{i+1}$ and $v\in I_d$. Set $w=w_t(d)$, $\theta=c/(J\sqrt w)$ and $A=a_i\sqrt w+\delta_i t$. By translation use \eqref{affit} for $d\pm\theta$ on all integer subintervals up to $t$ with every terminal in $[-N^{30},N^{30}]$. The smaller widths there are at most $Cw$ by \eqref{nearwidth}. For every path there of duration $h\leq t$ and displacement $z$ this gives
 \begin{equation*}
  S-hb(d)-dz\leq C A-\theta|z-hv|\,.
 \end{equation*}
@@ -51,7 +51,7 @@ Round the two times outwards, using waiting and paying $O(1)$ in the plane. The 
 
 Repeat at a terminal at distance $\lceil 4D+2\rceil$ at the same time. Since $D\leq N^{22}$ for large $N$, the same window suffices. The restricted variables agree with the full ones except with probability at most $N^{C_1}p_i$ by a union bound. After affine subtraction the restricted variables are independent with the same law. Assign them zero on absence. By \eqref{logincrement} their difference is at most
 \begin{equation*}
- E_i(t)=(\log N)^{C_2}\sqrt{A\sqrt w}
+ E_i(t)=(\log N)^{C_2}\sqrt{A\sqrt w}\,,
 \end{equation*}
 outside that failure bound, increasing $C_1$ and using the stronger exponent six in Proposition~\ref{preinc}. We included the factor $\sqrt J$ in the logarithm. Imposing that one variable lies beyond the median on the opposite side bounds the probability of a deviation by more than $E_i(t)$ from a common median by twice the same bound. This gives concentration of $Z_t$ at that median. Its absolute value as a center is polynomially bounded by \eqref{word} and this agreement. By Cauchy--Schwarz the center can therefore be replaced by $m_t$ at a cost of at most $2E_i(t)$ in the threshold.
 

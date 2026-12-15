@@ -5,7 +5,7 @@ The next estimate only tests probabilities at prescribed endpoint pairs. It will
 \begin{proposition}\label{sweeptest}
 Fix compact bounds on $b,d$ and a compact interval $I\subset(-1,1)$. Let $n$ be large and let $S,J_1,J_2$ be intervals of integer stations, each containing at least $w\geq10$ stations, with $\max J_1<\min J_2$. For every $s\in S$ and $j\in J_1\cup J_2$ suppose $(j-s)/n\in I$ and
 \begin{equation}\label{rect}
- \PP\{|K_n(s,j)-bn-d(j-s)|\leq H\}\geq 3/4
+ \PP\{|K_n(s,j)-bn-d(j-s)|\leq H\}\geq 3/4\,,
 \end{equation}
 for some $H\geq1$. Then
 \begin{equation}\label{sweeplower}
@@ -30,7 +30,7 @@ The integral of $\sup_Y W(r,Y)$ over $r$ is $4H^2$. Hence the absolute integral 
 \step{Change at a mark}
 We prove
 \begin{equation}\label{transport}
- \E M(n)\leq\E M(0)+O(n^{-5})
+ \E M(n)\leq\E M(0)+O(n^{-5})\,,
 \end{equation}
 for $\lambda=0$, for $0<a<1$ and $\lambda\leq\min(a,1-a,1/16)$, and for $a=0,1$ and $\lambda=c_0/\sqrt{\log n}$ with $c_0>0$ sufficiently small. By insertion, the difference on the left minus $\E M(0)$ is the time integral of the expected sum over $i$ of the line integrals for
 \begin{equation*}
@@ -93,7 +93,7 @@ The last integral is nonnegative for $\lambda\leq a$. This proves \eqref{transpo
 \step{The two extreme lateral rewards}
 Here the heights and suffix scores are integral before shifting. For $a=0$ the possible negative part of the last integral is confined to $F<z<F+\lambda$, $F<v<z$. For $a=1$ a negative part is possible only in the first integral with $A\leq B$, $C\leq B$, $F=B+1$, on $B<z<B+\lambda$, $B+1<v<z+1$. The positive rectangle \eqref{goodrect} remains available. Let $T_i(h,Q)$ be the integral of $D_i$ over
 \begin{equation*}
- 1/2<z-B<3/4\,,\qquad 1/8<v-B<1/4
+ 1/2<z-B<3/4\,,\qquad 1/8<v-B<1/4\,,
 \end{equation*}
 for $a=0$, interchanging the two intervals for $a=1$. If the Jacobian is one anywhere in the possible negative triangle at a point of differentiability, it is one throughout the rectangle for $T_i(F_i h,Q)$. The update changes $B$ to $F$ but leaves the fixed exterior coordinates on this plane unchanged. The two variables both increase by at most three. Their difference stays in $(0,1)$ for $a=0$, or $(-1,0)$ for $a=1$. Since the mutual comparisons use integer suffix scores, they are unchanged, and both comparisons with exterior choices improve. The weight changes by a factor at most $e^6$. Comparing areas gives the lower bound on \eqref{slices}
 \begin{equation}\label{negative}

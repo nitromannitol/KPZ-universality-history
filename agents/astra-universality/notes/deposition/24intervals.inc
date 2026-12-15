@@ -10,18 +10,18 @@ These units use the actual time and position, with no rounding unless specified.
 Write $\chi(s,r)=\max(s/r,r/s)$. Choose
 \begin{equation*}
  \zeta<\zeta_2<\zeta_3<1\,,\qquad
- 0<\kappa<\rho/(20(\alpha_++2))\,,\qquad 2^{2\kappa}\zeta_3<1
+ 0<\kappa<\rho/(20(\alpha_++2))\,,\qquad 2^{2\kappa}\zeta_3<1\,,
 \end{equation*}
 with $\zeta$ as in Proposition~\ref{doubling}. Put $L=2^{\lfloor0.9\log_2 n\rfloor}$ and $l_0=n^{1/100}$. On each side of $t_o$ take the intervals in absolute time distance
 \begin{equation}\label{shells}
- [0,L]\,,\quad [L,2L]\,,\quad [2L,4L]\,,\quad\ldots
+ [0,L]\,,\quad [L,2L]\,,\quad [2L,4L]\,,\quad\ldots\,,
 \end{equation}
 up to and including the first that reaches $16n^{1.01}$. Extend the clocks independently as needed. At fixed deterministic cuts use the almost sure absence of marks. The length of an interval $I$ is $h_I$.
 
 In each interval take the tests of Proposition~\ref{moving} with small fixed relative error $\eps_1$, origin $P_o$, and include the presence test for $l\geq l_0$, $|P_o|\leq 2n^5$ at both ends. At radius $r$ require presence and
-\begin{equation}\label{testZ}
- Z_I\leq Z\chi(h_I,r)^{\lambda_0}
-\end{equation}
+\begin{equation*}
+ Z_I\leq Z\chi(h_I,r)^{\lambda_0}\,,
+\end{equation*}
 for all intervals and a parameter $Z\geq1$. Take $\lambda_0>0$ sufficiently small below. We refer to these requirements as the interval tests at level $Z$. They are defined also for modified samples using the least integer bound in Proposition~\ref{moving}.
 
 \begin{lemma}\label{joined}
@@ -58,25 +58,25 @@ Fix $\theta,D'>0$. There is $Z$ such that except with probability $C n^{-D'}$ ev
 \item Use two independent fields and all pairs of retained sites, identifying the coordinates by translation. For fixed $D>0$ at each radius $r$ require the tests in both fields even after every subset of interchanges of the regions
 \begin{equation}\label{swapbox}
  \mathcal C_{r'}=\{|t-t_o|\leq r',\ |P_o|\leq D W_{r'}\}
- \qquad(r'\leq r,\ r'\in\D_n)
+ \qquad(r'\leq r,\ r'\in\D_n)\,,
 \end{equation}
 between fields. Interchanges include all secondary rewards at the marks. The same $Z$ suffices independently of the chosen $D$.
 \item For each site and each radius one can require conditional probability at least $9/10$ of passing after independently refreshing a specified deterministic region of its field. Here the refreshed region may depend on the site and the radius. Count failures of this conditional test among the radii as above.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-The number of radii is at least $c\log n$ and the number of intervals is at most $C\log n$. Apart from connectivity, a single interval accounts for at most
+The number of radii is at least $c\log n$ and the number of intervals is at most $C\log n$. Apart from connectivity, the number of failures due to a single interval is at most
 \begin{equation*}
- \ind_{\{Z_I>Z\}}\big(2+2\lambda_0^{-1}\log_2(Z_I/Z)\big)
+ \ind_{\{Z_I>Z\}}\big(2+2\lambda_0^{-1}\log_2(Z_I/Z)\big)\,,
 \end{equation*}
-failures. Every fixed positive exponential moment of this count bound tends uniformly to one as $Z\to\infty$ by the stretched exponential tail. Use independence of the intervals, exponential Markov at a sufficiently large fixed parameter, then $Z$ sufficiently large, allowing for summation over polynomially many sites. The presence tests cost less than every power by Proposition~\ref{moving}.
+where each failure is counted at its own radius. Every fixed positive exponential moment of this count bound tends uniformly to one as $Z\to\infty$ by the stretched exponential tail. Use independence of the intervals, exponential Markov at a sufficiently large fixed parameter, then $Z$ sufficiently large, allowing for summation over polynomially many sites. The presence tests cost less than every power by Proposition~\ref{moving}.
 
-For the first version, the exchanges commute because at each coordinate they are either the identity or the same transposition. Each fixed arrangement has the product law. On an interval only radii at least $h_I$ can affect its interior, so at most $C(1+r/h_I)$ arrangements occur there. The variables
+For the first version, the exchanges commute because at each coordinate they are either the identity or the same transposition. Each fixed arrangement has the product law. On an interval only radii at least $h_I$ can affect its interior, so at most $C(1+r/h_I)$ arrangements occur there. Consider the variables
 \begin{equation}\label{VI}
  V_I=\max_{r\in\D_n}\ \chi(h_I,r)^{-\lambda_0/2}
-          \max_{\text{fields and arrangements at }r} Z_I
+          \max_{\text{fields and arrangements at }r} Z_I\,,
 \end{equation}
-are independent across intervals. They have a uniform stretched exponential tail by summation over dyadic $r$ of
+which are independent across intervals. They have a uniform stretched exponential tail by summation over dyadic $r$ of
 \begin{equation*}
  C(1+r/h_I)\exp\big(-c z^\omega\chi(h_I,r)^{\lambda_0\omega/2}\big)\,.
 \end{equation*}

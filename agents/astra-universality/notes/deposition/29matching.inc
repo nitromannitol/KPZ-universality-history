@@ -29,7 +29,7 @@ Only marks at $|y|<D-1$ there change. Given an input satisfying all the conditio
 \begin{enumerate}
 \item the assignment is confined and for each class
 \begin{equation}\label{newmax}
- |M_J^{k,b}-M_J^k-S_*|\leq1
+ |M_J^{k,b}-M_J^k-S_*|\leq1\,,
 \end{equation}
 with a common deterministic $S_*$, where $M_J^k$ is the original maximum,
 \item the assignment matches original sample $b$ in exterior values.
@@ -56,7 +56,7 @@ Write $s_A=-1$, $s_B=1$. Use the lines with the following pairs of end positions
  2&(s_J,y_J^b(-1/2))&x_J^b(-1/2)\\
  3&(y_A^b(1/2),0)&z_A^b(1/2)\\
  4&(0,y_A^k(2))&-z_A^k(2)
- \end{array}
+ \end{array}\,.
 \end{equation}
 Rows one and two use one line per class and rows three and four a single line each. The inner rows depend only on $b$ and the outer rows only on $k$. The common physical rounding at joining times is possible by integer translation. Take the bound $d$ of Proposition~\ref{lines} depending only on $C_1$, and separation $\min(\delta_1,1/2)$. We will require $D>d+5$ and other lower bounds below. Use the same parameters and scores $S_i$ for a row in both samples. Put $S_*=\sum_i S_i$. In the inner rows the claims of Proposition~\ref{lines} must hold for both choices of $k$, allowing paths to leave the common region. We first show the implications of success on the specified lines.
 
@@ -85,7 +85,7 @@ Rows one and two use one line per class and rows three and four a single line ea
 
 Write $\tau$ for an error bounded in absolute value by
 \begin{equation}\label{matcherror}
- C(h+\epsilon+L/r)^\beta+o_n(1)
+ C(h+\epsilon+L/r)^\beta+o_n(1)\,,
 \end{equation}
 with fixed $\beta>0$ decreased a finite number of times, where $\epsilon$ is the accuracy in Proposition~\ref{lines}. Such errors below use the endpoint, short time and movement estimates of Proposition~\ref{compact}. In particular composing a fixed number of these estimates just multiplies their positive exponents. The constants in \eqref{matcherror} and in $C w^\beta$ below are independent of $D,H,S_i,\sigma,\sigma'$ and the filling. We verify the bounds giving this independence.
 
@@ -93,13 +93,13 @@ with fixed $\beta>0$ decreased a finite number of times, where $\epsilon$ is the
 \step{Forcing all four intervals}
 In assignment $(k,b)$ there is a competitor for class $J$ of value at least $M_J^k+S_*-\tau$. Even through a specified station of either window, the lower bound holds with extra loss $C w^\beta$. Use $\pi_J^k$ up to $-2$, the four prescribed crossings of \eqref{offsets} and $\pi_A^k$ from time 2. It remains to join the two central anchors at $-1/2,1/2$. In original sample $b$ the pieces of $\pi_J^b$ from $-1/2$ to zero and of $\pi_A^b$ from zero to $1/2$ have summed score
 \begin{equation*}
- -x_J^b(-1/2)-z_A^b(1/2)+o(1)
+ -x_J^b(-1/2)-z_A^b(1/2)+o(1)\,,
 \end{equation*}
 by the bounds at zero. Trim them at $-h,h$ respectively, losing at most $\tau$ by the short upper estimate. Change the two ends to transverse zero up to rounding, or to the specified position in one window and the nearest corresponding transverse position in the other. The motion estimate at zero and the endpoint estimate over the two remaining intervals bound the loss by $\tau+Cw^\beta$, with the $w$ term absent for the first choice. These replacement paths in sample $b$ have bounded range depending only on $Z,C_1$ by Proposition~\ref{compact}. Thus for $D$ sufficiently large they are available unchanged in the assignment. In $[-h,h]$ join the rounded positions at loss at most $\tau$ by the short lower estimate in the filled assignment before the additions on the lines. It applies since all its interval tests hold, and $h$ is fixed before $n$ tends to infinity. This path too has bounded range independent of $D$. Adding the offsets proves the lower bounds.
 
 Now take an original or option path of value
 \begin{equation}\label{qualify}
- V\geq M_J^k+S_*-1
+ V\geq M_J^k+S_*-1\,,
 \end{equation}
 after the operation in the filled assignment. Distinguish its uses of added marks and also its uses of clocks at $|u|\leq1$, $|y|\leq D+1$. If it has none, the path is available in original sample $k$, with its possible displacement at an arbitrary time in the site cell, contradicting \eqref{qualify}. The prefix before the first distinguished use and suffix after the last are unchanged pieces in sample $k$. Their normalized scores as for $x_J,z_J$ are bounded above by a constant $C_D$. Indeed join from the first cut to $\pi_J^k$ at time 3 and follow it, or reach the last cut from $\pi_J^k$ at time $-3$. The connecting pieces have bounded cost and the witness values at $\pm3$ are bounded. Keep a displacement in the retained piece even if its mark time is absent in sample $k$, using input item 1.
 
@@ -115,7 +115,7 @@ The two extreme uses now belong to rows one and four. The normalized outer porti
 The normalized outer prefix and suffix score bounds improve to
 \begin{equation}\label{mismatch}
  x_l^k(-2)-(\sigma/2)\ind_{\{l\ne J\}}+\tau\,,\qquad
- z_A^k(2)+\tau
+ z_A^k(2)+\tau\,,
 \end{equation}
 respectively. The incoming endpoint is within $C_d\epsilon$ of the anchor in time and position. In original sample $k$ connect it to $\pi_l^k$ at $-3/2$ and then follow that path. Compared with the witness piece from $-2$, the connection costs at most $\tau$ extra by moving the first endpoint. If $l=J$, use the witness slack and optimality. If $l\ne J$, the resulting path has slack greater than $\sigma$. Otherwise its visit near zero would give the bound $D_1$ in item 1 and it would contradict item 3 with $\pi_J^k$, since it follows the other witness on $[-5/4,-1]$. This gives the first bound. Use the original prefix of $\pi_A^k$ to time $3/2$, then a connection to the last endpoint for the second bound, using the common terminal rule.
 
@@ -123,7 +123,7 @@ In original sample $b$ replace $\pi_0$ by a path between the central anchors at 
 \begin{equation}\label{savebands}
  [-3/8,-1/4]\,,\qquad[1/4,3/8]\,.
 \end{equation}
-Its transverse position at zero differs from each position of $\pi_0$ at $\pm h$ by at most $\tau$. To see this, trim to $[-1/2,1/2]$, losing at most $\tau$ by the short upper bound. The new ends are within $\tau$ of the anchors by the motion estimate. Outside $[-h,h]$ the remaining portions use original sample $b$ since they stay in $|y|\leq C_2$ and use no added marks. Correct their outer endpoints up to $-7/16$ and from $7/16$ by the endpoint estimate. The piece in $[-h,h]$ had score at most $\tau$ and motion at most $\tau$, including any displacement. In sample $b$ keep its position at $-h$ and join to the same transverse position up to rounding at $h$ with score at least $-\tau$ and motion at most $\tau$. Rejoin at $1/8$ by the endpoint estimate. This proves the assertions for $h$ small.
+Its transverse position at zero differs from each position of $\pi_0$ at $\pm h$ by at most $\tau$. To see this, trim to $[-1/2,1/2]$, losing at most $\tau$ by the short upper bound. The new ends are within $\tau$ of the anchors by the motion estimate. Outside $[-h,h]$ the remaining portions use original sample $b$ since they stay in $|y|\leq C_2$ and use no added marks. Correct their outer endpoints up to $-7/16$ and from $7/16$ by the endpoint estimate. The piece in $[-h,h]$ had score at most $\tau$ and motion at most $\tau$, including the possible displacement. In sample $b$ keep its position at $-h$ and join to the same transverse position up to rounding at $h$ with score at least $-\tau$ and motion at most $\tau$. Rejoin at $1/8$ by the endpoint estimate. This proves the assertions for $h$ small.
 
 Complete this path by the original prefix of $\pi_l^b$ and suffix of $\pi_A^b$. Its slack $s_b$ for class $l$ in the original problem satisfies
 \begin{equation*}

@@ -1,6 +1,6 @@
 
 \section{Counting disjoint crossings}\label{sec:count}
-A crossing of a slab runs between its two time faces. In a finite spatial window take the directed graph on the columns with a layer just before and after each mark in time order. Include the two faces and any further specified cuts. Include every allowed transition and every silent wait. Paths with a common state can exchange continuations there. Vertex-disjoint paths keep their strict order and use disjoint sets of marks. Exhaustion suffices on the full strip by \eqref{word}. A \textbf{fractional vertex cover} of a family of crossings places nonnegative weights on states with sum at least one along each crossing. Its mass is the sum of its weights.
+A crossing of a slab runs between its two time faces. In a finite spatial window take the directed graph on the columns with a layer just before and after each mark in time order. Include the two faces and all further specified cuts. Include every allowed transition and every silent wait. Paths with a common state can exchange continuations there. Vertex-disjoint paths keep their strict order and use disjoint sets of marks. Exhaustion suffices on the full strip by \eqref{word}. A \textbf{fractional vertex cover} of a family of crossings places nonnegative weights on states with sum at least one along each crossing. Its mass is the sum of its weights.
 
 \begin{proposition}\label{pack}
 For a prescribed interval of initial columns of length $W_s$, some $k_0,c,\eps_0>0$, and integers $k_0\leq k\leq\eps_0s$,
@@ -28,7 +28,7 @@ Here we kept only the initial cells in the separate suprema, and used $|w|/W_l\g
 For $V_1>Bkm$ the sum of $e^{-a_1V_1}$ is at most
 \begin{equation*}
  (C_\delta m)^k e^{-a_1Bkm/2}
- \left(\sum_{j\in\Z}e^{-a_1|j|/2}\right)^{km}\leq1
+ \left(\sum_{j\in\Z}e^{-a_1|j|/2}\right)^{km}\leq1\,,
 \end{equation*}
 for fixed large $B$. Otherwise each column has absolute sum at most $H_0=(C_\delta+B)km$. Listing multiplicities of positive and negative integers bounds its count by
 \begin{equation*}
@@ -50,18 +50,18 @@ Write $W=W_n$, $Q=Q_n$. In a time slab of length $n$ consider paths satisfying
  |P(X_{\rm start})|,|P(X_{\rm end})|\leq H W\,,\qquad A\geq-H Q\,.
 \end{equation}
 They may use a subinterval of this time slab. For each prescribed $2\leq M\leq n$ except with probability $Ce^{-cH}$, every such path stays in $|P|\leq C H W$, has $|A'|\leq C H Q$ on every subpath, and satisfies
-\begin{equation}\label{shortmovement}
+\begin{equation*}
  |P(X)-P(Y)|\leq C H M^{-\rho}W\qquad(|t_X-t_Y|\leq2n/M)\,.
-\end{equation}
+\end{equation*}
 Indeed use \eqref{slabupper} on $O(H)$ initial and final cells. This bounds the whole span and the upper scores of the two omitted portions of a path, thus giving lower scores on all subpaths. Use \eqref{slabupper} again on the enlarged window for upper scores. For $l=n/M$ at most $C H M^2$ overlapping time and space boxes suffice to test all pieces of duration at most $2l$, at parameter $C_1(H+\log M)$. Thus their transverse changes are at most
 \begin{equation*}
- C H Q Q_l+C(H+\log M)W_l\leq C' H M^{-\rho} W
+ C H Q Q_l+C(H+\log M)W_l\leq C' H M^{-\rho} W\,,
 \end{equation*}
 by \eqref{timepower}. Denote the event of these simultaneous bounds by $\mathcal B(H,M)$.
 
 For integer $m\geq2$ and $l=s/m$ large, record transverse cell indices $h_j$ in units $W_l$ at the $m+1$ successive cuts of a crossing of length $s$. Outside probability $C e^{-cm}$ every crossing starting in $|P|\leq m^{1/4}W_s$ with $A\geq-m^{1/4}Q_s$ has
 \begin{equation}\label{varbound}
- \sum_{j=1}^m \big(|h_j-h_{j-1}|+ A_j^+/Q_l\big)\leq B_0 m
+ \sum_{j=1}^m \big(|h_j-h_{j-1}|+ A_j^+/Q_l\big)\leq B_0 m\,,
 \end{equation}
 with $A_j$ the individual centered scores. This follows by the exponential summation in \eqref{indexcount} with \eqref{slabupper}. The number of initial cells is polynomial in $m$, and the allowed loss is at most $m^{3/4}Q_l$. Both are absorbed by taking $B_0$ large. The same failure bound holds if testing only crossings inside a deterministic box using just its clocks, by independent extension of the field. In particular on at least half of the pieces both $|\Delta P_j|\leq B W_l$ and $A_j\leq B Q_l$ for some fixed $B$.
 

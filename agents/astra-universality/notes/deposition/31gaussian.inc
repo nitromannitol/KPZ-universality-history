@@ -45,7 +45,7 @@ For $1\leq j\leq n^\beta$, integers $y_1<\cdots<y_j$ in $[-n^\beta W,n^\beta W]$
 For $v=v_n\to v_*$ and all choices of $N$ in \eqref{groups},
 \begin{equation}\label{gaussrow}
  \left(\frac{F(Wx)-F(0)}{Q}\right)_{x\in\R}
- \tod \big(\sigma(v_*)B(x)\big)_{x\in\R}
+ \tod \big(\sigma(v_*)B(x)\big)_{x\in\R}\,,
 \end{equation}
 locally uniformly in law, using linear interpolation.
 \end{proposition}
@@ -59,7 +59,7 @@ Shorten a gap by moving every site on its right one column to the left, leaving 
 \end{equation*}
 Indeed, apply \eqref{responseeq} with $Q\varphi(Q\,\cdot)$, dividing through first by $C\eps^{-2}$ for the size and Lipschitz bounds, and use \eqref{ratioG} and the rate of convergence. The maximum at the shorter list as a function of lag has slope jump one at $\Delta$. After smoothing and averaging its second derivative at zero is $\E\varphi(\Delta)$ and its fourth derivative is bounded by $\|\varphi''\|_\infty\leq C(\eps Q)^{-3}$. The fresh normal variable increases this smoothed maximum in expectation by
 \begin{equation*}
- \Gamma(v)\E\varphi(\Delta)+O((\eps Q)^{-3})
+ \Gamma(v)\E\varphi(\Delta)+O((\eps Q)^{-3})\,,
 \end{equation*}
 by the Taylor formula through order three. The principal terms agree.
 

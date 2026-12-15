@@ -22,7 +22,7 @@ For the second assertion choose a middle station $Y$ of an optimizer at duration
 \step{Select one scale}
 It is enough first to prove
 \begin{equation}\label{pointone}
- \E|\capK_t(0,z)-F(t,z)|\leq C Q_t(z/t)
+ \E|\capK_t(0,z)-F(t,z)|\leq C Q_t(z/t)\,,
 \end{equation}
 for integer $z$ and $z/t$ in a fixed compact interior interval. Choose a compact slope interval $P'$ in $\bD$ containing the slopes of these velocities in its interior. Use a piecewise linear cutoff $\chi$ equal to one on these slopes, positive inside $P'$, zero off it. The velocities with slopes in $P'$ lie in a compact interval in the interior by Proposition~\ref{barrier}. On this larger set and at sufficiently large times $s$, for $y=z'/s$, $z'$ integral, let $B(s,y)$ be the least $B\geq1$ for which
 \begin{equation}\label{wrongscale}
@@ -33,7 +33,7 @@ with $K_1\geq1$ a fixed constant to be chosen. By \eqref{firstpoint} and linear 
 Suppose $\chi(f'(y)) B(s,y)$ is unbounded. Choose $T_j\to\infty$ with values diverging along that sequence. For $s\geq T_j$ select $t,v$ attaining within a factor two the supremum of $s^{-\rho}\chi(f'(y)) B(s,y)$, where $\rho=1/100$. Then $B_*=B(t,v)$ satisfies $\chi(f'(v))B_*\to\infty$ and $\chi(f'(v))\geq(\log t)^{-C}$. Therefore
 \begin{equation}\label{selection}
  B(s,y)\leq4 B_* (s/t)^\rho
- \quad\text{for }s\geq t\,,\quad |f'(y)-f'(v)|\leq t^{-1/100}
+ \quad\text{for }s\geq t\,,\quad |f'(y)-f'(v)|\leq t^{-1/100}\,,
 \end{equation}
 at the integral displacements. Indeed the cutoff there is at least half its selected value.
 
@@ -44,12 +44,12 @@ For $t\leq h\leq t^4$ set
 Choose fixed constants so $L_t=C_1 B_*$ and $L_h$ dominates $B(s,y)$ throughout \eqref{selection} at $s\in[h,4h]$. Uniformly $L_h\to\infty$ and $L_h/L_t\leq(h/t)^\rho$. For every $|e-f'(v)|\leq t^{-1/80}$ the hypothesis \eqref{cheap} holds at $d=e$, $L=L_h$ with $K_0=C K_1$. Indeed the tested velocities belong to the defining sublevel at $h$, so by \eqref{closecurv} their derivatives differ from $e$ by at most $C(W_{L_h}(h,e)/h)^{1/5}\leq h^{-1/12}$ for large $h$. Also $Q_{L_h}(s,y)\leq C W_{L_h}(h,e)$ by \eqref{closecurv} and time comparison. Now use \eqref{wrongscale}.
 
 \step{Control the affine errors}
-For each such $e$ telescope \eqref{smallstrip} in dyadic multiples of $t$ up to the last multiple below $t^4$. The little-oh is uniform by the sequential assertion. The final mean bound $O(\sqrt{h\log h})$ in Proposition~\ref{rough} and the proof of \eqref{afflog} costs $O(t^{-1}\sqrt{\log t})$ after division by the final duration and multiplication by $t$. The ratios
+For each such $e$ telescope \eqref{smallstrip} in dyadic multiples of $t$ up to the last multiple below $t^4$. The little-oh is uniform by the sequential assertion. The final mean bound $O(\sqrt{h\log h})$ in Proposition~\ref{rough} and the proof of \eqref{afflog} costs $O(t^{-1}\sqrt{\log t})$ after division by the final duration and multiplication by $t$. The ratios satisfy
 \begin{equation*}
  \frac{W_{L_h}(h,e)}{W_{L_t}(t,e)}
- \leq (h/t)^{1/2+2\rho}
+ \leq (h/t)^{1/2+2\rho}\,,
 \end{equation*}
-permit summation, since we divide each term by $h/t$. Using also the first assertion in \eqref{smallstrip} gives, uniformly for the indicated $e$ and each fixed finite $p$,
+which permits summation after dividing each term by $h/t$. Using also the first assertion in \eqref{smallstrip} gives, uniformly for the indicated $e$ and each fixed finite $p$,
 \begin{equation}\label{littleoh}
  \|U_t^e(0)-tb(e)\|_p+\|H_t^e(0)-tb(e)\|_p=o(W_{B_*}(t,e))\,.
 \end{equation}

@@ -37,7 +37,7 @@ Take a rectangle of time length $d s$ and transverse width $d W_s$, with small f
 Bisect both coordinates repeatedly to depth $J$ with $2^J\asymp d W_s$. Use the same rule to place the future point of each subrectangle. A join from level $j$ to its parent has duration comparable to $d s 2^{-j}$ and transverse increment at most $C(d W_s 2^{-j}+1)$. Join every state of each final rectangle to its future point. On these last joins round the starting time up to the next strictly later integer, waiting to it. The smallest durations are at least $c s/W_s$, a positive power of $s$ by \eqref{powerW}. All the chord velocities differ from $v$ by at most $C u_s$, also after rounding. Hence the tangent costs are at most $C d2^{-j}Q_s+C$ at level $j$ by \eqref{bothcost}, with the last joins counted at $j=J$. The fluctuation scale there is at most
 \begin{equation*}
  C\big(Q_{d s2^{-j}}+\sqrt{d W_s2^{-j}+1}\big)
- \leq C_d 2^{-j\rho}Q_s
+ \leq C_d 2^{-j\rho}Q_s\,,
 \end{equation*}
 by \eqref{triangle} and \eqref{timepower}. Use \eqref{pointtail} at thresholds $H2^{-j\rho/2}Q_s$ for the extra losses. At most $4^j$ joins at level $j$ give summable tails. At the last level the factor $2^{J\rho/2}$ absorbs the additional polynomial number of tests, by \eqref{powerW}. Summing on a branch gives the claimed bound, absorbing rounding and waiting. Absence of a join has the claimed exception by the Poisson displacement laws. Reverse the construction for a common point before the rectangle.
 
@@ -66,7 +66,7 @@ by \eqref{triangle} and \eqref{timepower}. Use \eqref{pointtail} at thresholds $
 \step{All the endpoint pairs}
 For the cell $P(X)/W_s\in[i,i+1]$ and the dyadic $B$ above, at most $C_d(1+B)^2$ pairs of rectangles suffice. For each pair use the two inner points and the two outer points as drawn. The duration and displacement changes are at most $C d s,C d W_s+2$. The two new point scores have scales at most $C\sqrt B Q_s$ by \eqref{triangle}. Thus on presence of the required connections, extending an optimizer to the outer points gives an upper bound, and joining via the inner points gives a lower bound, with error relative to the original shape at most
 \begin{equation*}
- C d L_s(B)+C_d H\sqrt B Q_s
+ C d L_s(B)+C_d H\sqrt B Q_s\,,
 \end{equation*}
 outside a stretched exponential exception in $H$ per rectangle pair. This uses \eqref{pointtail} at the fixed pairs, the preceding construction and the cost perturbation estimate. Include failures of presence in the exception for $H\leq C_d(1+s)^2$. Above this range the cap suffices below and \eqref{word} over the polynomial set of starting stations suffices above.
 
@@ -74,7 +74,7 @@ Take $d$ small in terms of $\eps$. For $B>1$ absorb $\sqrt B$ by a small multipl
 
 At dyadic $s$ cover the original interval by $C(1+h/s)$ overlapping windows. In these estimates take
 \begin{equation*}
- H=z+C_2\big(\log(2+h/s)+\log(2+|i|+B)\big)^{C_2}
+ H=z+C_2\big(\log(2+h/s)+\log(2+|i|+B)\big)^{C_2}\,,
 \end{equation*}
 with the $B$ term omitted when unneeded. The stretched exponential failures sum to $C e^{-c z^{\omega'}}$ for some $\omega'>0$ by taking $C_2$ large. Here $2+|i|+B\leq C H_l$ by the least choice of $B$ and the scale comparisons. Take the first positive integer $z$ giving the claimed estimates on $I$. They are measurable by testing rational times and one-sided limits in each bounded box and exhausting the space axis. Equivalently one can test each finite mark list over its intervals of allowable end times.
 \end{proof}

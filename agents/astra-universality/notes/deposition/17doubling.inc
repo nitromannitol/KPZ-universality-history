@@ -33,7 +33,7 @@ Apply this inequality successively with $v$ moved left by steps of $du/2$. At ea
 Integrate the derivative measure over the inner half on each side for \eqref{bothcost}. Its mass on the symmetric interval increases by a factor between $1+c$ and $C$ on doubling the radius, giving \eqref{costpower} by iteration. Use
 \begin{equation*}
  \frac{g_v(u_s)}{g_v(u_t)}=\frac{t Q_s}{s Q_t}\,,\qquad
- \frac{u_s}{u_t}=\frac{t Q_s^2}{s Q_t^2}\geq1
+ \frac{u_s}{u_t}=\frac{t Q_s^2}{s Q_t^2}\geq1\,,
 \end{equation*}
 at large $t\geq s$. The upper power in \eqref{costpower} gives the upper time exponent $(\alpha_+-1)/(2\alpha_+-1)$, enlarged to $\rho$ if smaller. The lower time exponent follows from \eqref{growthQ}. Finally $g_v(u_t)\leq g_v(u_s)/\sqrt2$ for $t\geq2s$, while $g_v'$ up to $u_s$ is at most $C g_v(u_s)/u_s$ by the secant to $2u_s$.
 \end{proof}
@@ -51,7 +51,7 @@ The paths are all pieces in the slab with first or, alternatively, last transver
 For every duration $s\geq0$, interval $I$ of length $r>0$ and $0<\nu<1/2$, the linear interpolation satisfies
 \begin{equation}\label{holder}
  \PP\left\{r^{\nu-1/2}\sup_{x\ne y\in I}
- \frac{|X_s(x)-X_s(y)|}{|x-y|^\nu}>H\right\}\leq C_\nu e^{-c_\nu H^{\omega_\nu}}
+ \frac{|X_s(x)-X_s(y)|}{|x-y|^\nu}>H\right\}\leq C_\nu e^{-c_\nu H^{\omega_\nu}}\,,
 \end{equation}
 for some $\omega_\nu>0$. All assertions hold for either rule.
 \end{corollary}

@@ -23,10 +23,10 @@ Here the two sites' relative time intervals correspond. Let $\F_r$ denote the ex
 \item For each first index the two values of $\Delta$ differ by at most $4 Q_r$.
 \end{enumerate}
 Set
-\begin{equation}\label{decision}
+\begin{equation*}
  G_r^0=\{\PP(A_r\cap J_r^c\mid\F_r)=0\}\,,\qquad
  G_r=A_r\cap G_r^0\,.
-\end{equation}
+\end{equation*}
 Use conditional versions given by product integration. All tests are measurable by finite path enumeration and exhaustion, comparing values by subtracting one fixed entry per window. Almost surely $G_r$ implies $J_r$.
 
 The event $G_r$ is invariant under $\sigma_r$. In fact $\sigma_r$ permutes second indices, preserves $A_r$ by its subset definition and acts separately inside and outside the two copies of $\mathcal H_r$. Change variables in the conditional integral. Also $G_r$ is invariant under $\sigma_s$ for $s\leq h r$ in $\D_n$. This interchange has support in the two interior regions since $W_s\leq W_r$, and preserves $A_r$ by the same subset property.
@@ -53,7 +53,7 @@ Only $A_r$ here involves the interior. In this section $L_r$ denotes this event,
 
 Let $\mathcal U$ require confinement of both original assignments at every radius with $E_r$ and occurrence of $L_r$ at at least $0.9|\D_n|$ radii. We claim that the fixed constants can be chosen for
 \begin{equation}\label{manyL}
- m(\mathcal U^c)\leq C n^{-c_1}
+ m(\mathcal U^c)\leq C n^{-c_1}\,,
 \end{equation}
 for some $c_1>0$.
 
@@ -99,7 +99,7 @@ Apply \eqref{density} for each pair to the right integrand with the site weights
 
 Partition the decreasing list of all radii into blocks of $2B$ successive indices and discard an incomplete block. Independently choose uniformly one of the first $B$ indices of each block. This gives the required spacing and $J\geq c_B\log n$ choices. On $\mathcal U$ the expected number of missed $L$ tests in this random list is at most $0.1|\D_n|/B\leq J/4$ at large $n$. The probability that $a_{J+1}<J/2$ is at most $e^{-cJ}$ by exponential Markov for independent indicators. On failure of every $G$ with $a_{J+1}\geq J/2$ use \eqref{momentL}. Averaging over lists gives
 \begin{equation*}
- \E_*m(j_*=J+1)\leq C n^{-c_2}
+ \E_*m(j_*=J+1)\leq C n^{-c_2}\,,
 \end{equation*}
 for some $c_2>0$ since $m(1)$ grows at most as a fixed power of $\log n$.
 

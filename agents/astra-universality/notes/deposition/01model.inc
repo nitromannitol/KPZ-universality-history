@@ -22,7 +22,7 @@ For every $a\in[0,1]$ the following statements hold.
 \begin{enumerate}
 \item The function $f$ on $(-1,1)$ has locally H\"older continuous second derivative and $f''<0$. For every compact interval $I\subset(-1,1)$ there is a positive continuous function $D$ on $I$ such that, uniformly for $v\in I$, $p=f'(v)$,
 \begin{equation}\label{Ddef}
- \lim_{k\to\infty}\frac1k\Var\big(H^p_{k^{C}}(k)-H^p_{k^{C}}(0)\big)=D(v)
+ \lim_{k\to\infty}\frac1k\Var\big(H^p_{k^{C}}(k)-H^p_{k^{C}}(0)\big)=D(v)\,,
 \end{equation}
 for some $C=C(a,I)>3/2$.
 \item Put
@@ -33,7 +33,7 @@ for some $C=C(a,I)>3/2$.
 For every deterministic sequence $v=v_n\in I$ let $x=(i-vns)/(A_v n^{2/3})$ and $y=(j-vnt)/(A_v n^{2/3})$. As $n\to\infty$,
 \begin{equation}\label{conclusion}
  \frac{K_{ns,nt}(i,j)-n(t-s)b(p)-p(j-i)}{B_v n^{1/3}}
- \tod\DL(x,s;y,t)
+ \tod\DL(x,s;y,t)\,,
 \end{equation}
 locally uniformly in law on $\{(x,s,y,t):s<t\}$. Here $\DL$ is the directed landscape of \citet[Definition 10.1]{DOV}. Use the interpolation below. The original values with real clock times differ from the interpolation by a quantity tending locally uniformly to zero in probability in the displayed units. The probability that a required route on a given compact set is absent tends to zero.
 \end{enumerate}
@@ -43,7 +43,7 @@ For interpolation take integer clock times, give missing entries at positive dur
 
 \noindent\proved This status applies to all mathematical statements and steps in the paper. The rule at $a=0$ is ordinary ballistic deposition as in \citet[(2.1)]{Sep}. That paper proves a law of large numbers for growth from one seed in Theorem 1. The rule at $a=1$ counts the largest number of marks on an admissible path. The convergence assertion here uses the planar invariance principle \citep[Theorem 1.1]{CLT}. We prove the required estimates below.
 
-The proof first bounds the fluctuations of the time needed to reach a prescribed height. We then compare two ways of moving a spatial profile one column, using the area between the corresponding paths of two heights. This gives a lower bound on score fluctuations even when the mean spatial slope vanishes. With this estimate we can keep long parts of maximizing paths away from the boundary of the reachable region. After controlling changes of a score over one column, we estimate fluctuations in terms of a width defined by the shape. The later comparisons of two optimizers, following \citet{AP}, use a time reversal of the arrows at a mark. They give the law of spatial increments and fix the curvature.
+The proof first bounds the fluctuations of the time needed to reach a prescribed height. We then compare two ways of moving a spatial profile one column, using the area between the corresponding paths of two heights. This gives a lower bound on score fluctuations even when the mean spatial slope vanishes. With this estimate we can keep long parts of maximizing paths away from the boundary of the reachable region. After controlling changes of a score over one column, we estimate fluctuations in terms of a width defined by the shape. The later comparisons of two optimizers, following \citet[Theorem \texttt{h:response}]{AP}, use a time reversal of the arrows at a mark. They give the law of spatial increments and fix the curvature.
 
 \tableofcontents
 
@@ -87,7 +87,7 @@ Use the factorial estimate for the mean at $t<1$. The bound holds also when the 
 Cutting at a time gives exact maximization over the station at the cut for either convention. Paths with reversed strict order at the two ends must meet on some cut, since a mark uses a single destination or a single source and moves by at most one. Exchanging suffixes proves
 \begin{equation}\label{monge}
  K_t(i,j)+K_t(i',j')\geq K_t(i,j')+K_t(i',j)
- \qquad(i\leq i',\ j\leq j')
+ \qquad(i\leq i',\ j\leq j')\,,
 \end{equation}
 also for $\BK$ and also with absent routes.
 
@@ -97,4 +97,4 @@ One can compare the two conventions without changing the clocks. For a nonempty 
 \end{equation*}
 Then $SF_i=F_i^* S$ by expansion, and $Sh=h+\max(1,a+|d|)$ on $h_i=di$. In particular, time reversal gives the law of $U_t^p(i)$ as that of $(S H_t^{-p})_i-\max(1,a+|p|)+pi$. The identity holds jointly on an array of reversed time intervals.
 
-In estimates, $c,C$ denote positive constants that may change at each occurrence. They may depend on $a$ and on any fixed compact sets of slopes or velocities in the assertion. Extra parameters on which uniformity is needed are specified explicitly. For a family indexed by a large $N$, an error $O_D(N^{-D})$ for every $D>0$ will be called smaller than every power of $N^{-1}$. For $X$ real let $\|X\|_p=(\E|X|^p)^{1/p}$ for $p\geq1$, and let $\|X\|_{\exp}$ be the infimum of $s>0$ such that $\E\exp(|X|/s)\leq2$.
+In estimates, $c,C$ denote positive constants that may change at each occurrence. They may depend on $a$ and on the fixed compact sets of slopes or velocities in the assertion. Extra parameters on which uniformity is needed are specified explicitly. For a family indexed by a large $N$, an error $O_D(N^{-D})$ for every $D>0$ will be called smaller than every power of $N^{-1}$. For $X$ real let $\|X\|_p=(\E|X|^p)^{1/p}$ for $p\geq1$, and let $\|X\|_{\exp}$ be the infimum of $s>0$ such that $\E\exp(|X|/s)\leq2$.

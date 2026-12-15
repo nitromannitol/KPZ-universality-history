@@ -11,11 +11,11 @@ Start the rule \eqref{rule} from a single finite height at the origin, with all 
 \end{equation}
 \end{lemma}
 \begin{proof}
-Work first in a finite interval of columns containing the start and one finite target. Following a fixed route there and earning sufficiently many stays bounds $\tau$ by a sum of finitely many exponential waiting times. Write $v(h)$ for the mean remaining time. Until hitting, the numbers $p_i=v(h)-v(F_i h)$ are nonnegative by monotonicity and sum to one by conditioning on the first clock. In particular the jumps of the conditional mean
+Work first in a finite interval of columns containing the start and one finite target. Following a fixed route there and earning sufficiently many stays bounds $\tau$ by a sum of finitely many exponential waiting times. Write $v(h)$ for the mean remaining time. Until hitting, the numbers $p_i=v(h)-v(F_i h)$ are nonnegative by monotonicity and sum to one by conditioning on the first clock. In particular, for the conditional mean
 \begin{equation*}
- M_s=s\wedge\tau+v(H(s\wedge\tau))
+ M_s=s\wedge\tau+v(H(s\wedge\tau))\,,
 \end{equation*}
-are bounded even when the height jumps are not. Between jumps before hitting, $M$ has derivative one. For fixed $s$, integration of the derivative of $(M-m)^2$ between the marks and Poisson insertion at its jumps gives
+the jumps are bounded even for unbounded jumps of height. Between jumps before hitting, $M$ has derivative one. For fixed $s$, integration of the derivative of $(M-m)^2$ between the marks and Poisson insertion at its jumps gives
 \begin{equation*}
  \E(M_s-m)^2=\E\int_0^{s\wedge\tau}\sum_i p_i^2\dd u\leq m\,.
 \end{equation*}
@@ -46,7 +46,7 @@ For $|d|\leq D$, $t,r>0$,
 If \eqref{stop} fails, repeat the rule independently from the current endpoint using the strong Markov property. By the strong law \citep[Theorem 2.4.1]{Dur}, for $\eps>0$ small, the first $\lfloor(1-\eps)t/\E\sigma\rfloor$ repetitions finish before $t$ and yield score minus spatial cost greater than $(b(d)+c)t$ with probability tending to one for some $c>0$. Waiting preserves this bound. This contradicts the mean limit since $U_t^d(0)\geq0$. The case $\E\sigma=0$ is immediate. For \eqref{freeupper} take the first hit of $tb(d)+r+di$ at some $i$. The time is at most the waiting time to earn $\lceil tb(d)+r\rceil$ at zero. The position and reward have finite moments by this exponential tail and \eqref{word}, splitting according to integer upper bounds on the time. Thus the mean hitting time is at least $t+r/b(d)$ by \eqref{stop}. Use the early bound of \eqref{inverse}, whose exponent $(m-t)^2/(4(2m-t))$ increases for $m\geq t$.
 \end{proof}
 
-By \eqref{freeupper} and the mean limit, $U_t^d(0)/t\to b(d)$ in first norm. At a differentiability point of $b$ the displacement of any maximizing path divided by $t$ tends in probability to $-b'(d)$ by testing at $d\pm\eta$ and letting $\eta$ decrease to zero. Thus for either end $\gamma$ of $I_d$ and any $\eps>0$, with probability tending to one some path has displacement within $\eps t$ of $\gamma t$ and centered score at least $-\eps t$. Indeed use a nearby differentiability point on the appropriate side, where the derivative approximates the corresponding one-sided derivative. This observation includes endpoint speeds one and minus one. It does not prescribe an exact station at these speeds.
+By \eqref{freeupper} and the mean limit, $U_t^d(0)/t\to b(d)$ in first norm. At a differentiability point of $b$ the displacement of every maximizing path divided by $t$ tends in probability to $-b'(d)$ by testing at $d\pm\eta$ and letting $\eta$ decrease to zero. Thus for either end $\gamma$ of $I_d$ and each $\eps>0$, with probability tending to one some path has displacement within $\eps t$ of $\gamma t$ and centered score at least $-\eps t$. Indeed use a nearby differentiability point on the appropriate side, where the derivative approximates the corresponding one-sided derivative. This observation includes endpoint speeds one and minus one. It does not prescribe an exact station at these speeds.
 
 \begin{proposition}\label{rough}
 Fix $D>0$ and let $t\geq2$. For displacements $z$ with $|z|<t$, $v=z/t$, suppose
@@ -58,7 +58,7 @@ Then
  |\E\capK_t(0,z)-tf(v)|\leq C_D\sqrt{t\log(2+t)}\,,
  \qquad
  \PP\{|K_t(0,z)-tf(v)|>C_{D,m}\sqrt{t\log(2+t)}\}
- \leq C_{D,m}t^{-m}
+ \leq C_{D,m}t^{-m}\,,
 \end{equation}
 for each $m\geq1$. These conclusions hold on every compact interval of interior velocities by choosing $D$ large. There, at thresholds $Cr$ for $\sqrt{t\log(2+t)}\leq r\leq t$, the probability is at most $C e^{-cr^2/t}$. The same conclusions for $U_t^d(0)$ centered by $tb(d)$ hold when $I_d$ meets a fixed compact interior interval and $|d|\leq D$.
 \end{proposition}
@@ -66,14 +66,14 @@ for each $m\geq1$. These conclusions hold on every compact interval of interior 
 \step{A large score in a block}
 Fix $|d|\leq D$. For duration $l\geq2$ split starting stations into consecutive intervals $[kl,(k+1)l)$. Let $X_k$ be the maximum centered score over starts there and arbitrary ends. By \eqref{freeupper} and a union bound, $\|X_k^+\|_{\exp}\leq C_D\sqrt{l\log(2+l)}$. For some $k$ we have
 \begin{equation}\label{highcell}
- \PP\{X_k\geq-C_1\sqrt{l\log(2+l)}\}\geq c_1
+ \PP\{X_k\geq-C_1\sqrt{l\log(2+l)}\}\geq c_1\,,
 \end{equation}
 for $C_1,c_1$ independent of $d,l$. Indeed in $m$ successive slabs of duration $l$ every path from zero uses at most $Cml$ marks except on an event of probability tending to zero by \eqref{word}. The sum of absolute changes of the interval index is at most $(C+1)m$, so there are at most $e^{C_0 m}$ possible index lists by recording signs and a weak composition. For each fixed list the $m$ variables in the different slabs are independent. By exponential Markov and a union bound, with probability tending to one every list has sum of positive parts at most $C_2m\sqrt{l\log(2+l)}$. If \eqref{highcell} failed for all $k$, then, with $2e^{C_0}\sqrt{c_1}<1$, no list would meet its threshold on half the slabs with probability tending to one. Taking $C_1>2C_2$ contradicts convergence in probability of the free score per time to $b(d)$ as $m\to\infty$ at fixed $l$.
 
 \step{Approximation on an interval reaching close to speed one}
 Put $s_t=\sqrt{t\log(2+t)}$. Use
 \begin{equation*}
- J_t=\{z\in\Z:|z|\leq t-C_3s_t\}
+ J_t=\{z\in\Z:|z|\leq t-C_3s_t\}\,,
 \end{equation*}
 with $C_3$ so large that each prescribed route there, also with either endpoint displaced by one, exists with probability at least $1-t^{-100}$ for all large $t$. Use the Poisson tail by exponential Markov. Conversely, in \eqref{highcell} all trials have $|z|\leq l+C_4s_l$ except with probability $o(1)$ by the same bound summed over starts. Translation and a union bound give a prescribed displacement in this range with probability at least $c/l^2$ of earning $lb(d)+dz-C_1s_l$ from zero. For this level at that displacement the mean hitting time is at most $l+C_5s_l$ by \eqref{inverse}. It is at most $C l$ to begin with, by moving there along a fixed route and staying. Hence at duration $l+C_6s_l$ the score reaches this level with probability $1-O(l^{-10})$ by \eqref{inverse}. Choose $l=t-C_7s_t$ for $C_7>C_3+C_4+C_6+1$. Then $z\in J_t$ and
 \begin{equation}\label{coarsedual}

@@ -16,7 +16,7 @@ Start the transposed rule at $0,k$ with offers $0,-dk+l$, and terminal offer $dj
 
 Choose an old maximizing route. If it loses no used mark then it transfers. Otherwise let $t,i$ be the time and source of the last lost mark, and $p_*=(\lfloor t\rfloor,i)$. Just before that mark a strict prefix of the priority family at a station $j$ one step from $i$ requests the same translated position. Let $A,A'$ denote respectively the old winning and priority prefix values just before the mark. Suppose $\G_{p_*}(r)$ holds for dyadic $r\geq h_0$. We have
 \begin{equation}\label{lastloss}
- A'\geq A-Cr\,,\qquad |l+D_k|\leq C r\,,\qquad E_{p_*}(Cr,l)\ \text{holds}.
+ A'\geq A-Cr\,,\qquad |l+D_k|\leq C r\,,\qquad E_{p_*}(Cr,l)\ \text{holds}\,.
 \end{equation}
 Indeed if $t\geq Lr$ with $L$ fixed large, the winning prefix can change its last $Lr$ to reach $j$ instead. Its old chord has interior velocity by the direction estimate, hence so does the changed one with a slightly smaller margin. Use the connection test and the word bound at the corresponding scale. If $t<Lr$, the priority prefix has at least its initial offer and the other gains at most $C r$ above its lower offer. This proves the first inequality. Extend the priority prefix to the old winner $Lr$ later, skipping the lost mark, by the same tests. If less time remains then stay, paying at most $C r$ also in terminal offer. This gives the other conclusions of \eqref{lastloss}.
 
@@ -29,13 +29,13 @@ Indeed the priority prefix transfers through the cut just before the lost mark a
 \step{Integration in the lag}
 At every center large dyadic scales are almost surely good for almost every lag by summability. In case of a last loss use the least good dyadic $r\geq h_0$ for that center, and denote the event of its use by $B_r(l)$. At every size above the first,
 \begin{equation*}
- \int_\R\PP(B_r(l))\dd l\leq C e^{-c r^{4/5}}
+ \int_\R\PP(B_r(l))\dd l\leq C e^{-c r^{4/5}}\,,
 \end{equation*}
 by \eqref{lastloss} and the last two bounds of Proposition~\ref{contacts} at $r/2$, summing over centers. At the first size use just the band in \eqref{lastloss}. Its length is deterministic although its center is random.
 
 At each lag the difference of expectations $\E(U-U')$ equals
 \begin{equation*}
- \E\big[(D_k+l)^+-(D_{k-1}+l)^+\big]
+ \E\big[(D_k+l)^+-(D_{k-1}+l)^+\big]\,,
 \end{equation*}
 by translation, where $D_0=0$. Take integer $p\geq1$, write $a_k=\|D_k\|_{2p}$ and integrate against $2p(2p-1)l^{2p-2}$ as in \eqref{call}. Both centered variables have zero mean. Thus
 \begin{equation}\label{summoment}

@@ -24,7 +24,7 @@ For $p=p_v(u)$ and $\lambda=g_v(u)/u$, by the two secants and concavity,
  \begin{cases}
  \in[-\lambda |z|,\lambda|z|]&(|z|\leq u)\,,\\
  \leq-\lambda |z|&(|z|\geq u)
- \end{cases}
+ \end{cases}\,,
 \end{equation}
 whenever $v+z$ belongs to the domain. The secant slope belongs to a compact subset of $\bD$ by the mean value theorem. Thus $0\leq\psi_p(v)\leq g_v(u)$, and the sublevel at $3g_v(u)$ contains $[v-u,v+u]$ and has length at most $6u$. The ratio comparison in Section~\ref{sec:width} gives
 \begin{equation}\label{QW}
@@ -50,7 +50,7 @@ For the first assertion $y$ is within $Cw/t$ of a contact. At distance $C_1 w/t$
 \subsection{Bracketing the starting column}
 Fix a displacement $z\in\Z$, slope $d$ and a length $r\asymp w_L(t,d)$. Let $Q=L\sqrt r$, $\lambda=Q/r$, and assume
 \begin{equation}\label{room}
- t\psi_d(y)\leq C_0 Q \quad\text{for } |ty-z|\leq c_1 r
+ t\psi_d(y)\leq C_0 Q \quad\text{for } |ty-z|\leq c_1 r\,,
 \end{equation}
 with the whole interval in the domain and $c_1>0$ fixed. This includes $z=tv$ with $r=tu$ and $d=p_v(u)$ by \eqref{secant}. It also includes the middle half of the displacement interval in \eqref{Lwidth} with $r=w$ and $c_1=1/4$.
 
@@ -75,9 +75,9 @@ For $e>d$ we have $G(e)\geq c_1(e-d)r-C_0Q$ by the left endpoint of \eqref{room}
 Indeed the two supporting tests together gain $l w_L(t,e)$ and lose at most $2W_e$. Also $l\leq e-d$ since $G(e)\geq c_1(e-d)r/2$ and $(e-d)^2r\geq C_3^2 B^4 L^2$. By convexity $G(e-l)\leq G(e)$. A step forward by $l$ thus increases $G$ by a factor at least $1+c/B$. The sum of all these steps is at most $C B^2 L^2/G(e_0)\leq C\lambda$. Throughout, the slopes lie within $t^{-1/8}$ of $d$ for large $t$, by \eqref{widthlower} and the bound on $B$. Since $G$ is bounded on this compact interval at fixed $t$, the iteration reaches \eqref{brackslope}. On the left use the right endpoint and step backwards.
 
 Every maximizing start for $H_t^{e_+}(z)$ lies to the right of zero. Otherwise this height is at most $H_t^d(z)$, contradicting \eqref{brackslope}. For $e_-$ every such start lies to the left. If $Y$ is a maximizing end for $U_t^d(0)$, then $|Y-z|\leq C B r$ by testing the two perturbed slopes. Indeed the change of intercept about a contact costs at most $C Q$ by \eqref{nearwidth} with the new budget, and $z$ is within $C r$ of that contact displacement by \eqref{room} and contraction. Divide by $c_2\lambda$. If $Y\geq z$ exchange suffixes at a meeting to obtain
-\begin{equation}\label{onecross}
+\begin{equation*}
  K_t(0,z)\geq K_t(0,Y)+H_t^{e_+}(z)-H_t^{e_+}(Y)\,.
-\end{equation}
+\end{equation*}
 Use $e_-$ if $Y<z$. The slope error costs at most $C B^3Q$. Testing $U_t^d(0)$ at $z$ gives the upper bound.
 \end{proof}
 

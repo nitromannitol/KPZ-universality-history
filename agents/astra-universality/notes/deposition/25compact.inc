@@ -23,7 +23,7 @@ The initial bound at the longest duration is polynomial by item 2 and \eqref{tim
 
 Change the first endpoint, replacing the piece of duration $j=2\max(dr,L)$ if this is less than a quarter of the path length. Otherwise the absolute bound suffices since $d+L/r\geq1/(8B)$. The new duration is in $[j/2,3j/2]$, the transverse perturbation is at most $dW_r\leq W_j$ by the monotonicity of $u_j$, and the new chord velocity is still within the lower test range. Use the upper bound on the old piece and a new connection at loss at most
 \begin{equation*}
- C(B,Z)(1+r/j)^{\kappa\alpha_+}Q_j\leq C'(B,Z)Q_r(d+L/r)^\alpha
+ C(B,Z)(1+r/j)^{\kappa\alpha_+}Q_j\leq C'(B,Z)Q_r(d+L/r)^\alpha\,,
 \end{equation*}
 in physical units. Interchange endpoints in the comparison for the other inequality. The argument from the terminal end uses the last piece.
 \end{proof}
@@ -45,7 +45,7 @@ Write $X_j$ as in the preceding proof, now measuring from the visit. Use the tes
 \begin{align*}
  X_j&\leq\zeta_2 X_{2j}
      +C_{B,Z,R}(j/r)^\kappa(1+\log(2+X_j+X_{2j}))^C\\
- X_j&\leq\zeta_3 X_{2j}+C'_{B,Z,R}(j/r)^{2\kappa}
+ X_j&\leq\zeta_3 X_{2j}+C'_{B,Z,R}(j/r)^{2\kappa}\,,
 \end{align*}
 where the last bound on $X_j$ follows by absorbing a sufficiently small multiple of $X_j+X_{2j}$ and dividing through. Summation yields a fixed bound on $X_l$ since $2^{2\kappa}\zeta_3<1$ and $\zeta_3^{\log_2(s/l)}$ absorbs the last logarithmic power. Use substitution and the lower estimate again at $l$, then Proposition~\ref{compact}, item 2.
 \end{proof}

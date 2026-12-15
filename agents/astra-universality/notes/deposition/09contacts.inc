@@ -7,9 +7,9 @@ Use either orientation on $[0,T]$ with $N\geq\max(3,T)$. Fix two nonempty finite
 A \textbf{strict prefix} of type $i$ attains the best lagged score to its location among the two families, with the other family strictly inferior. Such a prefix is strict at every earlier cut by substitution. Strict types are ordered on each cut by \eqref{monge}. We exclude the almost surely finite set of lags giving ties of types at some reachable location or at the optimum. Finiteness follows from \eqref{word} since only finitely many starts and finitely many changes of state are involved. All statements integrated in lag allow these exclusions. Use both the state just before and the state just after a mark. Opposite strict prefixes cannot use the same mark, since they would share its destination or its source.
 
 Use coordinates $(t,x)$, maximum distance and centers $p=(j,i)$ with integer $0\leq j\leq T$, $i\in\Z$. Let $E_p(h,l)$ be the event that for each type some strict prefix ends within $h$ of $p$ and extends to a route with total at least $U-h$. Define
-\begin{equation}\label{contactint}
+\begin{equation*}
  J(h)=\int_\R\sum_p\PP(E_p(h,l))\dd l\,.
-\end{equation}
+\end{equation*}
 On this event $|l-(U_1-U_2)|\leq h$. Thus $J(h)\leq C(N+h)^C$ by \eqref{word} and a union bound over the starts. The constants can depend on $D$ and $P$ but are independent of all the offers.
 
 \begin{proposition}\label{contacts}
@@ -19,13 +19,13 @@ Use either row of the table
  \text{input}&\alpha&m_N\\ \hline
  \mathcal I(1/20)&1/40&\max(h_0,\log N/(\log\log N)^4)\\
  \mathcal I(201)&200&h_0
- \end{array}
+ \end{array}\,,
 \end{equation}
 with $h_0$ a sufficiently large constant. In both cases, for $h\geq m_N$,
 \begin{equation}\label{contactbound}
  J(h)\leq C\exp(C h/(\log h)^\alpha)\,.
 \end{equation}
-For each fixed $C_0\geq1$, contacts $E_p(C_0 h,l)$ where the local tests $\G_p(h)$ below fail have integrated count at most $C\exp(-c h^{4/5})$. The same bound holds for such contacts together with any event of conditional probability at most $C e^{-c h}$ given the field outside the square of radius $C_0 h$ about $p$, for almost every fixed lag. The event can involve extra randomness.
+For each fixed $C_0\geq1$, contacts $E_p(C_0 h,l)$ where the local tests $\G_p(h)$ below fail have integrated count at most $C\exp(-c h^{4/5})$. The same bound holds for such contacts together with each event of conditional probability at most $C e^{-c h}$ given the field outside the square of radius $C_0 h$ about $p$, for almost every fixed lag. The event can involve extra randomness.
 \end{proposition}
 
 The first input was proved in Lemma~\ref{ratefirst}. We will use this case to establish the second input. In particular we keep the dependence of the first cutoff on $N$ until that step.
@@ -33,23 +33,23 @@ The first input was proved in Lemma~\ref{ratefirst}. We will use this case to es
 \subsection{The local tests}
 Put $\beta=\alpha/10$. For dyadic lengths $r\geq m_N$ take $\delta_r=(\log r)^{-\beta}$ in the second case, and
 \begin{equation*}
- \delta_r=\min\{(\log r)^{-\beta},(\log N/r)^{1/10}\}
+ \delta_r=\min\{(\log r)^{-\beta},(\log N/r)^{1/10}\}\,,
 \end{equation*}
 in the first. In both cases
 \begin{equation}\label{sumdelta}
  \sum_{r\geq h,\ r\ {\rm dyadic}}\delta_r^{1/5}=o(1)
- \qquad (h\to\infty,\ h\geq m_N)
+ \qquad (h\to\infty,\ h\geq m_N)\,,
 \end{equation}
 uniformly. In the second case the logarithmic power after taking the fifth root is four. In the first, up to $\log N(\log\log N)^{10}$ there are $O(1+\log\log\log N)$ terms for large $N$, each at most $C(\log\log N)^{-\beta/5}$. The tail is geometric by the second bound, including for bounded $N$ as $h\to\infty$.
 
-Choose an open enlargement of $P$ with closure in $\bD$. Choose a compact interior velocity interval containing, with room, all contacts of the enlarged slopes. Allow a further fixed enlargement for changing endpoints in connections, and use a fixed compact slope test range containing the supports of all these velocities and the enlarged slopes. These choices are possible by Proposition~\ref{barrier}. They can be made with any specified smaller open enlargement of $P$.
+Choose an open enlargement of $P$ with closure in $\bD$. Choose a compact interior velocity interval containing, with room, all contacts of the enlarged slopes. Allow a further fixed enlargement for changing endpoints in connections, and use a fixed compact slope test range containing the supports of all these velocities and the enlarged slopes. These choices are possible by Proposition~\ref{barrier}. They can be made with each specified smaller open enlargement of $P$.
 
 At an integer point $q$ impose the following tests $G_q(r)$, using only the clocks in the square of radius $A r$ about $q$, with $A$ large and fixed. Extend the clocks to the full time line independently if necessary.
 \begin{enumerate}
 \item Every path of duration at most $8r$ visiting the square of radius $4r$ uses at most $C_1 r$ marks.
 \item For endpoints in the square of radius $(20+4C_1)r$, duration $s\leq8r$, displacement $z$ and each slope $a'$ in the test range, require
 \begin{equation}\label{testangle}
- S\leq s b(a')+a'z+C\delta_r r
+ S\leq s b(a')+a'z+C\delta_r r\,,
 \end{equation}
 for every path. For $s\geq r/4$ and the indicated velocities require a path earning at least $F(s,z)-C\delta_r r$.
 \item Given the clocks outside the square of radius $Ar/D_0$ about $q$, the following two properties of a new independent filling of that square combined with the exterior must have joint conditional probability at least $3/4$. Here $D_0$ is a sufficiently large fixed dyadic integer chosen after $A$.
@@ -69,7 +69,7 @@ Indeed \eqref{word} in either direction on deterministic enclosing intervals bou
 \subsection{Directions after a local change}
 Here and below all constants in the tests are chosen before increasing $h_0$. We give details that also specify how large a box can be changed. On $\G_q(h)$, if a route of total at least $U-h$ visits within $2h$ of $q$, then all its segments containing that visit and of duration at least $D_1 h$ have velocity in the chosen compact interior interval, with support slope in the chosen open enlargement. Here $D_1$ is sufficiently large. We also have the following two assertions on the old event $\G_q(D_0r)$, $r\geq m_N$.
 \begin{enumerate}
-\item The same conclusion holds down to duration $D_0 r$ with loss at most $r$ and a visit within $C_3 A r$ of $q$, for any fixed $C_3$ chosen before $D_0$.
+\item The same conclusion holds down to duration $D_0 r$ with loss at most $r$ and a visit within $C_3 A r$ of $q$, for each fixed $C_3$ chosen before $D_0$.
 \item Suppose a route has total above the old $U$ after a change of clocks, agrees with an old admissible path on each side of an interval of length at most $C_3 A r$, visits within $C_3 A r$ of $q$ during that interval and uses at most $C_3 A r$ marks in it. The conclusion applies to every segment of duration at least $D_0r$ containing that interval. Agreement on each side refers to the two portions separately, including the same offers. The altered interval may start or end at a time face.
 \end{enumerate}
 
@@ -79,7 +79,7 @@ On the full interval first compare to a path from the same start with displaceme
 \begin{equation*}
  T b(d)+dz-C(\eps_0 T+\delta_k k+H)\,,
 \end{equation*}
-where $H=h,r,C_3 A r$ respectively in the three cases. On a parent of interior velocity $v'$ in subsequent steps use its support $p'=f'(v')$ in the same inequality without the $\eps_0$ term, by the point lower test. Test a child with \eqref{testangle} at $p'\pm\eta$ and the two exterior pieces of the parent at $p'$. For the first comparison take the full interval itself as child with $p'=d$. Charge $O(H)$ for any changed piece using its number of marks and duration, testing only the unaffected parts. The child velocity $y$ satisfies
+where $H=h,r,C_3 A r$ respectively in the three cases. On a parent of interior velocity $v'$ in subsequent steps use its support $p'=f'(v')$ in the same inequality without the $\eps_0$ term, by the point lower test. Test a child with \eqref{testangle} at $p'\pm\eta$ and the two exterior pieces of the parent at $p'$. For the first comparison take the full interval itself as child with $p'=d$. Charge $O(H)$ for each changed piece using its number of marks and duration, testing only the unaffected parts. The child velocity $y$ satisfies
 \begin{equation*}
  \frac{b(p')-b(p'+\eta)-\omega}{\eta}\leq y
  \leq\frac{b(p'-\eta)-b(p')+\omega}{\eta}\,,
@@ -87,7 +87,7 @@ where $H=h,r,C_3 A r$ respectively in the three cases. On a parent of interior v
 \end{equation*}
 adding $C\eps_0$ to $\omega$ at the first step. Use first a small fixed $\eta$ and the contact margin to put $y$ in the compact interior interval, as long as $p'$ is in a slightly smaller slope neighborhood. Testing at $f'(y)$ gives $\psi_{p'}(y)\leq\omega$. Testing this deficit to either side of $y$ at distance $\omega^{4/5}$ yields $|f'(y)-p'|\leq C\omega^{1/5}$ by Corollary~\ref{cfirst}. The total slope error is at most
 \begin{equation*}
- C\big(\eps_0^{1/5}+D_1^{-1/5}+(C_3 A/D_0)^{1/5}\big)+o(1)
+ C\big(\eps_0^{1/5}+D_1^{-1/5}+(C_3 A/D_0)^{1/5}\big)+o(1)\,,
 \end{equation*}
 by \eqref{sumdelta} and geometric summation. Choose $\eps_0$ small, $D_1,D_0$ large and then $h_0$ large, so the induction stays in the smaller neighborhood. The estimates include visits just before or after marks.
 
@@ -173,16 +173,16 @@ At a passing $q$ redraw the clocks in the chosen tube. The first assertion of Pr
 \end{equation}
 Take $M>C_{13}+C_9+10$ in item 2. This choice does not affect the joining or old-score bounds.
 
-Also $U'\leq U+C\ell$. Indeed any new route above $U$ must use a fresh mark. The portion between its first and last such use, including these marks, has at most $C_{10}\ell$ marks. Its time interval has length at most $\ell$. The second direction assertion on $\G_q(D_0r)$ for $r$ dyadic comparable to a large fixed multiple of $\ell$ gives an old replacement as in \eqref{replace}. Here $r$ can include the fixed coefficient $C_{10}$ and $D_0 r\ll R$. The old word test on unchanged portions gives the required cost bound.
+Also $U'\leq U+C\ell$. Indeed every new route above $U$ must use a fresh mark. The portion between its first and last such use, including these marks, has at most $C_{10}\ell$ marks. Its time interval has length at most $\ell$. The second direction assertion on $\G_q(D_0r)$ for $r$ dyadic comparable to a large fixed multiple of $\ell$ gives an old replacement as in \eqref{replace}. Here $r$ can include the fixed coefficient $C_{10}$ and $D_0 r\ll R$. The old word test on unchanged portions gives the required cost bound.
 
 Every route above $U+S-(C_{13}+3)h$ must in fact use fresh marks over a span at least $C_* h$. Otherwise item 2(c) bounds the number of marks on the middle portion by $C_{11}h$. Apply the same direction and substitution argument at an integer point within two of the first use, with scale a large fixed multiple of $h$. This point is among \eqref{offset}, and all altered uses are in the short middle portion. The result would be a total at most $U+C h$, impossible since $S/h\to\infty$. For the longer span $u$ the two extreme states before the first and after the last fresh mark are in the tube enlarged by two. Substituting the old lower connection from item 1 shows that the new portion earns at least $F(u,z')+S-Mh$. It lies in the test square by item 2(b). Thus two such high totals cannot have strict prefixes of opposite types both lasting beyond $s+\ell$, by item 2(a) and disjointness of their used marks up to that cut.
 
 \step{Counting possible centers}
-In any field and for each positive integer $m$, consider centers giving two strict witnesses within $h$ and extensions to totals at least the field maximum minus $m$. Mark a center if its time is within $4R$ of the latest such time and every path of duration up to $10R$ visiting the square of radius $10R$ about that center uses at most $C_{14}R$ marks. The last condition holds for $p$ in the new field with $C_{14}$ fixed sufficiently large. Indeed the old test at $p$ at a large fixed multiple of $R$ covers unchanged portions from that visit or from the extreme altered marks, and item 2(c) covers the piece between the extremes.
+In each field and for each positive integer $m$, consider centers giving two strict witnesses within $h$ and extensions to totals at least the field maximum minus $m$. Mark a center if its time is within $4R$ of the latest such time and every path of duration up to $10R$ visiting the square of radius $10R$ about that center uses at most $C_{14}R$ marks. The last condition holds for $p$ in the new field with $C_{14}$ fixed sufficiently large. Indeed the old test at $p$ at a large fixed multiple of $R$ covers unchanged portions from that visit or from the extreme altered marks, and item 2(c) covers the piece between the extremes.
 
 On success $p$ is marked in the new field for
 \begin{equation*}
- m=\lceil U'-U-S+C_{13} h\rceil+1\in[1,C_{15}\ell]
+ m=\lceil U'-U-S+C_{13} h\rceil+1\in[1,C_{15}\ell]\,,
 \end{equation*}
 by \eqref{newlower}. A qualifying center later by more than $4R$ would give the two prohibited strict prefixes, since its totals exceed $U+S-(C_{13}+3)h$. At fixed $m,l$ and field, all marked centers are within $4R$ in time. At a common cut $h+1$ before the earliest marked time or at time zero if later, each has both strict types within $C R$ of its station by the word bound. The order of types forces the stations of all these centers to differ by at most $C R$. Thus there are at most $C R^2$ marks of centers, and the possible lags lie in an interval of length $2m$. The integrated number over $m\leq C_{15}\ell$ is at most $C R^4$.
 
@@ -190,10 +190,10 @@ For a given $p$ there are $O(R^3)$ choices of the tube, indexed by the offset an
 
 \step{Closing the estimate}
 We have obtained
-\begin{equation}\label{contactrec}
+\begin{equation*}
  J(h)\leq e^{C_{16} b_h h}+C e^{-c R h^2/\ell^2}J(CR)
    +C R^2\sum_{r\geq h,\ r\ {\rm dyadic}} e^{-c\delta_r^2 r}J(Cr)\,.
-\end{equation}
+\end{equation*}
 The same inequality with adjusted constants holds on rounding up. For fixed data and $N$, put $H=\max(1,\sup_{h\geq m_N} J(h)e^{-K b_h h})$ with $K>2C_{16}+2$. This is finite by the polynomial bound. In the second term substitution gives $o(1)H$, since $(\log R)^\alpha\asymp (b_h h)^\alpha\gg h^{2\xi}$. In the sum for $\delta_r=(\log r)^{-\beta}$ the same substitution costs $o(1)H$ since $2\beta<\alpha$, including the factor $R^2$. For the other branch in the first case of \eqref{cases}, use $J(Cr)\leq C(N+r)^C$. It suffices to consider $h$ with $C(N+h)^C>\exp(K b_h h)$, so $\log R\leq C'\log N$ for large $h$. On this branch
 \begin{equation*}
  r\geq(\log N)(\log r)^{10\beta}\,,\qquad

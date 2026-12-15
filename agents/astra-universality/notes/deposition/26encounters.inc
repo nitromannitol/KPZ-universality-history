@@ -8,7 +8,7 @@ For later use we specify the change of measure for an increasing event $E$ of po
 Indeed by positive association \citep[Theorem 20.4]{LP} the conditional law dominates the old law on bounded increasing functions. On a compact rectangle containing the region use the space of finite configurations including multiplicities, the disjoint union over counts of finite symmetric powers. It is Polish since each fixed count is a compact metric space under the minimum over matchings of the maximum point distance. Inclusion is closed by finiteness of the matchings at fixed counts. One can restrict the intensity to the given region. Thus \citet[Section 1, (2)]{Lin} gives a coupling supported on inclusion. Use a conditional distribution of the second configuration given the first \citep[Theorems 2.1.22 and 4.1.18]{Dur}. Assigning the rewards as stated preserves their independent laws conditional on the new configuration. All events used here are defined by existence of lists with strictly increasing times and inequalities on scores and positions. On null configurations with simultaneous times we use these same existence tests, which are increasing. In each bounded region measurability follows by testing the finite lists, including choices of cut times in intervals with linear constraints.
 
 \subsection{The count}
-Here let $r$ be a sufficiently large scale, not necessarily dyadic. Use a finite set of centers $z=(t_z,x_z)$, with time at least $20r$ from the two ends of an experiment, and with at most $D_*$ centers in each rectangle of time length $r$ and transverse width $W_r$. Use two optimization problems with initial and terminal offers, a sum of the two offers and $A$ on a path, each with a finite attained maximum. The offers may differ between the problems and may be fixed by the exterior of the union of
+Here let $r$ be a sufficiently large scale, not necessarily dyadic. Use a finite set of centers $z=(t_z,x_z)$ with integer column $x_z$, with time at least $20r$ from the two ends of an experiment, and with at most $D_*$ centers in each rectangle of time length $r$ and transverse width $W_r$. Use two optimization problems with initial and terminal offers, a sum of the two offers and $A$ on a path, each with a finite attained maximum. The offers may differ between the problems and may be fixed by the exterior of the union of
 \begin{equation*}
  \mathcal Q_z=\{t_z\leq t\leq t_z+r,\ |P_z|\leq4W_r\}\,,
  \qquad P_z=x-x_z-v(t-t_z)\,.
@@ -46,7 +46,7 @@ Split at the $k$ slabs of length $s$. For prescribed initial and final slabs and
 
 Let $F(b)$ be the probability of a segment inside the radius $W_r-2$ region of the band of score strictly above $b k Q_s$. For $B\leq b\leq 2B$,
 \begin{equation*}
- e^{-C_B k}\leq F(b)\leq e^{-c_2 k}
+ e^{-C_B k}\leq F(b)\leq e^{-c_2 k}\,,
 \end{equation*}
 with constants independent of $D$ for sufficiently large $k$. Use \eqref{bandupper} for the upper bound with $B$ large. For the lower bound join $k$ crossings between rounded centers, each of score above $2B Q_s$ and confined to a fixed multiple of $W_s$. Each has probability bounded below by \eqref{beat} and \eqref{slabupper}, independently between slabs.
 
@@ -95,7 +95,7 @@ A new path using added marks has an old prefix before the first such use and an 
 Thus there are new witnesses of slack at most $9B_0$ satisfying the location bound and disjoint prefix condition. Moreover every route of slack at most $9B_0$ must use an added mark and have score at least $H-18B_0$ between its first and last such uses, including these uses. This segment stays in $N_1$ by the sign proved above. By item 2, every two routes of this slack, one in each problem, have a common used mark in $\mathcal Q_z$.
 
 \step{The moments}
-Let $F_z$ be the event of the two conclusions just obtained, namely existence of such witnesses and a compulsory common mark for all such pairs. In each realization at most a bounded number of $F_z$ can occur. Indeed if $t_z\leq t_w$ and $t_w-t_z>5r$, then the witnesses for $w$ contradict the common mark at $z$. Otherwise the $z$ witnesses meet in $\mathcal Q_w$ within their location bound, so the transverse centers are within $(C_0+5)W_r$ of one another. Apply the bound $D_*$ on the number of centers per rectangle.
+Let $F_z$ be the event of the two conclusions just obtained, namely existence of such witnesses obeying the location and disjoint prefix bounds with slack at most $9B_0$, and a common used mark in $\mathcal Q_z$ for every pair of this slack, one path per problem. In each realization at most a bounded number of $F_z$ can occur. Indeed if $t_z\leq t_w$ and $t_w-t_z>5r$, then the witnesses for $w$ contradict the common mark at $z$. Otherwise the $z$ witnesses meet in $\mathcal Q_w$ within their location bound, so the transverse centers are within $(C_0+5)W_r$ of one another. Apply the bound $D_*$ on the number of centers per rectangle.
 
 For the first moment use the input test for the three outcomes as $G_z$. By conditional success probability at least $1/2$ and bounded output density, summing gives the bound $C\E\sum_z\ind_{F_z}\leq C'$ at the fixed exterior. For the second moment include in $G_z$ also the first moment input test with $C'_0=H_*+10 C_0$ and failure probability $\epsilon/2$. Write $Z_0$ for the count with both tests and $Z_1$ for the enlarged first moment count with its own test. On a successful change at $z$ with $E_z(C_0)\cap G_z$ we have
 \begin{equation*}
@@ -103,7 +103,7 @@ For the first moment use the input test for the three outcomes as $G_z$. By cond
 \end{equation*}
 Only boundedly many boxes intersect $\mathcal Q_z$. In each other counted box old witnesses and connections are retained by ignoring new marks, their slack increases by at most $H_* Q_r+4B_0$, and the first moment input test is untouched. Charge $Z_0$ at each counted center to $C+Z_{1,\mathrm{new}}$ by the same success and density bounds. This gives
 \begin{equation*}
- \E Z_0^2\leq C\E\left[(C+Z_1)\sum_z\ind_{F_z}\right]\leq C'
+ \E Z_0^2\leq C\E\left[(C+Z_1)\sum_z\ind_{F_z}\right]\leq C'\,,
 \end{equation*}
 conditionally as claimed.
 \end{proof}

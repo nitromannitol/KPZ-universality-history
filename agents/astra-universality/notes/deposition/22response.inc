@@ -1,16 +1,16 @@
 
 \section{Moving one group of starts by one column}\label{sec:response}
-Use the transposed rule, so a move can be made only at its ringing source. Continue to subtract the tangent at $v$, with $p=f'(v)$. The spatial process
+Use the transposed rule, so a move can be made only at its ringing source. Continue to subtract the tangent at $v$, with $p=f'(v)$. Define the spatial process by
 \begin{equation}\label{profile}
- F_{N,p}(x)=\max_{\pi:x\to y} A(\pi)\qquad\text{at duration }N
+ F_{N,p}(x)=\max_{\pi:x\to y} A(\pi)\qquad\text{at duration }N\,,
 \end{equation}
-is stationary. By reversal and reflection it has the joint law in $x$ of $H_N^p(-x)+px-Nb(p)$ for the ordinary process. We abbreviate it to $F(x)$ when $N,p$ are fixed.
+using the maximum over all ends $y$. This process is stationary. By reversal and reflection it has the joint law in $x$ of $H_N^p(-x)+px-Nb(p)$ for the ordinary process. We abbreviate it to $F(x)$ when $N,p$ are fixed.
 
 For real $n$ large put $Q=Q_n$, $W=W_n$. Use exponents $0<\xi<1/100$, $0<\tau_0<\rho\xi$ chosen below. Consider
 \begin{equation}\label{groups}
  n^{1+\xi}\leq N\leq3 n^{1+\xi}\,,\qquad
  I_A,I_B\subset[-n^{\tau_0}W,n^{\tau_0}W]\cap\Z\,,\qquad
- \min I_B-\max I_A\geq n^{-\tau_0} W
+ \min I_B-\max I_A\geq n^{-\tau_0} W\,,
 \end{equation}
 with both groups nonempty. For arbitrary deterministic real offers $f_J$ on $I_J$ define
 \begin{equation*}
@@ -23,11 +23,11 @@ For $\|\phi\|_\infty,\Lip\phi\leq1$ let
  \rr(\phi)=\int_\R \phi(l/Q)\,
  \E[\max(M_A,M_B^++l)-\max(M_A,M_B+l)]\dd l\,.
 \end{equation}
-The expectation is inside the integral. Indeed the call remainder identity
+The expectation is inside the integral. Indeed we have the call remainder identity
 \begin{equation}\label{remainder}
- \int_\R\big((z+l)^+-l^+-z\ind_{\{l>0\}}\big)\dd l=z^2/2
+ \int_\R\big((z+l)^+-l^+-z\ind_{\{l>0\}}\big)\dd l=z^2/2\,,
 \end{equation}
-with nonnegative integrand shows absolute integrability after taking expectations, since $M_B^+$ and $M_B$ have equal means.
+with nonnegative integrand. This gives absolute integrability after taking expectations, since $M_B^+$ and $M_B$ have equal means.
 
 \begin{theorem}\label{response}
 There are fixed choices of $\xi,\tau_0$ as above, $\theta>0$ and numbers $\Gamma_{n,v}\geq0$ such that uniformly for the indicated data,
@@ -51,17 +51,17 @@ For a mark at $i$, take $D$ before and $H$ after. Let $\alpha(x)$ be the pre-mar
           \{D(x)+a_{xy}+H(y+e_{\alpha(x)})\}\,.\label{prepost}
 \end{align}
 Use only reachable states and $-\infty$ for an empty maximum. Thus $T$ takes the best prefix at each post-mark state, then shifts according to its label. Define
-\begin{equation}\label{contributions}
+\begin{equation*}
  R^A=(P_A(0,1)-T(0,1))^+\,,\qquad
  R^B=(P_B(-1,0)-T(-1,0))^+\,.
-\end{equation}
+\end{equation*}
 To allow exact comparisons even on exceptional samples let $L_*=(\log n)^{C_*}$, with $C_*$ a sufficiently large fixed constant. Define $\widehat R^J$ by truncating both maxima in the difference from below at $M-L_*$.
 
 A \textbf{site} $o=(j,i)$ consists of the marks of column $i$ in $[j,j+1)\cap[0,N]$, $j$ a nonnegative integer less than $N$. Its first weight is
-\begin{equation}\label{Xsite}
+\begin{equation*}
  X_o=\sum_{\text{marks at }o}\int_{\Delta-L_*}^{\Delta+L_*}
        (\widehat R^A+\widehat R^B)\dd l\,.
-\end{equation}
+\end{equation*}
 Choose optimizing paths for $M_A,M_B$ by the same secondary rewards of Section~\ref{sec:count}, including independent continuous rewards at their starts. From a common state they continue identically. Define $Y_o$ to be one if their first common state is just after a mark at $o$, and zero otherwise. A first meeting is of this form since the starts differ. We count the ringing station even if the meeting is at its neighbor.
 
 \begin{proposition}\label{total}
@@ -77,7 +77,7 @@ We use \eqref{call} in the reversed orientation, with the separation into two we
 \step{Moving through a mark}
 At a cut take the maximum of $D(x)+H(x+e_{\alpha(x)})$ with $e=(0,1)$. Its initial and final values are the two maxima of \eqref{callint} in their stated order. Between marks it stays constant since the time centerings of prefix and suffix add to a constant. The expectation of its total decrease is
 \begin{equation}\label{telescope}
- \E\sum_{\text{marks}}\big(\max_J P_J(0,1)-T(0,1)\big)
+ \E\sum_{\text{marks}}\big(\max_J P_J(0,1)-T(0,1)\big)\,,
 \end{equation}
 for almost every lag. Indeed use Poisson insertion, with prefix before and continuation after the inserted mark. The post-mark value is $T$. In the pre-mark value a mark at column $i$ acts on the continuation at source $i$ alone. Subtract the value without that mark separately in each comparison. By the ordering of labels at most one reachable $x$ has $x+e_{\alpha(x)}=i$. Reindexing the pre-mark differences by this $x$ gives exactly their sum with the mark acting at $x$ before displacement, keeping its old label on every option. The reason is that the rewards $a_{xy}$ are translation invariant and all other entries in the maximum wait. This yields the first maximum of \eqref{telescope} after undoing insertion, with the post-mark sum unchanged. The effective marks lie in the reachable graph and its unit translates. Its random radius and the number of such marks have finite moments by \eqref{word}, bounding counts on deterministic intervals up to each possible radius. Continuations from those stations and their neighbors have the same polynomial moment bounds by another application of \eqref{word} and summation. These bounds also hold with one forced mark. Thus insertion and summation apply.
 

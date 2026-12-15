@@ -24,7 +24,7 @@ Let $\alpha=\min I_{d+e^{-l}}$ and $\beta=\max I_{d-e^{-l}}$. In the second case
 The plane exceeds $f$ by at most $2e^{-l}$ on $[\alpha,\beta]$, by evaluation at the contacts and concavity. The margin \eqref{margin} holds for velocities in $[\alpha+u/16,\beta-u/16]$ at durations $N l^{-510}\leq n\leq4N$ with $D$ fixed large. Indeed evaluation of the two outer support planes at $\alpha,\beta$ and testing the middle minimum at $d$ bounds the gaps below by $u/16-2e^{-l}$ if $D>|d|+1$. Thus on this interval the score at a prescribed pair differs from the plane by at most $C_m\sqrt{nl}$ except with probability $n^{-m}$ for every fixed $m$, by Proposition~\ref{rough}. The plane error $2ne^{-l}$ is smaller than $l^{-D'}\sqrt n$ for every fixed $D'$ in this range.
 
 \step{A near-optimal path can stay in a strip}
-For $N l^{-500}\leq n\leq 3N$ let $w=\lfloor\eps u n\rfloor$. For $\gamma=\alpha,\beta$ let $L$ be the greatest centered score at slope $d$ of a path remaining within distance $w$ of the line $x=\gamma t$ for duration $n$, with both endpoints free inside the strip. Set $B$ equal to the positive part of the greatest centered score from any station within $2w$ of zero with unrestricted end. We prove, for every $M\geq0$,
+For $N l^{-500}\leq n\leq 3N$ let $w=\lfloor\eps u n\rfloor$. For $\gamma=\alpha,\beta$ let $L$ be the greatest centered score at slope $d$ of a path remaining within distance $w$ of the line $x=\gamma t$ for duration $n$, with both endpoints free inside the strip. Set $B$ equal to the positive part of the greatest centered score from a station within $2w$ of zero with unrestricted end. We prove, for every $M\geq0$,
 \begin{equation}\label{stripmean}
  \E\max(L,-M)\geq-C\eps(M+\sqrt{n\log l})\,.
 \end{equation}
@@ -120,7 +120,7 @@ For every maximizing path between stations of velocity in $V$ in $[-T,T]\times[0
 \begin{proof}
 Choose $0<v_0<v_1<v_*<1$ with $(-v_0,v_0)$ containing $V$, all contacts for $P$ and the contacts at zero. Enlarge the spatial window by a fixed factor to cover every path from or to a station in the original window, using \eqref{word}. On this enlarged window we have the following estimates simultaneously outside \eqref{angleerror}. At duration $k\geq L$ and velocity $|v|\leq v_*$ a prescribed pair has score at least $kf(v)-C k^{3/5}$. Use Proposition~\ref{rough} on a slightly larger compact and round times inwards to a unit mesh, extending by waiting. For every piece of duration $r\leq k$ and displacement $z$ its score is at most
 \begin{equation}\label{allupper}
- r b(q)+qz+Ck^{3/5}
+ r b(q)+qz+Ck^{3/5}\,,
 \end{equation}
 for all $q$ in a fixed sufficiently large compact slope interval. Apply \eqref{freeupper} on times rounded outwards with slopes on a mesh of size $(1+T)^{-2}$. The Lipschitz bound on $b$ permits this mesh. Test $k$ on dyadic ranges and sum the tails over the polynomial number of choices. Allow left limits by approximation. For the transposed convention use reversal and reflection. A free optimizer of duration $k$ has centered score at least $-C k^{3/5}$ by testing a nearest displacement to a contact times $k$. Its whole velocity is therefore in $[-v_0,v_0]$, by applying \eqref{allupper} at the original slope plus and minus a small fixed number. This uses the closed subgradient graph and compactness of $P$.
 
@@ -128,12 +128,12 @@ Consider a maximizing segment of duration $k\geq L$ and velocity $v\in[-v_*,v_*]
 \begin{equation*}
  \min I_{p+h}-Ck^{-1/10}\leq w\leq\max I_{p-h}+Ck^{-1/10}\,.
 \end{equation*}
-For instance $k'(hw-b(p-h)+b(p))\leq Ck^{3/5}$. For $p$ sufficiently close to zero all the indicated contacts lie in $[-v_1,v_1]$. Otherwise \eqref{modb} applies with $l=(\log k)/10$. Thus $|w|\leq\max(|v|,v_1)+C(\log k)^{-1/2000}$. To reach any desired subsegment of duration at least $L$, take nested segments containing it, reducing the length at each step to its $4/5$ power or to the final length if larger. The sum of errors is at most $C'(\log L)^{-1/2000}$ by geometric summation in reverse order. This is less than $v_*-v_1$ for large $L$.
+For instance $k'(hw-b(p-h)+b(p))\leq Ck^{3/5}$. For $p$ sufficiently close to zero all the indicated contacts lie in $[-v_1,v_1]$. Otherwise \eqref{modb} applies with $l=(\log k)/10$. Thus $|w|\leq\max(|v|,v_1)+C(\log k)^{-1/2000}$. To reach a specified subsegment of duration at least $L$, take nested segments containing it, reducing the length at each step to its $4/5$ power or to the final length if larger. The sum of errors is at most $C'(\log L)^{-1/2000}$ by geometric summation in reverse order. This is less than $v_*-v_1$ for large $L$.
 \end{proof}
 
 \begin{corollary}\label{neighbors}
 With the same conventions and failure bound, all adjacent differences of $H^d_{s,t}$ and $U^d_{s,t}$ in the window are bounded by $C L$ for $d\in P$. This holds also for changes of one station at either end of a point score when both velocities belong to $V$ and the duration is at least $L$.
 \end{corollary}
 \begin{proof}
-For duration at least $L$ take the last $L$ time units of a maximizing path to the better endpoint. The start of that segment can reach the other endpoint since its velocity to it lies in $[-(1+v_*)/2,(1+v_*)/2]$ for large $L$. Impose the interior lower estimate on that compact interval as well. The old part earns at most $CL$ by \eqref{allupper} and the replacement earns at least zero. Use the first $L$ units for a change of start. Shorter affine evolutions use the word bound on intervals of length $L+2$, with the trivial trial of staying and $|d|$ bounded. The assertions for $U$ use the bounded price difference as well.
+For duration at least $L$ take the last $L$ time units of a maximizing path to the better endpoint. The start of that segment can reach the other endpoint since its velocity to it lies in $[-(1+v_*)/2,(1+v_*)/2]$ for large $L$. Impose the interior lower estimate on that compact interval as well. The old part earns at most $CL$ by \eqref{allupper} and the replacement earns at least zero. Use the first $L$ units for a change of start. Shorter affine evolutions use the word bound on intervals of length $L+2$, with the trial of staying and $|d|$ bounded. The assertions for $U$ use the bounded price difference as well.
 \end{proof}

@@ -25,9 +25,9 @@ Time, transverse position and score have units $n,W,Q$ here. Thus a path of phys
 A unit entry cell means $x\in[i,i+1]$, $i\in\Z$. In each specified time slab of length $n$, for all pieces starting in that cell we have
 \begin{equation}\label{unitpieces}
  B(\pi)\leq Z_i-cD_v(\pi)/W\,,\qquad
- \PP(Z_i>b)\leq C e^{-cb}\quad(b\geq1)
+ \PP(Z_i>b)\leq C e^{-cb}\quad(b\geq1)\,,
 \end{equation}
-with $Z_i\geq0$ measurable in that slab. Indeed \eqref{QW} and \eqref{secant} give the required comparisons of widths, centers and characteristic positions for \eqref{piecesbd} at slope $p$. One may instead use the final cell. For any fixed multiple of this slab length the same bounds hold with changed constants. Cut a piece into unit slabs and in each use the maximum over cells $j$ of $Z_j-\epsilon|j-i|$, with $\epsilon$ sufficiently small depending on the number of slabs. Its exponential tail follows by summation. The index distances are at most two plus the sum of preceding oscillations in transverse units, so their costs are absorbed by the penalties.
+with $Z_i\geq0$ measurable in that slab. Indeed \eqref{QW} and \eqref{secant} give the required comparisons of widths, centers and characteristic positions for \eqref{piecesbd} at slope $p$. One may instead use the final cell. For each fixed multiple of this slab length the same bounds hold with changed constants. Cut a piece into unit slabs and in each use the maximum over cells $j$ of $Z_j-\epsilon|j-i|$, with $\epsilon$ sufficiently small depending on the number of slabs. Its exponential tail follows by summation. The index distances are at most two plus the sum of preceding oscillations in transverse units, so their costs are absorbed by the penalties.
 
 We will use the following count in $k$ consecutive unit slabs, with a prescribed initial point in cell zero. Except with probability at most $C e^{-ck}$, for every list of successive indices $i_0=0,\ldots,i_k$,
 \begin{equation}\label{indexcount}
@@ -69,13 +69,13 @@ There are fixed $C_1,c_1>0$ such that, for every fixed small $\delta>0$ and all 
 For every fixed $\tau,\eta>0$ small, and every sufficiently small fixed $\delta>0$, for large $n$ there is a deterministic $y_*$ with $|y_*|\leq C_1+3$ such that
 \begin{equation}\label{smallhit}
  \PP\{\exists |x|\leq\tau/8,\ |y-y_*|\leq\tau/8:\ A(x,y)\geq-3\delta\}
- \geq1-\eta
+ \geq1-\eta\,,
 \end{equation}
 on one unit slab. Here and below the arguments of $A$ refer to allowed transverse positions. We detail the order of choices, since the expected improvement at a meeting is now of constant size in the original units.
 
 Partition the middle cell into $J$ intervals of as nearly equal size as possible. As in \eqref{singlehit}, a single high passage has probability at least $\sqrt{c_1/J}$ with the relevant endpoint in one of those intervals. Reverse and reflect if necessary and transfer the list of marks to the transposed convention, losing $O(1/Q)$ in $A$. Translate the short interval to be centered within $1/W$ of zero. Cover the other endpoints by $O_{C_1}(1/\tau)$ intervals of radius $\tau/64$. Some interval centered at $y_*$ gives a single hit with $A\geq-2\delta$ with probability at least $p_0=c_2\tau/\sqrt J$. Take $k'\geq c_3 \tau J$ disjoint translates $I_i$ of the starting interval by integral shifts in units of $1/W$, with gaps at least $1/J$, all within distance $\tau/32$ of zero. This is possible with a sufficiently small $c_3$ and $J$ large, then $n$ large. Use a common terminal interval $Y$ of radius $\tau/16$ about $y_*$. As in Section~\ref{sec:better} test
 \begin{equation*}
- S_i=\max_{x,y}\{ A(x,y)-10\dist(x,I_i)-10\dist(y,Y)\}\geq-2\delta
+ S_i=\max_{x,y}\{ A(x,y)-10\dist(x,I_i)-10\dist(y,Y)\}\geq-2\delta\,,
 \end{equation*}
 with starting columns restricted to $[-n^2,n^2]$. Denote this event by $F_i$. Each has probability at least $p_0$.
 
@@ -83,7 +83,7 @@ By \eqref{unitpieces} the displayed objective on cells indexed by $a,b$ is at mo
 
 For $I_i<I_j$ apply Proposition~\ref{save} at a fixed large $r$, with $m$ a sufficiently large fixed multiple. The terminal penalty has Lipschitz constant $10/Q$ in original units. On the two hits with the stated controls and with a meeting use the unit interval of lags
 \begin{equation*}
- Q(S_i-S_j)-2<l<Q(S_i-S_j)-1
+ Q(S_i-S_j)-2<l<Q(S_i-S_j)-1\,,
 \end{equation*}
 inside $[-4\delta Q,4\delta Q]$ for large $n$. For $\delta<1/(100J)$ the winning first starts are at least $W/(4J)$ from the selected second start by the distance penalties, so the switch test applies just as in Section~\ref{sec:better}. The expected gain at each lag is at most $20m/Q$ plus the negligible boundary contribution. Hence the upper limit of the probability of the two hits with a meeting is at most
 \begin{equation*}
@@ -95,9 +95,9 @@ For every prescribed $b>0$ this is below $b$ by taking first $r$ large and then 
 \step{Contradiction by sorting}
 Let $m$ be a large fixed integer. Choose $\eta<10^{-3}/m$, then a small rational $\tau>0$, and finally $\delta$ small for \eqref{smallhit}. Prepend and append independent intervals of length $\tau n$ as for \eqref{noneabove}, prescribing outer ends nearest transverse coordinates $0,y_*$. For small enough $\tau$ the cost in $A$ is at most $1/(4m)$ on each side with probability at least $1-\eta$ by the first moment estimate for short connections. Take $\delta<1/(10m)$. We obtain at time $N'=(1+2\tau)n$ a deterministic integral displacement $a_*$ with $|a_*-N'v|\leq(C_1+4)W$ such that
 \begin{equation*}
- \PP\{ A\geq-1/m\text{ at displacement }a_*\}\geq1-3\eta
+ \PP\{ A\geq-1/m\text{ at displacement }a_*\}\geq1-3\eta\,,
 \end{equation*}
-from any prescribed start.
+from each prescribed start.
 
 Let $b_*$ be the farther of $N'v\pm W/4$ from $a_*$. For every integer $j$ with $|a_*+m j-b_*|\leq W/16$, use \eqref{sort} with $m$ in place of $M$, for the scores $A$ in the present units. The exceptional displacement $a_*+m j$ on the right has score at least $-C_4$ with probability at least $0.995$, with $C_4$ independent of $m,\tau$. Use \eqref{secant}, \eqref{triangle}, \eqref{pointtail} and $|q|\leq1$. The other $m-1$ scores on that side are at least $-1/m$ with joint probability at least $1-3m\eta$. All terms on the left are at most $1/m$ with probability tending to one by \eqref{noneabove}, using the common compact window and rational $1+2\tau$. Hence with probability at least $0.99$ the sum on the left is at least $-1-C_4$ with each term at most $1/m$. On that event at most $m/50$ are below $-C_5/m$ for a fixed sufficiently large $C_5$. Averaging and translating gives probability at least $0.95$ of absolute reduced score $|A|\leq C_5/m$ at each prescribed displacement $a_*+j$ throughout an interval of length at least $c W/m$.
 
@@ -113,7 +113,7 @@ On a sequence satisfying \eqref{recordbound}, a fixed starting station at durati
 
 Use half the time for a central connection. Bisect the terminal interval repeatedly in transverse coordinates. At depth $j\geq1$ assign duration $n2^{-j-1}$ to the connections from parent centers to child centers rounded to nearest columns. Stop at $2^J\asymp W$ and use the remaining $n2^{-J-1}$ to connect to all actual stations in the last cells. Each edge of length $s$ has transverse displacement at most $s u/2+2$ and duration at least $c n/W$. The velocities are uniformly interior since $n/W$ grows at a power rate. The reduced error about zero including the shape cost at such an edge has $P$ norm at most
 \begin{equation*}
- C_P \big((s/n)^\rho+1/Q\big)
+ C_P \big((s/n)^\rho+1/Q\big)\,,
 \end{equation*}
 with the cap, by \eqref{recordbound}, \eqref{triangle}, \eqref{secant} and \eqref{pointtail}. Taking $P>40$, the maxima at each level cost at most a factor $C 2^{j/P}$. Their norms sum to a bounded quantity since $\rho>1/P$ and $W^{1/P}/Q$ is bounded. Summing the exponential failure probabilities from the velocity margin shows that no connection is missing with probability tending to one. Thus the simultaneous lower bound follows by Markov. On that event the paths may be confined by \eqref{unitpieces} at the starting or ending cell, increasing $C$.
 

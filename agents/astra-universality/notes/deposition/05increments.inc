@@ -1,6 +1,6 @@
 
 \section{Spatial increments before the scale is known}\label{sec:shift}
-Hereafter slope estimates are uniform on each compact subinterval $P\subset\bD$ and velocity estimates on each compact $V\subset(-1,1)$. Use a slightly larger such interval whenever a fixed margin is needed. A bound written $L_N$ means $C(\log N)^C$ for all large $N$, where the fixed exponent can increase in successive estimates. In iterations with a growing number of steps we display the dependence. For this section and the next, \textbf{high probability} means failure probability at most $\exp(-(\log N)^2)$ for all large $N$. All the assertions hold with any fixed power in place of two by increasing the fixed logarithmic powers.
+Hereafter slope estimates are uniform on each compact subinterval $P\subset\bD$ and velocity estimates on each compact $V\subset(-1,1)$. Use a slightly larger such interval whenever a fixed margin is needed. A bound written $L_N$ means $C(\log N)^C$ for all large $N$, where the fixed exponent can increase in successive estimates. In iterations with a growing number of steps we display the dependence. For this section and the next, \textbf{high probability} means failure probability at most $\exp(-(\log N)^2)$ for all large $N$. All the assertions hold with every fixed power in place of two by increasing the fixed logarithmic powers.
 
 \begin{proposition}\label{preinc}
 For each fixed $B\geq1$, with high probability, for $0\leq s\leq t\leq N^B$, $|x|,|y|\leq N^B$, $d\in P$ simultaneously,
@@ -13,7 +13,7 @@ The same holds for the transposed rule, including one-sided values at clock time
 
 \begin{proof}
 \step{Compare two separations}
-Use the ordinary rule at fixed slope $d$. Write $D_k=H_T^d(k)-H_T^d(0)-dk$ at a fixed horizon $T$. We claim that with $\Phi(x)=x^{2p}$ for any integer $p\geq1$ and $k\geq1$,
+Use the ordinary rule at fixed slope $d$. Write $D_k=H_T^d(k)-H_T^d(0)-dk$ at a fixed horizon $T$. We claim that with $\Phi(x)=x^{2p}$ for each integer $p\geq1$ and $k\geq1$,
 \begin{equation}\label{incmoment}
  0\leq \E\Phi(D_{k+1})-\E\Phi(D_k)
  \leq C p^2 \sum_{\pm}\E\left[G_\pm^2(|D_k|+G_\pm)^{2p-2}\right]\,.
@@ -35,7 +35,7 @@ Pass one mark at $i$. With $h$ just before, $g$ just after and $F_i^*g$ labeled 
 \end{equation*}
 By insertion \eqref{call} equals $\int_0^T\E\sum_i(P_i-Q_i)\dd t$ for almost every $\lambda$. Indeed subtract the unchanged $Z(h,p';g)$ separately in the forward and backward differences. A forward update at station $j$ can change an L expression at $j$ or an R expression at $j-1$, never both by the order. Reindex it by $j=i$ for L and $j=i+1$ for R. This gives $P_i$ in the sum. The backward difference gives $Q_i$ without reindexing. All terms have the required integrability by \eqref{word}, using the suffix search and its translate for the possible marks, and the earlier searches from those stations for $h$. For the latter one may first bound the radius and then take a union over the corresponding deterministic interval, since one can wait to time $T$.
 
-In $P_i$ a predecessor can use any suffix option with the prefix of its label. In $Q_i$ it can only use the preferred option. Thus $P_i\geq Q_i$. Bound the excess by the sum of the positive excesses of the L and R terms of $P_i$ separately. For the L excess undo insertion. The L expression uses the ordinary profile. For fixed lag let $\mathcal A,\mathcal B$ be the best ordinary totals restricted by the current L and R labels. As the cut moves backwards both are nonincreasing. Indeed the best suffix selection discards options at each predecessor but preserves the ordinary maximum
+In $P_i$ a predecessor can use each suffix option with the prefix of its label. In $Q_i$ it can only use the preferred option. Thus $P_i\geq Q_i$. Bound the excess by the sum of the positive excesses of the L and R terms of $P_i$ separately. For the L excess undo insertion. The L expression uses the ordinary profile. For fixed lag let $\mathcal A,\mathcal B$ be the best ordinary totals restricted by the current L and R labels. As the cut moves backwards both are nonincreasing. Indeed the best suffix selection discards options at each predecessor but preserves the ordinary maximum
 \begin{equation*}
  M=\max(H_T^d(0),H_T^d(k)+\lambda)\,.
 \end{equation*}
@@ -50,7 +50,7 @@ Multiply \eqref{call} by $\Phi''(-z)$ and integrate in $z$. Each $D_k$ has mean 
 \step{High moments and simultaneous versions}
 Take $p=\lceil(\log N)^7\rceil$ first and $T\leq N^B$. There is $b_N=(\log N)^{C_1}$ bounding $\|G_\pm\|_{2p}$ and $\|D_1\|_{2p}$. Indeed use Corollary~\ref{neighbors} in a window of size $C N^B$ at the relevant endpoint with $L=(\log N)^{120}$. On its exception, or on leaving the window, apply Cauchy--Schwarz with the $4p$ moments, of norm at most polynomial in $N$ by the factorial estimate for the searches above. The factor $\exp(-c(\log N)^{12}/(4p))$ absorbs this polynomial. Writing $a_k=\|D_k\|_{2p}$, we get
 \begin{equation*}
- a_{k+1}^{2p}\leq a_k^{2p}+C p^2 b_N^2(a_k+b_N)^{2p-2}
+ a_{k+1}^{2p}\leq a_k^{2p}+C p^2 b_N^2(a_k+b_N)^{2p-2}\,,
 \end{equation*}
 by H\"older. If $a_k\geq p b_N$, then $(1+b_N/a_k)^{2p-2}\leq e^2$ and the tangent inequality for the $p$th power gives $a_{k+1}^2\leq a_k^2+C p b_N^2$. Otherwise $a_{k+1}\leq C p b_N$. Thus $a_k\leq C p b_N\sqrt k$.
 

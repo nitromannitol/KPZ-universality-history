@@ -38,12 +38,12 @@ Choose a fixed $m$ for Proposition~\ref{save} with $K_0=3$ and exceptional integ
 \end{equation*}
 Let $k$ be the right endpoint of $I$, $i$ in its middle third. With probability at least $0.85$ both $V_i(j),V_k(j)$ are bounded by $H'/4$ in absolute value and a common end is optimal for $i$ and within one for $k$. For all lags on the second start in the interval
 \begin{equation*}
- V_i(j)-V_k(j)-2<l<V_i(j)-V_k(j)-1
+ V_i(j)-V_k(j)-2<l<V_i(j)-V_k(j)-1\,,
 \end{equation*}
 the first route wins. The maximizing route from $k$ to this common end is within three of the winning value and meets a strict first prefix at the end. All its prefixes are optimal for its own start. Initial separation tends to infinity. The lag interval has length one, lies in $[-H',H']$, and the winner is more than one from the upper cutoff. Use Proposition~\ref{save}. The clipped maximum cannot decrease, and on the stated success it increases by at least one. Translation of both offers for $i$ moves the penalty center as well. Integrating gives
-\begin{equation}\label{movedpin}
+\begin{equation*}
  \E[B(V_{i-m}(j-m),V_k(j))-B(V_i(j),V_k(j))]\geq p_*/2\,.
-\end{equation}
+\end{equation*}
 
 To replace $j-m$ by $j$, write $a'=i-m$. On a common field the error, original minus replacement, is
 \begin{equation*}
@@ -60,11 +60,11 @@ Choose $\lambda$ small enough that the last term is at most $p_*/4$. Then $R$ is
 \begin{proposition}\label{strict}
 For each compact interior velocity interval there exist $\gamma,c>0$ such that
 \begin{equation}\label{strictpow}
- |f'(x)-f'(y)|\geq c |x-y|^{1/\gamma}
+ |f'(x)-f'(y)|\geq c |x-y|^{1/\gamma}\,,
 \end{equation}
 throughout it. Consequently $I_d$ is a singleton for every $d\in\bD$, and for some $c_0>0$,
 \begin{equation}\label{powerW}
- t^{c_0}\leq Q_t(v)^2\leq t^{1-c_0}
+ t^{c_0}\leq Q_t(v)^2\leq t^{1-c_0}\,,
 \end{equation}
 uniformly on each compact interior interval for large $t$.
 \end{proposition}
@@ -76,17 +76,17 @@ We use the shrinkage argument in \citet[equation \texttt{f:shrinkbd}]{AP}. For $
 \end{equation*}
 For large $l$ the two extreme derivatives are attained, and all velocities concerned stay in a compact interior interval by the contact graph over a slightly larger slope interval. We prove that for fixed sufficiently small $\eta>0$ and sufficiently large fixed $L$,
 \begin{equation}\label{shrink}
- U_q(l-L)\geq(1+\eta)U_q(l)
+ U_q(l-L)\geq(1+\eta)U_q(l)\,,
 \end{equation}
 uniformly for large $l$. Suppose instead we have a violating sequence. Set $u=U_q(l)>0$, $v=(v_-(l)+v_+(l))/2$. At either endpoint $v_i=v_\pm(l)$ we have
 \begin{equation*}
- g_{v_i}(r)/r\geq c e^{-l+L}\quad(r\geq 2\eta u)
+ g_{v_i}(r)/r\geq c e^{-l+L}\quad(r\geq 2\eta u)\,,
 \end{equation*}
 for every admissible radius. Indeed outwards within $\eta u$ the derivative changes by at least $e^{-l+L}-e^{-l}$. Integrate on the remaining part of that side in the second difference.
 
 Take $n=e^{2l-L}/u$, $w=nu$, $Q=\sqrt w$. For $t\in[n/4,n]$ and either endpoint the scale $Q_i=Q_t(v_i)$ at its radius $r$ is at most $\sqrt{2\eta}\, Q$ for $r\leq2\eta u$. Otherwise $Q_i=r/g_{v_i}(r)\leq C e^{-L/2}Q$. For each integral displacement $z$ with $|z-nv|\leq w/8$, join the chord by velocities $v_-$ then $v_+$ with the exact durations and rounding the intermediate station. Each duration is in $[n/4,3n/4]$. The two shape values differ in sum from $n f(v)+q(z-nv)$ by at most $C w e^{-l}+C$, since throughout the velocity interval the derivative is within $e^{-l}$ of $q$. The first moment of the negative part of the full capped error from this plane is therefore at most
 \begin{equation*}
- C(\sqrt\eta+e^{-L/2}) Q+O(1)
+ C(\sqrt\eta+e^{-L/2}) Q+O(1)\,,
 \end{equation*}
 by \eqref{pointtail}, using the exponentially small missing-route probabilities and $w e^{-l}=e^{-L/2}Q$. The positive part costs at most the same plus $C w e^{-l}$. Indeed the mean at $z$ is at most $n f(z/n)$ by comparison to the free score at the support there, since the cap is below the stay value after subtracting the spatial cost for large $n$.
 

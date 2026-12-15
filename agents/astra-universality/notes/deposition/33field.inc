@@ -26,7 +26,7 @@ For hypothesis 3 use exponent $1/4$. Take all starts at normalized distance at m
 Take $N=n^{1+\xi}$ and a fresh ordinary process. Use the pinned profile
 \begin{equation*}
  R_n(j/n^{2/3})=\frac{H^p_N(j)-H^p_N(0)-p j}{n^{1/3}}
- \qquad(j\in\Z)
+ \qquad(j\in\Z)\,,
 \end{equation*}
 with linear interpolation. By reversal, reflection, \eqref{gaussrow} and \eqref{trueQ} this converges locally uniformly in law to $\sqrt{D(v_*)}B$. Indeed $\sqrt{W_n}=Q_n$ and the ratio of spatial units converges to a finite positive constant. The bound \eqref{holder} gives all fixed moments of the supremum on the unit interval uniformly. Thus stationarity of increments and the clipped prediction test follow by passage to the Brownian law. The future increment is independent of the earlier increments and symmetric. The limit at one is nonconstant and $w_n=u_n^2$, proving hypothesis 5.
 

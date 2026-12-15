@@ -44,7 +44,7 @@ Conditional expectations here are the product integrals over fresh clocks evalua
 \step{Detecting a failure from a smaller radius}
 Given $\F_z$, take the best prefix and suffix offers on the two cylinder time faces in each class. Restrict crossings to the cylinder and to its clocks, omitting inaccessible ends. Test crossings of slack at most $2\sigma Q_r$ in this restricted problem with $A\geq-M_1 Q_r$ and $|P_z|\leq(D-1) W_r$ throughout. Let $B_z$ be failure in either class of the diameter or common mark requirements on $|t-t_z|\leq(R_0+1)r$, using tolerances $\eta W_r/2$ and $\eta r/5$. There is no failure for an empty family. For every fixed $M_1$ and $\epsilon_1>0$,
 \begin{equation}\label{condbad}
- \PP(B_z\mid\F_z)\leq\epsilon_1
+ \PP(B_z\mid\F_z)\leq\epsilon_1\,,
 \end{equation}
 for sufficiently small fixed $\sigma>0$ and all large $n$.
 
@@ -52,11 +52,11 @@ Indeed use Lemma~\ref{separation} and Proposition~\ref{common} at duration $2Br$
 
 Suppose a regular radius $r$ fails one of the tests of this section at $o$, and $r'\leq r/B_*$ is another regular radius there. Write $w=z_{r'}(o)$. Then $\mathcal C_w\subset\mathcal C_z$ and
 \begin{equation}\label{condnext}
- \E[I_w\ind_{B_z}\mid\F_w]\geq1/2
+ \E[I_w\ind_{B_z}\mid\F_w]\geq1/2\,,
 \end{equation}
 for a sufficiently large $M_1$ fixed before $\sigma$, then sufficiently large $B_*$ after $\sigma$. To see this, a diameter failure in or near the smaller time interval persists just outside it by item 2. Moving the time by at most $(2B+5)r'$ leaves separation greater than $\eta W_r/2$ and permits the larger time range in $B_z$. A disjoint interval contains on one side a subinterval of length $\eta r/5$ avoiding the smaller time interval. Upon refreshing $\mathcal C_w$ retain the offending portions of both paths on that side, using the restoration just proved. Their slack in the full problem becomes at most
 \begin{equation*}
- \sigma Q_r+C_1 Q_{r'}\leq2\sigma Q_r
+ \sigma Q_r+C_1 Q_{r'}\leq2\sigma Q_r\,,
 \end{equation*}
 by \eqref{timepower}. Within the larger cylinder interval the unchanged parts consist of portions of the offending paths and the original supplied paths at this same site. They obey items 1 and 2 at the larger scale. The new connections have range $C_D W_{r'}$ about the smaller center and score at least $-C_D Q_{r'}$. Thus the restored paths stay within $(D-1) W_r$ of the larger line, by \eqref{timepower} and rounding, and each scores at least $-M_1 Q_r$ in that interval for fixed $M_1$ depending only on the preceding bounds with $\sigma\leq1$. Optimizing outer portions and restricting to this cylinder does not increase slack. This proves the failure $B_z$ on the successful refresh, so \eqref{condnext} follows as in \eqref{condfirst}.
 
@@ -70,6 +70,6 @@ At fixed radii let $D_z$ and $D_{z,w}$ denote the indicators of \eqref{condfirst
 \end{equation*}
 For the first inequality sum $2\E I_z$. For the second sum $2\E[I_w\ind_{B_z}\mid\F_z]$ by nested integration, using that $B_z$ is a single event for all $w$. Apply Cauchy--Schwarz, \eqref{condbad} and the conditional second moment \eqref{twomom}. For this last bound first condition outside the union of the smaller test boxes and then integrate the remaining part of $\mathcal C_z$. In particular $C_2$ is independent of the ratio of radii, $\epsilon_1$ and $\sigma$.
 
-For any decreasing list of $k+1$ radii with successive ratios at least $B_*$, the expected number of nested center sequences satisfying the first and successive tests is at most $C_2(C_2\sqrt{\epsilon_1})^k$. Indeed every initial segment of tests is measurable outside the last cylinder, so one may condition and sum from the final step back. Fix $\epsilon_1$ so small that $2(C_2\sqrt{\epsilon_1})^{\delta_0/4}<1/2$, then $\sigma$, then $B_*$. Split dyadic indices into residue classes modulo a fixed integer $b_*$ with $2^{b_*}\geq B_*$. If the assertion fails and the simultaneous tests hold, some residue class of size $j\geq c_{b_*}\log n$ contains at least $\delta_0 j/2$ regular failures at one site. They give a nested sequence with $k\geq\delta_0 j/4$ by \eqref{condfirst} and \eqref{condnext}. Sum over the at most $2^j$ lists, then over the fixed number of classes. This gives a polynomially small error uniformly over the sites.
+For each decreasing list of $k+1$ radii with successive ratios at least $B_*$, the expected number of nested center sequences satisfying the first and successive tests is at most $C_2(C_2\sqrt{\epsilon_1})^k$. Indeed every initial segment of tests is measurable outside the last cylinder, so one may condition and sum from the final step back. Fix $\epsilon_1$ so small that $2(C_2\sqrt{\epsilon_1})^{\delta_0/4}<1/2$, then $\sigma$, then $B_*$. Split dyadic indices into residue classes modulo a fixed integer $b_*$ with $2^{b_*}\geq B_*$. If the assertion fails and the simultaneous tests hold, some residue class of size $j\geq c_{b_*}\log n$ contains at least $\delta_0 j/2$ regular failures at one site. They give a nested sequence with $k\geq\delta_0 j/4$ by \eqref{condfirst} and \eqref{condnext}. Sum over the at most $2^j$ lists, then over the fixed number of classes. This gives a polynomially small error uniformly over the sites.
 \end{proof}
 
