@@ -1,0 +1,31 @@
+
+\begin{thebibliography}{99}
+\bibitem[Armstrong(2026)]{AP}
+S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
+\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
+\bibitem[Dauvergne et al.(2022)]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+\emph{The directed landscape}.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Durrett(2019)]{Dur}
+R.~Durrett. \emph{Probability: Theory and Examples}.
+\href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[Lalley(n.d.)]{Lal}
+S.~P.~Lalley. \emph{L\'evy processes, stable processes, and subordinators}.
+\href{https://www.stat.uchicago.edu/~lalley/Courses/385/LevyProcesses.pdf}{University of Chicago lecture notes}.
+\bibitem[Last and Penrose(2017)]{LP}
+G.~Last and M.~Penrose. \emph{Lectures on the Poisson Process}.
+\href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Version of 21 August 2017}.
+\bibitem[Planar growth project(2026)]{CLT}
+Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
+\bibitem[Pollard(2002)]{Pol}
+D.~Pollard. \emph{A User's Guide to Measure Theoretic Probability}.
+Cambridge University Press, 2002. \href{https://www.stat.yale.edu/~pollard/Courses/312.fall2016/Handouts/Convexity-UGMTP.pdf}{Appendix on convexity}.
+\bibitem[Sepp\"al\"ainen(1999)]{Sep}
+T.~Sepp\"al\"ainen. \emph{Strong law of large numbers for the interface in ballistic deposition}.
+\href{https://arxiv.org/abs/math/9906193v1}{arXiv:math/9906193v1}, 1999.
+\bibitem[van den Berg(1996)]{vdB}
+J.~van den Berg. A note on disjoint-occurrence inequalities for marked Poisson point processes.
+\href{https://ir.cwi.nl/pub/2208/2208D.pdf}{\emph{J. Appl. Probab.} 33}, 420--426, 1996.
+\end{thebibliography}
+\end{document}

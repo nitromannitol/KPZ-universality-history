@@ -59,22 +59,20 @@ The first and last pieces are $F_iP_{i-1}(h)$ and $F_{i-1}P_i(h)$, since $L+\lam
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=.95cm,y=.78cm,>=Stealth]
-\fill[green!10] (1.2,.35) rectangle (2.1,1.35);
-\draw[->,blue!60!black,thick] (-.4,3.1)--(4.15,3.1);
-\draw[->,blue!60!black,thick] (4.15,3.1)--(4.15,3.9);
-\draw[->,dashed,thick] (-.4,3.1)--(1.2,3.1);
-\draw[->,dashed,thick] (1.2,3.1)--(1.2,.35);
-\draw[->,dashed,thick] (1.2,.35)--(2.2,.35);
-\draw[->,dashed,thick] (2.2,.35)--(2.2,1.95)--(4.15,3.9);
-\node[left] at (-.4,3.1) {$(A,F)$};
-\node[right] at (4.15,3.1) {$(F+\lambda,F)$};
-\node[right] at (4.15,3.9) {$(F+\lambda,C+\lambda)$};
-\node[below left] at (1.2,.35) {$(U,B)$};
-\node[below right] at (2.2,.35) {$(L+\lambda,B)$};
-\node at (1.65,.85) {$+$};
+\begin{tikzpicture}[x=1.22cm,y=.96cm,>=Stealth]
+\fill[green!12] (.85,.8) rectangle (1.8,1.8);
+\draw[blue!60!black,very thick,->] (.1,3.5)--(3.55,3.5)--(3.55,3.05);
+\draw[->,dashed,thick] (.1,3.5)--(.85,3.5)--(.85,.8);
+\draw[->,dashed,thick] (.85,.8)--(1.85,.8);
+\draw[->,dashed,thick] (1.85,.8)--(1.85,1.35)--(3.55,3.05);
+\node[left] at (.1,3.5) {$(A,F)$};
+\node[above right] at (3.55,3.5) {$(F+\lambda,F)$};
+\node[below right] at (3.55,3.05) {$(F+\lambda,C+\lambda)$};
+\node[below left] at (.85,.8) {$(U,B)$};
+\node[below right] at (1.85,.8) {$(L+\lambda,B)$};
+\node at (1.33,1.3) {$+$};
 \end{tikzpicture}
-\caption{The two paths in a pair of coordinates, drawn schematically. The dashed path is subtracted. The shaded rectangle contributes to the negative of the oriented integral.}
+\caption{The two paths at $(A,B,C)=(.1,.8,3)$, $a=.5$, $\lambda=.05$. The dashed path is subtracted. The shaded rectangle contributes to the negative of the oriented integral.}
 \end{figure}
 
 \step{Sign of the area}
