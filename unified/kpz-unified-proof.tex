@@ -38047,6 +38047,195 @@ has not moved yet. The bounded derivatives and $\sigma_k\asymp_i S$
 give the result by the area bounds.
 \end{proof}
 
+\begin{proposition}[Three competing groups]\label{tails:threegroups}
+Use the notation of Proposition~\ref{tails:tent}. For $b<z$
+and $a\ge1$ compare
+\[
+ L=\mathcal A_{i<l}\{X(o_i)+u_i\},\qquad Y=X(b),\qquad Z=X(z)-t
+\]
+with arbitrary offsets $u_i,t$. Write $p_i$ for the winning
+indicators or normalized exponential weights in this list of
+three. A superscript shifts just the indicated positions by
+$a$ in the centered row. Put
+\begin{equation}\label{tails:choiceprob}
+ D_z(t)=1-\E[p_2+p_1^{(3)}+p_3^{(2,3)}].
+\end{equation}
+Then $0\le D_z(t)\le1$. For maxima use any fixed group
+priority at ties. Regularity is equivalent to
+\begin{equation}\label{tails:choicetest}
+ \sup_{u\in\R^l}\frac1{\sigma_k}
+ \left|\int_\R (D_{b+k}(t)-D_{b+2k}(t))\,dt\right|\to0
+ \qquad(a=k,\ k\text{ dyadic})
+\end{equation}
+for every $l$. The supremum can be essential.
+
+For almost all offsets, $D_z(t)$ is the expected count of
+events on the horizontal triangles for shift $a$, at most one
+per row. Only two possible columns per row need be considered,
+chosen before seeing its rewards. For any reward set of probability
+$\pi$, discarding events through row $R-1$ with such a reward
+within $n$ rows and $n$ columns of the event or its translate
+by $a$ has expected cost at most
+\begin{equation}\label{tails:hole}
+                     C(R+n)n\pi \qquad(n\ge1).
+\end{equation}
+This includes bad rewards within $n$ columns of either moving
+label boundary or its translate on any earlier row.
+In particular take $R=O(d)$ at the selected records.
+For every $0<\delta<1$ one can discard positive rewards above
+$S^{1-\epsilon}$ in these neighborhoods of radius $W^{1-\delta}$,
+at cost $o(1)$, for some $\epsilon>0$. For both signs one can
+use radius $S^\epsilon$ after decreasing $\epsilon$.
+\end{proposition}
+\begin{proof}
+Propagate the three groups together from row zero with their
+offsets, subtracting the initial linear price as in
+Lemma~\ref{tails:perturb}. Give every reached column the label
+of its source group by choosing one incoming edge in proportion
+to the prefix weights at each vertex, independently given the
+environment. For maxima use consistent maximizing choices.
+Labels are ordered by planarity. Work off the null set of
+offsets giving ties across groups in the maximum comparisons.
+
+At cut $r$ use the full prefix scores plus terminal prices,
+making the right-to-left shift of \eqref{tails:blockmark}.
+For polymers add to each column an independent variable of
+distribution $\exp(-e^{-x})$, kept throughout this sweep.
+Record the winning label. Let $N_r$ count switches $1\to3$
+less switches $3\to1$. The winner among unchanged columns moves
+left, as does the winner among changed ones, and the latter
+takes over at most once. Hence $|N_r|\le1$. At zero first
+move group 3, then 2, then 1. The first stage counts the loss
+of the group 1 indicator, the middle counts zero and the last
+counts the gain of the group 3 indicator. Since the final row
+after repinning has the original law, $\E N_0=D_z(t)$.
+
+Compare the two cuts about row $r$. Give each edge from parent
+to child its own offer consisting of the prefix through the
+paid parent and the child's terminal price, adding independent
+perturbations as above for polymers. Move both offers of a
+child together, then compare with moving the right one first.
+In the joint move this is the experiment at $r+1$. Indeed the
+maximum of perturbed scores has the law of their log sum plus
+one such perturbation, independently of the winning index,
+by multiplying the distribution functions and differentiating.
+Thus we may use the winning incoming edges to continue the
+labels. In the split move the two changes at each parent are
+consecutive. Only its own label can enter or leave at those
+changes, so its net contribution depends only on the two end
+winners. At each resulting vertex the shifted suffix uses the
+original parent rewards instead of those $a$ places to the
+right. These laws agree after averaging row $r$ as in
+\eqref{tails:blockmark}. In particular writing $B_r$ for the split
+count minus the joint count,
+\[
+ \E[\ind_E B_r]=\E[\ind_E(N_r-N_{r+1})]
+\]
+for any event exterior to row $r$, including earlier label draws.
+Here auxiliary draws on the row are averaged as well.
+
+In fact $B_r\in\{0,1\}$. A difference at one child requires
+three distinct winning labels before, between and after the changes.
+Writing $i<j$ for the parent labels and $h$ for the best
+outside label, their order must be $h,j,i$ on an increase
+or $j,i,h$ on a decrease. If all three labels occur then
+$h$ is outside $[i,j]$ by planarity. Each case adds one.
+Only boundaries $2|3$ and $1|2$ can contribute. If $2|3$
+contributes on an increase, its changed 2 beats all 3's which
+are now fixed. On a decrease the unchanged winning 1 beats
+all 3's and also the unchanged right offer at $1|2$. It
+still beats these offers until at least the second change there. Thus neither
+order at $1|2$ can contribute after a contribution at $2|3$.
+
+To send the cut to infinity, in the polymer case the expected
+net count given the environment equals the integral along the
+move of
+\[
+ \omega=p_1\,dp_3-p_3\,dp_1,\qquad
+ d\omega=-2p_1p_2p_3\,d(F_2-F_1)\wedge d(F_3-F_2)
+\]
+with $p$ evaluated on the three moving outputs $F$. Indeed
+for columns $i<j$ let $v_i,v_j$ be their respective prefix
+proportions of the three groups. The probability of labels
+$1,3$ is $v_i^1v_j^3-v_i^3v_j^1$ by first intersection exchange
+on the two backward paths as in Proposition~\ref{tails:tent}.
+During one column change $p$ moves on the segment between
+its vector and the mixture for all other columns. The best
+other index has those mixture weights independently of its
+perturbed maximum. Thus averaging the signed switches gives
+exactly the segment integral. By the gap convergence and
+averaged variation bound in the proof of \eqref{tails:blockmark}
+the integral tends to zero in probability along a subsequence,
+by replacing the two coefficients by their initial values.
+It is bounded by one. For maxima gap convergence alone freezes
+the winner with probability tending to one off ties. Hence
+$D_z(t)=\sum_r\E B_r$. Taking limits of offsets implementing
+the priority gives the probability inequality also at ties.
+
+In particular, on an interval of rows the expected count
+on an exterior event is at most twice its probability by
+telescoping. For events in the prefix including labels
+even the factor two drops out for the whole remaining tail.
+Indeed condition at any fixed cut $s$ on the prefix including
+its labels. Restart with the finitely many reached columns as
+sources with their full prefix scores and assigned groups.
+The future is independent and the same argument for a distant
+cut works for any three ordered finite groups, giving conditional
+mean zero in the limit along a subsequence. With a missing group
+the count vanishes or is an endpoint difference of mean zero.
+Thus $\E[N_s\mid\text{prefix}]=\E[\sum_{r\ge s} B_r\mid
+\text{prefix}]\in[0,1]$ by conditional telescoping.
+In particular the sum of the conditional probabilities of $B_r=1$
+given their respective prefixes has $j$th moment at most $j!$.
+Order the indices in the expansion and sum the last one
+conditionally, then repeat.
+
+To prove \eqref{tails:hole} fix a possible bad row $s$. For events on row $s$ itself test within $n+1$ of
+both boundaries and their translates, using independence and
+$B_s\le1$. For all later events test the earlier boundaries on row
+$s$ itself using the prefix bound, enlarging to $2n+2$ for
+the first $n$ rows. For earlier events use the boundaries at $(s-n)_+$ instead. Indeed each
+threshold between labels moves by at most one column per row
+since labels are inherited from parents. Use the last column
+of label at most the threshold even across unreachable gaps.
+Sum over $s$. For the positive tail take $h$ dyadic of order
+$d S^{-64\epsilon}$. Then $s_h\lesssim S^{1-2\epsilon}$ and
+$W/w_h\lesssim(d/h)\log^2(2d/h)$, so \eqref{tails:volbasic}
+gives $d W F_+(S^{1-\epsilon})\lesssim S^{129\epsilon}$.
+Use $W\gtrsim S$ and take $129\epsilon<\delta$. For both
+tails use $d\lesssim S^4$ and $\min(p,q)>4$.
+
+Finally let $p$ now denote the weight of $Y$ against $L$
+alone. Integrating \eqref{tails:choiceprob} gives
+\[
+ \int_\R D_z(t)\,dt=
+ \E[\mathcal A(L,X(b+a))-\mathcal A(L,Y)]
+       -\E[p(X(z+a)-X(z))].
+\]
+Indeed subtract the two changed winning probabilities from
+the originals and integrate the translated steps or logistic
+functions. The absolute integrals of the differences cost at
+most the absolute changes in their locations, hence are
+integrable. The first term cancels between the two tests.
+At $a=k=2^{-i}W$ and bounded $u_j/S$ the part $|t|>KS$
+in each integral divided by $S$ is $O(1/K)$ for large $K$
+by the second moments in \eqref{tails:slowmoment} and the
+exponential logistic tails. Thus \eqref{tails:hole} applies
+also after integration on these scales by truncation.
+With $u_i/\sigma_k$ fixed the weights test upper orthants
+of $((Y-X(o_i))/\sigma_k)_{i<l}$ in any limit at continuity
+points when $\sigma_k\to\infty$. These coordinates determine
+the past increments. Thus on the selected lattices
+\eqref{tails:choicetest} implies the limiting conditional
+identity of Proposition~\ref{tails:tent} by uniform integrability,
+also with offsets perturbed by $o(\sigma_k)$ off null sets.
+Conversely at a regular tilt take a subsequence of every
+scaled offset converging in the extended reals. The Brownian
+limit has no mass on finite threshold boundaries and its
+two future increments have zero conditional means. This
+proves uniformity and the equivalence.
+\end{proof}
+
 \subsection{A logarithmic pressure bound and the size of slow sets}
 
 \begin{proposition}\label{tails:spectrum}
