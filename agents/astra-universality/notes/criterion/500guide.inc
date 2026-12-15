@@ -41,11 +41,11 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 \cell{Same}
 &\cell{$E_r$, $5<r<6$, and $T(\eta^-)$}
 &\cell{Same and $0<-f''(v)<\infty$}
-&\cell{P, M 50.4. Removing curvature O}\\
+&\cell{P, M 50.4. Removing curvature C for maxima, O for sums}\\
 \cell{Same}
 &\cell{$\E[(\eta^+)^5]<\infty$, $T(\eta^-)$}
 &\cell{Same and two-sided quadratic loss}
-&\cell{O, powers P by M 58.1}\\
+&\cell{O, powers and tightness P by M 58.1, 59.1}\\
 \cell{Pairs, independent by site}
 &\cell{Exponential both sides}
 &\cell{Theorem~\ref{faces}, association or local balance}
@@ -213,6 +213,15 @@ cost at most the uniform distance on that compact per field used.
 Take $n\to\infty$ before enlarging that cut. These arguments require
 no moments of the errors from restoring the inputs.
 
+At the fifth moment with unbounded upper support and a two-sided
+quadratic bound on shape loss, M 58.1 and 59.1 now give these five
+tests \emph{except} the prediction identity in test 4. In place
+of the Brownian input use stationary spatial differences towards
+a common distant terminal (M 59.4). This remaining identity tests
+the mean of an increment against functions of finitely many past
+differences. One must also identify the limiting units to infer
+fixed-unit convergence.
+
 For local balance, the intermediate step is the four conditions on
 each subsequential limit in A 1.1. Indeed A 4.1, Section 4.6 and
 A 5.1, with the coupling in Theorem~\ref{product} here, give tightness
@@ -265,7 +274,20 @@ tail. Our proof draws on \citet[Sections \texttt{sec:price} and
 \texttt{sec:r4-sparse}]{YV} and the disjoint-pair method in
 \citet[Section \texttt{tails:pairs}]{U}. For maxima compare
 \texttt{th:r5Hmain}, \texttt{th:r5main}, \texttt{th:r5lawopen}
-and \texttt{thm:r4-logtail} in \citet{YV}. No inference from
+and \texttt{thm:r4-logtail} in \citet{YV}. The later LPP
+draft \citet[Theorems \texttt{th:r5allpower}, \texttt{th:r5allunits}]{Y14}
+claims that for maxima \emph{any} $E_r$ with $r>5$ suffices at every
+nonsaturated interior velocity under the adverse test. Its proof uses
+the selected records of \texttt{lem:r5pressuremeans} and two
+exclusions \texttt{th:r5newangles}, \texttt{th:r5huberbelow}.
+At exactly a fifth moment with infinite upper endpoint it gives
+height and width powers up to subpower factors. The fixed-unit result
+there includes separated upper bands (\texttt{th:r5separatedH}) and
+the following further sufficient test (\texttt{th:r5allpeak}).
+Write $g_j=2^{5j}\PP(\eta>2^j)$. Require
+$g_j\ge c\sup_{k\ge j}g_k$ on a set of positive upper density,
+for a fixed $c>0$. This covers, for example, an eventual tail
+$u^{-5}(\log u)^{-\gamma}$ with $\gamma>1$. No inference from
 openness or genericity to every law is used here.
 
 For both temperatures \citet{UN} includes a stronger range with
@@ -286,5 +308,9 @@ still use an upper power $q>5$. The related construction
 variable at a relevant comparison. This addresses a different
 question from the strict finite inequality \eqref{law}, which
 only detects saturation and makes no assertion on the fluctuation
-scale. All uses of stronger conclusions from \citet{UN,YV} would
-be conditional. The comparisons above are to unverified drafts.
+scale. At revision \texttt{b58f795} of the same unified file,
+\texttt{tails:largecancel} cancels large favorable contributions in
+a signed sum of four areas. Our M Sections 53 and 57 bound the triangle and square
+in a different comparison separately, the square using the finite
+fifth moment. All stronger conclusions quoted from
+\citet{UN,YV,Y14} are conditional. The comparisons above are to unverified drafts.

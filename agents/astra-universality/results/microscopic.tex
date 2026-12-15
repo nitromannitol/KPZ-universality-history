@@ -121,7 +121,7 @@ For the two Poisson laws use Theorems~\ref{curvature} and \ref{fieldbase}, with 
 
 \subsection*{Scope and proof order}
 
-\textbf{Limits of the assertion.} The remaining question for single directed rewards is sufficiency at the fifth moment itself. At the fifth moment itself under the curvature assumption, Theorem~\ref{fifthsize} below gives the two exponents and a bound on spatial increments. Identification of the limit in this case is open here. The individual test $u^5\PP(\eta>u)\to0$ alone is insufficient, even at one prescribed velocity, by Corollary~\ref{weakfailure}. The extra curvature condition is necessary. Whether it is automatic with just the fifth moment and adverse test is open here. Under the sixth power bound and adverse test, or in each of the other three rules under its test, $b=f(v)$, $d=f'(v)$ work, with $f''$ locally H\"older and strictly negative. The first-passage score need not be integrable at even one prescribed pair. Tests for weaker and stronger topologies and for convergence of moments appear in Corollary~\ref{costresult} and Theorems~\ref{heavyminus} and \ref{powerresult}.
+\textbf{Limits of the assertion.} The remaining question for single directed rewards is sufficiency at the fifth moment itself. At the fifth moment itself under the curvature assumption, Theorem~\ref{fifthsize} below gives the two exponents and a bound on spatial increments. Theorem~\ref{fifthcompact} gives tightness and reduces identification to a prediction test. Identification of the limit in this case is open here. The individual test $u^5\PP(\eta>u)\to0$ alone is insufficient, even at one prescribed velocity, by Corollary~\ref{weakfailure}. The extra curvature condition is necessary. Whether it is automatic with just the fifth moment and adverse test is open here. Under the sixth power bound and adverse test, or in each of the other three rules under its test, $b=f(v)$, $d=f'(v)$ work, with $f''$ locally H\"older and strictly negative. The first-passage score need not be integrable at even one prescribed pair. Tests for weaker and stronger topologies and for convergence of moments appear in Corollary~\ref{costresult} and Theorems~\ref{heavyminus} and \ref{powerresult}.
 
 \textbf{Overlap with two project drafts.} For maxima, \citet[Theorems \texttt{th:r5Hmain}, \texttt{th:r5main}]{YV} give tests in terms of the displacement of the maximizing velocity under a change of price. Their Theorem \texttt{th:r4posfifth} already gives necessity of a finite positive fifth moment from scalar limits at a set of offsets of positive measure, under $u^{5/2}\PP(\eta<-u)\to0$. See their Theorem \texttt{thm:r4-logtail} for the logarithmic example. We prove the converse we need below for uniform field convergence, including logarithmic sums. For both directed rules, \citet[labels \texttt{tails:biased}, \texttt{tails:relvolume}, \texttt{tails:envelope}]{Unew} improve the upper power threshold and give uniform results for laws under a common fifth-moment envelope. Their later tests \texttt{tails:onegap} and \texttt{tails:rowblocks} at 6f8a05d use one sign or the joint distributions of equal intervals in an invariant row. Their \texttt{tails:predict} at 4487f6f uses only conditional means tested on past rectangles, and allows increments obtained from finite scores to a common distant target. Their \texttt{tails:slowmoment} first proves a moment above two in row limits at slow scales. Revision ecbbf6a obtains uniform integrability of squared maxima on particular growing windows before the limit and gives a formula for spatial variance differences via lengths of neighboring intervals of starts (\texttt{tails:tentlaw}). At 0711d59 their \texttt{tails:recordbox} localizes the increments in second norm, and \texttt{tails:blockmark} gives a conditional area estimate for the displacement of a block. Their \texttt{tails:timerestrict} at 12ffe67 restricts the tests of block area in space and time, using the power bound \texttt{tails:recordprice}. We use individual columns with a fixed terminal in Section~\ref{sec:adjacent}. The finite test still concerns a many-site score. Uniformity in the envelope result permits a different common law at each size. The strip example changes laws within a single sample. None of these comparisons is used to infer the theorem above.
 
@@ -135,7 +135,7 @@ In Sections~\ref{sec:shortprofile}--\ref{sec:limit} we compare the resulting exp
 \textbf{Returning to the local laws.} Section~\ref{sec:original} removes the first-passage cap, gives a finite test for directions in the associated-pair extension and checks the Poisson models. Section~\ref{sec:global} proves joint convergence with the global solution in the unit Poisson model. Sections~\ref{sec:floor}--\ref{sec:powerfield} extend the directed part of the proof to large negative rewards and power tails. The common argument is used on short ranges of scales at a time. We specify where the estimates change and how a comparison at consecutive sizes yields estimates for the original law.
 
 \textbf{The converse.} In Sections~\ref{sec:necessity}--\ref{sec:cancel}, convergence forces prescribed costs and widths on the fluctuation scale. Using these estimates we count the locations at which two paths with close to optimal scores could first meet. A spatial translation gives a bounded integral over replacements of two neighboring rewards. Conversely a change of the preferred start forces many opportunities for those rewards to affect the two scores separately. The resulting lower bound on the integral sums to the favorable fifth moment. 
-\textbf{The exponents at the fifth moment.} The count works already with two-sided quadratic bounds on the shape loss, before the order of fluctuations is known. In Sections~\ref{sec:upperarea} and~\ref{sec:fifthsize} we use it for an upper bound on the same integral at a prescribed pair of starts. Large adverse marks need no fifth moment because a change of at most two steps gives a competing path except on a sparse set of rows. We deduce a spatial second moment bound at a remote terminal. Inserting a gain between one start and an intermediate station then gives the height upper bound.
+\textbf{The exponents at the fifth moment.} The count works already with two-sided quadratic bounds on the shape loss, before the order of fluctuations is known. In Sections~\ref{sec:upperarea} and~\ref{sec:fifthsize} we use it for an upper bound on the same integral at a prescribed pair of starts. Large adverse marks need no fifth moment because a change of at most two steps gives a competing path except on a sparse set of rows. We deduce a spatial second moment bound at a remote terminal. Inserting a gain between one start and an intermediate station then gives the height upper bound. In Section~\ref{sec:fifthfield} a finite sequence of scales gives tightness, and sending the terminal to infinity gives a stationary row.
 
 The appendix gives two criteria for independent arrays with a homogeneous reference law and counterexamples to more general assertions.
 
@@ -6903,6 +6903,330 @@ This contradicts \eqref{pinmean} since $S_t^2/j\to\infty$. The order of choices 
 \begin{proof}[Conclusion of Theorem~\ref{fifthsize}]
 We have $\Gamma(t)\asymp1$, which is \eqref{fifthsizecon} by its definition. Now the crude bound $V_T(D+4,k)\le C_D s^2$ in \eqref{boundV} proves \eqref{actualgap} for all the stated separations by translating the starts. Changing the payment convention for vertex rewards changes the score by the two endpoint rewards, with bounded second norm, and leaves $S_t$ unchanged since the marginal law at each displacement is the same. Reversing both axes exchanges the two end roles. This proves the theorem.
 \end{proof}
+
+
+\section{Tightness with a fifth moment}\label{sec:fifthfield}
+
+Keep the hypotheses of Theorem~\ref{fifthsize}. Thus the favorable
+part has finite fifth moment, the adverse part satisfies the weak
+tail condition in \eqref{fifth} and we have a quadratic contact.
+The estimates here concern either aggregation. We need no rate for
+$u^5\PP(|\eta|>u)\to0$. In particular, applying a moment criterion
+for continuity to single microscopic increments could require more
+than the available moments. Instead we estimate the modulus down
+to an arbitrary fixed resolution before increasing that resolution.
+
+\begin{theorem}\label{fifthcompact}
+The fields \eqref{prelim} are tight for local uniform convergence,
+jointly for departure, arrival, both and neither of the two outer
+rewards. The differences between these conventions tend to zero
+locally uniformly in probability. Hypotheses 1, 2, 3 and 5 of
+\citet[Theorem 1.1]{CLT} hold with $u_n(t)=t^{1/3}$,
+$w_n(t)=t^{2/3}$. There is also an independent tight sequence of
+profiles with all the properties in hypothesis 4 except possibly
+the prediction identity.
+\end{theorem}
+
+\subsection{Plane bounds at a fixed resolution}
+
+Measure time in units $n$, moving position $x-vs$ in units $n^{2/3}$
+and score in units $n^{1/3}$. For the estimates before rescaling,
+use $d$ for an integer duration and $b$ for a moving displacement.
+In this section constants in local estimates may depend on the law,
+$v$ and the constants at the quadratic contact. For fixed $B\ge2$
+and $L\ge1$ take the box of times of absolute value at most $Bn$
+and moving positions of absolute value at most $L^4 n^{2/3}$.
+Fix a sufficiently large integer $R$. Use the following resolutions
+for $i=0,\ldots,J$, with $J$ arbitrary but fixed before $n\to\infty$:
+\begin{equation}\label{fifthmesh}
+ l_i=n R^{-i},\quad h_i=l_i^{1/3},\quad
+ w_i=l_i^{2/3},\quad L_i=L R^{i/30},\quad a_i=L_i/h_i .
+\end{equation}
+The symbols for these levels are local to this section. The factor
+$a_i$ is an angular bound.
+
+\begin{lemma}\label{fixedplane}
+Fix $B,D\ge2$, $0<\epsilon<1$. For any $P<\infty$ and all large
+$L$ the following tests hold with upper limiting probability of
+failure at most $C_{B,D,\epsilon,P,R}L^{-P}$, independently of $J$.
+For any $i\le J$ use both endpoints in the box.
+\begin{enumerate}
+\item For duration $d\le 4 B l_i$ the score restricted to the box
+is at most
+\begin{equation}\label{toph}
+               -p b+d q(p)+\epsilon L_i^2 h_i
+                       \qquad (|p|\le D a_i) .
+\end{equation}
+\item At $l_i/(4B)\le d\le4B l_i$ and $|b|\le D d a_i$ the
+unrestricted score is at least
+\begin{equation}\label{lowh}
+                  -d\psi_m(v+b/d)-\epsilon L_i^2 h_i .
+\end{equation}
+\end{enumerate}
+All four endpoint conventions can be used. The second test may
+use just a tube of radius $C_{B,D,\epsilon} L_i w_i$ about the chord.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{shortrange} at duration $\lceil l_i\rceil$
+with $k=0$ there. By Theorem~\ref{fifthsize} the three units
+$S_{l_i},w(l_i),a(l_i)$ are comparable with $h_i,w_i,1/h_i$.
+Use $L_i$ as its parameter, increasing the fixed spatial, time
+and angular factors as needed. The estimate then holds in boxes
+of radius any fixed multiple of $L_i w_i$ and duration at most
+$C l_i$, with an arbitrarily small fixed fraction of $L_i^2 h_i$
+in the error. Use a grid of time spacing $l_i$ and moving spacing
+$w_i$ with integer rounding. At resolution $i$ we need only
+$C_B(1+L)^C R^{Ci}$ grid boxes. Choose the tail exponent there
+larger than $30(C+P+2)$ and sum the geometric bounds. At each of
+these finitely many resolutions, for fixed $J,L$, clipping anywhere
+in the enlarged boxes has probability $o_n(1)$ by \eqref{weakfive}.
+Indeed each cutoff is bounded below by a fixed positive multiple of
+$n^{1/3}$ and all the boxes use $O_{J,B,L,D,\epsilon,R}(n^{5/3})$
+sites. The largest absolute reward there is $o_{\PP}(n^{1/3})$,
+which also gives the changes at the two ends.
+
+For the lower test every pair fits in such a box, using a fixed
+enlargement. For the upper test choose $A$ large in terms of $D,B$
+and the quadratic bounds. On any path cut at each first moving
+displacement of absolute value at least $A L_i w_i$ from the
+preceding cut. Each piece, including the last unfinished one,
+fits in a grid box. For a completed piece use
+$p'=p+a_i\operatorname{sign}(b')$, where $b'$ is its moving
+displacement. The extra cost from changing $q$ is at most
+$C_{B,D}L_i^2 h_i$ since $d\le4B l_i$. Thus at $p$ this piece
+saves at least $2 L_i^2 h_i$ for large enough $A$. On the
+unfinished piece take the error at most $\epsilon L_i^2h_i/2$.
+For sums the internal cuts have at most $C_{B,L}(n+1)^2$
+possibilities apiece, and their number ranges from zero to
+$2Bn+1$. The exponential savings per completed piece absorb
+the sum over the lists, since $\min_{i\le J} h_i\gg\log n$.
+Use first departure payments at the cuts. This proves the lemma.
+\end{proof}
+
+
+\subsection{A modulus before passing to a limit}
+
+\begin{proposition}\label{fifthmodulus}
+On the scaled box of coordinates of absolute value at most $B$ and
+time gap at least $1/B$, with upper limiting failure probability at
+most $C_{B,P}L^{-P}$ for every fixed $P$, we have
+\[
+  \sup|\K^n|\le C_B L^2,\qquad
+  \osc(\K^n;c_B R^{-J})\le C_B L^2 R^{-4J/15}.
+\]
+Here $\osc(F;\delta)$ is the supremum of $|F(a)-F(b)|$ over
+points in this box at distance at most $\delta$. The bound holds
+for large fixed $L$ and any fixed $J\ge0$, with $R$ sufficiently
+large depending on $B$. The constants are independent of $J$.
+\end{proposition}
+\begin{proof}
+Use grid endpoints in a slightly larger box, replacing $B$ by a
+fixed larger number. Take the tests of Lemma~\ref{fixedplane}
+with $D$ large in terms of $B$ and the quadratic bounds. The order
+of choices below is $D$, then $R$, then $\epsilon$, then $L$.
+The lower test at zero index gives $K\ge-C_B L^2 n^{1/3}$ for
+all the pairs. We may exclude paths leaving the much larger box of
+that lemma. Indeed their total centered score for each pair is at
+most $-c_B L^4 n^{1/3}$ by \eqref{fifthcharge} at duration scale
+$\lceil 2Bn\rceil$ and Theorem~\ref{fifthsize}, outside an event
+of upper limiting probability $C_B e^{-c_B L^4}$. The upper test
+at zero tilt now gives the first estimate.
+
+For a pair of duration $d_0$ take prefix lengths
+$d_i=\lfloor R^{-i}d_0\rfloor$ for $1\le i\le J$.
+Except for paths of negligible total weight, at every such time
+their moving displacement $b_i$ from the start satisfies
+\begin{equation}\label{initialh}
+                         |b_i|\le a_i d_i .
+\end{equation}
+Here negligible means a score lower by $c_{B,R,J,L}n^{1/3}$
+than the unrestricted score, so no maximum can use such a path.
+At zero index the assertion holds by $L$ large. Suppose the first
+failure is at index $i+1$. Fix the stations at the two cuts. Take a
+supporting slope $p$ to $\psi_m$ at $v+b_i/d_i$. Then
+$|p|\le C a_i$ by the quadratic bounds and
+\[
+      -d_i\psi_m(v+b_i/d_i)=-p b_i+d_i q(p).
+\]
+Use the upper estimate \eqref{toph} at index $i$ on both pieces up
+to $d_i$, changing $p$ on the first one by
+$a_i\operatorname{sign}(b_{i+1})$. The saving before the two
+errors is at least
+\[
+     d_{i+1}a_i(a_{i+1}-C a_i)\ge c_B R^{-1} L_i^2 h_i ,
+\]
+since $a_{i+1}/a_i=R^{1/3+1/30}$. Use \eqref{lowh} between the
+ends of the whole prefix. For small $\epsilon$ the loss persists
+after all three errors. The remaining paths after the second cut
+can be kept unchanged. The number of possible indices and pairs of
+stations is polynomial in $n$ for fixed $J,L$. Hence the loss again
+absorbs the entropy, proving \eqref{initialh}.
+
+At $d_J$ replace the initial part by one from a changed start
+at distance at most $2c_B R^{-J}$ in the scaled coordinates.
+Choose $c_B$ small. Its new length is in
+$[l_J/(4B),4B l_J]$ and the moving speed in absolute value is at
+most $4a_J$. The new score is at least $-C_B L_J^2 h_J$ by
+\eqref{lowh} and the quadratic upper bound on $\psi_m$. The old
+prefix score is at most $\epsilon L_J^2 h_J$ by \eqref{toph}.
+For logarithmic sums one may choose a station at this cut losing
+$O_{B,L}(\log n)$ more. Thus the change costs at most
+$C_B L_J^2 h_J$ in one direction, and interchanging the two
+starts gives both inequalities. The terminal argument uses the
+same estimates in reverse. All single-end changes can be made on
+an enlarged box, and
+$L_J^2 h_J/n^{1/3}=L^2 R^{-4J/15}$. The vanishing grid mesh at
+each fixed resolution gives the estimates by interpolation.
+\end{proof}
+
+\begin{proof}[Proof of the score assertions of Theorem~\ref{fifthcompact}]
+The modulus gives tightness by fixing $L$ first, then choosing $J$.
+For the maximum over any scaled endpoint box the payment change
+at the ends is $o_{\PP}(n^{1/3})$ in original units by
+\eqref{weakfive}. The first and last one-duration bounds in
+hypothesis 2 follow from \eqref{fifthcharge} with the diameter
+penalty and \eqref{lowh} with $L$ of order $\sqrt z$ respectively.
+Use the duration scale $\lfloor nt\rfloor$ and Theorem~\ref{fifthsize}.
+The first bound needs only a starting window of fixed size and the
+second one only a bounded window enlarged by translation. The upper
+limiting constants are therefore uniform in the fixed duration
+$t$ and the two unit intervals. For a section with ends separated
+by at most $r^{1/4}$ take $L$ a large constant times $r^{1/4}$
+in the lower test and translate to put the fixed end at the origin.
+The larger position box there is sufficient. This gives a uniform
+lower bound $-C\sqrt r$ outside upper limiting probability $C_p r^{-p}$
+for every $p$. By \eqref{fifthcharge}, paths exiting a moving strip
+of radius $r$ cost at least $cr$ in the same units with this error.
+As in the proof of Theorem~\ref{fieldbase}, disjoint strips use
+independent data, giving hypothesis 3. One can work on finite
+lists first and use the modulus on the section. The same localization
+and the exact cut identity, with at most logarithmic error for
+maximizing in sums, give the composition in hypothesis 1. The
+independence, stationarity and order tests there follow by the
+same consistent rounding. Finally Lemma~\ref{fivereg}, item 2,
+gives the first alternative in hypothesis 5 with a fixed positive
+constant at every duration.
+\end{proof}
+
+
+\subsection{A stationary row from one terminal}\label{sec:fifthrow}
+
+Use the random terminal $(a,N)$ in the proof of \eqref{pinmean}.
+Pay on departure. Take a subsequential limit in law, jointly with
+the environment on the entire lattice, of the countable collection
+\[
+        K(i,s;a,N)-K(0,0;a,N)
+                      \quad ((i,s)\in\Z^2).
+\]
+Fill in arbitrary real values at unreachable entries. Each fixed
+entry is reachable eventually since $0<v<1$. Denote the limits by
+$X_s(i)$. We give the details since the choice of boundary law will
+matter in the remaining test.
+
+\begin{lemma}\label{stat5}
+Such limits exist. They have stationary space-time differences,
+mean zero, and
+\begin{align}
+ \E |X_s(i)-X_s(j)|^2&\le C |i-j|,\label{sta2}\\
+ \E\max_{|i|\le l}|X_s(i)-X_s(0)|&\le C\sqrt l\qquad(l\ge1).\label{sta1}
+\end{align}
+For each integer $s$ the differences within row $s$ are
+independent of the environment at earlier times. Almost surely
+for all $s<t$ and $i$,
+\begin{equation}\label{stajoin}
+       X_s(i)=\bigoplus_{i\le j\le i+t-s}
+                      [K(i,s;j,t)+X_t(j)] .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a fixed row \eqref{pinmean} bounds the second moments of the
+spatial differences in the approximations. The same holds for a
+fixed time step at a given station. Indeed the difference at $i$
+from time $s+1$ back to $s$ is the sum of
+$\eta(i,s)-P(m)$ and
+\[
+       0\oplus\big(m+K(i+1,s+1;a,N)-K(i,s+1;a,N)\big)
+\]
+eventually. This proves tightness on every finite list with bounded
+second moments, hence existence by diagonal extraction. Passing
+means and lower bounding second moments in the approximations by
+those of the limit gives \eqref{sta2} and the mean assertion by
+\eqref{pinmean}, using its pin at time zero. The identity and
+independence follow on finite lists by continuity and factorization,
+respectively. For any fixed integer space and time shift $(b,r)$
+the law of $(a-b,N-r)$ differs from the terminal law by at most
+$C_{b,r}(1/T+1/w(T))$ in total variation, by comparing the uniform
+time intervals first and the conditional station intervals next.
+Translation of the entire environment and repinning prove
+stationarity, jointly with the translated environment.
+
+To prove \eqref{sta1} take $s=0$ and
+$d=\lceil C_0 l^{3/2}\rceil$, with $C_0$ sufficiently large.
+Write $y_u=\lfloor vu\rfloor$. By \eqref{stajoin} we have
+\[
+ X_d(y_d)+K(i,0;y_d,d)
+       \le X_0(i)\le X_{-d}(y_{-d})-K(y_{-d},-d;i,0)
+                       \qquad(|i|\le l).
+\]
+Take the maximum of the upper bounds and the minimum of the lower
+bounds and subtract in expectation. The two random offsets have
+zero mean. Lemma~\ref{fivereg}, item 1, and \eqref{fifthsizecon}
+bound the expected range by $C\sqrt l$.
+\end{proof}
+
+
+\begin{proof}[Conclusion of Theorem~\ref{fifthcompact}]
+Use the reversed and reflected field
+$\K^n_{-t,-s}(-y,-x)$, as allowed for the backward test in
+\citet[Theorem 1.1]{CLT}. Use a row of Lemma~\ref{stat5} independent
+of the field and interpolate linearly between the values
+\begin{equation}\label{fifthR}
+        R_n(-i/n^{2/3})=n^{-1/3}(X_0(i)-X_0(0)).
+\end{equation}
+The bound on the first moment of the absolute supremum on a unit
+interval about the pin follows from \eqref{sta1}. We first check
+localization in the backward update before claiming tightness.
+
+Fix $t>0$, put $l=\lfloor nt\rfloor$, and consider the output at
+stations $j$ with $|j+vl|\le D n^{2/3}$. Work in the coupling of
+\eqref{stajoin} from row $-l$ to row zero, which has the required
+product law for the input differences and this slab. In the
+aggregation over $i$ for each $j$ we can first use the trial
+$i=0$, with score bounded below simultaneously by
+$-O_{\PP}(n^{1/3})$ by Lemma~\ref{fivereg}. For links to
+$|i|>A n^{2/3}$, \eqref{fifthcharge} at duration $l$ gives
+\[
+          K(j,-l;i,0)\le -c_t |i| n^{-1/3}
+\]
+simultaneously for large $A$, except with upper limiting probability
+at most $C_{t,D} e^{-c_t A}$. Use a fixed number depending on $t,D$
+of initial windows in that bound. By \eqref{sta1} on the doubled
+intervals of radii $2^k A n^{2/3}$, $k\ge1$, and Markov's inequality,
+the additions $X_0(i)-X_0(0)$ erase at most half this saving except
+with probability $C_t A^{-1/2}$. There are at most $l+1$ reachable
+stations per output. Thus after division by $n^{1/3}$ the update
+equals the maximum on $|i|\le A n^{2/3}$ up to an error tending to
+zero in probability as $n\to\infty$ then $A\to\infty$, uniformly
+over the output window. This includes the error
+$\log(l+1)/n^{1/3}$ for logarithmic sums.
+
+On this restricted grid the modulus in the output position is at
+most the corresponding modulus of the field, irrespective of the
+input differences. By stationarity the output differences, pinned
+at the integer nearest to $-vl$, have the same law as the input
+differences. Hence the tightness already proved for the scores gives
+tightness of the interpolated $R_n$ on every compact interval.
+Rounding translations to the grid now gives asymptotic stationarity
+of the increments. On each fixed compact set we can replace the
+grid maximum by the continuum maximum and rounded times and
+positions by the prescribed ones, by both tightness statements.
+This proves the required invariance. Finally \eqref{sta2} gives
+uniform integrability of the increments in the prediction test.
+\end{proof}
+
+Thus, at a quadratic contact, the only remaining hypothesis of that
+principle is the prediction test for \eqref{fifthR}. In particular no
+regularity of this row at vanishing spatial scales has been assumed.
 
 
 \clearpage

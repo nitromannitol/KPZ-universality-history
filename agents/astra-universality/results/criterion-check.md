@@ -63,3 +63,10 @@ I compared the table with the three application sections in A, the original comm
 
 The counterexamples in Section 10 also check restrictions in those arguments. Both zero paths in the plane example have disjoint vertex sets and all incident edges leading away have cost one, including exits into the exterior. The example of a lane ring at one permits entry at two before $N$ further opportunities there, while the initial trial cannot reach two early. Thus the deterministic bounded replacement estimate for directed vertex rewards is not a common axiom. The Gaussian comparison remains conditional as stated, and the stronger envelope and bridge tests cited at cbffe63 do not enter any proof of the one-page theorem.
 
+
+At the 22:01 UTC sync I rechecked the new comparisons against the TeX in f2a85e7 (in particular lines 97, 131557, 131710, 132705) and b58f795. The extra all-velocity conclusion for maxima with a power strictly above five in the table is conditional. It uses the new theorem near the end of the 2 pm version. The earlier theorem at the start does not give it. The single-site tests, the all-direction equivalence for costs and the deductions on page one are unchanged.
+
+
+### Fifth-moment extension of the comparison in Section 10
+
+M 59.1 now includes tightness of the field itself and all test assertions except prediction under exactly the directed tail tests at a two-sided quadratic contact with unbounded upper support. I checked M 59.4 uses row differences from a terminal drawn independently of the noise and (for backwards use) only the earlier time environment in the update. The missing prediction test and identification of fixed units remain distinct from tightness. The table entry remains O. I checked the new table and pp. 25–29 of the 29-page version.

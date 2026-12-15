@@ -66,6 +66,9 @@ Planar growth project. \emph{Planar growth and convergence to the directed lands
 \bibitem[Yang's group(2026b)]{YV}
 Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Stationary contrasts, curvature and landscape limits}. Volume IV, Run 05, research draft of 15 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/160e32fe90e8e980c35bbbd8a232d2e726b64082/work/zongrui/General\%20LPP\%20update\%20Dec\%2015\%209am.tex}{\texttt{work/zongrui/General LPP update Dec 15 9am.tex}}, revision 160e32f.
+\bibitem[Yang's group(2026c)]{Y14}
+Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Stationary contrasts, curvature and landscape limits}. Volume IV, Run 05, research draft.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/f2a85e7/work/zongrui/General\%20LPP\%20update\%20Dec\%2015\%202pm.tex}{\texttt{work/zongrui/General LPP update Dec 15 2pm.tex}}, revision f2a85e7.
 \bibitem[Yang(2026)]{SP}
 Z.~Yang's project draft. \emph{General SPDE update Dec 15 9am.tex},
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4207c75/work/zongrui/General\%20SPDE\%20update\%20Dec\%2015\%209am.tex}{work/zongrui at 4207c75}, 2026. Unverified.
