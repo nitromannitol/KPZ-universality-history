@@ -65,15 +65,97 @@
 \newcommand{\dual}{\mathrm{ind}}
 \newtheorem*{principal}{Theorem}
 \begin{document}
-\title[One endpoint test for planar growth]{One endpoint test for convergence\\to the directed landscape}
+\title[Planar growth and the directed landscape]{A Lindeberg question for planar growth\\and an endpoint test for the directed landscape}
 \date{}
 \maketitle
 
-\noindent\textbf{Proved here.} We give a common proof from the local rules below. The author's review of the proof is in progress.
+\noindent\textbf{Proved here.} We disprove the general array assertion, prove its converse for paid vertices and give a common positive theorem for homogeneous laws. The author's review of the proof is in progress.
 
 \smallskip\noindent\textbf{Project inputs.} We use the companion arguments \citep{CLT,Apps,BD} with replacements here for their unverified inputs. We adapt ideas from \citet{AP,U,YV} and prove the estimates used from the project drafts.
 
 \smallskip\noindent\textbf{Independent checks.} No part of this paper has had an independent check.
+
+
+\section*{A Lindeberg question}
+
+\textbf{Proposed assertion for arrays (false).}
+On a planar network with one space coordinate and ordered time layers, update each height by combining the incoming heights plus their scores, using a maximum or the logarithm of a sum of exponentials. In experiment $n$ let the local score vectors $X_{n,z}$ be independent over sites $z$, with laws allowed to depend on $n,z$. Require genuine local randomness and an interior direction $v$ away from flat or saturated directions. For every $R,\epsilon>0$ put
+\begin{align*}
+ D_n(R)&=\{(x,t):|t|\le Rn,\ |x-vt|\le R n^{2/3}\}\,,\\
+ p_{n,z}(\epsilon)&=\PP\{\|X_{n,z}\|_\infty>\epsilon n^{1/3}\}\,.
+\end{align*}
+Is the single condition
+\begin{equation}\tag{L}\label{Lindeberg}
+                  \sum_{z\in D_n(R)}p_{n,z}(\epsilon)\longrightarrow0
+                   \qquad (R,\epsilon>0)
+\end{equation}
+sufficient for locally uniform convergence in law of the centered scores to the directed landscape in deterministic units of time $n$, space $n^{2/3}$ and height $n^{1/3}$? Is it necessary under uniform negligibility $\max_{D_n(R)}p_{n,z}(\epsilon)\to0$?
+
+\medskip
+\textbf{What holds.} Independence gives an exact interpretation. The probability that any input in the box exceeds the indicated size lies between $1-\exp(-\sum p_{n,z})$ and $\sum p_{n,z}$. For one fixed law on the unit lattice \eqref{Lindeberg} is therefore equivalent to
+\[
+                      u^5\PP\{\|X\|_\infty>u\}\longrightarrow0\,,
+\]
+by the count of sites and taking $n=\lfloor u^3\rfloor$ for the reverse implication.
+
+For steps $(0,1),(1,1)$ with a real reward paid on arrival, the converse holds without uniform negligibility. It needs only tightness in the locally uniform topology after centering by a plane of bounded slopes, or by any deterministic function with changes $o(n^{1/3})$ across single steps in the boxes in question. Indeed choose one start on the moving axis at time $-\lceil(R+2)n\rceil$, rounded to the grid. Both parents of every site in the box are reachable for $0<v<1$ and large $n$. The height there minus the aggregate of the two parental heights is exactly the reward. Bound its absolute value by the larger absolute increment plus $\log2$. The scaled increments vanish uniformly in probability by tightness and continuity on a fixed enlarged compact set. This proves \eqref{Lindeberg}.
+
+\textbf{What fails.} The counterexample on the next page has bounded inputs of equal mean and variance at every site. It preserves the whole shape of the homogeneous law. General local scores also require care on the converse side, since a large cost can be bypassed.
+\clearpage
+
+\section*{An obstruction with bounded rewards}
+
+\noindent\textbf{Proposition (proved).}
+For both aggregations on steps $(0,1),(1,1)$ there are independent, uniformly bounded arrival rewards with smooth densities, all of mean zero and the same strictly positive variance, satisfying \eqref{Lindeberg}, for which
+\[
+                   \frac{G(0,0;n/2,n)-b_n}{n^{1/3}}
+\]
+is not tight along even $n$, for any deterministic $b_n$. The arrays differ from a fixed i.i.d.\ model only at $O(n^{3/4})$ sites, with no change of the limiting shape.
+
+\begin{proof}
+Let $W$ have a symmetric density $g^2$ for a nonnegative smooth function $g$ supported in $[-1/4,1/4]$ with $\int g^2=1$. Independently take $Y$ of one of the two laws
+\[
+ \begin{array}{c|cc|cc}
+       &\multicolumn{2}{c|}{\text{values}}&\multicolumn{2}{c}{\text{probabilities}}\\
+ \text{ordinary}&1&-256&256/257&1/257\\
+ \text{special}&16&-16&1/2&1/2
+ \end{array}
+\]
+and pay $Y+W$, using independent data at all sites. Both $Y$'s have mean zero and second moment $256$. Put $l=2\lfloor n^{3/4}/2\rfloor$. Use the special law just at
+\[
+             1\le t\le l,\qquad |x-t/2|\le 1/2\,.
+\]
+In a coupling with ordinary inputs everywhere, every finite score changes by at most $300l$, since a path pays once per layer. Thus the limiting shape is unchanged, including at nearby velocities. For the ordinary law existence is proved in Section~\ref{sec:pressure}. There is no top atom, and the strict curvature conclusion for this law also follows from the homogeneous theorem below. No curvature result is needed for this example.
+
+Write $F_j=G(j,l;n/2,n)$ for $0\le j\le l$. Then with probability tending to one
+\begin{equation}\tag{A}\label{pincont}
+              \max_j F_j\le F_{l/2}+l/4\,.
+\end{equation}
+Indeed the mean of a score at fixed duration is concave in the integer displacement. Two starts $0,1$ and ordered ends $k,k+1$ give twice the mean at $k$ at least the sum of the means at $k-1,k+1$. Exchange tails at the first meeting of paths to reversed ends, giving an injection preserving total weight also for sums. Reflection about velocity $1/2$ makes the middle mean largest. All these continuations use only ordinary inputs. Changing one layer changes each score by at most $300$, so bounded differences \citep[Theorem 1]{War} and a union bound give an error at most $C(l+1)e^{-c l^2/n}$ in \eqref{pincont}.
+
+Over the first $l$ steps there is a path ending at $l/2$ with score at least $7l/2$ with probability tending to one. At even times use the middle site, and in each intervening odd row take the better of the two special sites by $Y$. These choices are feasible in every two-step interval. The selected odd $Y$ has mean $8$, the even one mean zero and each selected $W$ mean zero. Apply the law of large numbers to the independent two-step rewards.
+
+In contrast, a path using at most $l/16$ special sites earns at most $(5/4+16/16)l$ up to time $l$. There are at most $2^l$ prefixes. Including their continuations, even the logarithm of their summed weights in the sum rule is at most
+\[
+          F_{l/2}+(9/4+\log 2+1/4)l < F_{l/2}+13l/4
+\]
+on \eqref{pincont}. The analogous upper bound for the maximum drops $\log2$. Thus with probability tending to one every maximizer uses more than $l/16$ special sites, and in the sum rule the corresponding paths carry at least $1-e^{-l/4}$ of the partition function.
+
+Increase all special $W$'s by $d_n=n^{-19/48}$ in this same sample. Call the new score $G'$, the original $G$. On the preceding event
+\[
+                    G'-G\ge d_n l/16+\log(1-e^{-l/4})\,.
+\]
+The right side divided by $n^{1/3}$ tends to infinity. Yet the total variation distance of the input laws tends to zero. In fact
+$\|g(\cdot-d_n)-g\|_2\le d_n\|g'\|_2$ by integration. For $k\le2l$ copies the inner product of the two square roots of the product densities is the $k$th power of the one-site inner product in $[0,1]$. Thus their squared distance is at most $k d_n^2\|g'\|_2^2$. Total variation is at most that distance before squaring, by factoring the difference of the densities and using Cauchy--Schwarz. This is $O(n^{-1/48})$. Appending the unchanged independent data and taking scores cannot increase total variation. If the centered and scaled $G$ were tight, so would be $G'$ with the same centering, contradicting the divergent difference in this coupling.
+\end{proof}
+
+\step{Why replacing one input at a time does not give this assertion}
+The proposed theorem gives identical eligibility to the ordinary i.i.d.\ array and the changed array. The former has the limit by the theorem below, and even its first two moments at each input agree with those in the latter. A replacement by Gaussians with matching means and variances would lead to the very same Gaussian array. No estimate which makes the total replacement error vanish from these hypotheses can hold, even allowing separate deterministic centerings and fixed positive height units. The calculation exhibits the reason. Over just $l$ layers the score is sensitive to a simultaneous shift on $O(l)$ sites by order $l$ times that shift. The single-input tail condition gives no control of this cumulative sensitivity. This objection does not rule out replacements with extra control of the spatial distribution of the laws.
+
+\step{Why the converse needs a visible input}
+For a planar network allowing parallel steps, replace every incoming step of the ordinary law at $z$ by two copies. With independent $J_z$ equal to $n$ with probability $1/n$ and $1$ otherwise, give them the scores $\eta_z$ and $\eta_z-J_z$ for maxima. For sums subtract $\log(1+e^{-J_z})$ from both. Aggregation gives exactly the original kernel in both cases. The local vectors are independent over vertices and uniformly negligible in single-site probability. Their tail sum in \eqref{Lindeberg} grows as $n^{2/3}$, although the field converges by the next theorem. Thus a converse for arbitrary local vectors must identify what the update actually measures. An example without parallel edges is the first-passage rule below, where all the choices out of a vertex must be expensive.
+\clearpage
+\noindent\textsc{Homogeneous inputs.} For a fixed law the following statement uses one test at the adverse endpoint. The favorable bound in the first rule is a sufficient restriction. Its sharp replacement is open here.
 
 \medskip
 \begin{principal}
@@ -98,6 +180,7 @@ Use linear interpolation in each physical coordinate on the unit grid. Under the
 \end{principal}
 \clearpage
 
+
 \section*{Why the same test?}
 
 At height scale $u$ the two coordinates of one endpoint range over order $u^2$ stations and $u^3$ times. A single endpoint can spoil continuity on that whole scale. With several choices of first step, all must be bad. This explains the fifth power of the height and why a change of path convention can change the answer for the very same field of costs.
@@ -105,9 +188,7 @@ At height scale $u$ the two coordinates of one endpoint range over order $u^2$ s
 The theorem concerns local uniform convergence on $\{(x,s;y,t)\in\R^4:s<t\}$. The field moves with speed $v$. Interpolate the score first and use zero at unavailable grid entries. For first passage a spatial rotation of the lattice lets us use a positive time component in any fixed direction. The strips in the statement have the two endpoint times as faces. In an open strip every intermediate vertex must be strictly between the faces. The cone in the directed maximum rule is empty if the upper endpoint is infinite or its atom is below the oriented site threshold. It consists of the midpoint alone at criticality. The exact convention is \eqref{badcone}.
 
 \begin{proof}[Proof of the theorem, using the results below]
-For directed steps, suppose first there is local uniform convergence with some centering and units. Fix one start and look at arrivals from row $n$ through row $2n$ within moving distance $n^{2/3}$ of that start. The recursion recovers each arrival reward by subtracting the maximum or logarithmic sum at the two parents from the new score. Thus the largest absolute reward in this set divided by $n^{1/3}$ tends to zero in probability, by the modulus of continuity in the assumed convergence. The centering changes this bound by at most $O(n^{-1/3})$, including the error $\log 2$ in using a maximum. There are at least $c n^{5/3}$ independent trials, giving the stated tail test by taking $n=\lfloor u^3\rfloor$.
-
-Conversely the tail test implies $\E(\eta^-)^p<\infty$ for every $p<5$. Thus the hypotheses of Corollary~\ref{poweriff} hold with $r=6$. This gives the field assertion by Theorem~\ref{powerresult} and the curvature assertion by Proposition~\ref{extendroom}. No separate moment hypothesis on the negative part is needed.
+For directed steps the paid-vertex converse on the first page gives necessity. Conversely the tail test implies $\E(\eta^-)^p<\infty$ for every $p<5$. Thus the hypotheses of Corollary~\ref{poweriff} hold with $r=6$. This gives the field assertion by Theorem~\ref{powerresult} and the curvature assertion by Proposition~\ref{extendroom}. No separate moment hypothesis on the negative part is needed.
 
 
 For first passage use Corollary~\ref{costresult}, since the survival probability of the minimum is the corresponding power of the one-edge survival probability. Even if the tail test fails, that corollary gives tightness at deterministic pairs under tangent centering. Any affine centering giving tightness there must have the same time coefficient, by considering $x=y=0$, and the same spatial coefficient, by taking $y-x=1$. Thus the necessity there applies also to the present formulation.
@@ -151,7 +232,7 @@ Use all lattice neighbors in $\Z^2$ and independent copies of a finite nonnegati
  \vec p_c &\text{if }a>0\,,
  \end{cases}
 \end{equation*}
-where $\vec p_c$ is the critical probability of oriented bond percolation on the square lattice. We study $G$ with costs capped at $B$ (a cap, distinct from the endpoint variable on the first page), ordinarily on an \textbf{open strip}, meaning every vertex except the two ends has time in $(s,t)$. A \textbf{closed strip} permits times in $[s,t]$. For the plane there is no restriction. Vertices may be repeated, and deleting loops cannot decrease the score.
+where $\vec p_c$ is the critical probability of oriented bond percolation on the square lattice. We study $G$ with costs capped at $B$ (a cap, distinct from the endpoint variable in the homogeneous theorem), ordinarily on an \textbf{open strip}, meaning every vertex except the two ends has time in $(s,t)$. A \textbf{closed strip} permits times in $[s,t]$. For the plane there is no restriction. Vertices may be repeated, and deleting loops cannot decrease the score.
 
 \step{Clocks}
 Take independent rate-one Poisson clocks at integer stations. Waiting is free. At a mark of clock $x$ a path can stay at $x$ earning one, or move there from $x-1$ or $x+1$ earning $a$ for a fixed $0\leq a\leq1$. This is the deposition rule. A path can ignore a mark. Reversal of both axes and the paths gives the rule in which the lateral moves leave the marked station. Use the same convention at every mark.
@@ -1976,7 +2057,7 @@ The following estimates hold pathwise.
 \begin{enumerate}
 \item We have $\sum_i X_i\leq 4G^2$, and $|\Delta-l|\leq G$ in the nonzero integrands. Deleting the last indicator in \eqref{X} increases the sum by at most $16p G\tau_*$.
 \item We have $\sum_iY_i\leq1$. If $C_p^B(l-2\tau_*)\leq M_A-4G$ for almost every $l$ in the range in \eqref{Y}, then $\sum_iY_i\geq1-2(p+1)\tau_*/G$.
-\item At a positive integrand for label $J$ in \eqref{X}, or for $J=B$ in \eqref{Y}, take any destination $y$ at cut $i+1$ witnessing $C_i^J(l+2s_J\tau_*)>u$. There are two paths reaching that station and continuing together, of slack at most $4G$ for their respective groups before lag. At lag $l+s_J\tau_*$, through coarse cut $i$ on every fine cut, their prefixes are optimal with opposite labels and each beats every rival prefix to its own station by at least $\tau_*$.
+\item At a positive integrand for label $J$ in \eqref{X}, or for $J=B$ in \eqref{Y}, take any destination $y$ at cut $i+1$ witnessing $C_i^J(l+2s_J\tau_*)>u$. There are two paths reaching that station and continuing together, of slack at most $4G$ for their respective groups before lag. At lag $l+s_J\tau_*$, through coarse cut $i$ on every fine cut, their prefixes are optimal with opposite labels and each beats every prefix from the opposite group to its own station by at least $\tau_*$.
 \end{enumerate}
 Here slack means the best total for the indicated problem minus the path total. A witness in item 3 uses a best prefix to its entrance at cut $i$, a step in $K_i$ and the ordinary continuation, with total above the indicated threshold.
 \end{lemma}
@@ -2468,14 +2549,14 @@ For $h\geq l$, apply the upper estimate in Proposition~\ref{bigbox} at the dyadi
 \begin{equation*}
            z(1+\log(2+h/l+|i|))^{C'}
 \end{equation*}
-at cell index $i$. The exponential estimates sum to the required tail by taking $C'$ large, using the size factor in \eqref{boxfail}. In case 2 the first bound in that proposition involves no rapid error, since its proof uses only \eqref{charge}, so all cells can be included for the upper estimate. For the other estimates there are polynomially many tests. The probabilities can be computed in the full field since the tested scores themselves only use their own intervals. For matrices use concatenation and \eqref{meshnear}, since $u_l\le C u_d$. The error in original units is at most $C(n/d)\Lambda$ with rapid error, negligible compared to $S_l$. All intervals up to $80n$ can use Proposition~\ref{approxcut} with the factor in front of $n/d$ enlarged. Indeed its proof only uses polynomial ranges and the step count, with $d\ge c n^{31/32}$. Use a translated origin for time.
+at cell index $i$. The exponential estimates sum to the required tail by taking $C'$ large, using the size factor in \eqref{boxfail}. In case 2 the first bound in that proposition involves no rapid error, since its proof uses only \eqref{charge}, so all cells can be included for the upper estimate. For the other estimates there are polynomially many tests. The probabilities can be computed in the full field since the tested scores themselves only use their own intervals. For matrices use concatenation and \eqref{meshnear}, since $u_l\le C u_d$. The error in original units is at most $C(n/d)\Lambda$ with rapid error, negligible compared to $S_l$. All intervals up to $80n$ can use Proposition~\ref{approxcut} with the factor in front of $n/d$ enlarged. Indeed its proof only uses polynomial ranges and the step count, with $d\ge c n^{31/32}$. Use a translated origin for time and allow twice the spatial range for intermediate stations by the same proof. The supplementary clock moves have score below $-n^{10}$ in original units on these tests, enough even after adding $D|x|$ in the scaled units, since the range is polynomial of order at most $n^5$.
 
-For $h<l$ use \eqref{charge} at $h$ with the same logarithmic factor over cells of width $W_h$ and parameter $z(l/h)^{\kappa/4}$, where $\kappa$ is from \eqref{pastpower} applied on this polynomial range. This allows each cell of width $W_l$ to require $O(l/h)$ tests. In particular the resulting upper bound on the score plus $D|x|$ is
+If $h/l$ is below a sufficiently small fixed constant, then $D a_l/a_h$ is less than the coefficient of the penalty in \eqref{charge}, by \eqref{pastpower}. In this range use \eqref{charge} at $h$ with the same logarithmic factor over cells of width $W_h$ and parameter $z(l/h)^{\kappa/4}$, where $\kappa$ is from \eqref{pastpower} applied on this polynomial range. This allows each cell of width $W_l$ to require $O(l/h)$ tests. In particular the resulting upper bound on the score plus $D|x|$ is
 \begin{equation*}
           C A(y) (l/h)^{\kappa/4}
                           (S_h/S_l+W_h/W_l)\le C' A(y)(h/l)^{\kappa/2}\,.
 \end{equation*}
-Here one uses the displacement penalty, since $a_l/a_h$ is bounded. More explicitly for a piece of negative score whose displacement is large, to bound $R+D|x|$ directly by this argument requires $D a_l/a_h$ less than the coefficient of the penalty in \eqref{charge}. This holds for $h/l$ sufficiently small by \eqref{pastpower}. At larger ratios use the upper test at size one in $l$ units. This proves \eqref{shellupper} since $F_l^*\ge0$. For \eqref{shelllower} when $h<l$ one must have $h/l\ge1/32$ and the test at size one applies.
+At the remaining ratios $h/l<1$ use the upper test at size one in $l$ units with slopes $\pm D$, using that $j F_l^*(\pm D)$ is bounded and $h/l$ is bounded below.  This proves \eqref{shellupper} since $F_l^*\ge0$. For \eqref{shelllower} when $h<l$ one must have $h/l\ge1/32$ and the test at size one applies.
 
 
 \step{A flexible connection}
@@ -2862,11 +2943,11 @@ The length of the active interval is the smaller gain at $b'$. On this interval 
 
 \subsection{Locating the point}
 
-First let $T$ be retained and take $N=64 T$, $W_T\le x\le2W_T$. There is $c>0$ uniform in this interval such that
+First let $T=2^k$ be retained with $k\ge3 k_0$ and take $N=64 T$, $W_T\le x\le2W_T$. There is $c>0$ uniform in this interval such that
 \begin{equation}\label{meetprob}
             \PP\{p\text{ exists and }T^{1/6}\le t_p\le33 T\}\ge c
 \end{equation}
-at large $T$. Indeed use the single box of Section~\ref{sec:meeting} with $z=(0,32T)$, $a=r=T$. Take paths staying in bounded moving range with bounded slack and the required connections, in $T$ units, \emph{without} imposing the prefix disjointness condition. This is possible with probability at least $3/4$ for a sufficiently large constant $C_0$. For example take free optimizers. Use \eqref{charge} at $N$ and \eqref{pointtail} at the contact trial to bound their ranges, all upper scores and hence absolute scores of pieces, using the fixed ratio of the two sizes. For the connections use Lemma~\ref{allcuts} at $T$. The same high piece change with input error $1/8$ forces a meeting in the band of every pair of optimizers after the change. In fact the comparison proving this conclusion uses no assumption on the two prefixes being disjoint. The output density bound gives a fixed positive probability of a common point by $33T$ under the original law.
+at large $T$. Indeed use the single box of Section~\ref{sec:meeting} with $z=(0,32T)$, $a=r=T$. Take paths staying in bounded moving range with bounded slack and the required connections, in $T$ units, \emph{without} imposing the prefix disjointness condition. For the high piece construction one can use $L_0$ dyadic comparable to $T^{3/4}$, testing also the marks retained with half the penalty. Thus $L_0\ge 2^{2k_0}$ and \eqref{between} supplies the earlier radius. This is possible with probability at least $3/4$ for a sufficiently large constant $C_0$. For example take free optimizers. Use \eqref{charge} at $N$ and \eqref{pointtail} at the contact trial to bound their ranges, all upper scores and hence absolute scores of pieces, using the fixed ratio of the two sizes. For the connections use Lemma~\ref{allcuts} at $T$. The same high piece change with input error $1/8$ forces a meeting in the band of every pair of optimizers after the change. In fact the comparison proving this conclusion uses no assumption on the two prefixes being disjoint. The output density bound gives a fixed positive probability of a common point by $33T$ under the original law.
 
 
 The two energies are at most $C T$ with rapid error by \eqref{wordpoints}. A meeting by $T^{1/6}$ would require one displacement at least $W_T/2$ by that time, hence energy at least $c W_T^2/T^{1/6}\ge c' T^{1+1/5-1/6}$ by \eqref{globalfifth}. This proves \eqref{meetprob}.
@@ -2896,7 +2977,7 @@ Take $\tau=T^{-C_3\delta}$ with $C_3>4 C_2+4$. Multiply the conditional bounds b
 at large $T$. The constants in the error and the threshold on $T$ may depend on $\delta$, but $C_3$ does not.
 
 \begin{proof}[Proof of Proposition~\ref{Wpoisson}]
-Apply \eqref{pointgain} with $X=2W_T$ and \eqref{masslower}, bounding its left side by $C S_N^2\le C' S_T^2$ from the free tails. We have proved $W_T\le C T^{2 C_3\delta} S_T^2$ at every large retained $T$. To pass to arbitrary $t$, fix $\lambda>0$ small and choose a retained $T$ in $[t,t^{1+\lambda}]$. This uses the same density argument as for $\D_N$ with fixed retention parameters depending on $\lambda$. Thus $W_t\le C W_T$ and $S_T\le C t^\lambda S_t$. Choose $\lambda,\delta>0$ with $2\lambda+2(1+\lambda)C_3\delta<\epsilon$. This proves the assertion.
+Apply \eqref{pointgain} with $X=2W_T$ and \eqref{masslower}, bounding its left side by $C S_N^2\le C' S_T^2$ from the free tails. We have proved $W_T\le C T^{2 C_3\delta} S_T^2$ at every large retained $T$ with this index margin. To pass to arbitrary $t$, fix $\lambda>0$ small and choose a retained $T$ in $[t,t^{1+\lambda}]$. This uses the same density argument as for $\D_N$ with fixed retention parameters depending on $\lambda$, starting the index interval below $\frac14\log_2 t$. Thus $W_t\le C W_T$ and $S_T\le C t^\lambda S_t$. Choose $\lambda,\delta>0$ with $2\lambda+2(1+\lambda)C_3\delta<\epsilon$. This proves the assertion.
 \end{proof}
 
 Together with Proposition~\ref{upperR}, the result is now common to all the rules. For every $\epsilon>0$,

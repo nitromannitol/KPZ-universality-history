@@ -90,7 +90,7 @@ The following estimates hold pathwise.
 \begin{enumerate}
 \item We have $\sum_i X_i\leq 4G^2$, and $|\Delta-l|\leq G$ in the nonzero integrands. Deleting the last indicator in \eqref{X} increases the sum by at most $16p G\tau_*$.
 \item We have $\sum_iY_i\leq1$. If $C_p^B(l-2\tau_*)\leq M_A-4G$ for almost every $l$ in the range in \eqref{Y}, then $\sum_iY_i\geq1-2(p+1)\tau_*/G$.
-\item At a positive integrand for label $J$ in \eqref{X}, or for $J=B$ in \eqref{Y}, take any destination $y$ at cut $i+1$ witnessing $C_i^J(l+2s_J\tau_*)>u$. There are two paths reaching that station and continuing together, of slack at most $4G$ for their respective groups before lag. At lag $l+s_J\tau_*$, through coarse cut $i$ on every fine cut, their prefixes are optimal with opposite labels and each beats every rival prefix to its own station by at least $\tau_*$.
+\item At a positive integrand for label $J$ in \eqref{X}, or for $J=B$ in \eqref{Y}, take any destination $y$ at cut $i+1$ witnessing $C_i^J(l+2s_J\tau_*)>u$. There are two paths reaching that station and continuing together, of slack at most $4G$ for their respective groups before lag. At lag $l+s_J\tau_*$, through coarse cut $i$ on every fine cut, their prefixes are optimal with opposite labels and each beats every prefix from the opposite group to its own station by at least $\tau_*$.
 \end{enumerate}
 Here slack means the best total for the indicated problem minus the path total. A witness in item 3 uses a best prefix to its entrance at cut $i$, a step in $K_i$ and the ordinary continuation, with total above the indicated threshold.
 \end{lemma}

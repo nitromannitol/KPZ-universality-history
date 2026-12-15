@@ -53,11 +53,11 @@ The length of the active interval is the smaller gain at $b'$. On this interval 
 
 \subsection{Locating the point}
 
-First let $T$ be retained and take $N=64 T$, $W_T\le x\le2W_T$. There is $c>0$ uniform in this interval such that
+First let $T=2^k$ be retained with $k\ge3 k_0$ and take $N=64 T$, $W_T\le x\le2W_T$. There is $c>0$ uniform in this interval such that
 \begin{equation}\label{meetprob}
             \PP\{p\text{ exists and }T^{1/6}\le t_p\le33 T\}\ge c
 \end{equation}
-at large $T$. Indeed use the single box of Section~\ref{sec:meeting} with $z=(0,32T)$, $a=r=T$. Take paths staying in bounded moving range with bounded slack and the required connections, in $T$ units, \emph{without} imposing the prefix disjointness condition. This is possible with probability at least $3/4$ for a sufficiently large constant $C_0$. For example take free optimizers. Use \eqref{charge} at $N$ and \eqref{pointtail} at the contact trial to bound their ranges, all upper scores and hence absolute scores of pieces, using the fixed ratio of the two sizes. For the connections use Lemma~\ref{allcuts} at $T$. The same high piece change with input error $1/8$ forces a meeting in the band of every pair of optimizers after the change. In fact the comparison proving this conclusion uses no assumption on the two prefixes being disjoint. The output density bound gives a fixed positive probability of a common point by $33T$ under the original law.
+at large $T$. Indeed use the single box of Section~\ref{sec:meeting} with $z=(0,32T)$, $a=r=T$. Take paths staying in bounded moving range with bounded slack and the required connections, in $T$ units, \emph{without} imposing the prefix disjointness condition. For the high piece construction one can use $L_0$ dyadic comparable to $T^{3/4}$, testing also the marks retained with half the penalty. Thus $L_0\ge 2^{2k_0}$ and \eqref{between} supplies the earlier radius. This is possible with probability at least $3/4$ for a sufficiently large constant $C_0$. For example take free optimizers. Use \eqref{charge} at $N$ and \eqref{pointtail} at the contact trial to bound their ranges, all upper scores and hence absolute scores of pieces, using the fixed ratio of the two sizes. For the connections use Lemma~\ref{allcuts} at $T$. The same high piece change with input error $1/8$ forces a meeting in the band of every pair of optimizers after the change. In fact the comparison proving this conclusion uses no assumption on the two prefixes being disjoint. The output density bound gives a fixed positive probability of a common point by $33T$ under the original law.
 
 
 The two energies are at most $C T$ with rapid error by \eqref{wordpoints}. A meeting by $T^{1/6}$ would require one displacement at least $W_T/2$ by that time, hence energy at least $c W_T^2/T^{1/6}\ge c' T^{1+1/5-1/6}$ by \eqref{globalfifth}. This proves \eqref{meetprob}.
@@ -87,7 +87,7 @@ Take $\tau=T^{-C_3\delta}$ with $C_3>4 C_2+4$. Multiply the conditional bounds b
 at large $T$. The constants in the error and the threshold on $T$ may depend on $\delta$, but $C_3$ does not.
 
 \begin{proof}[Proof of Proposition~\ref{Wpoisson}]
-Apply \eqref{pointgain} with $X=2W_T$ and \eqref{masslower}, bounding its left side by $C S_N^2\le C' S_T^2$ from the free tails. We have proved $W_T\le C T^{2 C_3\delta} S_T^2$ at every large retained $T$. To pass to arbitrary $t$, fix $\lambda>0$ small and choose a retained $T$ in $[t,t^{1+\lambda}]$. This uses the same density argument as for $\D_N$ with fixed retention parameters depending on $\lambda$. Thus $W_t\le C W_T$ and $S_T\le C t^\lambda S_t$. Choose $\lambda,\delta>0$ with $2\lambda+2(1+\lambda)C_3\delta<\epsilon$. This proves the assertion.
+Apply \eqref{pointgain} with $X=2W_T$ and \eqref{masslower}, bounding its left side by $C S_N^2\le C' S_T^2$ from the free tails. We have proved $W_T\le C T^{2 C_3\delta} S_T^2$ at every large retained $T$ with this index margin. To pass to arbitrary $t$, fix $\lambda>0$ small and choose a retained $T$ in $[t,t^{1+\lambda}]$. This uses the same density argument as for $\D_N$ with fixed retention parameters depending on $\lambda$, starting the index interval below $\frac14\log_2 t$. Thus $W_t\le C W_T$ and $S_T\le C t^\lambda S_t$. Choose $\lambda,\delta>0$ with $2\lambda+2(1+\lambda)C_3\delta<\epsilon$. This proves the assertion.
 \end{proof}
 
 Together with Proposition~\ref{upperR}, the result is now common to all the rules. For every $\epsilon>0$,

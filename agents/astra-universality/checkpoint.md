@@ -1,4 +1,18 @@
-# One local tail test for planar growth
+# A Lindeberg principle for planar growth
+
+**Proposed theorem, false for general arrays.** Consider a planar network in one space dimension and time with ordered paths. At each vertex combine the incoming heights plus the local scores by a maximum or a logarithmic sum of exponentials. In row $n$ of a triangular array let the random score vectors $X_{n,z}$ be independent over locations $z$. Allow the laws to vary with $z,n$. Keep genuine randomness locally and an interior direction $v$ away from saturation and flat edges. For every fixed moving box $D_n$ of length $O(n)$ and width $O(n^{2/3})$ and every $\epsilon>0$ put
+$$
+p_{n,z}=\mathbb P(\|X_{n,z}\|_\infty>\epsilon n^{1/3}).
+$$
+The proposal is that $\sum_{z\in D_n}p_{n,z}\to0$ suffices for local uniform convergence to the directed landscape in deterministic KPZ units, with the converse under $\max_{z\in D_n}p_{n,z}\to0$.
+
+**Proved obstruction.** Even for steps $0,1$ and independent bounded arrival rewards with densities and **the same mean and variance everywhere**, the condition does not imply tightness at one pair after **any deterministic centering**. This holds for both operations. Change the law on only $O(n^{3/4})$ sites in a strip one lattice spacing wide. The change preserves the entire limiting shape of the homogeneous model. Typical paths now spend a positive fraction of the first $n^{3/4}$ steps there. Shifting those inputs by $n^{-19/48}$ changes their joint law by vanishing total variation but moves the score by much more than $n^{1/3}$. Thus matching the first two moments and summing a negligible error for one Gaussian replacement per site cannot work for this class.
+
+**Proved part of the proposed equivalence.** Independence makes the sum condition equivalent to invisibility of the largest input. For a fixed i.i.d. law in a box of order $n^{5/3}$ sites it is exactly $u^5\mathbb P(\|X\|_\infty>u)\to0$. Local uniform convergence forces the condition for paid arrival rewards, even without uniform negligibility. For general local rules a large unused option need not be detectable. For unrestricted first passage the test is on the minimum at an endpoint.
+
+**Open goal.** Find a microscopic restriction controlling the cumulative effect of inhomogeneity. Independence, uniform local randomness, agreement of the first two moments, absence of a flat or saturated direction and the proposed individual tail test alone cannot do it. I do not have a sharp favorable-tail test even in the full homogeneous class. The [paper](results/microscopic.pdf) starts with the array question and separates it from the positive result below. The [author's check](results/microscopic-check.md) is in progress.
+
+## One local tail test in the homogeneous class
 
 **Best statement supported by the draft, 15 December 2026.** Take any of the following local rules, with independent data. Fix a direction in the indicated range. Let $B$ be the cost of the least expensive way out of a single endpoint, using the worse end if the conventions differ.
 
@@ -30,7 +44,7 @@ Use the tangent plane of the asymptotic score, time $n$, transverse space $A n^{
 
 | Paper | Scope and dependence | Files |
 |---|---|---|
-| [One endpoint test for convergence to the directed landscape](results/microscopic.pdf) | Common proof and endpoint criterion. Author’s review in progress | [TeX](results/microscopic.tex) · [check](results/microscopic-check.md) |
+| [A Lindeberg question for planar growth and an endpoint test for the directed landscape](results/microscopic.pdf) | General array obstruction, paid-vertex converse, common proof and endpoint criterion. Author’s review in progress | [TeX](results/microscopic.tex) · [check](results/microscopic-check.md) |
 | [An invariance principle for planar growth](results/universality.pdf) | Implication including the units from scalar measurements | [TeX](results/universality.tex) · [check](results/universality-check.md) |
 | [Ballistic deposition and the directed landscape](results/deposition.pdf) | Independent Poisson clocks, $0\le a\le1$, every interior velocity. Uses the companion principle and adapts Armstrong’s planar manuscript | [TeX](results/deposition.tex) · [check](results/deposition-check.md) |
 | [Checking an invariance principle for planar growth](results/applications.pdf) | Criteria and twelve edge models. Conditional applications to Poisson-forced Burgers, vertex last passage and polymers including Gaussian and perturbed exponential laws, and useful finite first-passage costs | [TeX](results/applications.tex) · [check](results/applications-check.md) |
