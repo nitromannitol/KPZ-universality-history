@@ -131,3 +131,36 @@ for large $T$, since $(J/k)^2u^{-5}\leq C_b u^{-2}$. Sum using $k\geq c_b\sqrt{J
 The cells of a path in the slab are covered by a walk of length at most $C(1+\diam/W)$ from the given cell. Use \eqref{walk} for dyadic lengths from $\lceil z\rceil$ upwards, with $b$ small compared with the diameter coefficient. The restored error is bounded by $C b a(z+1+\diam/W)$ simultaneously for all paths. Absorb it in the charged bound, proving the lemma.
 \end{proof}
 
+
+\subsection{Repeating the bound for the pressure}
+We record a version that also permits a tilt and a change in the upper cutoff.
+
+\begin{lemma}\label{repeat}
+Take slabs of $T$ steps, integer cell width $w$, height $s\geq T^\gamma$ with fixed $\gamma>0$, and bounded moving speed $v'$. Use a ceiling $a'$ on $\eta$. Suppose the sum of ceiling excesses per cell divided by $s$ satisfies \eqref{walk} with $e'_T(b)$ bounded for each $b$ and all sufficiently large $T$ depending on $b$. For each initial cell $i$ take the supremum $Y_i$ of the following over initial sites in that cell and all endpoints on the other face,
+\begin{equation*}
+ \agg_{\pi}\left\{K^{a'}(\pi)+s z\,\Delta/w+s d\,\diam(\pi)/w\right\}/s\,.
+\end{equation*}
+Here $K^{a'}(\pi)$ is the additive centered score with the ceiling, and $\Delta,\diam$ use speed $v'$. Suppose $d,\theta>0$, $z\in\R$ are fixed and $\sup_i\E e^{\theta Y_i}\leq L$. The supremum includes all lattice translates of the slabs and cells. Then for all sufficiently large $T$,
+\begin{equation}\label{repeatbd}
+ \frac T s\left(P(m+sz/w)-P(m)-v'sz/w\right)
+ \leq\frac1\theta\log\left(2 L\sum_{j\in\Z}e^{-\theta d(|j|-1)_+/2}\right)
+      +\frac{C\log(2+w)}s\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $n$ consecutive slabs from one start. Put $J_0=\sum\diam(\pi_i)/w$ over the pieces. Cells visited are covered by a walk of length at most $C(n+J_0)$, by traversing each interval of spatial cells and returning to the exit before changing layers. A bounded shift from one slab to the next can be allowed here if cells are placed by rounding. Use \eqref{walk} at dyadic lengths beginning at $n$. With probability tending to one as $n\to\infty$, the restoration costs at most $s(\eps n+dJ_0/2)$ for each $\eps>0$ and all sufficiently large $T$ depending on $\eps,d$. For given cut cells $(i_0,\ldots,i_n)$ the remaining upper bound in units $s$ is
+\begin{equation*}
+ \eps n+\sum_{r=0}^{n-1}(Y_{r,i_r}-d(|i_{r+1}-i_r|-1)_+/2)
+\end{equation*}
+before counting sites, with $Y_{r,i}$ the variables in slab $r$. Exponentiate at $\theta$ and sum over cell lists. Independence gives the product in \eqref{repeatbd} without the factor two, to the power $n$, times $e^{\theta\eps n}$. The sum includes the final cell. Since $s\geq\theta$, it also bounds the $\theta/s$ power of the sum of the original exponentials, after including at most $(1+w)^n$ choices of sites. Markov's inequality and the free lower bound following \eqref{count} prove \eqref{repeatbd} with $\eps=(\log 2)/(2\theta)$, using the other half of the slack to make the error decay in $n$.
+\end{proof}
+
+Apply this lemma with $s=a$, $w=W$, $a'=a$, $v'=\rho$, $|z|\leq\delta/4$ and $d=\delta/4$ from Lemma~\ref{upper}, taking $\theta$ small and $L$ a fixed constant. Since $q\geq0$, using both signs gives
+\begin{equation}\label{pbd}
+ |Tv-c_T|\leq C W\,,\qquad T\big(q(\delta a/(4W))+q(-\delta a/(4W))\big)\leq C a\,.
+\end{equation}
+All preceding diameter estimates therefore hold with $v$ in place of $\rho$, by changing constants. In particular $|c_h-vh|\leq CW$ for $h\leq T$. Under \eqref{sym}, decrease $\delta$ using $W\geq ca$ if needed. Then
+\begin{equation}\label{pressurewidth}
+ W\geq c\sqrt{T a}\,.
+\end{equation}
+
