@@ -48,7 +48,7 @@ The proof first bounds the fluctuations of the time needed to reach a prescribed
 \tableofcontents
 
 \subsection{The two orientations and probability conventions}
-The transposed rule $F_i^*$ at a mark of clock $i$ allows a stay as before and allows a move \emph{from} $i$ to a neighbor for reward $a$. Thus $F_i^*g$ replaces $g_i$ by $g_i+1$ and $g_{i\pm1}$ by $\max(g_{i\pm1},g_i+a)$ using the old $g_i$. Write $\BK$ for this score. The rule reverses time since
+The transposed rule $F_i^*$ at a mark of clock $i$ allows a stay as before and allows a move from $i$ to a neighbor for reward $a$. Thus $F_i^*g$ replaces $g_i$ by $g_i+1$ and $g_{i\pm1}$ by $\max(g_{i\pm1},g_i+a)$ using the old $g_i$. Write $\BK$ for this score. The rule reverses time since
 \begin{equation}\label{adjoint}
  \max_j\{(F_i h)_j+g_j\}=\max_j\{h_j+(F_i^*g)_j\}\,.
 \end{equation}

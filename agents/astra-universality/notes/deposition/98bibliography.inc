@@ -23,6 +23,12 @@ G.~Last and M.~Penrose. \emph{Lectures on the Poisson Process}.
 \href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Version of 21 August 2017}.
 \bibitem[Lindvall(1999)]{Lin}
 T.~Lindvall. On Strassen's theorem on stochastic domination. \href{https://doi.org/10.1214/ECP.v4-1005}{\emph{Electron. Commun. Probab.} 4}, 51--59, 1999.
+\bibitem[Lototsky(2026)]{Lot}
+S.~Lototsky. \emph{Summary of convergence for probability measures}.
+\href{https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2026/05/WeakConvergence.pdf}{USC notes}, 15 May 2026.
+\bibitem[MIT(n.d.)]{AA}
+MIT. \emph{Ascoli--Arzel\`a theorem}.
+\href{https://math.mit.edu/~rbm/18.100B/Ascoli-Arzela.pdf}{18.100B notes}.
 \bibitem[Planar growth project(2026a)]{CLT}
 Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026b)]{Uref}
