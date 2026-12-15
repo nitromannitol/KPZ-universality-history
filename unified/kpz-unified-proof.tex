@@ -38301,6 +38301,35 @@ so its mixed maximum cannot increase. Only the child at the
 label boundary can cause loss, at most the absolute change
 of its terminal price.
 
+In both experiments exactly one deleted reward is relevant
+at a contact. Set $s=r+1$. For two groups inspect $1|2$.
+For three groups if $Q_s=1$ there is no test. If $Q_s=0$
+with 1 winning, use its old score for $M_s$ and inspect
+$2|3$. For 3 winning use its shifted score and inspect $1|2$.
+Missing contacts give zero. At the indicated common child $j$
+take the losing incoming edge at the old price from the left,
+shifted from the right. Its reward $\xi$ at $j$ or $j+a$
+is the first or last deleted on row $s$ since the child
+inherits the winning label. Write $L^\circ$ for this offer
+less $\xi$. Then respectively
+\begin{equation}\label{tails:singledelete}
+ D_r(u)=(\xi-b)_+,\qquad B_r=\ind_{\{\xi>b\}},
+ \qquad b=M_s-L^\circ .
+\end{equation}
+Indeed the two-group joint sweep just drops this offer.
+For three groups with 1 winning, at $1|2$ both prices
+in its comparison are old. At $2|3$ if 3 wins the edge,
+the omitted old 2 must beat 1 to change the bit. If 2 wins
+the edge, the omitted shifted 3 must beat 1, and then shifted
+2 at this child beats 3. Exchange sides for the other case.
+In each test $\xi$ has the original law independently of
+selection and threshold. Fix the updated prefix through $r$,
+labels, edge noises and rows after $s$. For either proposed
+winning side the joint comparison skips its candidate deleted
+block, so expose just the other rewards of row $s$. This
+permits integrating the positive part or taking the strict
+tail even with atoms, off the same null sets of offsets.
+
 For the identity subtract the common all-old maximum in
 each sweep. The expected change up to the mixed state is
 the integral of $p_2\,dF_2$ on the full sweep, with $p_2$
@@ -38364,6 +38393,88 @@ term in expectation, independent of $y$. Integrating costs
 $O(S^2 S^{-\kappa\delta})$ by the moment of order $2+\kappa$
 in \eqref{tails:slowmoment}, with an exponentially small
 additional error for polymers.
+
+The saving extends to the future except for $\xi$ itself.
+On each original row $s\le Cd$ test at most $S^\delta$ sites
+chosen from $\mathcal F_t$ and rows strictly after $s$ for
+any deterministic $0\le t=t(s)<s$. Count losses for $t\le r<s$.
+For $r=s-1$ exclude the deleted site from the test.
+Indeed loss is bounded by the positive part of the deleted
+price minus the retained one, since the retained edge won
+before prices. A large retained reward only decreases this
+bound. Its first moment on the test event is at most
+$C S^\delta F_+(S^{1-\epsilon})$ by independence on row $s$
+and the bounded first moment of the open price difference.
+
+For earlier losses put $H=\lceil S^{1+\alpha}\rceil$ with
+small fixed $\alpha>0$. We can omit gaps $y-x\le 2H$.
+Indeed $\phi_d(4c)\lesssim1$ before \eqref{tails:recordprice}
+and Theorem~\ref{tails:direction} give
+$W/S\gtrsim(d/S)^{1/p_0}\gtrsim S^{1/(2p_0)}$
+by \eqref{tails:finitebias}. For dyadic
+$j\asymp d S^{-\alpha}$ we have $w_j\gtrsim W S^{-2\alpha}$
+by the width comparison used in \eqref{tails:hole}, so
+$\E|X(2H+1)|\lesssim s_j\lesssim S^{1-\alpha/32}$
+for $\alpha$ small. Interpolate with \eqref{tails:slowmoment}
+and telescope the variances. For larger gaps replace $t$ by
+$\max(t,H)$ since no contact is possible earlier.
+
+Write $M_i^0$ for the all-old value at a cut and $Z_i=M_i-M_i^0$.
+For a selected site on row $s$ write $E$ for its exceedance.
+When $t<s-1$,
+\[
+ \E\left[\ind_E\sum_{t\le r<s-1}D_r(u)\right]
+       =\E[\ind_E(Z_t-Z_{s-1})].
+\]
+Indeed the all-old terms agree in conditional mean given
+$\mathcal F_t$ and the original rows from $s$ on. At either
+cut $i$ replace the selected reward by an independent copy.
+The resulting array has ordinary law, independently of the
+removed value. The column noises have their ordinary law
+given the cut data.
+
+We detail why $Z_i$ in this comparison costs $o(S)$ by a
+power, even with the selected reward restored up to
+$S^{1+\beta}$ for sufficiently small $\beta>0$. Use the bounds
+$A,B$ from the spatial restriction in
+Proposition~\ref{tails:timerestrict} on the array with the copy.
+Except with probability $O(S^{-c})$ they are below $S^{\alpha/4}$
+and the copy has magnitude below $S$. For $|u|\le S^{1+\delta}$
+and $\beta,\delta<\alpha/4$, the upper charge and lower anchors
+then confine both winning columns to distance $O(W S^{\alpha/4})$
+from the moving center. On rows $i-H$ through $i$
+in this enlarged window, all straight segments of length
+at most $H$ have centered sums about their means bounded by
+$S^{1-c'}$ outside probability $O(S^{-c})$. Indeed there are
+$O(H W S^{\alpha/4})$ sites. Truncate at $S^{1-2c'}$ using
+$p,q>4$, then use Bernstein with small $c'>0$. Include the
+column noises in the bound by their tails.
+
+Prefixes to a winning column ending in $H$ identical steps
+lose $cH$ by the strict axis deficit, using the prefix bound
+at $i-H$ and the terminal bound at $i$. Moving the start of
+the run costs $O(SH/W)=o(H)$ in the charge. Discard these
+prefixes, with exponentially small error for polymers.
+A remaining prefix can end one column to either side by
+changing the last step of the required type and translating
+the final straight run. This costs $O(S^{1-c'})$ including
+$O(\log H)$ for multiplicity. To compare a shifted winner at
+$j$ with the old sweep use $j+1$. Conversely an old winner
+at $j$ needs only its better child, up to $\log 2$. If $j$
+is shifted it still accesses child $j+1$, and $j-1$ in
+either regime accesses child $j$. The extra reward on row
+$i<s$ obeys the same bound. Thus $|Z_i|\lesssim S^{1-c'}$.
+
+On failure use the maximum gradient with the copy, of first
+norm $O(d^{1/p_*})$, plus twice the change at the site.
+Choose $\beta$ smaller than the failure exponent, which only
+uses $\alpha$. Above $S^{1+\beta}$ use the same crude bound
+and \eqref{tails:selectedcell}. Hence for some $\nu>0$,
+\[
+ \E[\ind_E |Z_i|]\lesssim S^{1-\nu}
+ \left(F_+(S^{1-\epsilon})+1/(dW)\right).
+\]
+Sum as before with $2\delta+129\epsilon<\nu$.
 
 \subsection{A logarithmic pressure bound and the size of slow sets}
 
@@ -38670,6 +38781,71 @@ $\pm A$ to bound the spread of subgradients. This proves the
 claims. For prices on intervals a mesh $R^{-3}$ suffices
 after decreasing the margin since the statistic is
 $2R^2$-Lipschitz.
+
+\paragraph{Two bridges in one array.}\label{tails:meetprice}
+One can remove even the tilt and the mean optimization.
+Set $\rho=(q-5)/(q-2)$, $T=R^3$, $i=\lfloor Tv\rfloor$,
+$h=\lfloor R^2/\log R\rfloor$. Take the defect at dyadic $R$
+\[
+ B_R=G(0,i)+G(h,i+h)-G(0,i+h)-G(h,i)
+\]
+between rows zero and $T$ in a single array. For maxima
+this is the minimum total loss needed to make the direct
+bridges meet. For polymers $e^{-B_R}$ is their conditional
+meeting probability under independent sampling. Both follow
+by swapping tails at first meeting, since the crossed paths
+must meet. Endpoint payments cancel.
+Regularity is equivalent to either eventual test
+\begin{equation}\label{tails:meettest}
+ \begin{array}{ll}
+ \Prob(B_R\le R)\ge R^{-b},& 0<b<2(q-1)\rho,\\
+ \Prob(B_R\le R)\ge \exp(-R^b),&0<b<2\rho-\tau
+      \quad\text{with rewards capped at } R^{1-\rho+\tau},
+ \end{array}
+\end{equation}
+for some indicated $b$, with any fixed $0<\tau\le\rho$
+in the second test. At regular pairs both probabilities tend
+to one by Theorem~\ref{tails:opensites}, since all four scaled
+endpoints coalesce in pairs. For caps the supporting tilts at $v$ converge by shape convergence
+and differentiability.
+
+Otherwise take a subsequence with $S=S(T)\le R^{1-\rho+o(1)}$
+by monotonicity and Theorem~\ref{tails:single}. Put $W=W_T$,
+$J=h/W\gtrsim h/S^2$. Then $|i-c_T|\lesssim W\log^2 T=o(h)$
+by the displacement bound in Proposition~\ref{tails:spectrum}.
+In each outer quarter of $[0,h]$, staying $h/16$ from the
+ends, try $\asymp J$ direct links of displacement $c_T$ in
+disjoint tubes of width $CW$. Each beats $-CS$ in the old
+centering with fixed positive probability, also with the cap,
+by the tube test above. Failure on either side costs $O(e^{-cJ})$.
+Two successes give a subrectangle of the original rectangle,
+so its defect is a lower bound by additivity and crossing.
+Its crossed links have moving diameter at least $ch$.
+It suffices to bound all such scores by $-c'JS$, since
+$JS\gtrsim h/S\gg R$.
+
+Clip first at $DS$ with $D$ large. For dyadic diameters
+$kW$, $k\gtrsim J$, use the exponential penalty of
+\eqref{pc:envelope} as after \eqref{tails:volbasic}, with a
+polynomial union over starts. All restorations in this band
+use a common tube of $O(kTW)$ sites. In $S$ units their
+total mean is $O(k/D)$ by \eqref{tails:volbasic}. With cap
+$U=R^{1-\rho+\tau}\gg S$ use exponential Markov at $S/U$,
+since each excess is at most $U/S$. The probability of using up
+half the penalty is $O(\exp(-ckS/U))$. Without the cap
+discard any reward above $\epsilon kS$, at cost
+$O_\epsilon(kTW(kS)^{-q})$. For the truncated excesses the
+sum of second moments is $O(k\log k)$ by \eqref{tails:volbasic}.
+At parameter $A\log k/k$ the centered log moment is then
+$O_A(k^{-1+A\epsilon}\log^3 k)$ by Taylor's formula.
+Take $A$ large then $\epsilon<1/(2A)$. This costs any prescribed
+inverse power of $k$. Summing the bands, the exceptional
+probabilities in the two tests are at most, respectively,
+\[
+ O_N(J^{-N})+O(Th(JS)^{-q})\le R^{-2(q-1)\rho+o(1)},
+ \qquad O(e^{-c JS/U})\le\exp(-R^{2\rho-\tau-o(1)})
+\]
+for large $N$.
 
 \paragraph{Changing the law at a single tilt.}
 At either temperature let $\Delta P(R,p)$ be the pressure
