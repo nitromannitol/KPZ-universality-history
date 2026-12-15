@@ -9,7 +9,15 @@ upper limiting exponential tails suffice. More importantly, for
 logarithmic sums we have to exclude a large \emph{aggregate} of
 disjoint pairs at the original lattice scale. An estimate just for
 maximizing cut positions would not suffice to compare ratios of
-partition functions.
+partition functions. For comparison, see
+\citet[revision \texttt{dac66ce}, \texttt{tails:pressureflags},
+\texttt{tails:relinterval} and \texttt{tails:flagbridge}]{Unew}
+for a common visit under positive limiting upper-tail intensities
+at the selected scales. Its proof uses high individual sites
+in the comparison interval. At the quadratic contacts here,
+$n^{5/3}\PP(\eta>c n^{1/3})\to0$ at every fixed $c>0$. We use
+gains on entire subintervals and prove a cost for disjointness,
+without specifying a single site shared by every near path.
 
 Take a deterministic interval of $n$ rows, and put
 $h=n^{1/3}$, $w=n^{2/3}$. Use moving positions about a fixed

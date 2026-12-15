@@ -123,7 +123,7 @@ both axes for the other orientation.
 
 \begin{corollary}\label{bothfar}
 For each fixed $b,D$ and $r<\infty$ the expected number of counted
-positions of $N_b$ within $r$ times of either outside time tends
+positions of $N_b$ within $r$ rows of either outside time tends
 to zero as $T$ and the separation of the starts tend to infinity.
 \end{corollary}
 \begin{proof}
@@ -131,7 +131,7 @@ Take $r$ integer by rounding upwards. A point on a row $t\le r$
 would require initial separation at most $r+1$. For the other end
 put $d=T-r-1$. At $d$ the two paths would still be disjoint, and
 their positions must be within $r+2$ of the prescribed terminal
-station $a$. The normalized scores on this last bounded piece of
+station $a$. The centered scores on this last bounded piece of
 the two paths use only a bounded number of rewards and are bounded
 above in probability, including the possible extra move. More
 precisely use the centered scores for the pieces without subtracting

@@ -135,9 +135,9 @@ In Sections~\ref{sec:shortprofile}--\ref{sec:limit} we compare the resulting exp
 \textbf{Returning to the local laws.} Section~\ref{sec:original} removes the first-passage cap, gives a finite test for directions in the associated-pair extension and checks the Poisson models. Section~\ref{sec:global} proves joint convergence with the global solution in the unit Poisson model. Sections~\ref{sec:floor}--\ref{sec:powerfield} extend the directed part of the proof to large negative rewards and power tails. The common argument is used on short ranges of scales at a time. We specify where the estimates change and how a comparison at consecutive sizes yields estimates for the original law.
 
 \textbf{The converse.} In Sections~\ref{sec:necessity}--\ref{sec:cancel}, convergence forces prescribed costs and widths on the fluctuation scale. Using these estimates we count the locations at which two paths with close to optimal scores could first meet. A spatial translation gives a bounded integral over replacements of two neighboring rewards. Conversely a change of the preferred start forces many opportunities for those rewards to affect the two scores separately. The resulting lower bound on the integral sums to the favorable fifth moment. 
-\textbf{The exponents at the fifth moment.} The count works already with two-sided quadratic bounds on the shape loss, before the order of fluctuations is known. In Sections~\ref{sec:upperarea} and~\ref{sec:fifthsize} we use it for an upper bound on the same integral at a prescribed pair of starts. Large adverse marks need no fifth moment because a change of at most two steps gives a competing path except on a sparse set of rows. We deduce a spatial second moment bound at a remote terminal. Inserting a gain between one start and an intermediate station then gives the height upper bound. In Section~\ref{sec:fifthfield} a finite sequence of scales gives tightness, and sending the terminal to infinity gives a stationary row.
+\textbf{The exponents at the fifth moment.} Under two-sided quadratic bounds on shape loss we use the count to bound the same integral from above. Adverse marks need no fifth moment, since changing at most two steps gives a competitor except on a sparse set of rows. We get a spatial second moment bound at a remote terminal, and inserting a gain gives the height upper bound. Section~\ref{sec:fifthfield} gives tightness and a stationary row. Sections~\ref{sec:uicount} and~\ref{sec:fixedcross} give uniform integrability of the count and a cost for disjointness in the same optimization.
 
-The appendix gives two criteria for independent arrays with a homogeneous reference law and counterexamples to more general assertions.
+The appendix treats spatially varying laws by comparison to a homogeneous one.
 
 \clearpage
 \tableofcontents
@@ -7227,6 +7227,876 @@ uniform integrability of the increments in the prediction test.
 Thus, at a quadratic contact, the only remaining hypothesis of that
 principle is the prediction test for \eqref{fifthR}. In particular no
 regularity of this row at vanishing spatial scales has been assumed.
+
+
+\section{Uniform integrability of the count}\label{sec:uicount}
+
+We continue at the fifth moment under the hypotheses of
+Theorem~\ref{fifthsize}. When a location is sampled proportionally
+to a term of a boundary integral one cannot simply discard unlikely
+events for the original array. The following estimate permits that
+step. In particular, we will be able to use the counting argument
+at \emph{two} different final resolutions without estimating
+conditional histories between them.
+
+Take any experiment of Section~\ref{sec:twoarms} with moving
+positions in the prescribed windows of radius $D w(T)$ about zero.
+For $b\ge1$ let $N_b$ count individual positions $(z,t)$ of either
+family there with normalized score at least $-b$. Count a position
+only once even if it admits both families or two choices of adjacent
+station. We can include separate repeats at bounded multiplicity by
+multiplying estimates accordingly.
+
+\begin{proposition}\label{nearUI}
+For each fixed $b,D$ the variables $N_b$ are uniformly integrable
+over all these experiments with integer $T$ sufficiently large.
+In particular, if events $F$ in the experiment, possibly with
+additional randomness, have probability tending to zero, then
+$\E[N_b\ind_F]\to0$.
+\end{proposition}
+\begin{proof}
+Take the finest index $N$ of \eqref{descentunits} with
+$h_N\ge \max(h_*,b)$, increasing $h_*$ if needed. At large $T$ this
+gives $h_N\le C_b$ by \eqref{stepbounds}. Proposition~\ref{nearcount}
+and \eqref{fivevol} give
+\begin{equation}\label{nearmean}
+                           \E N_b\le C_b .
+\end{equation}
+The notation includes dependence on $D$. For every fixed larger
+threshold the same bound holds with its own constant, increasing it
+to cover any bounded range of durations by the two full cones.
+
+Fix an integer $l\ge1$. With $N\ge l+1$, the expected number of
+positions for which the near family has no ordinary or boundary
+comparison at the last $l$ steps is at most $C_b e^{-cl}$ by the
+second assertion of that proposition. Indeed the counted cells
+there contain at most $C_b$ lattice points each. For the remaining
+positions one has a comparison at some $N-l\le i<N$. At any such
+$i$, all dimensions $t_i,w_i,h_i$ are bounded by $C_{b,l}$.
+Positions admitting a boundary comparison number at most $C_{b,l}$
+deterministically, since one of the fixed outside ends must fit.
+
+For ordinary comparisons fix the index and the allowance $L$ in
+the finite list $\mathcal I_M$. Use the grid and regions $E$ of
+Corollary~\ref{ordinarytransfer}. There are at most $C_{b,l}$ possible
+positions per grid element. For each element with a comparison,
+the old absolute rewards on $E$ are at most $2L^2 h_i\le C_{b,l}$.
+Keeping the exterior fixed, the independent refill realizes the
+conclusions of Lemma~\ref{force} with probability at least
+$p_{\rm force}$. Choose $B_{b,l}<\infty$ so that we can impose
+also the new bound $|\eta|\le B_{b,l}$ throughout $E$, at cost at
+most $p_{\rm force}/2$ in probability. This is possible by the
+bounded number of sites, with no assumptions on the exterior.
+For every such old and new pair of arrays,
+\begin{equation}\label{countpersists}
+                     N_{b+C'_{b,l}}(\mathrm{new})
+                                 \ge N_b(\mathrm{old}).
+\end{equation}
+Indeed every individual path reads at most one payment per row,
+including for the extra move. Both a two-path score and the sum
+of the two separate values change by at most twice the sum over
+the rows in $E$ of the maximum absolute change in that row.
+This gives a deterministic $C'_{b,l}$, since a uniform bound on the
+change of the summands' scores also bounds the change of either
+aggregate. All path restrictions here are geometric.
+
+For each grid element the probability of an old comparison and
+$N_b>K$ is therefore bounded by $2/p_{\rm force}$ times the
+probability in an ordinary sample of the forced conclusions for
+that element together with $N_{b+C'_{b,l}}>K$. This follows by
+sampling the old data, then the refill, using \eqref{countpersists}
+and dropping the old data. Sum over the grid \emph{after} this
+change of probability. In a single sample the forced conclusions
+hold at only a bounded number of grid elements by the proof of
+Corollary~\ref{ordinarytransfer}. The additional event is now
+common to all elements. Summing also over $i,L$, we get
+\[
+ \E[N_b\ind_{\{N_b>K\}}]\le C_b e^{-cl}
+       +C_{b,l}\big(\PP(N_b>K)+\PP(N_{b+C'_{b,l}}>K)\big).
+\]
+Durations with $N<l+1$ are bounded in terms of $b,l$ and may be
+ignored at large $K$. Use \eqref{nearmean} at both fixed thresholds,
+send $K$ to infinity and then $l$ to infinity. Truncation gives
+the last assertion.
+\end{proof}
+
+
+\subsection{A narrow end and the terminal boundary}
+
+\begin{lemma}\label{pinch}
+For each $D<\infty$ and $p>0$ there are $\delta,\theta>0$ with the
+following property at any sufficiently large integer duration $d$.
+Take the same deterministic center in moving coordinates for the
+two ends. Allow two ordered starts within radius $D d^{2/3}$ at
+one end and two ordered destinations within radius $\delta d^{2/3}$
+at the other. With probability at least $1-p$, simultaneously for
+all these choices, the score of the disjoint pairs is less than
+the sum of the separate values by at least $\theta d^{1/3}$.
+Either end can be narrow.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{annularpair} with $D_4$ sufficiently large in
+terms of $D$ and the comparison constants of \eqref{fifthsizecon},
+$D_5=1$. Fix the resulting step difference $j=m_0$, increasing it
+if necessary. We explain how to set the duration exactly. Start
+the list of scales at a variable integer $t_0$, using the inverse
+of the continuous strictly increasing $w$ at $R^{-2j}w(t_0)$ to
+define $t_j$. At $t_0=\lceil3d\rceil$ the difference $t_0-t_j$ is
+below $3d$, and at $t_0=4d$ it is above $3d$ by \eqref{stepbounds}.
+Each upward step of the difference has size at most one, since
+$t_j$ is nondecreasing. At the first crossing take $t_P=t_0/3$.
+The two rounded rows in the lemma are zero and $d$. For this
+fixed $j$ both $h_j/d^{1/3}$ and $w_j/d^{2/3}$ are bounded below
+by positive constants. Take $\delta,\theta$ small enough. Reverse
+both axes for the other orientation.
+\end{proof}
+
+\begin{corollary}\label{bothfar}
+For each fixed $b,D$ and $r<\infty$ the expected number of counted
+positions of $N_b$ within $r$ rows of either outside time tends
+to zero as $T$ and the separation of the starts tend to infinity.
+\end{corollary}
+\begin{proof}
+Take $r$ integer by rounding upwards. A point on a row $t\le r$
+would require initial separation at most $r+1$. For the other end
+put $d=T-r-1$. At $d$ the two paths would still be disjoint, and
+their positions must be within $r+2$ of the prescribed terminal
+station $a$. The centered scores on this last bounded piece of
+the two paths use only a bounded number of rewards and are bounded
+above in probability, including the possible extra move. More
+precisely use the centered scores for the pieces without subtracting
+the two full values, allowing the bounded discrepancy $|m|$.
+For each start, its unrestricted prefix score to any such position
+is at most its full score plus $O_{\PP}(1)$, uniformly as $T$
+increases. Indeed compare with the prefix to $a$ itself by
+\eqref{actualgap} in reverse and use the last $r+1$ straight steps
+from there. The constants can depend on $D,r$. By Lemma~\ref{pinch}
+at duration $d$ centered at $a-vd$, the sum of two such prefix
+scores is reduced by at least $\theta d^{1/3}$ under the
+disjointness restriction, with arbitrarily high probability.
+The number of choices at the cut is bounded in terms of $r$.
+Thus even one counted position there has probability tending to
+zero. Apply Proposition~\ref{nearUI}.
+\end{proof}
+
+
+\subsection{What can be tested about a selected position?}
+
+Use height $h$, time $h^3$ and moving width $h^2$, with real
+$h\ge1$. In a box about a position $o$ write
+\[
+           (y,u)=\big((x-x_o-v(t-t_o))/h^2,(t-t_o)/h^3\big)
+\]
+for the scaled coordinates, using physical stations $x,x_o$.
+An event $F_h(o)$ is local here if it reads only rewards in
+$|u|,|y|\le A$ for some fixed $A$. The following formulation uses
+a simultaneous estimate over a whole unit box of possible centers.
+It also allows estimates made with arbitrary data outside an
+interval held fixed.
+
+\begin{proposition}\label{testtransfer}
+Fix $b,D,A$. Use $N_b$ of Proposition~\ref{nearUI}. Suppose
+that for any prescribed center of a unit box in the scaled
+coordinates, with the exterior of its enlargement by $A+2$ fixed,
+the probability of $F_h(o)$ for \emph{some} $o$ in that box
+is at most $p$, uniformly for sufficiently large $h$.
+We may use extra random variables in this test if they are
+independent of the array, conditioning only on the exterior of
+the array. Then the upper limit of the expected number of counted
+positions satisfying $F_h(o)$ is at most $\omega_{b,D,A}(p)$,
+where $\omega_{b,D,A}(p)\to0$ as $p\downarrow0$. Take $T$ and
+initial separation to infinity first, with $h$ fixed, then take
+$h$ to infinity. For local tests without exterior dependence
+an unconditional probability bound suffices.
+\end{proposition}
+\begin{proof}
+Use a second descent, stopping now with $h_N$ between $C_A h$
+and $C'_A h$, with $C_A$ large. Fix $l$. Except with probability
+$C e^{-cl}$ every counted cell has an ordinary or a boundary
+comparison at one of $N-l,\ldots,N-1$, by
+Proposition~\ref{nearcount} with $u=b$. We may use this assertion
+separately for every near position of that cell by the subfamily
+statement there. The contribution of the exceptional event tends
+uniformly to zero with $l$ by Proposition~\ref{nearUI}. For fixed
+$h,l$, boundary comparisons are negligible by
+Corollary~\ref{bothfar}. At each ordinary comparison use the
+necessary exterior event of Corollary~\ref{ordinarytransfer}.
+The possible centers for one grid element are covered by a bounded
+number depending on $A,l$ of deterministic unit boxes whose
+enlargements stay in $E$. Indeed the rounding distances in that
+corollary are at most $\tau t_i/10,w_i/100$, and the final cell
+has dimensions $t_N/100,w_N/100$ with $i<N$. Use
+\eqref{stepbounds} and the choice of $R$ there. The additional
+margins fit by the choice of $C_A$ and \eqref{fifthsizecon}.
+The conditional estimate in the statement can be multiplied by
+the probability of the exterior event for each such box. A union
+bound thus costs at most $C_{A,l}p$. Apply uniform integrability
+again, then send $p$ to zero before increasing $l$.
+\end{proof}
+
+\begin{remark}\label{conditioning}
+It suffices that the exceptional event for all centers in a unit
+box can be covered by a fixed number of tests on different subsets
+of its enlargement, with probability bounds conditional on their
+respective complements. Sum those bounds for $p$. The event for a
+single center need not then be local. For example, in an optimization
+over a time interval one may condition on all rewards off a specified
+rectangle in that interval. The entrance and exit offers computed
+from the exterior may be entirely arbitrary. What is needed is
+uniformity over the \emph{centers} of the unit box for the same
+offers. A probability estimate for one prescribed site would not
+justify the argument.
+\end{remark}
+
+
+\section{A loss for disjoint paths in a common optimization}
+\label{sec:fixedcross}
+
+We give the version of Sections~\ref{sec:negative}--\ref{sec:common}
+needed at the fifth moment. There are two changes. Only fixed
+subdivisions are used before the size goes to infinity, so that
+upper limiting exponential tails suffice. More importantly, for
+logarithmic sums we have to exclude a large \emph{aggregate} of
+disjoint pairs at the original lattice scale. An estimate just for
+maximizing cut positions would not suffice to compare ratios of
+partition functions. For comparison, see
+\citet[revision \texttt{dac66ce}, \texttt{tails:pressureflags},
+\texttt{tails:relinterval} and \texttt{tails:flagbridge}]{Unew}
+for a common visit under positive limiting upper-tail intensities
+at the selected scales. Its proof uses high individual sites
+in the comparison interval. At the quadratic contacts here,
+$n^{5/3}\PP(\eta>c n^{1/3})\to0$ at every fixed $c>0$. We use
+gains on entire subintervals and prove a cost for disjointness,
+without specifying a single site shared by every near path.
+
+Take a deterministic interval of $n$ rows, and put
+$h=n^{1/3}$, $w=n^{2/3}$. Use moving positions about a fixed
+reference line. Allow arbitrary offers $\chi(x,y)$ on pairs of
+stations at the two faces, including $-\infty$. The score is the
+centered departure score plus the offer. We can use all paths
+or restrict to a deterministic moving spatial interval. Allow only
+finitely many finite offers, with no bound on their number. Both
+the interval and the offers may be fixed by the data outside the
+permitted region. In that case the probabilities below are conditional
+on these data. We take a fixed $D\ge1$, testing paths in
+$[-Dw,Dw]$ which also stay at distance at least $w/D$ from any
+wall. The total $M$ uses all permitted paths, with no test on
+position or distance from a wall. We call a class of tested paths
+near with tolerance $\theta$ if its aggregate is finite and at least
+$M-\theta h$.
+
+\begin{proposition}\label{fixedcommon}
+Fix also $0<\epsilon<1/3$. For any $p>0$ there exists $\theta>0$
+such that with probability at least $1-p$ for all sufficiently large
+$n$, the following hold.
+\begin{enumerate}
+\item At every row between fractions $\epsilon,1-\epsilon$,
+any two stations through each of which there is a near class
+are at distance at most $\epsilon w$.
+\item The aggregate of ordered pairs of tested paths disjoint
+throughout this middle interval is either $-\infty$ or less than
+$2M-\theta h$. Each path has its own offer from the same list,
+with no restriction on their order.
+\end{enumerate}
+The estimates are uniform in the permitted interval and offers.
+\end{proposition}
+
+We first give the estimates used in the proof. A crossing of a
+slab below may carry a restriction, with aggregate taken only over
+the permitted paths. For an upper bound one may always extend
+the rewards by independent ones and use unrestricted crossings.
+Tests using only the given data have their original probabilities.
+A statement about fixed subdivisions allows lengths rounded to
+integers. With a fixed number of cuts inside a bounded multiple
+of $w$, passing from the aggregate on the cut lists to a maximum
+costs $O(\log n)$, with a constant depending on the subdivision.
+When we consider tilted sums on the full reachable set of a single
+station or a bounded window the same convention applies since
+the number of stations at each cut is polynomial in $n$.
+
+\subsection{Costs of subdividing}
+
+For a slab of length $l$, write $s=l^{1/3}$, $b=l^{2/3}$ within
+this subsection. By \eqref{fifthcharge} and \eqref{fifthsizecon},
+for paths starting in a cell of width $b$, the variable given by
+the supremum of
+\begin{equation}\label{simplecharge}
+               K_{\ge L}/s+c L
+\end{equation}
+has tail at most $C e^{-cu}+o_l(1)u^{-3}$ at $u\ge1$.
+Here one takes the supremum over $L\ge0$, endpoint pairs and
+durations in the slab, using the centered aggregate for paths
+of moving diameter at least $L b$ with the specified endpoints.
+The bound applies also with the final end specified. We record
+two consequences for $m$ successive slabs of length $l$, taking
+$l\to\infty$ with $m$ fixed. Use cells of width $b$ throughout.
+The following bounds hold for each $m$, with constants independent
+of it. For adjacent integer lengths use the same units, say those
+of the shorter length.
+\begin{enumerate}
+\item For paths starting in $J$ given cells in the first slab, the
+upper limit of the probability that some crossing of moving diameter
+at least $L b$ has score greater than
+$ s(C_0 m-c_0 L+z)$ is at most
+$C J\exp(-c(m+L+z))$, for $L,z\ge0$ fixed. One may aggregate
+over such paths with fixed endpoints and over the terminal stations.
+\item With upper limiting exception at most $C J e^{-c m}$, on
+every list of cut stations beginning in those cells with sum of
+the $m$ crossing scores at least $-m s$,
+\begin{equation}\label{roughvar}
+       \sum_{i=1}^m (|j_i-j_{i-1}|+K_i^+/s)\le C_1 m .
+\end{equation}
+Here $j_i$ are cell indices and $K_i$ are the centered scores
+between consecutive stations.
+\end{enumerate}
+
+
+Indeed for each fixed $m,J$ first restrict all positions to a
+large finite set of cells around the initial cells. Omitting paths
+that leave them costs arbitrarily little in probability by
+\eqref{simplecharge} on the whole duration and its diameter
+penalty. In the second claim \eqref{simplecharge} applies because
+the products of the indicated crossings contribute to the full
+score, and a distant cut implies the required diameter. For the
+first claim use a margin of $s$ on the score threshold for the
+retained paths to pay for aggregation with the omitted paths.
+
+On the finite set of cells truncate \eqref{simplecharge} from
+above at a large fixed number $B$. The probability that any such
+cap acts tends to zero as $B$ increases \emph{after} the upper
+limit in $l$. For small fixed $\lambda>0$ the upper limiting
+expectation of the exponential of $\lambda$ times the positive
+part of a capped variable is bounded by $C$ independently of $B$,
+by integrating the tail through $B$. Use independence in time.
+For a fixed cell list and fixed integer parts $L_i$ of the
+diameters in individual slabs, \eqref{simplecharge} pays a penalty
+$c L_i$ and $|j_i-j_{i-1}|\le L_i+2$. Also $\sum_i L_i\ge L-m$
+in the first claim. Use exponential Markov, keeping a third of
+the penalty for $L$ and a third for the cell steps, and sum the
+remaining geometric factors for all $L_i$ and cell steps. This
+gives the first claim for sufficiently large $C_0$ and sufficiently
+small $c_0$, since the logarithm of the number of detailed cut
+positions costs $o(s)$ for fixed parameters. In the second claim
+use that a sum at least $-m s$ and \eqref{simplecharge} bound both
+sums on the left of \eqref{roughvar} by a constant times $m$ plus
+the sum of the positive parts, in units $s$. To sum the lists keep
+a positive multiple of $\sum_i |j_i-j_{i-1}|$ on the left as well,
+using that same estimate twice. Taking $C_1$ large gives the claimed
+exception by exponential Markov. Remove the two restrictions in
+reverse order.
+
+\subsection{A strict free deficit with no exponential moment}
+
+\begin{lemma}\label{cappeddeficit}
+For some $\delta,\lambda,e_0,c_1>0$ and for every fixed cap $B\ge1$
+the following holds at all sufficiently large $l$ depending on $B$.
+For a starting cell $I$ of width $\delta b$,
+\begin{equation}\label{capdef}
+ \E\exp\left(\lambda\min\left(B,
+     \sup_{x\in I,y}\{K(x,0;y,l)/s+e_0|y-x-vl|/b\}\right)\right)
+                                 \le e^{-c_1}.
+\end{equation}
+We can require $\lambda e_0\delta<c_1/4$.
+\end{lemma}
+\begin{proof}
+We detail the changes to Lemma~\ref{negative}. Write
+$U_l^\vee(x)=\max_y K(x,0;y,l)$, where the maximum is used
+only on the last row. Its mean is nonpositive by the definition
+of pressure, for either rule. It has bounded second moment in
+units $s$ by \eqref{simplecharge} and Lemma~\ref{fivereg}.
+Take the greedy value at length $2l$ from station zero, maximizing
+at the two successive steps of length $l$. Its expected value is
+$2\E U_l^\vee(0)$. On a first-slab event of probability at least
+$3/4$ the chosen first endpoint $y$ satisfies
+$|y-vl|\le C b$, the first score is at most $Cs$ and the score to
+$z$, the nearest station to $vl+(C+10)b$, is at least $-C's$.
+Use the same two bounds to choose first $C$, then $C'$.
+
+
+Fix this first slab. At the start of the second slab take
+$k$ intervals of length $d=\lfloor l/B_0\rfloor$, with
+$k=\lfloor B_0^{2/3}/D_0\rfloor$, where $D_0$ is large and
+then $B_0$ sufficiently large. From $z$ require gain at least
+$d^{1/3}$ in each successive interval along a rounded line,
+confined to a tube of radius $C_* d^{2/3}$. This event has
+probability at least $p_*^k$ by Lemma~\ref{fivereg}, item 2.
+In the same band a path from $y$ entering the tube has moving
+diameter at least $b$. Except with conditional probability at most
+$1/8$ given the required gains, the score for such paths of diameter
+at least $L d^{2/3}$ is at most
+\[
+                   -d^{1/3}(k+c' L)
+                  \qquad(L\ge0).
+\]
+Indeed use the first subdivision estimate at integer thresholds
+from $\lfloor b/d^{2/3}\rfloor$ upwards, paying for both the loss
+$k$ and a small multiple of the diameter by the penalty there.
+One may sum up to a fixed large cutoff and control all farther
+diameters by \eqref{simplecharge} on the full band, dividing the
+farther range dyadically. Thus the upper limiting unconditional
+cost is at most $C e^{-c B_0^{2/3}}$ with constants independent
+of $D_0,B_0$ for $D_0$ large. Choose $D_0$ so division by $p_*^k$
+is affordable, then increase $B_0$.
+
+The continuation from any final station of the band at moving
+distance $a b$ from the initial line from $y$ scores at most
+$(C_2+a)s$ with conditional probability at least $7/8$
+simultaneously. Indeed the later data are independent and
+\eqref{simplecharge} is summable over these cells. The penalty
+in the band pays $a s$ since $b/d^{2/3}\gg s/d^{1/3}$ as $B_0$
+increases. For paths avoiding the gain tube in the band the full
+second score from $y$ is bounded by $C_2 s$ with conditional
+probability at least $7/8$, increasing $C_2$ by \eqref{simplecharge}
+since this aggregate is independent of the gain event. Finally
+the continuation from the end of the gain trial scores at least
+$-C_3 s$ with conditional probability at least $7/8$ by
+Lemma~\ref{fivereg}. The constants $C_2,C_3$ can be taken
+independent of $B_0$. Thus for $B_0$ large enough, since
+$k d^{1/3}/s$ can be made arbitrarily large, the free value at
+length $2l$ exceeds the greedy value by $s$ with probability
+bounded below. This absorbs the $O(\log l)$ cost of maximizing
+over diameter classes, over end stations of the band and over
+visiting and avoiding contributions in sums. The full value is
+always at least the greedy one. We have proved
+$\E U_l^\vee(0)\le -c_2 s$.
+
+As $\delta\downarrow0$ the gain by allowing all initial positions
+in $I$ rather than a single one tends to zero in first norm in
+these units, in the upper limit in $l$. Indeed restrict to a large
+compact set of final positions by \eqref{simplecharge} and the
+fixed lower trial, then use Theorem~\ref{fifthcompact}. The same
+bounds give uniform second moments for this difference. Adding
+the displacement price costs $O(e_0)$ in expectation for small
+$e_0$ by the diameter penalty and the trial. Thus the supremum
+has strictly negative mean bounded away from zero and bounded
+second moment. After capping it still does. The upper limiting
+second moment of its positive part times the exponential of
+a sufficiently small multiple of that part is bounded uniformly
+in the fixed cap, by \eqref{simplecharge} integrated to the cap.
+Taylor expansion with the remainder bound used in
+Corollary~\ref{expnegative} proves \eqref{capdef}. Shrinking
+$\delta$ ensures the last requirement.
+\end{proof}
+
+
+\subsection{Separated tubes and covers}
+
+In a slab of length $n$, or any fixed multiple of $n$, use a
+deterministic tube, specified by an interval of lattice stations
+on each row. Say that the tube carries a score $V$ between its
+ends if its restricted centered aggregate for some specified
+endpoint pair is at least $V$. Require separation of tubes in
+their given order at every row. For each fixed $H$ and $p>0$
+there is $k<\infty$ such that, except with upper limiting probability
+at most $p$, there are no $k$ such tubes carrying scores of sum at least
+$-kHh$, with all starting stations in $[-Hw,Hw]$.
+One may choose the tubes after seeing the data.
+
+Here are the details of the passage from Lemma~\ref{packing}.
+Take $m$ large and fixed, and use consecutive slabs of lengths
+$l$ equal to within one. Use a common $b$ from the longer length,
+shrinking the $\delta$ of \eqref{capdef} by a factor two for the
+grid. Write $\delta'$ for the resulting cell width in these
+units. We can work in a large fixed spatial range in units $w$,
+with arbitrarily small error after fixing $k,m$. Indeed
+\eqref{simplecharge} bounds all scores from the starting window
+above, so the lower bound on the sum gives a lower bound for each
+one. Discarding paths that leave a sufficiently large range then
+costs less than one per tube, by the diameter penalty. Specify
+stations at all cuts, losing $O_{m,k,H}(\log n)$ in the sum.
+We have an ordered array of cell indices, and seek the bound
+$-k(H+1)h$ on the sum of the scores carried between these cuts.
+
+Use \eqref{capdef} on each individual slab and each starting
+cell, imposing also that the cap does not act for the unrestricted
+variables there. In the fixed finite range the latter restriction
+costs arbitrarily little in probability by \eqref{simplecharge},
+taking $B$ large after fixing the range. For a given ordered array
+let $V$ be its sum of absolute index steps. The probability for
+this array, including nonactivation of the caps, is at most
+\[
+   \exp\{-c_1 km/2-a_1 V\},\qquad a_1>0,
+\]
+for $m$ sufficiently large in terms of $H$, then $n$ sufficiently
+large. Indeed use a common $s$ from the longer length in
+\eqref{capdef}, with the corresponding $b$, decreasing $c_1$
+slightly for rounding. This change is valid by the same proof,
+or by the ratio of the units tending to one. For every choice of
+tubes use as factors the capped exponentials with the actual
+restricted scores on the pieces, replacing the supremum by the
+individual endpoint term. Their expected supremum of products
+over the separated choices is at most $e^{-c_1 km}$. To verify
+this, write each product as the volume below its factors, take
+the union of the rectangles to bound their supremum, and apply
+Lemma~\ref{disjoint} at each threshold tuple, using as witnesses
+the specified pieces of tubes. They are disjoint in the input
+coordinates since one row at a cut is paid only on departure.
+In independent copies drop the restrictions and bound each factor
+by its full supremum in \eqref{capdef}. This proves the expectation
+claim. On the event being estimated no cap acts on a restricted
+factor. Their product is at least
+\[
+       \exp\{-\lambda k(H+1)h/s+\lambda e_0\delta'(V-km)\}.
+\]
+Use $h/s=O(m^{1/3})$ and $\lambda e_0\delta'<c_1/4$.
+The sum over ordered arrays now works verbatim as in
+Lemma~\ref{packing}: the large variation tail is summable with
+its half penalty and each small variation column admits at most
+$\exp(C\sqrt{km})$ choices, by the integer partition bound there.
+Taking $k$ sufficiently large proves the tube assertion.
+
+
+\step{Curves on a refining mesh}
+In a fixed slab choose at most $n^{1/10}$ deterministic cut rows
+including both boundary rows, with maximum spacing $o(n)$. A list
+of stations there is assigned the sum of the unrestricted centered
+scores on successive pieces. Through prescribed entries of a list
+this is the true aggregate, with no entropy cost. Maximizing over
+all the lists in place of integrating them costs $o(h)$ from
+bounded starting windows by speed. Use piecewise linear interpolation
+on such lists in the scaled coordinates.
+
+With arbitrarily high probability all lists from a fixed window
+of score at least $-Hh$ are confined to a fixed compact set and
+have bounded absolute scores in units $h$ on all sublists, by
+\eqref{simplecharge} applied to the total and to the complementary
+pieces. They have a tight modulus of movement. In fact, on any
+fixed compact spatial range, in intervals of length at most
+$\alpha n$ the upper bound for any crossing in these units is
+$C\alpha^{1/3}\log(1/\alpha)$, with the additional penalty
+$c\alpha^{-1/3}$ times the absolute scaled moving displacement.
+Cover with $O(\alpha^{-1})$ overlapping slabs of length
+$2\alpha n$ and use \eqref{simplecharge} on the polynomial number
+in $1/\alpha$ of initial cells there. This gives upper limiting
+error $O(\alpha^2)$ at each small fixed $\alpha$. Apply at
+successive dyadic $\alpha$, using any fixed number first. Thus
+in a compactness argument we may require the bound down to a
+deterministic scale decreasing sufficiently slowly to zero.
+The estimates give equicontinuity along sequences, since sublists
+have bounded scores and the mesh tends to zero.
+
+Consequently the conclusion of Proposition~\ref{smallcover} holds
+for these lists. Namely for each $H,p$ and fixed slab length
+in scaled units there is $k$ such that for every $a>0$, with
+probability at least $1-p$ at large $n$, lists of score at least
+$-Hh$ between the windows of radius $Hw$ visit weight at least one
+of a measure of mass at most $k$ on intervals of radius $aw$
+at cut rows. To verify this, repeat the deterministic compactness
+argument of that proposition with Theorem~\ref{fifthcompact} and
+the movement estimates just proved. Every limiting list has length
+at least $-H$ by testing finite partitions rounded to its grid,
+since composition bounds the sum between two recorded stations by
+the unrestricted score. The only required exclusion in the limit
+is $k$ separated curves of total length at least $-kH$.
+Their positive minimum separation would give disjoint tubes
+carrying total score at least $-k(H+1)h$. Indeed take the same
+sufficiently fine fixed partition as in that proposition, use
+the lower bounds on each subarc there and discard between
+consecutive cuts every connection moving more than a quarter
+of the minimum separation from its start. By the short duration
+estimate with the diameter in place of the displacement, the
+discarded aggregate is below the required score by at least $h$
+on each link, taking the partition sufficiently fine. The retained
+tubes have the right total by convergence at the partition pairs.
+Concatenate, allowing all paths inside each tube and rounding
+each boundary to include the common cut station. This contradicts
+the preceding tube assertion for $H+1$. Lemma~\ref{flow} and
+rounding a finite net as in Proposition~\ref{smallcover} give
+the conclusion, including measurable choice.
+
+
+\subsection{Separation for prescribed exterior offers}
+
+We prove the first assertion of Proposition~\ref{fixedcommon}.
+Allow a different tolerance in space from the distance to the
+time faces, by decreasing $\epsilon$. Use an arbitrarily small
+fixed error throughout. We may assume $M$ finite.
+For every tested pair of endpoints with finite offer we have
+\begin{equation}\label{offlim}
+                       \chi(x,y)\le M+C h
+\end{equation}
+except with the indicated error, for some fixed $C$. Indeed the
+straight chord has distance at least $w/D$ from the walls.
+Use the lower test of Lemma~\ref{fixedplane} at the scale of
+each of $m_0$ equal intervals with rounded straight interpolants,
+where $m_0$ is sufficiently large and fixed. Use the parameter
+$L=m_0^{1/4}$ there. The displacement in each interval in its own
+spatial units is bounded in terms of $D$. The tube radius is
+$O_D(Lm_0^{-2/3} w)<w/(2D)$, and one can sum the failure bounds
+over all interval and spatial boxes, numbering at most a fixed
+power of $m_0$. This gives a lower bound $-C h$ for each such
+connection in the allowed region. This argument also applies
+with a fixed time interval of different scaled length.
+
+By \eqref{simplecharge}, on the whole tested window each crossing
+score of a piece is at most $C h$ outside another small exception,
+increasing $C$. Hence for a tested class scoring at least $M-h$
+and any given subinterval, we may discard the portions of the sum
+which have aggregate on that subinterval below $-(4C+4)h$ between
+fixed cut positions. More precisely, any such contribution after
+fixing all four outer and inner positions is at most $M-3h$
+by \eqref{offlim} and the two complementary upper bounds. This
+applies to any further restriction on the piece. The polynomial
+number of position choices costs $o(h)$. For a sum over pairs the
+same assertion applies to each member by using $M$ on the other.
+
+Divide the whole slab into equal short bands with fixed small
+length $\alpha$ in scaled time, rounded to rows. The short
+duration estimate of the preceding subsection allows us to discard
+all crossings in any such band of moving diameter above
+$\epsilon w/(200 D)$, by first choosing $\alpha$ sufficiently
+small. These estimates use just the allowed region, or the
+independent extension. If the first assertion fails with
+$\theta<1/4$, we have in one of finitely many deterministic boxes
+$Q$ occupying such a band a contribution at least $M-2\theta h$
+crossing within half its spatial radius, and another of value
+at least $M-2\theta h$ avoiding it. Use radius $\epsilon w/(10 D)$
+with centers on a grid of spacing $\epsilon w/(100 D)$, nearest
+to one of the two separated positions. Then $Q$ lies within the
+allowed region. Use the box payments on its half-open time band.
+The inside crossing can use specified endpoints on both sides
+of the band, at cost $o(h)$ already allowed above. Its centered
+crossing score in the band is at least $-(4C+5)h$.
+
+
+Fix $Q$ and condition on its complement. Let $Z$ be the best
+aggregate using no payment of $Q$, fixed by that complement.
+We need $Z$ finite and $Z\le M\le Z+2\theta h$. Divide the band
+into $m$ further equal parts of lengths $l$ up to rounding. A
+contribution as above gives a list of stations in half the radius
+with full score at least $M-3\theta h$ after using the best
+permitted outside pieces, and sum of crossing scores on the
+$m$ parts at least $-(4C+6)h$. Indeed fix also the two outside
+ends and then maximize over the cut stations \emph{at this fixed}
+$m$, paying $o(h)$. In these $m$ crossings use paths restricted
+to half the radius. For $m$ large the sum is at least $-m s$,
+where $s=l^{1/3}$. The estimate \eqref{roughvar} applies to
+these restricted scores by domination by unrestricted ones in
+an independent extension. Its conditional upper limiting error
+is bounded by $C_\alpha(1+m)e^{-c m}$.
+
+As in Proposition~\ref{separate}, take boxes in each part on
+the $b=l^{2/3}$ grid, of radius $C_* b$ and contained in $Q$.
+Require gain at least $(B_*+1)s$ simultaneously between all
+stations within $(B_*+2)b$ of their center line, with confinement
+to the box, using $B_*=10(C_1+1)$ in \eqref{roughvar}.
+The increasing event has probability at least $p_*>0$ for
+$C_*$ large enough by Lemma~\ref{fivereg}. The constants are
+independent of $m,\alpha$. At least $m/2$ of the indicated changes
+on the given list, one per suitable part, raise
+$\ind_{\{M>Z+2\theta h\}}$ from zero to one. Indeed both positions
+fit, the old crossing score is at most $B_*s$ and the increase
+is at least $s$ by substitution. Use $6\theta h<s$ for large
+$n$ after fixing $m$. The boxes have bounded overlap and number
+at most $C_\alpha m^{5/3}$. Apply \eqref{project} conditionally
+inside $Q$ using the increasing changes. The conditional upper
+limiting probability of this event with the indicated list
+is bounded by
+\[
+                 C_\alpha(1+m)e^{-c m}+C_\alpha m^{-1/6}.
+\]
+In this application the original list of cut positions need not
+be fixed in the probability estimate. Its existence yields the
+required number of increases. Taking $m$ large for the finite
+number of boxes $Q$ and then $\theta$ small proves the claim.
+
+
+\subsection{Midpoints in independent samples}
+
+For the unrestricted interval let $Y_n(D,\theta)$ consist of
+all stations $z$ at the middle row for which
+\[
+       K(x,0;z,\lfloor n/2\rfloor)
+          +K(z,\lfloor n/2\rfloor;y,n)
+                           \ge K(x,0;y,n)-\theta h
+\]
+for some pair of ends of moving positions in $[-Dw,Dw]$.
+Translate the time origin for other intervals. As in
+Lemma~\ref{nets}, the following hold.
+\begin{enumerate}
+\item For any $p>0$ there is a finite $k$ independent of $a>0$
+such that for every $a>0$ this set can be covered by $k$ intervals
+of radius $aw$ except with probability at most $p$, for small
+enough $\theta$ and large enough $n$.
+\item In two independent samples, with probability tending to one
+as $a,\theta\to0$, $n\to\infty$, no pair in the two sets has
+separation at most $aw$.
+\end{enumerate}
+
+For the first assertion choose the refining mesh above to include
+the rounded eighths. Through every station in the definition take
+a cut list scoring within $\theta h+o(h)$ of the true score for its
+ends, by exact composition. On events of probability arbitrarily
+near one, uniformly for $\theta\le1$, the scores for all these
+ends are bounded below in units $h$, and the lists have bounded
+positions and absolute scores on their sublists. Moreover each
+contribution on a sublist of fixed positive length can be confined
+to a large fixed window, at cost $o(h)$ by the diameter penalty.
+These bounds follow from Theorem~\ref{fifthcompact} and
+\eqref{simplecharge}. Take the two covers for the outer lists
+on $[1/8,1/4]$ and $[3/4,7/8]$ as in Lemma~\ref{nets}. Their
+product mass can be bounded by $K$ with arbitrarily high probability,
+independently of the interval radius $\alpha$ used in scaled units.
+Use zero mass if the indicated covers are unavailable.
+
+For each pair of covering intervals, consider just the optimization
+between them, with both ends allowed to vary within them. The
+unrestricted pieces between these ends and the faces of
+$[3/8,5/8]$ give offers at those faces fixed by the exterior.
+For any of the chosen lists visiting both intervals, the middle
+position is attainable there by a class scoring within
+$(\theta+o(1)+\omega(2\alpha))h$ of the optimum. Here $\omega$ is
+a common modulus for the normalized endpoint scores on the indicated
+compact window of lengths bounded below, using
+Theorem~\ref{fifthcompact} with arbitrarily small exceptional
+probability. Indeed the sublist has slack at most $\theta h+o(h)$
+between its own ends by substitution. Moving those two ends
+in the intervals changes their optimum by at most
+$\omega(2\alpha)h$. Use confinement on the middle slab as above
+to obtain a class of tested paths in the first part of
+Proposition~\ref{fixedcommon} with $D$ enlarged by a fixed amount.
+In doing so one can keep the specified cut positions and discard
+all paths in the sublist leaving the large window at cost $o(h)$,
+since their aggregate is bounded above by the whole unrestricted
+crossing with the diameter penalty.
+
+
+Apply that part with separation at most $a w$ and failure
+probability less than $p/(20(K+1))$ to each pair, then choose
+$\alpha,\theta$ sufficiently small and $n$ large. In this estimate
+the positions of the covering intervals and their weights are
+fixed by the exterior. Do not condition on any event about scores
+or confinement in the middle slab. The expected product mass of
+failing pairs is at most $p/20$. When this mass is below $1/2$,
+lists at mutually separated middle positions use disjoint successful
+mass at least $1/2$ per list. This gives the first assertion by
+taking a maximal separated set. For the second assertion use the
+same translation average as in Lemma~\ref{nets}: a prescribed
+interval of length $3aw$ hits the set with probability at most
+$p+k(D+1,p)(4a+2/w)$, averaging over integer translations from
+zero to $\lfloor w\rfloor$. Apply the first assertion to one
+sample with arbitrarily small fixed error, condition on its cover,
+and take $p$ arbitrarily small in this last bound for the other
+sample. This proves the second assertion.
+
+
+\subsection{The full mass of disjoint pairs}
+
+\begin{proof}[Conclusion of Proposition~\ref{fixedcommon}]
+Fix a band strictly inside the middle interval with a fixed
+positive fraction of the total duration. We claim that for
+each $D,C$ the following event has arbitrarily small probability
+by taking $a$ small, then $n$ large. In the band, consider two
+crossings in $[-Dw,Dw]$, confined to the permitted region.
+Require them to be disjoint and within $aw$ of each other at
+every row. The event is that the aggregate over \emph{all} such
+pairs of the sum of their crossing scores, with no offers, is
+at least $-Ch$.
+
+\step{Reduction to this event}
+Apply the first assertion at spatial tolerance $a$ (decreasing
+also the excluded distance to the time faces if needed). Outside
+its small exceptional event any two stations farther apart than
+$aw$ on a row of the band cannot both support tested contributions
+of score at least $M-\theta_0 h$ for a fixed $\theta_0>0$.
+Pairs with such a separation therefore have total score at most
+$2M-\theta_0 h+O(\log n)$, by a union over rows and station
+pairs with $M$ on the other member. Here and below these upper
+bounds on aggregates apply also to maxima. Thus a failure of the
+second assertion with $0<\theta<\min(1,\theta_0/3)$ would require
+a pair aggregate at least $2M-2\theta h$ with both conditions on
+the band. Use \eqref{offlim} and the upper bounds on the two
+complementary pieces per crossing, fixing the outside ends and
+cut positions at the band faces. This gives the claimed event
+with a fixed $C$ \emph{independent} of $a,\theta$, since the
+bounds require only $D$, the band and the prescribed small error.
+
+\step{Splitting the copies}
+Subdivide the band into $m$ almost equal intervals and specify a
+path's list of positions on the subdivision and at all midpoints.
+Here $m$ is fixed before $n$ increases. We show that the event
+of the claim implies the following probability bound, with
+arbitrarily small additive error:
+\[
+  2\PP\left\{
+   \begin{array}{c}
+   \text{two independent samples admit two lists within } aw\\
+   \text{at corresponding entries, with both lists in the window}\\
+   \text{and individual list scores at least }-C' h
+   \end{array}\right\}.
+\]
+The list score is the sum of unrestricted centered scores on
+consecutive pieces. The constant $C'$ is independent of $m,a$.
+For maxima disjointness permits Lemma~\ref{disjoint} with a
+choice of one path per test, once each crossing is bounded above
+by a fixed multiple of $h$ by \eqref{simplecharge}. This implies
+the individual lower bounds on the required event.
+
+
+For sums first restrict the event to total single crossing score
+between $-C_2 h$ and $C_2 h$, summing over the allowed paths in
+the window with arbitrary endpoints there. The upper bound costs
+arbitrarily small probability by \eqref{simplecharge} and the
+polynomial number of ends. The lower bound is forced by the
+event itself for $C_2>C$. In
+$\lceil 4 e^{(C+2C_2)h}\rceil$ rounds make two lists of paths
+using independent exponential variables of mean one, one per
+path per list per round. Enter a path of score $V$ if its variable
+is at most $\exp(V+C_2 h)$. As in \eqref{tworace}, the first
+arrival in each race, when present, has the normalized path law.
+The chance of finding a required pair in some common round is
+at least $1/2$, since in each round it is at least
+$(1-e^{-1})^2 e^{-(C+2C_2)h}$.
+
+Fix all the exponential variables. Admission is an increasing
+test on just the path's sites. Apply Lemma~\ref{disjoint} with
+the two paths as choices, preserving the restrictions on their
+recorded positions and dropping disjointness after separation.
+In the independent samples we may extend the data and drop all
+spatial restrictions in the scores between recorded stations.
+The conditional probability given such a sample of \emph{any}
+admission of a path of a specified station list of score below
+$-C' h$ is at most
+$\lceil 4 e^{(C+2C_2)h}\rceil e^{(C_2-C')h}$
+by summing its path weights. Choose $C'>C+3C_2+1$.
+The number of station lists is polynomial in $n$ for fixed $m$.
+This proves the splitting bound. The use of the races before
+forgetting the unrecorded positions is what allows arbitrary
+fine-scale multiplicities.
+
+\step{Counting the lists}
+Put $l$ equal to the length of one interval up to rounding
+and use $s=l^{1/3}$, $b=l^{2/3}$. Take $a w\le b$. In the
+independent samples we may assume the following, outside an
+arbitrarily small probability for $m$ sufficiently large then
+$n$ large. The absolute index steps in cells of width $b$ on the
+first list at the $m+1$ subdivision rows have sum at most $C_1m$
+by \eqref{roughvar}, since $m s/h\asymp m^{2/3}$ and
+the initial cell count is $O_D(m)$. In each list the sum of the
+$m$ losses at the recorded midpoints relative to unrestricted
+scores between the respective ends is at most $C_3 h$. Indeed
+the unrestricted scores sum to at most the full score for the
+whole band, bounded above uniformly on the window by
+\eqref{simplecharge}. Thus on at least $m/2$ intervals both
+losses are at most $10C_3 h/m$ and the first index step is at
+most $10 C_1$. Both pairs of ends there lie in fixed windows
+in units $b$ about the center of that initial cell.
+
+There are at most $e^{C_4m}$ such first cell lists, by summing
+the exponential of minus total variation as in the proof of
+Proposition~\ref{common}. On a specified successful interval
+we require midpoints of the two independent samples within
+$aw/b$ of each other in its own units, at slack at most
+$10 C_3 h/(m s)=O(m^{-2/3})$. By the preceding midpoint estimate
+the probability is at most $q_m$, with $q_m\to0$ as $m\to\infty$,
+for $a$ sufficiently small depending on $m$ and all sufficiently
+large $n$. The tests are independent in the different intervals
+since they use only their own departure layers. The total cost
+is at most $e^{C_4 m}2^m q_m^{m/2}$. Take $m$ sufficiently large
+for the required error, then $a$ small, then $\theta$ small by
+the reduction at the beginning of this proof. This proves the
+proposition.
+\end{proof}
 
 
 \clearpage
