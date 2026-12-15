@@ -5,7 +5,7 @@ The formulas in Section~\ref{sec:intervals} use prefix comparisons and maxima. W
 
 \subsection{The candidates at one slab}
 
-Use two experiments with common $m,G,\eta,z$ but possibly different numbers of cuts, offers and locations. Designate a slab and a cell of destinations in each experiment. The compared cells and slabs need not have the same indices. In a single experiment write $D_i^J(x)$ for the best prefix price to the entrance $x$ from group $J$, without lag, setting missing values equal to $-\infty$. For $e=0,\pm m$ a \textbf{candidate} is the value
+Use two experiments with common $\rho,G,\tau_*,z$ but possibly different numbers of cuts, offers and locations. Designate a slab and a cell of destinations in each experiment. The compared cells and slabs need not have the same indices. In a single experiment write $D_i^J(x)$ for the best prefix price to the entrance $x$ from group $J$, without lag, setting missing values equal to $-\infty$. For $e=0,\pm \rho$ a \textbf{candidate} is the value
 \begin{equation}\label{candidate}
        D_i^J(x)+K_i(x,y)+H_{i+1}(y+e)-M_J\,.
 \end{equation}
@@ -64,14 +64,14 @@ For a candidate reaching the stated threshold, maximize with its entrance, exit 
 
 \subsection{How a cancellation of cell weights gives a common coefficient}
 
-We state the algebra separately. The result applies to deterministic lists of cells, with zero assigned outside these lists. Use a second independent experiment, denoted by bars, with the same $G$ and $m$. Both experiments use the comparison estimates of Proposition~\ref{comparison}. Write $o$ for a pair consisting of a slab and a destination cell and $\mathcal O$ for a list of such pairs. Suppose
+We state the algebra separately. The result applies to deterministic lists of cells, with zero assigned outside these lists. Use a second independent experiment, denoted by bars, with the same $G$ and $\rho$. Both experiments use the comparison estimates of Proposition~\ref{comparison}. Write $o$ for a pair consisting of a slab and a destination cell and $\mathcal O$ for a list of such pairs. Suppose
 \begin{align}
  \E\left[1-\sum_{o\in\mathcal O} Y_o\right]&\leq\varepsilon\,,
   &\E\sum_{o\notin\mathcal O}X_o&\leq\varepsilon G^2\label{retain}
 \end{align}
 in both experiments. For clarity $\bar{\mathcal O}$ may have a different size and its experiment may have different offers. Set
 \begin{equation*}
-          \Gamma=\frac1m\sum_{\bar o\in\bar{\mathcal O}}\E\bar X_{\bar o}\,.
+          \Gamma=\frac1\rho\sum_{\bar o\in\bar{\mathcal O}}\E\bar X_{\bar o}\,.
 \end{equation*}
 If $|\phi|\leq1$ is Lipschitz and
 \begin{equation}\label{exchange}
@@ -79,10 +79,10 @@ If $|\phi|\leq1$ is Lipschitz and
  \E\big[\phi(\Delta)(X_o\bar Y_{\bar o}-Y_o\bar X_{\bar o})\big]\right|
        \leq \varepsilon G^2\,,
 \end{equation}
-then $0\leq m\Gamma\leq4G^2$ and
+then $0\leq \rho\Gamma\leq4G^2$ and
 \begin{equation}\label{resultresponse}
- \left|\Rcal(\phi)-m\Gamma\,\E\phi(\Delta)\right|
- \leq C\big(\varepsilon G^2+p(\xi L^2+G\eta+zG^2)+G^3\Lip(\phi)\big)\,.
+ \left|\Rcal(\phi)-\rho\Gamma\,\E\phi(\Delta)\right|
+ \leq C\big(\varepsilon G^2+p(\xi L^2+G\tau_*+zG^2)+G^3\Lip(\phi)\big)\,.
 \end{equation}
 Indeed the first bound follows from Lemma~\ref{pathmass}. In \eqref{response} drop the omitted cells and multiply the retained expectation by the independent expected sum of the barred $Y$ weights, paying at most $5\varepsilon G^2$. Use \eqref{exchange}, then independence and \eqref{retain} for the unbarred $Y$ sum. This gives \eqref{resultresponse}. The geometric problem left by this calculation is to prove \eqref{retain} and \eqref{exchange} with a power error.
 

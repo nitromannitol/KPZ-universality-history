@@ -19,23 +19,23 @@ In particular, for a path on a fine mesh we can use a specified region in each f
 \begin{lemma}\label{twolevels}
 Fix offsets in \eqref{UT} and a rectangle of lags and levels, fixed off the slab, of side lengths $L_1,L_2$. Suppose except on an event of conditional probability $\xi_i$ that simultaneous witnesses to
 \begin{equation*}
-                  F_A(l+\eta,u)\,,\qquad F_B(l-\eta,u)
+                  F_A(l+\tau_*,u)\,,\qquad F_B(l-\tau_*,u)
 \end{equation*}
-give disjoint certificates as above for $E_A(l,u),E_B(l,u)$. Then the integral of the positive part on the right of \eqref{level} over this rectangle is at most $2\eta L_2+\xi_i L_1 L_2$.
+give disjoint certificates as above for $E_A(l,u),E_B(l,u)$. Then the integral of the positive part on the right of \eqref{level} over this rectangle is at most $2\tau_* L_2+\xi_i L_1 L_2$.
 \end{lemma}
 \begin{proof}
-The first tightened test lies in the original one since the post labels available for $A$ only decrease and the $A$ prefix does not use the lag. For $B$ both the set of stations and the value at retained stations can only decrease under the indicated change. Integrating the two losses in the lag costs at most $2\eta$ per level. Use Lemma~\ref{disjoint} for the tightened pair off the exception, retaining only the implication to disjoint occurrence. This last probability is bounded without conditioning on success of the implication.
+The first tightened test lies in the original one since the post labels available for $A$ only decrease and the $A$ prefix does not use the lag. For $B$ both the set of stations and the value at retained stations can only decrease under the indicated change. Integrating the two losses in the lag costs at most $2\tau_*$ per level. Use Lemma~\ref{disjoint} for the tightened pair off the exception, retaining only the implication to disjoint occurrence. This last probability is bounded without conditioning on success of the implication.
 \end{proof}
 
-For clarity, the prefixes for the tightened tests keep their margins through the right face of the slab. At lag $l$ each beats all rival prefixes by at least $\eta$ along the whole prefix, including its end at this face. Indeed the tested post values have optimal prefixes irrespective of the continuation offsets. The same argument gives the two original entrance labels and the level tests at $l$. In particular two such prefixes cannot come close enough on a common fine cut for either prefix to be redirected to the other's station at loss less than $\eta$. A single redirection suffices. Thus if entries on the witness paths are computed in tubes of radius $d$ about their fine entrance stations, the redirection test at distance $2d$ on all these cuts suffices for Lemma~\ref{twolevels}. At the initial time of the experiment one can just impose that the groups are farther apart.
+For clarity, the prefixes for the tightened tests keep their margins through the right face of the slab. At lag $l$ each beats all rival prefixes by at least $\tau_*$ along the whole prefix, including its end at this face. Indeed the tested post values have optimal prefixes irrespective of the continuation offsets. The same argument gives the two original entrance labels and the level tests at $l$. In particular two such prefixes cannot come close enough on a common fine cut for either prefix to be redirected to the other's station at loss less than $\tau_*$. A single redirection suffices. Thus if entries on the witness paths are computed in tubes of radius $d$ about their fine entrance stations, the redirection test at distance $2d$ on all these cuts suffices for Lemma~\ref{twolevels}. At the initial time of the experiment one can just impose that the groups are farther apart.
 
 \subsection{The data needed for the error bound}
 
 Define
 \begin{equation*}
- Z_i(l)=\max_x\{D_i(x)+H_i(x+m\ind_{\{J_i(x)=B\}})\}\,.
+ Z_i(l)=\max_x\{D_i(x)+H_i(x+\rho\ind_{\{J_i(x)=B\}})\}\,.
 \end{equation*}
-Then $Z_0=\max(M_A,M_B^++l)$ and $Z_p=M$. At offsets $(0,m)$ the maximum of $T_A,T_B$ is $Z_{i+1}$. In the two $U$ formulas, replacing $K_i(x,y)$ by $K_i(x+e_J,y+e_J)$ gives $Z_i$ on taking the maximum. Each marginal retains its law by stationarity.
+Then $Z_0=\max(M_A,M_B^++l)$ and $Z_p=M$. At offsets $(0,\rho)$ the maximum of $T_A,T_B$ is $Z_{i+1}$. In the two $U$ formulas, replacing $K_i(x,y)$ by $K_i(x+e_J,y+e_J)$ gives $Z_i$ on taking the maximum. Each marginal retains its law by stationarity.
 
 Fix a deterministic number $L\geq 10G$, set $g=G/40$ and use the rectangle
 \begin{equation*}
@@ -47,11 +47,11 @@ in $(l,u)$. We use three bounds, with a common number $\xi\in[0,1]$. Statements 
 \begin{equation}\label{seplaw}
  \left|\PP(Z_i(l)>u)-\PP(\max_J U_J^{\dual}(l)>u)\right|\leq \xi
 \end{equation}
-at offsets $(0,m)$. A sufficient condition is that the two maxima may be computed using only data within transverse distance less than $m/2$ of the respective entrances, up to failure probabilities with sum at most $\xi$. Indeed condition on the exterior and restrict both experiments in this way. Since the two sets of translated entrances are separated by at least $m$, the restricted joint laws agree by stationarity and independence of the data on disjoint regions. This argument only needs equality of the maxima after restriction. It does not require that the two unrestricted members of the pair be separately approximated.
+at offsets $(0,\rho)$. A sufficient condition is that the two maxima may be computed using only data within transverse distance less than $\rho/2$ of the respective entrances, up to failure probabilities with sum at most $\xi$. Indeed condition on the exterior and restrict both experiments in this way. Since the two sets of translated entrances are separated by at least $\rho$, the restricted joint laws agree by stationarity and independence of the data on disjoint regions. This argument only needs equality of the maxima after restriction. It does not require that the two unrestricted members of the pair be separately approximated.
 \item For each slab take estimates $M_J^0$ fixed off the slab, with $|M_J^0|\leq L/4$. Require except with probability at most $\xi$ that
 \begin{equation}\label{exterior}
  |M_J-M_J^0|\leq g\quad(J=A,B)\,,\qquad
- |H_{i+1}(y+e)-H_{i+1}(y)|\leq g\quad(e=\pm m)
+ |H_{i+1}(y+e)-H_{i+1}(y)|\leq g\quad(e=\pm \rho)
 \end{equation}
 at all possible destinations $y$ in \eqref{UT}. Require also
 \begin{equation}\label{tailsL}
@@ -59,7 +59,7 @@ at all possible destinations $y$ in \eqref{UT}. Require also
  \qquad D=\max(|M_A|,|M_B|,|M_B^+|)\,.
 \end{equation}
 One way to obtain the first two estimates in \eqref{exterior} is to verify stability under a single independent redraw. For example if the probability of a change exceeding $g$ in a given $M_J$ is at most $\xi'$, then its conditional median differs from the actual value by more than $g$ with probability at most $2\xi'$. Given the actual value outside this band, an independent redraw lies on the other side of the median with probability at least one half. Projecting the median to $[-L/4,L/4]$ costs at most the failure probability in \eqref{tailsL} with factor $16$.
-\item For offsets $(0,m)$ impose the certificate implication of Lemma~\ref{twolevels} with $\E\xi_i\leq\xi$ on just the following part of $\mathcal D_L$, fixed off slab $i$,
+\item For offsets $(0,\rho)$ impose the certificate implication of Lemma~\ref{twolevels} with $\E\xi_i\leq\xi$ on just the following part of $\mathcal D_L$, fixed off slab $i$,
 \begin{equation}\label{nearbox}
              |l-\Delta^0|\leq 8g\,,\quad |u-M_A^0|\leq 11g\,,
        \qquad\Delta^0=M_A^0-M_B^0\,.
@@ -76,9 +76,9 @@ Suppose the three bounds hold. For a measurable test $\phi$ with $|\phi|\leq1$ d
 \end{equation*}
 There is a numerical constant $C$ such that
 \begin{align}
- |\Rcal(1)|&\leq4G^2+Cp(\xi L^2+G\eta)\,,\label{roughresponse}\\
+ |\Rcal(1)|&\leq4G^2+Cp(\xi L^2+G\tau_*)\,,\label{roughresponse}\\
  \left|\Rcal(\phi)-\E\left[\phi(\Delta)\sum_i X_i\right]\right|
- &\leq C p(\xi L^2+G\eta+zG^2)+4G^3\Lip(\phi)\label{response}
+ &\leq C p(\xi L^2+G\tau_*+zG^2)+4G^3\Lip(\phi)\label{response}
 \end{align}
 for Lipschitz $\phi$ in the second estimate. Moreover
 \begin{equation}\label{second}
@@ -95,7 +95,7 @@ Condition off slab $i$. Write $\zeta$ for the conditional failure probability of
  M^0-2g\leq \max_J T_J\leq \max_J U_J\leq M^0+2g\,,\qquad
  U_J\leq M_J^0+l\ind_{\{J=B\}}+2g\,.
 \end{equation*}
-The positive part in \eqref{level} is bounded by $d_i$ and by $\PP_i(F_A\cap F_B)$. Also $d_i\leq\PP_i(E_A^c\cap E_B^c)$ by taking both complements. Thus this positive part is at most $\zeta$ for $u<M^0-2g$ or $u>M^0+2g$. For the remaining levels it is also at most $\zeta$ if $|l-\Delta^0|>8g$. Apply Lemma~\ref{twolevels} on \eqref{nearbox}. This bounds the expected integrated correction by $C(\xi L^2+\eta G)$. No translation is made in this term.
+The positive part in \eqref{level} is bounded by $d_i$ and by $\PP_i(F_A\cap F_B)$. Also $d_i\leq\PP_i(E_A^c\cap E_B^c)$ by taking both complements. Thus this positive part is at most $\zeta$ for $u<M^0-2g$ or $u>M^0+2g$. For the remaining levels it is also at most $\zeta$ if $|l-\Delta^0|>8g$. Apply Lemma~\ref{twolevels} on \eqref{nearbox}. This bounds the expected integrated correction by $C(\xi L^2+\tau_* G)$. No translation is made in this term.
 
 \step{Only levels close to the optimum contribute}
 Translate the continuation separately in the assigned $B$ term of \eqref{weight} as described before \eqref{X}. Use the same rectangle and deterministic test of $l$. Recompute \eqref{exterior} in the ordinary field for each offset convention. The assigned group now has $U_J=C_i^J(l)\leq M$, so its weight is zero at $u\geq M$. Restrict to $u\geq M-G$. The discarded expectation is $O(\xi L^2)$ after integration for each slab. Indeed the contribution on failures of \eqref{exterior} satisfies this bound. On success, for $u<M-G$ one has $u<M^0-2g$. The first term of \eqref{weight} vanishes and the conditional expectation of the entire second term is bounded by $d_i\leq\zeta$ at each such level. Here the last deterministic level test is made with $M^0$, which is fixed under the conditional integral.
@@ -104,6 +104,6 @@ On the retained levels, change $\alpha_i(0)$ to $\alpha_i(z)$. By the same calcu
 \begin{equation*}
           |l-\Delta^0|\leq2G\,,\qquad |u-M_A^0|\leq2G
 \end{equation*}
-by the drop bound of Lemma~\ref{pathmass}. Thus the integrated change costs $C(zG^2+\xi L^2)$ per slab. Extend the integrals to the whole plane, since on success the retained support is already in $\mathcal D_L$ and the total retained weight per slab is bounded by $4G^2$. Finally the stricter lag test in \eqref{X} costs at most $16p G\eta$. Replacing $\phi(l)$ by $\phi(\Delta)$ costs at most $4G^3\Lip(\phi)$ by Lemma~\ref{pathmass}. This proves \eqref{response}. Use $z=0$ for \eqref{roughresponse}.
+by the drop bound of Lemma~\ref{pathmass}. Thus the integrated change costs $C(zG^2+\xi L^2)$ per slab. Extend the integrals to the whole plane, since on success the retained support is already in $\mathcal D_L$ and the total retained weight per slab is bounded by $4G^2$. Finally the stricter lag test in \eqref{X} costs at most $16p G\tau_*$. Replacing $\phi(l)$ by $\phi(\Delta)$ costs at most $4G^3\Lip(\phi)$ by Lemma~\ref{pathmass}. This proves \eqref{response}. Use $z=0$ for \eqref{roughresponse}.
 \end{proof}
 

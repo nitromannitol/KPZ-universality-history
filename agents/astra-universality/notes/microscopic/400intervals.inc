@@ -1,11 +1,11 @@
 
 \section{Moving one set of starting offers}\label{sec:intervals}
 
-We will compare the expected maximum for two groups of offers before and after moving the second group a distance $m$ to the right. The comparison is integrated over an additive change of all prices in the second group. We use the order of operations in the response argument of \citet{AP}, including the translation of the later data in one of the two terms. Here we move the displacement past a whole random matrix. Entries in this matrix can use many of the same variables. To handle this dependence we introduce an independent copy for one group and express the error from doing so by a conditional covariance. We prove all the comparisons used below.
+We will compare the expected maximum for two groups of offers before and after moving the second group a distance $\rho$ to the right. The comparison is integrated over an additive change of all prices in the second group. We use the order of operations in the response argument of \citet{AP}, including the translation of the later data in one of the two terms. Here we move the displacement past a whole random matrix. Entries in this matrix can use many of the same variables. To handle this dependence we introduce an independent copy for one group and express the error from doing so by a conditional covariance. We prove all the comparisons used below.
 
 \subsection{Two time meshes}
 
-The space coordinate at each cut ranges over $\Z$ in lattice units. Take a finite sequence of independent random matrices between consecutive cuts. An entry of a matrix is a score in $\R\cup\{-\infty\}$. Suppose that every row has a finite entry, that the set of possible displacements is bounded, and that a common translation of both station indices preserves the law of each matrix. A \textbf{path} specifies a station on each successive cut and has score the sum of its entries. Use only finite scores. Composition means maximizing this sum over intermediate stations. A matrix can itself have been computed by a different rule.
+The space coordinate at each cut ranges over any fixed lattice of stations $\delta\Z$, $\delta>0$. Take a finite sequence of independent random matrices between consecutive cuts. An entry of a matrix is a score in $\R\cup\{-\infty\}$. Suppose that every row has a finite entry, that the set of possible displacements is bounded, and that a common translation of both station indices preserves the law of each matrix. A \textbf{path} specifies a station on each successive cut and has score the sum of its entries. Use only finite scores. Composition means maximizing this sum over intermediate stations. A matrix can itself have been computed by a different rule.
 
 Assume the ordered inequality
 \begin{equation}\label{order}
@@ -16,7 +16,7 @@ It is preserved by composition. Indeed for two paths in the reversed order take 
 
 Call the original cuts \textbf{fine cuts}. Select a subsequence containing the first and last cut and number it $0,\ldots,p$. Call these the \textbf{coarse cuts}. Let $K_i$ be the composed score from coarse cut $i$ to cut $i+1$. The data used in this interval are called slab $i$. A path with unrestricted terminal station has terminal offer zero. Write $H_i(x)$ for the best such continuation from station $x$ at coarse cut $i$.
 
-Take two nonempty finite sets of starts $A<B$, meaning that every member of $A$ is smaller than each member of $B$. Each start has a deterministic real offer. A total includes the offer and the path score. Write $M_A,M_B$ for the two best totals, $M_B^+$ for the best after moving the starts in $B$ to the right by a fixed positive integer $m$ carrying their offers, and
+Take two nonempty finite sets of starts $A<B$, meaning that every member of $A$ is smaller than each member of $B$. Each start has a deterministic real offer. A total includes the offer and the path score. Write $M_A,M_B$ for the two best totals, $M_B^+$ for the best after moving the starts in $B$ to the right by a fixed positive multiple $\rho$ of the spatial mesh carrying their offers, and
 \begin{equation*}
        \Delta=M_A-M_B\,,\qquad M=M(l)=\max(M_A,M_B+l)\,.
 \end{equation*}
@@ -30,7 +30,7 @@ each $C_i^J$ is nonincreasing as $i$ increases, and their maximum stays $M$. Use
 
 \subsection{Replacing a common slab by two independent slabs}
 
-Condition off slab $i$. Use two offsets $e_B=e_A+m$, first $(0,m)$ and later $(-m,0)$. In that order the unshifted groups are $A$ and $B$. With a common realization of the slab form
+Condition off slab $i$. Use two offsets $e_B=e_A+\rho$, first $(0,\rho)$ and later $(-\rho,0)$. In that order the unshifted groups are $A$ and $B$. With a common realization of the slab form
 \begin{align}
  U_J &= \max_{x,y:\,J_i(x)=J}
        \{D_i(x)+K_i(x,y)+H_{i+1}(y+e_J)\}\,,\nonumber\\
@@ -68,38 +68,38 @@ The last positive part in \eqref{level} will be estimated by disjoint occurrence
 
 \subsection{Weights on a common realization}
 
-In every assigned $A$ weight take offsets $(0,m)$, and in every assigned $B$ weight take $(-m,0)$. In expectations with offsets $(0,m)$ we may do this for the $B$ weight by translating all data strictly after the slab. Indeed replacing the function $y\mapsto H_{i+1}(y)$ by $y\mapsto H_{i+1}(y-m)$ gives exactly the stated change, including the change in $\alpha_i(z)$ computed by integration over the same fresh slab. The data strictly after the slab are independent of earlier data. The change preserves the law. Take this step before introducing random integration bounds or multiplying by quantities depending on the later field.
+In every assigned $A$ weight take offsets $(0,\rho)$, and in every assigned $B$ weight take $(-\rho,0)$. In expectations with offsets $(0,\rho)$ we may do this for the $B$ weight by translating all data strictly after the slab. Indeed replacing the function $y\mapsto H_{i+1}(y)$ by $y\mapsto H_{i+1}(y-\rho)$ gives exactly the stated change, including the change in $\alpha_i(z)$ computed by integration over the same fresh slab. The data strictly after the slab are independent of earlier data. The change preserves the law. Take this step before introducing random integration bounds or multiplying by quantities depending on the later field.
 
 With these conventions for its own weight, each label has
 \begin{equation*}
        U_J=C_i^J(l)\,,\qquad T_J=C_{i+1}^J(l)\,.
 \end{equation*}
-Fix numbers $G>0$ and $0\leq\eta<G/10$. Put $s_A=1,s_B=-1$ and
+Fix numbers $G>0$ and $0\leq\tau_*<G/10$. Put $s_A=1,s_B=-1$ and
 \begin{align}
  X_i^J&=\iint b_i^J(l,u;z)\,
-    \ind_{\{M-G\leq u\leq M\}}\ind_{\{C_i^J(l+2s_J\eta)>u\}}\dd u\dd l\,,
+    \ind_{\{M-G\leq u\leq M\}}\ind_{\{C_i^J(l+2s_J\tau_*)>u\}}\dd u\dd l\,,
      \qquad X_i=X_i^A+X_i^B\,,\label{X}\\
  Y_i&=\frac{1}{G^2}\int_{\Delta-2G}^{\Delta-G}
        \int_{M_A-4G}^{M_A-3G}
-       \ind_{\{C_i^B(l-2\eta)>u\geq C_{i+1}^B(l)\}}\dd u\dd l\,.\label{Y}
+       \ind_{\{C_i^B(l-2\tau_*)>u\geq C_{i+1}^B(l)\}}\dd u\dd l\,.\label{Y}
 \end{align}
 All these weights are nonnegative. There are no offsets in \eqref{Y}.
 
 \begin{lemma}\label{pathmass}
 The following estimates hold pathwise.
 \begin{enumerate}
-\item We have $\sum_i X_i\leq 4G^2$, and $|\Delta-l|\leq G$ in the nonzero integrands. Deleting the last indicator in \eqref{X} increases the sum by at most $16p G\eta$.
-\item We have $\sum_iY_i\leq1$. If $C_p^B(l-2\eta)\leq M_A-4G$ for almost every $l$ in the range in \eqref{Y}, then $\sum_iY_i\geq1-2(p+1)\eta/G$.
-\item At a positive integrand for label $J$ in \eqref{X}, or for $J=B$ in \eqref{Y}, take any destination $y$ at cut $i+1$ witnessing $C_i^J(l+2s_J\eta)>u$. There are two paths reaching that station and continuing together, of slack at most $4G$ for their respective groups before lag. At lag $l+s_J\eta$, through coarse cut $i$ on every fine cut, their prefixes are optimal with opposite labels and each beats every rival prefix to its own station by at least $\eta$.
+\item We have $\sum_i X_i\leq 4G^2$, and $|\Delta-l|\leq G$ in the nonzero integrands. Deleting the last indicator in \eqref{X} increases the sum by at most $16p G\tau_*$.
+\item We have $\sum_iY_i\leq1$. If $C_p^B(l-2\tau_*)\leq M_A-4G$ for almost every $l$ in the range in \eqref{Y}, then $\sum_iY_i\geq1-2(p+1)\tau_*/G$.
+\item At a positive integrand for label $J$ in \eqref{X}, or for $J=B$ in \eqref{Y}, take any destination $y$ at cut $i+1$ witnessing $C_i^J(l+2s_J\tau_*)>u$. There are two paths reaching that station and continuing together, of slack at most $4G$ for their respective groups before lag. At lag $l+s_J\tau_*$, through coarse cut $i$ on every fine cut, their prefixes are optimal with opposite labels and each beats every rival prefix to its own station by at least $\tau_*$.
 \end{enumerate}
 Here slack means the best total for the indicated problem minus the path total. A witness in item 3 uses a best prefix to its entrance at cut $i$, a step in $K_i$ and the ordinary continuation, with total above the indicated threshold.
 \end{lemma}
 \begin{proof}
-At a fixed lag the winning group never drops. The other starts at $M-|\Delta-l|$ and its drops charge disjoint level intervals. In \eqref{X} their total length per lag is at most $G$, with cost at most two per level. The lag interval has length $2G$. On this support $M_A-G\leq u\leq M_A+G$. At fixed $u$ the tightening of each lag test removes an interval of length at most $2\eta$ by monotonicity. This gives the first bound on errors.
+At a fixed lag the winning group never drops. The other starts at $M-|\Delta-l|$ and its drops charge disjoint level intervals. In \eqref{X} their total length per lag is at most $G$, with cost at most two per level. The lag interval has length $2G$. On this support $M_A-G\leq u\leq M_A+G$. At fixed $u$ the tightening of each lag test removes an interval of length at most $2\tau_*$ by monotonicity. This gives the first bound on errors.
 
-At $\eta=0$ the drops in \eqref{Y} also charge disjoint intervals and $C_0^B(l)=M_B+l\geq M_A-2G$. The hypothesis at the last cut therefore gives the full mass, except for the possible increase of $C_p^B$ on changing $l-2\eta$ to $l$. This and the $p$ tightened tests each cost at most $2\eta/G$, by the same slicing argument.
+At $\tau_*=0$ the drops in \eqref{Y} also charge disjoint intervals and $C_0^B(l)=M_B+l\geq M_A-2G$. The hypothesis at the last cut therefore gives the full mass, except for the possible increase of $C_p^B$ on changing $l-2\tau_*$ to $l$. This and the $p$ tightened tests each cost at most $2\tau_*/G$, by the same slicing argument.
 
-For the last assertion the indicated prefix wins at the entrance at the less favorable lag $l+2s_J\eta$. At the original lag $l$ the resulting total is still above $u$ and $C_{i+1}^J(l)\leq u$. Thus the other label owns $y$. Use its winning prefix to $y$, then the same ordinary continuation. Both totals at lag $l$ are above $u\geq M-4G$, which gives the slack bound. The prefix property at every earlier cut and the two changes to the intermediate lag give the margins.
+For the last assertion the indicated prefix wins at the entrance at the less favorable lag $l+2s_J\tau_*$. At the original lag $l$ the resulting total is still above $u$ and $C_{i+1}^J(l)\leq u$. Thus the other label owns $y$. Use its winning prefix to $y$, then the same ordinary continuation. Both totals at lag $l$ are above $u\geq M-4G$, which gives the slack bound. The prefix property at every earlier cut and the two changes to the intermediate lag give the margins.
 \end{proof}
 
 We may partition the destinations of each slab into ordered cells. Assign each positive integrand in \eqref{X} or \eqref{Y} to the leftmost cell containing a witness of item 3. Use $(i,I)$ for slab and cell, and $X_{i,I},Y_{i,I}$ for the resulting parts. This assignment uses all offers above the threshold and requires no choice among optimizers.
