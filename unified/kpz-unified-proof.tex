@@ -36412,7 +36412,7 @@ is equivalent to existence of such a row with, for some
 $0<e<1/2$ and all dyadic $k$,
 \begin{equation}\label{tails:onegap}
        \Prob(Z(k)>C k^{1/2+e})\le C k^{-be},
-                         \qquad b>8-\min(3/10,\xi) .
+                         \qquad b>8/(1+\xi) .
 \end{equation}
 If $F_+(y)=\Prob(\eta>y)=y^{-q_++o(1)}$, $5<q_+\le6$,
 fix \emph{any} $1/2<\zeta<1$. Regularity is then equivalent
@@ -36421,15 +36421,19 @@ to the following one-sided test for some $C,\epsilon>0$.
  \Prob(Z(k)>C k^\zeta)\le C k^{-(q_+-2)(2\zeta-1)-\epsilon}
                   \qquad(k\text{ dyadic}).
 \end{equation}
-Thus in this case \eqref{tails:onegap} works with any
-$b>2(q_+-2)$ and then $e$ sufficiently small.
+More generally at $e=\zeta-1/2$ the bound in
+\eqref{tails:onegap} suffices with $b>2(a-2)$ if for
+$\gamma=\zeta/(1-\zeta)$ and some $a>5$,
+\[
+       F_+(y)\le y^{a(\gamma-1)+o(1)} F_+(y^\gamma).
+\]
 
 Without any row assumption, for each $\epsilon>0$,
 \begin{equation}\label{tails:almostinsert}
  R_h\lesssim_\epsilon t^\epsilon R_t,\qquad
  R_t=w_t s_t^2/t,\qquad 1\le h\le t .
 \end{equation}
-For some absolute $\xi>0$, used also in \eqref{tails:onegap},
+For some absolute $0<\xi\le1/3$, used also in \eqref{tails:onegap},
 \begin{equation}\label{tails:relvolume}
  R_h/R_t\lesssim_\epsilon t^\epsilon(h/t)^\xi
  \qquad\text{if }s_t/s_h\ge(t/h)^{1/5}.
@@ -36775,48 +36779,34 @@ $D=(t w_t/(n^2 h w_h))(y/s_t)^r$. Then
 \]
 For $h>t$ use instead $t/h\lesssim (w_t/w_h)\log^2(2t)$
 from the width bound at $t$, giving
-$D\le y^{O(\epsilon)}(ys_h/w_h)^2$. We have
-$ys_h/w_h\le y^{\alpha+O(\epsilon)}$ and
-$s_h\ge y^{1-\alpha-O(\epsilon)}$ since $w_h\lesssim s_h^2$.
-This settles $h>t$ at cost $y^{2\alpha+O(\epsilon)}$.
-For $h\le t$ and $s_t/s_h<y^{9\alpha/10}$ use
-\eqref{tails:almostinsert} to get
-$D\le y^{3.8\alpha+O(\epsilon)}$. In the remaining case
+$D\le y^{O(\epsilon)}(ys_h/w_h)^2$. Omit factors
+$y^{O(\epsilon)}$ below. Put $A=ys_h/w_h$, $v=s_t/s_h$ and
+$z=t/h$. Then $y/s_h\lesssim A\lesssim y^\alpha$ since
+$w_h\lesssim s_h^2$, and $v\lesssim A$. For $z\ge1$ we have
 \[
- y^{9\alpha/10}\lesssim t/h
-     =(w_t/w_h)(s_t/s_h)^2 R_h/R_t
-      \le y^{4\alpha+O(\epsilon)}
+ D\lesssim A^2 v^2 R_h/R_t,\qquad D\lesssim z A^2/v^2
 \]
-by subadditivity and \eqref{tails:almostinsert}. Thus
-\eqref{tails:relvolume} applies for $\epsilon$ small, giving
-$D\le y^{(4-0.9\xi)\alpha+O(\epsilon)}$. In all cases the
-exponent is strictly below $B\alpha$ for small $\epsilon$.
-This proves \eqref{tails:actualtest} as
+by the display and the definition, using $w_t\lesssim s_t^2$
+and $y\gtrsim s_t^{1-\epsilon}$. If $z\le v^5$, use
+\eqref{tails:relvolume} in the first estimate and interpolate
+the two with weights proportional to $1,\xi$. This gives
+$D\lesssim A^2 v^{(2-2\xi)/(1+\xi)}\lesssim y^{4\alpha/(1+\xi)}$.
+Otherwise $v^5<z=(w_t/w_h)v^2 R_h/R_t\lesssim A v^3$ by
+\eqref{tails:almostinsert}, hence $D\lesssim y^{3\alpha}$.
+For $b>8/(1+\xi)$ all exponents, including $2\alpha$ for
+$z<1$, are below $B\alpha$. Restoring the omitted factors proves
+\eqref{tails:actualtest} for small $\epsilon$ since
 $y\gtrsim t^{(1-\epsilon)/4}$.
 
-\paragraph{A logarithmic tail exponent.}
-For \eqref{tails:signedgap} write $s=s_h,w=w_h$,
-$L=\log^2(2+h)$ and let $k(n)$ be the first dyadic integer
-at least $C_0nwL$. At $k=k(n)$ the same prescribed-sign
-insertion gives
-\[
-            \Prob(Z(k)>ns)\gtrsim n^2 h w F_+(C_1nsL),
-\]
-since $\E|X(k)|\lesssim nsL$ by \eqref{tails:absgap}.
-
-Choose the least dyadic $n\ge1$ with $ns>C k(n)^\zeta$.
-Since $s\lesssim w\lesssim s^2$ and $h\lesssim s^4$,
-$n\le s^{(2\zeta-1)/(1-\zeta)+o(1)}$. For $n=1$ the test
-immediately gives $hw\le s^{q_+-c}$ since $k\gtrsim s$.
-Otherwise $k\asymp(ns)^{1/\zeta}$ by minimality, so with
-$\alpha=2-1/\zeta$,
-\[
- hw\lesssim n^{-2}(ns)^{q_+-(q_+-2)\alpha-\epsilon/\zeta+o(1)}
-                    \le s^{q_+-c}.
-\]
-Indeed the exponent of $n$ before the strict saving is
-$(q_+-2)(1-\alpha)$ and $(2\zeta-1)/(1-\zeta)=\alpha/(1-\alpha)$.
-This gives \eqref{tails:actualtest} with small $e$.
+With the tail comparison repeat the test at $u=y^\gamma$
+instead of $y$, keeping $t$ unchanged. Now
+$s_h\gtrsim u^{1-\alpha-O(\epsilon)}=y^{1-O(\epsilon)}$
+so $v\lesssim u^{O(\epsilon)}$. Both time orders give
+$D(u)\lesssim u^{2\alpha+O(\epsilon)}$. Changing the tail
+and the weight back costs at most
+$u^{(a-r)\alpha+o(1)}$ since $1-1/\gamma=\alpha$.
+This suffices for $B>a-2$. A logarithmic exponent $q_+$
+gives this comparison with $a=q_+$.
 
 Conversely at regular labels apply \eqref{axis:rowpower}
 with upper exponent $q'<q_+$ close to $q_+$, block count
@@ -36851,12 +36841,30 @@ Equivalently put $Z_{k,j}=D_{k,j}/\E|Y(k)|$ and require
 for every fixed $l,t_1,\ldots,t_l$. Another equivalent test
 uses this display with all $k$, $g_k=0$, denominator $\sqrt k$
 and $\liminf_k\Prob(|Z_{k,1}|\le1)>0$.
+
+For $Y=X$ it even suffices to test the mean of the next
+increment against the past. An equivalent condition is
+\begin{equation}\label{tails:predict}
+ \sup_{a\in\R^{l-1}}
+ \left|\E\left[Z_{k,l}\ind_{\{D_{k,j}\le a_j,\ j<l\}}\right]\right|
+                     \longrightarrow0\qquad(l\ge2)
+\end{equation}
+with dyadic lengths and first absolute moment normalization.
+In this test one can use increments of the centered scores to a
+common target at $\lfloor vT\rfloor$ on row $T=\lceil k^C\rceil$
+for any sufficiently large fixed $C$, normalizing by the first
+increment's absolute first moment.
 \end{theorem}
 
 \begin{proof}
 Necessity follows from Theorem~\ref{tails:opensites}. The
 limiting normal marginals are continuous, so a finite grid
 gives uniformity in \eqref{tails:rowblocks} after common rescaling.
+The same argument with uniform integrability gives
+\eqref{tails:predict}. In its finite version all raw increments
+differ from their stationary versions by $o(1)$ in second norm
+by \eqref{tails:microrate}, summing $k$ unit errors and taking
+$C$ large. This also suffices for the converse at continuity points.
 Conversely \eqref{tails:rowblocks} gives factorization with the
 first absolute moment by tightness and independence in every
 weak limit, testing at continuity points. For $\alpha(g)\to0$
@@ -36908,128 +36916,230 @@ since $d\le N^{1-\zeta}$. Hence
 For the last bound use duration $md$ with
 $m=\lceil j^{1/(1-2\lambda)}\rceil$.
 
-In these limits $H$ has independent identically distributed
-increments of law $Z_*$. Indeed $r_W/S$ is bounded, and the
-same holds for $\sqrt W/S$ in the alternate test. Pass to a
-converging ratio and discard the gaps. Indeed any increment
-of length $o(W)$ is $o(S)$ in first norm by \eqref{tails:absgap}
-at $h=\lfloor\epsilon d\rfloor$, since $w_h\gtrsim_\epsilon W$
-by doubling and $s_h/S\lesssim\epsilon^{1/32}$.
-We cannot have $Z_*=0$ almost surely, since then input
-and output increments of length $W$ divided by $S$ concentrate
-at the same deterministic value, contrary to the translated
-trial proof of \eqref{tails:absgap}. By symmetry and Khintchine,
-the sum of $l$ limiting increments has first norm at least
-$c\sqrt l$. Use Fatou and \eqref{tails:absgap} at $jd$ with
-$l=\lceil b_j\rceil$. Thus
+\paragraph{Strict convexity on the observation scale.}
+No independence or prediction test on the row is needed
+through \eqref{tails:slowmoment} and its proof. With $S=s_d$, $W\asymp w_d$ define
 \[
-                 b_j\lesssim a_j^2,\qquad a_j\gtrsim j^{1/4}.
+   \phi_d(u)=\frac dS[P(m+uS/W)-P(m)-vuS/W].
 \]
+Along any sequence satisfying \eqref{tails:onescale}, or
+\eqref{tails:slowrecord} with $d\le N^{1-\zeta}$, these functions
+are locally precompact on a fixed interval about zero, and
+\emph{every limit there is strictly convex}.
 
-\paragraph{A finite second moment from the next interval.}
-Fix $\lambda<\lambda_1<\lambda_2<1/3$. For arbitrarily large
-fixed $M$ maximize $s_{Ld}/L^{\lambda_1}$ over dyadic
-$M\le L\le N/d$. By \eqref{tails:slowrecord}, $L\le C M^C$,
-so take it fixed along a subsequence. The charged upper bound
-on $r$ successive $Ld$-slabs has, in the inner limit, error
-$O(r^{2-q_0})$ for any fixed $4<q_0<1+1/\lambda_1$.
-Indeed up to $2D S_N/s_{Ld}$ the first crossing proof of
-\eqref{tails:volscale} gives exponent $1+1/\lambda_1$.
-This threshold tends to infinity by the lower bound on $a_j$.
-Choose the common ceiling large enough for both estimates.
-For fixed walk length truncate the counts on the finitely many
-cells and bins before taking the improved bound in the limit.
-The interpolated exponent above two dominates the dyadic sum.
-Constants are uniform at these records, including
-$|c_{Ld}-vLd|\lesssim w_{Ld}$.
-
-The access argument in Theorem~\ref{tails:volume} now gives
-a link of duration $\tau\asymp d$ and moving displacement
-between $\gamma W$ and $CW$, with negative second norm $O(S)$,
-and likewise to the left. To check the inputs there, at
-$h=\lfloor\epsilon d\rfloor$ one has
-$w_h/W\lesssim s_h/S\lesssim\epsilon^{1/32}$ and
-$|c_h-vh|\lesssim w_h\log^2(2/\epsilon)$.
-Indeed transfer the cell tail bound at $d$ with a polynomial
-loss in $1/\epsilon$ by subadditivity and take the minimum
-with \eqref{tails:volbasic} as in the width argument above.
-Thus the short hull pads move $o_\epsilon(W)$.
-In the long concatenation take the later factors $L$ just
-chosen, so $b_L/L\to0$ and the terminal displacement is
-$o_{\Prob}(LW)$. These are the short and long estimates
-used through the two-lane contradiction. No return at a
-prescribed endpoint is needed.
-
-Write $X$ as the output of $m\tau$ layers for large fixed $m$.
-If $X(W)>C_1 m S$, at least half the mass from $W$ must end
-at or beyond the endpoint $y$ of $m$ rightward links from zero,
-up to error $O_L(m^{2-q_0})$ in limiting probability.
-For maxima use any optimizer. Indeed the score to $y$ from
-zero is at least $-C mS$ by concatenation. Its failure costs
-$O(e^{-cm})$ by independence and the exponential negative
-bands after raising the floor to $-S$, whose restoration is
-negligible at fixed $m$ by the estimate before \eqref{tails:volbasic}.
-From $W$ use the free upper bound
-on $Ld$-slabs including a possible remainder. For $z\le y$
-the difference $K(W,z)-K(0,z)$ is bounded above by its value
-at $y$ by ordered minors, giving the assertion for $C_1$
-large, allowing $\log 2$.
-
-Put $j=\lfloor\gamma m/4\rfloor$, $x=(1+j)W$,
-$m\tau=rLd+u$ with $0\le u<Ld$, and
-$y'=x+r c_{Ld}+c_u$ with $c_0=0$. Then $y'<y$ for large
-$L$ and then large $m$ since $b_L/L\to0$.
-To $y'$ the lower bound from $x$ is $-C(r+1)s_{Ld}$ by
-preferred links and the same negative bands. From $W$ the
-charged upper bound is
-$[C(r+1)-c jW/w_{Ld}]s_{Ld}$. Here $|c_u-vu|\lesssim w_{Ld}$
-by \eqref{pc:c}. For $z\ge y>y'$ use the lower bound at
-$y'$ for $K(x,z)-K(W,z)$. Thus for $L$ fixed sufficiently large,
+Indeed for some $r>2$ we have $dW F_+(zS)\lesssim z^{-r}$
+for $z\ge C$ by the first crossing and interpolation already
+used. The charged bound gives $\phi_d(\pm 4c)\le C$ for small
+$c>0$, hence precompactness on $[-2c,2c]$ and $S/W=o(1)$
+by strict convexity at the original scale. We verify
+\eqref{tails:onescale} at $m'=m+u S/W$ for $|u|\le c$, with
+possibly different common exponents. Use primes for its scales.
+For $j\le d$ we have
 \[
- X(x)-X(W)\ge[c jW/w_{Ld}-C(r+1)]s_{Ld}-\log 2\ge c_L m S
+ |c_j-vj|\lesssim w_j\log^2(2d/j),\qquad
+ S'(j)\lesssim (j/d)^{\kappa/2} S ,
 \]
-with the same error order. Reflect for a large negative gap,
-using the neighboring interval on the left.
+where $\kappa$ is the past exponent. For the first, transfer
+the cell bound to $j$ with a polynomial loss in $d/j$ by
+subadditivity and \eqref{tails:volbasic}. Take the minimum
+with the exponent-two estimate as in the width argument of
+Theorem~\ref{tails:gaptest}. For the second, use these same
+preferred columns and $w_j/W\lesssim s_j/S$. Conversely
+$|c'_j-vj|\le CW$ for $j\le d$ by testing the shape deficit
+at the reserve tilts $\pm 4c$. At the original maximizing
+duration this gives $S'(d)\ge S-C|u|S$ with $C$ fixed before
+shrinking the interval for $u$. Thus $S'(d)\asymp S$ and
+$w'_d\asymp W$ by the reserve bounds and the old hull links.
 
-Let $T(z)=\Prob(|Z_*|>z)$. Add an independent copy, requiring
-both its first gap and the indicated neighbor to be smaller
-than half the respective thresholds in magnitude. This costs
-a factor tending to one as $m\to\infty$ by the first-norm
-bounds above. For the symmetrized first gap to exceed
-$C_1m/2$ in absolute value in $S$ units and the signed
-neighbor to exceed $c_Lm/2$, the limiting upper probability
-is at most $T(C_1m/3)o_m(1)$ by independence and the law
-of large numbers. Thus by a union bound over copies and
-signs, leaving slack at atoms,
+For the future use the shifted contraction after
+\eqref{tails:floorcompare}. Replace $n^{3/4}s$ there by
+$n^a S$, $\max(2/r,1/2)<a<1$. At duration $nd$ the width
+at any budget $A$ between $S'(nd)+n^a S$ and $CnS$ is
+$O(nW)$ by the reserve tilts. Thus the cell bound is
+$O(n^{2-ar}z^{-r})$ at $zA$, $z\ge1$, for large $n$.
+This vanishes at the intermediate lengths of that proof,
+and $nd A^{-p}=o(1)$ for the floor. This gives
+$S'(nd)\lesssim n^{1-\delta} S$ uniformly for all $n$,
+as required.
+
+If a limit were affine on any subinterval, take its midpoint
+for $u$. Test the hull extremes at $jd$ against both endpoints
+of the interval. In moving coordinates their distances from
+$jW$ times the affine slope are $O(S'(jd)W/S)+o_j(W)$,
+since their tilted shape deficits cost $O(S'(jd))$. Hence
+the limiting width and height ratios $w'_{jd}/w'_d$ and
+$S'(jd)/S'(d)$ are comparable with constants independent of
+the fixed integer $j$, by \eqref{tails:volbasic}. This is
+precisely the contradiction by independent trials after
+\eqref{tails:onescale}. That argument from the comparable
+ratios onwards uses only the two scale bounds, uniform here
+as $m'\to m$.
+
+\paragraph{Moments before testing the row.}
+At the slow records \eqref{tails:slowrecord} we claim that
+for every $C_0<\infty$ and $4<r_0<1+1/\lambda$,
+\begin{equation}\label{tails:slowmoment}
+ \limsup_{d\to\infty}\sup_{1\le k\le C_0 W}
+       \Prob(|X(k)|>zS)\lesssim_{C_0,r_0} z^{2-r_0}\qquad(z\ge1).
+\end{equation}
+In particular every limiting increment has a moment above
+two. We also have uniform integrability in \emph{first} norm
+before passage to the limit. To see this take $l$ intervals
+of length $k$, and $h=jd$, $j\asymp l^{1/(1-2\lambda)}$
+with large prefactor so $w_h>lk$ by insertion at $d$.
+Choose a common target $y$ reached by hull links from all
+$l+1$ starts. Subtract from the stationary output the offer
+through $y$ including its input price. The remainder on the
+starts is nonnegative with total variation at most the sum
+of its two end values. Indeed divide the offers by that
+through $y$ in exponential coordinates, or subtract for maxima.
+The aggregate to the left is nonincreasing and that to the
+right nondecreasing by ordered minors. The downward variation
+of the log sum is at most the initial log sum with the right
+part removed, retaining the unit term. Likewise for upward
+variation, and identically for maxima with a zero term.
+The expected variation is thus $O(s_h)$ by zero mean.
+At fixed $l$ the link differences divided by $S$ are uniformly
+integrable by the one-slab charged bound at $h$ and the hull
+negative second norms. Indeed the cell tail at $d$ transfers
+to $h$ with a fixed loss depending on $j$ by doubling.
+Summing the excesses of the $l$ output increments over a
+common cutoff and dividing by $lS$, the limiting tail cost
+is therefore $O(l^{\chi-1})$, which tends to zero.
+
+To prove \eqref{tails:slowmoment}, use any finite list of
+small tilts as above. At duration $nd$ the free scores at
+these tilts, centered at their own pressures, have absolute
+value at most $E_n S$, $E_n=Cn^{1-\delta'}$, with error
+$O(n^{2-r_0})$ in limiting probability, at any fixed number
+of prescribed starts. Indeed choose $r_0<r_1<1+1/\lambda$.
+For every fixed large $z$ the inner upper limit of
+$dW F_+(zS)$ is $O(z^{-1-1/\lambda})$ by the first crossing
+up to $N$. Beyond $2D S_N/S$ the other bound is
+$O((d/N)^{1-\lambda}z^{-2})$.
+Use slabs of $Ld$ layers, $L=\lfloor n^\epsilon\rfloor$,
+with a possible shorter remainder and budget
+$A=C L^{1-\delta}S$, decreasing $\delta$ so $(1-\delta)r>2$.
+The width is $O(LW)$ as above. Apply the walk bound after
+\eqref{tails:volscale} over $\lceil n/L\rceil$ slabs.
+For fixed walk length the finitely many cells and bins admit
+the improved exponent $r_1$ in the limit by the binomial
+count. Use a common large ceiling and dominate the dyadic
+sum before the limit by an exponent strictly between two
+and $r$. The upper error is $O((n/L)^{2-r_1})$ in the limit.
+Below, concatenate preferred links. The negative bands after
+flooring at $-A$ give exponentially small failure in $n/L$
+by independence, and restoration vanishes in probability
+in $S$ units at fixed $n$. Take $(1-\epsilon)(r_1-2)>r_0-2$
+and $\delta'=\epsilon\delta$.
+
+Choose $\eta>0$ with $(1+\eta)(1-\delta')<1$ and $J$ with
+$(1+\eta)^J(1-\chi)>r_0-2$. Put
+$n_i=\lceil z^{(1+\eta)^i}\rceil$ and choose
+$u_1>v_1>\cdots>u_J>v_J>0$ inside the interval of strict
+convexity. Use $x_0=k$ and $x_i=\lfloor c_* n_i\rfloor W$
+with $c_*>0$ small. Read the same stationary output using
+all durations $n_i d$ by starting with the longest slab.
+At stage $i$ write $F_u$ for the output with affine terminal
+price $uS(y-vn_i d)/W$ at $y$ in the original centering.
+On the good free-score events
 \[
-        T(3C_1m)\le C_Lm^{2-q_0}+o_m(1)T(C_1m/3).
+ F_u(x)=u xS/W+n_i S\phi_d(u)+O(E_{n_i} S).
 \]
-Take $m=\lfloor z/(3C_1)\rfloor$ and iterate with
-remainder $o(1)T(z/10)$ to obtain a decay power above two.
+For large $z$ the free endpoints from zero at $u_i$ and
+from $x_i$ at $v_i$ are separated by a deterministic column,
+the former on the right, each retaining at least half the mass.
+Indeed compare each tilt with their midpoint. The two secant
+slopes of $\phi_d$ have a common positive separation by
+compactness. Their difference times $n_i W$ dominates both
+$x_i$ and the $O(E_{n_i} W)$ errors in the endpoint bounds.
+
+If $X(x_{i-1})>F_{u_i}(x_{i-1})-F_{u_i}(0)+2\log 2$,
+at least half the stationary mass from $x_{i-1}$ must end
+on the right. Otherwise exchange with the free right half
+from zero by ordered minors. Exchange now with the free left
+half from $x_i$ to get
+\[
+ X(x_i)-X(x_{i-1})\ge F_{v_i}(x_i)-F_{v_i}(x_{i-1})-2\log 2 .
+\]
+Use optimal endpoints for maxima. Thus $X(k)>z S$ successively
+forces $X(x_i)\ge v_i x_i S/W-o(n_i S)$, since
+$E_{n_1}=o(z)$ and $E_{n_{i+1}}=o(n_i)$. The last event
+costs $O(n_J^{\chi-1})$ by the first norm bound. Adding the
+finite list of errors and reflecting proves \eqref{tails:slowmoment}.
 
 \paragraph{Passing to Brownian units.}
-In the limiting lattice process for $X$ the mean is additive
-and hence zero by the $j^\chi$ bound. Variances are linear
-by independent symmetrization. Consequently at spatial scale
-$R^2$ and height $R\to\infty$ this process converges in
-finite-dimensional laws to a two-sided Brownian motion $G$
-of rate $D=\E Z_*^2/2>0$. Indeed the symmetrized assertion
-is the ordinary central limit theorem. The linear variances
-give tightness and centering of all limiting coordinates.
-For any linear combination in a limit the difference with
-an independent copy is Gaussian. Hence it has Gaussian tails
-by fixing the copy in a bounded interval. Its entire moment
-generating function times its reflection is a Gaussian
-exponential. Its entire logarithm therefore has real part
-bounded in absolute value by $C(1+|z|^2)$, so Fourier
-coefficients on growing circles make it quadratic at most.
+The limiting unit increment of $X$ is nonconstant. Otherwise
+the input and output increments concentrate at the same value,
+contradicting the translated trial proof of \eqref{tails:absgap}.
+Discard the gaps at length $W$ since a displacement $o(W)$
+costs $o(S)$ in first norm by \eqref{tails:absgap} at
+$\lfloor\epsilon d\rfloor$, width doubling and the past bound.
+The ratios $\E|X(W)|/S,r_W/S,\sqrt W/S$ are bounded and
+the first two stay positive in the limit.
+
+Under \eqref{tails:predict}, uniform integrability gives
+stationary martingale differences $Z_i$ for the limiting $X$.
+Indeed take past thresholds at continuity points and then
+a monotone class. Write $\mathcal I$ for the invariant
+sigma field and $D=\E[Z_1^2\mid\mathcal I]$. Then $\E D>0$,
+and in space $R^2$ and height $R\to\infty$ this lattice
+process converges in finite-dimensional laws to Brownian
+motion of random rate $D$, conditionally standard after
+division by $\sqrt D$ when $D>0$.
+
+For completeness $\mathcal I$ belongs to the completed past
+at every index by translating cylinder approximations.
+For bounded deterministic step coefficients $c_i=c(i/R^2)$
+of compact support put $M_j=\sum_{i\le j}c_i Z_i/R$,
+$Q_j=\sum_{i\le j} c_i^2 \E_{i-1} Z_i^2/R^2$.
+The final $Q$ tends to $D\int c^2$ by the ergodic theorem.
+Stop before $Q_j>K$. By Taylor expansion the sum of the
+first norms of the conditional drifts of
+$\exp(\mathrm i M_j+Q_j/2)$ is $O_K(R^{-\epsilon})$
+using \eqref{tails:slowmoment} with small $\epsilon>0$
+and conditional Jensen. Indeed each error is bounded by
+$C_K\E_{j-1}|c_j Z_j/R|^{2+\epsilon}$. On $D\le L$
+choose $K>L\int c^2+1$, so stopping has vanishing probability.
+Test against bounded functions of $D$ there, replace the
+stopped final $Q$ by its limit and let $L$ grow. This proves
+the claimed Gaussian mixture.
+
+For the factorization tests take a convergent normalization
+ratio. The limiting $H$ has independent identically distributed
+increments by tightness in the test units and equicontinuity
+of characteristic functions. Its Brownian limit follows by
+the ordinary central limit theorem and \eqref{tails:slowmoment}.
+The limiting $X$ is centered by uniform integrability
+and has linear variances by symmetrization. This gives tightness and centering after
+diffusive scaling. Any linear combination in a limit is
+Gaussian since its difference with an independent copy is
+Gaussian. Indeed fixing the copy in a bounded interval gives
+Gaussian tails. The entire moment generating function times
+its reflection is a Gaussian exponential, so the real part
+of its entire logarithm is bounded in absolute value by
+$C(1+|z|^2)$. Fourier coefficients on growing circles make
+the logarithm quadratic at most. This gives the same conclusion
+with constant rate.
+
+In either case variances on the limiting lattice are linear
+and the first norm of its $l$-step sum is at least $c\sqrt l$
+by the nonzero Brownian component and Fatou, also for bounded
+$l$ by positive variance. At duration $jd$ take
+$l=\lceil b_j\rceil$ in \eqref{tails:absgap}. Consequently
+$b_j\lesssim a_j^2$ and $a_j\gtrsim j^{1/4}$ by insertion.
+Fix $\lambda<\lambda_1<\lambda_2<1/3$.
 
 Choose arbitrarily large dyadic factors $i$ with both record
 bounds as in \eqref{tails:slowrecord}, at $d'=id$ with future
 exponent $\lambda_1$. Use past records of $a_i/i^{1/32}$
 then maximize forward as above, possible since $a_i\gtrsim
-i^{1/4}$. In space $a_i^2 W$ and height $s_{d'}$ the original
-row thus has Brownian limit as $d$ and then $i$ tend to
+i^{1/4}$. More explicitly, starting at each such record $M$
+maximize $s_{id}/i^{\lambda_1}$ for dyadic $M\le i\le N/d$.
+Then $i\le C M^C$ by \eqref{tails:slowrecord}. At fixed $M$
+the past bound transfers with a fixed factor by convergence
+on the finite list and doubling. In space $a_i^2 W$ and height $s_{d'}$ the original
+row thus has the Brownian mixture limit as $d$ and then $i$ tend to
 infinity. Rounding to multiples of $W$ costs $O(S)$ in first
 norm by \eqref{tails:absgap}. This works also at moving
 positions by subsequence extraction at fixed $i$ and the
@@ -37049,8 +37159,9 @@ $A=S_{nd}$, space $B=w(A/s)^2$, and translate the terminal
 origin by $\lfloor vd\rfloor$ per $d$ steps. Then
 $r=\lim s/A\ge c n^{-\lambda_1}$, $W_{nd}\lesssim B$ by
 $b_{ni}\lesssim a_{ni}^2$, and Brownian scaling gives the
-same limit. Take subsequences at each fixed requested record
-size before increasing it.
+same mixture. Take subsequences at each fixed request before
+increasing it, since the maximizing factors stay bounded
+at each request by $\lambda_2>\lambda_1$.
 
 Convergence includes joint maxima on fixed intervals.
 Prepend $a=\lfloor\epsilon d\rfloor$ independent rows,
@@ -37088,7 +37199,7 @@ the ordered minor inequality gives, with $p=1$ for maxima,
  K_h(x',y)-K_h(x,y)+\log p .
 \]
 The kernel difference is at least $4bLA-O_{\Prob}(A)$.
-The left side divided by $A$ converges to a Brownian increment.
+The left side divided by $A$ converges to a mixture of Brownian increments.
 Thus $p\ge e^{-bLA}$ has vanishing probability as $L$ grows
 after the scale limit. Reflect for the other side. The two
 extreme starts suffice on a compact interval by the same
@@ -37114,8 +37225,37 @@ in probability as the mesh decreases after the limit. Indeed
 given the slab only finitely many positions are tested at fixed
 mesh. Joint convergence applies uniformly by extracting converging
 positions, then use continuity of the limit. We include moving
-evaluations throughout. Thus with input $G$ the pinned output
-has limit $G$.
+evaluations throughout.
+
+First use as input an independent copy $G$ of the limiting
+mixture. The interchange just proved applies by truncating
+the rate and using the diameter penalty against sublinear
+growth. Hence the joint limits of input and pinned output
+have the same mixture marginals. Their rates agree almost
+surely. Indeed at every fixed position the expected absolute
+difference is bounded uniformly in the position by the
+preferred link, the charged bound and the Brownian supremum
+against linear cost, whose expectation is $O(1+\E D)$.
+For either process $F$ of rate $D_F$,
+\[
+ \frac1N\sum_{j=1}^N
+ \cos\left(\frac{F(jN)-F((j-1)N)}{\sqrt N}\right)
+                      \ \longrightarrow\ e^{-D_F/2}
+\]
+in second norm by conditional independence. The expected
+absolute difference of the averages is $O(N^{-1/2})$.
+This identifies the same rate also in joint limits with
+interval maxima, by including the countably many evaluations.
+
+Now take any positive support point $D_0$ of the common rate
+law. Condition the input rate on continuity intervals shrinking
+to $D_0$. The output limits have exactly the same conditional
+mixtures. Couple all these inputs by the same standard Brownian
+path. The prices approach those at $D_0$ uniformly on compact
+sets and the terminal restrictions are uniform for rates near
+$D_0$. Thus input and limiting output agree also at fixed rate
+$D_0$. Use this same point for all slab lengths and write
+$G,D$ for this Brownian motion and its fixed rate.
 
 For $|u|\le b$ the input $G_u(x)=G(x)+ux$ gives pinned output
 limit $G_u$ as well. To verify this take the joint zero-drift
