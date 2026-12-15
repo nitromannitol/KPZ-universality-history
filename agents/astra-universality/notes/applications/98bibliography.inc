@@ -12,6 +12,10 @@ A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 \emph{Strong KPZ universality for last-passage percolation}.
 \href{https://github.com/nitromannitol/KPZ-universality/blob/e5941953286343c2624426cf16a023ba45ff8ba9/lpp/paper.pdf}{Research manuscript, revision e594195}, 2026.
+\bibitem[Busani et al.(2023)]{Bus}
+O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen.
+\emph{The stationary horizon and semi-infinite geodesics in the directed landscape}.
+\href{https://arxiv.org/abs/2203.13242v8}{arXiv:2203.13242v8}, 2023.
 \bibitem[Chaumont and Noack(2017)]{CN}
 H.~Chaumont and C.~Noack.
 \emph{Characterizing stationary $1+1$ dimensional lattice polymer models}.
