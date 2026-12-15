@@ -185,10 +185,10 @@ For useful nonnegative costs $Y$ with a moment above one, local uniform converge
 The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with the stationary surface and backward geodesics, also for planar first passage. For the directed recursions see Corollary~\ref{tails:paths}.
 
 \textbf{Exponential tails.}
-Theorem~\ref{sg:full} gives the finite polymer test at every fixed positive temperature with any exponential moment of the absolute reward. Theorem~\ref{axis:deviations} gives score, path and row bounds in all four models. Theorem~\ref{sx:full} retains a bound uniform down to zero temperature under additional tail assumptions. \par\smallskip\textbf{Both directed models.} For tail exponent above four, Theorem~\ref{tails:direction} gives $C^{1,\nu}$ shapes and directional Busemann limits at every admissible velocity. Theorems~\ref{tails:fixed} and~\ref{tails:lowerheavy} give convergence in fixed units and Brownian couplings for nonconstant rewards with tail exponents above an absolute $q_*\in(5,6)$ on the right and five on the left. Atoms are allowed. Curvature is bounded below on compact interior velocity sets, excluding saturation for LPP. With an absolute moment above five, Theorems~\ref{tails:single}--\ref{tails:stable} give stability on an open set of full measure. Proposition~\ref{tails:spectrum} bounds the size of slow sets. Corollary~\ref{tails:sparseupper} treats sparse upper tails at all admissible velocities. See \eqref{e:twotilt} for a two-site test, Theorem~\ref{tails:browncheck} for a test on equal row intervals and Corollary~\ref{tails:envelope} for laws with just five moments. Above five, Theorems~\ref{axis:finite}--\ref{thm:fine-axis} give moving-direction limits, uniform row couplings and curvature asymptotics near both axes.
+Theorem~\ref{sg:full} verifies the polymer test at each positive temperature for any exponential moment of $|\eta|$. Theorem~\ref{axis:deviations} bounds scores, paths and rows in all four models. Under stronger tail assumptions Theorem~\ref{sx:full} is uniform down to zero temperature. \par\smallskip\textbf{Both directed models.} Above tail exponent four, Theorem~\ref{tails:direction} gives $C^{1,\nu}$ shapes and Busemann limits in all admissible directions. Theorems~\ref{tails:fixed} and~\ref{tails:lowerheavy} give convergence in fixed units and Brownian couplings for nonconstant rewards with tail exponents above an absolute $q_*\in(5,6)$ on the right and five on the left. Atoms are allowed. Curvature is bounded below on compact interior velocity sets, excluding saturation for LPP. With an absolute moment above five, Theorems~\ref{tails:single}--\ref{tails:stable} give stability on an open set of full measure. Proposition~\ref{tails:spectrum} bounds slow sets. Corollary~\ref{tails:sparseupper} treats sparse upper tails in all admissible directions. See \ref{tails:actual} for \eqref{e:twotilt} on occupied bands, \ref{tails:onechange} for one reward, \ref{tails:browncheck} for equal intervals and Corollary~\ref{tails:envelope} for laws with just five moments. Above five, Theorems~\ref{axis:finite}--\ref{thm:fine-axis} give moving-direction limits, uniform row couplings and curvature asymptotics near both axes.
 
 \textbf{Stationary rows.}
-Section~\ref{sec:poisson-one} uses one two-sided Brownian path over all radii at a fixed label. Theorem~\ref{strong:as} uses one square-integrable error constant at all radii in all four models. For both directed models Theorem~\ref{axis:conetail} gives $1\le p<\rho-1$ at regular labels for tail exponent $\rho>5$, uniformly also near the axes.
+For each fixed label, Section~\ref{sec:poisson-one} couples all radii to one two-sided Brownian path. Theorem~\ref{strong:as} gives an $L^2$ error constant in all four models. For both directed models Theorem~\ref{axis:conetail} gives $1\le p<\rho-1$ at regular labels with tail exponent $\rho>5$, uniformly also near the axes.
 
 \clearpage
 \renewcommand{\runningtitle}{Proof dependencies}
@@ -34818,6 +34818,32 @@ one can take any law with a negative-part moment above
 five and all positive-part moments below six.
 \end{theorem}
 
+\begin{theorem}\label{tails:actual}
+Under the hypotheses of Theorem~\ref{tails:lowerheavy} fix
+one admissible pair and put $F(y)=\Prob(\eta>y)$.
+Use $s_t=S(t)$, $w_t=W_t$ of Theorem~\ref{tails:volume}.
+The following are equivalent for either recursion.
+\begin{enumerate}
+\item The pair is regular.
+\item For some $4<r<q$ and $e,\delta_*>0$, writing
+$L(s)=\sup_{y\ge s^{1-e}}y^r F(y)$,
+\begin{equation}\label{tails:actualtest}
+                 t w_t s_t^{-r} L(s_t)\le C t^{-\delta_*}.
+\end{equation}
+\item For some $\epsilon>0$ and all sufficiently large $y$,
+\begin{equation}\label{tails:activeprice}
+          Q(y^{-1-\epsilon})\ge y^{3+\epsilon}F(y).
+\end{equation}
+\end{enumerate}
+In the last test one can replace $F(y)$ by
+$\Prob(y<\eta\le 2y)$ and test only dyadic $y$.
+Equivalently test the left side of \eqref{e:twotilt}
+with $I=[m-x,m]$, $J=[m,m+x]$, $x=y^{-1-\epsilon}$,
+multiplying the required lower bound by $2x$. The stationary
+rows exist by Theorem~\ref{tails:direction}. Thus only occupied positive reward bands need be
+tested, including for a purely atomic law.
+\end{theorem}
+
 \begin{proof}
 The pressure implication and dimension argument in
 Proposition~\ref{tails:pressure} use $q$ for the ceiling
@@ -34827,81 +34853,134 @@ at the smaller exponent. For the final assertion set
 $q_*=2+1/(1/4+\delta)$ with the common $\delta$ of
 Theorem~\ref{tails:volume} decreased to be below $1/12$.
 Then $1/4+\delta>1/(q-2)$ and Theorem~\ref{tails:stable}
-applies after proving regularity pointwise. It remains to prove regularity
-from the scale condition. Decreasing tail exponents as needed, assume
-$5<p<q<6$ and
-\[
- t\le C S(t)^x,\qquad 3<x<q-2.
-\]
-The difficulty is that many sites in the relevant box
-can have rewards below $-S(t)$. We first prepare bounded laws
-with scale control up to their clipping level, then compare
-paths locally to handle these sites in the occupation count.
+applies after proving regularity pointwise. To finish
+Theorem~\ref{tails:lowerheavy} it therefore suffices to prove
+Theorem~\ref{tails:actual}. Indeed $s_t\gtrsim t^\beta$ with
+$\beta>1/(q-2)$ gives \eqref{tails:actualtest} using
+$w_t\lesssim s_t^2$ and small $e>0$.
 
-\paragraph{Preparation at one tilt.}
-Choose $\alpha>0$ small with $(1+4\alpha)(x+2)<q$ and
-$(1+4\alpha)(x-1)<p-1$. Clip at $\pm R_*$,
-with clipped quantities indexed by $*$. We claim
-\begin{equation}\label{tails:floorcompare}
- S_*(t)\asymp S(t)\quad\text{if }S(t)\le R_*^{1+2\alpha},
- \qquad t\le C S_*(t)^x\quad\text{if }S_*(t)\le R_*^{1+\alpha}.
+Regularity gives the last test by the quadratic expansion.
+The dyadic variant implies the full test after decreasing
+$\epsilon$, by summing the occupied bins starting at the last
+power of two at most $y$ and using monotonicity. To obtain the
+second test take $4<r<\min(q,4+2\epsilon)$ and choose $e>0$
+so small that $(1-e)(1+\epsilon)>1$. Write $s=s_t$. For
+$y\ge s^{1-e}$ use convexity and Proposition~\ref{tails:spectrum}
+with $w_t\le Cs^2$ to get
+\[
+ F(y)\le y^{-3-\epsilon}Q(y^{-1-\epsilon})
+        \le Cs y^{-4-2\epsilon}Q(c/s)
+        \le C s^2 y^{-4-2\epsilon}\log^2(2t)/t .
+\]
+Thus \eqref{tails:actualtest} follows by $s\gtrsim t^{1/4}$.
+The same argument permits constant factors in \eqref{tails:activeprice}.
+Only the first pressure estimate in Proposition~\ref{tails:spectrum}
+is used here. Its proof is independent of these two theorems.
+
+\paragraph{Uniformity under clipping.}
+Assume \eqref{tails:actualtest}. Reduce $p$ so that $5<p<q$.
+Use $p$ for absolute bounds and reserve $F$ for the positive tail. Write $\tau_t$ for the left side of \eqref{tails:actualtest}. In the pressure proof the upper restoration in a cell
+at budget $A\asymp s_t$ uses only
+\begin{equation}\label{tails:actualcell}
+               t w_t F(zs_t)\le \tau_t z^{-r},
+                            \qquad z\ge s_t^{-e}.
 \end{equation}
-On the original law use Proposition~\ref{tails:finitegrowth}
-with $1/(q-2)<a<1/x$. Indeed in \eqref{tails:intrinsic}
-use the separate tails as above. Only the ceiling is restored
-in the final repetition. Thus $S(H)/S(t)\le C(H/t)^{1-c}$
-for $H\ge t$. Take $H$ first reaching $R_*^{1+4\alpha}$.
+The widths at these budgets are $O(w_t)$ by the mean span
+argument of \eqref{tails:volbasic}. Thus the charged bounds,
+\eqref{pc:width} and the sublinear ratio for $s$ follow as
+in the first case of \eqref{tails:badband}. Use $r$ in place
+of $p$ for upper excesses. Negative restoration at fixed
+pairs still uses the absolute power $p$.
 
-For each $h\le H$ the preferred pair at $h$ passes the path
-test of \eqref{pc:bk} in a tube of width $C W_h$ at cost
-$C S(h)$ with fixed positive probability. Use the charged
-upper bound following \eqref{tails:intrinsic} to discard
-excursions and bound the prefixes and suffixes. No positive
-reward exceeds $R_*$ in that tube except with probability
-$O(S(H)^{x+2}R_*^{-q})=o(1)$. Thus the test passes also
-after lowering the ceiling, with the original centering.
-Raise the floor to $-S(h)$ for the negative bands, restoring
-down to $-R_*$ only if needed. By association this costs
-$O(h S(h)^{1-p})$ in mean. The resulting mean negative part
-is at most $C S(h)$. Repeat at $H$ for the lower pressure
-bound, and use association for the upper bound. Thus
+Clip at $\pm R_*$, denoting clipped quantities by stars. Take
+$\alpha>0$ small with $(1+4\alpha)(1-e)<1$ and
+$3(1+4\alpha)<p-1$, $4\alpha r<\delta_*$. Up to the first duration $H$ with
+$s_H\ge R_*^{1+4\alpha}$, every preferred link at duration $h$
+passes the positive probability test with bounded prefixes
+and suffixes inside a tube of width $C w_h$ at budget $Cs_h$,
+by the charged bound. No reward there exceeds $R_*$ with probability tending uniformly to one by
+\eqref{tails:actualcell} since $s_h/R_*\lesssim s_h^{4\alpha}$,
+using the absolute bound at bounded $h$.
+Thus the path test passes after lowering the ceiling. The negative bands
+with floor $-s_h$ and restoration as in Theorem~\ref{tails:volume}
+give negative mean cost at most $Cs_h$ with original centering.
+Repetition and association on the chosen paths give
 \[
-\begin{split}
- -C S(H)/H&\le P_*-P\le C R_*^{1-p},\\
- S(t)-Ct(S(H)/H+R_*^{1-p})&\le S_*(t)\le C S(t)+Ct R_*^{1-p}
-\end{split}
+ -Cs_H/H\le P_*-P\le CR_*^{1-p},\qquad
+ s_t-Ct(s_H/H+R_*^{1-p})\le s_t^*\le Cs_t+CtR_*^{1-p}
+ \quad(t\le H).
 \]
-for $t\le H$, the lower scale estimate following by the same
-association on each fixed pair. For $S(t)\le R_*^{1+2\alpha}$
-the two errors are $o(S(t))$ by the sublinear ratio and
-$t\le C S(t)^x$. Monotonicity gives \eqref{tails:floorcompare}.
+For $s_t\le R_*^{1+2\alpha}$ the errors are $o(s_t)$ by the
+sublinear ratio and $t\le Cs_t^4$. Together with the width bound this gives
+\begin{equation}\label{tails:floorcompare}
+ S_*(t)\asymp S(t),\quad w_t^*\le Cw_t\qquad
+                         \text{when }S(t)\le R_*^{1+2\alpha}.
+\end{equation}
+Indeed $f_*\le f+CR_*^{1-p}$ by association, so both clipped
+hull extremes have original deficit at most $Cs_t/t$ and
+\eqref{pc:width} applies. Beyond this range $s_t^*\ge
+cR_*^{1+2\alpha}$ by monotonicity and bounded height increments.
+Consequently \eqref{tails:actualtest} holds uniformly for the
+clippings with smaller $e>0$, the tested tail being zero in
+the last range. Use the decreased $e$ throughout.
 
-Henceforth use the clipped law, writing $s_t=S_*(t)$.
-Globally $t\le C s_t^4$, $w_t\le C s_t^2$.
-As in Theorem~\ref{tails:stable} take the extra budget
-$\min(t^a,R_*^{1+\alpha/2})$ in the growth and moved-label
-arguments. At the original tilt it is smaller than $s_t$
-by a power by \eqref{tails:floorcompare}. In the pressure and
-repetition tests the budget either exceeds the support by
-a power or admits the ceiling estimate with $q$. Use the
-negative second moment calculation before \eqref{tails:volbasic}
-for individual lower tests and $t\Prob(|\eta|>cs_t)=o(1)$ on
-boundary rows. This gives the uniform estimates through
-Proposition~\ref{tails:select}, including power growth of
-$t/w_t$ and $w_t/s_t$ at selected times.
+\paragraph{Moving the label without increasing the volume.}
+The following details give the uniform inputs to
+Lemma~\ref{tails:occupation} at the original label, including
+the clippings. Write $s=s_t,w=w_t,a=s/w$. We only need
+\eqref{tails:move} in the following form,
+\[
+ |b|\le Ba,\quad t q(b\pm c a)\le Bs
+ \quad\Longrightarrow\quad S_{m+b}(nt)\le C_{B,c} n^{1-\kappa}s
+\]
+for fixed $B,c>0$. Indeed before selection use $b=0$ or the
+two small multiples in the linear width argument, leaving room
+inside \eqref{tails:intrinsic}. At selected times item 1 of
+Proposition~\ref{tails:select} gives room for every fixed multiple.
+
+Here $a=o(1)$ uniformly since $t q(\pm c a)\le Cs$,
+$s/t=o(1)$ and Theorem~\ref{tails:direction} applies.
+At $m+b$ the old preferred displacements give budget $Cs$ up
+to time $t$ as in \eqref{tails:move}. In the contraction proof
+of Proposition~\ref{tails:finitegrowth} use integer multiples
+$nt$ and replace the added power by $n^{3/4}s$. Thus the quantity
+called $B(nt)$ there is subadditive in $n$, at most $Cns$.
+For $S_{m+b}(nt)+(nt)^{1/8}\le A\le Cns$ with
+$A\gtrsim n^{3/4}s$ the fixed-pair argument before
+\eqref{tails:volbasic}, stopping and continuing with budget $A$,
+bounds the mean costs of the hull extremes by $CA$. Their
+distances from $ntv$ are $O(nw)$ since
+\[
+ P(m+b)-(m+b)y-f(y)\ge ca|y-v|-Bs/t
+\]
+by testing the two neighboring prices. In particular the cell
+tail coefficient at $A$ is at most
+$C n^{2-3r/4}\tau_t$ by \eqref{tails:actualcell}, tending to
+zero at the intermediate multiples in the contraction proof.
+The same holds at fixed dyadic ratios there. This is exactly
+the input for the walk restoration, also for the final repetition
+at fixed block size. Projection and the lower tests use the old
+absolute power. Thus the same fixed contraction proves the claim.
+
+Apply this argument also to the clipped laws, henceforth
+using their own scales and $F$. The inflated budgets in
+Proposition~\ref{tails:localbox} obey \eqref{pc:width} by
+the same $O(nw)$ estimate with $A=C n^{1-\kappa}s$, decreasing
+$\kappa$. This also works after raising the floor to $-b_0$
+when the changes in pressure and shape are $O(s/t)$ and
+the preferred links still have the stated budget. Indeed the
+two price bounds still give width $O(nw)$ and the same ceiling
+restoration. All selection estimates are uniform as in the
+paragraph following Proposition~\ref{tails:localbox}, using
+$\beta=1/4$ for item 4.
 Theorem~\ref{tails:direction} and Proposition~\ref{tails:visited}
 give uniform tangent and visit estimates before the variance
 bound, using $p$ for the absolute tail exponent. A single
 gradient has a bounded moment of some order $p'>4$.
 
-Fix $x+2<q_0<q$ and small $\nu>0$ compared with
-$\min(p-5,p'-4)$. Choose $\vartheta$ and then sufficiently
-small selection slack $\epsilon>0$ so that
-\[
-  2\vartheta>\lambda-3,\quad(q_0-2)(1-\vartheta)>2,
-  \qquad\lambda=(1+\epsilon)x,\qquad d=(1+\epsilon)(x+2)<q_0 .
-\]
-This is possible since $x-3<2-4/x$.
+Fix $4<q_0<r$ and small $\nu>0$ compared with
+$\min(p-5,p'-4)$. Take the selection slack $\epsilon>0$ small.
+Use $x=4$, $\lambda=4(1+\epsilon)<p-1$.
 
 \paragraph{Restoration on a long connection.}
 Fix $8<q_-<2p-2$. In the boxes of
@@ -34911,8 +34990,10 @@ use departure counting forward. Put
  b=V^{1-\gamma},\qquad e_z=(-b-\eta_z)_+
 \]
 with $\gamma>0$ sufficiently small that
-$q(1-2\gamma)>q_0$, $2p(1-2\gamma)-2>q_-$ and
-$(1+\epsilon)/(1-2\gamma)<1+\alpha$. For the tests $I_l,B_l^\pm$
+$r(1-2\gamma)>q_0$, $2p(1-2\gamma)-2>q_-$,
+$(1+\epsilon)(1-e)<1-2\gamma$ and
+$r(\epsilon+2\gamma)<\delta_*/2$. Reduce $\epsilon$ first
+as needed. For the tests $I_l,B_l^\pm$
 and the separate tests in Lemma~\ref{tails:occupation} we have
 the following versions with failure at most
 \begin{equation}\label{tails:sparebox}
@@ -35066,9 +35147,12 @@ Off this event the failure costs at most
        + C_P L^2(D\mathsf B)^{2j} t_i w_i V_j^{-q_-}.
 \]
 This includes $L_j$ by Markov as in \eqref{tails:loctest},
-since a fresh interior violation of the positive cutoff
-is impossible unless $V_j^{1-2\gamma}\le R_*$, in which
-case $M_j R_j V_j^{-q_0}=o(1)$ by \eqref{tails:floorcompare}. With all failures included
+since for all $j$ by \eqref{tails:actualcell} and $s_i\lesssim t_i$,
+\[
+ t_i w_i F(V_j^{1-2\gamma})\le
+ C s_i^{-\delta_*/2}(LD^j)^{-q_0}.
+\]
+Thus a fresh interior violation has probability $o(1)$. With all failures included
 we have $O((\mathsf B/D)^{(q_0-2)j})$, also for the separate
 tests and \eqref{tails:originexit}.
 
@@ -35082,21 +35166,24 @@ necessary failure in the ring argument costs at most
 $C_D(\mathsf B/D)^{(q_0-2)h}$, allowing a constant for $h<3$.
 Thus its probability contribution is bounded by
 \[
- C_D L^2 t_i w_i V_J^{-q_0}
-   (D\mathsf B)^{2h}(\mathsf B/D)^{(q_0-2)h}.
+  C_D L^2 t_i w_i F(V_{J-1}^{1-2\gamma})
+    (D\mathsf B)^{2h}(\mathsf B/D)^{(q_0-2)h}.
 \]
-The sum in $h$ is bounded times the prefactor. Use $d_2$ again,
-giving $C_D L^2 V_J^{d-q_0}$, summably small. Indeed
-$V_{J-1}^{1-2\gamma}\le R_*$ now forces
-$s_{d_2}\le(C_2 V_J)^{1+\epsilon}\le R_*^{1+\alpha}$,
-so \eqref{tails:floorcompare} applies. The same
-infinite-level sum as before converges with exponent $q_0$.
-This proves the unrestricted count and the occupation estimate
-with exponent $\lambda_g=4(1+\epsilon)<p-1$ globally,
-and $\lambda$ for $u\le C R_*$ by \eqref{tails:floorcompare}
-at the index chosen for $4u$. The exponential remainder
-uses only the global bound.
-
+The sum in $h$ is bounded times the prefactor. After cancellation
+in \eqref{tails:erase}, apart from $C_D L^2$, this leaves at $d=d_2$
+\[
+ t_d w_d F(V_{J-1}^{1-2\gamma})
+ \le C_D t_d^{-\delta_*}(s_d/V_J^{1-2\gamma})^r
+ \le C_D V_J^{-\delta_*/2}.
+\]
+Indeed $C_2 V_J\le s_d\le(C_2 V_J)^{1+\epsilon}$ and
+$s_d\lesssim t_d$. This sums to an arbitrarily small constant.
+The infinite-level sum converges as before with exponent $q_0$.
+This proves the unrestricted count, hence the occupation bound
+at tolerance $C u$ of $C' u t_i$ with the regular index chosen
+for a sufficiently large multiple of $u$. In particular it is
+$O(u^{1+\lambda})$ since $t_i\lesssim s_i^4$, retaining the
+exponentially small remainder for polymers.
 
 \paragraph{A restricted count at a large square.}
 Keep the notation $G_r^s(k),E^s_{r,k},c_k,Y_k$ in the
@@ -35150,7 +35237,7 @@ cover by $O(1+w_i/b)$ boxes for each dyadic $b$. Here
 $w_i=O(u^{2+2\epsilon})$, $\nu$ was chosen small compared
 with $p-5$, then $\epsilon,\delta,\omega$ sufficiently small.
 
-Fix $K$ large with $K(q_0-d)>3$. At a usable $J\ge1$
+Fix $K$ large with $K\delta_*>8$. At a usable $J\ge1$
 with $V_J\le u^K$ take the first dyadic length
 $N\ge\max(2l,C_4 V_J)$ for large fixed $C_4$. All these
 tests use only $E_J$, since $V_J=o(R_{J-1}\wedge M_{J-1})$
@@ -35204,75 +35291,111 @@ bounds above, since $V_J=LD^J s_i$, $s_i\le (C_3u)^{1+\epsilon}$
 and $P$ can be taken large. For $J=1$ use just the
 local failure above in \eqref{tails:erase} with $d_1$ at bounded
 index distance. For $J\ge2$ require also $\mathcal C_{J-1}$.
-In the first cost take the minimum with $C u^{-2-\nu}$,
-interpolating with weight $\vartheta$ on this last bound
-and choosing $P$ large. The second already saves two powers.
+
+For the first cost take the minimum with $C u^{-2-\nu}$.
+Interpolate with weight $3/4$ on the latter, choosing $P$
+large. The second cost already saves two powers.
 For a positive violation inside the central box pay
-$C w_i l V_J^{-q_0}$ directly. After erasure with $d_2$
-this gives an \emph{absolute} count at most
-$C l V_J^{d-q_0}$. For a violation at any other specified
-site choose the tested side opposite that site. The local
-failure on this side together with the central tests is
-independent of that reward. Hence in the ring bound replace
-the last probability factor by
+$C w_i l F(V_{J-1}^{1-2\gamma})$ directly. Erasure with $d_2$
+gives an absolute count at most $C l V_J^{-\delta_*/2}$.
+For a violation at any other specified site take the opposite
+side for the local tests. Their failure, including the central
+tests, and the necessary smaller-box or opposite-side failure
+in the ring argument are jointly independent of that site.
+
+\paragraph{Charging two failures.}
+We claim that their joint probability on ring $h$ is at most
 \[
- C_D\min\{u^{-2-\nu},(\mathsf B/D)^{(q_0-2)h}\}.
+                C u^{-3/2} D^{-(2+c)h}
 \]
-Use the trivial ring bound through $h=2$ since the search
-starts at 1. Interpolation with the same weight still sums
-against $(D\mathsf B)^{2h}$ for large $D$ and saves
-$u^{-2\vartheta}$, by the choice of $\vartheta$.
+for some $c>0$ independent of sufficiently large $D$ (the prefactor
+may depend on $D$). This suffices after multiplication by
+$(D\mathsf B)^{2h}$. For $h\le2$ use the local tests alone.
+Otherwise sum the necessary failures on scales $j\ge h-2$.
+At level $j$ the two costs off the positive violation have the
+same bound with $j$ in place of $h$, using the preceding
+interpolation and $t_i w_i\le C s_i^6$, $q_->8$.
 
-Pay $O(ul)$ for all $r<l$ by the one-row bound. For $r\ge l$
-the same interpolation works in the infinite-level sum,
-since even without usability the existence of a failing
-witness in $\Gamma$ has probability $O(u^{-2-\nu})$.
-Use the central tests. For the last $l$ steps into $k$
-start at row $r-l$ with length $A=\lceil l^B\rceil$ for
-large fixed $B$. At each possible starting site within
-$l+1$ of $\Gamma$, prepend $A$ steps from a past site at the
-characteristic displacement. The stationary drop on this incoming
-pair exceeds its point score by more than $cA$ with probability
-$O(A^{-\omega})$ by the shape estimate in mean and the prescribed
-means. Sum over $O(w_i+l)$ starts, increasing $B$. On success
-and off the same shape exceptions, a next segment of velocity
-$y$ forces this excess to be at least
-$A[2f((v+y)/2)-f(v)-f(y)]-O(A^{1-\omega})$
-minus the negative log of its endpoint mass, by connecting
-directly to its endpoint and using the recursion (zero mass
-penalty for calibrated paths). Thus velocities near the axes
-are excluded by the uniform midpoint gap, up to total mass
-$(A+1)e^{-cA}$ before conditioning for sufficiently small $c$.
-Mix over the starting sites before paying $e^{Cu}$. For maxima
-continue optimally from $k$, retaining loss at most $Cu$.
-The boxes of the descent lie within distance $O(b)$ of
-$\Gamma$ at each scale $b$, so the same failure sum applies.
-Thus the same descent proves the prefix bound. For $Y$ use
-the single-gradient moment of order $p'>4$ on row $r+1$,
-costing $O(w_i u^{-p'})$ after decreasing $\nu$ at the outset.
-The total restricted integral is therefore at most
-$C u(l+t_i u^{-2\vartheta})=O(u^{4-c})$, since
-$t_i\le C u^\lambda$ and $2\vartheta>\lambda-3$.
+For a second positive site above $V_j^{1-2\gamma}$ retain the
+local tests only through length $H=\max(2l,V_j)$, keeping
+the central tests. Failure at a larger length costs at most
+$C(w_i+H)H^{1-p(1-\omega)}$ by the displayed shape sum.
+If the second site lies inside the retained test region, count
+all its $O((w_i+H)H)$ possible sites at cost $C V_j^{-p(1-2\gamma)}$
+each. Both bounds are $O(u^{-2}D^{-3j})$ since
+$w_i\lesssim u^{2+2\epsilon}$, $l\lesssim s_i u^{2\delta}$
+and $p>5$, taking the small parameters sufficiently small.
+Outside this region independence gives the product
+$C u^{-2-\nu}(\mathsf B/D)^{(q_0-2)j}$ by the first volume
+estimate at $i$. This proves the claim since $q_0>4$.
 
+Pay $O(ul)$ for $r<l$ by the one-row bound. For the infinite-level
+sum with $r\ge l$, an origin exit at level $j$ is contained up
+to null sets in the union of failed separate tests at levels
+$\ge j$ by the propagation proof of \eqref{tails:originexit}.
+The preceding two-failure estimate therefore applies, regardless
+of the locations of those tests, once the local failure is necessary.
+Here is the verification without usability.
 
-\paragraph{The adverse square.}
+At each $k$ in $\Gamma$ prepend $A$ steps to $(r,k)$ in the
+characteristic direction, rounding as needed, with $A$ a dyadic
+multiple of $l$ comparable to $l^B$. Extend the independent past
+if needed. For any prescribed $P_1$ the stationary drop on all
+these incoming links exceeds their respective point scores by
+at most $c_1 A$, except with probability $O(u^{-P_1})$. Indeed
+each excess is nonnegative with mean $O(A^{1-\omega})$ by the
+shape estimate and the prescribed means, and $B$ can be large.
+This exception can be interpolated with the unrestricted level
+probability with arbitrarily small weight on $u^{-P_1}$, still
+saving $u^{-3/2}$ with summable decay after counting the windows.
+
+Use the local shape tests forward up to $A$, including the
+incoming and doubled boxes at $A$ with the same error bound.
+If the next $A$ steps have speed $y$, comparison with the direct
+doubled link forces an incoming excess at least
+\[
+ A[2f((v+y)/2)-f(v)-f(y)]-O(A^{1-\omega})
+\]
+minus the negative log of the stationary transition probability
+to this endpoint, by the recursion. For maxima follow a calibrated
+continuation and omit this term. Thus for $c_1$ sufficiently small,
+speeds near the axes are excluded except for exponentially small
+polymer mass. The continuation law from $k$ is exactly the
+conditional future law. The same descent to $l$ and central
+bridge test now give both neighbor comparisons as above.
+This proves the required local failure implication. Summing
+the restricted integral gives $O(u(l+t_i u^{-3/2}))=O(u^{4-c})$
+since $\lambda<9/2$.
+
+\paragraph{Absorbing the adverse square.}
+For each fixed clipping write
+\[
+              M=\sup_{t\ge1}s_t^2/w_t
+\]
+using its own scales. This is finite by the bounded-law result.
+We prove it is bounded independently of the clipping.
 Return to the proof of \eqref{tails:twoorders} on the dyadic
 range $u<\max(|w|,|w'|)\le2u$, $w<w'$, with $a=4B\le4u$.
-It suffices to bound the summed cost by $O(u^{-c})$.
+It suffices to bound the summed cost by $O((1+M)u^{-c})$.
 For $U>32u$ use the same exponentially small term or
 $D>U/2$ there and the occupation estimate on successive
 dyadic ranges, with exponent $p$ for $D$. Indeed
-$u^{1-p}\sum_{v\ge32u}v^{1+\lambda_g-p}$ over dyadic $v$
+$u^{1-p}\sum_{v\ge32u}v^{1+\lambda-p}$ over dyadic $v$
 saves a power. For $U\le32u$ we have $E^s_{r,k}(Cu)$.
 Put $h=u^{4/5}$. When $|w'|,D$ or $|Q_{k-1}|$ exceeds $h$,
 the bound $J(s)\le Cu$ and unrestricted occupation give
 \[
- O\big((u^{-q}+u^{-p}h^{-p})u^{2+\lambda}\big),
+  O\big(u^2 t_i F(u)+u^{-p}h^{-p}u^{2+\lambda}\big),
 \]
 by independence and the conditional estimate for $D$.
 Indeed either the larger draw $w'$ exceeds $u$ or the
-smaller one is below $-u$. This saves a power since
-$2+\lambda<q$.
+smaller one is below $-u$. For the former use the actual
+occupation bound $Cu t_i$, with $s_i$ between $C'u$ and
+$(C'u)^{1+\epsilon}$. Thus by \eqref{tails:actualcell}
+\[
+     u^2 t_i F(u)\le C u^{-\delta_*/2}s_i^2/w_i
+                           \le C u^{-\delta_*/2}M .
+\]
 
 On the remainder split by the least $b=h,2h,4h,\ldots$
 up to $u$ for which \eqref{tails:threeneighbors} holds
@@ -35300,10 +35423,37 @@ the summed cost is at most
  C u^{-p}\Big(h^{2+\lambda}+
               \sum_{h<b\le u} b^{5-c}\Big)+C u^{3+\lambda} e^{-h},
 \]
-over these bins. This saves a power also for the reflected
-comparison. Consequently \eqref{tails:rowvar},
-\eqref{tails:increment} and \eqref{tails:closed} hold
-uniformly at high clippings.
+over these bins. This saves a power also in the reflected
+comparison since $(4/5)(2+\lambda)<p$. Hence
+$\sum_l\E B_l\le C B^{-\gamma'}(1+M)$ for some common $\gamma'>0$.
+At $z=0$ the depth-zero and reflected calculations in
+Proposition~\ref{tails:maxrow} use only the common gradient
+moments. For $X(j)=H_0(j)-H_0(0)-mj$ they yield
+\[
+      \Var X(j)\le C j\big(1+B^2+B^{-\gamma'}M\big),\qquad B\ge B_0.
+\]
+The same $M$ works after reflection by reversing the step types.
+
+If $M$ diverges along a sequence, choose on each law a time $T$
+attaining at least half this supremum. Thus for $s=s_T,w=w_T$
+we have $w=o(s^2)$. The last inequality gives
+\[
+  \sup_{j\ge1}\frac{\E |X(j)|}{\sqrt{Mj}}\longrightarrow0
+\]
+by letting $B$ grow after the sequence limit. Use the row proof of
+Proposition~\ref{tails:onepair} at these records. Indeed
+Proposition~\ref{tails:gain} uses just the charged bounds, sublinear
+ratio, preferred negative second norms and negligible boundary
+rows, all uniform here. At the first crossing of $\epsilon s$
+we have $W_a\ge\epsilon^2 w/2$. Both the mesh bound there and the
+output bound at distance $O(w)$ are $o_{\Prob}(s)$ for fixed
+$\epsilon$ by the display. The prefix union costs
+$O_\zeta(\epsilon^{r-4})$ at loss $\zeta s$, which still tends
+to zero. This is the same contradiction to the positive starting
+gain. Thus $M$ stays bounded, closing the estimate without a
+lower width hypothesis. The rest of Proposition~\ref{tails:maxrow}
+and Lemma~\ref{tails:horizlemma} now give \eqref{tails:rowvar},
+\eqref{tails:increment} and \eqref{tails:closed} with common constants.
 
 \paragraph{Identification and removal of the cutoff.}
 We give the remaining uniformity checks through the first
@@ -35335,8 +35485,8 @@ taking the limit. The exceptional event in
 \eqref{tails:markedcut} is empty.
 
 For shorter lengths $l$ use the upper tests in
-Lemma~\ref{tails:mod} with $q$ if $s_l\le R_*^{1+\alpha}$,
-and without restoration otherwise. At the tested loss
+Lemma~\ref{tails:mod} with \eqref{tails:actualcell} at each $l$,
+using exponent $r$ in its binomial bound. At the tested loss
 $u\ge Z S_*(T) T^{-\zeta}$, with $\zeta$ arbitrarily small,
 the binomial errors are negligible to any polynomial order
 in $T,Z$ as in Theorem~\ref{tails:stable}. Every nonempty
@@ -35371,6 +35521,142 @@ $c$ independent of $K$. Choose $K$ large enough that
 $c K^{1/3}>K^{1/(p-2)}$. Iteration at the original law
 gives the strict scale condition of Theorem~\ref{tails:single}
 with exponent $p$, as required.
+\end{proof}
+
+\begin{corollary}[One changed reward]\label{tails:onechange}
+Under Theorem~\ref{tails:actual} let $U_t$ be the centered free
+score from zero and put
+\[
+ D_t(a)=\max_z\left\{U_t(\eta+t^a(\eta_z)_+\ind_{\{z\}})
+                                       -U_t(\eta)\right\},
+\]
+where $z$ ranges over reachable paid sites and the centering
+is unchanged. Regularity is equivalent to
+$\|D_t(a)\|_4=O(S(t))$ for some $a>0$. In that case the ratio
+even tends to zero by a power for all sufficiently small $a>0$.
+All inputs can use finite arrays. The pressure cancels in
+$D_t(a)$, and replacing it in $S(t)$ by $P_{t^4}$ of the
+finite-array test below costs $o(1)$ by its pressure estimate
+at any absolute tail exponent above five.
+\end{corollary}
+\begin{proof}
+Write $s=s_t,w=w_t$. For each of the $tw$ stations of
+\eqref{tails:volbasic}, the score through it less its own reward
+is at least $-Cs$ and the free score with its reward set to
+zero is at most $Cs$, with joint probability at least $1/2$
+independently of that reward. For the latter use
+$\E U_{2t}^+\le 2s$ and the one-site Lipschitz bound.
+Thus if $\eta_z>y\ge s^{1-e}$, $0<e<a$, the gain on success is
+at least $t^a y/2$ for large $t$. The second moment of the
+success count is bounded by that of the untested binomial. Hence
+\[
+     C s^4\ge\E D_{2t}(a)^4\gtrsim
+                       t^{4a}y^4\min(1,tw F(y)).
+\]
+Since $s\lesssim t$, the minimum must use the second term.
+For $y\le st^2$ raise the power of $y/s$ from four to $r>4$
+at cost $t^{2(r-4)}$. For larger $y$ use $tw\lesssim t^2$
+and $F(y)\lesssim y^{-q}$. Taking $r-4<\min(a,q-5)$ gives
+\eqref{tails:actualtest}.
+
+Conversely at a regular pair $s\asymp t^{1/3}$ and
+$w\asymp t^{2/3}$ by the conversion to fixed units. For the
+centered free score $U_t^z$ restricted to paths through $z$ at
+moving distance $Jw$, the block tests of Lemma~\ref{tails:mod} give simultaneously
+$U_t^z-U_t\le s(Z-cJ)$ with $Z\ge1$ bounded in some $L^{4+c'}$.
+Indeed use its diameter bound and one lower characteristic link
+at any common tail exponent above five. The gain is at most
+$t^a(\eta_z)_+$ and also at most
+$\log 2+(U_t^z-U_t+t^a(\eta_z)_+)_+$ by splitting paths.
+For small $b>0$ this gives
+\[
+ D_t(a)/s\le C/s+ Z\ind_{\{Z>ct^b/2\}}
+      +\max_z(t^a(\eta_z)_+/s-c(J-t^b)_+/2)_+ .
+\]
+Above $u\ge t^{-b}$ the last term has tail at most
+$Ctw(t^a/s)^q(t^b u^{-q}+u^{1-q})$ by counting width cells.
+Its fourth moment decays by a power for small $a,b$ since
+$q>5$. The middle term has the same property.
+\end{proof}
+
+\begin{lemma}\label{tails:forcedone}
+Under Theorem~\ref{tails:volume} put $s=S_d$, $w=W_d$.
+For every large $d$ there are two deterministic intervals of
+$\asymp w$ columns separated in time by $T\asymp d$, and an event $E$
+selecting one interior site $Z$, such that for every Borel
+$J\subset(As,\infty)$, with $A$ a fixed large constant,
+\[ \Prob(E,\eta_Z\in J)=D_d\,\Prob(\eta\in J),\qquad D_d\asymp dw. \]
+On $E$ every pair across the intervals has centered score
+$a_x+b_y+\eta_Z$ up to $e^{-s}$, exactly for maxima.
+When $\Prob(E)>0$, conditionally on $E,Z$ and all other rewards, $\eta_Z$ has its
+original law given $\eta>As$. If the upper law dominates
+$c u^{-r-1}\,du$ for large $u$, further thinning gives probability
+$\gtrsim dw s^{-r}$ with an independent smooth price $\eta_Z/s$
+of fixed density supported in $(A,2A)$.
+\end{lemma}
+\begin{proof}
+Let $b$ be the rounded midpoint of the hull of $I_d$. Take
+$T=(2k+1)d$ with $k$ a large fixed integer. Use intervals of radius
+$w/8$ about $0,2kb+c_d$, and candidates on row $kd+j$ within
+$w/8$ of $kb+c_j$, $d/4\le j\le d/2$. By the mean-cost span
+argument of \eqref{tails:volbasic}, $|c_j+c_{d-j-1}-c_d|\le Cw$,
+using one additional zero step. Thus before and after a candidate
+the required links fit $k$ hull displacements and the respective
+preferred links, taking a zero step at the candidate itself.
+The through score less its reward is $a_x+b_y$ by composition
+and has expected negative part $O_k(s)$ by the hull bound.
+The avoiding score has expected positive part at most $S_T\le C_k s$.
+The avoiding score minus $a_x+b_y$ is bounded by its larger
+value at the two ordered diagonal corners plus $\log 2$.
+Indeed split on the candidate row into columns strictly left and
+right of the site. Relative to passing through it, each left offer
+is largest at the lower corner by crossing on both legs, and
+each right offer at the upper corner. Thus with probability at
+least $3/4$ the excess is everywhere below $As-s$, independently
+of that reward. Require all other candidate rewards at most $As$,
+losing at most $C/A^2$ by \eqref{tails:volbasic}. Requiring the chosen
+reward above $As$ makes the events disjoint over $\asymp dw$ sites.
+For the last claim thin the scaled law to $c's^{-r}\phi(u)\,du$ for a smooth probability bump on $(A,2A)$.
+\end{proof}
+
+\begin{corollary}\label{tails:scorepower}
+Suppose $\Prob(\eta>y)=y^{-p+o(1)}$ and
+$\Prob(\eta<-y)=O(y^{-p_-})$ as $y\to\infty$, $p,p_->5$.
+For either recursion and every admissible pair,
+\[
+ \lim_{\epsilon\downarrow0}\limsup_{d\to\infty}
+ \frac{\log\Prob(U_{T_d}(0)>S(T_d)^{1+\epsilon})}{\log d}
+ =\begin{cases}-(p-5)/3&\text{at a regular pair},\\
+                0&\text{otherwise}.\end{cases}
+\]
+One can take $T_d=d$, or the durations in Lemma~\ref{tails:forcedone}.
+In the latter case one can also replace the free score by the
+centered score between the two interval centers.
+\end{corollary}
+\begin{proof}
+Put $s=s_d,w=w_d$. Regularity is equivalent to $dw s^{-p}\le
+C d^{-c}$ for some $c>0$. Indeed such a bound implies
+\eqref{tails:actualtest} by taking $4<r<\min(p,6)$ and small $e$,
+using the stated asymptotic in $L$ and $q>r$ in the hypotheses.
+Conversely at a regular pair $s\asymp d^{1/3}$ and $w\asymp d^{2/3}$
+by Theorems~\ref{tails:single} and~\ref{tails:canon} and the conversion
+to fixed units. The upper block test in Lemma~\ref{tails:mod}
+at $z=c S(T_d)^\epsilon$ with any restoration exponent
+$5<q<p$ gives the upper bound by letting $q\uparrow p$.
+Only the positive excess count in that block uses $q$.
+
+At a nonregular pair $\limsup\log(dw s^{-p})/\log d=0$
+by \eqref{tails:volbasic} and the lower tail estimate on positive
+rewards. For either case take $T=(2k+1)d$ and $y=2kb+c_d$ as in
+Lemma~\ref{tails:forcedone}. For any large $B$ its construction gives
+\[
+ \Prob(K_T(y)> B S(T))\ge c dw\Prob(\eta>2B S(T)).
+\]
+Indeed impose also $a_0+b_y\ge-BS(T)$, losing $O_k(1/B)$ on the
+other variables, and raise the selected reward threshold.
+Take $B=S(T)^\epsilon$, use $S(T)\asymp s\lesssim d$ and let
+$\epsilon\downarrow0$. This lower bound also works for free
+scores along multiples of $2k+1$.
 \end{proof}
 
 \subsection{Testing a single stationary row by equal intervals}
@@ -41501,7 +41787,11 @@ $C2^{j/2-c\min(j-l,h-j)}$. Families on opposite sides of a
 deterministic cut use independent data.
 \end{enumerate}
 Here $a=2^l,b=2^h$ in the preceding proofs. We show how to use
-cuts without sacrificing the annuli next to them.
+cuts without sacrificing the annuli next to them. Realize all
+shortened slabs with the original data inside and independent
+completions outside as in Lemma~\ref{tails:oneslab}. This couples
+each approximation to the same row and preserves independence
+for disjoint retained slabs.
 
 \paragraph{Finite vectors.}
 Use $N_j$ equal intervals on each annulus, where $N_j$ is the
@@ -43056,7 +43346,10 @@ For a specified cell itinerary the exponential moment of the sum
 of the multipliers costs $C^k$ by independence across blocks.
 The sum of the block diameters bounds $R$ and, in cell units,
 bounds the sum of absolute cell jumps minus $2k$.
-Reserve half each way and sum using $\sum_{i\in\Z}e^{-c|i|}<\infty$.
+For log sums also group each segment by its moving diameter
+in units of $h^2$ rounded down. Keep half the penalty for the
+required loss and a quarter each to sum jumps and diameter bins
+by geometric series at extra log cost $O(k/M)$.
 The log cost of choosing the actual intermediate sites is
 $O(k\log(2h)/M)$. For the lower bound join the deterministic
 rounded chord points. These arguments allow $h$ within fixed
@@ -43427,9 +43720,10 @@ $\epsilon t_j+Dk_j h_j^2$ about the characteristic in the
 descent following \eqref{axis:manyblocks}. A parent within its
 boundary puts its chord midpoint inside the child boundary by
 $(1-2^{\nu-1})Dk_jh_j^2$, enough for large $D$. Start eventually
-inside by the direction of the calibrated ray from
-Theorem~\ref{gf:atomscale} and M6.2, using convergence of chord
-gradients as in Section~\ref{gf:posvar} and strict convexity. The extra cells for the
+inside using the calibrated ray constructed at the end of the
+proof of Theorem~\ref{gf:atomscale}. Its direction follows from
+the chord estimates of M6.1, convergence of chord gradients as
+in Section~\ref{gf:posvar} and strict convexity. The extra cells for the
 $\epsilon$ margin cost at most
 $C\epsilon\sum_j (1+k_j)^C t_j e^{-ck_j}$ in probability,
 vanishing as $\epsilon\downarrow0$ at fixed $t$. This proves
