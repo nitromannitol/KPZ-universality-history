@@ -55,6 +55,8 @@ Planar growth project. \emph{Random growth and the directed landscape}. Research
 Planar growth project. \emph{Checking an invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026d)]{BD}
 Planar growth project. \emph{Ballistic deposition and the directed landscape}. Companion paper, 2026.
+\bibitem[Planar growth project(2026e)]{Tails}
+Planar growth project. \emph{From one stationary row to the directed landscape with power tails}. Companion paper, 2026.
 \bibitem[Pollard(2002)]{Pol}
 D.~Pollard. \emph{A User's Guide to Measure Theoretic Probability}.
 Cambridge University Press, 2002. \href{https://www.stat.yale.edu/~pollard/Courses/312.fall2016/Handouts/Convexity-UGMTP.pdf}{Appendix on convexity}.
@@ -68,5 +70,9 @@ J.~van den Berg. A note on disjoint-occurrence inequalities for marked Poisson p
 \bibitem[Warnke(2012)]{War}
 L.~Warnke. \emph{On the method of typical bounded differences}.
 \href{https://arxiv.org/abs/1212.5796v1}{arXiv:1212.5796v1}, 2012.
+\bibitem[Yang's group(2026a)]{YZ}
+Z.~Yang's group. \emph{Planar last-passage percolation with general weights}. General LPP last checkpoint, 2682-page research draft, 2026.
+\bibitem[Yang's group(2026b)]{YV}
+Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Stationary contrasts, curvature and landscape limits}. Volume IV, Run 05, research draft of 15 December 2026.
 \end{thebibliography}
 \end{document}
