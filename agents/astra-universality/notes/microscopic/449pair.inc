@@ -13,16 +13,16 @@ Disjoint means no common station at the same time. Use the same plane subtractio
 Take the scales of the preceding section with $h_N\ge h_*$. Use cells at scale $h$ of time length $h^3/100$ and moving width $h^2/100$ on a rectangular grid. Let $u$ satisfy $1\le u\le h_N$. Count the cells of scale $h_N$ where some family at $(z,t)$ as above has normalized score at least $-u$.
 
 
-Say a subfamily \textbf{fits} at $i,L$ if throughout the time interval of \eqref{descentbox} inside the experiment both paths stay within $L h_i^2$ of $x_P$, with $P$ the center of the final cell. We use this terminology also for cuts just before and just after the extra move. A cell with a near pair has an \textbf{ordinary comparison} for a specified subfamily at $i$ if:
+Say a subfamily \textbf{fits} at $i,L$ if throughout the time interval of \eqref{descentbox} inside the experiment both paths stay within $L h_i^2$ of $x_P$, with $P$ the center of the final cell. We use this terminology also for cuts just before and just after the extra move. A cell with a near pair has an \textbf{ordinary comparison} for a specified subfamily at $i$ if for some $L\in\mathcal I_M$:
 \begin{enumerate}
-\item its normalized score restricted to pairs fitting at $i,M$ is at least $-2 h_N$,
-\item the tests of Section~\ref{sec:shell} pass at $i,M$, including the refill requirement, with all absolute rewards in \eqref{descentbox} at most $K h_i$,
-\item the time coordinate $t_P$ is at least $2h_i^3$ from both outside times.
+\item its normalized score restricted to pairs fitting at $i,L$ is at least $-2 h_N$,
+\item the tests of Section~\ref{sec:shell} pass at $i,L$, including the refill requirement, with all absolute rewards in \eqref{descentbox} at most $2 L^2 h_i$,
+\item the time coordinate $t_P$ is more than $h_i^3$ from both outside times.
 \end{enumerate}
 The constant $D_2$ defining the inner box and the refill regions will be specified in the proof. Throughout, a near subfamily means one with normalized score at least $-u$.
 
 \begin{proposition}\label{nearcount}
-One can choose fixed constants, including $R,M,K,h_*$, so that:
+One can choose fixed constants, including $R,M,h_*$, so that:
 \begin{enumerate}
 \item The expected number of counted cells is bounded uniformly.
 \item For $0\le l\le N$, restrict to cells with $t_P$ at least $2 h_{N-l}^3$ from both outside times. The expected number there with some near subfamily having no ordinary comparison at any $N-l\le i<N$ is at most $C e^{-c l}$.
@@ -35,7 +35,7 @@ The proof will first give a comparison of paths in nested boxes. It will then co
 
 \subsection{Contraction around a specified station}
 
-Call level $i$ a boundary level when $t_P$ is within $2h_i^3$ of an outside time. Ignore the first level for this discussion, so $h_i^3\le T/R^3$. At most one of the two ends of the experiment can matter. For a good step require the three tests in Section~\ref{sec:shell}, allowing one exceptional site but \emph{none} at a boundary level. Include the refill requirement only when considering an ordinary comparison and the $K h_i$ bound holds. In these requirements we use $\varepsilon$ sufficiently small after fixing $R$. If $L/h_i>c_0$ the step is always good and requires no tests.
+Call level $i$ a boundary level when $t_P$ is within $h_i^3$ of an outside time. Ignore the first level for this discussion, so $h_i^3\le T/R^3$. At most one of the two ends of the experiment can matter. For a good step require the three tests in Section~\ref{sec:shell}, allowing one exceptional site but \emph{none} at a boundary level. Include the refill requirement only when considering an ordinary comparison and $L\in\mathcal I_M$ and the $2L^2 h_i$ bound holds. In these requirements we use $\varepsilon$ sufficiently small after fixing $R$. If $L/h_i>c_0$ the step is always good and requires no tests.
 
 \begin{lemma}\label{contractpair}
 Take $R$ large, then $M,h_*$ sufficiently large. At any good step $1\le i<N$ put $L'=\max(M,R^{-.99}L)$. The normalized score of pairs fitting at $i,L$ but not at $i+1,L'$ is at most
@@ -63,12 +63,12 @@ in one of the long pieces, by following a path from $(z,t)$ to the violating pos
 
 
 \step{Starting and continuing the descent}
-At a failed step use $L'=R^2L$, so fit persists by inclusion. At a boundary step with $L=M$ we can count the parent cell directly: if there is a fit then a prescribed outside endpoint is in the fitting box, hence there are at most $C_M$ such parent cells at that scale. We call this a boundary comparison and allow it even without a good step. We will also use the comparison at $i=0$ described next.
+At a failed step use $L'=R^2L$, so fit persists by inclusion. At a boundary step with $L\in\mathcal I_M$ we can count the parent cell directly: if there is a fit then a prescribed outside endpoint is in the fitting box, hence there are at most $C_M$ such parent cells at that scale. We call this a boundary comparison and allow it even without a good step. We will also use the comparison at $i=0$ described next.
 
 To start, take the least $L_0$ in $M,2M,4M,\ldots$ so that at all values $L\ge L_0$ on this list the following estimate holds. Paths with maximum absolute moving position in $[LH^2/4,LH^2/2]$ have normalized pair score at most $-c L^2 H$, using maximum over the two paths in this test. The estimate is vacuous beyond $L=C H$ by speed. Take $M\ge100(D+1)$. A failure at $L$ requires a large site at index zero or a link failure of Lemma~\ref{jointfailure}, with fixed changes of constants. Here and in these initial tests use group zero extended to times $|t-t_P|\le 2H^3$. To see this, test the upper planes up to tilts $\pm c' L/H$ with $c'$ small and fixed in a box of moving radius $L H^2$ about zero, requiring no large sites. Use the lower estimate just for the two full chords with velocity within $2D/H$ of $v$. The proofs of Lemmas~\ref{shortrange} and \ref{jointfailure} allow this even when $L$ is of order $H$: use $c' L$ as parameter with the spatial enlargement constant increased, and a fixed tilt range in these units. For the lower test $M$ is large enough to include the full chords in this range, with the change of parameter. The initial test uses a fixed multiple of the ordinary spatial radius and a fixed multiple of $B_{0j}$. Split paths at a largest excursion and at any extra move. On the way to the excursion use the tilt of its sign, getting a penalty at least $(c'/8-C(c')^2)L^2 H$. Elsewhere take zero tilt. The lower cost for the full chords is $O_D(H)$ in addition to the small errors. Taking the accuracy sufficiently high and $c$ sufficiently small proves the assertion.
 
 
-Any near subfamily therefore has a restriction to paths of maximum position less than $L_0 H^2/4$ with negligible loss. Thus $|x_P|\le L_0 H^2/2$ and the restricted pairs fit at $0,L_0$. The first step to level one can always take $L_1=R^2 L_0$. If $L_0>M$ record the failure just explained at $L_0/2$. The same site-size estimate for group zero applies in counting this record, using a constant spatial enlargement and a fixed factor in the large-site threshold. Take the full-space enlargement at this level large enough to contain the later boxes. A site used for the initial failure is large at any later test of parameter $M$ whose box still contains it, by taking $R$ large compared with the fixed threshold factor. Alternatively require no large sites at exactly $B_{0j}$ for $L_0$, adjusting the harmless clipping factors in the proof.
+Any near subfamily therefore has a restriction to paths of maximum position less than $L_0 H^2/4$ with negligible loss. Thus $|x_P|\le L_0 H^2/2$ and the restricted pairs fit at $0,L_0$. The first step to level one can always take $L_1=R^2 \widetilde L_0$, where we round $L_0$ upwards to $\widetilde L_0=M R^{d/100}$ with the least possible integer $d\ge0$. If $L_0>M$ record the failure just explained at $L_0/2$. The same site-size estimate for group zero applies in counting this record, using a constant spatial enlargement and a fixed factor in the large-site threshold. Take the full-space enlargement at this level large enough to contain the later boxes. A site used for the initial failure is large at any later test of parameter in $\mathcal I_M$ whose box still contains it, by taking $R$ large compared with the fixed threshold factor. Alternatively require no large sites at exactly $B_{0j}$ for $L_0$, adjusting the harmless clipping factors in the proof.
 
 Continue to level $N$. For maxima the restriction to each successive fit loses nothing required by the near score. For sums the mass removed, divided by the exponential of $M_1+M_2$, is at most
 \[
