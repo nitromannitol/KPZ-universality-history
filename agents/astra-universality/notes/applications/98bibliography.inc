@@ -12,6 +12,10 @@ A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 \emph{Strong KPZ universality for last-passage percolation}.
 \href{https://github.com/nitromannitol/KPZ-universality/blob/e5941953286343c2624426cf16a023ba45ff8ba9/lpp/paper.pdf}{Research manuscript, revision e594195}, 2026.
+\bibitem[Bou-Rabee et al.(2026c)]{Fi}
+A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\emph{Strong KPZ universality for planar first-passage percolation}.
+\href{https://github.com/nitromannitol/KPZ-universality/blob/e5941953286343c2624426cf16a023ba45ff8ba9/fpp/paper.pdf}{Research manuscript, revision e594195}, 2026.
 \bibitem[Busani et al.(2023)]{Bus}
 O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen.
 \emph{The stationary horizon and semi-infinite geodesics in the directed landscape}.
