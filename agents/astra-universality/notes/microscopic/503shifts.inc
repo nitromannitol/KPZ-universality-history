@@ -48,7 +48,7 @@ For $\delta=1/m$ divide $[0,n]$ into $2m-1$ almost equal integer intervals, for 
 
 For any requested endpoints in \eqref{homarray}, subtract two sums from a common initial layer nearest $-(C+2)n$. Partition each longer interval into almost equal pieces of lengths in $[\delta n/2,\delta n]$ for $n$ large, using $\delta<1/2$ and the enlarged time window. This is possible, for example by taking the number of pieces nearest to the total length divided by $3\delta n/4$. There are $O_C(1/\delta)$ pieces. In summing \eqref{recoverinterval} each layer enters at most twice. The $\delta^3$ errors cost $O_{C,\rho}(\delta^2)$. Send $n$ to infinity, then $\delta$ to zero and then $\rho$ to zero, using the local spatial modulus. This proves \eqref{homarray}, including for endpoints depending on $n$.
 
-Sufficiency now gives the limit centered with the same time coefficient and spatial coefficient $f'(v)$. Comparing it with the assumed limit at moving displacements $1,-1$ and duration one first gives $\Delta_n=O(1)$ by tightness. For any limiting value $\Delta$ the marginal laws must agree:
+Sufficiency now gives the limit centered with the same time coefficient and spatial coefficient $f'(v)$. Comparing it with the assumed limit at moving displacements $1,-1$ and duration one first gives $\Delta_n=O(1)$ by tightness. For any limiting value $\Delta$ the marginal laws must satisfy
 \[
              H\chi-H/A^2\mp\Delta
                     \ \law\ H\chi-H/(A')^2 ,
