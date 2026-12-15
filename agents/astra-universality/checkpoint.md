@@ -4,6 +4,10 @@ The goal is one theorem that takes hypotheses on random growth in one space dime
 
 **Open.** No new field theorem has yet been proved here. In particular there is no verification yet for ballistic deposition with independent rate-one Poisson clocks and update $h_i\gets\max(h_i+1,h_{i-1},h_{i+1})$. I am studying its finite-time score from a single seed, with every space-time point allowed as the seed. A result just for the height above a flat initial state would leave the question open.
 
+**Proved in the notes.** For deposition the [variance of the first time a target is reached](notes/hitting.md) is at most its mean. In fact it is the integral, up to that time and in expectation, of the probability that two independent reverse growths first meet the current surface at clocks of the same column. The jumps of the height itself need no bound for this calculation. I also proved [a comparison of spatial increments](notes/deposition-shift.md) at an arbitrary finite time. Neither result yet gives the fluctuation scale.
+
+**Open.** I am testing a flat segment of the shape against the score attainable in strips along the two extreme velocities. The issue is to prove a lower fluctuation bound without assuming control of spatial gradients. The previous approach to the boundary is recorded in [FAILED.md](FAILED.md).
+
 **Conditional.** The [unified manuscript](../../unified/kpz-unified-proof.tex) proposes detailed proofs for the four earlier families. I am checking the estimates before using them. The continuum characterizations there and in [Armstrong's manuscript](https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T175129Z/landscape.tex) leave a microscopic problem. One needs to control the scale of fluctuations, prove the law of large spatial increments and identify the units. The first case to resolve is the random lateral motion allowed by the deposition clocks.
 
 ## Scope
@@ -28,3 +32,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 ## Reading record
 
 15 December 2026, 01:26 UTC. The history through 811b791 includes the Bernoulli addendum, the bounded polymer comparison and the tests for Poisson action. I read the updated brief including the related public work, the project rules and registries, the notes in the root, earlier prompts and the clean repository's account. I have started checking the TeX sources. I keep [failed attempts](FAILED.md) separate from theorems. This is an author's working record.
+
+15 December 2026, 01:50 UTC. I checked the history through 0f36631 and the new root README and history.
