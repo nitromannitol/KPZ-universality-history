@@ -186,7 +186,7 @@ For useful nonnegative costs $Y$ with a moment above one, local uniform converge
 The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with the stationary surface and backward geodesics, also for planar first passage. For the directed recursions see Corollary~\ref{tails:paths}.
 
 \textbf{Exponential tails.}
-Theorem~\ref{sg:full} verifies the polymer test at each positive temperature for any exponential moment of $|\eta|$. Theorem~\ref{axis:deviations} bounds scores, paths and rows in all four models. Under stronger tail assumptions Theorem~\ref{sx:full} is uniform down to zero temperature. \par\smallskip\textbf{Both directed models.} Above tail exponent four, Theorem~\ref{tails:direction} gives $C^{1,\nu}$ shapes and Busemann limits in all admissible directions. For open kernels with tail exponents $p>4$ on the left and $5<q\le6$ on the right, Theorem~\ref{tails:opensites} gives regularity outside a set of dimension at most $1/(q-4)$, everywhere for $q>q_*$. Curvature has a positive lower bound on compact regular velocity sets. To pay either endpoint require $u^5\Prob(\eta<-u)\to0$, replacing five by $5r/(5+r)$ in local $L^r$. For stability, slow sets and sparse tails see \ref{tails:stable}, \ref{tails:spectrum} and \ref{tails:sparseupper}. See \ref{tails:actual} for \eqref{e:twotilt} on occupied bands, \ref{tails:onechange} for one reward, \ref{tails:browncheck} for equal intervals and Corollary~\ref{tails:envelope} for laws with just five moments. Near both axes see \ref{axis:finite}--\ref{thm:fine-axis} for curvature and uniform couplings above five, and \ref{axis:thin} for field limits on thin rectangles down to finite variance.
+Theorem~\ref{sg:full} verifies the polymer test at each positive temperature for any exponential moment of $|\eta|$. All four models use \eqref{e:replfour} for concentration and Theorem~\ref{axis:deviations} for scores, paths and rows. Under stronger tail assumptions Theorem~\ref{sx:full} is uniform down to zero temperature. \par\smallskip\textbf{Both directed models.} Above tail exponent four, Theorem~\ref{tails:direction} gives $C^{1,\nu}$ shapes and Busemann limits in all admissible directions. For open kernels with tail exponents $p>4$ on the left and $5<q\le6$ on the right, Theorem~\ref{tails:opensites} gives regularity outside a set of dimension at most $1/(q-4)$, everywhere for $q>q_*$. Curvature has a positive lower bound on compact regular velocity sets. To pay either endpoint require $u^5\Prob(\eta<-u)\to0$, replacing five by $5r/(5+r)$ in local $L^r$. For stability, slow sets and sparse tails see \ref{tails:stable}, \ref{tails:spectrum} and \ref{tails:sparseupper}. See \ref{tails:actual} for \eqref{e:twotilt} on occupied bands, \ref{tails:onechange} for one reward, \ref{tails:gaptest}--\ref{tails:browncheck} for a row, \eqref{tails:threeprices} for finite arrays and Corollary~\ref{tails:envelope} for laws with just five moments. Near both axes see \ref{axis:finite}--\ref{thm:fine-axis} for curvature and uniform couplings above five, and \ref{axis:thin} for field limits on thin rectangles down to finite variance.
 
 \textbf{Stationary rows.}
 At each fixed label Theorem~\ref{strong:as} gives one Brownian path at all radii with an $L^2$ error constant in all four models. In Theorem~\ref{axis:conetail} the exact $L^r$ test is $\E U^r+\E(\eta_+)^{r+1}<\infty$, with $U=\eta_-$ for departures and the smaller of two independent copies for open rows.
@@ -15511,16 +15511,48 @@ of volume. Expanding the square shows that the parabolically
 corrected kernel at a fixed duration is stationary under
 \emph{separate} translations of the two spatial arguments.
 
-We have $h_t^2\le Ct$ for $t\ge1$. Work first in a bounded strip
-containing zero and partition it into small cells. For independent
-cells the variance is bounded by the sum of the expected squared
-errors on deleting a cell, by the martingale difference decomposition
-and conditional Jensen applied after subtracting the deleted value.
-Each deletion costs at most the number of selected points in the
-cell. The sum of squares is bounded by the selected count plus
-the total number of ordered pairs in common cells. The last term
-has expectation the sum of the squared cell volumes, tending to
-zero. Exhaust the strip using the list bound. Also $h_t>0$ since
+\paragraph{One replacement estimate for the four models.}
+For a function $F$ of finitely many independent coordinates set
+$K_F(a)=\log\E e^{aF}$, and let $\E_a$ be expectation under
+density $e^{aF-K_F(a)}$. Redraw coordinate $i$ independently,
+writing $\Delta_i=(F-F_i')_+$. Then
+\begin{equation}\label{e:replfour}
+ a K_F'(a)-K_F(a)\le a^2\E_a V_F(a),\qquad
+ V_F(a)=\sum_i\E_i'[\Delta_i^2 e^{a_-\Delta_i}].
+\end{equation}
+Use this where the moments exist. Indeed the left side is the
+entropy of $Z=e^{aF}$ divided by $\E Z$, where
+$\operatorname{Ent}Z=\E[Z\log Z]-(\E Z)\log(\E Z)$.
+Splitting off one coordinate gives
+$\operatorname{Ent}Z=\E\operatorname{Ent}_1Z+
+\operatorname{Ent}(\E_1Z)$. Iterate using convexity of
+$x\log(x/y)-x+y$ to remove preceding averages. Each expected
+conditional entropy is at most
+$\E[(Z-Z'_i)a\Delta_i]$ by Jensen and exchange, giving
+\eqref{e:replfour} by the mean value theorem.
+
+If $V_F(a)\le D$ and $K_D(b)\le bL$ for some $b>0$, then
+$b\E_a D\le aK_F'-K_F+K_D(b)$ by Jensen. For $2a^2\le b$
+absorb and integrate $(K_F/a)'$ to obtain
+\begin{equation}\label{e:replfourmgf}
+                K_F(a)-a\E F\le 2La^2
+\end{equation}
+when the bounds hold between zero and $a$.
+For the two directed recursions see \eqref{tails:finitebias}
+and for edge costs see Lemma~\ref{fpass:norm}.
+
+For $F=P_t$, $t\ge1$, first restrict to a bounded strip about
+zero and partition into small cells. A redraw costs at most
+the number of selected points in that cell. For $|a|\le1$
+this gives \eqref{e:replfour} with $V_F$ replaced by $eN$,
+$N$ the selected count, on taking the mesh to zero. Indeed the
+extra contribution from multiply occupied cells vanishes by
+dominated convergence, bounded before tilting by $J^2e^J$
+for the total strip count $J$ and $0\le F\le J$.
+The list bound gives $\log\E e^{eN}\lesssim t$ uniformly in the
+strip. Thus \eqref{e:replfourmgf} gives
+$\log\E e^{a(P_t-\E P_t)}\le Cta^2$ for $|a|\le1/2$
+by exhaustion. In particular $h_t^2\le Ct$. Also $h_t>0$ since
 arbitrarily many points can be prescribed in small boxes along the
 straight chord. In particular $q_T$ is finite,
 $cT^{\alpha_-}\le q_T\le C\sqrt T$, and
@@ -35700,7 +35732,7 @@ is unchanged. Regularity is equivalent to
 $\|D_t(a)\|_4=O(S(t))$ for some $a>0$. In that case the ratio
 even tends to zero by a power for all sufficiently small $a>0$.
 All inputs can use finite arrays. The pressure cancels in
-$D_t(a)$, and replacing it in $S(t)$ by $P_{t^4}$ of the
+$D_t(a)$, and replacing it in $S(t)$ by $P_{\lceil t^2\log^2(2t)\rceil}$ of the
 finite-array test below costs $o(1)$ by its pressure estimate
 at any absolute tail exponent above four.
 \end{corollary}
@@ -36215,16 +36247,213 @@ $\asymp T^{5/3}$ sites forces the stated tail condition by
 the product formula and monotonicity.
 \end{proof}
 
-\subsection{Testing a single stationary row by equal intervals}
+\subsection{Testing one stationary row}
 
-\begin{theorem}\label{tails:browncheck}
-Under the hypotheses of Theorem~\ref{tails:opensites}, regularity
-at $m$ is equivalent to the following test. There is a row $X$,
-pinned at zero, with integrable stationary centered increments,
-which on input to any independent centered slab gives an output
-$Y$ with $Y-Y(0)\stackrel{\rm law}=X$ and $\E Y(0)=0$.
-For an independent copy $X'$ put $H=X-X'$ and
-$Z_{k,i}=[H(ik)-H((i-1)k)]/\sqrt k$. Require
+Use Theorem~\ref{tails:opensites} throughout this subsection.
+Let $X$ be a row pinned at zero with integrable stationary
+centered increments. Require that on input to any independent
+centered slab, the output $Y$ satisfies $Y-Y(0)\stackrel{\rm law}=X$
+and $\E Y(0)=0$. Such a row exists by Theorem~\ref{tails:direction}.
+Put $H=X-X'$ for an independent copy and $s_t=S(t),w_t=W_t$
+as in Theorem~\ref{tails:volume}.
+
+\begin{theorem}[One gap]\label{tails:gaptest}
+Regularity at $m$ is equivalent to the existence of such a
+row with, for some $0<e<1/50$ and all dyadic $k$,
+\begin{equation}\label{tails:onegap}
+       \Prob(|H(k)|>C k^{1/2+e})\le C k^{-be},
+                         \qquad b>12 .
+\end{equation}
+One may instead use $X$ throughout this test.
+For $\Prob(\eta>u)=u^{-q+o(1)}$ one can use any $b>2q$.
+
+Without any row assumption, for each $\epsilon>0$,
+\begin{equation}\label{tails:almostinsert}
+ R_h\lesssim_\epsilon t^\epsilon R_t,\qquad
+ R_t=w_t s_t^2/t,\qquad 1\le h\le t .
+\end{equation}
+Dyadic tightness of $H(k)/\sqrt k$
+is equivalent to $w_t\asymp s_t^2$. Either gives
+\begin{equation}\label{tails:nolog}
+ (t/h)^{1/4}\lesssim s_t/s_h\lesssim(t/h)^{1/2}\quad(t\ge h\ge1),
+ \qquad tQ(c/s_t)\le Cs_t .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Necessity of the tail tests follows by the second norm window
+coupling in Theorem~\ref{tails:opensites}, taking $e$ small
+after $b$. We establish the converse without using that coupling.
+
+\paragraph{Inserting one reward.}
+For $y\ge C s_h$ and $k\ge C y w_h/s_h$ we have
+\begin{equation}\label{tails:rowforce}
+                \Prob(|X(k)|>y)\ge c h w_h F_+(C' y),
+                \qquad F_+(u)=\Prob(\eta>u).
+\end{equation}
+Of the starts $0,k$ fix in advance one whose centered
+output wins with probability at least half, breaking ties
+by a fixed order. For each age $h/2\le j\le h$ the
+hull at that start gives $\asymp w_h$ candidate sites.
+The loss from prescribing one site is nonnegative with
+mean $O(s_h)$ by stationarity and the hull bound. From
+the other start its centered link costs at least $5y$
+with high probability by charged tightness after
+\eqref{tails:volbasic} at duration $j$. The first link
+costs at most $y$ with high probability by the same
+hull bound. Thus with probability bounded below the chosen
+start wins, its prescription costs at most $y$, both link
+bounds hold and the old site value is at most $y$.
+Use the stationary input beyond all these sites and departure
+counting, so both links omit the tested reward.
+Replacing it by a fresh value above $6y$ makes the gap
+larger than $y$ in absolute value. The through offers
+share a continuation. Avoiding offers from the losing
+start are bounded in aggregate by its old output. Allow
+$\log 2$ for aggregation. In a common final array use independent
+old values for the tests. Pair intersections cost at most
+$F_+(6y)^2$ and $h w_h F_+(6y)$ is small by
+\eqref{tails:volbasic}. Subtraction proves \eqref{tails:rowforce}.
+
+\paragraph{Moving insertion to arbitrary scales.}
+For $0<\kappa\le1/5$ and $h\ge1$ take
+\[
+ A=\max_{j\ge1}\frac{s_j/s_h}
+        {\max\{(j/h)^\kappa,(j/h)^{1-\kappa}\}},
+\]
+attained at $d$. Indeed $s_j\lesssim\sqrt{j\log(2j)}$ by the
+finite array estimate at the end of this section. Since $A\ge1$
+and $s_h\gtrsim h^{1/4}$ we have $h^{1/10}\lesssim d\lesssim h^4$.
+At $d$ the past and future ratios are bounded by $(j/d)^\kappa$
+and $(j/d)^{1-\kappa}$ respectively. The positive tube and
+insertion proofs through \eqref{tails:insert} apply. Indeed the
+first crossing in \eqref{tails:volbasic} now gives tail exponent
+$1+1/(1-\kappa)>2$ without an upper horizon. This gives the
+same charged bounds and $|c_d-vd|\lesssim w_d$. The positive
+trial contradiction uses $n^{1-\kappa}=o(n)$, and insertion
+up to any polynomial in $d$ still has logarithmic cost $o(s_d)$.
+Only a positive past exponent is needed to take the short
+outer links in the trial proof.
+
+For $u\ge h$ we also have
+\[
+          w_u\lesssim(u/h)w_h(1+\log A)^2 .
+\]
+Indeed use the pressure proof in Proposition~\ref{tails:spectrum},
+through its first bound only. For $z\ge C$ the first crossing gives
+\[
+ h w_h F_+(z s_h)\lesssim
+     \min\{z^{-2}, A^{1/(1-\kappa)} z^{-1-1/(1-\kappa)}\}.
+\]
+The factorial moment proof gives both bounds on the cell tail.
+Integrate their square roots, splitting at $A^{1/\kappa}$.
+Test the displacement bound before optimization at both hull
+extremes at $u$, of shape deficit $O(s_u/u)\lesssim s_h/h$
+by subadditivity. At $h=d$ the same proof uses $A=1$.
+
+We prove \eqref{tails:almostinsert}. It suffices that $t$ be
+at most a fixed large power of $h$, since $R_t\gtrsim t^{4\delta}$
+by Theorem~\ref{tails:volume}. If $d\le h$ then
+$R_h/R_d\lesssim(s_h/s_d)^2\le h^{2\kappa}$ by the width
+bound at $d$. If $h\le d$ then $R_h/R_d\lesssim(d/h)^{3\kappa-2}$
+by \eqref{tails:volbasic}. For $d\le t$ now use insertion
+from $d$ to $t$. For $d>t$ combine
+\[
+ (d/h)^{1-\kappa}w_h\lesssim w_d\lesssim(d/t)w_t\log^2(2t),
+\]
+using the width bound from Proposition~\ref{tails:spectrum}
+at $t$. Thus $R_h/R_t\lesssim(d/h)^\kappa\log^2(2t)$.
+Take $\kappa$ sufficiently small.
+
+\paragraph{Width from tightness.}
+Suppose $H(k)/k^{1/\theta}$ is tight along dyadic $k$,
+$\theta=2-\alpha$, $0\le\alpha\le1/10$. This transfers
+to $X$ by independence. Indeed first center at a median
+$m_k$ of $X(k)$. Then $m_{2k}=2m_k+O(k^{1/\theta})$ by
+addition, and $m_k/k\to0$ since the ergodic limit coincides
+with its independent copy and has mean zero. Iterate up.
+Use the preceding maximum with $h=t$ and $\kappa=1/5$.
+Then $w_d\gtrsim s_d^\theta$. Otherwise take
+arbitrarily many fixed disjoint translates of the positive
+tube at dyadic spacing comparable to $w_d$. With probability
+arbitrarily close to one some trial gains $cs_d$. The
+boundary values at both ends change by $o_{\Prob}(s_d)$
+between translates by tightness. Thus the original output
+minus the corresponding input exceeds $cs_d/2$ with
+probability tending to one. This contradicts zero mean
+and the $O(s_d)$ negative second norm from the original
+fixed link.
+
+If $d\le t$, insertion and $w_t\lesssim s_t^2$ give
+\[
+ t/d\lesssim(s_t/s_d)^4 s_d^\alpha\le(t/d)^{4/5}s_t^\alpha .
+\]
+Thus $s_d\gtrsim s_t^{1-\alpha}$ and
+$w_t\gtrsim s_t s_d^{1-\alpha}$ by \eqref{tails:volbasic}.
+If $d\ge t$, then
+\[
+ s_t^\theta A^\theta (d/t)^{4\theta/5}\lesssim w_d
+                         \lesssim (d/t) w_t(1+\log A)^2.
+\]
+In either case
+\begin{equation}\label{tails:distort}
+                       w_t\gtrsim s_t^{2-2\alpha}.
+\end{equation}
+For $\alpha=0$ this gives $w_t\asymp s_t^2$, $d\asymp t$
+and $A\lesssim1$, hence the pressure bound in \eqref{tails:nolog}.
+Conversely this width bound gives
+$\E|X(k)|\lesssim\sqrt k$ by taking $w_t>2k$ at first
+crossing and comparing the two starts to one common hull
+target. Each centered drop has mean zero and negative first
+norm $O(s_t)$. The upper ratio follows by testing the
+displacement bound as above at any later time. For the
+lower ratio apply insertion from $d$, which has a global
+future bound, to any later time. It suffices to go up to $d^{1/\delta}$, with $\delta$
+as in Theorem~\ref{tails:volume}, since beyond it
+$s_u\gtrsim u^{1/4}d$.
+This proves \eqref{tails:nolog}.
+
+\paragraph{Testing a positive band.}
+In \eqref{tails:onegap} put $\theta=1/(1/2+e)=2-\alpha$.
+Thus $0<\alpha<1/10$ and $e\theta=\alpha/2$.
+Take $k$ dyadic comparable to $y^\theta$, with a small
+fixed prefactor. By the median argument the same tail
+bound holds for $X$ with a larger constant. Take $h$ first
+reaching $w_h\ge c_*y^{2-2\alpha}$. By doubling $w_h\asymp
+c_*y^{2-2\alpha}$. Thus $s_h\gtrsim\sqrt{c_*}y^{1-\alpha}$ and
+$s_h\lesssim c_*^{1/(2-2\alpha)} y$ by \eqref{tails:distort}.
+For $c_*$ small after the prefactor, \eqref{tails:rowforce} gives
+\[
+                      h w_h F_+(y)\lesssim y^{-b\alpha/2}.
+\]
+For $y\ge s_t^{1-\epsilon}$ and $h\le t$ use
+\eqref{tails:almostinsert} to get
+\[
+ \frac{t w_t}{h w_h}(y/s_t)^r
+ \lesssim_\epsilon t^\epsilon (s_t/s_h)^2(w_t/w_h)^2(y/s_t)^r
+ \lesssim y^{6\alpha+O(\epsilon)},\qquad 4<r<q.
+\]
+For $h>t$ the width bound from $t$ gives
+$t/h\lesssim (w_t/w_h)\log^2(2t)$ and the same left side is
+$O(y^{4\alpha+r-4}\log^2(2t))$. Choosing $\epsilon,r-4$
+sufficiently small proves \eqref{tails:actualtest} for $b>12$.
+
+For the specified logarithmic tail take $B=b/2$ just above $q$.
+Use \eqref{tails:rowforce} directly at $h=t$ and
+$y=C_*\max\{s_t,(w_t/s_t)^{1/(1-\alpha)}\}$.
+Then $t w_t\lesssim y^{q-B\alpha+o(1)}$. For the first
+maximum term use \eqref{tails:distort}, for the second use
+$w_t\lesssim s_t^2$. Thus
+\[
+ t\le s_t^{q-2-\min\{(B-2)\alpha,(B-q)\alpha/(1-\alpha)\}+o(1)}.
+\]
+Apply item 1 of Theorem~\ref{tails:single} with the convention
+of Theorem~\ref{tails:opensites}.
+\end{proof}
+
+\begin{theorem}[Equal intervals]\label{tails:browncheck}
+Regularity is also equivalent to the existence of a row
+as above satisfying the following test.
+For $Z_{k,i}=[H(ik)-H((i-1)k)]/\sqrt k$ require
 \[
  \liminf_k\Prob(|Z_{k,1}|\le1)>0,\quad
  \E e^{\mathrm i\sum_{j=1}^l t_j Z_{k,j}}-
@@ -36236,7 +36465,7 @@ distributions at the square-root scale suffices.
 \end{theorem}
 
 \begin{proof}
-Necessity follows from Theorem~\ref{tails:single}.
+Necessity follows from Theorem~\ref{tails:opensites}.
 Write $\phi_k$ for the characteristic function of $Z=Z_{k,1}$,
 nonnegative by independence. If along a subsequence
 $\Prob(|Z|>R_k)\ge\delta>0$ for $R_k\to\infty$, then by Jensen
@@ -36249,13 +36478,14 @@ For fixed $l$ the left integral equals
 $\E e^{-Z_{lk,1}^2/2}+o(1)$ by factorization, bounded below
 independently of $l$. The right tends to the period average,
 $O_\delta(l^{-1/2})$, by trigonometric approximation and the
-Gaussian transform. Thus $Z$ is tight and $X(k)/\sqrt k$
-is tight about its median $m_k$ by independence. Adding two
-increments gives $m_{2k}=\sqrt2 m_k+O(1)$. Also $m_k/\sqrt k\to0$
-since the ergodic limit of $X(k)/k$ agrees almost surely with
-its independent copy and has mean zero. Iterating towards larger
-indices yields $m_k=O(1)$.
+Gaussian transform. Thus $Z$ is tight. As above,
+$X(k)/\sqrt k$ is tight for all $k$ and \eqref{tails:nolog}
+holds. At every $t$ we now have the charged bounds and
+positive trial through \eqref{tails:insert}, since the future
+ratio exponent $1/2$ gives exponent four in
+\eqref{tails:volbasic} by $w_t\asymp s_t^2$.
 
+\paragraph{Finding a Brownian scale.}
 Suppose $S_N\le N^\beta$ infinitely often for some
 $1/4<\beta<\lambda<1/3$, using the notation of
 Theorem~\ref{tails:volume}. Take $N=2^b$ by increasing $\beta$
@@ -36264,25 +36494,11 @@ for some $\zeta>0$ with
 \begin{equation}\label{tails:slowrecord}
   S_j/S_d\le C\max\{(j/d)^{1/32},(j/d)^\lambda\}\qquad(1\le j\le N).
 \end{equation}
-Indeed $s_i=\log_2 S_{2^i}$ lies between $i/4-O(1)$ and $i+O(1)$,
-so $s_i-i/32$ has a past record in $[ab,8ab]$ for small fixed
-$a>0$. Maximize $s_j-\lambda j$ from there to $b$. This is
+Indeed $\ell_i=\log_2 S_{2^i}$ lies between $i/4-O(1)$ and $i+O(1)$,
+so $\ell_i-i/32$ has a past record in $[ab,8ab]$ for small fixed
+$a>0$. Maximize $\ell_j-\lambda j$ from there to $b$. This is
 still a record and $j\le(\beta/\lambda+8a)b+O(1)$.
-
-\paragraph{Finding a Brownian scale.}
-Apply the proof through \eqref{tails:insert}, replacing $0.9$
-in \eqref{tails:volscale} by $1-\zeta$ and $N^{-0.055}$ by
-$N^{-0.55\zeta}$. Insertion needs only $\log N=o(S_d)$.
-Write $s=S_d$, $w=W_d$. Then $w\asymp s^2$. Indeed if
-$w=o(s^2)$, translate the positive trial there to arbitrarily
-many fixed disjoint tubes. With probability arbitrarily close
-to one some trial succeeds. Both boundary rows change by
-$o_{\Prob}(s)$ between translates by tightness. Hence the
-original output minus the input at the prescribed end exceeds
-$cs/2$ with probability tending to one. This contradicts zero
-mean since the unrestricted original link bounds the negative
-second norm by $Cs$. Conversely $W_h\le CS_h^2$ always, so
-\eqref{tails:insert} gives $S_h/s\ge c(h/d)^{1/4}$ for $d\le h\le N$.
+Put $s=s_d$, $w=w_d$.
 
 At $k=\lfloor s^2\rfloor$ take a subsequential limit $Z_*$
 of $Z_{k,1}$. Any fixed number of consecutive gaps converge
@@ -36292,11 +36508,10 @@ Indeed with $\phi$ its characteristic function and fixed small
 $t>0$, $\phi(t/\sqrt l)^l\ge1/2$, so $l(1-\phi(t/\sqrt l))$
 is bounded. Apply Fatou to $l(1-\cos(tZ_*/\sqrt l))$.
 
-Repeat the choice with $\lambda<\lambda'<1/3$ starting
-at $d$. For fixed large $K$ the last growth bound gives a
-record in $\log_2 d+[K,8K]$. Maximizing with $\lambda'$ from
-there gives \eqref{tails:slowrecord} with $\lambda',\zeta/2$
-at $d'$ satisfying $2^K\le d'/d\le 2^{C K}$ by the old upper bound.
+Fix $\lambda<\lambda'<1/3$.
+For large fixed $K$ take $d'$ maximizing $s_j/j^{\lambda'}$
+on $[2^K d,N]$. Then $2^K\le d'/d\le 2^{C K}$
+by the original upper bound and monotonicity.
 First take limits at fixed $K$ extracting $S_{d'}/s$, then
 let $K$ grow. In units $S_{d'}^2,S_{d'}$ of space and height
 $H$ converges along a diagonal in finite-dimensional distributions
@@ -36320,12 +36535,7 @@ at all integer multiples. Relabel $d,s,w,\lambda$.
 The translated trial argument excludes $D=0$.
 
 \paragraph{Maxima and remote endpoints.}
-Choose arbitrarily large fixed powers $n=2^j$ so that $nd$
-also has a common upper bound \eqref{tails:volscale}. Indeed
-maximize $\log_2 S_{2^j d}-\lambda'' j$ over $j\ge K$ with
-$2^j d\le N$, taking $\lambda<\lambda''<1/3$. Then
-$K\le j\le(\lambda'' K+O(1))/(\lambda''-\lambda)$, so we
-can fix $j$ on a subsequence. Use height $A=S_{nd}$, space
+For any large fixed integer $n$ use height $A=S_{nd}$, space
 $A^2$, and translate the terminal origin by $\lfloor vd\rfloor$
 per $d$ steps. Fix $n$ before sending $d$ to infinity, with
 $r=\lim s/A\ge c n^{-\lambda}$. By rescaling we still have
@@ -36477,7 +36687,7 @@ and common one-sided bounds. Write $m=-f'(v)$, $S=S_v(T)=S(T)$ and take $W$ at b
 $S+T^{1/8}$. Keep $c_T,W=1+\max I_T-\min I_T$ and the centering
 of Section~\ref{pc:scale} for the original law throughout. Uniformly for integers $T\ge1$,
 \[
-                 TQ(cS/W)\le CS\log^2(2T).
+       TQ(cS/W)\le CS M^2,\qquad M=\log(2+TW S^{-\rho})\lesssim\log(2T).
 \]
 For each law restrict velocities to its section of this family.
 Put $\mu=-f''$ in the sense of measures, fix $h_0>0$ keeping the
@@ -36486,7 +36696,7 @@ enlarged velocities interior and set, for $0<s\le1$,
  K_s(v)=1+\sup_{0<h<h_0}\mu((v-h,v+h))/h^s,\qquad
  \lambda=s/(2s+1),\qquad g_\lambda(v)=\inf_{T\ge1} S_v(T)/T^\lambda .
 \]
-Then $S_v(T)\gtrsim_s K_s(v)^{-1/(2s+1)}(T/\log^2(2T))^\lambda$.
+Then $S_v(T)\gtrsim_s K_s(v)^{-1/(2s+1)}(T/M^2)^\lambda$.
 In particular for $1/4\le b<1/3$,
 \[
  \dim_{\rm H}\{v:\liminf_{T\to\infty}\log S_v(T)/\log T\le b\}
@@ -36495,14 +36705,19 @@ In particular for $1/4\le b<1/3$,
 If $\Prob(\eta>u)\gtrsim u^{-a}$ for large $u$, $a>5$,
 then for $b<1/(a-2)$ another upper bound is
 $((a-1)b-1)/(2-ab)$.
-For $s>1/(\rho-4)$ and $0<z<1/2$ the Hausdorff content satisfies
+For $s\ge 1/(\rho-4)$ and $0<z<1/2$ the Hausdorff content satisfies
 \[
        \mathcal H^s_\infty\{g_\lambda<z\}
                     \lesssim_s z^{2s+1}\log^{2s}(2/z).
 \]
-The remaining pairs form a compact regular family. In particular
-$1/g_{1/3}$ has uniformly bounded velocity integrals of all powers
-strictly between zero and three.
+For strict $s>1/(\rho-4)$ the remaining pairs form a compact
+regular family. Thus $1/g_{1/3}$ has uniformly bounded velocity
+integrals of all powers strictly between zero and three.
+If $F(u)=\Prob(\eta>u)$ satisfies $F(zu)\le C z^{-a}F(u)$
+for $u\ge u_0,z\ge1$ with common $a>2,C,u_0$, one may take
+$M=1$, and the content estimate holds without the logarithm
+for all $0<s\le1$. In particular $1/g_{1/3}$ is then uniformly
+in weak $L^3$.
 \end{proposition}
 \begin{proof}
 Use the uniformity in the proof of Theorem~\ref{tails:direction}.
@@ -36520,11 +36735,11 @@ Partition the reward rows of each slab into disjoint cells of $W$
 columns in this frame, rounding the frame down on each row.
 The sum $Z$ of positive clipping excesses in a cell divided by $S$ has
 \[
- p=p(u)=\Prob(Z>u)\le C\min\{(D+u)^{-2},T^2u^{-\rho}\},\qquad u>0.
+ p=p(u)=\Prob(Z>u)\le C\min\{(D+u)^{-2},TW S^{-\rho}u^{-\rho}\},\qquad u>0.
 \]
 Indeed on $Z>u$ some $k$ rewards exceed $S(D+cu/k^2)$ for small $c$.
 Their binomial mean is bounded by $CD^{-2}$ and by $Ck^{2\rho}$
-times the displayed minimum by \eqref{tails:volbasic} and $W\le T+1$.
+times the displayed minimum by \eqref{tails:volbasic}.
 Use both bounds on the $k$th factorial moment, the latter on one
 factor only, divide by $k!$ and sum.
 
@@ -36541,13 +36756,17 @@ Thus for $a=C_*(\sqrt{\ell p}+\ell p)$ with $C_*$ large and $k>Na$
 this is at most $2^{-k}Na/k$. Hence
 $\E(J/N-a)_+\le C a\,2^{-Na}$, tending to zero and dominated
 integrably since $\int_0^\infty p\le C/D$ and
-$\int_0^\infty\sqrt p\le C\log(2T)$ by splitting at $T^2$.
+$\int_0^\infty\sqrt p\le C M$ by splitting at $2+TW S^{-\rho}$.
+Under the additional tail condition use \eqref{tails:volbasic}
+at a fixed large multiple of $S$, then that condition and the
+same factorial moments to get $p\lesssim(D+u)^{-a}$, reducing
+$a$ to $\min(a,\rho)$ if needed.
 Integrating, the restoration per slab in $S$ units is at most
-$C\sqrt\ell\log(2T)+C\ell/D+o_{\Prob}(1)$ simultaneously for the
+$C\sqrt\ell M+C\ell/D+o_{\Prob}(1)$ simultaneously for the
 finitely many $\ell\le C(T+1)$ at fixed $T$. Take the least such
-$\ell\ge L/N$, so $\ell\le2(1+L/N)$. Absorb the cost into $cL/N+C_D\log^2(2T)$ by choosing
+$\ell\ge L/N$, so $\ell\le2(1+L/N)$. Absorb the cost into $cL/N+C_D M^2$ by choosing
 $D$ large. Repetition at rational speeds $w$ as in \eqref{tails:intrinsic}
-gives $cS|Tw-c_T|/W\le C_DS\log^2(2T)+T(P(m)-mw-f(w))$.
+gives $cS|Tw-c_T|/W\le C_DS M^2+T(P(m)-mw-f(w))$.
 Optimize with both signs and average.
 
 For finite $K_s$ the tangent loss at $v\pm h$ is at most $K_s h^{1+s}$
@@ -36560,20 +36779,20 @@ enlarged interval. Thus $\{K_s=\infty\}$ is $s$-null. Take $s\downarrow b/(1-2b)
 from above for the first dimension bound. For the improvement
 use $TW\lesssim S^a$ by \eqref{tails:volbasic}. Before
 substituting $W\lesssim S^2$ we have
-$T^s S\lesssim K_s W^{1+s}\log^{2s}(2T)$.
-Consequently $T^{1+2s}\lesssim K_s S^{a(1+s)-1}\log^{2s}(2T)$.
+$T^s S\lesssim K_s W^{1+s} M^{2s}$.
+Consequently $T^{1+2s}\lesssim K_s S^{a(1+s)-1} M^{2s}$.
 Solve for $s$ as before. The second original bound follows
 from regularity outside the exceptional set by
 Theorems~\ref{tails:single} and~\ref{tails:opensites}.
 
-Finally if $S<zT^\lambda$ and $T\le z^{-C_s}$ the height bound gives
-$K_s^{-1}\lesssim_s z^{2s+1}\log^{2s}(2/z)$. For larger $T$ take
-$A=2zT^\lambda$ in \eqref{tails:intrinsic}. This is admissible by
-$S\gtrsim T^{1/4}$ and $\lambda(\rho-2)>1$ for $C_s$ large, so
-the same calculation gives $K_s^{-1}\lesssim_s z^{2s+1}$.
+Finally put $x=S/T^\lambda<z$. For $\lambda(\rho-2)\ge1$
+we have $M\lesssim\log(2/x)$ by $W\lesssim S^2$. Hence
+$K_s^{-1}\lesssim_s x^{2s+1}M^{2s}\lesssim_s z^{2s+1}\log^{2s}(2/z)$.
+For $M=1$ no restriction on $\lambda$ or logarithm is needed.
 Cover as above. The set $g_\lambda\ge z$ is closed by finite-time
-continuity and regular by Theorems~\ref{tails:single} and
-\ref{tails:opensites}. Integrate the bound at $s=1$.
+continuity and regular when $\lambda(\rho-2)>1$ by
+Theorems~\ref{tails:single} and \ref{tails:opensites}.
+Use $s=1$ for the velocity bounds.
 \end{proof}
 
 \begin{corollary}\label{tails:sparseupper}
@@ -36616,48 +36835,94 @@ that $\log F(R_j)=o(\log R_{j+1})$. The tail is positive everywhere
 and has lower logarithmic decay exponent exactly $\rho$.
 \end{proof}
 
-\paragraph{A test using finite arrays.}
-On any compact family of admissible law and tilt pairs of
-Theorem~\ref{tails:opensites} with common tail bounds there is
-a common finite test at each prescribed positive margin. Absorb the inverse temperature
-into the law. In the definitions preceding Proposition~\ref{tails:pressure}
-replace $P$ by
-\[
- P_L(m)=L^{-1}\max_j\{\E G_L(j)+mj\},\qquad L=N^3,
-\]
-and call the resulting running scale $\widehat S$. Then
+\paragraph{Finite arrays and one-site replacement.}
+On compact families as in Theorem~\ref{tails:opensites},
+absorbing inverse temperature into the rewards, set
+\begin{equation}\label{tails:finitebias}
+ P_L(m)=L^{-1}\max_j\{\E G_L(j)+mj\},\qquad
+ 0\le P-P_L\lesssim\sqrt{\log(2L)/L}.
+\end{equation}
+The bound holds also after clipping. With a temporary upper
+cutoff $B\ge1$ take a fixed link $G$ of length $L$ and put
+$D=L+\max_\pi\sum_{i\in\pi}(\eta_i)_+^2$
+with the same payment rule.
+Then $\E D\lesssim L$ by integrating the two-list count of
+Theorem~\ref{tails:stable} against $2u\,du$ for thresholds $u>0$,
+since $q>4$. Also $V_D\le B^2D$ by using its maximizing path
+and $V_G\le CD$. Indeed a decrease is bounded by
+$\pi(i)(\eta_i-\eta'_i)_+$ using an original optimizer or
+Gibbs visit probabilities by convexity. Average the squares
+using the negative second moment.
+
+Here $V$ is from \eqref{e:replfour} at positive arguments.
+Thus $(K_D/a)'\le B^2 K_D'$ and
+$K_D(b)\le 2b\E D$ at $b=1/(2B^2)$. By \eqref{e:replfourmgf}
+applied with majorant $CD$ and parameter $b/C$, for $0<a\le c/B$
+we have $K_G(a)-a\E G\lesssim a^2L$. Thus the variance is
+$O(L)$, also without a ceiling by passage to the limit.
+
+Repetition gives $P_L\le P$. Split $kL$ rows into $k$ independent
+blocks along each of at most $(L+1)^k$ endpoint lists. Bound
+the expected maximum above the maximal mean by
+$k(\log(L+1)/a+CaL)$, allowing also $k\log(L+1)$ for aggregation.
+Take $B=\sqrt{L/\log(2L)}$ and $a=c/B$, divide by $kL$
+and let $k\to\infty$. Restoring both prices costs
+$O(B^{1-q/2})$ by the same count. This proves the bound and
+gives $S(L)\lesssim\sqrt{L\log(2L)}$ by using a maximizing
+mean link at each length.
+
+Replace $P$ by $P_L$ with $L=\lceil N^{4/3}\log^2(2N)\rceil$
+in the running scale to obtain $\widehat S$. Then uniformly
 \[
  \widehat g_N=\min_{1\le t\le N}\widehat S(t)t^{-1/3}
-       \ \longrightarrow\ g_{1/3}
+       \ \longrightarrow\ g_{1/3}.
 \]
-uniformly, with the velocity corresponding to $m$ on the right.
-Consequently for each $a>0$ and all $N\ge N_0(a)$, the bound
-$\widehat g_N\ge 2a$ implies regularity, and $g_{1/3}\ge3a$
-implies this finite bound. On a compact interval one can instead
-check $\widehat g_N\ge3a$ on a tilt net of mesh $a/(2N)$ for
-sufficiency, since its Lipschitz constant is at most $2N$.
-The cutoff $N_0$ here depends on the family and is not explicit.
+Indeed $g_{1/3}$ is continuous by upper semicontinuity at zeros
+and locally uniform convergence of $S(t)/t^{1/3}$ at positive
+points by Theorem~\ref{tails:opensites}. Apply Dini and use
+$N^{2/3}|P-P_L|=o(1)$. For $a>0$ and $N\ge N_0(a)$
+the bound $\widehat g_N\ge 2a$ implies regularity and follows
+from $g_{1/3}\ge3a$. On intervals it suffices to check
+$\widehat g_N\ge3a$ on a mesh $a/(2N)$ since the Lipschitz
+constant is at most $2N$. The cutoff depends on the family
+and is not explicit.
 
-Indeed $g_{1/3}$ is continuous. At zeros use upper semicontinuity
-and nonnegativity. At positive points use the locally uniform
-convergence of $S(t)/t^{1/3}$ in the proof of
-Theorem~\ref{tails:opensites}. Thus with exact pressure the finite
-minima converge uniformly by Dini. Repetition gives $P_L\le P$.
-For rewards clipped at $\pm B$, split $kL$ rows into $k$ blocks.
-There are at most $(L+1)^k$ endpoint lists from the origin.
-For a fixed list the sum of block scores changes by at most
-$2B$ under replacement of one row. The exponential moment
-bound for bounded martingale differences gives an expected
-maximum above the maximal mean of at most
-$kB\sqrt{2L\log(L+1)}$. Allow also $k\log(L+1)$ for aggregation.
-Divide by $kL$ and pass to the limit. Restoring both pressures
-costs $O(B^{1-\rho/2})$, $\rho=\min(p,q)>4$, by integrating the two-list bound in
-Theorem~\ref{tails:stable}. Thus
-\[
- 0\le P-P_L\le C\big(B\sqrt{\log(2L)/L}+B^{1-\rho/2}\big).
-\]
-Take $B=L^{1/\rho}$. Multiplication by $N^{2/3}$ still gives
-$o(1)$ and bounds the error in the finite minimum.
+\paragraph{Three finite prices.}
+At dyadic $R$ put $L=\lceil R^{2(q-3)}\rceil$. Use $P_L$
+for the original rewards or their clipping to $[-R,R]$,
+or the infinite pressure of $\eta\wedge R$. Write $Q_R$
+for the corresponding symmetric difference as in
+Proposition~\ref{tails:pressure}. On any compact set of
+admissible tilts, including a singleton, regularity throughout
+is equivalent to the uniform bound for some $0<\gamma<q-5$
+\begin{equation}\label{tails:threeprices}
+                   R^2 Q_R(1/R)\ge R^{-\gamma}
+                   \quad\text{for all sufficiently large }R .
+\end{equation}
+For the original or capped infinite prices regularity gives a
+uniform positive lower bound by openness and continuity of
+curvature in Theorem~\ref{tails:opensites}. Using finite arrays
+and optionally flooring capped rewards changes the left side by
+$O(R^2\sqrt{\log(2L)/L}+R^{3-p})=o(R^{-\gamma})$
+by the block bound and association for the floor.
+
+Conversely take $R$ dyadic comparable to $C_*S(T)$ with
+$C_*$ large. Capping decreases $P(m)$ by at most $CS(T)/T$.
+Indeed the preferred link at $T$ passes its lower probability
+test in a fixed multiple of its width by charged tightness
+after \eqref{tails:volbasic}. The tube contains a changed site
+with probability $O(C_*^{-2})$ by that same bound. Thus the
+negative bands with original centering and floor restoration
+at $-S(T)$ still give negative first norm $O(S(T))$. Repeat
+this link. At the other two tilts capping only decreases the
+prices. Hence for either infinite price the left side is at most
+$C S(T)^3\log^2(2T)/T$ by Proposition~\ref{tails:spectrum}.
+The test gives $T\lesssim S(T)^{3+\gamma}\log^2(2T)$,
+sufficient by Theorem~\ref{tails:opensites}. At every exceptional
+tilt all versions therefore have left side at most $R^{5-q+o(1)}$
+along the same sequence. On intervals a mesh $R^{-3}$ suffices
+after decreasing the margin since the left side is
+$2R^2$-Lipschitz.
 
 \clearpage\endgroup
 
@@ -36756,41 +37021,36 @@ by Lipschitz extension gives the asserted norm and the floor limit.
 In particular $m(z)\ge\mu(z)$.
 
 Here are details of the uniform approximation needed for comparing
-norms. Suppose the costs are bounded by $U\ge1$. For $r\ge1$ and
-$|z|_1\le r$ restrict the minimum to paths of length at most $C U r$,
-with $C>2/c_0$. This changes it with probability at most $Ce^{-c U r}$
-and by at most $Ur$. For the negative restricted value $F$ we have
+norms. Suppose the modified edge cost $Y_U$ is bounded by
+$U\ge1$, and write $M_2=1+\E Y_U^2\le CU$. For $|z|_1\le r$,
+$r\ge1$, the negative distance $F$ satisfies
 \[
  \Prob(|F-\E F|>u)\le
- 2\exp\{-c\min(u^2/(U^3r),u/U)\}.
+       2\exp\{-c\min(u^2/(M_2 r),u/U)\}.
 \]
-Indeed write $\operatorname{Ent}(Z)=\E[Z\log Z]-(\E Z)\log(\E Z)$.
-Entropy is bounded by the sum of expected conditional entropies in
-single coordinates. To see this, split off the first coordinate by
-the identity $\operatorname{Ent}(Z)=\E\operatorname{Ent}_1(Z)+
-\operatorname{Ent}(\E_1Z)$, then iterate, using convexity of
-$(x,y)\mapsto x\log(x/y)-x+y$ to remove preceding averages. Replace
-coordinate $i$ by a copy, denoting replacement by a prime. For
-$Z=e^{\theta F}$, $|\theta|\le1/U$, Jensen's inequality and exchange
-of the two copies give
-\[
- \E\operatorname{Ent}_i(Z)\le
- \E\left[(Z-Z')\theta(F-F')\ind_{\{F>F'\}}\right]
- \le e\theta^2 U^2 \E[Z\ind_{\{i\in\pi\}}],
-\]
-where $\pi$ is a selected original minimizer. A strict decrease in
-$F$ requires a changed edge on $\pi$. Sum and integrate the derivative
-of $\theta^{-1}\log\E e^{\theta F}$, which is the entropy divided by
-$\theta^2\E Z$. Exponential Markov bounds for both signs give the claim.
+First restrict to simple paths of length at most $n\ge r$.
+With $\pi$ an original minimizer, $\Delta_i$ in
+\eqref{e:replfour} is at most the fresh cost times
+$\ind_{\{i\in\pi\}}$. Thus $V_F(a)\le eM_2|\pi|$ for
+$|a|\le1/U$. Also $|\pi|\le J+A/c_0$, where $J$ is the
+largest length of a simple path violating the linear cost bound
+above from the origin (zero if none) and $A$ is a coordinate trial cost.
+Hence $\log\E e^{c|\pi|/U}\le Cr/U$ by Cauchy--Schwarz,
+the uniform exponential tail of $J$ and
+$\E e^{\lambda Y_U/U}\le 1+C_\lambda/U$ for fixed $\lambda>0$.
+Use \eqref{e:replfourmgf} with $b=c/(eM_2 U)$, $L=C M_2 r$
+and $|a|\le c'/U$. Let $n\to\infty$ and apply exponential Markov.
 
 For $r=|z|_1\ge1$ this implies
 \begin{equation}\label{fpass:bias}
- 0\le m(z)-\mu(z)\le C U^2\sqrt r\,\log(2+Ur).
+ 0\le m(z)-\mu(z)\lesssim B_r:=
+ \sqrt{M_2 r\log(2+r)}+U\log(2+r).
 \end{equation}
-In fact, with positive probability the geodesic from $0$ to $2z$
-stays in the ball of radius $C U r$ and all distances there differ
-from their means by at most the right side, by the preceding estimates
-with radius $2C U r$ and a union bound. Increase constants for bounded
+Together with $m(z)\le Cr$ this gives $O(\sqrt{Ur\log(2+r)})$.
+Indeed with probability at least $3/4$ the geodesic from $0$
+to $2z$ stays in the ball of radius $Cr$ by the length bound
+and Markov. All distances there differ from their means by at
+most $C'B_r$ with probability at least $3/4$ by a union bound.
 $Ur$. The polygonal path $\pi:[0,1]\to\R^2$ has a subarc with
 displacement $z$. Otherwise $(s,t)\mapsto\pi(t)-\pi(s)-z$ on
 $0\le s\le t\le1$ avoids zero. Its boundary loop follows the curve
@@ -36800,7 +37060,7 @@ for a loop contracting off zero. Round the two cuts to vertices.
 Both the middle piece and the union of the two outer pieces have
 displacement $z+O(1)$. Each piece realizes its distance. Subadditivity
 of $m$ applied to the cheaper class gives
-$m(z)\le m(2z)/2+C U^2\sqrt r\log(2+Ur)$. Dividing successive dyadic
+$m(z)\le m(2z)/2+C B_r$. Dividing successive dyadic
 inequalities by the dilation and summing proves \eqref{fpass:bias}.
 
 For the comparison use a square centered at a lattice vertex, with
