@@ -60,6 +60,10 @@ Planar growth project. \emph{From one stationary row to the directed landscape w
 \bibitem[Pollard(2002)]{Pol}
 D.~Pollard. \emph{A User's Guide to Measure Theoretic Probability}.
 Cambridge University Press, 2002. \href{https://www.stat.yale.edu/~pollard/Courses/312.fall2016/Handouts/Convexity-UGMTP.pdf}{Appendix on convexity}.
+\bibitem[Ram\'irez et al.(2009)]{RRV}
+J.~A.~Ram\'irez, B.~Rider and B.~Vir\'ag.
+\emph{Beta ensembles, stochastic Airy spectrum, and a diffusion}.
+\href{https://arxiv.org/abs/math/0607331v4}{arXiv:math/0607331v4}, 2009.
 \bibitem[van den Berg and Kesten(1993)]{vBK}
 J.~van den Berg and H.~Kesten.
 \href{https://ir.cwi.nl/pub/1540/1540D.pdf}{Inequalities for the time constant in first-passage percolation}.
