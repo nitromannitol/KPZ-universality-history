@@ -16,7 +16,7 @@ For the first unit vector $e_1$ we allow also $Y(\mathbf i-e_1)$ at the same nor
        =-\sum_{j=2}^k\int\partial_1\partial_j\Phi\dd\nu_{1j}
 \end{equation}
 for every $C^2$ function $\Phi$ invariant under adding the same number to all coordinates with bounded first and second derivatives.
-Use $\bl$ with the supremum norm for finite measures as for probability measures. Assume $0<c_*\leq c(l)\leq C_*$ and that there exist $\xi\in(0,1)$ and $C>0$ with
+Let $\bl$ be the supremum of the absolute differences of integrals over tests bounded in absolute value by one and $1$-Lipschitz for the supremum norm. Assume $0<c_*\leq c(l)\leq C_*$ and that there exist $\xi\in(0,1)$ and $C>0$ with
 \begin{align}
  \sup_{n\leq l,l'\leq2n}|c(l)-c(l')|&\leq C n^{-\xi}\,,\nonumber\\
  \bl\big(\nu_{1j},c(i_j-i_1)\Law(Y(\mathbf i))\big)&\leq C n^{-\xi}
