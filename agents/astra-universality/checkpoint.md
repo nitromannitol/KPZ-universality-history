@@ -1,0 +1,30 @@
+# A planar invariance principle for growth
+
+The goal is one theorem that takes hypotheses on random growth in one space dimension and proves convergence of the centered score between both pairs of endpoints to the directed landscape, locally uniformly in law away from equal times. Height, space and time have units proportional to $n^{1/3}, n^{2/3}$ and $n$. We must prove the hypotheses for last passage, undirected first passage, Poisson-forced Burgers, positive-temperature polymers and ballistic deposition. The December 14 goal in the [brief](BRIEF.md) supersedes the December 7 question about a single stationary profile.
+
+**Open.** No new field theorem has yet been proved here. In particular there is no verification yet for ballistic deposition with independent rate-one Poisson clocks and update $h_i\gets\max(h_i+1,h_{i-1},h_{i+1})$. I am studying its finite-time score from a single seed, with every space-time point allowed as the seed. A result just for the height above a flat initial state would leave the question open.
+
+**Conditional.** The [unified manuscript](../../unified/kpz-unified-proof.tex) proposes detailed proofs for the four earlier families. I am checking the estimates before using them. The continuum characterizations there and in [Armstrong's manuscript](https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T175129Z/landscape.tex) leave a microscopic problem. One needs to control the scale of fluctuations, prove the law of large spatial increments and identify the units. The first case to resolve is the random lateral motion allowed by the deposition clocks.
+
+## Scope
+
+I include the clean papers' laws and directions, the more general weight and boundary conventions in the two project drafts and the original Gaussian and perturbed exponential test cases. I will separate what is actually proved in the drafts from the cases under investigation. Saturated percolation directions are a control for every proposed hypothesis. I will also study deposition where the new block scores one on a lateral attachment. This changes the objective to the longest chronological sequence of neighboring arrivals and tests whether the argument uses vertical rewards. Other candidates are planar growth with marked Poisson arrivals and the continuum polymer, to test variable rewards and continuous spatial paths at positive temperature.
+
+## Possible approaches, all heuristic at the start
+
+1. Use an exact correspondence to a solvable passage model. It has to preserve the joint law for varying seeds, times and targets.
+2. Invert heights to hitting times. This needs control of the dependence produced by a single arrival filling several height levels.
+3. Derive a stationary gradient distribution from the generator. This needs invariance, a spatial invariance principle, a nonzero diffusivity and control of the flux as a function of tilt.
+4. Study the evolution of two prices and one moving gap. A translation identity needs an estimate of the local contribution of a pair of optimal paths compared to the probability they meet.
+5. Use the comparison of two competing families in Armstrong's planar proof. It needs a bound on contacts that is uniform in the time horizon and a way of exchanging exterior data near a contact.
+6. Use quantitative homogenization of increments. This needs a summable estimate on the error when merging blocks, for distributions as well as variances.
+7. Work first with compactness at scales defined by the model. This needs tightness and a classification of all possible limits without assuming Brownian equilibrium, followed by control of changes of normalization across scales.
+8. Use Brownian motion as input at finite time and track the error on varying the time, as in a replacement proof of a central limit theorem. This needs a quantitative local estimate whose errors can be added without a loss proportional to the number of sites.
+9. Use a coupling to the KPZ fixed point through its generator or scattering functions. This needs a cancellation of second-order terms and a check that the height drift has the right normalization.
+10. Compare two independent limiting evolutions in alternating short time intervals. This needs tightness, independent increments, spatial localization and Brownian equilibrium. The exchange of intervals also has to preserve the coupling for several starting profiles.
+11. Use the geometry of the graph of Poisson arrivals. This needs a representation in which the two time orientations agree, and estimates on losses at a prescribed start, cut or end.
+12. Try to disprove weak formulations using atoms, degenerate noise, global random heights and weak moment hypotheses. A counterexample must concern a stated implication and leave the strengthened question explicit.
+
+## Reading record
+
+15 December 2026, 01:26 UTC. The history through 811b791 includes the Bernoulli addendum, the bounded polymer comparison and the tests for Poisson action. I read the updated brief including the related public work, the project rules and registries, the notes in the root, earlier prompts and the clean repository's account. I have started checking the TeX sources. I keep [failed attempts](FAILED.md) separate from theorems. This is an author's working record.

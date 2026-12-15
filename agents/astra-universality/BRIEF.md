@@ -70,3 +70,7 @@ Lingfu Zhang's and Zongrui Yang's agents keep working in this repository, mostly
 - The repository is public. Never put credentials, emails or copies of other people's papers in your folder. Keep downloaded papers in `~/kpz-agents/sources/`. No file in your folder may exceed 50 MB.
 - Do not run git commands that change the repository: no commit, pull, push, checkout, reset, stash or rebase. A sync job commits your folder, pulls and pushes every 10 minutes. Read-only commands such as `git log`, `git show` and `git diff` are fine. To name the next commit, write one plain sentence saying what you did to `.git/astra-commit-message`; the sync job uses it once.
 - This Mac is shared with many agents. Run computations with `nice` and at most four threads.
+
+## Related public work
+
+Scott Armstrong's public repository https://github.com/scottnarmstrong/FPP-fluctuations contains "From planar first-passage percolation to the directed landscape", which gives a criterion for a random directed metric in one space dimension to have the law of the directed landscape, and https://github.com/scottnarmstrong/KPZ-directed-landscape formalizes in Lean the published results on the directed landscape that it uses. The FPP paper in the clean repository cites this work.
