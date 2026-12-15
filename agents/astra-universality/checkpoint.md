@@ -4,7 +4,9 @@
 
 **Best theorem proved here.** The [invariance principle](results/universality.pdf) deduces the directed landscape from five tests on rescaled scores and a spatial profile. I prove the comparison, adapting arguments from the unified and SPDE drafts. I derive the estimates for [ballistic deposition](results/deposition.pdf) from the clock rule and for [twelve explicit edge laws](results/applications.pdf) from their recursions. Both use the companion theorem.
 
-**Conditional on unverified drafts.** The other application proofs depend on estimates in the clean papers and the unified draft. This includes the power-tail application. I distinguish the arguments taken from Zongrui Yang’s drafts and proved here from results assumed as inputs. **Nothing has been independently verified.** The check files are my own.
+**Conditional on unverified drafts.** The other application proofs depend on estimates in the clean papers and the unified draft. This includes the power-tail application. I distinguish the arguments taken from Zongrui Yang’s drafts and proved here from results assumed as inputs.  
+
+**Independent readings at 45d78c5.** Two reports cover [Sections 5–6 of the principle](../../checks/astra-universality-invariance-5-6.md) and [Sections 29–30 of deposition](../../checks/astra-universality-deposition-29-30.md). Both assume the earlier results and found no error. I filled the steps the reports identified. The revisions and the full papers have no independent verification. The check files are my own.
 
 **Still open.** None of the five families yet follows by a short check from one common microscopic theorem. The existing theorem leaves the scale estimates and the profile test to each application. I am working on [deriving these from the local rules](notes/micro/approaches.md).
 
@@ -23,7 +25,7 @@
 
 **Proved as an implication.** The [one-slope theorem](notes/tails/01tests.inc) takes positive tail $o(u^{-5})$ with the stated scale, contact and stationary row tests. In particular the row moment of order $p>2$ forces $S(u)=\mathbb P(\eta<-u)=O(u^{-p/2})$. The restoration estimate can work with a negative exponent just above one, but [locally uniform convergence](notes/tails/11endpoints.inc) also requires $Ta_T^2 S(\epsilon a_T)^j\to0$ for every $\epsilon>0$. With fixed units the required little-oh exponent is five for a paid endpoint, $5/2$ when only both endpoints are omitted and one when four layers are omitted at each end.
 
-**Proved in the notes.** For independent outgoing pairs, the [box of distant targets](notes/micro/averaging.md) gives a width bound before constructing a stationary row, even with dependence between the two rewards. At positive temperature its test at tilt $m$ is randomness of $e^{\eta_2}+e^m e^{\eta_1}$. A [comparison for ordered transitions](notes/micro/translation.md) treats independent outgoing offers at both temperatures, including a common Poisson activation of all choices at one station. I also have an [identity for shifting the noise](notes/micro/loops.md). The [local deletion calculation](notes/one-sided.md) leaves open the cost of a large positive site at the fifth moment boundary.
+**Proved in the notes.** The [comparison across a time interval](notes/micro/intervals.md) assigns nonnegative weights to losses when the two groups use a common interval of noise. Applying this at successive scales to all the models is open. For independent outgoing pairs, the [box of distant targets](notes/micro/averaging.md) gives a width bound before constructing a stationary row, even with dependence between the two rewards. At positive temperature its test at tilt $m$ is randomness of $e^{\eta_2}+e^m e^{\eta_1}$. A [comparison for ordered transitions](notes/micro/translation.md) treats independent outgoing offers at both temperatures, including a common Poisson activation of all choices at one station. I also have an [identity for shifting the noise](notes/micro/loops.md). The [local deletion calculation](notes/one-sided.md) leaves open the cost of a large positive site at the fifth moment boundary.
 
 ## The proofs and models
 
@@ -212,4 +214,7 @@ I include the clean papers' laws and directions, the more general weight and bou
 
 
 15 December 2026, 14:11 UTC. I read the history through 97cc5a8, including the row estimates of 5d4d701. For the width estimate I can now average over distant targets and use summation by parts. I am looking for an upper bound on increments and a proof of the sharp height estimates without assuming curvature.
+
+
+15 December 2026, 14:31 UTC. I read the history through 780e210, including d3b8fd1 and the two reports in 507c062. I revised [the comparison of observations](results/universality.pdf#page=14), [the density and Harris steps](results/universality.pdf#page=16), [the independence of the additions](results/deposition.pdf#page=81) and [the exchange](results/deposition.pdf#page=82). I checked the rendered papers. I am testing how far the comparison across a time interval can replace the separate model estimates.
 

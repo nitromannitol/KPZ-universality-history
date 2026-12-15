@@ -38,7 +38,7 @@ Fix $a$ and first take $t$ small enough for $|a|w/u\leq b/4$, possible by Lemma~
  Z_{\rm in}=\exp\big(a B(L)/2-a^2L/4\big)\,,\qquad
  Z_{\rm out}=\exp\big(a(Y(L)-Y(0))/2-a^2L/4\big)\,.
 \end{equation*}
-Indeed exponential weighting of a variance-two Brownian increment adds drift $a$ on its interval, by the Gaussian density on finite partitions. Under $Z_{\rm out}$ the $n$ successive output increment paths on blocks of length $l$ are independent Brownian blocks with drift $a$. Under $Z_{\rm in}$ the input has this drift on $[0,L]$ and constant deterministic shift outside it. In the latter law the expected absolute log ratio of the densities is at most a constant $C(a,t)$ by Lemma~\ref{cost} at $0,L$. Consequently for every event $E$ and $M>0$,
+Indeed exponential weighting of a variance-two Brownian increment adds drift $a$ on its interval, by the Cameron--Martin formula \citep[Theorem 4.44 and Exercise 4.29]{Hai}. Under $Z_{\rm out}$ the $n$ successive output increment paths on blocks of length $l$ are independent Brownian blocks with drift $a$. Under $Z_{\rm in}$ the input has this drift on $[0,L]$ and constant deterministic shift outside it. In the latter law the expected absolute log ratio of the densities is at most a constant $C(a,t)$ by Lemma~\ref{cost} at $0,L$. Consequently for every event $E$ and $M>0$,
 \begin{equation*}
  \E[Z_{\rm in}\ind_E]\leq e^M\E[Z_{\rm out}\ind_E]+C(a,t)/M\,.
 \end{equation*}
@@ -68,7 +68,7 @@ For $0<t<t_1$ with $t_1$ small, $H$ lies in a fixed compact subinterval of $(0,\
 Here and in the rest of the proof of the theorem, constants may depend on the fixed limit. We give uniformity over the cluster pairs at the end.
 
 \step{The upper bound}
-Restrict first to $[-L,L]$, $L\geq1$. On this interval the density adding $zx$ to $HB$ is
+Restrict first to $[-L,L]$, $L\geq1$. On this interval the same formula gives the following density adding $zx$ to $HB$
 \begin{equation*}
  \exp\left(\frac{z(B(L)-B(-L))}{2H}-\frac{Lz^2}{2H^2}\right)\,.
 \end{equation*}

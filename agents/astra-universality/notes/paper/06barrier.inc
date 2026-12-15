@@ -4,12 +4,12 @@ Fix $T>0$. In this section let $S$ denote $P$ or $Q$. Choose $d>0$ so small that
 
 For two barriers $A,U$ define
 \begin{equation*}
- H_{A,U}(Y,X)=
+ \ell_{A,U}(Y,X)=
  \left(\inf_{\R}(U-Y)-\sup_{\R}(A-X)\right)^+\,.
 \end{equation*}
 This is the length of the interval of heights $c$ satisfying $X+c\geq A$ and $Y+c\leq U$ on the line, counting the empty set as length zero. Set
 \begin{equation}\label{integral}
- J_S(s)=\E H_{Q_{T-s}L,-S_s^\top V}(B,B)
+ J_S(s)=\E \ell_{Q_{T-s}L,-S_s^\top V}(B,B)
  \qquad (0\leq s\leq T)\,.
 \end{equation}
 
@@ -20,7 +20,7 @@ Uniformly in $0\leq s\leq T-h$,
 \end{equation}
 Consequently
 \begin{equation}\label{testlaw}
- \E H_{L,-V}(P_T B,B)=\E H_{L,-V}(Q_T B,B)\,.
+ \E \ell_{L,-V}(P_T B,B)=\E \ell_{L,-V}(Q_T B,B)\,.
 \end{equation}
 \end{proposition}
 
@@ -28,7 +28,7 @@ For the step set
 \begin{equation*}
  A=Q_{T-s-h}L=A_0+c_1\,,\qquad U=-S_s^\top V\,.
 \end{equation*}
-Here $A_0=Q_{T-s-h}L_0$. By \eqref{mc}, $J_S(s+h)$ is the expectation of $H_{A,U}(Y,X)$ in experiment $(+)$ of \eqref{signs}, and $J_S(s)$ is its expectation in experiment $(-)$ with $S'=Q^\top$. Indeed, a supremum of the sum of an input, a kernel and a terminal profile can be taken first over either spatial variable. The same interchange moves the entire slab to the Brownian input at $s=T$ in \eqref{integral}. Thus \eqref{stepbound}, summed with $h=T/n$, implies \eqref{testlaw} since $J_S(0)$ is common.
+Here $A_0=Q_{T-s-h}L_0$. By \eqref{mc}, $J_S(s+h)$ is the expectation of $\ell_{A,U}(Y,X)$ in experiment $(+)$ of \eqref{signs} with $\Pi=S$, and $J_S(s)$ is its expectation in experiment $(-)$ with $\Pi'=Q^\top$. Indeed, a supremum of the sum of an input, a kernel and a terminal profile can be taken first over either spatial variable. The same interchange moves the entire slab to the Brownian input at $s=T$ in \eqref{integral}. Thus \eqref{stepbound}, summed with $h=T/n$, implies \eqref{testlaw} since $J_S(0)$ is common.
 
 \subsection{Estimates uniform up to the endpoints in time}
 By Lemma~\ref{cost}, for $0<w\leq T+1$ and inputs $B+\phi$ of deterministic drift Lipschitz constant at most $d$, the absolute height change on a given length-two interval under each of the maps or transposes has tail at $w^{1/3}z$ bounded by $C_m(1+w^{-2/3})z^{-m}$ for all $m\geq1$, $z\geq1$. This uses a cover by unit intervals in coordinates at time $w$. At unscaled levels at least one the resulting random variable has uniform moments of every order, by using sufficiently large $m$. These estimates extend to bounded changes of the input density and to the identity at zero time. They imply sublinear changes on the whole line by summation over integer intervals. In particular the extrema defining the lengths are finite. Tests including zero bound each admissible $|c|$, and half the length, by
@@ -43,18 +43,18 @@ We need one local comparison for $A_0$. On $[x-1,x+1]$ let $E$ be an event of it
 \end{equation}
 Here $h^{-o(1)}$ is bounded by $C_\epsilon h^{-\epsilon}$ for every $\epsilon>0$. The bound is uniform in $x$ and the event. The density bound for $L_0$ also holds for any window of its increments by conditional expectation. Bound the input density first, including on the exit event, so the exit estimate for the deterministic drift applies. Restrict starts to $[x-D,x+D]$ with $D=(\log(1/h))^{2/3}$ at cost $\os$ by Lemma~\ref{ref}. The shift $-d|\cdot|$ of the input increments on this interval has Gaussian density relative to zero drift of sixth norm at most $\exp(Cd^2 D)$, by the Cameron--Martin formula on the intervals of constant slope \citep[Theorem 4.44]{Hai}. Subtracting the common input value removes the absolute level. Apply H\"older, undo the restriction for zero drift and use Brownian invariance of $Q$. The exit errors remain $\os$ after taking the power $5/6$. At zero duration only the input calculation is needed. In particular \eqref{holder} is valid conditionally on $U$, including for a center chosen from $U$.
 
-With $r$ as in Section~\ref{sec:observations} let
+With $\delta$ as in Section~\ref{sec:observations} let
 \begin{equation*}
- R=h^{-1/100}\,,\qquad M=r\lceil R/r\rceil\,,\qquad
- J=[-M,M]\,,\qquad \eta=h^{1/3}R\,.
+ D_h=h^{-1/100}\,,\qquad M=\delta\lceil D_h/\delta\rceil\,,\qquad
+ J=[-M,M]\,,\qquad \eta=h^{1/3}D_h\,.
 \end{equation*}
 All the following bounds hold together outside probability $\os$ in either experiment.
 \begin{enumerate}
-\item On $J$ each of $B,X,Y,A$ oscillates by at most $\eta/4$ over distances at most $r$, and by at most $h^3$ over distances at most $h^{10}$.
+\item On $J$ each of $B,X,Y,A$ oscillates by at most $\eta/4$ over distances at most $\delta$, and by at most $h^3$ over distances at most $h^{10}$.
 \item On $J$ we have $\sup|Y-X|\leq\eta/4$.
 \item The shifts admissible on $J$ are the same as on the line. At $-M$ we have $A(-M)\leq-dM/2$, $|Y(-M)|\leq dM/8$ and $W\leq dM/8$.
 \end{enumerate}
-For the first assertion use the reflection principle \citep[Theorem 4.9]{Eth} on intervals of twice the tested distance, with centers separated by that distance. For $A$ use \eqref{holder}. The Gaussian exponents are at least constant multiples of $\eta^2/r=h^{-1/300}$ and $h^{-4}$. For the second use the height change estimate at duration $h$ on $O(M)$ intervals. For the third, outside $J$ bound each Brownian term, change and initial constant by $d|x|/8$ by the Gaussian bounds and the unscaled moment estimates summed over the exterior unit intervals. This gives $A(x)\leq-5d|x|/8$, $U(x)\geq5d|x|/8$ and $|X(x)|,|Y(x)|\leq d|x|/4$ there. Use \eqref{dominating} and at $-M$ apply the same estimates with halved thresholds. Polynomially many independent level errors as in Lemma~\ref{alternate} are all bounded by $h^4$ outside probability $\os$. The cost of all discarded events in expected lengths is $\os$ by the second moment bound.
+For the first assertion use the reflection principle \citep[Theorem 4.9]{Eth} on intervals of twice the tested distance, with centers separated by that distance. For $A$ use \eqref{holder}. The Gaussian exponents are at least constant multiples of $\eta^2/\delta=h^{-1/300}$ and $h^{-4}$. For the second use the height change estimate at duration $h$ on $O(M)$ intervals. For the third, outside $J$ bound each Brownian term, change and initial constant by $d|x|/8$ by the Gaussian bounds and the unscaled moment estimates summed over the exterior unit intervals. This gives $A(x)\leq-5d|x|/8$, $U(x)\geq5d|x|/8$ and $|X(x)|,|Y(x)|\leq d|x|/4$ there. Use \eqref{dominating} and at $-M$ apply the same estimates with halved thresholds. Polynomially many independent level errors as in Lemma~\ref{alternate} are all bounded by $h^4$ outside probability $\os$. The cost of all discarded events in expected lengths is $\os$ by the second moment bound.
 
 \subsection{An estimate for a small gap}
 The following argument uses the arbitrary upper barrier estimate of \citet[Lemma 65.5]{SP}. Only the lower barrier is compared locally to Brownian motion.
@@ -62,12 +62,12 @@ The following argument uses the arbitrary upper barrier estimate of \citet[Lemma
 \begin{lemma}\label{smallgap}
 In either experiment, uniformly in $s$,
 \begin{equation*}
- \E\left[H_{A,U}(Y,X)\ind_{\{\inf_J(U-A)<40\eta\}}\right]
- \leq h^{-o(1)} C R\eta^{16/3}/r+\os=O(h^{21/20})\,.
+ \E\left[\ell_{A,U}(Y,X)\ind_{\{\inf_J(U-A)<40\eta\}}\right]
+ \leq h^{-o(1)} C D_h\eta^{16/3}/\delta+\os=O(h^{21/20})\,.
 \end{equation*}
 \end{lemma}
 \begin{proof}
-Divide $J$ into cells of length $r$, grouping them consecutively into blocks of at most $\lfloor 1/r\rfloor$ cells, full except perhaps the last. Condition on $U$. Choose the leftmost minimizer $x_i$ of $U$ in each closed cell. These are measurable since an initial closed part of a cell contains a minimizer precisely when its minimum is the cell minimum.
+Divide $J$ into cells of length $\delta$, grouping them consecutively into blocks of at most $\lfloor 1/\delta\rfloor$ cells, full except perhaps the last. Condition on $U$. Choose the leftmost minimizer $x_i$ of $U$ in each closed cell. These are measurable since an initial closed part of a cell contains a minimizer precisely when its minimum is the cell minimum.
 
 Suppose the gap event holds and the shift interval is nonempty, on the good event just established. At some such site
 \begin{equation*}
@@ -80,16 +80,16 @@ Use admissibility for the lower bound and the oscillation of $A$ for the upper b
 \end{align*}
 Neither depends on $c_1$. Integrating $c_1$ over the displayed gap condition costs $C\eta$. Thus we need to sum $C\eta^2\PP(E_i^-\cap E_i^+\mid U)$.
 
-Let $p_i=\PP(E_i^+\mid U)$. With independent Brownian increments substituted for those of $A_0$, the joint event has probability at most $C\eta^2 p_i$. A block has length at most $\lfloor 1/r\rfloor r\leq1$. Thus all its candidates belong to $[x_i-1,x_i+1]$, the same interval used for $E_i^-$. On either side orient the increments of $B$ outward from $x_i$. Conditional on the replacement path the first event increases and the second decreases in these independent increments. Use the product Harris inequality \citep[Theorem 6.3]{Her} on finite meshes containing all candidates in the block, then increase to a dense mesh by continuity. The first event alone has probability at most $C\eta^2$ by reflection \citep[Theorem 4.9]{Eth} for two independent sides of a variance-four Brownian motion. Applying \eqref{holder} gives
+Let $p_i=\PP(E_i^+\mid U)$. With independent Brownian increments substituted for those of $A_0$, the joint event has probability at most $C\eta^2 p_i$. A block has length at most $\lfloor 1/\delta\rfloor\delta\leq1$. Thus all its candidates belong to $[x_i-1,x_i+1]$, the same interval used for $E_i^-$. On either side orient the increments of $B$ outward from $x_i$. Conditional on the replacement path the first event increases and the second decreases in these independent increments. Use the product Harris inequality \citep[Theorem 6.3]{Her} on finite meshes containing all candidates in the block, then increase to a dense mesh by continuity. For the first event alone, the difference has the law of two independent sides of a variance-four Brownian motion. By reflection \citep[Theorem 4.9]{Eth}, its probability is $\PP\{|\mathcal N(0,4)|\leq44\eta\}^2\leq C\eta^2$. Applying \eqref{holder} gives
 \begin{equation*}
  \PP(E_i^-\cap E_i^+\mid U)\leq h^{-o(1)} C\eta^{5/3}p_i^{5/6}+\os\,.
 \end{equation*}
 
-For each block color the cells cyclically with $\lceil 3\eta^2/r\rceil+3$ colors. In a color distinct candidates are farther apart than $2\eta^2$. Add to $B$ a triangular function of height $45\eta$ centered at $x_i$ and radius $\eta^2$, subtracting its value at zero. On $E_i^+$ the shifted candidate is a strict winner in its color. The integral of the squared derivative is $2\cdot45^2$, so the shift density has $L^b$ norm at most $e^{Cb}$ for $b\geq2$ by \citet[Theorem 4.44]{Hai} on the linear pieces. If $w_i$ is the unshifted probability of a strict win in the color, then $p_i\leq e^{Cb} w_i^{1-1/b}$. In a color $\sum_i w_i\leq1$. Taking $b=\sqrt{\log(1/h)}$ and using at most $1/r$ cells per block gives $\sum_i p_i\leq h^{-o(1)}\eta^2/r$ per block. H\"older therefore gives
+For each block color the cells cyclically with $\lceil 3\eta^2/\delta\rceil+3$ colors. In a color distinct candidates are farther apart than $2\eta^2$. Add to $B$ a triangular function of height $45\eta$ centered at $x_i$ and radius $\eta^2$, subtracting its value at zero. On $E_i^+$ the shifted candidate is a strict winner in its color. The integral of the squared derivative is $2\cdot45^2$, so the shift density has $L^b$ norm at most $e^{Cb}$ for $b\geq2$ by \citet[Theorem 4.44]{Hai} on the linear pieces. If $w_i$ is the unshifted probability of a strict win in the color, then $p_i\leq e^{Cb} w_i^{1-1/b}$. In a color $\sum_i w_i\leq1$. Taking $b=\sqrt{\log(1/h)}$ and using at most $1/\delta$ cells per block gives $\sum_i p_i\leq h^{-o(1)}\eta^2/\delta$ per block. H\"older therefore gives
 \begin{equation*}
- \sum_i p_i^{5/6}\leq h^{-o(1)} r^{-1/6}(\eta^2/r)^{5/6}\,.
+ \sum_i p_i^{5/6}\leq h^{-o(1)} \delta^{-1/6}(\eta^2/\delta)^{5/6}\,.
 \end{equation*}
-Multiplying by $C\eta^{2+5/3}$ and summing over $O(R)$ blocks proves the bound, since $R\eta^{16/3}/r=h^{479/450}$.
+Multiplying by $C\eta^{2+5/3}$ and summing over $O(D_h)$ blocks proves the bound, since $D_h\eta^{16/3}/\delta=h^{479/450}$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{exchange}]
