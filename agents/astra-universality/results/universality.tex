@@ -1,0 +1,870 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,tikz,microtype}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nf}[2]{\tfrac{#1}{#2}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\DL}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\pin}{\mathsf p}
+\newcommand{\law}{\mathrel{\overset{\rm law}{=}}}
+\newcommand{\tod}{\xrightarrow{\ \mathrm{law}\ }}
+\newcommand{\pto}{\xrightarrow{\ \mathrm{prob.}\ }}
+\newcommand{\bl}{d_{\mathrm{BL}}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\os}{O(h^\infty)}
+\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
+\newcommand{\proved}{\textsc{Proved.}\ }
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\begin{document}
+\title[An invariance principle for planar growth]{An invariance principle for planar growth}
+\date{}
+\maketitle
+
+\section{A criterion for convergence to the directed landscape}\label{sec:main}
+Let $K^n_{s,t}(x,y)$ be a random score for travel from $(x,s)$ to $(y,t)$ in one space dimension, with its deterministic linear part already subtracted. We maximize scores. The arguments are in moving coordinates and may use preliminary units. For instance, for velocity $v$, score shape $f$ and transverse unit $W_n$, write
+\begin{equation}\label{raw}
+ K^n_{s,t}(x,y)=
+ \frac{S(vns+W_nx,ns\,;\,vnt+W_ny,nt)
+       -n(t-s)f(v)-f'(v)W_n(y-x)}{H_n}\,.
+\end{equation}
+Here $S$ can be a path maximum, the negative of a minimum, or a log partition function. Use continuous interpolation when necessary. All field limits use the topology of uniform convergence on compact subsets of $\D=\{(x,s,y,t)\in\R^4:s<t\}$. Write $K^n_t=K^n_{0,t}$ and let $\DL$ be the directed landscape in the convention of \citet[Definition 10.1 and Theorem 10.9]{DOV}.
+
+The test on a spatial profile in this theorem concerns prediction from the left. Add arbitrary deterministic prices to finitely many past heights and take the largest offer. We test the next increment against a bounded function of this offer. The test involves one mean. It prescribes neither a variance nor a family of limiting distributions.
+
+For a function $h$ let $\pin h=h-h(0)$. Write $\bl$ for the supremum of differences of expectations over functions bounded by one with Lipschitz constant at most one. Use the supremum distance on finite products and on continuous functions on a compact interval. We also use $\bl$ between random variables to compare their laws. Two sequences agree \textbf{asymptotically} if this distance tends to zero. For independence compare the joint law with the product of the marginal laws. Write $r^+=\max(r,0)$, $[r]_M=\max(-M,\min(r,M))$. In the following hypotheses every coordinate, duration, test and cutoff is fixed before sending $n$ to infinity.
+
+\subsection{Hypotheses}
+\step{1. The scores}
+The laws of $K^n$ are tight on $C(\D)$. On finite lists they are asymptotically invariant under common space and time translations. For every finite collection of intervals with disjoint interiors, the corresponding arrays of scores between their two faces are asymptotically independent on finite lists. For $s<t$, $x\leq x'$ and $y\leq y'$,
+\begin{equation}\label{ordered}
+ \big(K^n_{s,t}(x,y')+K^n_{s,t}(x',y)-K^n_{s,t}(x,y)-K^n_{s,t}(x',y')\big)^+\pto0\,.
+\end{equation}
+For every $s<l<t$, $x,y\in\R$ and $\eps>0$,
+\begin{equation}\label{compose}
+ \lim_{A\to\infty}\limsup_n
+ \PP\left\{\left|K^n_{s,t}(x,y)
+ -\max_{|z|\leq A}\{K^n_{s,l}(x,z)+K^n_{l,t}(z,y)\}\right|>\eps\right\}=0\,.
+\end{equation}
+
+\step{2. Bounds at a fixed duration}
+Let $u_n(t),w_n(t)>0$ be deterministic. At each $t>0$ these pairs are relatively compact in $(0,\infty)^2$. The cluster pairs $(u,w)$ are bounded above and away from zero locally in $t$. Uniformly over those pairs,
+\begin{equation}\label{rough}
+ u+w+t/u\longrightarrow0\quad(t\downarrow0),\qquad
+ u/t\longrightarrow0\quad(t\to\infty)\,.
+\end{equation}
+Set $\widehat K^n_t(x,y)=K^n_t(w_n(t)x,w_n(t)y)/u_n(t)$. For some $b>0$, all $t>0$, products $D$ of two unit intervals, $m\geq1$ and $z\geq1$, require
+\begin{align}
+ \limsup_n\PP\left\{\sup_D\big(\widehat K^n_t(x,y)+b|x-y|\big)>z\right\}
+ &\leq C_m z^{-m}\,,\label{boxes}\\
+ \limsup_n\PP\left\{\sup_{D\cap\{|x-y|\leq2\}}(-\widehat K^n_t(x,y))>z\right\}
+ &\leq C_m z^{-m}\,.\nonumber
+\end{align}
+The constants are independent of $t,D,z$. In particular no uniform moment bound on the original scores at a microscopic endpoint is required.
+
+\step{3. Spatial dependence}
+For some $\alpha\in(0,1)$, $a<\infty$, $r_0\geq1$ and $t_0>0$, use two finite sets $I,J$ of total size $k$ at distance at least $3r$, where $r\geq r_0$ and $0<t<t_0$. Observe on each set the sections
+\begin{equation*}
+ F_I=\big(\widehat K^n_t(y+\cdot,y)|_{[-r^\alpha,r^\alpha]}\big)_{y\in I}\,.
+\end{equation*}
+With $F_J$ defined in the same way, require, for every $m\geq1$,
+\begin{equation}\label{mix}
+ \limsup_n\bl\big(\Law(F_I,F_J),\Law(F_I)\otimes\Law(F_J)\big)
+ \leq C_m k^a r^{-m}\,.
+\end{equation}
+The constants are independent of $t,r,I,J$. Thus one may replace the medium outside disjoint strips, with errors in value and probability. No assumption about the sign of a correlation is needed.
+
+\step{4. A profile}
+Let $R_n$ be independent of $K^n$, pinned at zero and tight in $C(\R)$ for local uniform convergence. For each $q\in\R$, $\pin R_n(q+\cdot)$ and $R_n$ agree asymptotically on finite lists. Suppose
+\begin{equation}\label{rowmom}
+ \sup_{M>0}\limsup_n \E\left[M\wedge\sup_{[0,1]}|R_n|\right]<\infty\,.
+\end{equation}
+For every $t>0$ let $Y^n_{t,A}(y)=\max_{|x|\leq A}\{R_n(x)+K^n_t(x,y)\}$. For every finite set $I\subset\R$ require
+\begin{equation}\label{rowinv}
+ \lim_{A\to\infty}\limsup_n \bl\big((\pin Y^n_{t,A})|_I,R_n|_I\big)=0\,.
+\end{equation}
+For $x_i\leq y<z$ and $p_i\in\R$, $1\leq i\leq j$ with $j\geq0$, write
+\begin{equation*}
+ M_n(c)=\max\big(\{c\}\cup\{R_n(x_i)-R_n(y)+p_i:1\leq i\leq j\}\big)\,.
+\end{equation*}
+For all these data and $c,d\in\R$ the prediction test is
+\begin{equation}\label{predict}
+ \lim_{L\to\infty}\limsup_n
+ \left|\E\left[[R_n(z)-R_n(y)]_L\big(M_n(c)-M_n(d)\big)\right]\right|=0\,.
+\end{equation}
+The clipping may be omitted with uniformly integrable increments. For a backward profile apply all five hypotheses to $K^n_{-t,-s}(-y,-x)$.
+
+\step{5. Nondegeneracy}
+For some $c>0$ one of the following two tests holds.
+\begin{enumerate}
+\item For every sufficiently small $t>0$,
+$\liminf_n\PP\{\widehat K^n_t(0,0)\geq c\}\geq c$.
+\item We have $\liminf_n\PP\{|R_n(1)|\geq c\}\geq c$, and $w\geq c u^2$ for all cluster pairs at sufficiently small $t$.
+\end{enumerate}
+
+\subsection{Result}
+The units can be read from a spatial increment and two scalar scores. Let $\ell(X)$ be the unique zero in $a$ of $\E\arctan(X-a)$ for a finite random variable $X$. It exists by strict decrease and the limits at both ends. This location commutes with translation and is continuous for convergence in law, by testing on either side of the zero. Put
+\begin{align}
+ D_n&=-2\log \E\cos R_n(1),&
+ \lambda_n&=\ell(K^n_1(0,0))-\ell(K^n_1(0,1))\,,\label{units}\\
+ B_n&=\left(\frac{D_n^2}{4\lambda_n}\right)^{1/3},&
+ A_n&=\frac{2B_n^2}{D_n}\,.\nonumber
+\end{align}
+If a defining expression is undefined or nonpositive, use one for the corresponding unit. We will show that the unmodified expressions work eventually. Write $B$ for two-sided Brownian motion pinned at zero with variance rate two.
+
+\begin{theorem}[Planar invariance principle]\label{main}
+Under hypotheses 1 to 5, the unmodified $D_n,\lambda_n$ are eventually positive and bounded above and away from zero. We have
+\begin{equation}\label{mainlimit}
+ \left(\frac{K^n_{s,t}(A_nx,A_ny)}{B_n},\,
+       \frac{R_n(A_n\cdot)}{B_n}\right)
+ \tod \big(\DL(x,s;y,t),B\big)\,,
+\end{equation}
+with independent limits. The convergence is joint in $C(\D)\times C(\R)$. The rough units in hypothesis 2 satisfy $u\asymp t^{1/3}$ and $w\asymp t^{2/3}$ at small $t$, uniformly over the cluster pairs. With $W_n=n^{2/3}$ and $H_n=n^{1/3}$ in \eqref{raw}, if $D_n\to D$ and $\lambda_n\to\lambda$, then one can use the fixed multipliers $B_*=(D^2/(4\lambda))^{1/3}$ and $A_*=2B_*^2/D$.
+\end{theorem}
+
+\noindent\proved All statements and proof steps below have this status unless expressly qualified. A hypothesis used in a theorem is local to that implication. The model verifications identify the estimates used to discharge it.
+
+The characterization by \citet[Theorem 1.3]{DZ} supplies the passage from one initial condition at a time to the joint field. A different sufficient criterion based on Brownian scattering is due to \citet[Theorem B]{AL}. The comparison here uses the moment argument for observations on alternating intervals in \citet[Sections C11 to C15]{U} and the estimate against a continuous upper barrier in \citet[Lemma 65.5]{SP}. We give the comparison in full for the one-sided hypotheses above. In particular, the profile test concerns only a conditional mean, the size bound allows a linear loss, and the two preliminary units can be specified separately.
+
+The first point in the proof is that the prediction test gives a martingale. Two independent profiles evolved through the same slab have a difference of bounded variation, by \eqref{ordered}. Their quadratic variations thus agree, even for arbitrarily short slabs. Passing back to the independent profiles makes the quadratic variation deterministic. The second point is to compute the mean growth of tilted Brownian inputs. This fixes the powers of the units and the only terms that survive an exchange of short time intervals. The exchange identifies the entire transition law.
+
+\tableofcontents
+
+\section{Prediction and quadratic variation}\label{sec:profile}
+Fix a joint subsequential limit $(K,R)$ of $(K^n,R_n)$. The two objects remain independent. For tightness, passage to open or closed events and continuous maps we use \citet[p.~1, results 3 to 5 for metric spaces]{Lot}. At a given $t>0$ take a further subsequence on which the units tend to $(u(t),w(t))$. We need no joint selection for different $t$. Every assertion about such a pair holds for each choice along the given subsequence. In particular the unit bounds \eqref{boxes} and \eqref{mix} hold for
+\begin{equation*}
+ \widehat K_t(x,y)=u(t)^{-1}K_t(w(t)x,w(t)y)\,,
+\end{equation*}
+after deleting $\limsup_n$. For the second assertion apply the hypothesis to each bounded Lipschitz test, passing also the independent product to the limit. In \eqref{boxes} use open events. The high score probability of hypothesis 5, when used, passes by the closed event bound.
+
+For a kernel $K_t$ and a profile $f$ let
+\begin{equation}\label{action}
+ (K_t f)(y)=\sup_x\{f(x)+K_t(x,y)\}\,,\qquad
+ K_t^\top(x,y)=K_t(y,x)\,.
+\end{equation}
+The notation in \eqref{action} applies to other time intervals, with the identity map at zero duration. We call $f$ \textbf{sublinear} if $f(x)=o(|x|)$ at both ends. A bound used throughout follows by summing \eqref{boxes} over boxes with one argument in a given unit interval $J$. For some random $Z_J\geq1$ with all moments bounded uniformly in $t,J$, for $y\in J$ and $x\in\R$,
+\begin{equation}\label{envelope}
+ \widehat K_t(y,y)\geq-Z_J\,,\qquad
+ \widehat K_t(x,y)\leq Z_J-\frac b2 |x-y|\,.
+\end{equation}
+Indeed, for the second bound sum $C_m(z+c|j|)^{-m}$ over boxes at integer offsets $j$ from $J$, increasing the constant for $|j|\leq2$. The same estimates hold with the coordinates interchanged. Consequently for each fixed slab, almost surely the action is attained and continuous for continuous sublinear inputs. On compact sets of outputs the maximizers stay in a common compact set for inputs with a common sublinear bound and a common lower trial. Interchanging $x,y$ in the upper bound also shows that the output is sublinear, by taking $J=[j,j+1]$ in the endpoint variable, summing the tails at $\eps(1+|j|)$, and using the diagonal for the lower bound.
+
+The limit has translation invariance, independence of the slab kernels on intervals with disjoint interiors, and the order inequality \eqref{ordered} with positive part zero. These follow on finite lists and then on countable dense sets by continuity. For each fixed time triple the kernels satisfy
+\begin{equation}\label{mc}
+ K_{s,t}(x,y)=\max_z\{K_{s,l}(x,z)+K_{l,t}(z,y)\}
+ \quad\text{almost surely for all }x,y\,.
+\end{equation}
+Indeed \eqref{compose} bounds the probability of error for each rational pair, first for the compact maximum by the open event bound, then for the full one by \eqref{envelope}. The maximum is continuous in the endpoints by uniform confinement on compacts. This argument needs no assertion on a single event for uncountably many time triples.
+
+\begin{lemma}\label{martingale}
+For each fixed $a\in\R$, $M(r)=R(a+r)-R(a)$, $r\geq0$, is a continuous martingale in its own filtration. Almost surely $R$ is sublinear. For each $t>0$,
+\begin{equation}\label{pinlaw}
+ \pin K_tR\law R\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The limit has stationary increments and $\E\sup_{[0,1]}|R|<\infty$ by \eqref{rowmom}, hence it has integrable increments on every compact set. In \eqref{predict} pass first at fixed $L$ by bounded continuity, then let $L\to\infty$ by domination with $|c-d|\,|R(z)-R(y)|$. Set $c=d+\delta$ and divide by $\delta>0$. The right derivative as $\delta\downarrow0$ gives
+\begin{equation*}
+ \E\left[(R(z)-R(y))
+ \ind_{\{R(x_i)-R(y)\leq d-p_i,\ 1\leq i\leq j\}}\right]=0\,.
+\end{equation*}
+This includes ties. The sets in this display form an intersection-stable generating family for the increments on the left of $y$, including the full event when $j=0$. The $\pi$-$\lambda$ theorem \citep[Theorem A.1.4]{Dur} therefore gives the martingale assertion, since the signed measure in the display is finite and has zero total mass.
+
+For sublinearity, apply the ergodic theorem \citep[Theorem 6.2.1]{Dur} to the two-sided stationary sequence $R(j+1)-R(j)$ and the unit shift and its inverse. The invariant conditional mean is zero. In fact the limit of the backward averages, equal to this conditional mean, is measurable in the past at zero. Every bounded function of it is therefore orthogonal to $R(1)-R(0)$ by the preceding calculation. The averages tend to zero in both directions. The suprema of the increments in successive unit intervals divided by their distance to zero tend to zero almost surely by summability of the tails of the integrable unit supremum. Finally \eqref{rowinv} passes on every finite list by continuity on the compact cut and then almost sure confinement by \eqref{envelope}.
+\end{proof}
+
+\begin{lemma}\label{positive}
+The law of $R$ is nonconstant. For the chosen limit $u(t)/w(t)\to\infty$ as $t\downarrow0$.
+\end{lemma}
+\begin{proof}
+If $R$ were deterministic, then the martingale assertion would make it zero. By \eqref{pinlaw} the output of zero input would be spatially constant almost surely at each fixed duration. In normalized units this constant is $V_t(y)=\sup_x\widehat K_t(x,y)$. At a specified site restricting $|x-y|\leq r^\alpha$ preserves $V_t(y)$ except with probability $C_m r^{-m}$ for each $m$, by \eqref{envelope}. The restricted supremum is 1-Lipschitz on a section. At $0$ and $3r$, \eqref{mix} therefore shows that the joint law of the constant with itself tends to the product law as $r\to\infty$ for fixed small $t$. It is deterministic. By \eqref{mc} the unscaled constant is deterministic also for every larger $t$ by subdivision, and is additive in $t$. It is locally bounded by \eqref{envelope}, hence equals $c_0t$. The first test of hypothesis 5 contradicts $c_0t/u(t)\to0$, and the second excludes a zero profile directly.
+
+Suppose now that $u(t)\leq C w(t)$ along a sequence $t\downarrow0$. For fixed $x\ne y$ put $k=\lceil |y-x|/w(t)\rceil$. Join $x$ to $y$ in $k$ consecutive slabs of duration $t$ along the straight line. Their scores have means at least $-C_1u(t)$ and variances at most $C_2u(t)^2$ by \eqref{boxes}. Since $kt\to0$ by \eqref{rough} and $ku(t)^2\to0$, independence and \eqref{mc} show that
+\begin{equation*}
+ \PP\{K_{0,kt}(x,y)<-C_1C|y-x|-\eps\}\longrightarrow0
+ \quad\text{for every }\eps>0\,.
+\end{equation*}
+Put these slabs at the end of a fixed time interval $[0,T]$. Taking the trial through $x$ at time $T-kt$ and using continuity at duration $T$ gives $K_T(z,y)\geq K_T(z,x)-C_1C|y-x|$ almost surely for fixed $z,x,y$. Take rational triples and use continuity. Interchanging $x,y$ shows that every output is Lipschitz with this deterministic constant. By \eqref{pinlaw} so is $R$ almost surely. The martingale on each interval is then constant, since the sum of the second moments of its increments on a uniform partition tends to zero and equals the second moment of the total increment. This contradicts nonconstancy.
+\end{proof}
+
+\begin{proposition}\label{brown}
+There is $0<D<\infty$, possibly depending on the subsequential limit, such that $R\law\sqrt{D/2}\,B$.
+\end{proposition}
+\begin{proof}
+\step{Two outputs differ by a function of bounded variation}
+Take two independent copies $R^1,R^2$ and a common independent kernel $K_t$. Put $Y^i=\pin K_t R^i$. On a compact interval of outputs all their maximizing starts lie almost surely in some $[-A,A]$. Write $k_x(y)=K_t(x,y)$. For $y<z$ in this interval,
+\begin{equation}\label{sandwich}
+ k_{-A}(z)-k_{-A}(y)
+ \leq Y^i(z)-Y^i(y)
+ \leq k_A(z)-k_A(y)\,.
+\end{equation}
+Indeed use a maximizing start at $y$ for the lower bound and at $z$ for the upper bound. The increments $k_x(z)-k_x(y)$ increase weakly in $x$ by the order inequality. Thus the variation of $Y^1-Y^2$ is at most the increase of $k_A-k_{-A}$ across the interval.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.9,>=Stealth]
+\draw[gray] (-.5,0)--(5.5,0) (-.5,2)--(5.5,2);
+\foreach \a/\b in {0/{-A},5/A,2/x} {\fill (\a,0) circle(1.75pt) node[below] {$\b$};}
+\fill (1.5,2) circle(1.75pt) node[above] {$y$};
+\fill (3.7,2) circle(1.75pt) node[above] {$z$};
+\draw[blue!65!black,thick] (2,0)--(1.5,2) (2,0)--(3.7,2);
+\draw[dashed] (0,0)--(1.5,2) (0,0)--(3.7,2) (5,0)--(1.5,2) (5,0)--(3.7,2);
+\node[left] at (-.6,0) {starts};
+\node[left] at (-.6,2) {outputs};
+\end{tikzpicture}
+\caption{The increment from a maximizing start $x$ lies between the two increments from the ends of the interval of starts. Summing the difference of the bounds in \eqref{sandwich} telescopes.}
+\end{figure}
+
+\step{The quadratic variations agree}
+For a fixed interval $[a,b']$ let $S_j(f)$ be the sum of squared increments on its partition into $2^j$ equal pieces. By Lemma~\ref{martingale} and \citet[Theorem 6.14, equation (24)]{Eth}, $S_j(R)$ converges in probability to the quadratic variation $V(R)$ on that interval. Use the usual augmentation of the martingale filtration, which preserves the martingale property by continuity and uniform integrability on compact time intervals. Use a measurable version of $V$ on path space, obtained from an almost surely convergent subsequence of the sums. By \eqref{pinlaw} the same convergence in probability holds for the two outputs. Their squared sums differ by at most the variation of $Y^1-Y^2$ times the largest absolute increment of $Y^1+Y^2$. This tends to zero almost surely. Hence $V(Y^1)=V(Y^2)$ almost surely for each $t>0$.
+
+\step{Return to the independent inputs}
+For a fixed endpoint $y$, \eqref{envelope} in original units bounds the change from $R^i(y)$ below by $-u(t)Z_J$ and above by
+\begin{equation*}
+ u(t) Z_J+\sup_x\left\{R^i(x)-R^i(y)-\frac{b u(t)}{2 w(t)}|x-y|\right\}\,.
+\end{equation*}
+The latter supremum tends to zero almost surely by continuity and sublinearity, since the coefficient tends to infinity. Thus $Y^i-R^i$ tends to zero in probability at each fixed site, including the pin correction. For each fixed $j$ the difference of the two $S_j$ for input and output tends to zero in probability. The error of approximating $V$ by $S_j$ has the same law at each $t$ and at the input. Taking $j$ large first, then $t$ small, proves $V(R^1)=V(R^2)$ almost surely. By independence this random variable is deterministic.
+
+Stationarity of the increments makes its value a function of the interval length. This function is additive and nonnegative by additivity of quadratic variation, hence equals $D$ times length. For each fixed base, take a single event for rational lengths and use continuity of the bracket. If $D=0$, the continuous martingale is constant by \citet[Theorem 6.14]{Eth} applied to its stopped square. Lemma~\ref{positive} excludes this. For $D>0$, L\'evy's characterization \citep[Theorem 7.19]{Eth} gives Brownian increments from every fixed base. Taking the base to the left of a given finite list including zero identifies the pinned two-sided law.
+\end{proof}
+
+\section{Determination of the two units}\label{sec:units}
+Put $c=\sqrt{D/2}$ and $S_{s,t}=K_{s,t}/c$. For this section let $u=u(t)/c$ and $w=w(t)$, so that $\widehat S_t(x,y)=S_t(wx,wy)/u=\widehat K_t(x,y)$. Let $B_a(x)=B(x)+ax$, independently of $S$. By Proposition~\ref{brown} and \eqref{pinlaw}, $\pin S_t B\law B$.
+
+\begin{lemma}\label{cost}
+For a normalizing pair $(u,w)$ let $H=\sqrt w/u$. In the normalized coordinates consider input $HB+\phi$ where $\phi$ is deterministic with Lipschitz constant at most $b/4$. For $H\leq H_0<\infty$, for either $\widehat S_t$ or its transpose, the absolute change from input to output and the distance of every maximizing start from the endpoint, maximized over a given unit interval of endpoints, have all moments bounded in terms of $H_0,b$ and the constants in \eqref{boxes}.
+\end{lemma}
+\begin{proof}
+By \eqref{envelope}, after subtracting the input at the endpoint, the diagonal gives a lower trial $-Z_J$ and a trial at distance in $[j,j+1]$ is at most
+\begin{equation*}
+ Z_J+H_0 W_j-bj/4\,,
+\end{equation*}
+where $W_j$ is the oscillation of $B$ on the enlargement of $J$ by $j+1$ on each side. The reflection principle \citep[Theorem 4.9]{Eth} gives $\|W_j\|_p\leq C_p\sqrt{1+j}$ for $p\geq1$. Hence $\sup_j(H_0 W_j-bj/8)$ has every moment, by summing $C_p(1+j)^{p/2}(z+j)^{-p}$ for arbitrarily large $p$ and $z\geq1$. The remaining $bj/8$ bounds the distance.
+\end{proof}
+
+\begin{lemma}\label{unitscompare}
+At small durations $u\asymp\sqrt w$.
+\end{lemma}
+\begin{proof}
+By \eqref{mc} and Brownian invariance, $\E(S_t B)(0)$ is additive in $t$. At the cut, subtract the height at zero and use the independence of the next slab. The expectation exists and is locally bounded by Lemma~\ref{cost} with $H_0$ allowed to depend on a compact range of positive times. Thus it is $g_0t$. In normalized units the trials at $x=\pm1$ give
+\begin{equation*}
+ g_0t/u\geq H\,\E\max\{B(-1),B(1)\}-C\,.
+\end{equation*}
+The expectation on the right is positive. By \eqref{rough}, $H$ is bounded above at small times.
+
+It remains to bound it below under the first test of hypothesis 5. Suppose $H\to0$ along a sequence. Write $V_t(y)=\sup_x\widehat S_t(x,y)$ and $Y_t=\widehat S_t(HB)$. For fixed $y$ the difference $V_t(y)-Y_t(y)$ tends to zero in probability and in first moment by compact restriction and Lemma~\ref{cost}. The pinned increments of $Y_t$ have law $HB$. Thus $V_t(y)-V_t(0)\to0$ in probability at every fixed $y$. All marginal laws of $V_t$ are tight with uniformly bounded second moments, and their mean tends to zero by $g_0t/u\to0$. Pass to a limit of the law at zero. For fixed $r$, the law of $(V_t(0),V_t(3r))$ has distance at most $C_m r^{-m}$ from the product in $\bl$, by the restricted supremum argument of Lemma~\ref{positive}. The limit is supported on the diagonal, so sending $r\to\infty$ makes its common marginal deterministic, hence zero. This contradicts $\PP\{V_t(0)\geq c'\}\geq c'$ for the constant $c'$ in the first test.
+\end{proof}
+
+\begin{lemma}\label{drift}
+There exists a function $g$ on $\R$ such that for all $a\in\R$ and $t>0$,
+\begin{equation}\label{tilted}
+ \pin S_t B_a\law B_a\,,\qquad \E(S_t B_a)(0)=t g(a)\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $a$ and first take $t$ small enough for $|a|w/u\leq b/4$, possible by Lemma~\ref{unitscompare}. Fix a block length $l>0$ and $L=nl$. Under the zero-drift law put $Y=S_t B$. Two densities of mass one are
+\begin{equation*}
+ Z_{\rm in}=\exp\big(a B(L)/2-a^2L/4\big)\,,\qquad
+ Z_{\rm out}=\exp\big(a(Y(L)-Y(0))/2-a^2L/4\big)\,.
+\end{equation*}
+Indeed exponential weighting of a variance-two Brownian increment adds drift $a$ on its interval, by the Gaussian density on finite partitions. Under $Z_{\rm out}$ the $n$ successive output increment paths on blocks of length $l$ are independent Brownian blocks with drift $a$. Under $Z_{\rm in}$ the input has this drift on $[0,L]$ and constant deterministic shift outside it. In the latter law the expected absolute log ratio of the densities is at most a constant $C(a,t)$ by Lemma~\ref{cost} at $0,L$. Consequently for every event $E$ and $M>0$,
+\begin{equation*}
+ \E[Z_{\rm in}\ind_E]\leq e^M\E[Z_{\rm out}\ind_E]+C(a,t)/M\,.
+\end{equation*}
+For a bounded continuous test of one output block the empirical average converges in probability under $Z_{\rm out}$ to its Brownian expectation, by the variance bound for independent bounded variables. The last display transfers this convergence to $Z_{\rm in}$ by first sending $n$ to infinity. The means converge too. On blocks at distance $d$ from both ends, changing to drift on the whole line preserves the output increments except with probability tending to zero as $d\to\infty$, uniformly in $n$, by applying Lemma~\ref{cost} to both inputs. The fraction of remaining blocks tends to zero at fixed $d$. Translation invariance gives the same full-drift law on every block, proving the first equality of \eqref{tilted} at these times.
+
+For larger $t$ split it into equal small durations and apply \eqref{mc}. Interchanging suprema is valid even before finiteness, and each successive output is finite and integrable at zero with the prescribed pinned law. This gives both invariance and additivity of the means for all times. Their bounds at small times in Lemma~\ref{cost} give the second equality.
+\end{proof}
+
+\begin{proposition}\label{power}
+There are real $g_0,g_1$ and $\kappa>0$ such that
+\begin{equation}\label{current}
+ g(a)=g_0+g_1a+\kappa a^2/4\,.
+\end{equation}
+At small times $u\asymp t^{1/3}$ and $w\asymp t^{2/3}$.
+\end{proposition}
+\begin{proof}
+In normalized coordinates set
+\begin{equation*}
+ F_t(z)=\frac{t}{u}g(uz/w)
+       =\E\sup_x\{H B(x)+zx+\widehat S_t(x,0)\}\,.
+\end{equation*}
+For $0<t<t_1$ with $t_1$ small, $H$ lies in a fixed compact subinterval of $(0,\infty)$. We prove
+\begin{equation}\label{smoothcurrent}
+ \sup_{|z|\leq b/8}\sum_{j=0}^3|F_t^{(j)}(z)|\leq C\,,\qquad
+ F_t''(0)\geq c_1>0\,.
+\end{equation}
+Here and in the rest of the proof of the theorem, constants may depend on the fixed limit. We give uniformity over the cluster pairs at the end.
+
+\step{The upper bound}
+Restrict first to $[-L,L]$, $L\geq1$. On this interval the density adding $zx$ to $HB$ is
+\begin{equation*}
+ \exp\left(\frac{z(B(L)-B(-L))}{2H}-\frac{Lz^2}{2H^2}\right)\,.
+\end{equation*}
+Dividing its derivative of order $j$ by the density gives a polynomial in the centered Gaussian increment under the tilted law, of second norm at most $C_j L^{j/2}$ by scaling. This justifies differentiation on the compact interval, using Gaussian moments and the moment bounds of Lemma~\ref{cost} for the maximum, also with the restriction. Use the density on $[-2L,2L]$ for the difference of the maxima at the two cutoffs. The probability they differ under each tilt $|z|\leq b/8$ is at most $C_mL^{-m}$ for every $m$ by Lemma~\ref{cost}. Their fourth moments are bounded. H\"older's inequality thus bounds the differentiated difference by $C_{j,m} L^{j/2-m/4}$. Summing on dyadic $L$ proves the uniform bounds and convergence of derivatives.
+
+\step{The lower bound}
+This argument uses the contraction of the perturbation in \citet[Lemma with label \texttt{lem:ct}]{U}. Let $\psi(x)=[x]_1$. In a symmetric second difference at zero, replacing $zx$ by $z\psi(x)$ can only decrease the difference. Indeed the sum of the two maxima at opposite signs is the supremum over two starts of the sum of their untilted scores plus $|z|$ times the absolute difference of the perturbing function at the two starts. Now write
+\begin{equation*}
+ HB(x)=B^\perp(x)+G\psi(x)\,,\qquad G=H(B(1)-B(-1))/2\,.
+\end{equation*}
+The residual is independent of $G$ by zero covariance, and $G$ has variance $H^2$. For the clipped direction, before averaging $G$ we have a convex 1-Lipschitz function
+\begin{equation*}
+ f(z)=\E\sup_x\{B^\perp(x)+z\psi(x)+\widehat S_t(x,0)\}\,.
+\end{equation*}
+It is finite by Lemma~\ref{cost} and the bounded perturbation. The trials at $1,-1$ give $f(M),f(-M)\geq M-C$ for $M>0$, while $f(0)\leq C$. For $0<e<1$ the difference quotient $D_e(x)=(f(x+e)-f(x))/e$ is nondecreasing. At $x\geq M+1$ it is at least $1/2$ and at $x\leq-M-1$ it is at most $-1/2$, by comparison with secants to zero for a fixed large $M$. The clipped mean $F(z)=\E f(G+z)$ is smooth by the normal density and the linear growth of $f$. Differentiating the translated density gives
+\begin{equation*}
+ \frac{F'(e)-F'(0)}e=\frac{\E[G D_e(G)]}{H^2}\geq c_2>0\,.
+\end{equation*}
+Indeed twice the numerator is the expectation of $(G-G')(D_e(G)-D_e(G'))$ with $G'$ an independent copy. This product is nonnegative, and on $G\geq M+1$, $G'\leq-M-1$ it is at least $2M$. The event has uniformly positive probability since $H$ lies in a fixed compact subinterval of $(0,\infty)$. Letting $e\downarrow0$ bounds $F''(0)$ from below. Divide the contraction inequality by $z^2$ and let $z\to0$ to obtain \eqref{smoothcurrent}.
+
+It follows that $g''(0)>0$ and $c_1\leq tu g''(0)/w^2\leq C$. Lemma~\ref{unitscompare} now gives the powers of the two units. For fixed $a$ use Taylor's formula for $F_t(wa/u)$ to obtain
+\begin{equation*}
+ g(a)=g(0)+g'(0)a+\frac12 g''(0)a^2+
+ O\left(\frac{|a|^3w^3}{t u^2}\right)\,.
+\end{equation*}
+The error is $O_a(t^{1/3})$. Let $t\downarrow0$ and put $\kappa=2g''(0)$.
+\end{proof}
+
+To normalize the mean in \eqref{current} define
+\begin{equation}\label{P}
+ P_{s,t}(x,y)=S_{s/\kappa,t/\kappa}
+ \left(x-\frac{g_1s}{\kappa},y-\frac{g_1t}{\kappa}\right)
+ -\frac{g_0(t-s)}{\kappa}\,.
+\end{equation}
+The field $P$ has translation invariance, independent slabs and \eqref{mc}. For every $a$ and $t>0$,
+\begin{equation}\label{Pcurrent}
+ \pin P_t B_a\law B_a\,,\qquad \E(P_tB_a)(0)=ta^2/4\,,
+\end{equation}
+by \eqref{tilted} and the output displacement $-g_1t/\kappa$. Indeed the expected output at $y$ differs from that at zero by $ay$, so this displacement cancels the linear term in \eqref{current}. We will remove $g_0,g_1$ using the large-time part of \eqref{rough}. The comparison uses only small and bounded durations.
+
+\begin{lemma}\label{standard}
+On each $0<h\leq T<\infty$, \eqref{boxes} holds for $P$ with $u=h^{1/3}$ and $w=h^{2/3}$, with constants allowed to depend on $T$. The lower bound holds on $|x-y|\leq M$ for each fixed $M<\infty$, with constants depending also on $M$. At sufficiently small $h$, \eqref{mix} holds for $P$ with these units, possibly with smaller $\alpha$.
+\end{lemma}
+\begin{proof}
+On this range the original units for $S$ are comparable to the new ones at the corresponding times by Proposition~\ref{power} and local boundedness in both directions. The displacement of the frame is bounded in the new spatial unit. Cover new unit boxes by boundedly many old ones for the upper bound. For the lower bound split into $j$ equal durations along each straight segment. The normalized displacement of each part in the old coordinates is at most $C_T(M+1)j^{-1/3}$, so fix $j$ making this at most two. The prescribed endpoints of each part range in boundedly many boxes in the smaller units as the original endpoints range in one box. Sum the lower trials by \eqref{mc}. For \eqref{mix} the terminal sites in the old units stay separated by at least $3c_T r$. A section of radius $r^{\alpha/2}$ in the new units, including the change of frame, fits inside radius $(c_T r)^\alpha$ in the old units for large $r$. Restricting, translating and multiplying the scores by bounded factors changes bounded Lipschitz distance at most by a bounded factor.
+\end{proof}
+
+\section{The reference field}\label{sec:reference}
+Let $Q=\DL$. We collect all facts about $Q$ used in the comparison. For $Q^\top$ considered as an evolution, reverse time as well as interchanging endpoints. We only need the transposed law on a single time interval.
+
+\begin{lemma}\label{ref}
+The field $Q$ has independent slab kernels, translation invariance and \eqref{mc}. Both $Q$ and its time reversal with transpose satisfy \eqref{Pcurrent} and Lemma~\ref{standard}. Moreover for $0<t\leq T$ and input $B+\phi$ with $\phi$ deterministic and $M$-Lipschitz, the probability that some maximizing start for the output on $[y-1,y+1]$ is outside $[y-L,y+L]$ is at most $C(T,M)e^{-c(T,M)L^2}$ for $L\geq2$, in either orientation.
+\end{lemma}
+\begin{proof}
+The flow laws, scaling, skew stationarity and the equality in law of the transposed interval with the spatial reflection are \citet[Definition 10.1, Lemma 10.2 and Theorem 10.9]{DOV}. Independence for adjacent closed intervals follows also by shortening the intervals and using continuity. In units $t^{1/3},t^{2/3}$ the field on a slab has the unit law. The centered field $Q_1(x,y)+(y-x)^2$ is stationary under separate translations in the two variables by the skew symmetry. Its absolute supremum on every unit box therefore has tail $Ce^{-cz^{3/2}}$ at $z\geq1$ by \citet[Corollary 10.7]{DOV} on one bounded box. This gives the size bounds. The argument of Lemma~\ref{cost} with quadratic loss gives probability at most $C(T,M)e^{-c(T,M)D^3}$ for a maximizing start farther than $D$ normalized units from a normalized unit interval. At distances $j$ sufficiently large the drift is absorbed by $j^2/4$, and the Gaussian and centered score probabilities for deviations of order $j^2$ are both bounded by $Ce^{-cj^3}$. Cover the given interval by at most $C(1+t^{-2/3})$ normalized intervals and take $D=(L-1)t^{-2/3}$. This proves the uniform exit estimate.
+
+Brownian invariance for each drift is \citet[Theorem 2.1 and the statement after (2.3)]{BSS}. The mean change at zero drift is additive by composition, and scales as $t^{1/3}$ by Brownian scaling, so it vanishes. The zero-drift supremum has finite first moment by the bounds just proved. For drift $a$ translate the starting variable by $ta/2$, subtract the mean-zero Brownian value there and complete the square. Stationarity of the centered field gives the mean $ta^2/4$. Spatial reflection interchanges the signs of the drifts, proving the same assertions for the transpose.
+
+\step{Spatial dependence}
+It suffices to work at duration one by scaling. We verify \eqref{mix} using Brownian last passage and the coupling of \citet[Theorems 1.5, 1.7 and 1.8]{DOV}. At approximation index $N$ the point $(x,s)$ uses Brownian coordinate $s+2xN^{-1/3}$ on line $-\lfloor Ns\rfloor$. On line $i$ at Brownian coordinate $v$ write
+\begin{equation*}
+ z=\frac{i+Nv}{2N^{2/3}}\,.
+\end{equation*}
+Restrict paths for a section with terminal site $y$ to $|z-y|\leq r$ at every used line. For $r$ large, all starts in $[y-\sqrt r,y+\sqrt r]$ have this same restriction available. At fixed $r$ and large $N$ a deterministic path following the chord to within $O(N^{-2/3})$ in $z$ is feasible, by rounding successive line indices. These restricted scores use only Brownian increments in the prescribed intervals on each line. They are independent between sets at distance at least $3r$.
+
+For a fixed section take the two extreme starts $y\pm\sqrt r$. For each, the rightmost maximizing path in the coupling has its $z$ coordinate, after the affine time change in \citet[Theorem 1.8]{DOV}, converging uniformly to the unique limiting geodesic. Convergence in probability suffices here, or pass to almost sure subsequences in Theorem 13.5 there. The maximum distance of the limit from the chord has tail $Ce^{-cD^3}$ at $D\geq1$. Indeed by spatial translation and skew stationarity in Lemma 10.2 there, subtracting the chord gives the geodesic between the zero positions in law. The parabolic corrections in subdivision lengths telescope under the shear. Use Theorem 1.7 there for these zero positions at unit duration. Thus the upper limiting probability that either extremal path leaves the strip is at most $Ce^{-cr^3}$. One may use the narrower strip of radius $3r/4$ in this test. Vertical jumps interpolate between the two one-sided coordinates. The jump times of the rightmost paths for all intermediate starts lie between those of the two extreme ones by \citet[Lemma 3.6]{DOV}. Hence all sections agree with their unrestricted versions outside a failure of this probability per terminal site.
+
+For every finite collection of evaluation points in each section, apply independence of the restricted versions, paying at most $C k e^{-cr^3}$ in a bounded test for the joint and product replacements. Centering is deterministic. Pass to $Q$ by Theorem 1.5 there and then take dense meshes with linear interpolation, using continuity of $Q$. This proves \eqref{mix} with $\alpha=1/2$ without requiring a coupling of whole continuous sections in the limit.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.8cm]
+\foreach \c in {0,5}{
+\fill[blue!6] (\c-1.7,0) rectangle (\c+1.7,3);
+\draw[dashed] (\c-1.7,0)--(\c-1.7,3) (\c+1.7,0)--(\c+1.7,3);
+\draw[thick] (\c-.75,0)--(\c+.75,0);
+\draw[blue!70!black] (\c-.75,0)--(\c-1.05,.4)--(\c-.3,.9)--(\c-.35,1.5)--(\c+.25,2.3)--(\c,3)
+(\c+.75,0)--(\c+1,.9)--(\c+.35,1.4)--(\c+.25,2.3);
+\fill (\c,3) circle(2pt);
+\draw[<->] (\c,3.32)--node[above]{$r$}(\c+1.7,3.32);
+}
+\draw (-2,0)--(7,0) (-2,3)--(7,3);
+\node[below] at (0,0) {$[y-\sqrt r,y+\sqrt r]$};
+\node[below] at (5,0) {$[y'-\sqrt r,y'+\sqrt r]$};
+\node[above left] at (0,3) {$y$};
+\node[above left] at (5,3) {$y'$};
+\end{tikzpicture}
+\caption{Two strips in transverse coordinates. The extreme maximizing paths bound the jump locations for the intermediate starts.}
+\end{figure}
+
+\section{Comparing successive observations}\label{sec:observations}
+This section and the next compare one short step in two evolutions. We give details because the dependence bound \eqref{mix} concerns bounded Lipschitz tests, while a choice of where to observe next can be discontinuous. We follow the two boundary increment calculation of \citet[Section C13]{U}, adding independent errors to the observed values as in \citet[Section 65.4]{SP}. The errors will be removed in an integral over a common height.
+
+In this section $S$ denotes one of $P,Q,Q^\top$ at duration $h$, where $h\downarrow0$. Let
+\begin{equation*}
+ r=h^{13/20}\,,\qquad g=r/2\,,\qquad l=h^{79/120}\,,\qquad
+ \rho=h^{53/80}\,.
+\end{equation*}
+Thus $h^{2/3}\ll\rho\ll l\ll g$ with ratios going to zero as powers. Write $\os$ for a quantity bounded by $C_A h^A$ for every fixed $A>0$. All bounds below are uniform over deterministic lists with at most $h^{-12}$ sites. The constants may depend on the fixed laws and the indicated moment orders. Write $\tv$ for total variation, the supremum of differences on events.
+
+\subsection{Separation at a cut}
+Put $\Delta(x)=(S_h B)(x)-B(x)$. Its $p$-norm is at most $C_p h^{1/3}$ for each $p\geq1$ by Lemmas~\ref{cost}, \ref{standard} and \ref{ref}. We will use these facts.
+\begin{enumerate}
+\item Restrict the supremum for each change to starts within $\rho/2$ of its site. All changes are preserved except with probability $\os$. This holds also for a bounded Lipschitz deterministic addition to $B$, with fixed bound on the Lipschitz constant. Consequently replacing increments outside these neighborhoods preserves the changes to this precision when both inputs have the prescribed kind of law.
+\item If groups of sites lie in disjoint intervals at distance at least $2\rho$ from the intervening cuts, one may replace their change vectors and the Brownian increments within each interval by independent groups at cost $\os$ in tests bounded by one that have Lipschitz constants at most a fixed power of $h^{-1}$ in the changes. The tests may be measurable in the Brownian increments. We need at most three groups.
+\end{enumerate}
+For the first assertion, apply Lemma~\ref{cost} with normalized drift of order $h^{1/3}$ and use $\rho/h^{2/3}=h^{-1/240}$. For the second, restrict further to normalized section radius $(\rho/h^{2/3})^\alpha$, taking the smaller exponent if necessary. The same argument applies. After subtraction of the input at the site, the restricted changes use only increments in their own interval. Conditional on the Brownian path, the restricted changes are $h^{1/3}$-Lipschitz in the section array for the supremum norm. Apply \eqref{mix} at normalized separation parameter $\rho/h^{2/3}$, first for one group against the others and then within the remaining marginal. After independence of the section arrays use independent Brownian increments across the cuts. The polynomial losses are absorbed by choosing $m$ large enough. Restore the unrestricted changes in each marginal. In products involving fixed powers of $\Delta$ and increments of length at most one, truncate these factors at $h^{-1}$ and use the uniform bounds of every order to discard the tails. Thus the decoupling also applies coefficient by coefficient to polynomials in these variables, with coefficients given by the tests above.
+
+\subsection{The two ends of a set of observations}
+Let $Y=S_hB$. For a finite nonempty set $I$ with $p=\min I$ and $q=\max I$ define
+\begin{align*}
+ U_d&=Y(p)-B(p-d)\,,& V_d&=B(q+d)-Y(q)\,,\\
+ Z&=(Y(x)-Y(p))_{x\in I}\,,& B_I&=(B(x)-B(p))_{x\in I}\,.
+\end{align*}
+Use superscripts to specify a kernel when needed. In particular the laws of $U_d,V_d$ do not depend on $p,q$. Let $(\xi_x)_{x\in I}$ be independent centered normals of standard deviation $h^{100}$, independent of everything else, and let $\xi_I^0=(\xi_x-\xi_p)_{x\in I}$.
+
+\begin{lemma}\label{outer}
+Consider the triple
+\begin{equation*}
+ (U_g+\xi_p,\ Z+\xi_I^0,\ V_g-\xi_q)\,,
+\end{equation*}
+whose law has total variation distance $O(h^{90})$ from the product of the laws of $U_g$, $B_I+\xi_I^0$ and $V_g$. For two choices $S,S'$ the laws of $U_g^S$ and $-V_g^{S'}$ have total variation distance $\os$.
+\end{lemma}
+\begin{proof}
+\step{Moments at the shorter distance}
+Use formal series with equality $\simeq$ meaning that every fixed coefficient agrees up to $\os$. All coefficients below are bounded. No exponential moment of a score is needed. For $|\phi|\leq1$ with Lipschitz constant bounded by a fixed power of $h^{-1}$ set
+\begin{align*}
+ L(u)&=\E e^{uU_l-lu^2}\,,\qquad M(v)=\E e^{vV_l-lv^2}\,,\\
+ F_\phi(u,v)&=\E\left[\phi(Z)e^{uU_l+vV_l-l(u^2+v^2)}\right]\,.
+\end{align*}
+The output increments on $[p-2l,p]$ and $[q,q+2l]$ are independent centered normals of variance $4l$, independent of $Z$, by \eqref{Pcurrent}. They equal
+\begin{equation*}
+ U_l+\big(B(p-l)-Y(p-2l)\big)\quad\text{and}\quad
+ V_l+\big(Y(q+2l)-B(q+l)\big)\,.
+\end{equation*}
+Split the input at $p-l$ and $q+l$. The two bracketed variables have the laws of $V_l$ and $U_l$ by stationarity. Decoupling the three pieces, as justified above, and dividing the joint series by $\exp(2l(u^2+v^2))$ gives
+\begin{equation}\label{formal}
+ F_\phi(u,v) M(u)L(v)\simeq\E\phi(B_I)\,.
+\end{equation}
+This identity is uniform for the indicated test class, also for $p=q$.
+
+Take $p=q$ and $\phi=1$. Then $U_l+V_l=B(p+l)-B(p-l)$, so $F_1(z,z)=1$ and $L(z)M(z)\simeq1$. Differentiate \eqref{formal} in $u$ before setting $u=v=z$ to find
+\begin{align}
+ \frac{L'(z)}{L(z)}
+ &\simeq-\frac{M'(z)}{M(z)}
+ \simeq\partial_u F_1(z,z)\nonumber\\
+ &=\E\left[\Delta(p)e^{z(B(p+l)-B(p-l))-2lz^2}\right]\,.\label{logder}
+\end{align}
+The omitted term $B(p)-B(p-l)-2lz$ has zero weighted mean. The last expectation is an actual smooth function of $z$ on $[-1,1]$. The density adds drift $2z$ on $[p-l,p+l]$. Extending this drift to the whole line changes the mean by $\os$ by the first separation assertion and Cauchy--Schwarz. By \eqref{Pcurrent} the full mean is $hz^2$. This agreement holds also for each fixed derivative at zero. All derivatives on the interval have uniform bounds by Gaussian moments and Cauchy--Schwarz. Use the forward difference for the $j$th derivative at step $h^A$. Its Taylor error is $O_j(h^A)$, and the error $\os$ in value remains of that order after division by $h^{Aj}$, for every $A>0$.
+
+Formal inversion is valid for the series with constant coefficient one. Comparing coefficients in \eqref{logder} and then in \eqref{formal} gives
+\begin{align}
+ L(z)&\simeq\exp(hz^3/3)\,,\qquad M(z)\simeq\exp(-hz^3/3)\,,\nonumber\\
+ \E[U_l^i V_l^j\phi(Z)]
+ &=\E U_l^i\,\E V_l^j\,\E\phi(B_I)+\os\quad (i,j\geq0)\,.\label{mixed}
+\end{align}
+In particular the moments of $U_l^S$ and $-V_l^{S'}$ agree to this precision.
+
+\step{Smoothing at the longer distance}
+Resample input increments outside $[p-l,q+l]$, keeping the kernel. The shorter triple is unchanged with probability $1-\os$ and the resampled triple is independent of the two discarded increments of length $g-l$. Thus the triple at distance $g$ agrees to $\os$ in total variation with the triple at distance $l$ convolved at its two ends with independent centered normals of variance $2(g-l)$. The same holds for its individual outer marginals. The assertion with the added errors still holds, keeping the errors independent in this operation.
+
+After this convolution, dropping $\xi_p,-\xi_q$ from the two outer coordinates costs at most $C h^{100}/\sqrt g$ in total variation, even keeping $\xi_I^0$ in the middle. Condition on the errors and use the $L^1$ norm of the derivative of the Gaussian density. Now average an arbitrary test of modulus at most one over both outer normals and the middle noise. Its derivatives of order $j$ in the outer variables are bounded by $C_jg^{-j/2}$ by scaling. As functions of $Z$ on the pinned subspace, the derivatives have Lipschitz constants at most $C_j g^{-j/2}|I|h^{-100}$. Indeed condition on $\xi_p$ and translate the independent Gaussian densities at the other sites one at a time. Taylor expand in the two outer variables around zero to degree $k-1$. The expected polynomials agree to $\os$ by \eqref{mixed}. Since $\|U_l\|_k+\|V_l\|_k\leq C_k\sqrt l$, each expected remainder is at most $C_k(l/g)^{k/2}$. Choose $k$ arbitrarily large, using $l/g=2h^{1/120}$. This proves the product estimate including the case of one site. The same one-dimensional convolution and Taylor estimate without noise proves the assertion comparing the two outer marginals.
+\end{proof}
+
+\subsection{Observations selected using earlier values}
+Consider two experiments, for $S,S'$ as above,
+\begin{equation}\label{signs}
+ (+)\quad (Y,X)=(S_h B,B)\,,\qquad
+ (-)\quad (Y,X)=(B,-S'_h(-B))\,.
+\end{equation}
+Divide an interval into consecutive closed cells of length $r$. Use a finite deterministic grid in each cell containing its endpoints, with at most $h^{-12}$ distinct sites in total. Add independent $\mathcal N(0,h^{200})$ errors to the levels of both processes at every site, using the same error for repeated observations of that process at a shared endpoint. We use tildes for noisy levels.
+
+\begin{lemma}\label{alternate}
+In both experiments observe the same prescribed process on the first cell. Subtract its noisy value at the left endpoint from both noisy processes throughout. After each observed cell use a common measurable rule depending only on past and present observations to continue with the same process on the next cell or to skip one cell and switch to the other process. Stop when no selected cell remains. The laws of the entire records, including decisions, have total variation distance $O(h^{60})$, uniformly over the grids and rules.
+\end{lemma}
+\begin{proof}
+A maximal string of consecutive observed cells uses just one process $C$. If its union is $[p,q]$ with grid $I$, consider
+\begin{equation*}
+ L_C=\widetilde C(p)-B(p-g)\,,\qquad
+ Z_C=(\widetilde C(x)-\widetilde C(p))_{x\in I}\,,\qquad
+ M_C=B(q+g)-\widetilde C(q)\,.
+\end{equation*}
+For a deterministic string the joint law is within $O(h^{90})$ of a product. Its middle factor is the law of $B_I+\xi_I^0$. With $N$ denoting a centered normal of variance $2g$, the outer factors are given by the laws in the following table.
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+$C$ & $B$ & $S_hB$ & $-S'_h(-B)$\\
+\midrule
+$L_C$ & $N$ & $U_g^S$ & $-U_g^{S'}$\\
+$M_C$ & $N$ & $V_g^S$ & $-V_g^{S'}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $B$ use independent increments and drop the errors on the outer normals at cost $O(h^{100}/\sqrt g)$. For the other two columns use Lemma~\ref{outer}, changing signs of the input and errors in the last column. If the next process is $C'$, then its string begins at $q+2g$. The increase from the last observation to the next one is exactly $M_C+L_{C'}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.93,>=Stealth]
+\foreach \x in {0,2,...,10} {\draw[gray!60] (\x,-.2)--(\x,1.8);}
+\draw[very thick,blue!60!black] (0,1.5)--(4,1.5);
+\draw[very thick,green!40!black] (6,0)--(10,0);
+\node[left] at (0,1.5) {$C$};
+\node[left] at (0,0) {$C'$};
+\draw[dashed] (5,-.2)--(5,1.8);
+\fill (5,.72) circle (2pt) node[left,xshift=-.14cm,fill=white,inner sep=.8pt] {$B(q+g)$};
+\draw[->] (4,1.5)--(5,.72);
+\node at (5.52,1.44) {$M_C$};
+\draw[->] (5,.72)--(6,0);
+\node at (4.43,.01) {$L_{C'}$};
+\node[above] at (4,1.8) {$q$};
+\node[above] at (6,1.8) {$q+2g$};
+\node[above] at (2,1.8) {observed};
+\node[above] at (8,1.8) {observed};
+\end{tikzpicture}
+\caption{A switch leaves one cell unobserved. The Brownian level at the middle of that cell cancels from the increase between observations.}
+\end{figure}
+
+Simulate using independent draws from the displayed product laws. Start the first string at zero. At a subsequent start use the previous right increment plus a fresh left increment to cross the skipped cell. At each start reveal a fresh Brownian path with the indicated pinned errors cell by cell until the rule ends this string. Then draw its right increment independently of the observations. The rule sees only the observations.
+
+To justify the simulation for adaptive choices, number the cells $1,\ldots,n$. For index $j$ use the original pair for strings starting before $j$, then the simulation, retaining the actual last right increment at the transition. Compare indices $j$ and $j+1$. Only a string starting at $j$ matters. Fix a candidate process and a candidate last cell $k\geq j$. When $j\geq3$, the event of starting at $j$ with that process is decided by the end of cell $j-2$. Keep the history through that cell with its last right increment on the start event and assign a cemetery value otherwise. This information uses only Brownian increments to the left of $p-g$ and changes at sites at or to the left of $p-2g$, together with their errors. In fact one can decide whether a switch into $j$ occurs by running the rule through cell $j-2$, and the initial common subtraction removes all absolute levels. The candidate triple uses increments to the right of $p-g$ and changes at or to the right of $p$. When $j=1$ there is no history and the left increment is unused. No string starts at $j=2$.
+
+The history and this deterministic triple can be made independent in law to error $\os$ in total variation. Indeed, for each bounded test first integrate the independent errors on all site levels on the two sides. For fixed Brownian increments, the result as a function of the changes has Lipschitz constant at most $C h^{-12}h^{-100}$ for a test bounded by one. This follows by translating the product density before computing the history or taking differences. The true levels at the midpoint used in the outer increments use only Brownian motion. Apply separation at $p-g$. Under the product law, replace the triple by its three independent factors at the stated cost.
+
+For a bounded test of the complete record, integrate out the simulated future after $k$ and multiply by the indicator of the specified start and end. This is a bounded test of exactly the history and triple just considered. Determining the end does not use the outgoing increment. Summing the independent expressions over $k$ thus gives precisely the simulation since the middle paths on the different candidate intervals have consistent laws and the right factor is the same for every end. This avoids division by the probability of a selected string. Summing over the two processes and at most $n^2$ pairs $j,k$ costs $O(h^{90-24})$.
+
+Finally in a switch from $Y$ to $X$ the simulated increases have the laws of the independent sums $V_g^S+N$ and $N-U_g^{S'}$ in the two experiments. From $X$ to $Y$ they are $N+U_g^S$ and $-V_g^{S'}+N$. The distances are $\os$ by Lemma~\ref{outer}. Replacing the jumps successively adds at most $n$ times this bound, since applying a common observation rule contracts total variation.
+\end{proof}
+
+\section{The comparison integral}\label{sec:barrier}
+Fix $T>0$. In this section let $S$ denote $P$ or $Q$. Choose $d>0$ so small that $d(T+1)^{1/3}$ is below a quarter of the two linear loss coefficients in Lemmas~\ref{standard} and \ref{ref} for durations up to $T+1$. Let $L=L_0+c_1$ and $V=V_0+c_2$, independently. The laws of $L_0,V_0$ have bounded densities relative to the law of $B(x)-d|x|$. The random variable $c_1$ is independent with bounded compactly supported density, and $c_2$ is a fixed real number. Use independent kernels on the separate intervals and take all initial data and the Brownian input independent. Constants in this section may depend on $T,d$, the bounds on the densities and offsets, and the fixed field laws.
+
+For two barriers $A,U$ define
+\begin{equation*}
+ H_{A,U}(Y,X)=
+ \left(\inf_{\R}(U-Y)-\sup_{\R}(A-X)\right)^+\,.
+\end{equation*}
+This is the length of the interval of heights $c$ satisfying $X+c\geq A$ and $Y+c\leq U$ on the line, counting the empty set as length zero. Set
+\begin{equation}\label{integral}
+ J_S(s)=\E H_{Q_{T-s}L,-S_s^\top V}(B,B)
+ \qquad (0\leq s\leq T)\,.
+\end{equation}
+
+\begin{proposition}\label{exchange}
+Uniformly in $0\leq s\leq T-h$,
+\begin{equation}\label{stepbound}
+ |J_S(s+h)-J_S(s)|=O(h^{21/20})\,.
+\end{equation}
+Consequently
+\begin{equation}\label{testlaw}
+ \E H_{L,-V}(P_T B,B)=\E H_{L,-V}(Q_T B,B)\,.
+\end{equation}
+\end{proposition}
+
+For the step set
+\begin{equation*}
+ A=Q_{T-s-h}L=A_0+c_1\,,\qquad U=-S_s^\top V\,.
+\end{equation*}
+Here $A_0=Q_{T-s-h}L_0$. By \eqref{mc}, $J_S(s+h)$ is the expectation of $H_{A,U}(Y,X)$ in experiment $(+)$ of \eqref{signs}, and $J_S(s)$ is its expectation in experiment $(-)$ with $S'=Q^\top$. Indeed, a supremum of the sum of an input, a kernel and a terminal profile can be taken first over either spatial variable. The same interchange moves the entire slab to the Brownian input at $s=T$ in \eqref{integral}. Thus \eqref{stepbound}, summed with $h=T/n$, implies \eqref{testlaw} since $J_S(0)$ is common.
+
+\subsection{Estimates uniform up to the endpoints in time}
+By Lemma~\ref{cost}, for $0<w\leq T+1$ and inputs $B+\phi$ of deterministic drift Lipschitz constant at most $d$, the absolute height change on a given length-two interval under each of the maps or transposes has tail at $w^{1/3}z$ bounded by $C_m(1+w^{-2/3})z^{-m}$ for all $m\geq1$, $z\geq1$. This uses a cover by unit intervals in coordinates at time $w$. At unscaled levels at least one the resulting random variable has uniform moments of every order, by using sufficiently large $m$. These estimates extend to bounded changes of the input density and to the identity at zero time. They imply sublinear changes on the whole line by summation over integer intervals. In particular the extrema defining the lengths are finite. Tests including zero bound each admissible $|c|$, and half the length, by
+\begin{equation}\label{dominating}
+ W=1+|A(0)|+|U(0)|+|X(0)|+|Y(0)|\,,
+\end{equation}
+with all moments uniformly bounded. The same bound works with noisy levels by adding the two absolute errors at zero.
+
+We need one local comparison for $A_0$. On $[x-1,x+1]$ let $E$ be an event of its increments and independent auxiliary variables. Let $p$ be the probability when these increments are replaced by independent variance-two Brownian increments, with the auxiliary variables unchanged. Then
+\begin{equation}\label{holder}
+ \PP(E)\leq h^{-o(1)}p^{5/6}+\os\,.
+\end{equation}
+Here $h^{-o(1)}$ is bounded by $C_\epsilon h^{-\epsilon}$ for every $\epsilon>0$. The bound is uniform in $x$ and the event. To prove it first bound the density of $L_0$ by its supremum. Restrict starts to $[x-D,x+D]$ with $D=(\log(1/h))^{2/3}$ at cost $\os$ by Lemma~\ref{ref}. The shift $-d|\cdot|$ of the input increments on this interval has Gaussian density relative to zero drift of sixth norm at most $\exp(Cd^2 D)$, by weighting separately the two intervals of constant slope. Subtracting the common input value removes the absolute level. Apply H\"older, undo the restriction for zero drift and use Brownian invariance of $Q$. The exit errors remain $\os$ after taking the power $5/6$. At zero duration only the input calculation is needed. In particular \eqref{holder} is valid conditionally on $U$, including for a center chosen from $U$.
+
+With $r$ as in Section~\ref{sec:observations} let
+\begin{equation*}
+ R=h^{-1/100}\,,\qquad M=r\lceil R/r\rceil\,,\qquad
+ J=[-M,M]\,,\qquad \eta=h^{1/3}R\,.
+\end{equation*}
+All the following bounds hold together outside probability $\os$ in either experiment.
+\begin{enumerate}
+\item On $J$ each of $B,X,Y,A$ oscillates by at most $\eta/4$ over distances at most $r$, and by at most $h^3$ over distances at most $h^{10}$.
+\item On $J$ we have $\sup|Y-X|\leq\eta/4$.
+\item The shifts admissible on $J$ are the same as on the line. At $-M$ we have $A(-M)\leq-dM/2$, $|Y(-M)|\leq dM/8$ and $W\leq dM/8$.
+\end{enumerate}
+For the first assertion use the reflection principle on intervals of twice the tested distance, with centers separated by that distance. For $A$ use \eqref{holder}. The Gaussian exponents are at least constant multiples of $\eta^2/r=h^{-1/300}$ and $h^{-4}$. For the second use the height change estimate at duration $h$ on $O(M)$ intervals. For the third, outside $J$ bound each Brownian term, change and initial constant by $d|x|/8$ by the Gaussian bounds and the unscaled moment estimates summed over the exterior unit intervals. This gives $A(x)\leq-5d|x|/8$, $U(x)\geq5d|x|/8$ and $|X(x)|,|Y(x)|\leq d|x|/4$ there. Use \eqref{dominating} and at $-M$ apply the same estimates with halved thresholds. Polynomially many independent level errors as in Lemma~\ref{alternate} are all bounded by $h^4$ outside probability $\os$. The cost of all discarded events in expected lengths is $\os$ by the second moment bound.
+
+\subsection{An estimate for a small gap}
+The following argument uses the arbitrary upper barrier estimate of \citet[Lemma 65.5]{SP}. Only the lower barrier is compared locally to Brownian motion.
+
+\begin{lemma}\label{smallgap}
+In either experiment, uniformly in $s$,
+\begin{equation*}
+ \E\left[H_{A,U}(Y,X)\ind_{\{\inf_J(U-A)<40\eta\}}\right]
+ \leq h^{-o(1)} C R\eta^{16/3}/r+\os=O(h^{21/20})\,.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Divide $J$ into cells of length $r$, grouping them consecutively into blocks of at most $\lfloor 1/r\rfloor$ cells, full except perhaps the last. Condition on $U$. Choose the leftmost minimizer $x_i$ of $U$ in each closed cell. These are measurable since an initial closed part of a cell contains a minimizer precisely when its minimum is the cell minimum.
+
+Suppose the gap event holds and the shift interval is nonempty, on the good event just established. At some such site
+\begin{equation*}
+ -\eta\leq U(x_i)-A_0(x_i)-c_1\leq41\eta\,.
+\end{equation*}
+Use admissibility for the lower bound and the oscillation of $A$ for the upper bound, taking the cell containing a point of small gap. The length is at most $42\eta$. Since one of $X,Y$ equals $B$, admissibility implies $B+c\geq A-\eta$ and $B+c\leq U+\eta$ on $J$. For the next lower test on the full interval $|x-x_i|\leq1$, extend the second good bound on $|Y-X|$ to $[-M-1,M+1]$ by the same estimate and use admissibility on the line. This gives both of the events
+\begin{align*}
+ E_i^-&=\left\{\inf_{|x-x_i|\leq1}(B-A_0)(x)\geq(B-A_0)(x_i)-44\eta\right\}\,,\\
+ E_i^+&=\left\{(B-U)(x_i)\geq\max_{j\ {\rm in\ the\ block}}(B-U)(x_j)-44\eta\right\}\,.
+\end{align*}
+Neither depends on $c_1$. Integrating $c_1$ over the displayed gap condition costs $C\eta$. Thus we need to sum $C\eta^2\PP(E_i^-\cap E_i^+\mid U)$.
+
+Let $p_i=\PP(E_i^+\mid U)$. With independent Brownian increments substituted for those of $A_0$, the joint event has probability at most $C\eta^2 p_i$. Indeed on either side orient the increments of $B$ outward from $x_i$. Conditional on the replacement path the first event increases and the second decreases in these independent increments. Use the product Harris inequality \citep[Theorem 6.3]{Her} on finite meshes containing all candidates in the block, then increase to a dense mesh by continuity. The first event alone has probability at most $C\eta^2$ by reflection for two independent sides of a variance-four Brownian motion. Applying \eqref{holder} gives
+\begin{equation*}
+ \PP(E_i^-\cap E_i^+\mid U)\leq h^{-o(1)} C\eta^{5/3}p_i^{5/6}+\os\,.
+\end{equation*}
+
+For each block color the cells cyclically with $\lceil 3\eta^2/r\rceil+3$ colors. In a color distinct candidates are farther apart than $2\eta^2$. Add to $B$ a triangular function of height $45\eta$ centered at $x_i$ and radius $\eta^2$, subtracting its value at zero. On $E_i^+$ the shifted candidate is a strict winner in its color. The integral of the squared derivative is $2\cdot45^2$, so the shift density has $L^b$ norm at most $e^{Cb}$ for $b\geq2$ by the formula for a constant drift on each linear part. If $w_i$ is the unshifted probability of a strict win in the color, then $p_i\leq e^{Cb} w_i^{1-1/b}$. In a color $\sum_i w_i\leq1$. Taking $b=\sqrt{\log(1/h)}$ and using at most $1/r$ cells per block gives $\sum_i p_i\leq h^{-o(1)}\eta^2/r$ per block. H\"older therefore gives
+\begin{equation*}
+ \sum_i p_i^{5/6}\leq h^{-o(1)} r^{-1/6}(\eta^2/r)^{5/6}\,.
+\end{equation*}
+Multiplying by $C\eta^{2+5/3}$ and summing over $O(R)$ blocks proves the bound, since $R\eta^{16/3}/r=h^{479/450}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{exchange}]
+Retain only $U\geq A+40\eta$ on $J$, an event of the barriers alone. The discarded cost is $O(h^{21/20})$ by Lemma~\ref{smallgap}. Subdivide each cell into equal intervals of length at most $h^{10}$, using the least possible number, and observe a grid comprising their endpoints and a minimizer of $U$ on each. This includes zero and uses at most $h^{-12}$ sites for small $h$. The grid depends only on the barriers. Passing to these sites costs at most $3h^3$ in the length on the good event. For the lower test use the oscillations of $A,X$. For the upper test use the oscillation of $Y$ and the choice of minimizers. Adding the errors of Lemma~\ref{alternate} changes the length by at most twice the largest error. The exceptional costs are $\os$ by \eqref{dominating}.
+
+Write $p=-M$, and for a given height $z$ put
+\begin{equation*}
+ X_z=\widetilde X-\widetilde Y(p)+z\,,\qquad
+ Y_z=\widetilde Y-\widetilde Y(p)+z\,.
+\end{equation*}
+We test $X_z\geq A$ and $Y_z\leq U$ on the grid using only one process at a time. Start with $Y$ and define the two quantities
+\begin{equation*}
+ m_Y=Y_z-A\,,\qquad m_X=A+40\eta-X_z\,.
+\end{equation*}
+Record failure if $m_Y(p)\leq10\eta$. On a cell observing $Y$ test $Y_z\leq U$, and on a cell observing $X$ test $X_z\geq A$. Record every failure. At the right endpoint continue with the same process on the next cell if its corresponding $m$ exceeds $10\eta$. Otherwise skip one cell and switch. Continue until no selected cell remains and accept if no failure was recorded.
+
+On the good event this is equivalent to the simultaneous tests. Indeed, for a feasible height $|z-\widetilde Y(p)|$ is at most $W$ plus the two errors at zero, so the initial margin exceeds $10\eta$ by the bounds at $p$. Conversely, $|Y_z-X_z|\leq\eta$ and the two margins sum to at least $39\eta$. Each margin oscillates by at most $2\eta$ in a cell. Starting above $10\eta$ the observed margin stays above $8\eta$ and guarantees the unobserved inequality, using $A+40\eta\leq U$ when observing $X$. At a switch the old margin ends in $(8\eta,10\eta]$, hence throughout the skipped cell it lies in $(6\eta,12\eta]$. The other margin there is at least $27\eta$. This proves both tests on the skip, and the induction on the next observed cell, including a final skip without a further observation. The use of $A+40\eta$ in $m_X$ avoids a modulus assumption on $U$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.88]
+\fill[blue!5] (0,0) rectangle (10,2.8);
+\foreach \x in {0,2,...,10} {\draw[gray!60] (\x,-.18)--(\x,3.1);}
+\draw[thick] (0,0)--(10,0) node[right] {$A$};
+\draw[dashed] (0,2.8)--(10,2.8) node[right] {$A+40\eta$};
+\draw (0,3.2)--(1,3.4)--(2,3.05)--(3,3.68)--(4,3.1)--(4.5,3.2)--(6,3.45)--(8,3.22)--(8.6,3.55)--(10,3.37) node[right] {$U$};
+\draw[densely dotted] (0,.7)--(10,.7) node[right] {$A+10\eta$};
+\draw[blue!65!black,line width=1.3pt] (0,.85)--(1,.84)--(2,.77)--(3,.73)--(4,.68);
+\draw[gray,dashed,thick] (4,.68)--(5,.62)--(6,.7);
+\draw[green!45!black,line width=1.3pt] (6,.71)--(7,.75)--(8,.81)--(9,.78)--(10,.89);
+\node[below] at (2,-.2) {observe $Y$};
+\node[below] at (5,-.2) {skip};
+\node[below] at (8,-.2) {observe $X$};
+\end{tikzpicture}
+\caption{The switch near the lower barrier, after subtracting $A$. The gap is tested against a parallel curve, while the observations of $Y$ are tested against the actual upper barrier.}
+\end{figure}
+
+The change of height $z=c+\widetilde Y(p)$ preserves Lebesgue length sample by sample. Restricting to $|z|\leq h^{-1}$ loses expected length $\os$ by \eqref{dominating}, the Gaussian bound at $p$ and the change estimate. On this interval the expected error of substituting acceptance for feasibility is at most $2h^{-1}$ times the probability of the bad event. At each fixed $z$, conditional only on the barriers, the two acceptance probabilities differ by $O(h^{60})$ by Lemma~\ref{alternate}. Integrating and averaging with the retained barrier event gives an error $O(h^{59})$. Combining the bounds proves \eqref{stepbound} and hence \eqref{testlaw}.
+\end{proof}
+
+\section{Identification and normalization}\label{sec:identification}
+\begin{proposition}\label{identify}
+The field $P$ in \eqref{P} has the law of $\DL$.
+\end{proposition}
+\begin{proof}
+\step{Remove the random barriers}
+Let $E$ be the space of continuous sublinear functions with norm $\|f\|_E=\sup_x |f(x)|/(1+|x|)$ and $E_0$ its pinned subspace. The space is separable by division by $1+|x|$, and its Borel sets are generated by rational evaluations. The law of $B$ has full support on $E_0$. Indeed $B\in E_0$ almost surely by reflection on integer intervals. Two independent copies have positive probability of lying in the same ball of each given radius by separability, and their difference divided by $\sqrt2$ has the original law. Thus balls about zero have positive probability. Translation by a pinned compactly supported piecewise linear function with finitely many pieces gives an equivalent law by the Gaussian increment density. Such functions are dense by cutoff and interpolation.
+
+In \eqref{testlaw} one may now use arbitrary deterministic $L,V\in -d|\cdot|+E$. To see this, condition the two independent pinned inputs of the barriers on successively smaller balls around the required pinned values and choose $c_1$ uniform on a shrinking interval about $L(0)$, $c_2=V(0)$. The suprema in the length have a common compact set of maximizers almost surely for all sufficiently small radii, by sublinearity of $B,S_TB$ and the strictly negative linear term. The lengths are dominated by the integrable bound at zero. Hence the equality passes by dominated convergence.
+
+\step{Recover the joint law with the input}
+Use the spike argument of \citet[Section C15]{U}. For nonempty finite lists of sites and prices $(x_i,l_i)$ and $(y_j,v_j)$ put
+\begin{align*}
+ L_n(x)&=\max\{-n-d|x|,\ a-n|x|,\ \max_i(l_i-n|x-x_i|)\}\,,\\
+ V_n(x)&=\max\{-n-d|x|,\ \max_j(v_j-n|x-y_j|)\}\,.
+\end{align*}
+For $n>d$ these functions belong to the required classes. Against a continuous sublinear perturbation the suprema decrease to the finite maxima over the specified sites, since all maximizers remain in a common compact and every cluster point of maximizers must be a specified site. The lengths are dominated by testing the zero spike and one upper site. Thus for $Y=S_T B$ the same function $H$ arises for $S=P,Q$, where
+\begin{equation*}
+ H(a)=\E\left[(-U_*-\max(a,V_*))^+\right]\,,\qquad
+ U_*=\max_j(v_j+Y(y_j))\,,\qquad V_*=\max_i(l_i-B(x_i))\,.
+\end{equation*}
+Its negative right derivative is $\PP\{U_*<-a,\ V_*\leq a\}$ by bounded difference quotients. At $a=0$ these are all finite lower tests on $B$ together with finite upper tests on $Y$. This proves $(B,P_TB)\law(B,Q_TB)$.
+
+For fixed $T$ and either field, almost surely the action is continuous from $E$ into $C(\R)$ with local uniform convergence. Indeed a convergent sequence in $E$ has a uniformly sublinear envelope, and \eqref{envelope} gives common compact confinement on every bounded output set. Condition $B$ on smaller and smaller balls around a given element of $E_0$, keeping the kernel independent, and use this continuity against bounded continuous output tests. The two output laws coincide for this input, and for all of $E$ by translation. They also coincide for a profile finite on a nonempty finite set and equal to $-\infty$ elsewhere. Approximate it by $\max(-n,\max_i(l_i-n|x-x_i|))$. Confinement follows from the common constant upper bound and one fixed trial, and the decreasing limit is the maximum over those sites, locally uniformly by continuity and compactness.
+
+\step{Pass from individual profiles to the field}
+Apply \citet[Theorem 1.3 and (6)]{DZ}. At rational times take the action of $P$ on finite rational combinations of narrow wedges, with the identity for coincident times. These inputs are finite at a nonempty finite set of rational sites, with rational values, and $-\infty$ elsewhere. For positive duration the outputs are continuous and almost surely bounded above, by \eqref{envelope} with a fixed starting interval. Thus they belong to the space in (2) there and are measurable in the topology of Section 2.1 there. Indeed the vertical coordinate of a hypograph in that metric is damped by $e^{-|x|}$ and is 1-Lipschitz in the value, so local uniform convergence of continuous functions gives convergence of the hypographs. The preceding equality gives precisely the KPZ fixed point marginals by (6) there. The action commutes with constant shifts, and the operators on disjoint intervals are independent since the kernels are. If $g\leq P_{s,r}f$, then $P_{r,t}g\leq P_{s,t}f$ by order and \eqref{mc}, simultaneously for the countable rational data. The theorem gives a directed landscape realizing all these actions. Single wedges recover the original kernel at rational coordinates, and continuity gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We use the already identified law to remove the centering corrections. By \eqref{P} and Proposition~\ref{identify},
+\begin{equation*}
+ S_t(x,y)\law \DL(x,0;y+g_1t,\kappa t)+g_0t\,,
+\end{equation*}
+as a field at each duration. By \eqref{envelope}, both $\E\sup_x S_t(x,0)$ and $\E S_t(0,0)$ are $O(u(t))=o(t)$ at large times. The first mean in the display with a supremum over $x$ is $g_0t+O(t^{1/3})$ by translation and scaling. Hence $g_0=0$. By skew stationarity the second is then $-g_1^2t/\kappa+O(t^{1/3})$, so $g_1=0$.
+
+Using the simultaneous rescaling law \citep[Lemma 10.2]{DOV}, the full subsequential limit is
+\begin{equation}\label{full}
+ K_{s,t}(x,y)\law B_*\DL(x/A_*,s;y/A_*,t)\,,\qquad
+ B_*=c\kappa^{1/3}\,,\qquad A_*=\kappa^{2/3}\,.
+\end{equation}
+Along the subsequence the cosine statistic tends to $\exp(-D/2)$ and the difference of locations tends to $\lambda=B_*/A_*^2$ by skew stationarity. Also $D=2B_*^2/A_*$. Solving gives precisely \eqref{units} in the limit. Every subsequence admits a further subsequence with finite strictly positive limiting $D,\lambda$, proving the asserted bounds and the eventual validity of the definitions. Deterministic rescaling on these subsequences gives \eqref{mainlimit}, including the independence and Brownian normalization of the profile. The backward version follows from the flip in \citet[Lemma 10.2]{DOV}.
+
+For uniformity of the powers, every cluster pair at fixed duration can be taken along a converging subsequence of the fields and profiles. The constants $A_*,B_*$ above are now bounded above and away from zero uniformly. The mean of the limiting diagonal and its positive or negative fluctuations in absolute value have size at most $Cu$ by \eqref{boxes}. The absolute first moment of $\DL(0,0;0,1)$ is finite and strictly positive by \citet[Definitions 1.2 and 10.1 and Theorem 2.3]{DOV}. Thus $u\geq c' t^{1/3}$. At normalized displacement $1$ the lower bound on the mean gives $w^2/t\leq C(u+t^{1/3})\leq C'u$. In the first nondegeneracy test the fixed probability of a positive score bounds $u\leq C t^{1/3}$ by the same diagonal law. In the second, $w\geq c'u^2$ and $w^2/t\leq C'u$ give that upper bound. Finally the normalized mean upper bound at displacement $j\geq1$ gives
+\begin{equation*}
+ bj\leq C+\lambda j^2 w^2/(tu)\,,
+\end{equation*}
+with uniform $C$. Fix $j$ so large that $bj>C+1$. This gives $w^2\geq c'tu$ and completes the proof.
+\end{proof}
+
+\begin{corollary}\label{regular}
+Under hypotheses 1 to 5, suppose the scores are given by \eqref{raw} in one fixed frame with units $W_n,H_n$, with the following consistency at rescaled times. For each $t>0$ put $m=\lfloor nt\rfloor$ and suppose $W_m/W_n$ and $H_m/H_n$ stay bounded above and away from zero. The identity between \eqref{raw} at indices $m,n$ obtained by using the same raw arguments is exact or has error tending to zero in probability locally uniformly in the preliminary units. Then the calibrated units $\mathfrak h_n=H_n B_n$ and $\mathfrak w_n=W_n A_n$ satisfy
+\begin{equation*}
+ \mathfrak h_{\lfloor nt\rfloor}/\mathfrak h_n\longrightarrow t^{1/3}\,,
+ \qquad
+ \mathfrak w_{\lfloor nt\rfloor}/\mathfrak w_n\longrightarrow t^{2/3}
+ \quad(t>0)\,.
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Take a cluster pair $p,q$ of these ratios. In calibrated units the score at index $n$ to time $m/n$ from zero to $x$ equals the score at index $m$ to time one from zero to $x\mathfrak w_n/\mathfrak w_m$, multiplied by $\mathfrak h_m/\mathfrak h_n$, up to the stated error. Pass in law by Theorem~\ref{main}. At $x=0$ the nonzero finite absolute first moment of the limiting one-point law gives $p=t^{1/3}$. Taking the location difference between $x=0$ and $x=1$ gives $p/q^2=1/t$ by skew stationarity.
+\end{proof}
+
+\section{Finite tests for the hypotheses}\label{sec:tests}
+We give several ways of checking the criterion. In these tests an affine correction to a height is always made before forming the spatial profile.
+
+\subsection{The total area of a change of gap}
+One can verify \eqref{predict} using just changes of expected heights integrated over one real price. No comparison of the distribution of a height at a selected contact is needed in this test. In particular, the coefficient of the integrated change need not be known.
+
+For $\tau\geq0$ set
+\begin{equation*}
+ m_\tau(a_1,\ldots,a_j)=
+ \begin{cases}
+ \tau\log\big(\sum_{i=1}^j e^{a_i/\tau}\big)&\text{if }\tau>0\,,\\
+ \max_i a_i&\text{if }\tau=0\,.
+ \end{cases}
+\end{equation*}
+For $a,b,l\in\R$ let $G_\tau(a,b;l)=m_\tau(a,b+l)$.
+
+\begin{proposition}\label{area}
+Let $Z(s)$ be a spatial profile and $x_1,\ldots,x_j\leq y<z$. Suppose the increments on this list and the increment from $y$ to $z_0$ are integrable, where $z_0\in[y,z]$. For deterministic $c,d,p_i$ put
+\begin{equation*}
+ U_c=m_\tau(c+Z(y),p_1+Z(x_1),\ldots,p_j+Z(x_j))\,,
+ \qquad F_c(v,l)=G_\tau(U_c,Z(v);l)\,.
+\end{equation*}
+Then
+\begin{align}
+ &\int_\R \E\big[F_c(z,l)-F_c(z_0,l)-F_d(z,l)+F_d(z_0,l)\big]\dd l\nonumber\\
+ &\hspace{28mm}=-\E[(Z(z)-Z(z_0))(U_c-U_d)]\,.\label{areaidentity}
+\end{align}
+The integral is absolutely convergent even with the absolute value inside the expectation.
+\end{proposition}
+\begin{proof}
+For fixed $a\geq a'$ the function $v\mapsto G_\tau(a,v;0)-G_\tau(a',v;0)$ decreases from $a-a'$ to zero. For $\tau>0$ compare the two derivatives, and for $\tau=0$ use the two linear pieces of the maximum. The integral of the change after translating the argument by $u$ is $-u(a-a')$ by integration on $[-M,M]$ and passage to the endpoint limits. Its absolute integral is $|u|\,|a-a'|$ by monotonicity, also for the reverse order. Use $u=Z(z)-Z(z_0)$ and $|U_c-U_d|\leq |c-d|$.
+\end{proof}
+
+\begin{corollary}\label{areacondition}
+In the setting of \eqref{predict}, let $R_n$ come from $Z_n$ by pinning, interpolation and division by height $H_n>0$, with spatial unit $W_n$. Use grid representatives of the prescribed sites, denoted here by a subscript $n$. Suppose all the scaled increments on each fixed list are uniformly integrable, and $\tau_n/H_n\to0$. Use offers $H_n c,H_n d,H_n p_i$. It suffices that for each fixed list and these prices the left side of \eqref{areaidentity} be $o(H_n^2)$ for $z=z_n$ and $z_0=z_{0,n}\in[y_n,z_n]$ with $(z_{0,n}-y_n)/W_n\to0$. Here the profiles are tight as in hypothesis 4 and the increment to $z_{0,n}$ divided by $H_n$ tends to zero in first moment.
+\end{corollary}
+\begin{proof}
+Divide \eqref{areaidentity} by $H_n^2$. The $z_0$ correction vanishes since the second factor divided by $H_n$ is bounded by $|c-d|$. The temperature correction to the maximum is at most $\tau_n\log(j+1)$ by factoring out the largest exponential. Rounding the fixed sites gives vanishing errors in probability by tightness. Use boundedness of the price difference and uniform integrability of the scaled increment, or first clip this increment. This gives \eqref{predict}.
+\end{proof}
+
+In particular, if $W_n=H_n^2$ and one can move the last site from $z_{0,n}$ to $z_n$ in $O(W_n)$ lattice moves, an error $o(1)$ per move in the difference of the two integrated changes suffices. If both integrated changes per move equal the same number plus $o(1)$, that number cancels. In continuous space one can use the integral of a derivative over the same range when the expected changes are absolutely continuous. The grouping is essential here. The test in \eqref{predict} uses a whole group on the left of $y$, including when the increment on the right is scalar.
+
+\subsection{A long finite launch}
+A profile for \eqref{rowinv} may come entirely from finite samples. Here is a useful precise version. For each $n$ let $R_{n,l}$, $l\geq0$, be random pinned profiles, with a measurable family of laws. One can also take integer indices throughout. Independently draw $L_n$ uniform on $[a_n,2a_n]$ with $a_n\to\infty$. Use the law of $R_{n,L_n}$ for $R_n$.
+
+\begin{proposition}\label{launch}
+Fix $t>0$ and a finite list $I$ containing zero. Suppose a sample of $R_{n,L_n}$ independent of the next score array evolves to an output with pinned law $R_{n,L_n+b_n}$ given the launch index, where $0\leq b_n=o(a_n)$ is deterministic. Allow errors tending to zero in probability on $I$. Suppose this output before pinning, up to a common additive constant, is obtained on $I$ by maximizing the sum in \eqref{rowinv} on an admissible grid, with the following allowances.
+\begin{enumerate}
+\item One can restrict to $[-A,A]$ at cost tending to zero in probability as $n$ and then $A$ tend to infinity.
+\item On every compact cut the grid becomes dense, the score and input approximation errors tend uniformly to zero in probability, and one can use $m_{\tau_n}$ on a finite grid of $k_n$ points if $\tau_n\log k_n\to0$ in the units of $K^n$.
+\end{enumerate}
+If the field and input are tight, then \eqref{rowinv} holds on $I$.
+\end{proposition}
+\begin{proof}
+On the compact cut the errors in the maximum vanish by tightness and the bound on the temperature correction. Removing the cutoff gives the double-limit comparison with $R_{n,L_n+b_n}$. The two mixing laws of the indices have total variation distance at most $b_n/a_n$, also with uniform counting on integer indices and integer endpoints. This controls every bounded profile test.
+\end{proof}
+
+\subsection{Restrictions in space and at a time cut}
+For \eqref{mix}, suppose each section in a fixed finite list can be replaced by one using randomness in the strip $[y-r,y+r]$ in normalized transverse coordinates, and these replacements are independent across disjoint unions of strips. Suppose the upper limiting probability of error exceeding $r^{-m}$ in supremum norm on the section is at most $C_m r^{-m}$ per site for every $m$. Then \eqref{mix} follows with $a=1$ by two applications of the bounded Lipschitz test and a union bound. It suffices to have this on finite meshes with constants independent of the mesh, passing first to a continuous limit by tightness and then using successively denser meshes.
+
+For \eqref{compose}, exact composition on a dense grid suffices when the optimizing cut location is tight and interpolation errors vanish on compact sets. Indeed on each compact cut the error is bounded by those errors and the oscillation of the two fields at the mesh size, up to vanishing changes at the two boundary sites. A soft maximum costs at most $\tau_n\log k_n$ at this cut. One pays for a single composition of two slabs. In a continuum log integral with tilt parameter $\tau_n\downarrow0$, a reference measure of bounded mass on the cut and a positive uniform lower mass on every fixed-radius neighborhood in the cut suffice. Restrict the integral to that neighborhood of a maximizer for the lower bound, using tightness for the oscillation there, and then decrease the radius.
+
+\subsection{Reading the constants from means}
+If the squares $R_n(1)^2$ are uniformly integrable, one can replace $D_n$ in \eqref{units} by $\E R_n(1)^2$. If $K^n_1(0,0),K^n_1(0,1)$ are uniformly integrable, one can replace $\lambda_n$ by the difference of their expectations. These assertions follow on every convergent subsequence by \eqref{full}. A further useful test, requiring no endpoint integrability, is the following. If for some $\lambda>0$
+\begin{equation}\label{para}
+ \sup_{x\in\R}\limsup_n
+ \PP\{|K^n_1(0,x)+\lambda x^2|>z\}\longrightarrow0\quad(z\to\infty)\,,
+\end{equation}
+then $\lambda_n\to\lambda$. Indeed the limit on each subsequence is distributed at $x$ as the same scalar random variable minus $(B_*/A_*^2)x^2$ by skew stationarity. Applying \eqref{para} first at fixed $x$ and then as $|x|\to\infty$ gives $B_*/A_*^2=\lambda$. In \eqref{raw} with the pure power units, \eqref{para} follows for $\lambda=-f''(v)/2$ from a second derivative at $v$ and tightness of the scores centered at the actual displacements with a common upper limiting tail for all fixed $x$.
+
+A mean test of the action gives the other common convention for computing the constants. If in units \eqref{raw} one has $D_n\to D$ and the limiting mean current for variance-$D$ Brownian input with drift $a$ has second derivative $C_*>0$ at zero, common to all subsequences, then $B_*=(D^2 C_*/2)^{1/3}$ and $A_*=2B_*^2/D$. Indeed \eqref{full} and \eqref{Pcurrent} for $\DL$ give mean $A_*^2 a^2/(4B_*)$ at unit duration.
+
+\begin{thebibliography}{99}
+\bibitem[Armstrong(2026)]{AL}
+S.~Armstrong. \emph{From planar first-passage percolation to the directed landscape}. Research archive, 13 December 2026.
+\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T175129Z/landscape.tex}{Version 20261213T175129Z}.
+\bibitem[Busani et al.(2023)]{BSS}
+O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen.
+\emph{The stationary horizon and semi-infinite geodesics in the directed landscape}.
+\href{https://arxiv.org/abs/2203.13242v8}{arXiv:2203.13242v8}, 2023.
+\bibitem[Dauvergne et al.(2022)]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+\emph{The directed landscape}.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Dauvergne and Zhang(2025)]{DZ}
+D.~Dauvergne and L.~Zhang.
+\emph{Characterization of the directed landscape from the KPZ fixed point}.
+\href{https://arxiv.org/abs/2412.13032v3}{arXiv:2412.13032v3}, 2025.
+\bibitem[Durrett(2019)]{Dur}
+R.~Durrett. \emph{Probability: Theory and Examples}.
+\href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[Etheridge(2018)]{Eth}
+A.~Etheridge. \emph{Continuous martingales and stochastic calculus}.
+\href{https://www.maths.ox.ac.uk/system/files/attachments/b8.2-NewNotesAME.pdf}{Oxford lecture notes}, 11 March 2018.
+\bibitem[Hermon(2018)]{Her}
+J.~Hermon. Infinite and giant components in the layers percolation model.
+\href{https://alea.impa.br/articles/v15/15-06.pdf}{\emph{ALEA} 15}, 121--149, 2018.
+\bibitem[Lototsky(2026)]{Lot}
+S.~Lototsky. \emph{Summary of convergence for probability measures}.
+\href{https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2026/05/WeakConvergence.pdf}{USC notes}, 15 May 2026.
+\bibitem[Planar growth project(2026a)]{U}
+Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 14 December 2026.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/52fd00815164493afeeb8a7c756ef3142c3b5f64/unified/kpz-unified-proof.tex}{Revision 52fd008}. References to source labels refer to this version.
+\bibitem[Planar growth project(2026b)]{SP}
+Planar growth project. \emph{Spatial response, characteristic fluctuations and the landscape problem}. Cumulative research manuscript, 13 December 2026.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/6a8c0bb40391e73800d5ace23284aff8d1391676/work/zongrui/General\%20SPDE\%20last\%20checkpoint.pdf}{Revision 6a8c0bb}.
+\end{thebibliography}
+\end{document}

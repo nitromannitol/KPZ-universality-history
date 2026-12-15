@@ -83,27 +83,31 @@ The residual is independent of $G$ by zero covariance, and $G$ has variance $H^2
 \begin{equation*}
  f(z)=\E\sup_x\{B^\perp(x)+z\psi(x)+\widehat S_t(x,0)\}\,.
 \end{equation*}
-It is finite by Lemma~\ref{cost} and the bounded perturbation. Its distributional second derivative is a positive measure of mass at most two. The clipped mean is its Gaussian convolution at the level of functions, and its second derivative is the convolution of this measure with the density of $G$. The trials at $1,-1$ and the bound at zero give a symmetric second difference at least one for the clipped mean at a fixed sufficiently large radius $M$. Thus the integral of the convolved measure against $(M-|z|)^+$ is at least one. The part coming from measure outside $[-A,A]$ is at most $2M\PP\{|G|\geq A-M\}<1/2$ for fixed large $A$. Inside this interval the measure therefore has mass at least $1/(2M)$. The normal densities at zero translated by points in the interval have a common positive lower bound. This bounds the clipped second derivative at zero from below. Divide the contraction inequality by $z^2$ and let $z\to0$ to obtain \eqref{smoothcurrent}.
+It is finite by Lemma~\ref{cost} and the bounded perturbation. The trials at $1,-1$ give $f(M),f(-M)\geq M-C$ for $M>0$, while $f(0)\leq C$. For $0<e<1$ the difference quotient $D_e(x)=(f(x+e)-f(x))/e$ is nondecreasing. At $x\geq M+1$ it is at least $1/2$ and at $x\leq-M-1$ it is at most $-1/2$, by comparison with secants to zero for a fixed large $M$. The clipped mean $F(z)=\E f(G+z)$ is smooth by the normal density and the linear growth of $f$. Differentiating the translated density gives
+\begin{equation*}
+ \frac{F'(e)-F'(0)}e=\frac{\E[G D_e(G)]}{H^2}\geq c_2>0\,.
+\end{equation*}
+Indeed twice the numerator is the expectation of $(G-G')(D_e(G)-D_e(G'))$ with $G'$ an independent copy. This product is nonnegative, and on $G\geq M+1$, $G'\leq-M-1$ it is at least $2M$. The event has uniformly positive probability since $H$ lies in a fixed compact subinterval of $(0,\infty)$. Letting $e\downarrow0$ bounds $F''(0)$ from below. Divide the contraction inequality by $z^2$ and let $z\to0$ to obtain \eqref{smoothcurrent}.
 
 It follows that $g''(0)>0$ and $c_1\leq tu g''(0)/w^2\leq C$. Lemma~\ref{unitscompare} now gives the powers of the two units. For fixed $a$ use Taylor's formula for $F_t(wa/u)$ to obtain
 \begin{equation*}
- g(a)=g(0)+g'(0)a+\tfrac12 g''(0)a^2+
+ g(a)=g(0)+g'(0)a+\frac12 g''(0)a^2+
  O\left(\frac{|a|^3w^3}{t u^2}\right)\,.
 \end{equation*}
 The error is $O_a(t^{1/3})$. Let $t\downarrow0$ and put $\kappa=2g''(0)$.
 \end{proof}
 
-To compare at standard speed define
+To normalize the mean in \eqref{current} define
 \begin{equation}\label{P}
  P_{s,t}(x,y)=S_{s/\kappa,t/\kappa}
  \left(x-\frac{g_1s}{\kappa},y-\frac{g_1t}{\kappa}\right)
  -\frac{g_0(t-s)}{\kappa}\,.
 \end{equation}
-It has translation invariance, independent slabs and \eqref{mc}. For every $a$ and $t>0$,
+The field $P$ has translation invariance, independent slabs and \eqref{mc}. For every $a$ and $t>0$,
 \begin{equation}\label{Pcurrent}
  \pin P_t B_a\law B_a\,,\qquad \E(P_tB_a)(0)=ta^2/4\,,
 \end{equation}
-by \eqref{tilted} and the output displacement $-g_1t/\kappa$. We will remove $g_0,g_1$ using the large-time part of \eqref{rough}. The comparison uses only small and bounded durations.
+by \eqref{tilted} and the output displacement $-g_1t/\kappa$. Indeed the expected output at $y$ differs from that at zero by $ay$, so this displacement cancels the linear term in \eqref{current}. We will remove $g_0,g_1$ using the large-time part of \eqref{rough}. The comparison uses only small and bounded durations.
 
 \begin{lemma}\label{standard}
 On each $0<h\leq T<\infty$, \eqref{boxes} holds for $P$ with $u=h^{1/3}$ and $w=h^{2/3}$, with constants allowed to depend on $T$. The lower bound holds on $|x-y|\leq M$ for each fixed $M<\infty$, with constants depending also on $M$. At sufficiently small $h$, \eqref{mix} holds for $P$ with these units, possibly with smaller $\alpha$.

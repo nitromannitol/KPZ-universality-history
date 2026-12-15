@@ -26,11 +26,11 @@ Let $Y=S_hB$. For a finite nonempty set $I$ with $p=\min I$ and $q=\max I$ defin
 Use superscripts to specify a kernel when needed. In particular the laws of $U_d,V_d$ do not depend on $p,q$. Let $(\xi_x)_{x\in I}$ be independent centered normals of standard deviation $h^{100}$, independent of everything else, and let $\xi_I^0=(\xi_x-\xi_p)_{x\in I}$.
 
 \begin{lemma}\label{outer}
-The law of
+Consider the triple
 \begin{equation*}
- (U_g+\xi_p,\ Z+\xi_I^0,\ V_g-\xi_q)
+ (U_g+\xi_p,\ Z+\xi_I^0,\ V_g-\xi_q)\,,
 \end{equation*}
-has total variation distance $O(h^{90})$ from the product of the laws of $U_g$, $B_I+\xi_I^0$ and $V_g$. For two choices $S,S'$ the laws of $U_g^S$ and $-V_g^{S'}$ have total variation distance $\os$.
+whose law has total variation distance $O(h^{90})$ from the product of the laws of $U_g$, $B_I+\xi_I^0$ and $V_g$. For two choices $S,S'$ the laws of $U_g^S$ and $-V_g^{S'}$ have total variation distance $\os$.
 \end{lemma}
 \begin{proof}
 \step{Moments at the shorter distance}
@@ -113,9 +113,11 @@ For $B$ use independent increments and drop the errors on the outer normals at c
 \node[left] at (0,1.5) {$C$};
 \node[left] at (0,0) {$C'$};
 \draw[dashed] (5,-.2)--(5,1.8);
-\fill (5,.72) circle (2pt) node[left] {$B(q+g)$};
-\draw[->] (4,1.5)--(5,.72) node[pos=.5,above right] {$M_C$};
-\draw[->] (5,.72)--(6,0) node[pos=.5,below left] {$L_{C'}$};
+\fill (5,.72) circle (2pt) node[left,xshift=-.14cm,fill=white,inner sep=.8pt] {$B(q+g)$};
+\draw[->] (4,1.5)--(5,.72);
+\node at (5.52,1.44) {$M_C$};
+\draw[->] (5,.72)--(6,0);
+\node at (4.43,.01) {$L_{C'}$};
 \node[above] at (4,1.8) {$q$};
 \node[above] at (6,1.8) {$q+2g$};
 \node[above] at (2,1.8) {observed};
@@ -128,7 +130,7 @@ Simulate using independent draws from the displayed product laws. Start the firs
 
 To justify the simulation for adaptive choices, number the cells $1,\ldots,n$. For index $j$ use the original pair for strings starting before $j$, then the simulation, retaining the actual last right increment at the transition. Compare indices $j$ and $j+1$. Only a string starting at $j$ matters. Fix a candidate process and a candidate last cell $k\geq j$. When $j\geq3$, the event of starting at $j$ with that process is decided by the end of cell $j-2$. Keep the history through that cell with its last right increment on the start event and assign a cemetery value otherwise. This information uses only Brownian increments to the left of $p-g$ and changes at sites at or to the left of $p-2g$, together with their errors. In fact one can decide whether a switch into $j$ occurs by running the rule through cell $j-2$, and the initial common subtraction removes all absolute levels. The candidate triple uses increments to the right of $p-g$ and changes at or to the right of $p$. When $j=1$ there is no history and the left increment is unused. No string starts at $j=2$.
 
-The history and this deterministic triple can be made independent in law to error $\os$ in total variation. Indeed, for any bounded test first integrate the independent errors on all site levels on the two sides. For fixed Brownian increments, the result as a function of the changes has Lipschitz constant at most $C h^{-12}h^{-100}$ for a test bounded by one. This follows by translating the product density before computing the history or taking differences. The true levels at the midpoint used in the outer increments use only Brownian motion. Apply separation at $p-g$. Under the product law, replace the triple by its three independent factors at the stated cost.
+The history and this deterministic triple can be made independent in law to error $\os$ in total variation. Indeed, for each bounded test first integrate the independent errors on all site levels on the two sides. For fixed Brownian increments, the result as a function of the changes has Lipschitz constant at most $C h^{-12}h^{-100}$ for a test bounded by one. This follows by translating the product density before computing the history or taking differences. The true levels at the midpoint used in the outer increments use only Brownian motion. Apply separation at $p-g$. Under the product law, replace the triple by its three independent factors at the stated cost.
 
 For a bounded test of the complete record, integrate out the simulated future after $k$ and multiply by the indicator of the specified start and end. This is a bounded test of exactly the history and triple just considered. Determining the end does not use the outgoing increment. Summing the independent expressions over $k$ thus gives precisely the simulation since the middle paths on the different candidate intervals have consistent laws and the right factor is the same for every end. This avoids division by the probability of a selected string. Summing over the two processes and at most $n^2$ pairs $j,k$ costs $O(h^{90-24})$.
 

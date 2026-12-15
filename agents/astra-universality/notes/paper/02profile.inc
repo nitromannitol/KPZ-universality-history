@@ -2,7 +2,7 @@
 \section{Prediction and quadratic variation}\label{sec:profile}
 Fix a joint subsequential limit $(K,R)$ of $(K^n,R_n)$. The two objects remain independent. For tightness, passage to open or closed events and continuous maps we use \citet[p.~1, results 3 to 5 for metric spaces]{Lot}. At a given $t>0$ take a further subsequence on which the units tend to $(u(t),w(t))$. We need no joint selection for different $t$. Every assertion about such a pair holds for each choice along the given subsequence. In particular the unit bounds \eqref{boxes} and \eqref{mix} hold for
 \begin{equation*}
- \widehat K_t(x,y)=u(t)^{-1}K_t(w(t)x,w(t)y)
+ \widehat K_t(x,y)=u(t)^{-1}K_t(w(t)x,w(t)y)\,,
 \end{equation*}
 after deleting $\limsup_n$. For the second assertion apply the hypothesis to each bounded Lipschitz test, passing also the independent product to the limit. In \eqref{boxes} use open events. The high score probability of hypothesis 5, when used, passes by the closed event bound.
 
@@ -11,10 +11,10 @@ For a kernel $K_t$ and a profile $f$ let
  (K_t f)(y)=\sup_x\{f(x)+K_t(x,y)\}\,,\qquad
  K_t^\top(x,y)=K_t(y,x)\,.
 \end{equation}
-The same notation applies to other time intervals, with the identity map at zero duration. We call $f$ \textbf{sublinear} if $f(x)=o(|x|)$ at both ends. A bound used throughout follows by summing \eqref{boxes} over boxes with one argument in a given unit interval $J$. For some random $Z_J\geq1$ with all moments bounded uniformly in $t,J$, for $y\in J$ and $x\in\R$,
+The notation in \eqref{action} applies to other time intervals, with the identity map at zero duration. We call $f$ \textbf{sublinear} if $f(x)=o(|x|)$ at both ends. A bound used throughout follows by summing \eqref{boxes} over boxes with one argument in a given unit interval $J$. For some random $Z_J\geq1$ with all moments bounded uniformly in $t,J$, for $y\in J$ and $x\in\R$,
 \begin{equation}\label{envelope}
  \widehat K_t(y,y)\geq-Z_J\,,\qquad
- \widehat K_t(x,y)\leq Z_J-\tfrac b2 |x-y|\,.
+ \widehat K_t(x,y)\leq Z_J-\frac b2 |x-y|\,.
 \end{equation}
 Indeed, for the second bound sum $C_m(z+c|j|)^{-m}$ over boxes at integer offsets $j$ from $J$, increasing the constant for $|j|\leq2$. The same estimates hold with the coordinates interchanged. Consequently for each fixed slab, almost surely the action is attained and continuous for continuous sublinear inputs. On compact sets of outputs the maximizers stay in a common compact set for inputs with a common sublinear bound and a common lower trial. Interchanging $x,y$ in the upper bound also shows that the output is sublinear, by taking $J=[j,j+1]$ in the endpoint variable, summing the tails at $\eps(1+|j|)$, and using the diagonal for the lower bound.
 
@@ -37,7 +37,7 @@ The limit has stationary increments and $\E\sup_{[0,1]}|R|<\infty$ by \eqref{row
  \E\left[(R(z)-R(y))
  \ind_{\{R(x_i)-R(y)\leq d-p_i,\ 1\leq i\leq j\}}\right]=0\,.
 \end{equation*}
-This includes ties. The sets in this display form an intersection-stable generating family for the increments on the left of $y$, including the full event when $j=0$. This proves the martingale assertion.
+This includes ties. The sets in this display form an intersection-stable generating family for the increments on the left of $y$, including the full event when $j=0$. The $\pi$-$\lambda$ theorem \citep[Theorem A.1.4]{Dur} therefore gives the martingale assertion, since the signed measure in the display is finite and has zero total mass.
 
 For sublinearity, apply the ergodic theorem \citep[Theorem 6.2.1]{Dur} to the two-sided stationary sequence $R(j+1)-R(j)$ and the unit shift and its inverse. The invariant conditional mean is zero. In fact the limit of the backward averages, equal to this conditional mean, is measurable in the past at zero. Every bounded function of it is therefore orthogonal to $R(1)-R(0)$ by the preceding calculation. The averages tend to zero in both directions. The suprema of the increments in successive unit intervals divided by their distance to zero tend to zero almost surely by summability of the tails of the integrable unit supremum. Finally \eqref{rowinv} passes on every finite list by continuity on the compact cut and then almost sure confinement by \eqref{envelope}.
 \end{proof}
@@ -94,5 +94,5 @@ For a fixed endpoint $y$, \eqref{envelope} in original units bounds the change f
 \end{equation*}
 The latter supremum tends to zero almost surely by continuity and sublinearity, since the coefficient tends to infinity. Thus $Y^i-R^i$ tends to zero in probability at each fixed site, including the pin correction. For each fixed $j$ the difference of the two $S_j$ for input and output tends to zero in probability. The error of approximating $V$ by $S_j$ has the same law at each $t$ and at the input. Taking $j$ large first, then $t$ small, proves $V(R^1)=V(R^2)$ almost surely. By independence this random variable is deterministic.
 
-Stationarity of the increments makes its value a function of the interval length. This function is additive and nonnegative by additivity of quadratic variation, hence equals $D$ times length. For any fixed base, take a single event for rational lengths and use continuity of the bracket. If $D=0$, the continuous martingale is constant by \citet[Theorem 6.14]{Eth} applied to its stopped square. Lemma~\ref{positive} excludes this. For $D>0$, L\'evy's characterization \citep[Theorem 7.19]{Eth} gives Brownian increments from every fixed base. Taking the base to the left of a given finite list including zero identifies the pinned two-sided law.
+Stationarity of the increments makes its value a function of the interval length. This function is additive and nonnegative by additivity of quadratic variation, hence equals $D$ times length. For each fixed base, take a single event for rational lengths and use continuity of the bracket. If $D=0$, the continuous martingale is constant by \citet[Theorem 6.14]{Eth} applied to its stopped square. Lemma~\ref{positive} excludes this. For $D>0$, L\'evy's characterization \citep[Theorem 7.19]{Eth} gives Brownian increments from every fixed base. Taking the base to the left of a given finite list including zero identifies the pinned two-sided law.
 \end{proof}

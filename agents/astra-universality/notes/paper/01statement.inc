@@ -73,7 +73,7 @@ For all these data and $c,d\in\R$ the prediction test is
  \lim_{L\to\infty}\limsup_n
  \left|\E\left[[R_n(z)-R_n(y)]_L\big(M_n(c)-M_n(d)\big)\right]\right|=0\,.
 \end{equation}
-The clipping may be omitted with uniformly integrable increments. For a backward profile one applies all four hypotheses to $K^n_{-t,-s}(-y,-x)$.
+The clipping may be omitted with uniformly integrable increments. For a backward profile apply all five hypotheses to $K^n_{-t,-s}(-y,-x)$.
 
 \step{5. Nondegeneracy}
 For some $c>0$ one of the following two tests holds.
@@ -98,7 +98,7 @@ Under hypotheses 1 to 5, the unmodified $D_n,\lambda_n$ are eventually positive 
 \begin{equation}\label{mainlimit}
  \left(\frac{K^n_{s,t}(A_nx,A_ny)}{B_n},\,
        \frac{R_n(A_n\cdot)}{B_n}\right)
- \tod \big(\DL(x,s;y,t),B\big)
+ \tod \big(\DL(x,s;y,t),B\big)\,,
 \end{equation}
 with independent limits. The convergence is joint in $C(\D)\times C(\R)$. The rough units in hypothesis 2 satisfy $u\asymp t^{1/3}$ and $w\asymp t^{2/3}$ at small $t$, uniformly over the cluster pairs. With $W_n=n^{2/3}$ and $H_n=n^{1/3}$ in \eqref{raw}, if $D_n\to D$ and $\lambda_n\to\lambda$, then one can use the fixed multipliers $B_*=(D^2/(4\lambda))^{1/3}$ and $A_*=2B_*^2/D$.
 \end{theorem}
