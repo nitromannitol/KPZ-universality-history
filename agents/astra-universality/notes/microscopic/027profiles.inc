@@ -68,8 +68,8 @@ The limit used here exists along some further subsequence by this upper loss bou
 \draw[->] (-.35,0)--(-.35,5.5) node[above] {moving position};
 \draw[->] (-.35,0)--(11.9,0) node[right] {time};
 \foreach \a/\b in {1/.82,3/2.06,5/3.30} {
- \filldraw[fill=blue!8,draw=blue!60!black] (\a,\b-.42) rectangle ++(5,1.25);
- \draw[very thick,blue!65!black] (\a,\b) .. controls (\a+1.5,\b-.3) and (\a+3,\b+.95) .. ++(5,.43);
+ \filldraw[fill=blue!8,draw=blue!60!black] (\a,\b-.28) rectangle ++(5,.96);
+ \draw[very thick,blue!65!black] (\a,\b) .. controls (\a+1.5,\b-.26) and (\a+3,\b+.76) .. ++(5,.43);
  \draw[orange!75!black,thick] (0,.2)--(\a,\b) (\a+5,\b+.43)--(11,4.35);
  \foreach \k in {0,...,6}{
  \ifnum\k>\a\relax

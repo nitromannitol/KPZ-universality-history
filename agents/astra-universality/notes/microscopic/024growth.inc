@@ -8,7 +8,7 @@ There exist $\eta>0,C<\infty$ such that for $T\geq t$ with $t$ large and with an
 \end{equation}
 \end{proposition}
 \begin{proof}
-We adapt the division argument of \citet[proof of \texttt{tails:finitegrowth}]{U}. Denote by $e_h=\E U_h(0)^-$ the expected loss with a free endpoint. Put
+The proof adapts a division into blocks from \citet[proof of \texttt{tails:finitegrowth}]{U}. Denote by $e_h=\E U_h(0)^-$ the expected loss with a free endpoint. Put
 \begin{equation*}
              \B_t=t^\xi+\max_{1\le h\le t}(b_h+e_h)\,,
                  \qquad S_t\leq \B_t\leq 2S_t\,.
