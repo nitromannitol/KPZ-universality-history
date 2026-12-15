@@ -91,3 +91,98 @@ inside $[-4\delta Q,4\delta Q]$ for large $n$. For $\delta<1/(100J)$ the winning
 \end{equation*}
 For every prescribed $b>0$ this is below $b$ by taking first $r$ large and then $\delta$ small. The disjoint occurrence bound and the variance argument following \eqref{manyhits} bound the upper limiting probability of no hit by $(k'p_0)^{-1}+b/p_0^2$. First take $J$ large for the given $\tau,\eta$, then $b$ small, then $r,m$ and finally $\delta$. This proves \eqref{smallhit}.
 
+
+\step{Contradiction by sorting}
+Let $m$ be a large fixed integer. Choose $\eta<10^{-3}/m$, then a small rational $\tau>0$, and finally $\delta$ small for \eqref{smallhit}. Prepend and append independent intervals of length $\tau n$ as for \eqref{noneabove}, prescribing outer ends nearest transverse coordinates $0,y_*$. For small enough $\tau$ the cost in $A$ is at most $1/(4m)$ on each side with probability at least $1-\eta$ by the first moment estimate for short connections. Take $\delta<1/(10m)$. We obtain at time $N'=(1+2\tau)n$ a deterministic integral displacement $a_*$ with $|a_*-N'v|\leq(C_1+4)W$ such that
+\begin{equation*}
+ \PP\{ A\geq-1/m\text{ at displacement }a_*\}\geq1-3\eta
+\end{equation*}
+from any prescribed start.
+
+Let $b_*$ be the farther of $N'v\pm W/4$ from $a_*$. For every integer $j$ with $|a_*+m j-b_*|\leq W/16$, use \eqref{sort} with $m$ in place of $M$, for the scores $A$ in the present units. The exceptional displacement $a_*+m j$ on the right has score at least $-C_4$ with probability at least $0.995$, with $C_4$ independent of $m,\tau$. Use \eqref{secant}, \eqref{triangle}, \eqref{pointtail} and $|q|\leq1$. The other $m-1$ scores on that side are at least $-1/m$ with joint probability at least $1-3m\eta$. All terms on the left are at most $1/m$ with probability tending to one by \eqref{noneabove}, using the common compact window and rational $1+2\tau$. Hence with probability at least $0.99$ the sum on the left is at least $-1-C_4$ with each term at most $1/m$. On that event at most $m/50$ are below $-C_5/m$ for a fixed sufficiently large $C_5$. Averaging and translating gives probability at least $0.95$ of absolute reduced score $|A|\leq C_5/m$ at each prescribed displacement $a_*+j$ throughout an interval of length at least $c W/m$.
+
+These velocities differ from $v$ by $O(W/n)=o(1)$ by \eqref{powerW}, and $p'=f'(v)+o(1)$ by \eqref{secant}. Thus Lemma~\ref{pinlemma} on start and end intervals of lengths at least $c' W/m$, with $p'$ and intercept $f(v)-p'v$, gives
+\begin{equation*}
+ C_5^2 Q^2/m^2\geq c'' W/m\,.
+\end{equation*}
+The fixed lower bound is independent of $m$. This fails for large $m$, proving Lemma~\ref{record}.
+\end{proof}
+
+\subsection{Connections from an interval}
+On a sequence satisfying \eqref{recordbound}, a fixed starting station at duration $n$ can be connected to every station in an interval of width $W/8$ centered at the characteristic, with all scores $B$ at least $-C$ and all paths within $C W$ of the characteristic, with probability at least $3/4$. One may reverse the roles of the ends. Here and below $C$ may depend on $C_*$. We describe the construction since we also need connections for moving times later.
+
+Use half the time for a central connection. Bisect the terminal interval repeatedly in transverse coordinates. At depth $j\geq1$ assign duration $n2^{-j-1}$ to the connections from parent centers to child centers rounded to nearest columns. Stop at $2^J\asymp W$ and use the remaining $n2^{-J-1}$ to connect to all actual stations in the last cells. Each edge of length $s$ has transverse displacement at most $s u/2+2$ and duration at least $c n/W$. The velocities are uniformly interior since $n/W$ grows at a power rate. The reduced error about zero including the shape cost at such an edge has $P$ norm at most
+\begin{equation*}
+ C_P \big((s/n)^\rho+1/Q\big)
+\end{equation*}
+with the cap, by \eqref{recordbound}, \eqref{triangle}, \eqref{secant} and \eqref{pointtail}. Taking $P>40$, the maxima at each level cost at most a factor $C 2^{j/P}$. Their norms sum to a bounded quantity since $\rho>1/P$ and $W^{1/P}/Q$ is bounded. Summing the exponential failure probabilities from the velocity margin shows that no connection is missing with probability tending to one. Thus the simultaneous lower bound follows by Markov. On that event the paths may be confined by \eqref{unitpieces} at the starting or ending cell, increasing $C$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.67cm]
+\draw[very thick] (0,0)--(4,0);
+\foreach \i in {-1,1}{
+ \draw[thick] (4,0)--(6,\i*1.36);
+ \foreach \j in {-1,1}{
+ \draw[thick] (6,\i*1.36)--(7,\i*1.36+\j*.68);
+ \foreach \k in {-1,1}{
+ \draw[blue!65!black,thick] (7,\i*1.36+\j*.68)--(7.5,\i*1.36+\j*.68+\k*.34);
+ \foreach \l in {-1,1}{
+ \draw[blue!65!black] (7.5,\i*1.36+\j*.68+\k*.34)--(8,\i*1.36+\j*.68+\k*.34+\l*.17);
+ }}}}
+\draw[gray] (8,-2.72)--(8,2.72);
+\node[below] at (2,-.12) {$n/2$};
+\node[above] at (5,.98) {$n/4$};
+\node[above] at (6.5,1.94) {$n/8$};
+\node[right] at (8,0) {terminal interval};
+\end{tikzpicture}
+\caption{Simultaneous connections in the frame of velocity $v$. Both the duration and the width of the target intervals decrease geometrically.}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{highscore}]
+\step{The lower time exponent}
+The upper bound in \eqref{growthQ} was proved after \eqref{QW}. If the lower bound failed, on a sequence of velocities and times $T$ the maximum of $(T/s)^\rho Q_s(v)/Q_T(v)$ over $t_0\leq s\leq T$ would diverge. A maximizing $n$ exists by continuity and satisfies $T/n\to\infty$ by monotonicity and $n\to\infty$ by \eqref{QW}, since $Q_T(v)\geq T^{1/5}$ eventually. Then \eqref{recordbound} holds with $C_*=1$, and
+\begin{equation}\label{slowgrowth}
+ Q_{b n}(v)\leq b^\rho Q\qquad(1\leq b\leq T/n)\,.
+\end{equation}
+Use Lemma~\ref{record} to pass to a subsequence with fixed $h,\delta$ as there. The favorable crossing can be required to stay in a fixed multiple of $W$ about its characteristic with probability at least $\delta/2$ by \eqref{unitpieces} for fixed $h$.
+
+Take $L$ a large fixed integer, then $k$ an arbitrarily large fixed integer, before letting $n\to\infty$. Consider $k$ slabs of duration $L n$ and use
+\begin{equation*}
+ Q'=Q_{L n}(v)\,,\qquad W'=(Q')^2\,,\qquad p'=p_v(W'/(L n))\,.
+\end{equation*}
+Thus $Q\leq Q'\leq L^\rho Q$, $W'\leq L^{2\rho} W$ and $|p'-p|\leq 2/Q$. Use the transposed rule. With probability at least $1/2$, for large $k$ and then $n$, a maximizing path from zero to the nearest central station at duration $k L n$ exists and has the following properties.
+\begin{enumerate}
+\item Every cut position is within $C_L k^{2\rho} W'$ of its characteristic.
+\item On at least $k/2$ steps, the absolute transverse displacement is at most $C_0 W'$ and the score centered as in \eqref{reduced} at $p'$ before dividing by the score unit is at most $C_0 Q'$.
+\end{enumerate}
+For the first property use \eqref{unitpieces} at scale $k L n$ and the point lower bound there, with \eqref{slowgrowth}. For the second, the whole centered score in units of $Q'$ is at least $-C\sqrt k$ with probability at least $0.95$ by \eqref{pointtail} and the upper time bound. Apply \eqref{indexcount} in units $L n,W',Q'$ to bound the sum of absolute step displacements and of positive step scores by $Ck$. Thus $C_0$ is independent of $L,k$.
+
+\step{A local favorable event}
+In slab $j$ and for each initial transverse cell $i$ of width $W'$ there is an increasing event $G_{ji}$ of probability at least $b_L>0$ giving connections from every start in this cell to every corresponding end at transverse displacement at most $C_0 W'$, earning at least $(C_0+2)Q'$ after the same centering. It uses only clocks within $C_L' W'$ of the characteristic through the cell center.
+
+To see this reserve durations $A L^{2\rho} n$ at both ends for a fixed large $A$ depending on $C_0$. In the middle concatenate $\lfloor (L-2A L^{2\rho})/h\rfloor$ copies of the confined favorable crossing, giving the leftover duration to the last reserve. Take the middle starts on a fixed central line up to bounded rounding per copy. Each contributes at least $\delta Q/2$ at centering $p$, and the accumulated rounding is $O_L(1)$. In each reserve cover the required endpoint interval by $O(1+L^{2\rho})$ intervals of width $W/16$. Use the preceding simultaneous connections to or from the centers in time $n$. Connect each center to the central line in the remainder of the reserve. The velocity offset is at most $u/2$ for large $A$ since $W'\leq L^{2\rho}W$. This connection costs at most $C_A L^{2\rho}Q$ in centered score with probability at least $3/4$ by \eqref{secant}, \eqref{triangle} and \eqref{pointtail}. Increase the fixed confinement radius depending on $L$ by \eqref{unitpieces} so each required event still has positive probability uniformly. Use the increasing events of the existence of the connections with the stated scores in these windows. Positive association gives joint probability bounded below for fixed $L$. Replacing $p$ by $p'$ costs at most $C L^{2\rho}Q$ on the net displacement, while the middle gain is at least $c L Q$. Choose $L$ large enough. This proves the assertion.
+
+\step{Covariance}
+Let $Z$ be the whole capped point score. Define
+\begin{equation*}
+ X=\sum_{1\leq j\leq k,\ |i|\leq C_L k^{2\rho}+2}
+ \left(\frac{\ind_{G_{ji}}}{\PP(G_{ji})}-1\right)\,.
+\end{equation*}
+Independence of slabs and of cells separated by more than $2C'_L+2$ gives $\E X^2\leq C_L k^{1+2\rho}$. For each term condition on all slabs except $j$. Define $Z_*$ from the exterior by optimizing over the indicated entry and exit pairs, giving the middle step the deterministic guaranteed score from $G_{ji}$ including its plane. Retain the cap as a lower option. On $G_{ji}$ we have $Z=\max(Z,Z_*)$, so positive association within the slab gives
+\begin{equation*}
+ \E\left[Z\left(\frac{\ind_{G_{ji}}}{\PP(G_{ji})}-1\right)
+ \,\middle|\,\text{exterior}\right]
+ \geq \E[(Z_*-Z)^+\mid\text{exterior}]\,.
+\end{equation*}
+Indeed the maximum is an increasing function of that slab, with finite second moment by \eqref{word}. On each step in item 2 from its actual entry cell, $Z_*-Z\geq2Q'$ by using the same exterior. Summing and applying Cauchy--Schwarz, \eqref{pointtail} and \eqref{slowgrowth} gives
+\begin{equation*}
+ c k Q'\leq \Cov(Z,X)\leq C_L k^{1/2+\rho}\sqrt{\Var Z}
+ \leq C'_L k^{1/2+2\rho} Q'\,.
+\end{equation*}
+For large fixed $k$ this is impossible. This proves \eqref{growthQ}.
+
+\step{All durations}
+Now \eqref{recordbound} holds with one common constant. Consequently a finite list of rational $h>0$ and a single $\delta>0$ suffice in \eqref{recordhigh} for all large $n$, with a choice from the list for each $n,v$. Otherwise enumerate the positive rationals and choose a sequence failing at the first $j$ with $\delta=1/j$, contradicting Lemma~\ref{record}. At time $t$ take $n=t/L$ for large fixed $L$ and choose a successful $h$. Concatenate favorable copies up to a remainder between $n$ and $(1+\max h)n$. Connect the remainder to the prescribed end with loss at most $C Q$ with probability at least $1/2$, by \eqref{pointtail} and \eqref{triangle} with rounding $O_L(1)$, for large $n$. The constant is independent of $L$ since the rounding is bounded for fixed $L$ and $Q\to\infty$. The number of copies is at least $c L$ and at most $C L$ for large $L$. Use $Q_t(v)\leq\sqrt L\,Q$ and independence to obtain \eqref{beat} for large enough $L$ depending on $M$. Reversal and reflection give the same fixed-pair statement for the ordinary rule. The mean is at most the shape plus a bounded rounding error by the free comparison. Thus \eqref{beat} gives the variance lower bound and \eqref{pointtail} the upper.
+\end{proof}
+

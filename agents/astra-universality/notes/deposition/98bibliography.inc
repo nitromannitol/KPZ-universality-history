@@ -3,6 +3,8 @@
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
 \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
+\bibitem[Bang-Jensen and Gutin(2009)]{BG}
+J.~Bang-Jensen and G.~Z.~Gutin. \emph{Digraphs: Theory, Algorithms and Applications}. Second edition, Springer, 2009.
 \bibitem[Boyd and Vandenberghe(2004)]{BV}
 S.~Boyd and L.~Vandenberghe.
 \href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{\emph{Convex Optimization}}. Cambridge University Press, 2004.
