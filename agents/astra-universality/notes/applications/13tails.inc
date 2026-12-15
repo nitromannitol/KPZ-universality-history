@@ -32,7 +32,7 @@ For a nonempty compact $K\subset\D$, consider $\|\cdot\|_{\alpha,K}$ under its t
 If \eqref{uj} fails then the moments are infinite for every sufficiently large $N$. For $q\geq1$ the same condition characterizes convergence in Wasserstein distance of order $q$ in each of these normed spaces, under the same tests.
 \end{theorem}
 
-With $\alpha=0$ this gives local uniform convergence, with the respective powers $5/4$, $5/3$ and $5$. For the costs in Section~\ref{sec:first}, the $L^1_{\rm loc}$ and evaluation conclusions always apply and the $L^p_{\rm loc}$ and uniform tests agree with \citet[Sections F1 and F9]{U}. We use their endpoint tests and arms. The change for H\"older convergence is that a neighboring jump has to be small at a lower threshold. Theorem~\ref{holder} allows that change, and a comparison using crossings at a fixed cost will need no moment assumption beyond the stated hypotheses on the modified environment. We include also moment orders different from $p$ in $L^p$.
+With $\alpha=0$ this gives local uniform convergence, with the respective powers $5/4$, $5/3$ and $5$. For the costs in Section~\ref{sec:first} with a moment above one, the $L^1_{\rm loc}$ and evaluation conclusions always apply and the $L^p_{\rm loc}$ and uniform tests agree with \citet[Sections F1 and F9]{U}. We use their endpoint tests and arms. The change for H\"older convergence is that a neighboring jump has to be small at a lower threshold. Theorem~\ref{holder} allows that change, and a comparison using crossings at a fixed cost will need no moment assumption beyond the stated hypotheses on the modified environment. We include also moment orders different from $p$ in $L^p$.
 
 \subsection{The endpoint comparison}
 

@@ -1,7 +1,7 @@
 
 \section{First passage on the square lattice}\label{sec:first}
 
-Angles will be specified by the velocity $v$ in the direction $(v,1)$. Rotating the lattice covers the remaining directions. Throughout this section $\tau$ denotes a nonnegative edge cost, with independent copies on the unoriented edges, and $\E\tau^{p_0}<\infty$ for some $p_0>1$. We give two verifications of the row test. The first uses the estimates in \citet{Fi}. The second uses the extension to useful distributions in \citet[Sections F12--F13]{U}.
+Angles will be specified by the velocity $v$ in the direction $(v,1)$. Rotating the lattice covers the remaining directions. Let $\tau$ be a finite nonnegative edge cost, with independent copies on the unoriented edges. We give two verifications of the row test. The first uses the estimates in \citet{Fi} for absolutely continuous costs with a moment above one. The second uses the extension to useful distributions in \citet[Sections F12--F13]{U} and the estimates below. It needs no moments.
 
 \subsection{A consequence of the price test}
 
@@ -25,7 +25,7 @@ For $p\geq2$ put $\theta=\xi/(2p)$. Integrating this tail against $p x^{p-1}$ up
 
 \subsection{Centering and the choice of potential}
 
-Let $\mu$ denote the time constant, the limit of the expected plane cost from zero to $\lfloor nz\rfloor$ divided by $n$, as a function of $z\in\R^2$. Put
+Let $\mu$ be the time constant, the limit in probability of the plane cost from zero to $\lfloor nz\rfloor$ divided by $n$, as a function of $z\in\R^2$. We use the equivalent mean definition in Proposition~\ref{acrow}. Put
 \begin{equation}\label{fframe}
  A_0=\mu(1,0)\,,\qquad f(v)=-\mu(v,1)\,,\qquad
  P(m)=\sup_{v\in\R}\{f(v)+mv\}\quad (|m|<A_0)\,.
@@ -50,7 +50,7 @@ Once these estimates are proved, Theorem~\ref{und} gives the joint modified fiel
 \subsection{Absolutely continuous costs}
 
 \begin{proposition}\label{acrow}
-For absolutely continuous $\tau$ all the preceding tests hold for the modification replacing costs above $M$ by $M$ plus independent uniform variables on $[0,1]$. The variance parameter $D(m)$ is the value at $d=-m$ in \citet[Theorem 10.3]{Fi}.
+For absolutely continuous $\tau$ with $\E\tau^{p_0}<\infty$ for some $p_0>1$, all the preceding tests hold for the modification replacing costs above $M$ by $M$ plus independent uniform variables on $[0,1]$. The variance parameter $D(m)$ is the value at $d=-m$ in \citet[Theorem 10.3]{Fi}.
 \end{proposition}
 \begin{proof}
 In \citet{Fi} use (2.1), Corollary 2.3 and Theorem 5.1 for the norm, cap error and gradient. Proposition 6.2 there applies to these capped laws and gives the potential in \eqref{reflectpot}. The moment condition on the minimum of four independent costs holds already before capping, since its fourth power is bounded by their product. The downward direction of the ray follows from the cone estimate in Section 6.1 there. These inputs are for each fixed label and hold simultaneously over the countable set of vertices.
