@@ -36873,6 +36873,23 @@ In this test one can use increments of the centered scores to a
 common target at $\lfloor vT\rfloor$ on row $T=\lceil k^C\rceil$
 for any sufficiently large fixed $C$, normalizing by the first
 increment's absolute first moment.
+
+In fact prediction of individual increments need not be tested.
+Take $Y=X$, touching intervals indexed by all integers and
+the same first moment normalization. For dyadic $h\ge2$ put
+\[
+ B_{k,h}=\sum_{j=1}^{h^2}(1-1/h)^j Z_{k,j}.
+\]
+An equivalent condition, also with the finite target, is that
+for some $\epsilon_h\to0$, every fixed $h,l$ and every bounded
+Lipschitz $f$, with $A_k=f(Z_{k,1-l},\ldots,Z_{k,0})$,
+\begin{equation}\label{tails:discount}
+ \limsup_{k\to\infty}
+ \left(|\E A_k B_{k,h}|-\epsilon_h\sqrt{\log h}\,\|A_k\|_2\right)\le0
+ \qquad(k\text{ dyadic}).
+\end{equation}
+In particular a constant in place of $\epsilon_h\sqrt{\log h}$
+suffices. The past length and test are fixed before the scale limit.
 \end{theorem}
 
 \begin{proof}
@@ -36880,7 +36897,7 @@ Necessity follows from Theorem~\ref{tails:opensites}. The
 limiting normal marginals are continuous, so a finite grid
 gives uniformity in \eqref{tails:rowblocks} after common rescaling.
 The same argument with uniform integrability gives
-\eqref{tails:predict}. In its finite version all raw increments
+\eqref{tails:predict}. For \eqref{tails:discount} use the same limit at fixed $h,l$. In both finite versions all raw increments
 differ from their stationary versions by $o(1)$ in second norm
 by \eqref{tails:microrate}, summing $k$ unit errors and taking
 $C$ large. This also suffices for the converse at continuity points.
@@ -37085,6 +37102,176 @@ using $\E|X(h)|\lesssim h^{1-c}$ by \eqref{tails:microrate}
 and $W/S\lesssim N$. Adding the errors
 and reflecting proves \eqref{tails:slowmoment}.
 
+\paragraph{Localization before the row tests.}
+Use the future-measurable row of Theorem~\ref{tails:direction}
+on the same array. At the selected records, uniformly for integers $2\le J\le N^{c_0}$,
+\begin{equation}\label{tails:recordbox}
+ \|X(W)-\E[X(W)\mid\mathcal B_J]\|_2\lesssim J^{-c} S,\qquad
+ \E|X(JW)|\gtrsim S\sqrt{\log J}.
+\end{equation}
+Here $\mathcal B_J$ uses only the rewards in rows $a=\lfloor d/J\rfloor$
+through $a+Jd-1$ within $C JW$ of the moving origin.
+In particular every limiting lattice of increments is mixing
+under spatial translations. Indeed translate the first estimate
+to each increment of two fixed lists. Bounded Lipschitz tests
+factor up to $O(J^{-c})$ once the boxes are disjoint. Take
+limits and use density.
+
+For durations $t\le C_1 n d$ the charged estimate after
+\eqref{tails:volscale} bounds the aggregate from one start
+over paths reaching moving distance $L W$ by $-cLS$ except
+with probability $O(L^{2-r_0})$, $L\ge C n$. Use $d$-slabs
+with \eqref{tails:selectedcell} and start the walk count at
+length comparable to $L$. With stationary terminal prices
+the same holds with a smaller $c$ after pinning at the rounded
+moving center, by \eqref{tails:slowmoment} on dyadic shells.
+The full output is at least $-cLS/2$ except with probability
+$O(n/L)$ by the preferred link and \eqref{tails:absgap}, since
+$|c_t-vt|\lesssim nW$ by the reserve prices and $s_t\lesssim nS$.
+Thus restriction to this tube costs at most $e^{-c'LS}$ off
+probability $O(n/L)$. This also confines the best joining
+column, allowing $O(\log(t+1))=o(S)$ for polynomial durations.
+
+Move both starts to row $a$ by the same preferred displacement,
+at cost $O(J^{-1/32}S)$ in first norm by stationarity. Its moving
+offset is $O(W)$ by the reserve prices. Use the next $t=Jd$ rows
+to a common target at the hull midpoint relative to the moved
+origin. The expected absolute error in this gap is
+\[
+ O(s_t W/w_t)=O(J^{3\lambda-1} S)
+\]
+by insertion. Indeed over consecutive starts linked by the hull
+the stationary output less the offer through this target has
+total variation at most the sum of its two end values. Divide by
+the through term in exponential coordinates, or subtract for maxima.
+By ordered minors the left aggregate decreases and the right one
+increases, so the downward and upward variations are bounded by
+the respective end values, of expectation $O(s_t)$. Average
+over $\asymp w_t/W$ disjoint translates of the gap on each side.
+By stationarity these are errors for the original starts with
+translated targets. Since the kernel gap increases in the target,
+the two averages control both signs at the midpoint. Here
+$w_t/W\gtrsim J^{1-2\lambda}$, so we may take $J$ large.
+Restrict both links to the indicated box. The charged bound
+and hull negative first norms give exponentially small loss
+except at cost $O(J^{\lambda-1})$. Two copies agreeing just
+in the box therefore differ by $O(J^{-c} S)$ in second norm
+by \eqref{tails:slowmoment} and interpolation, proving the first bound.
+
+\paragraph{Accumulating insertions.}
+In fact for each $0<\rho<1$, no interval of radius
+$c_\rho S\sqrt{\log J}$ carries mass $\rho$ of $X(JW)$ for
+large $J$. Use the trial of \eqref{tails:insert} with duration
+$h$, displacement $y$, gain $cS$ and hull midpoint $z$.
+Put $D=Ld$, $k=\lfloor\epsilon L\rfloor$, $l=D+2d+kh$,
+$e=2z+ky$. We first choose an additional link with displacement
+$x$ such that for $\Delta=x+e$
+\[
+ \E(K_D(x))_-+\E(K_l(\Delta))_-\le\eta k S
+\]
+for arbitrarily small fixed $\eta>0$.
+
+Indeed interpolate $g_t(y)=-\E K_t(y)/S$ linearly and set
+$P_t(u)=\sup_y\{u(y-vt)/W-g_t(y)\}$. For $t=D,l$ and small
+$|u|$, the tilted preferred link and the shifted contraction
+above (rounding the duration up for the running budget) give $P_t(u)\ge(t/d)\phi_d(u)-C L^{1-\delta}$.
+By convexity
+\[
+ \min_x\{g_D(x)+g_l(x+e)\}
+ =\sup_u\{-P_D(u)-P_l(-u)-u(e-v(l-D))/W\}.
+\]
+Indeed at a minimum use opposite supporting slopes. The domains overlap
+since $0\le e\le l-D$. An integer minimizes since the knots are integral.
+At zero the expression on the right is nonnegative by repetition.
+At $\pm u_0$ it is negative for any small fixed $u_0>0$ if
+$\epsilon$ is small enough and then $L$ large, by strict
+convexity and $|e-v(l-D)|\lesssim kW$. Concavity therefore
+bounds the supremum by $C u_0 k+C L^{1-\delta}$. The positive
+parts of the links cost $O(L^\lambda S)$ by the free bound.
+Choose $u_0$ small first. All parameters are fixed before $d$ grows.
+
+For $1\le i\le J^{1/4}$ use rows $[il,(i+1)l)$. Write $U,V$
+for the outputs from $0,JW$ with common stationary prices pinned
+at zero on row $(i+1)l$, so $U-V=-X(JW)$ for every $i$.
+In the shortened sample the best joining column $Y$ maximizes
+the score to row $il$ plus the terminal price at $Y+\Delta$.
+The resulting $H$ has mean at least $-\log(il+1)$ by stationarity.
+Since $U\ge H+K_l(\Delta)$ using the link from this $Y$,
+$\E(U-H)_+\le\eta kS+o(S)$. As in \eqref{tails:insert}, use
+two $d$-links with losses $L_1,L_2$ around the $k$ trials,
+then the additional link with loss $L_3$. Thus on the trial event
+$G_j$ in the cell $j$ containing $Y$,
+\[
+             U\ge Z=H+kcS-L_1-L_2-L_3 .
+\]
+The joining losses have total mean at most $CS+\eta kS$ by
+independence from the shortened sample. Thus $Z-U\ge kcS/2$
+and $Y$ lies in the window of radius $C_\rho iW$ about $vil$
+except with probability below $\rho/4$, by Markov and confinement,
+taking $\eta$ small, $k$ large and the window sufficiently wide.
+
+Let $A_i$ sum the trial indicators over cells meeting this
+window. They have bounded overlap, so $\Var A_i\lesssim_\rho i$.
+Suppose $U-V$ has mass at least $\rho$ within $M/4$ of $b$,
+$M=4c_\rho S\sqrt{\log J}$. Clamp $U-V-b$ at $\pm M$ to get $B$.
+Replace the trial rows $[il+d,il+d+kh)$ in the window enlarged
+to cover the trials by independent copies for $V$ alone,
+giving $V'$ and $B'$. These changes lie outside the tube of
+radius $JW/3$ from the second start for large $J$. Hence
+\[
+ |\operatorname{Cov}(B-B',A_i)|\lesssim_\rho i(Mi/J+e^{-cJS})=o(S).
+\]
+Reveal the copies but leave the replaced rewards fresh. Then
+$V',Y,Z$ are fixed. For the cell containing $Y$ compare $B'$
+with the clamped $\max(U,Z)-V'-b$. They agree on $G_j$ and
+the latter is increasing in the fresh rewards. Positive association
+bounds the conditional covariance with $\ind_{G_j}$ below by
+the trial probability times the expected increase. For other
+cells use association directly. With probability at least $\rho/2$
+we retain the gain in the window and $|U-V'-b|\le M/2$.
+Thus $\operatorname{Cov}(B,A_i)\gtrsim_\rho S$. Orthogonality
+over the disjoint blocks gives $M^2\gtrsim_\rho
+S^2\sum_{i\le J^{1/4}}1/i$, impossible for small $c_\rho$.
+This proves the second bound in \eqref{tails:recordbox},
+using the translated trial for bounded $J$.
+
+In time one gets $s_{Jd}\gtrsim S\log J$. From the hull at
+$Jd$ launch $m=\lfloor c_1\log J\rfloor$ successive positive
+trials in each of $\gtrsim J^{1-2\lambda}$ disjoint parallel
+tubes by insertion. For small $c_1>0$ a full success has
+probability tending to one. Choose its launch using only
+the fresh rows. The initial hull link has expected loss $O(s_{Jd})$.
+Thus $2s_{Jd}\ge\E U_{Jd+mh}^+\ge cmS\,\Prob(\text{success})-C s_{Jd}$,
+giving the claim.
+
+In fact
+\[
+ \Prob\left(\max_{|k|\le C_0 W}|X(k)|>zS\right)
+                  \lesssim_{C_0,r_0} z^{2-r_0}.
+\]
+For the lower side take successive durations $1,2,4,\ldots,d$.
+At each $h=2^{-j}d$ send each current station by a hull link
+to a multiple of $w_h$. The links are deterministic. All stations
+stay within $O(W)$ of the moving center by the past power bound,
+$w_h/W\lesssim s_h/S$ and the estimate on $|c_h-vh|$ above.
+There are $O(1+W/w_h)=O(2^j(1+j)^2)$ links at that stage by
+doubling and the same width estimate transferred from $d$.
+At floor $-s_h$ their losses are simultaneously at most
+$C z(j+1)s_h$ off probability $O(e^{-cz})$ by the negative bands.
+Allow further $C s_h+zS/(1+j)^2$ per link for restoration.
+Indeed for $Y=(-s_h-\eta)_+$ use Jensen and association on each
+path for the positive fourth power above $h\E Y=O(s_h)$.
+The independent centered sum has fourth moment at most
+$C(h+h^2s_h^{4-2p})\lesssim h$. Thus summed failure costs
+$O(d S^{-4}\log^{11}(2d)z^{-4})=O(z^{-4})$ by
+Theorem~\ref{tails:volume}. The budgets sum to $O(zS)$.
+There are only boundedly many terminal stations. At each one
+pin the input there. The output at zero is at most $C z S$
+off probability $O(z^{2-r_0})$ by the charged bound and the
+upper maximum on dyadic shells as in \eqref{tails:recordbox}.
+The links bound every other output from below with the
+corresponding pin, as claimed.
+
 \paragraph{Passing to Brownian units.}
 The limiting unit increment of $X$ is nonconstant. Otherwise
 the input and output increments concentrate at the same value,
@@ -37095,32 +37282,44 @@ $\lfloor\epsilon d\rfloor$, width doubling and the past bound.
 The ratios $\E|X(W)|/S,r_W/S,\sqrt W/S$ are bounded and
 the first two stay positive in the limit.
 
-Under \eqref{tails:predict}, uniform integrability gives
-stationary martingale differences $Z_i$ for the limiting $X$.
-Indeed take past thresholds at continuity points and then
-a monotone class. Write $\mathcal I$ for the invariant
-sigma field and $D=\E[Z_1^2\mid\mathcal I]$. Then $\E D>0$,
-and in space $R^2$ and height $R\to\infty$ this lattice
-process converges in finite-dimensional laws to Brownian
-motion of random rate $D$, conditionally standard after
-division by $\sqrt D$ when $D>0$.
+Write $Z_i$ for the limiting unit increments in $S$ units,
+$\E_i$ for conditioning on their past through $i$. Under
+\eqref{tails:predict} they are martingale differences by uniform
+integrability, taking thresholds at continuity points and then
+a monotone class. More generally \eqref{tails:discount} gives
+for $\theta=1-1/h$
+\[
+ R_i^h=\E_i\sum_{j\ge1}\theta^j Z_{i+j},\qquad
+ \|R_i^h\|_2=o(\sqrt{\log h}).
+\]
+Indeed pass to the limit with each fixed test, use density in
+the past $L^2$ and bound the omitted sum by $O(h e^{-h})$.
+The normalization ratio stays bounded above and below.
+Then $M_i^h=Z_i+R_i^h-\theta^{-1}R_{i-1}^h$ are stationary
+martingale differences. Up to length $n\le h$ the sum of
+$Z_i-M_i^h$ has second norm at most $4\|R_0^h\|_2$ by telescoping.
+Taking $n=h$ and using orthogonality yields
+$\|M_0^h-M_0^{2h}\|_2=o(\sqrt{(\log h)/h})$. Sum over dyadic
+doublings. The resulting martingale differences $M_i$ satisfy
+\[
+ \left\|\sum_{i=1}^n(Z_i-M_i)\right\|_2=o(\sqrt{\log n}).
+\]
+Thus $D=\E M_i^2>0$ by \eqref{tails:recordbox} and passage
+of first moments.
 
-For completeness $\mathcal I$ belongs to the completed past
-at every index by translating cylinder approximations.
-For bounded deterministic step coefficients $c_i=c(i/R^2)$
-of compact support put $M_j=\sum_{i\le j}c_i Z_i/R$,
-$Q_j=\sum_{i\le j} c_i^2 \E_{i-1} Z_i^2/R^2$.
-The final $Q$ tends to $D\int c^2$ by the ergodic theorem.
-Stop before $Q_j>K$. By Taylor expansion the sum of the
-first norms of the conditional drifts of
-$\exp(\mathrm i M_j+Q_j/2)$ is $O_K(R^{-\epsilon})$
-using \eqref{tails:slowmoment} with small $\epsilon>0$
-and conditional Jensen. Indeed each error is bounded by
-$C_K\E_{j-1}|c_j Z_j/R|^{2+\epsilon}$. On $D\le L$
-choose $K>L\int c^2+1$, so stopping has vanishing probability.
-Test against bounded functions of $D$ there, replace the
-stopped final $Q$ by its limit and let $L$ grow. This proves
-the claimed Gaussian mixture.
+In space $R^2$ and height $R\to\infty$ the limiting lattice
+process therefore converges in finite-dimensional laws to
+Brownian motion of rate $D$. For completeness truncate $M_i$
+at a fixed level and subtract its conditional mean given the
+past through $i-1$. The omitted part costs arbitrarily little
+in scaled second norm by orthogonality. For the bounded
+differences $B_i$ and bounded step coefficients $c_i=c(i/R^2)$
+of compact support put $L_j=\sum_{i\le j} c_i B_i/R$ and
+$Q_j=\sum_{i\le j}c_i^2\E_{i-1} B_i^2/R^2$. The final $Q$
+tends to $\E B_0^2\int c^2$ by the ergodic theorem and the
+mixing just proved. The sum of absolute conditional drifts of
+$\exp(\mathrm i L_j+Q_j/2)$ is $O(R^{-1})$ by Taylor expansion,
+giving the Gaussian characteristic function. Remove the truncation.
 
 For the factorization tests take a convergent normalization
 ratio. The limiting $H$ has independent identically distributed
@@ -37139,10 +37338,10 @@ $C(1+|z|^2)$. Fourier coefficients on growing circles make
 the logarithm quadratic at most. This gives the same conclusion
 with constant rate.
 
-In either case variances on the limiting lattice are linear
+In either case variances on the limiting lattice are asymptotically linear
 and the first norm of its $l$-step sum is at least $c\sqrt l$
-by the nonzero Brownian component and Fatou, also for bounded
-$l$ by positive variance. At duration $jd$ take
+by the nonzero Brownian limit and Fatou, also for bounded
+$l$ by \eqref{tails:recordbox} and nondegeneracy. At duration $jd$ take
 $l=\lceil b_j\rceil$ in \eqref{tails:absgap}. Consequently
 $b_j\lesssim a_j^2$ and $a_j\gtrsim j^{1/4}$ by insertion.
 Fix $\lambda<\lambda_1<\lambda_2<1/3$.
@@ -37156,11 +37355,11 @@ maximize $s_{id}/i^{\lambda_1}$ for dyadic $M\le i\le N/d$.
 Then $i\le C M^C$ by \eqref{tails:slowrecord}. At fixed $M$
 the past bound transfers with a fixed factor by convergence
 on the finite list and doubling. In space $a_i^2 W$ and height $s_{d'}$ the original
-row thus has the Brownian mixture limit as $d$ and then $i$ tend to
+row thus has the Brownian limit as $d$ and then $i$ tend to
 infinity. Rounding to multiples of $W$ costs $O(S)$ in first
 norm by \eqref{tails:absgap}. This works also at moving
 positions by subsequence extraction at fixed $i$ and the
-linear variances on the limiting lattice. We have
+variance upper bound on the limiting lattice. We have
 $b_i\asymp a_i^2$. Otherwise the translated positive trial at
 $d'$ contradicts the vanishing increments at distance $w_{d'}$
 in these units. On the diagonal keep $id\le N^{1-\zeta/2}$
@@ -37176,7 +37375,7 @@ $A=S_{nd}$, space $B=w(A/s)^2$, and translate the terminal
 origin by $\lfloor vd\rfloor$ per $d$ steps. Then
 $r=\lim s/A\ge c n^{-\lambda_1}$, $W_{nd}\lesssim B$ by
 $b_{ni}\lesssim a_{ni}^2$, and Brownian scaling gives the
-same mixture. Take subsequences at each fixed request before
+same Brownian law. Take subsequences at each fixed request before
 increasing it, since the maximizing factors stay bounded
 at each request by $\lambda_2>\lambda_1$.
 
@@ -37216,7 +37415,7 @@ the ordered minor inequality gives, with $p=1$ for maxima,
  K_h(x',y)-K_h(x,y)+\log p .
 \]
 The kernel difference is at least $4bLA-O_{\Prob}(A)$.
-The left side divided by $A$ converges to a mixture of Brownian increments.
+The left side divided by $A$ converges to a Brownian increment.
 Thus $p\ge e^{-bLA}$ has vanishing probability as $L$ grows
 after the scale limit. Reflect for the other side. The two
 extreme starts suffice on a compact interval by the same
@@ -37244,35 +37443,9 @@ mesh. Joint convergence applies uniformly by extracting converging
 positions, then use continuity of the limit. We include moving
 evaluations throughout.
 
-First use as input an independent copy $G$ of the limiting
-mixture. The interchange just proved applies by truncating
-the rate and using the diameter penalty against sublinear
-growth. Hence the joint limits of input and pinned output
-have the same mixture marginals. Their rates agree almost
-surely. Indeed at every fixed position the expected absolute
-difference is bounded uniformly in the position by the
-preferred link, the charged bound and the Brownian supremum
-against linear cost, whose expectation is $O(1+\E D)$.
-For either process $F$ of rate $D_F$,
-\[
- \frac1N\sum_{j=1}^N
- \cos\left(\frac{F(jN)-F((j-1)N)}{\sqrt N}\right)
-                      \ \longrightarrow\ e^{-D_F/2}
-\]
-in second norm by conditional independence. The expected
-absolute difference of the averages is $O(N^{-1/2})$.
-This identifies the same rate also in joint limits with
-interval maxima, by including the countably many evaluations.
-
-Now take any positive support point $D_0$ of the common rate
-law. Condition the input rate on continuity intervals shrinking
-to $D_0$. The output limits have exactly the same conditional
-mixtures. Couple all these inputs by the same standard Brownian
-path. The prices approach those at $D_0$ uniformly on compact
-sets and the terminal restrictions are uniform for rates near
-$D_0$. Thus input and limiting output agree also at fixed rate
-$D_0$. Use this same point for all slab lengths and write
-$G,D$ for this Brownian motion and its fixed rate.
+Taking $G$ to be an independent copy of the Brownian limit,
+the interchange gives the same pinned output law at each of
+the finitely many lengths, including interval maxima.
 
 For $|u|\le b$ the input $G_u(x)=G(x)+ux$ gives pinned output
 limit $G_u$ as well. To verify this take the joint zero-drift
@@ -37506,6 +37679,63 @@ difference requires the right end of $I$ between the anchors.
 Again $J$ misses or covers the test outside that band. This
 proves the restriction exactly.
 \end{proof}
+
+\paragraph{Moving a whole interval.}
+In the horizontal comparison replace $x_j$ by $H_r(j+a)-ma$
+for any integer $a\ge1$, using $q=y_{h+a}-ma$ in the triangle
+at column $h$ and that shift on its right. Denote the areas
+by $T_r^{ij}(a)$. Then \eqref{tails:horizontal} holds with
+this replacement and
+\[
+ \sum_r\E T_r^{ij}(a)=\tfrac12[V(o_j-o_i+a)-V(o_j-o_i)] .
+\]
+Thus \eqref{tails:localtest} uses just the form $f(Z)\,dF_{b+k}$
+and twice the shift $k$ integral minus the shift $2k$ integral,
+divided by $\sigma_k$. At the selected records of
+Theorem~\ref{tails:browncheck}, for each fixed $C$ and
+$a,o_j-o_i\le CW$, we have for some $\delta>0$
+\begin{equation}\label{tails:blockmark}
+ \E\left[\ind_E\sum_{r\in I} T_r^{ij}(a)\right]
+     \lesssim_C S^2\Prob(E)^\delta .
+\end{equation}
+Here $I=[u,v)$ has both ends in $[0,Cd]$, or $u\le Cd$ and
+$v=\infty$. The event $E$ uses only rows outside $I$.
+
+Indeed the vertex argument of Lemma~\ref{tails:horizlemma}
+now skips $a$ independent entries. To send the last cut to
+infinity keep $a$ fixed. For the averaged moment in
+Lemma~\ref{tails:perturb} use just the two profiles. Under the
+first endpoint law compare with the path from $j+a$ taking
+steps of type zero until the original path from $j$ makes its $a$th
+right step. Up to that time the paths use a strip of $a+1$
+columns. In Proposition~\ref{tails:visited} both straight tests
+still work at large lengths since the velocity is at most
+$a$ divided by the length, and the line estimates sum over
+a fixed number of parallel lines. For polymers the prefix
+count through length $n$ is $O_a((1+n)^a)$, absorbed in the
+exponential comparison at loss $x$ when stopping by $\lceil x\rceil$.
+This bounds the loss to the coordinatewise minimum. For the
+maximum use the upper envelope of the two outputs and telescope
+their difference over $a$ unit shifts. The same gap convergence
+gives the boundary limit, also with a fixed prefix indicator
+by conditioning on the rows before the cut.
+
+For \eqref{tails:blockmark} use $(F_j-F_i)\,dF_j$ and telescope
+conditionally as in that lemma. At either finite cut the initial
+gap and both output ranges have norms $O_C(S)$ of some order
+above two. For the gap use \eqref{tails:slowmoment}. For the
+ranges pin at the moving center. The upper bound follows from
+the charged and terminal upper tails on dyadic shells as in
+\eqref{tails:recordbox}, costing $O_C(z^{2-r_0})$ at level $zS$
+for $z\ge C'$. Below use the preferred link with the lesser
+of its two terminal prices. The prices satisfy the same moment
+bound by \eqref{tails:slowmoment}. The link loss after flooring
+at $-C'S$ has exponential bands in $S$ units. Its restoration
+has the required moment by association as before
+\eqref{tails:volbasic}, using $d S^{-p}\lesssim1$ and the
+independent sum estimate in Corollary~\ref{tails:onechange}.
+The variation bound in Lemma~\ref{tails:horizlemma} and
+H\"older prove \eqref{tails:blockmark}.
 
 \subsection{A logarithmic pressure bound and the size of slow sets}
 
