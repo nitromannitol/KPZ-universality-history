@@ -100,6 +100,9 @@
 \DeclareMathOperator{\diam}{diam}
 \DeclareMathOperator*{\argmax}{arg\,max}
 \DeclareMathOperator*{\argmin}{arg\,min}
+
+\newcommand{\PP}{\mathbb P}
+
 \begin{document}
 \thispagestyle{empty}
 {\sffamily\small\bfseries\color{deep} PROBABILITY \hfill WORKING PROOF \quad / \quad 14 DECEMBER 2026}
@@ -111,26 +114,11 @@ Random growth and the directed landscape\par}
 {\sffamily\Large\color{deep} From local changes of a path to the law of the field\par}
 \vspace{11pt}
 
-\textbf{Results proposed in this draft.}
-Theorem U treats i.i.d.\ vertex LPP with support $[0,1]$ and a
-density in $L^{1+\eta}$ for some $\eta>0$, without log-concavity.
-Theorem~\ref{ba:main} adds Bernoulli weights at all nonsaturated
-interior directions. Theorem~\ref{gf:main} treats planar undirected FPP with a density
-and gives the sharp tail condition for each of three boundary rules.
-Theorems~\ref{cb:closed} and~\ref{pp:bounded} cover unit Poisson
-action and bounded nonconstant polymer energies, respectively.
-The log-gamma case has a separate short verification in
-Theorem~\ref{pol:loggamma}.
+\textbf{Proposed field theorems.}
+For vertex last passage, Theorem~\ref{thm:joint} treats real, lattice and mixed weights in a common comparison. Theorem U and Section~\ref{l:variance} also give strict variance excess in specified classes. Theorems~\ref{gf:main} and~\ref{strong:fpp-loc} distinguish two topologies for planar first passage. Theorem~\ref{cb:closed} covers unit Poisson action. Theorem~\ref{thm:poly-law} includes bounded and certain unbounded polymer energies, with log-gamma treated separately in Theorem~\ref{pol:loggamma}.
 
 \textbf{The common argument.}
-A change of one endpoint gives a measure on profiles. For LPP, FPP
-and bounded polymers the comparison uses the variance estimate
-of Theorem~\ref{gm:main}, with the integrated version in
-Section~\ref{pp:compare}. Expected maxima with deterministic prices
-give the stationary row. The curvature argument on
-page~\pageref{common:curvature} applies to all three models.
-For Poisson action shear fixes the shape. All four proofs then
-use the same identification of the joint field law.
+A change of one endpoint gives a measure on profiles. Comparing two stationary inputs determines the row fluctuations and fixes the time scale. The same identification then gives the joint field law. Part W couples the stationary rows to Brownian motion and separates pointwise from averaged curvature bounds.
 
 \medskip
 {\sffamily\bfseries\color{deep} Reading paths}\par
@@ -138,19 +126,21 @@ use the same identification of the joint field law.
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
 \toprule
 & Argument & Page\\\midrule
-C1--C4 & From microscopic evolution to the fixed-pair estimate & \pageref{sec:micro}\\
+C1--C4 & From microscopic evolution to the pair estimate & \pageref{sec:micro}\\
 C5--C10 & Calibration, probes and the conditional field theorem & \pageref{sec:logit}\\
 C11--C18 & Comparison and joint identification & \pageref{sec:inputs}\\
 C19--C24 & Conditioning, density bounds and insertion & \pageref{sec:condition}\\
-U, 1--28 & LPP, intrinsic scales and the local comparison & \pageref{lattice:cover}\\
-29 & The shared variance estimate & \pageref{sec:overlap}\\
-30--32 & Displaced sources and vector tests in LPP & \pageref{sec:martingale}\\
-R, C, K & The stationary row, curvature and tightness & \pageref{part:one-layer}\\
+L1, U & Vertex laws, directions and units & \pageref{vol:general-laws}\\
+1--28 & Vertex LPP, scales and local comparison & \pageref{sec:axis}\\
+29--32 & Shared variance estimate and vector tests & \pageref{sec:overlap}\\
+R, C, K & Stationary row, curvature and tightness & \pageref{part:one-layer}\\
 A, H, T, E & Reference field and joint identification & \pageref{part:adjoint}\\
-N & Bernoulli weights and ties in vertex LPP & \pageref{vol:bits}\\
-B, P & Poisson action and directed polymers & \pageref{vol:burgers}\\
-F1--F8 & General planar first passage & \pageref{vol:fpp}\\
-M2--M21 & Proofs of the microscopic FPP estimates & \pageref{mic:sec:2}\\
+N1--N15 & Ties, saturation and the two-point law & \pageref{vol:bits}\\
+L2--L6 & Common vertex proof and variance refinements & \pageref{vol:common-lpp}\\
+B, P1--P14 & Poisson action and polymers & \pageref{vol:burgers}\\
+F1--F10 & Planar first passage and its endpoint conditions & \pageref{vol:fpp}\\
+W1--W4 & Brownian couplings and curvature & \pageref{vol:couplings}\\
+M2--M21 & Microscopic proofs for first passage & \pageref{mic:sec:2}\\
 J3--J16 & Local proofs for Poisson action & \pageref{vol:jmic}\\
 \bottomrule
 \end{tabular*}}
@@ -166,65 +156,51 @@ and the precise external inputs see page~\pageref{main:sources}.\par}
 \phantomsection\label{vol:scope}\pdfbookmark[1]{Model results and proof status}{scopebook}
 {\sffamily\bfseries\LARGE\color{ink}Model results and proof status\par}
 \medskip
-Each row gives a proposed field theorem and points to its proof.
-All four fields use the topology of uniform convergence on compact
-sets strictly away from the time diagonal.
 
-{\renewcommand{\arraystretch}{1.15}
+The field limits use uniform convergence on compact sets off the time diagonal unless a different topology is specified. Direction and law are fixed before passage to the limit.
+
+{\renewcommand{\arraystretch}{1.16}\small
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
 \toprule
-Model & Field conclusion & Page\\\midrule
-Vertex LPP & Theorem U under (B) & \pageref{main:theorem}\\
-Bernoulli LPP & Theorem~\ref{ba:main}, $g(v,1-v)<1$ & \pageref{ba:main}\\
-Planar FPP & Theorem~\ref{gf:main}, each fixed velocity & \pageref{gf:main}\\
-Poisson action & Theorem~\ref{cb:closed}, fixed units & \pageref{cb:closed}\\
-Log-gamma polymer & Theorem~\ref{pol:loggamma}, all interior velocities & \pageref{pol:loggamma}\\
-Bounded polymer & Corollary~\ref{pp:field}, including atoms & \pageref{pp:field}\\
+Model & Conclusion & Page\\\midrule
+Vertex LPP & Real, mixed and lattice laws, Theorem~\ref{thm:joint} & \pageref{thm:joint}\\
+Vertex variance & Strict excess, Theorems~\ref{thm:conv} and~\ref{thm:finite} & \pageref{l:variance}\\
+Poisson action & Unit intensity, Theorem~\ref{cb:closed} & \pageref{cb:closed}\\
+Directed polymer & Bounded and shifted survival laws, Theorem~\ref{thm:poly-law} & \pageref{thm:poly-law}\\
+Log-gamma & Every interior velocity, Theorem~\ref{pol:loggamma} & \pageref{pol:loggamma}\\
+Planar FPP & Local uniform convergence, Theorem~\ref{gf:main} & \pageref{gf:main}\\
+Planar FPP & Local $L^p$ and points, Theorem~\ref{strong:fpp-loc} & \pageref{strong:fpp-loc}\\
+All four models & Couplings of a fixed stationary row & \pageref{vol:couplings}\\
 \bottomrule
 \end{tabular*}}
 
-\medskip
-\textbf{Vertex LPP.} The shift along a row and the shift on a time
-layer have different boundary terms. The pair comparison is proved
-in Section~\ref{sec:vector} and used on page~\pageref{part:one-layer}.
-Part N treats bits separately. Below the oriented site percolation
-threshold it covers every interior direction. At and above the
-threshold it excludes precisely the saturated directions.
+\textbf{Vertex LPP.}
+Normalize bounded nonconstant weights to essential endpoints zero and one. In the real case assume a global gap below saturation and a nonzero submeasure with a bounded convolution density at some finite order. This allows atoms in the remaining measure. For positive masses on a finite arithmetic progression use all nonsaturated directions. Exponential and geometric laws have a separate stationary verification in Proposition~\ref{prop:explicit-lpp}.
 
-\textbf{Planar FPP.} Assume the edge cost $Y$ is nonnegative with a
-density and $\mathbb E Y^p<\infty$ for some $p>1$. The shape assertion
-is local $C^{2,\delta}$ regularity with strictly positive curvature.
-For the field limit the necessary and sufficient tail condition is
-\[
-  \mathbb P(Y>u)=o(u^{-5/j}), \qquad
-  j=\begin{cases}4&\text{plane},\\3&\text{closed slab},\\1&\text{open strip}.\end{cases}
-\]
-Here $j$ counts the available first edges. Exponential costs satisfy
-all three conditions. See page~\pageref{vol:fpp} for the proof order.
+\textbf{Planar FPP.}
+For nonnegative edge cost $Y$ with a density and a moment of some order above one, the tail test for local uniform convergence is $\PP(Y>u)=o(u^{-5/j})$. In local $L^p$, $1\le p<\infty$, the exponent becomes $5p/[j(p+5)]$. Here $j=4,3,1$ for the plane, closed slab and open strip. No further tail condition is needed at a finite list of points or in local $L^1$. The unit ball has a positive lower curvature bound in every direction by Corollary~\ref{gf:uniform-curvature}.
 
-\textbf{Poisson action.} Section~\ref{cb:start} takes the
-single-gap comparison of Appendix J to the stationary row. Its
-variance per unit length is $D=2c_*>0$. This proves the two
-integrated tests \eqref{bgr:finitebias} and \eqref{bgr:finitescalar}
-without requiring a separate estimate at every pair of flat
-starting points.
+\textbf{Poisson action.}
+The single-gap comparison gives variance rate $2c_*>0$. Shear fixes the unit-time shape up to its value at zero.
 
-\textbf{Positive temperature.} Sections~\ref{pol:stationary}--\ref{pol:field}
-give the implication from \eqref{pol:test} to the field limit.
-Section~\ref{pc:scale} constructs the intrinsic scales before using
-that test. Sections~\ref{pol:close}--\ref{pp:compare} then prove it by
-comparison at the first meeting. Constants are uniform on compact
-intervals of slopes. Section~\ref{pol:examples} treats log-gamma
-energies separately.
+\textbf{Positive temperature.}
+For nonconstant energies bounded below, assume that after translation to a nonnegative law the survival function satisfies \eqref{eq:nbu}. This includes all bounded laws and positive multiples of exponential and geometric energies. The argument requires no first moment of the exponential weight. The independent-gradient proof for log-gamma uses different hypotheses.
+
+\textbf{Stationary rows.}
+The coupling in Section~\ref{sec:poisson-one} uses one two-sided Brownian path over all radii at a fixed label. Proposition~\ref{prop:density-one} specifies the exceptional scales for almost sure conclusions. Section~\ref{sec:directed-curvature} distinguishes uniform bounds in the explicit examples from the averaged estimates at the axes.
 
 \clearpage
 \renewcommand{\runningtitle}{Proof dependencies}
 \clearpage\phantomsection\pdfbookmark[1]{Proof dependencies}{prooforder}
 {\sffamily\LARGE\bfseries\color{ink}Proof order and checks\par}
 \medskip
-\textbf{Lattice route.}
-Read Theorem U for the field and units. The numbered sections
-run in proof order with the following qualifications.
+
+\textbf{Common vertex argument.}
+Start with the normalization (U1) and Theorem~\ref{thm:joint}. The local constructions in Section~\ref{l:hidden} feed the same two secant estimates. For the scales use N3--N6, including the arguments with ties. Section~\ref{l:local} allows one exceptional mass for all Borel targets. Section~\ref{l:bin} proves the terminal comparison and explains why that mass is negligible. The reader interested only in the field may omit the extra variance tests of Section~\ref{l:variance}.
+
+\textbf{Proof under (B).}
+The numbered sections give the more specific proof of Theorem U. Its strict variance inequality uses the lift of Section~\ref{sec:lift}.
+
 \begin{enumerate}
 \item Section~\ref{sec:slabs} uses the secant estimate in
 Proposition~\ref{prop:secant}, with no fluctuation or regularity
@@ -241,7 +217,7 @@ error for $q_k$.
 \item Proposition~\ref{prop:support} is applied to path rectangles
 at diverging scale. Proposition~\ref{prop:density} is applied only
 after the large negative event and the prescribed-pair bounds.
-The independent reserved layers control sets of arbitrarily small
+Independent reserved layers control sets of arbitrarily small
 Lebesgue measure. The original CDF is never required to be log-concave.
 \item Section~\ref{sec:criterion} first derives consequences of
 Proposition~\ref{pr:comparison}. Its proof is deferred to
@@ -253,6 +229,7 @@ The curvature argument uses only the former. The tightness argument
 uses the latter. These statements are independent of the optional
 finite-launch calibration route in Sections~\ref{sec:response}--\ref{sec:fieldbridge}.
 \end{enumerate}
+
 \textbf{Common route.}
 When starting with the microscopic verification of another model,
 the main test is \eqref{eq:paircondition}. Its scalar version is
@@ -268,7 +245,7 @@ of the exponential reference.
 \medskip
 \textbf{Scope.}
 The preliminaries on page~\pageref{main:prelim} are used throughout.
-The proof of Theorem U is independent of the new applications.
+The proof of Theorem U is independent of the later applications.
 This is a research draft. None of the proposed proofs has been
 independently verified in full.
 
@@ -2118,24 +2095,27 @@ lattice sections below construct a stationary row. Part R verifies
 the pair estimate and obtains (U3). Parts C and K give the curvature
 and tightness estimates. The lattice application therefore has no
 need to prove the two-depth matching condition for finite affine
-launches. Its joint identification uses the same single-input theorem.
+launches. Theorem~\ref{thm:joint} uses the same identification for
+real, lattice and mixed laws. Section~\ref{l:bin} handles the terminal
+comparison in all three cases.
 
 \item \textbf{Directed polymer.} At bounded nonconstant energies,
 Sections~\ref{pol:stationary}--\ref{pol:field} construct a stationary
 row and reduce the field conclusion to \eqref{pol:test}. Theorem~\ref{pp:bounded}
-supplies that estimate. For general unbounded energies the cutoff is a separate problem.
-With $\mathbb P(|\eta|>u)\le C u^{-\rho}$, a tube of volume $tW_t$
-has probability at most $CtW_t A_t^{-\rho}$ of containing a site
-above the height scale in magnitude. With $W_t\asymp A_t^2$ and only
-$t\lesssim A_t^4$ this gives $C A_t^{6-\rho}$, insufficient for $\rho\le6$.
-A strict improvement or other tail control must precede any argument
-requiring a clean tube. A determinant weighting of two paths cannot be
-replaced by an ordinary single optimizing path.
+supplies that estimate. Section~\ref{sec:poly-law} extends it to unbounded
+energies satisfying \eqref{eq:nbu} after translation.
+For a power tail $\mathbb P(|\eta|>u)\le C u^{-\rho}$ the elementary
+bound on the probability of a site above $A_t$ in magnitude in a tube of
+volume $tW_t$ is $CtW_t A_t^{-\rho}$. Using $W_t\asymp A_t^2$ and
+$t\lesssim A_t^4$ gives $C A_t^{6-\rho}$, insufficient for $\rho\le6$.
+The two-path determinant requires its own comparison.
 \item \textbf{Unrestricted first passage.} Theorem~\ref{gf:main}
 treats planar costs with a density. The shift across a cut has a signed
 boundary term. Section~\ref{gm:strip} treats the two signs separately
 with the same variance estimate as for directed passage.
 Theorem~\ref{fpass:sharp} handles the return from capped distances.
+Section~\ref{sec:fpp-weak} treats local $L^p$ and fixed endpoints.
+Corollary~\ref{gf:uniform-curvature} makes the curvature bound uniform.
 \item \textbf{Poisson Burgers.} Shear fixes the shape.
 Sections~\ref{bgr:start}--\ref{bgr:test} give the fluctuation
 estimates, a stationary row and a last-point formula. Section~\ref{cb:start}
@@ -3505,8 +3485,7 @@ The following estimates provide inputs for the numbered lattice proof.
 Unless explicitly stated otherwise, the weights in the hard maximum
 calculation are independent with a common absolutely continuous law
 of support $[0,1]$. Write $f$ for a measurable density of this law
-in the next four sections. Section~\ref{sec:scaled} uses the $L^{1+\eta}$
-assumption for a density bound only. The two-source insertion argument
+in the next four sections. The $L^{1+\eta}$ assumption enters only for the density bound in Section~\ref{sec:scaled}. Section~\ref{l:hidden} generalizes the observation and Section~\ref{l:local} replaces the density bound for mixed laws. The two-source insertion argument
 in Section~\ref{sec:insertion} is stated with its stationary inputs,
 so it can be invoked after the construction in Section~\ref{sec:match}.
 The polymer calculation has its own hypothesis.
@@ -4568,10 +4547,7 @@ U & Conclusion and deterministic endpoint consequences & \pageref{main:finish}\\
 \end{tabular*}}
 \par\vspace{10pt}
 {\small\color{muted}
-This part proves Theorem U under (B). For Bernoulli weights see
-Part N on page~\pageref{vol:bits}. It uses the common comparison
-for stationary profiles and the exponential reference. It does not
-use the later model-specific parts.\par}
+Theorem U gives the full statement under (B). For the common field theorem and the variance refinements see pages~\pageref{thm:joint} and~\pageref{l:variance}. The proof below uses the common comparison and the exponential reference.\par}
 \clearpage\phantomsection\label{main:theorem}\pdfbookmark[1]{Theorem U}{model}
 \renewcommand{\runningtitle}{The limit theorem}
 {\sffamily\bfseries\color{ink}\LARGE The limit theorem\par}
@@ -4639,7 +4615,49 @@ original coordinates the elapsed time is $2n$. Thus
  \ \Longrightarrow\ \mathcal L(0,0;0,1),
 \]
 the GUE Tracy--Widom marginal of the standard landscape.
-\clearpage
+
+\clearpage\begingroup\renewcommand{\runningtitle}{Vertex laws and directions}
+\setcounter{section}{0}\setcounter{secnumdepth}{2}\renewcommand{\thesection}{L\arabic{section}}
+\renewcommand{\theHsection}{vertexlaw.\arabic{section}}
+\renewcommand{\theHequation}{vertexlaw.\arabic{section}.\arabic{equation}}
+\renewcommand{\theHtheorem}{vertexlaw.\arabic{section}.\arabic{theorem}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus .7pt}
+
+\phantomsection\label{vol:general-laws}\pdfbookmark[0]{Vertex laws and nonsaturated directions}{generalvertex}
+\section{A common theorem for vertex weights}\label{l:law}
+
+Use independent identically distributed nonconstant vertex weights with bounded support. Translate and dilate so the essential endpoints are $0,1$. Write $\nu$ for their law, $f(v)=g(v,1-v)$ for the unit-time shape and
+\[
+              G=\overline{\langle\operatorname{supp}\nu-
+                            \operatorname{supp}\nu\rangle}
+\]
+for the closed additive subgroup generated by weight differences. Thus $G=\R$ or $G=h\Z$ with $1/h$ integral. Indeed, a positive infimum of the positive elements is a generator by closure and division with remainder. With infimum zero the group is dense. Use Lebesgue measure on $\R$ and mass $h$ per point on $h\Z$, denoting either measure by $m_G$. For a translate of $G$ translate the measure too.
+
+\begin{theorem}[Real, lattice and mixed laws]\label{thm:joint}
+Assume one of the following microscopic hypotheses.
+\begin{itemize}
+\item For $G=\R$, assume $\max f<1$ and that some nonzero submeasure $\rho_0\le\nu$ has a bounded convolution density after finitely many convolutions. No density is required of the remainder.
+\item For $G=h\Z$, assume positive mass at each point of $[0,1]\cap G$.
+\end{itemize}
+For every fixed $0<v<1$ with $f(v)<1$ the field in (U1) converges as in (U2). On this open set the shape is locally $C^{2,\delta}$ for some $\delta>0$ on each compact subinterval, with $f''<0$. The variance rate in Theorem U satisfies $0<D<\infty$ and $D\ge d^2$ at $d=f'(v)$. The centered stationary row admits the couplings of Theorem~\ref{thm:directed-window} and Proposition~\ref{prop:dir-slab}.
+\end{theorem}
+
+\paragraph{Examples.}
+A nonzero absolutely continuous component suffices for the convolution hypothesis, by restricting its density to a positive-mass set on which it is bounded. Thus the real case includes
+\[
+             p\delta_a+(1-p)\operatorname{Unif}[0,1],
+                       \qquad 0<p<1,\quad 0\le a<1 .
+\]
+Indeed when $\nu\{1\}=0$, for sufficiently large $\lambda$ and small $\epsilon>0$ we have $2e^{\lambda\epsilon}\E e^{-\lambda(1-\omega)}<1$. A path union bound gives the strict gap. The same test suffices when $\nu\{1\}<1/2$. A positive top atom is also allowed whenever the stated global gap holds. The example in Section~\ref{l:singular} supplies a singular smoothing component. A measure with an atom of mass $p$ retains an atom of mass at least $p^k$ in its $k$-fold convolution. This is why imposing the bounded convolution density on the entire law would miss these mixed examples.
+
+\paragraph{Proof order.}
+The proof starts on page~\pageref{vol:common-lpp}. The same two scale tests, local score estimate and comparison of terminal differences apply to both groups. Sections~\ref{l:hidden} and~\ref{l:bin} explain where their constructions differ. Part N supplies the arguments with ties. Theorems~\ref{thm:conv} and~\ref{thm:finite} give a strictly stronger variance inequality in their respective classes. For mixed laws the field limit needs only $D>0$.
+
+\paragraph{Normalization.}
+The statement is for one direction at a time. Replacing $\omega$ by $a+c\omega$, $c>0$, multiplies both height and centering by $c$ and adds $a(k-l)$ to each, as on page~\pageref{laws:examples}. No uniformity over different weight laws is asserted.
+
+\clearpage\endgroup\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+
 {\sffamily\bfseries\color{ink}\LARGE Order of the argument\par}
 \medskip
 \phantomsection\label{main:definition}
@@ -4721,7 +4739,7 @@ page~\pageref{main:finish}.
 \renewcommand{\runningtitle}{Examples and scope}
 {\sffamily\bfseries\color{ink}\LARGE Which laws are covered?\par}
 \medskip
-The density may jump, diverge at either endpoint or vanish on a set of
+For Theorem U under (B) the density may jump, diverge at either endpoint or vanish on a set of
 positive measure. Full support refers to the support of the law.
 The constants may depend on the full law.
 
@@ -11174,8 +11192,7 @@ continuous geodesic. \hfill$\square$
 
 \section{Bernoulli weights away from saturation}\label{ba:intro}
 
-Here $\U$ denotes the lattice argument of this volume, with its
-original section numbers. Take i.i.d.\ vertex weights with
+Part N proves the two-point theorem and supplies the arguments with ties used in Sections~\ref{l:scale}--\ref{l:bin}. Read N3--N7 for the scale estimates, N9--N13 for the paths and N14--N15 for the comparison and its consequences. Section~\ref{l:local} replaces the point test of N8 in the common proof. Here $\U$ denotes the lattice argument with its original section numbers. Take i.i.d.\ vertex weights with
 $\PP(\omega=1)=\theta=1-\PP(\omega=0)$, $0<\theta<1$.
 Write $f(v)=g(v,1-v)$, $b(d)=\max_u(f(u)-du)$, and set
 \[
@@ -11412,6 +11429,7 @@ Condition on all other data. Each output is a maximum of $a_l+u,b_l+v,c_l$ with 
 Here the boundary is counterclockwise and the coefficients on edges are tangential derivatives. Stokes' formula on each affine polygon cancels all interior edges. By ordering, the Jacobian of $(Q_i,Q_j)$ equals the indicated ancestry event almost everywhere. Thus the finite-depth formula in Section 6 has exactly the above marked measure.
 
 \subsection{Removing the initial boundary of the translation}\label{ba:far}
+\label{n:boundary}
 
 Use only the conclusions up to Section 5 of $\U$ at this point.
 We verify the two inputs of Proposition~\ref{periodic}.
@@ -11577,7 +11595,7 @@ For $k\geq2$ the two insertions of C24 give
 since $\min(p,q)\leq g(\rho,1)/(1+\rho)$. This treats $d^2\le\theta\gap_0^2/2$ by the quadratic identity. Otherwise use \eqref{ba:triangles}. At $k=1$ age zero alone contributes $\theta(1-\theta)$.
 \end{proof}
 
-\section{Power comparisons for the row scales}
+\section{Power comparisons for the row scales}\label{n:scale}
 
 We now use the conclusion of Proposition~\ref{periodic} and the variance identity there, with the contact gap on a compact label interval. Write $Z_k=H_k-H_0-kd$ in the antidiagonal convention. Then $\E Z_k^2\geq ck$ by summation and $\|Z_k\|_4\leq C\sqrt k$ by the preceding maximal bound. Interpolation gives $\E|Z_k|\geq c\sqrt k$.
 
@@ -11700,7 +11718,7 @@ For small fixed $c_0$ the neighborhood at the contact puts $H\psi_p(x_l)\leq A$ 
 \end{equation*}
 This argument stays inside the enlarged label interval even if the shape has a saturated segment elsewhere.
 
-\section{Positive scores at prescribed pairs}
+\section{Positive scores at prescribed pairs}\label{n:positive}
 
 Here is a second use of the discrete distribution bound. We have
 both power bounds before this step. This lets us use only an
@@ -11980,7 +11998,7 @@ two guard rays between successive contacts. The guard segments are
 optimal and disjoint. Replacement creates a confined maximizer
 without any assertion that every maximizing path stays inside.
 
-\section{From intervals to single scores}
+\section{From intervals to single scores}\label{n:point}
 
 Use the time, width and score scales $T,W,A$ of \U, Section 14, with $1\leq A\leq CT$. On cuts $T/R$ to $T$ apart, let $K(i,j)$ be the centered passage score and put
 \begin{equation*}
@@ -12507,7 +12525,7 @@ single tube put them in $|x|<\eps_x/8$. Their first backward meeting
 is in \U~(20.1). This proves the event with the prescribed selection
 rule, uniformly over the initial profiles.
 
-\section{An exact test when paths tie}
+\section{An exact test when paths tie}\label{n:ties}
 
 Always take the rightmost maximizing predecessor. Work in raw heights throughout this section. At terminals $F<G$ report $k=\lceil H_F-H_G\rceil$, using $(k-1,k]$. Use independent uniforms for the two continuous marks in the marked option, keeping the ordinary bits as well. Reveal these auxiliary coordinates with their sites. The source factor is the constant $\theta(1-\theta)$.
 
@@ -13423,8 +13441,483 @@ coupling it suffices that the full and confined \emph{values}
 agree, by the same replacement of excursions between intersections
 used above. Hence none of the four tests of Part T requires
 uniqueness of lattice paths. They give the common field law
-by the identification argument of $\U$. This proves
-Theorem~\ref{ba:main}.\hfill$\square$
+by the identification argument of $\U$. This proves Theorem~\ref{ba:main}.\hfill$\square$
+
+For a general score group we keep the same comparison and replace the distribution test in Section~\ref{n:point} and the terminal test in Section~\ref{n:ties}. The common theorem on page~\pageref{thm:joint} includes Bernoulli weights as its smallest lattice case.
+
+\clearpage\endgroup
+
+\clearpage\begingroup\renewcommand{\runningtitle}{Vertex laws and ties}
+\setcounter{section}{1}\setcounter{secnumdepth}{2}\renewcommand{\thesection}{L\arabic{section}}
+\renewcommand{\theHsection}{vertexlaw.\arabic{section}}
+\renewcommand{\theHequation}{vertexlaw.\arabic{section}.\arabic{equation}}
+\renewcommand{\theHtheorem}{vertexlaw.\arabic{section}.\arabic{theorem}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus .7pt}
+
+\phantomsection\label{vol:common-lpp}\pdfbookmark[0]{One comparison for vertex weights}{vertexall}
+{\sffamily\small\bfseries\color{deep} PART L\quad VERTEX LAST PASSAGE}\par
+{\sffamily\LARGE\bfseries\color{ink} One comparison for real, lattice and mixed laws\par}
+\medskip
+We now prove Theorem~\ref{thm:joint} from page~\pageref{thm:joint}. Use N2--N5 for the initial scales, N6 for positive scores and N7--N14 with the same rightmost rule for both groups. The comparison of Sections~\ref{sec:overlap}--\ref{sec:uniform}, Parts R and C and Corollary~\ref{pol:common} finish the argument. Constants may depend on the fixed law and a compact interior interval of admissible labels.
+\section{Conditional distributions on the score group}\label{l:hidden}
+
+For a finite slab write $X$ for the maximum with additive boundary prices, in raw score units. A pair of lists is compatible if, after absorbing affine centering, each list has differences in $G$. This is automatic on the real line. In the lattice case $X$ then lies on one translate of $G$. Otherwise round the two lists down separately, changing the value by at most $2h$ when only a coarse interval estimate is needed.
+
+\subsection{Adjacent levels on a lattice}\label{l:adjacent}
+For $G=h\Z$ divide scores by $h$ in this subsection. Thus $M=1/h$ and the site probabilities are $p_j=\nu\{jh\}>0$ for $0\le j\le M$. In the next lemma $h$ as a function denotes the test.
+
+Fix $\epsilon=\min_j p_j/4$. At a site draw a label $I$ which is an adjacent pair $\{j,j+1\}$ with probability $2\epsilon$ for each pair, or a singleton with the remaining masses $p_j-\epsilon\deg(j)$, where $\deg(j)$ is the number of adjacent pairs containing $j$. Given a label choose uniformly on the indicated set by a fresh bit. Do this independently at each vertex. Write $T$ for expectation over the bits.
+
+\begin{lemma}\label{lem:negative}
+Let $h$ be a positive function of a finite list of realized weights alone, with ratio at most $K$ under any one-site change. For some $\alpha=\alpha(K,p)>0$,
+\[
+                 \E(Th)^{-\alpha}\leq(\E h^\alpha)^{-1}.
+\]
+The bound is independent of the number of sites.
+\end{lemma}
+\begin{proof}
+Write $\operatorname{Ent} Z=\E[Z\log(Z/\E Z)]$. Set $g=T h^s$ with $0<s\le1$. For $|r|\le 1$ we claim
+\[
+             \operatorname{Ent}_I(g^r)
+     \le C r^2\,\E_I[g^{r-1}\operatorname{Ent}_{\rm bits}(h^s)] .
+\]
+Fix the labels off site $i$ and average $h^s$ over the other bits, obtaining $a_j$ when the value at $i$ is $j$. Divide all $a_j$ by their minimum, using homogeneity. Now $1\le a_j\le K$. At this site $g$ is the average of the $a_j$ on the label. Taylor's inequality on $[1/K,K]$ and the mean value theorem bound $\operatorname{Ent}_{I_i}(g^r)$ by $C_K r^2(\max a_j-\min a_j)^2$. This square is at most $M\sum_{j<M}(a_{j+1}-a_j)^2$. Each squared difference is bounded by $C_K$ times the entropy of $a$ on the corresponding pair, by the second derivative of $x\log x$. Each pair has probability $2\epsilon$ and the factor $g^{r-1}$ is bounded below in the normalized units. Undo the normalization. Tensorize the left side over labels. For fixed labels the sum of the one-bit marginal entropies on the right is bounded by the full conditional entropy. Indeed after normalization these are the relative entropies of the marginals of the tilted bit law, whose sum is at most the joint relative entropy against the product law by the chain rule. This proves the claim.
+
+For $\Phi(s,t)=t^{-1}\log\E_I g^{t/s}$ use continuity at zero. Differentiation gives
+\[
+ \partial_t\Phi=\frac{\operatorname{Ent}_I(g^r)}{t^2\E_I g^r},
+ \qquad
+ \partial_s\Phi=\frac{\E_I[g^{r-1}\operatorname{Ent}_{\rm bits}(h^s)]}{s^2\E_I g^r},
+ \qquad r=t/s .
+\]
+Thus $\partial_t\Phi\le C\partial_s\Phi$ when $|t|\le s$. Integrate along the segment from $(\alpha,\alpha)$ to $(1,-\alpha)$ with $2C\alpha\le1-\alpha$. This gives the assertion.
+\end{proof}
+
+\subsection{Line sums in a square}\label{l:lines}
+For the real case take $\rho_0$ from Theorem~\ref{thm:joint}. Write $k\ge2$ for an order at which $\rho_0^{*k}$ has a bounded density, increasing it if necessary. If $\rho$ is a normalized restriction of $\rho_0$ to a positive-mass interval, then $\rho^{*k}\le C\rho_0^{*k}$, and its density is square integrable by compact support. Plancherel gives $\widehat\rho\in L^{2k}(\R)$.
+
+The key is to expose line sums of a sufficiently large square. We give the joint density argument because separate densities for each line would be insufficient.
+
+\begin{lemma}\label{lem:lines}
+Let $d=4k$. For an array of $d^2$ independent variables of law $\rho$ as above, the vector of its $d$ row sums and its first $d-1$ column sums has a continuous bounded density on $\R^{2d-1}$.
+\end{lemma}
+\begin{proof}
+For frequency coordinates $s_i,t_j$ with $t_d=0$, the characteristic function is $\prod_{i,j}\widehat\rho(s_i+t_j)$. View the factors as edges of the complete bipartite graph. In cyclic indexing, the matchings $j=i+l$ and $j=i+l+1$ together form a single cycle since every two steps move one index by one. Pair the $d$ matchings consecutively, removing one edge of each cycle. This gives $2k$ edge-disjoint spanning trees. On each tree the $2d-1$ forms $s_i+t_j$ are coordinates with Jacobian of absolute value one, by solving outwards from $t_d=0$. The product over that tree lies in $L^{2k}$ by the one-dimensional bound and change of variables. Discard the other factors in absolute value and use H\"older over the $2k$ trees. The full characteristic function is integrable, so Fourier inversion proves the assertion.
+\end{proof}
+
+\subsection{The common conditional estimate}
+
+\begin{lemma}\label{lem:obsjoint}
+For complete path families with the length and volume bounds of C19 there is an observation $I$ such that the conditional CDF of the common-slab maximum is log-concave on its score group for compatible prices. For a maximum with variable endpoints one may use a proxy within a fixed constant, under the size and length conditions of C19. For either logistic tail $H_I(t)=\E[(1+\exp(\pm\lambda(X-t)))^{-1}\mid I]$ of this maximum or proxy, with fixed sufficiently small $\lambda>0$,
+\[
+ \E H_I(t)^{-\alpha}\le C/\PP(\pm(X-t)\le0)
+\]
+for some $\alpha>0$. The sign is the same in both expressions.
+\end{lemma}
+
+\begin{proof}
+
+On $h\Z$ use the adjacent pairs and singletons of Section~\ref{l:adjacent} in lattice units. The conditional CDF assertion follows from N2 and the negative moment follows from Lemma~\ref{lem:negative} since the logistic function has bounded one-site ratios. The conditional expectation in that lemma applies to a function of the realized weights alone. When the graph has early terminals, dummy zero sites suffice.
+
+On $\R$ choose $k\ge2$ for $\rho_0$ and take $d_0=4k$. Restrict $\rho_0$ to a narrow interval centered at some $1-\delta\in(0,1)$ of radius $\min(\delta,1-\delta)/(100d_0)$ and positive mass, then normalize to $\rho$. This is possible since $\rho_0$ is atomless. We have $\rho\le C\nu$ and $\rho^{*k}$ still has bounded density. Apply Lemma~\ref{lem:lines} to the $d_0$ by $d_0$ middle. Its row and column sums, with the last redundant coordinate removed, have a continuous density. In coordinates consisting of the grand mean $u$ and the first $d_0-1$ centered row and column means $a_i,b_j$, minorize by a positive constant on a product box. Under the box law the coordinates are independent uniforms. Complete the two lists of contrasts by zero sums. Restore the true middle entries by conditional sampling and use $u+a_i+b_j$ as the proxy. The entire replacement has bounded likelihood ratio relative to the original product. No lower bound on $\nu$ in gaps of its support was used.
+
+Choose rim and road entries in $[1-\eta,1]$ with $\eta<\delta/(100d_0)$. The proxy entries lie within $5\delta/(100d_0)$ of $1-\delta$ by the bounds on the restricted means. A complete traversal between adjacent sides can be rerouted on the rim. This saves at least the smallest middle deficit minus at most $2d_0+2$ rim deficits. Between opposite sides put all transverse steps on the rim. The route using at least $d_0+1$ middle sites is strictly worse since
+\[
+ (d_0+1)(1-5/(100d_0))>
+ d_0(1+5/(100d_0))+(2d_0+2)/(100d_0).
+\]
+Hence for either array an optimizing traversal through a middle uses a complete row or column with the same sum. Keep the squares off the end layers for an exact slab. At most two partial traversals change a variable-endpoint score by $O(d_0)$. Reveal the contrasts and hide each standardized $u$. The proxy is a maximum of affine functions with nonnegative coefficients bounded by $2d_0$ times the width of the box in $u$, which can be chosen smaller than $1/d_0$.
+
+In the forcing argument of C19 the middle band need not approach one. A road with square spacing $H$ loses at most
+$(2L+1)\eta+C d_0(1+L/H)$ from its possible maximum. A path avoiding all middles gains at most $C H+C d_0 L/H+(2L+1)\sigma$ from the replacement with low band $[0,\sigma]$. Each straight intersection with the road is consecutive and cannot cross a middle. Choose $H$ large compared with $d_0/\epsilon$, $\eta,\sigma$ small compared with $\epsilon$, then $L$ large compared with $H/\epsilon$. As in C19, keep a clearance $4d_0+4$ at ends and bends and enlarge the spatial allowance accordingly. This forces a visit on the raw deficit test, uniformly over the hidden coordinates. All finite restrictions have positive probability by the essential endpoints. The conditional CDF is log-concave by the sublevel argument of C21. The acceptance, resampling, entropy interpolation and logistic estimate of C19--C20 use the preceding bounded changes and the packing estimate in Lemma~\ref{lem:mixpack}. With no top atom one may use the original packing estimate directly.
+\end{proof}
+
+\subsection{A fixed exponential rate in the occupation estimate}
+
+\begin{lemma}\label{lem:mixpack}
+In C19 suppose the local square, rim and low band can be sampled as there,
+with bounded likelihood ratios. For weights in $[0,1]$ allow an atom at
+one provided $f_{\max}=\max_{0\le v\le1}g(v,1-v)<1$. The conditional
+estimate of C19, including exactness on a common slab, still holds.
+\end{lemma}
+
+\begin{proof}
+Put $b=1-f_{\max}$ and take the road parameter $\epsilon<b/4$.
+For fixed ends of a $2L$-step segment the expected maximum counting
+both ends is at most $2L(1-b)+1$ by concatenation. Changing one of
+the $2L+1$ independent layers costs at most one. Bounded differences
+and a union over the $O(L^2)$ possible pairs through a site give deficit
+failure probability at most $Ce^{-c_bL}$. Take the proposal probability
+sufficiently small. As in C20, tile by dyadic squares $Q$ of side
+$s_0\in[L,2L)$, retaining just those meeting the finite path union.
+Let $D$ be the union of the bad squares of C20. With its $q_0$ colors,
+within each color the bad indicators are dominated by independent
+Bernoulli variables of parameter $e^{-c s_0}$ for some fixed $c>0$.
+This holds under the same local factor-two tilts, by conditioning off
+each determining neighborhood. We prove, simultaneously for all the
+path occupations $w$ of C20, outside probability $C_J n^{-J}$,
+\begin{equation}\label{eq:mixpack}
+              \sum_x w_x^2\le C\sum_{x\notin D}w_x^2 .
+\end{equation}
+Here $J>B+2$ is fixed before the construction, with $Cn^B$ the volume
+bound. We can assume $n\ge 2s_0$ by enlarging $C_J$.
+
+Choose $a$ as in the token argument of C20, so
+$32e^{-a/2}<2^{-(B+J+3)}$, and $0<\eta<c/(4a)$.
+Give each flagged square $2m$ tokens, $m=\lfloor\eta s_0\rfloor$.
+For the dominating indicators the initial exponential moment of
+outstanding demand on the event of positive demand is at most
+$e^{-cs_0+2am}\le e^{-cs_0/2}$. Thus the same recursion of C20 gives
+all tokens distinct containing dyadic squares $P$ of sides $s_0$ to
+$n$ within each color, with $\sum_{P\subseteq R}|P|\le2|R|$ in every
+dyadic $R$. These conclusions persist on deleting flags, so apply
+simultaneously to the actual bad squares by a union bound over colors.
+Call the assigned squares slots. At each bad square reserve $m$ slots
+as spares and start one token in each other slot.
+
+Fix $0<\delta<1$ before taking $L$ large. Process slots in increasing
+side order, breaking ties arbitrarily. At an occupied slot $P$ of side
+$s$ keep its token there if $|D\cap7P|\le\delta|7P|$. Otherwise transfer
+the token to an unused spare of side at least $8s$ belonging to a bad
+$Q'\subset7P$. Indeed $7P$ is tiled by bottom squares, so there are
+more than $49\delta m(s/s_0)^2$ candidate spares before exclusions.
+Those of side below $8s$ number at most $2100q_0(s/s_0)^2$.
+Indeed at each dyadic side $s_0\le r\le 4s$ the number of squares
+$R$ with $7R\cap7P\ne\varnothing$ per color is at most
+$(8+7s/r)^2\le(39s/r)^2$.
+Every previous transfer using a candidate arose from a distinct slot
+$R$ of side at most $s$ with $7R\cap7P\ne\varnothing$, giving the
+same count. Take $L$ large so $49\delta m>4200q_0$.
+This argument uses only the slots already assigned up to side $n$.
+Each transfer strictly increases the side, so every token terminates.
+Its original square $Q$ stays inside $3P$ at each slot, since points
+of $3P$ and $7P$ are at sup distance at most $5s$ and the new slot
+contains $Q'$ and has side at least $8s$.
+
+For each of the $m$ final slots of $Q$, every path hitting $Q$ has at
+least $s$ vertices in $7P$ and at most $2s_0$ in $Q$. Hence
+\[
+ \sum_{x\in Q}w_x^2\le 2s_0\,49^2 |P|(\operatorname{avg}_{7P} w)^2 .
+\]
+Write $w_g=w{\bf1}_{D^c}$. The squared average is bounded by
+\[
+ 2(\operatorname{avg}_{7P}w_g)^2+
+ 2\delta^{1/3}(\operatorname{avg}_{7P} w^{3/2})^{4/3}
+\]
+by H\"older. The final slots are a subfamily of the original ones.
+For $r=2,4/3$, summing $|P|(\operatorname{avg}_{7P} u)^r$ over them
+costs at most $2q_0\|\mathcal M u\|_r^r\le Cq_0\|u\|_r^r$ by the
+maximal-square argument of C20. Indeed its truncation bound is
+$|\{\mathcal M u>t\}|\le18t^{-1}\sum_{u>t/2}u$ for $u\ge0$,
+which integrates against $rt^{r-1}dt$ with constant
+$18r2^{r-1}/(r-1)<92$. Averaging over the $m\ge\eta s_0/2$ slots
+and summing over $Q$ gives, with $C_*=4\cdot10^6$,
+\[
+ \sum_{x\in D}w_x^2
+ \le C_*q_0\eta^{-1}
+       \left(\sum_x w_g(x)^2+\delta^{1/3}\sum_x w_x^2\right).
+\]
+Choose $\delta$ with $C_*q_0\delta^{1/3}<\eta/2$, then $L$ large.
+Absorption proves \eqref{eq:mixpack}.
+
+Apply this under the normalized tilt $g^p$ of C20, choosing $\lambda_0$
+after $L$ for the local ratio. On the exceptional event use
+$w_x\le\lambda g$ and the volume bound. The discarded end and reserved
+pieces have total occupation at most $C(L+k)\lambda g$.
+Consequently
+\[
+ \E\!\left[g^{p-2}\sum_x w_x^2\right]
+ \le C\E\!\left[g^{p-2}\sum_x\widetilde w_x^2\right]
+          +C\lambda^2\E g^p .
+\]
+This is the input to the forcing, covariance and entropy interpolation
+in C20. Those steps require only a chosen maximizer, so ties cause
+no change.
+\end{proof}
+
+\section{One scale argument}\label{l:scale}
+Let $H_I$ be the lower logistic CDF of Lemma~\ref{lem:obsjoint}. In the real case it is log-concave by C21. On a lattice sample it on its translated grid. It is the CDF after adding a logistic variable rounded up to grid spacing. Its mass is log-concave by integration over translated intervals. Apply N2 with one extra terminal, first truncating that mass. Linearly interpolate the logarithm between grid points.
+
+\paragraph{Two secants suffice.}
+If an interval $[a,b]$ carries probability $u$, enlarge it by the bounded proxy and rounding errors and by an additional fixed distance at each end. Across the enlarged interval $\E\log H_I$ increases by at least $cu$. Indeed the log increment dominates the increment and the logistic CDF increases by at least a fixed amount on this event. Concavity to the left yields
+\[
+                \PP(X\le a-t)\le C\exp(-cu t/(1+b-a)).
+\]
+In fact at a threshold $z$ the proxy lower tail is at most $C/\E H_I(z)^{-\alpha}\le C e^{\alpha\E\log H_I(z)}$ by Lemma~\ref{lem:obsjoint} and Jensen. Enlarge $C$ for bounded shifts. Truncation gives the free-end estimate.
+
+Next, if $\PP(X\le-2A)\ge c_0>0$, then for $0<\delta<1/8$,
+\[
+                  \PP(|X|\le2\delta A)\le C(\delta+A^{-1}).
+\]
+For large $A$ the inverse moment at the grid point nearest $-A$ bounds $\E|\log H_I|$ there. Take a secant from that point to the left end of the enlarged central interval, of length at least $A/2$. Its slope bounds the next increment per unit length. Use the logistic comparison above. Bounded $A$ costs only a change of constant.
+
+\paragraph{The axis estimates.}
+Use the rightmost maximizing predecessor throughout. This gives the largest maximizing ancestor at every earlier cut by order. Use both weak inequalities at a median and increasing events asserting existence of a qualified path as in N3. Binary disjoint occurrence extends by quantile sampling from independent bits. A fixed finite path can equal a deterministic threshold with positive probability only through atoms at every site, on which the quantile truncations stabilize almost surely. Finite unions, independent thinning and limits of finite restrictions give the tests in N3 and N9. Shift weights by one for the axis comparison so the support lies in $[1,2]$.
+
+For the width test of N2 use $Z=\sum_z{\bf1}_{\{\kappa_z\in E\}}(\omega_z-\E\omega_z)$ over its $m$-row rectangle, for a finite set of columns $E$ and winning suffix terminal $\kappa_z$. Later-layer conditioning and translation give $\E Z^2\le m\#E$. If the maximum $U$ with $\omega_z=a$ lies in $I$ and the winner visits $z$, changing to $b>a$ increases $U$ by $b-a$. In the two-copy covariance with the primitive of $\mathbf 1_{I+[0,1]}$ retain $a\le1-2\epsilon$ and $b\ge1-\epsilon$. The integrand is at least $\epsilon^2$, and the high draw has fixed positive mass. On a visit the suffix terminal agrees with the selected terminal. By the gap and layer concentration, outside exponentially small probability each path from zero of length $m$ has at least $cm$ low sites, taking $\epsilon$ small. Use its first $m$ sites for a longer winner. For a locally nonsaturated lattice label use the following version along the full winning path. In integer units, let the supporting coefficients be $p,q$ and the top weight be $M$. Compactness of the contacts gives $a>0$ such that, at each $u$, either $f(u)\le M-a$ or $pu+q(1-u)\ge M+a$. In the former case layer concentration supplies a linear number of sites below $M$ with exponentially small failure. In the latter the centered score at length $n$ is at most $-an+O(1)$. Such paths cannot furnish a score in $[-4d_m,4d_m]$ for large $m$ unless $d_m$ is already of order $m$, sufficient for the width bound. Here $d_m$ denotes the absolute first moment of the free score as in N2. In the covariance take the high draw equal to $M$ and enlarge the interval by $[0,M]$.
+
+Consequently, for the terminal set in N2 the probability of the score event is bounded by $C(1+|I|)\sqrt{\#E/m}+Ce^{-cm}$ by Cauchy--Schwarz. The extra unit is harmless since $d_m\ge\inf_b\E|\omega-b|>0$. Taking the window of N2 proves $d_m^2 w_m\ge cm$. The initial two disjoint trial sums of N3 have difference of variance comparable to their length and fourth moment at most a constant times the squared length. This gives the required square-root gain for any of the present laws.
+
+\paragraph{Variance and scale comparison.}
+Apply N3, retaining convergence from its shrinking brackets on the real line. Eventual equality is needed only in lattice units. For the N4 translation identity both laws use
+\[
+             K_F(u,v)=F(\min(u,v))(1-F(\max(u,v))).
+\]
+
+With the other data fixed let $\Omega=\mathcal T(Q)\,dQ_j=P_1\,du+P_2\,dv$. Average the repeated weight and its independent copy in the two possible orders. For $a<b$ the difference between the repeated and independent endpoint integrals is, summing the two orders,
+\[
+ \int_a^b[P_1(u,b)-P_1(u,a)]\,du
+ +\int_a^b[P_2(a,v)-P_2(b,v)]\,dv
+ =-\oint_{\partial[a,b]^2}\Omega
+\]
+with counterclockwise orientation. The boundary integrals use tangential derivatives. Apply Stokes' formula on the polygonal pieces of the finite maximum maps, where common tangential derivatives cancel internal edges. Averaging against $d\nu(a)\,d\nu(b)$ on $a<b$ and interchanging integrals gives
+\[
+ -\int_{[0,1]^2} K_F(u,v)
+ \sum_l\partial_l\mathcal T(Q)
+   (\partial_u Q_l\,\partial_v Q_j-\partial_v Q_l\,\partial_u Q_j)\,du\,dv .
+\]
+Indeed the mass of squares covering $(u,v)$ is $K_F=F(\min(u,v))(1-F(\max(u,v)))$. All integrands are bounded for fixed conditional data. This proves the same transport identity by Stieltjes integration.
+
+Atoms affect boundary conventions only on area-null sets. Ties within any affine branch have the same derivatives. Other ties lie on lines. Use N4 for removing the initial boundary and its approximation by nonexceptional thresholds in C24. Inserting one site gives
+\[
+ V(k)-V(k-1)\ge \E(\omega-p)_+^2+\E(\omega-q)_+^2
+                    \qquad(k\ge2)
+\]
+for the two supporting coefficients $p,q$. One is uniformly below one by the contact gap. Thus the variance lower bound is positive. The last no-top-atom estimate of C24 is replaced by the assumed gap or the local contact gap of N1. The fourth moment bound now gives the absolute first moment lower bound of order $\sqrt k$.
+
+Use N5 for $A_m\asymp\sqrt{w_m}$, the low blocks and both powers of scale growth. Its inputs are the preceding lower tail, width, crossing and stationary estimates. Use the second secant estimate above for the short interval in N6. Its list sum, endpoint connections and concatenation give the fixed-pair positive probabilities with no lattice restriction. Thus the change of Gaussian law for upper support in C22 and the lift for $D>d^2$ in Section 7 of U can both be omitted for the conclusions here.
+
+\section{One local estimate with an exceptional mass}\label{l:local}
+Use N7 for the slab estimates and its negative event. In the notation of N8 let $V$ be the maximum with compatible prices, $m_*$ the sum of the two best prices after centering as there, $A$ the raw fluctuation scale, $T$ the block scale and $R$ the window parameter. Translate $m_G$ to the score group of $V$. Write $\epsilon_T$ for an error bounded by $C_bT^{-b}$ for every fixed $b$, with constants depending on fixed windows. In the real case this error is needed even for singleton sets.
+
+\begin{proposition}\label{prop:local}
+For $T\ge C R^P$ and compatible prices the upper bound is
+\[
+              \PP(V\in E)\le C R^P m_G(E)/A+\epsilon_T
+\]
+for every Borel $E$. On the central interval $|V-m_*|\le DA$, at fixed $D,R$ and sufficiently large $T$, one also has
+\[
+ \PP(V\in E)\ge c_{D,R}m_G(E)/A,\qquad
+ \PP(V\in E,\mathcal A)\le C_{D,R}\PP(\mathcal A)^{1/2}m_G(E)/A+\epsilon_T
+\]
+for $E$ inside that interval and any event $\mathcal A$ on either half. For arbitrary prices an interval of length $s$ costs at most $C R^P(s+h)/A+\epsilon_T$, putting $h=0$ on $\R$.
+\end{proposition}
+\begin{proof}
+Use the exact conditional CDF $F_I$ of $Y=(V-m_*)/A$. On a lattice interpolate $\log F_I$ linearly between successive positive values, using zero CDF below the least value. For upper bounds take whole grid increments, and for lower bounds the same increments at central points. Enlarge the tested central region by one in normalized units to absorb the adjacent grid point.
+
+For integers $0\le j\le T^\gamma$ use the lower logistic test at $m_*-A(j+5/2)$, denoting it by $H_j$. The low test of N7 with $R+3+j$ and Lemma~\ref{lem:obsjoint} give
+\[
+       \E H_j^{-\alpha}\le C e^{C(1+R+j)^{P_0}},\qquad
+       H_j\le F_I(-j-2)+e^{-cA}.
+\]
+Choose $\gamma$ small and $P$ large using $A\ge c T^{1/4}$ so the power in the first exponent is $o(A)$. Grid thresholds here may use the actual step CDF. On $H_j>2e^{-cA}$ take the log secant from $-j-2$ toward $[-j-1,-j]$. In that band the CDF derivative, or the increment divided by mesh $h/A$, is at most
+\[
+                     C F_I(-j)\log(2/H_j)
+\]
+using a preceding distance at least $1/2$. For nonnegative arguments use $j=0$ and replace the first factor by one. Integrating the inverse-moment tail bounds $\|\log(2/H_j)\|_2$ by $C(1+R+j)^{P_0}+C$. Apply Cauchy--Schwarz with $\E F_I(-j)^2\le\PP(Y\le-j)$ and the fixed-pair stretched exponential bound of N7. This gives the claimed density bound on the good observations. Discard all complementary observations together and $Y<-\lfloor T^\gamma\rfloor$. Their combined probability is at most $C\exp(-cT^\xi)$ for some $\xi>0$, uniformly in the indicated range. This is one error for arbitrary Borel sets. No layer with a one-site density was reserved.
+
+For the lower estimate the same argument at $-D-2$ gives a fixed positive conditional CDF there except on an arbitrarily small fixed fraction of observations. By N6 and the upper piece bound the interval $(D+1,L]$ carries a fixed positive probability for large fixed $L$. On an intersection of positive observation probability, its conditional mass and the preceding CDF both exceed fixed positive constants. A log secant toward $L$ bounds the derivative below on the central interval. For a grid point $x$ use
+\[
+ F_I(x)-F_I(x-h/A)\ge F_I(x-h/A)
+                  \bigl(\log F_I(x)-\log F_I(x-h/A)\bigr).
+\]
+Integration gives the lower claim with no error. For the unconditional lattice upper bound absorb the error into the smallest nonempty grid mass.
+
+For the half test bin the middle station as in Section~\ref{sec:density}. With either half fixed use the upper bound on the other, with parameter $C(R+|l|+1)$ at bin $l$. Keep $|l|\le T^\zeta$ for sufficiently small fixed $\zeta>0$. The sum of exceptional masses remains smaller than every inverse power. For a central score in a distant bin, one of the two half-piece multipliers must exceed $c_R|l|$. Apply the same conditional bound to those half events and take the minimum with the bound using $\mathcal A$. On the principal terms use the geometric mean, summable by the stretched exponential tail. Bins beyond the cutoff cost a stretched exponential by the same multipliers alone. The usual small-window oscillation test therefore loses only an arbitrarily small fixed fraction of the lower coefficient plus $\epsilon_T$. Rounding gives the arbitrary-price assertion.
+\end{proof}
+
+\section{Comparing two terminal differences}\label{l:bin}
+\subsection{Binning and ties}
+Use the independent raw weights throughout. Attach two independent uniforms to each possible source, revealing them with that site. In the displaced option put the two uniforms $u,v$ in the adjacent children and weight success by $K_F(u,v)$. This is exactly the area measure for every law. If several sources are possible, use a sum of single-source tests on this common space. Every weight factor is at most one. The raw difference on successful descent is $u-v+c$ with fixed $c$ given the remaining data, so a source bin of width $s$ costs at most $s$ before summing over candidates. This step requires no density of an ordinary site.
+
+Write $\Delta$ for the terminal difference and $D(l)$ for the difference of the two continuation values from $l$ on the upper cut, omitting that cut's weight. At distinct selected upper stations $l_F<l_G$ the rightmost convention gives
+\[
+                       D(l_G)<\Delta\le D(l_F).
+\]
+The function $D$ is nonincreasing on the common finite range by crossing. Report the bin $(z-s,z]$ containing $\Delta$, with $z\in s\Z$. On the lattice take $s=h$. Then $D(l_F)\ge z$ and $D(l_G)\le z-s$, including at ties. On $\R$ take $s=n^{-P_*}$ with $P_*$ large. We prove the same bracket on the passing levels up to an error smaller than the required inverse power of the terminal separation $n$.
+
+\begin{lemma}\label{lem:marginmix}
+For the real law of Theorem~\ref{thm:joint}, on levels with the selected upper stations in the compact arm windows in Section~\ref{sec:boundary}, the loss for this bracket under the original and marked measures together is at most
+\[
+                       C n^C (s+\epsilon_{T_i})
+\]
+at a level of scale $T_i$. The polynomial exponent is independent of $P_*$. Only levels $T_i\ge n^{\zeta_0}$ for fixed $\zeta_0>0$ are used.
+\end{lemma}
+\begin{proof}
+Fix the candidate center and the two upper stations before testing selection. Consider the ordinary slab from the center layer (uncounted) to the upper cut. At a marked center the two children are on the uncounted layer. At an ordinary meeting the two arms leave the common vertex there. The selected left segment is an optimizer between its ends. Its endpoints are in bounded moving windows and its duration is comparable to $T_i$, by the cell definition and the arm window. Use the exact C19 observation for this fixed pair on this slab, with the entire squares strictly between the cuts. Its restored array has exactly the required product law.
+
+Except on a set of probability $\epsilon_{T_i}$, \emph{every} optimizer for these ends hits an active middle. To see this use the good observations and the score range in Proposition~\ref{prop:local} for that pair. At every realized normalized score $y$ in that range the conditional CDF is positive strictly below $y$, by $F_I(-j-2)>0$ in its band, or by the $j=0$ bound for $y\ge0$. If an optimizing path avoided all active middles, its score would remain fixed under all hidden uniforms. The maximum could never fall below this score, a contradiction. This argument applies to the true array since all complete middle line sums agree exactly.
+
+Before averaging over the observations, expose the proposals, acceptances and restored entries outside one candidate active middle. Do not condition on any restored entries of this middle. On the redraw space leave all its independent box coordinates, including the contrasts, random. No conditioning on a good observation or on a selected optimizer is made. Hold fixed the ordinary initial profile, auxiliary source coordinates and all other squares. By the traversal rule each terminal score is a maximum of finitely many offers of the form
+\[
+             c,\qquad c_i+d_0(u+a_i),\qquad
+                          c'_j+d_0(u+b_j).
+\]
+Here $u$ denotes the grand mean of this square, and the constants are the optimized exterior scores for each traversal type. These expressions apply even when the terminal optimization starts earlier than the test slab. The number of types depends only on $d_0$. The continuations $D(l_F),D(l_G)$ depend on later layers only.
+
+On the event under test the two arms are disjoint in the open slab, since the common rightmost rule would merge them at an intersection. If just one uses the middle, their offer difference has nonzero coefficient in $u$. If both use it, they use different parallel lines, since a row and a column intersect. Their difference then has a nonzero coefficient in one of the independent contrasts, including when a last contrast is minus the sum of the others. For each pair of such offers the probability of lying within $s$ of either continuation boundary is at most $Cs$ by integrating that coordinate over its fixed interval. This bound survives dropping all selection conditions. Sum over the finitely many types, polynomially many candidate squares, centers, upper stations and possible marks. Add the preceding failure mass. This proves the claim. The argument is applied to the actual draw before forming a history, exactly where strict bracketing is used. Failed compact arm windows already count among the losses of levels in Section 23 of U.
+\end{proof}
+
+Choose $P_*$ after the polynomial counts. The arm window is required only for the old passing witness. As in Section 24, positivity of the history integral with this witness condition is sufficient for subsequent deterministic uses. There is no need to divide the error in Lemma~\ref{lem:marginmix} by a bin probability.
+
+\subsection{One threshold equation}
+Use N9--N13 for crossings, the common prefix and the two forced routes. For clarity, crossing a calibrated ray twice permits replacement between intersections with unchanged score. For a kernel equality one needs a confined optimizer. Where a mesh test requires all optimizers, use the calibrated-path bound after splicing any maximizing segment as in N11. In each final additive rectangle with entries $a_i+b_j$, the largest maximizing entrance for given incoming heights is independent of the exit. If both terminals use the same side they have already merged above the candidate cell and cannot give the required center. These facts hold even with ties.
+
+On opposite sides let $m=H_L-H_R$ be the raw difference at the two reference exits and $C_{sY}$ the subsequent offers from side $s$ to terminal $Y$. The bracket and the ordered forced exits imply
+\[
+       C_{LF}-C_{LG}\ge z,\qquad C_{RF}-C_{RG}\le z-s .
+\]
+In these formulas the width $s$ is as above. Thus, together with the reference center test, the exact condition for the selected sides and the bin is
+\begin{equation}\label{eq:commonbin}
+            q-s<m\le q,\qquad q=z-C_{LF}+C_{RG}.
+\end{equation}
+Indeed $F$ strictly prefers the left side and $G$ weakly prefers the right, which wins a tie. The reverse implication follows by subtraction. Even when $m$ contains real auxiliary marks, the interval of allowed $q$ is $[m,m+s)$. It has measure $s$ for Lebesgue measure and for the grid of step $s=h$, since the latter interval contains exactly one grid point. After subtracting the common plane correction and dividing by $A_i$, this gives exactly $s/A_i$ in either case. Relative exit prices on the lattice belong to the grid by additivity. The same translated grid is used for histories identified by translation.
+
+\subsection{Why a small exceptional mass is harmless}
+We specify the remaining measure changes to the arguments in Sections~\ref{sec:density}--\ref{sec:uniform} and N9--N14.
+\begin{enumerate}
+\item In the tube estimate of Section 15, use its successive dyadic trials only up to $i=\lfloor\zeta\log_2 T\rfloor$, with $\zeta$ small. The full-slab estimate of Proposition~\ref{prop:local} applies with parameter $C2^i$. The preceding failure uses disjoint layers and has probability at most $C_l2^{-li}$ for any fixed $l$, so the polynomial factors are summable. With no success use just the last failure and choose $l$ arbitrarily large. In particular the ordinary occupation bound costs $C s/A_i+\epsilon_{T_i}$. In the lattice case use the compatible offers of N12. The limiting density argument for additive rectangles tests fixed intervals first, so the exceptional mass vanishes there.
+\item In the connection prescriptions use the half tests of Proposition~\ref{prop:local}. For a fixed normalized interval in a preliminary trial, conditioning changes a half-event probability $p$ to at most $C\sqrt p+\epsilon_T$ by the lower bound. For the lattice singleton divide by its mass at least $ch/A$. This also costs only a fixed polynomial on the error. Two successive conditionings take at most two square roots. In the final trial keep an arbitrary Borel target instead of normalizing by its probability. The lower bound for that target loses at most $C\sqrt p$ times its reference measure and an additive $\epsilon_T$ when imposing a half test of failure probability $p$. This is the multiplicative form of the half test, obtained before division. For a preceding independent conditioned draw, first apply this bound given that draw, then average the failure term by Jensen and the preceding half test. Window oscillation, prescribed routes and exterior failures in Sections 19--20 are treated in this order. The last target can depend on the first draw, but for thresholds in a fixed Borel set the target is its reflected translate, of fixed reference measure. One can instead run the normalized proof for sets of reference measure at least $T_i^{-b}$, choosing the error power greater than $2b+10$ before bounding conditional failures. For smaller sets the desired lower bound with additive $O(T_i^{-b})$ follows from nonnegativity. The finitely many connections have lengths comparable to $T_i$ with constants fixed before $n$. Consequently the restricted suffix law $\mu_j$ of the normalized threshold, for each passing visible prefix in Section 28, satisfies
+\[
+                     \mu_j(E)\ge c_* m_i(E)-\epsilon_{T_i}
+                       \qquad(E\subset I\text{ Borel}).
+\]
+Here $m_i$ is Lebesgue measure or the common translated counting measure of mass $h/A_i$ on the normalized grid. The interval $I$ is the common interval of that section. The arbitrary-set assertion matters for taking a common part.
+\item For two histories and each visible prefix replace $m_i|_I$ by
+\[
+           \lambda=(m_i|_I)\wedge(\mu_1/c_*)\wedge(\mu_2/c_*).
+\]
+Take pointwise minimum of densities relative to the sum of the measures. These kernels can be chosen measurably, for instance by derivatives along refining finite partitions. By the positive part formula for a signed measure,
+\[
+               (m_i|_I-\lambda)(I)\le 2\epsilon_{T_i}/c_*.
+\]
+Both restricted laws now dominate $c_*\lambda$ exactly. In the product calculation of Section 29 recombine the hidden prefix before summing over descendants. On the ordinary success event the selected child contributes at least $s/A_i-2\epsilon_{T_i}/c_*$ by \eqref{eq:commonbin}. This gives the same positive reference lower bound with its constant halved for large $n$. For the single-history test omit the other measure. This argument does not assume that an interval bound alone gives a common density.
+\end{enumerate}
+
+At both principal and fine levels the smallest $T_i$ is a fixed positive power of $n$ and $s/A_i$ is at least an inverse power. Fix the principal constants and the margin exponent first. Choose the error powers last. Every polynomial sum of the preceding exceptional masses, even after the indicated square roots, is negligible relative to the required bin bound. The comparison, stopping argument and vector estimate therefore have the original power form, adjusting the positive exponents if necessary. The weight in the mixed experiment is the bounded common factor $K_F$ at its two hidden marks, retained identically in both histories.
+
+Finally the comparison gives $D=d^2+2\lim q_k$ from the marked mass $q_k$. The insertion bound already gives $D>0$. The coefficient in the row calculation in Part R is $\lim q_k+d^2/2=D/2$, so strict positivity of $\lim q_k$ is unnecessary. Part C and Corollary P7.1 give the shape and field conclusions. The vector estimate and stationary moments supply the inputs of Theorem~\ref{thm:directed-window} and Proposition~\ref{prop:dir-slab}. These results are proved in Part W using only the row and field assertions established here. This proves the remaining implication for Theorem~\ref{thm:joint}.\hfill$\square$
+
+\paragraph{Scope.}
+This argument has two local constructions and one subsequent probability comparison. It does not give the real-law theorem when no convolution of any nonzero submeasure has a density, for example a purely atomic law on $\{0,1,\sqrt2\}$ before normalization. Nor does it treat arbitrary missing lattice levels or localized nonsaturated directions of real laws with a saturated region. Each of these requires additional input.
+
+\section{When the variance rate exceeds the squared slope}\label{l:variance}
+The common argument proves $D>0$ and $D\ge d^2$. We give two extra tests for strict inequality. Neither is used in the proof of Theorem~\ref{thm:joint}.
+
+\subsection{A bounded convolution density for the full law}\label{sec:conv}
+
+\begin{theorem}\label{thm:conv}
+In Theorem U replace the single-site assumption (B) by
+\begin{equation}\label{eq:convclass}
+ \operatorname{supp}\nu=[0,1],\qquad
+             \nu^{*k}\le C\,dx\quad\text{for some integer }k\ge 2 .
+\end{equation}
+The conclusions at all interior velocities, including the field limit and the stationary estimates used below, are unchanged. The result also applies after a nondegenerate increasing affine change of score units.
+\end{theorem}
+
+This is a strict enlargement. The convolution inequality in Section~\ref{sec:density} gives \eqref{eq:convclass} for every law in (B). A purely singular example is constructed below. First observe that for every interval $I$,
+\begin{equation}\label{eq:holderlaw}
+     \nu(I)^k\le \nu^{*k}(kI)\le C k |I|.
+\end{equation}
+In particular the law is atomless and $F$ is continuous and strictly increasing on $[0,1]$. Moreover every normalized restriction $\rho=\nu(\,\cdot\,\cap I)/\nu(I)$ to an interval of positive mass has its $k$-fold convolution bounded by a constant depending on $I$. That convolution is compactly supported, so Plancherel gives $\widehat\rho\in L^{2k}(\R)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:conv}]
+Since $\nu$ is atomless the global gap follows as in Section~\ref{l:law}. Thus Theorem~\ref{thm:joint} gives the field, curvature and stationary estimates. For strict variance excess use the lift in Section~\ref{sec:lift}. The two-copy width estimate, the boundary formula and the conditional box construction were proved in Sections~\ref{l:hidden}--\ref{l:scale}. Full support makes $F^{-1}$ continuous on $[0,1]$. Ranks $F(\omega)$ are uniform by continuity of $F$. The conditional density in the increasing tube construction is relative to $\nu$.
+
+By Fubini, $\nu*({\bf1}_{[0,B]}\,dx)$ has density $g_B(w)=F(w)-F(w-B)$, with $F$ extended by its constant tails. The rank proof uses $\theta=1/k$ by \eqref{eq:holderlaw}, and uniform continuity of $F^{-1}$ follows from full support. All translations there act on Lebesgue coordinates, namely ordinary ranks and boosted values. Therefore \eqref{eq:logmass} holds and the constant-test comparison of Section~\ref{sec:criterion} proves $D>d^2$.
+
+\paragraph{Exact density bounds in this case.}
+In the argument of C22 reserve $k$ layers. For any fixed segment their $k$ weights have a sum of bounded density by \eqref{eq:convclass}. Conditional on the other layers a union bound over the possible segments gives \eqref{eq:crude}. This replaces the exceptional mass of Proposition~\ref{prop:local} by the exact upper bound, via the good and bad observations in C22. For the lower bound use the positive scores of N6 and the lower secant in Section~\ref{l:local}.
+
+For the margin test at the later ordinary top station choose $\ell=n^{-P_*}$ with $P_*/k>10+20(K_0+5)$. Given the other weights, before any selection, a failed strict margin places that site's value in one of two intervals of length $2\ell$. By \eqref{eq:holderlaw} the probability is at most $2(2Ck\ell)^{1/k}$. This pays for the union over cells, times, candidates and levels. It gives a shorter alternative to Lemma~\ref{lem:marginmix} for these laws.
+\end{proof}
+
+\subsection{A purely singular example}\label{l:singular}
+Let $\rho$ be the law of $X=\sum_{i\ge1}5^{-i}\varepsilon_i$ for independent fair bits $\varepsilon_i$. Write $\phi(t)=\E e^{itX}$. We show that for almost every $a\in[1,2]$ the law of $X+aX'$ for an independent copy $X'$ has a continuous bounded fourth convolution density, although the law itself is singular.
+
+The sum of two independent copies of $X$ has base-five digits with probabilities $1/4,1/2,1/4$. For independent such sums $U,V$, matching the first $n$ digits has probability $(3/8)^n$. A first disagreement at $j$ gives $|U-V|\ge5^{-j}/2$ by summing the remaining powers. It follows that
+\[
+ \PP(|U-V|\le h)\le C h^\beta,\qquad
+                  \beta=\log(8/3)/\log 5>1/2 .
+\]
+By the Gaussian Fourier integral and subdivision according to $R|U-V|$ in unit intervals,
+\[
+ \int_{-R}^R|\phi(t)|^4\,dt
+ \le e^{1/2}\int_{\R}e^{-t^2/(2R^2)}|\phi(t)|^4\,dt
+ = C R\,\E e^{-R^2(U-V)^2/2}\le C'R^{1-\beta}.
+\]
+For $R\ge1$ the integral of $|\phi(at)|^4$ in $1\le a\le2$ is therefore at most $C R^{-\beta}$ on $R\le|t|\le2R$. Thus
+\[
+    \int_1^2\int_{R\le|t|\le2R}|\phi(t)\phi(at)|^4\,dt\,da
+                    \le C R^{1-2\beta}.
+\]
+Summing dyadically proves the claim by Fourier inversion. Singularity follows because $4^n$ intervals of length at most $5^{-n}$ cover the support for every $n$.
+
+Fix such an $a$. For every $l\ge1$ mix equally the copies of $X+aX'$ scaled by $2^{-l}$ and translated to the left endpoints of all level-$l$ dyadic cells of $[0,1]$. Give this mixture total mass $2^{-l}$. The resulting probability measure has full support and is carried by a null set, a countable union of the scaled supports. The $L^4$ norm of its Fourier transform is bounded by
+$\|\phi(\cdot)\phi(a\,\cdot)\|_4\sum_{l\ge1}2^{-l}2^{l/4}<\infty$.
+It satisfies \eqref{eq:convclass} with $k=4$.
+
+\subsection{The lattice variance test}\label{sec:lattice}
+Return to integer units, so the upper endpoint is the positive integer $M$. Constants may diverge as an interior mass goes to zero.
+
+\begin{theorem}\label{thm:finite}
+Take independent vertex weights with $\PP(\omega=j)=p_j>0$ for all $j=0,\ldots,M$ and no other values. The conclusions of Theorem~\ref{ba:main} hold in integer units with
+\[
+ \mathcal V=\{0<v<1:f(v)<M\},\qquad D(d)>d^2,\qquad D(d)\geq d^2+|d| .
+\]
+In particular there is local $C^{2,\delta}$ regularity with $f''<0$ on $\mathcal V$, and the four-parameter field has the limit (U2) at each fixed $v\in\mathcal V$. For weights $a+h\omega$, $h>0$, the last variance inequality in physical units is $D(d)\ge d^2+h|d|$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+
+Apply Theorem~\ref{thm:joint} after dividing the weights by $M$. The cone description in N1 applies after that normalization. For the extra variance bound work with the unscaled weights.
+
+In N4 order the two endpoint samples $a<b$ in the repeated-coordinate minus independent-coordinate expectation. The horizontal contribution is
+$p_a p_b\int_a^b(P_1(u,b)-P_1(u,a))\,du$ with the reversed vertical counterpart. Thus the two-coordinate area has density
+\[
+ K(u,v)=\sum_{0\le a<b\le M}p_a p_b\,
+             \mathbf 1_{\{a<u,v<b\}}\qquad (0<u,v<M).
+\]
+Each open unit square has constant density. Split each along the diagonal of its fractional coordinates. The order of the affine offers is fixed in each triangle because all unmarked raw differences are integers. The fractional part of the marked difference on success is that of $u-v$. Consequently the sine test of N4 gives the same identity $2(b_k-a_k)=d$ for the two total triangle masses, now classified by fractional parts. At age zero the total is $\Var\omega$. The insertion lower bound for the variance increment is at least $p_M[(M-p)_+^2+(M-q)_+^2]$ for $k\ge2$. This gives the same positive lower mass on compact label sets.
+
+Indeed $V(k)-V(k-1)=d^2+2q_k$, the two triangle masses sum to $q_k$ and $q_k\ge |d|/2$ by their difference. Near zero slope the insertion lower bound gives strict positive excess above $d^2$ uniformly. Away from zero the linear bound suffices. Passing to the limiting increment gives the two stated inequalities. The affine scaling follows from fixed path length.
+\end{proof}
+
+\paragraph{Exact point tests.}
+Here are useful direct versions of the two local estimates for this lattice. Work in integer units with the labels of Section~\ref{l:adjacent}.
+
+For a finite slab with integral prices write $X$ for the maximum. Given the labels its distribution function $F_I$ is log-concave on $\Z$ by the layer induction in N2. The same is true of
+\[
+ H_I(k)=T(1+\exp(X-k))^{-1}.
+\]
+Indeed this is the distribution function of $X+\lceil L\rceil$ at integer $k$, with $L$ an independent standard logistic variable. Its rounded mass is log-concave, as follows by integrating the log-concave density over translates of a unit interval. Use the extra variable at a last vertex, or truncate its law and pass to the limit. A path uses a vertex at most once, so Lemma~\ref{lem:negative} applies to either logistic tail with $K=e^M$. In particular
+\begin{equation}\label{eq:obs}
+ \E H_I(k)^{-\alpha}\leq 2^\alpha/\PP(X\le k),\qquad
+ \PP(X\le k)\leq 2^\alpha\exp(\alpha\E\log H_I(k)).
+\end{equation}
+The second bound follows by Jensen. The same bounds hold for the opposite logistic tail with $X\ge k$.
+
+For $A\ge1$ take $l=\lceil A\rceil$. At a lattice value $k$, the increment of the logistic function at $X=k$ is a fixed positive number, so
+\begin{equation}\label{eq:mass-upper}
+ \PP(X=k)\leq C\E[H_I(k)-H_I(k-1)]
+ \leq \frac C{l}\|H_I(k)\|_2\|\log H_I(k-l)\|_2 .
+\end{equation}
+The second factor is at most $C(1+|\log \PP(X\le k-l)|)$ by integrating \eqref{eq:obs}. The first is at most one. If $k\le m_*-jA$ with $j\ge1$, its square is at most $\PP(X\le m_*-jA/2)+e^{-jA/2}$. Thus the lower-event and fixed-pair bounds of N7 give the global unit-interval upper estimate of N8, including its polynomial dependence on the window parameter. Indeed where the lower event applies, the stretched exponential in $j/R^P$ absorbs the polynomial in $j+R$. Outside that range the fixed-pair tail alone beats $1/A$ after increasing the power required of $T$ relative to $R$, and for smaller $T$ the trivial bound suffices. In N6 only the first factor bounded by one is needed, with a fixed positive lower-event probability.
+
+For a central compatible $k$ suppose $\PP(X\le k-2l)$ and $\PP(X\ge k+2l)$ are at least $c>0$. By \eqref{eq:obs} at these two thresholds, on a set of labels of probability at least $3/4$ both respective conditional logistic probabilities exceed a fixed $\tau>0$. For large $A$ this gives $F_I(k-1)\ge\tau/2$ and $1-F_I(k)\ge\tau/2$. By the uniform upper tail about the center choose a fixed $C_0$ such that on a set of probability at least $3/4$ one has $1-F_I(k+\lceil C_0 A\rceil)\le\tau/4$. Their intersection has probability at least $1/2$. There the next $\lceil C_0 A\rceil$ sites have total mass at least $\tau/4$. The decreasing increments of $\log F_I$ now give
+\[
+ F_I(k)-F_I(k-1)\ge
+ F_I(k-1)\frac{\log F_I(k+\lceil C_0 A\rceil)-\log F_I(k)}{\lceil C_0 A\rceil}
+ \ge c'/A .
+\]
+Average over labels. This argument uses only the upper event proved in N6 and the lower event and tail bounds of N7. The half-slab and tube estimates of N8 condition on the original independent sites in the other region. They apply the averaged bound just proved, with the resulting prices fixed. One must not condition all the subsequent geometric tests on the labels.
+
+For the disjoint occurrence arguments in N3 and N9 there is a separate product representation. At each site independently activate level $j=1,\ldots,M$ with probability $p_j/(p_0+\cdots+p_j)$, using independent bits. The maximum of the activated levels and zero has the desired law by telescoping. This map is increasing, and witnesses on disjoint site sets lift to witnesses on disjoint bit sets. Decreasing tests follow by reversing the bits. Use this representation only for disjoint occurrence.
+
+The two auxiliary marks in integer units are uniform on $(0,M)^2$ with factor $M^2 K$. This is bounded and shared when the interior is shared. A marked step costs at most $M$ plus the largest adjacent jump on its cone. After fixing both marked values, the ceiling in N11 still chooses just one integer by \eqref{eq:commonbin}. The step of a physical lattice is restored by the same change of units.
+
+\paragraph{A gap in the support.}
+For a uniform weight on $\{0,1,3\}$ the one-site CDF satisfies $F(2)^2=4/9<2/3=F(1)F(3)$. The adjacent-pair argument cannot connect the two components $\{0,1\}$ and $\{3\}$. A function taking different constant values on these two components has zero conditional entropy on every allowed adjacent pair and positive entropy on the label space. Thus the argument of Lemma~\ref{lem:negative} needs another input for this law. This obstruction does not rule out a field limit.
 
 \clearpage\endgroup
 
@@ -14882,8 +15375,8 @@ We now verify the integrated estimate directly.
 
 For the pinned row $X$ of Lemma~\ref{bgr:steady} put
 $Y_R(x)=R^{-1/2}X(Rx)$ for real $R>0$. We use the point source estimates
-in Sections~\ref{jmic:sec:8}--\ref{jmic:sec:12}
-and~\ref{jmic:sec:14}--\ref{jmic:sec:16}. The auxiliary bounds for
+in Sections~\hyperref[jmic:sec:8]{J8}--\hyperref[jmic:sec:12]{J12}
+and~\hyperref[jmic:sec:14]{J14}--\hyperref[jmic:sec:16]{J16}. The auxiliary bounds for
 those sections are proved below in the order in which they are needed.
 In particular no construction of a stationary solution from infinite
 geodesics is required.
@@ -14996,7 +15489,7 @@ For every sufficiently large real $t$,
  \E |K_t(0,B_t)-K_t(0,0)|\geq c\widehat q_t,\qquad
  gt-\E P_t\geq c\widehat q_t .
 \end{equation*}
-The second inequality supplies the use of J7.7 in Section~\ref{jmic:sec:8}.
+The second inequality supplies the use of J7.7 in Section~\hyperref[jmic:sec:8]{J8}.
 \end{lemma}
 \begin{proof}
 In units $\widehat q_t$, the centered point score has variance
@@ -15151,11 +15644,11 @@ For each application of the estimates just proved the order of
 dependence is as follows. Section~\ref{cb:aux} and
 Lemma~\ref{cb:deficit} use only the finite action estimates of
 Sections~\ref{bgr:start}--\ref{bgr:pressure} and the elementary
-properties of Section~\ref{jmic:sec:4}. With those estimates,
-Sections~\ref{jmic:sec:8}--\ref{jmic:sec:12} through Lemma~J12.2
+properties of Section~\hyperref[jmic:sec:4]{J4}. With those estimates,
+Sections~\hyperref[jmic:sec:8]{J8}--\hyperref[jmic:sec:12]{J12} through Lemma~J12.2
 give Proposition~\ref{cb:exponents}. This proposition and
 Lemma~\ref{cb:mesh} supply the scale and compactness estimates in
-Sections~\ref{jmic:sec:14}--\ref{jmic:sec:16}.
+Sections~\hyperref[jmic:sec:14]{J14}--\hyperref[jmic:sec:16]{J16}.
 
 \subsection{The marked expectation on an interval of gaps}
 
@@ -15387,7 +15880,10 @@ now gives the field convergence. The constants satisfy
 $\beta^2/(2\alpha)=1$ for the kinetic cost and
 $D\beta/\alpha^2=2$ for the pinned Brownian variance.
 \end{proof}
+
+For a coupling of this row with a single Brownian motion on all windows, see Proposition~\ref{prop:poisson-one}. Proposition~\ref{prop:density-one} gives the almost sure statement with exceptional scales.
 \clearpage\endgroup
+
 \clearpage\begingroup\renewcommand{\runningtitle}{Positive temperature}
 \setcounter{section}{0}\setcounter{secnumdepth}{2}\renewcommand{\thesection}{P\arabic{section}}
 \renewcommand{\theHsection}{polymer.\arabic{section}}
@@ -15395,6 +15891,15 @@ $D\beta/\alpha^2=2$ for the pinned Brownian variance.
 \renewcommand{\theHtheorem}{polymer.\arabic{section}.\arabic{theorem}}
 \phantomsection\label{vol:polymer}\pdfbookmark[0]{Positive temperature}{polymerhead}
 \section{Equilibrium at positive temperature}\label{pol:stationary}
+
+The stationary test proved in Theorem~\ref{pp:bounded} yields both
+the pressure regularity of Theorem~\ref{pol:cal} and the field limit
+of Corollary~\ref{pp:field}. We first prove these results for bounded
+energies. Section~\ref{sec:poly-law} extends the argument to energies
+bounded below with a shifted submultiplicative survival function.
+It gives the replacements for each estimate using an upper bound
+on the energy. The path convention and the normalization are common
+to both proofs.
 
 Here energies are in units of the temperature. After subtracting
 a deterministic constant per step, we assume that the independent
@@ -15432,6 +15937,11 @@ monotonicity gives uniform convergence on the whole time slice as in
 \eqref{eq:sublinear}. The lower bound puts all contacts in the interior
 and gives $p,q>\bar\eta$. In particular
 $q=\sup_{x\ge0}(g(x,1)-px)$ and the symmetric formula holds for $p$.
+
+For the extension in Theorem~\ref{thm:poly-law}, the shift in
+the gamma comparison is $a$ from \eqref{eq:nbu} in place of $M$.
+The proof of the sign of \eqref{pol:kernel} in that case is in
+Section~\ref{pol:unbounded-rows}.
 
 \begin{theorem}\label{pol:gamma}
 For each real $m$ there is a unique jointly stationary law of the
@@ -15702,6 +16212,10 @@ example with $a=20$. Small $T$ are covered by changing constants.
 The temporal estimate also holds in each fixed finite norm with a
 norm-dependent constant, by \eqref{pol:tail} and Cauchy--Schwarz
 on the exceptional set.
+
+The projection below uses the bounded range of a single energy.
+For a law as in Theorem~\ref{thm:poly-law}, \eqref{eq:proj} gives
+the same lower bound after summing over the strip.
 
 For the lower bound let $\Lambda$ be the deterministic strip of this
 theorem on the departure layers $0,\ldots,T-1$ with $D=4$ and put
@@ -16177,6 +16691,10 @@ or an infinite-volume stationary distribution in the test.
 Here we give a consequence of \eqref{pol:test} which removes a
 separate calibration hypothesis when the stationary estimate holds
 on a slope interval.
+
+For energies satisfying \eqref{eq:nbu}, the estimate on discarding
+the ends of the price window is justified in the closing argument
+of Section~\ref{sec:poly-law}.
 
 \begin{theorem}\label{pol:cal}
 Suppose \eqref{pol:test} holds uniformly for $m$ in a compact
@@ -16695,6 +17213,10 @@ The part of the proof from Lemma~\ref{pol:sharp} onward has a
 short list of inputs. We state it separately to distinguish the
 stationary problem from the passage to a four-parameter field.
 
+The exponential moment in the next statement can have arbitrarily
+small positive parameter. This is the form used to conclude
+Theorem~\ref{thm:poly-law}.
+
 \begin{corollary}[Directed comparison from equilibrium]\label{pol:common}
 Use independent identically distributed site energies with
 $\E e^{c|\eta|}<\infty$ for some $c>0$. At each slope in an open
@@ -16857,6 +17379,10 @@ interpolations. Apply Corollary~\ref{pol:common}.
 
 
 \section{Intrinsic scales before the polymer price estimate}\label{pc:scale}
+
+For the unbounded case, Proposition~\ref{prop:unbounded-poly89}
+gives the corresponding strip, reversal and projection estimates
+here and the changes in Section~\ref{pol:close}.
 
 The estimates here use only boundedness and nonconstancy of the energy
 law. The constants are uniform on any compact interval of slopes, enlarged
@@ -17968,6 +18494,10 @@ Use energies in $[0,M]$ in the units of \eqref{pol:rec}.
 Write $X$ for the log partition sum of a nonempty finite path family
 with deterministic path prices. Each path uses a site at most once.
 The following estimate allows atoms.
+
+Section~\ref{pol:unbounded-channel} proves the counterpart of
+Lemma~\ref{pp:smooth} for the laws in Theorem~\ref{thm:poly-law}
+and adapts the small-visit, meeting and Fourier estimates below.
 
 \begin{lemma}\label{pp:smooth}
 For $a\ge1$ and real $t$ let $p=\Prob(X\le t-a)>0$ and
@@ -20489,6 +21019,11 @@ and \eqref{gm:transfer}.
 
 \subsection{Normalization of the two-path test}
 
+For the corresponding estimates with unbounded energies,
+Section~\ref{pol:unbounded-report} controls the marked integrands
+before conditioning on a report and the error in the common
+level-zero test.
+
 \begin{theorem}\label{pp:bounded}
 For every nonconstant bounded energy law, \eqref{pol:test} holds
 locally uniformly in $m$ with a positive limiting coefficient $D(m)$.
@@ -20556,7 +21091,476 @@ Section~\ref{pc:scale} worked with the contact set until it
 proved uniqueness of the contact. In particular no curvature bound enters the proof of
 \eqref{pol:test}.
 \end{proof}
+
+\section{Unbounded energies in the directed polymer}
+\label{sec:poly-law}
+
+A deterministic shift of each departure energy adds the same
+linear term to the log partition sum and its pressure centering.
+A positive dilation preserves the next hypothesis with the shift
+rescaled by the same factor.
+
+\begin{theorem}[Shifted submultiplicative survival]\label{thm:poly-law}
+Suppose the law of the i.i.d.\ energy is nonconstant and bounded below. Translate it so that $\eta\ge0$. Suppose that for some $a\ge0$, the survival function $S(t)=\Prob(\eta+a\ge t)$ satisfies
+\begin{equation}\label{eq:nbu}
+                    S(u+v)\le S(u)S(v)\qquad(u,v\ge0).
+\end{equation}
+Then \eqref{pol:test} holds locally uniformly in $m$ with $D(m)>0$.
+All conclusions of Theorem~\ref{pol:cal} and Corollary~\ref{pp:field}
+hold, including the Brownian limit along moving slopes.
+In particular $P''$ is strictly positive and locally H\"older continuous,
+and the field converges in the normalization of Theorem~\ref{pol:dl}
+at every fixed velocity in $(0,1)$.
+\end{theorem}
+
+This includes bounded energies by taking $a$ at least their range.
+It also includes any nonnegative law with log-concave survival,
+by comparing log increments of the survival with those starting at
+zero. Examples include the exponential law, a positive multiple
+of the absolute value of a Gaussian and the Weibull survival
+$\exp(-t^\gamma)$ for $\gamma\ge1$. For a geometric variable on
+$\Z_{\ge0}$ use the shift one and the inequality
+$\lceil u+v\rceil\ge\lceil u\rceil+\lceil v\rceil-1$.
+These examples work at every fixed positive temperature.
+The proof does not require $\E e^\eta<\infty$.
+
+\subsection{Rows and projections}\label{pol:unbounded-rows}
+The assumption gives $\Prob(\eta>t)\le C e^{-ct}$ by iteration at one $t$ with $S(t)<1$. Write $c_0>0$ for a sufficiently small number with $\E e^{2c_0\eta}<\infty$. We will repeatedly use the following observation. For each $\varepsilon>0$ there is a finite $K$ such that
+\begin{equation}\label{eq:sparse}
+ \Prob\left\{\max_\pi\sum_{z\in\pi}\eta_z\mathbf1_{\{\eta_z>K\}}>\varepsilon n\right\}
+ \le Ce^{-cn}
+\end{equation}
+over $n$-step paths from any fixed start. Indeed exponentiate the
+maximum at $c_0$ and bound the result by a sum over ordered subsets
+of visited sites above $K$, including the empty set. There are at
+most $\binom{n+j}{j}^2$ lists of length $j$ by the two monotone
+coordinates. Writing $q=\E[e^{c_0\eta}\mathbf1_{\{\eta>K\}}]$,
+the expectation of this sum is bounded by
+\[
+ \sum_{j\ge0}\binom{n+j}{j}^2q^j
+ \le\left(\sum_{j\ge0}\binom{n+j}{j}q^{j/2}\right)^2
+ =(1-\sqrt q)^{-2n-2}.
+\]
+Choose $K$ so large that $-2\log(1-\sqrt q)<c_0\varepsilon/2$
+and use Markov's inequality. Integrating the same bound above
+$\varepsilon n$ gives an expected maximum at most
+$\varepsilon n+O(e^{-cn})$.
+
+Thus the shape and strict linear deviations in Section~\ref{pol:stationary} follow by clipping at fixed $K$, applying the bounded layer estimate there and using \eqref{eq:sparse} on the same paths. More explicitly the expected clipped and unclipped scores differ by at most the expected maximum in \eqref{eq:sparse}, uniformly in the endpoint. The clipped shapes therefore converge uniformly to the mean shape and the exponential bound at each fixed linear tolerance transfers. The lower entropy bound and the fractional-moment upper bound near the axes use only $\E e^{\theta\eta}$ for small $\theta>0$. Hence $p,q$ in Section~\ref{pol:stationary} exceed the mean energy and all contacts for bounded slopes stay in the interior.
+
+Add $a$ to the energy in the proof of Theorem~\ref{pol:gamma}.
+Then $w=e^{a+\eta}$ and the affine horizontal input has slope $p+a$.
+In \eqref{pol:kernel} set $r=x/b$, $s=z/(a_{\rm in}+x)$, writing
+$a_{\rm in}=X_{r_0+1}$ for the incoming offer at edge $r_0$ so
+that $b=c+a_{\rm in}$. For $x\ge c$ we have
+\[
+    \frac{\max(x,z)}{b}\ge r,\qquad
+    \frac{\max(x,z)}{b}\ge s,\qquad
+    \frac{\max(x,z)}{b}\ge rs .
+\]
+The last two inequalities use $a_{\rm in}+x\ge b$ and $a_{\rm in}+x\ge x$. When both thresholds exceed one apply \eqref{eq:nbu} to their logarithms. Otherwise use the first two inequalities. This proves the required nonnegative multiplicity. At fixed depth the polynomial number of paths at distance $j$ costs only a polynomial times the exponential large-deviation bound for the individual sum above its negative linear drift. The vertical trial still gives the deterministic lower bound. A connector in Section~\ref{pol:stationary} now has log variation at most $\log 2+a+\eta'$ for the added weight. Its excess and the product along a continuation have exponential tails in log units by the same finite-depth path count. Splitting at half the linear drift and applying Cauchy--Schwarz on the exceptional set gives summable expected variations also against linearly growing tests. For a fixed edge the absolute integration area in log coordinates is at most $(\log(b/c)+\log w)(\log U+\log w+\log(1+w)+\log 2)$, where $U$ is the independent next multiplier in \eqref{pol:kernel}. This has finite expectation by the fixed-depth bound. The absolute curl is bounded by a constant times the sum of the derivative bounds for the test, so averaging the signed vertical intervals is justified. Hence the cancellation and the gamma comparison pass unchanged. In the vertical exponent estimate use the ordinary exponential bound for sums of i.i.d.\ energies in place of bounded differences. The stationarity, uniqueness and centered increment estimate \eqref{pol:tail} follow as in Theorem~\ref{pol:gamma}.
+
+The projections in P2 and P8 can both use the following bound. With all other data fixed write $U(x)=\log(A+B e^x)$ and $p(x)=U'(x)$ for the visit probability, with $A,B\ge0$ and $A+B>0$. For fixed $K$,
+\begin{equation}\label{eq:proj}
+ \operatorname{Cov}(U(\eta),\eta)
+ \ge p(0)\Var\eta
+ \ge e^{-K}(\Var\eta)\,\E[p(\eta)\mathbf1_{\{\eta\le K\}}].
+\end{equation}
+Indeed $U(x)-xp(0)$ is nondecreasing on $[0,\infty)$ and
+$p(x)\le e^K p(0)$ on $[0,K]$. In the projection in
+Theorem~\ref{pol:rough}, first fix the terminal differences
+and the other sites. In Section~\ref{pc:scale} the terminal
+prices of the free sum are deterministic. In both cases the
+site is independent of the data held fixed. For a tube $\Lambda$
+in either proof the averaged number of visits is at least $cT$
+for some $c>0$. Given $\epsilon<c/2$, take $K$ large enough that
+outside an event of probability $C e^{-c' T}$ every path from the
+fixed start has at most $\epsilon T$ energies above $K$.
+This follows from \eqref{eq:sparse} or a binomial bound summed
+over $2^T$ paths. Thus
+\[
+ \sum_{z\in\Lambda}\E[p_z\mathbf1_{\{\eta_z\le K\}}]
+ \ge cT-\epsilon T-CTe^{-c'T},
+\]
+where $p_z$ is the visit probability with all original energies.
+Summing \eqref{eq:proj} now gives the required covariance lower
+bound of order $T$. The cutoff restricts visits in the lower bound
+only. The projected sum is still the sum of the original centered
+energies.
+
+\paragraph{The triangle and the finite test.}
+For the lower mass bound in Theorem~\ref{pol:tr} condition as in its proof, with $y=y_0e^\eta$ and $z>0$ fixed relative to $y_0$. The output denominators at $b=0,1$ with the same $y$ differ by factors at most $e$, since the other offer is multiplied by $e$. For $y\notin[z/2,2z]$, $(ez-y)^2\le C(z-y)^2$. In the remaining range $y_0\le2z$. Choose two disjoint bounded intervals of positive probability separated by a positive distance. For at least one of them $|y_0 e^{\eta'}-z|\ge c z$ throughout, by separation of their exponentials. For the replacement $y'=y_0e^{\eta'}$ on that interval one has $y'\le C y$. The denominators at $b=0,y'$ are thus at most a fixed multiple of the original ones by positivity and linearity, uniformly over the triangle coordinates. The determinant is unchanged. Integrating over this interval proves the same comparison $\mu^1_{r,t}(1)\le C\mu^0_{r,t}(1)$, without an exponential second moment at parameter one. At the first increment conditioning on one departure energy suffices. All the finite-cone moment bounds in P3--P4 follow from \eqref{pol:tail} and the maximum energy in a polynomial cone, which has every fixed norm $O(\log T)$ by a union bound. A deterministic $O(T)$ estimate on the exceptional set can thus be replaced by $O(T\log(2T))$ in every fixed norm and H\"older's inequality, with a smaller power if needed. The finite-layer identity and the two probability cutoffs use the same arguments as P3--P4.
+
+\subsection{Scale and two-path estimates}
+\label{sec:unbounded-poly89}
+
+\begin{proposition}\label{prop:unbounded-poly89}
+Take i.i.d.\ nonconstant energies $\eta\ge0$ in log partition units
+with $\E e^{2c_0\eta}<\infty$ for some $c_0>0$. Assume the shape, stationary row, increment
+tails and two-sided fluctuation estimates used at the start of P8
+from P1--P3. Then the conclusions of P8 and P9 hold with the same
+quantifiers on compact intervals of slopes.
+
+\end{proposition}
+
+\begin{proof}
+Keep the original centering, the scales $A=A_T$, $W=W_T$ and the
+choices of preferred displacements and hulls in P8. In particular
+$T^{1/8}\le A\le CT$, the latter by a single path since the energies
+are nonnegative. We give the changes to those proofs.
+
+\paragraph{Endpoint conventions.}
+For a path from $a$ to $b$ the arrival score minus the departure
+score is exactly $\eta_b-\eta_a$. This also holds for the log sum
+between these endpoints with any fixed path restrictions.
+With varying endpoints and prices inside the log sum one may
+therefore add $-\eta_a$ to each starting price and $\eta_b$ to
+each ending price, or bound the absolute discrepancy by the
+maximum endpoint energy. The latter bound is simultaneous in all
+prices and all nonempty path families. Over any deterministic
+set of polynomial size in $T$, the maximum $R_T$ satisfies
+\begin{equation*}
+ \Prob\{R_T>C\log(2T)+u\}\le C e^{-c_0u}\qquad(u\ge0)\,.
+\end{equation*}
+For a cell of width $O(T)$ and durations up to $T$, the whole
+reachable cone has polynomial size. This allows reversal of an
+upper envelope at scale $A$ with an added error $R_T/A$ of
+uniform exponential tail. In the proof by contradiction when
+$W=o(A^2)$, apply positive association to the two increasing
+events in their original counting conventions before removing
+$\{R_T>\epsilon A\}$. The intersection still has probability
+at least $1/16-o(1)$ and switching gives
+$K_h(k)+\max_{0\le i\le 2CW}U_h(i)\ge-4\epsilon A$ there.
+The same error is negligible for the positive suffix estimate.
+No altered endpoint price is treated as independent of its slab.
+
+\paragraph{The strip upper bound.}
+The fixed-probability tests in P8 preceding the band argument use
+only stopping on disjoint layers, crossing and first moments.
+Let $B=K_*DA/100$ as in that argument. Within one enlarged strip
+clip the energies at $B/128$, without changing the centering or
+any deterministic scale. The two increasing bad tests have
+probability no larger than before. For the clipped forward log
+sum $L$ the split edge scores are bounded above by $B/64$ for
+large $T$. Along the backward sample from a fixed target,
+an incoming edge with $L(y)-L(x)>B/4$ has conditional probability
+at most $\exp(-B/4+B/64)$. There are at most two incoming edges
+and $O(T)$ steps. Thus, given a clipped score above $4kB$, with
+conditional probability at least $1/2$ every band supplies a segment
+as in P8. At each band some pair of segment ends has probability
+at least $T^{-C}$. Summing their possible segments within that band
+gives log sum at least $B-C\log T$. Removing at most two split
+edges loses at most $B/32$, leaving more than $B/10$. These are
+disjoint certificates of the first bad test. The disjoint
+occurrence bound gives $\Prob\{V_{\rm clip}>4kB\}\le\epsilon^k$
+for the clipped strip maximum, simultaneously over the choices
+of the outer endpoints in the definition of $V_{\rm clip}$.
+
+On the same strip $\Lambda$ the original maximum is at most
+$V_{\rm clip}+R$ with $R=\sum_{z\in\Lambda}(\eta_z-B/128)_+$.
+Independence gives
+\begin{equation*}
+ \E e^{c_0R}\le
+ \exp\!\left(|\Lambda|e^{-c_0 B/128}\E e^{2c_0\eta}\right)\le C .
+\end{equation*}
+Consequently $\Prob(V>8kB)\le\epsilon^k+C e^{-4c_0 kB}$ for $k\ge1$.
+Since the unit $8H$ in the subsequent cell count has $H=K_*DA/8$,
+this suffices for the same summable charges, choosing the initial
+test error smaller if necessary. This transfer applies to the
+single-strip probability before the disjoint occurrence argument
+for successive pieces. Those pieces use the original energies.
+The increasing witnesses on a finite graph also follow by clipping
+at a common level tending to infinity, since the sums stabilize
+for each realization. This proves the original exponential envelope.
+
+\paragraph{Lower bands and the projection.}
+The upward increments of the \emph{negative} forward log sum along
+any path are bounded by the negative of the corresponding edge
+score, hence bounded above uniformly by nonnegativity of $\eta$.
+For the decreasing disjoint tests one can first clip above at $L$.
+At fixed $T$, a segment-law hypothesis of probability $p>0$ still
+holds with probability at least $p/2$ for all sufficiently large $L$,
+by agreement on the finite graph. The band proof uses only the
+upper bound on these increments and the polynomial vertex count,
+so its constants are independent of $L$. Passing to the limit gives
+the lower-tail amplification of P8. The same argument covers the
+restricted graph with free endpoints.
+
+For the projection onto energies in a tube use \eqref{eq:proj}.
+By \eqref{eq:sparse} we can retain at least half the expected
+visits supplied by the tube test. The covariance sum is at least
+$cT$, so $cT\le C A\sqrt{TW}$ by Cauchy--Schwarz.
+The low blocks, power comparisons and positive trials use these
+two envelopes and the stationary estimates. The deterministic
+trials at the smallest mesh sizes use only the lower edge bound.
+
+\paragraph{Pairs.}
+The comparison of shared and independent weights in P9 uses
+concavity on each coordinate. Its logarithmic test is integrable.
+For the fractional powers use $0<\theta\le\min(1,c_0)$, reducing
+the constant in a test at exponent $c/A$ if needed. Finiteness
+follows from the finite path family and disjointness within a pair.
+In the two fresh cores of a block of duration $H$ also require
+every new energy to be at most $C_*\log H$. The loss is $o(1)$
+under the fresh law by the polynomial volume and exponential tail,
+uniformly in the fixed exterior. Intersect this test with the
+positive probability success before conditioning on success.
+At the last core visit the departure convention costs at most
+$2C_*\log H$ in the upper bound on the new pair, because the old
+weights are nonnegative. This is $o(A_H)$, absorbed in the strict
+slack of the splice comparison for large blocks. The remaining
+block counts, the two-path penalty and the mixed differences use
+the preceding estimates on disjoint departure layers.
+\end{proof}
+
+\subsection{Short intervals and Fourier cancellation}\label{pol:unbounded-channel}
+We give the changes to Section~\ref{pp:channel}.
+The entropy estimate uses a replacement probability depending on
+the size of the one-site change. The Fourier estimate uses a
+cutoff on each summand of the statistic.
+
+\paragraph{A one-site transport estimate.}
+Let $\rho$ be the energy law and $g$ a decreasing probability density relative to $\rho$ with $\log g$ $1$-Lipschitz on the positive half-line. In particular $g\le g(0)\le1/\int e^{-x}\,d\rho(x)$. Put $d=\int g\log g\,d\rho$. Since $g$ is bounded above, $\int(g-1)^2\,d\rho\le C d$. Couple $W\sim\rho$ and $W'\sim g\rho$ by a common uniform quantile, so $D=W-W'\ge0$. We claim that for a fixed $H>0$,
+\begin{equation}\label{eq:large-drop}
+                 \E[D^2\mathbf1_{\{D>H\}}]\le C d.
+\end{equation}
+Indeed \eqref{eq:nbu} gives
+$\Prob(W\ge y+s)\le C e^{-cs}\Prob(W>y)$ for $y\ge0,s>0$,
+by splitting at $y+a+s/2$ in the shifted survival. Choose $H$ so the ratio is at most $1/2$ for $s\ge H$. At a quantile $u$ with $D>H$, writing $y=W'(u)$ gives
+\[
+ \Prob(W'>y)\le1-u\le\Prob(W\ge y+H)\le\tfrac12\Prob(W>y).
+\]
+Cauchy--Schwarz on $(y,\infty)$ thus implies $\Prob(W>y)\le C' d$. For $d>0$ put $x_*=\inf\{x\ge0:\Prob(W>x)\le C'd\}$. Right continuity and the same residual tail give
+$\E(W-x_*)_+^2\le C d$. Since $W'\ge x_*$ on $\{D>H\}$, this proves \eqref{eq:large-drop}. For $d=0$ the quantiles agree.
+
+Replace $W$ by $W'$ with probability
+$r=\min(1,\theta\max(1,D/H))$, $0<\theta\le1$, conditional on the uniform. Let $k$ be the output density relative to $\rho$. Relative to the constant replacement probability $\theta$, the change in density is
+\[
+  g(x)\E[r-\theta\mid W'=x]-\E[r-\theta\mid W=x].
+\]
+Its $L^2(\rho)$ norm is at most $(1+\sqrt{\sup g})\|r-\theta\|_2\le C\theta\sqrt d$ by \eqref{eq:large-drop}. Thus
+\[
+ \int k\log k\,d\rho\le\|k-1\|_2^2\le C\theta^2d,\qquad
+                 1-r+r e^{-D}\le e^{-c\theta D}.
+\]
+For the latter use $1-e^{-D}\ge c_H D$ up to $H$, then $r\ge\theta D/H$ until saturation, and the exact value $e^{-D}$ afterwards.
+
+\paragraph{Application to a log sum.}
+For $X$ as in Lemma~\ref{pp:smooth} put
+$p=\Prob(X\le t-b)>0$, $F=\Prob(X\le t)$, $b\ge1$.
+Tilt the product law $P_0$ to $Q$ by $(1+\exp(X-t+b))^{-1}$
+and normalize. This gives $D(Q\Vert P_0)\le\log(2/p)$.
+Each next conditional density has the two properties of $g$ by
+monotonicity and the one-site Lipschitz bound on $X$. Both ratio
+bounds are preserved by integration over future sites. Generate
+the product array $w$ and tilted array $w'$ by successive common
+uniforms. Use the replacements above independently given these
+arrays to obtain $v$. Conditional on all past uniforms and choices
+the next output has density $k$. Conditioning only on past outputs
+decreases mean entropy by convexity, so the chain rule gives
+\[
+ D(\mathcal L(v)\Vert P_0)\le C\theta^2\log(2/p).
+\]
+For each path, independence of the replacements and the one-site
+estimate bound its mean exponential weight by the geometric
+interpolation of the weights in $w$ and $w'$ with exponents
+$1-c\theta,c\theta$. Each site is used at most once.
+H\"older's inequality for the sum over paths therefore gives
+$\E[e^{X(v)}\mid w,w']\le e^{(1-c\theta)X(w)+c\theta X(w')}$.
+Take $\theta=K/b$ for $b\ge K$ and $K$ large. On $t<X(w)\le t+1$ and $X(w')\le t-b/2$ there is conditional probability at least $1/2$ of crossing below $t$. The omitted tilted tail is at most $2e^{-b/2}/p$. Using $X(v)\le X(w)$ and the square-root probability inequality of P10 gives
+\[
+ \Prob(t<X\le t+1)\le C b^{-1}\sqrt{F\log(2/p)}
+             +Cb^{-2}\log(2/p)+Ce^{-b/2}/p .
+\]
+Increase $C$ for $b<K$. This recovers the required estimate without a bound on the energy.
+
+\paragraph{Small visit probabilities.}
+Use $L=\log(2+T)$, duration $N\asymp T$ and the path probability $\pi$ of P10. For any fixed $s\ge3$ the argument there gives, except with probability $O(T^{-3})$,
+\begin{equation}\label{eq:mass}
+             \sum_{z:p_z\le 2L^{-s}}p_z\ge T L^{-C_0},
+                 \qquad p_z=\pi(I_z).
+\end{equation}
+Here $I_z$ is the visit indicator. In the block proof use $\ell=\lceil(\log T)^s\rceil$ in place of the cubic logarithm in Lemma~\ref{pa:mass}. The block length $2\lceil\ell^Q\rceil$ stays polylogarithmic and $\ell^3 W_H=o(H)$ for $H$ that length and $Q$ large. The straight run bound uses the linear deviations proved after \eqref{eq:sparse}. Add a test in each enlarged middle cell that every path segment of length at most $2h$ through one of its stations has energy sum at most $C'h$, where $h=\lceil C_1\log\ell\rceil$. The failure probability is at most $\ell^{-3}$ by exponential Markov, since the number of stations is polynomial in $\ell$ and there are at most $(2h+1)^2 4^h$ segments per station. Choose $C'$ last. These tests still use disjoint blocks. The stay and right-step interchange now costs at most $C'h$ by nonnegativity. Its probability lower bound $e^{-C'h}/(2\ell h^2)$ is still an inverse power of $\ell$. The variation and list counts of P10 therefore give \eqref{eq:mass}.
+
+\paragraph{Two paths.}
+In the rectangle test of Lemma~\ref{pa:meet}, expose the same
+exterior, fixing $X_2$. Write $r$ for the actual number of free
+departure layers, so $r\asymp N L^{-j}$ for fixed $j$. Every path
+in $X_1$ uses one free site in each of them. Choose $K$ large with
+$\Var(\eta\mid\eta\le K)>0$. Except with conditional probability
+$Ce^{-cr}$ every possible segment there has at least $r/2$ energies
+in $[0,K]$, by a binomial bound over polynomially many starting
+stations and $2^r$ paths. Clip $X_1-X_2$ at $\pm(u+2K+1)$ with
+$u=L^2$, obtaining $V$. Fix all but one free site $z$ and denote
+the corresponding conditional operations by $\E_z,\Cov_z$. Put
+$p_z(x)=\partial_x X_1$ at energy $x$, a visit probability.
+The independent-copy covariance formula gives
+\[
+ \Cov_z(V,\eta_z)\ge c_K\E_z\!\left[
+ p_z(\eta_z)\mathbf1_{\{\eta_z\le K,\ |X_1-X_2|\le u\}}\right].
+\]
+Indeed discard the nonnegative contributions outside $[0,K]^2$.
+If the indicated event is possible on this interval, clipping
+is inactive throughout it since the gap is $1$-Lipschitz.
+The derivative varies by a factor at most $e^K$ there, so we can
+take $c_K=e^{-K}\Prob(\eta\le K)^2\Var(\eta\mid\eta\le K)$.
+Otherwise the right side is zero. Sum over the free sites, use
+the pathwise retained-visit count on the good event and apply
+Cauchy--Schwarz to $V$ and the sum of the free energies to obtain
+\[
+ r\,\Prob(|X_1-X_2|\le u\mid\text{exposed})
+       \le C(u+1)\sqrt{rW_T}+Cr e^{-cr}.
+\]
+This suffices for every logarithmic power in the meeting estimate.
+
+\paragraph{A statistic with a bounded one-site test.}
+Fix $0<\nu\le1$ with $\E e^{\nu\eta}<\infty$, and use $s>\max(3,4/\nu)$ in \eqref{eq:mass}. Set $\delta=2L^{-s}$, $R=C_R\log L$, $a_z=\mathbf1_{\{\eta_z\le R\}}$. Choose $C_R$ so $\Prob(\eta>R)\le L^{-m}$ for $m>2C_0+10$. With failure probability $O(T^{-3})$ every allowed path uses fewer than $j=\lceil T L^{-C_0}/4\rceil$ sites above $R$. The ordered-subset count of \eqref{eq:sparse} bounds failure by $T^C(CT/j)^{2j}L^{-mj}$. Write $[z]$ for setting $\eta_z=0$ and $q_z=p_z^{[z]}$. Use the piecewise linear cutoff $\phi$ equal to one up to $\delta$ and zero from $2\delta$ on. Define
+\[
+ M_0=\sum_z a_z q_z\phi(q_z),\qquad
+ M_1=\max(M_0,T L^{-C_1}),\qquad H_z=T\phi(q_z)/M_1^{[z]}.
+\]
+For $a_z=1$, $e^{-R}p_z\le q_z\le p_z$. Hence $\Prob(M_0\ne M_1)=O(T^{-3})$ if $C_1>C_0+C_R+2$.
+
+Use the array $D_{yz}$ in the proof of Lemma~\ref{pa:high}, the two-path expectation of $(I_y^1+I_y^2)(I_z^1+I_z^2)$ restricted to failure of one of the two meetings used for switching. Put $D_y=\sum_z D_{yz}$ and $D_*=\sum_y D_y$. As there, $D_{yz}\le4$, $D_y\le4N$, $D_*\le4N^2$ and $\E D_*\le C_B T^2 L^{-B}$ for every fixed $B$. Switching gives $|\partial_{\eta_y}p_z|\le D_{yz}/2$. Changing up to three coordinates inside $[0,R]$ changes the two-path probability by a factor at most $e^{6R}$. When $a_y=a_z=1$, $y\ne z$, this gives
+\begin{align*}
+ |M_1-M_1^{[y]}|+|M_1^{[z]}-M_1^{[yz]}|&\le L^{C_2}D_y,\\
+ |H_z-H_z^{[y]}|&\le L^{C_2}(D_{yz}+D_y/T).
+\end{align*}
+Indeed all active flags stay fixed and inactive summands vanish. Integrate along the changed coordinate in each active summand using the Lipschitz constant three of $q\phi(q)$, then use the denominator floor. The first difference alone needs only $a_y=1$. The exponent $C_2$ is independent of $B$.
+
+Define $R_*=T^{-1}\sum_z H_z q_z$ and
+$R_a=T^{-1}\sum_z a_z H_z q_z$. The first difference gives
+$|R_a-M_0/M_1|\le L^{C_3}D_*/T^2$.
+Thus $\E|R_a-1|\le C L^{-4}$ by choosing $B$ last.
+As $H_z q_z$ is independent of its own coordinate,
+$\E R_a=\Prob(\eta\le R)\E R_*$. Positivity and $R_*\ge R_a$ give $\E|R_*-1|\le C L^{-4}$.
+
+Take two bounded intervals $J_1,J_2$ of positive probability with
+$\sup J_1<\inf J_2$. Write
+$\xi=\mathbf1_{J_2}/\Prob(\eta\in J_2)
+-\mathbf1_{J_1}/\Prob(\eta\in J_1)$.
+This bounded test is centered and
+$\beta=\E[\xi(\eta)e^\eta]>0$.
+Put $Z=\sum_z\xi(\eta_z)H_z$. Off the diagonal the cross term is
+\[
+ \E[\xi(\eta_y)\xi(\eta_z)(H_z-H_z^{[y]})(H_y-H_y^{[z]})].
+\]
+The other three terms vanish by conditioning. Only active pairs occur for large $T$. The array bounds above give
+$\E Z^2\le C L^{2C_1}TW_T+C L^{2C_2}\E D_*\le C T^2 L^{-6}$,
+using $W_T/T\le CT^{-\kappa}$ and again taking $B$ large.
+
+Finally $X-X^{[z]}=\log(1+q_z(e^{\eta_z}-1))$. Against $\xi$ the phase expansion at zero in $q_z$ has error at most $C(|\lambda|+\lambda^2)q_z^2$ by bounded support. In its linear term replacing the phase at $X^{[z]}$ by the phase averaged over the site requires another bound. Conditionally on the other sites,
+\[
+ \E_{\eta_z}|e^{i\lambda(X-X^{[z]})}-1|
+      \le C_\nu|\lambda|q_z^\nu\E e^{\nu\eta}.
+\]
+Consequently, summing against $H_z$ and using $q_z\le2\delta$ on its support gives
+\[
+ |\E e^{i\lambda X}|\le C\left(
+ \frac{L^{-3}}{|\lambda|}+L^{-4}+(1+|\lambda|)\delta+
+                      |\lambda|\delta^\nu\right).
+\]
+Here the leading term before division is $i\lambda\beta T\,\E[R_* e^{i\lambda X}]$. This proves the required $O(L^{-1})$ uniformly from any fixed positive frequency up to $C L$. The convolution, independent sampling and channel estimates of Section~\ref{pp:channel} now use the same bounds as in the bounded case.
+
+\subsection{The two polymer reports with unbounded energies}\label{pol:unbounded-report}
+
+\begin{proposition}\label{pol:unbounded-test}
+Suppose the inputs to Sections~\ref{pp:cells}--\ref{pp:compare}
+from Sections~\ref{pol:stationary}--\ref{pp:channel} hold on the given compact slope
+interval, including the stationary increment tails, the meeting
+cutoff, the piece estimates, separation and the two channel bounds
+with their stated uniformities. Suppose $\eta_z\geq0$ and
+$\Prob(\eta_z>u)\leq C\exp(-cu)$ for $u\geq0$. Then the conclusion
+of Theorem~\ref{pp:bounded} holds with a possibly smaller positive power.
+\end{proposition}
+
+\begin{proof}
+Use the original energies and the original stationary terminal law
+throughout. The determinant identity, the restriction to
+$|\Delta|\leq C_R(\log n)^2$ in the retained mass and the transfer of the
+ordinary arm estimates to marks use only the stationary increment
+tails. Reversal of a bridge exchanges fixed endpoint weights, which
+cancel in its probability law.
+
+In the annular tests of Section P12 a short lower trial along the
+rounded moving line costs a bounded amount per step by nonnegativity
+and bounded centering on the slope interval. For a marked step use
+the ordinary piece upper test of its own annulus on the single
+departure edge. Indeed the ordinary left or right step carries the
+same departure energy. A shift adds the factor $e^{-m}$ cancelled
+by the change of plane, and a split uses coefficients in $[0,1]$.
+Summing the finitely many types costs $O(1/A)$ in normalized score.
+The one-edge upper term is thus absorbed by one extra copy of the
+annular upper bound, with the logarithmic spatial allowance summed
+as before. In rebuilding the side trial at a shifted step its ordinary
+one-edge upper bound on the compact window is $O(A)$, which only
+changes the fixed constant for the remaining portion. The chosen
+shifted step has a lower log weight bounded below by a constant away
+from the split site. These tests still use only the departure layers
+of the annulus. The hidden-box exchange and the comparisons before a
+first contact are pathwise for arbitrary finite fillings and frozen
+splits. In particular they require no cutoff on a hidden variable.
+
+For the gate error and the integrated response, include in a passing
+history a polynomial bound on the terminal gradients as in Section P13
+and require all \emph{visible} energies in the relevant finite cones
+to be at most $(\log n)^2$. There are polynomially many such sites,
+histories indexed by cells and candidate marks. The additional failure
+has smaller probability than every inverse power by the assumed tail.
+For its marked mass sum over candidates using the bounded fourth
+moment of $\Delta$ and Cauchy--Schwarz. This restriction concerns only
+the given exterior. Keep all refinements and fresh product laws unchanged.
+
+Let $V$ be the maximum of the fresh energies in the cones after a
+passing exterior has been fixed. For all $u\geq0$ its fresh tail is
+at most $Cn^C e^{-cu}$. For every filling,
+\begin{equation*}
+ |\Delta|\leq n^{C_1}(1+V)
+\end{equation*}
+by the finite horizon, the terminal bound and the extrema of the
+recursion, with upper cost at most $\max(V,(\log n)^2)+\log 2$ per step.
+Here $C_1$ is independent of the accuracy exponent in the comparison.
+For $V\leq(\log n)^2$ this gives the polynomial bound needed when
+freezing the split and squaring its log difference. On the other
+draws truncate the proposed marked factors at a fixed polynomial in
+$n$, as allowed in the gate lemma, using the common coordinates alone.
+Keep the ordinary factors unchanged. The actual marked integrand is
+at most $\Delta^2$. On any exceptional set of fresh probability $p$ its
+integral is at most $C n^{C_2}\sqrt p$ by the displayed bound and
+Cauchy--Schwarz, also after integrating the offer parameters.
+Apply this to the union of the original error set and
+$\{V>(\log n)^2\}$, choosing the original error power large enough for
+the polynomial sum of terms. This calculation takes place before
+division by any report probability. It leaves the common hidden law
+and the lower bound on the image measure of the threshold unchanged.
+Consequently the integrated response and the stopping and growth
+estimates of Section P13 hold with the same form of errors.
+
+Finally, in the level-zero test replace the hidden energies by zero.
+Outside a set of arbitrarily small inverse power under both laws, all
+energies in the polynomial cones are at most $(\log n)^2$. The pinned,
+rescaled vectors then change by at most $8T_0(\log n)^2/\sqrt n$ in
+supremum norm, since each trajectory uses at most one site per layer.
+On the exceptional set use the bounded test. The extra logarithmic factor is
+absorbed by decreasing the power in the last comparison, as
+$T_0\leq n^\gamma$ with $\gamma<1/2$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:poly-law}]
+The preceding results give \eqref{pol:test} by
+Proposition~\ref{pol:unbounded-test}. To apply Theorem~\ref{pol:cal},
+observe that the discarded-window loss is at most the full
+centered log sum plus $CT$ by the single trial at $b_T$ and
+nonnegativity. Its second norm is $O(T)$ by \eqref{pol:tail}. The arbitrary
+power strip estimate and Cauchy--Schwarz give the required
+$O(T^{-2})$ mean error. This recovers the pressure and row conclusions.
+The shape is bounded on $[0,1]$, so the unique contacts $P'(m)$
+tend to zero and one at the two extremes of $m$. Since $P''>0$,
+these contacts exhaust the open interval. Apply Corollary~\ref{pol:common},
+which already allows an exponential moment at any positive parameter.
+\end{proof}
 \clearpage\endgroup
+
 \clearpage\begingroup\renewcommand{\runningtitle}{General planar first passage}
 \setcounter{section}{0}\setcounter{secnumdepth}{2}\renewcommand{\thesection}{F\arabic{section}}
 \renewcommand{\theHsection}{fpp.\arabic{section}}
@@ -20602,7 +21606,12 @@ then converts the signed integral into a stationary price estimate.
 derive the spatial and height scales from that estimate. Conditioning
 on an open strip turns the terminal test into deterministic prices
 at the starting row. A tilt of that row calibrates the time scale.
-The last step is the field criterion above.
+The field criterion gives the joint locally uniform limit.
+\item \textbf{Other topologies and directions.}
+Section~\ref{sec:fpp-weak} gives the sharp local $L^p$ thresholds
+and the moment criterion for Wasserstein convergence.
+Section~\ref{gf:all-directions} derives uniform curvature of the limit
+shape from the velocity estimates.
 \end{enumerate}
 
 {\small\color{muted}Throughout Part F an M before a number refers to
@@ -20816,6 +21825,11 @@ of spacing four the tests are independent with probability
 $\Prob(Y\le B)^2 S(u)^j$ in the strip cases. Taking $u=N^{1/3}$ and
 then using monotonicity gives \eqref{fpass:tail}.
 \end{proof}
+
+For a finite $p$, one exceptional endpoint affects a set of volume
+of order $N^{-5/3}$ in a fixed window of pairs. In
+Theorem~\ref{strong:fpp-loc} this changes the tail exponent from
+$5/j$ to $5p/(j(p+5))$ for local $L^p$ convergence.
 
 \section{Repair at a deterministic cut}\label{fpass:cuts}
 
@@ -21674,6 +22688,14 @@ replace $5/4$ by $5/3$ and $5$ respectively. All fields meeting
 their conditions converge jointly to the same copy.
 \end{theorem}
 
+Under the same moment hypothesis, all three fields converge jointly
+in local $L^1$ and at any deterministic finite list of points away
+from the time diagonal, even when the uniform tail conditions fail.
+See Theorem~\ref{strong:fpp-loc} for the full range of $p$ and
+Proposition~\ref{strong:fpp-loc-moments} for convergence in Wasserstein
+distance. Corollary~\ref{gf:uniform-curvature} treats all directions of
+the plane norm at once.
+
 \subsection{Microscopic estimates used below}
 
 Fix a compact interval of interior labels and leave room on either
@@ -22148,7 +23170,1045 @@ Subtracting the cases $r=0$ and $r=1$ in the order of
 gives all the field assertions and their necessity.
 \end{proof}
 
+\section{Passage fields in local \texorpdfstring{$L^p$}{Lp} and at fixed points}\label{sec:fpp-weak}
+
+Fix a velocity and use the edge law and field units of
+Theorem~\ref{gf:main}.
+In particular the original edge law is absolutely continuous,
+nonnegative and has a moment of some order $p_0>1$. Write
+$S(u)=\PP(Y>u)$ and let $U_j$ be the minimum of $j$ independent
+copies of $Y$. In the plane, closed slab and open strip take
+$j=4,3,1$, respectively. Denote the centered field with the negative
+travel time by $X_N^{(j)}$, using multilinear interpolation in the
+four lattice indices. Write $\mathcal T=\{(s,x;t,y):s<t\}$.
+Lebesgue measure in the scaled coordinates is used throughout.
+
+\begin{theorem}\label{strong:fpp-loc}
+For $1\leq p<\infty$, the following are equivalent for each rule.
+\begin{enumerate}
+\item The fields $X_N^{(j)}$ are tight in $L^p_{\rm loc}(\mathcal T)$.
+\item They converge in law there to the directed landscape.
+\item The tail satisfies
+\begin{equation}\label{strong:fpp-loc-tail}
+ S(u)=o\left(u^{-5p/(j(p+5))}\right).
+\end{equation}
+\end{enumerate}
+The limits for all rules satisfying their conditions use the same
+landscape. For all three rules without any extra tail assumption,
+one has joint convergence in law in $L^1_{\rm loc}$, hence also for
+the topology of convergence in measure on compact sets. One can
+simultaneously include evaluations at any fixed finite number of
+deterministic points converging to points in $\mathcal T$, whether
+or not the corresponding rules satisfy \eqref{strong:fpp-loc-tail}
+for the larger $p$.
+\end{theorem}
+
+\begin{proof}
+Let $H=N^{1/3}$, $Q=N^{5/3}$, $M=\log^2(2+N)$.
+Use hats for the fields obtained by replacing costs above $M$ by
+$M$ plus an independent uniform on $[0,1]$, keeping the same centering.
+Sections~\ref{fpass:cuts}--\ref{gf:boxes} give joint locally uniform
+convergence of the modified fields. The box and Brownian tests in
+Theorem~\ref{fpass:full} apply to the modified laws. The endpoint
+condition enters only when returning to the original fields.
+
+A compact set of arguments can be covered by finitely many products
+of two compact rectangles of positive time separation. Work with one
+such product, slightly enlarged. There are $O(Q)$ nodes in either
+endpoint rectangle and every four-index cell has scaled volume
+$\beta^{-2}Q^{-2}$. The square tests in the proof of the sharp
+threshold in Theorem~\ref{fpass:sharp} hold outside probability
+$O_J(N^{-J})$ for every $J$.
+On that event, at each pair of nodes $(z,z')$,
+\begin{equation}\label{strong:fpp-loc-detour}
+ |X_N^{(j)}-\widehat X_N^{(j)}|(z,z')
+ \leq C H^{-1}(M+A_z^-+A_{z'}^+)\,.
+\end{equation}
+The variables $A_z^\pm$ are the least costs with weights $Y+1$
+of the $j$ arms in the proof of Theorem~\ref{fpass:sharp},
+continued to the full outer radius
+$O(M)$ regardless of the successful perimeter. They depend only
+on the endpoint and its role. With $A$ any such variable, the three
+initial edges and two disjoint continuations per direction give,
+for $u\geq N^{1/6}$ and large $N$,
+\begin{equation*}
+ \PP(A>u)\leq C S(cu)^j+C\{M S(cu/M)\}^{2j}\,.
+\end{equation*}
+Thus the difference tends to zero in probability on every finite
+deterministic list of nodes by finite mean, and also at interpolated
+points by including the vertices of their cells.
+
+Set $B=H Q^{1/p}$ and $\lambda=5p/(p+5)$, so $B^\lambda=Q$.
+Under \eqref{strong:fpp-loc-tail} the last tail bound is
+$o(u^{-\lambda})$ uniformly for $u\geq N^{1/6}$. The logarithmic
+loss in the second term is absorbed by its doubled power.
+Consequently $\PP(\max A>B)=o(1)$ over all relevant endpoints.
+Moreover
+\begin{equation*}
+ B^{-p}\E\sum_A (A\wedge B)^p
+ \leq C Q B^{-p}\left(N^{p/6}+
+       \int_{N^{1/6}}^B p u^{p-1}o(u^{-\lambda})\,du\right)=o(1)
+\end{equation*}
+since $\lambda<p$. Integrating \eqref{strong:fpp-loc-detour}
+uses each endpoint at most $C Q$ times, with bounded vertex
+multiplicity and convex interpolation. The $p$th power of the
+discrepancy in $L^p$ therefore tends to zero in probability.
+This proves joint convergence, including the finite lists by the
+separate argument above. For $p=1$ the required exponent is
+$5/(6j)<1$.
+
+For necessity, on the inner start rectangle take the spacing-four
+subgrid tests of Theorem~\ref{fpass:sharp} with threshold $B$.
+There are at least $cQ$
+independent tests, each of probability at least $c S(B)^j$.
+On success at $z$, for every target node in the inner target
+rectangle some admissible nearest neighbor of $z$ gives an
+uncentered time difference of magnitude at least $B-C$.
+Indeed, follow the first minimizing step in the plane. In the two
+strip cases a vertical first step is bypassed from the adjacent
+start on the same row using the two bounded edges of the test.
+The affine centering changes by $O(1)$, so one of the scaled
+values at this target and these starts has magnitude at least
+$c B/H$. The choice of neighbor may depend on the target.
+
+On each cell the integral of the $p$th power of the absolute
+interpolant dominates a constant times the cell volume times the
+$p$th power at any vertex. This is equivalence of norms for
+multilinear polynomials on the unit cube after the affine coordinate
+change. Sum over at least $cQ$ target nodes using incident cells,
+of bounded multiplicity. Above the cells touching $z$ or its
+neighbors in the start coordinates there is then $L^p$ mass
+at least $c Q^{-1}(B/H)^p=c$, on a set of volume $O(Q^{-1})$.
+Tightness forbids this with nonvanishing probability, since the
+$p$th powers on a compact subset of $L^p$ have uniformly absolutely
+continuous integrals by a finite net. Hence $Q S(B)^j\to0$.
+Successive thresholds have ratio tending to one, so monotonicity
+proves \eqref{strong:fpp-loc-tail}.
+\end{proof}
+
+The uniform topology requires $S(u)=o(u^{-5/j})$ by
+Theorem~\ref{fpass:sharp}.
+For instance, a continuous law with $S(u)=(1+u)^{-6/5}$ has all
+three $L^1_{\rm loc}$ limits, and none of the three uniform limits.
+The endpoint comparison itself uses only positivity and finite mean.
+It supplies no convergence theorem for capped atomic laws, for which
+the microscopic hypotheses of the FPP argument remain to be checked.
+
+\subsection{Wasserstein convergence}
+
+\begin{proposition}\label{strong:fpp-loc-moments}
+Let $K$ be a product of two rectangles of positive area with positive
+time separation. For $1\leq p<\infty$ the laws on $L^p(K)$ converge
+in Wasserstein distance of order $p$ if and only if $\E U_j^p<\infty$.
+The same criterion holds for each nonempty finite list of evaluations
+as in Theorem~\ref{strong:fpp-loc}.
+\end{proposition}
+\begin{proof}
+If $\E U_j^p=\infty$, every node time dominates its least first-edge
+cost. Thus the cell estimate in the preceding proof gives infinite
+$p$th moment of the norm for all large $N$. For an interpolated
+evaluation one vertex has weight at least $1/16$ and all other
+times are nonnegative, so its $p$th moment also diverges.
+
+Suppose $\E U_j^p<\infty$. This implies \eqref{strong:fpp-loc-tail}.
+For $j$ edge-disjoint trials each of length at most $s$ with costs
+measured using $Y+1$, their minimum $V$ satisfies
+$\PP(V>s(1+t))\leq s^j\PP(U_j>t)$ by independence and a union bound.
+Thus $\|A\|_p\leq C M^{1+j/p}$ using just one fixed continuation
+per direction. On the successful square tests the right side of
+\eqref{strong:fpp-loc-detour} tends to zero in $p$th mean uniformly
+at each pair of nodes.
+
+On failure the modified time is at most $CN(M+1)$ by a coordinate
+trial. For the original time in the open case first separate the
+two mandatory edges. Their $p$th norms are finite, hence negligible
+after division by $H$. In the resulting induced graph, or in the
+original plane or closed slab, use a simple coordinate trial of
+length $O(N)$. Replace each step by the cheapest of four local
+edge-disjoint trials in the plane, or three in the induced slab.
+Use the direct step and the two adjacent square detours, adding
+the outer detour of Section~\ref{gp:section} in the plane. For a
+horizontal boundary step
+in the slab replace the missing square detour by the outer one,
+routed two rows inward. These local minima $V_i$ have uniformly
+bounded $p$th moments, and also have a common moment $q>3$ since
+the single-edge law has a moment above one and each step admits
+at least three independent trials.
+
+For $p\leq3$ apply H\"older's inequality with $q$ and the arbitrarily
+small failure probability. For $p>3$ the terms $V_i\leq N^2$ sum
+to $O(N^3)$ and the same failure bound suffices. The remaining
+terms have total $p$th moment $O(N)$. Indeed split the local
+neighborhoods into a bounded number of disjoint classes by finite
+range and simplicity of the trial. In each class let
+$I_i=\mathbf1_{\{V_i>N^2\}}$. Then
+\begin{equation*}
+ \E\left(\sum_i V_i I_i\right)^p
+ \leq\sum_i \E[V_i^p I_i]\,
+      \E\left(1+\sum_{k\ne i} I_k\right)^{p-1}=O(N)
+\end{equation*}
+because independence and $\sum_i\PP(I_i=1)=O(1)$ give a bounded
+exponential moment for the count. Since $N=o(H^p)$ for $p>3$,
+the transfer error tends to zero in $p$th mean in all cases.
+
+The modified fields have uniform point moments of every fixed order
+on the enlarged compact by \eqref{fpass:boxes} and
+Section~\ref{gf:boxes}, together with the boundary repair in
+Section~\ref{fpass:cuts}. Use the deterministic modified trial on
+the exceptional event. These estimates pass to interpolated points.
+Integration and Jensen's inequality give uniform higher moments
+of their $L^p(K)$ norms. Their weak convergence therefore gives
+Wasserstein convergence, for example by coupling to almost sure
+convergence and using uniform integrability. The pointwise transfer
+above, integrated on $K$ or summed over the finite list, completes
+the proof.
+\end{proof}
+
+\section{Curvature in all directions}\label{gf:all-directions}
+
+\begin{corollary}\label{gf:uniform-curvature}
+Under the hypotheses of Theorem~\ref{gf:main}, put $\phi(v)=\mu(v,1)$.
+Then
+\[
+ \phi''(v)\asymp (1+v^2)^{-3/2}\qquad(v\in\R).
+\]
+The function $\mu^2/2$ is globally strongly convex, and its Hessian
+off zero is bounded above and below by positive multiples of the
+identity. The plane limit shape has $C^{2,\alpha}$ boundary for some
+$\alpha>0$, with curvature bounded above and away from zero.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{gf:main} and coordinate symmetry, $\mu$ is locally
+$C^{2,\alpha}$ off zero
+for some $\alpha>0$, using the two charts $|v|\leq2$ and their
+reflections. On $[-2,2]$ the second derivative of $\phi$ is positive
+and bounded away from zero. For $v>1$, differentiating
+$\phi(v)=v\phi(1/v)$ twice gives $\phi''(v)=v^{-3}\phi''(1/v)$.
+By reflection this proves the estimate on the entire line.
+At $z=(x,y)$ with $y>0$, $v=x/y$, and $h=(a,b)$,
+\begin{equation*}
+ \nabla^2(\mu^2/2)(z)[h,h]
+ =\big(\nabla\mu(z)\cdot h\big)^2+\phi(v)\phi''(v)(a-vb)^2\,.
+\end{equation*}
+Vanishing of the second term forces $h$ parallel to $z$ and then
+vanishing of the first forces $h=0$ by homogeneity. Compactness on
+the unit circle and degree zero of this Hessian give uniform upper
+and strictly positive lower bounds as quadratic forms off zero.
+Integrating along lines also gives global strong convexity of $\mu^2/2$
+since its gradient extends continuously by zero at zero. The level
+curve $\mu=1$ is $C^{2,\alpha}$ with curvature bounded above and
+away from zero by the tangential Hessian formula and Euler's identity.
+\end{proof}
+
 \clearpage\endgroup
+
+\clearpage\begingroup\renewcommand{\runningtitle}{Couplings and curvature}
+\setcounter{section}{0}\setcounter{secnumdepth}{2}\renewcommand{\thesection}{W\arabic{section}}
+\renewcommand{\theHsection}{couplings.\arabic{section}}
+\renewcommand{\theHequation}{couplings.\arabic{section}.\arabic{equation}}
+\renewcommand{\theHtheorem}{couplings.\arabic{section}.\arabic{theorem}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus .7pt}
+
+\phantomsection\label{vol:couplings}\pdfbookmark[0]{Brownian couplings and curvature}{rowhead}
+{\sffamily\small\bfseries\color{deep} PART W\quad STATIONARY PROFILES}\par
+{\sffamily\LARGE\bfseries\color{ink} Brownian couplings and curvature across models\par}
+
+\section{Brownian couplings for directed rows}\label{sec:directed-window}
+Fix one admissible slope and let $X$ be its centered stationary spatial row, pinned at zero. Interpolate lattice rows linearly. Write $D$ for the variance per unit distance and $B$ for standard two-sided Brownian motion with $B(0)=0$. We compare the two processes using
+\[
+ E_R=R^{-1/2}\E\sup_{|x|\le R}|X(x)-\sqrt D B(x)|.
+\]
+The first column of bounds allows a new joint law at each radius. The last column uses one joint law for all radii.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Stationary row & Coupling chosen at $R$ & One Brownian motion\\
+\midrule
+Vertex LPP and polymer & $O(R^{-\kappa})$ & $O(1/\log R)$\\
+Plane FPP & $O(R^{-\gamma})$ & $O(1/\log R)$\\
+Poisson Burgers & $o(1)$ & $o(1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The powers are positive and may depend on the law and the compact interval of admissible slopes. The directed estimates use Theorems~\ref{thm:joint} and~\ref{thm:poly-law}, with the nonsaturation restriction for vertex weights. For FPP we use the edge hypothesis of Theorem~\ref{gp:row}. These are mean estimates for one row at one slope. Propositions~\ref{prop:dir-slab}, \ref{strong:fpp-one} and~\ref{prop:poisson-one} give the common couplings. Proposition~\ref{prop:density-one} gives almost sure bounds allowing exceptional scales. Section~\ref{sec:directed-curvature} treats the stronger almost sure estimate for independent increments and distinguishes two notions of curvature.
+
+\subsection{A coupling on a prescribed window}
+The comparison in Section~\ref{sec:pairs} controls smooth functions of the entire row. We use it to obtain a power bound in the supremum norm.
+
+\begin{theorem}\label{thm:directed-window}
+Let $X(i)$ be the centered stationary profile pinned at $0$ for vertex LPP in Theorem~\ref{thm:joint}, or the polymer profile
+$H_0^m(i)-H_0^m(0)-mi$ of Theorem~\ref{thm:poly-law}.
+For every integer $n\ge2$
+there is a coupling to a standard two-sided Brownian motion $B$ with
+\begin{equation*}
+ \E\sup_{|x|\le n}\big|X(x)-\sqrt D\, B(x)\big|
+       \le C n^{1/2-\kappa}\,.
+\end{equation*}
+Here $\kappa>0$ and the constants are uniform on compact intervals of admissible labels. The coupling can depend on the label and $n$.
+\end{theorem}
+
+\paragraph{Input and vector identity.}
+Write $N=2n$. We use $\|X(i)-X(j)\|_8\le C\sqrt{|i-j|}$ and
+$0<D\le C$. For ordered sites in a window of length $N$ keep
+$o_2,\ldots,o_l$ fixed, put $o_1=o_2-r$, and write
+$Y_r=(X(o_i)/\sqrt N)_{i=1}^l$, $z_r=(Y_{r,i}-Y_{r,1})_{i>1}$.
+We allow $r=0$ for the coincident pair. Call $F$ invariant if
+$F(y+c\mathbf1)=F(y)$ and write $F^\circ(z)=F(0,z)$.
+For smooth invariant functions with bounded derivatives of positive
+orders through four, the required identity is
+\begin{equation}\label{eq:directed-vector}
+ \E F(Y_{r+1})-\E F(Y_r)
+   =-\frac1N\sum_{j=2}^l A_{1j,r}\big((\partial_{1j}F)^\circ\big)
+   \qquad(r\ge1)\,.
+\end{equation}
+Use only gaps with both lists in the window. For some $a,b>0$ we need,
+on all lists with $l\le N^b$, for each $j>1$ and interval $I$ of
+such gaps,
+\begin{equation}\label{eq:directed-abel}
+ \left\|\sum_{r\in I}\left(A_{1j,r}-\tfrac D2\,{\rm Law}(z_r)\right)
+              \right\|_{\rm BL^*}\le C N^{1-a}\,.
+\end{equation}
+The dual norm tests bounded Lipschitz functions for the supremum metric.
+
+For last passage use the pair measures of Part R, including the slope
+correction. To check \eqref{eq:directed-vector} apply the ordered
+translation formula of Section~\ref{sec:shift} at the left station of the
+$(r+1)$-list to $N^{-1/2}\partial_1 F(Y_{r+1}-h e_1)$,
+where $h=d/\sqrt N$ and $d$ is the raw slope. The integral on that
+edge has mean $\E[F(Y_r)-F(Y_{r+1}-h e_1)]$. Its drift term is
+$h\,\E\partial_1F(Y_{r+1}-h e_1)$. The other terms are
+$N^{-1}\mathcal D_{o_1o_j}(\partial_{1j}F)$ evaluated on the displaced
+vector with the same shift, here using $o_1=o_2-r-1$. Taylor expansion
+of $F(Y_{r+1})$ from $Y_{r+1}-h e_1$ leaves the term
+\begin{equation*}
+ h^2\int_0^1(1-t)\E\partial_{11}F(Y_{r+1}-(1-t)h e_1)\,dt\,.
+\end{equation*}
+Since $\partial_{11}F=-\sum_{j>1}\partial_{1j}F$, this gives exactly
+the measures in Part R. The vector estimate in Section~\ref{sec:vector}, or the
+one in Part N, gives \eqref{eq:directed-abel} with
+$a=\rho<1/4$, $b=1/8$, by the bound
+$C(N^{-\rho}+lN^{-7/16}+N^{-1/2})$ after division by $N$.
+The two-axis moment bound gives the eighth moment input.
+
+For polymers use the stationary triangles of Section~\ref{pol:area} at zero shift.
+In the proof of the translation identity integrate
+$\partial_1F(Y)\,dY_1$, taking $Y_i=(H_{o_i}-m o_i)/\sqrt N$ along each path with a common additive constant held fixed, so $dY_1=dH_{o_1}/\sqrt N$. Only the test is repinned, by translation invariance. For raw control coordinates $u,v$ and raw
+outputs $H_i$, the coefficient of $du\wedge dv$ in its exterior
+derivative is
+\begin{equation*}
+ -\frac1N\sum_{j>1}\partial_{1j}F(Y)
+  \big(\partial_u H_1\,\partial_v H_j-
+       \partial_v H_1\,\partial_u H_j\big)\,.
+\end{equation*}
+Each determinant is the same two-site determinant as in Section~\ref{sec:pairs}.
+The replacement of a diagonal move by its two sides uses a primitive
+in one coordinate, valid for this form as well. The row-zero integral
+has expectation $\E[F(Y_r)-F(Y_{r+1})]$, since the first station
+moves last. The terminal expectation tends to zero by the terminal
+estimate in P3. Indeed, for a fixed list $\partial_1F(Y)$ is a bounded
+Lipschitz function of the pinned differences, so replacing its
+arguments along the terminal path costs $O(T^{-c}\log(2T))$ using
+the variation bound there. Its centered spatial average has polynomial
+second-norm decay by the same finite cone approximation. Averaging
+the net change over $\lfloor T^{c/2}\rfloor$ translates thus costs
+$o(1)$ and its mean is zero. Each pair mass is summable by P3. Taking
+the terminal limit for each fixed list proves \eqref{eq:directed-vector}.
+The finite approximation of P4 and the test of Theorem P13.1 imply
+\eqref{eq:directed-abel}, reducing $a$ to absorb
+$N^{-1/2}\log(2N)$. The moment input follows from P1.
+\begin{proof}[Proof of Theorem~\ref{thm:directed-window}]
+Take $q$ grid sites including $0,\pm n$ with spacings at most $C N/q$,
+where $3\le q\le N^b$. Test the normalized values by any function
+$\phi$ of Lipschitz constant one in the supremum norm. Subtract the
+coordinate at the pin from all coordinates before applying $\phi$.
+The resulting invariant function $F_0$ is $2$-Lipschitz. For
+$0<\varepsilon\le1$ smooth it by
+\begin{equation*}
+ F(y)=\E F_0(y+\varepsilon S),\qquad
+ S_1=0,\quad S_{i+1}-S_i\ \text{independent standard normals}.
+\end{equation*}
+The uniform cost is at most $C\varepsilon\sqrt q$ by the maximal
+inequality. For any $k\le4$ derivatives in directions given by
+indicators of consecutive blocks, the resulting function $G$
+satisfies
+\begin{equation}\label{eq:directed-mollifier}
+ \|G\|_\infty\le C_k\varepsilon^{1-k},\qquad
+ {\rm Lip}_\infty G\le C_k\varepsilon^{-k}\qquad (k\ge1)\,.
+\end{equation}
+Indeed in difference coordinates each such translation moves at
+most two normal variables, with coefficients of absolute value at
+most one before division by $\varepsilon$. Invariance removes the
+constant component. The $L^1$ norms of the differentiated Gaussian
+densities in these directions are bounded by $C_k\varepsilon^{-k}$,
+by differentiating on at most $2k$ variables. Apply this to the
+difference of two translates of $F_0$ for the Lipschitz estimate.
+For the supremum estimate leave one difference quotient on $F_0$
+and differentiate the density only $k-1$ times. Both bounds persist
+under independent translations and identifying adjacent coordinates
+in consecutive blocks.
+
+Eliminate the leftmost gap of length $g$ by replacing the first
+coordinate by the second plus an independent normal of variance
+$Dg/N$. After earlier eliminations let $F$ denote the current
+averaged function on the remaining variables. It still satisfies
+\eqref{eq:directed-mollifier} by the block observation. Define
+$T F(y)=\E F(y+\sqrt{D/N}\,Z e_1)$ for a standard normal $Z$, and
+$F_r=T^{g-r}F$ for $0\le r\le g$. Telescope
+$\E F_{r+1}(Y_{r+1})-\E F_r(Y_r)$. The step $r=0$ costs
+$C N^{-1/2}$ by the adjacent moment bound and the Gaussian step.
+For $1\le r<g$ Taylor expansion through order three and
+\eqref{eq:directed-vector} give
+\begin{align*}
+ \E F_{r+1}(Y_{r+1})-\E F_r(Y_r)
+   &=-N^{-1}\sum_{j>1} E_{j,r}(g_{j,r})
+        +O(N^{-2}\varepsilon^{-3})\,,\\
+ E_{j,r}&=A_{1j,r}-\tfrac D2\,{\rm Law}(z_r)\,,\qquad
+ g_{j,r}=(\partial_{1j}F_{r+1})^\circ .
+\end{align*}
+Here the heat term cancels by $\sum_{j>1}\partial_{1j}=-\partial_{11}$
+on invariant functions. We have $\|g_{j,r}\|_{\rm BL}\le
+C\varepsilon^{-2}$ and
+\begin{equation*}
+ \|g_{j,r+1}-g_{j,r}\|_{\rm BL}\le C N^{-1}\varepsilon^{-4}\,.
+\end{equation*}
+For the latter, expand a single heat step to first order with
+integral remainder, also for the difference at two arguments, and
+use \eqref{eq:directed-mollifier} at order four. Summation by parts
+in $r$ and \eqref{eq:directed-abel} now bound the total for each
+$j$, including the factor $1/N$, by $C N^{-a}\varepsilon^{-4}$.
+At $r=0$ the first two inputs coincide, so $T^g F$ at this stage
+performs the claimed Gaussian replacement.
+
+The $q-1$ removed gaps have sum at most $N$. At the end all
+successive differences are independent centered normals with the
+required variances, and the common random height drops out.
+Including smoothing on both sides, the discrepancy for $\phi$ is
+at most
+\begin{equation*}
+ C\left(\varepsilon\sqrt q+q N^{-1/2}
+       +N^{-1}\varepsilon^{-3}+q^2N^{-a}\varepsilon^{-4}\right).
+\end{equation*}
+Kantorovich--Rubinstein duality gives the same bound on the minimum
+mean supremum discrepancy of the grid vectors. Extend this coupling
+by the two conditional path laws given their grid values. On a gap of
+length $h\ge1$, the eighth norm of the oscillation of either normalized
+path is at most $C\sqrt{h/N}$ by dyadic chaining of the increment
+bound, using linear interpolation for the lattice row. Taking the
+maximum over gaps therefore adds at most $Cq^{-3/8}$ in mean.
+Choose $\delta=\min(b/2,a/8,1/8)$, $q\asymp N^\delta$ and
+$\varepsilon=N^{-\delta}$. Returning to raw units proves the estimate
+with $\kappa=3\delta/8$, enlarging the constant for bounded $N$.
+\end{proof}
+
+In the same coupling the normalized supremum discrepancy exceeds
+$n^{-\kappa/2}$ with probability at most $C n^{-\kappa/2}$.
+If the row is independent of a fresh slab, the coupled pair may
+be taken independent of it by disintegration. This assertion concerns
+one stationary window at a time and imposes no simultaneous coupling
+of different slopes or times.
+
+\section{Brownian coupling for the plane FPP row}\label{sec:fpp-strong}
+
+Use the absolutely continuous nonnegative edge law of Section F5,
+with a finite moment of order greater than one. Write $Z_i=H^d(i,0)-di$
+for the original pinned plane row, $W$ for standard two-sided Brownian
+motion and $D=D(d)$ for the variance rate in Theorem~\ref{gp:row}. Fix a compact
+interior label interval. Take $0<\delta<\min(\eta,1/4)$ as in Section F5,
+where $\eta$ is the power in its comparison for individual pairs.
+For a vector on the integer window put $|x|_n=\max_{|i|\leq n}|x_i|$.
+
+\begin{theorem}\label{strong:fpp-window}
+For every $0<\gamma<\delta/5$, uniformly on the label interval,
+\begin{equation*}
+ \inf_{\mathrm{couplings}}\E\,|Z-\sqrt{D}W|_n
+ \leq C_\gamma n^{1/2-\gamma}\qquad(n\geq1)\,.
+\end{equation*}
+The coupling may depend on $n$ and $d$.
+\end{theorem}
+
+\begin{proof}
+Take even $n$. In Section F5 use the strip with depth
+$T=\lceil n^B\rceil$, cap $M=\log^2(2+n)$, $e=-d$, arrival costs $H_i$
+and $Y_i=H_i-H_0-ei$. Fix $B$ sufficiently large. Use the signed areas
+$A_{ij}$ and coefficient $q_n$ there. In particular
+$|e^2+2q_n-D|\leq C n^{-\delta}$.
+As in the directed comparison we remove successive leftmost gaps.
+Here the estimate for individual pairs permits direct summation.
+
+\smallskip
+\noindent\emph{Smoothing.}
+Choose $m$ rounded equally spaced sites including $-n,0,n$.
+Test their $Y$ values in units $\sqrt n$ by any one-Lipschitz
+function in the supremum norm. Subtracting the coordinate at $0$
+from all coordinates before testing gives a translation-invariant
+function of Lipschitz constant at most two. Pad the index set to the
+next power of two, ignoring unused entries. For each dyadic block
+including singletons add one independent $N(0,\sigma^2)$ variable
+to all its entries, $0<\sigma\leq1$, and average the test. Write
+$L=\log(2m)$. The uniform error is $O(\sigma L)$ by a Gaussian union
+bound since each entry has variance at most $C\sigma^2L$.
+
+A translation of any consecutive block moves at most $CL$ of these
+normal coordinates by the translation amount, by dyadic decomposition.
+Derivatives of order $1\leq k\leq3$ in consecutive block directions
+therefore have supremum at most $C L^k\sigma^{1-k}$
+and Lipschitz constant at most $C L^k\sigma^{-k}$.
+Indeed each derivative on the Gaussian density costs at most
+$CL/\sigma$ in the integrated bound by expanding the directional
+derivative and using the first three one-dimensional Gaussian
+derivative norms. For the supremum bound leave one difference quotient
+on the test. For the Lipschitz bound use the difference of translated
+tests. These bounds persist after identifying adjacent coordinates
+and averaging independent translations, since a consecutive block
+lifts to a consecutive block.
+
+\smallskip
+\noindent\emph{One spatial step.}
+Let $F$ be the current smoothed test on a list $i_1=j<i_2<\cdots<i_l$
+of remaining sites. Write $X=(Y_{i_a}/\sqrt n)_a$ and let $X'$ replace
+$j$ by $j+1$, allowing coincidence. Put $h=e/\sqrt n$. In the ordered
+translation formula of Section F5 take
+\begin{equation*}
+ P(Q)=((Q_{i_a}-Q_0-ei_a)/\sqrt n)_a\,,\qquad
+ \varphi(Q)=n^{-1/2}\partial_1F(P(Q)-h e_1)\,,
+\end{equation*}
+where $e_1$ is the first coordinate vector. By invariance the pin drops
+out, including when it moves. Only the first listed site moves during
+this edge. Consequently
+\begin{align*}
+ \E F(X')={}&\E[F(X-h e_1)+h\partial_1F(X-h e_1)]\\
+ &+n^{-1}\sum_{a=2}^l A_{j,i_a}
+   \big(\partial_{1a}F(P(\cdot)-h e_1)\big)
+    +O(n^{-3}L^3\sigma^{-2})\,.
+\end{align*}
+The error uses the launch bound in F5, since pinning costs at
+most a factor two in the supremum distance and
+$\operatorname{Lip}_\infty(\partial_1F)\leq CL/\sigma$.
+
+For each pair at distance at least $\lceil\sqrt{2n}\rceil$ replace
+$A_{j,i_a}$ by $q_n$ times ordinary expectation at cost
+$C n^{-\eta}L^2\sigma^{-2}$ before the factor $1/n$, by Section F4.
+At smaller distances use $C n^{1/8}L^2\sigma^{-2}$ by the total
+variation estimate of Section M20. Since
+$\sum_{a>1}\partial_{1a}F=-\partial_{11}F$, the replaced term is
+$-q_n n^{-1}\E\partial_{11}F(X-h e_1)$.
+Taylor expansion of the first expectation gives
+$\E F(X)-\frac12 h^2\E\partial_{11}F(X-h e_1)$
+up to $O(n^{-3/2}L^3\sigma^{-2})$.
+We may move the second derivative to $X'$ at the same error after
+multiplying by its coefficient, since
+$\E|H_{j+1}-H_j|\leq C$ by the direct edge. Replacing $e^2+2q_n$
+by $D$ and expanding one independent standard normal $G$ to second
+order therefore compares
+\begin{equation*}
+ \E F(X)\qquad\text{with}\qquad
+ \E F(X'+\sqrt{D/n}\,G e_1)\,.
+\end{equation*}
+
+Continue with the translated test averaged in $G$. At coincidence
+identify the first two arguments. There are $2n$ steps, and at most
+$m\lceil\sqrt{2n}\rceil$ near-pair terms in total, since $j$ increases
+strictly and each later site is an original grid site. The independent
+normal steps give independent increments on consecutive gaps with
+variance $D$ times their length divided by $n$. The final common height
+drops out. Adding the preceding errors, including smoothing on both
+sides, gives a bound on the discrepancy of every original grid test of
+\begin{equation*}
+ C\big(\sigma L+m n^{-\delta}L^3\sigma^{-2}\big)\,.
+\end{equation*}
+
+By Kantorovich--Rubinstein duality this bounds the minimum expected
+supremum distance on the grid. Lift the coupling by the conditional
+laws given grid values. Theorem M21.1 on each gap and summation of
+$q$th moments bound the expected largest oscillation of $Y/\sqrt n$
+by $C_{q,\epsilon}m^{-1/2+1/q}(T+1)^\epsilon$ for any fixed $q>2$
+and $\epsilon>0$. Brownian motion has the same bound by its maximum
+inequality. Choose $m\asymp n^{2\delta/5}$, $\sigma=m^{-1/2}$, then
+$q$ large and $\epsilon$ small. This proves the stated estimate for
+the strip. By (M10.1) and (M10.6),
+$\E|Y+Z|_n\leq C n^{1/4}\log^3(2+n)$.
+Reflect Brownian motion and use the triangle inequality. Restriction
+from the next even radius covers odd $n$.
+\end{proof}
+
+\begin{proposition}\label{strong:fpp-window-moments}
+Let $U$ be the minimum of four independent original edge costs.
+For $1\leq p<\infty$ and $0<\gamma<\delta/(5p)$,
+\begin{equation*}
+ \inf_{\mathrm{couplings}}\big\|\,|Z-\sqrt D W|_n\,\big\|_p
+ \leq C_{p,\gamma} n^{1/2-\gamma}
+\end{equation*}
+uniformly on the label interval if and only if $\E U^p<\infty$.
+The same holds for the supremum on the real window with linear
+interpolation of $Z$.
+\end{proposition}
+
+\begin{proof}
+For necessity, require all eight edges on the boundary of the unit
+square in the maximum norm about zero to cost at most a fixed large
+constant. This event has positive probability and is independent of
+the four incident costs. A path from the horizontal neighbor can
+reach the last neighbor on any path into zero at bounded cost.
+Taking the directional limit gives $|Z_1|\geq U-C$ on this event.
+Brownian coordinates have all finite moments.
+
+For sufficiency put $r=\max(4,p)$, so $\E U^r<\infty$ by independence
+and the finite first moment of an edge. We claim that at a possibly
+larger fixed depth exponent $B'$ the corresponding strip row $Y'$
+satisfies
+\begin{equation}\label{strong:fpp-maxtransfer}
+ \big\|\,|Y'+Z|_n\,\big\|_r\leq C_r n^{1/r}\log^2(2+n)\,.
+\end{equation}
+We give the details since a coordinatewise second moment estimate would
+not suffice. Let $K>4r$. Use (M10.6) with exponent $r$ to transfer $Y'$
+to the negative capped plane row at cost $O(\log^3(2+n))$, which is
+absorbed in \eqref{strong:fpp-maxtransfer}. For the two plane laws the
+finite-launch comparison (M10.4)--(M10.5) gives, outside probability
+$O(n^{-K})$, a bound for their pinned maximum difference by
+$C R+2\max_{|i|\leq n}D_{(i,0)}$. Here $R=O_K(\log(2+n))$ and
+$D_z$ is the least cost of the four axial trials of length $8R$
+at $z$ using original costs plus one.
+
+To check the error power in this application, in the proof of (M10.4)
+replace the slope perturbation $n^{-24}$ by $n^{-A}$ with $A>K+3$.
+Choose the depth $L_0=\lceil n^{B'}\rceil$ so that
+$B'\kappa>A$, $B'>1+A/\omega$ for the two angular exponents there,
+and $B'>4(A+K)$. Then the errors $O(L_0^{-\kappa})$ are smaller
+than the perturbation and the separating displacement dominates $n$.
+The path and square tests there and in (M10.5) fail with probability
+$O(L_0^{-1/2})$, taking the perimeter constant large. The signed
+width on the good event is nonnegative with expectation there at
+most $8n^{1-A}+O(nL_0^{-3/8})$ by the fourth moment bound on the
+discarded event. Markov's inequality at one proves the asserted
+error power. The cap $\log^2(2+n)$ still dominates every fixed multiple
+of $\log(2+L_0)$.
+
+For four disjoint trials of length at most $s$ with costs bounded by
+original costs plus one, the minimum $V$ satisfies
+$\PP(V>s(1+t))\leq s^4\PP(U>t)$ by independence and a union bound.
+Thus $\|V\|_r\leq C_r s^{1+4/r}$, which proves the desired bound on
+the good event by summing $r$th moments. On the bad event bound both
+pinned rows in absolute value by $Cn$ plus the sum of the minima $V_i$
+of the four fixed disjoint neighbor trials of Section F5, using original
+costs plus one. Terms $V_i\leq n^2$ cost at most $Cn^3 n^{-K/r}$
+in restricted $r$th norm. Split the other terms into a fixed number
+of independent residue classes by disjointness of their neighborhoods.
+Within one class write $I_i=\mathbf1_{\{V_i>n^2\}}$. Then
+\begin{equation*}
+ \left(\sum_i V_i I_i\right)^r
+ \leq\sum_i V_i^r I_i\left(1+\sum_{j\ne i}I_j\right)^{r-1}.
+\end{equation*}
+The count in parentheses has bounded exponential moment since
+$\sum_j\PP(I_j=1)=O(1)$, and is independent of $V_i$.
+Taking expectations gives $O_r(n)$, proving
+\eqref{strong:fpp-maxtransfer}.
+
+By Theorem~\ref{strong:fpp-window} and \eqref{strong:fpp-maxtransfer} the normalized
+strip $-Y'/\sqrt n$ admits a coupling with $\sqrt{D/n}\,W$ of mean
+error $O(n^{-\gamma_0})$ for every $\gamma_0<\delta/5$.
+In that coupling the $q$th norm of the error is $O_{q,\epsilon}(n^\epsilon)$
+for every finite $q$ and $\epsilon>0$ by Theorem M21.1. Interpolate
+between one and $q>p$, choosing $\gamma_0>p\gamma$, then $q$ large
+and $\epsilon$ small. Transfer back by \eqref{strong:fpp-maxtransfer}.
+The largest Brownian interpolation error over $2n$ unit intervals has
+$p$th norm $O_p(\sqrt{\log(2+n)})$ by the Gaussian maximum bound.
+\end{proof}
+
+\section{One Brownian motion across scales}\label{sec:poisson-one}
+\subsection{The Poisson action}
+For unit Poisson action let $X$ have the invariant pinned law of Lemma B4.1, put $D=2c_*$ as in Theorem B8.1 and write $|f|_r=\sup_{|x|\leq r}|f(x)|$.
+
+\begin{proposition}\label{prop:poisson-one}
+There is a coupling of $X$ with one standard two-sided Brownian motion $B$ such that for every $1\leq p<\infty$,
+\begin{equation}\label{eq:poisson-one}
+ \lim_{R\to\infty} R^{-1/2}
+       \big(\E |X-\sqrt D B|_R^p\big)^{1/p}=0\,.
+\end{equation}
+The coupling is the same for all $R$. For a stationary row of slope $-v$ obtained by shear, center by that slope. The estimate is uniform for all $v\in\R$ and the unit-time shape is $f(v)=g-v^2/2$, so $-f''(v)=1$.
+\end{proposition}
+
+\begin{proof}
+A separate coupling on each large window follows from Theorem B8.1. To use the same Brownian motion on all windows we will approximate the row on successive ranges of spatial scales by functions of disjoint time slabs. Randomizing the boundaries of the ranges keeps each deterministic scale away from them with high probability.
+
+\smallskip
+\noindent\textbf{A slab estimate.}
+Realize stationary pinned rows $X_s$ with $X_0=X$ at the countable cuts $s=0,-2^{3k/2}$ for integers $k\geq0$. On each finite list start with an independent invariant row at the earliest cut and run the action, subtracting the value at zero after each step. Composition and invariance give consistency, with independent Poisson restrictions on disjoint time intervals. If $r\geq1$, Lemma B4.1 and Proposition B8.3 give
+\begin{equation}\label{eq:pc-tail}
+ \PP\{|X_s|_r>u\sqrt r\}\leq C e^{-cu}\qquad(u\geq1)\,.
+\end{equation}
+Indeed a sufficiently large constant times $r^{3/2}$ has width at least $r$ and cost at most $C\sqrt r$. The bound also holds for increments about any fixed spatial point.
+
+Take dyadic $1\leq a<b$ and set $s=-b^{3/2}$, $t=-a^{3/2}$. Define
+$Y_{a,b}(y)=F_{s,t}(0,y)-F_{s,t}(0,0)$.
+For $a\leq r\leq b$ we claim
+\begin{equation}\label{eq:pc-slab}
+ r^{-1/2}\E |X-Y_{a,b}|_r
+ \leq C\big((a/r)^{1/3}+(r/b)^{1/3}\big)\,.
+\end{equation}
+To check the estimates used below, consider any such evolution over time $h\asymp w^{3/2}$, $w\geq1$, from a pinned row $V$ with the invariant law. Denote its kernel by $K$. For $y$ in a cell of length $w$ centered at $z$ and $x$ in the cell centered at $z+jw$, $j\in\Z$, simultaneously
+\begin{align*}
+ |K(x,y)-gh+(y-x)^2/(2h)|&\leq C\sqrt w\,(u+\log(2+|j|))\,,\\
+ |V(x)-V(z)|&\leq C\sqrt{w(1+|j|)}\,(u+\log(2+|j|))
+\end{align*}
+except with probability $Ce^{-cu}$ for $u\geq1$. Use the unit box bound of Theorem B1.1, Proposition B8.3 and \eqref{eq:pc-tail}, summing the failure bounds after increasing the logarithmic coefficient. The trial $x=y$ and the quadratic penalty for $|j|\geq2$ imply that every optimizer satisfies $|x-z|\leq Cw(1+u)$, and that
+\begin{equation*}
+ \left|\sup_x\{V(x)+K(x,y)\}-V(y)-gh\right|
+ \leq C\sqrt w\,(1+u)^2\,.
+\end{equation*}
+Indeed $C\sqrt{1+|j|}(u+\log(2+|j|))-c j^2$ is at most $C'(1+u)^2$ and falls below $-C'(1+u)$ for $|j|$ larger than a sufficiently large multiple of $1+u$. Apply this with $w=a$ on $[t,0]$. Taking a union over $O(1+r/a)$ cells, pinning and integrating gives
+$\E|X-X_t|_r\leq C\sqrt a\,\log^2(2+r/a)$.
+
+On $[s,t]$ take $w=b$. Except with probability $Ce^{-cK_0}$ the maximizing starts for all $|y|\leq r$ are in $[-K_0 b,K_0 b]$. By crossing, increments of $X_t$ and of $Y_{a,b}$ lie between the two point-source increments from these extreme starts. Their difference in supremum norm on $[-r,r]$ is thus bounded by the increment from $-r$ to $r$ of
+$F_{s,t}(K_0 b,\cdot)-F_{s,t}(-K_0 b,\cdot)$.
+By shear its expectation is $4K_0br/(t-s)$. On the exceptional event use Cauchy--Schwarz and the second moment bound $Cb$ for the squared supremum of either pinned row on this window, from \eqref{eq:pc-tail} and Theorem B1.1. Choose $K_0=C_0\log(2+b/r)$ for large $C_0$. Together these estimates prove \eqref{eq:pc-slab}.
+
+\smallskip
+\noindent\textbf{Joining the windows.}
+Let $e(b)$ be the infimum of $b^{-1/2}\E|X-\sqrt D B|_b$ over all couplings at radius $b$. By Theorem B8.1 and \eqref{eq:pc-tail}, $e(b)\to0$ by the representation theorem for weak convergence and uniform integrability. Choose integers $n_1$ large and $n_{j+1}=n_j+4L_j$ with $L_j\uparrow\infty$ nondecreasing, $L_{j+1}\leq 2L_j$, and
+$\sup_{b\geq2^{n_j}} e(b)\leq2^{-6L_j}$.
+Start at $L_1=1$ and double when permitted by the next tail bound, keeping the same length otherwise. Independently of the environment let $k_j$ be uniform on $\{n_j,\ldots,n_j+L_j-1\}$, independently over $j$.
+
+Condition on these cuts. For $a=2^{k_j}$, $b=2^{k_{j+1}}$ write
+\begin{equation*}
+ d_j(f,g)=\max_{k_j\leq k\leq k_{j+1}}
+ 2^{\min(k-k_j,k_{j+1}-k)/6}\,2^{-k/2}|f-g|_{2^k}\,.
+\end{equation*}
+The weights grow with distance from the boundaries. Summing \eqref{eq:pc-slab} with these weights gives $\E d_j(X,Y_{a,b})\leq C$ by geometric series. Since $b/a\leq2^{6L_j}$ and each weight is at most $2^{L_j/2}$, a coupling at radius $b$ gives $\E d_j(X,\sqrt D B)\leq2^{1-5L_j/2}$. Glue these two laws over their $X$ coordinate and retain the marginal on $(Y_{a,b},B)$. Sample a Brownian path $B_j$ from its conditional law given the actual $Y_{a,b}$, independently over $j$ given the slabs. The $Y_{a,b}$ are independent, so the $B_j$ are independent under the conditional law given the cuts. Two triangle inequalities give $\E d_j(X,\sqrt D B_j)\leq C$.
+
+Use the increments of $B_j$ on $a\leq|x|\leq b$ and an independent Brownian motion on the central interval $|x|\leq2^{k_1}$, joining continuously from zero in both directions. The result $B$ has standard two-sided Brownian law given the cuts. On $[-b,b]$ one has $|B-B_j|_b\leq|B|_a+|B_j|_a$. Thus for $k_j\leq k\leq k_{j+1}$ the normalized conditional expectation satisfies
+\begin{equation*}
+ 2^{-k/2}\E\big[|X-\sqrt D B|_{2^k}\mid (k_i)_{i\geq1}\big]
+ \leq C\big(2^{-|k-k_j|/6}+2^{-|k-k_{j+1}|/6}\big)\,.
+\end{equation*}
+Fix a deterministic $k$ with $n_j\leq k<n_{j+1}$ and $j\geq2$. Its two neighboring cuts belong to $k_{j-1},k_j,k_{j+1}$. Each is uniform on at least $L_j/2$ integers before selection, so the expectation of the sum over all three distances is at most $C/L_j$. We have proved
+\begin{equation}\label{eq:pc-rate}
+ 2^{-k/2}\E|X-\sqrt D B|_{2^k}\leq C/L_j
+ \qquad(n_j\leq k<n_{j+1})\,.
+\end{equation}
+This proves \eqref{eq:poisson-one} for $p=1$ by rounding up. The marginal tails imply uniform integrability of every fixed power.
+
+Finally, shearing paths by $z(u)\mapsto z(u)+vu$ preserves the law of the Poisson forcing and subtracts $v(y-x)+v^2(t-s)/2$ from the score. This gives the shape and the assertion on centered rows.
+\end{proof}
+
+\noindent\textbf{Rate.}
+The convergence in \eqref{eq:poisson-one} also holds in probability and almost surely along a deterministic subsequence. A stronger almost sure statement with exceptional indices is given in Proposition~\ref{prop:density-one}. We obtain no full-sequence almost sure bound or power rate here. In particular, in Appendix J, (J16.20)--(J16.21) and the orthogonality bound of Lemma J16.6 give, for the truncated mark at fixed test parameters, a comparison error of order
+\begin{equation*}
+ Q\left(\xi+\sqrt{\frac{k_0}{p_0\log T}}+\varepsilon_T\right)\,.
+\end{equation*}
+Here one picks a common dyadic scale among order $\log T$ scales for two durations $T'\geq T$, then sends $T'$ to infinity. The sum of squared increments for the two experiments is at most $2k_0 Q^2$. The replacement error $\varepsilon_T$ tends to zero by Lemma J16.14. The lag $k_0$, success probability $p_0$ and starting scale in Definition J16.12 depend on the tolerance $\xi$. The estimate controls no power of $T$ as written. The construction needs only convergence of $e(b)$.
+
+\smallskip
+\noindent\textbf{Transfer to other rows.}
+The joining argument after \eqref{eq:pc-slab} works for any row with the same marginal moment bounds and independent approximations on disjoint scale ranges satisfying \eqref{eq:pc-slab} with any exponent $\delta>0$. Use $\min(\delta/2,1/6)$ in the weights. If one also has $e(b)\leq Cb^{-\gamma}$ for $\gamma>0$, one can take $L_j=\lfloor c n_j\rfloor$ for sufficiently small fixed $c>0$ and sufficiently large $n_1$. Then $L_{j+1}\leq2L_j$ and \eqref{eq:pc-rate} gives $\E |X-\sqrt D B|_R\leq C\sqrt R/\log R$ for large $R$. We verify the slab estimates for the other three models below.
+
+\subsection{Independent slabs for directed rows}\label{sec:dir-slab}
+
+\begin{proposition}\label{prop:dir-slab}
+Take the lattice inputs of Corollary P7.1, including its neighborhood of slopes, with either maximum or logarithmic sum and the departure convention of P1. Suppose the centered row at time zero has a coupling at each window with $e(b)\leq Cb^{-\gamma}$ for some $\gamma>0$. Then there is one coupling for all windows with
+\begin{equation*}
+ \E |X-\sqrt D B|_R\leq C'\sqrt R/\log R\qquad(R\geq 2)\,.
+\end{equation*}
+Theorem~\ref{thm:directed-window} supplies the power bound for the rows of Theorems~\ref{thm:joint} and~\ref{thm:poly-law}. The centered row is interpolated linearly and constants are uniform over compact intervals of admissible slopes.
+\end{proposition}
+\begin{proof}
+Time runs backwards as in P6. Put $v=P'(m)$, $t_a=\lfloor a^{3/2}\rfloor$, $q_a=\lfloor vt_a\rfloor$ and
+$X_a(i)=H_{t_a}(q_a+i)-H_{t_a}(q_a)-mi$ for $a\geq0$, with $X=X_0$. For clarity, the two bounds we use from the proof of Lemma P6.1 and Corollary P7.1 are the exponential tails at scale $\sqrt l$ for centered spatial oscillations over $l$ consecutive steps, and at scale $h^{1/3}$ for the centered height difference along a characteristic of duration $h$. They apply to both recursions.
+
+Take sufficiently large dyadic $a<b$ and $a\leq r\leq b$ dyadic. At a fixed $i$ subtract the characteristic increment from time $0$ at $i$ to time $t_a$ at $q_a+i$ from the analogous one at zero. Up to sign this gives $X(i)-X_a(i)$, with the deterministic centering canceled. Apply the time estimate at a mesh of spacing $a$ and the spatial estimate in each cell on both rows. A union bound and integration give
+$\E|X-X_a|_r\leq C\sqrt a\log(2+r/a)$.
+
+Write $h=t_b-t_a\asymp b^{3/2}$ and
+\begin{equation*}
+ K(i,j)=G([t_a,q_a+i],[t_b,q_b+j])-hP(m)+m(q_b+j-q_a-i)\,.
+\end{equation*}
+Use $Y_{a,b}(i)=K(i,0)-K(0,0)$ on $[-b,b]$. These approximations depend only on the disjoint counted layers for successive ranges. The row $X_a$ is obtained by aggregating $K(i,j)+X_b(j)$ over $j$ and pinning. Take $L=C_0\log(2+b/r)$ with $C_0$ sufficiently large and $l=\lceil Lb\rceil$. All pairs with $|i|\leq b$, $|j|\leq l+2b$ communicate, since $v$ stays inside $(0,1)$ and $b\log b=o(h)$.
+
+Except with probability $Ce^{-cL}$, restricting to $|j|\leq l$ changes each unpinned value by at most $(h+1)e^{-cL^2\sqrt b}$. Indeed, on $|i|\leq b$, $nb\leq j<(n+1)b$, Lemma P6.2 and the spatial estimate give
+\begin{equation*}
+ K(i,j)+X_b(j)
+ \leq \sqrt b\left[C\sqrt{1+|n|}\big(L+\log(2+|n|)\big)-c n^2\right]
+\end{equation*}
+simultaneously, by summing the exponential tails with increased logarithmic coefficient. The same lemma gives $K(i,0)\geq-CL\sqrt b$. Thus omitted entries lose at least $cL^2\sqrt b$. The hard maximum is unchanged and in the logarithmic sum at most $h+1$ entries are finite.
+
+For $i<i'$ the difference $K(i',j)-K(i,j)$ is nondecreasing in $j$ by crossing. In the logarithmic case exchange tails at the first intersection of a crossed pair to inject its weighted contribution into the aligned pair. The increments of the restricted aggregate and of $Y_{a,b}$ therefore both lie between the increments of $K(\cdot,\pm l)$. The absolute difference of the two pinned profiles is bounded on $[-r,r]$ by the increase of $K(\cdot,l)-K(\cdot,-l)$ across this interval.
+
+By translation $\E K(i,j)=M(j-i)$, and the same crossing inequality makes $M$ concave on the integers. We have $|M(z)|\leq C\sqrt b(1+L)^2$ for $|z|\leq l+2b$. Indeed use Lemma P6.2 at the slope $m'$ with $P'(m')=(q_b-q_a+z)/h$, which lies in the velocity range of the fixed neighborhood. The centered cost there has absolute first moment at most $C\sqrt b$, and returning to $m$ costs at most $Ch|m'-m|^2\leq C\sqrt b(1+L)^2$ by positive curvature. Secants of length $b$ bound the absolute first differences in $|z|\leq l+b$ by $C(1+L)^2/\sqrt b$. Thus the expected increase above is at most $Cr(1+L)^2/\sqrt b$. On the exceptional event use Cauchy--Schwarz with $\E(|X_a|_b^2+|Y_{a,b}|_b^2)\leq Cb$ from the spatial and central box estimates. Increasing $C_0$ gives \eqref{eq:pc-slab}. The joining argument now applies.
+\end{proof}
+
+\subsection{One Brownian motion for the FPP row}
+
+\begin{proposition}\label{strong:fpp-one}
+Under the hypotheses of Theorem~\ref{strong:fpp-window}, for each
+fixed label there is a coupling of the linearly interpolated row $Z$
+with a single standard two-sided Brownian motion $W$ such that
+\begin{equation*}
+ \E\sup_{|x|\leq R}|Z(x)-\sqrt{D(d)}W(x)|
+       \leq C\sqrt R/\log R\qquad(R\geq2)\,.
+\end{equation*}
+The constant is uniform on compact interior label intervals. In this
+coupling the discrepancy divided by $\sqrt R$ tends to zero in
+$L^p$ for every finite $p\geq1$ with $\E U^p<\infty$, with $U$ as
+in Proposition~\ref{strong:fpp-window-moments}.
+\end{proposition}
+
+\begin{proof}
+We verify the independent slab estimate for the joining argument
+of Proposition~\ref{prop:poisson-one}. Take dyadic $a<b\leq a^2$
+large. Put $t_w=-\lfloor w^{3/2}\rfloor$, $q_w=\lfloor vt_w\rfloor$
+for $w=0,a,b$, where $v=v(d)$. Use one cap $M=\log^2(2+b)$ with
+independent uniforms on the edges as in Section M2. Write $H$ for
+the capped plane Busemann profile of label $d$, and
+\begin{equation*}
+ X_w(i)=H(q_w+i,t_w)-H(q_w,t_w)-di\,.
+\end{equation*}
+Realize all capped rows on the original costs with auxiliary uniforms, using the same uniforms for different caps. Take these data independently of the random partition of scales. All capped rows are for estimates only. Our independent approximations
+will use open crossings.
+
+For $a\leq k\leq Cb^2$ and every integer $z$,
+\begin{equation}\label{strong:fpp-row-four}
+ \left\|\max_{|i|\leq k}|X_w(z+i)-X_w(z)|\right\|_4\leq C\sqrt k\,.
+\end{equation}
+Indeed this holds for the original row by the fourth moment case
+of Proposition~\ref{strong:fpp-window-moments}. Its proof comparing
+the two plane laws gives fourth norm $O(k^{1/4}\log^2(2+k))$ for the
+pinned discrepancy, since the perimeter argument needs only
+$M\geq C_0\log(2+k)$. Use stationarity for the translated interval.
+The same comparison gives
+$\E|Z-X_0|_r\leq Cr^{1/4}\log^2(2+r)$ for $a\leq r\leq b$.
+
+\smallskip
+\noindent\emph{A crossing estimate.}
+Consider either slab from $t_w$ to $t_{w'}$ with
+$(w,w')=(a,0)$ or $(b,a)$. Its duration $h$ satisfies
+$h\asymp w^{3/2}$. Use coordinates $i,j$ relative to
+$q_w,q_{w'}$ at the two ends. Denote the open capped score by
+\begin{equation*}
+ K(i,j)=-T_{\rm open}^{[M]}((q_w+i,t_w),(q_{w'}+j,t_{w'}))
+              -d(q_{w'}+j-q_w-i)-b(d)h\,.
+\end{equation*}
+Here $b(d)$ is the original intercept. Define
+\begin{align*}
+ V(j)&=H(q_{w'}+j,t_{w'})-H(q_w,t_w)-d(q_{w'}+j-q_w)-b(d)h\,,\\
+ F(j)&=\max_{|i|\leq C_0 h}\{X_w(i)+K(i,j)\}\,.
+\end{align*}
+For fixed sufficiently large $C_0$, except with probability
+$O_J(b^{-J})$ for every $J$,
+\begin{equation}\label{strong:fpp-repair}
+ 0\leq V(j)-F(j)\leq C\log^4(2+b)\qquad(|j|\leq w)\,.
+\end{equation}
+The upper comparison of the Busemann difference with any passage
+cost gives the lower inequality. For the reverse, trace the
+calibrated ray of Proposition M6.2 to its first hit of the lower
+row. The angular estimate of Section F2 puts this hit in the indicated
+range since the limiting directions stay separated from the horizontal.
+The segment realizes the plane cost and Section F2 repairs it to the
+open crossing. A polynomial union suffices. On failure both quantities
+have a deterministic $O(h(M+1))$ bound by the capped costs, coordinate
+paths and the triangle inequality.
+
+Partition the lower row into cells $kw\leq i<(k+1)w$.
+Let $F_k$ denote the corresponding restricted maximum, with empty
+cells omitted. Some $c>0$ satisfies
+\begin{equation*}
+ \left\|\left(\max_{|j|\leq w}F_k(j)/\sqrt w+c k^2\right)_+\right\|_4
+ \leq C\sqrt{1+|k|}\,,\qquad
+ \left\|\max_{|j|\leq w}|K(0,j)|/\sqrt w\right\|_4\leq C\,.
+\end{equation*}
+Indeed use \eqref{strong:fpp-row-four} at radius $(1+|k|)w$ and
+the open box estimates of Sections F3 and F8 at $N=b$,
+$N^{1/10}\leq h\leq N^2$. Each rectangle uses a bounded number of
+boxes and $|k|\leq C\sqrt w$, so the minimum of the linear and
+quadratic penalties dominates $c k^2-C$. No independence from the
+input is required. Testing $i=0$ gives the lower tail of $F$.
+For the upper tail use
+\begin{equation*}
+ \sum_{k\in\Z}C(1+|k|)^2(u+c k^2)^{-4}
+ \leq C' u^{-5/2}\qquad(u\geq1)\,.
+\end{equation*}
+Together with \eqref{strong:fpp-repair} this gives
+$\|\max_{|j|\leq w}|V(j)|\|_{9/4}\leq C\sqrt w$.
+It also follows that, for large $L$, restricting $F$ further to
+$|i|\leq Lw$ changes no value for $|j|\leq w$ except with
+probability $CL^{-5}$. Indeed compare $K(0,j)$ to $-cL^2\sqrt w/8$
+and sum the upper estimates on $|k|\geq L-1$.
+
+Apply the crossing estimate for $(a,0)$ at each spatial translate
+$z$ in a mesh of spacing $a$ on $[-r,r]$. The translated $V(0)$
+minus the original $V(0)$ is $X_0(z)-X_a(z)$.
+By \eqref{strong:fpp-row-four} on each mesh cell and summation of
+the $9/4$ moments,
+\begin{equation*}
+ \E|X_0-X_a|_r\leq C\sqrt a(1+r/a)^{4/9}\,.
+\end{equation*}
+
+\smallskip
+\noindent\emph{Removing the input.}
+For $(b,a)$ put $Y_{a,b}(j)=K(0,j)-K(0,0)$. Use
+$L=C_1(b/r)^{2/9}$ with $C_1$ large and $l=\lceil Lb\rceil$.
+Then $l+3b<C_0 h$ for large $b$. On the localization event the
+increments of $F$ and $Y_{a,b}$ both lie between the corresponding
+increments of $K(\pm l,\cdot)$ by crossing of open paths.
+Thus the maximum pinned discrepancy on $[-r,r]$ is bounded by the
+increase of $K(l,\cdot)-K(-l,\cdot)$ over this interval.
+
+By translation $\E K(i,j)=m(j-i)$, with $m$ concave on the integers
+by crossing. We have $|m(z)|\leq C\sqrt b(1+L)^2$ for $|z|\leq l+2b$.
+In fact use the central box bound at velocity
+$(q_a-q_b+z)/h$, in a fixed compact neighborhood of $v$, and return
+to the original tangent by Theorem F6.1 at cost $C(1+|z|)^2/h$.
+Secants of length $b$ therefore bound absolute first differences
+on $|z|\leq l+b$ by $C(1+L)^2/\sqrt b$. The expected increase is
+at most $Cr(1+L)^2/\sqrt b$. On the exceptional event use
+Cauchy--Schwarz with $\||X_a|_b+|Y_{a,b}|_b\|_2\leq C\sqrt b$.
+Using \eqref{strong:fpp-repair} and the shallow comparison now gives
+\begin{align*}
+ r^{-1/2}\E|Z-Y_{a,b}|_r
+ &\leq C\left((a/r)^{1/18}
+        +(r/b)^{1/2}L^2+(b/r)^{1/2}L^{-5/2}
+        +r^{-1/4}\log^4(2+b)\right)\\
+ &\leq C'\left((a/r)^{1/18}+(r/b)^{1/18}\right).
+\end{align*}
+Here $b\leq a^2$ and all profiles may be linearly interpolated.
+
+Open paths use no horizontal edge on either boundary. Thus successive
+approximations use disjoint sets of edges and uniforms. Apply the
+joining argument following \eqref{eq:pc-slab}, with weight exponent
+$1/36$ and $L_j=\lfloor c n_j\rfloor$ for sufficiently small $c>0$.
+Then $k_{j+1}\leq 2k_j$, giving $b\leq a^2$, and the window power
+from Theorem~\ref{strong:fpp-window} gives the required bound on $e(b)$.
+This proves the first assertion. For the second, the marginal
+$p$th powers of the normalized maxima are uniformly integrable
+by Proposition~\ref{strong:fpp-window-moments} and Brownian scaling.
+\end{proof}
+
+\subsection{Almost sure estimates on a set of scales of density one}
+For every row in this section use the single coupling above, and write
+\[
+      D_k=2^{-k/2}\sup_{|x|\le2^k}|X(x)-\sqrt D B(x)| .
+\]
+The following almost sure conclusions allow exceptional dyadic indices. This qualification is essential to the proof.
+
+\begin{proposition}\label{prop:density-one}
+For the directed lattice models and plane FPP, for every fixed $0<\gamma<1$ one can discard a random set of indices, of cardinality $O(n^\gamma)$ up to $n$, so that almost surely
+\[
+                           D_k\le \exp(-k^\gamma)
+\]
+at all sufficiently large remaining indices. For Poisson Burgers the construction can be chosen so that
+\[
+                       \frac1n\sum_{k=1}^n D_k\longrightarrow0
+                          \qquad\text{almost surely}.
+\]
+In particular for each of the four models $D_k\to0$ almost surely outside some random set of asymptotic density zero.
+\end{proposition}
+\begin{proof}
+For the power cases let $\mathcal C=\{k_j\}$ be the random cuts. The conditional estimate in the joining proof gives
+$\E[D_k\mid\mathcal C]\le C e^{-c\,\operatorname{dist}(k,\mathcal C)}$ after the first cut. Delete the indices at distance at most $3 k^\gamma/c$ from a cut. Since $L_j=\lfloor c' n_j\rfloor$ and the $n_j$ grow geometrically, each cut costs $O(1+k_j^\gamma)$ indices and the total up to $n$ is $O(n^\gamma)$. On retained indices the probability of a failure is at most $Ce^{-2k^\gamma}$ by conditioning and Markov's inequality. Sum and use Borel--Cantelli.
+
+For the Poisson construction additionally impose $L_j\le\sqrt{n_j}$, taking the minimum with $\lfloor\sqrt{n_j}\rfloor$ in the update. This preserves divergence and all the joining estimates. The sum of the conditional expectations of $D_k$ over each entire block is bounded by a fixed constant, since the contributions from either end decay geometrically. As $L_j\to\infty$, the conditional Ces\`aro means tend to zero for every realization of the cuts.
+
+Here is the concentration step for that assertion. Set $g_k=\lceil C_0\log(2+k)\rceil$. Ignore the finitely many indices with $k-g_k<1$. In $D_k$ replace $X$ by $Y_{2^{k-g_k},2^{k+g_k}}$ and in $B$ remove the increments on the central interval of radius $2^{k-g_k}$, setting the path there to zero and subtracting its respective endpoint values outside. The normalized expected change given the cuts is bounded by $C(2^{-g_k/3}+2^{-g_k/2})$ by \eqref{eq:pc-slab} and Brownian scaling. Cap the resulting nonnegative discrepancy at $k^{1/8}$ and call it $V_k$. The original $D_k$ has a uniform exponential tail given the cuts by \eqref{eq:pc-tail} and the two marginal laws. Since clipping is $1$-Lipschitz,
+\[
+                 \sum_k\E[|V_k-D_k|\mid\mathcal C]<\infty
+\]
+for large fixed $C_0$.
+
+Conditional on the cuts, the approximating variable $V_k$ uses only Poisson slabs in the indicated enlarged range and the independent sampling seeds and slabs of the blocks meeting $[k-g_k,k]$. This follows from the construction of each $B_j$ from its own $Y_{a,b}$ and a fresh seed. For $k\le n$ all these indices lie within $C\sqrt n$ of $k$, since each intersecting block has length $O(\sqrt n)$. Thus variables separated by more than $2C\sqrt n$ are conditionally independent. The conditional variance of $n^{-1}\sum_{k\le n} V_k$ is at most $C n^{-2} n^{3/2} n^{1/4}=C n^{-1/4}$. Chebyshev and Borel--Cantelli on $n=2^m$ give almost sure convergence to zero there. Nonnegativity interpolates between these indices and summability of the replacement errors gives the claim for $D_k$.
+
+Finally a nonnegative sequence with vanishing Ces\`aro mean converges to zero outside a set of density zero. For each $j$ choose an increasing cutoff after which the proportion of indices with $D_k>1/j$ is at most $1/j$. In the interval between successive cutoffs discard the indices above its own threshold. All earlier discarded indices also exceed the current threshold, which proves the density assertion.
+\end{proof}
+
+The bounds control each whole dyadic annulus $2^{k-1}\le R\le 2^k$ with a factor of $\sqrt2$ on the normalized discrepancy. They leave open an almost sure approximation at every sufficiently large radius for the general dependent rows.
+
+\section{Directed curvature and independent-increment examples}
+\label{sec:directed-curvature}
+
+Write $f(v)$ for the concave unit-time shape, $v$ the fraction of right steps. We use the conventions of P7, so $P(m)=\sup_v\{f(v)+mv\}$, $v=P'(m)$ and $f'(v)=-m$. Distinguish $-f''(v)$ from the curvature of its graph
+\[
+                  k_f(v)=\frac{-f''(v)}{(1+f'(v)^2)^{3/2}} .
+\]
+All constants here may depend on the fixed distribution. The uniform bound for Burgers in Proposition~\ref{prop:poisson-one} is for the second derivative. Its parabolic graph has curvature $(1+v^2)^{-3/2}$ and the infimum of that geometric curvature on $\R$ is zero. For FPP the uniform geometric conclusion concerns the unit ball.
+
+\subsection{Two unbounded last-passage laws}
+We give the stationary verification for exponential and geometric laws to make explicit how the same field criterion, a stronger coupling, and global curvature coexist.
+
+\begin{proposition}\label{prop:explicit-lpp}
+Suppose $\eta$ is exponential of rate $\lambda>0$ or has
+$\PP(\eta=k)=(1-q)q^k$, $k\ge0$, $0<q<1$. Write $\mu_0=\E\eta$, $\sigma^2=\Var\eta$. The field conclusion of P7.1 holds for vertex LPP at every $0<v<1$, with
+\[
+              f(v)=\mu_0+2\sigma\sqrt{v(1-v)}.
+\]
+Both $-f''$ and $k_f$ have positive infima on $(0,1)$.
+\end{proposition}
+\begin{proof}
+Take $A,B$ independent exponentials of rates $r,\lambda-r$ with $0<r<\lambda$, or independent geometric variables of tail parameters $r,q/r$ with $q<r<1$. In either case $\min(A,B)$ has the energy law and is independent of $A-B$. Indeed conditioning on both being at least $t$ shifts the pair by $t$ without changing its difference, for integer $t$ in the geometric case.
+Initialize the next row with independent gradients $\Delta_i=A_i-B_i$. With fresh site energies put
+\[
+ A'_i=\eta_i+(\Delta_i)_+,\qquad
+ B'_i=\eta_i+(-\Delta_i)_+ .
+\]
+These are again independent pairs of independent variables with the original laws. In the recursion $H_t(i)=\eta_i+\max(H_{t+1}(i),H_{t+1}(i+1))$, the vertical difference is $A'_i$ and the new gradient is $A'_{i+1}-B'_i$. This regenerates the row independently of unused layers. Consistency on nested intervals constructs the two-sided process. The vertical differences at $i$ are independent since $A'_i$ is independent of the new gradients at stations $j\ge i$ and of all unused layers. Spatial and column sums give (P1.2) by exponential Markov as in P7.2. The moving-label row limit follows from independent increments of variance $D=\Var A+\Var B$, with uniformly bounded fourth moments locally in $r$, by the same fourth-moment and characteristic-function proof.
+
+Put $x=\E A-\mu_0$ and $y=\E B-\mu_0$. Direct substitution gives $xy=\sigma^2$, and $x$ ranges over $(0,\infty)$. Thus $m=x-y$ ranges over $\R$ and $P(m)=\E A=\mu_0+x$ has $P'(m)=x^2/(x^2+\sigma^2)$ with $P''>0$. The hypotheses of P7.1 hold and minimizing $P(m)-mv$ gives the displayed formula. Finally
+\[
+ -f''(v)=\frac{\sigma}{2[v(1-v)]^{3/2}}\ge4\sigma,\qquad
+ k_f(v)=\frac{\sigma}{2[v(1-v)+\sigma^2(1-2v)^2]^{3/2}}.
+\]
+The denominator in the second formula is bounded above on $[0,1]$.
+\end{proof}
+
+\subsection{Log-gamma and the almost sure coupling}
+For the log-gamma polymer of P7.2 use shape parameter $\lambda$ and $0<r<\lambda$. There
+\[
+ m=\psi(r)-\psi(\lambda-r),\qquad
+ v=\frac{\psi'(\lambda-r)}{\psi'(r)+\psi'(\lambda-r)},\qquad
+ \sigma^2=\psi'(\lambda).
+\]
+The series in P7.2 give $v=\sigma^2 r^2+O(r^3)$, $dv/dr=2\sigma^2 r+O(r^2)$, $m=-1/r+O(1)$ and $dm/dr=r^{-2}+O(1)$ at zero. Hence
+\[
+ -f''(v)=\frac{dm/dr}{dv/dr}\sim\frac{\sigma}{2v^{3/2}},
+       \qquad k_f(v)\longrightarrow\frac1{2\sigma^2}.
+\]
+Reflection gives the other end. On each compact interior interval $dm/dr$ and $dv/dr$ are continuous and positive. This proves a uniform positive lower bound for each curvature on the whole open interval.
+
+For these three examples the row increments are independent with exponential moments. At each fixed label the
+\href{https://www.renyi.hu/~major/articles/KMT1.pdf}{Koml\'os--Major--Tusn\'ady strong approximation} (1975, Theorem 1, and \href{https://doi.org/10.1007/BF00532688}{1976, Part II}) on the two independent half rows gives a single two-sided Brownian motion with
+\[
+        \sup_{|x|\le R}|X(x)-\sqrt D B(x)|=O(\log(2+R))
+                       \qquad\text{almost surely}.
+\]
+The Brownian unit-interval oscillations add $O(\sqrt{\log(2+R)})$ almost surely, by a Gaussian tail and Borel--Cantelli on dyadic radii. The exponential error bound in the strong approximation gives the same logarithmic order in each fixed finite mean. This invokes an external published theorem only for the independent-increment rows.
+
+\subsection{What follows at the axes for general laws}
+\begin{proposition}\label{prop:mean-axis}
+For the vertex and polymer laws in Theorems~\ref{thm:joint} and~\ref{thm:poly-law} and the three explicit examples in this section, write $\sigma^2>0$ for the variance of one energy in score units. For any fixed $b>1$, as $t\downarrow0$,
+\begin{align*}
+ \frac{1}{(b-1)t}\int_t^{bt}-f''(v)\,dv
+   &\sim \frac{\sigma(1-b^{-1/2})}{(b-1)t^{3/2}},\\
+ \frac{1}{(b-1)t}\int_t^{bt} k_f(v)\,dv
+   &\longrightarrow\frac1{2\sigma^2}.
+\end{align*}
+The reflected statements hold at one.
+\end{proposition}
+\begin{proof}
+The two integrated square-root tails in
+\href{https://arxiv.org/abs/math/0301055}{J.\ B.\ Martin, \emph{Limiting shape for directed percolation models}, Theorem 2.4}
+are finite by the exponential moments. By homogeneity, using aspect ratio $v/(1-v)$, the maximum shape has expansion
+$f(v)=\mu_0+2\sigma\sqrt v+o(\sqrt v)$, $\mu_0=\E\eta$.
+For the polymer the log sum exceeds the maximum by at most the log number of paths. Per unit time this is at most
+$-v\log v-(1-v)\log(1-v)=o(\sqrt v)$, proving the identical expansion. In the finite lattice case small $v$ is nonsaturated since $\mu_0<M$. Thus the interior regularity needed below holds near zero.
+
+Sandwich $f'(v)$ between the secants from $(1-\epsilon)v$ to $v$ and from $v$ to $(1+\epsilon)v$. Multiply by $\sqrt v$, first let $v$ decrease to zero, then let $\epsilon$ decrease to zero. This gives $f'(v)\sim\sigma/\sqrt v$ by concavity. The first formula follows by differencing. For the second, $k_f$ is the negative derivative of $f'/\sqrt{1+f'^2}$, whose expansion is $1-v/(2\sigma^2)+o(v)$. Differencing proves the result. Exchange the two lattice coordinates for the reflected formulas.
+\end{proof}
+
+In particular, when the full open interval is regular and strictly curved, both averages have strictly positive infima over $0<t<1/b$ for each fixed $b>1$. Near zero use the proposition. Away from zero a central portion of each interval stays in a common compact subset of $(0,1)$. The analogous assertion holds for reflected intervals.
+
+\paragraph{Limits of these conclusions.}
+The average estimate gives no uniform control as $b\downarrow1$. A pointwise positive infimum for all nonsaturated directions of a general law does not follow here. For supercritical Bernoulli vertex weights the percolation cone of N1 contains a nondegenerate interval with $f(v)=1$, so a positive pointwise bound over \emph{all} directions for this class is false.
+
+\clearpage\endgroup
+
 \pdfbookmark[0]{Microscopic estimates for general FPP}{mbook}
 \clearpage
 % M. Joint proof material, reset from the authors' manuscript.
@@ -96904,7 +98964,7 @@ For $t\geq s\geq1$ one has $c q_t\leq h_t\leq q_t-1$ and
 \]
 The scale comparisons hold already for $s_0=1$. Here are the other local references and their proofs.\par\medskip
 \textbf{Proposition 5.2 and Lemma 5.19.} Theorem~\ref{bgr:intrinsic} with the change of units in Section~\ref{cb:aux} gives the exponential moment bound, compact tightness and the event of large crossing scores. The geodesic deviation estimate in part (d) follows from Corollary~\ref{bgr:compact} by shear.\par\medskip
-\textbf{Lemma 6.7.} For deterministic endpoints of the time slab, (6.10) is the estimate with a logarithmic spatial error proved on page~\pageref{cb:aux} and the following page by summing the square tail bounds.\par\medskip
+\textbf{Lemma 6.7.} For deterministic endpoints of the time slab, (6.10) is the estimate with a logarithmic spatial error proved in Section~\ref{cb:aux} by summing the square tail bounds.\par\medskip
 \textbf{Lemma 7.7.} The assertion needed below is $gt-\mathbb E P_t\geq c q_t$ for large $t$. The proof by comparing the two midpoint trials is in Lemma~\ref{cb:deficit}. None of these statements requires the exponents of Section 12.}
 \jendpage
 \jpage{83}{J8\enspace Common visits}{\label{jmic:sec:8}\pdfbookmark[1]{J8. Common visits}{jmicsec8}}
@@ -204047,6 +206107,8 @@ Lingfu Zhang and on the joint last-passage work. Sections
 \ref{sec:overlap}, \ref{gm:strip} and \ref{gp:section} give the
 comparison used here for both lattice models.
 
+\clearpage
+\subhead{Poisson action and vertex insertion}
 Appendix J adapts the local arguments of the joint work with
 Zongrui Yang, \emph{Convergence from Burgers equation to the directed
 landscape}. The numbering with prefix J preserves the section and
@@ -204055,8 +206117,24 @@ the two finite Poisson tests from these local estimates.
 The local switching and barrier arguments draw on the Burgers work
 of YZR, and the resampling construction on ideas from planar first
 passage. The two-source insertion in Section~\ref{sec:insertion}
-is due to Kwak and Zong. Their polymer and LPP work also motivated the comparison at positive temperature. These credits describe the origins of the
-arguments. All steps used from them are developed above.
+is due to Kwak and Zong. Their polymer and LPP work also motivated the
+comparison at positive temperature. The arguments used from these
+manuscripts are developed above.
+
+\subhead{External inputs for stationary rows and curvature}
+Section~\ref{sec:directed-curvature} uses two further published results.
+For the independent increments in exponential and geometric last passage
+and the log-gamma polymer, the Koml\'os--Major--Tusn\'ady approximation
+gives the almost sure logarithmic error. The general stationary couplings
+starting on page~\pageref{vol:couplings} do not assume independence of
+successive increments.
+
+Proposition~\ref{prop:mean-axis} uses Martin's boundary expansion for the
+maximum shape. The entropy bound transfers its leading term to the polymer.
+Taking secants and then differencing slopes gives averages of curvature
+near an axis. The all-direction bound for planar first passage in
+Corollary~\ref{gf:uniform-curvature} uses the directional estimates of
+Section~\ref{gf:all-directions}.
 \endgroup
 \clearpage
 \renewcommand{\runningtitle}{References for Appendix M}
