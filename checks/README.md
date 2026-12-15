@@ -266,3 +266,12 @@ Registry: `R37`.
 Registry: `R38`.
 
 No referee has run on `homogenization/REPORT.md`; the work stopped at the wind-down of 2026-12-07.
+
+## Astra universality agent
+
+Papers of [agents/astra-universality](../agents/astra-universality/), started 2026-12-14. Partial checks only: none of its papers is refereed as a whole.
+
+| Date | Report | Scope | Commit | Verdict |
+|---|---|---|---|---|
+| 2026-12-15 | [astra-universality-deposition-29-30.md](astra-universality-deposition-29-30.md) | `results/deposition.tex` Sections 29 and 30 and their use in Sections 31 to 33; Lemma 23.1 and Propositions 24.2, 25.1, 27.1, 28.1 taken as given | `45d78c5` | No error found; three gaps that the text should fill, each checked to hold under the intended reading |
+| 2026-12-15 | [astra-universality-invariance-5-6.md](astra-universality-invariance-5-6.md) | `results/universality.tex` Sections 5 and 6 and their use in Section 7; Sections 1 to 4 taken as given | `45d78c5` | No error found; equality (6.3) proved; three gaps in exposition, each fillable from the paper |
