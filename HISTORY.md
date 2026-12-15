@@ -53,7 +53,35 @@ Zongrui had first obtained the KPZ exponents $1/3$ and $2/3$, up to logarithmic 
 
 ## Lingfu Zhang's account
 
-To be written by Lingfu.
+### Early work on LPP, AEP and Burgers
+
+On 16 October LZ asked GPT-6 Astra how fast the covariance between two horizontal Busemann increments decays with their separation $n$ in LPP with independent uniform $[0,1]$ vertex weights. The next day LZ asked whether the covariances were absolutely summable and whether the centered, rescaled partial sums converged to Brownian motion. Conditioning on a distant boundary made the conditional covariance small. The difficulty was that both conditional means still depended on that boundary.
+
+At 14:14 Eastern time on 4 November ZY sent LZ a draft proof of convergence to the KPZ fixed point for the asymmetric exclusion process (AEP). It aimed to repair the Quastel–Sarkar comparison. On 6 November LZ asked GPT-6 Astra to check the proof. The subsequent work focused on the stationary case. A 61-page note dated 16 November developed an $L^2$ comparison in equilibrium between finite-range AEP and TASEP with the same drift.
+
+Also on 6 November LZ asked GPT-6 Astra to prove convergence to the KPZ fixed point or the directed landscape for the Poisson-forced Burgers equation of Bakhtin, Cator and Khanin. LZ then asked for tightness alone. The agent could not bound the standard deviation by $O(T^{1/3})$. This was the [same model](work/zongrui/README.md) as in ZY's December manuscript.
+
+For uniform LPP, by late November LZ's agents had bounded the covariance in the diagonal direction by a constant times $(\log n)^{-a}$ for some $a>0$. On 3 December LZ tried studying the gaps between arrivals at a stationary queue with uniform service times. That also left summability open. On 4 and 5 December LZ and AB discussed LPP outside the integrable class during AB's visit to Caltech.
+
+### From a single row to the whole field
+
+Early on 12 December GPT-6.3 Astra wrote a draft giving a covariance bound of order $n^{-c}$ for a small $c>0$. At 13:15 it was still trying to reach $c=0.99$. At 13:18 LZ asked it to look in AB's repository. AB's agent C1 already had a linear bound on the variance of a partial sum. Combined with a quantile criterion from LZ's earlier work, this gave $c=0.99$. LZ's agent [checked this deduction](checks/c1-78-90-referee.md) and reviewed C1's stronger summability argument, leaving some of its inputs unchecked.
+
+At 14:54 LZ asked the agent to read [ZY's Burgers manuscript](work/zongrui/Burgers%20paper%20version%20285pgs.pdf). Six minutes later LZ asked it to combine the two approaches and prove convergence to the directed landscape for uniform LPP, now letting both endpoints vary.
+
+The key input from [C1's proof](work/numerics-busemann-brownian/camp-c1/results/92-full/) was a Brownian approximation with a rate. The agents used it to study how stationary profiles change with the slope and to derive curvature of the shape. To identify the limiting field, they adapted the barrier comparison in §§18–21 of ZY's manuscript. The mean growth of tilted Brownian profiles supplied the information they needed without assuming shear invariance of the limit. This route bypassed LZ's original question about summability.
+
+The first draft took the lattice estimates as inputs. LZ asked the agents to include their proofs and then to try other weight laws. At 18:00 LZ posted the [180-page draft](work/lingfu/lpp-laws.pdf) for weights with bounded interval support, a log-concave distribution function and a density in $L^{1+\eta}$ for some $\eta>0$ ([sources](work/lingfu/lpp-laws.tex#L7575-L7597)).
+
+In parallel LZ asked the agents to try undirected FPP with exponential edge times in a fixed direction. Ten agents reviewed different parts of the 340-page draft. Two pointed out that the cited estimates did not justify a positive lower bound on the normalized scores. The tightness argument only needed a [finite negative lower bound](work/lingfu/fpp-criterion.tex#L12659). At 21:48 LZ posted the [347-page revision](work/lingfu/fpp-criterion.pdf).
+
+### Independent reviews and Lean formalization
+
+That evening LZ asked for [ten independent Codex reviews](checks/lpp-laws-review.md) of the LPP draft. LZ also asked Claude Opus 5.5 for [three rounds of five reviews](checks/lpp-laws-three-rounds.md). After the first round LZ directed the next two to the sections that had received the least attention, first Parts A, H, T and E, then §§16–29. The reviews left some long arguments and external inputs unchecked.
+
+The Lean work began with AEPLean on 10 December, when LZ asked GPT-6.2 Astra to formalize the fixed-time theorem in the stationary AEP notes. For independent initial occupations of density $1/2$, the theorem gives joint convergence of the initial height profile and the profile at one fixed time $t>0$. The limiting pair consists of a two-sided Brownian motion and the KPZ fixed point at time $t$ started from that same Brownian motion. The Lean proof assumes convergence of the finite-dimensional distributions of TASEP from deterministic initial data.
+
+At 03:32 on 13 December LZ archived the AEPLean proof. LZ used [the size of AEPLean](Lean/README.md#L76) to estimate the work needed for [ZY's 173-page LPP paper](work/zongrui/LPP%20paper%20version%20173pgs.pdf). At 04:46 LZ asked GPT-6.3 Astra to begin the LPP formalization. On 14 December the agents reported that [Theorem 1.1](Lean/LPP/Paper.lean#L53) passed Lean's checks under the weight assumptions and [three sets of hypotheses from the literature](Lean/external-audit.md). Deriving a change of coordinates from the definitions exposed a [missing factor of $1+\rho$](Lean/PAPER.md#L31) on page 88.
 
 ## Zongrui Yang's account
 
