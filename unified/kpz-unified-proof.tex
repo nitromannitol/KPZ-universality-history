@@ -36406,24 +36406,23 @@ Put $H=X-X'$ for an independent copy and $s_t=S(t),w_t=W_t$
 as in Theorem~\ref{tails:volume}.
 
 \begin{theorem}[One gap]\label{tails:gaptest}
-Regularity at $m$ is equivalent to the existence of such a
-row with, for some $0<e<1/50$ and all dyadic $k$,
+Let $Z$ be $X,H$ or the centered open row $X^\circ$, with
+either prescribed sign. For each choice regularity at $m$
+is equivalent to existence of such a row with, for some
+$0<e<1/2$ and all dyadic $k$,
 \begin{equation}\label{tails:onegap}
-       \Prob(|H(k)|>C k^{1/2+e})\le C k^{-be},
+       \Prob(Z(k)>C k^{1/2+e})\le C k^{-be},
                          \qquad b>8-\min(3/10,\xi) .
 \end{equation}
-One may instead use $X$ throughout this test.
 If $F_+(y)=\Prob(\eta>y)=y^{-q_++o(1)}$, $5<q_+\le6$,
 fix \emph{any} $1/2<\zeta<1$. Regularity is then equivalent
 to the following one-sided test for some $C,\epsilon>0$.
 \begin{equation}\label{tails:signedgap}
  \Prob(Z(k)>C k^\zeta)\le C k^{-(q_+-2)(2\zeta-1)-\epsilon}
-                  \qquad(k\text{ dyadic}),
+                  \qquad(k\text{ dyadic}).
 \end{equation}
-where $Z$ is any one of $X,H$ or the centered open row
-$X^\circ$, with either prescribed sign. Thus for these laws
-in \eqref{tails:onegap} one can take any $b>2(q_+-2)$
-and then $e$ sufficiently small.
+Thus in this case \eqref{tails:onegap} works with any
+$b>2(q_+-2)$ and then $e$ sufficiently small.
 
 Without any row assumption, for each $\epsilon>0$,
 \begin{equation}\label{tails:almostinsert}
@@ -36443,8 +36442,15 @@ For every $h\le t$ and every invariant input as above
 \end{equation}
 Thus the lower and upper limits of $\log\E|X(k)|/\log k$
 equal the corresponding limits of $\log s_t/\log w_t$.
-Dyadic tightness of $H(k)/\sqrt k$
-is equivalent to $w_t\asymp s_t^2$. Either gives
+For each $1/2\le\zeta<1$,
+\begin{equation}\label{tails:distort}
+ \left\{\frac{Z(k)_+}{k^\zeta}: k\text{ dyadic}\right\}
+ \text{ tight}\quad\Longleftrightarrow\quad
+ s_t\lesssim w_t^\zeta\quad\Longleftrightarrow\quad
+ \E|X(k)|\lesssim k^\zeta\quad(k\ge1).
+\end{equation}
+At $\zeta=1/2$ these are equivalent to $w_t\asymp s_t^2$
+and give
 \begin{equation}\label{tails:nolog}
  (t/h)^{1/4}\lesssim s_t/s_h\lesssim(t/h)^{1/2}\quad(t\ge h\ge1),
  \qquad tQ(c/s_t)\le Cs_t .
@@ -36645,76 +36651,136 @@ time to get \eqref{tails:absgap}. Use $k=w_t$
 and conversely the first crossing of $k$ by $w_t$, with
 width doubling and $w_t\gtrsim t^{1/4}$, to obtain the limits.
 
-\paragraph{Width from tightness.}
-Suppose $H(k)/k^{1/\theta}$ is tight along dyadic $k$,
-$\theta=2-\alpha$, $0\le\alpha\le1/10$. This transfers
-to $X$ by independence. Indeed first center at a median
-$m_k$ of $X(k)$. Then $m_{2k}=2m_k+O(k^{1/\theta})$ by
-addition, and $m_k/k\to0$ since the ergodic limit coincides
-with its independent copy and has mean zero. Iterate up.
-Use the preceding maximum with $h=t$ and $\kappa=1/10$.
-Then $w_d\gtrsim s_d^\theta$. Otherwise repeat the disjoint
-trial argument with dyadic spacing comparable to $w_d$.
-Tightness makes each boundary change $o_{\Prob}(s_d)$.
-
-If $d\le t$, insertion and $w_t\lesssim s_t^2$ give
-\[
- t/d\lesssim(s_t/s_d)^4 s_d^\alpha\le(t/d)^{2/5}s_t^\alpha .
-\]
-Thus $s_d\gtrsim s_t^{1-\alpha/6}$ and
-$w_t\gtrsim s_t s_d^{1-\alpha}$ by \eqref{tails:volbasic}.
-If $d\ge t$, then
-\[
- s_t^\theta A^\theta (d/t)^{9\theta/10}\lesssim w_d
-                         \lesssim (d/t) w_t(1+\log A)^2.
-\]
-In either case
-\begin{equation}\label{tails:distort}
-                       w_t\gtrsim s_t^{2-7\alpha/6}.
+\paragraph{One sign at a height scale.}
+Consider $d\to\infty$ with
+\begin{equation}\label{tails:onescale}
+ s_h/s_d\le C\max\{(h/d)^\kappa,(h/d)^\lambda\}
+       \quad(h\ge1),\qquad 0<\kappa<1/4,\quad 1/2<\lambda<1 .
 \end{equation}
-For $\alpha=0$ this gives $w_t\asymp s_t^2$, $d\asymp t$
-and $A\lesssim1$, hence the pressure bound in \eqref{tails:nolog}.
-Conversely use \eqref{tails:absgap} at first width crossing
-to get $\E|X(k)|\lesssim\sqrt k$. The upper ratio follows by testing the
-displacement bound as above at any later time. For the
-lower ratio apply insertion from $d$, which has a global
-future bound, to any later time. It suffices to go up to $d^{1/\delta}$, with $\delta$
-as in Theorem~\ref{tails:volume}, since beyond it
-$s_u\gtrsim u^{1/4}d$.
-This proves \eqref{tails:nolog}.
+The positive trial and insertion at $d$ apply by the first
+crossing above. For $k\asymp w_d$ we claim
+\[
+                  \min_\pm\Prob(\pm X(k)>c s_d)\ge c .
+\]
+Otherwise take joint limits of $X(jk)/s_d$ for integer $j$,
+and ratios $a_m=s_{md}/s_d,b_m=w_{md}/w_d$ for integer $m\ge1$,
+using \eqref{tails:absgap}. Limiting increments are stationary,
+integrable and of one sign. They cannot vanish by the translated
+trial argument, which uses convergence in probability for
+only finitely many translates at a time. The limiting first absolute moment at $j\ge1$
+is thus $\delta j$ with $\delta>0$. Fatou gives
+$\delta j\lesssim a_m(1+j/b_m)$ for all $j,m$.
+Sending $j$ to infinity gives $b_m\lesssim a_m$. Conversely
+use \eqref{tails:volbasic}, so insertion gives
+$m^{1/3}\lesssim a_m\lesssim m^\lambda$.
+
+Apply the independent trials after \eqref{tails:recprofile}.
+In that epigraph proof $G_m(x)\ge c|x|-C m^\lambda\log^2(2m)$.
+Indeed the future bound at $md$ has prefactor $O(m^\lambda)$,
+so the displacement estimate with $A$ above gives
+$|c_{md}-vmd|\lesssim w_{md}\log^2(2m)$. Use convexity of
+mean cost outside the hull and $b_m\asymp a_m$. Thus repetition
+again gives strictly positive cost per displacement on every
+available side.
+
+For positive trials choose arbitrarily large past records
+of $a_i/i^\kappa$ on dyadic factors $i\ge1$, then maximize
+$s_{id}/i^{\lambda'}$ from such a record on, $\lambda<\lambda'<1$.
+At each fixed record the past bound transfers with factor two
+for large $d$, and the maximizing factor stays bounded by
+\eqref{tails:onescale}. The selected scales have both bounds in
+\eqref{tails:onescale} with common constants and exponent
+$\lambda'$ on the right. Round the trial duration up to
+$j d$ by appending a preferred remainder of length below $d$,
+costing $O_{\Prob}(s_d)$ inside an enlarged tube by confinement
+at $d$. By doubling we obtain gains $c a_j s_d$ in tubes of
+radius $C a_j w_d$ with common positive probability along
+unbounded integer factors $j$. These are exactly the inputs
+to the separated placements in that proof with $a_j$ replacing
+$j^{1/3}$. The fixed recovery link has uniformly integrable
+score in $s_d$ units by the charged and fixed-pair bounds at
+fixed ratios. Thus the same contradiction proves the claim.
+It holds also for $Z$, by independence of the copy or tightness
+of the two initial rewards.
+
+\paragraph{Choosing the scale.}
+For $1/2\le\zeta<1$ and $T\ge1$ maximize
+\[
+         \frac{s_d}{w_d^\zeta}\max(1,d/T)^{-\beta},
+         \qquad \beta=2(1-\zeta)/3 .
+\]
+A maximum exists by $w_d\gtrsim s_d$ and the finite-array
+square-root bound with logarithm. If $s_t/w_t^\zeta$ is
+unbounded, take a sequence of diverging maxima. Put
+$\lambda=\zeta+\beta<1$. For $j\ge d$,
+$s_j/s_d\le (w_j/w_d)^\zeta(j/d)^\beta$.
+With $\lambda<\lambda'<1$ set
+$A=\max_{j\ge d}(s_j/s_d)(d/j)^{\lambda'}$.
+The width argument above only uses future ratios, so
+$w_j/w_d\lesssim(j/d)(1+\log A)^2$. Thus
+$A\lesssim(1+\log A)^{2\zeta}$, giving the required future bound.
+For the past maximize $s_h/h^\kappa$ through $d$ with
+$\kappa=1/10$. Then $h\gtrsim d^{1/10}$ and insertion from
+$h$ to $d$ applies by the same future bound at $h$. Hence
+\[
+ d/h\lesssim (s_d/s_h)^2 w_d/w_h
+       \lesssim (s_d/s_h)^{2+1/\zeta}\le (d/h)^{4\kappa}.
+\]
+Thus $h\asymp d$ and \eqref{tails:onescale} holds at $d$.
+Taking the first dyadic $k\ge w_d$ contradicts one-sided
+tightness. Conversely use \eqref{tails:absgap} at first
+width crossing to bound the full first norm by $C k^\zeta$.
+
+When $w_t\asymp s_t^2$ the same two ratio arguments work
+at every $d$, with $\zeta=1/2,\beta=0$ and fixed factors.
+They give the square-root upper ratio and the pressure bound
+in \eqref{tails:nolog}. Insertion from $d$ gives its lower
+ratio up to $d^{1/\delta}$, with $\delta$ of
+Theorem~\ref{tails:volume}. Beyond this use
+$s_u\gtrsim u^{1/4+\delta}$ and $s_d\lesssim d$.
 
 \paragraph{Testing a positive band.}
-Put $\theta=1/(1/2+e)=2-\alpha$, $0<\alpha<1/10$, $B=b/2$.
-Take $k$ dyadic of order $y^\theta$ with small fixed prefactor.
-By the median argument and independence,
-$\Prob(|X(k)|>y/(2C'))\lesssim y^{-B\alpha}$ since
-$e\theta=\alpha/2$. Take the first $h$ satisfying at least one of
+Put $\theta=1/(1/2+e)=2-\alpha$, $0<\alpha<1$, $B=b/2$.
+Thus $w_h\gtrsim s_h^\theta$ by \eqref{tails:distort}.
+For large $y$ put $Y=y/\log^4 y$ and take $k$ dyadic of
+order $Y^\theta$ with small fixed prefactor. Take the first
+$h$ satisfying either
 \[
- s_h\ge\delta y,\qquad w_h/s_h\ge\delta y^{1-\alpha}/\log^2 y
+ s_h\ge\delta Y,\qquad w_h/s_h\ge\delta Y^{1-\alpha}/\log^2 y
 \]
-with $\delta>0$ small after the prefactor. Both left sides are at most
-constant multiples of their thresholds by doubling. By
-\eqref{tails:distort} in the first case and $w_h\lesssim s_h^2$
-in the second, $w_h\gtrsim y^{2-2\alpha}/\log^4 y$.
-Take $n=\lfloor y/(C's_h)\rfloor$, so $ns_h\ge y/(2C')$.
-Since $h\lesssim y^4$, \eqref{tails:rowforce} gives
-$n^2 h w_h F_+(y)\lesssim y^{-B\alpha}$.
+with $\delta$ small after that prefactor. Both left sides
+are at most constant multiples of their thresholds by
+doubling. In either case $w_h/s_h\gtrsim Y^{1-\alpha}/\log^2 y$.
+Set $n=\lfloor Y/s_h\rfloor$. Then $ns_h\ge Y/2>C k^{1/\theta}$
+and $k\ge C_0nw_h\log^2(2+h)$ as $h\lesssim y^4$.
+
+In \eqref{tails:rowforce} prescribe the winning start.
+Instead of requiring an old win, bound the old absolute
+gap by $y/4$, with probability tending to one since
+$\E|X(k)|\lesssim k^{1/\theta}=O(Y)$, also for the open row.
+For $H$ choose the copy to modify so the other helps with
+probability at least half. The link separation is unchanged
+and the reward $y$ pays the old deficit against avoiding offers.
+Thus for any $\epsilon>0$, using $e\theta=\alpha/2$,
+\[
+ n^2 h w_h F_+(y)\lesssim \Prob(Z(k)>ns_h)
+                    \lesssim_\epsilon y^{-B\alpha+\epsilon}.
+\]
 
 For $y\ge s_t^{1-\epsilon}$ put $r=4+\epsilon<q$ and
 $D=(t w_t/(n^2 h w_h))(y/s_t)^r$. Then
 \[
- D\lesssim(w_t/w_h)^2(y/s_t)^{r-2}R_h/R_t
+ D\le y^{O(\epsilon)}(w_t/w_h)^2(y/s_t)^{r-2}R_h/R_t
   \le y^{O(\epsilon)}(ys_h/w_h)^2(s_t/s_h)^2 R_h/R_t .
 \]
 For $h>t$ use instead $t/h\lesssim (w_t/w_h)\log^2(2t)$
 from the width bound at $t$, giving
-$D\le y^{O(\epsilon)}(ys_h/w_h)^2$. If $s_h\ge\delta y$,
-\eqref{tails:distort} gives in both cases
-$D\le y^{7\alpha/3+O(\epsilon)}$ by \eqref{tails:almostinsert}.
-Otherwise $ys_h/w_h\lesssim y^\alpha\log^2 y$ and
-$s_h\gtrsim y^{1-\alpha}/\log^2 y$. This settles $h>t$
-at cost $y^{2\alpha+O(\epsilon)}$. For $h\le t$ and
-$s_t/s_h<y^{9\alpha/10}$ this gives
+$D\le y^{O(\epsilon)}(ys_h/w_h)^2$. We have
+$ys_h/w_h\le y^{\alpha+O(\epsilon)}$ and
+$s_h\ge y^{1-\alpha-O(\epsilon)}$ since $w_h\lesssim s_h^2$.
+This settles $h>t$ at cost $y^{2\alpha+O(\epsilon)}$.
+For $h\le t$ and $s_t/s_h<y^{9\alpha/10}$ use
+\eqref{tails:almostinsert} to get
 $D\le y^{3.8\alpha+O(\epsilon)}$. In the remaining case
 \[
  y^{9\alpha/10}\lesssim t/h
@@ -36728,23 +36794,15 @@ exponent is strictly below $B\alpha$ for small $\epsilon$.
 This proves \eqref{tails:actualtest} as
 $y\gtrsim t^{(1-\epsilon)/4}$.
 
-\paragraph{Prescribing the sign.}
-For $s=s_h,w=w_h$, put $L=\log^2(2+h)$ and let $k(n)$ be
-the first dyadic integer at least $C_0nwL$, as in
-\eqref{tails:rowforce}. At $k=k(n)$ that proof gives
+\paragraph{A logarithmic tail exponent.}
+For \eqref{tails:signedgap} write $s=s_h,w=w_h$,
+$L=\log^2(2+h)$ and let $k(n)$ be the first dyadic integer
+at least $C_0nwL$. At $k=k(n)$ the same prescribed-sign
+insertion gives
 \[
-            \Prob(Z(k)>ns)\gtrsim n^2 h w F_+(C_1nsL).
+            \Prob(Z(k)>ns)\gtrsim n^2 h w F_+(C_1nsL),
 \]
-Indeed prescribe the winning start in advance. In place of
-requiring it to win already, bound the old absolute gap
-by $C_2nsL$, with arbitrarily high fixed probability by
-\eqref{tails:absgap}. This includes the open row by integrability
-of the two initial rewards. For $H$ choose the copy
-to modify and the winning start there so the other copy
-helps with probability at least half, independently.
-The link separation is unchanged. The larger reward threshold
-pays for the old deficit against the avoiding offer. Pair
-intersections are bounded as before.
+since $\E|X(k)|\lesssim nsL$ by \eqref{tails:absgap}.
 
 Choose the least dyadic $n\ge1$ with $ns>C k(n)^\zeta$.
 Since $s\lesssim w\lesssim s^2$ and $h\lesssim s^4$,
@@ -36771,41 +36829,57 @@ A union bound covers $H$.
 \end{proof}
 
 \begin{theorem}[Equal intervals]\label{tails:browncheck}
-Regularity is also equivalent to the existence of a row
-as above satisfying the following test.
-For $Z_{k,i}=[H(ik)-H((i-1)k)]/\sqrt k$ require
+Take $Y=X$ or $H$. For either choice regularity is equivalent
+to existence of an invariant row as above for which
+\begin{equation}\label{tails:rowblocks}
+ \sup_{a\in\R^l}\left|\Prob(D_{k,j}\le a_j,\ 1\le j\le l)
+          -\prod_{j=1}^l\Prob(D_{k,j}\le a_j)\right|\longrightarrow0
+\end{equation}
+for every fixed $l$ as $k\to\infty$ through powers of two.
+Here $D_{k,j}=Y(x_j+k)-Y(x_j)$, $x_j=(j-1)(k+g_k)$.
+One may take $g_k=0$ or any nonnegative integer gaps $g_k=o(k)$.
+In particular it suffices that the increments of $Y$ are
+$\alpha$-mixing, with no rate. Here $\alpha(g)$ is the
+supremum of $|\Prob(A\cap B)-\Prob(A)\Prob(B)|$ for events
+in the two half-lines of increments separated by $g$.
+
+Equivalently put $Z_{k,j}=D_{k,j}/\E|Y(k)|$ and require
 \[
- \liminf_k\Prob(|Z_{k,1}|\le1)>0,\quad
  \E e^{\mathrm i\sum_{j=1}^l t_j Z_{k,j}}-
  \prod_{j=1}^l \E e^{\mathrm i t_j Z_{k,j}}\longrightarrow0
 \]
-as $k\to\infty$ for every fixed $l$ and real $t_j$.
-In particular a Brownian limit for $X$ in finite-dimensional
-distributions at the square-root scale suffices.
+for every fixed $l,t_1,\ldots,t_l$. Another equivalent test
+uses this display with all $k$, $g_k=0$, denominator $\sqrt k$
+and $\liminf_k\Prob(|Z_{k,1}|\le1)>0$.
 \end{theorem}
 
 \begin{proof}
-Necessity follows from Theorem~\ref{tails:opensites}.
-Write $\phi_k$ for the characteristic function of $Z=Z_{k,1}$,
-nonnegative by independence. If along a subsequence
-$\Prob(|Z|>R_k)\ge\delta>0$ for $R_k\to\infty$, then by Jensen
-\[
- \phi_k(t)^l\le e^{-\delta l\E[1-\cos(tZ)\mid |Z|>R_k]}
- \le\E[e^{-\delta l(1-\cos(tZ))}\mid |Z|>R_k].
-\]
-Integrate at $t/\sqrt l$ against a standard normal in $t$.
-For fixed $l$ the left integral equals
-$\E e^{-Z_{lk,1}^2/2}+o(1)$ by factorization, bounded below
-independently of $l$. The right tends to the period average,
-$O_\delta(l^{-1/2})$, by trigonometric approximation and the
-Gaussian transform. Thus $Z$ is tight. As above,
-$X(k)/\sqrt k$ is tight for all $k$ and \eqref{tails:nolog}
-holds. At every $t$ we now have the charged bounds and
-positive trial through \eqref{tails:insert}, since the future
-ratio exponent $1/2$ gives exponent four in
-\eqref{tails:volbasic} by $w_t\asymp s_t^2$.
+Necessity follows from Theorem~\ref{tails:opensites}. The
+limiting normal marginals are continuous, so a finite grid
+gives uniformity in \eqref{tails:rowblocks} after common rescaling.
+Conversely \eqref{tails:rowblocks} gives factorization with the
+first absolute moment by tightness and independence in every
+weak limit, testing at continuity points. For $\alpha(g)\to0$
+take $g_k\to\infty$ and split off one event at a time.
 
-\paragraph{Finding a Brownian scale.}
+The $X$ test in characteristic functions gives the $H$ test
+by independent copies, with a possibly larger small-ball radius.
+Indeed $0<\E|X(k)|\le r_k=\E|H(k)|\le2\E|X(k)|$ by
+\eqref{tails:absgap} and centering, and the first-moment
+normalizations give equicontinuity in frequency.
+
+For the $\sqrt k$ test on $H$ first deduce tightness. If a
+mass $\delta>0$ of $|Z_{k,1}|$ escapes, use factorization and
+integrate the characteristic function of $Z_{lk,1}$ against
+a standard Gaussian. For fixed $l$ this gives
+$\E e^{-Z_{lk,1}^2/2}=\int\phi_k(t/\sqrt l)^l\,d\gamma(t)+o(1)$
+with $\phi_k\ge0$ the characteristic function at length $k$.
+By $x^l\le e^{-l(1-x)}$ and Jensen on the escaping part the
+upper limit is at most the period average of
+$e^{-\delta l(1-\cos t)}$, by trigonometric approximation.
+This is $O(l^{-1/2})$, contradicting the small-ball bound.
+
+\paragraph{An intrinsic scale.}
 Suppose $S_N\le N^\beta$ infinitely often for some
 $1/4<\beta<\lambda<1/3$, using the notation of
 Theorem~\ref{tails:volume}. Take $N=2^b$ by increasing $\beta$
@@ -36818,48 +36892,165 @@ Indeed $\ell_i=\log_2 S_{2^i}$ lies between $i/4-O(1)$ and $i+O(1)$,
 so $\ell_i-i/32$ has a past record in $[ab,8ab]$ for small fixed
 $a>0$. Maximize $\ell_j-\lambda j$ from there to $b$. This is
 still a record and $j\le(\beta/\lambda+8a)b+O(1)$.
-Put $s=s_d$, $w=w_d$.
+Write $S=s_d$ and take $W$ the least power of two
+at least $w_d$. Take limits at each fixed positive
+integer $j$ of $s_{jd}/S,w_{jd}/W$, denoted by $a_j,b_j$,
+and joint limits of $X(jW)/S$ at all integer $j$, using
+\eqref{tails:absgap}. The insertion proof applies at $d$.
+In \eqref{tails:volscale} use $\lambda$ up to $N$, obtaining
+a tail exponent greater than two by the same interpolation
+since $d\le N^{1-\zeta}$. Hence
+\[
+ a_j\lesssim j^\lambda,\qquad b_j a_j^2\gtrsim j,\qquad
+ \limsup \E|X(jW)|/S\lesssim j^\chi,\quad
+                  \chi=\lambda/(1-2\lambda)<1 .
+\]
+For the last bound use duration $md$ with
+$m=\lceil j^{1/(1-2\lambda)}\rceil$.
 
-At $k=\lfloor s^2\rfloor$ take a subsequential limit $Z_*$
-of $Z_{k,1}$. Any fixed number of consecutive gaps converge
-to independent copies. Their normalized sums are tight over
-all counts by tightness at multiples of $k$. Thus $\E Z_*^2<\infty$.
-Indeed with $\phi$ its characteristic function and fixed small
-$t>0$, $\phi(t/\sqrt l)^l\ge1/2$, so $l(1-\phi(t/\sqrt l))$
-is bounded. Apply Fatou to $l(1-\cos(tZ_*/\sqrt l))$.
+In these limits $H$ has independent identically distributed
+increments of law $Z_*$. Indeed $r_W/S$ is bounded, and the
+same holds for $\sqrt W/S$ in the alternate test. Pass to a
+converging ratio and discard the gaps. Indeed any increment
+of length $o(W)$ is $o(S)$ in first norm by \eqref{tails:absgap}
+at $h=\lfloor\epsilon d\rfloor$, since $w_h\gtrsim_\epsilon W$
+by doubling and $s_h/S\lesssim\epsilon^{1/32}$.
+We cannot have $Z_*=0$ almost surely, since then input
+and output increments of length $W$ divided by $S$ concentrate
+at the same deterministic value, contrary to the translated
+trial proof of \eqref{tails:absgap}. By symmetry and Khintchine,
+the sum of $l$ limiting increments has first norm at least
+$c\sqrt l$. Use Fatou and \eqref{tails:absgap} at $jd$ with
+$l=\lceil b_j\rceil$. Thus
+\[
+                 b_j\lesssim a_j^2,\qquad a_j\gtrsim j^{1/4}.
+\]
 
-Fix $\lambda<\lambda'<1/3$.
-For large fixed $K$ take $d'$ maximizing $s_j/j^{\lambda'}$
-on $[2^K d,N]$. Then $2^K\le d'/d\le 2^{C K}$
-by the original upper bound and monotonicity.
-First take limits at fixed $K$ extracting $S_{d'}/s$, then
-let $K$ grow. In units $S_{d'}^2,S_{d'}$ of space and height
-$H$ converges along a diagonal in finite-dimensional distributions
-to two-sided Brownian motion of rate $\E Z_*^2$. Round positions
-to multiples of $k$ and apply the ordinary central limit theorem
-to independent copies, using tightness for the remainders
-since $S_{d'}/s\ge c2^{K/4}$. A rational diagonal suffices by
-square-root tightness for increments of vanishing scaled length.
+\paragraph{A finite second moment from the next interval.}
+Fix $\lambda<\lambda_1<\lambda_2<1/3$. For arbitrarily large
+fixed $M$ maximize $s_{Ld}/L^{\lambda_1}$ over dyadic
+$M\le L\le N/d$. By \eqref{tails:slowrecord}, $L\le C M^C$,
+so take it fixed along a subsequence. The charged upper bound
+on $r$ successive $Ld$-slabs has, in the inner limit, error
+$O(r^{2-q_0})$ for any fixed $4<q_0<1+1/\lambda_1$.
+Indeed up to $2D S_N/s_{Ld}$ the first crossing proof of
+\eqref{tails:volscale} gives exponent $1+1/\lambda_1$.
+This threshold tends to infinity by the lower bound on $a_j$.
+Choose the common ceiling large enough for both estimates.
+For fixed walk length truncate the counts on the finitely many
+cells and bins before taking the improved bound in the limit.
+The interpolated exponent above two dominates the dyadic sum.
+Constants are uniform at these records, including
+$|c_{Ld}-vLd|\lesssim w_{Ld}$.
 
-Thus $X$ has Brownian limit $G$ of rate $D=\E Z_*^2/2$.
-Indeed for any linear combination in a subsequential limit
-the difference with an independent copy is Gaussian. Hence
-the variable has Gaussian tails by fixing the copy in a bounded
-interval. Its entire moment generating function times its
-reflection is a Gaussian exponential, so it has an entire
-logarithm with real part bounded in absolute value by $C(1+|z|^2)$
-using both factors. Fourier coefficients on growing circles
-make this logarithm quadratic at most. The mean is additive
-by stationary increments and vanishes by square-root tightness
-at all integer multiples. Relabel $d,s,w,\lambda$.
-The translated trial argument excludes $D=0$.
+The access argument in Theorem~\ref{tails:volume} now gives
+a link of duration $\tau\asymp d$ and moving displacement
+between $\gamma W$ and $CW$, with negative second norm $O(S)$,
+and likewise to the left. To check the inputs there, at
+$h=\lfloor\epsilon d\rfloor$ one has
+$w_h/W\lesssim s_h/S\lesssim\epsilon^{1/32}$ and
+$|c_h-vh|\lesssim w_h\log^2(2/\epsilon)$.
+Indeed transfer the cell tail bound at $d$ with a polynomial
+loss in $1/\epsilon$ by subadditivity and take the minimum
+with \eqref{tails:volbasic} as in the width argument above.
+Thus the short hull pads move $o_\epsilon(W)$.
+In the long concatenation take the later factors $L$ just
+chosen, so $b_L/L\to0$ and the terminal displacement is
+$o_{\Prob}(LW)$. These are the short and long estimates
+used through the two-lane contradiction. No return at a
+prescribed endpoint is needed.
+
+Write $X$ as the output of $m\tau$ layers for large fixed $m$.
+If $X(W)>C_1 m S$, at least half the mass from $W$ must end
+at or beyond the endpoint $y$ of $m$ rightward links from zero,
+up to error $O_L(m^{2-q_0})$ in limiting probability.
+For maxima use any optimizer. Indeed the score to $y$ from
+zero is at least $-C mS$ by concatenation. Its failure costs
+$O(e^{-cm})$ by independence and the exponential negative
+bands after raising the floor to $-S$, whose restoration is
+negligible at fixed $m$ by the estimate before \eqref{tails:volbasic}.
+From $W$ use the free upper bound
+on $Ld$-slabs including a possible remainder. For $z\le y$
+the difference $K(W,z)-K(0,z)$ is bounded above by its value
+at $y$ by ordered minors, giving the assertion for $C_1$
+large, allowing $\log 2$.
+
+Put $j=\lfloor\gamma m/4\rfloor$, $x=(1+j)W$,
+$m\tau=rLd+u$ with $0\le u<Ld$, and
+$y'=x+r c_{Ld}+c_u$ with $c_0=0$. Then $y'<y$ for large
+$L$ and then large $m$ since $b_L/L\to0$.
+To $y'$ the lower bound from $x$ is $-C(r+1)s_{Ld}$ by
+preferred links and the same negative bands. From $W$ the
+charged upper bound is
+$[C(r+1)-c jW/w_{Ld}]s_{Ld}$. Here $|c_u-vu|\lesssim w_{Ld}$
+by \eqref{pc:c}. For $z\ge y>y'$ use the lower bound at
+$y'$ for $K(x,z)-K(W,z)$. Thus for $L$ fixed sufficiently large,
+\[
+ X(x)-X(W)\ge[c jW/w_{Ld}-C(r+1)]s_{Ld}-\log 2\ge c_L m S
+\]
+with the same error order. Reflect for a large negative gap,
+using the neighboring interval on the left.
+
+Let $T(z)=\Prob(|Z_*|>z)$. Add an independent copy, requiring
+both its first gap and the indicated neighbor to be smaller
+than half the respective thresholds in magnitude. This costs
+a factor tending to one as $m\to\infty$ by the first-norm
+bounds above. For the symmetrized first gap to exceed
+$C_1m/2$ in absolute value in $S$ units and the signed
+neighbor to exceed $c_Lm/2$, the limiting upper probability
+is at most $T(C_1m/3)o_m(1)$ by independence and the law
+of large numbers. Thus by a union bound over copies and
+signs, leaving slack at atoms,
+\[
+        T(3C_1m)\le C_Lm^{2-q_0}+o_m(1)T(C_1m/3).
+\]
+Take $m=\lfloor z/(3C_1)\rfloor$ and iterate with
+remainder $o(1)T(z/10)$ to obtain a decay power above two.
+
+\paragraph{Passing to Brownian units.}
+In the limiting lattice process for $X$ the mean is additive
+and hence zero by the $j^\chi$ bound. Variances are linear
+by independent symmetrization. Consequently at spatial scale
+$R^2$ and height $R\to\infty$ this process converges in
+finite-dimensional laws to a two-sided Brownian motion $G$
+of rate $D=\E Z_*^2/2>0$. Indeed the symmetrized assertion
+is the ordinary central limit theorem. The linear variances
+give tightness and centering of all limiting coordinates.
+For any linear combination in a limit the difference with
+an independent copy is Gaussian. Hence it has Gaussian tails
+by fixing the copy in a bounded interval. Its entire moment
+generating function times its reflection is a Gaussian
+exponential. Its entire logarithm therefore has real part
+bounded in absolute value by $C(1+|z|^2)$, so Fourier
+coefficients on growing circles make it quadratic at most.
+
+Choose arbitrarily large dyadic factors $i$ with both record
+bounds as in \eqref{tails:slowrecord}, at $d'=id$ with future
+exponent $\lambda_1$. Use past records of $a_i/i^{1/32}$
+then maximize forward as above, possible since $a_i\gtrsim
+i^{1/4}$. In space $a_i^2 W$ and height $s_{d'}$ the original
+row thus has Brownian limit as $d$ and then $i$ tend to
+infinity. Rounding to multiples of $W$ costs $O(S)$ in first
+norm by \eqref{tails:absgap}. This works also at moving
+positions by subsequence extraction at fixed $i$ and the
+linear variances on the limiting lattice. We have
+$b_i\asymp a_i^2$. Otherwise the translated positive trial at
+$d'$ contradicts the vanishing increments at distance $w_{d'}$
+in these units. On the diagonal keep $id\le N^{1-\zeta/2}$
+so even $nid\le N^{1-\zeta/3}$ eventually for each fixed $n$.
+Relabel $d',s_{d'},w_{d'}$
+as $d,s,w$. Use $w$ as spatial unit at $d$, passing to a
+limiting positive ratio and adjusting $D$ accordingly.
 
 \paragraph{Maxima and remote endpoints.}
-For any large fixed integer $n$ use height $A=S_{nd}$, space
-$A^2$, and translate the terminal origin by $\lfloor vd\rfloor$
-per $d$ steps. Fix $n$ before sending $d$ to infinity, with
-$r=\lim s/A\ge c n^{-\lambda}$. By rescaling we still have
-the same Brownian limit.
+Choose arbitrarily large fixed factors $n$ with a future
+record at $nd$ using $\lambda_2$ as above. Use height
+$A=S_{nd}$, space $B=w(A/s)^2$, and translate the terminal
+origin by $\lfloor vd\rfloor$ per $d$ steps. Then
+$r=\lim s/A\ge c n^{-\lambda_1}$, $W_{nd}\lesssim B$ by
+$b_{ni}\lesssim a_{ni}^2$, and Brownian scaling gives the
+same limit. Take subsequences at each fixed requested record
+size before increasing it.
 
 Convergence includes joint maxima on fixed intervals.
 Prepend $a=\lfloor\epsilon d\rfloor$ independent rows,
@@ -36867,7 +37058,7 @@ translating output sites to link corresponding sites by the
 hull midpoint. Use a fixed scaled grid fine enough that each
 input site in a compact interval is reached from the nearest
 grid start by a hull link, possible by width doubling and
-$w\asymp_n A^2$. Corresponding grid values differ in first
+$w\asymp_n B$. Corresponding grid values differ in first
 norm by $O(S_a/A)$ by zero mean and the hull trial. Their
 maximum discrepancy vanishes in probability as $\epsilon$
 decreases after the limit. Indeed first compare on a fixed
@@ -36882,18 +37073,18 @@ For $h=kd$, $1\le k\le n$, write $Y_h$ for the output
 with this scaling and translation, $K_h$ for the unscaled
 centered kernel. The charged bound at $nd$ gives penalty
 $4b$ per scaled unit of moving diameter with a common $b>0$
-since $W_{nd}\le CA^2$. At one start the upper remainder
+since $W_{nd}\le CB$. At one start the upper remainder
 is uniformly integrable also in $n$ in successive limits.
 The preferred link has bounded scaled negative second norm
 and bounded scaled displacement by \eqref{pc:c} and
 $|c_{nd}-vnd|\le CW_{nd}$.
 
-With stationary input, let $x'=x+\lceil L A^2\rceil$,
+With stationary input, let $x'=x+\lceil L B\rceil$,
 $y=x'+c_h$ in lattice coordinates. If an optimizer from $x$
 ends at or beyond $y$, or that region has polymer mass $p>0$,
 the ordered minor inequality gives, with $p=1$ for maxima,
 \[
- A\big[Y_h(x'/A^2)-Y_h(x/A^2)\big]\ge
+ A\big[Y_h(x'/B)-Y_h(x/B)\big]\ge
  K_h(x',y)-K_h(x,y)+\log p .
 \]
 The kernel difference is at least $4bLA-O_{\Prob}(A)$.
@@ -36973,7 +37164,7 @@ therefore gives
          F_{nd}(u)=n F_d(u)+o(1),\qquad |F_{nd}(u)|\le C .
 \]
 
-At $d$ in units $s,s^2$ the symmetric second difference
+At $d$ in units $s,w$ the symmetric second difference
 at zero for drift $\pm z$ is at least $cz^2$ for $|z|\le b$.
 Replacing the perturbation by $\pm z\psi(x)$, with $\psi$
 the identity clipped at $\pm R$, can only decrease the difference.
@@ -36985,13 +37176,13 @@ The expected output at zero for $G^\perp+t\psi$ is convex,
 bounded above at zero by Jensen and the zero-drift estimate.
 Choose fixed $R$ covering both hull extremes. Their scores give
 affine lower bounds with bounded intercepts and slopes separated
-by a positive constant since $w\asymp s^2$. Hence the derivative
+by a positive constant by the definition of $w$. Hence the derivative
 increases by a fixed amount on a fixed large interval by secants
 from zero. Convolution with the normal density gives the claim.
 
 Brownian scaling multiplies heights by $s/A$ and replaces
 $z$ by $us/A$ in $F_d$. Taking symmetric differences and then
-the scale limit gives $C\ge cn r^3 u^2\ge c'n^{1-3\lambda}u^2$
+the scale limit gives $C\ge cn r^3 u^2\ge c'n^{1-3\lambda_1}u^2$
 for fixed $0<u<b$, impossible for arbitrarily large $n$.
 Thus $S_T\gtrsim_\beta T^\beta$ for every $\beta<1/3$.
 Apply Theorem~\ref{tails:opensites}.
@@ -45712,13 +45903,13 @@ and $F_-(u)\sim c_-u^{-p}$ with $c_\pm>0$. As $z\to\infty$,
    +\frac{c_+}{(q-1)\psi(1)}\,n z^{1-q}\qquad(n=o(z)).
 \]
 If $z=o(n)$, $n\le z^{1+\kappa}$ and the contact has
-$\psi(v+h)\sim h^2/(2\lambda)$ with $0<\lambda<\infty$, then
+$\psi(v+h)\sim \lambda h^2/2$ with $0<\lambda<\infty$, then
 \begin{equation}\label{axis:taillambda}
  \Prob(X^\circ(n)>z)\sim c_-^2 z^{-2p}
   +c_+\lambda\,\frac{q\sqrt\pi\,\Gamma(q-2)}{3\Gamma(q-1/2)}
                            n^3 z^{-q-1}.
 \end{equation}
-At a regular label $\lambda=P''(m)$. Either formula also holds
+At a regular label $\lambda=-f''(v)=1/P''(m)$. Either formula also holds
 with the first term deleted under just the left tail bound
 if $q<2p+1$.
 
@@ -45728,7 +45919,7 @@ to either axis for a fixed law, at raw threshold $Mz$ whenever
 \[
         z=o(n),\qquad K=z^2/n,\qquad K/\log(2Mn)\to\infty.
 \]
-Replace $z$ on both sides by $Mz$ and take $\lambda=P''(m)$.
+Replace $z$ on both sides by $Mz$ and take $\lambda=1/P''(m)$.
 For $q\le2p+1$ one can replace the negative tail equivalent by
 its upper bound and drop the first term.
 
@@ -45750,11 +45941,13 @@ $d_n/t\to\psi(1)>0$ uniformly. Sum by integration in $t/z$,
 using $O(n z^{-q})$ per age at small ages and $O(nt^{-q})$
 at large ones.
 
-In the second regime put $s=tz/(\lambda n^2)$,
+In the second regime $d_n\sim\lambda(x-n-vt)^2/(2t)$ for
+speeds approaching $v$ off the contact. Put $s=tz/(\lambda n^2)$,
 $y=(x-n-vt)/n$. On compact sets with $s>0$ the two scaled
 losses $d_n/z,d_0/z$ tend to $y^2/(2s),(y+1)^2/(2s)$.
-Thus the positive reward sum, divided by
-$c_+\lambda n^3 z^{-q-1}$, gives the integral
+There are $\lambda n^3/z$ sites per unit scaled area.
+Thus the positive reward sum divided by $c_+\lambda n^3 z^{-q-1}$
+gives the integral
 \[
  \int_0^\infty\int_{s-1/2}^\infty
         (1+y^2/(2s))^{-q}\,dy\,ds
@@ -45775,9 +45968,9 @@ regular case. Conversely use \eqref{tails:signedgap} with
 $\epsilon=(q-5)(1-\theta)$.
 
 \paragraph{The full intermediate range at regular labels.}
-Set $B=M^{2-q}n^3 z^{-q-1}$ and $\Lambda=M^3P''(m)\asymp1$.
-Use units
-$\Lambda M^2 n^2/z,n,Mz$ for layers, moving space and score.
+Set $B=M^{2-q}n^3 z^{-q-1}$ and $\Lambda=\lambda/M^3\asymp1$.
+The layer unit is $\lambda n^2/(Mz)=\Lambda M^2n^2/z$.
+Use units $n,Mz$ for moving space and score.
 At duration $s>0$ and moving displacement $y$ the tangent
 loss in these units is $y^2/(2s)+o(1)$ uniformly on compacts.
 Indeed the change of tilt is $O(Mz/n)=o(M)$, using continuity
@@ -45866,7 +46059,7 @@ successor and the row bound as in Corollary~\ref{axis:sharpopen}.
 Its intersection with positive tests away from the ends is
 negligible by independence of the tested rewards.
 
-Dividing the site sum by $c_+\Lambda M^{2-q}n^3 z^{-q-1}$
+Dividing the site sum by $c_+\Lambda B=c_+ n^3(Mz)^{-q-1}/P''(m)$
 gives the integral above as $A\to\infty$. First take Riemann
 sums at fixed $\epsilon,A,R$ and fixed end exclusions. Then
 remove the exclusions and send $R\to\infty$ before increasing
