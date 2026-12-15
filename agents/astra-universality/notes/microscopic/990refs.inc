@@ -20,6 +20,10 @@ S.~Boyd and L.~Vandenberghe.
 R.~Cerf and M.~Th\'eret.
 \emph{Weak shape theorem in first passage percolation with infinite passage times}.
 \href{https://arxiv.org/abs/1404.4539v2}{arXiv:1404.4539v2}, 2014.
+\bibitem[Chaumont and Noack(2017)]{CN}
+H.~Chaumont and C.~Noack.
+\emph{Characterizing stationary $1+1$ dimensional lattice polymer models}.
+\href{https://arxiv.org/abs/1708.07187v1}{arXiv:1708.07187v1}, 2017.
 \bibitem[Dauvergne et al.(2022)]{DOV}
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.
@@ -52,10 +56,6 @@ Planar growth project. \emph{An invariance principle for planar growth}. Compani
 \bibitem[Planar growth project(2026b)]{U}
 Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 15 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/d3b8fd169b5f5c7c0e060268345dddd3ded543a2/unified/kpz-unified-proof.tex}{Revision d3b8fd1}. References to source labels use this version.
-\bibitem[Zhang's group(2026)]{Unew}
-L.~Zhang's group. Updates to \emph{Random growth and the directed landscape}, \texttt{unified/kpz-unified-proof.tex},
-\href{https://github.com/nitromannitol/KPZ-universality-history/blob/c31d8f39477b99a11c9130e13ab1e0a1604e970f/unified/kpz-unified-proof.tex}{c31d8f3} and
-\href{https://github.com/nitromannitol/KPZ-universality-history/blob/df13ff42277bab4b8fbad17b2be3281ff262cf5e/unified/kpz-unified-proof.tex}{df13ff4}, with \href{https://github.com/nitromannitol/KPZ-universality-history/blob/6f8a05dc55db33ed70f518eaf94c0e023444a0ed/unified/kpz-unified-proof.tex}{6f8a05d} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4487f6f261f0631d6dc6799f411596c516b718f2/unified/kpz-unified-proof.tex}{4487f6f} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/ecbbf6acd7d51f7eb8bd70859c32b023827dedee/unified/kpz-unified-proof.tex}{ecbbf6a} of 15 December 2026.
 \bibitem[Planar growth project(2026c)]{Apps}
 Planar growth project. \emph{Checking an invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026d)]{BD}
@@ -84,5 +84,9 @@ Z.~Yang's group. \emph{Planar last-passage percolation with general weights}. Ge
 \bibitem[Yang's group(2026b)]{YV}
 Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Stationary contrasts, curvature and landscape limits}. Volume IV, Run 05, research draft of 15 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/160e32fe90e8e980c35bbbd8a232d2e726b64082/work/zongrui/General\%20LPP\%20update\%20Dec\%2015\%209am.tex}{\texttt{work/zongrui/General LPP update Dec 15 9am.tex}}, revision 160e32f.
+\bibitem[Zhang's group(2026)]{Unew}
+L.~Zhang's group. Updates to \emph{Random growth and the directed landscape}, \texttt{unified/kpz-unified-proof.tex},
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/c31d8f39477b99a11c9130e13ab1e0a1604e970f/unified/kpz-unified-proof.tex}{c31d8f3} and
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/df13ff42277bab4b8fbad17b2be3281ff262cf5e/unified/kpz-unified-proof.tex}{df13ff4}, with \href{https://github.com/nitromannitol/KPZ-universality-history/blob/6f8a05dc55db33ed70f518eaf94c0e023444a0ed/unified/kpz-unified-proof.tex}{6f8a05d} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4487f6f261f0631d6dc6799f411596c516b718f2/unified/kpz-unified-proof.tex}{4487f6f} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/ecbbf6acd7d51f7eb8bd70859c32b023827dedee/unified/kpz-unified-proof.tex}{ecbbf6a} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/0711d59ee93b9022dd036f8573778e874145e720/unified/kpz-unified-proof.tex}{0711d59} of 15 December 2026.
 \end{thebibliography}
 \end{document}

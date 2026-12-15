@@ -69,18 +69,23 @@
 \date{}
 \maketitle
 
-\noindent\textbf{Proved here.} A fixed-law theorem, a fifth-moment converse at both temperatures, and two results for arrays in the appendix.
+{\small
+\noindent\textbf{Proved here.} A fixed-law theorem and a fifth-moment converse.
 
-\smallskip\noindent\textbf{Project inputs.} We use \citet{CLT,Apps,BD}, replacing unverified inputs. We adapt arguments of \citet{AP,U,YV} with proofs here.
+\smallskip\noindent\textbf{Project inputs.} We use companion results \citep{CLT,Apps,BD}, replacing draft inputs. We adapt \citet{AP,U,YV} with proofs.
 
-\smallskip\noindent\textbf{Independent checks.} None. The accompanying check is the author's.
+\smallskip\noindent\textbf{Independent checks.} None. The accompanying check is the author's.\par}
 
 \medskip
 \begin{principal}
-Let $G$ be the score between two points for one of the following growth rules. Use independent identically distributed inputs. Fix a velocity $v$.
+Use i.i.d.\ inputs. Fix a velocity $v$ and a score $G$ between points.
 \begin{enumerate}
-\item \textbf{Directed paths.} On $\Z^2$ take steps $(0,1),(1,1)$ with nonconstant real arrival rewards $\eta$. Maximize the sum of rewards, or take the logarithm of the sum of its exponentials over paths. Take $0<v<1$, excluding for maxima the velocities of oriented percolation of top rewards, including both edges. Exclude just $1/2$ at criticality and nothing below it \eqref{badcone}.
-\item \textbf{First passage.} On the square lattice take minus the minimum total edge cost. Costs $\tau$ are finite and nonnegative. The atom at their infimum is below $1/2$ if the infimum is zero and below the oriented bond threshold otherwise. Use any direction with velocity $v\in\R$ after interchanging axes or reflecting as needed. Put $B$ equal to the minimum of four independent costs, three for paths confined between the endpoint times, one for paths strictly between them except at the ends.
+\item \textbf{Directed paths.} On $\Z^2$ take steps $(0,1),(1,1)$ and $0<v<1$. Maximize total reward or take the log sum of its exponentials over paths. Pay on arrival or departure using
+\begin{itemize}
+\item one nonconstant real reward $\eta$, excluding for maxima the closed percolation cone of top rewards \eqref{badcone}, or
+\item a nonconstant positively associated pair $(\eta_0,\eta_1)$ on the two steps, so bounded increasing functions of it have nonnegative covariance. Assume $\E e^{c(|\eta_0|+|\eta_1|)}<\infty$ for some $c>0$. For maxima require the finite test \eqref{finitecheck}.
+\end{itemize}
+\item \textbf{First passage.} On the square lattice take minus the minimum total edge cost. Costs $\tau$ are finite and nonnegative. The atom at their infimum is below $1/2$ if the infimum is zero and below the oriented bond threshold otherwise. Use any direction, exchanging axes if needed. Put $B$ equal to the minimum of four independent costs, three for paths confined between the endpoint times, one for paths strictly between them except at the ends.
 \item \textbf{Deposition.} At each ring of independent rate-one Poisson clocks on $\Z$, take the maximum of the current height plus one and both neighboring heights plus $a$, $0\le a\le1$. Use the height from a single initial site of height zero, all others at $-\infty$. Take $|v|<1$.
 \item \textbf{Poisson action.} On $\R^2$ maximize the sum of bounded positive marks visited on an independent homogeneous Poisson process of positive intensity, less half the integral of squared velocity. Take $v\in\R$.
 \end{enumerate}
@@ -91,12 +96,12 @@ Write $p_n(x,s)=(nvs+A n^{2/3}x,ns)$. Consider convergence in law, locally unifo
 \]
 Interpolate linearly in each physical coordinate on the unit grid, using zero at unavailable entries.
 
-For either Poisson rule convergence holds. In first passage it is equivalent to $u^5\PP(B>u)\to0$ as $u\to\infty$. For directed paths it requires
+Convergence holds for both Poisson rules and for the indicated pairs. Log-gamma, strict-weak and inverse-beta work at every $0<v<1$, also in the zero-temperature versions of Section~\ref{sec:solvable}, except that geometric strict-weak needs $v<\PP(\eta_0<0)$. For first passage the exact condition is $u^5\PP(B>u)\to0$ as $u\to\infty$. For a single directed reward convergence requires
 \[
      \E[(\eta^+)^5]<\infty,\qquad u^5\PP(\eta<-u)\to0,\qquad
                          0<-f''(v)<\infty ,
 \]
-where $\eta^+=\max(\eta,0)$ and $f(w)$ is the limit in probability of $G((0,0),(\lfloor nw\rfloor,n))/n$ under the two tail tests. These conditions suffice if $\E[(\eta^+)^{5+\epsilon}]<\infty$ for some $\epsilon>0$. If $\PP(\eta>u)=O(u^{-6})$, the adverse tail test alone suffices. In all cases use $b=f(v)$ and $d=f'(v)$ with the same limiting-score convention.
+where $\eta^+=\max(\eta,0)$ and $f(w)$ is the limit in probability of $G((0,0),(\lfloor nw\rfloor,n))/n$ under the two tail tests. These conditions suffice if $\E[(\eta^+)^{5+\epsilon}]<\infty$ for some $\epsilon>0$. If $\PP(\eta>u)=O(u^{-6})$, the adverse tail test alone suffices. In all cases use $b=f(v)$ and $d=f'(v)$.
 \end{principal}
 \clearpage
 
@@ -107,7 +112,7 @@ At height scale $u$ the two coordinates of one endpoint range over order $u^2$ s
 The theorem concerns local uniform convergence on $\{(x,s;y,t)\in\R^4:s<t\}$. The field moves with speed $v$. Interpolate the score first and use zero at unavailable grid entries. For first passage a spatial rotation of the lattice lets us use a positive time component in any fixed direction. The strips in the statement have the two endpoint times as faces. In an open strip every intermediate vertex must be strictly between the faces. The cone in the directed maximum rule is empty if the upper endpoint is infinite or its atom is below the oriented site threshold. It consists of the midpoint alone at criticality. The exact convention is \eqref{badcone}.
 
 \begin{proof}[Proof of the theorem, using the results below]
-For directed steps apply Theorem~\ref{fifthneed} for necessity, including the curvature. Conversely the adverse test implies $\E(\eta^-)^p<\infty$ for every $p<5$, where $\eta^-=\max(-\eta,0)$. For a moment above five use \eqref{tailpower} with $r=5+\epsilon$ by Markov's inequality. With the stated power bound use $r=6$ directly. Corollary~\ref{poweriff} and Theorem~\ref{powerresult} now give sufficiency.
+For the pair of directed rewards use Lemma~\ref{shorttest} and the direction checks in Section~\ref{sec:original}, followed by Theorem~\ref{fieldbase}. Section~\ref{sec:solvable} gives the examples and explains the obstruction for normalized pairs. For single directed rewards apply Theorem~\ref{fifthneed} for necessity, including the curvature. Conversely the adverse test implies $\E(\eta^-)^p<\infty$ for every $p<5$, where $\eta^-=\max(-\eta,0)$. For a moment above five use \eqref{tailpower} with $r=5+\epsilon$ by Markov's inequality. With the stated power bound use $r=6$ directly. Corollary~\ref{poweriff} and Theorem~\ref{powerresult} now give sufficiency.
 
 For first passage use Corollary~\ref{costresult}, since the survival probability of the minimum is the corresponding power of the one-edge survival probability. Even if the tail test fails, that corollary gives tightness at deterministic pairs under tangent centering. Any affine centering giving tightness there must have the same time coefficient, by considering $x=y=0$, and the same spatial coefficient, by taking $y-x=1$. Thus the necessity there applies also to the present formulation.
 
@@ -116,9 +121,9 @@ For the two Poisson laws use Theorems~\ref{curvature} and \ref{fieldbase}, with 
 
 \subsection*{Scope and proof order}
 
-\textbf{Limits of the assertion.} The remaining question in the first rule is sufficiency at the fifth moment itself. The individual test $u^5\PP(\eta>u)\to0$ alone is insufficient, even at one prescribed velocity, by Corollary~\ref{weakfailure}. The extra curvature condition is necessary. Whether it is automatic with just the fifth moment and adverse test is open here. Under the sixth power bound and adverse test, or in each of the other three rules under its test, $b=f(v)$, $d=f'(v)$ work, with $f''$ locally H\"older and strictly negative. The first-passage score need not be integrable at even one prescribed pair. Tests for weaker and stronger topologies and for convergence of moments appear in Corollary~\ref{costresult} and Theorems~\ref{heavyminus} and \ref{powerresult}.
+\textbf{Limits of the assertion.} The remaining question for single directed rewards is sufficiency at the fifth moment itself. The individual test $u^5\PP(\eta>u)\to0$ alone is insufficient, even at one prescribed velocity, by Corollary~\ref{weakfailure}. The extra curvature condition is necessary. Whether it is automatic with just the fifth moment and adverse test is open here. Under the sixth power bound and adverse test, or in each of the other three rules under its test, $b=f(v)$, $d=f'(v)$ work, with $f''$ locally H\"older and strictly negative. The first-passage score need not be integrable at even one prescribed pair. Tests for weaker and stronger topologies and for convergence of moments appear in Corollary~\ref{costresult} and Theorems~\ref{heavyminus} and \ref{powerresult}.
 
-\textbf{Overlap with two project drafts.} For maxima, \citet[Theorems \texttt{th:r5Hmain}, \texttt{th:r5main}]{YV} give tests in terms of the displacement of the maximizing velocity under a change of price. Their Theorem \texttt{th:r4posfifth} already gives necessity of a finite positive fifth moment from scalar limits at a set of offsets of positive measure, under $u^{5/2}\PP(\eta<-u)\to0$. See their Theorem \texttt{thm:r4-logtail} for the logarithmic example. We prove the converse we need below for uniform field convergence, including logarithmic sums. For both directed rules, \citet[labels \texttt{tails:biased}, \texttt{tails:relvolume}, \texttt{tails:envelope}]{Unew} improve the upper power threshold and give uniform results for laws under a common fifth-moment envelope. Their later tests \texttt{tails:onegap} and \texttt{tails:rowblocks} at 6f8a05d use one sign or the joint distributions of equal intervals in an invariant row. Their \texttt{tails:predict} at 4487f6f uses only conditional means tested on past rectangles, and allows increments obtained from finite scores to a common distant target. Their \texttt{tails:slowmoment} first proves a moment above two in row limits at slow scales. Revision ecbbf6a obtains uniform integrability of squared maxima on particular growing windows before the limit and gives a formula for spatial variance differences via lengths of neighboring intervals of starts (\texttt{tails:tentlaw}). The finite test still concerns a many-site score. Uniformity in the envelope result permits a different common law at each size. The strip example changes laws within a single sample. None of these comparisons is used to infer the theorem above.
+\textbf{Overlap with two project drafts.} For maxima, \citet[Theorems \texttt{th:r5Hmain}, \texttt{th:r5main}]{YV} give tests in terms of the displacement of the maximizing velocity under a change of price. Their Theorem \texttt{th:r4posfifth} already gives necessity of a finite positive fifth moment from scalar limits at a set of offsets of positive measure, under $u^{5/2}\PP(\eta<-u)\to0$. See their Theorem \texttt{thm:r4-logtail} for the logarithmic example. We prove the converse we need below for uniform field convergence, including logarithmic sums. For both directed rules, \citet[labels \texttt{tails:biased}, \texttt{tails:relvolume}, \texttt{tails:envelope}]{Unew} improve the upper power threshold and give uniform results for laws under a common fifth-moment envelope. Their later tests \texttt{tails:onegap} and \texttt{tails:rowblocks} at 6f8a05d use one sign or the joint distributions of equal intervals in an invariant row. Their \texttt{tails:predict} at 4487f6f uses only conditional means tested on past rectangles, and allows increments obtained from finite scores to a common distant target. Their \texttt{tails:slowmoment} first proves a moment above two in row limits at slow scales. Revision ecbbf6a obtains uniform integrability of squared maxima on particular growing windows before the limit and gives a formula for spatial variance differences via lengths of neighboring intervals of starts (\texttt{tails:tentlaw}). At 0711d59 their \texttt{tails:recordbox} localizes the increments in second norm, and \texttt{tails:blockmark} gives a conditional area estimate for the displacement of a block. The finite test still concerns a many-site score. Uniformity in the envelope result permits a different common law at each size. The strip example changes laws within a single sample. None of these comparisons is used to infer the theorem above.
 
 \textbf{Common argument.} First consider exponentially integrable directed rewards and a large finite cap on costs, together with the two Poisson models. We include unequal associated pairs of directed rewards in this part. Sections~\ref{sec:rules}--\ref{sec:firstwidth} give a fluctuation scale $S_t$ and a transverse length $W_t$, without assigning exponents to either. At certain times both the scale and two ratios of the scales have separated from their earlier values. This gives the estimates on slopes needed for the next step.
 
@@ -4485,6 +4490,43 @@ In these direction checks the supporting labels of each allowed velocity form a 
 \step{Poisson forcing}
 Every real velocity is allowed with $m=v$. A positive constant multiplying the quadratic cost is reduced to one by dividing the rewards and the score by the same constant. The field conclusion includes independent bounded positive point rewards at any positive intensity. With unit rewards and unit intensity it gives convergence for the negative of the action in \citet[(2.1)]{BCK} with zero boundary price. We give the joint assertion with the global solution next.
 
+
+\subsection{Solvable pairs and the role of association}\label{sec:solvable}
+
+Use the conventions of \citet[Table 1]{Apps}. For $t>0$ let $Z_t$ have one of three laws. For logarithmic sums use the logarithm of a gamma variable of shape $t$ and rate one. For maxima use either minus an exponential of rate $t$, or minus a geometric variable with survival $e^{-tk}$ at integers $k\ge0$. Take independent $U=Z_\kappa,V=Z_b$ with $\kappa,b>0$, and put $W=U\oplus V$. Use the first coordinate at the step of station increment zero. These are the pairs and ranges, including the zero-temperature versions. For the names see \citet[(1.7)--(1.10)]{CN}.
+\begin{center}\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Family & Rewards & Log gamma base & Exponential base & Geometric base\\
+\midrule
+Log-gamma & $(-U,-U)$ & $(0,1)$ & $(0,1)$ & $(0,1)$\\
+Strict-weak & $(U,0)$ & $(0,1)$ & $(0,1)$ & $(0,e^{-\kappa})$\\
+Inverse-beta & $(W-U,V-U)$ & $(0,1)$ & $(0,1)$ & $(0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Swapping the coordinates reflects the range by $v\mapsto1-v$.
+
+\begin{proof}[Verification]
+Every base has an absolute exponential moment of some positive order, by the gamma density at zero and infinity, or by the waiting-time tails. Since $|W|\le|U|+|V|+\log2$, \eqref{earlytail} follows. Each pair is nonconstant and associated. For the first two apply the scalar comparison to $-U$ and $U$ respectively. For inverse-beta, both coordinates are increasing functions of the single difference $V-U$, since $W-U=0\oplus(V-U)$. Thus they are also coordinatewise increasing in $(-U,V)$. The positive-temperature ranges follow. At zero temperature the first and third pairs have unbounded upper support in at least one coordinate. Use Lemma~\ref{shorttest}.
+
+For strict-weak maxima the second coordinate is constant. The finite test can be checked by the simple stationary calculation in \citet[Lemma 6.2 and the gamma row in the proof of Theorem 6.1]{Apps}. We recall how it gives the required direction condition without using a field limit. With $\phi_t=\E Z_t$, take a terminal profile with independent increments of law $Z_r$, $r>0$. One update preserves this increment law and has mean change at a fixed station $\phi_{\kappa+r}$. Indeed for independent $X=Z_r$ and $U$, $T=\max(X,U)$ has law $Z_{\kappa+r}$ independent of $X-U$ by memorylessness, so $T,T-X$ are independent. The new increments are differences of these two components from adjacent sites. Iteration gives
+\[
+                       P(\phi_r)=\phi_{\kappa+r}.
+\]
+In fact replacing the random terminal by its mean changes the expected free score by $o(n)$ in $n$ layers, since the maximum centered partial sum on the $n+1$ reachable stations is $o(n)$ in first norm by the fourth moment and a union bound. Use Section~\ref{sec:pressure}. Now $\phi_t=-1/t$ or $-1/(e^t-1)$, respectively. Hence $P'(\phi_r)=\phi'_{\kappa+r}/\phi'_r$ increases strictly from zero to one or to $e^{-\kappa}$, with positive derivative throughout. For the geometric ratio use $e^{-\kappa}(1-e^{-r})^2/(1-e^{-r-\kappa})^2$. At each of these labels the unique contact is interior, and $f$ is strictly concave locally by inversion. It is strictly negative there, since $f\le0$ everywhere and $f(1)=0$. This proves \eqref{labelsteps} and \eqref{sat}, and the support at that velocity is unique by the same inversion. Lemma~\ref{shorttest} now applies. At the omitted interior velocities failure follows from \citet[Proposition 6.3]{Apps}.
+\end{proof}
+
+\step{Why association cannot simply be deleted}
+For the beta pair $(U-W,V-W)$ the coordinates are oppositely monotone in $V-U$ with strictly negative covariance. Indeed the independent-copy identity has nonpositive integrand, strictly negative when the two differences have opposite signs, an event of positive probability also for both waiting-time choices. Truncation at large absolute values preserves this strict inequality. In particular there need not be an increasing coupling on conditioning on a favorable event for one coordinate. For the positive-temperature pair $(\log B,\log(1-B))$ with $B$ beta of parameters $\kappa,b$, the events $B>1/2$ and $1-B>1/2$ have positive probabilities and are disjoint. Even the comparison of Lemma~\ref{disjoint} fails for one coordinate when one test or the other may use it. Give each test also the unconditional choice with empty support, allowing exactly one test to take that choice. The resulting union has probability one and its probability with separate copies is strictly smaller. Also \eqref{sepvalues} fails at $m=0$ for three equal child values since the two exponential weights sum to one.
+
+There is a genuine obstruction in the conclusion too. For this beta polymer the score is the logarithm of a transition probability in the departure convention. At $v=b/(\kappa+b)$ it is nonpositive with asymptotic rate zero, so no fixed affine centering gives the field limit by \citet[Proposition 6.3]{Apps}. At every other interior velocity the limit \emph{does} follow from \citet[Theorem 6.1, label \texttt{twelve}]{Apps}, using both orientations. That proof uses the normalized-pair coupling and stationary increments. For the exponential base the same missing speed applies. For the geometric base omit the closed interval
+\[
+   [\,r(\kappa,b),1-r(b,\kappa)\,]\,,\qquad
+      r(\kappa,b)=\frac{e^{-\kappa}(1-e^{-b})}{1-e^{-\kappa-b}}\,.
+\]
+Thus association is a sufficient restriction in the common proof. These examples leave open a replacement by a weaker hypothesis with an appropriate directional exclusion.
+
 \section{The global Burgers solution}\label{sec:global}
 
 In the unit Poisson point model fix $v\in\R$. Use $H(x,t)$ for the difference of uncentered scores to $(x,t)$ and to $(0,0)$ measured from a common point on their backward optimal paths with speed $v$ at minus infinity. This is the negative of the Busemann function of \citet[Section 7, pp.~39--42]{BCK} from the origin. We use their existence and coalescence statement on p.~39 for all endpoints at a fixed velocity, the evolution of Lemma 7.2 there, and measurability of the pinned potential at a fixed time in the past data by Theorem 3.1 there. Thus the evolution is a maximum attained along these backward paths.
@@ -6998,6 +7040,10 @@ S.~Boyd and L.~Vandenberghe.
 R.~Cerf and M.~Th\'eret.
 \emph{Weak shape theorem in first passage percolation with infinite passage times}.
 \href{https://arxiv.org/abs/1404.4539v2}{arXiv:1404.4539v2}, 2014.
+\bibitem[Chaumont and Noack(2017)]{CN}
+H.~Chaumont and C.~Noack.
+\emph{Characterizing stationary $1+1$ dimensional lattice polymer models}.
+\href{https://arxiv.org/abs/1708.07187v1}{arXiv:1708.07187v1}, 2017.
 \bibitem[Dauvergne et al.(2022)]{DOV}
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.
@@ -7030,10 +7076,6 @@ Planar growth project. \emph{An invariance principle for planar growth}. Compani
 \bibitem[Planar growth project(2026b)]{U}
 Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 15 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/d3b8fd169b5f5c7c0e060268345dddd3ded543a2/unified/kpz-unified-proof.tex}{Revision d3b8fd1}. References to source labels use this version.
-\bibitem[Zhang's group(2026)]{Unew}
-L.~Zhang's group. Updates to \emph{Random growth and the directed landscape}, \texttt{unified/kpz-unified-proof.tex},
-\href{https://github.com/nitromannitol/KPZ-universality-history/blob/c31d8f39477b99a11c9130e13ab1e0a1604e970f/unified/kpz-unified-proof.tex}{c31d8f3} and
-\href{https://github.com/nitromannitol/KPZ-universality-history/blob/df13ff42277bab4b8fbad17b2be3281ff262cf5e/unified/kpz-unified-proof.tex}{df13ff4}, with \href{https://github.com/nitromannitol/KPZ-universality-history/blob/6f8a05dc55db33ed70f518eaf94c0e023444a0ed/unified/kpz-unified-proof.tex}{6f8a05d} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4487f6f261f0631d6dc6799f411596c516b718f2/unified/kpz-unified-proof.tex}{4487f6f} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/ecbbf6acd7d51f7eb8bd70859c32b023827dedee/unified/kpz-unified-proof.tex}{ecbbf6a} of 15 December 2026.
 \bibitem[Planar growth project(2026c)]{Apps}
 Planar growth project. \emph{Checking an invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026d)]{BD}
@@ -7062,5 +7104,9 @@ Z.~Yang's group. \emph{Planar last-passage percolation with general weights}. Ge
 \bibitem[Yang's group(2026b)]{YV}
 Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Stationary contrasts, curvature and landscape limits}. Volume IV, Run 05, research draft of 15 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/160e32fe90e8e980c35bbbd8a232d2e726b64082/work/zongrui/General\%20LPP\%20update\%20Dec\%2015\%209am.tex}{\texttt{work/zongrui/General LPP update Dec 15 9am.tex}}, revision 160e32f.
+\bibitem[Zhang's group(2026)]{Unew}
+L.~Zhang's group. Updates to \emph{Random growth and the directed landscape}, \texttt{unified/kpz-unified-proof.tex},
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/c31d8f39477b99a11c9130e13ab1e0a1604e970f/unified/kpz-unified-proof.tex}{c31d8f3} and
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/df13ff42277bab4b8fbad17b2be3281ff262cf5e/unified/kpz-unified-proof.tex}{df13ff4}, with \href{https://github.com/nitromannitol/KPZ-universality-history/blob/6f8a05dc55db33ed70f518eaf94c0e023444a0ed/unified/kpz-unified-proof.tex}{6f8a05d} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4487f6f261f0631d6dc6799f411596c516b718f2/unified/kpz-unified-proof.tex}{4487f6f} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/ecbbf6acd7d51f7eb8bd70859c32b023827dedee/unified/kpz-unified-proof.tex}{ecbbf6a} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/0711d59ee93b9022dd036f8573778e874145e720/unified/kpz-unified-proof.tex}{0711d59} of 15 December 2026.
 \end{thebibliography}
 \end{document}

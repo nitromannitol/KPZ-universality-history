@@ -69,9 +69,10 @@
 \date{}
 \maketitle
 
-\noindent\textbf{Proved here.} A fixed-law theorem, a fifth-moment converse at both temperatures, and two results for arrays in the appendix.
+{\small
+\noindent\textbf{Proved here.} A fixed-law theorem and a fifth-moment converse.
 
-\smallskip\noindent\textbf{Project inputs.} We use \citet{CLT,Apps,BD}, replacing unverified inputs. We adapt arguments of \citet{AP,U,YV} with proofs here.
+\smallskip\noindent\textbf{Project inputs.} We use companion results \citep{CLT,Apps,BD}, replacing draft inputs. We adapt \citet{AP,U,YV} with proofs.
 
-\smallskip\noindent\textbf{Independent checks.} None. The accompanying check is the author's.
+\smallskip\noindent\textbf{Independent checks.} None. The accompanying check is the author's.\par}
 

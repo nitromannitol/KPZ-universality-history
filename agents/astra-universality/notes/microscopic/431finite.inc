@@ -77,3 +77,40 @@ In these direction checks the supporting labels of each allowed velocity form a 
 \step{Poisson forcing}
 Every real velocity is allowed with $m=v$. A positive constant multiplying the quadratic cost is reduced to one by dividing the rewards and the score by the same constant. The field conclusion includes independent bounded positive point rewards at any positive intensity. With unit rewards and unit intensity it gives convergence for the negative of the action in \citet[(2.1)]{BCK} with zero boundary price. We give the joint assertion with the global solution next.
 
+
+\subsection{Solvable pairs and the role of association}\label{sec:solvable}
+
+Use the conventions of \citet[Table 1]{Apps}. For $t>0$ let $Z_t$ have one of three laws. For logarithmic sums use the logarithm of a gamma variable of shape $t$ and rate one. For maxima use either minus an exponential of rate $t$, or minus a geometric variable with survival $e^{-tk}$ at integers $k\ge0$. Take independent $U=Z_\kappa,V=Z_b$ with $\kappa,b>0$, and put $W=U\oplus V$. Use the first coordinate at the step of station increment zero. These are the pairs and ranges, including the zero-temperature versions. For the names see \citet[(1.7)--(1.10)]{CN}.
+\begin{center}\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Family & Rewards & Log gamma base & Exponential base & Geometric base\\
+\midrule
+Log-gamma & $(-U,-U)$ & $(0,1)$ & $(0,1)$ & $(0,1)$\\
+Strict-weak & $(U,0)$ & $(0,1)$ & $(0,1)$ & $(0,e^{-\kappa})$\\
+Inverse-beta & $(W-U,V-U)$ & $(0,1)$ & $(0,1)$ & $(0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Swapping the coordinates reflects the range by $v\mapsto1-v$.
+
+\begin{proof}[Verification]
+Every base has an absolute exponential moment of some positive order, by the gamma density at zero and infinity, or by the waiting-time tails. Since $|W|\le|U|+|V|+\log2$, \eqref{earlytail} follows. Each pair is nonconstant and associated. For the first two apply the scalar comparison to $-U$ and $U$ respectively. For inverse-beta, both coordinates are increasing functions of the single difference $V-U$, since $W-U=0\oplus(V-U)$. Thus they are also coordinatewise increasing in $(-U,V)$. The positive-temperature ranges follow. At zero temperature the first and third pairs have unbounded upper support in at least one coordinate. Use Lemma~\ref{shorttest}.
+
+For strict-weak maxima the second coordinate is constant. The finite test can be checked by the simple stationary calculation in \citet[Lemma 6.2 and the gamma row in the proof of Theorem 6.1]{Apps}. We recall how it gives the required direction condition without using a field limit. With $\phi_t=\E Z_t$, take a terminal profile with independent increments of law $Z_r$, $r>0$. One update preserves this increment law and has mean change at a fixed station $\phi_{\kappa+r}$. Indeed for independent $X=Z_r$ and $U$, $T=\max(X,U)$ has law $Z_{\kappa+r}$ independent of $X-U$ by memorylessness, so $T,T-X$ are independent. The new increments are differences of these two components from adjacent sites. Iteration gives
+\[
+                       P(\phi_r)=\phi_{\kappa+r}.
+\]
+In fact replacing the random terminal by its mean changes the expected free score by $o(n)$ in $n$ layers, since the maximum centered partial sum on the $n+1$ reachable stations is $o(n)$ in first norm by the fourth moment and a union bound. Use Section~\ref{sec:pressure}. Now $\phi_t=-1/t$ or $-1/(e^t-1)$, respectively. Hence $P'(\phi_r)=\phi'_{\kappa+r}/\phi'_r$ increases strictly from zero to one or to $e^{-\kappa}$, with positive derivative throughout. For the geometric ratio use $e^{-\kappa}(1-e^{-r})^2/(1-e^{-r-\kappa})^2$. At each of these labels the unique contact is interior, and $f$ is strictly concave locally by inversion. It is strictly negative there, since $f\le0$ everywhere and $f(1)=0$. This proves \eqref{labelsteps} and \eqref{sat}, and the support at that velocity is unique by the same inversion. Lemma~\ref{shorttest} now applies. At the omitted interior velocities failure follows from \citet[Proposition 6.3]{Apps}.
+\end{proof}
+
+\step{Why association cannot simply be deleted}
+For the beta pair $(U-W,V-W)$ the coordinates are oppositely monotone in $V-U$ with strictly negative covariance. Indeed the independent-copy identity has nonpositive integrand, strictly negative when the two differences have opposite signs, an event of positive probability also for both waiting-time choices. Truncation at large absolute values preserves this strict inequality. In particular there need not be an increasing coupling on conditioning on a favorable event for one coordinate. For the positive-temperature pair $(\log B,\log(1-B))$ with $B$ beta of parameters $\kappa,b$, the events $B>1/2$ and $1-B>1/2$ have positive probabilities and are disjoint. Even the comparison of Lemma~\ref{disjoint} fails for one coordinate when one test or the other may use it. Give each test also the unconditional choice with empty support, allowing exactly one test to take that choice. The resulting union has probability one and its probability with separate copies is strictly smaller. Also \eqref{sepvalues} fails at $m=0$ for three equal child values since the two exponential weights sum to one.
+
+There is a genuine obstruction in the conclusion too. For this beta polymer the score is the logarithm of a transition probability in the departure convention. At $v=b/(\kappa+b)$ it is nonpositive with asymptotic rate zero, so no fixed affine centering gives the field limit by \citet[Proposition 6.3]{Apps}. At every other interior velocity the limit \emph{does} follow from \citet[Theorem 6.1, label \texttt{twelve}]{Apps}, using both orientations. That proof uses the normalized-pair coupling and stationary increments. For the exponential base the same missing speed applies. For the geometric base omit the closed interval
+\[
+   [\,r(\kappa,b),1-r(b,\kappa)\,]\,,\qquad
+      r(\kappa,b)=\frac{e^{-\kappa}(1-e^{-b})}{1-e^{-\kappa-b}}\,.
+\]
+Thus association is a sufficient restriction in the common proof. These examples leave open a replacement by a weaker hypothesis with an appropriate directional exclusion.
+
