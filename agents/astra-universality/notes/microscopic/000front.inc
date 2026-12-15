@@ -68,9 +68,9 @@
 \date{}
 \maketitle
 
-\noindent\textbf{Proved here.} This working text proves comparisons on independent time intervals. They concern maxima of sums of matrix entries. An individual entry can itself be a log partition function or the negative of an undirected distance.
+\noindent\textbf{Proved here.} Theorem~\ref{fieldbase} gives one proof of convergence for four local path rules, including both maxima and logarithmic sums on the directed lattice. This working text uses exponential tails on that lattice and a growing cap for undirected costs. Theorem~\ref{curvature} includes uncapped useful costs. A whole-proof check is in progress.
 
-\smallskip\noindent\textbf{Project inputs.} The comparison uses the strategy of moving one set of offers relative to another from Armstrong's archived manuscript \citep{AP}. We use the approach to scale selection in the unverified project draft \citep{U}. The individual statements below specify the estimates they require. The derivation of the full list of estimates from the noise law is open in this draft.
+\smallskip\noindent\textbf{Project inputs.} The comparison uses the strategy of moving one set of offers relative to another from Armstrong's archived manuscript \citep{AP}. We use the approach to scale selection in the unverified project draft \citep{U}. We prove those estimates here. We use the companion proofs \citep{Apps,BD,CLT} with explicit replacements for inputs those proofs take from unverified drafts.
 
 \smallskip\noindent\textbf{Independent reading.} None of the results in this paper have been independently checked.
 \tableofcontents
