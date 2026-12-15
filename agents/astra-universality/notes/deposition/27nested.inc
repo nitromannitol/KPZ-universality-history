@@ -20,7 +20,7 @@ Let $B=R_0+2$. At each radius round the site to $z=z_r(o)$ by taking time neares
 \end{equation*}
 with fixed $D$ large below. Use Proposition~\ref{countmeet} at scale $Br$ for all these distinct centers. Its box $\mathcal Q_z$ lies within $\mathcal C_z$ for large $D$ by \eqref{timepower}, and its multiplicity condition holds with a constant depending on $B$ since the rounding grids have the given spacings. The necessary time margins hold by \eqref{retained} and \eqref{radii}.
 
-We describe the requirements at a radius called \textbf{regular} below. All but a fraction $\delta_0/4$ are regular simultaneously at every positive retained site, except with probability smaller than every power of $n^{-1}$. Use the repair and long piece tests of Section~\ref{sec:transfer} and the word bound, so the supplied pair visits within a bounded physical distance of $o$ at a mark of the site and has logarithmic slack. Take the interval tests at level $Z$, and conditional probability at least $9/10$ of passing them on refreshing $\mathcal C_z$. Proposition~\ref{frequency} gives these assertions by choosing $Z$ large enough for the indicated polynomial union bound, independently of $D$. Here and in the use of this assertion a specified power, for instance $n^{-10}$, suffices, and $Z$ is chosen for that power.
+We describe the requirements at a radius called \textbf{regular} below. All but a fraction $\delta_0/4$ are regular simultaneously at every positive retained site, except with probability $O(n^{-10})$. Use the repair and long piece tests of Section~\ref{sec:transfer} and the word bound, so the supplied pair visits within a bounded physical distance of $o$ at a mark of the site and has logarithmic slack. Take the interval tests at level $Z$, and conditional probability at least $9/10$ of passing them on refreshing $\mathcal C_z$. Proposition~\ref{frequency} gives these assertions by choosing $Z$ large enough for the indicated polynomial union bound, independently of $D$. Here and in the use of this assertion a specified power, for instance $n^{-10}$, suffices, and $Z$ is chosen for that power.
 
 The consequences at regular radii are as follows, with distances and scores in units $r,W_r,Q_r$ about $z$.
 \begin{enumerate}
@@ -28,7 +28,7 @@ The consequences at regular radii are as follows, with distances and scores in u
 \item On the cylinder time interval all routes tested at the beginning of this section have bounded positions and bounded absolute scores of pieces, and transverse modulus $C(d+L/r)^\alpha$ at time differences at most $d\leq1$. Indeed that interval lies in $|u|\leq R_0+4$. Their endpoints are bounded, and by substitution their scores are within one of the best between these endpoints. Apply Proposition~\ref{compact}.
 \item Choose $D$ larger than ten times these position bounds and large enough for the containment above. From each supplied path's position at $t_z-2Br$ one can reach every cylinder point and from there the supplied path at $t_z+2Br$, with bounded loss and bounded range. Allow two extra columns at the walls. Scores between cylinder points, or between the two witness cuts at bounded positions, are bounded above even on paths leaving the cylinder. These assertions hold in the original sample and with conditional probability at least $9/10$ on refreshing the cylinder, by the same interval tests and Proposition~\ref{compact}, now with constants depending on $D$. For the connections test all bounded positions at the two witness cuts, so the chosen original paths need not be measurable in the exterior.
 \end{enumerate}
-To be precise about probability, we fix the exceptional bound $O(n^{-10})$ for all these tests in what follows.
+
 
 \step{What a replacement preserves}
 On each successful refresh, each maximum changes by at most $C_1 Q_r$ and $E_z(C_0)$ holds at scale $Br$ for some fixed $C_0$. Further, an old path can be restored with slack increase at most $C_1 Q_r$, retaining its prefix before first use of a possibly changed mark, or instead its suffix after last use. A path unaffected by the refresh may be kept.
@@ -59,4 +59,17 @@ for a sufficiently large $M_1$ fixed before $\sigma$, then sufficiently large $B
  \sigma Q_r+C_1 Q_{r'}\leq2\sigma Q_r
 \end{equation*}
 by \eqref{timepower}. Within the larger cylinder interval the unchanged parts consist of portions of the offending paths and the original supplied paths at this same site. They obey items 1 and 2 at the larger scale. The new connections have range $C_D W_{r'}$ about the smaller center and score at least $-C_D Q_{r'}$. Thus the restored paths stay within $(D-1) W_r$ of the larger line, by \eqref{timepower} and rounding, and each scores at least $-M_1 Q_r$ in that interval for fixed $M_1$ depending only on the preceding bounds with $\sigma\leq1$. Optimizing outer portions and restricting to this cylinder does not increase slack. This proves the failure $B_z$ on the successful refresh, so \eqref{condnext} follows as in \eqref{condfirst}.
+
+
+\step{Summing over centers}
+At fixed radii let $D_z$ and $D_{z,w}$ denote the indicators of \eqref{condfirst} and \eqref{condnext}. We have
+\begin{equation*}
+ \sum_z\E D_z\leq C_2\,,\qquad
+ \sum_{w:\mathcal C_w\subset\mathcal C_z}
+          \E[D_{z,w}\mid\F_z]\leq C_2\sqrt{\epsilon_1}\,.
+\end{equation*}
+For the first inequality sum $2\E I_z$. For the second sum $2\E[I_w\ind_{B_z}\mid\F_z]$ by nested integration, using that $B_z$ is a single event for all $w$. Apply Cauchy--Schwarz, \eqref{condbad} and the conditional second moment \eqref{twomom}. For this last bound first condition outside the union of the smaller test boxes and then integrate the remaining part of $\mathcal C_z$. In particular $C_2$ is independent of the ratio of radii, $\epsilon_1$ and $\sigma$.
+
+For any decreasing list of $k+1$ radii with successive ratios at least $B_*$, the expected number of nested center sequences satisfying the first and successive tests is at most $C_2(C_2\sqrt{\epsilon_1})^k$. Indeed every initial segment of tests is measurable outside the last cylinder, so one may condition and sum from the final step back. Fix $\epsilon_1$ so small that $2(C_2\sqrt{\epsilon_1})^{\delta_0/4}<1/2$, then $\sigma$, then $B_*$. Split dyadic indices into residue classes modulo a fixed integer $b_*$ with $2^{b_*}\geq B_*$. If the assertion fails and the simultaneous tests hold, some residue class of size $j\geq c_{b_*}\log n$ contains at least $\delta_0 j/2$ regular failures at one site. They give a nested sequence with $k\geq\delta_0 j/4$ by \eqref{condfirst} and \eqref{condnext}. Sum over the at most $2^j$ lists, then over the fixed number of classes. This gives a polynomially small error uniformly over the sites.
+\end{proof}
 
