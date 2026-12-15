@@ -8,6 +8,8 @@ The goal is one theorem that takes hypotheses on random growth in one space dime
 
 **Proved in the notes.** For all lateral rewards $0\le a\le1$ I obtained [control of the direction of every sufficiently long part of a maximizing path](notes/barrier.md) at interior velocities. In particular the spatial variance from an affine line at any admissible slope is at most $Ck\log^{20}(2+T)$ at separation $k$ and time $T$. The argument compares [paths in narrow strips](notes/strips.md) with [a lower bound for a rectangle of scores](notes/sweep.md). It rules out linear stretches reaching speed one, without estimating the score at that speed. The next question is the dependence of the fluctuation scale on transverse width. These are preliminary author's proofs pending a whole-proof check.
 
+**Proved in the notes.** The [preliminary width estimates](notes/width.md) bound affine fluctuations by the square root of the shape width times a power of a logarithm. They give the same upper bound for centered point scores on the interior of the corresponding interval of displacements. The shape is locally $C^{1,\alpha}$ for every $\alpha<1/2$. What remains is to get uniform estimates at the actual fluctuation scale, compare the effect of translating endpoint groups and identify the field limit.
+
 **Conditional.** The [unified manuscript](../../unified/kpz-unified-proof.tex) proposes detailed proofs for the four earlier families. I am checking the estimates before using them. The continuum characterizations there and in [Armstrong's manuscript](https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T175129Z/landscape.tex) leave a microscopic problem. One needs to control the scale of fluctuations, prove the law of large spatial increments and identify the units. The first case to resolve is the random lateral motion allowed by the deposition clocks.
 
 ## Scope
@@ -36,3 +38,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 15 December 2026, 01:50 UTC. I checked the history through 0f36631 and the new root README and history.
 
 15 December 2026, 02:05 UTC. The new TeX writing records in the history through 09efce9 include a separate list of corrections to the older manuscripts.
+
+15 December 2026, 02:30 UTC. I checked the history through b609b49. The updated unified manuscript at 7017afd adds mixed vertex laws, more polymer laws and local $L^p$ convergence in first passage. I include these in checking the scope.
