@@ -1,0 +1,315 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\nf}[2]{\tfrac{#1}{#2}}
+\newcommand{\U}{\textup{U}}
+\newcommand{\gap}{\mathfrak a}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\title[Atoms in vertex LPP]{Atoms in vertex last passage percolation}
+\date{}
+\begin{document}
+\maketitle
+Take i.i.d. Bernoulli$(\theta)$ vertex weights, $0<\theta<1$, on the up-right square lattice. For the homogeneous mean shape $g$ suppose
+\begin{equation}\label{gap}
+ \gap=1-\sup_{0\leq v\leq1}g(v,1-v)>0\,.
+\end{equation}
+By \citet[Theorem 2.10]{GRS} and continuity, this holds precisely below the oriented site percolation threshold. We give an elementary check for $\theta\leq1/2$ and a local version for nonsaturated contacts below. Any two-point law reduces to bits by an affine change at fixed endpoints.
+
+\smallskip
+\noindent\textbf{Scope.}
+This is an addendum to the LPP part of \texttt{kpz-unified-proof.tex} (\U, revision \texttt{d94c32e}). Proposition~\ref{cdf} and Lemma~\ref{width} give finite-scale estimates. Propositions~\ref{periodic}--\ref{mass} give conditional bounds for the marked mass, high scores at fixed endpoints and point probabilities. Lemma~\ref{clip} handles ties in the comparison. The last section specifies what remains to check for a directed landscape limit. The two-source construction in the \href{https://github.com/hyunggilkwak581-ship-it/Strong-KPZ-Universality}{work of Hyung-Gil Kwak and Yuxuan Zong} motivated the comparison. We use no theorem from that manuscript.
+
+\section{Distribution functions and the first width bound}
+
+For $\theta\leq 1/2$ one can check \eqref{gap} in two steps. Count arrivals, and let $J_y$ be the least number of zeros in two steps of horizontal displacement $y$. Then
+\begin{equation*}
+ c_\lambda=\E\sum_{y=0}^2 e^{-\lambda J_y}
+ \ \longrightarrow\ 2\theta^2+\theta(2\theta-\theta^2)\leq 7/8\,.
+\end{equation*}
+For fixed displacements successive minima use disjoint layers. Summing over lists bounds the chance of a path from zero with at most $2ka$ zeros in $2k$ steps by $(e^{2\lambda a}c_\lambda)^k$. Take $\lambda$ large and then $a>0$ small. Counting departures instead changes the sum by at most one. Conversely \eqref{gap} gives an exponential bound for fewer than $cn$ zeros in $n$ steps. Indeed the expected maximum departure sum to each endpoint is at most $n(1-\gap)$ by concatenation. Apply bounded differences to the $n$ independent antidiagonals and sum over $n+1$ endpoints.
+
+\begin{proposition}\label{cdf}
+On a finite layered acyclic graph give the vertices independent log-concave masses on integer intervals, allowing singletons. For integer edge costs and endpoint prices the maximum $X$ over all paths between two connected endpoint sets satisfies
+\begin{equation*}
+ F(k)^2\geq F(k-1)F(k+1)\,,\qquad F(k)=\PP(X\leq k)\,.
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Write $H$ for the vector at a cut and $\mathbf 1$ for the constant vector. We show that
+$K(z,a)=\PP(H\leq z-a\mathbf 1)$ satisfies
+$K(u)K(v)\leq K(u\wedge v)K(u\vee v)$ on the product lattice. This holds for deterministic initial data. Prune unused vertices. Before adding the next weights the new function is $K(Tz,a)$, where $(Tz)_i=\min_{j:i\to j}(z_j-c_{ij})$ for edge rewards $c_{ij}$. This map preserves meets, takes joins above joins, and commutes with constant shifts. Monotonicity in $z$ proves the assertion at this step.
+
+Adding independent weights with masses $p_j$ amounts to summing
+$K(Ty,a)\prod_j p_j(z_j-y_j)$ over $y$. Each factor satisfies the lattice inequality by the successive mass ratios, with zeros allowed outside the support. Products preserve it, as does summation over one coordinate. To see the latter, call the product $L$ and fix $i<j$ in that coordinate. Put
+\begin{align*}
+ A&=L(u\wedge v,i)L(u\vee v,j)\,,&
+ B&=L(u\wedge v,j)L(u\vee v,i)\,,\\
+ s&=L(u,i)L(v,j)\,,& t&=L(u,j)L(v,i)\,.
+\end{align*}
+Then $s,t\leq A$ and $st\leq AB$ by the two diagonal inequalities. Thus $s+t\leq A+st/A\leq A+B$ if $A>0$, with the zero case immediate. Sum over pairs and diagonals. A final deterministic maximum gives the scalar assertion by testing $(k,1),(k+1,0)$. Dummy vertices of weight zero can carry early terminals or late starts.
+\end{proof}
+
+If an interval $I$ has mass $u>0$, the chord of $\log F$ from $\lceil\inf I\rceil-1$ to $\lfloor\sup I\rfloor$ has slope at least $u/(1+|I|)$ whenever its left value is finite. Extrapolation to the left gives
+\begin{equation}\label{tail}
+ \PP(X\leq\inf I-t)\leq C\exp\{-cu t/(1+|I|)\}\qquad(t\geq0)\,.
+\end{equation}
+For real endpoint prices round each down after absorbing any affine centering. The rounded maximum $X_0$ satisfies $X_0\leq X<X_0+2$, so \eqref{tail} persists with absolute constants. Truncation and passage to the limit give the same estimate for finite free maxima on an infinite strip, by enlarging the interval slightly.
+
+For an integer maximum and positive integers $l,r$, suppose $F(k-l)\geq u>0$. Then
+\begin{equation}\label{point}
+ \PP(X=k)\leq \frac{F(k)}{l}\log(1/u)\,,\qquad
+ \PP(X=k)\geq \frac{uv}{r}\quad\text{if }F(k+r)-F(k)\geq v>0\,.
+\end{equation}
+Indeed the increment of $\log F$ at $k$ lies between the average increments over the next $r$ and the preceding $l$ steps. Multiply by $F(k-1)$ for the lower bound and $F(k)$ for the upper bound. A common translation of the lattice is harmless. For real prices rounding gives an upper bound for intervals with factor $C(1+|I|)$. It does not give the lower bound at a single prescribed value.
+
+\subsection*{The row convention of \U, Sections 3--5}
+Write $G(x)=g(x,1)$, $q=\sup_{x\geq0}(G(x)-px)$, $\psi(x)=px+q-G(x)$ and choose a zero $\rho$ of $\psi$. Work on a compact interval of interior labels $p>\theta$. Define
+\begin{align*}
+ R_i^m(y)&=\max_{\pi:(i,0)\to(y,m-1)}\sum_{z\in\pi}\omega_z-p(y-i)-qm\,,&
+ U_i^m&=\max_{y\geq i}R_i^m(y)\,,\\
+ a_m(y)&=-\E R_0^m(y)\,,& d_m&=\E|U_0^m|\,,\\
+ A_m&=\min_y a_m(y)+d_m\,,& w_m&=\#\{y:a_m(y)\leq2A_m\}\,.
+\end{align*}
+Count both endpoints and take an uncounted last step into row $m$. The free maximum is attained since $p>\theta$ and for fixed $m$ the number of paths grows polynomially with the displacement. The common first weight gives $d_m\geq\min(\theta,1-\theta)$. Thus the unit loss in \eqref{tail} is harmless on this scale.
+
+\begin{lemma}\label{width}
+Let $J$ be the terminal for $U=U_0^m$, choosing the rightmost continuation at ties. For a finite column set $E$ and interval $I$,
+\begin{equation*}
+ \PP(U\in I,J\in E)\leq C(1+|I|)\sqrt{\#E/m}+Ce^{-cm}\,.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Assume $\varnothing\ne E\subset\Z_{\geq0}$. For each vertex $z$ in the rectangle $[0,\max E]\times[0,m-1]$ let $\kappa_z$ be its free winning terminal, using only strictly later antidiagonals. Set
+$Z=\sum_z\ind_{\{\kappa_z\in E\}}(\omega_z-\theta)$. Centering conditionally on later layers kills all cross terms, also within a layer. In each row summing the probabilities over all integer translates gives $\#E$, so $\E Z^2\leq m\#E$.
+Take $\varphi(x)=\int_{-\infty}^x\ind_{I+[0,1]}(t)\,dt$. Given all weights except $\omega_z$, the covariance with $\omega_z$ is $\theta(1-\theta)$ times the increase of $\varphi(U)$ on raising the bit. This is nonnegative. If the zero-bit winner visits $z$ and $U\in I$, raising the bit increases $U$ by exactly one and $\kappa_z=J$. Hence
+\begin{equation*}
+ \E[\varphi(U)Z]\geq\theta\,\E[\ind_{\{U\in I,J\in E\}}\#\{\text{zeros on the winner}\}]\,.
+\end{equation*}
+Sum the exponential bound following \eqref{gap} over lengths at least $m$ and apply Cauchy--Schwarz.
+\end{proof}
+
+With $I=[-4d_m,4d_m]$ and the free-end localization of \U, Section 3, one obtains $d_m^2 w_m\geq cm$. The choice of suffix also makes two free winners with different terminals disjoint.
+
+\smallskip
+\noindent\textbf{Local version.}
+For any $\theta$, restrict $p$ to a compact set of labels for which every contact is nonsaturated, that is, $g(\rho,1)<1+\rho$. A supporting plane at a nonsaturated interior direction cannot touch a saturated point. Indeed at any such point the shape is differentiable with gradient $(1,1)$ by \citet[Theorem 2.10]{GRS} and homogeneity. Compactness gives $a>0$ such that for every $u\in[0,1]$ either $g(u,1-u)\leq1-a$ or $pu+q(1-u)\geq1+a$. Thus Lemma~\ref{width} still holds for $I\subset[-am/2,\infty)$. For $u=y/(y+m)$ the first case gives the same zero count by concentration, and in the second every score is at most $-a(y+m)$. If $4d_m>am/2$ the width bound is trivial. Otherwise use the same $I$ as above. In Proposition~\ref{periodic} use the minimum gap at the contacts. The subsequent reductions are local provided their input estimates hold on the required enlarged label interval.
+
+\smallskip
+\noindent\textbf{Quantiles.}
+For exact quantiles in a finite tube in Section 4, add independent uniforms of size at most the reciprocal of the number of vertices. This shifts every score by at most one and preserves increasing disjoint witnesses in the enlarged product. Use the perturbed quantile only to select the threshold, allowing one unit on either side when returning to the original scores. In the resampling in Section 10 generate the bits by independent uniform ranks, retaining the ranks inside each atom.
+
+\section{The marked mass on an integer profile}
+
+Use the stationary antidiagonal profile of \U, Section 6, with update
+$H'_l=\omega_l+\max(H_{l-1},H_l)$ and $\E(H_{l+1}-H_l)=d=p-q$. Pin at one site. The differences are integer whenever constructed as limits of the uncentered finite passage differences of Section 5. In the marked layer at $x,x+1$ use the common parent maximum $\max(H_x,H_{x+1})$ with additions $u,v$ respectively. To its left use the parent pair $(l,l+1)$, to its right $(l-1,l)$. Choose the largest maximizing predecessor throughout. Backward induction gives the largest maximizing ancestor at every cut. Indeed the parent sets are ordered except for the identical pair, which makes the same choice.
+
+Write $Y_k=H_i-H_{i+k}$, $V(k)=\Var Y_k$. Let $\mathcal D_{ij}$ sum over possible marked sites and ages the law of the output profile $Q$ restricted to the two outputs $i<j$ descending respectively from $x,x+1$, integrated against $\theta(1-\theta)\,du\,dv$ on $(0,1)^2$. Put $q_k=\mathcal D_{i,i+k}(1)$.
+
+\smallskip
+\noindent\textbf{One layer.}
+Condition on all other data. Each output is a maximum of $a_l+u,b_l+v,c_l$ with fixed coefficients. Ties within a branch have the same derivatives. Between different branches the exceptional set has area zero. For $\Omega=\mathcal T(Q)\,dQ_i=P_1\,du+P_2\,dv$, subtract the integral with independent endpoint weights from the one with the repeated weight in the ordered translation of \U, Section 6. On the horizontal edge one integrates up to a Bernoulli bit, with the other coordinate equal to the same bit. Subtracting its independent version gives the first integral below. The vertical edge runs backwards and gives the second. Their sum is
+\begin{align*}
+ &\theta(1-\theta)\left\{\int_0^1[P_1(u,1)-P_1(u,0)]\,du
+       +\int_0^1[P_2(0,v)-P_2(1,v)]\,dv\right\}\\
+ &\hspace{30mm}=-\theta(1-\theta)\oint_{\partial[0,1]^2}\Omega\,.
+\end{align*}
+Here the boundary is counterclockwise and the coefficients on edges are tangential derivatives. Stokes' formula on each affine polygon cancels all interior edges. By ordering, the Jacobian of $(Q_i,Q_j)$ equals the indicated ancestry event almost everywhere. Thus the finite-depth formula in Section 6 has exactly the above marked measure.
+
+\begin{proposition}\label{periodic}
+Assume the far-boundary estimate in \U, Section 6, and the hypotheses on directional passage limits in its insertion argument C24. Then
+\begin{equation*}
+ q_k\geq |d|/2\,,\qquad \inf_{k\geq1}q_k>0
+\end{equation*}
+uniformly on compact label intervals under \eqref{gap}.
+\end{proposition}
+\begin{proof}
+Take $\mathcal T(h)=f'(h_i-h_{i+k})$ in the translation formula, moving coordinate $i$ first of these two. Its integral has mean $\E f(Y_{k-1})-\E f(Y_k)$. The far-boundary term tends to $d\,\E f'(Y_k)$. Thus for smooth $f$ with bounded second derivative,
+\begin{equation*}
+ \mathcal D_{i,i+k}\big(f''(Q_i-Q_{i+k})\big)
+ =\E f(Y_k)-\E f(Y_{k-1})+d\,\E f'(Y_k)\,.
+\end{equation*}
+A quadratic gives $2q_k=V(k)-V(k-1)-d^2$. For $d\ne0$ convolve $\nf12\operatorname{dist}(x-b,\Z)^2$ with an even smooth probability density supported on $[-\eps/2,\eps/2]$, where $b=-\operatorname{sgn}(d)(1/2-\eps)$ and $0<\eps<1/4$. Then $f''\leq1$ since the original second derivative is one minus a sum of unit point masses. Periodicity and integrality cancel the first two terms, and $d f'(0)=|d|(1/2-\eps)$. Let $\eps\downarrow0$.
+
+For $k\geq2$ the two insertions of C24 give
+\begin{equation*}
+ V(k)-V(k-1)\geq\theta\big[(1-p)_+^2+(1-q)_+^2\big]\geq\theta\gap^2\,,
+\end{equation*}
+since $\min(p,q)\leq g(\rho,1)/(1+\rho)$. In that proof take the exceptional thresholds by a one-sided limit retaining equality. The only change in obtaining uniform constants, also for $\E|Y_k+kd|\geq c\sqrt{k}$, is to take the slack $\gap/2$ and use $\E(\omega-1+\gap/2)_+=\theta\gap/2$. This handles $d^2\leq\theta\gap^2/2$, and the periodic test handles the rest. At $k=1$ age zero alone contributes $\theta(1-\theta)$.
+\end{proof}
+
+\section{High scores at a prescribed endpoint}
+
+We replace the upper-support argument of \U, Section 10, using the following row estimates. Write $W=w_h$, $A=A_h$. Assume uniformly as $h\to\infty$
+\begin{equation}\label{scales}
+ A\asymp\sqrt W\longrightarrow\infty\,,\quad W\leq Ch\,,\quad
+ c\leq w_h/w_s\leq Ch/s\quad(1\leq s\leq h)\,.
+\end{equation}
+For $h\psi(v)\leq A$ assume $h|v-\rho|\leq CW$ and, for a fixed $c_0>0$,
+\begin{equation}\label{mean}
+ |z-hv|\leq 4c_0W\quad\Longrightarrow\quad
+ z\geq0\,,\qquad \E(R_0^h(z))^-\leq CA\qquad(z\in\Z)\,.
+\end{equation}
+These are the displacement and mean estimates of Sections 4, 5, 7, 8 and the first part of Section 10. For the neighborhood in \eqref{mean}, the derivative bound $|G'-p|\leq C A/W$ throughout $\{h\psi\leq2A\}$ gives the inclusion by first exit, and $\E(R_0^h(z))^-\leq a_h(z)+d_h$. Finally assume for every cell $I$ of $W$ consecutive starts
+\begin{equation}\label{tube}
+ \E\exp\left[c\max_{i\in I,\,y\geq i}
+ \left\{\frac{R_i^h(y)}A+c\frac{|y-i-h\rho|}W\right\}\right]\leq C\,,
+ \qquad
+ \PP\left(\max_{i\in I}U_i^h\leq-LA\right)\geq c_L>0
+\end{equation}
+for fixed $L>0$ and sufficiently large $h$. These are the tube estimate and the first low event. In particular we do not assume a lower power bound on $w_h/w_s$.
+
+\begin{proposition}\label{high}
+Under \eqref{scales}--\eqref{tube}, for fixed $D,F>0$ and sufficiently large $n$,
+\begin{equation*}
+ n\psi(y/n)\leq DA_n
+ \quad\Longrightarrow\quad \PP(R_0^n(y)>FA_n)\geq c_{D,F}>0\,.
+\end{equation*}
+\end{proposition}
+\begin{proof}
+\emph{A crossing for each tilt.}
+Fix $B$ large, to be specified below. There are $\delta,\eta,c_*>0$ and $R<\infty$ such that for $h\psi(v)\leq\eta A$ and each $|b|\leq B$, with probability at least $c_*$ some $0\leq i<W$ and $|y-i-hv|\leq RW$ satisfy
+\begin{equation}\label{tilt}
+ S(i,y):=R_i^h(y)/A-b(y-i-hv)/W>\delta/4\,.
+\end{equation}
+Use $k$ independent slabs of height $h$, with $k$ large and fixed. Choose $\eta$ small enough that $kh\psi(v)\leq A_{kh}$ by \eqref{scales}. A path to the nearest integer to $khv$ has score at least $-C\sqrt{k}A$ with probability at least $3/4$ by \eqref{mean} and Markov's inequality.
+
+At cut $l$ index cells by $j$ with left end $lhv+jW$. For a list $j_0=0,\ldots,j_k$ write $T=\sum_l|j_{l+1}-j_l|$. Let $Y_{l,j}$ be the maximum of $R_i^h(y)/A+c'|j'-j|$ from cell $j$ to any next cell $j'$, for $c'$ small. By \eqref{tube} and $h|v-\rho|\leq CW$, for some $\lambda>0$,
+\begin{equation*}
+ \E\sum_{\text{lists}}\exp\left\{\lambda\sum_{l<k}Y_{l,j_l}
+                    -\lambda c'T/2\right\}
+ \leq\left(C\sum_{a\in\Z}e^{-\lambda c'|a|/2}\right)^k\,.
+\end{equation*}
+A path as above with $T>C_0k$ contributes at least $\exp(\lambda c'C_0k/2-C\lambda\sqrt k)$. For large fixed $C_0$ this rules it out except with probability $e^{-k}$. There are at most $C_1^k$ remaining lists by the same geometric sum.
+
+Set $L=\lceil8C_0\rceil$. For each starting cell take the maximum of $S$ to the union of next cells with $|j'-j|\leq L$. This is a rectangle of endpoint choices with separable prices. Its probability of being at most $-2$ is bounded below by \eqref{tube} with threshold $2+B(L+1)$. Applying \eqref{point} with $l=\lceil A\rceil$ after rounding prices in raw units, its probability of lying in $[-\delta,\delta]$ is at most $C_{B,L}(\delta+1/A)$ for $\delta<1/4$. Empty rectangles cause no problem. For a fixed list the tests are independent over slabs. A union bound over lists and at most $2^k$ subsets shows that with failure probability at most $e^{-k}$ every remaining list has fewer than $k/4$ such hits. Choose $\delta$ small first, then $k$ large, then $h$ large.
+
+If no crossing as in \eqref{tilt} occurs in the visited cells with $R=C_0 k+L+3$, all tilted scores are at most $\delta/4$. At most $k/8$ jumps exceed $L$. Thus at least $k/2$ scores are below $-\delta$. This contradicts the telescoped lower bound $-C\sqrt k-B/W$ for large $k$. There are only $O(k^2)$ possible slab and starting cell pairs with $|j|\leq C_0k$. Translation and a union bound prove \eqref{tilt}.
+
+\emph{Deterministic endpoints.}
+For a small fixed $\gamma>0$ take the first dyadic $s$ with $w_s\geq\gamma W$. By \eqref{scales}, $w_s\asymp\gamma W$, $s\leq C\gamma h$, $A_s\leq C\sqrt\gamma A$. Use the same $H=h+2s$ for all tilts. Partition the possible starts and ends in \eqref{tilt} into intervals of length at most $c_0\gamma W$. Some pair of intervals witnesses the event with probability at least $c_{\gamma,R}>0$. Select a witness using the middle slab only. Attach independent $s$-row paths from and to fixed sites nearest the interval centers shifted by $-s\rho$ and $s\rho$, respectively. By \eqref{mean} at $\rho$, each costs at most $CA_s$ with conditional probability at least $3/4$. Since $s|v-\rho|\leq C\gamma W$, the loss in the tilted score is at most $C\sqrt\gamma+CB\gamma$.
+
+Consequently for each $|b|\leq B$ some deterministic pair $(x,t)$ satisfies
+\begin{equation}\label{pair}
+ x=(z-Hv)/W\,,\quad |x|\leq R+2\,,\quad
+ \PP(R_0^H(z)\geq tA)\geq c_{\gamma,R}'\,,\qquad t-bx\geq\delta/8\,.
+\end{equation}
+Take $t=bx+\delta/8$. Also include two points with $x$ near $\pm c_2$ for small fixed $c_2>0$ and $t=-C_2$, available by \eqref{mean} at $H$ and \eqref{scales}, reducing $\eta$ if necessary. These constants are independent of $B$. Choosing $B>2(C_2+1)/c_2$ at the outset covers $|b|>B$ as well. Keep for each possible $z$ the largest admissible $t$ bounded by $B(R+2)+C_2+1$, using the smaller common probability bound. This is a finite set. Its upper convex hull at $x=0$ has height at least $\delta/8$, since a supporting line there of slope $b$ would otherwise contradict \eqref{pair}. Hence a mixture of at most two displacements has mean $Hv$ and mean normalized score threshold at least $\delta/8$.
+
+\emph{Fitting the final displacement.}
+Put $v=y/n$, $h=\lfloor n/r\rfloor$. Choose first a large fixed $J$ relative to $R$ and the constants in \eqref{mean}, then $r$ much larger than $J$. By \eqref{scales}, $h\psi(v)\leq CD A/\sqrt r$. Take $\gamma$ sufficiently small after $r$ so $2rs\leq h/4$. Use $r-J$ blocks of length $H$ in the proportions just obtained, rounding the counts. This loses at most $O_{B,R}(1)A$ in score and leaves an error at most $2(R+2)W$ in displacement. Divide the remaining length into $J$ nearly equal integers in $[h/2,2h]$. Distribute the error equally around the displacements at velocity $v$, rounding to integers with the prescribed total. Each correction is at most $2(R+2)W/J+2$, so \eqref{mean} applies and each score exceeds $-CA$ with probability at least $1/2$. By independence the joint event has probability bounded below uniformly in $n$. Its score in units of $A$ is at least
+$(r-J)\delta/8-O_{B,R}(1)-CJ>CF\sqrt r\geq FA_n/A$
+for the chosen large $r$. All constants in the score bound precede the choice of $\gamma$.
+\end{proof}
+
+\section{From intervals to single scores}
+
+Use the time, width and score scales $T,W,A$ of \U, Section 14, with $1\leq A\leq CT$. On cuts $T/R$ to $T$ apart, let $K(i,j)$ be the centered passage score and put
+\begin{equation*}
+ V=\max_{i,j}\{p_i+K(i,j)+q_j\}\,,\qquad m_*=\max_i p_i+\max_j q_j\,.
+\end{equation*}
+The two lists are fixed independently of the slab in scaled windows $|x|\leq R$. Call the prices compatible if, after absorbing the centering into them, each list has integer differences. Then $V$ is on a fixed translate of $\Z$. The following argument is conditional on the piece, regularity and negative-event bounds of Sections 14--15. In particular, for $T\geq C R^P$ all pairs communicate and we use
+\begin{align}
+ \PP(\max_{i,j}K(i,j)\leq-RA)&\geq e^{-C R^P}\,,\label{low}\\
+ \PP(K(i_*,j_*)\leq-u A)&\leq C\exp[-c(u/R^P)^\alpha]\,,\qquad u\geq0\,,\label{single}
+\end{align}
+where $i_*,j_*$ maximize the two prices separately. Constants and polynomial powers may increase below. For fixed $R,D$, the upper event $\PP(K(i_*,j_*)>(D+3)A)\geq c_{R,D}$ follows from Proposition~\ref{high} with the row-to-cut mean comparison of Section 14. The change of endpoint convention is bounded.
+
+\begin{proposition}\label{mass}
+With these inputs, for all real prices and unit intervals $I$,
+$\PP(V\in I)\leq C R^P/A$. For compatible prices and fixed $R,D$, at every point $z$ of the translated lattice with $|z-m_*|\leq DA$,
+\begin{equation}\label{central}
+ \PP(V=z)\geq c_{R,D}/A\,,\qquad
+ \PP(G,V=z)\leq C_{R,D}\PP(G)^{1/2}/A
+\end{equation}
+for large $T$, whenever $G$ depends only on either half of the slab.
+\end{proposition}
+\begin{proof}
+First take compatible prices. For the upper bound assume $T\geq C'(R+5)^{P'}$, since otherwise the trivial bound suffices. Write $j=(m_*-z)_+/A$. Whenever $T\geq C(R+j+4)^P$, use \eqref{low} with parameter $R+j+4$ in \eqref{point} with $l=\lceil A\rceil$. Multiplication by the distribution function there and \eqref{single} give
+\begin{equation*}
+ \PP(V=z)\leq C A^{-1}(R+j+4)^P\exp[-c(j/R^P)^\alpha]
+ \qquad(j>0)\,.
+\end{equation*}
+For $j=0$ omit the exponential. The supremum costs only a polynomial in $R$. If the parameter condition fails, then $j\geq c T^{1/P}$ and $j/R^P\geq c T^{1/(2P)}$ on choosing $P'$ large. Now \eqref{single} alone suffices. Rounding the two prices extends the upper bound to arbitrary lists. For the lower bound in \eqref{central} use \eqref{low} with $R+D+4$ for the left probability in \eqref{point}. The best pair gives $\PP(V>z)\geq c_{R,D}$. The piece bound controls the upper tail uniformly over the lists, so for a sufficiently large fixed $M=M(R,D)$ and $r=\lceil MA\rceil$ we have $\PP(V>z+r)\leq c_{R,D}/2$. Hence the next $r$ sites carry at least $c_{R,D}/2$ in total, as required.
+
+Restrict the midpoint to $[l,l+1)$ in scaled coordinates. Conditional on either half, the other half has fixed prices. The unit bound gives $C_R(1+|l|)^P\PP(G)/A$ for the joint event with this restricted maximum equal to $z$. For large $|l|$ a score at least $m_*-DA$ forces a piece-bound multiplier at least $c_R|l|$ on one of the halves. Apply the same conditional estimate with that exceptional event in place of $G$, once for each half. Take the geometric mean with the preceding bound and sum in $l$, using the stretched exponential tail of the multipliers. Some midpoint bin realizes $V$, even with ties.
+\end{proof}
+
+\noindent\textbf{Restrictions and prescriptions.}
+By \eqref{central}, conditional on a central singleton, any finite list of half-slab tests with sufficiently small failure probabilities still passes with probability arbitrarily near one. As in Section 15, use the two regularity tests through a central midpoint to get a common lower bound. The piece bounds confine all winning midpoints to a fixed larger window. The two moduli there, applied at the same midpoint for either pair, bound the oscillation of the kernel by $\xi A$ on sufficiently small endpoint windows. This proves the required conditional oscillation statement also at a singleton. For scaled intervals of fixed positive length one sums the bounds over lattice points. For arbitrary prices the unit bound gives $C_R(u+2/A)$ on a scaled interval of length $u$, hence bounded densities in weak limits.
+
+For the tube upper estimate keep the interior-attainment condition of Section 15. Use its disjoint subslabs of lengths $\lfloor 2^{-l}(t-s)\rfloor$, $1\leq l\leq J=\lfloor(\log_2 T)/2\rfloor$, independently filling each exterior. With the ray confinement bound there, the full and restricted values between inner windows disagree with probability at most $C_M2^{-Ml}$ for any fixed $M$. Indeed a path leaving past either guard ray can be replaced between its first and last contacts by the ray segment without loss. On interior attainment one can restrict both new cuts to the inner windows. At the first success $l$ the full-array unit bound conditional on the other slabs is $C2^{Pl}/A$, multiplied for $l>1$ by the preceding failure probability after averaging. No success costs at most $C_M2^{-MJ}\leq C/A$. This gives the conditional unit bound used for the ordinary report in Section 25.
+
+In the two-route prescription of Sections 19--20 keep fixed positive tolerances up to the final connection. First expose the right connection. On the last left connection the two prices are the maxima over the already fixed parts before and after it. When the original prices are compatible these new prices remain compatible by addition and maximization in raw coordinates. Choose the desired difference itself as the reference target in Section 20. Its deterministic error bound puts the required left score within $2F_N$ of the sum of the best prices, where $F_N$ is the last connection scale. For a compatible target \eqref{central} gives probability at least $c/F_N\geq c'/A$. The conditional half tests just proved allow the same restrictions as for the other connections. Here the route construction and its error bounds are inputs.
+
+\section{An exact test when paths tie}
+
+Always take the rightmost maximizing predecessor. Work in raw heights throughout this section. At terminals $F<G$ report $k=\lceil H_F-H_G\rceil$, using $(k-1,k]$. Use independent uniforms for the two continuous marks in the marked option, keeping the ordinary bits as well. Reveal these auxiliary coordinates with their sites. The source factor is the constant $\theta(1-\theta)$.
+
+\begin{lemma}\label{clip}
+On a cut above the possible source let $D(l)$ be the continuation score to $F$ minus that to $G$, omitting the weight at station $l$. Suppose both are finite in the region considered. For an old realization with distinct selected stations $l_F<l_G$ one has
+\begin{equation*}
+ D(l_F)\geq k\,,\qquad D(l_G)\leq k-1\,.
+\end{equation*}
+Suppose a new realization forces all winners onto a left and a right route ending respectively to the left of $l_F$ and to the right of $l_G$. Suppose their scores to $Y=F,G$ are $H_L+C_{LY}$ and $H_R+C_{RY}$, with $C_{sY}$ integer. Set $m=H_L-H_R$. Then selection of the left route for $F$, the right for $G$, and the original report $k$ are together equivalent to
+\begin{equation}\label{ceil}
+ \lceil m\rceil=k-C_{LF}+C_{RG}\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Crossing gives $D$ nonincreasing. The old difference $\Delta$ satisfies
+$D(l_G)<\Delta\leq D(l_F)$, since $F$ must beat the competitor at the larger station strictly. Integrality gives the first assertion. Taking maxima with the same prices on each side preserves
+$C_{LF}-C_{LG}\geq k$ and $C_{RF}-C_{RG}\leq k-1$.
+Equation \eqref{ceil} says $k-1<m+C_{LF}-C_{RG}\leq k$. The first inequality makes $F$ strictly prefer the left, and the second lets $G$ choose the right, including a tie. The converse follows by subtraction.
+\end{proof}
+
+\noindent\textbf{Why the center matters.}
+Two left winners can also give the integer $k$. Thus the bin alone cannot be replaced by \eqref{ceil}. In the construction of Sections 27--28 the last rectangle on each side has an additive matrix $a_i+b_j$ over the forced entrances and exits. For any incoming prices the set of maximizing entrances is independent of the exit. Its largest element is the selected ancestor. Two winners on that side have already merged above the candidate cell. They cannot contribute an ordinary meeting there or a successful marked source there. Thus one may use \eqref{ceil} in the product with the center test. The first common rectangle similarly removes dependence on the input up to an additive constant. On each last rectangle, subtract the raw height at a reference exit. All remaining differences are integers from a single row of the matrix. This proves the compatibility required above even when $m$ contains continuous marks.
+
+\smallskip
+\noindent\textbf{Common thresholds.}
+Let $x_L,x_R$ be the reference columns on the same cut and $e=d(x_L-x_R)$. For a common prefix the centered difference is $(m-e)/A$. Given the visible relative lists, the suffix supplies
+\begin{equation*}
+ q=k-C_{LF}+C_{RG}\in\Z\,,\qquad
+ \frac{q-e}{A}\in(\Z-e)/A\,.
+\end{equation*}
+The lattice is common under translation. Put $z'=(k-\Delta)/A\in[0,1/A)$. Prescribing $q$ asks for the centered suffix difference $z'-(q-e)/A$, since the old terminal subtraction contributes $-\Delta$ and the reference plane contributes $e$. Its raw target $k-q$ is an integer. Thus for $|(q-e)/A|\leq2B+2$ it is in the range of the last connection above. Neither the old completion nor its pin enters the raw test.
+
+Under the common prefix and two-route hypotheses of Sections 27--28, each such threshold has suffix mass at least $c/A$. In the shared-measure argument of Section 29 replace Lebesgue measure by counting measure divided by $A$ on this translated lattice. For each successful prefix with $|m-e|\leq2BA$ exactly one admissible point satisfies \eqref{ceil}. Integrating first over the hidden prefix and summing over children therefore gives at least $p_*/A$ if the full ordinary prefix event has probability $p_*$. The matching error is zero. At scale $i$ use $\delta_i=1/A_i$. The ordinary upper bound on good histories is $C/A_i$ by the tube calculation and the history tests of Section 25. The marked bound is $CT_i^2$ by counting possible sources. Thus the stopped ratio in Section 30 remains bounded by $CT_i^2 A_i$.
+
+\smallskip
+\noindent\textbf{Geometry at many levels.}
+In the mesh test of Section 21 require endpoints for which \emph{all} optimizers stay near the mesh line. The common starting value, piece and endpoint profile bounds in Section 5 control every calibrated path from that start. Take a recovering segment to the last mesh cut, before first entrance into the last row of that estimate. Every optimizer to its endpoint can replace the segment and stays calibrated. Existence of such endpoints is measurable in the slab. An excursion between two intersections would splice into a violating optimizer.
+
+For tests on strips at distances $[cT_i,CT_i]$ from a fixed candidate center, a failure probability $p$ under product measure costs at most $p/\delta$ for the exterior test that the conditional failure probability exceeds $\delta$. With $J\asymp\log n$ levels, split them into $b=O(1)$ residue classes with disjoint strips in each. Losing $\epsilon J$ levels has probability at most
+$b\,2^J(p/\delta)^{\epsilon J/b}$
+by independence and a union bound. Choosing $p$ small pays for polynomially many centers and sources before selection. This applies to the rectangle tests since nonadditivity is witnessed by a strict four-point inequality, and the disjoint-path counting argument in Section 16 uses only that strict inequality.
+
+\smallskip
+\noindent\textbf{Status of the reduction.}
+Besides the stated inputs, the landscape limit is conditional on verifying the confined route and common prefix probabilities (Sections 19--20 and 27) and the arm, exterior and conditional occupation estimates at selected levels (Sections 21--26).
+
+\smallskip
+\noindent\textbf{Other atoms.}
+The same local arguments apply to a log-concave mass $(p_a)_{a=0}^M$ positive throughout, in integer units with top $M$ and gap $M-\sup g(v,1-v)>0$. Indeed, count submaximal sites using the deficit divided by $M$. In Lemma~\ref{width} center by the mean and enlarge $I$ by $[0,M]$. In the conditional covariance sum over $a<b$ keep $b=M$ only. A winning site of value $a<M$ contributes $p_a p_M(M-a)^2$, giving the same bound with law-dependent constants. For the translation calculation pair the two possible endpoint values $a<b$ in the repeated-minus-independent expectation. The horizontal contribution is $p_a p_b\int_a^b(P_1(u,b)-P_1(u,a))\,du$, with the reversed vertical counterpart. Thus the area weight is
+$\sum_{a<b}p_a p_b\ind_{(a,b)^2}(u,v)$.
+With uniform marks on $(0,M)^2$ multiply this weight by $M^2$. Age zero gives $\Var(\omega)$ at separation one, and the insertion lower bound is $p_M\gap^2$ with the new gap. The periodic test and integer report are unchanged. For arbitrary atoms even Proposition~\ref{cdf} may fail. For one weight uniform on $\{0,1,3\}$, $F(2)^2=4/9<F(1)F(3)=2/3$.
+
+\begin{thebibliography}{1}
+\bibitem[Georgiou et al.(2026)Georgiou, Rassoul-Agha, and Sepp\"al\"ainen]{GRS}
+N.~Georgiou, F.~Rassoul-Agha and T.~Sepp\"al\"ainen.
+\emph{Stationary cocycles for the corner growth model}.
+\href{https://arxiv.org/abs/1404.7786v4}{arXiv:1404.7786v4}, 2026.
+\end{thebibliography}
+
+\end{document}
