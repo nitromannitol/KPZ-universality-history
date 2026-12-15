@@ -1,9 +1,17 @@
 
 \begin{thebibliography}{99}
+\bibitem[Ahlberg(2015)]{Ahl}
+D.~Ahlberg.
+\emph{A Hsu--Robbins--Erd\H os strong law in first-passage percolation}.
+\href{https://arxiv.org/abs/1305.6260v3}{arXiv:1305.6260v3}, 2015.
 \bibitem[Bakhtin et al.(2014)]{BCK}
 Y.~Bakhtin, E.~Cator and K.~Khanin. Space-time stationary solutions for the Burgers equation.
 \emph{Journal of the American Mathematical Society} 27, 193--238, 2014.
 \href{https://arxiv.org/abs/1205.6721v4}{arXiv:1205.6721v4}.
+\bibitem[van den Berg and Kesten(1993)]{vBK}
+J.~van den Berg and H.~Kesten.
+\href{https://ir.cwi.nl/pub/1540/1540D.pdf}{Inequalities for the time constant in first-passage percolation}.
+\emph{The Annals of Applied Probability} 3, 56--80, 1993.
 \bibitem[Boivin and Rau(2012)]{BR}
 D.~Boivin and C.~Rau.
 \emph{Existence of the harmonic measure for random walks on graphs and in random environments}.
@@ -24,6 +32,10 @@ A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen.
 \emph{The stationary horizon and semi-infinite geodesics in the directed landscape}.
 \href{https://arxiv.org/abs/2203.13242v8}{arXiv:2203.13242v8}, 2023.
+\bibitem[Cerf and Th\'eret(2014)]{CT}
+R.~Cerf and M.~Th\'eret.
+\emph{Weak shape theorem in first passage percolation with infinite passage times}.
+\href{https://arxiv.org/abs/1404.4539v2}{arXiv:1404.4539v2}, 2014.
 \bibitem[Chaumont and Noack(2017)]{CN}
 H.~Chaumont and C.~Noack.
 \emph{Characterizing stationary $1+1$ dimensional lattice polymer models}.
@@ -39,6 +51,9 @@ R.~Durrett. \emph{Probability: Theory and Examples}.
 N.~Georgiou, F.~Rassoul-Agha and T.~Sepp\"al\"ainen.
 \emph{Stationary cocycles for the corner growth model}.
 \href{https://arxiv.org/abs/1404.7786v4}{arXiv:1404.7786v4}, 2026.
+\bibitem[Jacquet(2023)]{Jac}
+A.~Jacquet. \emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times}.
+\href{https://arxiv.org/abs/2310.04091v1}{arXiv:2310.04091v1}, 2023.
 \bibitem[NIST(2026)]{NIST}
 NIST. \emph{Digital Library of Mathematical Functions},
 \href{https://dlmf.nist.gov/5.2\#E2}{Section 5.2} and \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}. Accessed 2026.
