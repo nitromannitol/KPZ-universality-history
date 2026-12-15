@@ -44,6 +44,8 @@ H.~Chaumont and C.~Noack.
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.
 \href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Diestel(2000)]{Die}
+R.~Diestel. \emph{Graph theory}. Second edition, Springer, 2000.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
@@ -67,6 +69,8 @@ Planar growth project. \emph{Random growth and the directed landscape}. Research
 J.~A.~Ram\'irez, B.~Rider and B.~Vir\'ag.
 \emph{Beta ensembles, stochastic Airy spectrum, and a diffusion}.
 \href{https://arxiv.org/abs/math/0607331v4}{arXiv:math/0607331v4}, 2009.
+\bibitem[Rockafellar(1970)]{Roc}
+R.~T.~Rockafellar. \emph{Convex analysis}. Princeton University Press, 1970.
 \bibitem[Sepp\"al\"ainen(2015)]{Log}
 T.~Sepp\"al\"ainen.
 \emph{Scaling for a one-dimensional directed polymer with boundary conditions (revised)}.
