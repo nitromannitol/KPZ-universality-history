@@ -13,22 +13,18 @@ for nonnegative $X,E$ and $\nu=(\sigma-1)/8$. The assertions hold for $z\geq1$ a
 \end{lemma}
 
 \subsection{The lower tail with a floor}
-Work in the reachable graph of the pair, translated to start at zero. Split each paid vertex into two joined by its reward edge, putting the deterministic terms $-P(m)$ and $m-P(m)$ on the two possible jumps. A path begins and ends just after a reward edge, paying arrivals. We first modify the rewards. Let
+Translate the pair to start at zero. By Lemmas~\ref{window} and~\ref{upper} the score for leaving $|x-vr|\leq C_0 a^2$ is at most $-(B+1)s$ except with probability at most $\beta/4$ for $C_0=C_0(\eps,B,\beta)$ large. Thus the tube contains a path. Use the graph consisting of all paths in this tube for the rest of the proof. Split each paid vertex into two joined by its reward edge, putting the deterministic terms $-P(m)$ and $m-P(m)$ on the two possible jumps. A path begins and ends just after a reward edge, paying arrivals. Put
 \begin{equation*}
- k_*=\left\lceil\frac{6}{\sigma-1}\right\rceil\,,\qquad L=\lceil a^{1+\nu}\rceil\,,\qquad
- \phi([r,x])=\frac{s}{100 k_*^2}\min\left(1,\frac{(|x-vr|-C_0a^2)_+}{L}\right)\,.
+ k_*=\left\lceil\frac{8}{\sigma-1}\right\rceil\,,\qquad L=\lceil a^{1+\nu}\rceil\,,\qquad
+ Y_z=\max(-s,\min(\eta_z,\xi s))
 \end{equation*}
-Use the weight
-\begin{equation*}
-  \widetilde\eta_z=\max(-s,\min(\eta_z,\xi s))-\phi(z)
-\end{equation*}
-at each paid site $z$, where $0<\xi<1$ is a small fixed constant to be specified. The ramp in the cost confines paths while permitting a change of one station along a short run. Write $F$ for the resulting centered score and $f$ for the modified additive weight of a segment, including deterministic terms.
+with $0<\xi<1$ a small fixed constant to be specified. Write $F$ for the centered score in the tube with these rewards, and $f$ for the resulting additive weight of a segment, including deterministic terms.
 
 With probability at least $\beta/2$ there is a path law $\mu$ from the start to the end with
 \begin{equation}\label{seg}
  \mu\{\pi:\pi\text{ contains }\gamma\}\leq e^{B_1 s+f(\gamma)}
 \end{equation}
-for every segment $\gamma$, with $B_1=3B+5$. For a maximum require a point mass. Indeed Lemmas~\ref{window} and~\ref{upper} bound the unrestricted score for leaving $|x-vr|\leq C_0a^2$ above by $-(B+1)s$ except with probability at most $\beta/4$ if $C_0$ is large. The ceiling changes no reward in this tube except with probability $o(1)$ by \eqref{tails} and $T a^2\leq a^5$. Use the maximizing path or Gibbs law restricted to this tube in the original environment, before raising the floor. The restricted score is at least $-Bs-1$ on the remaining trial. The bound \eqref{seg} follows by multiplying the two outer weights and the segment weight and dividing by the total. Just before a reward edge the prefix ends with one of at most two deterministic jumps. A suffix can be extended backwards over a deterministic jump. These changes in the two bounds are $O(1)$. Raising the floor only increases the right hand side for segments used by this law.
+for every segment $\gamma$, with $B_1=3B+5$. For a maximum require a point mass. Indeed the ceiling changes no reward in the tube except with probability $o(1)$ by \eqref{volume}. Use the maximizing path or Gibbs law restricted to this tube in the original environment, before raising the floor. The restricted score is at least $-Bs-1$ on the remaining trial. The bound \eqref{seg} follows by multiplying the two outer weights and the segment weight and dividing by the total. Just before a reward edge the prefix ends with one of at most two deterministic jumps. A suffix can be extended backwards over a deterministic jump. These changes in the two bounds are $O(1)$. Raising the floor only increases the right hand side for segments used by this law.
 
 We recall the negative-band argument of \citet[proof of the estimate labelled \texttt{pc:bk}]{U}. For a vertex $x$ of the split graph let $D(x)$ be minus the score of all prefixes to it. Its forward increases along an edge are at most $2s$ for large $T$, by the lower bound on edge weights. Suppose $F<-k(B_1+12)s$. Put $J=(B_1+12)s$. In every band $[jJ,(j+1)J)$, $0\leq j<k$, each path has a segment entirely in the band whose endpoints $x,y$ have $D(y)-D(x)\geq(B_1+6)s$. Stop at the first level at least $(j+1)J-3s$ and go back to the last value below $jJ+3s$. The two-unit bound on increases ensures both endpoints lie in the band.
 
@@ -38,8 +34,8 @@ The edges with both ends in this band alone certify failure of \eqref{seg}. Inde
 \end{equation}
 
 
-\subsection{Confinement and straight runs}
-For the rest of the proof let $\mu$ denote the maximizing point mass with a fixed tie order, or the Gibbs law, in the modified environment on the full graph. Write $\mu(g)$ for a path average and put
+\subsection{Straight runs}
+For the rest of the proof let $\mu$ denote the maximizing point mass with a fixed tie order, or the Gibbs law, in the modified environment on the tube graph. Write $\mu(g)$ for a path average and put
 \begin{equation*}
  D_\pi=\sum_{z\in\pi}(-s-\eta_z)_+\,,\qquad D=\mu(D_\pi)
 \end{equation*}
@@ -48,13 +44,8 @@ over paid sites. We will show
  \E D\leq C_{\eps,B,\beta} a^{1-\nu}\,.
 \end{equation}
 
-Put $P_0=100\sigma/(\sigma-1)$. The following estimates through the bound with a bonus for straight steps hold jointly except on an event of probability at most $C_{\eps,B,\beta}a^{-P_0}$. The positive rewards with ceiling $\xi s$ on every path from the start have sum at most $C(T+a\log a)$. To see this, apply \eqref{count} at dyadic $u\geq1$ up to $a$ with allowance $C(Tu^{-5/2}+\log a)$, and sum the weighted counts. By \eqref{floor}, $F\geq-C_{\eps,B,\beta} a\log a$. Consequently
-\begin{equation}\label{conf}
- \mu\{\exists [r,x]\in\pi: |x-vr|>C_1 a^2\}\leq e^{-a^2}
-\end{equation}
-for $C_1$ sufficiently large depending on $\eps,B,\beta$. Each such path would pay $s/(100 k_*^2)$ at least $(C_1-C_0-1)a^2$ times since a step changes the moving coordinate by at most one. This can dominate the positive bound, the deterministic terms, $T\log2$ and $2a^2$, using $T\leq a^3$. In particular there is a deterministic path inside this enlarged tube, since there is a positive probability trial in the inner one.
-
-We also impose the following bounds simultaneously on all axial stretches of at most $4k_*L$ sites in and within $4k_*L$ sites of the reachable graph. Put $u_0=\E\eta$ and $Y_z=\max(-s,\min(\eta_z,\xi s))$. For each such stretch $I'$,
+Put $P_0=100\sigma/(\sigma-1)$. The following estimates through the bound with a bonus for straight steps hold jointly except on an event of probability at most $C_{\eps,B,\beta}a^{-P_0}$. By \eqref{floor}, $F\geq-C_{\eps,B,\beta} a\log a$.
+We also impose the following bounds simultaneously on all axial stretches of at most $4k_*L$ sites in and within $4k_*L$ sites of the reachable graph. Put $u_0=\E\eta$. For each such stretch $I'$,
 \begin{equation}\label{axial}
  \sum_{z\in I'}(Y_z-u_0)\leq s/(100 k_*)\,,\qquad
  \sum_{z\in I'}(Y_z-u_0)\geq -s/(100 k_*)
@@ -82,12 +73,13 @@ On a path let a site be exceptional if it is within $k_* L$ steps of either end 
 \end{equation}
 by \eqref{runs} and the finite $\sigma$-moment.
 
-For each other paid site $z$ we give $k_*$ possible replacements of a piece of path. Use the original lattice axes $e_1,e_2$. For $1\leq j\leq k_*$ go back from $z$ until the $j$th horizontal step has been undone, and go forward to the end of the $j$th vertical step after $z$. Each search takes at most $k_* L$ steps since each $L$ consecutive steps in the search range contain both types. Relative to $z$ the two sites found have coordinates $(-j,-d)$ and $(k,j)$ with $d,k\geq0$. Replace the word between them by all vertical steps and then all horizontal steps. Its new interior lies in
+For each other paid site $z$ we give $k_*$ possible replacements of a piece of path. Suppose first $z$ lies on or to the right of the center line of the tube. Use the original lattice axes $e_1,e_2$. For $1\leq j\leq k_*$ go back from $z$ until the $j$th horizontal step has been undone, and go forward to the end of the $j$th vertical step after $z$. Each search takes at most $k_* L$ steps since each $L$ consecutive steps in the search range contain both types. Relative to $z$ the two sites found have coordinates $(-j,-d)$ and $(k,j)$ with $d,k\geq0$. Replace the word between them by all vertical steps and then all horizontal steps. Its new interior lies in
 \begin{equation*}
  S_j(z)=\{z+(-j,l):-k_*L\leq l\leq j\}
        \ \cup\ \{z+(l,j):-j\leq l\leq k_* L\}\,.
 \end{equation*}
 The sets for different $j$ are disjoint, deterministic and exclude $z$. Indeed the vertical part for a larger $j$ is strictly to the left of the earlier horizontal part, and the new horizontal part strictly above the earlier vertical part.
+The replacement stays in the tube. Its station is between the old station minus $j$ and the old station, by the counts of horizontal steps before $z$ and vertical steps after $z$. The old path on this segment stays at least $C_0 a^2-k_* L$ stations from the left boundary and $k_* L=o(a^2)$. For $z$ left of the center line interchange the two axes in the construction, moving the path to the right by at most $j$ stations. Use the correspondingly interchanged sets $S_j(z)$ in this case.
 
 \begin{figure}[ht]
 \centering
@@ -104,14 +96,14 @@ The sets for different $j$ are disjoint, deterministic and exclude $z$. Indeed t
 \caption{The first three replacements of a path through $z$. The dashed pieces avoid $z$ in disjoint sets of sites, each reached by changing only a short word of steps.}
 \end{figure}
 
-Suppose $\eta_z<-s$ and one $S_j(z)$ has no reward below $-\xi s$. On \eqref{axial} this replacement increases the modified score by at least $s/2$. Indeed the old interior without $z$ splits into at most $4j+2$ axial stretches by isolating the $j$ horizontal and $j$ vertical steps used in the two searches. The new interior uses at most two stretches. Thus the loss relative to exchanging their mean rewards is at most $(4j+4)s/(100 k_*)$. Replacing $-s$ by $u_0$ gains $s+u_0$. The two paths differ by at most $j$ stations at each time, so the total change in $\phi$ costs at most $2 k_* L j s/(100 k_*^2 L)$. With $z$ and the old word on both sides specified, the replacement is injective. The number of old words over all searches is bounded by $C_{k_*}(1+L)^{2k_*+2}$ by specifying lengths and the positions of the two groups of distinguished steps. The $\mu$-mass of the indicated paths is therefore zero for maxima and at most $C_{k_*}(1+L)^{2k_*+2}e^{-s/2}$ for polymers.
+Suppose $\eta_z<-s$ and one $S_j(z)$ has no reward below $-\xi s$. On \eqref{axial} this replacement increases the modified score by at least $s/2$. Indeed the old interior without $z$ splits into at most $4j+2$ axial stretches by isolating the $j$ horizontal and $j$ vertical steps used in the two searches. The new interior uses at most two stretches. Thus the loss relative to exchanging their mean rewards is at most $(4j+4)s/(100 k_*)$. Replacing $-s$ by $u_0$ gains $s+u_0$. With $z$ and the old word on both sides specified, the replacement is injective. The number of old words over all searches is bounded by $C_{k_*}(1+L)^{2k_*+2}$ by specifying lengths and the positions of the two groups of distinguished steps. The $\mu$-mass of the indicated paths is therefore zero for maxima and at most $C_{k_*}(1+L)^{2k_*+2}e^{-s/2}$ for polymers.
 
-The event that every $S_j(z)$ contains a reward below $-\xi s$ is independent of $\eta_z$ and has probability at most $(C_{k_*,\xi} L s^{-\sigma})^{k_*}$. On \eqref{conf} it suffices to count sites in the enlarged tube, at most $C_{\eps,B,\beta} T a^2$ sites. Dropping the path probabilities here gives expected excess at most
+The event that every $S_j(z)$ contains a reward below $-\xi s$ is independent of $\eta_z$ and has probability at most $(C_{k_*,\xi} L s^{-\sigma})^{k_*}$. We need only count sites in the tube, at most $C_{\eps,B,\beta} T a^2$ sites. Dropping the path probabilities here gives expected excess at most
 \begin{equation}\label{manyflags}
  C_{\eps,B,\beta}T a^2 (L s^{-\sigma})^{k_*}s^{1-\sigma}
-       \leq C_{\eps,B,\beta}a^{5-7 k_*(\sigma-1)/8+1-\sigma}
+       \leq C_{\eps,B,\beta}a^{6-7 k_*(\sigma-1)/8+1-\sigma}
        \leq C_{\eps,B,\beta}\,.
 \end{equation}
-The errors from the preceding exponentially small masses are negligible since the sum of all excesses in the graph has $\sigma$-norm at most $C(T+1)^2$. This norm and H\"older's inequality also bound the contribution of the earlier event of probability $O_{\eps,B,\beta}(a^{-P_0})$ by $O_{\eps,B,\beta}(a^{-94})$. Combining \eqref{runsloss} and \eqref{manyflags}, absorb the term with $\E D$ in \eqref{runsloss} and use $s^{1-\sigma}L=O_\eps(a^{1-7\nu})$. This proves \eqref{err}.
+The errors from the preceding exponentially small masses are negligible since the sum of all excesses in the graph has $\sigma$-norm at most $C_{\eps,B,\beta} T a^2\leq C'_{\eps,B,\beta} a^6$. This norm and H\"older's inequality also bound the contribution of the earlier event of probability $O_{\eps,B,\beta}(a^{-P_0})$ by $O_{\eps,B,\beta}(a^{-94})$. Combining \eqref{runsloss} and \eqref{manyflags}, absorb the term with $\E D$ in \eqref{runsloss} and use $s^{1-\sigma}L=O_\eps(a^{1-7\nu})$. This proves \eqref{err}.
 
-On \eqref{conf} restrict $\mu$ to the paths in that tube and normalize. Its mass before normalization is at least $1/2$, so the original score in the tube is at least $F-\log2-2D$ by the conditional exponential mean inequality. For a maximum the chosen path itself gives this bound. On failure of \eqref{conf} use a deterministic path in the tube, of negative part bounded in $\sigma$-norm by $C(T+1)$. Its contribution in expectation is $O_{\eps,B,\beta}(a^{-97})$. Equations \eqref{floor} and \eqref{err} now give \eqref{neglaw}, completing the proof of Lemma~\ref{lower}.
+A last evaluation on $\mu$ gives $K^{\rm in}\geq F-D$, by $\log\mu(e^f)\geq\mu(f)$ for the polymer with $f$ the change in additive score. Equations \eqref{floor} and \eqref{err} give \eqref{neglaw}, completing the proof of Lemma~\ref{lower}.

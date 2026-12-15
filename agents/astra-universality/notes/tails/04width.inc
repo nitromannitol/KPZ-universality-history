@@ -47,6 +47,6 @@ Apply \eqref{dual} to the two extremes with opposite signs, taking $b=\pm D/a$ f
 \begin{equation*}
  W-1\leq \frac{2C a^2}{D}+\frac{C' DT}{a}\,.
 \end{equation*}
-Fix $D$ to absorb the first term using $W\geq c a^2$. This proves $a^3\leq C T$.
+Fix $D$ to absorb the first term using $W\geq c a^2$. This proves $a^3\leq C T$. For the reverse inequality use \eqref{pressurewidth} and $W\leq C a^2$.
 \end{proof}
 

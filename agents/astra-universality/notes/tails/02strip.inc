@@ -106,7 +106,7 @@ For $l$ completed pieces the probability that some such sum of piece scores exce
 Choose $\theta$ large and then $\epsilon$ small so the series in $l$ converges. For fixed outer ends and cut data the log sum is bounded by the sum of the separate log sums. Counting all cut times and positions costs at most $C(l+1)\log(2T)$, less than $H(l+1)/8$ at large $T$. The diameter is at most $(l+2)(DW+1)$. Summing over $l$ with the remaining linear cost proves \eqref{charge}, after changing constants. Reversing the cut order proves it for a terminal cell. The same argument allows an additional payment of $\delta a$ per unit of diameter in cells inside the aggregation, by decreasing $\delta$.
 
 \step{Restoration}
-In cells of $T$ rows by $W$ columns let $Y$ be the sum of the excesses $(\eta-a)_+$ divided by $a$. The cells are disjoint, using the frame of speed $\rho$ and half-open intervals on both axes, with paid layers $(0,T]$ for the first slab. The number of sites per cell is at most $C T W\leq C a^5$ by Lemma~\ref{window}. For every fixed $b>0$,
+In cells of $T$ rows by $W$ columns let $Y$ be the sum of the excesses $(\eta-a)_+$ divided by $a$. The cells are disjoint, using the frame of speed $\rho$ and half-open intervals on both axes, with paid layers $(0,T]$ for the first slab. The number of sites per cell is at most $C T W\leq C T a^2$ by Lemma~\ref{window}. For every fixed $b>0$,
 \begin{equation}\label{excess}
  \PP(Y>u)\leq e_T(b)u^{-5}\quad(u\geq b)\,,\qquad e_T(b)\to0\,.
 \end{equation}
@@ -114,7 +114,7 @@ To see this, for each $k\geq1$ the chance of $k$ or more rewards above $a\max(1,
 \begin{equation*}
  \left(\frac{d_T}{k}\min(1,C k^{10}u^{-5})\right)^k
 \end{equation*}
-with $d_T\to0$ by the positive tail. Use the $u^{-5}$ bound for one factor and the bound one on the minimum for the rest. Sum in $k$ and choose $c$ so that $\sum_{k\geq1}c/k^2<1$. If none of the events occurs then the ordered excesses have sum at most $u a$.
+with $d_T\to0$ by \eqref{volume}. Use the $u^{-5}$ bound for one factor and the bound one on the minimum for the rest. Sum in $k$ and choose $c$ so that $\sum_{k\geq1}c/k^2<1$. If none of the events occurs then the ordered excesses have sum at most $u a$.
 
 For later use, on the lattice of these cells, all walks of at most $J$ unit steps from one given cell satisfy
 \begin{equation}\label{walk}

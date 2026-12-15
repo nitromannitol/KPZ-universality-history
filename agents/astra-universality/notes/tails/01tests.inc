@@ -18,14 +18,20 @@ Fix a slope $m$ and $v\in(0,1)$ such that
 \begin{equation}\label{contact}
  P(m)>\E\eta+\max(m,0)\,,\qquad q(b):=P(m+b)-P(m)-vb\geq0\quad (b\in\R)\,.
 \end{equation}
-Use the following centering and finite scales, putting $U=[s,i]$, $V=[t,j]$,
+Fix $\gamma_0\in[1/4,1/3]$. Use the following centering and finite scales, putting $U=[s,i]$, $V=[t,j]$,
 \begin{align}
  K(U,V)&=G(U,V)+m(j-i)-(t-s)P(m)\,,\nonumber\\
  K_h(j)&=G_h(j)+mj-hP(m)\,,\quad
  b_h=\min_{0\leq j\leq h}\E\negp{K_h(j)}\,,\nonumber\\
- a_T&=T^{1/3}+\max_{1\leq h\leq T}b_h\,,\qquad T=1,2,\ldots\,.\label{height}
+ a_T&=T^{\gamma_0}+b_T^*\,,\qquad b_T^*=\max_{1\leq h\leq T}b_h\,,\qquad T=1,2,\ldots\,.\label{height}
 \end{align}
 Here $x_-=\max(-x,0)$. Use $K^{i_0,i_1}$, $K^\circ$ and $\bar K$ for the same centering with the corresponding score.
+
+The default choice is $\gamma_0=1/3$. Require, for each $\delta>0$,
+\begin{equation}\label{volume}
+ \sup_{z\geq\delta} z^5 T a_T^2\PP(\eta>z a_T)\longrightarrow0\,.
+\end{equation}
+This follows from \eqref{tails} at the default choice. The option of a smaller $\gamma_0$ is useful for a test at just one slope. For instance a positive tail $O(u^{-\rho})$ with $\rho>5$ gives \eqref{volume} for $\gamma_0>1/(\rho-2)$.
 
 \subsection{The row}
 Take a random potential $H$ up to a common additive constant, with stationary differences on the lattice. Differences on each row $t$ are independent of the rewards at times up to and including $t$. Assume
@@ -50,7 +56,7 @@ To see this, require the differences of $H_1$ on stations zero to two to be boun
 
 Use one of the two following tests.
 \begin{enumerate}
- \item[\textbf{I.}] Every limit of $X_r$ as $r\to\infty$ is a two-sided Brownian motion with deterministic variance rate. The rate may depend on the subsequence. Also either $\liminf_T b_T^*/T^{1/3}>0$, where $b_T^*=\max_{h\leq T}b_h$, or
+ \item[\textbf{I.}] Every limit of $X_r$ as $r\to\infty$ is a two-sided Brownian motion with deterministic variance rate. The rate may depend on the subsequence. Also either $\liminf_T b_T^*/T^{\gamma_0}>0$, or
  \begin{equation}\label{sym}
   q(b)+q(-b)\geq c b^2\quad\text{for all sufficiently small }b>0
  \end{equation}
@@ -82,7 +88,7 @@ The pressure and row determine the following deterministic units,
 If a quantity is undefined or nonpositive at a finite index then use one for it. Give $[s,i]$ coordinates $((i-vs)/w_T,s/T)$ and use the analogous coordinates for $V$. Write $L_T^{i_0,i_1}$ for $K^{i_0,i_1}(U,V)/h_T$ and $\bar L_T$ for $\bar K(U,V)/h_T$ in these variables on $\D=\{(x,s,y,t)\in\R^4:s<t\}$. Interpolate first on each spatial grid and then in each time, assigning zero for infeasible corners. Put $M_T=T a_T^2$ and $j=1+\min(i_0,i_1)$. For a finite list of points, evaluation may be at deterministic arguments approaching the listed ones. We use $\DL$ in the normalization of \citet[Definition 10.1 and Theorem 10.9]{DOV}.
 
 \begin{theorem}\label{row}
-Assume \eqref{tails}, \eqref{contact}, the row hypotheses \eqref{rec} and \eqref{moment} with their accompanying conditions, and \textbf{I} or \textbf{II}. Then $a_T^2=o(T)$ and the unmodified $D_T,Q_T$ are bounded above and bounded away from zero for large $T$. For each $u>0$,
+Assume \eqref{tails}, \eqref{contact}, \eqref{volume}, the row hypotheses \eqref{rec} and \eqref{moment} with their accompanying conditions, and \textbf{I} or \textbf{II}. Then $a_T^2=o(T)$ and the unmodified $D_T,Q_T$ are bounded above and bounded away from zero for large $T$. For each $u>0$,
 \begin{equation}\label{ratios}
  \frac{h_{\lfloor uT\rfloor}}{h_T}\longrightarrow u^{1/3}\,,\qquad
  \frac{w_{\lfloor uT\rfloor}}{w_T}\longrightarrow u^{2/3}\,.

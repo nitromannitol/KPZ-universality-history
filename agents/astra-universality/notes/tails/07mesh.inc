@@ -5,7 +5,7 @@ In this section we estimate the score $\bar K$ that omits four layers at each en
 \begin{lemma}\label{parallel}
 Fix $D<\infty$ and a positive integer $k$. There are fixed nonnegative integers $u_1<\ldots<u_k$ and $l_0$ with the following property. For every pair of duration $l\geq l_0$ and $|\Delta|\leq D a_l^2$, translate both ends by $u_i$ stations, for $1\leq i\leq k$. There are deterministic disjoint sets of sites in which to make these $k$ connections, all within $C_{D,k}a_l^2$ of the original chord. For each $i$ the arrival score $K_i$ for the corresponding restriction satisfies
 \begin{equation}\label{parallelprob}
- \PP(K_i<-z a_l)\leq C e^{-c z}+C l^{-\nu/3}/z\qquad(z\geq1)
+ \PP(K_i<-z a_l)\leq C e^{-c z}+C l^{-\nu/4}/z\qquad(z\geq1)
 \end{equation}
 with constants depending also on $D,k$. These scores are independent.
 \end{lemma}
@@ -14,7 +14,7 @@ Take a large fixed integer $d_0$, and use $d=d_0,2d_0,4d_0,\ldots$ up to the lar
 
 Split each segment into $n$ nearly equal pieces and round their endpoints down on the segment. For suitably large fixed $n$ then large $d_0$, each such piece of length $h$ has displacement at most $a_h^2$ in absolute moving coordinates, by \eqref{rel} applied to the finitely many comparison ratios $1/(2n)$ and $7/n$. In fact the displacement bound is $C_{D,k}a_d^2/n+O(1)$ and $a_h^2\geq c n^{-2/3}a_d^2$. Also $a_h^2\leq C n^{-2/3}a_d^2$. The tube in Proposition~\ref{pairs} at each such piece, using its constant for $C_2=1$, fits within $a_d^2/8$ of its segment by taking $n$ large. The same choice gives disjoint tubes on the junction rows, since at a common endpoint the separation is at least $a_d^2$ for each adjacent parameter $d$. Use the unions of the tubes for the separate restrictions.
 
-For each piece at parameter $d$ require the bound in \eqref{tube} with multiplier $z(l/d)^{1/10}$. The sum of the costs is at most $C_{D,k}z a_l$ by the upper ratio in \eqref{scale}. Summing the exceptional probabilities gives \eqref{parallelprob} after changing constants. Indeed $a_h^{-\nu}\leq C_n d^{-\nu/3}$ and $1/10>\nu/3$. Disjointness gives independence.
+For each piece at parameter $d$ require the bound in \eqref{tube} with multiplier $z(l/d)^{1/10}$. The sum of the costs is at most $C_{D,k}z a_l$ by the upper ratio in \eqref{scale}. Summing the exceptional probabilities gives \eqref{parallelprob} after changing constants. Indeed $a_h^{-\nu}\leq C_n d^{-\nu/4}$ and $1/10>\nu/4$. Disjointness gives independence.
 \end{proof}
 
 \begin{figure}[ht]
@@ -42,9 +42,9 @@ The estimate is uniform over translates of the window.
 \begin{proof}
 We use the following consequence of \eqref{implied} with $\sigma$ fixed as in Section~\ref{sec:strip},
 \begin{equation}\label{badpairs}
- T a_T^2 S(a_T l^{-1/10})^5\leq C a_T^{5-5\sigma} l^{\sigma/2}\qquad(l\geq1)\,.
+ T a_T^2 S(a_T l^{-1/10})^5\leq C a_T^{4-4\sigma} l^{\sigma/2}\qquad(l\geq1)\,.
 \end{equation}
-Indeed $T\leq a_T^3$.
+Indeed $T\leq C a_T^{3+\sigma-1}$ by the strengthened version of \eqref{scale}.
 
 \step{Intervals and grids}
 Choose a large fixed minimal length $H$ as specified below. For an arbitrary pair in the test, take the first multiple of $H$ at least $3H$ after the start, and the last multiple at least $3H$ before the end. Between them partition into maximal aligned dyadic intervals of sizes $l=2^j H$, $j\geq0$, with length at most the distance to either end of the interval being partitioned, always admitting size $H$. They cover it since the $H$ intervals do, and distinct maximal intervals are disjoint except at their endpoints. At most a constant number of intervals of each size occur. Indeed a parent of twice the size fails, so the interval is within $4l$ of one end. Adjacent lengths differ by at most two in ratio. If the larger were at least four times the smaller, the parent of the smaller would have distance at least twice the smaller length from both ends by the condition on the larger. The two outer intervals have size $H$.
@@ -65,9 +65,9 @@ Require that at least nine connections succeed on each core with arrival score a
 Independence in Lemma~\ref{parallel} bounds the failure probability for each test by
 \begin{equation*}
  C_D e^{-c_D z(1+T/l)^{1/10}}+
- C_D\left(l^{-\nu/3}z^{-1}(1+T/l)^{-1/10}\right)^{64}\,.
+ C_D\left(l^{-\nu/4}z^{-1}(1+T/l)^{-1/10}\right)^{64}\,.
 \end{equation*}
-Multiply by \eqref{gridcount} and sum in $l$. The exponential terms cost $C_D e^{-c'_D z}$. For the powers, $64/10>9/5$ and $64\nu/3>0$, so the sum vanishes as $T\to\infty$, for example by splitting at $\sqrt T$.
+Multiply by \eqref{gridcount} and sum in $l$. The exponential terms cost $C_D e^{-c'_D z}$. For the powers, $64/10>9/5$ and $64\nu/4>0$, so the sum vanishes as $T\to\infty$, for example by splitting at $\sqrt T$.
 
 
 \step{Joining successive pieces}
@@ -75,7 +75,7 @@ At an interior join with smaller adjacent size $l$ use the entire fixed box of p
 \begin{equation*}
  \frac{C_D}{l a_l^2}\,T a_T^2 S(a_T l^{-1/10})^5\,.
 \end{equation*}
-These bounds sum to $o(1)$ by \eqref{badpairs}, since $a_l^2\geq l^{2/3}$ and $\sigma/2<3/5$. At the two actual endpoints use boxes of fixed radius $C_D H$ about every possible site with threshold $-a_T$. There are at most $C_D T a_T^2$ boxes. Once again failure has probability $o(1)$.
+These bounds sum to $o(1)$ by \eqref{badpairs}, since $a_l^2\geq l^{1/2}$ and $\sigma/2<3/5$. At the two actual endpoints use boxes of fixed radius $C_D H$ about every possible site with threshold $-a_T$. There are at most $C_D T a_T^2$ boxes. Once again failure has probability $o(1)$.
 
 Use the path taking all horizontal steps and then all vertical steps in each gap. A bad site can exclude at most one possible start of the gap on its horizontal line and one possible end on its vertical line, since each face is a time layer. Thus on each core we can choose a successful connection with an initial site allowed by the preceding gap and a terminal site allowed by the next. At most eight choices are lost. At the two outside gaps choose the first and last paid site, respectively, among the five candidates on the corresponding layer. At most four are excluded. This joins the chosen connections by paths paying no bad rewards in the gaps. Count arrivals exactly once on the interior pieces and joins, pay the first chosen site as well, and append or prepend unpriced steps to reach the actual endpoints. Multiplication of the restricted partition functions or concatenation of the paths gives a lower bound. The total loss is at most
 \begin{equation*}

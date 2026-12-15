@@ -1,6 +1,6 @@
 
 \section{Continuity from short connections}\label{sec:cont}
-For now use time, moving space and height units $T,a_T^2,a_T$. Write $L$ for the resulting field formed from $\bar K$. All estimates on a compact interval of layers and moving stations are first for lattice points in a fixed bounded box $\mathcal B$ in these coordinates. Use $x,y$ for scaled stations. Two estimates for individual sites follow from \eqref{tails} and \eqref{implied}. For the second estimate only, restrict the maximum to a bounded number of deterministic layers, allowed to vary with $T$. Then
+For now use time, moving space and height units $T,a_T^2,a_T$. Write $L$ for the resulting field formed from $\bar K$. All estimates on a compact interval of layers and moving stations are first for lattice points in a fixed bounded box $\mathcal B$ in these coordinates. Use $x,y$ for scaled stations. Two estimates for individual sites follow from \eqref{volume} and \eqref{implied}. For the second estimate only, restrict the maximum to a bounded number of deterministic layers, allowed to vary with $T$. Then
 \begin{equation}\label{sites}
  \frac1{a_T}\max_{z\in\mathcal B}P_+(z)\pto0\,,\qquad
  \frac1{a_T}\max_{z\text{ on the selected layers in }\mathcal B}N_2(z)\pto0\,.
