@@ -97,7 +97,7 @@ Call a listed entry active if in the ordinary array two walks through the indica
  \node[right] at (2.1,3.5) {upper connector};
  \draw[<-] (.35,.6)--(2.1,.6) node[right] {test at $t$};
 \end{tikzpicture}
-\caption{Listing crossings for Proposition~\ref{udelayed}, in moving coordinates. The two connectors bound the number of middle pieces. The last visits at the crossing level are on these pieces. The continuation test and the list use only data above the dashed line. The earlier interval below this line is enlarged for visibility.}\label{fig:ulist}
+\caption{Listing crossings for Proposition~\ref{udelayed}, in moving coordinates. The two connectors bound the number of middle pieces containing the last visits. Only rows above the dashed line determine the list and the continuation test, leaving a fresh interval below, enlarged here.}\label{fig:ulist}
 \end{figure}
 
 \step{An earlier independent interval}
