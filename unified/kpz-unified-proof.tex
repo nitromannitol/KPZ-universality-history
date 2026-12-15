@@ -178,13 +178,13 @@ All four models & Couplings of a fixed stationary row & \pageref{vol:couplings}\
 For every bounded nonconstant law take each interior velocity strictly below saturation. Sections~\ref{vx:cf}--\ref{vx:full} use intervals of fixed raw length, including for singular laws and arbitrary ties. For unbounded nonnegative rewards satisfying \eqref{eq:nbu}, all interior velocities are allowed by Theorem~\ref{vx:unblpp}.
 
 \textbf{Planar FPP.}
-For nonnegative costs $Y$ with a density and a moment above one, local uniform convergence holds exactly when $\PP(Y>u)=o(u^{-5/j})$. In local $L^p$, $1\le p<\infty$, replace the exponent by $5p/[j(p+5)]$. Here $j=4,3,1$ for the plane, closed slab and open strip. See Proposition~\ref{strong:fpp-loc-moments} for moments, Section~\ref{fr:frames} for joint limits and Corollary~\ref{gf:uniform-curvature} for uniform curvature. For useful laws see Theorem~\ref{gf:atomscale} for directional potentials and Proposition~\ref{gf:atomvar} for bounded positive costs.
+For nonnegative costs $Y$ with a density and a moment above one, local uniform convergence holds exactly when $\PP(Y>u)=o(u^{-5/j})$. In local $L^p$, $1\le p<\infty$, replace the exponent by $5p/[j(p+5)]$. Here $j=4,3,1$ for the plane, closed slab and open strip. See Proposition~\ref{strong:fpp-loc-moments} for moments, Section~\ref{fr:frames} for joint limits and Corollary~\ref{gf:uniform-curvature} for uniform curvature. For useful laws see Theorem~\ref{gf:atomscale} for directional potentials. For bounded positive useful costs see Propositions~\ref{gf:atomvar} and~\ref{gf:atomhigh} for linear stationary variance and crossing estimates.
 
 \textbf{Poisson action.}
 The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with the stationary surface and backward geodesics, also for planar first passage.
 
 \textbf{Positive temperature.}
-Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} uses the two tail ratios \eqref{sg:res}, including Gaussian energies with independent bounded noise. Section~\ref{tails:finite} gives conditional tests for weaker tails at both temperatures.
+Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} uses the two tail ratios \eqref{sg:res}, including Gaussian energies with independent bounded noise. Theorem~\ref{po:one} needs only a right residual rate above one for nonnegative energies. For weaker tails see Section~\ref{tails:finite} and the conditional moment estimates of Proposition~\ref{tails:global} at both temperatures.
 
 \textbf{Stationary rows.}
 Section~\ref{sec:poisson-one} uses one two-sided Brownian path over all radii at a fixed label. See Proposition~\ref{prop:density-one} for exceptional scales and Section~\ref{sec:directed-curvature} for the extent of uniform curvature bounds.
@@ -14455,128 +14455,85 @@ Fix a time cell of length $R\ge n^\sigma$ and a moving window of radius $N W_R$ 
 Restrict the four cuts to the window. On each outer connector take the additive decomposition of Section~\ref{vx:cf}. The number of terms is at most one plus the cut cardinality, and its fixed moments grow at most polynomially in $N$. For each pair of terms list the rightmost maximizing central path with entrance and exit prices from those terms. Indeed, given a geodesic, choose terms realizing both its connector values. Its central piece maximizes with the indicated prices, since an improvement would improve the original. Any equal priced alternative can likewise be completed to an optimizer between the original endpoints. This gives the claimed inclusion by rightmost selection. Rightmost paths for priced lists exist by crossing and splicing at ties. Use the moment bounds with sufficiently high order.
 \end{proof}
 
-\begin{proposition}\label{vx:gates}
-Take $0<\lambda<\tau<\sigma/10$, $\sigma<1/2$, and write
-\[
- r=\lceil n^\lambda\rceil,\qquad U=n^\tau,\qquad R=\lceil n^\sigma\rceil .
-\]
-There are $\delta>0$ and a fixed number of thresholds $w_j=n^{(j+1)\delta}$, $0\le j\le k$, with the following properties. For each time cell $[b,b+R)$ and moving spatial cell of width $W_R$ there is a list determined by weights \emph{strictly after} $b-4R$. An entry gives an index $j<k$, a real $d_0$, and points $p<q$ on a cut $s\in[b,b+2R]$ at distance at most $C W_r$. Write $D_p,D_q$ for the continuation differences there. For a fixed logarithmic power $N$ the entries satisfy
-\begin{align*}
- &D_p-D_q>w_{j+1},\qquad |D_p-d_0|+|D_q-d_0|\le N A_r,\\
- &D_p-d_0\ge w_{j+1}/3\quad\text{or}\quad d_0-D_q\ge w_{j+1}/3 .
-\end{align*}
-Keep one indicated sign, either in case of ambiguity.
-
-Except on the errors in Corollary~\ref{vx:opening} and errors of any initially prescribed inverse power, every selected pair with the first crossing of $w_0$ at least $10R$ steps after the split or source, and the last threshold first crossed at least $10R$ steps before the terminals, gives such an entry. Its paths pass through $p,q$ respectively and its raw terminal difference $\Delta$ satisfies $|\Delta-d_0|\le w_j$.
-
-For an arbitrary input at $b-4R$ use ordinary evolution to compute the two deficits
-\[
- \alpha_x=H_F-H_x-L(x,F),\qquad
- \beta_x=H_G-H_x-L(x,G)\qquad(x=p,q).
-\]
-Fix $C_*<\infty$. For any $a,M>0$, except on probability $O(n^{-M})$, at most $C n^a$ entries over \emph{all} cells have
-\begin{equation}\label{vx:active}
- |\Delta-d_0|\le C_* U,\qquad
- \min(\alpha_p,\beta_p,\alpha_q,\beta_q)\le C_* U
-\end{equation}
-for any input within $C_* U$ in supremum norm of the stationary input, up to a common additive constant in the relevant cones. Inputs may differ across entries. The lists can be capped by a fixed polynomial in $n$ deterministically.
-\end{proposition}
-
+\begin{corollary}\label{vx:gates}
+For every $a,M>0$, outside ordinary probability $O(n^{-M})$,
+the total mass of successful marks in the polynomial box,
+conditional on the ordinary array, is at most $C_a n^a$.
+\end{corollary}
 \begin{proof}
-Apply Proposition~\ref{vx:pinches} with radius $r$ and an exponent smaller than $\sigma-\lambda$, using a fixed sufficiently large error power to determine the covering constant $k$. Increase $k$ if necessary. Take $(k+1)\delta$ smaller than the exponent in Corollary~\ref{vx:opening} at $\lambda$ and than $\lambda/8$. Write $t_j$ for the step with $B_{t_j}\le w_j<B_{t_j+1}$, allowing equal times for different indices. By the two results, some $t_j,t_{j+1}$ are within $R/2$ of each other. This choice uses the cover of the \emph{actual} arms, independently of any exponent in the assertion on active entries.
-
-Here is the list for the cell of the earlier crossing, using the left path for its spatial coordinate. Use the connector decomposition in Lemma~\ref{vx:exactpinch} on the outer interval $[b-3R,b+4R]$, with moving radius $N W_R$ about the spatial cell. Keep all central path pairs on $[b-2R,b+3R]$ which are disjoint and obey the displacement and score bounds in the proof of Proposition~\ref{vx:pinches} at durations at least $r$. Keep only paths optimal to their own terminal on all suffixes in the central interval, in the sense that each central portion followed by an optimal continuation is optimal from the start of that portion. Compute $B$ there from the continuation prices. For each index and pair take the two crossings if present with the specified cell and lag, checking distance at most $W_r$ on both crossing steps. Put
-\[
- d_0=D_{t_j}(P_1(t_j)),\qquad
- s=t_{j+1}+1,\qquad p=P_1(s),\quad q=P_2(s).
-\]
-We use only finite cross prices. Require the displayed entry tests and in addition
-\[
- |L(p,F)-L(q,F)-d(q-p)|+
- |L(p,G)-L(q,G)-d(q-p)|\le N A_r ,
-\]
-where $d$ is the spatial mean increment. These restrictions involve only the exterior after $b-4R$. For actual paths the extra price test follows by connecting from either station to the opposite arm in $r$ steps with loss at most $N A_r$ in centered units, and by the order of the two differences. More explicitly the link to the second arm bounds $L(p,G)-L(q,G)-d(q-p)$ below, that to the first bounds the corresponding $F$ difference above, and the $F$ difference is the larger one. This also gives finiteness and $B_s\le N A_r$. The interval between the two continuation differences expands along the arms and contains $\Delta$. Thus it contains $d_0$ at $s$, and $|\Delta-d_0|\le w_j$. This verifies all tests, using the simultaneous path and link bounds. The disjoint portions suffice for the list by the assumed time margins. The connector lists are polynomial by Lemma~\ref{vx:exactpinch}.
-
-For \eqref{vx:active} replace the input by the ordinary stationary one. Nonexpansiveness increases the constants by at most fixed factors. At the same station $\beta_x-\alpha_x=D_x-\Delta$, and the two stations have stationary centered height difference at most $N A_r$ by \eqref{pol:tail}. Since $N A_r=o(U)$ by \eqref{pc:main}, the extra price test gives $\alpha_p+\beta_q\le C U$. Extend the two ordinary maximizing prefixes by optimal continuations. These are disjoint from the cut onwards by $D_p>D_q$, since a meeting would give equality by swapping. Thus this is a record of Proposition~\ref{vx:allpinch} at scale $R$. Each coarse record allows at most $C N$ nearby nominal cells by the displacement test and the time range. The connector moments bound the number of listed pairs per cell by $n^{a/3}$ simultaneously, with arbitrary prescribed error power. There is at most one choice of times per index and listed pair. Apply Proposition~\ref{vx:allpinch} with exponent $a/3$, extending the stationary prefixes back to a common initial time. This proves the count for both signs together.
+Use Proposition~\ref{vx:allpinch} with $R=\lceil n^{a/4}\rceil$
+and counting exponent $a/4$, decreasing $a$ first if necessary.
+Each success yields a record at its adjacent children. Indeed keep
+the two suffixes, replacing the inputs there by ordinary maximizing
+prefixes. Each loses at most $C_M\log n$ by the profile comparison.
+One cell permits at most $C R W_R\le C R^2$ sources, each of
+bounded total weight. On the exceptional set one may always use
+the deterministic polynomial bound on all sources.
 \end{proof}
 
 \subsection{A lower bound on the continuation difference}\label{vx:response}
 
 \begin{proposition}\label{vx:delay}
-For terminal separation in $[n,n^2]$, fix $0<\sigma<1/2$.
-There exist $\delta,c>0$ such that on the selected arms,
-at every time at least $12\lceil n^\sigma\rceil$ after the
-meeting or marked source,
-\[
-                  B_t>n^\delta
-\]
-except on ordinary probability $O(n^{-c})$ and marked mass
-$O(n^{-c})(1+q_k)$, where $k$ is the separation. The constants are
-uniform on compact intervals of nonsaturated labels.
+For terminal separation $k\in[n,n^2]$ and $0<\sigma<1/2$ there
+are $\delta,c>0$ such that $B_t>n^\delta$ at every time at least
+$12R$ after the split or source, $R=\lceil n^\sigma\rceil$,
+outside ordinary probability and marked mass $O(n^{-c})$.
+The constants are uniform on compact nonsaturated label intervals.
 \end{proposition}
 \begin{proof}
-Use the age cutoff of N11, increasing the polynomial box if necessary.
-Take $0<\tau<\sigma/10$ and choose $0<3\lambda<\tau/16$ sufficiently small
-below. Use the entries of Proposition~\ref{vx:gates}. All thresholds
-are crossed at least $10R$ before the terminal time except on the
-stated errors. Indeed the preceding separation at each such crossing
-is at most $C W_r$ by Corollary~\ref{vx:opening}, and separation
-can grow by at most one per step. The initial split has the same
-property. It remains to bound the mass of entries for which the
-selected paths go through $p,q$ with $|\Delta-d_0|\le w_j$ and the
-split precedes $b-6R$. We do not initially assume boundedness of $q_k$.
+Use the age cutoff of N12, with the boundary estimates of N4. In particular $q_k=O_\epsilon(n^\epsilon)$
+for every $\epsilon>0$ by Corollary~\ref{vx:gates}. Fix
+$0<\tau<\sigma/10$, $U=n^\tau$ and $0<3\lambda<\tau/16$.
+Use Corollary~\ref{vx:opening} at scale $r=\lceil n^\lambda\rceil$,
+choosing $0<\delta<\lambda$ smaller than its exponent. Its marked
+error is of inverse power by the mass bound just obtained.
 
-\paragraph{The price test.}
-Write $X=H_F$, $Y=H_G$, $\Delta=X-Y$. For the first sign in
-Proposition~\ref{vx:gates} put $P=H_p+L(p,F)$ and
-$\alpha=X-P$. Take a nonnegative smooth function $\psi$ of
-$\Delta-d_0$, supported in $[-w_{j+1}/4,w_{j+1}/4]$, of height
-at most $C w_j$, with derivative one on $[-w_j,w_j]$ and
-$-C n^{-\delta}\le\psi'\le C$. Such a function is obtained by
-smoothing a linear rise over $[-2w_j,2w_j]$ followed by a linear
-decrease to zero before the right edge. With a smooth decreasing
-cutoff $\chi$ equal to one below $1$ and zero above $2$ consider
-\[
-                  \Omega=\psi(\Delta-d_0)\chi(\alpha/U)\,\dd Y .
-\]
-Write $[X,Y]$ for the Jacobian in the two mark coordinates, and
-similarly for other pairs. The coefficient of the exterior derivative is
-\[
-       \left(\psi'\chi+U^{-1}\psi\chi'\right)[X,Y]
-                     -U^{-1}\psi\chi'[P,Y].
-\]
-Here $[X,Y]$ is the indicator of successful descent. On the support
-of $\psi$ we have $D_p>\Delta$. Thus every winning path to $G$
-uses a station strictly to the right of $p$ at its layer, by the
-crossing inequality. Consequently $[P,Y]\ge0$. These statements
-hold almost everywhere in the marks by the affine decomposition
-of N4, since only the two distinguished children have nonconstant
-prices. The coefficient dominates the desired indicator on success
-through $p,q$, minus
-$C n^{-\delta}[X,Y]\mathbf1_{\{\text{\eqref{vx:active}}\}}$.
-Here and below the constant in \eqref{vx:active} can be enlarged.
-For the other sign interchange $F,G$ and $p,q$, negate $d_0$ and
-reverse the orientation of the form. The inequalities are identical.
+\paragraph{One crossing.}
+If the assertion fails, follow the selected pair to the unique
+step $t$ with $B_t\le n^\delta<B_{t+1}$. The terminal gap is
+infinite. At $t$ the distance is at most $W_r$ by the preceding
+corollary on opening. This leaves at least $10R$ steps before the
+terminals, since separation can grow by at most one per step.
+Also $t$ is at least $12R$ after the split by monotonicity.
 
-Condition on all layers after $a=b-6R$. Between that cut and a
-common earlier cutoff $-T$ preceding every such $a$ and every
-retained source by at least one layer, sum this coefficient
-with the mark weights as in N4. Its expectation is the difference
-of the two expected integrals of $\Omega$ over the ordered
-translation of the respective input rows, with sign fixed by the
-orientation. This is exactly the one-layer computation preceding
-Section~\ref{ba:far}. Use the composed maxima for $P,X,Y$ at
-both ends. On each affine polygon the usual chain rule applies and
-the common edges cancel by continuity of tangential integrals.
-Thus no differentiability of the stationary law or unique ancestry
-at an atom is needed. The list is fixed under this computation.
-Over all entries, the subtracted mass is
-$O(n^{a_0-\delta})q_k+O(n^{-10})$ for arbitrarily small $a_0>0$.
-Indeed in a fixed displaced experiment the row after displacement
-differs from the original by $O(\log n)$ throughout the box outside
-arbitrarily small polynomial errors. Apply \eqref{vx:active} to
-the actual displaced inputs. The polynomial number of sources
-and the deterministic list caps absorb the exceptional errors.
+Use cells of length $R$ and moving width $W_R$, writing $b$ for
+a cell's first time. List the pairs in Lemma~\ref{vx:exactpinch}
+on $[b-3R,b+4R]$ with window radius $N W_R$ about this cell.
+Keep disjoint central pieces optimal to their own terminal on all
+suffixes, meaning that following a piece and then an optimal
+continuation is optimal from each station on it. Compute $B$
+on these pieces using the continuation prices. It is nondecreasing,
+so each pair gives at most one crossing in the cell with left
+station there and separation at most $W_r$. Record this crossing,
+the two stations at $t$ and
+\[
+                     d_0=D_t(P_1(t)).
+\]
+The list uses only layers after $b-4R$. The actual pair is included
+by the displacement test. Its raw difference is within $n^\delta$
+of $d_0$ by the continuation inequalities.
+
+In the ordinary array call a listed entry active if
+\begin{equation}\label{vx:active}
+ \begin{gathered}
+ \text{two paths to the respective terminals through these stations}\\
+ \text{lose at most $C_*U$ each and are disjoint from $t$ onwards}.
+ \end{gathered}
+\end{equation}
+For each fixed $C_*$ and every $a_0>0$ at most $C n^{a_0}$ entries
+are active outside arbitrarily small polynomial errors. Indeed
+the cells number at most $C n^{a_0/3}$ by
+Proposition~\ref{vx:allpinch}, and each contributes at most
+$C n^{2a_0/3}$ entries by Lemma~\ref{vx:exactpinch}. The count
+is deterministically polynomial on exceptions.
+
+Write $X=H_F$, $Y=H_G$ and $\Delta=X-Y$ in the ordinary array.
+For either kind of actual crossing the entry is active. In the
+marked case use ordinary maximizing prefixes up to $a=b-6R$
+and keep the actual arms from there. Their losses and the change
+of terminal difference are $O(\log n)$, and the arms are disjoint
+throughout the retained part. In particular the event of the
+next paragraph occurs in the ordinary array.
 
 \paragraph{A short independent interval.}
 We give the relative estimate needed for the two boundary integrals.
@@ -14629,44 +14586,13 @@ $A_{s'}\gg n^{3\lambda}$ for $\lambda$ sufficiently small,
 $l A_{s'}\gg N A_J$, and the bin count divided by $l$ is
 at most $C n^{B\rho}l^{-\kappa}$. The resulting power absorbs the
 mesh count on choosing $\rho$ small in terms of $\tau,\kappa,B$.
-This proves \eqref{vx:short}. In particular it proves the required
-ordinary bound, since the two ordinary arms are disjoint there.
+This proves \eqref{vx:short}.
 
-\paragraph{Averaging the translation.}
-For either initial cut $a$ or $-T$, concatenate
-$m=\lfloor n^{2\lambda}\rfloor$ ordered unit translations of its
-stationary input. Divide the integral by $m$. Its expectation does
-not change by stationarity of the input relative to its pin and
-independence of subsequent layers, including the list. Uniformly
-along these translations the input differs from the original plus
-a common constant by at most $N\sqrt m$, and the total variation
-of $Y$ is at most $N m$, by \eqref{pol:tail} and the variation
-bound before \eqref{ba:signed}. The net displacement of $Y$ is
-$dm+O(N\sqrt m)$ by nonexpansiveness. These estimates hold outside
-arbitrarily small polynomial errors with polynomial moment bounds
-on failure. Take all the constants in $N$ before increasing $n$.
-
-If the coefficient of $\dd Y$ is ever nonzero, the original array
-satisfies \eqref{vx:active}. The change of $\chi$ costs
-$C N\sqrt m/U$. If $\psi$ varies while the cutoff can be nonzero,
-the original $\Delta$ is within $n^{3\lambda}$ of $d_0$. Moreover
-on some affine portion the two winners use different input sites.
-Indeed otherwise the difference is constant along the translation.
-Choose the common rightmost rule there. They are disjoint from
-that input onwards and lose at most $C N\sqrt m$ in the original
-environment. This gives the short interval event, also for the
-farther cut. Hence by \eqref{vx:short} we may freeze the coefficient
-at the original input in both averaged integrals. Summing absolute
-errors over entries, including replacement of the average displacement
-by $d$, costs at most
-\[
- C N^2 n^{a_0}\max_j w_j
-       \left(n^{-c_1}+\sqrt m/U+1/\sqrt m\right)+O(n^{-9}).
-\]
-The frozen expectations cancel. Take $\lambda$ small compared with
-$c_1,\tau$, then $a_0$ small compared with $\delta,\lambda$. Since
-$\max_j w_j\le n^{\lambda/8}$ this gives a power saving. This and
-the subtracted mass prove the proposition.
+Choose $a_0<c_1/4$. The bound applies directly to ordinary
+crossings. By Corollary~\ref{vx:gates} the integral for marked
+crossings costs at most an additional factor $C n^{c_1/4}$ on
+the same ordinary arrays, plus negligible errors. This proves
+the assertion.
 \end{proof}
 
 \section{The comparison without a score grid}\label{vx:full}
@@ -15013,15 +14939,16 @@ bounds in each window. By monotonicity and the price bounds,
 \[
                        B(h)\le s\le4B_0 A .
 \]
-Each $d$ differs by at most $2B_0 A$ from the old terminal
-difference. Indeed, restoring the old terminal difference
-$\Delta_{\rm old}=\cZ_F-\cZ_G$ in \eqref{eq:two-max} gives
+Writing $\Delta_{\rm old}$ for the old terminal difference, we have
 \[
- q=A(V_{{\rm R},G}-V_{{\rm L},F})+d_R-\Delta_{\rm old}.
+ q=A(V_{{\rm R},G}-V_{{\rm L},F})+d_R-\Delta_{\rm old},\qquad
+ |d_R-\Delta_{\rm old}|\le 2 B_0 A .
 \]
-Take the bound in Lemma~\ref{vx:routes} at least
-$\max(2B,3B_0+2)$. Then \eqref{vx:target} applies throughout
-$|q|\le(2B+4B_0+2)A$. Keep the full interval even for $s>A$.
+Indeed the plane correction at the two inputs is $e_0$ and the
+terminal normalizations cancel after restoring $\Delta_{\rm old}$.
+Thus \eqref{vx:target} applies throughout the required range of
+$q$ with two extra units of $A$ at both ends, using $\max(2B,3B_0+2)$ as the price bound in Lemma~\ref{vx:routes}. Keep the full interval
+even for $s>A$.
 
 \paragraph{Integrating the signed difference.}
 At two passing histories $h_j$ of the same principal index $i$ take
@@ -15259,8 +15186,10 @@ variables, with a cutoff $C_M\log n$ there, so the independent
 strip count still applies. The final hidden fillings are arbitrary
 by the confinement argument with $\beta^\star$ of N12. In
 \eqref{vx:short} a good redraw now costs at most $C_M h\log n=o(U)$.
-All exceptional errors there and in the averaging of the translation
-remain of arbitrary inverse power by increasing $M$. This gives
+For Corollary~\ref{vx:gates} add the mass of marks outside
+the logarithmic cutoff separately, summing their exponential
+tails over all sources. All these exceptions remain of arbitrary
+inverse power by increasing $M$. This gives
 Proposition~\ref{vx:delay} and the route and comparison estimates
 through Section~\ref{vx:lastgate}. The density cap changes by the
 constant $\Var\omega$. In \eqref{gm:station} the cost of clearing
@@ -23196,6 +23125,76 @@ with Cauchy--Schwarz. The remaining conclusions follow from
 Theorem~\ref{pol:cal} and Corollary~\ref{pol:common}.
 \end{proof}
 
+\subsection{Upper tails and finite mixtures}\label{po:mix}
+
+For a nonnegative variable put $S(t)=\PP(\eta\ge t)$. In
+Theorems~\ref{thm:poly-law} and~\ref{vx:unblpp} one may equivalently
+require
+\[
+           S(u+v+a)\le C S(u)S(v)\qquad(u,v\ge0)
+\]
+for some $a\ge0$ and finite $C\ge1$. Indeed choose $b$ with
+$C^2S(b)\le1$ and apply the inequality twice. This gives the same
+inequality with constant one and shift $2a+b$, precisely
+\eqref{eq:nbu} since thresholds below the shift are automatic.
+Consequently any finite mixture with positive proportions $p_i$
+of such laws, including arbitrary bounded components, is allowed.
+Take the largest shifts and constants and use
+$\sum_i p_i S_i(u)S_i(v)\le S(u)S(v)/\min_i p_i$.
+
+\begin{theorem}\label{po:one}
+For a nonconstant nonnegative energy the conclusions of
+Theorem~\ref{thm:poly-law} also hold if, for some $C<\infty$,
+$c>1$ and $y_0\ge0$,
+\[
+     \PP(\eta\ge y+s)\le C e^{-cs}\PP(\eta>y)
+                    \qquad(y\ge y_0,\ s>0).
+\]
+The rate is in log partition units. For example
+$S(t)=\exp(-ct-\sqrt t)$ qualifies, whereas the ratio
+$S(2t+a)/S(t)^2$ tends to infinity for every fixed $a$.
+\end{theorem}
+
+\begin{proof}
+It suffices to treat unbounded support. Increasing $C$ gives the
+assumption at all $y\ge0$, by splitting at $y_0$. Use the proof of
+Theorem~\ref{sg:full} for equilibrium, clipping only above at $R$.
+We give the new sign comparison. With the notation there write
+$\Sigma(t)=\PP(l+\min(\eta,R)\ge t)$. For $X\ge C_{\rm in}=\log c_{\rm in}$
+in the horizontal integral of \eqref{pol:kernel}, where $c_{\rm in}$
+is the left endpoint in exponential coordinates, put
+$r=X-B$ and $g(X)=\log(a_{\rm in}+e^X)\ge\max(X,B)$. The kernel is
+\[
+     \Sigma(r)\Sigma(Z-g(X))-\Sigma(\max(X,Z)-B).
+\]
+It is nonnegative if $r\le l$ or $Z\le g(X)+l$. Otherwise the
+negative part at $Z=g(X)+l+t$, $t>0$, is at most
+$C e^{-c(l+t)}\Sigma(r)$ by the residual bound at $r-l$. On the
+unit interval $I_X=[g(X)+l-1,g(X)+l]$ the kernel is at least
+$(1-C e^{-c(l-1)})\Sigma(r)$ for $r>l$. These bounds are uniform
+in $R$ since clipping can only remove the higher tail at a
+threshold where the lower one survives.
+
+Keep $X$ fixed. The nonnegative curl multiplier in the signed
+integral of Theorem~\ref{sg:full} is
+$\psi''(Q_j-Q_i)\Delta\exp(X+Z-Q_i-Q_j)$.
+Each log output is nondecreasing and $1$-Lipschitz in $Z$, so
+the difference is $1$-Lipschitz. For
+$\log\psi''$ of Lipschitz constant $\delta<c-1$, this multiplier at
+$g(X)+l+t$ is at most $e^{(1+\delta)(t+1)}$ times its value anywhere
+on $I_X$. Thus the negative contribution is absorbed by that
+interval on choosing $l$ so large that
+\[
+ C e^{-cl}\int_0^\infty e^{-ct+(1+\delta)(t+1)}\,dt
+                    <1-C e^{-c(l-1)} .
+\]
+This gives the integrated sign at every $X$. The exponential tests
+and passage to stationary rows now give \eqref{pol:tail} as in
+Theorem~\ref{sg:full}. After this step P14 uses only nonnegativity,
+an exponential tail and the residual bound for \eqref{eq:large-drop}.
+These all hold, proving the assertion.
+\end{proof}
+
 \renewcommand{\runningtitle}{Criteria for directed fields}
 \section{A finite test for both directed models}\label{tails:finite}
 
@@ -23698,16 +23697,20 @@ maximum reward bound and the same interpolation argument.
 
 \begin{proposition}\label{tails:global}
 Assume the uniform field convergence of Theorem~\ref{tails:rank}.
+Take $5\le\rho\le6$ with $\sup_{u\ge1}u^\rho\Prob(|\eta|>u)<\infty$
+and write $\nu=3(\rho-2)/2$. The choice $\rho=5$ is automatic.
 In any fixed scaled time window, simultaneously for all endpoints
 of moving coordinates $x,y$, the scaled kernel satisfies
 \[
      K/S_n\le Z_n(1+\min(|x|,|y|))^{2/3}-c|x-y|^2,\qquad
-     \Prob(Z_n>z)\le C z^{-9/2}\quad(z\ge1).
+     \Prob(Z_n>z)\le C z^{-\nu}\quad(z\ge1).
 \]
 One can replace $|x-y|$ by the scaled moving diameter threshold
 for a restriction to paths exceeding that diameter.
 At deterministic pairs converging to a point off the time diagonal
-absolute moments of all orders below $9/2$ converge.
+absolute moments of all orders below $\nu$ converge. In particular if all
+moments below six of the reward are finite, all absolute moments
+below six converge.
 \end{proposition}
 
 \begin{proof}
@@ -23715,18 +23718,18 @@ Here is a count for the large rewards. Divide space-time into cells
 of $m$ rows by $\lceil W_m\rceil$ integer offsets. Let $Y$ be a
 cell's sum of excesses above $S_m$ in absolute value, divided by
 $S_m$. For each fixed $\epsilon>0$,
-$\Prob(Y>u)\le\delta_m u^{-5}$ for $u\ge\epsilon$, with
+$\Prob(Y>u)\le\delta_m u^{-\rho}$ for $u\ge\epsilon$, with
 $\delta_m\to0$. Indeed in the binomial argument of
 \eqref{tails:lower} replace $m$ trials by $O(m^{5/3})$ and the
 coefficient $C m^{-2/3}$ by
-$C\sup_{w\ge S_m} w^5\Prob(|\eta|>w)$.
+$C m^{(5-\rho)/3}\sup_{w\ge S_m} w^\rho\Prob(|\eta|>w)$.
 For a walk of at most $J$ unit cell steps from one cell, count each
 visited cell once. For any fixed $\epsilon>0$ and $m$ large,
 \[
- \Prob\left(\max_{\rm walks}\sum Y>\epsilon J\right)\le C J^{-3}.
+ \Prob\left(\max_{\rm walks}\sum Y>\epsilon J\right)\le C J^{2-\rho}.
 \]
 Indeed cells below $\epsilon/8$ cost at most $\epsilon J/4$, and
-one above $J$ costs probability $O(J^{-3})$. On dyadic bins
+one above $J$ costs probability $O(J^{2-\rho})$. On dyadic bins
 $u\le Y<2u$ between these cutoffs allow
 $c_\epsilon(Ju^{-3/2}+\sqrt{J/u})$ visits. Their total cost is
 below $\epsilon J/2$ for small $c_\epsilon$. For $k$ distinct
@@ -23734,8 +23737,8 @@ visits the number of ordered lists is at most
 $(CJ/k)^{2k}$ by counting absolute coordinate changes summing
 to at most $J$ and their signs. For the first integer $k$ above
 the allowance the union bound is at most
-$C J^2 u^{-5}2^{-k}$, since
-$C\delta_m(J/k)^2 u^{-5}\le C_\epsilon\delta_m u^{-2}<1/2$.
+$C J^2 u^{-\rho}2^{-k}$, since
+$C\delta_m(J/k)^2 u^{-\rho}\le C_\epsilon\delta_m u^{3-\rho}<1/2$.
 Sum using $k\ge c_\epsilon\sqrt{J/u}$.
 
 Consider a time window of $O(n)$ rows and start positions in a
@@ -23760,29 +23763,33 @@ $O(N+J_0)$ from a single reference cell. In each time block
 traverse its visited interval and return to the exit cell.
 Even the initial offset from the reference is $O(N^{2/3})$ cells.
 Apply the walk bound at dyadic lengths from $N$ upwards, with
-small fixed $\epsilon$. Thus outside probability $O(N^{-3})$ the
+small fixed $\epsilon$. Thus outside probability $O(N^{2-\rho})$ the
 unclipped aggregate, still charging $J_0$, is at most $C N$.
 For paths of scaled diameter at least $R$, one has
 $J_0\ge R W_n/W_m\ge RN^{2/3}$. Take
 $N=\lfloor c_1 R^3\rfloor$ with $c_1$ small. Finite speed allows
 $R\le C' n^{1/3}$, so $N\le c_0 n$. We obtain an upper bound
-$-cR^2$ in $S_n$ units except with probability $C R^{-9}$.
+$-cR^2$ in $S_n$ units except with probability $C R^{-2\nu}$.
 For all paths take $N=\lfloor c_1 z^{3/2}\rfloor$ to bound the
-probability of exceeding $z$ by $C z^{-9/2}$ up to $z=C''n^{2/3}$,
+probability of exceeding $z$ by $C z^{-\nu}$ up to $z=C''n^{2/3}$,
 decreasing $c_1$ for any fixed $C''$.
 
 For larger $z$ use the same walk count at individual sites on
 paths of $O(n)$ steps. With $V=z S_n$ ignore rewards below a
 large fixed cutoff, costing $O(n)$ including entropy. In bins
 from the cutoff to $V$ allow $c(nu^{-3/2}+\sqrt{V/u})$ visits
-with small $c$. The cutoff makes $C(n/k)^2u^{-5}<1/2$ for the
+with small $c$. The cutoff makes $C(n/k)^2u^{-\rho}<1/2$ for the
 first excluded count $k$, so the same sum gives probability
-$C n^2 V^{-5}\le C'z^{-9/2}$. This proves the claim for a unit
+$C n^2 V^{-\rho}\le C'z^{-\nu}$, using $\rho\le6$ and
+$z\ge C''n^{2/3}$. This proves the claim for a unit
 starting cell by summing dyadic diameter tails above $\sqrt z$
 and using the unrestricted bound below it. Use the reverse order
 of time blocks for a terminal cell. Summing over the unit cells
 with thresholds $z(1+|i|)^{2/3}$ proves the display.
-For moments use also \eqref{tails:lower}.
+For the negative part repeat the deterministic path count in
+\eqref{tails:lower} with mean bound $C m^{1-\rho/3}2^{-\rho j}$.
+This gives $C e^{-cz}+C m^{1-\rho/3}z^{-\rho}$ in that display.
+Since $\nu\le\rho$, uniform integrability gives the moment claim.
 \end{proof}
 
 \paragraph{Mean increments at a prescribed direction.}
@@ -23900,6 +23907,37 @@ therefore give uniform convergence in profile distance by compactness
 of the elapsed time interval. Include independent input sequences
 by a product coupling and use subsequence uniqueness.
 \end{proof}
+
+
+
+\paragraph{A constraint on stationary moments.}
+Power tails can rule out \eqref{pol:tail} even on one row. Suppose $\eta\ge0$
+in either model and let $C(x,y)=H(x)-H(y)$ be any integrable
+stationary solution in differences, with the differences on
+each layer independent of strictly earlier rewards. Write
+$p,q$ for the two mean coordinate increments. For $k\ge1$ and
+$v=(k,0)$ or $(k,-k)$ one has, for $u\ge C_0 k$,
+\[
+ \Prob\{C(0,v)-\E C(0,v)>u\}
+       \ge c\min\{1,ku\Prob(\eta>3u)\}.
+\]
+Indeed take $m=\lfloor u/(4+4q)\rfloor$, $z=(k,m)$.
+Each directed trial from zero to $z$ gives a lower bound on
+$C(0,z)$ by the recursion. Thus
+\[
+ C(0,v)\ge \max_{0\le i<k,\ 0\le j\le m}\eta_{i,j}-C(v,z).
+\]
+The last term is independent of this rectangle. Expand the
+recursion from $v$ up to the layer of $z$ using the differences
+there and only earlier sites of first coordinate at least $k$.
+It is nonnegative with mean at most $(k+m)q$, so is at most
+$u$ with probability at least $1/2$ for large $C_0$. Also
+$|\E C(0,v)|\le u$. Independence of the rectangle entries gives
+the claim. In particular the law $\Prob(\eta>t)=(1+t)^{-6}$
+for $t\ge0$ has every moment below six but even a single
+stationary increment of either indicated type has infinite
+fifth moment. This restriction concerns stationary differences
+and does not preclude the field convergence of Theorem~\ref{tails:rank}.
 
 \clearpage\endgroup
 
@@ -26152,17 +26190,19 @@ to the limit on every fixed prefix.
 \begin{proposition}\label{gf:atomvar}
 Under the hypotheses of Theorem~\ref{gf:atomscale}, suppose in addition
 that the costs lie in $[a,b]$ with $0<a<b<\infty$. Uniformly on each
-compact interval of interior labels, for every $\epsilon>0$ and all
-large $k$,
+compact interval of interior labels and all large $k$,
 \[
-             k^{1-\epsilon}\le \E|Z^d(k,0)|^2\le C k .
+             c k\le \E|Z^d(k,0)|^2\le C k .
 \]
-Moreover $A_h^2\le Cw_h$ and the gradient of the norm is
+Moreover $A_h^2\asymp w_h$, the two power bounds of
+\eqref{gf:rectmain} hold, the norm ball is strictly convex,
+and the gradient of the norm is
 $1/2$-H\"older continuous on the unit circle.
 \end{proposition}
-We prove these assertions in the next two arguments. The lower
-estimate uses a lag between the two roots and the upper estimate
-uses a translation by one lattice unit.
+We first prove a lower bound $k^{1-\epsilon}$ for every $\epsilon>0$
+using a lag between the two roots. A unit translation gives the
+upper bound. Section~\ref{gf:rect} improves the lower bound using
+the angular control obtained from the first two estimates.
 \paragraph{A comparison by integration.}\label{gf:atomm}
 Write $W$ for a single cost for the moment, with
 $0<a\le W\le b<\infty$. We prove the two bounds (M7.1) for this
@@ -26828,14 +26868,390 @@ Choosing $c s^{2/3}=2(y-x)$ yields local $C^{1,1/2}$
 regularity uniformly at positive margins, hence on the whole
 unit circle by the same chart argument as in M5.
 
-\paragraph{What remains for atoms.}
-The stationary potential comes from limits of passage differences.
-The proof does not require uniqueness of a microscopic ray.
-The variance comparison above uses both the positive floor and the
-finite ceiling. For a law with atoms the positive probability test
-for high crossings in M8 and the signed comparison in
-Section~\ref{gm:strip} are still required to obtain a field limit.
-\endgroup
+\subsection{Straightening and a fixed translation}\label{gf:rect}
+
+For the same bounded useful laws with $a>0$ we have, uniformly
+on compact interior label intervals,
+\begin{equation}\label{gf:rectmain}
+        c k\le \E |Z^d(k,0)|^2\le Ck,\qquad
+        A_h^2\asymp w_h,\qquad
+        c(h/T)^{1-\kappa}\le w_h/w_T\le C(h/T)^\kappa
+        \quad(2\le h\le T)
+\end{equation}
+for some $\kappa>0$. The norm ball is strictly convex.
+
+\paragraph{Contraction at records.}
+The slope bound (M8.9) is available before Lemma M8.2.
+Its proof via (M8.11)--(M8.12) uses the scale comparisons
+(M8.1)--(M8.7) and the low test (M8.8). At a record $h$ put
+$s_h=A_h/h$. Both ends of $\{\psi_d\le s_h\}$ have absolute
+derivative at most $C s_h/\ell_d(s_h)$ by (M8.9) and (M4.17).
+Consequently
+\[
+                  \ell_d(s_h/2)\le (1-c)\ell_d(s_h).
+\]
+Indeed by convexity a drop of $s_h/2$ from either end requires
+moving in by at least $c\ell_d(s_h)$.
+
+By the explicit $e^{-C N^2}$ bound with
+$N=\lceil(\log k)^{1/3}\rceil$ above, (M8.5) at
+$k=\lfloor c_0 w_h\rfloor$ and cost comparison, for $c_0$
+small enough that $m(k)\le h$,
+\[
+       c w_h e^{-C(\log h)^{2/3}}\le A_h^2\le C w_h .
+\]
+For large $T$ take $L_*=\exp(C_*(\log T)^{2/3})$ with
+$C_*$ sufficiently large. For each $1\le j\le\log_{L_*}w_T$
+take the first height through $T$ with width at least $L_*^j$
+and maximize $A_h/w_h^{1/8}$ up to it. By the last display
+and (M4.18) the maximizing record has width between
+$L_*^{j-1/2}$ and $C L_*^j$. Hence these records are increasing,
+and consecutive heights have ratio at least $c L_*^{1/2}$.
+By (M5.1) successive $s_h$ decrease at least twofold.
+There are at least $c(\log T)^{1/3}$ records by (M4.14).
+Since $s_T$ is at most a bounded multiple of the last $s_h$,
+contraction and (M4.17) give
+\begin{equation}\label{gf:straight}
+       w_T/T\le C\exp(-c(\log T)^{1/3}).
+\end{equation}
+This excludes a nontrivial contact interval. The compact charts
+at the end of M5 cover the circle, proving strict convexity.
+Also $\ell_d(s)\le C\exp(-c|\log s|^{1/3})$ for small $s$ by
+taking $T=\lfloor s^{-1/2}\rfloor$.
+
+\paragraph{A sharper contact estimate.}
+For any fixed $P>0$ the bound on secants of $I_v$ on $[0,1/s]$
+in Section~\ref{gf:atomm} improves to $(\log s)^{-P}$.
+Indeed use $n=s^4$ with integer $s$. Simultaneously on pairs
+within $2s$ in the box of radius $C n$, the error in the norm
+approximation is at most $C s^{2/3}$ with probability tending
+to one by M2. Cut a geodesic into pieces of $s$ steps, merging
+a shorter remainder with the last piece. Each chord has length
+at least $cs$ by positivity. At any intermediate point the sum
+of the two norm costs exceeds the chord norm by at most $C s^{2/3}$.
+Against the supporting plane of the chord each deficit is thus
+at most $C s^{2/3}$. A leg longer than $s^{5/6}$ has normalized
+deficit at most $C s^{-1/6}$, so its direction lies within
+$C\exp(-c(\log s)^{1/3})$ of the chord direction by the last
+sublevel estimate. Here compactness and strict convexity first
+put both directions in a common enlarged chart. Shorter legs
+already put the vertex near an end. Round the cut sites to mesh
+$s/(\log s)^{4P}$, giving $\exp(C_P(n/s)\log\log s)$ lists,
+each with covering tubes of total volume $Cns/(\log s)^{4P}$.
+Use the same minimum replacement as before on a most probable
+list with $\alpha=(\log s)^{2P}/s$. Dividing the negative log
+probability by $n\alpha$ yields the claimed secant bound.
+
+Thus for every fixed $P$ the uniform count of the preceding
+subsection in the closed rectangle satisfies
+\begin{equation}\label{gf:rectcount}
+         J(h)\le C_P\exp\big(C_P h/(\log h)^P\big)
+                    \qquad(h\ge 3).
+\end{equation}
+In that proof take $K=h^{1/100}$ and $\phi(h)=(\log h)^{-P}$,
+using the new secant estimate with exponent $P+1$ at $K^{1/4}$.
+The skeleton length $m=O((K/\phi(h))^3)$ is still $o(h)$.
+The induction works since $\phi(R)=o(K^{-4})$ for the uncapped
+radius $R$, and at the cap $R/K^4$ dominates $\log k$ for
+$h\le\log^2 k$. It suffices to take $P\ge 1$.
+
+\paragraph{Angles at a contact.}
+Use depth increasing downwards and write $v=(\rho,1)$ for the
+characteristic displacement per unit depth from a root towards
+the launch row, so $\rho$ minimizes $\mu(x,1)-d x$.
+Use the same rectangle and lag convention as for
+\eqref{gf:linearupper}, now with $k/2\le j\le k$. By M2,
+except on a set of probability smaller than every inverse
+power of $k$, all routes of price at most $U+1$ are in a
+box of radius $C L$ about the origin, and their whole chord
+directions approach $v/|v|$ uniformly. Indeed localization uses
+the label margin and a vertical trial, then strict convexity and
+a rounded contact trial suffice. The latter has cost within
+$o(L)$ of its norm also in the rectangle, by the approximation
+below. This assertion works simultaneously for all lags by
+comparison with the individual source prices.
+
+At any site $x$ impose local tests for dyadic $r$ from $R_0$
+to $C L$, rounding the lower limit down. In a box about $x$
+of radius $10r$ require all rectangle distances to agree with
+their norms within $C r\epsilon_r$, where
+$\epsilon_r=(\log r)^{-12}$. Failure at that scale is determined
+within radius $C' r$ by positivity and has probability at most
+$C\exp(-c r\epsilon_r^3)$. For the lower test use M2 in the
+plane. For the upper move endpoints inward by
+$O(r\epsilon_r)$, divide into $O(\epsilon_r^{-1})$ chords of
+length at most $c_0 r\epsilon_r$, and allow $r\epsilon_r^2$
+error per chord. Each plane minimizer stays inside by positivity
+for small $c_0$. Apply bounded concentration and (M2.3).
+This proof also permits $\epsilon_r=r^{-1/8}$ at large scales.
+
+By \eqref{gf:erase} and \eqref{gf:rectcount} with $P>40$,
+the integrated expected number of contacts of allowance $C_0 R_0$
+failing any test tends to zero as $R_0\to\infty$, uniformly for
+large $k$, for each fixed $C_0$. At a passing contact, any route
+of price at most $U+1$ through it has every chord from it of length
+at least $R_0$ within $o(1)$ in direction of $v$ in path order.
+Here and below the errors vanish as $R_0$ and then $k$ are made
+large. In fact every subpath has excess at most one. Use the
+nested-segment argument above with segments containing $x$.
+By $C^{1,1/2}$ regularity the total gradient error is bounded by
+$C\sum_{2^i\ge R_0/2}(\epsilon_{2^i}+2^{-i})^{1/3}=o(1)$.
+Uniform directional convergence follows by strict convexity.
+
+\paragraph{Transferring paths.}
+Translate blue by a fixed integer $m>0$ and leave red in place
+as in the unit shift, now comparing $j$ to $j+m$.
+Work on the localization event, at almost every lag. Only finitely
+many lags give equal arrival times of the two types in the box.
+A simple route of one strict type throughout and price at most
+$U+1$ transfers at cost increase at most $L_m(s)$ where
+\[
+              \lim_{m\to\infty}\limsup_{k\to\infty}
+                \int_{-Ck}^{Ck}\E L_m(s)\,ds=0 .
+\]
+The same bound applies on any subset of its steps. Indeed a
+collision on a blue step out of $x$ requires a strict red site
+within one of $x+m e_1$. Thus $x$ is a contact of allowance
+$C m$. The red prefix is disjoint from the route. Extending
+from that red site horizontally to the right boundary must
+hit the blue route, by alternating boundary points after
+extending starts and ends just past their faces. This is
+impossible under the angular tests at $x$ from $m/4$. Interchange
+colors and sides for red. Take $L_m$ equal to $b$ times the
+number of such failing contacts, plus a polynomial bound on
+global localization failure, using a direct trial there only for the
+minimum as a whole. The preceding estimate proves
+the assertion. This uses the original undirected assignment
+by first settlement. Unused destinations are independent fresh
+weights conditionally on the old table.
+
+\paragraph{A saving.}
+Let $s_*$ be the tie lag. With probability $1-o(1)$ it lies
+in $|s_*|\le c k/2$, where $c<(A_*-\sup|d|)/8$ so the tested
+interval is in the strict-root range. This follows by the upper second
+moment proof for the closed strip and M2 at the two roots.
+At $s\in[s_*-h/2,s_*-h/4]$, $0<h<\min(a/10,1/10)$,
+the winner is blue. The halfway comparison \eqref{gf:mid}
+holds also in the closed strip. In its proof use the last
+local distance estimate with error fraction $r^{-1/8}$
+at scales comparable to $L$. The gradient error at the lower
+hits is then $O(L^{-1/24})$, sufficient after increasing $B$.
+Use horizontally infinite strip values for translation of the
+brackets, agreeing in the rectangle except for the localization
+error. The starts now lie on the upper face, so the upper
+order for the path exchange is automatic.
+
+Hence as before there is a route from the red start of price
+at most $U+h$, via the halfway hit of the blue winner. It
+has a last red vertex $w$ followed by a blue vertex $x$.
+The prefix to that hit minimizes from red alone, so its part
+through $w$ is entirely red by optimality of prefixes. Beyond
+the hit the path follows the blue winner. Replace its portion
+through $x$ by the minimizing blue prefix to $x$. This gives
+an entirely blue route of price at most $U+h$ with the same
+tail. Both routes are simple since any loop would cost more
+than $h$. The site $x$ is a contact of bounded allowance.
+Impose the local tests there from $\sqrt S$ with a sufficiently
+large fixed integer $S$. This leaves integrated probability at
+least $h/8$. Both incoming arms have length at least $c' k$
+by the strict root balls, so $x$ has depth at least $c'' k$
+by the angle estimate.
+
+In coordinates relative to $x$, each of the two routes at
+depths in $[-2S,-S]$ stays within $o(S)$ of the line through
+$v$, by the angle estimate, including all repeated visits.
+Place a shortest coordinate-monotone staircase within bounded
+distance of the segment
+\[
+             [-2S v-\delta S e_1,-S v-\delta S e_1]
+\]
+with rounded ends, for small fixed $\delta>0$. This path is
+entirely red. In fact the horizontal extension to the left
+from any of its sites $z$ misses the red-start route.
+A blue prefix to $z$ must therefore meet that route by
+alternating endpoints. It misses the strict red prefix,
+and it cannot reach the remaining portion because
+$D(z)\le D(x)-c_1 S$. For this last inequality use the
+blue route at the same depth, whose arrival is at most
+$D(x)-aS+h$, and a horizontal join costing at most
+$b\delta S+o(S)$. The remaining portion has arrival
+at least $D(x)-h$ by near optimality. Take $\delta$ small.
+
+For $m$ sufficiently large after $S$, all sites of this
+construction, including the horizontal joins, translate to
+strictly blue sites. Indeed a red prefix there, extended to
+the right, would meet the entirely blue route, impossible by
+the angular test at $x$. Consequently each translated edge
+of the replacement receives either its own old cost or a fresh
+weight. On the Manhattan path all are fresh. Join the translated
+blue route at its successive first hits of the two indicated
+depths by the translated path and two horizontal joins.
+The old segment costs at least $S\mu(v)-o(S)$ by the local
+tests. The new one costs at most
+\[
+        (a+\epsilon)S|v|_1+2b\delta S+o(S)
+\]
+when all the fresh path weights are below $a+\epsilon$,
+of conditional probability at least $p_S>0$ independent of
+$m,k$. Since $\mu(v)-a|v|_1$ is uniformly positive, first
+take $\epsilon,\delta$ small and then $S$ large so the saving
+exceeds two.
+
+Thus the ordinary winner always gives the upper bound
+$U+L_m(s)$ for the new minimum on localization, and the
+second trial improves this bound by one with the indicated
+conditional probability. The integrated gain is at least
+$p_S h/8-\int\E L_m(s)\,ds$ over the lag range. Fix $S$, then
+$m$ sufficiently large and finally take $k$ large. This gives
+a strictly positive uniform lower bound on the increase
+of the second moment from $j$ to $j+m$ by the same price
+identity. Sum backwards from $k$ through $k/2$, use the
+$O(\log k)$ second norm error to the plane and Theorem M6.3.
+This proves the lower bound in \eqref{gf:rectmain}.
+By (M8.5) it gives $A_h^2\ge c w_h$, so all heights are
+records with a fixed constant. Now contraction holds at every
+height. By (M5.1) take a fixed large integer $D$ with
+$s_{Dt}\le s_t/2$. This gives upper power decay of $w_T/T$
+relative to $w_h/h$ by (M4.17), iterating and treating the
+last bounded ratio by (M4.18).
+For the remaining power use the low-block argument of
+Section~\ref{pc:low}. If $w_T/w_h$ stayed bounded along
+$T/h\to\infty$, then $h\to\infty$ and $A_T\asymp A_h$.
+With probability at least one half the open optimizer to $j_T$
+has score at least $-C A_T$, stays within the tube of radius
+$C w_T$ around its chord, and every prefix and suffix scores
+at most $C A_T$ by (M4.12)--(M4.13), also after reversal.
+On each of the $\lfloor T/h\rfloor$ independent open strips
+the low test (M8.8) has a common positive probability of forcing
+every crossing from the tube below $-4C A_T$.
+One such strip suffices for a contradiction. Take the last
+bottom hit before the first top hit, giving an exact open
+crossing even with backtracking. Thus at a sufficiently large
+fixed height ratio the width at least doubles uniformly.
+Iteration and (M4.18) finish \eqref{gf:rectmain}.
+
+\subsection{High crossings in the presence of ties}\label{gf:atombk}
+
+\begin{proposition}\label{gf:atomhigh}
+Under the hypotheses of Proposition~\ref{gf:atomvar}, Lemma M8.2
+holds at every sufficiently large height.
+\end{proposition}
+\begin{proof}
+Use the positive trial argument of Section~\ref{pc:high}. We
+detail how to make its intervals independent in the undirected
+model. Work in the moving coordinate $x-\rho t$ at a contact.
+For height $t$ abbreviate $A=A_t$, $W=w_t$.
+Every fixed displacement within $DW$ of $\rho t$ has expected
+negative score part at most $C_D A$. Indeed divide the straight
+chord into $l$ pieces using rounded stations, with $l$ a large
+constant depending on $D$. At duration $h$ of a piece the error
+is at most $DW/l+2\le c_0 w_h$ by \eqref{gf:rectmain}. By (M8.9)
+integrated up to a possible first exit, $h\psi_d$ there is at most
+$A_h$ for small $c_0$. Use (M8.10), (M4.13) and concatenate open
+crossings. All estimates are uniform by the record property.
+
+\paragraph{A positive score at some displacement.}
+Suppose along a sequence $t\to\infty$ that for every $D,\epsilon>0$
+the probabilities of open scores exceeding $\epsilon A$ at individual
+displacements in this range tend uniformly to zero. On any fixed
+compact moving window in units $t,W$, every simple path inside it
+then has score at most $o_{\PP}(A)$ simultaneously.
+
+Here are the changes to Section~\ref{pc:high}.
+For any fixed $l$ consider open crossings of one mesh interval of
+height $\lfloor t/l\rfloor$. If a positive score $\epsilon A$ occurs
+with probability bounded below, remove $\lfloor rt\rfloor$ layers
+at each end. Retain the open portion from the last visit to the
+new bottom before the first visit to the new top. The initial
+piece up to its \emph{first} bottom hit and the reversed end piece
+up to its first top hit are in the two end slabs. The intervening
+returns at either level have score at most $O(\log^2 t)$ by the
+horizontal bound of (M4.2), simultaneously on the box. Thus the
+discarded score is at most $\epsilon A/2$ except with arbitrarily
+small probability for fixed small $r$. Indeed (M4.12) on each
+end slab has exponential tails on scale $A_{\lfloor rt\rfloor}$,
+with only polynomially many cells in $1/r$ by \eqref{gf:rectmain}.
+Now use $l$ independent copies of the middle event between two
+prescribed cells, joining by fresh gaps as in
+Section~\ref{pc:high}. The preceding expected loss bound applies
+since the cell widths are $w_{\lfloor rt\rfloor}$. This contradicts
+the assumption. For a general subpath use first hits of successive
+intermediate mesh lines, extracting an open crossing on each full
+interval by the same last visit rule. Returns cost $O(\log^2 t)$
+from above. For the two partial intervals take the last lower hit
+before the first upper hit, so the extracted portion stays inside
+its mesh interval. A displacement of nonpositive height has score
+at most $O(\log^2 t)$ by the backward cone bound of M4. Take $l$
+large for the partial pieces by (M4.12), then let $t$ grow at
+fixed $l$. This proves the simultaneous assertion.
+
+\paragraph{An open path losing little.}
+Some $p_0>0$ independent of $\epsilon\in(0,1)$ bounds from below
+the lower limiting probability of an open crossing from one
+cell of $W$ starts to any station scoring at least $-\epsilon A$.
+Take an open optimizer from zero to $j_{nt}$ at height $nt$,
+with $n$ large but fixed. With probability at least $3/4$ it
+scores at least $-C\sqrt n A$ and stays on a fixed compact in the
+above units depending on $n$, by (M4.12)--(M4.13), (M4.18)
+and \eqref{gf:rectmain}. Extract the $n$ open crossings at height
+$t$ as above. The intervening returns of horizontal displacement
+$x$ score at most $C\log^2(nt)-c|x|$. For fixed $n$ all extracted
+scores are bounded above in probability in $A$ units, hence all
+return displacements are $o_{\PP}(W)$ on this event.
+
+Record the start and end cells of the open crossings in moving
+coordinates. Successive end and start indices differ by at most two
+with probability tending to one on the event above. For prescribed
+indices and within-strip index changes $j_i$, (M4.12) and independence
+give an exponential moment at a small fixed parameter for
+\[
+       \sum_{i=1}^n\big(R_i/A+c'|j_i|\big)
+\]
+bounded by $C_1^n$, where $R_i$ are the unrestricted open maxima
+between the prescribed cells. Thus lists with $\sum |j_i|>C_2 n$
+can account for the required score with probability at most $1/8$,
+by retaining half the penalty and summing the rest. The other lists
+number at most $C_3^n$. On the compact all actual scores are bounded
+above by $o_{\PP}(A)$, so at least half the strips must realize
+the stated cell event when $\epsilon n>4C\sqrt n$. Otherwise their
+total score including the returns is too small. If the single-cell
+probability were below $p_0$ along a subsequence, the union bound
+$(2 C_3\sqrt{p_0})^n$ would contradict this conclusion for small $p_0$.
+
+By (M4.12) we can keep this crossing in a fixed large moving box
+with probability at least $p_0/2$. Every segment of it scores at least
+$-3\epsilon A$ with probability at least $p_0/3$ for large $t$,
+since the prefix and suffix have the simultaneous upper bound.
+Use the band argument for \eqref{pc:bk} at $s=\epsilon A$ on
+this finite graph with all starts in the cell and free ends.
+Use both orientations of each interior edge, orient the boundary
+steps inward at the start and outward at the end. The negative
+forward maximum from the start set is finite on reachable sites
+since cycles cost strictly positively. Its upward jumps are bounded.
+Each band uses only physical edges with both ends in that band,
+so the witnesses are disjoint even for undirected costs.
+Consequently the probability of maximum score below $-A$ is
+at most $C e^{-c/\epsilon}$, contradicting (M8.8) for small
+$\epsilon$.
+
+Thus there is a deterministic displacement in some fixed moving
+window giving a score above $cA$ with probability at least $c>0$
+at every large height. Repeat the last paragraph of
+Section~\ref{pc:high} with $k=\lfloor c'W/w_{\lfloor t/L\rfloor}\rfloor$
+independent open trials. The remaining open crossing costs at most
+$C_D A$ with probability at least one half by the first paragraph.
+This proves the one-pair test at any fixed multiple of $A$ for
+all displacements within $D W$ of $\rho t$. The dyadic merging
+and association in the last part of Lemma M8.2 now give its
+simultaneous form.
+\end{proof}
+
+\paragraph{Scope for useful laws.}
+These estimates yield the scale and crossing inputs of M8
+for bounded strictly positive costs. The comparison of signed
+observation measures in Section~\ref{gm:strip} still requires the
+local price tests with the specified resolution. We do not use the
+crossing bounds alone to assert a field limit for laws with atoms.
 
 \clearpage\endgroup
 
@@ -26868,14 +27284,14 @@ Poisson Burgers & $o(1)$ & $o(1)$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The powers are positive and may depend on the law and the compact interval of admissible slopes. The directed estimates cover Theorems~\ref{thm:joint} and~\ref{vx:unblpp} on the nonsaturated set and the full polymer conclusions of Theorems~\ref{thm:poly-law} and~\ref{sg:full}. For FPP we use the edge hypothesis of Theorem~\ref{gp:row}. These are mean estimates for one row at one slope. Propositions~\ref{prop:dir-slab}, \ref{strong:fpp-one} and~\ref{prop:poisson-one} give the common couplings. Proposition~\ref{prop:density-one} gives almost sure bounds allowing exceptional scales. Section~\ref{sec:directed-curvature} treats the stronger almost sure estimate for independent increments and distinguishes two notions of curvature.
+The powers are positive and may depend on the law and the compact interval of admissible slopes. The directed estimates cover Theorems~\ref{thm:joint} and~\ref{vx:unblpp} on the nonsaturated set and the full polymer conclusions of Theorems~\ref{thm:poly-law}, \ref{sg:full} and~\ref{po:one}. For FPP we use the edge hypothesis of Theorem~\ref{gp:row}. These are mean estimates for one row at one slope. Propositions~\ref{prop:dir-slab}, \ref{strong:fpp-one} and~\ref{prop:poisson-one} give the common couplings. Proposition~\ref{prop:density-one} gives almost sure bounds allowing exceptional scales. Section~\ref{sec:directed-curvature} treats the stronger almost sure estimate for independent increments and distinguishes two notions of curvature.
 
 \subsection{A coupling on a prescribed window}
 The comparison in Section~\ref{sec:pairs} controls smooth functions of the entire row. We use it to obtain a power bound in the supremum norm.
 
 \begin{theorem}\label{thm:directed-window}
 Let $X(i)$ be the centered stationary profile pinned at $0$ for vertex LPP in Theorem~\ref{thm:joint} or~\ref{vx:unblpp}, or the polymer profile
-$H_0^m(i)-H_0^m(0)-mi$ of Theorem~\ref{thm:poly-law} or of Theorem~\ref{sg:full} under \eqref{sg:res}.
+$H_0^m(i)-H_0^m(0)-mi$ of Theorem~\ref{thm:poly-law}, Theorem~\ref{po:one}, or Theorem~\ref{sg:full} under \eqref{sg:res}.
 For every integer $n\ge2$
 there is a coupling to a standard two-sided Brownian motion $B$ with
 \begin{equation*}
