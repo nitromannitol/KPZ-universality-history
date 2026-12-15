@@ -1,0 +1,41 @@
+
+\begin{thebibliography}{99}
+\bibitem[Armstrong(2026)]{AP}
+S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
+\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
+\bibitem[Bang-Jensen and Gutin(2009)]{BG}
+J.~Bang-Jensen and G.~Z.~Gutin. \emph{Digraphs: Theory, Algorithms and Applications}. Second edition, Springer, 2009.
+\bibitem[Boyd and Vandenberghe(2004)]{BV}
+S.~Boyd and L.~Vandenberghe.
+\href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{\emph{Convex Optimization}}. Cambridge University Press, 2004.
+\bibitem[Dauvergne et al.(2022)]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+\emph{The directed landscape}.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Durrett(2019)]{Dur}
+R.~Durrett. \emph{Probability: Theory and Examples}.
+\href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[Last and Penrose(2017)]{LP}
+G.~Last and M.~Penrose. \emph{Lectures on the Poisson Process}.
+\href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Version of 21 August 2017}.
+\bibitem[Lindvall(1999)]{Lin}
+T.~Lindvall. On Strassen's theorem on stochastic domination. \href{https://doi.org/10.1214/ECP.v4-1005}{\emph{Electron. Commun. Probab.} 4}, 51--59, 1999.
+\bibitem[Lototsky(2026)]{Lot}
+S.~Lototsky. \emph{Summary of convergence for probability measures}.
+\href{https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2026/05/WeakConvergence.pdf}{USC notes}, 15 May 2026.
+\bibitem[MIT(n.d.)]{AA}
+MIT. \emph{Ascoli--Arzel\`a theorem}.
+\href{https://math.mit.edu/~rbm/18.100B/Ascoli-Arzela.pdf}{18.100B notes}.
+\bibitem[Planar growth project(2026a)]{CLT}
+Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
+\bibitem[Planar growth project(2026b)]{U}
+Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 15 December 2026.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/d3b8fd169b5f5c7c0e060268345dddd3ded543a2/unified/kpz-unified-proof.tex}{Revision d3b8fd1}. References to source labels use this version.
+\bibitem[Pollard(2002)]{Pol}
+D.~Pollard. \emph{A User's Guide to Measure Theoretic Probability}.
+Cambridge University Press, 2002. \href{https://www.stat.yale.edu/~pollard/Courses/312.fall2016/Handouts/Convexity-UGMTP.pdf}{Appendix on convexity}.
+\bibitem[van den Berg(1996)]{vdB}
+J.~van den Berg. A note on disjoint-occurrence inequalities for marked Poisson point processes.
+\href{https://ir.cwi.nl/pub/2208/2208D.pdf}{\emph{J. Appl. Probab.} 33}, 420--426, 1996.
+\end{thebibliography}
+\end{document}
