@@ -2,6 +2,10 @@
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
 \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
+\bibitem[Bakhtin et al.(2014)]{BCK}
+Y.~Bakhtin, E.~Cator and K.~Khanin. Space-time stationary solutions for the Burgers equation.
+\emph{Journal of the American Mathematical Society} 27, 193--238, 2014.
+\href{https://arxiv.org/abs/1205.6721v4}{arXiv:1205.6721v4}.
 \bibitem[Bang-Jensen and Gutin(2009)]{BG}
 J.~Bang-Jensen and G.~Z.~Gutin. \emph{Digraphs: Theory, Algorithms and Applications}. Second edition, Springer, 2009.
 \bibitem[Boucheron et al.(2005)]{BBLM}
@@ -22,6 +26,10 @@ D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[Georgiou et al.(2026)]{GRS}
+N.~Georgiou, F.~Rassoul-Agha and T.~Sepp\"al\"ainen.
+\emph{Stationary cocycles for the corner growth model}.
+\href{https://arxiv.org/abs/1404.7786v4}{arXiv:1404.7786v4}, 2026.
 \bibitem[Hatcher(2002)]{Hat}
 A.~Hatcher. \emph{Algebraic Topology}. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Cambridge University Press}, 2002.
 \bibitem[Last and Penrose(2017)]{LP}
