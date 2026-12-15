@@ -1,0 +1,22 @@
+
+\subsection{A strip with prescribed exterior}
+
+\begin{lemma}\label{uinside}
+Consider a moving strip of height $T$ and radius $d_* W$, $d_*>0$ fixed, with all edge costs outside its open interior held fixed. Use an optimization from below to above with additive end prices, permitting the following splices. Each admissible prefix to its first hit of an interior level and suffix from its last visit to a higher interior level may be joined by every open crossing in the strip. The prefix, suffix and price rules outside a subinterval are determined without its open edges. Let $X$ be the maximum. Test for an attaining walk staying within radius $d_* W/2$ on all strip levels, with returns there of diameter and cost at most $n^\nu$, $0<\nu<\epsilon/10$, $0<\epsilon<\sigma/16$. For each exterior-measurable interval $I$ of length $r\geq n^\epsilon$, the conditional probability of this test and $X\in I$ is at most $C r/A$. In a test of the difference of maxima, a second maximum attained avoiding this strip may be subtracted.
+\end{lemma}
+
+\begin{proof}
+Use Lemma F13.6 of \citet{U}. We verify the uniformity and conditioning. Take disjoint deterministic intervals of lengths $H\asymp T/L$ for $L=L_0 2^j$, $j\geq0$, stopping at $L\leq T^\eta$ for small fixed $\eta$. Complete each interval sideways by independent copies. The completed ordinary open fields are independent given the exterior.
+
+In each interval make the following tests, whose combined failure is $O(L^{-2})$.
+\begin{enumerate}
+\item All pairs within the inner half radius at the two cuts can be joined inside the strip at score at least $-L^P A_H$. Split into $\lceil L^b\rceil$ nearly equal pieces. By \eqref{upower}, at their height $t$ the moving displacement per rounded link is $O(w_t)$ for large fixed $b$, since $W/w_t\leq C L^{(1+b)(1-\kappa)}$. Test all neighboring cells on this mesh using \eqref{uallends} and \eqref{udiam}. Their polynomial number costs an arbitrarily small power $L^{c_0}$ in the bounds in local units by taking sufficiently many moments. Diameters $C L^{2c_0}w_t=o(W)$ suffice.
+\item In a second subdivision into $m=\lceil L^{b'}\rceil$ nearly equal pieces, at duration $h$ require the upper bound $A_h(C L-c|\Delta|)$ for all open crossings starting in the strip, with $\Delta$ the change in cell index at width $w_h$. Require every unrestricted open optimizer with moving displacement at most $C_1 L w_h$ between points within radius $3d_* W/4$ to stay inside. Use \eqref{udiam} and the lower bound $-L^{P'}A_h$ by \eqref{uallends} on windows of radius $O(L)$ in local units. Take $C_1$ large after $C,c$, then $b'$ large enough that $L^{P'}w_h=o(W)$ and $m A_h\gg L^P A_H$. The power $P'$ is independent of $b'$. Polynomial unions use sufficiently high moment orders after choosing $b'$. Take $\eta$ last so that all durations exceed $T^{1/2}$.
+\end{enumerate}
+Only open edge sets are needed for these tests.
+
+On success the tested path has some piece of the second subdivision with change at most $C_1 L/2$ in absolute value between first bottom and last top visits. Otherwise the scores of the extracted crossings, with an extra $O(n^\nu)$ per join, contradict the trial in the first test. For such a piece and a fixed pair of bins, restrict to the stations in the inner half radius. Use as prices the best first-hit prefixes and last-visit suffixes there, omitting inaccessible stations. These are fixed by the data outside the open piece. The completed priced maximum including the two best prices lies between $X-O(B n^\nu)$ and $X$ on the test. The lower bound uses the open repair of the actual portion by straight joins after the two mandatory steps. For the upper bound the second test ensures that the completed optimizers fit, and splicing is allowed.
+
+Apply \eqref{ushort} to this enlarged interval and sum over the polynomial number of pieces and bins in $L$, using a smaller height exponent if necessary. The resulting bound is $C L^{P''} r/A$. For the first successful interval it is multiplied by the product of the preceding failure probabilities, since their events are measurable outside this piece and the tests are independent across intervals. The sum is $O(r/A)$ and total failure costs less than every power of $T^{-1}$. This argument bounds the event on which the prices and completed maximum have the stated relation by an interval event before imposing the tests on the piece itself. Finally on attainment by avoidance the second value equals the exterior maximum over walks avoiding the strip, as required.
+\end{proof}
+
