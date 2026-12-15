@@ -188,7 +188,7 @@ The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with 
 Theorem~\ref{sg:full} verifies the polymer test at each positive temperature for any exponential moment of $|\eta|$. Theorem~\ref{axis:deviations} bounds scores, paths and rows in all four models. Under stronger tail assumptions Theorem~\ref{sx:full} is uniform down to zero temperature. \par\smallskip\textbf{Both directed models.} Above tail exponent four, Theorem~\ref{tails:direction} gives $C^{1,\nu}$ shapes and Busemann limits in all admissible directions. Theorems~\ref{tails:fixed} and~\ref{tails:lowerheavy} give convergence in fixed units and Brownian couplings for nonconstant rewards with tail exponents above an absolute $q_*\in(5,6)$ on the right and five on the left. Atoms are allowed. Curvature is bounded below on compact interior velocity sets, excluding saturation for LPP. Above five, see \ref{tails:stable} for stability, \ref{tails:spectrum} for slow sets and \ref{tails:sparseupper} for sparse tails. Omitting both endpoint rewards, exponents above five on the right and four on the left suffice almost everywhere by Theorem~\ref{tails:opensites}. See \ref{tails:actual} for \eqref{e:twotilt} on occupied bands, \ref{tails:onechange} for one reward, \ref{tails:browncheck} for equal intervals and Corollary~\ref{tails:envelope} for laws with just five moments. Above five, Theorems~\ref{axis:finite}--\ref{thm:fine-axis} give moving-direction limits, uniform row couplings and curvature asymptotics near both axes.
 
 \textbf{Stationary rows.}
-For each fixed label, Section~\ref{sec:poisson-one} couples all radii to one two-sided Brownian path. Theorem~\ref{strong:as} gives an $L^2$ error constant in all four models. For both directed models Theorem~\ref{axis:conetail} gives $1\le p<\rho-1$ at regular labels with tail exponent $\rho>5$, uniformly also near the axes.
+For each fixed label, Section~\ref{sec:poisson-one} couples all radii to one two-sided Brownian path. Theorem~\ref{strong:as} gives an $L^2$ error constant in all four models. For directed rows Theorem~\ref{axis:conetail} gives $L^r$ exactly for $\E(\eta_-)^r+\E(\eta_+)^{r+1}<\infty$ under its hypotheses.
 
 \clearpage
 \renewcommand{\runningtitle}{Proof dependencies}
@@ -43779,17 +43779,26 @@ the remaining compact interval in the stated full range.
 \subsection{Following a path until the other start can reach it}
 
 \begin{theorem}\label{axis:conetail}
-In either directed model assume a nonconstant reward with
-$\Prob(|\eta|>u)\le C u^{-\rho}$,
-$\rho>5$. On compact sets of regular labels, and uniformly
-near both axes, put $M=1\vee |m|$. Then
+In either directed model let the nonconstant reward satisfy
 \[
- \left\|\max_{|i|\le n}|X(i)|\right\|_p\le C_p M\sqrt n
-                         \qquad (1\le p<\rho-1).
+ F_\pm(u)=\Prob(\pm\eta>u),\qquad
+ F_+(u)\le Cu^{-q},\quad F_-(u)\le Cu^{-p},\qquad q>5,\quad p>4
 \]
-Both Brownian coupling bounds in Corollary~\ref{strong:rowmom}
-and Theorem~\ref{thm:fine-axis} hold in this enlarged range.
-For maxima $D(m)\ge m^2$ at every such label.
+for $u\ge1$. Take compact sets of regular labels as in
+Theorem~\ref{tails:opensites} (decreasing exponents there
+as necessary). For $p>5$ also allow uniform
+approach to both axes as in Theorem~\ref{thm:fine-axis}.
+Put $M=1\vee |m|$. For $1\le r<\infty$ the following are equivalent.
+\begin{enumerate}
+\item $\E(\eta_-)^r+\E(\eta_+)^{r+1}<\infty$.
+\item A single spatial row increment has finite absolute $r$th moment.
+\item $\|\,|X|_n\,\|_r\le C_r M\sqrt n$ and both Brownian
+couplings, the window power estimate \eqref{eq:axis-window}
+and the common motion in Theorem~\ref{strong:as}, hold in $L^r$.
+\end{enumerate}
+Items 1 and 2 remain equivalent on the entire admissible range
+even with $q>4$ in place of $q>5$.
+For maxima $D(m)\ge m^2$ at the regular labels above.
 With an exponential moment of $|\eta|$,
 \begin{equation}\label{axis:expgrad}
  \Prob(|X(n)|>M z)\le C\exp[-c\min(z,z^2/n)] .
@@ -43799,6 +43808,21 @@ gives \eqref{pol:tail} in both models, for arbitrary sites.
 \end{theorem}
 
 \begin{proof}
+Either coupling alone implies item 2 by evaluating at one.
+The independent departure reward in the row recursion forces
+$\E(\eta_-)^r<\infty$. For the other necessity, start at column
+zero and stay there through row $j$, $0\le j<z$, before taking
+the continuation at $(j+1,0)$. Compared to the output at
+column one this trial, less the reward at $(j,0)$, is independent
+of that reward. Indeed the other cone misses it, and the
+difference uses only increments, with the common later pin
+cancelled. Its absolute first moment is $O(1+j)$ by the
+stationary unit bounds. Thus for each $j$ the joint probability that the reward
+exceeds $Cz$ and the trial wins by at least $z$ is at least
+$F_+(Cz)/2$. Two such
+successes cost at most $F_+(Cz)^2$ by dropping the trials.
+Bonferroni gives a lower bound $c z F_+(Cz)$ on the gap tail
+for large $z$, proving item 1 by integration.
 For maxima first use \eqref{eq:variance} at bounded clippings,
 as in the horizontal translation in Theorem~\ref{axis:finite}.
 Thus $V(j+1)-V(j)\ge m^2$ there. At each fixed $j$ this passes
@@ -43809,8 +43833,8 @@ Use units of $M$ for height and $H_0=\lceil M^2\rceil$ layers
 for time. Reflect if necessary so $v\le1/2$. Then $H_0v\asymp1$.
 Throughout a small fixed neighborhood of $H_0v$ in these
 velocity units, widths and heights at large time $t$ are
-comparable to $t^{2/3},t^{1/3}$ by Theorems~\ref{tails:stable}
-and~\ref{thm:fine-axis} and their proofs. Indeed near zero
+comparable to $t^{2/3},t^{1/3}$ by Theorems~\ref{tails:opensites},
+\ref{tails:stable} and~\ref{thm:fine-axis} and their proofs. Indeed near zero
 $|m|\sim\sigma/\sqrt v$ and the change of units costs bounded
 factors. The second derivative of the shape in these units
 is bounded in absolute value by the same results. Thus a change
@@ -43818,35 +43842,31 @@ of velocity by $b$ costs $O(tb^2)$ in changing tangent at the
 new endpoint. Center all scores at the specified tangent.
 
 \paragraph{A bridge at one prescribed endpoint.}
-First use one block of duration $t=h^3$, with $h$ large.
-The upper score with moving diameter $R$ is at most
-$C z h-cR/h$, and a fixed pair at displacement within one
-of the characteristic has score at least $-C z h$, except
-with probability
-\[
- C e^{-c z}+C t^{(5-\rho)/3}z^{1-\rho},\qquad z\ge1.
-\]
-Use the two block estimates in Lemma~\ref{tails:mod} and
-Corollary~\ref{axis:joint}, with one starting width cell.
-Use the actual exponent in restoration, since
-$H_0t h^2(Mh)^{-\rho}\le C t^{(5-\rho)/3}$.
-For the lower bound one can just use the fixed pair trial,
-the negative bands at floor $-Mh$ and restoration in a fixed
-tube. The pair trial in that tube follows also from the
-field limit and confinement.
+Write $t=kh^3$, $L=kh$, $k\ge1$, $h\ge h_0$, with durations
+rounded in layers. Use raw rewards and divide scores by $M$.
+For a single block of length $b^3$, $b$ large, clip above at
+$C_0Mb$ for the upper test, below at $-C_0Mb$ for the lower.
+The upper score from a starting width cell with moving
+diameter $R$ is at most $Czb-cR/b$, and a fixed pair within
+one site of the characteristic has score at least $-Czb$
+inside a tube of radius $C b^2$, outside probability $Ce^{-cz}$
+for $z\ge1$. Use the band proofs of Lemma~\ref{tails:mod}
+and Corollary~\ref{axis:joint} before restoration. The lower
+trial with positive probability follows from field convergence
+and the upper diameter penalty. On compact sets with $p\le5$
+use Theorem~\ref{tails:opensites} for the trial, adding its
+fixed endpoint, and the upper block test in its proof for the
+prefix and suffix estimates. These suffice for the negative
+bands. One may enlarge the bands by a fixed factor after
+fixing $C_0$.
 
-Here is the estimate over $k$ blocks, of total duration
-$t=k h^3$. With an exponential moment the upper and lower
-bounds are
+With an exponential moment the upper bound at $t$ and lower
+bound along the chord are
 \begin{equation}\label{axis:manyblocks}
             Ckh-cR/h,\qquad -Ckh
 \end{equation}
-except with probability $Ce^{-ck}$. For the upper bound
-clip from above at $C_0 M h$ and for the lower bound from
-below at $-C_0 M h$. The band proofs just cited give exponential
-tails for the one-block multipliers before restoration, also
-under the power hypothesis alone. Fix $C_0$ first and enlarge
-the bands by a fixed factor.
+except with probability $Ce^{-ck}$. Under the power hypotheses
+the same holds before restoration.
 In the exponential case restore on each block and starting
 cell directly. The exponential moment at a small fixed parameter
 of the sum of the absolute excesses is at most
@@ -43865,6 +43885,120 @@ $O(k\log(2h)/M)$. For the lower bound join the deterministic
 rounded chord points. These arguments allow $h$ within fixed
 factors and any rounding into comparable integer block lengths,
 with $k$ rounded up if necessary.
+
+\paragraph{Restoring positive sites.}
+For the upper bound in \eqref{axis:manyblocks} the additional
+error is at most
+\begin{equation}\label{axis:powerupper}
+                     C M^{2-q}k^{2-q}h^{5-q}.
+\end{equation}
+Bin the sum of block diameters in cell units plus $k$ below
+$m'=2^j k$, taking the least such bin. We can pay $\epsilon m'h$
+in the penalty and the constant term. For rewards between $Mhu$
+and $2Mhu$, $u$ a dyadic multiple of $C_0$, the probability
+that some such path uses $l$ distinct sites is at most
+\[
+ \binom{\lceil k\rceil+l}{l}\binom{\lceil C m'\rceil+l}{l}
+     (C a u^{-q})^l
+ \le [C(1+m'/l)^2 a u^{-q}]^l,\qquad a=M^{2-q}h^{5-q}.
+\]
+List the sites by block and within a block in increasing cell
+order, so the signed cell jumps have total magnitude $O(m')$. Each cell has $O(H_0h^5)$ sites.
+Up to $u\le c_N m'$ allow
+$\epsilon'((m'/u)^{1/2}+m'u^{-2})$ sites with small $\epsilon'$.
+Their total fits the budget. For the first disallowed integer
+the base is at most $C_{\epsilon'}a u^{4-q}$. Increase $h_0$
+to make this small, then decrease $c_N$ so $l$ exceeds any
+prescribed constant. The sum costs $O_N((Mkh)^{-N})$ for
+any fixed $N$. Indeed half the exponent supplies inverse powers
+of $M,h,u$ and the other half absorbs powers of $m'/u$.
+A larger reward is one site above $c_N M h m'$ among
+$O(km'H_0h^5)$ sites, giving \eqref{axis:powerupper} by
+summation. For a violation between fixed endpoints one can
+therefore require a site above $c_N ML$ inside their
+reachable rectangle or pay $Ce^{-ck}+C_N L^{-N}$.
+Splitting off the first step gives the open upper bound too.
+
+\paragraph{Independent lower trials.}
+For the lower bound with both endpoints omitted the error is
+\begin{equation}\label{axis:powerlower}
+                         Ce^{-ck}+C L^{-2p}.
+\end{equation}
+More precisely $C L^{-2p}$ can be replaced by
+$C_N H_0^2 F_-(c_N ML)^2+C_N L^{-N}$ for any fixed $N$.
+Paying an endpoint adds at most $F_-(cML)$ per endpoint,
+enlarging the loss constant. Take an integer $J>2p+N$.
+Leave a fixed large effective duration $d_0$ at each end.
+Use cuts at distances $d_0,2d_0,\ldots$ from either end up
+to a small fixed fraction of $h^3$, filling the middle with
+$O(k)$ comparable blocks of lengths $\asymp h^3$.
+At each cut at distance $d$ from the nearer end offset the
+rounded chord position by
+\[
+                   j B\min(d,h^3)^{2/3},\qquad 1\le j\le J .
+\]
+Join corresponding stations by tubes. On each piece of length
+$b^3$ the change of velocity in effective units is $O(JB/b)$.
+Use its own tangent for the tube trial, costing $O_{J,B}(b)$
+on return to the original centering. The tube radius constant
+in $b^2$ units is common. Choose $B$ large for disjointness,
+then $d_0$ large for the velocity margins, then $h_0$ large.
+
+For one such chain count departures. Restore the floor on
+each piece along a maximizing or Gibbs path at the raised
+law, using its conditional expected loss for a polymer by
+Jensen. By association as before \eqref{tails:volbasic} the
+second moment of the loss in height units is at most
+\[
+ C M^{-2}\big[H_0 b^3(Mb)^{2-p}
+         +(H_0 b^3)^2(Mb)^{2-2p}\big]\le Cb .
+\]
+The raised negative parts sum to $O(L)$ off probability
+$Ce^{-ck}$ by their exponential tails, since $\sum b=O(L)$,
+$\max b=O(h)$. The independent restoration losses, including
+the negative part of the last station as a separate term of
+bounded second moment, have mean and variance sums $O(L)$, giving
+failure $O(L^{-1})$. Independence between the $J$ chains
+therefore suffices.
+
+Connect each first and last station to its endpoint by either
+of two internally disjoint deterministic paths, taking the
+two step types in opposite orders. Both types occur by choice
+of $d_0$. Count neither end of each connector. Its centered
+cost has deterministic mean $O(1)$ in height units, since it
+uses $O(H_0)$ layers, $O(1)$ right steps and
+$P(m)-\E\eta=O(1/M)$ after reflection. Its lower error at
+loss $CL$ is $O(L^{-p})$. Indeed discard a negative reward
+of magnitude above $c M L$ at cost $C H_0 F_-(c M L)$.
+For the remaining sum cap the centered losses above at
+$2c M L$, with nonpositive means and total variance $O(M^2)$.
+The exponential bound at parameter $A\log L/(M L)$ is
+$O(L^{-2p-N})$ for $A$ large then $c$ small, since the quadratic
+remainder in the log moment is $O(L^{2cA-2}\log^2 L)$.
+The two choices give the square, and a union over $2J$
+connections proves \eqref{axis:powerlower}.
+
+For comparison, with $G^\circ$ the centered open score of
+this chord, for every fixed $A\ge1$ one has
+\[
+ \Prob(G^\circ>A L)\ge c_A H_0 k^2 h^5 F_+(C_A M L),\qquad
+ \Prob(G^\circ<-A L)\ge c_A F_-(C_A M L)^2 .
+\]
+Indeed test every site in the middle third within $kh^2$
+columns of the chord. The two open links there have total
+cost at most $CL$ with probability at least half by the
+preceding lower trials (use one block on either side).
+Changing tangents costs $O((kh^2)^2/t)=O(L)$. The trials
+omit the tested site, so count successes as for the row
+increment. The expected count before testing the links is bounded by
+\eqref{axis:powerupper} up to constants. For the other sign
+make both first successors low. The remaining open links
+are independent of their rewards and have simultaneous
+upper bound $CL$ with probability at least half by the
+one-block upper estimate. With a paid start one low reward
+there suffices, giving $c_A F_-(C_A M L)$ instead.
+Thus at fixed labels with two-sided power tails of these
+orders both polynomial errors are attained.
 
 \paragraph{The stationary endpoint.}
 Use a calibrated path or sample with the stationary polymer
@@ -43889,135 +44023,174 @@ the exponential of minus the remaining loss in raw units for the
 polymer. Sum over $j$, take $\epsilon\downarrow0$ and repeat
 on the left. A bounded rounding margin is harmless.
 
-For power tails take $t=n^{3/2}$ up to rounding and $R_0=D z n$,
-$1\le z\le c_0\sqrt n$. Use one block at each comparison with
-parameter $z_j=z2^{(\nu-2/3)j}$. Taking $D$ large and then $c_0$
-small, the total error is $O(z^{1-\rho})$.
-For exponential tails use $t=kh^3$, $R_0=Dkh^2$, $h\ge h_0$
-large after $D$. Apply \eqref{axis:manyblocks} with
-$h_j=2^{(1-\nu)j}h$, $k_j=2^{(3\nu-2)j}k$, giving error $Ce^{-ck}$.
+Use $t=kh^3$, $R_0=Dkh^2$ with $D$ large and then $h_0$
+large. Take $\nu=5/6$, $h_j=2^{(1-\nu)j}h$ and
+$k_j=2^{(3\nu-2)j}k$. The open estimates suffice since the
+endpoint rewards cancel in a bridge. The sums of the two
+power errors are geometric. In particular for $t=d$,
+$R_0=\delta d$ with fixed small $\delta>0$, take $h=D/\delta$.
+Outside probability $O(d^{-2p})$ a velocity violation then
+requires for some $j\ge0$ a site with
+\begin{equation}\label{axis:positivewitness}
+                 \eta>c M d\,2^{2j/3}
+\end{equation}
+in a deterministic rectangle of $O(H_0 2^j d)$ layers and
+$O(2^j d)$ columns about the start. Indeed use the fixed
+endpoint upper test with $N>2p$ and sum the remaining
+errors. The rectangles work for all small $\epsilon$.
 
-Start at $0,n$ and test two fixed endpoints at distance $2R_0+n$
-on either side of the first characteristic, taking $n\le kh^2$
-in the exponential case. With the above failure bounds, at
-least half the mass from each start lies between them by Markov.
-Thus the row gap lies between the differences of the two kernels
-to the left and right endpoints, up to $(\log 2)/M$, by ordered
-minors. For maxima use the selected endpoints and crossing.
-Center each of the four kernels at its own chord. In taking
-a difference to the same endpoint the two shape terms, after
-removing the original slope, differ by $O(nR_0/t)$ by the
-derivative bound. Hence $|X(n)|/M$ is at most $C z\sqrt n$
-with failure $O(z^{1-\rho})$ in the power case and $Ckh$
-with failure $Ce^{-ck}$ in the exponential case.
-For $u\ge\sqrt n$ take
-$k=\lceil\min(u,u^2/n)\rceil$ and
-$h=h_0\max(1,n/u)$, rounding the duration. This proves
-\eqref{axis:expgrad}.
+From $0,n$ with $n\le kh^2$ use the two terminal columns at
+distance $2R_0+n$ on either side of the first characteristic.
+Outside the same order of error at least half the mass from
+each start lies between them by Markov. By ordered minors
+the row gap lies between the differences to the left and
+right columns, up to $(\log 2)/M$ in height units. For maxima
+use crossing. Center each of the four scores at its own chord.
+After removing the original slope the shape terms to a common
+end differ by $O(nR_0/t)$ by the derivative bound. Thus
+\begin{equation}\label{axis:rowpower}
+ \Prob(|X(n)|>CML)\le Ce^{-ck}
+   +C\big(k^{2-q}h^{5-q}+L^{-2p}+F_-(cML)\big).
+\end{equation}
+For exponential tails the first term alone suffices. Taking
+$k=\lceil\min(z,z^2/n)\rceil$, $h=h_0\max(1,n/z)$ for
+$z\ge\sqrt n$ gives \eqref{axis:expgrad}.
 
-\paragraph{Linear deviations and the location of a large reward.}
-For the remaining power tail we need more information when
-the endpoint has a fixed velocity error in effective units.
-Fix arbitrarily small $\omega>0$ with $\xi=\rho(1-\omega)-2>3$.
-At effective time $t$, outside probability $C_N t^{-N}$ for
-any fixed $N$, such an error requires an absolute reward above
-$M d^{1-\omega}$ in a rectangle of $O(H_0d)$ layers and
-$O(d)$ columns about the start for some $d=2^j t$.
-In particular it costs $O(t^{-\xi})$.
-
-Indeed take $R_0=\delta t$ in the descent for fixed small
-$\delta>0$, $\nu=1-b$, and use blocks of height $h=d^a$
-at the comparison on $2d$, with $0<b<a/4$ and $a<\omega/4$.
-The diameter penalty is at least $c d^{1-b-a}$, dominating
-$O(d/h^2)$ for the clipped bounds of \eqref{axis:manyblocks}.
-All paths to the deterministic endpoint stay in the stated
-rectangle by directedness. At dyadic thresholds $u$ from
-$C_0 h$ through $d^{1-\omega}$ allow
-$L=c' d^{1-b-a}u^{-1-\gamma}$ sites above $M u$ in absolute
-value on each path, where $0<\gamma<a/4$. This costs a
-negligible fraction of the penalty. For $l=\lceil L\rceil$
-the union bound using increasing layer indices and weakly
-increasing columns is at most
+\paragraph{The last moment.}
+Assume item 1. It suffices to prove item 3 for $r\ge4$,
+since the hypotheses give item 1 at four. Increase $p,q$
+if necessary to have $p\ge r$, $q\ge r+1$ by Markov.
+For $\sqrt n\le z\le n$, \eqref{axis:rowpower} gives
 \[
- \binom{C H_0d}{l}\binom{C d+l}{l}(M^{-\rho}C u^{-\rho})^l
- \le \big(C d^{2(a+b)}u^{2+2\gamma-\rho}\big)^l .
+ \Prob(|X(n)|>CMz)\le C(z/\sqrt n)^{-r-\epsilon}
+                             +C F_-(c M z)
 \]
-The base vanishes by a power and $l$ grows by a power.
-This bounds restoration on every path at once, proving the claim.
+for some $\epsilon>0$, since $2(q-2)>r$. This also holds
+for $z>n\ge z^{.55}$ by $k=\lceil z\rceil$, $h=h_0$,
+since $(1-.55/2)r<r-1$.
 
-\paragraph{The first reachable endpoint.}
-We show, for $r\ge n$ and $q=\rho(1-\omega)-1$,
+For $n<z^{.55}$ follow the path from the right start until
+it takes $n+1$ zero steps, or from the left until $n+1$ one
+steps, to bound the two signs. At the first hit the other
+start has two paths to the same site, placing its one step
+of the counted type first or last. They have disjoint interiors.
+All prefixes in question lie in a deterministic strip of
+$n+2$ columns in the coordinates counting these steps.
+If the effective hitting time exceeds $d\ge A z$, $A$ large,
+there is a fixed velocity error at $d$. By
+\eqref{axis:positivewitness} and the power bound, times beyond
+$z^{1.38}$ cost $O(z^{1.38(2-q)}+z^{-2p})=O(z^{-r-\epsilon})$,
+decreasing $\epsilon$.
+
+Through time $z^{1.38}$ the centered reward sums divided by
+$M$, after omitting individual rewards above $c M z$ in
+absolute value, are $O(z)$ uniformly on these prefixes off
+probability $O_N(z^{-N})$ for any prescribed $N$, choosing $c$
+small. Here center at the original mean, with an omitted
+reward replaced by zero in the sum of centered variables.
+Indeed clip first at $M z^{1/4}$ on both sides and recenter,
+at drift cost $O(z^{1.38+(1-\min(p,q))/4})$. On each column
+in each unit of $H_0$ layers all partial sums of the clipping
+are at most $z^{.35}$ in height units outside arbitrary-power
+error by maximal Bernstein. Moving the $n+1$ changes of
+column to unit boundaries thus costs $O((n+2)z^{.35})$.
+For at most $\exp(C(n+2)\log z)$ rounded choices Bernstein
+at level $z$ costs $2\exp[-c'\min(z^{2-1.38},z^{3/4})]$
+per choice. At dyadic levels $z^{1/4}\le u\le c z$ allow
+$(z/u)^{1/2}+zu^{-1-\gamma}$ sites of magnitude above $M u$
+on any such prefix. For the first disallowed integer $l$,
+listing increasing layers and nondecreasing columns gives base
 \[
-              \Prob(|X(n)|>C M r)\le C(r/\sqrt n)^{-q}.
+ C z^{1.38}(n+2+l)u^{-\min(p,q)}/l^2
+ \le C(z^{-.07}u^{2+2\gamma-\min(p,q)}
+          +z^{.38}u^{1+\gamma-\min(p,q)})
 \]
-For $n\ge r^{.55}$ repeat the four-kernel test at $t=A r$,
-$R_0=\delta t$ with $\delta$ small and $A$ large. The linear
-deviation estimate above applies. The four fixed chords cost
-$O(r)$ with the same failure bound by the very same clipped
-blocks and restoration at $d=t$. Thus the error is
-$O(r^{-\xi})$, sufficient since $.55 q/2>1$.
+raised to $l$. This saves any required power with small
+$\gamma$ and then $c$ small. The allowances cost $O(z)$
+including removal above the final threshold.
 
-Suppose $n<r^{.55}$. For a large right minus left height
-follow the path from the right start until it has made $n$
-zero steps. For the opposite sign start on the left and wait
-for $n$ one steps. At this time the same endpoint can be
-reached from the other start by a straight path. Through the
-hitting layer both paths are in the deterministic strip of
-width $n+1$ in coordinates counting steps of the specified
-type from the sampled start, including the other boundary.
-In fact the straight path is on the boundary at count $n$.
-If the effective hitting time exceeds $d\ge A r$, there
-is a fixed velocity error at $d$. Times beyond $r^{1.38}$
-therefore cost $O(r^{-1.38\xi})=O(r^{-q})$.
+Two sites below $-cMz$ anywhere in the strip through
+$z^{1.38}$ cost $O(z^{3.86-2p})=O(z^{-r-\epsilon})$.
+Charge a negative reward at the other start separately at
+$F_-(cMz)$. In the absence of a large positive site through
+the hit, one of the two competing interiors is then safe.
+The common endpoint cancels and the deterministic slope costs
+at most $Mn$. This proves the gap bound at $CMz$ by
+calibration. For a polymer, at a fixed hitting layer the log
+number of possible prefixes divided by $M$ is at most
+$C(n+2)\log(2H_0 z^{1.38})/M=o(z)$. Compare each prefix to
+the safe one with the same continuation. A gap above $CMz$
+therefore costs at most an additional $C H_0z^{1.38}e^{-Mz}$.
 
-We detail the concentration used on this strip. Up to effective
-time $r^{1.38}$, outside probability $C_N r^{-N}$, all path
-sums of rewards centered at their mean, divided by $M$, are
-$O(r)$ on every prefix for which the strip so far contains no
-absolute reward above $M r^{1-\omega}$. First clip at
-$M r^{1/4}$ on both sides and recenter. The resulting drift
-change is $O(r^{1.38+(1-\rho)/4})$ in these units.
-Group layers into units of length $H_0$. On each strip column
-in each unit the largest absolute partial sum of the centered
-clipping is at most $r^{.35}$ in height units except with
-superpolynomially small probability, by maximal Bernstein.
-Thus the at most $n$ changes of column can be moved to unit
-boundaries at cost $O((n+1)r^{.35})$, counting also the last
-partial unit. For at most $\exp(C(n+1)\log r)$ rounded choices,
-Bernstein at level $r$ costs per choice
+It remains to charge a positive site. Through time $Az$ it
+costs $C H_0 n z F_+(cMz)$. For hits in $(d,2d]$,
+$d=2^i A z$, use \eqref{axis:positivewitness}. A witness inside
+the strip through $2d$ costs at most
+$C H_0 n d\sum_{j\ge0} F_+(c M d\,2^{2j/3})$.
+Existence of a witness outside this deterministic region is
+independent of the positive-site test inside it, so their
+joint cost is at most $C d^{2-q}H_0 n d F_+(c M z)$.
+The residual $O(d^{-2p})$ is summable. Each positive-site
+bound summed over $i$ integrates against $z^{r-1}dz$ on
+$[1,\infty)$ to $O(n)$ by item 1, since $H_0/M^{r+1}$ is
+bounded and the two geometric factors are $2^{-ri}$ and
+$2^{-2(r+1)j/3}$. Consequently, for $u\ge1$,
 \[
-                   2\exp[-c\min(r^{2-1.38},r^{3/4})] .
+  \E\left[(|X(n)|/M-Cu\sqrt n)_+^r\right]
+                      \le C_r(n^{r/2}u^{-\epsilon}+n).
 \]
-Restore through $r^{1-\omega}$ by the same list count with
-$l=\lceil r u^{-1-\gamma}\rceil$ for $u\ge r^{1/4}$ up to
-this cutoff. Its base is now at most
-$C r^{1.38}(n+1+l)u^{-\rho}/l^2$, vanishing by a power,
-and $l$ still grows by a power. The restoration sums to $O(r)$.
+For the maximum on $[-n,n]$ use dyadic chaining. At mesh
+length $b$ a power of two through $2n$, allow $Cu\sqrt b$
+per increment and bound the $r$th power of the maximum excess
+by the sum over $O(n/b+1)$ increments. Summing the norms gives
+$O(\sqrt n\,u^{-\epsilon/r}+n^{1/r}\log(2n))$. This proves
+the moment assertion. In the $L^2$ window coupling take
+$u=n^\delta$ with $\delta>0$ sufficiently small. Above
+$C u\sqrt n$ use this excess estimate and the Gaussian tail,
+and on the truncated part bound the $r$th power by the square
+times $(Cu\sqrt n)^{r-2}$. This gives a power saving in
+$L^r$. Theorem~\ref{strong:as} uses only that saving on
+exceptional sets, so it also holds at the last finite moment.
 
-The log number of prefixes at a fixed hitting layer divided
-by $M$ is at most $C n\log(2H_0 r^{1.38})/M=o(r)$.
-Thus a gap above $C M r$ requires a strip exception by calibration
-or by comparing prefix weights to the straight path, with
-additional probability at most $C H_0 r^{1.38} e^{-M r}$.
-Here the deterministic slope costs at most $Mn$.
-Through time $A r$ a large site costs $C n r^{1-\rho(1-\omega)}$.
-For a hit in $(d,2d]$, $d=2^j A r$, the velocity exception at
-$d$ requires a large site as above. Inside the strip through $2d$
-the cost of this site is at most
-$C H_0 n d\sum_{i\ge0}(M(2^id)^{1-\omega})^{-\rho}\le C n d^{-q}$.
-The existence of such a site outside the deterministic strip
-through $2d$ is independent of the large-site test inside that
-strip. Thus their joint cost is at most
-\[
-                     C d^{-\xi} n d\, r^{-\rho(1-\omega)} .
-\]
-These estimates sum to $O(n r^{-q})$, proving the claim.
-Together with the moderate bound (increasing constants at the
-join), this gives every asserted moment by integration and
-dyadic chaining. Interpolate the window estimate in second norm
-with a slightly higher moment than requested. The proof of
-Theorem~\ref{strong:as} then gives the all-radii assertion,
-using that higher moment on failed couplings.
+\paragraph{One increment without any scale hypothesis.}
+For item 1 implying item 2 at an arbitrary admissible label
+with $p,q>4$ use $n=1$, $r\ge3$, $p\ge r$, $q\ge r+1$
+and raw units. We verify the replacement for
+\eqref{axis:positivewitness}. Outside probability
+$O(d^{4-2p})$ a fixed velocity error at $d$ forces such
+a positive site. At $b=2^j d$ take allowance
+$u=\delta d\,2^{\sigma j}$ with fixed small $\delta$,
+$\sigma<1$ sufficiently close to one. In a box of size
+$O(b)$ the proof of Theorem~\ref{tails:direction} at the
+intermediate clipping $b^\alpha$, $2/\min(p,q)<\alpha<1/2$,
+gives all shape errors $o(u)$ and at most $C_N$ changed sites
+except with probability $O_N(b^{-N})$. Indeed choose $\sigma$
+above $1/2+\alpha$ and $1-\alpha(\min(p,q)/2-1)$.
+Unless there is a reward above $c_N u$ or two below $-c_N u$,
+all open scores have the upper bound with error $u$ and
+all open bridges of duration $2b$ at speeds near $v$ have
+the lower bound with error $u$. For the latter split on the
+row of the possible single bad site, choosing a reachable
+column different from it within two of the chord. There are
+two choices at every internal row. Include the chosen reward,
+and use the two clipped shape bounds. Rounding costs $O(1)$
+by the interior speed margin. This proves the claim on bridges.
+
+Starting at large times where the sampled velocity is near
+$v$, descend by halving. At each split the two velocities
+differ from the parent by $O((u/b)^{1/p_0})$ by the tangent
+gap of Theorem~\ref{tails:direction}, except for Gibbs mass
+$O(b e^{-u})$. The sum is arbitrarily small with $\delta$.
+The two-negative-site probabilities sum to $O(d^{4-2p})$
+and $\sigma>2/3$ gives the stated witness. Now use the strip
+proof above through $z^{1.6}$ in place of $z^{1.38}$.
+There are only three columns, so the list base is at most
+$C z^{.6}u^{1+\gamma-\min(p,q)}$ for $u\ge z^{1/4}$.
+Use the full-layer Bernstein bound over polynomially many
+paths. The two-negative cost $O(z^{3.2-2p})$, late-hit cost
+$O(z^{1.6(2-q)}+z^{4-2p})$ and the dyadic residual
+$O(z^{4-2p})$ are all integrable against $z^{r-1}dz$.
+The positive-site integrals are unchanged. This proves item 2.
 
 \paragraph{Other increments under exponential tails.}
 On compact label sets use raw units. For $1\le k\le n$ the
@@ -44066,7 +44239,19 @@ With constants uniform in the indicated ranges,
                  \cup\{|X(n)|>CL\}\big)\le Ce^{-ck},
                   \qquad 0\le n\le R .
 \end{equation}
-For plane edge costs $\tau$ without an exponential moment retain this bound
+Under the power hypotheses and label restrictions of
+Theorem~\ref{axis:conetail}, \eqref{dev:joint} holds with
+additional error
+\[
+            C(k^{2-q}h^{5-q}+L^{-2p}+F_-(cML)).
+\]
+The last term is unnecessary for $Y$ or scores omitting both
+ends. For the lower tail of such a score only $C L^{-2p}$
+need be added. These assertions follow from
+\eqref{axis:powerupper}--\eqref{axis:rowpower} and the
+stationary descent there.
+
+For plane edge costs $\tau$ without an exponential moment retain \eqref{dev:joint}
 for $Y$ and the fast side $G_t>CL$. For the other two tests
 add to the bound, for any prescribed $N<\infty$,
 \[
@@ -44076,8 +44261,9 @@ The exponential terms in \eqref{dev:joint} at thresholds
 $C u t^{1/3}$ for the score and $C z t^{2/3}$ for the path have exponents
 $u^{3/2}$ and $z^3$ respectively, for $1\le u\le c t^{2/3}$,
 $1\le z\le c t^{1/3}$. For the row at threshold $C x$ the
-exponent is $\min(x^2/n,x)$, $n>0$, with $L$ replaced by $x$
-in the additional terms.
+exponent is $\min(x^2/n,x)$, $n>0$. For $x\ge\sqrt n$ use
+$k=\lceil\min(x^2/n,x)\rceil$, $h=h_0\max(1,n/x)$ in the
+additional terms, so $L\asymp x$.
 \end{theorem}
 
 \begin{proof}
