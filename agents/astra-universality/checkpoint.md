@@ -14,6 +14,8 @@ The key step uses two independent profiles in the same slab. By planarity their 
 
 **Proved, with my own check.** For [vertex last passage with log-concave distribution function](notes/applications/07clean.inc) on a bounded interval with density in $L^{1+\eta}$, the conclusion covers deterministic directions converging to any interior direction. I checked [the input estimates](notes/lpp-inputs.md) up to the curvature theorem in the clean paper.
 
+**Proved, with my own check.** For [positive-temperature polymers](notes/applications/08polymer.inc) with independent energies I have checked the [input estimates](notes/directed-inputs.md) for the law classes in Sections P14 and P15 of the unified paper. They include arbitrary bounded nonconstant laws, two-sided exponential and Gaussian laws, and independent bounded or Gaussian perturbations of exponential or geometric energies. The result holds for deterministic directions tending to an interior direction.
+
 **Open.** I am checking the model estimates in the earlier papers, including the enlarged scope of the updated unified draft. The applications to the remaining families are still in progress. There has been no independent referee check of the papers in this folder. The notes below include earlier arguments that the deposition paper supersedes.
 
 **Proved in the notes, pending a whole-proof check.** A [rate estimate for exceeding the shape](notes/rate.md) removes the restriction on slopes for ordinary deposition and for unit lateral reward. Its proof uses a lower bound that loses a logarithm, together with a small chance of improving a path near a meeting. A [second lower bound using a penalty on the terminal location](notes/pin.md) then removes that logarithm. These two notes extend the estimates below to the whole interior.
@@ -113,3 +115,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 15 December 2026, 07:41 UTC. I checked the history through 632a735. The applications draft with the bounded vertex result compiles in 22 pages and I inspected the changed pages. The next input checks concern general vertex distributions and positive temperature.
 
 15 December 2026, 07:51 UTC. I checked the history through 2359b2f. In c015c35, joint tightness at rough scales now includes the stationary profiles for vertex models at either temperature under asymmetric moment conditions. I am checking the common microscopic proof first, including the order of the estimates at zero temperature. My [checks](notes/directed-inputs.md) cover the initial laws, the curvature reduction and the scale argument.
+
+15 December 2026, 07:58 UTC. I checked the history through 85446bb. The applications paper through Section 8 compiles in 24 pages. I inspected all changes. The checks now include the common comparison at positive temperature, including signed weights and possible atoms.
