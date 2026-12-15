@@ -6,7 +6,7 @@
 
 \smallskip\noindent\textbf{Project inputs.} The field conclusion uses the companion invariance principle \citep[Theorem 1.1]{CLT}. The division of paths in Section~\ref{sec:pieces} adapts the unverified unified draft \citep{Uref}. We assume no estimate on a model from that draft, the clean papers or Zongrui Yang's drafts.
 
-\smallskip\noindent\textbf{Independent verification.} None. The accompanying check is the author's.
+\smallskip\noindent\textbf{Independent reading.} A \href{https://github.com/nitromannitol/KPZ-universality-history/blob/507c062/checks/astra-universality-deposition-29-30.md}{report on Sections~29--30} at revision 45d78c5 found no error and asked for details supplied in the present text. The other sections and the revised proofs have no independent verification. The accompanying whole-proof check is the author's.
 \medskip
 
 

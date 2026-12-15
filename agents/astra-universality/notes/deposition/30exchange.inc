@@ -18,7 +18,7 @@ Fix a pair of sites. Write $\sigma_r$ for the interchange by translation of the 
 \end{equation*}
 Here the two sites' relative time intervals correspond. Let $\F_r$ denote the exterior of the two copies of $\mathcal H_r$ in \eqref{windows}, including the other stations in the same time interval. Use the event $J_r$ consisting of the following conditions on the four assignments.
 \begin{enumerate}
-\item They are confined and the selected original paths exist and are unique.
+\item In \emph{each of the four assignments} there is confinement and the selected paths for both classes exist and are unique.
 \item Assignments with common second index match in exterior values.
 \item For each first index the two values of $\Delta$ differ by at most $4 Q_r$.
 \end{enumerate}
@@ -29,7 +29,13 @@ Set
 \end{equation*}
 Use conditional versions given by product integration. All tests are measurable by finite path enumeration and exhaustion, comparing values by subtracting one fixed entry per window. Almost surely $G_r$ implies $J_r$.
 
-The event $G_r$ is invariant under $\sigma_r$. In fact $\sigma_r$ permutes second indices, preserves $A_r$ by its subset definition and acts separately inside and outside the two copies of $\mathcal H_r$. Change variables in the conditional integral. Also $G_r$ is invariant under $\sigma_s$ for $s\leq h r$ in $\D_n$. This interchange has support in the two interior regions since $W_s\leq W_r$, and preserves $A_r$ by the same subset property.
+Here is the invariance of $G_r$ under $\sigma_r$. The event $A_r$ is invariant by the subset definition, and $J_r$ is unchanged under the permutation $b\mapsto 3-b$ of the second index. In particular item~1 tests both choices at each $k$. Write the input as $(z,f)$ for exterior and interior, and let $\nu_r$ be the product law of the two interiors. It is independent of the exterior by independent increments, and exchangeable under translation between the sites, including the secondary data. Although $\sigma_r$ changes the exterior, it has the form $(z,f)\mapsto(Sz,Tf)$ with $T$ preserving $\nu_r$. For $E=A_r\cap J_r^c$ the chosen version thus satisfies for every $z$
+\begin{equation*}
+ \int\ind_E(Sz,f)\dd\nu_r(f)
+     =\int\ind_E(Sz,Tf)\dd\nu_r(f)
+     =\int\ind_E(z,f)\dd\nu_r(f)\,.
+\end{equation*}
+This proves the assertion for $G_r^0$ and hence $G_r$. Also $G_r$ is invariant under $\sigma_s$ for $s\leq h r$ in $\D_n$. This interchange has support in the two interior regions since $W_s\leq W_r$, and preserves $A_r$ by the same subset property.
 
 Almost surely on $G_r$, the interchange $\sigma_r$ exchanges $(X_o,Y_o)$ and $(\bar X_{\bar o},\bar Y_{\bar o})$. Indeed assignments with common second index agree between the windows in all data used by paths inside $|y|<D/2$, including the one-column steps and marks of the site. Apply Lemma~\ref{transfer}. The interchange sends assignments $(1,1),(2,2)$ to $(1,2),(2,1)$ respectively. The weight product is thus unchanged, and the first $\Delta$ changes by at most $4Q_r$.
 
@@ -45,7 +51,7 @@ Take a fixed integer $B$ large enough that $2^{1-B}\leq h$, to be increased belo
  P_r=\bigcap_{\substack{s\in\D_n\\ s\geq2^B r}}
        \ \bigcap_{I\text{ in \eqref{rows} at }r} E(I,s)\,.
 \end{equation*}
-Each of the four intervals is a single interval in \eqref{shells}. Let $K_r$ require after $\Xi_r$ that $G_r^0$ and $P_r$ hold and that both original samples match their respective old exterior values on the windows at $r$. The probability $\PP_\Xi(K_r)$ given the input, integrating only the fresh randomness, is $\F_r$-measurable because the additions and the comparisons use only that exterior. With $p_*$ from Proposition~\ref{match} take
+Each of the four intervals is a single interval in \eqref{shells}. Let $K_r$ require after $\Xi_r$ that $G_r^0$ and $P_r$ hold and that both original samples match their respective old exterior values on the windows at $r$. The probability $\PP_\Xi(K_r)$ given the input, integrating only the fresh randomness, is $\F_r$-measurable. The mixture defining $\Xi_r$ is independent of the choice of lines, so evaluating it needs only the four exterior rows and fresh randomness. The matching test compares just values outside the central time interval. The conditional probability defining $G_r^0$ integrates out the interior. With $p_*$ from Proposition~\ref{match} take
 \begin{equation}\label{opportunity}
  L_r=A_r\cap B_r\cap P_r\cap\{\PP_\Xi(K_r)\geq p_*/2\}\,.
 \end{equation}
@@ -90,7 +96,7 @@ At every input of $\mathcal U\cap L_r$, up to null sets, with probability at lea
 \item The original vectors $(X_o,Y_o),(\bar X_{\bar o},\bar Y_{\bar o})$ are unchanged.
 \item For each $s\geq2^B r$ in $\D_n$, the indicators of $G_s,L_s$ are unchanged.
 \end{enumerate}
-Indeed use the event $K_r$. The additions do not affect $A_r$, so $G_r$ passes and $J_r$ holds almost surely by \eqref{density}. Both original assignments are then confined after the change and were confined before by $\mathcal U$ and $E_r$. Their data between the windows are untouched. Apply \eqref{exactweights} with the exterior equalities in $K_r$. For an earlier $s$ as stated, the changed regions lie inside $\mathcal H_s$ because $2r\leq hs$ and $W_r\leq W_s$. Thus its exterior tests are unchanged. Every affected test in $A_s$ passes before and after by $P_r$, even if $A_s$ itself fails. This proves item 3.
+Indeed use the event $K_r$. The additions do not affect $A_r$, so $G_r$ passes and $J_r$ holds almost surely by \eqref{density}. Both original assignments are then confined after the change and were confined before by $\mathcal U$ and $E_r$. Their data between the windows are untouched. Before the change, finiteness of the searches follows almost surely from \eqref{word}. The window values on $K_r$ are finite by the matching condition. The independent continuous secondary rewards give uniqueness almost surely. These statements hold simultaneously for the finite list, and \eqref{density} also excludes such null sets after the change. This almost sure assertion suffices for the integrals in \eqref{momentL}. Apply \eqref{exactweights} with the exterior equalities in $K_r$. For an earlier $s$ as stated, the changed regions lie inside $\mathcal H_s$ because $2r\leq hs$ and $W_r\leq W_s$. Thus its exterior tests are unchanged. Every affected test in $A_s$ passes before and after by $P_r$, even if $A_s$ itself fails. This proves item 3.
 
 \begin{proof}[Proof of Theorem~\ref{response}]
 For a decreasing list of radii with successive ratios at least $2^B$ write $a_j=\sum_{i<j}\ind_{L_{r_i}}$. For a constant $\lambda_*>1$ sufficiently near one we have

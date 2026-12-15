@@ -21,6 +21,9 @@ R.~Durrett. \emph{Probability: Theory and Examples}.
 \bibitem[Etheridge(2018)]{Eth}
 A.~Etheridge. \emph{Continuous martingales and stochastic calculus}.
 \href{https://www.maths.ox.ac.uk/system/files/attachments/b8.2-NewNotesAME.pdf}{Oxford lecture notes}, 11 March 2018.
+\bibitem[Hairer(2023)]{Hai}
+M.~Hairer. \emph{An introduction to stochastic PDEs}.
+\href{https://arxiv.org/abs/0907.4178v2}{arXiv:0907.4178v2}, 2023.
 \bibitem[Hermon(2018)]{Her}
 J.~Hermon. Infinite and giant components in the layers percolation model.
 \href{https://alea.impa.br/articles/v15/15-06.pdf}{\emph{ALEA} 15}, 121--149, 2018.

@@ -6,7 +6,7 @@
 
 \smallskip\noindent\textbf{Project drafts.} The comparison adapts the unified draft \citep[Sections C11--C15]{U} and the SPDE draft in Zongrui Yang's directory \citep[Section 65]{SP}. Both are unverified. We give the arguments here and assume no conclusion of either draft.
 
-\smallskip\noindent\textbf{Independent verification.} None. The accompanying check is the author's.
+\smallskip\noindent\textbf{Independent reading.} A \href{https://github.com/nitromannitol/KPZ-universality-history/blob/507c062/checks/astra-universality-invariance-5-6.md}{report on Sections~5--6} at revision 45d78c5 found no error and asked for details supplied in the present text. The other sections and the revised proofs have no independent verification. The accompanying whole-proof check is the author's.
 \medskip
 
 

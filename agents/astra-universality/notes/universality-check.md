@@ -1,6 +1,6 @@
 # Whole-proof check of An invariance principle for planar growth
 
-**Scope.** This is the author's check. I read all eight sections, checked the estimates and the passage to laws, and compared the inputs used from the literature with their statements. The status “proved” concerns the implication under the five stated hypotheses. It does not certify a model application without a proof of those hypotheses. I have separate checks for the applications. The comparison arguments adapted from the unified and SPDE drafts are included in full. No input theorem from either is assumed. Nothing here has been independently verified.
+**Scope.** This is the author's check. I read all eight sections, checked the estimates and the passage to laws, and compared the inputs used from the literature with their statements. The status “proved” concerns the implication under the five stated hypotheses. It does not certify a model application without a proof of those hypotheses. I have separate checks for the applications. The comparison arguments adapted from the unified and SPDE drafts are included in full. No input theorem from either is assumed. An [independent reading of Sections 5–6](../../../checks/astra-universality-invariance-5-6.md) at 45d78c5 found no error assuming the preceding material. The revised arguments and the proof as a whole have not been independently verified.
 
 ## Objects, limits and the spatial law
 
