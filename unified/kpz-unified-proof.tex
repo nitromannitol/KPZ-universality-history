@@ -189,7 +189,7 @@ The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with 
 For polymers see Theorem~\ref{sg:full} at each positive temperature and Theorem~\ref{sx:full} for uniformity down to zero under stronger assumptions. All four models use \eqref{e:replfour} for concentration and Theorem~\ref{axis:deviations} for scores, paths and rows. \par\smallskip\textbf{Both directed models.} Above tail exponent four, Theorem~\ref{tails:direction} gives $C^{1,\nu}$ shapes and Busemann limits in all admissible directions. For open kernels with tail exponents $p>4$ on the left and $5<q\le6$ on the right, Theorem~\ref{tails:opensites} gives regularity outside a set of dimension at most $1/(q-4)$, everywhere for $q>q_*$. Curvature has a positive lower bound on compact regular velocity sets. To pay either endpoint require $u^5\Prob(\eta<-u)\to0$, replacing five by $5r/(5+r)$ in local $L^r$. For stability, slow sets and sparse tails see \ref{tails:stable}, \ref{tails:spectrum} and \ref{tails:sparseupper}. The comparisons in \eqref{e:positiveflux} and \eqref{e:directedarea} lead to tests using occupied bands (\ref{tails:actual}), a row (\ref{tails:gaptest}--\ref{tails:browncheck}) or finite arrays (\eqref{tails:threeprices}--\eqref{tails:rankloss}). Near both axes see \ref{axis:separate}--\ref{thm:fine-axis} for curvature and couplings and \ref{axis:thin} for thin rectangles. Corollary~\ref{tails:envelope} treats all tilts under one fifth-moment envelope.
 
 \textbf{Stationary rows.}
-At each fixed label Theorem~\ref{strong:as} gives one Brownian path at all radii with an $L^2$ error constant in all four models. In Theorem~\ref{axis:conetail} the exact $L^r$ test is $\E U^r+\E(\eta_+)^{r+1}<\infty$, with $U=\eta_-$ for departures and the smaller of two independent copies for open rows. See Corollary~\ref{axis:sharpopen} for matching power tails.
+At each fixed label Theorem~\ref{strong:as} gives one Brownian path at all radii with an $L^2$ error constant in all four models. In Theorem~\ref{axis:conetail} the exact $L^r$ test is $\E U^r+\E(\eta_+)^{r+1}<\infty$, with $U=\eta_-$ for departures and the smaller of two independent copies for open rows. See \ref{axis:sharpopen}--\ref{axis:rowprice} for exact tails and curvature.
 
 \clearpage
 \renewcommand{\runningtitle}{Proof dependencies}
@@ -26972,171 +26972,135 @@ indices in $J_n$ of the horizon (here $n=\log_2 T$), by the
 support property and weak convergence. Only finitely many
 accuracy choices are needed, as detailed next.
 
-\paragraph{Bias at the visited site.}\label{tails:biased}
-Write $Y_t$ for the column at the sampled time $t$ in the middle
-third $J$, and $s=S_d,w=W_d$ as before. Use ordinary lattice
-arguments, measuring displacements relative to speed $v$.
-We will use $\gtrsim_b\log T$ retained lengths in
-$[T^{1/20},T^{1/3}]$ with a backward return at $b$, so
-$S_\ell\le 2^{-b/32}s$, $\ell=2^{-b}d$.
+\paragraph{Bias at a visited cell.}\label{tails:biased}
+We reuse the insertion in \eqref{tails:insert}, now choosing
+its cells by tests on later rows. First work in a free sample
+of any duration $T'\in[T/3,T]$, using a random cut $t$ in
+its middle third. The preceding estimates are uniform in $T'$.
+Choose an early occurrence $a$ in the profile neighborhood,
+leaving $\gtrsim\log T$ later occurrences $d$ there with
+short returns $\ell=2^{-b}d\ge a$, spaced by at least $b$
+dyadic steps. All choices of neighborhoods and fixed returns
+are made before selecting $a$. Use cells $I$ of width
+$\lfloor W_a/4\rfloor$. Round each left endpoint down to the
+grid of mesh $\lfloor W_\ell/10\rfloor$, writing $z_d(I)$
+for the resulting column.
 
-Write $A_t(y)=K_{0,t}(0,y)$ for the centered score to $y$ and
-$H_t(y)$ for the free continuation from $y$. Count departures,
-so the reward at $(t,y)$ enters only $H_t$. Write $P_y$ for the
-conditional mass at $y$
-given the environment and $t$. Put $Y=Y_t$, $Y_\pm=Y_{t\pm d}$.
-With $K$ denoting the respective slab scores,
+Write $A_t,H_t$ for arrival and free continuation scores in the
+departure convention, $Y$ for the sampled column and $P_Y$ for
+its conditional mass given the array and cut. The two scores
+sum at $Y$ to $U_{T'}+\log P_Y$. For maxima use a selected
+optimizer and $P_Y=1$. Redraw $[t,t+d)$ or $[t,t+\ell)$
+independently, using primes or double primes respectively.
+Put $s=S_d,w=W_d$, $L=U_{T'}-U'_{T'}$ and $z=z_d(I(Y))$.
+Then
 \[
- A_t(Y)-A_{t-d}(Y_-)=K(Y_-,Y)+e_-,
- \qquad H_t(Y)-H_{t+d}(Y_+)=K(Y,Y_+)+e_+ .
+ |L|=O_{\Prob}(s),\qquad
+ A_t(z)\ge A_t(Y)-O_{\Prob}(S_\ell),\qquad
+ H''_t(z)\ge H_t(Y)-O_{\Prob}(S_\ell).
 \]
-The errors vanish for maxima. For polymers they are the
-negative logs of the conditional masses at $Y_\pm$ given
-$Y$, the environment and $t$, by composition. Like $-\log P_Y$
-they have mean at most $\log(T+1)=o(S(\ell))$ by entropy.
-
-Choose $a\in g\Z$ with $a\le Y<a+g$, $x_-=a-g$, $x_+=a+2g$.
-Then $A_t(Y)-\min_\pm A_t(x_\pm)\le O_{\Prob}(s)$.
-Indeed for the left endpoint $u$ of the cell of $Y_-$,
+Indeed the difference between a prefix ending at $Y$ and its
+offer through the sampled column $u$ at $t-\ell$ is minus
+the log of its conditional mass given $Y$. This and the
+analogous cost at $t+\ell$ and $-\log P_Y$ have means
+$\le\log(T+1)=o(S_\ell)$ by entropy. For $z\ge Y$ and
+the left endpoint $u_0$ of the short cell containing $u$,
 crossing gives
 \[
- A_t(x_+)-A_t(Y)+e_-\ge K(Y_-,x_+)-K(Y_-,Y)
-                        \ge K(u,x_+)-K(u,Y).
+ K(u,z)-K(u,Y)\ge K(u_0,z)-K(u_0,Y).
 \]
-Use the right endpoint for $x_-$. After bounding the jump by
-$Dw$ only $O(D+1)$ grid choices remain per cell. The lower
-link and sampled link ensure reachability after crossing.
+Use the right endpoint for $z<Y$. On bounded jumps there
+are boundedly many grid choices per short cell since
+$W_a\lesssim W_\ell$. Use the visited estimates for the
+deterministic lower and free upper bounds. In the fresh
+continuation keep the old sampled position at $t+\ell$
+and condition on the old path. Doing the same from $Y$
+with the long redraw bounds $L$ from above, hence also
+in absolute value by exchange.
 
-Redraw $[t,t+d)$ independently, denoting new quantities by primes.
-Set
+Thus $D=H''_t(z)-H'_t(z)\ge L-O_{\Prob}(S_\ell)$, by testing
+$z$ in the long redraw. With fixed positive probability
 \[
- D_d(y)=H_t(y)-H'_t(y),\qquad L=U_T-U'_T .
+                     D\ge L+2s,\qquad |L|\le Bs .
 \]
-Then $(D_d(Y))_+\le O_{\Prob}(s)$ by keeping $Y_+$ in the new
-continuation and applying the deterministic lower test to the
-fresh link conditional on the old path. Likewise
-$(D_\ell(Y))_+\le O_{\Prob}(S(\ell))$ with a separate redraw.
-Since $L\le D_d(Y)-\log P_Y$, exchangeability gives
-$|L|=O_{\Prob}(s)$.
+Indeed choose outer starts on the $g$-grid at distances
+between $g$ and $2g$ on either side of $z$. Their arrivals
+are at least $A_t(Y)-Cs$ with probability at least half
+by the same crossing argument at scale $d$, since
+$|z-Y|=O(W_\ell)=o_b(w)$. With fixed positive conditional
+probability the long redraw improves both links over the
+one from $z$ by $(C+4)s$ at the central target for $z$.
+By crossing, one improvement works on each side, so
+$U'_{T'}\ge A_t(Y)+H'_t(z)+4s-\log 2$.
+Choose $B$ large after the improvement probability.
+All these constants precede the choice of the sufficiently
+late short return.
 
-Fix $C$ so both arrival losses are at most $Cs$ and
-$P_Y\ge e^{-s}$ with probability at least half. With fixed
-positive conditional probability the new links from $x_\pm$
-to the central target for $Y$ both beat the link from $Y$ by
-$(C+4)s$. By crossing the right improvement holds at every
-reachable target farther right, and the left one farther left.
-Keep the half with larger continuation mass or the maximizing
-half. Thus $U'_T\ge A_t(Y)+H'_t(Y)+4s-\log 2$.
-Consequently for fixed large $B$, with probability bounded below,
+For $\phi(x)=\max(-1,\min(1,x/(B+2)))$ put
 \[
-        D_d(Y)\ge L+2s,\qquad P'_Y\le P_Y/2,\qquad |L|\le Bs .
+ \Psi_d(t,I)=\E'\E''\phi\big((H''_t(z_d(I))-H'_t(z_d(I)))/s\big).
 \]
-Indeed $U_T=A_t(Y)+H_t(Y)-\log P_Y$. Choose $B$ after the
-improvement probability so the last restriction costs at most
-half the mass obtained.
-
-\paragraph{Observing only later rows.}
-Put $\phi(x)=\max(-1,\min(1,x/(B+2)))$. Exchange of the
-two samples gives
+Since $\E\phi(L/s)=0$, the preceding gain gives
+$\E\Psi_d(t,I(Y))\ge c>0$. Take $b$ large enough that the
+bounded loss from $O_{\Prob}(S_\ell)/s$ is smaller than
+half the gain, using $S_\ell/s\le2^{-b/32}$. At fixed $t,I$
+the tests use only rows from $t+\ell$ onward and have mean
+zero given rows from $t+d$ onward by exchange of two fillings.
+They are bounded martingale differences in decreasing order
+of $d$. For $E_{t,I}$ the event that their average exceeds
+$c/2$, conditional Hoeffding gives
 \[
- \E\phi(D_d(Y)/s)=\tfrac12\E\sum_y(P_y-P'_y)
-                  [\phi(D_d(y)/s)-\phi(L/s)]\ge c_0>0 .
+ \Prob(E_{t,I})\le e^{-c' N_*},\qquad
+ \Prob(E_{t,I(Y)})\ge c/2 ,
 \]
-Indeed the subtracted term sums to zero. Each summand is
-nonnegative by testing the old and new maxima at each other's
-sites, or by $\log(P_y/P'_y)=D_d(y)-L$ in the polymer.
-On sites satisfying the last display before this paragraph
-the summand is at least $P_y/(B+2)$.
+where $N_*$ counts tests and the second bound averages over
+cuts. Further fixed neighborhood restrictions affect the
+density of tests while preserving this lower probability.
 
-For deterministic $(t,y)$ average over the two redraws only,
+\paragraph{Inserting in detected cells.}
+At $a$ use the positive tube of duration $\tau$, displacement
+$y$ and gain $c_1 S_a$. Require also a fixed late forward
+return $D_0=2^j a$ to the neighborhood giving the deterministic
+link bounds. With $k=\lfloor W_{D_0}/W_a\rfloor$ we can make
+$kS_a/S_{D_0}$ arbitrarily large while $ka\le D_0$ by the
+two divergent ratios at returns. Here $k$ stays bounded for
+fixed $j$. Set $l=2D_0+k\tau$, $\Delta$ nearest $vl$.
+As in \eqref{tails:insert} choose $n\in[T/2,T]$ with
+$\E U_n-\E U_{n-l}\lesssim l S_T/T=o(S_a)$.
+Use $T'=n-l$. Insert at $t$ and shift the later columns
+by $\Delta$. The shortened score $H$ through $Y$ has expected
+loss at most $\log(T+1)$ against $U_{T'}$.
+Start the $k$ successive tubes at the left endpoint of $I(Y)$
+plus the nearest integer to $vD_0$. Complete the join from $Y$
+to $Y+\Delta$ by two $D_0$-links. All moving displacements
+of the connectors are $O(W_{D_0})$ with constants independent
+of $j$. Thus the two losses have means $O(S_{D_0})$ by the
+deterministic bounds at the return. The ordinary direct
+$l$-link gives $\E(H-U_n)_+\lesssim S_{D_0}$, hence also
+$\E(U_n-H)_+\lesssim S_{D_0}$.
+
+In the clamped covariance proof of \eqref{tails:insert}
+multiply each centered tube indicator for $I$ by $\ind_{E_{t,I}}$.
+The multiplier uses rows from $t+l+\ell$ onward for each
+short return $\ell$, hence only rows after the insertion. Condition
+also on the auxiliary randomness sampling the shortened path.
+Averaged over cuts the covariance sum per cut is
+$\gtrsim_j S_a$. Indeed on detection at $Y$ the two losses
+and $(U_n-H)_+$ together are below $kc_1 S_a/2$ except with
+arbitrarily small probability by choosing $j$ large. Keep
+$|U_n|\le C S_T$ and $Y$ in the deterministic window of
+$CW_T$ columns at its cut by confinement. Conditional
+association with the proposed score and clamping now applies
+unchanged. Select one residue of cuts modulo $l$ by averaging.
+The weighted sum then has variance
+$O_j((T/a)(W_T/W_a)e^{-c'N_*})$ by conditioning backwards for
+disjoint blocks and bounded spatial overlap within each block.
+Consequently
 \[
- \Psi_d(t,y)=\E'\E''\phi((D_d(y)-D_\ell(y))/s).
+       (T/a) S_a\lesssim_j S_T
+           \sqrt{(T/a)(W_T/W_a)e^{-c'N_*}},\qquad
+       R_T\gtrsim_j e^{c'N_*}R_a .
 \]
-The original $H_t(y)$ cancels. This uses only rows from $t+\ell$
-onwards, with mean zero given rows from $t+d$ onwards by exchange
-of two independent fillings of $[t,t+d)$. At the old position
-the loss in expectation is at most
-$\E\min(2,(D_\ell(Y))_+/s)$. After fixing $C$, the improvement
-probability, $B$ and $c_0$ in that order, shrink the neighborhood
-to bound $(D_\ell(Y))_+/S_\ell$ by a fixed $M$ except with
-probability $c_0/8$. Then choose the backward return $b$ with
-$2^{-b/32}M<c_0/4$ and shrink once more as above. This keeps the
-loss below $c_0/2$. Using only deterministic scale information,
-retain $n\gtrsim_b\log T$ indices spaced by at least $b$ dyadic
-steps. At a deterministic site, in decreasing order of lengths,
-the tests are martingale differences bounded by one.
-Thus the event $E_{t,y}$ that their average exceeds $c_0/4$
-has probability at most $e^{-c n}$ by conditional Hoeffding,
-whereas $\Prob(E_{t,Y_t})\ge c_0/4$ by the expectation bound.
-
-\paragraph{A single projection.}
-Divide the rows into blocks of $h=\lceil C_1\log T\rceil$,
-ignoring a final remainder. We need a fixed positive fraction
-of usable path sites per block except for blocks of arbitrarily
-small expected total fraction. For polymers count every site
-as usable.
-
-For maxima take $u<\operatorname{ess\,sup}\eta$ and $\gamma>0$
-so $f(q)\le u-\gamma$ whenever
-$\psi(q)=P(m)-mq-f(q)\le\gamma$, using nonsaturation of all
-contacts. Use sites below $u$. Clip at $\pm R$, $R>|u|$, so
-the shape changes by at most
-$\epsilon$ and the expected maximum total absolute change on
-any path from zero is at most $\epsilon T$ by the coordinate
-list count of Proposition~\ref{tails:pressure}.
-By bounded differences on the $h$ rows, all clipped block
-maxima in the cone from zero at speed $q$ are at most
-$h(f(q)+2\epsilon)$ with
-probability tending to one, taking $C_1$ large after $R$.
-Indeed the clipped means are bounded by the clipped shape by
-concatenation. Summing on the selected path gives
-$\E\sum h\psi(q)\le 3\epsilon T+o(T)$ since
-$\E|U_T|\le2S(T)=o(T)$. Indeed testing the column nearest
-$vT$ gives $b_T=o(T)$ by the shape limit in first norm,
-using the same clipping estimate.
-Thus all but the allowed fraction have $\psi(q)\le\gamma$.
-For $\epsilon<\gamma/4$ each such good block contains at least
-$\gamma h/(2(R+u))$ sites below $u$, as required.
-
-Inside the tube of radius $C W_T$ at speed $c_T/T$, let
-$L_j(z)$ indicate some $E_{t,y}$ with $t\in J$ in the same
-block and $|y-z|\le h$. Put it zero elsewhere.
-It uses only rows strictly after $j$ since $\ell>2h$.
-Choose $C$ so the path stays in the tube with sufficiently high
-probability. After discarding failure and bad blocks,
-$\gtrsim T$ detections remain in expectation since
-$\E\sum_{t\in J}\ind_{E_{t,Y_t}}\ge c_0|J|/4$.
-One detection on the path marks the entire block on it since
-the displacement is at most $h$. Thus $\gtrsim T$ usable marked
-visits remain in expectation.
-
-Clamp $U_T$ at $\pm(C_2+1)S(T)$ to get $X$. Put
-$Z=\sum_{j,z}L_j(z)(\eta_{j,z}-\E\eta)$.
-Conditioning on later rows gives orthogonality, hence
-$\E Z^2\le CT W_T h^2 e^{-c n}$ by a union bound.
-In the two-copy covariance calculation of
-Proposition~\ref{tails:pressure} each summand is
-$\tfrac12\E[L_j(z)(X-X')(\eta_{j,z}-\eta'_{j,z})]\ge0$
-since the indicator is unchanged on redrawing its site.
-At usable visits for maxima redraw above $u+\epsilon'$ for
-small fixed $\epsilon'>0$. For polymers choose levels $a_0<a_1$
-with positive masses below and above, respectively. Count
-visits above $a_1$ and redraw below $a_0$. Indeed for the
-conditional visit probability $p_{j,z}$, monotonicity in
-its own reward gives
-$\E[L_j(z)p_{j,z}\ind_{\{\eta_{j,z}>a_1\}}]\ge
-\Prob(\eta>a_1)\E[L_j(z)p_{j,z}]$ by conditioning on all
-other sites. In either case imposing $|U_T|\le C_2 S(T)$
-removes at most $2T/C_2$ expected visits. Choose $C_2$ large.
-On the indicated redraws the clamped change in absolute value
-is at least a constant times the visit probability by the
-same one-site comparison. Hence
-\[
- c T\le\operatorname{Cov}(X,Z)
- \le C S(T)\sqrt{T W_T h^2 e^{-c n}},
- \qquad W_T S(T)^2\ge T^{1+c'}
-\]
-for some $c'>0$ and large $T$.
 
 This contradicts $R_T=T^{o(1)}$. Use $W_T\le C S_T^2$ for
 the height bound. Under the lower tail envelope apply
@@ -27189,24 +27153,11 @@ a subsequence. All displacement tests there use actual hull
 links and access proved from the profile, even for contacts
 approaching an axis.
 
-For the final projection preselect the usable-site parameters
-at each law with bad block fraction in expectation at most
-$1/i$. This is possible for all sufficiently large $T$ by
-the fixed-law clipping and shape argument. For maxima take
-$\epsilon=\gamma/(10i)$, choose $R$ as there, and
-$C_1=C(R/\epsilon)^2$ for failure at most $T^{-4}$.
-The remainder in the deficit sum is $o(\gamma T)$ by
-$S_T\le T^{1/3+o(1)}$ and our choice of horizon.
-Include $R$, $1/\epsilon$, $C_1$,
-the reciprocal usable fraction, the reciprocals of the redraw
-masses and gains, and the analogous polymer factors among
-the costs above. Thus $h=T^{o(1)}$. Use $C_2=T^{o(1)}$
-large enough to discard at most $1/i$ times the resulting
-fraction of usable visits. The covariance lower bound becomes
-$T^{1-o(1)}$, while the upper bound keeps $e^{-c n'}$
-inside the square root for $n'\gtrsim\log T$ tests with
-fixed $c>0$, losing only $T^{o(1)}$ outside it.
-This again contradicts $R_T=T^{o(1)}$.
+The insertion in detected cells also has common constants.
+All its links use those same estimates at the chosen returns,
+and the entropy cost is $o(S_a)$. Since $N_*\gtrsim\log T$
+and $R_a\ge T^{-o(1)}$, it gives $R_T\ge T^{c-o(1)}$ on
+that subsequence for some fixed $c>0$, again impossible.
 \end{proof}
 
 \subsection{The gain from choosing the starting column}\label{tails:choice}
@@ -27796,11 +27747,8 @@ $R_T=T^{o(1)}$. Keep the law and label fixed within each
 horizon in the record and profile argument. The uniform shape
 approximation in Proposition~\ref{tails:pressure} preserves the
 contact margins. The two fixed reward intervals are unchanged,
-the negative restoration is uniform by domination, and the
-covariance projection uses a fixed inner clipping before sending
-the horizon to infinity. The bound $S(T)=o(T)$ is uniform by
-the same inner clipping and the bounded-law shape estimate in
-Proposition~\ref{tails:logclip}, first fixing the inner cutoff.
+the negative restoration is uniform by domination, and both
+insertions use only the fixed estimates at retained scales.
 Hence one can take common $\beta,\rho$ in the growth test.
 In the selection proof take empirical limits over intervals
 from any of these laws. The compactness and finite cover argument
@@ -36462,17 +36410,32 @@ Regularity at $m$ is equivalent to the existence of such a
 row with, for some $0<e<1/50$ and all dyadic $k$,
 \begin{equation}\label{tails:onegap}
        \Prob(|H(k)|>C k^{1/2+e})\le C k^{-be},
-                         \qquad b>8 .
+                         \qquad b>8-\min(3/10,\xi) .
 \end{equation}
 One may instead use $X$ throughout this test.
-For $\Prob(\eta>u)=u^{-q+o(1)}$ one can use any $b>2(q-2)$.
+If $F_+(y)=\Prob(\eta>y)=y^{-q_++o(1)}$, $5<q_+\le6$,
+fix \emph{any} $1/2<\zeta<1$. Regularity is then equivalent
+to the following one-sided test for some $C,\epsilon>0$.
+\begin{equation}\label{tails:signedgap}
+ \Prob(Z(k)>C k^\zeta)\le C k^{-(q_+-2)(2\zeta-1)-\epsilon}
+                  \qquad(k\text{ dyadic}),
+\end{equation}
+where $Z$ is any one of $X,H$ or the centered open row
+$X^\circ$, with either prescribed sign. Thus for these laws
+in \eqref{tails:onegap} one can take any $b>2(q_+-2)$
+and then $e$ sufficiently small.
 
 Without any row assumption, for each $\epsilon>0$,
 \begin{equation}\label{tails:almostinsert}
  R_h\lesssim_\epsilon t^\epsilon R_t,\qquad
  R_t=w_t s_t^2/t,\qquad 1\le h\le t .
 \end{equation}
-At every such pair and for every invariant input as above
+For some absolute $\xi>0$, used also in \eqref{tails:onegap},
+\begin{equation}\label{tails:relvolume}
+ R_h/R_t\lesssim_\epsilon t^\epsilon(h/t)^\xi
+ \qquad\text{if }s_t/s_h\ge(t/h)^{1/5}.
+\end{equation}
+For every $h\le t$ and every invariant input as above
 \begin{equation}\label{tails:absgap}
  t^{-\epsilon}s_t\min(1,k/w_t)
  \lesssim_\epsilon \E|X(k)|\lesssim s_t\max(1,k/w_t)
@@ -36597,6 +36560,65 @@ using the width bound from Proposition~\ref{tails:spectrum}
 at $t$. Thus $R_h/R_t\lesssim(d/h)^\kappa\log^2(2t)$.
 Take $\kappa$ sufficiently small.
 
+\paragraph{Relative gain.}
+We localize the proof of Theorem~\ref{tails:volume}.
+If \eqref{tails:relvolume} fails for every $\xi>0$, take
+$\xi\downarrow0$ and for each counterexample law, label
+and $\epsilon$ choose arbitrarily large violations with
+$H\le T$. Then $N=\log_2(T/H)\to\infty$, $\log\log T=o(N)$ and
+\[
+           R_d/R_H=2^{o(N)}\qquad(H\le d\le T).
+\]
+Indeed \eqref{tails:almostinsert} gives $N\ge
+\epsilon(\log_2 T)/(2\xi)$ and applies on both sides of $d$
+with arbitrarily small exponent. As in the common exponent
+argument keep all fixed costs $2^{o(N)}$ by increasing $T$
+within each example. Dyadic rounding costs $O(1)$ in log
+ratios at large scales.
+
+Mark records from $H$ with the same slope $1/32$ and use
+the same future test up to $T$. By \eqref{tails:volbasic}
+$s_j/s_i\le(j/i)^{1/3}2^{o(N)}$ on this interval for $j\ge i$.
+Thus discarded marks move forward $o(N)$ indices. There
+are $\gtrsim N$ marks in the central $9/10$ of the interval
+in log time by the assumed growth and subadditivity. On the
+central $19/20$ the common estimates of that proof apply,
+since durations exceed $2^{N/40}$ and earlier heights before
+$H$ are negligible at records. Only the tail interpolation in
+\eqref{tails:volscale} needs attention.
+
+Indeed at retained $d$ in this larger range, the first
+crossing proof there gives, with absolute $c,\gamma>0$,
+\[
+ dw_d F_+(us_d)\lesssim u^{-2-\gamma}+2^{-cN}u^{-2}
+                   \lesssim u^{-2}\log^{-12}(2+u)
+           \qquad(C\le u\le T^2).
+\]
+Beyond $T^2$ use $T^{2+o(1)}u^{-5}$ for the last bound.
+The cell excess after clipping at $D s_d$ thus has tail
+$O((D+u)^{-2}\log^{-12}(2+D+u))$ in $s_d$ units by the same
+binomial count. In the walk proof allow
+$c_\epsilon(J/(u\log^2(2+u))+\sqrt{J/u})$ visits in each bin.
+For the first excluded $k$, the list bound has base below
+$1/2$ for $D$ large, so summing as in Proposition~\ref{tails:global}
+costs $O(\log^{-12}(2+J))$, summable over dyadic lengths.
+For one-slab uniform integrability the expected excess of
+the sum on $O(J)$ cells over $\epsilon J$ is
+$O(\log^{-12}(2+J)+1/J)$. Integrate above $J$, then use
+the centered fourth moment for the rest, with bounded second
+moments and fourth moments $O(J^2\log^{-12}(2+J))$ per cell.
+This too sums over dyadic ranges. Thus the charged and
+frame estimates, positive trials and insertion hold as before.
+
+The running maximum of $\log_2 R$ over retained marks on the
+larger range increases by $o(N)$. Use its initial value
+$\min_{H\le d\le T}\log_2 R_d$ before the first mark.
+The same counting and recurrence argument on the smaller
+range gives \eqref{tails:recprofile}, hence the same access
+and detection estimates with $\gtrsim N$ tests. Insertion
+in detected cells then gives $R_T/R_a\ge 2^{c'N}$ for some
+$c'>0$ and some $H\le a\le T$, a contradiction.
+
 \paragraph{Reading the height from one increment.}
 The upper bound in \eqref{tails:absgap} follows by comparing
 the two starts at a common hull target for $k\le w_t/2$.
@@ -36630,25 +36652,25 @@ to $X$ by independence. Indeed first center at a median
 $m_k$ of $X(k)$. Then $m_{2k}=2m_k+O(k^{1/\theta})$ by
 addition, and $m_k/k\to0$ since the ergodic limit coincides
 with its independent copy and has mean zero. Iterate up.
-Use the preceding maximum with $h=t$ and $\kappa=1/5$.
+Use the preceding maximum with $h=t$ and $\kappa=1/10$.
 Then $w_d\gtrsim s_d^\theta$. Otherwise repeat the disjoint
 trial argument with dyadic spacing comparable to $w_d$.
 Tightness makes each boundary change $o_{\Prob}(s_d)$.
 
 If $d\le t$, insertion and $w_t\lesssim s_t^2$ give
 \[
- t/d\lesssim(s_t/s_d)^4 s_d^\alpha\le(t/d)^{4/5}s_t^\alpha .
+ t/d\lesssim(s_t/s_d)^4 s_d^\alpha\le(t/d)^{2/5}s_t^\alpha .
 \]
-Thus $s_d\gtrsim s_t^{1-\alpha}$ and
+Thus $s_d\gtrsim s_t^{1-\alpha/6}$ and
 $w_t\gtrsim s_t s_d^{1-\alpha}$ by \eqref{tails:volbasic}.
 If $d\ge t$, then
 \[
- s_t^\theta A^\theta (d/t)^{4\theta/5}\lesssim w_d
+ s_t^\theta A^\theta (d/t)^{9\theta/10}\lesssim w_d
                          \lesssim (d/t) w_t(1+\log A)^2.
 \]
 In either case
 \begin{equation}\label{tails:distort}
-                       w_t\gtrsim s_t^{2-2\alpha}.
+                       w_t\gtrsim s_t^{2-7\alpha/6}.
 \end{equation}
 For $\alpha=0$ this gives $w_t\asymp s_t^2$, $d\asymp t$
 and $A\lesssim1$, hence the pressure bound in \eqref{tails:nolog}.
@@ -36678,30 +36700,74 @@ Take $n=\lfloor y/(C's_h)\rfloor$, so $ns_h\ge y/(2C')$.
 Since $h\lesssim y^4$, \eqref{tails:rowforce} gives
 $n^2 h w_h F_+(y)\lesssim y^{-B\alpha}$.
 
-For $y\ge s_t^{1-\epsilon}$ and $h\le t$ use
-\eqref{tails:almostinsert} to get, for $4<r<q$,
+For $y\ge s_t^{1-\epsilon}$ put $r=4+\epsilon<q$ and
+$D=(t w_t/(n^2 h w_h))(y/s_t)^r$. Then
 \[
- \frac{t w_t}{n^2 h w_h}(y/s_t)^r
- \lesssim_\epsilon t^\epsilon(w_t/w_h)^2(y/s_t)^{r-2}
- \lesssim y^{4\alpha+O(\epsilon)}\log^8 y .
+ D\lesssim(w_t/w_h)^2(y/s_t)^{r-2}R_h/R_t
+  \le y^{O(\epsilon)}(ys_h/w_h)^2(s_t/s_h)^2 R_h/R_t .
 \]
-For $h>t$ use $t/h\lesssim(w_t/w_h)\log^2(2t)$ by the width
-bound from $t$. The same left side is then
-$O(y^{4\alpha+r-4}\log^{10}y)$. Taking $\epsilon,r-4$
-small gives \eqref{tails:actualtest} since $B>4$ and
+For $h>t$ use instead $t/h\lesssim (w_t/w_h)\log^2(2t)$
+from the width bound at $t$, giving
+$D\le y^{O(\epsilon)}(ys_h/w_h)^2$. If $s_h\ge\delta y$,
+\eqref{tails:distort} gives in both cases
+$D\le y^{7\alpha/3+O(\epsilon)}$ by \eqref{tails:almostinsert}.
+Otherwise $ys_h/w_h\lesssim y^\alpha\log^2 y$ and
+$s_h\gtrsim y^{1-\alpha}/\log^2 y$. This settles $h>t$
+at cost $y^{2\alpha+O(\epsilon)}$. For $h\le t$ and
+$s_t/s_h<y^{9\alpha/10}$ this gives
+$D\le y^{3.8\alpha+O(\epsilon)}$. In the remaining case
+\[
+ y^{9\alpha/10}\lesssim t/h
+     =(w_t/w_h)(s_t/s_h)^2 R_h/R_t
+      \le y^{4\alpha+O(\epsilon)}
+\]
+by subadditivity and \eqref{tails:almostinsert}. Thus
+\eqref{tails:relvolume} applies for $\epsilon$ small, giving
+$D\le y^{(4-0.9\xi)\alpha+O(\epsilon)}$. In all cases the
+exponent is strictly below $B\alpha$ for small $\epsilon$.
+This proves \eqref{tails:actualtest} as
 $y\gtrsim t^{(1-\epsilon)/4}$.
 
-For $F_+(y)=y^{-q+o(1)}$ take $B>q-2$ and
-$n=\lceil s_t^{\alpha/(1-\alpha)}\log^3(2+t)\rceil$.
-Now $nw_t\log^2(2+t)=o((ns_t)^\theta)$ by $w_t\lesssim s_t^2$.
-Use \eqref{tails:rowforce} at $h=t$ with $y=ns_t$ in the
-dyadic choice of $k$. This gives
+\paragraph{Prescribing the sign.}
+For $s=s_h,w=w_h$, put $L=\log^2(2+h)$ and let $k(n)$ be
+the first dyadic integer at least $C_0nwL$, as in
+\eqref{tails:rowforce}. At $k=k(n)$ that proof gives
 \[
- t w_t\lesssim n^{-2}(ns_t)^{q-B\alpha+o(1)}
- =s_t^{q-\alpha(B-q+2)/(1-\alpha)+o(1)} .
+            \Prob(Z(k)>ns)\gtrsim n^2 h w F_+(C_1nsL).
 \]
-This again gives \eqref{tails:actualtest}, taking its $e$
-sufficiently small.
+Indeed prescribe the winning start in advance. In place of
+requiring it to win already, bound the old absolute gap
+by $C_2nsL$, with arbitrarily high fixed probability by
+\eqref{tails:absgap}. This includes the open row by integrability
+of the two initial rewards. For $H$ choose the copy
+to modify and the winning start there so the other copy
+helps with probability at least half, independently.
+The link separation is unchanged. The larger reward threshold
+pays for the old deficit against the avoiding offer. Pair
+intersections are bounded as before.
+
+Choose the least dyadic $n\ge1$ with $ns>C k(n)^\zeta$.
+Since $s\lesssim w\lesssim s^2$ and $h\lesssim s^4$,
+$n\le s^{(2\zeta-1)/(1-\zeta)+o(1)}$. For $n=1$ the test
+immediately gives $hw\le s^{q_+-c}$ since $k\gtrsim s$.
+Otherwise $k\asymp(ns)^{1/\zeta}$ by minimality, so with
+$\alpha=2-1/\zeta$,
+\[
+ hw\lesssim n^{-2}(ns)^{q_+-(q_+-2)\alpha-\epsilon/\zeta+o(1)}
+                    \le s^{q_+-c}.
+\]
+Indeed the exponent of $n$ before the strict saving is
+$(q_+-2)(1-\alpha)$ and $(2\zeta-1)/(1-\zeta)=\alpha/(1-\alpha)$.
+This gives \eqref{tails:actualtest} with small $e$.
+
+Conversely at regular labels apply \eqref{axis:rowpower}
+with upper exponent $q'<q_+$ close to $q_+$, block count
+of order $k^{2\zeta-1}$ and block parameter of order
+$k^{1-\zeta}$. That estimate only uses regularity and is
+proved independently below. The two powers of decay
+$(q'+1)\zeta-3$ and $p\zeta$ both exceed $(q_+-2)(2\zeta-1)$,
+since the first surplus at $q'=q_+$ is $(q_+-5)(1-\zeta)$.
+A union bound covers $H$.
 \end{proof}
 
 \begin{theorem}[Equal intervals]\label{tails:browncheck}
@@ -44914,7 +44980,7 @@ and the common motion in Theorem~\ref{strong:as}, hold in $L^r$.
 The same equivalence holds for the open row $H^\circ=H-\eta$
 with $X$ now its centered increments and $\eta_-$ in item 1
 replaced by the minimum of two independent copies.
-For the departure row items 1 and 2 remain equivalent on the
+For both rows items 1 and 2 remain equivalent on the
 entire admissible range even with $q>4$ in place of $q>5$.
 For maxima $D(m)\ge m^2$ at the regular labels above.
 With an exponential moment of $|\eta|$,
@@ -45300,47 +45366,10 @@ times $(Cu\sqrt n)^{r-2}$. This gives a power saving in
 $L^r$. Theorem~\ref{strong:as} uses only that saving on
 exceptional sets, so it also holds at the last finite moment.
 
-\paragraph{One increment without any scale hypothesis.}
-For item 1 implying item 2 at an arbitrary admissible label
-with $p,q>4$ use $n=1$, $r\ge3$, $p\ge r$, $q\ge r+1$
-and raw units. We verify the replacement for
-\eqref{axis:positivewitness}. Outside probability
-$O(d^{4-2p})$ a fixed velocity error at $d$ forces such
-a positive site. At $b=2^j d$ take allowance
-$u=\delta d\,2^{\sigma j}$ with fixed small $\delta$,
-$\sigma<1$ sufficiently close to one. In a box of size
-$O(b)$ the proof of Theorem~\ref{tails:direction} at the
-intermediate clipping $b^\alpha$, $2/\min(p,q)<\alpha<1/2$,
-gives all shape errors $o(u)$ and at most $C_N$ changed sites
-except with probability $O_N(b^{-N})$. Indeed choose $\sigma$
-above $1/2+\alpha$ and $1-\alpha(\min(p,q)/2-1)$.
-Unless there is a reward above $c_N u$ or two below $-c_N u$,
-all open scores have the upper bound with error $u$ and
-all open bridges of duration $2b$ at speeds near $v$ have
-the lower bound with error $u$. For the latter split on the
-row of the possible single bad site, choosing a reachable
-column different from it within two of the chord. There are
-two choices at every internal row. Include the chosen reward,
-and use the two clipped shape bounds. Rounding costs $O(1)$
-by the interior speed margin. This proves the claim on bridges.
-
-Starting at large times where the sampled velocity is near
-$v$, descend by halving. At each split the two velocities
-differ from the parent by $O((u/b)^{1/p_0})$ by the tangent
-gap of Theorem~\ref{tails:direction}, except for Gibbs mass
-$O(b e^{-u})$. The sum is arbitrarily small with $\delta$.
-The two-negative-site probabilities sum to $O(d^{4-2p})$
-and $\sigma>2/3$ gives the stated witness. Now use the strip
-proof above through $z^{1.6}$ in place of $D_*$.
-Here one may stop at the second step of the type needed
-by the other start. Its two extreme routes have disjoint
-interiors, so exclude just two large negatives anywhere.
-There are only three columns, so both $nd\lesssim z^2$
-and $n\log(ed/n)\lesssim z^2/d$ still hold at this cutoff.
-The two-negative cost $O(z^{3.2-2p})$, late-hit cost
-$O(z^{1.6(2-q)}+z^{4-2p})$ and the dyadic residual
-$O(z^{4-2p})$ are all integrable against $z^{r-1}dz$.
-The positive-site integrals are unchanged. This proves item 2.
+\paragraph{One increment before regularity.}
+For the extension of items 1 and 2 use Proposition~\ref{axis:onebig}
+below. Its proof uses only Theorem~\ref{tails:direction},
+finite-array estimates and the deterministic comparisons above.
 
 \paragraph{Other increments under exponential tails.}
 On compact label sets use raw units. For $1\le k\le n$ the
@@ -45449,6 +45478,407 @@ Finally the two initial rewards are independent of the open
 gap. Keep them bounded for the old lower test, or make one
 very negative while the open gap is at most $Mz$ in absolute
 value. A union bound gives the departure upper estimate.
+\end{proof}
+
+\subsection{Reading the contact map from a large row difference}
+
+\begin{proposition}\label{axis:onebig}
+For either directed model suppose $F_+(u)\le Cu^{-q}$,
+$F_-(u)\le Cu^{-p}$, $p,q>4$, at a nonconstant law.
+Use raw units and compact sets of admissible labels as in
+Theorem~\ref{tails:direction}, with no regularity test.
+Let $\psi(y)=P(m)-my-f(y)$ on $[0,1]$, infinite elsewhere.
+For an age $t\ge1$ and a column $x$ put $d_i=t\psi((x-i)/t)$.
+For the centered open row set
+\[
+ {\cal H}(n,z)=F_-(z)^2+
+ \sum_{t\ge1}\sum_{x=n}^{n+t}
+       \ind_{\{d_0-d_n>z\}}F_+(z+d_n).
+\]
+For some $\kappa,c>0$, uniformly for $1\le n\le z^{1+\kappa}$
+and large $z$,
+\begin{equation}\label{axis:singlelaw}
+ {\cal H}(n,z+z^{1-c})-E
+ \le\Prob(X^\circ(n)>z)\le
+ {\cal H}(n,z-z^{1-c})+E,\qquad
+ E=C z^{-c}(nz^{1-q}+z^{-2p}).
+\end{equation}
+Reflect the label for the other sign.
+\end{proposition}
+\begin{proof}
+The sum tests an extra reward at $(t,x)$. To beat the other
+start by $z$ it must pay $z$ plus the loss $d_n$ and it must
+give a difference above $z$ even if the other start uses it too.
+We justify both requirements on the same sample.
+
+\paragraph{Finite comparisons.}
+Use $T=\lceil z^{3/2}\rceil$. Fix a small $\gamma>0$ and
+put $B=z^{1-\gamma}$, $\rho=\min(p,q)$. In a box of side
+$O(T)$ there are at most $J$ rewards of magnitude above $B$
+except at cost $O(z^{-N})$ for any fixed $N>2p+2q$, by
+binomial counting, with $J$ large after $N$.
+For the clipping at $\pm B$ all open links in the box differ
+from their original shapes by $O(B\log^2 z)$ with the same
+exception. Indeed the centered log moment bound $Ca^2 l$ at
+length $l$ in \eqref{tails:finitebias} holds for $|a|\le c/B$
+by \eqref{e:replfour}, since $\Delta_i\le2B$. The block
+argument there at parameter $c/B$ bounds the mean deficit
+by $C(B\log(2T)+T/B)$, using concavity of the fixed-end
+means as in Proposition~\ref{tails:logclip}. Changing the
+shape costs $O(TB^{1-\rho/2})$ by the two-list bound.
+Dropping endpoints costs at most $2B$ in the clipped box.
+Choose $\gamma$ small and use a polynomial union bound.
+
+Here are details for restoring negative sites. For a specified
+link with both step counts at least $4J+10$, join two cones
+of depth $l=2J+4$ at its ends by $l+1$ disjoint translates
+of one rounded chord, as for \eqref{axis:powerlower}.
+If there are at most two large negatives in the first cone
+and none in the last, one can keep the lower shape bound
+up to $O_J(B\log^2 z)$ and the smaller first loss
+\[
+                 W_i=\min(\eta_{1,i}^-,\eta_{1,i+1}^-)
+\]
+for a link starting at $(0,i)$. Indeed make one first step
+available at that cost if both are bad. Each step increases
+the number of accessible columns by at least one before
+deleting bad sites, so at most two columns are missing
+at depth $l$. Choose an accessible translate avoiding the
+remaining large negatives. Require passages on it only at
+the two joins and on the layers of the bad sites, using
+clipped links between these layers. This avoids all large
+losses. Chord rounding and bounded offsets change the shape
+sum by $O_J(\sqrt T)$ by the $1/2$-H\"older bound for $f$
+from concavity and Proposition~\ref{prop:mean-axis}. Short
+connections cost $O_J(B)$ in addition to $W_i$. A last cone
+with one bad site is also allowed by the same count backwards.
+If no large negative occurs anywhere no restriction on step
+counts is needed.
+
+\paragraph{Two deterministic targets.}
+Except at cost $O(z^{1-q-c}+z^{-2p-c})$, the open gap is
+between the two open link differences to columns
+$vT\pm O(T^{1-\chi})$ at age $T$, centered by $mn$, with
+additive error at most $\log 2$. Here $\chi>0$ is small and
+we allow bounded shifts of the columns to keep their last
+cones clear. To see this, for $L=2^j T$ apply the preceding
+clipping argument with $L^{1-\omega}$ in place of $B$,
+$\omega>0$ small, in boxes of side $O(L)$. Enlarge $J$
+beforehand. Exclude any positive above this cutoff at cost
+\[
+         O\left(\sum_L L^{2-q(1-\omega)}\right)
+                      =O(z^{1-q-c})
+\]
+since $q>4$. In each initial cone exclude three negatives
+below $-B$ at cost $O(B^{-3p})$. When testing a path from
+$i$, add $W_i$ to both first rewards, leaving all path
+probabilities or choices unchanged. Their positive parts
+after this operation are bounded by the same cutoff, and
+the lower construction now pays no first loss. Work separately
+at each start and restore the rewards before comparing gaps.
+The clipped
+bounds still apply up to twice the cutoff per changed entry.
+
+Use the boundary descent of \eqref{axis:positivewitness}
+with boundaries $vL\pm 3L^{1-\chi}$, allowing bounded
+outward shifts for clean ends among $J+1$ disjoint cones.
+Take $\chi p_0<\omega/2$ and $\chi<1/6$.
+The bridge from either start to its outer comparison point
+at $2L$ loses at least $c_\chi L^{1-\chi p_0}$ if beyond
+the boundary at $L$, by Theorem~\ref{tails:direction} at
+the chord velocity. This dominates the clipped errors and
+the log count. The descent starts almost surely by the
+power velocity estimate in the proof of that theorem
+(decrease $\chi$). For polymers sum the conditional bridge
+errors from arbitrarily late dyadic cuts back to $T$, costing
+at most $\sum_{L} e^{-c_\chi L^{1-\chi p_0}}<1/2$.
+Thus at least half of each terminal mass
+at $T$ lies between these targets, or use the corresponding
+calibrated paths. Ordered minors give the claimed sandwich.
+
+\paragraph{The first large positive.}
+Work first with the upper target. Compare offers from $n$
+and zero, grouping paths from $n$ by their first internal
+site above $B$, or by its absence. There are at most $J+1$
+groups. On the event of an upper gap above $z$ some group
+must beat the full offer from zero by $z-O_J(1)$ after
+centering. The two ordinary shapes differ after centering
+by $O(n T^{-\chi\nu})$ by Theorem~\ref{tails:direction}.
+Thus the group with no such site requires
+$W_0>z-O_J(B\log^2 z+n T^{-\chi\nu})$.
+
+In the other groups we can exclude a positive above $B$
+together with a negative below $-B$ in either fixed start
+cone or in the backward cone of depth $l$ at the positive.
+This costs $O(T^2 B^{-p-q})$. For a positive at which a
+reachable link from zero has either step count less than
+$4J+10$, exclude a large negative anywhere at cost
+$O_J(T^3B^{-p-q})$, counting $O_J(T)$ such sites.
+Both costs are $O(z^{1-q-c})$. For the first large site
+$(t,x)$ of the winning group, compare the prefixes alone,
+using the same continuation and omitting the site's own
+reward. The restricted prefix has the clipped upper bound.
+The other prefix has the lower bound just proved, or is
+unreachable. Thus
+\begin{equation}\label{axis:prefixloss}
+                        d_0-d_n\ge z-O_J(B\log^2 z).
+\end{equation}
+
+We may now discard the case of two or more large positives.
+For $n\ge c_0 z$ it costs $O(T^4 B^{-2q})=O(nz^{1-q-c})$.
+For $n<c_0 z$ take $c_0$ small. At each age there are at
+most $n$ unreachable columns from zero among those from $n$.
+For reachable ones \eqref{axis:prefixloss} requires
+$t-x+n\le C t(n/z)^2$. Indeed the gain is at most
+$C n/\sqrt{1-(x-n)/t}$ by the square-root bound at one
+and concavity, integrating the derivative to the endpoint.
+Thus the cost is at most
+\[
+ C(nT+T^2(n/z)^2)T^2 B^{-2q}=O(nz^{1-q-c}),
+\]
+choosing $\gamma$ small after $p,q$.
+
+\paragraph{Removing the terminal column.}
+Let $y$ be either target, $w=(y-n)/T$, and take
+$T_0=z^{1+\sigma}$, $0<\sigma\ll\chi\nu$. The through
+loss against the ordinary shape from $n$ is
+\[
+ D_n=d_n+(T-t)\psi((y-x)/(T-t))-T\psi(w)
+       \ge d_n+\psi'(w)(tw-x+n)-t\psi(w).
+\]
+For $t\le T_0$ we have $D_n=d_n+O(T_0 T^{-\chi\nu})$ by
+the mean value theorem, since both final speeds are within
+$O(T^{-\chi})$ of $v$. The same holds at zero if reachable.
+The single winning site must satisfy
+$\eta_{t,x}>z+D_n-O_J(B\log^2 z+n T^{-\chi\nu})$
+by comparison to the ordinary lower bound from zero.
+
+The cost for $t>T_0$ is $O(n z^{1-q-c})$, also for the
+infinite sum with $d_n$ instead of $D_n$. Indeed for $n<c_0z$
+we have $d_n\gtrsim t$ by the column count argument and the
+margin at one. Then $D_n\gtrsim t$ too, and the sum is
+$O(n T_0^{1-q}+(n/z)^2 T_0^{2-q})$. For $n\ge c_0z$
+take $\kappa+\kappa/\nu<\sigma$ and
+$q\kappa p_0/\nu<\sigma(q-2)$. By
+\eqref{axis:prefixloss} the speed $(x-n)/t$ must differ
+from $v$ by at least $c z^{-\kappa/\nu}$, since
+$n/t\le z^{\kappa-\sigma}$ and $|\psi'(v+h)|\le C|h|^\nu$
+near zero. Thus $d_n$ and $D_n$ are at least
+$ct z^{-\kappa p_0/\nu}$ by the tangent lower bound.
+The sum is $O(T_0^{2-q}z^{q\kappa p_0/\nu})$, as required.
+Taking $c$ small gives the upper bound in \eqref{axis:singlelaw}.
+
+For the reverse comparison take a site counted with threshold
+$z+z^{1-c}$ at $t\le T_0$ and require all other rewards in
+the $T$ box to have magnitude at most $B$. For the lower
+target all the required final links are reachable. The through
+offer from $n$ beats both the avoiding and the through offers
+from zero by $z$ with slack, by the same estimates, since the
+clipped lower bound is now available even on the axes.
+Alternatively require both successors from zero to be below
+$-z-z^{1-c}$ with all other entries bounded by $B$.
+The start at $n$ can use an unshared successor, costing
+$O(1)$ in shape. The two types of events and the different
+site choices are disjoint. The extra restriction costs a
+relative $O(T^2B^{-\rho})$, absorbable in $E$. Indeed for
+$n\ge c_0 z$ the sum through $T_0$ is $O(T_0^2 z^{-q})$,
+and for $n<c_0z$ it is $O(nz^{1-q})$ by the same column
+count through age $C z$ and the linear loss thereafter.
+Subtract the unconditional clipping and descent exceptions.
+All powers have strict slack by choosing $\gamma,\omega$
+small after $p,q$, then $\chi,\sigma,\kappa$ successively
+small, and finally $c$.
+
+When $n=1$ the unreachable site on each row is $x=t+1$.
+The other sites require $t\gtrsim z^2$ by the column count
+above and contribute $O(z^{2-2q})$ in total. Thus by
+monotonicity
+\[
+ {\cal H}(1,z)=F_-(z)^2+\frac{1}{\psi(1)}
+                  \int_z^\infty F_+(a)\,da+O(z^{-q}).
+\]
+If the moment test of Theorem~\ref{axis:conetail} holds, take
+$q\ge r+1$, $2p\ge r$ by Markov. For $r\ge3$ integration
+against $z^{r-1}dz$ on $[1,\infty)$ now proves the open-row
+implication by Tonelli. For $r<3$ use order three. Restore the initial rewards for
+the departure row. This proves the deferred assertion.
+\end{proof}
+
+\begin{corollary}\label{axis:rowprice}
+Under Proposition~\ref{axis:onebig} suppose $F_+(u)\sim c_+u^{-q}$
+and $F_-(u)\sim c_-u^{-p}$ with $c_\pm>0$. As $z\to\infty$,
+\[
+ \Prob(X^\circ(n)>z)\sim c_-^2 z^{-2p}
+   +\frac{c_+}{(q-1)\psi(1)}\,n z^{1-q}\qquad(n=o(z)).
+\]
+If $z=o(n)$, $n\le z^{1+\kappa}$ and the contact has
+$\psi(v+h)\sim h^2/(2\lambda)$ with $0<\lambda<\infty$, then
+\begin{equation}\label{axis:taillambda}
+ \Prob(X^\circ(n)>z)\sim c_-^2 z^{-2p}
+  +c_+\lambda\,\frac{q\sqrt\pi\,\Gamma(q-2)}{3\Gamma(q-1/2)}
+                           n^3 z^{-q-1}.
+\end{equation}
+At a regular label $\lambda=P''(m)$. Either formula also holds
+with the first term deleted under just the left tail bound
+if $q<2p+1$.
+
+In the setting of Theorem~\ref{axis:conetail}, so $q>5$,
+\eqref{axis:taillambda} extends to either sign, uniformly up
+to either axis for a fixed law, at raw threshold $Mz$ whenever
+\[
+        z=o(n),\qquad K=z^2/n,\qquad K/\log(2Mn)\to\infty.
+\]
+Replace $z$ on both sides by $Mz$ and take $\lambda=P''(m)$.
+For $q\le2p+1$ one can replace the negative tail equivalent by
+its upper bound and drop the first term.
+
+In particular if $F_+(u)\asymp u^{-q}$, $5<q\le6$, with
+just the left bound $p>4$, fix any $1/2<\theta<1$.
+Regularity is equivalent to
+\[
+    \Prob(X^\circ(n)>n^\theta)=O(n^{3-(q+1)\theta})
+                         \qquad(n\text{ dyadic}).
+\]
+One sign suffices.
+\end{corollary}
+\begin{proof}
+For $n=o(z)$ the reachable columns in the sum
+cost $O(n^2 z^{-q})$ by the count in
+\eqref{axis:prefixloss} and linear loss beyond $C z$.
+At ages $t\asymp z$ the $n$ unreachable columns have
+$d_n/t\to\psi(1)>0$ uniformly. Sum by integration in $t/z$,
+using $O(n z^{-q})$ per age at small ages and $O(nt^{-q})$
+at large ones.
+
+In the second regime put $s=tz/(\lambda n^2)$,
+$y=(x-n-vt)/n$. On compact sets with $s>0$ the two scaled
+losses $d_n/z,d_0/z$ tend to $y^2/(2s),(y+1)^2/(2s)$.
+Thus the positive reward sum, divided by
+$c_+\lambda n^3 z^{-q-1}$, gives the integral
+\[
+ \int_0^\infty\int_{s-1/2}^\infty
+        (1+y^2/(2s))^{-q}\,dy\,ds
+ =\frac13\int_{\R}(1+4u^2)(1+u^2)^{1/2-q}du
+ =\frac{q\sqrt\pi\,\Gamma(q-2)}{3\Gamma(q-1/2)} .
+\]
+Use $y=u\sqrt{2s}$ and integrate first in $\sqrt{2s}$.
+For domination use $\psi(v+h)\ge c h^2$ globally on the
+speed interval. At large $s$ the difference test requires
+$|y|\gtrsim s$ since $|\psi'(v+h)|\lesssim|h|$ near zero
+by convexity. Thus the sum at fixed $s$ including spatial
+mesh is $O(1/n+\sqrt s)$ for $s\le1$ and $O(s^{1-q})$
+for large $s$. The two small threshold shifts give the
+same limit.
+
+For the test use Corollary~\ref{axis:sharpopen} in the
+regular case. Conversely use \eqref{tails:signedgap} with
+$\epsilon=(q-5)(1-\theta)$.
+
+\paragraph{The full intermediate range at regular labels.}
+Set $B=M^{2-q}n^3 z^{-q-1}$ and $\Lambda=M^3P''(m)\asymp1$.
+Use units
+$\Lambda M^2 n^2/z,n,Mz$ for layers, moving space and score.
+At duration $s>0$ and moving displacement $y$ the tangent
+loss in these units is $y^2/(2s)+o(1)$ uniformly on compacts.
+Indeed the change of tilt is $O(Mz/n)=o(M)$, using continuity
+and the two axis equivalents of Theorem~\ref{thm:fine-axis}.
+On every prescribed such link the centered random score
+differs from this negative loss by $o_{\Prob}(1)$, by
+\eqref{axis:powerupper}--\eqref{axis:powerlower} on the chord
+or the fixed-unit limit since $K\to\infty$.
+
+Compare both starts to common targets at duration $A^3$ and
+moving coordinates $Y=\pm C A^2$ for fixed large $A$.
+As for \eqref{axis:rowpower}, use $k\asymp K,h\asymp A n/z$.
+The cost of failure of the two bounds by the target gaps,
+including the $\log 2$ allowance in raw units, is
+\[
+ O(e^{-cK}+A^{5-q}B+A^{-2p}(Mz)^{-2p}).
+\]
+Recall that $k,h$ use time units $\lceil M^2\rceil$ and take
+$C$ large. The ordinary shape gaps are $O(1/A)$ in score units.
+
+Here is a detail when the negative term matters. For a fixed
+open link add back the smaller first loss $W_i$ and the
+analogous last loss on the two predecessors. The lower bound
+\eqref{axis:powerlower} then has polynomial error $O((ML)^{-3p})$.
+Indeed require five successful chains and at least half of
+the middle paths on each connector to succeed. Increase
+$J,N$ there with $J-4>3p$ and $(J/2)(p-2)>3p$. Independence gives the same arbitrary
+power for failed counts in addition to the exponential errors.
+Among the boundedly many sites in all short end cones exclude
+three losses above $c_N ML$. Discard chains with such losses
+next to their stations, using separation of the stations.
+At the original ends at most two columns are inaccessible at
+depth $J+1$ after paying the first or last loss as in the
+proof of Proposition~\ref{axis:onebig}. This leaves a usable
+middle path at each connector. For the upper comparison use
+two targets on the right two columns apart, both beyond the
+confinement interval. Except at cost $O_\epsilon((Mz)^{-4p})$
+one has last loss below $\epsilon Mz$ by independence.
+
+Fix small $\epsilon>0$ and take $A$ sufficiently large after it.
+Besides $W_0>(1-4\epsilon)Mz$, a gap above threshold requires
+an open link from $n$ exceeding its shape by $\epsilon Mz$
+to one of these two targets, up to the errors above and
+$o(B+(Mz)^{-2p})$. Indeed use the corrected lower bound
+at zero with loss allowance $\epsilon Mz$. For both estimates
+take $k=c_{\epsilon,A}K$ rounded up, $h$ determined by duration,
+with the constant small. In the proof of \eqref{axis:powerupper}
+such an excess requires a positive site above $c'_{\epsilon,A}Mz$
+in a bounded moving window, allowing an arbitrarily small
+multiple of $B$ in probability. In fact the bins $m'/k>R$
+there cost $O_{\epsilon,A}(B R^{1-q})$ and the others have
+bounded diameter in the present units. The expected number
+in the window is $O_{\epsilon,A,R}(B)$. Discard small time
+neighborhoods of the ends at arbitrarily small further cost
+in multiples of $B$.
+
+Condition on each such large value separately. The remaining
+array has its ordinary law. With probability tending to one
+the original value in an independent filling of that site
+is smaller, and all prescribed link errors in the comparison
+are $o_{\Prob}(1)$ in score units. This is uniform by compactness.
+Thus the new score is the larger of the ordinary score and
+the through offer, up to $o_{\Prob}(1)$, also for polymers.
+At a site of coordinates $(s,y)$ measured from start $n$,
+with reward $u$ in score units, the two through offers are
+\[
+ u-\frac{y^2}{2s}-\frac{(Y-1-y)^2}{2(A^3-s)},\qquad
+ u-\frac{(1+y)^2}{2s}-\frac{(Y-1-y)^2}{2(A^3-s)}
+\]
+from $n$ and zero respectively. Their common last cost
+cancels in the difference. For an upper bound we therefore
+need $y>s-1/2-o(1)$ and
+\[
+ u\ge 1+\frac{y^2}{2s}
+       +\frac{(Y-1-y)^2}{2(A^3-s)}-\frac{Y^2}{2A^3}-o(1).
+\]
+Both choices of right target give the same limiting test.
+Conversely on any fixed compact with $s>0$ the strict tests
+at the left target suffice with a vanishing slack, since
+the ordinary shape gap there is below one. Count sites once,
+subtracting pair intersections of total order $O(B^2)$
+on each fixed window. The negative event
+$W_0>(1+\epsilon)Mz$ gives a separate lower contribution
+with conditional probability tending to one, by the distinct
+successor and the row bound as in Corollary~\ref{axis:sharpopen}.
+Its intersection with positive tests away from the ends is
+negligible by independence of the tested rewards.
+
+Dividing the site sum by $c_+\Lambda M^{2-q}n^3 z^{-q-1}$
+gives the integral above as $A\to\infty$. First take Riemann
+sums at fixed $\epsilon,A,R$ and fixed end exclusions. Then
+remove the exclusions and send $R\to\infty$ before increasing
+$A$. For the upper bound extend the integral
+to all $0<s<A^3$. The threshold there is bounded below by
+$c(1+y^2/s)$ on $y\ge s-1/2$, since its last two terms together
+are at least $-C(1+|y|)/A$ by a tangent at $Y/A^3$.
+Thus the same integrable majorant works. For the lower bound
+exhaust by compacts. The confinement error vanishes in relative
+units as $A\to\infty$ since $q>5$. Send $\epsilon$ to zero.
+Reflection proves the other sign. For $q\le2p+1$ the error
+$(Mz)^{-2p}$ is $o(B)$ directly.
 \end{proof}
 
 \subsection{One comparison for deviations in all four models}
