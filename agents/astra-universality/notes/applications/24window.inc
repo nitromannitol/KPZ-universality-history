@@ -6,7 +6,7 @@ We apply the growth argument of Section L9.3 of \citet{U} to the measures here. 
 
 At the first passing fine report with sufficient width, the ratio $b_i/a_i$ is bounded by
 \begin{equation*}
- C B^2\#c\, A_i\leq n^{4\zeta}=L_*
+ C B^2\#c\, A_i\leq n^{4\zeta}=L_*\,,
 \end{equation*}
 for large $n$ by \eqref{uareas}, \eqref{uself} and $\lambda_i\geq 1/A_i$. Here $B$ is again the cap. Retain the weighted samples reaching this stopping level. The loss in each experiment is $O(n^{-\eta_f})$ with $\eta_f>0$ possibly depending on $\zeta$, including exclusions. Thus on each principal report the retained measure is dominated by $L_*$ times ordinary probability. In fact the ancestor maps are the same in both experiments. Pull a principal event back to each fine report intersected with first success there, apply the bound and sum over these disjoint ordinary events, as at (M14.3). In particular there is no hidden singular part on reports of ordinary density zero.
 
@@ -49,7 +49,7 @@ Choose $\zeta$ small enough that
 \end{equation*}
 then $p>1$ close enough to one that $4\zeta(p-1)<\min(\eta_f,\delta/2)/2$. Finally $Q\leq C_\xi n^\xi$ for every $\xi>0$ by Corollary~\ref{umarkmass}. Take $\xi$ smaller than half the remaining saving. By independence and Jensen we have
 \begin{equation*}
- \E\big|M_0^1-\E M_0^2\big|\leq C n^{-c'}
+ \E\big|M_0^1-\E M_0^2\big|\leq C n^{-c'}\,,
 \end{equation*}
 for some $c'>0$. Replacing $\E M_0^2$ by the full mass for that sign costs $O(n^{-\eta_f})$.
 

@@ -36,7 +36,7 @@ The first part is summable after multiplication by $C4^{j'/p}$. The second part 
 \step{Independent strips}
 For $1\leq z\leq N^\eta$ put $R=K\sqrt b z^{3/4}$ with $K$ a sufficiently large fixed constant. Then $R\leq C N^{9\eta/4}=o(\rho a_h)$ uniformly, so the labels $\nu=\mu\pm u$, $u=\delta R/a_h$, satisfy $\rho(\nu)\geq\rho/2$ for small fixed $\delta>0$. In \eqref{uforce} take the sign of $j-i-v_\mu k$. Beyond radius $Rw_h$ the deterministic part is at most
 \begin{equation*}
- -u|j-i-v_\mu k|+C h u^2\leq -3u |j-i-v_\mu k|/4
+ -u|j-i-v_\mu k|+C h u^2\leq -3u |j-i-v_\mu k|/4\,,
 \end{equation*}
 on choosing $\delta$ small. For the shell between radii $2^l Rw_h$ and $2^{l+1}Rw_h$ apply \eqref{upar} with $D_0=C'2^l R$, since $k|v_\nu-v_\mu|\leq C u h\leq C Rw_h$. Use shells only through the cutoff \eqref{polycut}, increasing it by two stations to allow rounding. By the sum in the proof of Lemma~\ref{chartime}, the total error probability for exclusion of a calibrated visit beyond radius $Rw_h$ is at most $C_p z^{-9p/8}$. In this range of $z$ all rapid errors can be absorbed into this bound.
 

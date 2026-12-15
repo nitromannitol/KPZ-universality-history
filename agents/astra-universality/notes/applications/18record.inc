@@ -1,6 +1,6 @@
 \subsection{Loss and slope estimates at selected heights}
 
-Use the records of M8.3. At a height $H$, put $A=A_H$ and $W=w_H$. For fixed $0<\alpha\leq1/8$ and $C_0\geq1$, $H$ is a \emph{record} if
+Use the records of M8.3. At a height $H$, put $A=A_H$ and $W=w_H$. For fixed $0<\alpha\leq1/8$ and $C_0\geq1$, $H$ is a \textbf{record} if
 \begin{equation}\label{urecord}
  A_h\leq C_0 A(w_h/W)^\alpha\qquad(2\leq h\leq H)\,.
 \end{equation}
@@ -11,17 +11,16 @@ At sufficiently large records with $B$ admissible at $H$, uniformly at a fixed l
  d_H&\geq c A\,,\label{udlarge}\\
  \PP\{\max_{i\in I} U_i^H\leq -F A\}&\geq c_{R,F}>0
        &&(\# I\leq R W,\ I\text{ an interval})\,,\label{ulossprob}\\
- H\psi_d(x)\leq D A\quad&\Longrightarrow\quad |f'(x)-d|\leq C_D A/W\,.
- \label{urecslope}
+ H\psi_d(x)\leq D A\quad&\Longrightarrow\quad |f'(x)-d|\leq C_D A/W\,.\label{urecslope}
 \end{align}
-Here $F,R,D$ are any fixed positive constants.
+Here $F,R,D$ are arbitrary fixed positive constants.
 \end{lemma}
 
 \begin{proof}
 For very early heights the record condition is automatic, since for $2\leq h\leq H^{1/100}$,
 \begin{equation}\label{utrivial}
  A_h/w_h^\alpha\leq C B H^{1/100}
-        =o(A/W^\alpha)
+        =o(A/W^\alpha)\,,
 \end{equation}
 by \eqref{uaexp} and $W\geq c H^{1/3}$. Thus changing a record height by a bounded factor retains a record with a bounded change of constant, using \eqref{uratio} on the other heights. The same holds for label changes $\leq c A/W$ at $H$ by (M8.2) at all polynomially related earlier heights.
 
@@ -35,7 +34,7 @@ The calculation in M8.3 then gives $c_K W\leq w_m\leq C W/K$ and $A_m\geq c(w_m/
 
 For \eqref{urecslope} we may assume $D\geq1$. Use (M8.11)--(M8.12) with $e=(d+f'(x))/2$. In choosing the last dyadic height $h$ with $|e-d|\leq c_1\Delta_h(d)$ the cited proof can start at the first dyadic height at least $H^{\gamma/4}$. Indeed by coercivity $x$ is bounded, and
 \begin{equation*}
- |e-d|\leq C_D (A/H)^\gamma\leq C_D' H^{-\gamma/3}
+ |e-d|\leq C_D (A/H)^\gamma\leq C_D' H^{-\gamma/3}\,,
 \end{equation*}
 by \eqref{gdef} at $x$ and a contact, whereas $\Delta_h\geq c/h$ by \eqref{uwidth} there. The cap is thus admissible at all needed heights. The comparison of scales at $d,e$ uses (M8.2) and \eqref{uaexp}, increasing $\beta<1$ to apply to both labels with these admissibility constants. The argument by the tangent at $x$ gives, when $L'=|e-d|W/A\geq1$,
 \begin{equation*}

@@ -20,7 +20,7 @@ The law of $X_t$ is independent of $t$. It has stationary increments of mean zer
 \end{equation}
 For every $C_0<\infty$, if $U_h$ is continuous and pinned with
 \begin{equation}\label{Ucost}
- \E\|U_h\|_{[R]}\leq C_0\sqrt R\qquad(R\geq1)
+ \E\|U_h\|_{[R]}\leq C_0\sqrt R\qquad(R\geq1)\,,
 \end{equation}
 then $\pin V_{t,h}U_h-X_t\to0$ in probability locally uniformly as $h\to\infty$, uniformly in all couplings of $U_h$ and $K$ subject to \eqref{Ucost}.
 \end{proposition}
@@ -31,7 +31,7 @@ This argument concerns possible limits before knowing their law. For the directe
 Fix $t$ and write $g_h(w)=\E K_{t-h,t}(0,w)$. By spatial stationarity and the order inequality, $2g_h(w)\geq g_h(w-d)+g_h(w+d)$ for $d>0$. The function is continuous by Lemma~\ref{legs} and is therefore concave. For $h\geq1$, set $L=h^{5/6}$. On $[-3L,3L]$, \eqref{one} bounds $|g_h|$ by $C h^{2/3}$. Comparison to secants ending at $\pm 3L$ shows that $g_h$ is $C h^{-1/6}$-Lipschitz on $[-2L,2L]$. Consequently the nonnegative variable
 \begin{equation*}
  Z_h=Q_{t,h}^{L}(1)-Q_{t,h}^{L}(-1)
-       -Q_{t,h}^{-L}(1)+Q_{t,h}^{-L}(-1)
+       -Q_{t,h}^{-L}(1)+Q_{t,h}^{-L}(-1)\,,
 \end{equation*}
 has expectation at most $C h^{-1/6}$.
 

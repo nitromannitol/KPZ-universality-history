@@ -14,7 +14,7 @@ For an ordinary walk losing at most $u$ against the optimum at its terminal, the
 \begin{proof}
 We follow the argument for affine launch in Section F13.2. In \eqref{ufmod} take $\eta$ small. Use horizontal trials at $k<n^\eta$. At $s<n^{\eta/8}$ use the vertical trial and \eqref{upricecone} to bound $|H_s(x)-ex|$ by $C(B+1)(s+n^{\eta/8})$ with rapid error. In the remaining ranges choose a dyadic height $U$ with $w_U\asymp k$ as in Lemma~\ref{upropagate}. If $s\leq U n^\beta$ for small fixed $\beta>0$, then
 \begin{equation*}
- |H_s(x)-ex+s b(d)|\leq C n^{\eta/2} A_s
+ |H_s(x)-ex+s b(d)|\leq C n^{\eta/2} A_s\,,
 \end{equation*}
 with rapid error by \eqref{udiam} from the terminal and an open trial of displacement $j_s$ with \eqref{ulow}. The same holds at $x+k$. Use $A_s\leq C n^{\beta/2}\sqrt k$ by \eqref{uratio} and \eqref{uallvar}.
 

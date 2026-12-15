@@ -12,20 +12,20 @@ If \eqref{straighttest} holds for the family and the norm gradients are uniforml
 
 \subsection{A coupling and a formula for the variance}
 
-Keep the set-up of Section~\ref{sec:contacts}, using $L=\lceil k^b\rceil$ with $b$ fixed sufficiently large. In the \emph{horizontally infinite} closed strip let $Q_i=-\hat h_i^{d,L}$ be the minimum from $(i,0)$ with just the terminal charge, and put
+Keep the set-up of Section~\ref{sec:contacts}, using $L=\lceil k^b\rceil$ with $b$ fixed sufficiently large. In the horizontally infinite closed strip let $Q_i=-\hat h_i^{d,L}$ be the minimum from $(i,0)$ with just the terminal charge, and put
 \begin{equation*}
  X_j=Q_0-Q_j-dj\,.
 \end{equation*}
-Then $\E X_j=0$ by horizontal translation, and $|X_j|\leq C B j$ for $j\geq1$ by the horizontal path. By \eqref{uapprox} and \eqref{utrim}, for any fixed $q\geq2$ and sufficiently large $b$,
+Then $\E X_j=0$ by horizontal translation, and $|X_j|\leq C B j$ for $j\geq1$ by the horizontal path. By \eqref{uapprox} and \eqref{utrim}, for each fixed $q\geq2$ and sufficiently large $b$,
 \begin{equation}\label{xapprox}
  \left\|\max_{1\leq j\leq 2k}|X_j-Z^{B,d}(j)|\right\|_q
        \leq C_q B\log(2+k)\,.
 \end{equation}
 In this section take $q$ large enough that $q(1-\beta_0)>100$. Then for $k^{1/4}\leq j\leq k$ and $0\leq m\leq j$,
 \begin{equation*}
- \PP\{|X_{j+m}|\geq\kappa j/2\}\leq C k^{-20}
+ \PP\{|X_{j+m}|\geq\kappa j/2\}\leq C k^{-20}\,,
 \end{equation*}
-by \eqref{ubeta} at $2j$, with the enlarged admissibility constants there. The joint minimum in the infinite strip is $Q_0-(X_j-s)_+$. Integrate this formula at separations $j,j+m$ over $[-\kappa j,\kappa j]$ and subtract. The positive-part integral for a value $X$ inside the interval is $(X+\kappa j)^2/2$. The tail bound and deterministic bounds on $X$ allow use of this expression in expectation up to $O(k^{-10})$ for both separations. By localization of individual minima as in Lemma~\ref{loccontact}, we may use the \emph{finite} rectangle minima on the left in the following identity,
+by \eqref{ubeta} at $2j$, with the enlarged admissibility constants there. The joint minimum in the infinite strip is $Q_0-(X_j-s)_+$. Integrate this formula at separations $j,j+m$ over $[-\kappa j,\kappa j]$ and subtract. The positive-part integral for a value $X$ inside the interval is $(X+\kappa j)^2/2$. The tail bound and deterministic bounds on $X$ allow use of this expression in expectation up to $O(k^{-10})$ for both separations. By localization of individual minima as in Lemma~\ref{loccontact}, we may use the finite rectangle minima on the left in the following identity,
 \begin{equation}\label{varlag}
  \int_{-\kappa j}^{\kappa j}\E[U_j(s)-U_{j+m}(s)]\dd s
      =\tfrac12\big(\E X_{j+m}^2-\E X_j^2\big)+O(k^{-10})\,.
@@ -42,12 +42,12 @@ This constructs an array with the original product law at each fixed lag. In fac
 
 
 \step{Translating a route}
-For a route entirely of one strict color with price at most $U+1$, move the whole route by $m e_1$ for blue and leave it fixed for red. All sites are available on the localization event, and the change in starting price cancels that in terminal charge. If the old prices of the traversed edges are provisionally kept, we obtain exactly the old route price. The new costs equal the provisional ones except possibly at collisions. At any collision on such a route, the traversal start $p$ in the old array is in $\mathcal C_{|m|+2}$. Indeed the other use must have the opposite color, and a settled site of that color lies within one step of $p+m e_1$ if the route is blue, or of $p-m e_1$ if red. This also proves the assertion for each retained edge if part of a route is replaced and the new part is priced at actual costs.
+For a route entirely of one strict color with price at most $U+1$, move the whole route by $m e_1$ for blue and leave it fixed for red. All sites are available on the localization event, and the change in starting price cancels that in terminal charge. If the old prices of the traversed edges are provisionally kept, we obtain exactly the old route price. The new costs equal the provisional ones except possibly at collisions. At each collision on such a route, the traversal start $p$ in the old array is in $\mathcal C_{|m|+2}$. Indeed the other use must have the opposite color, and a settled site of that color lies within one step of $p+m e_1$ if the route is blue, or of $p-m e_1$ if red. This also proves the assertion for each retained edge if part of a route is replaced and the new part is priced at actual costs.
 
 \begin{lemma}\label{ucollision}
 A collision on a translated route as above can be charged for a repair at a cost with the following properties.
 \begin{enumerate}
-\item For $|m|=1$ the integrated expected sum of charges is bounded by a constant, for any one such route of bounded edge multiplicity, even if selected using both arrays.
+\item For $|m|=1$ the integrated expected sum of charges is bounded by a constant, for each such route of bounded edge multiplicity, even if selected using both arrays.
 \item For fixed positive $m$ suppose all collisions are confined to contacts at which a local test at some dyadic scale $r\geq c m$ fails, outside an exceptional event of integrated probability $O(k^{-M})$ for sufficiently large $M$. Suppose the tests at a site obey Corollary~\ref{ubad} with fixed constants and a polynomially bounded range, and the first scale is comparable to $m$. Then the integrated expected charge is $o_m(1)$ in the limit superior as $k\to\infty$, uniformly in the other parameters.
 \end{enumerate}
 In both cases one may repair just the retained edges of such a route if other edges are at their actual new costs. The repaired price is at most the provisionally computed price plus the charges. We allow errors of integrated expectation $o_k(1)$, taking the old and new joint minima on the exceptional events.
@@ -65,16 +65,16 @@ Use the bands from Lemma~\ref{uerase}, including the clipping at the terminal si
 
 
 \step{Payment}
-Take the first successful radius and charge $C r^2$. The last test alone makes total failure at any of the polynomially many sites rapidly unlikely. Keep provisional costs on the colliding occurrences still to be repaired and actual costs everywhere else. Pick one remaining occurrence. The current walk starts outside its square since the top is far by Lemma~\ref{loccontact}. There is a visit to the separating set before this occurrence. Replace between visits surrounding the occurrence by a path on the set at its actual costs. If there is no later visit, end instead at a terminal vertex of the set. This is possible since then the current terminal is within $2r$ of the center. The increase of terminal charge is $O(r)$. All removed costs are nonnegative, so the price increase is bounded by the stated charge. Each operation reduces the number of remaining occurrences and creates none, even if part of an earlier repair disappears.
+Take the first successful radius and charge $C r^2$. The last test alone makes the probability of a failure somewhere on the polynomial list a rapid error. Keep provisional costs on the colliding occurrences still to be repaired and actual costs everywhere else. Pick one remaining occurrence. The current walk starts outside its square since the top is far by Lemma~\ref{loccontact}. There is a visit to the separating set before this occurrence. Replace between visits surrounding the occurrence by a path on the set at its actual costs. If there is no later visit, end instead at a terminal vertex of the set. This is possible since then the current terminal is within $2r$ of the center. The increase of terminal charge is $O(r)$. All removed costs are nonnegative, so the price increase is bounded by the stated charge. Each operation reduces the number of remaining occurrences and creates none, even if part of an earlier repair disappears.
 
 \step{Expectation}
-For the unit shift the first-radius charge is covered by Proposition~\ref{ucount} at allowance three and the multiplicity bound. For any shift the expected payments at later radii use failure at the preceding radius. By Corollary~\ref{ubad} with $a=0$ their sum after integration is at most
+For the unit shift the first-radius charge is covered by Proposition~\ref{ucount} at allowance three and the multiplicity bound. For every shift the expected payments at later radii use failure at the preceding radius. By Corollary~\ref{ubad} with $a=0$ their sum after integration is at most
 \begin{equation*}
- C\sum_{i\geq1}(2^i r_0)^2 e^{-c 2^i r_0}
+ C\sum_{i\geq1}(2^i r_0)^2 e^{-c 2^i r_0}\,,
 \end{equation*}
 up to rapid error. This is uniformly bounded and tends to zero as $m\to\infty$. Under the hypothesis in part 2, the first-radius charge is at most $C r_0^2$ per collision. By Corollary~\ref{ubad} its integrated expectation is bounded by a constant times
 \begin{equation*}
- m^2\sum_{r\geq c m}\exp(-c' r/(\log r)^a)
+ m^2\sum_{r\geq c m}\exp(-c' r/(\log r)^a)\,,
 \end{equation*}
 up to $o_k(1)$, which suffices. On the exceptional events the absolute values of the two minima are at most $C B L^2$ by the linear charge and vertical trials. Take $M>2b+3$ in part 2. All the expectation bounds count every possible contact. They do not condition the reserves on a particular repair or choice of route.
 \end{proof}

@@ -7,7 +7,7 @@ We check the estimates of Section F13.1 of \citet{U} with the uniform bounds est
 
 Simultaneously for walks in the box, a subwalk of nonpositive height gain and diameter $l$ satisfies
 \begin{equation}\label{uback}
- R\leq C\log^2(2+n)-cl
+ R\leq C\log^2(2+n)-cl\,,
 \end{equation}
 with rapid error. One may use length for simple paths. Indeed the cone test before \eqref{hittransfer} works with threshold $\log^2(2+n)$ by \eqref{lowuniform}. Take also a small fraction of the lower bound on cost from \eqref{longcheap}, applied after loop erasure between extreme visits. In particular the sum of scores discarded in extracting open crossings through $m$ slabs is at most $C m\log^2(2+n)$ minus $c$ times the sum of the diameters of the omitted portions.
 
@@ -39,7 +39,7 @@ Require the multiplier in \eqref{upiece} on each slice to be at most $C(1+\log L
 Write $g_i$ for the maximum in block units inside tube $i$ with both endpoints in $J$, using only that tube on $J$ and allowing arbitrary ordered endpoint levels and walks. Then $g_i\geq F_1$ in the successful new draw. For portions with endpoints in $J$ visiting the core and of moving diameter $d'\geq1/16$ in block units, the normalized score is at most
 \begin{equation*}
  C_{F_1}(1+\log L+\log(2+d'))^{P'}
-      -c\,\frac{A_h w}{A' w_h}d'+o(1)\leq -F_1
+      -c\,\frac{A_h w}{A' w_h}d'+o(1)\leq -F_1\,,
 \end{equation*}
 for $L$ sufficiently large and then $T$ large. Here we need only portions of walks with the return bound $W^{3/4}$. For rising endpoints extract open crossings at the intervening slice cuts and include the two partial slices. The total lost diameter is $O_L(W^{3/4})=o(w_h)$, including excursions outside $J$. Apply the slice bounds and \eqref{uback}. The positive coefficient uses $k A_h/A'\leq C_{F_1}$, and the negative one grows at least as $cL^{\kappa/2}$ by \eqref{upower}. For equal endpoint levels \eqref{uback} suffices. The global tests for returns and \eqref{uback} on the new array can be imposed with $o(1)$ integrated error at fixed $m,L$ over the bounded list of relevant bin choices. For each choice an unconditioned fresh draw has the original product law.
 

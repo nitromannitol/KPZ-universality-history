@@ -2,12 +2,12 @@
 \subsection{Returns to a row}
 We say an estimate holds with \textbf{rapid error} if for every $D_0>0$ it holds outside a set of probability at most $C_{D_0}N^{-D_0}$ for all sufficiently large $N$. This permits polynomially many applications. We use jointly only a finite or prescribed polynomial number of labels, with a common environment unless stated otherwise. As in Section~\ref{sec:rows}, conditional distributions give these couplings.
 
-By applying \eqref{udom} in both orders, the absolute potential difference across one edge is at most the cost of the edge. Write $M_0=(\log N)^{C_0}$. On one row and for any fixed origin $i$, put $Z(k)=H_s^m(i+k)-H_s^m(i)-mk$. For $l$ in a polynomial range we have
+By applying \eqref{udom} in both orders, the absolute potential difference across one edge is at most the cost of the edge. Write $M_0=(\log N)^{C_0}$. On one row and for each fixed origin $i$, put $Z(k)=H_s^m(i+k)-H_s^m(i)-mk$. For $l$ in a polynomial range we have
 \begin{equation}\label{umax}
  \left\|\max_{|k|\leq l}|Z(k)|\right\|_p\leq C_p\sqrt l
  \quad(p\geq1)\,,\qquad
  \sup_{|k|\geq l}\frac{|Z(k)|}{|k|}\leq c_0
- \quad\text{with rapid error}
+ \quad\text{with rapid error}\,,
 \end{equation}
 for each fixed $c_0>0$. For the first bound take $p\geq4$ and round dyadic subdivisions as in the proof of \eqref{par}. Stop at spacing comparable to $l^{1/4}$. The initial and parent links use \eqref{momrow}, and the omitted variation is at most $C(M_0+1)l^{1/4}$ by the deterministic bound.
 
@@ -45,7 +45,7 @@ Every calibrated path from $U$ has $L_m=0$ along its prefixes. Thus it can retur
 \caption{The dashed prefix of a calibrated path ends one step above its last visit to the initial row. The orange replacement makes an open crossing to the same terminal.}\label{fig:urepair}
 \end{figure}
 
-There is also a polynomial bound on the possible stations of a calibrated path on every row $s+k$ with $0\leq k\leq h$. In a frame of any bounded velocity $v$, we have with rapid error
+There is also a polynomial bound on the possible stations of a calibrated path on every row $s+k$ with $0\leq k\leq h$. In the moving frame for each bounded velocity $v$, we have with rapid error
 \begin{equation}\label{polycut}
  L_m(U,(j,s+k))\leq -c |j-i-\lfloor vk\rfloor|
  \quad\text{if } |j-i-\lfloor vk\rfloor|\geq N^{B+2}\,.

@@ -34,7 +34,7 @@ For paths now close but disjoint on the prescribed interval, extract the two lis
 \step{Changes on separated slabs}
 Take a dyadic height $h$ with
 \begin{equation*}
- c_6\leq|\lambda| A_h\leq c_7
+ c_6\leq|\lambda| A_h\leq c_7\,,
 \end{equation*}
 for fixed small $c_7$ and smaller $c_6$ from the bounded dyadic ratios. When $|\lambda|A$ is sufficiently large, take the first crossing of the lower threshold starting at a dyadic height of order $n^{\epsilon/2}$. There $|\lambda|A_h=o(1)$ by $A_h\leq C\sqrt h$, so the chosen $h\geq c n^\epsilon$. Write $R=T/h$. It is enough to consider $R\geq C D^{P'}$, since $|\lambda|A\leq C\sqrt R$.
 
@@ -46,7 +46,7 @@ where $\{j\}$ refers to position $j$ in the selected list.
 
 For the $O(m_0)$ arrays involved, conditional on the positions each marginal is product. Thus the list bound \eqref{ulists} for a selected winner on the full run of $\lfloor R\rfloor$ slabs gives at most $C R^{1-d}$ positions with changes above $R^d$ in absolute value. Its lower score test follows from the subwalk bound and $A/A_h\leq C\sqrt R$. Counting also the intervening returns, this costs $O(m_0^2 R^{-d})$ in sampled errors, besides errors smaller than every power of $R^{-1}$. Here use a fixed selection rule in each full array, so its conditional distribution is independent of the sampled indices. Between the first bottom and last top visits at each chosen position replace the path by an open crossing in the other array. By \eqref{uvisit} with $\nu<\epsilon/10$ the station changes at the trims are $o(w_h)$, and by \eqref{uback} their scores are at most $o(A_h)$ from above. The endpoints of the full winner have bounded speed since $D W/T$ is bounded. Uniformly on these positions the loss is at most
 \begin{equation*}
- C R^{d(P_1+1)} A_h
+ C R^{d(P_1+1)} A_h\,,
 \end{equation*}
 except on arbitrarily small inverse powers of $R$, by \eqref{uallends} on the polynomially many relevant $w_h$ cells in $R$. Use order high enough after fixing $d$. No estimate at a scale below a power of $n$ is used. The replacements are disjoint and preserve the middle halves of the gaps by \eqref{uvisit}. Apply the cost comparison in both directions with the original array. Thus the modified winners are within $A R^{-d_0}$ of $X$ by \eqref{usmall}, including the factor $2m_0$.
 

@@ -33,7 +33,7 @@ Choose a sign and use nonnegative weights $(\pm W_p)_+$ for that sign. For an or
 Use all coarsest cells touching
 \begin{equation*}
  |x|\leq C_0\mathcal T\,,\qquad
- 2c_* n\leq s\leq\mathcal T^{1/2}
+ 2c_* n\leq s\leq\mathcal T^{1/2}\,,
 \end{equation*}
 in station and depth. The largest cell size will be $o(n)$ in both variables. For $c_*$ small and $C_0,b_1$ large the flag probability and omitted absolute marked mass are $O(n^{-10})$. Indeed use Corollary~\ref{umarkmass} with fixed $\theta=1/2$ and $\mathcal T$ as size for the large-depth exclusion. Its exponents are fixed before increasing $b_1$, since admissibility at $N$ implies admissibility at $\mathcal T$ with the same upper bound on the cap. Thus $n^2\leq\mathcal T^c$ and $\mathcal T^{-c}\leq n^{-12}$ there for large enough $b_1$. The bound at shallow depths after that corollary also excludes leaf terms. Use the localization and remote moment bound of Proposition~\ref{uidentity} for the station restriction. For the list of cells and their options all sites are in a deterministic polynomial box and the possible depths are in $[c_*n,n^{K_1}]$ with $K_1=2b_1-4$ and $\mathcal T\geq4n^{K_1}$ for large $n$. Thus Lemma~\ref{ufork} applies.
 
@@ -42,7 +42,7 @@ Choose $0<a<a'<\min(3a/2,\gamma_1/2)$ in the range of Lemma~\ref{ufork}. Use dya
 
 Use exactly the partitions of M16.1. For clarity, let $h_i=T_i/8$, take $\epsilon_x$ an inverse power of two at most $1/64$ and $d_i=\epsilon_x2^{\lfloor\log_2 W_i\rfloor}$. Round $\rho$ to a nearest multiple $v_n$ of $2/h_J$ for both lists. Partition absolute time $t$ and $x-v_nt$ into half-open intervals at multiples of $h_i$ and $d_i$, respectively. Use the midpoint of the resulting cell with the station rounded, and then the true velocity in $X$. We have
 \begin{equation*}
- |v_n-\rho|T_i/W_i\leq C n^{a'/2-a}=o(1)
+ |v_n-\rho|T_i/W_i\leq C n^{a'/2-a}=o(1)\,,
 \end{equation*}
 by \eqref{upower}, also on the fine list. Thus the cells have both required inclusions about \eqref{uin}. The spacings divide the preceding ones and principal midpoints are integral, so translation aligning two principal cells at a given level aligns all their principal descendants. Use masks with fixed $D$ on each list. They nest by the factor eight and the vanishing ratios across lists. After a fixed lag $l$ within either list the descendant masks are in $H^-$ with room for all fixed lattice margins, by taking $l$ large after fixing $D$. The fine levels have at most $C n^{2\zeta}$ centers per cell and $A_i\leq C n^\zeta$. The tie and auxiliary coordinates have the same nesting, keeping absent edge data as well.
 
@@ -78,7 +78,7 @@ Now use the independent groups in M16.2. For a fixed candidate take the open pie
 These are precisely the tests in the reassembly of M16.2. For the upper bound split at successive first visits to cuts and retain the open portions. Each discarded return uses the nonpositive bound, at most $O(\log n)$ times. All logarithm coefficients are summable in $j$ and every endpoint has modulus at most that at the prescribed end plus the sum of diameters. Absorb the logarithm of one plus this sum by half the diameter charges and a constant, and use $\log^3 n/A=o(1)$. For a lower trial reserve a piece of length at least $2^{-J_0} T_i$ for joining two trials constructed towards it from opposite ends. Such a piece exists for large $J_0$, since the pieces with $j>J_0+2$ have total length $O(2^{-J_0}T_i)$ and there are $O(1+J_0)$ others. On long pieces keep the moving position up to rounding, on short pieces take the test just proved. The total changes in position off the reserved piece are at most
 \begin{equation*}
  C(1+J_0)(W_i^{-1}+2^{-\theta_1J_0})
-  +C\sum_{j>J_0+2} 2^{-\theta_1(j-2)}<1/2
+  +C\sum_{j>J_0+2} 2^{-\theta_1(j-2)}<1/2\,,
 \end{equation*}
 for large $J_0$ and then large $n$. The total lower loss is bounded by the same summability with a fixed allowance per long piece.
 

@@ -3,7 +3,7 @@
 
 Take $h=T/8$ and $I=[-h,h]$. Use a cell $c$ containing the region
 \begin{equation}\label{uin}
- |t|<h/3\,,\qquad |X|<\epsilon_x/8
+ |t|<h/3\,,\qquad |X|<\epsilon_x/8\,,
 \end{equation}
 and contained in $|t|\leq h/2$, $|X|\leq\epsilon_x$ with $0<\epsilon_x\leq1/64$. A history specifies this cell and the data outside a set of fresh addresses, the mask. These are the ordinary edges with both ends in $|X|\leq D$, $|t|\leq2T$, including the auxiliary and tie data indexed there. The common graph uses both endpoints in $|X|\leq D-1$ and the same time range. We use the corresponding graph also for a marked option with center in $c$. Translations identify the masks, the cells and their partitions into children. Use also the hidden rectangle and its enlargement
 \begin{equation*}
@@ -69,7 +69,7 @@ For the upper bound, between its first and last visits to $H^+$ the path stays i
 
 Use the prices of M15.6. Subtract $di+bt$ in absolute coordinates from the negative arrival price and let $p_*$ be a common pin. At an entrance subtract also $p_*$ and divide by $A$. For a departure from a contact point to terminal $Y$ use
 \begin{equation*}
- (R(\pi_{\rm out})+p_*-Z_Y)/A
+ (R(\pi_{\rm out})+p_*-Z_Y)/A\,,
 \end{equation*}
 with fixed centering $Z_Y$. Thus these prices and $E$ on an intervening piece add up to the total centered reward in $A$ units. Take first and last contacts with the box enlarged by a fixed lattice margin. From the upper face use the last-departure prices, requiring all subsequent stations strictly above it. Assume the following for each history and all its options.
 \begin{enumerate}
@@ -105,7 +105,7 @@ For each option $\star$ including the ordinary one use the optimal price to a fi
 \end{equation*}
 Indeed in the calculation of capped prices in M15.6 the lower trial joins the bottom entrance, the free rewards, the trial in $I$ scoring at least $b_\star-C'$ and the final same-side connection. The mismatch of the two paired rewards costs at most one. The upper bound from first contact with the parent is
 \begin{equation*}
- P_\star+B/4-jH
+ P_\star+B/4-jH\,,
 \end{equation*}
 if $j$ prefix rewards are missed. Split at the cuts. The end pieces truncated in a reward have a lateral endpoint or cost only $o(1)$ in upper score. In $I$ both ends are outside $H^+$ and \eqref{uhidden} applies, or the piece is absent and $b_\star\geq0$. Position terms are bounded in sum by $\beta/2$ times $D+2$ plus $\beta/2$ times the sum of the absolute endpoint displacements. These displacements are paid by the negative terms, except on used rewards with displacement less than one. This costs at most $B_0+D+5+4(C'+1)$ in addition to the collected terms, with rounding and trimming absorbed. A switch on the final connection between opposite windows pays a further loss of at least $200B$. Thus every reward is used and there is no switch. All three connectors are confined in the required margins by comparing to their lower trials. The optimal path passes through $z_0$ and the prescribed $z_\sigma$, staying between them in the common graph by the confinement comparison across $I$.
 
@@ -114,10 +114,9 @@ Write $K_\sigma^\star$ for the optimal $E$ from $z_0$ to $z_\sigma$ in the commo
  &P_\star+m_\sigma^\star+r_\sigma(i)\,,\qquad
  r_\sigma(i)=L_\sigma(i)-L_\sigma(i_\sigma)\,,\nonumber\\
  &m^\star=A(m_-^\star-m_+^\star)
-  =A(K_-^\star+L_-(i_-)-K_+^\star-L_+(i_+))\,.
- \label{ugates}
+  =A(K_-^\star+L_-(i_-)-K_+^\star-L_+(i_+))\,.\label{ugates}
 \end{align}
-The relative lists $r_\sigma$ are visible and common, and we include their existence and bound $B/2$ on the visible test. This costs at most the unrestricted errors by the preceding implication. The raw difference is common for that option and has $|m^\star|\leq BA/2$. The tests on the paths between gates and this difference can be computed from the common prefix alone. Use measurable defaults if a maximization fails.
+The relative lists $r_\sigma$ in \eqref{ugates} are visible and common, and we include their existence and bound $B/2$ on the visible test. This costs at most the unrestricted errors by the preceding implication. The raw difference is common for that option and has $|m^\star|\leq BA/2$. The tests on the paths between gates and this difference can be computed from the common prefix alone. Use measurable defaults if a maximization fails.
 
 \step{Actual decisions}
 For input prices $r_\sigma$ and output last-departure prices the offers are $P_\star+m_\sigma^\star+V_{\sigma,Y}$. They are trials by concatenation. The hypotheses of Corollary~\ref{uoffers} hold. Indeed take the portion between first and last contacts with the parent in path order, splitting at each intervening level of the construction by first hits. A missing prefix costs at most the entrance bound. A partial one has the same upper bound as for the first hit with the missing rewards deducted. A bypass is bounded by $B_0$. Including the output price gives the upper bound $P_\star+3B$ plus the suffix portion score. A truncated reward has a lateral endpoint, up to padding of $O(r)$ steps. Once all suffix rewards are used, every visit to $s_1$ and $2T$ is within $O(r)$ steps of those in their respective windows, since the lengths of returns are bounded. Thus the first hit of $s_1$ and last visit to $2T$ are in the parent and in the prescribed windows. Both prices at those stations are exact by replacement. The error is only the joining error of the corollary.

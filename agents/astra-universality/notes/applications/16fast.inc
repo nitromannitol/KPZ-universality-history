@@ -1,8 +1,8 @@
 \subsection{Faster paths in a tube}
 
-We give the probability estimates needed for changing the field in a small part of the rectangle. Here the cap is any $B\in[B_0,\infty]$ and the costs are in the plane. Write $\mu=\mu_B$ and for $v\in\mathbb Q^2$ with $|v|=1$ put
+We give the probability estimates needed for changing the field in a small part of the rectangle. Here the costs are in the plane with an arbitrary cap $B\in[B_0,\infty]$. Write $\mu=\mu_B$ and for $v\in\mathbb Q^2$ with $|v|=1$ put
 \begin{equation*}
- I_v(t)=\lim_{n\to\infty} -\frac1n\log\PP\{T_B(0,nv)\leq n(\mu(v)-t)\}
+ I_v(t)=\lim_{n\to\infty} -\frac1n\log\PP\{T_B(0,nv)\leq n(\mu(v)-t)\}\,,
 \end{equation*}
 along multiples of a denominator. We retain maximum norm. Define the following property of a family of norms, for all sufficiently small $a'>0$, uniformly over the family and $|x|=|y|=1$,
 \begin{equation}\label{straighttest}
@@ -33,7 +33,7 @@ On its prescribed edges independently replace a cost with the minimum of itself 
 \end{equation*}
 Concatenate $m$ copies with $mnv$ integral and correct from $my$ to $mnv$ by prescribing bounded costs on $O(m)$ steps. Positive association gives the product lower bound on probability with an extra factor $e^{-Cm}$. Hence
 \begin{equation}\label{usecright}
- I_v(c'\alpha)\leq C\big(l^{-1}\log(1/\eta)+\eta l\alpha^2\big)
+ I_v(c'\alpha)\leq C\big(l^{-1}\log(1/\eta)+\eta l\alpha^2\big)\,,
 \end{equation}
 for some $c'>0$ and all large $n$, since $n\alpha\to\infty$.
 
@@ -48,9 +48,9 @@ including $H$ for $j=0$. Cauchy--Schwarz with weights $2^{-j/2}$ and summation g
 Take $n=\lceil s^4\rceil$ and $\alpha=(\log n)^{1/10}/l$. Then $c'\alpha\geq 2/s$ for large $s$. All secants in question are bounded by $2I_v(c'\alpha)/(c'\alpha)$ by convexity. Substituting in \eqref{usecright} gives the first bound.
 
 \step{The stronger cover}
-Under \eqref{straighttest} take $l=\lceil s\rceil$, $n=l^4$ and $\eta=(\log n)^{-4P-4}$. On the optimizer mark successive first exits to distance $l$ from the last mark, starting at zero. There are at most $C n/l$ complete pieces. Except with probability tending to zero, throughout the box of radius $C n$ all these pieces lie within $\eta l$ of their chords. To see this, use the tests of Lemma~\ref{ang} and its trimming proof at scale $l$ with $u=l^{-1/12}$ throughout the box, at rapid error by \eqref{joinerr}. Trim both ends within $O(ul)$ as there. At any intermediate vertex of the trimmed arc, each leg of displacement $w$ from or to its respective trimmed endpoint in path order satisfies
+Under \eqref{straighttest} take $l=\lceil s\rceil$, $n=l^4$ and $\eta=(\log n)^{-4P-4}$. On the optimizer mark successive first exits to distance $l$ from the last mark, starting at zero. There are at most $C n/l$ complete pieces. Except with probability tending to zero, throughout the box of radius $C n$ all these pieces lie within $\eta l$ of their chords. To see this, use the tests of Lemma~\ref{ang} and its trimming proof at scale $l$ with $u=l^{-1/12}$ throughout the box, at rapid error by \eqref{joinerr}. Trim both ends within $O(ul)$ as there. At every intermediate vertex of the trimmed arc, each leg of displacement $w$ from or to its respective trimmed endpoint in path order satisfies
 \begin{equation*}
- \mu(w)-g(z)\cdot w\leq C u l
+ \mu(w)-g(z)\cdot w\leq C u l\,,
 \end{equation*}
 where $z$ is the original chord. For $|w|\geq l^{23/24}$ the normalized deficit is $O(l^{-1/24})$, so by \eqref{straighttest} the direction differs from $z/l$ by $o(\eta)$. Short legs are themselves of length $o(\eta l)$ in displacement. These estimates from both ends place the vertex within $o(\eta l)$ of the segment, since the two nonnegative multiples of $z/l$ sum to $z$ up to an error $o(\eta l)$. The omitted end pieces already stay near their respective ends.
 
@@ -63,8 +63,7 @@ Use either of the following choices, taking the second only when \eqref{straight
 \begin{align}
  \phi(h)&=(\log h)^{-1/120}\,,& K&=\exp(\sqrt{\log h})\,,
        \label{uphi}\\
- \phi(h)&=(\log h)^{-P}\,,& K&=h^{1/100}\qquad(P\geq1\text{ fixed})\,.
-       \label{uphisharp}
+ \phi(h)&=(\log h)^{-P}\,,& K&=h^{1/100}\qquad(P\geq1\text{ fixed})\,.\label{uphisharp}
 \end{align}
 Put $l=\lceil K h\rceil$. For every lattice $z$ with $|z|=l$ there is a deterministic $\Delta=\Delta(B,z,h)$ with $\Delta/h\to\infty$, $\Delta/l\to0$ uniformly such that for each fixed $M$ and all large $h$ the following hold. Use the tube of radius $h$ around the segment $[0,z]$.
 \begin{enumerate}
@@ -77,7 +76,7 @@ Take $v=z/l$. Choose $\Delta$ solving
 \begin{equation}\label{deltai}
  l I_v(\Delta/l)= h\phi(h)\,.
 \end{equation}
-The lower bound on the rate at $K^{-1/4}$ gives a solution below that argument by continuity. By Lemma~\ref{usecant} at $s=K^{1/4}$ the secants up to this argument are $o(\phi(h))$, using $P+1$ in the second case. Thus $\Delta/h\to\infty$, and decreasing $\Delta$ by any fixed multiple of $h$ changes the left side by $o(h\phi(h))$.
+The lower bound on the rate at $K^{-1/4}$ gives a solution below that argument by continuity. By Lemma~\ref{usecant} at $s=K^{1/4}$ the secants up to this argument are $o(\phi(h))$, using $P+1$ in the second case. Thus $\Delta/h\to\infty$, and decreasing $\Delta$ by a fixed multiple of $h$ changes the left side of \eqref{deltai} by $o(h\phi(h))$.
 
 
 \step{One path}
@@ -99,9 +98,9 @@ For each integer $0\leq j\leq l$ prescribe cumulative counts $\lfloor j a_i/n\rf
 and the cost is at most $\mu(z)-\Delta+l\epsilon+C m\leq\mu(z)-\Delta+h$.
 
 \step{Two paths}
-For a pair in the tube orient its displacement $w$ to be within $2h$ of $t z$ for some $0\leq t\leq1$, reversing travel if necessary. Then $\mu(w)+\mu(z-w)\leq\mu(z)+C h$. Let $p$ be the plane probability of saving at least $\Delta-Mh$ for this displacement. Concatenate $n$ copies and correct by a path of displacement $n(z-w)$ with cost at most $n\mu(z-w)+nh$, of probability tending to one by \eqref{probmean}. The correction is trivial at $w=z$. Positive association and the rate limit give
+For a pair in the tube orient its displacement $w$ to be within $2h$ of $t z$ for some $0\leq t\leq1$, reversing travel if necessary. Then $\mu(w)+\mu(z-w)\leq\mu(z)+C h$. Let $p$ be the plane probability of saving at least $\Delta-Mh$ for this displacement. Concatenate $n$ copies and correct by a path of displacement $n(z-w)$ with cost at most $n\mu(z-w)+nh$, of probability tending to one by \eqref{probmean}. The correction vanishes at $w=z$. Positive association and the rate limit give
 \begin{equation*}
- p\leq\exp\big(-l I_v((\Delta-(M+C+1)h)/l)\big)\leq e^{-0.95h\phi(h)}
+ p\leq\exp\big(-l I_v((\Delta-(M+C+1)h)/l)\big)\leq e^{-0.95h\phi(h)}\,,
 \end{equation*}
 for large $h$. Apply disjoint occurrence, first in finite boxes and then by exhaustion, and sum over at most $C l^8$ ordered choices of two pairs. Since $\log l=o(h\phi(h))$ this proves the second estimate.
 \end{proof}

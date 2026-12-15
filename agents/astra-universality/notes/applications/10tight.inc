@@ -34,7 +34,7 @@ The left hit from $U_2$ gives the other bound. These prove the first spatial mod
 On the same compact sets,
 \begin{equation}\label{uopen}
  0\leq R-R^{\rm c}\leq R-R^{\rm o}\pto0
- \qquad\text{uniformly in the endpoints.}
+ \qquad\text{uniformly in the endpoints}\,.
 \end{equation}
 Take paths of cost within one of the plane infimum. By the open lower bound and \eqref{ugrowth}, with arbitrarily high limiting probability the centered score of every such path less $\sigma_0(U,V)$ is at least $-M$ for a fixed $M$, throughout the compact. This difference in scaled units is additive on consecutive portions with arbitrary time order, and each contribution is nonpositive by dominance.
 
@@ -47,7 +47,7 @@ Keep the portion from the last visit to the initial row before the first hit of 
 
 \begin{proof}[Completion of the proof of Theorem~\ref{und}]
 \step{Tightness}
-For any intermediate layer $u$ the plane scores satisfy
+For every intermediate layer $u$ the plane scores satisfy
 \begin{equation*}
  \ell_0(U,V)=\sup_{k\in\Z}\{\ell_0(U,(k,u))+\ell_0((k,u),V)\}\,.
 \end{equation*}
@@ -55,7 +55,7 @@ Every path hits the layer and both portions are admissible in the plane. Convers
 
 By \eqref{uopen} the plane scores have the spatial estimates just proved. In the short-interval argument using \eqref{transcut} take $e_N=0$ and use \eqref{ugrowth} in place of \eqref{growrows}. Indeed for bounded $x$, with $z=(k-v_N u)/w$, $0<(u-s)/N<\epsilon$, the upper bound for $|z|\leq N^4$ from \eqref{penalty} is again
 \begin{equation*}
- C'(1+\sqrt l)(1+|z-x|)^{3/4}-l|z-x|+Cl^2\epsilon
+ C'(1+\sqrt l)(1+|z-x|)^{3/4}-l|z-x|+Cl^2\epsilon\,,
 \end{equation*}
 on an event of arbitrarily high limiting probability, using the appropriate sign of $l>0$. Beyond this polynomial window \eqref{polycut} gives a bound tending uniformly to $-\infty$. Thus for each fixed $\gamma>0$ a large $l$ followed by small $\epsilon$ excludes all $|z-x|\geq\gamma$ from near maximization, by nonpositivity of the second term in the supremum and the lower bound on the long interval. A calibrated first hit also lies in $|z-x|<\gamma$. These two comparisons give the first time modulus from the first spatial one just as after \eqref{transcut}. Reflection gives the other time modulus. Interpolation and \eqref{uopen} yield joint tightness and equality in every limit.
 
@@ -70,7 +70,7 @@ In Proposition~\ref{escape} use open crossings in $S^n$ and their restriction to
 \step{A possibly dependent input}
 Consider the field with time and space reversed and the two points exchanged, using plane scores. It has the same law as the plane field. Take the row
 \begin{equation*}
- X_N(k/w)=a^{-1}\big(H^{m_N}_0(-k)-H^{m_N}_0(0)+m_N k\big)
+ X_N(k/w)=a^{-1}\big(H^{m_N}_0(-k)-H^{m_N}_0(0)+m_N k\big)\,,
 \end{equation*}
 with linear interpolation. The moduli of the potential proved above give tightness in $C(\R)$, and \eqref{umax} gives uniform integrability of compact suprema. By \eqref{pricepower} on $n=\lfloor Mw\rfloor$ for each fixed $M>0$, the same price argument as in Corollary~\ref{price} gives $X_N\tod B_{D(m)}$. Here one can change $D(m_N)$ to $D(m)$ by Corollary~\ref{ureplace}. We have made no independence assertion about this row and the reversed kernel.
 

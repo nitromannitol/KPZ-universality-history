@@ -20,7 +20,7 @@ For $x\geq1$, comparison at $x/2$ now gives
 \begin{equation*}
  \PP(|Z|>x)\leq C e^{-c x^2}+C n^{-\xi}/x\,.
 \end{equation*}
-For $p\geq2$ put $\theta=\xi/(2p)$. Integrating this tail against $p x^{p-1}$ up to $n^\theta$, and using the trivial bound below one, gives a bounded truncated moment. Beyond $n^\theta$ the remaining contribution is bounded by $n^{-p\theta}\E|Z|^{2p}\leq C$, using the assumed bound at $\eps=\theta/2$. Smaller orders follow by monotonicity. The argument applies separately on every fixed polynomial range, as required.
+For $p\geq2$ put $\theta=\xi/(2p)$. Integrating this tail against $p x^{p-1}$ up to $n^\theta$, and bounding probabilities by one below the stated range, gives a bounded truncated moment. Beyond $n^\theta$ the remaining contribution is bounded by $n^{-p\theta}\E|Z|^{2p}\leq C$, using the assumed bound at $\eps=\theta/2$. Smaller orders follow by monotonicity. The argument applies separately on every fixed polynomial range, as required.
 \end{proof}
 
 \subsection{Centering and the choice of potential}
@@ -32,9 +32,9 @@ Let $\mu$ be the time constant, the limit in probability of the plane cost from 
 \end{equation}
 We specify the input estimates with the sign convention of \citet[Sections 2 and 6]{Fi}. Thus $d=-m$ and their $b(d)$ is $P(m)$. Use a cutoff $M=\log^2(2+N)$ and let $\mu_M$ denote the time constant for the modified costs. Use $P_N$ from \eqref{fframe} with $\mu_M$ in place of $\mu$.
 
-Suppose $\mu$ is a norm with locally H\"older gradient off the origin, invariant under the lattice reflections. Suppose $\mu_M$ are norms with the same symmetries, with uniform error at most $Ce^{-cM}$ on the unit circle. Then $\mu(v,1)\geq A_0\max(|v|,1)$ by convexity and the symmetries. The same estimate applies at the cutoff with $\mu_M(1,0)$. Hence the suprema for the two pressures occur at bounded velocities, locally uniformly in $m$, and $|P_N-P|\leq C'e^{-cM}$. For any maximizing velocities $v_0,v_1$ at $m,m+r/2$, respectively,
+Suppose $\mu$ is a norm with locally H\"older gradient off the origin, invariant under the lattice reflections. Suppose $\mu_M$ are norms with the same symmetries, with uniform error at most $Ce^{-cM}$ on the unit circle. Then $\mu(v,1)\geq A_0\max(|v|,1)$ by convexity and the symmetries. The same estimate applies at the cutoff with $\mu_M(1,0)$. Hence the suprema for the two pressures occur at bounded velocities, locally uniformly in $m$, and $|P_N-P|\leq C'e^{-cM}$. For every pair of maximizing velocities $v_0,v_1$ at $m,m+r/2$, respectively,
 \begin{equation*}
- f'(v_0)=-m\,,\qquad f'(v_1)=-m-r/2\,,\qquad v_1-v_0\geq c r^{1/\omega}
+ f'(v_0)=-m\,,\qquad f'(v_1)=-m-r/2\,,\qquad v_1-v_0\geq c r^{1/\omega}\,,
 \end{equation*}
 for small $r>0$, by concavity and the H\"older gradient with exponent $\omega\in(0,1]$. These velocities are subgradients of $P$ at the respective labels. Supporting $P(m-r)$ and $P(m+r/2)$ at $m$, and $P(m+r)$ at $m+r/2$, gives $\Delta_m(r)\geq r(v_1-v_0)/2$. This proves \eqref{lowerpower} even if a maximizing velocity has yet to be shown unique.
 

@@ -34,7 +34,7 @@ in time and then space. Use the centered score
 \begin{equation}\label{res}
  R_\mu(U,V)=G(U,V)-(t-s)P(\mu)+\mu(j-i)\,.
 \end{equation}
-Let $K^N$ denote $R_{m_N}/N^{1/3}$ in these coordinates, interpolating linearly in each original station and layer variable. For interpolation alone assign zero at infeasible pairs. Every compact in $\D$ uses only feasible corners for large $N$.
+Let $K^N$ denote $R_{m_N}/N^{1/3}$ from \eqref{res} in these coordinates, interpolating linearly in each original station and layer variable. For interpolation alone assign zero at infeasible pairs. Every compact in $\D$ uses only feasible corners for large $N$.
 
 For a test on the initial data in reversed time, use the reflected centered row with linear interpolation,
 \begin{equation*}
@@ -123,7 +123,7 @@ If $R>c_0\rho(\mu)a$, take the strip of radius $R'w$ with $R'=R/(c_0\rho(\mu))$.
 Let $Y_i$ be the result of $\mathcal A_\tau$ over paths of duration $h$ from $[0,i]$ staying in this strip, applied to the path rewards centered by $-hP(\mu)+\mu(j-i)$ with $j$ the last station. There is always a path following the rounded characteristic. Including at each terminal the additional value
 \begin{equation*}
  H^\mu_h(j)-H^\mu_h(i+\lfloor v_\mu h\rfloor)
-       -\mu(j-i-\lfloor v_\mu h\rfloor)
+       -\mu(j-i-\lfloor v_\mu h\rfloor)\,,
 \end{equation*}
 makes the unrestricted answer exactly $J_i$. The restricted answer with this addition is in $[J_i-\log2,J_i]$ outside the preceding exceptional event, by the retained probability or the maximizing path. Removing the addition costs at most the centered oscillation of the row on this strip. Its $2p$-norm is at most $C_p a\sqrt{R'}$.
 

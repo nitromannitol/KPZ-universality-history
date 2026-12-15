@@ -6,7 +6,7 @@ For a fixed number of positive powers of $n$, the bounds below are simultaneous 
 \begin{lemma}\label{useam}
 For each fixed $\nu>0$, Proposition M11.1 holds on these lists. In particular every portion of a winner between levels at distance $h$ has length at most $Ch+n^\nu$, and portions of nonpositive height gain have length at most $n^\nu$. A displaced winner converts to an ordinary walk of price differing by at most $n^\nu$, retaining all parts at height distance greater than two from the seam. The two optimum prices therefore differ by at most $n^\nu$, including the entire leaf interval for this assertion. At a first backward hit of depth $r\geq n^\nu$ below its observation, up to the launch depth, the upward chord velocity $v$ satisfies
 \begin{equation}\label{useamangle}
- |f'(v)-d|\leq C r^{-\gamma_0}
+ |f'(v)-d|\leq C r^{-\gamma_0}\,,
 \end{equation}
 with some $\gamma_0>0$ independent of $\nu$.
 \end{lemma}
@@ -41,7 +41,7 @@ numbering at least $c_J\log n$. For fixed $\epsilon>0$ and $M<\infty$, with fail
 We give the simplification of the proof of M12.1 for the ratios \eqref{upower}. Fix the candidate site before testing. Put $H_m=2^m$, $W_m=w_{H_m}$, $m_b=\lceil2\nu\log_2 n\rceil$, $m_c=\lfloor\gamma_1\log_2 n\rfloor$, and $m_*=\max\{m:16H_m\leq s\}$. Take $\nu>0$ sufficiently small. Use $X_O(u)$ of M12, the first-hit transverse displacement from the candidate at elapsed level $u$, in raw units, with a half turn for the stem. Put
 \begin{equation*}
  b_p=\log_2\left(1+\max_{0\leq u\leq 2H_p}|X_O(u)|/W_p\right)
- \leq p+C\qquad(m_b\leq p\leq m_*)
+ \leq p+C\qquad(m_b\leq p\leq m_*)\,,
 \end{equation*}
 by Lemma~\ref{useam}.
 

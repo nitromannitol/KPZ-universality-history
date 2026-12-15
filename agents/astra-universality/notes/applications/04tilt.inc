@@ -121,7 +121,7 @@ Couple $\mu<\nu$ with common rewards. Choose $\beta$ strictly between $\max\part
 \begin{equation*}
  L_\mu(U_i,V_j)
  \leq S_{\mu+l}(U_i,V_j)-S_\mu(U_i,V_j)
-       +T(P(\mu+l)-P(\mu))-l(j-i)
+       +T(P(\mu+l)-P(\mu))-l(j-i)\,,
 \end{equation*}
 holds on adding the field at $\mu+l$ to the coupling. The two centered fields are $o(T)$ in probability uniformly for $i\leq j\leq i+T$, by \eqref{roughstationary} with a fixed sufficiently small $r$ at each parameter and the spatial oscillation estimate. Thus the right side is at most $-cT$ for $j\geq\beta T$ with probability tending to one. At $\nu$ a small negative change gives the right-hand conclusion.
 

@@ -33,7 +33,7 @@ The constants can be used uniformly for central parameters in a sufficiently sma
 Use \eqref{growrows} for $l=0,\pm1,\pm Kr$, for a fixed $K=K_\delta\geq1$ chosen below. Outside probability $C_{T,p}r^{-p}$ we have
 \begin{equation}\label{eventrows}
  |\sigma_l(U,V)|\leq r^{1/8}(1+\sqrt{|l|})
- \big((1+|x|)^{3/4}+(1+|y|)^{3/4}\big)
+ \big((1+|x|)^{3/4}+(1+|y|)^{3/4}\big)\,,
 \end{equation}
 for all $|s|,|t|\leq TN$. This uses order $8p$ and additivity, without independence across parameters.
 
@@ -81,7 +81,7 @@ Suppose $|x|\leq2r$, $\theta\geq\delta$ and $l=Kr$. For $y\leq2r$ we claim that 
 Fix $U_1=[s,i_1]$, $U_2=[s,i_2]$, $i_1<i_2$, and $V=[t,j]$ in the windows of radius $2r$, with $\theta\geq\delta$. These pairs are feasible for all sufficiently large $N$. Exchange the tails after the first common vertex of two paths from $U_1,U_2$ to $V'=[t,j'],V$ when $j'\geq j$, as in Figure~\ref{fig:rowexchange}. Such a vertex exists since the station difference changes by at most one per step. The map is injective since it preserves the first common vertex. Hence for maxima by addition, and for sums of exponential weights by multiplication and summation,
 \begin{equation}\label{latticeorder}
  G(U_2,V)-G(U_1,V)
- \leq G(U_2,V')-G(U_1,V')
+ \leq G(U_2,V')-G(U_1,V')\,,
 \end{equation}
 whenever $V'$ is reachable from $U_1$. The exchange also proves reachability from $U_2$.
 
@@ -102,7 +102,7 @@ The same bounds in probability hold for the last station by reversing both latti
 On compact sets of long intervals $\ell_0=R-\sigma_0$ is now bounded below in probability uniformly, and has tight spatial moduli. Consider $s<u<t$. For $Z=[u,k]$ write $z=(k-v_Nu)/w$. Additivity of $S$ and composition give
 \begin{equation}\label{transcut}
  0\leq \ell_0(U,V)-
- \max_k\{\ell_0(U,Z)+\ell_0(Z,V)\}\leq e_N
+ \max_k\{\ell_0(U,Z)+\ell_0(Z,V)\}\leq e_N\,,
 \end{equation}
 for feasible $U,V$ and $|s|,|t|\leq TN$. The upper bound uses at most $2TN+1$ reachable sites at the cut.
 

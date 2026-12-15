@@ -8,7 +8,7 @@ Suppose the costs are at most $(\log N)^{C_0}$ for a fixed $C_0$ at all large $N
 
 Let $P$ be finite and convex on $I_0$. We need only a power lower bound on its symmetric difference. On each compact subinterval assume that there are $c>0$ and $a\geq2$ finite with
 \begin{equation}\label{lowerpower}
- \Delta_m(r)=P(m+r)+P(m-r)-2P(m)\geq c r^a
+ \Delta_m(r)=P(m+r)+P(m-r)-2P(m)\geq c r^a\,,
 \end{equation}
 for all sufficiently small $r>0$. Assume also the following properties.
 \begin{enumerate}
@@ -28,7 +28,7 @@ As in Section~\ref{sec:rows} write $R_m=G-(t-s)P(m)+m(j-i)$, use $S_m$ for the s
 Under these assumptions $P''$ exists, is strictly positive and is locally H\"older continuous. The function $D$ is locally H\"older continuous. For every deterministic $m_N\to m$ in $I_0$ set $v_N=P'(m_N)$ and use coordinates
 \begin{equation*}
  \left(\frac{s}{N},\frac{i-v_Ns}{N^{2/3}}\right)
- \quad\text{in time and space, respectively.}
+ \quad\text{in time and space, respectively}\,.
 \end{equation*}
 Let $K^N$ be $R_{m_N}/N^{1/3}$ in these coordinates with interpolation as in Section~\ref{sec:rows}, assigning zero to gaps below two for purposes of interpolation alone. Then in $C(\D)$
 \begin{equation*}
@@ -53,7 +53,7 @@ Let $P$ satisfy the convexity and power hypotheses above and put $Q_m(r)=\Delta_
 \end{equation*}
 There are also a Brownian motion $B_D$ with $D$ in a fixed compact subinterval of $(0,\infty)$, and an independent random convex $1$-Lipschitz function $\Phi$ on $\R^{[-M,M]\cap\Z}$ with the supremum norm, with $\E|\Phi(0)|<\infty$. For
 \begin{equation*}
- F(p)=\E\Phi\big((rB_D(i)+r^2pi)_{|i|\leq M}\big)
+ F(p)=\E\Phi\big((rB_D(i)+r^2pi)_{|i|\leq M}\big)\,,
 \end{equation*}
 suppose some affine function $\ell$ satisfies
 \begin{equation}\label{strongsmooth}

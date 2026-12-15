@@ -19,7 +19,7 @@ Both imply a finite exponential moment of $|\eta|$ at some positive parameter. I
 
 Write $f(v)$ for the mean limiting log partition function per step and $P(m)=\max_{0\leq v\leq1}(f(v)+mv)$. At $v=P'(m)$ set
 \begin{equation*}
- D_v=\lim_{k\to\infty}\frac1k\Var\big(H^m_0(k)-H^m_0(0)\big)
+ D_v=\lim_{k\to\infty}\frac1k\Var\big(H^m_0(k)-H^m_0(0)\big)\,,
 \end{equation*}
 for the stationary differences below.
 
@@ -37,7 +37,7 @@ Use Section P1 of \citet{U}, with the absolute truncation estimate in Section P1
 \end{equation*}
 Theorem P1.1 there gives stationary differences satisfying \eqref{rec} and measurable on each row in its present and future layers, with means $P(m)-m,P(m)$ in the two coordinate directions for the difference of the earlier minus the later height. For assumption 1 use the equilibrium part of their Theorem P15.3 with $Y=\eta$ and inverse temperature one. For assumption 2 use the first assertion of their Theorem P15.1, cases 2 and 1 respectively for the right tail. These extensions give the same conclusions needed here, in particular the final centered tail bound of Theorem P1.1. Adding the means on the axes gives \eqref{meanrow}, also for negative components by reversing the step. For a difference over $k\ne0$ stations the tail at $z\sqrt{|k|}$ after centering is at most
 \begin{equation*}
- C\exp\big(-c\min(z\sqrt{|k|},z^2/2)\big)
+ C\exp\big(-c\min(z\sqrt{|k|},z^2/2)\big)\,,
 \end{equation*}
 since the lattice distance is $2|k|$. Integration gives \eqref{momrow} uniformly on compact slope intervals.
 

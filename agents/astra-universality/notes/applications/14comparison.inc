@@ -55,7 +55,7 @@ For $B<\infty$, $|x|\leq r$, $r\geq1$, let $m_B(x)=\E T_B(0,x)$. We use the foll
 \end{align}
 Only \eqref{longcheap} and the upper bound $B\geq1$ on costs are used here. Indeed the path length restriction at $CBr$ costs $C e^{-cBr}$ in probability and $C Br e^{-cBr}$ in the mean by the coordinate trial. The entropy estimate for the restricted value applies with a selected simple minimizer, and $|T_B-m_B|\leq 2Br$ allows the displayed extension of the tail. The argument comparing $m_B(2x)$ with $2m_B(x)$ by two cuts in a minimizing path uses this estimate for all pairs in a box of radius $C B |x|$, with no uniqueness of the path or density needed. These are exactly the hypotheses needed in the cited proof. In particular at admissible caps, on each polynomial box, with rapid error simultaneously over pairs with $|x-y|\leq r$, for $1\leq r\leq n^{C_1}$,
 \begin{equation}\label{adequate}
- |T_B(x,y)-\mu_B(y-x)|\leq C\sqrt r\log^{C_2}(2+n)
+ |T_B(x,y)-\mu_B(y-x)|\leq C\sqrt r\log^{C_2}(2+n)\,,
 \end{equation}
 for some fixed $C_2$, by a union over integral radii and pairs.
 
@@ -80,7 +80,7 @@ Finally, take a cap of $\min(B,C_3\log(2/u))$ with $C_3$ large. The change in th
 \begin{corollary}\label{raised}
 There are $\theta,\epsilon>0$ such that, after increasing $B_0$, the norm $\mu_B^+$ for the raised costs
 \begin{equation*}
- \tau_B^+=(\tau\wedge B)+\ind_{\{\tau>a+\theta\}}
+ \tau_B^+=(\tau\wedge B)+\ind_{\{\tau>a+\theta\}}\,,
 \end{equation*}
 satisfies $\mu_B^+(x)\geq\mu_B(x)+\epsilon |x|$. The lower bound \eqref{lowuniform} applies also to the raised costs relative to their own norm.
 \end{corollary}
@@ -102,7 +102,7 @@ the following hold for every $z,w$ in the box in $\Lambda$.
 \item Every path from $z$ to $w$ costs at least $\mu_B(w-z)-ur$.
 \item Every two traces in $\Lambda$ to distance $C_1ur$ from $z,w$ respectively can be joined, at some vertices of the traces, at cost at most $\mu_B(w-z)+C_2ur$ inside $\Lambda$ and the concentric box of radius $C_3r$.
 \end{enumerate}
-The upper test is decreasing in the costs. Both requirements can be imposed by tests within the box of radius $C_3r$, and the lower one applies also to paths avoiding a prescribed set of edges by a test not using their costs. The same estimates hold with any fixed multiple of $r$ in the box radius or a fixed positive multiple of $r$ as minimum side length, with changed constants.
+The upper test is decreasing in the costs. Both requirements can be imposed by tests within the box of radius $C_3r$, and the lower one applies also to paths avoiding a prescribed set of edges by a test not using their costs. The same estimates hold with each fixed multiple of $r$ in the box radius or a fixed positive multiple of $r$ as minimum side length, with changed constants.
 \end{lemma}
 \begin{proof}
 The first assertion follows from \eqref{lowuniform} after changing the parameters by fixed factors. To localize it, use the test inside the larger box and exclude simple initial segments of length $\lfloor (C_3-2)r\rfloor$ costing less than $c$ times that length, by \eqref{longcheap}. Take $C_3$ large using \eqref{capsnorm}. It suffices to test simple paths by loop erasure. For avoiding paths restrict both tests to the permitted edges.

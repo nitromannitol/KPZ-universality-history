@@ -24,7 +24,7 @@ For this estimate neither test in \eqref{rowtest} is needed in the directed prob
 \begin{proof}
 We keep $a=N^{1/3}$, $w=a^2$ and the notation $\sigma_l,\ell_l,R$ for the two kinds of lattices. We work on grid windows
 \begin{equation*}
- |s|,|t|\leq TN\,,\qquad |x|,|y|\leq R_0\,,\qquad t-s\geq\delta N
+ |s|,|t|\leq TN\,,\qquad |x|,|y|\leq R_0\,,\qquad t-s\geq\delta N\,,
 \end{equation*}
 where $s,t$ are lattice times, $x,y$ scaled positions, $T,R_0\geq1$ and $\delta>0$ fixed. We allow fixed enlargements of these windows with a smaller positive time separation. All bounds will be uniform on compact parameter intervals as before.
 
@@ -42,7 +42,7 @@ A displacement on a row of fewer than $N^{\delta_0/4}$ steps costs at most $C N^
 On each such window and for $0<b<b'$, the supremum of
 $|\sigma_l(U,V)|/\mathfrak d_l(U,V)^b$ over distinct sites has bounded moments of all orders. At depth $k$ use boxes of sides $2^{-3k},2^{-2k}$ and a representative in each nonempty box. Compare each representative to that of its parent and to those within distance $4\cdot2^{-k}$ at its own depth, using all pairs at depth zero. There are $O(2^{5k})$ comparisons and their maximum in $q$-norm is at most $C_q2^{(5/q-b')k}$. Multiply by $2^{bk}$ and sum with $5/q<b'-b$. This controls every quotient by following the two chains from the sites up to the scale of their separation. The same argument works on a slightly enlarged window with arbitrary deterministic origin.
 
-In base coordinates a fixed window is covered by $C(1+|l|)$ such windows, since $|v_l-v_N|\leq C|l|/a$. The cover can include all pairs there of $\mathfrak d_l$-distance at most any fixed constant in a common window, by overlapping and enlarging the windows. Consequently the supremum for such pairs has $q$-norm bounded by $C_{q,\epsilon}(1+|l|)^\epsilon$ for every $\epsilon>0$, by taking a sufficiently high moment. Also \eqref{growrows} and \eqref{ugrowth} hold uniformly in this range of $l$, since the shift of the frame is at most $C_T|l|$ in space units and the centered estimates in the new frame are uniform.
+In base coordinates a fixed window is covered by $C(1+|l|)$ such windows, since $|v_l-v_N|\leq C|l|/a$. The cover can include all pairs there of $\mathfrak d_l$-distance at most a prescribed constant in a common window, by overlapping and enlarging the windows. Consequently the supremum for such pairs has $q$-norm bounded by $C_{q,\epsilon}(1+|l|)^\epsilon$ for every $\epsilon>0$, by taking a sufficiently high moment. Also \eqref{growrows} and \eqref{ugrowth} hold uniformly in this range of $l$, since the shift of the frame is at most $C_T|l|$ in space units and the centered estimates in the new frame are uniform.
 
 
 \step{Long intervals at fixed levels}
@@ -68,7 +68,7 @@ We strengthen \eqref{uopen}. For every $0<d_0<1$, on the grid window,
 \end{equation}
 Choose $b<1$ sufficiently near one that $b/(2-b)>d_0$. Compare a path within one of the unscaled plane optimum with the supremum of the open scores at its original ends. Use the portion between the last initial-row visit before the first terminal-row hit and that hit, as in the proof of \eqref{uopen}. Let $D_1$ be the sum of the two horizontal shifts in lattice steps, counted absolutely. By \eqref{usamerow} with exponent $\epsilon<(1-d_0)/3$ the sum of the two outside contributions after subtracting the potential is at most
 \begin{equation*}
- C N^\epsilon/a - c D_1/a
+ C N^\epsilon/a - c D_1/a\,,
 \end{equation*}
 in scaled units, except for a rapid error. As in \eqref{uopen} this implies $D_1\leq C(N^\epsilon+aY)$, where $Y$ has bounded moments of all orders by the lower bound for the open score and the potential bounds on the grid window. Thus $D_1\leq w$ off another rapid error. The middle contribution after subtracting the potential is at most the open score with that subtraction at the shifted stations. By the two $b$-H\"older spatial estimates on the enlarged window,
 \begin{align*}
@@ -76,7 +76,7 @@ in scaled units, except for a rapid error. As in \eqref{uopen} this implies $D_1
  &\leq C N^\epsilon/a+Y'(D_1/w)^{b/2}-cD_1/a\\
  &\leq C N^\epsilon/a+C(1+Y')^2 a^{-b/(2-b)}\,,
 \end{align*}
-where $Y'$ has bounded moments of all orders. The second inequality is maximization over $D_1\geq0$. This proves \eqref{precise} since the exceptional cost is at most polynomial. Hence the plane and closed scores have the same spatial bounds at any exponent below one.
+where $Y'$ has bounded moments of all orders. The second inequality is maximization over $D_1\geq0$. This proves \eqref{precise} since the exceptional cost is at most polynomial. Hence the plane and closed scores have the same spatial bounds at every exponent below one.
 
 
 \step{Short intervals}
@@ -88,7 +88,7 @@ Use the preceding estimates at exponent $b$. Move the beginning $U$ from lattice
 \begin{equation*}
  \Delta/2<(u-s)/N\leq\Delta\,,\qquad l=\pm c_0\Delta^{-1/3}\,.
 \end{equation*}
-Thus $|l|\leq c_0a$. We may use one variable $Y\geq1$ of bounded moments of all orders for the following estimates on all these dyadic intervals. Include in $Y$ bounds for the supremum norm and spatial seminorm of $\ell_0$ at long durations on the enlarged window. For $\sigma_l$ use the growth estimate with multiplier $Y\Delta^{-\epsilon}$ in place of the constant times a random multiplier, retaining $1+\sqrt{|l|}$. Use also the local modulus in the new frame with multiplier $Y\Delta^{-\epsilon}$. Indeed, for this modulus the bound on the moment norms can first be taken with exponent $\epsilon/2$ on $1+|l|$. Multiplying by $\Delta^\epsilon$ leaves a summable geometric sequence of moment norms in both estimates. Include the same bounds for $l=0$ without any $\Delta$-loss.
+Thus $|l|\leq c_0a$. We may use one variable $Y\geq1$ of bounded moments of all orders for the following estimates on all these dyadic intervals. Include in $Y$ bounds for the supremum norm and spatial seminorm of $\ell_0$ at long durations on the enlarged window. For $\sigma_l$ use the growth estimate with multiplier $Y\Delta^{-\epsilon}$ in place of the constant times a random multiplier, retaining $1+\sqrt{|l|}$. Use also the local modulus in the new frame with multiplier $Y\Delta^{-\epsilon}$. Indeed, for this modulus the bound on the moment norms can first be taken with exponent $\epsilon/2$ on $1+|l|$. Multiplying by $\Delta^\epsilon$ leaves a summable geometric sequence of moment norms in both estimates. Include the same bounds for $l=0$ without a $\Delta$-loss.
 
 For a station $Z$ on the intermediate row write $z$ for its scaled position and $D_1=|z-x|$. Choose the sign of $l$ according to $z-x$. For $D_1\geq1$, by \eqref{penalty},
 \begin{equation*}
@@ -108,7 +108,7 @@ In the last step use $1/w\leq\Delta^{2/3}$ and maximize the power of $D_1$ again
 
 In the upper bound from \eqref{transcut} compare $\ell_0(Z,V)$ with $\ell_0(U',V)$ using the spatial modulus. Its cost is at most the second term on the left of \eqref{shorttight}. In the lower bound take $Z$ with $\ell_0(U,Z)\geq-e_N$ and use \eqref{shorttight} at that site to bound the same spatial cost. All the longer pairs in this comparison are feasible in the directed problem for large $N$. Since $e_N\leq C a^{-\lambda}$ this gives
 \begin{equation*}
- |R(U,V)-R(U',V)|\leq C (1+Y)^{C_3} ((u-s)/N)^{\lambda/3}
+ |R(U,V)-R(U',V)|\leq C (1+Y)^{C_3} ((u-s)/N)^{\lambda/3}\,,
 \end{equation*}
 after restoring $\sigma_0$, also for larger separations by the supremum estimates. The exceptional errors are harmless in every fixed moment as in the spatial calculation. This proves the first time modulus. Reversal gives the last one. In using reversal for Proposition~\ref{edges}, on each fixed enlarged grid window the two fields differ in supremum distance by $O(a^{-b})$ in every fixed moment under its coupling. For \eqref{intertwine} this now follows from the first spatial seminorm of the departure field and the last of the arrival field. Thus it suffices to bound the modulus after reversal in the arrival law and to use the minimum mesh distance $1/a$. The same argument with \eqref{precise} transfers the time bounds from the plane to the two slabs.
 
@@ -119,6 +119,6 @@ Together the estimates control the full seminorm on each grid window. In compari
 \end{equation*}
 The slopes of the interpolant in these indices are bounded on an enlarged window by the grid seminorm times $C a^{-\lambda}$. This proves \eqref{hestimate} by integrating along a line segment.
 
-For any $\lambda<\lambda'<1$, uniform bounds on the $\lambda'$-norms on compact windows give relative compactness for the local $\lambda$-norms. Indeed extract a subsequence on a countable dense set, extend the convergence uniformly using the modulus, then split the quotients at a small fixed distance. Below that distance use the $\lambda'$-bound. This also shows on each such compact family that a bounded continuous functional in the stronger topology can be uniformly approximated by bounded functions continuous for local uniform convergence. For example use a finite cover by uniform neighborhoods on which the oscillation on the family is small, and continuous weights given by distances to the complements, adding the distance to the family to the denominator. By \eqref{hestimate} and a summable choice of errors on nested windows, such families have probability arbitrarily close to one, also in the uniform-topology limit by closedness. Measurability in the stronger topology follows for the interpolants from their continuous dependence locally on finitely many values. The limit is supported on a countable union of these compact families on which the two topologies agree. The claimed convergence and moment convergence follow by approximation and uniform integrability. The factors in \eqref{AB} are fixed positive constants, so changing units preserves all conclusions.
+For every $\lambda<\lambda'<1$, uniform bounds on the $\lambda'$-norms on compact windows give relative compactness for the local $\lambda$-norms. Indeed extract a subsequence on a countable dense set, extend the convergence uniformly using the modulus, then split the quotients at a small fixed distance. Below that distance use the $\lambda'$-bound. This also shows on each such compact family that a bounded continuous functional in the stronger topology can be uniformly approximated by bounded functions continuous for local uniform convergence. For example use a finite cover by uniform neighborhoods on which the oscillation on the family is small, and continuous weights given by distances to the complements, adding the distance to the family to the denominator. By \eqref{hestimate} and a summable choice of errors on nested windows, such families have probability arbitrarily close to one, also in the uniform-topology limit by closedness. Measurability in the stronger topology follows for the interpolants from their continuous dependence locally on finitely many values. The limit is supported on a countable union of these compact families on which the two topologies agree. The claimed convergence and moment convergence follow by approximation and uniform integrability. The factors in \eqref{AB} are fixed positive constants, so changing units preserves all conclusions.
 \end{proof}
 

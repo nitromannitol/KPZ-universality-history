@@ -35,7 +35,7 @@ Outside probability $C_p z^{-p}$ the three temporal maxima are at most $2z F\sqr
 \end{equation*}
 Use \eqref{polycut} outside the polynomial cutoff. If $W<N^{B+2}$ then as in Section~\ref{sec:tilt} the pressure and temporal terms are absorbed by $u W/2$ on choosing $C_*$ large. For the shells from $W$ to $N^{B+2}$ the spatial oscillations through $T$ on intervals of radius $2^{l+1}W$ have $q$-norm at most $C_q N^\eta\sqrt{2^l W}$ by \eqref{umax}, for $q\geq\max(4p,(B+1)/\eta)$. Thus the sum of the probabilities of a spatial error larger than $u2^l W/8$ is at most $C_q z^{-q/2}$, since $u\sqrt W\geq c N^\eta\sqrt z$. We obtain confinement at radius $W'$ for all the indicated visits with failure probability at most
 \begin{equation}\label{zerr}
- C_{\eta,p}z^{-p}+C_{D_0}N^{-D_0}
+ C_{\eta,p}z^{-p}+C_{D_0}N^{-D_0}\,,
 \end{equation}
 for every $D_0>0$. Only the portion on rows $0,\ldots,T$ is considered.
 

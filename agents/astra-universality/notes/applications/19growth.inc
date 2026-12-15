@@ -14,7 +14,7 @@ There are $0<\kappa<1/4$ and $C<\infty$ such that for $h$ sufficiently large, $B
 At $B$ admissible at large $T$, put $A=A_T$, $W=w_T$. Uniformly for $D\geq2$, $T\geq h\geq\max(2,T/D)$ and $|y-\rho h|\leq DW$,
 \begin{equation}\label{ulink}
  \|R_0^h(y)\|_p\leq C_p D^P A
- \qquad(1\leq p<\infty)
+ \qquad(1\leq p<\infty)\,,
 \end{equation}
 with $P$ independent of $p$.
 \end{lemma}
@@ -38,7 +38,7 @@ On the other side the same bound follows by discrete convexity from $y$. Indeed 
 
 By free domination $\E|R_0^T(y)|\leq a_T(y)+2d_T$. Thus \eqref{ucentralmean}, \eqref{udiam} and \eqref{ulow} give \eqref{ulink} in the central range of \eqref{ucentralmean}. For general $D$, choose $m=\lceil (C_2D)^{P_1}\rceil$ with $P_1>2/\kappa$ and $C_2$ sufficiently large, using the exponent for caps admissible at heights down to $\sqrt T$. If $T\geq C_3 (mD)^2$, divide $h$ into $m$ nearly equal integer durations $l\geq\sqrt T$ and round the given chord at these cuts. For each piece,
 \begin{equation*}
- |y'-\rho l|\leq 1+2DW/m\leq c_0 w_l
+ |y'-\rho l|\leq 1+2DW/m\leq c_0 w_l\,,
 \end{equation*}
 by \eqref{upower}, since $w_l\geq c W (mD)^{-1+\kappa}$. Use \eqref{ucentralmean} on these pieces and concatenate, giving $a_h(y)\leq C m A$ by \eqref{uratio}. Apply the two tails at $h$ as above. For smaller $T$ use a coordinate trial in the open slab and nonnegative costs, since $T$, $B$ and $|y|$ are bounded by fixed powers of $D$ up to constants. This proves \eqref{ulink}.
 \end{proof}

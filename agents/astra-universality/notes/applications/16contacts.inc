@@ -9,9 +9,9 @@ The contact and translation arguments follow the proof for bounded useful costs 
 
 Take $k$ large, $B$ admissible at $k$, a label $d$ at margin $\rho_*$ and $L=\lceil k^b\rceil$ for fixed $b>4$. Increase the lower bound on $b$ when indicated. Write coordinates in order of station and depth, so that depth increases downwards. Use the induced graph on
 \begin{equation*}
- \Lambda=\big([-L^2,L^2]\times[0,L]\big)\cap\Z^2
+ \Lambda=\big([-L^2,L^2]\times[0,L]\big)\cap\Z^2\,,
 \end{equation*}
-with the same undirected costs at cap $B$, and denote its distance by $T$. For $k^{1/4}\leq j\leq k$, start at one of the two \emph{roots} $o=(0,0)$ and $z=(j,0)$, with prices $0$ and $dj+s$, respectively. The lag $s$ will be integrated over $[-\kappa j,\kappa j]$ for fixed $0<\kappa<\rho_*/8$. End anywhere on the side at depth $L$ with additional price $-d i$ at station $i$. Put
+with the same undirected costs at cap $B$, and denote its distance by $T$. For $k^{1/4}\leq j\leq k$, start at one of the two \textbf{roots} $o=(0,0)$ and $z=(j,0)$, with prices $0$ and $dj+s$, respectively. The lag $s$ will be integrated over $[-\kappa j,\kappa j]$ for fixed $0<\kappa<\rho_*/8$. End anywhere on the side at depth $L$ with additional price $-d i$ at station $i$. Put
 \begin{align*}
  D(p)&=\min\{T(o,p),dj+s+T(z,p)\}\,,\\
  V(p)&=\min_i \{T(p,(i,L))-di\}\,,\qquad
@@ -22,7 +22,7 @@ A route will mean a walk from a root to the terminal side, its price including b
 A \textbf{contact} of allowance $h\geq1$ at $p$ means
 \begin{equation}\label{geocontact}
  D(p)+V(p)\leq U+h
- \quad\text{and each color occurs within distance $h$ of $p$ in maximum norm.}
+ \quad\text{and each color occurs within distance $h$ of $p$ in maximum norm}\,.
 \end{equation}
 Write $\mathcal C_h$ for these sites and define
 \begin{equation}\label{intJ}
@@ -37,7 +37,7 @@ With rapid error the following hold simultaneously over the indicated lags. Rout
 \begin{proof}
 First localize from each root separately with its own free terminal by the argument of Proposition~\ref{urow}, allowing a loss $k^{1/32}$. This applies to the stated routes since each is within that loss for its own root. The rounded contact trial fits inside $\Lambda$ with rapid error, by the confinement in that proof. A walk that leaves a box of radius $C L$ contains an initial portion reaching that radius. Loop erasure up to that visit and \eqref{longcheap} exclude the event since all eligible terminals have displacement $O(L)$ and hence the whole cost is $O(L)$. The normalized support deficit for the full chord is $O(L^{-1/2}\log^C(2+L))$ by \eqref{adequate}, including the allowed loss. Thus its gradient approaches
 \begin{equation*}
- p_d^\downarrow=(d,-b(d))
+ p_d^\downarrow=(d,-b(d))\,,
 \end{equation*}
 in depth coordinates. Gradients sufficiently close to $p_d^\downarrow$ imply a depth increase of at least a fixed fraction of chord length by \eqref{usupport} after reflection in the horizontal line.
 
@@ -52,7 +52,7 @@ Suppose $p,q$ satisfy $D+V\leq U+H$ and each has both colors within $T$-distance
 \begin{equation}\label{corder}
  T(p,q)\leq |D(p)-D(q)|+20H\,.
 \end{equation}
-For each fixed field the lags at which any such single site exists lie in an interval of length at most $6H$.
+For each fixed field the lags at which some such single site exists lie in an interval of length at most $6H$.
 \end{lemma}
 
 \begin{proof}
@@ -79,7 +79,7 @@ Let $1\leq h\leq u\leq k^{1/80}$. For each $p,s$ let $\mathcal B_p$ be an event 
  \leq C\epsilon
   \sum_{v=\lceil4u\rceil(4A)^i\leq k^{1/40},\ i\geq0}
    v^2 e^{-c v\ind_{\{i>0\}}} J(Cv)
-    +O_M(k^{-M})
+    +O_M(k^{-M})\,,
 \end{equation}
 for every $M$. Local variables on edges may use a further unit of distance at their endpoints.
 \end{lemma}
@@ -94,7 +94,7 @@ Use the crossing construction of Lemma~\ref{arm}, clipped at the terminal side, 
 
 At the first success keep all costs having both endpoints at distance at least $v$, and vary the rest arbitrarily among nonnegative costs. The least arrival price at $S$ is unchanged, by first arrival from outside. On a strict prefix to either witness take a point at radius $Av$ before first reaching $S$. Its arrival is strictly below the least price at $S$, since the cost still to pay is at least $c_1Av$ and all arrivals at $S$ are within $C_1v$ of the minimum. Thus its color is preserved for every filling. The prefix to that point has unchanged cost and no competitor touching the altered part can arrive so cheaply.
 
-A route using the interior can be restored in any filling by connecting its first and last visits to $S$ inside that set. If the suffix after the last visit uses the interior then its terminal is within $2v$, and we can finish at a terminal vertex of $S$ instead, with terminal price change at most $4|d|v$. This increases the price by at most $C v$. Consequently $U$ changes by at most $C v$ in either direction. Apply the same replacement to the route through $p$ attaining $D(p)+V(p)$. Its first visit $q$ to $S$ therefore satisfies \eqref{geocontact} in every filling at allowance $C v$ with $C$ sufficiently large. The two witnesses at radius $Av$ are within $(A+2)v$ of $q$. This change of the center avoids any demand on the cost of reaching $p$ in the new filling.
+A route using the interior can be restored in every filling by connecting its first and last visits to $S$ inside that set. If the suffix after the last visit uses the interior then its terminal is within $2v$, and we can finish at a terminal vertex of $S$ instead, with terminal price change at most $4|d|v$. This increases the price by at most $C v$. Consequently $U$ changes by at most $C v$ in either direction. Apply the same replacement to the route through $p$ attaining $D(p)+V(p)$. Its first visit $q$ to $S$ therefore satisfies \eqref{geocontact} in every filling at allowance $C v$ with $C$ sufficiently large. The two witnesses at radius $Av$ are within $(A+2)v$ of $q$. This change of the center avoids a demand on the cost of reaching $p$ in the new filling.
 
 For fixed $v$ and exterior data, the local event is independent of the preceding annulus failure if $i>0$, and both use only the interior variables. Their joint probability is bounded by $C\epsilon e^{-c v\ind_{\{i>0\}}}$, since the preceding scale is $v/(4A)$. If the specified contact and first success are possible, a fresh independent filling has a contact of allowance $Cv$ within $2v$ with probability one by the preceding argument. Thus the conditional count at $p$ is bounded by the displayed probability factor times the conditional expected number of such contacts in that square. This argument also follows by integrating over two independent fillings given the exterior. The multiplicity on summing over $p$ is at most $C v^2$. Integrate over the lag and sum over $v$ to obtain \eqref{ueraseineq}.
 \end{proof}

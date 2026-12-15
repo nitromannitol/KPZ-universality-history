@@ -3,7 +3,7 @@
 \begin{proposition}\label{ucount}
 In \eqref{intJ} we have
 \begin{equation}\label{ucountres}
- J(h)\leq C\exp\big(C h\phi(h)\big)\qquad(h\geq3)
+ J(h)\leq C\exp\big(C h\phi(h)\big)\qquad(h\geq3)\,,
 \end{equation}
 for \eqref{uphi}, and also for \eqref{uphisharp} if \eqref{straighttest} holds uniformly for the family of caps used.
 \end{proposition}
@@ -16,7 +16,7 @@ Take $h$ a sufficiently large integer with $h\leq\log^2 k$. Use $K,l$ from Lemma
 In particular $R/l\to\infty$ uniformly. Discard the common exceptional event of Lemma~\ref{loccontact}. Other exclusions below are local failures at the center $p$ of a contact and will be counted at the end by Lemma~\ref{uerase}. First impose Lemma~\ref{ugeotime}, leaving witnesses of each color within $T$-distance $H=C_2 h$ for a fixed $C_2$.
 
 \step{Near the terminal side}
-At $p$ within $4R$ of this side, require a connected separating set as in Lemma~\ref{uerase} at radius $6R$, meeting the side and costing at most $C R$. For any $q$ within $4R$ of the same side also require
+At $p$ within $4R$ of this side, require a connected separating set as in Lemma~\ref{uerase} at radius $6R$, meeting the side and costing at most $C R$. For every $q$ within $4R$ of the same side also require
 \begin{equation}\label{termcost}
  T(p,q)\geq(A_*-\kappa)|p_1-q_1|\qquad (|p_1-q_1|\geq R)\,.
 \end{equation}
@@ -41,7 +41,7 @@ For the first, place rectangles of size $2h$ by $h$ along the four sides with th
 For the second test take $u=c_0 h/(2a_0)$ with $c_0$ small. We have $u^6 a_0\geq c h/K^5\to\infty$. By \eqref{joinerr} and Markov's inequality for the conditional failure probability, either test at a fixed $x$ fails with probability at most $C e^{-c h/K^4}$. For the conditional test the retained data outside the fixed enlargement are immaterial. These bounds are uniform over all possible directions of the step to $y$.
 
 
-Except for a local event about $p$ within radius $C R$ of probability at most $C\exp(-cR/K^6)$, such a choice is possible on every tail. Indeed mark a tile of side $l$ when any potential choice $x$ in it fails. Its probability is at most $C e^{-c' h/K^4}$ including the union over sites. If there is no choice, the portion crossing from radius $R$ to $2R$ gives a chain of at least $cR/l$ distinct marked tiles adjacent in maximum norm. We can restrict the chain to tiles meeting that annulus and select a fixed fraction for independent tests by packing. Sum over at most $C R^2 8^q$ chains of length $q$. The resulting exponent is of order at least $R/K^5$, which gives the stated bound.
+Except for a local event about $p$ within radius $C R$ of probability at most $C\exp(-cR/K^6)$, such a choice is possible on every tail. Indeed mark a tile of side $l$ when some potential choice $x$ in it fails. Its probability is at most $C e^{-c' h/K^4}$ including the union over sites. If there is no choice, the portion crossing from radius $R$ to $2R$ gives a chain of at least $cR/l$ distinct marked tiles adjacent in maximum norm. We can restrict the chain to tiles meeting that annulus and select a fixed fraction for independent tests by packing. Sum over at most $C R^2 8^q$ chains of length $q$. The resulting exponent is of order at least $R/K^5$, which gives the stated bound.
 
 
 \step{Prices at the boundary}
@@ -51,7 +51,7 @@ Require every walk from $p$ reaching distance $R/2$ to cost at least $c'R$. Requ
 \end{equation}
 For the first inequality use $D(f)+V(f)\geq U$ and $V(p)\geq c' R+V(f)$. The path as far as $f$ on this tail uses retained edges.
 
-After any redraw, denoting quantities by primes, $|U'-U|\leq C l$, by reconnecting between extreme visits to $S$. The least arrival at $S$ is unchanged. It is at least $D(p)+c'R-h-C l$ by \eqref{udfront} and the cost of $S$. Hence $D'(p)=D(p)$, and the two witnesses of colors at passage distance $\leq H$ keep their colors and that distance bound. Indeed reaching any of them from $p$ within $H$ cannot use $S$, and arrival at each of the three sites is cheaper than any first arrival at $S$. See Figure~\ref{fig:redraw}.
+After each redraw, denoting quantities by primes, $|U'-U|\leq C l$, by reconnecting between extreme visits to $S$. The least arrival at $S$ is unchanged. It is at least $D(p)+c'R-h-C l$ by \eqref{udfront} and the cost of $S$. Hence $D'(p)=D(p)$, and the two witnesses of colors at passage distance $\leq H$ keep their colors and that distance bound. Indeed reaching one of them from $p$ within $H$ cannot use $S$, and arrival at each of the three sites is cheaper than every first arrival at $S$. See Figure~\ref{fig:redraw}.
 
 \begin{figure}[tbp]
 \centering
@@ -87,13 +87,13 @@ In fact the conditional probability of the upper test given the fast crossing is
 
 The new route via $p$ can use the old tail up to $f$ and from $g_0$ onwards. Join $f$ to the initial part of the fast path by the upper test with the trace in $S$ and the part of that path up to first reaching distance $\lceil h/3\rceil$ from $x$. Similarly join its last part to $g_0$. The two parts are disjoint in path order since $l\gg h$. Use the portion of the fast path between the joins. The two joining costs are bounded by $\mu_B(x-f)+C h$ and $\mu_B(g_0-y)+C h$, including travel along $S$. The old piece from $f$ to $g_0$, split at $x,y$, is bounded below by the three corresponding norms minus $C h$. This proves
 \begin{equation}\label{reduceroute}
- D'(p)+V'(p)\leq U-\Delta+C_3 h
+ D'(p)+V'(p)\leq U-\Delta+C_3 h\,,
 \end{equation}
 for a fixed $C_3$ including the initial allowance.
 
 
 \step{All routes attaining a comparable saving}
-Fix $C_4>C_3+3 C_2+2$ and consider any new route priced at most $U-\Delta+C_4 h$. This price is strictly less than $U$ at large $h$. It must therefore enter the changed region. Let $a',b'$ be its first and last visits to $S$. Outside this portion the costs are unchanged. In the old field the two visits can be joined at cost at most $\mu_B(b'-a')+C h$ by the upper test between their traces on $S$. Thus by original optimality the new portion costs at most
+Fix $C_4>C_3+3 C_2+2$ and consider a new route priced at most $U-\Delta+C_4 h$. This price is strictly less than $U$ at large $h$. It must therefore enter the changed region. Let $a',b'$ be its first and last visits to $S$. Outside this portion the costs are unchanged. In the old field the two visits can be joined at cost at most $\mu_B(b'-a')+C h$ by the upper test between their traces on $S$. Thus by original optimality the new portion costs at most
 \begin{equation*}
  \mu_B(b'-a')-\Delta+(C_4+C)h\,.
 \end{equation*}
@@ -101,10 +101,10 @@ The avoiding lower test now forces a visit to the tube. Denote its first and las
 \begin{equation}\label{middlebound}
  \mu_B(v_2-v_1)-\Delta+C_5 h\,.
 \end{equation}
-This comparison avoids any old cost bound for access to the particular vertices $v_1,v_2$.
+This comparison requires no old cost bound for access to the particular vertices $v_1,v_2$.
 
 
-The middle piece stays in $\mathcal A$. In fact $\mu_B(v_2-v_1)\leq C_6 l$ where $C_6$ uses only \eqref{capsnorm}. Between the last visit to the tube before an exit and the exit itself the avoiding test would give cost at least $c(K_0-2)l-C_0h$. Take $K_0$ large relative to $C_6/c$, then $h$ large relative to all fixed constants. Take $M>C_5$ in the exclusion for two paths. Thus the middle pieces of any two routes under consideration must have a common edge. Loop erasure preserves \eqref{middlebound} if needed, since the right side precludes equal endpoints.
+The middle piece stays in $\mathcal A$. In fact $\mu_B(v_2-v_1)\leq C_6 l$ where $C_6$ uses only \eqref{capsnorm}. Between the last visit to the tube before an exit and the exit itself the avoiding test would give cost at least $c(K_0-2)l-C_0h$. Take $K_0$ large relative to $C_6/c$, then $h$ large relative to all fixed constants. Take $M>C_5$ in the exclusion for two paths. Thus the middle pieces of every pair of routes under consideration must have a common edge. Loop erasure preserves \eqref{middlebound} if needed, since the right side precludes equal endpoints.
 
 All tube visits of each such route occur at accumulated price (starting price plus cost so far) at most $D'(p)+C_7 R$. To see this, $p$ connects to $a'$ in the new field at cost $O(R)$ using the old segment to $f$ and travel on $S$. Moreover $V'(p)\geq V(p)-C l$ by the same restoration as for $U$. Hence $V'(a')\geq V(p)-C R$. The price up to $a'$ is at most $U-V'(a')\leq D(p)+C R$, and the whole portion up to $b'$ adds at most $C l$.
 
@@ -124,9 +124,9 @@ It belongs to the range by \eqref{reduceroute} and $|U'-U|\leq C l$ on taking $C
 \end{equation*}
 All the tube visits must precede the corresponding witnesses by nonnegativity of costs. Thus the two strict prefixes contain the two middle pieces. They are disjoint by strictness, a contradiction.
 
-By Lemma~\ref{ordercontact} with allowance $\max(H,m')$ the kept sites of any one list lie within pairwise $T'$-distance $C_{10}R$. Impose a final condition for keeping a site. It has no path of cost at most $C_{10}R$ reaching geometric distance $C_{11}R$, with $C_{11}$ sufficiently large. This holds at $p$ if the old test with budget $2C_{10}R$ held there. Indeed both endpoints up to first reaching this distance are outside the square surrounded by $S$, and the old costs can be restored at a loss $O(l)$. The old test fails locally within $C R$ with probability $C e^{-c R}$ by \eqref{longcheap}. Thus we keep at most $C R^2$ sites per list. By the lag bound of Lemma~\ref{ordercontact} each nonempty list restricts the lag to an interval of length $O(l)$ for that field. Summing over the $O(l)$ levels gives an integrated count of at most $C R^4$ in every field.
+By Lemma~\ref{ordercontact} with allowance $\max(H,m')$ the kept sites of each list lie within pairwise $T'$-distance $C_{10}R$. Impose a final condition for keeping a site. It has no path of cost at most $C_{10}R$ reaching geometric distance $C_{11}R$, with $C_{11}$ sufficiently large. This holds at $p$ if the old test with budget $2C_{10}R$ held there. Indeed both endpoints up to first reaching this distance are outside the square surrounded by $S$, and the old costs can be restored at a loss $O(l)$. The old test fails locally within $C R$ with probability $C e^{-c R}$ by \eqref{longcheap}. Thus we keep at most $C R^2$ sites per list. By the lag bound of Lemma~\ref{ordercontact} each nonempty list restricts the lag to an interval of length $O(l)$ for that field. Summing over the $O(l)$ levels gives an integrated count of at most $C R^4$ in every field.
 
-Return to the original count on which the old conditions were imposed. A successful redraw places $p$ in this last count with conditional probability at least $e^{-1.2 h\phi(h)}$. For any \emph{fixed} offset $x-p$ the redraw at that specified box has the original product law before conditioning. Thus we can sum over the $O(R^2)$ possible offsets, ignoring the event of selection after we have bounded the probability by that of keeping $p$ in the new field. This gives an integrated expected contribution of at most $C R^6 e^{1.2h\phi(h)}$.
+Return to the original count on which the old conditions were imposed. A successful redraw places $p$ in this last count with conditional probability at least $e^{-1.2 h\phi(h)}$. For each fixed offset $x-p$ the redraw at that specified box has the original product law before conditioning. Thus we can sum over the $O(R^2)$ possible offsets, ignoring the event of selection after we have bounded the probability by that of keeping $p$ in the new field. This gives an integrated expected contribution of at most $C R^6 e^{1.2h\phi(h)}$.
 
 
 \step{The excluded events}
@@ -148,11 +148,11 @@ Only $O(\log k)$ terminal scales have to be checked. A radius larger than $k^{1/
 
 At all terms with $i>0$ in \eqref{ueraseineq}, use the induction bound rounded up at $Cv$ to absorb $v^2 J(Cv)$ into $e^{cv/2}$ by taking $h_*$ large. The terms with $i=0$ for the first two rows are bounded by $C e^{-c'u}$ by the same induction and $\phi(u)\to0$, so they sum to a bounded amount. For the third row with $R$ given by the exponential choice, use
 \begin{equation*}
- \phi(C R)=o(K^{-6})
+ \phi(C R)=o(K^{-6})\,,
 \end{equation*}
-for every fixed $C>0$. Indeed in the first case of Lemma~\ref{utube} this is at most $h^{-1/130}$ for large $h$, and in the second at most $h^{-P/2}$. Thus $v^2 J(Cv)$ for $v=\lceil4u\rceil$ is absorbed by the failure probability there as well. If the logarithmic cap for $R$ applies then $R/K^6\gg\log k$ uniformly for $h\leq\log^2 k$, so the trivial polynomial count suffices. Hence the excluded events add $O(1)$, and
+for every fixed $C>0$. Indeed in the first case of Lemma~\ref{utube} this is at most $h^{-1/130}$ for large $h$, and in the second at most $h^{-P/2}$. Thus $v^2 J(Cv)$ for $v=\lceil4u\rceil$ is absorbed by the failure probability there as well. If the logarithmic cap for $R$ applies then $R/K^6\gg\log k$ uniformly for $h\leq\log^2 k$, so the polynomial count suffices. Hence the excluded events add $O(1)$, and
 \begin{equation*}
- C R^3+C R^6 e^{1.2h\phi(h)}+O(1)\leq e^{C_* h\phi(h)}
+ C R^3+C R^6 e^{1.2h\phi(h)}+O(1)\leq e^{C_* h\phi(h)}\,,
 \end{equation*}
 at sufficiently large $h_*$. This proves the induction. Monotonicity and rounding give \eqref{ucountres} for the full range.
 \end{proof}
@@ -163,7 +163,7 @@ Write $\phi(h)=(\log h)^{-d_0}$ in either bound of Proposition~\ref{ucount}. Sup
 \begin{equation*}
  C e^{-c r/(\log r)^a}\,,\qquad 0\leq a<d_0\,,\quad r\geq3\,.
 \end{equation*}
-Then the integrated expected count of such failures on $\mathcal C_h$ is at most $C'e^{-c' r/(\log r)^a}+O_M(k^{-M})$ for each $M$. In particular over any polynomially bounded dyadic range beginning at $r_0\to\infty$ it tends to zero, allowing $h$ to vary within that range as specified.
+Then the integrated expected count of such failures on $\mathcal C_h$ is at most $C'e^{-c' r/(\log r)^a}+O_M(k^{-M})$ for each $M$. In particular over each polynomially bounded dyadic range beginning at $r_0\to\infty$ it tends to zero, allowing $h$ to vary within that range as specified.
 \end{corollary}
 \begin{proof}
 Apply \eqref{ueraseineq} with $u=C_1 r$. In the first term the cost of $v^2 J(Cv)$ in the exponent is $o(r/(\log r)^a)$ by Proposition~\ref{ucount}. In later terms it is $o(v)$. For $C_1 r>k^{1/80}$ count directly as above.

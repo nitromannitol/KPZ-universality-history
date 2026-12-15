@@ -4,9 +4,9 @@
 \begin{proposition}\label{uhigh}
 For every fixed $D,F>0$ there exist $p>0$ and $C<\infty$ such that at each sufficiently large $T$, with probability at least $p$, every pair of stations satisfying
 \begin{equation*}
- |i-b_0|\leq D W\,,\qquad |j-b_0-\rho T|\leq D W
+ |i-b_0|\leq D W\,,\qquad |j-b_0-\rho T|\leq D W\,,
 \end{equation*}
-admits an open path of score at least $F A$ in $|x|\leq C$. Here the levels are $0,T$, and $b_0$ is any prescribed spatial origin.
+admits an open path of score at least $F A$ in $|x|\leq C$. Here the levels are $0,T$, and $b_0$ is a prescribed spatial origin.
 \end{proposition}
 
 \begin{proof}
@@ -26,7 +26,7 @@ Consequently on every fixed compact box in the units $T,W$, all subpaths inside 
 \step{A path losing little}
 For each fixed $0<\epsilon<1$ we claim that
 \begin{equation*}
- \liminf\PP\{\max_{0\leq i<W}U_i^T\geq-\epsilon A\}\geq p_0
+ \liminf\PP\{\max_{0\leq i<W}U_i^T\geq-\epsilon A\}\geq p_0\,,
 \end{equation*}
 with $p_0>0$ independent of $\epsilon$. Fix a large integer $n$ after $\epsilon$. With probability at least $3/4$ the open optimum from zero to $j_{nT}$ scores at least $-C_1\sqrt n A$ and stays in a fixed box depending on $n$ in the units $T,W$. Use \eqref{uratio}, \eqref{uallvar}, \eqref{udiam}, \eqref{ulow} and \eqref{ucenter}, with $C_1$ independent of $n$. Extract its $n$ open crossings between multiples of $T$ as before. All actual crossing scores are at most $o_{\PP}(A)$ on this box, as are the omitted scores. The omitted pieces of horizontal displacement $y$ have scores at most $o(A)-c|y|$ with rapid error. Thus for this fixed $n$ the intervening horizontal displacements are $o_{\PP}(W)$ on the event in question.
 
@@ -34,7 +34,7 @@ Record the integer parts of $x$ at the two ends of each extracted crossing with 
 \begin{equation*}
  \E\exp\left(c_2\sum_{r=1}^n(X_r/A+c_3|j_r|)\right)\leq C_2^n\,.
 \end{equation*}
-Lists with $\sum |j_r|>C_3 n$ have probability at most $1/8$ of any sum of maxima at least $-(C_1\sqrt n+1)A$, for large fixed $C_3$. Indeed retain half the exponential penalty, sum the rest over the changes in $\Z$, and allow five choices per join. The first cell is fixed by the starting station. By the same counting bound the other lists number at most $C_4^n$.
+For the lists with $\sum |j_r|>C_3 n$ the probability is at most $1/8$ that some sum of maxima is at least $-(C_1\sqrt n+1)A$, for large fixed $C_3$. Indeed retain half the exponential penalty, sum the rest over the changes in $\Z$, and allow five choices per join. The first cell is fixed by the starting station. By the same counting bound the other lists number at most $C_4^n$.
 
 Choose $n$ so $\epsilon n>4(C_1\sqrt n+1)$. With probability at least $1/2$ for large $T$, some remaining list then has at least $n/2$ strips with a crossing scoring at least $-\epsilon A$ from its starting cell. Otherwise add the actual scores and use their simultaneous upper bound on the fixed box. If the probability in the claim fell below $p_0$ along a subsequence, independence and translation would bound this probability by $(2C_4\sqrt{p_0})^n$. Each starting cell has exactly $W$ stations. Choosing $p_0$ small proves the claim.
 
@@ -44,13 +44,13 @@ Keep only simple crossings from this cell which stay in a sufficiently large fix
  [24jS,24(j+1)S)\qquad
  (0\leq j<\lfloor1/(24\epsilon)\rfloor)\,.
 \end{equation*}
-Between the last point below $24jS+2S$ before the first one above $24jS+8S$ and that point a segment lies in the band and loses more than $3S$ by the increase of $P$. Keeping the costs of the edges with both endpoints in one band certifies failure of the segment test, since every path has such a segment there. The edge sets for different bands are disjoint even with both orientations. As in \eqref{bandlow}, the finite increasing failure event uses strict inequalities. The probability that every end has $P>A$ is thus at most $(1-p_0/3)^{\lfloor1/(24\epsilon)\rfloor}$. This contradicts \eqref{ulossprob} at $F=2$ for sufficiently small fixed $\epsilon$. This proves \eqref{upos}.
+Between the last point below $24jS+2S$ before the first one above $24jS+8S$ and that point a segment lies in the band and loses more than $3S$ by the increase of $P$. Keeping the costs of the edges with both endpoints in one band certifies failure of the segment test, since every path has such a segment there. The edge sets for different bands are disjoint even with both orientations. As in \eqref{bandlow}, the finite increasing failure event uses strict inequalities. The probability that every end has $P>A$ is thus at most $(1-p_0/3)^{\lfloor1/(24\epsilon)\rfloor}$. This contradicts the lower bound \eqref{ulossprob} of Lemma~\ref{uloss} at $F=2$ for sufficiently small fixed $\epsilon$. This proves \eqref{upos}.
 
 
 \step{Repetition and all pairs}
 Apply \eqref{upos} at $h=\lfloor T/L\rfloor$ for large fixed $L$, and concatenate $k=\lfloor W/w_h\rfloor$ independent trials at that displacement. Then $kh\leq T/2$ by \eqref{upower} and the accumulated moving displacement has modulus at most $D_0 W$. Complete by an independent open crossing to the required station. By \eqref{ulink} this loses at most $C_D A$ with probability at least $1/2$, with constant independent of $L$. Since
 \begin{equation*}
- k A_h/A\geq c' \sqrt{W/w_h}\geq c'' L^{\kappa/2}
+ k A_h/A\geq c' \sqrt{W/w_h}\geq c'' L^{\kappa/2}\,,
 \end{equation*}
 and $k$ is bounded at fixed $L$, this proves a uniform positive probability for score at least $(F+1)A$ at each prescribed pair in the proposition.
 

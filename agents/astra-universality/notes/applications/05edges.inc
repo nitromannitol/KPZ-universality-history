@@ -24,7 +24,7 @@ The proof through the first spatial modulus is unchanged with the following subs
 
 For every fixed compact in $\D$ we will couple the two environment laws so that
 \begin{equation}\label{coupleedge}
- N^{-1/3}\sup_{U,V}|G(U,V)-\bar G(U,V)|\pto0
+ N^{-1/3}\sup_{U,V}|G(U,V)-\bar G(U,V)|\pto0\,,
 \end{equation}
 over grid arguments in the compact. The coupling may depend on $N$ and on the compact. In particular we may work on a finite interval of layers covering all these arguments. Reversal $[s,i]\mapsto[-s,-i]$ followed by transposition takes the law of $G$ to that of $\bar G$, preserving the form of the centering. So we already have the last spatial modulus for $\bar G$ on every compact. We use both moduli on slightly larger compacts than the original.
 

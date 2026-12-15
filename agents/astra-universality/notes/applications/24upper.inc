@@ -3,7 +3,7 @@
 
 Write $\mathcal H_i$ for the information in the ordinary report at level $i$, with the flag unchanged at every step. Denote the ordinary density off the flag by $a_i$. We prove that except for a prescribed small fraction of principal indices, on passing ordinary reports
 \begin{equation}\label{urepupper}
- a_i\leq C\lambda_i
+ a_i\leq C\lambda_i\,,
 \end{equation}
 outside probability $O(n^{-\eta_0})$ for some $\eta_0>0$ independent of the fine list. Here positivity of $a_i$ holds almost surely off the flag. We follow M17 with a change in the choice of the earlier height and in the probability estimate in the upper band.
 
@@ -31,9 +31,9 @@ Take a new ordinary fill agreeing outside a descendant mask at lag $l$ and givin
 \end{equation*}
 The tested segment is within $[-8T_i,8T_i]$ by the returns. Apply the old upper estimate with endpoint $p'$ to obtain
 \begin{equation}\label{uoldpath}
- |X|\leq C_*\sqrt D
+ |X|\leq C_*\sqrt D\,,
 \end{equation}
-throughout the segment, with $C_*$ independent of $D$. Take $L_0\geq\max(C_*\sqrt D,L_*)$ with $L_0+6<D$ by taking $D$ sufficiently large, then fix the lag $l$ as in the partitions. Thus $p''$ is on the upper face. Every visit to $[T_i,3T_i/2]$ is between $p'$ and $p''$ by the return bound. All visits of the two paths there are disjoint. See Figure~\ref{fig:uband}. Furthermore the raw difference of their terminal rewards lies in the exterior interval between the two extreme continuation differences of \eqref{uextwidth}, by the prefix trials at the two last departures.
+throughout the segment, with $C_*$ independent of $D$. Take $L_0\geq\max(C_*\sqrt D,L_*)$ with $L_0+6<D$ by taking $D$ sufficiently large, then fix the lag $l$ as in the partitions. By \eqref{uoldpath} the segment cannot leave through a lateral side, so $p''$ is on the upper face. Every visit to $[T_i,3T_i/2]$ is between $p'$ and $p''$ by the return bound. All visits of the two paths there are disjoint. See Figure~\ref{fig:uband}. Furthermore the raw difference of their terminal rewards lies in the exterior interval between the two extreme continuation differences of \eqref{uextwidth}, by the prefix trials at the two last departures.
 
 
 \begin{figure}[tbp]
@@ -74,7 +74,7 @@ In particular a subpiece ranging over at most $\xi T_i$ levels has diameter at m
 \step{Conditional probability}
 For each $i$ let $\mathcal T_i$ be ordinary eligibility and success of the old tests just used, with $\mathcal T_i$ empty at the discarded indices, including the last $l$. At available indices put
 \begin{equation*}
- \mathcal E_i=\{\PP(\mathcal T_i\mid\mathcal H_{i+l})>0\}
+ \mathcal E_i=\{\PP(\mathcal T_i\mid\mathcal H_{i+l})>0\}\,,
 \end{equation*}
 off the flag and on descendants of positive ordinary density. Take $\mathcal E_i$ empty elsewhere. Up to null sets this includes $\mathcal T_i$. At a prescribed parent with $a_i>0$ the integral on the fresh product law of the indicator of this parent meeting and $\mathcal E_i$ equals
 \begin{equation*}
@@ -82,7 +82,7 @@ off the flag and on descendants of positive ordinary density. Take $\mathcal E_i
 \end{equation*}
 Every filling contributing here has an old witness agreeing with it off the descendant mask. Except on failure of its own return bound it therefore admits one of the strips just constructed. For each possible strip fix the costs off its open edges within the fresh sampling. Use the optimization to $F$ on the whole original ordinary strip from the launch, which permits every splice of Lemma~\ref{uinside}. Its fixed-price target for the difference uses the optimization to $G$ avoiding these open edges and the exterior interval of length $B_i$. Indeed on the event being bounded the second winner avoids them. The length and cost bounds on actual returns are sufficient, taking $\nu$ smaller than one tenth the resolution exponent. The height is a fixed fraction of $T_i$, so the radius constant in Lemma~\ref{uinside} is bounded above and away from zero by \eqref{upower}. Its proof is uniform on such an interval. We may apply that lemma at resolution below $n^\delta$ for $B_i\geq n^\delta$. No witness, last meeting, or success on the old band is imposed in the conditional law. Only the implication to the tested event is used. After summing the strip choices this proves
 \begin{equation}\label{ufresha}
- a_i\PP(\mathcal E_i\mid\mathcal H_i)\leq C\lambda_i+O(n^{-M})
+ a_i\PP(\mathcal E_i\mid\mathcal H_i)\leq C\lambda_i+O(n^{-M})\,,
 \end{equation}
 on these parents with sufficiently small conditional return errors, using also the bound one. Here $M$ is as large as needed, by the exterior tests, so the last term is absorbed.
 

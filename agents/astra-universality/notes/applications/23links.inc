@@ -62,13 +62,13 @@ Each separator matrix is exactly additive on its side. Every selected path goes 
  V_{\sigma,Y}=Q_\sigma^0+a_{\sigma,Y}
                  +A^{-1}\sum_{j=1}^L X_{j,\sigma}\,,
 \end{equation}
-where $X_{j,\sigma}$ is the link maximum in raw units with the adjacent normalized prices, both of maximum zero. This fixes $D_\sigma$.
+where $X_{j,\sigma}$ is the link maximum in raw units with the adjacent normalized prices, both of maximum zero. The link sum in \eqref{utwolists} cancels in the difference $D_\sigma$, fixing it after the first draw.
 
 
 \step{Varying the difference}
 For each link and side use independent full open reference arrays, copied into the disjoint fresh tubes. Require the link tests above also on the reference arrays and all the reference entries on the windows bounded in modulus by $C_1 F_*$ in raw units. For $L$ large given $C_1$, $C_1 F_*\leq A$ so that excursion losses force agreement of the reference and confined entries. Per link pair the conditional failure probability is at most
 \begin{equation*}
- o_{C_1}(1)+O(L^{-12})
+ o_{C_1}(1)+O(L^{-12})\,,
 \end{equation*}
 uniformly in large $L$, by \eqref{uallends} and \eqref{ulocalbound}, with Markov's inequality for the actual link tests. The exteriors omitted have arbitrarily small probability for large $L$. These error events use independent data for distinct pairs. On the actual links require the tests on their own arrays, the confined entry bounds and
 \begin{equation}\label{upartsums}
@@ -81,7 +81,7 @@ Use full reference maxima in the probability calculation. For each pair we can r
 
 Fix $k$ large with $\sqrt k>C_2$ for Corollary~\ref{usumint} on the last $k$ differences, then take $C_1$ sufficiently large and finally $L$ sufficiently large. For a desired $t\in[-4BA,4BA]$ subtract
 \begin{equation*}
- A(Q_+^0-Q_-^0+a_{+,F}-a_{-,F})+\sum_{j>L-k}\E Y_j
+ A(Q_+^0-Q_-^0+a_{+,F}-a_{-,F})+\sum_{j>L-k}\E Y_j\,,
 \end{equation*}
 from $t$, using the reference means conditional on the first draw. These means are $O(F_*)$ by \eqref{uallends}, so the target remaining has modulus at most $12BA$. Choose the first $L-k$ signs successively towards it by the two trials. Since $L F_*/A$ grows at a power rate, the residual is then of modulus at most $C_2 F_*$. The partial sums so far stay within $C_2 F_*$ of the interval between zero and the target.
 
@@ -100,7 +100,7 @@ On the stated success the following implication holds. Assume the hypotheses (a)
 \begin{proof}
 Write $Q=Q_-^0+\sum_j X_{j,-}/A$. The left trial scores at least $P+Q-3B$. Missing one reward loses at least $H$ against this value up to $O(L+B+D+1)$, with an absolute implicit constant. In fact each used reward gives at most its free value and the free values differ in total from the corresponding adjusted left maxima by at most six, including arbitrary choices of side. Unused pieces pay \eqref{uoutside} and all links and separators pay \eqref{ulocalbound}. The sum of the position charges is at most
 \begin{equation*}
- (4L+4)L^{-4}\left(D+2+\sum\diam\pi\right)+o(1)
+ (4L+4)L^{-4}\left(D+2+\sum\diam\pi\right)+o(1)\,,
 \end{equation*}
 where the sum is over pieces. The unused rewards and ordinary intervals have diameter coefficient at least one. Each used reward has diameter at most one. The left link contributions lost are bounded by $L$ in total. This gives the claimed comparison. Take $H>1000(L+1)(B+D+1)$, increasing the constant if needed.
 

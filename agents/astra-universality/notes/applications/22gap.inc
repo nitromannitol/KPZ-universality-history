@@ -11,7 +11,7 @@ The function $D_t$ is nonincreasing and $P_1(t)<P_2(t)$ by planarity above the l
 \begin{proposition}\label{udelayed}
 Suppose $n\leq G-F\leq n^2$ and $0<\sigma<1/2$. For some $\delta,c>0$, at every level at least $12R$ above the fork and below $T$, with $R=\lceil n^\sigma\rceil$,
 \begin{equation}\label{uwide}
- B_t>n^\delta
+ B_t>n^\delta\,,
 \end{equation}
 except on ordinary probability and absolute marked mass $O(n^{-c})$. In the ordinary case test only pairs with a common vertex.
 \end{proposition}
@@ -23,7 +23,7 @@ We use the opening and short interval arguments of Corollary L8.2, Proposition L
 \step{The distance at a step of increase}
 For some small $\epsilon>0$, if $B_t\leq n^\epsilon$ and $B_{t+1}>B_t$ in the indicated range, then the two last visits at $t$ have separation at most $w_r$, except on an inverse power in both measures.
 
-To prove this consider a margin increasing strictly and take the corresponding path up to $t$ followed by its best cross continuation. It loses at most $n^\epsilon$ against the opposite optimum. It cannot meet its own original path above level $t+C N_*(1+n^\epsilon)+2$ on the continuation. Indeed both paths can be transferred to near winners on the ordinary array by correcting the seam in their lower parts. Any later return to $t+1$ after such a meeting is excluded by Lemma~\ref{uwalk}. Switching to the original prefix through the meeting would therefore give an optimal cross continuation through the next last visit, contradicting the strict increase. The original segment is admissible above $t$ and minimizes to the meeting, so no increase of cost occurs even in the presence of ties.
+To prove this consider a margin increasing strictly and take the corresponding path up to $t$ followed by its best cross continuation. It loses at most $n^\epsilon$ against the opposite optimum. It cannot meet its own original path above level $t+C N_*(1+n^\epsilon)+2$ on the continuation. Indeed both paths can be transferred to near winners on the ordinary array by correcting the seam in their lower parts. A later return to $t+1$ after such a meeting is excluded by Lemma~\ref{uwalk}. Switching to the original prefix through the meeting would therefore give an optimal cross continuation through the next last visit, contradicting the strict increase. The original segment is admissible above $t$ and minimizes to the meeting, so no increase of cost occurs even in the presence of ties.
 
 Suppose the separation exceeds $w_r$. Choose a dyadic $r'\geq n^\lambda/2$ at which it is comparable to $w_{r'}$, by bounded ratios and growth in \eqref{upower}, enlarging the polynomial range if needed. Use the meshes
 \begin{equation*}
@@ -41,11 +41,11 @@ Use the specific description in the proof of Corollary L8.2. Order the occupied 
 
 For fixed description and mesh strip let $E$ require the selected paths to give this description and avoid the strip, and require the meeting or the specified success at the mark, including the sign of the determinant. Fix also the mark variables in the latter case. Use only descriptions with the strip above the seam, where the two options see the ordinary coordinates. In the ordinary case use the full selected paths for avoidance. The event $E$ is decreasing in strip rewards, since decreasing them preserves both selected paths exactly under our common secondary rule. Let $Z$ sum the centered return indicators in the proof of Lemma~\ref{uclip} for $l=\lfloor J/s\rfloor$ slabs, with at most $N_0\leq C(1+w_H/w_s)$ bins at each cut. Then
 \begin{equation*}
- |\E[\ind_E Z]|\leq C_{M'}\sqrt{l N_0\log n}\,\PP(E)+O(n^{-M'})
+ |\E[\ind_E Z]|\leq C_{M'}\sqrt{l N_0\log n}\,\PP(E)+O(n^{-M'})\,,
 \end{equation*}
 for every fixed $M'$, by the bounded overlap exponential estimate of Corollary L8.2. This estimate holds also conditionally on the mark variables because they are away from the strip. Every covariance has nonpositive sign. On the event with the stated competitor, at least half the slabs give changes that raise the competitor above the selected price in reward units, since $n^\epsilon=o(A_s)$ and its portion scores meet the list bound. This forces failure of $E$, as no avoiding path can improve. Thus, just as in the covariance proof of Lemma~\ref{uclip}, the probability of the indicated part of $E$ is at most
 \begin{equation*}
- C_{M'}\sqrt{(N_0/l)\log n}\,\PP(E)+O(n^{-M'})
+ C_{M'}\sqrt{(N_0/l)\log n}\,\PP(E)+O(n^{-M'})\,,
 \end{equation*}
 apart from list and walk failures that can be charged on the original arrays. Here $l\geq n^{\lambda/3}$ and $N_0/l\leq C n^{B_1 b\lambda} l^{-\kappa}$. The integral at a mark uses a fixed multiplier in absolute value on success conditional on its two varied costs, by \eqref{uareas}. Sum first over the disjoint descriptions at fixed ordinal and fixed mesh choice index, and then over mesh indices, ordinals and dyadic heights. The additive errors permit a polynomial union with arbitrarily large $M'$. Choose $b$ small enough in terms of $\kappa,B_1$, then $a$ small in terms of $\kappa\lambda$, and use Corollary~\ref{umarkmass} with still smaller exponent. This proves the distance assertion in both measures.
 
@@ -53,7 +53,7 @@ apart from list and walk failures that can be charged on the original arrays. He
 \step{Listing the candidate crossings}
 At $T-1$ one has $B_{T-1}\geq c(G-F)$ off rapid errors. Both last stations are within $N_*$ of their own terminals by Lemma~\ref{useam}. The cross continuations use the top horizontal row to reach the other observation, so the length lower bound applies to them, while the two own continuations together cost at most $C B(1+N_*)$. If \eqref{uwide} fails, let $t$ be the unique step with
 \begin{equation*}
- B_t\leq n^\delta<B_{t+1}
+ B_t\leq n^\delta<B_{t+1}\,,
 \end{equation*}
 for $0<\delta<\min(\epsilon,\lambda)$. It is at least $12R$ above the fork. The separation is at most $w_r$, outside the just estimated errors, so at least $10R$ levels remain by Lemma~\ref{useam} and $G-F\geq n$.
 

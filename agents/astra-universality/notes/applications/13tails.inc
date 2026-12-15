@@ -5,7 +5,7 @@ Take independent copies of a finite nonnegative random variable $\tau$ on the un
 
 Suppose Theorem~\ref{und} applies to these modified costs. Use its deterministic $m_N\to m$ and put
 \begin{equation*}
- F_N^{(j)}(x,s,y,t)=B^{-1}K^N_{s,t}(Ax,Ay)
+ F_N^{(j)}(x,s,y,t)=B^{-1}K^N_{s,t}(Ax,Ay)\,,
 \end{equation*}
 with that choice of allowed paths and the \textbf{original} costs, keeping the same centering and interpolation. Use $\widehat F_N^{(j)}$ for the modified costs. All three versions use the same environment. A list of evaluations below is a nonempty finite deterministic list of arguments, allowed to depend on $N$ and converging to arguments in $\D$. Use Lebesgue measure in the scaled coordinates for local convergence in measure and local $L^p$.
 
@@ -53,7 +53,7 @@ Each variable $J$ on the right divided by $a$ tends uniformly in law to zero, in
 \step{A path for the lower truncation}
 Both costs dominate $\tau\wedge M$. With rapid error all the infima in this lower truncation are attained in a polynomial box. To see this, a trial for each pair costs at most $C M N$. The modified cost along every path is at most $(1+1/M)$ times its cost in the lower truncation. For the modified environment, with rapid error, the plane cost from each start to every vertex on the square of radius $N^4$ about that start in maximum norm is at least $cN^4$. Indeed fix a nonzero label $m_*$ of Theorem~\ref{und}. By lattice symmetries take the station displacement with sign of $m_*$ and magnitude $N^4$, and the time displacement $h$ with $hP(m_*)\leq0$. By dominance the plane cost is at least
 \begin{equation*}
- |m_*|N^4-hP(m_*)-|S_{m_*}(z,V)|
+ |m_*|N^4-hP(m_*)-|S_{m_*}(z,V)|\,,
 \end{equation*}
 for the corresponding transformed endpoints in the transformed medium, which has the original law. The last term has $p$-norm at most $C_p N^2$ at each such endpoint for every $p\geq1$. Use Lemma~\ref{usharp} at height $|h|$, with reversal of the difference for negative $h$, and then \eqref{momrow} for the remaining displacement of at most $C N^4$ steps, using the cap for fewer than $N$ steps. A union bound gives the assertion. No competitive path in the lower truncation can reach the square. Erasure of loops in the finite graph now gives attainment.
 
@@ -62,7 +62,7 @@ Choose a finite $L$ such that $\PP(\tau\leq L)$ exceeds the critical probability
 
 In the open case remove the two mandatory edges for purposes of constructing the middle of a path. Work in the induced graph on the interior rows, in the closed graph, or in the plane, respectively. For a center in the graph, also allowing an original endpoint just outside it in the open case, construct a connected union of such paths between radii $r$ and $2r$ in maximum norm. Assume that the height of the graph exceeds $5r$. The union is to meet every path in the graph from distance less than $r$ to distance greater than $2r$. In center coordinates cross the two vertical bands
 \begin{equation*}
- r\leq |i|\leq 2r\,,\qquad |s|\leq2r
+ r\leq |i|\leq 2r\,,\qquad |s|\leq2r\,,
 \end{equation*}
 vertically, clipping them to the graph. Cross the two horizontal bands given by interchanging $s,i$ horizontally, omitting a horizontal band if it is clipped by the boundary. There remains at least one horizontal crossing. The vertical bands have height at least $2r-1$. Crossings of adjacent bands meet since they cross their common square in opposite coordinate directions. A path leaving the large square has to cross one of the retained bands transversally before exit. Figure~\ref{fig:arcs} illustrates this construction. Thus with failure probability at most $Ce^{-cr}$ we obtain the desired connected set of total cost at most $C_* r$ in all three costs when $L<M$.
 
@@ -140,7 +140,7 @@ For the two function spaces put
 \end{equation*}
 In both cases $b^\theta=Q$. Under the corresponding test, uniformly over arms,
 \begin{equation}\label{smalltail}
- \PP(J>u)=o(u^{-\theta})\qquad(u\geq a^\gamma)
+ \PP(J>u)=o(u^{-\theta})\qquad(u\geq a^\gamma)\,,
 \end{equation}
 for every fixed $\gamma>0$, where the ratio tends to zero uniformly in this range as $N\to\infty$. Indeed the second term of \eqref{armtail} is at most $C M^{2j+2\theta}u^{-2\theta}$. In particular $\max J/b\pto0$ by a union over $O(Q)$ endpoints.
 
@@ -195,7 +195,7 @@ For the second use $S(u)^j\leq C u^{-q}$ for $u>0$. Its contribution is at most 
 For the $\alpha$-norm, \eqref{bigpart} gives $\E(\max_J J/b)^q\to0$ by letting $\epsilon$ decrease to zero. For $L^p$ with $q\leq p$ use \eqref{massbound}. Raise the sum truncated at $b$ to the power $q/p$ using Jensen and \eqref{smallpart}. For the terms above $b$ use subadditivity and \eqref{bigpart}. For $q>p$ use
 \begin{equation*}
  \E\big(b^{-p}\sum_J J^p\big)^{q/p}
- \leq C a^{-q}\max_J \E J^q=o(1)
+ \leq C a^{-q}\max_J \E J^q=o(1)\,,
 \end{equation*}
 by the single arm estimate. This finishes the estimates on the successful event.
 
@@ -206,7 +206,7 @@ The arcs have disjoint edge sets for different radii. By $S(u)^j\leq C u^{-q}$ t
 
 Lengths are bounded by $C N$. The cheapest extended trial has tail at most
 \begin{equation*}
- \big(CN S(u/(CN))\big)^k\leq C N^{k(1+q/j)} u^{-kq/j}
+ \big(CN S(u/(CN))\big)^k\leq C N^{k(1+q/j)} u^{-kq/j}\,,
 \end{equation*}
 for $u>0$, hence has a moment of order $2q$ polynomial in $N$. Consequently at every pair the absolute unscaled discrepancy is bounded by
 \begin{equation*}

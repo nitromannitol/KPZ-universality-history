@@ -1,16 +1,16 @@
 
 \subsection{Prices independent of the lower slab}
 
-Consider any two copies of the medium agreeing on edges with both endpoints on or above row $s$. They can be identical. Use $H^\mu$ in the first and $\widetilde H^\nu$ in the second.
+Consider two copies of the medium agreeing on edges with both endpoints on or above row $s$. They can be identical. Use $H^\mu$ in the first and $\widetilde H^\nu$ in the second.
 
 \begin{lemma}\label{uorder}
-For any $B\geq1$, $\epsilon>0$, and $\nu-\mu\geq N^{-B}$, with rapid error for this pair of labels,
+For every $B\geq1$, $\epsilon>0$, and $\nu-\mu\geq N^{-B}$, with rapid error for this pair of labels,
 \begin{equation}\label{orderedprice}
  H^\mu_s(j)-H^\mu_s(i)
  \leq \widetilde H^\nu_s(j)-\widetilde H^\nu_s(i)+N^\epsilon
  \qquad(-N^B\leq i<j\leq N^B)\,.
 \end{equation}
-The interval of stations may be translated by any fixed deterministic amount, varying with $N$.
+The interval of stations may be translated by an arbitrary fixed deterministic amount, varying with $N$.
 \end{lemma}
 
 
@@ -25,7 +25,7 @@ Choose $L>4(Ba+B+3)$ and $h=\lfloor N^L\rfloor$. In the medium of each of the tw
 
 In \eqref{uforce} use the comparison label $d$. For a start at $\mu$, a station at least $vh$ on row $h$ has
 \begin{equation*}
- L_\mu\leq 2N^{L/2+2}+C N^B-c h N^{-Ba}<0
+ L_\mu\leq 2N^{L/2+2}+C N^B-c h N^{-Ba}<0\,,
 \end{equation*}
 in the preceding range. All further stations are covered by \eqref{polycut}. Thus with rapid error every calibrated first hit lies to the left of $vh$. At $\nu$ every hit lies to its right.
 
@@ -61,14 +61,14 @@ Take $N=\lceil1/r\rceil$, $T=\lceil1/(r\Delta_m(r))\rceil$, $v\in\partial P(m)$ 
 \end{equation*}
 For small $\zeta>0$ put $M=\lfloor r^{-2-\zeta}\rfloor$ and write $s_j=j-b_T$. For each $\mu=m+rp$ with $|p|\leq1/2$ take the centered profile
 \begin{equation*}
- Z(s_j)=H_T^\mu(j)-H_T^\mu(b_T)-\mu s_j
+ Z(s_j)=H_T^\mu(j)-H_T^\mu(b_T)-\mu s_j\,,
 \end{equation*}
 and let $g_j=R_m^{\rm o}((0,0),(j,T))$. By dominance
 \begin{equation}\label{umaxprice}
  \max_{|s_j|\leq M}\{g_j+Z(s_j)+rp s_j\}
  \leq H_0^\mu(0)-H_T^\mu(b_T)-TP(m)+m b_T\,.
 \end{equation}
-With rapid error the difference is at most $N^{1/4}$, by using a calibrated path and repairing the first row. Indeed Lemma~\ref{urough} with exponent $\zeta/2$ puts its endpoint inside the window, and \eqref{usamerow} with exponent $1/8$ yields the cost bound. For this deterministic window both sides are bounded by a fixed power of $N$ by the cap and a path with all horizontal motion on the first interior row. The expectation on the right equals $T(P(\mu)-P(m))-rp b_T+O(1)$ by \eqref{udom}.
+With rapid error the difference in \eqref{umaxprice} is at most $N^{1/4}$, by using a calibrated path and repairing the first row. Indeed Lemma~\ref{urough} with exponent $\zeta/2$ puts its endpoint inside the window, and \eqref{usamerow} with exponent $1/8$ yields the cost bound. For this deterministic window both sides are bounded by a fixed power of $N$ by the cap and a path with all horizontal motion on the first interior row. The expectation on the right equals $T(P(\mu)-P(m))-rp b_T+O(1)$ by \eqref{udom}.
 
 All open scores use edges with an endpoint strictly below $T$. Apply Corollary~\ref{ureplace} with exponent $1/4$ before applying \eqref{pricepower} conditionally on the open scores. This gives the replacement of $Z$ by independent Brownian motion of rate $D(\mu)$ at expected maximum cost at most $C(N^{1/4}+M^{1/2-\xi})$. The exponent $\xi$ can be fixed for $M\in[N,N^4]$. The cost of replacing that rate by $D(m)$ is at most $C\sqrt M r^\gamma$ for some $\gamma>0$ by Corollary~\ref{ureplace} and Brownian reflection.
 

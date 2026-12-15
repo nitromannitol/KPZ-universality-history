@@ -95,7 +95,7 @@ In particular $D_N$ is bounded above and away from zero for large $N$. At two ev
 \step{Brownian comparison}
 For $V$ an independent centered Gaussian vector with covariance $D(m)C$ and a $1$-Lipschitz test $u$ for the supremum norm, convolve the test with an independent standard Gaussian vector divided by $s\geq1$. This changes it uniformly by at most $C s^{-1}\sqrt{\log(2k)}$. The resulting $u_s$ has first, second and third derivatives in each choice of coordinates bounded by $1,Cs,Cs^2$, by putting all but the first derivative on the Gaussian density. Use \eqref{uparts} with
 \begin{equation*}
- F_a(x)=(\partial_a u_s)(\sqrt t\,x+\sqrt{1-t}\,V)
+ F_a(x)=(\partial_a u_s)(\sqrt t\,x+\sqrt{1-t}\,V)\,,
 \end{equation*}
 conditional on $V$. As in (M10.21), summing the identities and integrating by parts for the Gaussian vector gives
 \begin{equation*}

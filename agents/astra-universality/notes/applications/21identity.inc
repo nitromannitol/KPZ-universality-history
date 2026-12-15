@@ -35,7 +35,7 @@ At a center $p=(x,m)$, $1\leq m\leq T$, shift the lower endpoints of the links f
 
 Write $\lambda$ for the cost law at this cap and $F_\lambda,S_\lambda$ for its distribution and survival functions. For a bounded cylinder function $g$, define $A_{ij}(g)$ by summing over centers and the following options, integrating $g(Q)$ times the indicated determinant with its sign against
 \begin{equation*}
- S_\lambda(y) F_\lambda(z)\dd y\dd z
+ S_\lambda(y) F_\lambda(z)\dd y\dd z\,,
 \end{equation*}
 and the remaining product law,
 \begin{equation*}
@@ -51,7 +51,7 @@ The costs vary on the positive quadrant. Add also the paired leaf integral (M9.3
  \frac{\varsigma J}{2}
  \int_h^{h'}g(Q_{\ne x},t)\dd t
  \left(S_\lambda(a)\dd a\,\lambda(\dd b)
-              -\lambda(\dd a) S_\lambda(b)\dd b\right)
+              -\lambda(\dd a) S_\lambda(b)\dd b\right)\,,
 \end{equation*}
 against the remaining product law, inserting $t$ at $x$.
 
@@ -77,8 +77,7 @@ where the expectation acts on the product. A mark in a non-leaf option requires 
 \begin{align}
  |I_j(\phi)-e\E\phi(H)|&\leq C N^{-2}\Lip_\infty(\phi)\,,\label{ubottom}\\
  \left\|\max_{|i|\leq N}
-   |H_i-H_0-ei+ Z^{B,d}(i)|\right\|_2&\leq C B\log(2+N)\,.
- \label{ustriprow}
+   |H_i-H_0-ei+ Z^{B,d}(i)|\right\|_2&\leq C B\log(2+N)\,.\label{ustriprow}
 \end{align}
 \end{proposition}
 
