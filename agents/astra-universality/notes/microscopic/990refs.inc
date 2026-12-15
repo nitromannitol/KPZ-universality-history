@@ -1,13 +1,20 @@
-
 \begin{thebibliography}{99}
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
 \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
 \bibitem[Bang-Jensen and Gutin(2009)]{BG}
 J.~Bang-Jensen and G.~Z.~Gutin. \emph{Digraphs: Theory, Algorithms and Applications}. Second edition, Springer, 2009.
+\bibitem[Boucheron et al.(2005)]{BBLM}
+S.~Boucheron, O.~Bousquet, G.~Lugosi and P.~Massart.
+\emph{Moment inequalities for functions of independent random variables}.
+\href{https://arxiv.org/abs/math/0503651}{Ann. Probab. 33}, 514--560, 2005.
 \bibitem[Boyd and Vandenberghe(2004)]{BV}
 S.~Boyd and L.~Vandenberghe.
 \href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{\emph{Convex Optimization}}. Cambridge University Press, 2004.
+\bibitem[Cerf and Th\'eret(2014)]{CT}
+R.~Cerf and M.~Th\'eret.
+\emph{Weak shape theorem in first passage percolation with infinite passage times}.
+\href{https://arxiv.org/abs/1404.4539v2}{arXiv:1404.4539v2}, 2014.
 \bibitem[Dauvergne et al.(2022)]{DOV}
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.
@@ -15,6 +22,8 @@ D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[Hatcher(2002)]{Hat}
+A.~Hatcher. \emph{Algebraic Topology}. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Cambridge University Press}, 2002.
 \bibitem[Last and Penrose(2017)]{LP}
 G.~Last and M.~Penrose. \emph{Lectures on the Poisson Process}.
 \href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Version of 21 August 2017}.
@@ -31,11 +40,22 @@ Planar growth project. \emph{An invariance principle for planar growth}. Compani
 \bibitem[Planar growth project(2026b)]{U}
 Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 15 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/d3b8fd169b5f5c7c0e060268345dddd3ded543a2/unified/kpz-unified-proof.tex}{Revision d3b8fd1}. References to source labels use this version.
+\bibitem[Planar growth project(2026c)]{Apps}
+Planar growth project. \emph{Checking an invariance principle for planar growth}. Companion paper, 2026.
+\bibitem[Planar growth project(2026d)]{BD}
+Planar growth project. \emph{Ballistic deposition and the directed landscape}. Companion paper, 2026.
 \bibitem[Pollard(2002)]{Pol}
 D.~Pollard. \emph{A User's Guide to Measure Theoretic Probability}.
 Cambridge University Press, 2002. \href{https://www.stat.yale.edu/~pollard/Courses/312.fall2016/Handouts/Convexity-UGMTP.pdf}{Appendix on convexity}.
+\bibitem[van den Berg and Kesten(1993)]{vBK}
+J.~van den Berg and H.~Kesten.
+\href{https://ir.cwi.nl/pub/1540/1540D.pdf}{Inequalities for the time constant in first-passage percolation}.
+\emph{The Annals of Applied Probability} 3, 56--80, 1993.
 \bibitem[van den Berg(1996)]{vdB}
 J.~van den Berg. A note on disjoint-occurrence inequalities for marked Poisson point processes.
 \href{https://ir.cwi.nl/pub/2208/2208D.pdf}{\emph{J. Appl. Probab.} 33}, 420--426, 1996.
+\bibitem[Warnke(2012)]{War}
+L.~Warnke. \emph{On the method of typical bounded differences}.
+\href{https://arxiv.org/abs/1212.5796v1}{arXiv:1212.5796v1}, 2012.
 \end{thebibliography}
 \end{document}
