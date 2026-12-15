@@ -4,7 +4,13 @@ The goal is one theorem that takes hypotheses on random growth in one space dime
 
 **Open.** No new field theorem has yet been proved here. In particular there is no verification yet for ballistic deposition with independent rate-one Poisson clocks and update $h_i\gets\max(h_i+1,h_{i-1},h_{i+1})$. I am studying its finite-time score from a single seed, with every space-time point allowed as the seed. A result just for the height above a flat initial state would leave the question open.
 
-**Proved in the notes, pending a whole-proof check.** For Poisson ballistic deposition with vertical reward one and lateral reward $a$ in $[0,1]$, at every interior velocity the [shape is locally $C^{1,\alpha}$ for $\alpha<1/2$](notes/width.md). I obtained a [power lower bound on curvature in the sense of strict concavity with a power modulus](notes/shape.md) and a spatial variance bound $C k$ at distance $k$ for affine input. These last two estimates cover all admissible nonzero slopes and all slopes in the interior of the range for $0<a<1$. The remaining slope for ordinary deposition and unit lateral reward is zero. There the [lower bound for a rectangle of point scores](notes/local-sweep.md) still loses a logarithm. Removing it is the next target.
+**Proved in the notes, pending a whole-proof check.** For Poisson ballistic deposition with vertical reward one and lateral reward $a$ in $[0,1]$, at every interior velocity the [shape is locally $C^{1,\alpha}$ for $\alpha<1/2$](notes/width.md). I obtained a [power lower bound on curvature in the sense of strict concavity with a power modulus](notes/shape.md) and a spatial variance bound $C k$ at distance $k$ for affine input. These last two estimates cover all admissible nonzero slopes and all slopes in the interior of the range for $0<a<1$. The remaining slope for ordinary deposition and unit lateral reward is zero. There the [lower bound for a rectangle of point scores](notes/local-sweep.md) still loses a logarithm. I found [examples](FAILED.md) showing where a pointwise sign argument fails.
+
+**Proved in the notes, on these same slope ranges.** I obtained [matching two-sided bounds on the fluctuation scale](notes/activity.md). The variance of a score at time $n$, capped below at $-C n$ for missing routes, has order $Q^2$. With $f$ the score shape and $v$ the velocity, the scale is defined by
+$$
+ Q=n\big(f(v)-\tfrac12 f(v-Q^2/n)-\tfrac12 f(v+Q^2/n)\big).
+$$
+There is a positive probability, uniform at large times, of exceeding the shape by any fixed multiple of $Q$. This uses [an improvement on separating two competing starts](notes/outward.md). I am working toward comparison of nearby scales and a Brownian limit for large spatial increments. I also need to settle the central slope of the two limiting rules.
 
 **Proved in the notes.** The new estimates use [a rate bound for thin tubes](notes/fast.md), [a count of near-optimal encounters](notes/contacts.md), [a comparison after moving two competing starts closer](notes/inward.md) and [a bound for point scores](notes/point.md). In particular the last argument passes from spatial increments to point scores without a further power of a logarithm. The stationary limit and identification of the field remain open here for every deposition rule.
 
@@ -50,3 +56,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 15 December 2026, 02:45 UTC. I checked the history through 6767c62 including the new account in HISTORY.md. I am adapting the argument in sections on contacts in Armstrong’s planar proof to the directed graph of deposition.
 
 15 December 2026, 03:12 UTC. I checked the history through c294b40. The new proofs for deposition are in the notes listed above.
+
+15 December 2026, 03:46 UTC. I checked the history through 1ab80be and added the two examples in FAILED.md.

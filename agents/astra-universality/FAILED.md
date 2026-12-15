@@ -8,3 +8,17 @@ This record distinguishes an invalid inference from an open estimate. The curren
 
 **Numerical.** [The ring calculation](notes/tilts.c) compares affine tilts. The outputs [for the standard reward](notes/tilts.txt) and [for unit lateral reward](notes/tilts1.txt) use $65536$ columns. The last row per time starts at a tilt of $10^9$ and reports the constant part after subtracting the nearest multiple of that tilt. The evidence is compatible with a smaller growth rate near the edge than at zero velocity. It is not a bound on the shape.
 
+
+## A local sign in the spatial comparison
+
+**Proved obstruction.** The individual expression (5) in [the sweep argument](notes/sweep.md) can be negative for *every* $0<\lambda<1/16$ in the two limiting rules. This holds with genuine suffixes, including suffixes of positive probability in a Poisson slab. Write $x=i-1$, $y=i+1$ and take $s,v$ as the two variables there. Start with integer heights.
+
+* With zero lateral reward take $A=B=0$, $C=2$ and the other heights zero. Use the suffix word $i,i+1$. Thus $Q_x=s$, $Q_y=\max(3,v+1,s,0)$, because the first clock gives $\max(v+1,s,2)$ at $i$. The determinant vanishes for $v<2$ and is one for $2<v<s<2+\lambda$. Here $L=1$, $R=F=2$. The first two integrals and the part of the last with $s<2$ vanish. The expression is $-\lambda^2/2$.
+* With unit lateral reward take all heights zero and the word $i+2,i+1$. Thus $Q_x=s$, $Q_y=\max(2,v+1)$, so the determinant is $\mathbf1_{\{v>1\}}$ almost everywhere. Here $L=R=F=1$. Only the first integral contributes and the value is $-\lambda^2/2$.
+
+It suffices to require the displayed words in columns $i-2$ through $i+3$, with no further arrivals there. Updates beyond this range cannot influence the two outputs. This refutes the pointwise sign for one term at an arbitrary cut input. It leaves open a sign after summation and averaging, in particular for the law at time $t$ from a single seed. The logarithmic loss proved in (10) of the sweep note suffices for a preliminary estimate.
+
+## Direction at an exceptional location
+
+**Open step.** The [contact proof](notes/contacts.md) needs control of the change of the slope over many dyadic intervals. The unconditioned exponent $1/40$ there gives an error $(\log l)^{-1/2000}$ per dyadic step. The sum over $l=2^j$ from a fixed index to an arbitrary upper index diverges by comparison to $\int^J s^{-1/2000}\,ds$. One could try using a smaller error only when a path has an appreciable nonzero local slope, exploiting the better probability of a fast crossing already proved at those slopes. In (4) this needs a stronger contact count involving the slope of the path at the larger scale. The original marking argument uses a chord much farther along the path. Being at a nonzero slope at the first scale alone does not give the needed estimate on that chord by the displayed summation. This is a limitation of this bound. A more precise use of direction, or another proof of the central estimate, remains open.
+
