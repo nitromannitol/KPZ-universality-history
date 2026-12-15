@@ -49,9 +49,40 @@ locally uniformly in law on $\{(x,s,y,t):s<t\}$. Here $\DL$ is the directed land
 
 For interpolation take integer clock times, give missing entries at positive duration $l$ the raw value $-l^2-1$, and give the field value zero on grid entries of nonpositive duration. Interpolate linearly first in each transverse coordinate and then in each time at fixed transverse coordinates. Local uniform convergence always excludes the time diagonal.
 
-\noindent\proved This status applies to all mathematical statements and steps in the paper. The rule at $a=0$ is ordinary ballistic deposition as in \citet[(2.1)]{Sep}. That paper proves a law of large numbers for growth from one seed in Theorem 1. The rule at $a=1$ counts the largest number of marks on an admissible path. The convergence assertion here uses the planar invariance principle \citep[Theorem 1.1]{CLT}. We prove the required estimates below.
+The rule at $a=0$ is ordinary ballistic deposition as in \citet[(2.1)]{Sep}, whose Theorem 1 proves a law of large numbers from one seed. At $a=1$ the score counts marks on a path. For ordinary deposition from a flat surface in every dimension, \citet[Theorem 1.1]{Sud} gives concentration and a variance upper bound $C_d t$ for $t\geq1$. In one space dimension we obtain the following asymptotic, with a positive constant.
 
-The proof first bounds the fluctuations of the time needed to reach a prescribed height. We then compare two ways of moving a spatial profile one column, using the area between the corresponding paths of two heights. This gives a lower bound on score fluctuations even when the mean spatial slope vanishes. With this estimate we can keep long parts of maximizing paths away from the boundary of the reachable region. After controlling changes of a score over one column, we estimate fluctuations in terms of a width defined by the shape. The later comparisons of two optimizers, following \citet[Theorem \texttt{h:response}]{AP}, use a time reversal of the arrows at a mark. They give the law of spatial increments and fix the curvature.
+\begin{corollary}[Ordinary flat deposition]\label{flat}
+Let $a=0$ and start every column at height zero. With $Z=\sup_x\DL(x,0;0,1)$,
+\begin{equation*}
+ \frac{H_t^0(0)-t b(0)}{B_0 t^{1/3}}\tod Z
+ \quad\text{with all moments},\qquad
+ \lim_{t\to\infty} t^{-2/3}\Var H_t^0(0)= B_0^2\Var Z\in(0,\infty)\,.
+\end{equation*}
+\end{corollary}
+
+\subsection{A short path through the proof at slope zero}
+\begin{proof}[Proof of Corollary~\ref{flat} and guide to the estimates]
+Reflection gives $b(0)=f(0)$ and supporting slope zero. Write $X_t$ for the best score from zero to a free end under the transposed rule of Section~\ref{sec:model}, less $t b(0)$. Reversing time gives $X_t\law H_t^0(0)-t b(0)$ exactly. For $Q_t=Q_t(0)$, \eqref{Q} reads
+\begin{equation*}
+ Q_t=t\{f(0)-f(Q_t^2/t)\}\,.
+\end{equation*}
+
+\step{Before the variance lower bound}
+Sections~\ref{sec:rough}--\ref{sec:bracket} give preliminary bounds. At $a=p=0$ the one-column calculation \eqref{sweeplower} still gives $H^2\geq c w/\log n$ for a rectangle of width $w$ with the stated accuracy $H$. Sections~\ref{sec:fast}--\ref{sec:inward} compare two competing families of paths and give the spatial bound \eqref{spatialmax} uniformly in time. Sections~\ref{sec:pieces}--\ref{sec:curvature} give the point bound \eqref{pointtail} and strict concavity. At this stage \eqref{powerW} only places $Q_t^2$ between powers of $t$.
+
+\step{Where the lower bound reaches $Q_t^2$}
+Use Theorem~\ref{highscore}, \eqref{beat} with $M=1,z=0$. The transposed free maximum includes the path to zero, so $\PP(X_t\geq Q_t)\geq c$. Concatenation gives $\E X_t\leq0$ as shown at the start of the proof of Proposition~\ref{doubling}. Hence
+\begin{equation*}
+ \Var H_t^0(0)=\E (X_t-\E X_t)^2\geq c Q_t^2\,.
+\end{equation*}
+This is the flat case of \eqref{negfree}. The matching upper bound and bounded moments of all orders of $X_t/Q_t$ follow from \eqref{slabupper}.
+
+\step{Where the exponent is fixed}
+Sections~\ref{sec:moving}--\ref{sec:common} bound deviations and meetings of optimizers. Theorem~\ref{response} compares the effect of moving one group of starts by a column. Its key exchange uses Lemma~\ref{onechoice} for all fillings at once in \eqref{fiber}. This gives the Brownian comparison \eqref{gaussmax}. Nearby slopes are needed even at zero. Lemmas~\ref{calib} and~\ref{Jsmooth} compare a change of slope with a smooth Gaussian average of strictly positive curvature. Section~\ref{sec:calibrate} then gives $0<b''(0)<\infty$. Now $f(0)-f(u)\sim u^2/(2b''(0))$, so $Q_t^3/t\to 2b''(0)$ by the equation above. This is \eqref{trueQ}. The variance order $t^{2/3}$ already follows.
+
+\step{Limiting constant}
+Use \eqref{conclusion}, proved in Section~\ref{sec:field}, first with the starts restricted to $|i|\leq R A_0t^{2/3}$. The mesh tends to zero. An optimizer starting outside has span at least $R A_0t^{2/3}\geq c R Q_t^2$. Except on an event of probability $C e^{-c' R}$ its centered score is at least $-c_1 R Q_t$ by the lower tail for $X_t$ in \eqref{slabupper}. For sufficiently small fixed $c_1>0$, the terminal path bound in that same equation excludes this span and score together outside a further event of probability $C e^{-c' R}$. The compact maxima therefore increase to a finite supremum almost surely, since their upper tails are bounded by those of the unrestricted height. Letting $R$ tend to infinity gives the asserted law. The moment bounds above give convergence of moments and the lower bound gives strict positivity.
+\end{proof}
 
 \tableofcontents
 

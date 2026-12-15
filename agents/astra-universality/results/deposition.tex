@@ -72,6 +72,14 @@
 \date{}
 \maketitle
 
+\noindent\textbf{Proved here.} We derive the deposition estimates from the clock rule. We use the response, exchange and curvature arguments of Armstrong's archived planar manuscript \citep{AP}, with proofs for the present process.
+
+\smallskip\noindent\textbf{Project inputs.} The field conclusion uses the companion invariance principle \citep[Theorem 1.1]{CLT}. The division of paths in Section~\ref{sec:pieces} adapts the unverified unified draft \citep{Uref}. We assume no estimate on a model from that draft, the clean papers or Zongrui Yang's drafts.
+
+\smallskip\noindent\textbf{Independent verification.} None. The accompanying check is the author's.
+\medskip
+
+
 \section{Scores of deposition paths}\label{sec:model}
 At each $i\in\Z$ place an independent Poisson clock of rate one on the real line. For a fixed $a\in[0,1]$, a mark of clock $i$ replaces the single height $h_i$ by
 \begin{equation}\label{rule}
@@ -111,9 +119,40 @@ locally uniformly in law on $\{(x,s,y,t):s<t\}$. Here $\DL$ is the directed land
 
 For interpolation take integer clock times, give missing entries at positive duration $l$ the raw value $-l^2-1$, and give the field value zero on grid entries of nonpositive duration. Interpolate linearly first in each transverse coordinate and then in each time at fixed transverse coordinates. Local uniform convergence always excludes the time diagonal.
 
-\noindent\proved This status applies to all mathematical statements and steps in the paper. The rule at $a=0$ is ordinary ballistic deposition as in \citet[(2.1)]{Sep}. That paper proves a law of large numbers for growth from one seed in Theorem 1. The rule at $a=1$ counts the largest number of marks on an admissible path. The convergence assertion here uses the planar invariance principle \citep[Theorem 1.1]{CLT}. We prove the required estimates below.
+The rule at $a=0$ is ordinary ballistic deposition as in \citet[(2.1)]{Sep}, whose Theorem 1 proves a law of large numbers from one seed. At $a=1$ the score counts marks on a path. For ordinary deposition from a flat surface in every dimension, \citet[Theorem 1.1]{Sud} gives concentration and a variance upper bound $C_d t$ for $t\geq1$. In one space dimension we obtain the following asymptotic, with a positive constant.
 
-The proof first bounds the fluctuations of the time needed to reach a prescribed height. We then compare two ways of moving a spatial profile one column, using the area between the corresponding paths of two heights. This gives a lower bound on score fluctuations even when the mean spatial slope vanishes. With this estimate we can keep long parts of maximizing paths away from the boundary of the reachable region. After controlling changes of a score over one column, we estimate fluctuations in terms of a width defined by the shape. The later comparisons of two optimizers, following \citet[Theorem \texttt{h:response}]{AP}, use a time reversal of the arrows at a mark. They give the law of spatial increments and fix the curvature.
+\begin{corollary}[Ordinary flat deposition]\label{flat}
+Let $a=0$ and start every column at height zero. With $Z=\sup_x\DL(x,0;0,1)$,
+\begin{equation*}
+ \frac{H_t^0(0)-t b(0)}{B_0 t^{1/3}}\tod Z
+ \quad\text{with all moments},\qquad
+ \lim_{t\to\infty} t^{-2/3}\Var H_t^0(0)= B_0^2\Var Z\in(0,\infty)\,.
+\end{equation*}
+\end{corollary}
+
+\subsection{A short path through the proof at slope zero}
+\begin{proof}[Proof of Corollary~\ref{flat} and guide to the estimates]
+Reflection gives $b(0)=f(0)$ and supporting slope zero. Write $X_t$ for the best score from zero to a free end under the transposed rule of Section~\ref{sec:model}, less $t b(0)$. Reversing time gives $X_t\law H_t^0(0)-t b(0)$ exactly. For $Q_t=Q_t(0)$, \eqref{Q} reads
+\begin{equation*}
+ Q_t=t\{f(0)-f(Q_t^2/t)\}\,.
+\end{equation*}
+
+\step{Before the variance lower bound}
+Sections~\ref{sec:rough}--\ref{sec:bracket} give preliminary bounds. At $a=p=0$ the one-column calculation \eqref{sweeplower} still gives $H^2\geq c w/\log n$ for a rectangle of width $w$ with the stated accuracy $H$. Sections~\ref{sec:fast}--\ref{sec:inward} compare two competing families of paths and give the spatial bound \eqref{spatialmax} uniformly in time. Sections~\ref{sec:pieces}--\ref{sec:curvature} give the point bound \eqref{pointtail} and strict concavity. At this stage \eqref{powerW} only places $Q_t^2$ between powers of $t$.
+
+\step{Where the lower bound reaches $Q_t^2$}
+Use Theorem~\ref{highscore}, \eqref{beat} with $M=1,z=0$. The transposed free maximum includes the path to zero, so $\PP(X_t\geq Q_t)\geq c$. Concatenation gives $\E X_t\leq0$ as shown at the start of the proof of Proposition~\ref{doubling}. Hence
+\begin{equation*}
+ \Var H_t^0(0)=\E (X_t-\E X_t)^2\geq c Q_t^2\,.
+\end{equation*}
+This is the flat case of \eqref{negfree}. The matching upper bound and bounded moments of all orders of $X_t/Q_t$ follow from \eqref{slabupper}.
+
+\step{Where the exponent is fixed}
+Sections~\ref{sec:moving}--\ref{sec:common} bound deviations and meetings of optimizers. Theorem~\ref{response} compares the effect of moving one group of starts by a column. Its key exchange uses Lemma~\ref{onechoice} for all fillings at once in \eqref{fiber}. This gives the Brownian comparison \eqref{gaussmax}. Nearby slopes are needed even at zero. Lemmas~\ref{calib} and~\ref{Jsmooth} compare a change of slope with a smooth Gaussian average of strictly positive curvature. Section~\ref{sec:calibrate} then gives $0<b''(0)<\infty$. Now $f(0)-f(u)\sim u^2/(2b''(0))$, so $Q_t^3/t\to 2b''(0)$ by the equation above. This is \eqref{trueQ}. The variance order $t^{2/3}$ already follows.
+
+\step{Limiting constant}
+Use \eqref{conclusion}, proved in Section~\ref{sec:field}, first with the starts restricted to $|i|\leq R A_0t^{2/3}$. The mesh tends to zero. An optimizer starting outside has span at least $R A_0t^{2/3}\geq c R Q_t^2$. Except on an event of probability $C e^{-c' R}$ its centered score is at least $-c_1 R Q_t$ by the lower tail for $X_t$ in \eqref{slabupper}. For sufficiently small fixed $c_1>0$, the terminal path bound in that same equation excludes this span and score together outside a further event of probability $C e^{-c' R}$. The compact maxima therefore increase to a finite supremum almost surely, since their upper tails are bounded by those of the unrestricted height. Letting $R$ tend to infinity gives the asserted law. The moment bounds above give convergence of moments and the lower bound gives strict positivity.
+\end{proof}
 
 \tableofcontents
 
@@ -181,19 +220,9 @@ Start the rule \eqref{rule} from a single finite height at the origin, with all 
 \end{equation}
 \end{lemma}
 \begin{proof}
-Work first in a finite interval of columns containing the start and one finite target. Following a fixed route there and earning sufficiently many stays bounds $\tau$ by a sum of finitely many exponential waiting times. Write $v(h)$ for the mean remaining time. Until hitting, the numbers $p_i=v(h)-v(F_i h)$ are nonnegative by monotonicity and sum to one by conditioning on the first clock. In particular, for the conditional mean
-\begin{equation*}
- M_s=s\wedge\tau+v(H(s\wedge\tau))\,,
-\end{equation*}
-the jumps are bounded even for unbounded jumps of height. Between jumps before hitting, $M$ has derivative one. For fixed $s$, integration of the derivative of $(M-m)^2$ between the marks and Poisson insertion at its jumps gives
-\begin{equation*}
- \E(M_s-m)^2=\E\int_0^{s\wedge\tau}\sum_i p_i^2\dd u\leq m\,.
-\end{equation*}
-Here and for the exponential test the $p_i$ use the state immediately before $u$. Integrands up to a deterministic time are bounded since $v$ is nonincreasing along the path. Fatou gives the variance bound. For $|\theta|\leq1$ do the same with $\exp(\theta(M_s-m)-\theta^2(s\wedge\tau))$. The derivative and jump terms together have multiplier
-\begin{equation*}
- -\theta^2+\sum_i(e^{-\theta p_i}-1+\theta p_i)\leq0\,.
-\end{equation*}
-Hence the mean is at most one. At $s=m+r$ use $\theta=\pm r/(2(m+r))$ for the late and early events respectively. For the late event $M_s\geq m+r$ even at equality, and for the early event $M_s\leq m-r$. On increasing the finite interval the hitting times decrease to the full hitting time by \eqref{word}. The fixed-route bound gives convergence in second moment. Pass the tail inequality with a slightly smaller threshold, then take the indicated threshold.
+This is the remaining-time argument of \citet[Lemma 1.1]{Ald} and \citet[Section 4, especially (17)--(20)]{Sud}. We check its use for real rewards and arbitrary targets. If the initial height already suffices the assertion is immediate. Restrict first to a finite interval containing zero and a finite target. From every reachable state, a fixed route to that target followed by enough stays bounds the remaining time by a sum of a fixed number of exponential waiting times. The mean remaining time $v$ is bounded on these states, even if the state space is infinite. Before hitting, $v(h)-v(F_i h)\geq0$ by monotonicity and these decrements sum to one by the first clock equation. Thus the sum of their squares is at most one. This gives the variance bound by the stopped calculation of \citet[(1.4)--(1.8)]{Ald} and both tails by \citet[proof of Proposition 4.1]{Sud}. In both calculations stop also at a deterministic time, so the tests of $v$ are bounded. The fixed route gives second-moment convergence on removing this stop in the variance calculation.
+
+On exhaustion of the columns the hitting times decrease to $\tau$ by \eqref{word}. The same fixed route gives convergence in second moment. Pass the bounds with threshold slightly below $r$, then increase to $r$.
 \end{proof}
 
 The expected free score from one site is superadditive in time by concatenation and independence after a deterministic cut. It is nonnegative by staying and at most $C(1+|d|)t$ by \eqref{word}. Dividing into blocks of a fixed length and a remainder therefore gives
@@ -2121,7 +2150,7 @@ There are fixed choices of $\xi,\tau_0$ as above, $\theta>0$ and numbers $\Gamma
 \end{equation}
 \end{theorem}
 
-This is the form of the comparison in \citet[Theorem \texttt{h:response}]{AP} needed here. Its proof occupies the following sections. First we express the left experiment as an integral of losses at individual marks. Their total on one realization has moments bounded by powers of a logarithm. We compare it with a second experiment which marks the first meeting of optimizers. We will show how to exchange the two marks in independent realizations. The endpoint offers and time horizons in that exchange need not agree. The Poisson calculation requires just the same tangent in the two problems.
+The response strategy is due to Armstrong. We adapt the comparison in his archived planar manuscript \citep[Theorem \texttt{h:response}]{AP}. Its proof occupies the following sections. First we express the left experiment as an integral of losses at individual marks. Their total on one realization has moments bounded by powers of a logarithm. We compare it with a second experiment which marks the first meeting of optimizers. We will show how to exchange the two marks in independent realizations. The endpoint offers and time horizons in that exchange need not agree. The Poisson calculation requires just the same tangent in the two problems.
 
 Normalize $\max f_A=\max f_B=0$, which only translates the lag and the test in \eqref{responseeq}. All maxima then have fixed moments bounded polynomially in $n$ by \eqref{word} and staying from a start with zero offer. Use lag $l$ on $B$ and let $M=\max(M_A,M_B+l)$. A path of an individual class is evaluated without lag unless indicated.
 
@@ -2694,7 +2723,7 @@ Split that group at two arbitrary consecutive uses of added points and apply \eq
 
 
 \section{Matching the exterior values}\label{sec:match}
-Take two retained sites in two independent experiments with the same $n,v$ as in Section~\ref{sec:transfer}. Fix $r\in\D_n$ and use \eqref{coord} about each site. In this section all scores, offers, slack and maxima are in units $Q_r$, except where specified. We follow \citet[Proposition \texttt{y:main}, Lemmas \texttt{y:sep}, \texttt{y:hit}, \texttt{y:outside} and \texttt{y:restore}]{AP}. The central comparison will keep the original clock diagrams on two short bands so that even secondary scores can be compared by intersection.
+Take two retained sites in two independent experiments with the same $n,v$ as in Section~\ref{sec:transfer}. Fix $r\in\D_n$ and use \eqref{coord} about each site. In this section all scores, offers, slack and maxima are in units $Q_r$, except where specified. The construction that matches two exteriors is Armstrong's, from his archived planar manuscript \citep[Proposition \texttt{y:main}, Lemmas \texttt{y:sep}, \texttt{y:hit}, \texttt{y:outside} and \texttt{y:restore}]{AP}. The central comparison will keep the original clock diagrams on two short bands so that even secondary scores can be compared by intersection.
 
 Use indices $k,b\in\{1,2\}$. The \textbf{assignment} $(k,b)$ uses problem $k$ with all marks in $\mathcal C_r=\{|u|\leq1,\ |y|\leq D\}$ from sample $b$ by translation, including secondary data. Membership of a mark is determined by its time and ringing column. For small dyadic $h>0$, $0<w<1/4$ put
 \begin{equation}\label{windows}
@@ -2731,8 +2760,7 @@ with a common deterministic $S_*$, where $M_J^k$ is the original maximum,
 The constants $C_\Xi,p_*$ are uniform in the sites, $r,v$ and the experiments for fixed parameters. The sufficient event on the added randomness may depend on both entire inputs.
 \end{proposition}
 
-\begin{proof}
-\step{Lines and offsets}
+\subsection{Choosing the lines before the filling}
 Suppress the sample index temporarily. Let $y_J(u)$ be the position of $\pi_J$ and $c_0$ the suffix score of $\pi_A$ from time zero in these coordinates. Define
 \begin{align*}
  x_J(u)&=(\text{prefix total of }\pi_J\text{ at }u)-M_J+c_0\,,\\
@@ -2752,7 +2780,7 @@ Write $s_A=-1$, $s_B=1$. Use the lines with the following pairs of end positions
  4&(0,y_A^k(2))&-z_A^k(2)
  \end{array}\,.
 \end{equation}
-Rows one and two use one line per class and rows three and four a single line each. The inner rows depend only on $b$ and the outer rows only on $k$. The common physical rounding at joining times is possible by integer translation. Take the bound $d$ of Proposition~\ref{lines} depending only on $C_1$, and separation $\min(\delta_1,1/2)$. We will require $D>d+5$ and other lower bounds below. Use the same parameters and scores $S_i$ for a row in both samples. Put $S_*=\sum_i S_i$. In the inner rows the claims of Proposition~\ref{lines} must hold for both choices of $k$, allowing paths to leave the common region. We first show the implications of success on the specified lines.
+Rows one and two use one line per class and rows three and four a single line each. The inner rows depend only on $b$ and the outer rows only on $k$. The common physical rounding at joining times is possible by integer translation. Take the bound $d$ of Proposition~\ref{lines} depending only on $C_1$, and separation $\min(\delta_1,1/2)$. We will require $D>d+5$ and other lower bounds below. Use the same parameters and scores $S_i$ for a row in both samples. Put $S_*=\sum_i S_i$. In the inner rows the claims of Proposition~\ref{lines} must hold for both choices of $k$, allowing paths to leave the common region. The witnesses and the offsets are fixed using the original samples. They will be kept even if both central diagrams change.
 
 \begin{figure}[ht]
 \centering
@@ -2783,6 +2811,13 @@ Write $\tau$ for an error bounded in absolute value by
 \end{equation}
 with fixed $\beta>0$ decreased a finite number of times, where $\epsilon$ is the accuracy in Proposition~\ref{lines}. Such errors below use the endpoint, short time and movement estimates of Proposition~\ref{compact}. In particular composing a fixed number of these estimates just multiplies their positive exponents. The constants in \eqref{matcherror} and in $C w^\beta$ below are independent of $D,H,S_i,\sigma,\sigma'$ and the filling. We verify the bounds giving this independence.
 
+
+\begin{lemma}[One choice of additions for every filling]\label{onechoice}
+Fix the original inputs satisfying items 1--3, their witnesses and the data \eqref{offsets}. Fix eight sets of additions, one per sample per row, satisfying the two conclusions of Proposition~\ref{lines} for these data. On each inner row, for each $b$, require those conclusions in the two fields with $k=1,2$ for the \emph{same} additions. Take the constants in the order in Proposition~\ref{match}, as specified below. Then for every admissible pair of fillings, all four assignments are confined, satisfy \eqref{newmax} and match the old sample $b$ in exterior values.
+\end{lemma}
+
+\begin{proof}
+Write $M_J^{k,b}$ for the maximum computed anew in a filled assignment with the fixed additions. Its relevant paths are tested against this new maximum. The baselines $M_J^k$ and all $x,z$ in \eqref{offsets} stay fixed. The four rows do not intersect $|u|\le h$. Thus the assumed line bounds still hold, even for paths leaving the region of common marks. Before using the additions we have all interval tests in each filled assignment by admissibility on $|u|\le h$ and item 1 elsewhere. Apply Proposition~\ref{compact} to those diagrams or to the originals, as indicated below.
 
 \step{Forcing all four intervals}
 In assignment $(k,b)$ there is a competitor for class $J$ of value at least $M_J^k+S_*-\tau$. Even through a specified station of either window, the lower bound holds with extra loss $C w^\beta$. Use $\pi_J^k$ up to $-2$, the four prescribed crossings of \eqref{offsets} and $\pi_A^k$ from time 2. It remains to join the two central anchors at $-1/2,1/2$. In original sample $b$ the pieces of $\pi_J^b$ from $-1/2$ to zero and of $\pi_A^b$ from zero to $1/2$ have summed score
@@ -2829,7 +2864,11 @@ Here $A(\pi_0)$ is in physical units. Its positions on $|u|\leq8$ are bounded in
 \end{equation}
 
 \step{Exact agreement of values}
-Choose $w$ small enough that the total $C w^\beta$ is below $\sigma/10$. Then choose $h,\epsilon$ small and $n$ large so all errors \eqref{matcherror}, and $4L_*/Q_r$, together are smaller than $\min(\sigma,\sigma',w)/20$. The first lower bound and \eqref{restorecost} give \eqref{newmax}. For every relevant path in the assignment they imply $l=J$ and $s_b\leq\min(\sigma,\sigma')$. By item 3 the restored position at zero differs by at most $w/10$ from that of $\pi_J^b$. Thus both window positions of the relevant path are within $w$ of zero. Between them the bound $C_2<D/2$ applies. This proves confinement.
+Choose $w$ small enough that the total $C w^\beta$ is below $\sigma/10$. Then choose $h,\epsilon$ small and $n$ large so all errors \eqref{matcherror}, and $4L_*/Q_r$, together are smaller than $\min(\sigma,\sigma',w)/20$. The first lower bound and \eqref{restorecost} give \eqref{newmax}. In fact any relevant path, even with its optional displacement, has
+\begin{equation*}
+ V\ge M_J^{k,b}-4L_*/Q_r\ge M_J^k+S_*-|\tau|-4L_*/Q_r\,.
+\end{equation*}
+Thus \eqref{qualify} holds, and \eqref{restorecost} bounds $s_b+(\sigma/2)\ind_{\{l\ne J\}}$ by the sum of the two error bounds and $4L_*/Q_r$. In particular $l=J$ and $s_b\leq\min(\sigma,\sigma')$. By item 3 the restored position at zero differs by at most $w/10$ from that of $\pi_J^b$. Thus both window positions of the relevant path are within $w$ of zero. Between them the bound $C_2<D/2$ applies. This proves confinement.
 
 For a station of $\mathcal W_-$ take a prefix maximizing first the score and then the secondary reward in the assignment, and join to a best continuation. By the lower bound through a prescribed station, \eqref{restorecost} applies and gives $l=J$ and $s_b\leq\sigma$. Its prefix agrees on the first band of \eqref{savebands} with the restored path. For a best suffix from $\mathcal W_+$ take $J=A$ and use the second band. In original problem $b$ a best path through each such station has slack at most $Cw^\beta+\tau$. Indeed modify the witness at the stated station between $-1/2$ and $1/2$ by the two endpoint estimates. The best paths through it have bound $D_1$ by their visits there and item 1. Take $D>2D_1+2$ in its earlier choice.
 
@@ -2839,13 +2878,16 @@ For two earlier stations $z,z'$ the selected prefix of class $J$ to $z$ in the a
 \end{equation*}
 Interchanging the stations gives equality. This proves a constant difference in both coordinates. From the later window to a meeting in the second band use the same argument with $J=A$ for the continuations. Their constant pair is independent of the class.
 
-\step{Probability of the operation}
-Take the eight changes of Proposition~\ref{lines}, one per sample and row, with input errors at most $\eta/8$. In each outer row the field for given $k$ is a single field. In each inner row for fixed $b$ the two choices of $k$ give two fields with common marks on $|y|\leq D$ independent of their joint exterior. Different operations act on disjoint coordinates of the original samples and use only their own common coordinates for the changes. Hence their density bounds multiply. The further input tests may use the whole rows. Given passing inputs choose the witnesses in fixed measurable order among finite lists. The eight conditional probabilities for the specified lines multiply as lower bounds since their added randomness is independent. The event that the eight line conclusions hold is measurable for these choices, and implies the claimed statements for every admissible filling by the deterministic proof.
+These arguments use only the bounds in the hypotheses for the fixed additions. Every choice of a competing path was made after fixing the filling. This proves the simultaneous assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{match}]
+Take the eight changes of Proposition~\ref{lines}, one per sample and row, with input errors at most $\eta/8$. In each outer row the field for given $k$ is a single field. In each inner row for fixed $b$ the two choices of $k$ give two fields with common marks on $|y|\leq D$ independent of their joint exterior. Different operations act on disjoint coordinates of the original samples and use only their own common coordinates for the changes. Hence their density bounds multiply. The further input tests may use the whole rows. Given passing inputs choose the witnesses in fixed measurable order among finite lists. For a fixed input $\omega$ let $S(\omega)$ be the event in the eight independent randomizations that their line conclusions hold for these witnesses, including both exteriors for each inner operation. This tests just the eight operations of Proposition~\ref{lines}, which already includes the two-field assertion. Thus $\PP_\Xi(S(\omega))\ge p_*>0$ by multiplication. The event is measurable by the path tests for the given lines. Lemma~\ref{onechoice} applies on this event to every admissible filling. We never intersect probabilities indexed by fillings. The law of the operation itself uses no witness or offset, by Proposition~\ref{lines}.
 \end{proof}
 
 
 \section{Exchanging the weights}\label{sec:swap}
-We prove \eqref{toswap}. The choice of radius uses the argument of \citet[Lemmas \texttt{x:decision}, \texttt{x:first}, \texttt{x:protect}, \texttt{x:preserve}, \texttt{x:exp} and Proposition \texttt{x:typical}]{AP}. It is essential that a change at a successful radius preserve the failures already tested. We distinguish the interchange, which preserves the measure, from the additions of Section~\ref{sec:match}, which are used to bound the chance of finding no interchange.
+We prove \eqref{toswap}. We use Armstrong's exchange argument and his choice of radius in the archived planar manuscript \citep[Lemmas \texttt{x:decision}, \texttt{x:first}, \texttt{x:protect}, \texttt{x:preserve}, \texttt{x:exp} and Proposition \texttt{x:typical}]{AP}. It is essential that a change at a successful radius preserve the failures already tested. We distinguish the interchange, which preserves the measure, from the additions of Section~\ref{sec:match}, which are used to bound the chance of finding no interchange.
 
 Use the two independent problems in Section~\ref{sec:transfer}. Return to physical score units. Put $\Lambda_o=X_o+Y_o$ and, for nonnegative measurable functions of the fields and sites, set
 \begin{equation*}
@@ -2917,7 +2959,14 @@ For each $\eta_1>0$ choose $B$ so large that at each radius for each pair, with 
 \end{equation}
 In fact the probability of $P_r^c$ is uniformly small for large $B,n$ by the tail of \eqref{VI} at threshold $Z2^{B\lambda_0/2}$ in the four intervals, including the presence exceptions by a polynomial union. Apply \eqref{density} and Markov's inequality for the second test. Both tests depend only on the four intervals. Choose $\eta_1$ small, then $B$ large, so the same parity estimate yields the simultaneous bound at failure fraction $\delta_*$ with exception $O(n^{-10})$.
 
-At every remaining radius $E_r$ includes the original and the single interchange at $r$, giving the four interval requirements before additions. On the successful operation of Proposition~\ref{match} the new exterior values match the required originals. Given this new exterior every filling passing $A_r$ meets the interval conditions for an admissible filling, by the same two arrangements. For almost every resulting exterior, almost every filling satisfies the finiteness and uniqueness requirements by \eqref{density} applied to the null set of exteriors with positive conditional probability of a failure. Hence $J_r$ holds after the change for almost every such filling. Indeed the two assignments with fixed second index both match the same original exterior values, and \eqref{newmax} bounds the change of $\Delta$ by $4Q_r$. This gives $G_r^0$. By \eqref{protection} also requiring $P_r$ leaves probability at least $p_*/2$ for $K_r$, giving \eqref{opportunity}. The union of the listed fractions is smaller than $0.1$. This proves \eqref{manyL}.
+\step{Where the simultaneous assertion is used}
+Fix a remaining radius and the full old input $\omega$. Then $E_r$ includes both the original arrangement and the single interchange at $r$. They give the four old interval tests. Use the event $S(\omega)$ at the end of the proof of Proposition~\ref{match}. For an outcome of the additions in this event let $z$ be the resulting exterior of the two copies of $\mathcal H_r$. With $\nu_r$ the product law on those copies, the test needed for $G_r^0$ is
+\begin{equation}\label{fiber}
+ \int\ind_{A_r}(z,f)\ind_{J_r^c}(z,f)\,\nu_r(\dd f)=0\,.
+\end{equation}
+For \emph{every} $f$ passing $A_r$ with the no-coincidence conventions, the two arrangements on the interior intervals are among those tested. The additions have no support on these intervals, so $f$ is admissible for the old exterior as well. Lemma~\ref{onechoice} with the same eight additions gives confinement of all four assignments and agreement for each fixed second index through the same original sample. By \eqref{newmax} the two gaps at fixed first index are each within $2 Q_r$ of the old gap, as the common $S_*$ cancels. These are all the tests of $J_r$ except the null exceptions in selecting paths.
+
+The exteriors with positive $\nu_r$-probability of such an exception form a null set by product integration for the original law, including its interchange. By \eqref{density} the new exterior avoids this set almost surely, hence for almost every old input and almost every randomization given that input. This proves \eqref{fiber} on $S(\omega)$ up to these exceptions. The exterior-value comparisons to the two old samples also hold there by taking $b=k$. Requiring $P_r$ in addition costs at most $p_*/2$ by \eqref{protection}. This gives \eqref{opportunity}. Success just for the realized filling would not imply \eqref{fiber}, which makes earlier decisions invariant under later interior changes. The union of the listed fractions is smaller than $0.1$. This proves \eqref{manyL}.
 \end{proof}
 
 
@@ -3032,7 +3081,7 @@ $\PP\{X(x_i)\leq b_i+c\text{ for every }i\}$ by bounded convergence. This identi
 
 
 \section{Identifying the curvature}\label{sec:calibrate}
-We compare short increments of the mean free height at a long time. The comparison and the use of a Gaussian coordinate to determine curvature follow \citet[Lemmas \texttt{j:loc} and \texttt{j:join}, Propositions \texttt{j:BM} and \texttt{j:CM}, Subsection \texttt{j:iterate}]{AP}. Here composition is exact. The small tilt interval needed for curvature permits using the linear estimate \eqref{slabupper} throughout.
+We compare short increments of the mean free height at a long time. The strategy of this comparison and of using a Gaussian coordinate to determine curvature is Armstrong's, from his archived planar manuscript \citep[Lemmas \texttt{j:loc} and \texttt{j:join}, Propositions \texttt{j:BM} and \texttt{j:CM}, Subsection \texttt{j:iterate}]{AP}. Here composition is exact. The small tilt interval needed for curvature permits using the linear estimate \eqref{slabupper} throughout.
 
 Let $z_0$ be the integer nearest $nv$, with lower choice at a tie. For $z\in\Z$ use the transposed score and write
 \begin{equation*}
@@ -3172,6 +3221,10 @@ The transposed scores on the same clocks have the same limit jointly, with ident
 
 
 \begin{thebibliography}{99}
+\bibitem[Aldous(2016)]{Ald}
+D.~J.~Aldous.
+\href{https://alea.impa.br/articles/v13/13-35.pdf}{Weak concentration for first passage percolation times on graphs and general increasing set-valued processes}.
+\emph{ALEA} 13, 925--940, 2016.
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
 \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
@@ -3212,6 +3265,9 @@ Cambridge University Press, 2002. \href{https://www.stat.yale.edu/~pollard/Cours
 \bibitem[Sepp\"al\"ainen(1999)]{Sep}
 T.~Sepp\"al\"ainen. \emph{Strong law of large numbers for the interface in ballistic deposition}.
 Preprint, \href{https://arxiv.org/abs/math/9906193v1}{arXiv:math/9906193v1}, 28 June 1999.
+\bibitem[Sudijono(2026)]{Sud}
+T.~Sudijono. \emph{A linear variance bound for ballistic deposition}.
+\href{https://arxiv.org/abs/2609.24056v1}{arXiv:2609.24056v1}, 2026.
 \bibitem[van den Berg(1996)]{vdB}
 J.~van den Berg. A note on disjoint-occurrence inequalities for marked Poisson point processes.
 \href{https://ir.cwi.nl/pub/2208/2208D.pdf}{\emph{J. Appl. Probab.} 33}, 420--426, 1996.

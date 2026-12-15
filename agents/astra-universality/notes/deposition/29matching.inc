@@ -37,8 +37,7 @@ with a common deterministic $S_*$, where $M_J^k$ is the original maximum,
 The constants $C_\Xi,p_*$ are uniform in the sites, $r,v$ and the experiments for fixed parameters. The sufficient event on the added randomness may depend on both entire inputs.
 \end{proposition}
 
-\begin{proof}
-\step{Lines and offsets}
+\subsection{Choosing the lines before the filling}
 Suppress the sample index temporarily. Let $y_J(u)$ be the position of $\pi_J$ and $c_0$ the suffix score of $\pi_A$ from time zero in these coordinates. Define
 \begin{align*}
  x_J(u)&=(\text{prefix total of }\pi_J\text{ at }u)-M_J+c_0\,,\\
@@ -58,7 +57,7 @@ Write $s_A=-1$, $s_B=1$. Use the lines with the following pairs of end positions
  4&(0,y_A^k(2))&-z_A^k(2)
  \end{array}\,.
 \end{equation}
-Rows one and two use one line per class and rows three and four a single line each. The inner rows depend only on $b$ and the outer rows only on $k$. The common physical rounding at joining times is possible by integer translation. Take the bound $d$ of Proposition~\ref{lines} depending only on $C_1$, and separation $\min(\delta_1,1/2)$. We will require $D>d+5$ and other lower bounds below. Use the same parameters and scores $S_i$ for a row in both samples. Put $S_*=\sum_i S_i$. In the inner rows the claims of Proposition~\ref{lines} must hold for both choices of $k$, allowing paths to leave the common region. We first show the implications of success on the specified lines.
+Rows one and two use one line per class and rows three and four a single line each. The inner rows depend only on $b$ and the outer rows only on $k$. The common physical rounding at joining times is possible by integer translation. Take the bound $d$ of Proposition~\ref{lines} depending only on $C_1$, and separation $\min(\delta_1,1/2)$. We will require $D>d+5$ and other lower bounds below. Use the same parameters and scores $S_i$ for a row in both samples. Put $S_*=\sum_i S_i$. In the inner rows the claims of Proposition~\ref{lines} must hold for both choices of $k$, allowing paths to leave the common region. The witnesses and the offsets are fixed using the original samples. They will be kept even if both central diagrams change.
 
 \begin{figure}[ht]
 \centering
@@ -89,6 +88,13 @@ Write $\tau$ for an error bounded in absolute value by
 \end{equation}
 with fixed $\beta>0$ decreased a finite number of times, where $\epsilon$ is the accuracy in Proposition~\ref{lines}. Such errors below use the endpoint, short time and movement estimates of Proposition~\ref{compact}. In particular composing a fixed number of these estimates just multiplies their positive exponents. The constants in \eqref{matcherror} and in $C w^\beta$ below are independent of $D,H,S_i,\sigma,\sigma'$ and the filling. We verify the bounds giving this independence.
 
+
+\begin{lemma}[One choice of additions for every filling]\label{onechoice}
+Fix the original inputs satisfying items 1--3, their witnesses and the data \eqref{offsets}. Fix eight sets of additions, one per sample per row, satisfying the two conclusions of Proposition~\ref{lines} for these data. On each inner row, for each $b$, require those conclusions in the two fields with $k=1,2$ for the \emph{same} additions. Take the constants in the order in Proposition~\ref{match}, as specified below. Then for every admissible pair of fillings, all four assignments are confined, satisfy \eqref{newmax} and match the old sample $b$ in exterior values.
+\end{lemma}
+
+\begin{proof}
+Write $M_J^{k,b}$ for the maximum computed anew in a filled assignment with the fixed additions. Its relevant paths are tested against this new maximum. The baselines $M_J^k$ and all $x,z$ in \eqref{offsets} stay fixed. The four rows do not intersect $|u|\le h$. Thus the assumed line bounds still hold, even for paths leaving the region of common marks. Before using the additions we have all interval tests in each filled assignment by admissibility on $|u|\le h$ and item 1 elsewhere. Apply Proposition~\ref{compact} to those diagrams or to the originals, as indicated below.
 
 \step{Forcing all four intervals}
 In assignment $(k,b)$ there is a competitor for class $J$ of value at least $M_J^k+S_*-\tau$. Even through a specified station of either window, the lower bound holds with extra loss $C w^\beta$. Use $\pi_J^k$ up to $-2$, the four prescribed crossings of \eqref{offsets} and $\pi_A^k$ from time 2. It remains to join the two central anchors at $-1/2,1/2$. In original sample $b$ the pieces of $\pi_J^b$ from $-1/2$ to zero and of $\pi_A^b$ from zero to $1/2$ have summed score
@@ -135,7 +141,11 @@ Here $A(\pi_0)$ is in physical units. Its positions on $|u|\leq8$ are bounded in
 \end{equation}
 
 \step{Exact agreement of values}
-Choose $w$ small enough that the total $C w^\beta$ is below $\sigma/10$. Then choose $h,\epsilon$ small and $n$ large so all errors \eqref{matcherror}, and $4L_*/Q_r$, together are smaller than $\min(\sigma,\sigma',w)/20$. The first lower bound and \eqref{restorecost} give \eqref{newmax}. For every relevant path in the assignment they imply $l=J$ and $s_b\leq\min(\sigma,\sigma')$. By item 3 the restored position at zero differs by at most $w/10$ from that of $\pi_J^b$. Thus both window positions of the relevant path are within $w$ of zero. Between them the bound $C_2<D/2$ applies. This proves confinement.
+Choose $w$ small enough that the total $C w^\beta$ is below $\sigma/10$. Then choose $h,\epsilon$ small and $n$ large so all errors \eqref{matcherror}, and $4L_*/Q_r$, together are smaller than $\min(\sigma,\sigma',w)/20$. The first lower bound and \eqref{restorecost} give \eqref{newmax}. In fact any relevant path, even with its optional displacement, has
+\begin{equation*}
+ V\ge M_J^{k,b}-4L_*/Q_r\ge M_J^k+S_*-|\tau|-4L_*/Q_r\,.
+\end{equation*}
+Thus \eqref{qualify} holds, and \eqref{restorecost} bounds $s_b+(\sigma/2)\ind_{\{l\ne J\}}$ by the sum of the two error bounds and $4L_*/Q_r$. In particular $l=J$ and $s_b\leq\min(\sigma,\sigma')$. By item 3 the restored position at zero differs by at most $w/10$ from that of $\pi_J^b$. Thus both window positions of the relevant path are within $w$ of zero. Between them the bound $C_2<D/2$ applies. This proves confinement.
 
 For a station of $\mathcal W_-$ take a prefix maximizing first the score and then the secondary reward in the assignment, and join to a best continuation. By the lower bound through a prescribed station, \eqref{restorecost} applies and gives $l=J$ and $s_b\leq\sigma$. Its prefix agrees on the first band of \eqref{savebands} with the restored path. For a best suffix from $\mathcal W_+$ take $J=A$ and use the second band. In original problem $b$ a best path through each such station has slack at most $Cw^\beta+\tau$. Indeed modify the witness at the stated station between $-1/2$ and $1/2$ by the two endpoint estimates. The best paths through it have bound $D_1$ by their visits there and item 1. Take $D>2D_1+2$ in its earlier choice.
 
@@ -145,7 +155,10 @@ For two earlier stations $z,z'$ the selected prefix of class $J$ to $z$ in the a
 \end{equation*}
 Interchanging the stations gives equality. This proves a constant difference in both coordinates. From the later window to a meeting in the second band use the same argument with $J=A$ for the continuations. Their constant pair is independent of the class.
 
-\step{Probability of the operation}
-Take the eight changes of Proposition~\ref{lines}, one per sample and row, with input errors at most $\eta/8$. In each outer row the field for given $k$ is a single field. In each inner row for fixed $b$ the two choices of $k$ give two fields with common marks on $|y|\leq D$ independent of their joint exterior. Different operations act on disjoint coordinates of the original samples and use only their own common coordinates for the changes. Hence their density bounds multiply. The further input tests may use the whole rows. Given passing inputs choose the witnesses in fixed measurable order among finite lists. The eight conditional probabilities for the specified lines multiply as lower bounds since their added randomness is independent. The event that the eight line conclusions hold is measurable for these choices, and implies the claimed statements for every admissible filling by the deterministic proof.
+These arguments use only the bounds in the hypotheses for the fixed additions. Every choice of a competing path was made after fixing the filling. This proves the simultaneous assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{match}]
+Take the eight changes of Proposition~\ref{lines}, one per sample and row, with input errors at most $\eta/8$. In each outer row the field for given $k$ is a single field. In each inner row for fixed $b$ the two choices of $k$ give two fields with common marks on $|y|\leq D$ independent of their joint exterior. Different operations act on disjoint coordinates of the original samples and use only their own common coordinates for the changes. Hence their density bounds multiply. The further input tests may use the whole rows. Given passing inputs choose the witnesses in fixed measurable order among finite lists. For a fixed input $\omega$ let $S(\omega)$ be the event in the eight independent randomizations that their line conclusions hold for these witnesses, including both exteriors for each inner operation. This tests just the eight operations of Proposition~\ref{lines}, which already includes the two-field assertion. Thus $\PP_\Xi(S(\omega))\ge p_*>0$ by multiplication. The event is measurable by the path tests for the given lines. Lemma~\ref{onechoice} applies on this event to every admissible filling. We never intersect probabilities indexed by fillings. The law of the operation itself uses no witness or offset, by Proposition~\ref{lines}.
 \end{proof}
 
