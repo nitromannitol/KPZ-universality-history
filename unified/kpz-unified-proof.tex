@@ -185,7 +185,7 @@ For useful nonnegative costs $Y$ with a moment above one, local uniform converge
 The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with the stationary surface and backward geodesics, also for planar first passage.
 
 \textbf{Positive temperature.}
-Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} includes Gaussian energies plus bounded independent noise and two-sided exponentials with left rate above one. Theorem~\ref{po:one} needs only a right residual rate above one for nonnegative energies. Theorem~\ref{sx:full} also allows arbitrary positive rates for both exponential tails under its hypotheses, at every fixed temperature. For power tails Proposition~\ref{tails:pressure} gives lower bounds on the height scale. Theorem~\ref{tails:volume} improves the exponent beyond $1/4$ for both directed models even with a finite fourth moment, and controls the volume under all moments below six. Under those moments Theorem~\ref{tails:direction} gives locally H\"older first derivatives and directional Busemann limits for both models. The power-tail field result remains conditional.
+Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} includes Gaussian energies plus bounded independent noise and two-sided exponentials with left rate above one. Theorem~\ref{po:one} needs only a right residual rate above one for nonnegative energies. Theorem~\ref{sx:full} also allows arbitrary positive rates for both exponential tails under its hypotheses, at every fixed temperature. For power tails Proposition~\ref{tails:pressure} gives lower bounds on the height scale. Theorem~\ref{tails:volume} improves the exponent beyond $1/4$ for both directed models even with a finite fourth moment, and controls the volume under all moments below six. Under those moments Theorems~\ref{tails:direction} and~\ref{tails:compact} give directional Busemann limits, linear-order spatial variance and joint tightness at intrinsic scales for both models. Identification at KPZ scales remains conditional for power tails.
 
 \textbf{Stationary rows.}
 Section~\ref{sec:poisson-one} uses one two-sided Brownian path over all radii at a fixed label. Theorem~\ref{strong:as} gives almost sure approximation at all radii for all four models.
@@ -27821,11 +27821,1125 @@ the fixed sites. In particular the limiting row differences
 are measurable in the future environment.
 \end{proof}
 
+\subsection{Two disjoint paths and the cost of changing a row}\label{tails:pairs}
+
+We prove the square-root bound for stationary increments under
+all moments below six. We use the two-path comparison of Kwak
+and Zong and give the argument here. We count visits without a
+moment weight. A single count will control an entire class of
+convex tests. All bounds will be uniform for the high clippings
+of Theorem~\ref{tails:direction}, with the labels as there. Use
+the bounded-law stationary solutions for now. Fix $\rho<6$,
+$\beta,\epsilon>0$ as above so that
+\[
+    \beta_* =1/\beta,\qquad t\le Cs_t^{\beta_*},\qquad
+    (1+\epsilon)(\beta_*+2)<\rho,\qquad \rho>5 .
+\]
+We use $\mathcal A$ for maximum or log sum of exponentials.
+Use uncentered heights $H_r(k)$, and write
+$H(r,x)=H_r(k)-mk+rP(m)$ in moving coordinates $x=k-vr$.
+Thus the recursion for $H$ uses $K$.
+
+Take two starts $o_1<o_2$ at time zero, and put
+$F_j=H(0,o_j)$, $X=F_2-F_1$. At row $r$ use
+\[
+ \begin{split}
+  A_j(k)&=G_{0,r}(o_j,k)-mo_j,\qquad
+  Y_k=\mathcal A(H_{r+1}(k),H_{r+1}(k+1)),\\
+  P_j(k)&=A_j(k)+\eta_{r,k}+Y_k-F_j,\qquad
+  c_k=\mathcal A(A_1(k),s+A_2(k)),\\
+  C_k&=c_k+\eta_{r,k},\qquad Z=\mathcal A_k(C_k+Y_k)
+                       =\mathcal A(F_1,s+F_2).
+ \end{split}
+\]
+Here $s$ is a variable offset. The derivative $b_k=\partial_s c_k$
+is nondecreasing in $k$ by crossing, off the finite tie set.
+Extend by the preceding value across gaps, from zero to one.
+Write $G_r^s(k)=b_k-b_{k-1}$ and let $E^s_{r,k}(u)$ require
+both columns reachable from the set of starts,
+$|C_{k-1}-C_k|\le u$ and $C_k+Y_k\ge Z-u$.
+
+\begin{lemma}\label{tails:occupation}
+Uniformly in the starts, for $u\ge1$ and $\lambda=(1+\epsilon)\beta_*$,
+\[
+  \E\sum_{r\ge0}\int_{\R}\sum_k
+           G_r^s(k)\ind_{E^s_{r,k}(u)}\,ds\le C u^{1+\lambda}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the score $D_r$ of pairs disjoint through row $r$, including
+the terminal heights there and subtracting the two initial heights.
+Use $D_r(\Gamma)$ for both endpoints in a window $\Gamma$ and
+$d_r(k)$ for the specific endpoints $k-1,k$. Thus
+$0=D_0\ge D_1\ge\cdots$ by dropping later disjointness. Put
+$\widehat d_r(k)=d_r(k)+Y_k-Y_{k-1}$.
+
+\paragraph{Integration on one row.}
+At every contributing column, with $z=s+X$,
+\begin{equation}\label{tails:switch}
+ \max_j P_j(k)\ge-u,\qquad
+ G_r^s(k)\le \exp(3u-|z|+\widehat d_r(k)).
+\end{equation}
+For maxima the two strict choices at $k-1,k$ must be from
+$o_1,o_2$ and their maximizing prefixes cannot meet, by exchange.
+Thus $\widehat d_r(k)=C_{k-1}+C_k+2Y_k-F_1-s-F_2\ge |z|-3u$.
+For polymers $e^{C_k+Y_k-Z}$ is the mixture of the two
+$e^{P_j(k)}$ with weights $1-p,p$ for $p=(1+e^{-z})^{-1}$.
+Expansion gives
+\[
+ G_r^s(k)e^{C_{k-1}+C_k+2Y_k-2Z}=p(1-p)e^{\widehat d_r(k)}
+\]
+since intersecting prefixes cancel in the determinant.
+
+The integral on one row is at most $Cu$ pathwise. On
+$|z|\le 2u+2$ use $\sum_k G_r^s(k)=1$. Above that interval
+a contribution requires $P_2(k)\ge-u-\log 2$. At the leftmost
+such $k_0$, independent of $s$, the entire mass to its right is
+$1-b_{k_0}\le2e^{u-z}$. The contribution at $k_0$ itself
+integrates to at most $2u$, since $G_r^s(k_0)$ differentiates
+$C_{k_0}-C_{k_0-1}$ where both are finite. Below the interval
+use the rightmost $k$ with $P_1(k)\ge-u-\log 2$, bounding all
+mass up to it by $2e^{u+z}$.
+
+\paragraph{Times and windows.}
+Use Proposition~\ref{tails:select} with the above $\epsilon$
+and small-tilt parameter $10^{-6}$. Abbreviate the values at
+$t_i=2^{k_i}$ by $s_i,w_i,a_i$ in this proof. Write
+$\gamma_0=1/100$, $\chi_0=\gamma_0\theta/100$, taking
+$0<\theta<1$. Fix $C_b\ge1$ with
+$t_i q(\pm C_b a_i)\ge 10 C_b s_i$.
+Increase the minimum spacing so that $s_i,1/a_i,t_i/w_i$
+all increase by factors of at least $G\ge10^4 C_b/\theta$,
+using item 1. The constants for these tests are chosen before
+thinning the sequence. Put
+\[
+ b_i^*=\sup_{j\ge i}(k_j-k_i-C_0(j-i)).
+\]
+This is finite by item 4 applied at a later index. Call $i$
+regular if $k_{i+l}-k_i\le 2 C_0 l$ for every $l\ge1$.
+In particular $b_i^*=0$ suffices. From a regular $i$ the
+ratios of $s,w,1/a,t$ over $l\ge1$ steps are at most $B^l$
+for a fixed $B$, by doubling and spacing.
+
+We need high scores inside a rectangle of length $t_i$ and
+radius $w_i$ ending at a prescribed central site. For every
+fixed large $h$, at all sufficiently large $i$ some deterministic
+point in this rectangle connects to that site inside the rectangle
+with score $\ge h s_i$ with probability at least
+$\exp(-C(1+h)^C)$. Indeed at a distance between $l$ and
+$C(l+1)$ dyadic steps earlier there is a mark by the suffix
+density before thinning in Proposition~\ref{tails:select}. Its positive return has
+duration comparable to its scale $t'$, uses width $O(w_{t'})$
+and gains at least $c s_{t'}$ with fixed positive probability.
+Here subscripts $t'$ refer to the original time units.
+Repeat backwards $\asymp t_i/t'$ times, fitting the time interval.
+The accumulated rounding displacement is bounded for fixed $l$.
+By item 1 and \eqref{tails:move} the relative width tends to zero
+with $l$ and the total gain in $s_i$ units is at least
+$c(t_i/t')^\delta$. Take $l=\lceil C'\log(2+h)\rceil$.
+
+On each row $r\ge0$ take windows $\Gamma$ of radius $2w_i$
+in moving coordinates centered at columns spaced by $w_i$.
+Let $A^i_{r,\Gamma}$ have two alternatives:
+\begin{enumerate}
+\item[(i)] $D_r(\Gamma)\ge-s_i$. Choose $o=o_1$ and $x$ in
+$\Gamma$ maximizing $P_1$ there.
+\item[(ii)] Some column $k$ of $\Gamma$ satisfies
+$\widehat d_r(k)\ge-s_i$ and $P_j(k)\ge-s_i$ for some $j$.
+Choose $x=k-vr$, $o=o_j$.
+\end{enumerate}
+Either triple (type, $x,o$) satisfies, with $P_o(r,x)$ the
+centered kernel from $o$ and $f_o=H(0,o)$,
+\begin{equation}\label{tails:triple}
+           P_o(r,x)+H(r,x)\ge f_o-2s_i .
+\end{equation}
+For (i) drop disjointness and the second restriction, losing
+at most $\log|\Gamma|=o(s_i)$ in choosing a best column.
+Let $W_{N,i}$ sum the probabilities of $A^i_{r,\Gamma}$ for
+$0\le r\le N$ and all windows. Our aim is
+$W_{N,i}\le C t_i$ when $b_i^*=0$.
+
+\paragraph{Local tests at a regular index.}
+For large constants $D,L$, chosen in this order, set
+\[
+ V_l=LD^l s_i,\quad n_l=V_l/s_{i+l},\quad
+ M_l=\lceil n_l t_{i+l}\rceil,\quad R_l=\gamma_0 V_l/a_{i+l}
+ \qquad(l\ge0).
+\]
+Then $n_l\ge L(D/B)^l$, $M_l/t_i+R_l/w_i\le C L(DB)^l$.
+Both $M_l,R_l$ grow by at least $D/2$ at each step,
+$R_l/M_l=o(1)$ and $\log(2+M_l+R_l)=o(V_l)$ uniformly in $l$.
+Use moving coordinates centered at each $x\in\Gamma$.
+
+The event $I_l$ requires on all subintervals of
+$[r-M_l,r+M_l]$ the following untilted bounds for scores
+restricted to the wide tube of radius $C_w R_l$:
+\begin{itemize}
+\item all scores are at most $C_* V_l$, and at most
+$-1000 C_* V_l$ when displacement is at least $R_l/4$
+in at most $\sigma M_l$ steps;
+\item between points within $3R_l$ of $x$, scores are at least
+$-C_* V_l$ for durations at least $M_l/2$, and at least
+$-C_e V_l$ for durations at least $\sigma M_l/1000$.
+\end{itemize}
+The tests $B_l^\pm$ run forward or backward respectively from
+$r$ for $M_l$ steps, counting forward departures throughout.
+Use all starts within $R_l/2+1$ of $x$. In the tubes of radii
+$3R_l/4$ and $R_l$ the free scores at tilts $\pm\theta a_{i+l}$
+with their respective pressure corrections have absolute value
+at most $\chi_0 V_l$. In the wide tube use $\pm C_b a_{i+l}$
+with error $\chi_0 V_l/D$. Require also that endpoints strictly
+beyond $x\pm R_l$ in the tilt direction carry at least half
+the wide tilted mass or contain a maximizer. Use a separate
+forward test at a specified origin with $2M_l,R_l/4,\chi_0/4$
+in place of $M_l,R_l,\chi_0$.
+
+These are consequences outside the errors of
+\eqref{tails:boxerr}. Choose $C_*\ge1$ first by item 3 there.
+For the fast displacements use item 1 at a large fixed multiple
+of $a_{i+l}$ in the displacement direction, then take $\sigma$
+small by the pressure upper bound. Choose $C_e$ from item 3,
+then $C_w$ to accommodate all the lower tests. Use multiplier $3n_l$ in Proposition~\ref{tails:localbox}
+to include all durations, with accuracy $\le\chi_0/(24D)$.
+In the small-tilt test take reduced radius parameter
+$\gamma_0/100$ and $d=\theta$, also for the separate test. The large-tilt endpoint condition follows by
+testing the other endpoints at zero tilt as in the proof of
+item 3. Rounding $M_l$ is absorbed by using slack in the
+errors. All tests include every center $x\in\Gamma$.
+
+Write $c_\Gamma$ for the center. Let $\mathcal D_l$ consist
+of the departure rows $[r-M_l,r+M_l)$ within $(C_w+2)R_l$
+of $c_\Gamma$, extending the environment to negative times.
+Use the redraw sets $E_l=\mathcal D_{l-1}$ for $l\ge1$ and
+\[
+ E_0=\{(a,z):\lceil\sigma M_0/32\rceil\le a-r<
+        \lfloor\sigma M_0/16\rfloor,\quad |z-c_\Gamma|\le R_0/16\}.
+\]
+Fix $0<\zeta<\chi_0/100$. Take $D$ sufficiently large compared
+with $B^2$ and the tube constants, then $L$ large. Thus on $E_l$
+we have $|a-r|\le\sigma M_l/8$, $|z-x|\le R_l/8$.
+Also $2s_i\le\zeta V_0$, $\operatorname{diam}(\Gamma)+3<R_0/100$.
+Define
+\[
+ L_l=\{\Prob(I_l\mid\eta|_{\mathcal D_l\setminus E_l})\ge63/64\},
+ \qquad \mathcal C_l=(I_l\cap B_l^+\cap B_l^-\cap L_l)^c.
+\]
+For any fixed large $p_*$, \eqref{tails:boxerr} gives
+\begin{equation}\label{tails:loctest}
+ \Prob(\mathcal C_l,\ \max_{\mathcal D_l}|\eta|\le c_*V_l)
+ \le C n_l^{-p_*},\qquad
+ \Prob(\mathcal C_l)\le C n_l^{2-\rho}.
+\end{equation}
+Indeed the conditional probability of an overlarge reward in
+$E_l$ is at most $1/128$ by independence and the volume bound.
+Apply Markov's inequality to the remaining conditional error.
+The same bounds apply to failure of the separate test with
+its own enlarged box. For each direction the box in
+\eqref{tails:boxerr} need contain only its paid rows.
+
+\paragraph{Propagation of exits.}\label{tails:exits}
+From $(r,x)$ use $F=H$ forward and $F=P_o$ backward,
+suppressing the initial time in $F(x)$. Count only paid sites, on rows $[r,r+M_l)$ forward
+and $[r-M_l,r)$ backward. In either direction the
+score of all paths with $F$ on the last row equals $F(x)$.
+The backward test at level $l$ is available only if $M_l\le r$.
+An exit means that paths going strictly farther than $R_l$ from
+$x$ at some time in the $M_l$ steps have score at least
+$F(x)-\zeta V_l$, including that last price.
+
+Suppose there is an exit on one side with its $B_l$ test.
+Then there is an exit on every available side passing its
+$B_{l+1}$ test, provided
+\[
+               P_o(r,x)+H(r,x)\ge f_o-2s_i .
+\]
+For propagation on the same side only $F(x)>-\infty$ is needed.
+This last assertion also holds with the separate tests at
+$2M_l,R_l/4$ and loss $3\zeta V_l$.
+
+Take a sign $\varepsilon=\pm1$ of first exit losing at most $\log 2$
+and put $h=\lfloor R_l/2\rfloor$, $x'=x+\varepsilon h$. Pair these paths
+with the free paths from $x'$ tilted by $\varepsilon\theta a_{i+l}$
+inside radius $3R_l/4$ about $x$. They meet strictly before
+exit by the integer spacing and unit relative speed.
+Exchange prefixes at first meeting. This is injective since
+the first meeting is unchanged. The priced path now starts at
+$x'$ and the tilted one from $x$ stays within $R_l$.
+Their combined score increases by $\theta a_{i+l}h$ from the tilt.
+Comparing the two tilted free scores by $B_l$, taking maxima or
+summing products of weights, yields
+\begin{equation}\label{tails:exitgain}
+ F(x')-F(x)\ \ge\
+ \theta a_{i+l}h-(2\chi_0+\zeta)V_l-\log 4
+ \ \ge\ 30\chi_0 V_l .
+\end{equation}
+Here $\theta a_{i+l}R_l/2=50\chi_0 V_l$ and the extra slack
+covers a further factor two.
+
+If there is no next exit on this side, the same lower bound holds
+with $F(x')$ restricted to paths staying within $R_{l+1}$ of $x$
+for $M_{l+1}$ steps. Indeed extend the signed family by all
+continuations and discard paths leaving this larger tube. The
+best survives for maxima. For polymers the retained fraction of
+all mass from $x$ is at least
+$e^{-\zeta V_l}/2-e^{-\zeta V_{l+1}}\ge e^{-\zeta V_l}/4$.
+The exchange affects only the short prefix.
+
+On either side passing the next test, write $F^{\rm in}$ for this
+restriction using that side's prices. For either ordering
+$(z,z')$ of $x,x'$ we have
+\[
+ F^{\rm in}(z')\le F(z)+C_b a_{i+l+1}h
+                    +2\chi_0 V_{l+1}/D+\log 2
+                 \le F(z)+4\chi_0 V_l .
+\]
+To see this, pair the restricted paths with the wide tilted paths
+from $z$ at tilt $\operatorname{sgn}(z'-z)C_b a_{i+l+1}$
+ending beyond the central tube in that direction. This keeps
+a maximizer or at least half the tilted mass. Endpoint order
+forces a meeting. Exchanging prefixes leaves both paths in the
+wide tube and loses exactly $C_b a_{i+l+1}h$ in tilt. Use the
+two wide free tests and $a_{i+l+1}\le a_{i+l}/G$.
+This contradicts the restricted gain on the original side.
+On the opposite side absence of exit gives
+$F^{\rm in}(x)\ge F(x)-\log 2$, so its price can fall by at most
+$5\chi_0 V_l$ at $x'$. Adding \eqref{tails:exitgain} contradicts
+$P_o(r,x')+H(r,x')\le f_o$ since $2s_i\le\zeta V_0$.
+For the separate tests replace $\chi_0$ by $\chi_0/4$ throughout
+and use $3\zeta<(\chi_0/4)/8$.
+
+\paragraph{Exits from the original start.}
+Let $F_l^o$ denote the separate forward exit from $(0,o)$.
+At any sufficiently large duration $t$ and $b\ge0$,
+\[
+ \E\max_{|z-o|\le b}\{H(0,z)-H(0,o)\}
+                      \le C(1+b/W_t)S(t) .
+\]
+Indeed in a window of $W_t$ columns choose a maximizing column
+from the row differences. From the deterministic earlier site
+whose translated hull is this window the link costs $O(S(t))$ in
+mean negative part by independence. The earlier height and the
+height at a fixed column of the window have mean difference zero.
+Use the recursion and chain overlapping windows on both sides.
+
+If the separate tests hold from $l$ through $j$, an exit
+propagates and gives a rise $cV_j$ within $R_j$ by
+\eqref{tails:exitgain}. The preceding estimate at $t_{i+2j}$
+and Markov's inequality bound the probability of this rise by
+\[
+ C\left(\frac{s_{i+2j}}{V_j}+\frac{a_{i+2j}}{a_{i+j}}\right)
+ \le C\big((B^2/D)^j+G^{-j}\big).
+\]
+Letting $j\to\infty$ and summing the separate test errors gives
+\begin{equation}\label{tails:originexit}
+              \Prob(F_l^o)\le C(B/D)^{(\rho-2)l}.
+\end{equation}
+In particular when $r\le M_l$, the displayed near-optimality
+at $x$ implies $F_l^o$ if $|x-o|>R_l/4$ or there is a forward
+exit at $x$ at level $l$. In the latter case, if $x$ is within
+$R_l/4$ of $o$, that exit reaches beyond $3R_l/4$ from $o$.
+Concatenate the prefixes to $x$ and the indicated continuations,
+extending by the height recursion to $2M_l\ge r+M_l$.
+The loss is at most $2s_i+\zeta V_l\le3\zeta V_l$.
+
+\paragraph{First usable level.}
+For a triple call $l$ usable if $M_l\le r$, $\mathcal C_l$
+fails and neither side has an exit. Write $A^i_{r,\Gamma,J}$
+if some triple has first usable level $J$, including $J=\infty$
+when none is usable for that triple. Let $W_{N,i,J}$ denote
+the corresponding sum of probabilities. We take
+$(DB)^2(B/D)^{\rho-2}<1$.
+
+First $W_{N,i,\infty}\le C_Lt_i$. For $M_l\le r<M_{l+1}$,
+including $r<M_0$ in group zero, there are $O_L((DB)^l t_i)$
+rows. On each, $O_L((DB)^l)$ centers have distance at most
+$2R_{l+1}$ to the nearer start. The probability for each is
+$O((B/D)^{(\rho-2)l})$. Indeed for $l\ge1$, unless
+$\mathcal C_l$ or $(B_{l+1}^+)^c$ occurs, an exit at $l$
+propagates forward to $l+1$, giving $F_{l+1}^o$.
+For center distances from $2R_j$ to $2R_{j+1}$ with $j>l$,
+\eqref{tails:triple} already implies $F_j^o$.
+Thus \eqref{tails:loctest} and \eqref{tails:originexit} cost
+at most
+\[
+ C_Lt_i\sum_{j\ge0}(DB)^j (B/D)^{(\rho-2)j}
+                            \sum_{l=0}^j(DB)^l\le C'_L t_i .
+\]
+
+For $1\le J<\infty$ there is a necessary event using only
+$E_J$, of probability at most $\lambda_1+\lambda_2$ with
+\[
+ \lambda_1=C L^{-p_*}(B/D)^{p_*(J-1)},\qquad
+ \lambda_2=C L^2 t_i w_i V_J^{-\rho}.
+\]
+Indeed $\mathcal C_{J-1}$ must occur by propagation. With
+the cutoff in \eqref{tails:loctest} this costs $\lambda_1$.
+Otherwise split $\mathcal D_{J-1}$ into rings
+$\mathcal D_l\setminus\mathcal D_{l-1}$, $0\le l<J$,
+starting with $\mathcal D_{-1}=\varnothing$.
+A violation of the same cutoff $c_*V_{J-1}$ on side $\nu$
+of ring $l$ has probability $\le C L^2(DB)^{2l} t_i w_i V_J^{-\rho}$.
+For $l\ge2$ also require
+\[
+ \mathcal C_{l-2}\ \cup\ \mathcal C_{l-1}\
+             \cup\ \bigcup_{h=l-1}^{J-1}(B_h^{-\nu})^c .
+\]
+Without this event an exit at $l-2$ propagates to side $-\nu$
+at $l-1$ and on to $J$. The union uses only the smaller box
+and rows on the opposite side, since row $r$ is paid only
+forward. It is independent of the violation on this part and
+costs $O((B/D)^{(\rho-2)(l-2)})$. Summing proves the bound,
+with constants allowed to depend on $D$ but independent of $L$.
+
+\paragraph{Redrawing the interior.}
+For finite $J$ take any witnessing triple and omit $J$ on
+$M,R,V,E$. Pin the heights at one site on row $b=r+M$.
+The terminal differences and the earlier environment outside
+$E$ are independent of the sample in $E$. Replace just that
+sample by an independent copy, denoting new values by primes.
+Write $H_*=H(r,x)$. On either side absence of exit keeps a
+maximizer or at least half the mass in the tube. Grouping by
+the last position costs $o(V)$. By the upper test in $I_J$
+there are $z_-,z_+$ within $R$ of $x$ with
+\[
+ P_o(r-M,z_-)\ge P_o(r,x)-2C_*V,\qquad H(b,z_+)\ge H_*-2C_*V .
+\]
+For $|a-r|\le M/2,\ |z-x|\le2R$, connect $(a,z)$ to $z_+$
+and from $z_-$ by the long lower tests. The first gives
+$H(a,z)\ge H_*-3C_*V$ and the second with \eqref{tails:triple}
+gives $H(a,z)\le H_*+2s_i+3C_*V$. Hence
+\[
+ |H(a,z)-H_*|\le5C_*V,\qquad D_r(\Gamma+[-1,1])\ge-12C_*V .
+\]
+Indeed in case (ii) use $Y_k-Y_{k-1}\le11C_*V$ by the
+height bound on row $r+1$. For either start the paths reaching
+the enlarged window from outside radius $R$ on row $r-h$,
+$0\le h\le\sigma M/8$, have normalized score at most
+$-900C_*V$. From the last entrance into radius $R/2$ their
+displacement is at least $R/4$, so use the fast upper test,
+the height bound at both ends and the recursion up to entrance.
+Summing over cuts costs $o(V)$.
+
+If $I'_J$ holds, all earlier heights change by at most $20C_*V$.
+It suffices to check this on $E$ by decomposing according to
+first entrance or avoidance. Prefixes before entrance are
+unchanged. On $E$ the new connection to $z_+$ bounds the
+decrease by $8C_*V$. For the maximum increase $\Delta\ge0$
+cut the new paths from $E$ just after the last altered row
+or on first leaving radius $R/2$, whichever comes first.
+The first case uses the usual upper test and an unchanged
+terminal height. The second uses the fast upper test and an
+increase bounded by $\Delta$. With the old height bounds at
+the cuts and the $o(V)$ grouping cost we get
+\[
+ \Delta\le\mathcal A(13C_*V,\Delta-900C_*V)
+ \quad\Longrightarrow\quad \Delta\le20C_*V .
+\]
+
+For $J\ge1$ truncate the pairs at $r'=r-M_{J-1}$, keeping
+both endpoints within $2R$ of $c_\Gamma$. The excluded pairs
+cost at most $-900C_*V+\log 2$ by freeing the other path.
+Allowing arbitrary continuations thus leaves normalized pair
+score at least $-13C_*V$. Since the prefixes to $r'$ do not
+use $E$, on $I'_J$ the loss on the four heights is at most
+$80C_*V$. For any $d$ with
+$s_d\ge C_2 V_J,\ w_d\ge10R_J$, $C_2=100C_*$, this gives
+type (i) at the nearest new window on row $r'$. Its center
+is determined by the old window, independently of the triple.
+By $L_J$ the new event has conditional probability at least
+$63/64$ whenever the old one holds. Thus the old indicator
+is bounded by twice the indicator of the necessary event on
+$E$ times the new conditional probability. The latter uses
+only the exterior. Integrating, using injectivity on rows and
+overlap on windows, gives for any two such indices
+\begin{equation}\label{tails:erase}
+ W_{N,i,J}\le C\sum_{h=1}^2\lambda_h(w_{d_h}/w_i)W_{N,d_h}.
+\end{equation}
+Indeed we may take the better index before distributing the sum.
+
+\paragraph{The decrease at level zero.}
+We prove $W_{N,i,0}\le C_Lt_i$. Fix $r,\Gamma$ and an old sample
+in $A^i_{r,\Gamma,0}$. Drop the level subscripts on $M,R,V,E$.
+Put $m_0=\lfloor\sigma M/16\rfloor$, $e=r+m_0$, and let $H_c$
+be the unchanged height on row $e$ nearest $c_\Gamma$.
+Write $\Prob'$ for the fresh draw on $E$. For each path $\pi$
+starting anywhere in $E$ and ending on row $e$ let $U_\pi$ be
+its new centered score plus its terminal height minus $H_c$.
+Write $E_\pi$ for its departure sites in $E$, allowing reentry.
+Set
+\[
+ A_*=\mathcal A_\pi U_\pi=\mathcal A_{h\in E}(H'(h)-H_c),
+ \qquad
+ B_*=\mathcal A_{E_\pi\cap E_\nu=\varnothing}(U_\pi+U_\nu).
+\]
+These depend on the exterior and the new sample alone.
+For every $u$ and all large $b$,
+\begin{equation}\label{tails:boostpair}
+ \Prob'(A_*\ge u,\ B_*\ge 2A_*-b)
+ \le 2\big(\Prob'(A_*\ge u-3b)+\exp(-b)\big)^2 .
+\end{equation}
+Indeed mark paths in two lists. For maxima mark $U_\pi\ge u-b$
+in both. For log sums run $\lceil 3\exp(b)\rceil$ independent
+rounds, giving each path in each list an independent exponential
+clock of rate $\exp(U_\pi-u)$ and marking every arrival by time
+one. Given the scores, a list in one round is nonempty with
+probability $1-\exp(-\exp(A_*-u))$, and then the first arrival
+has the Gibbs law by the exponential race. On the event on the
+left, each round thus supplies two marked paths disjoint in $E$
+with probability at least $(1-\exp(-1))^2\exp(-b)$.
+The chance of such a pair overall is at least half, and for
+maxima it is one.
+
+Splitting the rewards between lists into independent copies can
+only increase the probability of finding such a pair. Fix the
+unit exponential clocks, scaling by the inverse rates. At one
+site, condition on all other rewards. Each candidate pair uses
+the site in at most one list, so the union is the union of two
+increasing one-variable events, one per list. Their intersection
+has smaller or equal probability under independence. Iterate
+and drop disjointness. In each independent list the probability
+of any mark is at most the parenthesis in \eqref{tails:boostpair},
+since below $u-3b$ the total rate over rounds is at most
+$\lceil3\exp(b)\rceil\exp(-3b)$. This proves the estimate.
+
+Put $F=100(C_*+C_e+1)$, $b=100FV$, and let $\mathcal L$ require
+just the lower bounds of $I_0$ after redrawing. We claim
+\[
+ \Prob'(\mathcal L,\ A_*\ge b,\ B_*<2A_*-b)\ge c_L>0 .
+\]
+Indeed $\Prob'(I'_0)\ge1-1/64$ by $L_0$. On $I'_0$ the preceding
+height comparisons give $A_*\le30C_*V+\log|E|<b$.
+For $p_j=\Prob'(A_*\ge(1+3j)b)$ we thus have $p_0\le1/64$.
+Conversely $p_j\ge\exp(-C_L(1+j)^{C_L})$ for any fixed finite
+list and all sufficiently large $i$. Use the positive return
+to the site defining $H_c$ at level $100FL(1+3j)s_i$.
+For large fixed $L$ the last $t_i$ departure rows before $e$
+within $w_i$ of that site in moving coordinates lie in $E$,
+since $M=\lceil Lt_i\rceil$ and $R=\gamma_0 Lw_i$.
+For some $1\le j\le j_L$ we must have $p_j\ge16p_{j-1}^2$,
+since otherwise $16p_j\le4^{-2^j}$ contradicts this lower
+bound at a sufficiently large fixed $j_L$.
+By positive association with $\mathcal L$, the chosen high event
+and $\mathcal L$ have joint probability at least $63p_j/64$.
+By \eqref{tails:boostpair} the excluded part costs at most
+$4p_{j-1}^2\le p_j/4$ for large $i$, proving the claim.
+
+On this successful draw, for either source $o$,
+\[
+ |f'_o-f_o-A_*|\le FV/3,\qquad D'_r\ge-FV,\qquad D'_e\le-4FV .
+\]
+Indeed paths avoiding $E$ have unchanged value at most $f_o$.
+Up to first entrance $h$ the prefix is unchanged and has value
+at most $f_o-H(h)$, where $|H(h)-H_c|\le10C_*V$.
+Thus $f'_o-f_o\le A_*+11C_*V$. On the enlarged window
+$\Gamma+[-1,1]$ on row $r$, heights increase by at least
+$A_*-(11C_*+C_e)V$, by connecting to the best $h$ using
+$\mathcal L$ and $\log|E|=o(V)$. Indeed the duration is at least
+$\sigma M/1000$. The old normalized disjoint value there is
+at least $-12C_*V$, hence so is each individual restricted value
+by freeing the other path. Keeping the unchanged prefixes proves
+both the lower bound for $f'_o$ and the bound for $D'_r$.
+An avoiding path now has normalized value at most $-99FV$.
+If both disjoint paths enter, their tails from first entrance
+qualify for $B_*$. The prefix bounds give normalized value at most
+$B_*-2A_*+(20C_*+2F)V$, including all entrance choices.
+Combining these alternatives proves the bound at $e$.
+
+Let $T_{r,\Gamma}$ require at least half the path mass from
+$o_1$ on row $e$ within $R$ of $c_\Gamma$, using a fixed maximizing
+path for a maximum. Then $T'_{r,\Gamma}$ holds. For a path
+visiting $E$ and ending outside, take $z$ just after its last
+visit and $z'$ at the first subsequent crossing of radius $R/2$
+about the old witness $x$. Since $z$ is within $R/8$ of $x$,
+this unchanged segment costs at least $1000C_*V$ by the old
+$I_0$. Its continuation avoids $E$ and has value at most $H(z')$.
+The new prefix has value at most $f'_{o_1}-H'(z)$, with
+$H'(z)\ge H(r,x)-3C_*V$ by the long lower bound in $\mathcal L$
+to the old forward endpoint $z_+$. Thus $H(z')-H'(z)\le8C_*V$.
+Summing over cuts costs $o(V)$, proving the assertion together
+with the avoidance bound.
+
+Finally set $\Psi(d)=\min(-d,4FV)$ and
+$J_r=\Psi(D_{r+m_0})-\Psi(D_r)\ge0$. Integrating the redraw
+bound and using invariance of the law gives
+\[
+ 3c_LFV\,\Prob(A^i_{r,\Gamma,0})
+ \le \E[J_r{\bf1}_{T_{r,\Gamma}}].
+\]
+At fixed $r$ all windows test the same probability measure,
+so at most $C(1+R/w_i)$ pass by interval overlap. Summing
+$J_r$ through $N$ telescopes in each residue modulo $m_0$,
+giving at most $4FV m_0$ in total. Since $m_0=O_L(t_i)$
+this proves the claimed bound.
+
+\paragraph{Closing the count.}
+Choose $P_0$ large, and put
+$T_i=t_i 2^{P_0 b_i^*}$, $H_N=\sup_{i\ge i_0} W_{N,i}/T_i$.
+This is finite since at most $2(r+1)$ columns are reachable
+and the windows have bounded overlap. At a nonregular $i$
+take $j$ with $k_j-k_i>2C_0(j-i)$. Since
+$b_j^*-b_i^*\le C_0(j-i)-(k_j-k_i)$, inclusion in the
+nearest larger window gives
+\[
+ W_{N,i}/T_i\le C H_N (w_j/w_i)T_j/T_i
+ \le C H_N 2^{(2-P_0/2)(k_j-k_i)}\le H_N/4 ,
+\]
+using \eqref{pc:width} and subadditivity.
+
+At a regular $i$ take $d_1$ first with $s_{d_1}\ge C_2V_J$,
+and by item 4 take $d_2$ with $b_{d_2}^*=0$ and
+$C_2V_J\le s_{d_2}\le(C_2V_J)^{1+\epsilon}$.
+Both exceed $i+J$, so $w_{d_h}\ge C_2V_J/a_{i+J}$.
+For $d=d_1$ use $d-i\le1+\log_G(C_2 LD^J)$ and
+$b_d^*-b_i^*\le C_0(d-i)$. In the second term cancel
+$t_i w_i$ and use $t_d w_d\le C s_d^{\beta_*+2}$ for $d=d_2$.
+Thus \eqref{tails:erase} gives, with $r_0=\log_G(B^3 2^{P_0 C_0})$,
+\[
+ \frac{W_{N,i,J}}{T_i}\le C H_N\left[
+ L^{-p_*}(B/D)^{p_*(J-1)}(LD^J)^{r_0}
+       + L^2 V_J^{(1+\epsilon)(\beta_*+2)-\rho}\right].
+\]
+Take $p_*>4r_0+10+\rho$, then $D$ sufficiently large.
+The first coefficient sums to at most $1/8$ for large $L$,
+the second to at most $1/8$ for large $i_0$ at fixed $L$.
+All threshold requirements for the positive trials are finite
+at this step. Including levels zero and infinity gives
+$H_N\le C_L+H_N/4$, proving the desired count.
+
+For large $u$ take $b_i^*=0$, $4u\le s_i\le(4u)^{1+\epsilon}$.
+Contributions with $\widehat d_r(k)\ge-4u$ give type (ii)
+by \eqref{tails:switch}. The one-row integral bound per
+window thus gives $C u t_i\le C' u^{1+\lambda}$ in expectation.
+Only polymers remain. For $-2l\le\widehat d_r(k)<-l$,
+$l=4u,8u,\ldots$, use item 4 at $2l$ instead. Integrating
+\eqref{tails:switch} costs $Cw_i e^{3u-l}$ per contributing
+window, with expectation after summing at most
+$Ct_i w_i e^{3u-l}$. This sums since $t_i w_i$ is polynomial
+in $l$. Let $N\to\infty$ and use monotonicity for bounded $u$.
+\end{proof}
+
+\begin{proposition}\label{tails:maxrow}
+Under Theorem~\ref{tails:direction} there is $p>2$ such that,
+uniformly on compact sets of the indicated labels and for
+sufficiently high clippings as well,
+\begin{equation}\label{tails:rowvar}
+ \left\|\max_{|j|\le r}|H_0(j)-H_0(0)-mj|\right\|_p
+                           \le C\sqrt r,\qquad r\ge1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use bounded approximations first. We will apply
+Lemma~\ref{tails:occupation} also at the reflected label.
+
+\paragraph{Two orders of inserting a row.}
+Write $g(u)=\mathcal A(0,u)$
+and take $a=4B$ with $B$ sufficiently large. At depth $r$ change $H_r(j)$ to
+\[
+    a+\eta'_j+\mathcal A(H_r(j),H_r(j+1)),
+\]
+using an independent row, one column at a time on the finite
+reachable range, using the same fresh row for all starts.
+Propagate to the two centered outputs $F_1,F_2$
+on row zero. For $z\ge0$ put $G_z(x)=(|x|-z)_+^2/2$ and
+$h_0(x)=G_z'(x)-\E G_z'(X)$ with the original gap $X$.
+Write $I_r^+$ for the integral of $h_0(F_2-F_1)\,dF_2$
+changing from right to left and $I_r^-$ for the integral of
+$-h_0(F_2-F_1)\,dF_1$ from left to right, with moving outputs.
+
+We first verify
+\begin{equation}\label{tails:twoorders}
+ \E I_r^+\ge\E I_{r+1}^+,\qquad
+ \E I_r^-\ge\E I_{r+1}^- -\E B_r ,
+\end{equation}
+defining the exceptional area $B_r$ below. Fix earlier rows and
+the height differences on row $r+1$, pinning that row at zero in
+column zero. Denote its entries by $y_j$, so
+$Y_j=\mathcal A(y_j,y_{j+1})$. Use two independent reward rows
+$P,Q$ independent of the fixed data, and put $z_j=a+Q_j+Y_j$.
+When changing column $k$ from $y_k$ to $z_k$, allow the two
+parents to use separate values $R,S$ there. With $b_j=z_j$ on
+the changed side and $b_j=y_j$ on the other, the entries on row
+$r$ are $P_j+\mathcal A(b_j,b_{j+1})$, except for
+\[
+ P_{k-1}+\mathcal A(b_{k-1},R),\qquad
+ P_k+\mathcal A(S,b_{k+1}).
+\]
+The output Jacobian in $(R,S)$ is nonnegative by ordered minors
+as in \eqref{eq:affinediscrete}. Replace the diagonal change by
+moving $S$ then $R$ for $+$, and $R$ then $S$ for $-$.
+The loop returning along the diagonal is clockwise for $+$ and
+counterclockwise for $-$, regardless of the sign of $z_k-y_k$.
+The exterior derivatives are respectively minus and plus
+$G_z''(F_2-F_1)\,dF_1\wedge dF_2$. Smooth $G_z$ by convolution
+first, retaining $0\le G_z''\le1$, then pass to the limit in
+the finite path integrals. Thus both replacements add the
+nonnegative weighted Jacobian integral over the
+triangle. For maxima apply Stokes on affine pieces, canceling
+common edges. Consecutive changes at one parent combine by
+integration of a primitive. This gives the coordinate path on
+row $r$ from $P_j+Y_j$ to $P_j+\mathcal A(z_j,z_{j+1})$.
+
+It remains to compare this path with the actual one defining
+$I_r^\pm$. For the pulled-back form use in coordinate $j$ the
+primitive $\Phi_j$ based at $Y_j$ with all other entries fixed.
+Each edge is a difference of primitive values so only the vertex
+laws matter. In a changed column use the fresh weight as $P_j$
+and the original one as $Q_j$, in an unchanged column use the
+original one as $P_j$. For $+$ these assignments have exactly the
+independent law on all used entries. For $-$, at the vertex with
+columns $j<k$ changed, the only duplication is $P_k=Q_k$.
+The contribution there is $\Phi_{k-1}-\Phi_k$. Missing outside
+coordinates may be included with zero derivative.
+
+Write $w=P_k,w'=Q_k$ and $V(w,w')$ for this contribution.
+The correction to its expectation is the expectation on $w<w'$
+(without normalization) of
+\[
+          V(w,w)+V(w',w')-V(w,w')-V(w',w).
+\]
+This follows by interchanging the independent copies. In the
+variables $(\alpha,\nu)$ the two entries at $k-1,k$ are
+\[
+ P_{k-1}+\mathcal A(z_{k-1},a+Y_k+\alpha),\qquad Y_k+\nu ,
+\]
+with $\alpha=w',\nu=w$ at the uncorrected vertex.
+The bracket traverses the square $[w,w']^2$ clockwise, since
+$\Phi_{k-1}$ runs right on the top and $-\Phi_k$ down on the
+right. It therefore subtracts the nonnegative output area.
+When $|w|,|w'|\le B$ this area lies in the preceding triangle:
+take $R=a+Y_k+\alpha$ and vary $S$ from $y_k$ to $R$. Then
+$w+\mathcal A(S,y_{k+1})-Y_k$ runs from $w$ to at least
+$a+2w\ge w'$
+and $R\le z_k$. The outputs and hence the weights agree under
+this change of variables. Constant parts have zero Jacobian.
+Let $B_r$ sum the unweighted subtracted areas for $w<w'$ with
+$\max(|w|,|w'|)>B$. This proves \eqref{tails:twoorders}.
+
+\paragraph{Cost of the exceptional squares.}
+For each $k$ separately use the occupation notation with $P$ as
+the reward row, replacing $P_k$ by an independent $\bar w$ of
+the reward law conditioned on $|\eta|\le K$ for a fixed $K$
+of uniformly positive conditioning probability. This row has bounded
+density relative to the original product law. For the two outputs
+$F_i^*$ on the square write
+\[
+ M_-=a+C_{k-1}+Y_k,\quad M_+=c_k+Y_k,\qquad
+ L=\mathcal A(F_1^*,s+F_2^*).
+\]
+The last aggregate includes the offers $M_-+\alpha,M_++\nu$.
+If either is unreachable the area vanishes. The area is bounded
+by $\int G_r^s(k)J(s)\,ds$. For maxima $J(s)$ is the length of
+the set of $\alpha$ in the square for which some $\nu$ gives
+$M_-+\alpha=M_++\nu=L$. Indeed a nonzero determinant requires
+that the first and second outputs strictly select the respective
+offers. Change variables to $\alpha,s=F_1^*-F_2^*$ with unit
+absolute Jacobian. The strict choices force the first source
+at $k-1$ and the second at $k$, so $G_r^s(k)=1$ there.
+For the polymer take
+\[
+ J(s)=\int_{[w,w']^2}\exp(M_-+\alpha+M_++\nu-2L)
+                                      \,d\alpha\,d\nu .
+\]
+Indeed the exponential minor at columns $k-1,k$ times $e^s$
+equals $G_r^s(k)e^{c_{k-1}+c_k}$ by differentiation of $c_j$.
+Multiplication by $e^{P_{k-1}+a+2Y_k+\alpha+\nu}$ and
+$\int e^{s-2L}ds=e^{-F_1^*-F_2^*}$ gives the Jacobian formula.
+
+On $u<\max(|w|,|w'|)\le2u$, $u=2^jB$, $j\ge0$, one has
+$J(s)\le Cu$ since the exponential is bounded by
+$e^{-|M_-+\alpha-M_+-\nu|}$. Put
+\[
+ U=\max(Z,M_-,M_+)-\min(M_-,M_+),\qquad
+ D=\left(\mathop{\mathcal A}_{j<k}(C_j+Y_j)-
+          \mathop{\mathcal A}_{j<k}(C_j+Y_j+Q_j)\right)_+ .
+\]
+Condition on the earlier rows, auxiliary row and terminal
+differences, leaving the $Q_j$ fresh. Take $B$ large compared
+with $K$. Then $U$ is fixed and $D$ has conditional tail
+$C v^{-\rho}$ at $v\ge1$, independently of $w,w'$.
+Indeed $D$ is bounded by an average of $(-Q_j)_+$ with the
+fixed optimizing or Gibbs weights of the first aggregate.
+Apply Jensen to the excess over $v/2$ and then Markov.
+The left part of $Z$ is at most $L+D$, its right part at most
+$L$, and its middle term $M_++\bar w$. Thus
+\[
+ L\ge\max(Z,M_-,M_+)-2u-D-C_K .
+\]
+For $U>32u$, $D\le U/2$, the smaller offer cannot tie and
+in the polymer $J(s)\le C u^2e^{-U/4}$. Also $U\le v$ for
+$v\ge u$ implies $E^s_{r,k}(C v)$ on the auxiliary row, by
+the formulas for $M_\pm$ and $a\le4u$.
+Consequently the conditional mean of $J(s)$ on this reward
+range, counting only $w<w'$, is at most
+\[
+ C u^{1-\rho}\left(\ind_{\{U\le32u\}}+
+         \sum_{v=32u,64u,\ldots}v^{-\rho}\ind_{\{v<U\le2v\}}\right).
+\]
+Multiply by $G_r^s(k)$, integrate and sum. Changing back from
+the auxiliary law costs a constant for each term.
+By Lemma~\ref{tails:occupation} the bound summed over all $r,k$ at
+this $u$ is $O(u^{2+\lambda-\rho})$. This is summable, so
+$\sum_r\E B_r\le CB^{-\gamma}$ with $\gamma=\rho-2-\lambda>0$
+uniformly in the pair and clipping.
+
+\paragraph{Boundary and variance.}
+At each fixed clipping and pair we have $\E I_n^\pm\to0$.
+Here only, constants may depend on the clipping, pair and $B$.
+Indeed the largest
+terminal change on the cone has every fixed norm $O(\log(2n))$
+by \eqref{pol:tail}, also for maxima by
+Proposition~\ref{vx:bounded}. Either output has total variation
+at most four times this maximum as in the proof of
+\eqref{pol:ibp}. Uniformly along the path the initial gap differs
+from $X$ in second norm by $O(n^{-c})$. To see this use the
+sandwich proof of Lemma~\ref{pol:cone}. The terminal perturbations
+are below $n^{1/2}$ except with stretched exponential error.
+Use slopes $m,m\pm\chi,m\pm2\chi$ with $\chi=n^{-1/(4p_0)}$
+and the pressure gap of Theorem~\ref{tails:direction}.
+The separating cost $cn\chi^{p_0}$ dominates the $O(n^{2/3})$
+errors there. Crossing gives the same sandwich for maxima
+with zero endpoint leakage. Its expected width $4\chi$ per
+adjacent pair and interpolation with \eqref{pol:tail} give the
+asserted rate, also for adjacent shifts of the starting sites.
+
+Thus in expectation the integrals equal, up to $o(1)$,
+$\pm h_0(X)$ times the corresponding net output change. Average
+that change over $N=\lfloor n^{c/2}\rfloor$ neighboring sites
+at cost $O(Nn^{-c})$ in second norm by the same sandwich.
+By stationarity in the product expectation this averages $h_0(X)$
+in the opposite direction. Its average has second norm
+$O(N^{-c'})$ as in \eqref{pol:ibp}. Indeed replace by centered
+tests of affine launches at depth $t=\lfloor\sqrt N\rfloor$.
+The same sandwich applies since replacing the pinned terminal
+row by its affine mean costs $O(t^{2/3})$ except with stretched
+exponential error by \eqref{pol:tail}. Thus the Lipschitz test
+changes by $O(t^{-c})$ in second norm, and replacements are
+independent beyond $t+o_2-o_1$, giving variance $O(N^{-1/2})$
+for their average. Cauchy--Schwarz now proves the limit.
+
+Let $U_i=H_0(o_i+1)-H_0(o_i)$, $D_i=a+\eta'_{o_i}+g(U_i)$,
+$V=U_2-m$ and $h=G_z'$. Write
+\[
+ R(x,d)=G_z(x+d)-G_z(x)-h(x)d,\qquad
+ 0\le R(x,d)\le \tfrac12d^2\ind_{\{|x|+|d|\ge z\}} .
+\]
+At depth zero the two integrals are $h_0(X)D_2+R(X,D_2)$
+and $-h_0(X)D_1+R(X,-D_1)$. Put
+$C_i=\E[h_0(X)D_i]=\operatorname{Cov}(h(X),g(U_i))$ by independence.
+Since $X+D_2-D_1$ has the law of $X$, convexity gives $C_2\le C_1$.
+Summing \eqref{tails:twoorders} thus yields
+\[
+ -\E R(X,D_2)\le C_2\le C_1\le \E R(X,-D_1)+CB^{-\gamma}.
+\]
+Reflect columns on row $t$ by $j\mapsto t-j$ and use tilt $-m$
+at starts $-o_2-1,-o_1$. The left increment is $-U_2$ and
+the gap is $-X-V$. By oddness of $h$, the reflected $C_1$ bounds
+$|\operatorname{Cov}(h(X),g(-U_2))|$ in absolute value up to
+\[
+ \E\big[|V|\,|g(-U_2)-\E g(-U_2)|\ind_{\{|X|+|V|\ge z\}}\big].
+\]
+Since $g(u)-g(-u)=u$, these estimates control $\E[h(X)V]$.
+For $z=0$ and fixed large $B$ all errors are bounded by
+Theorem~\ref{tails:direction}. Hence increasing $o_2$ by one
+increases $\E X^2$ by at most a constant, giving $\E X^2\le C(o_2-o_1)$
+from the one-step bound, also at the reflected tilt.
+
+Now fix $r\ge1$, $q\ge1$, take $z=q\sqrt r$ and $B=B_0q^{1/12}$.
+At every separation at most $r+1$ the displayed error events have
+probability $O(q^{-1})$ by Chebyshev, since $\E X^2\le Cr$ and
+$\|D_i\|_3\le CB$, $\|U_i\|_3\le C$ uniformly by the same theorem.
+Thus all Taylor errors in expectation, including $\E R(X,V)$,
+and the reflection error are $O(B^2 q^{-1/3})$ by H\"older.
+Starting with $X_j=H_0(j)-H_0(0)-mj$ at $j=1$, where
+$\E G_z(X_1)\le C/z$, sum the bounds for
+$\E[G_z(X_{j+1})-G_z(X_j)]$ to obtain
+\[
+ \E G_z(X_r)\le Crq^{-\nu},\qquad
+ \nu=\min(1/6,\gamma/12)>0 .
+\]
+Consequently $\Prob(|X_r|>2q\sqrt r)\le Cq^{-2-\nu}$, and integration
+gives $\|X_r\|_p\le C\sqrt r$ for $p=2+\nu/2$.
+On $[0,2^k]$ with $r\le2^k<2r$ the largest absolute increment
+on the $2^\ell$ dyadic intervals of length $2^{k-\ell}$ has
+$p$-norm at most $C2^{\ell/p}2^{(k-\ell)/2}$ by stationarity.
+Sum over $0\le\ell\le k$ to bound the maximum over all prefixes,
+and likewise on the negative side. This proves \eqref{tails:rowvar}.
+Pass to the limiting stationary row of Theorem~\ref{tails:direction}
+by lower semicontinuity.
+\end{proof}
+
+\subsection{Scale comparison at every duration}
+
+\begin{theorem}\label{tails:alltimes}
+Under Theorem~\ref{tails:direction}, uniformly on compact sets of
+the indicated labels and also for all sufficiently high two-sided
+clippings, there is $\kappa>0$ such that for $1\le h\le t$,
+\[
+ w_t\asymp s_t^2,\qquad
+ c(h/t)^{1-\kappa}\le w_h/w_t\le C(h/t)^\kappa,\qquad
+ \frac{s_h}{s_t}+\frac{a_t}{a_h}+\frac{u_t}{u_h}
+                          \le C(h/t)^\kappa .
+\]
+Moreover $q(\pm a_t)\asymp s_t/t$ for large $t$. Items 1--3 of Proposition~\ref{tails:select},
+Lemma~\ref{tails:chain} and Proposition~\ref{tails:localbox}
+hold at every sufficiently large integer $t$.
+In fact for any fixed $D,F>0$, every prescribed pair of duration
+$t$ and moving displacement at most $Dw_t$ in magnitude scores
+above $Fs_t$ inside a tube of radius $C_{D,F} w_t$ with probability
+at least $c_{D,F}>0$. The nearby-label comparison
+\eqref{pc:near} holds with $S$ in place of $A$.
+\end{theorem}
+
+\begin{proof}
+The preceding row estimate gives the first comparison by
+Proposition~\ref{tails:onepair}. The proof applies unchanged to
+a sequence of laws and labels, choosing the maximizing record
+up to each horizon for its own parameters. All required slab bounds and
+the power gain are uniform as above. Proposition~\ref{tails:gain}
+now gives power decay of $s_h/s_t$, hence also of $a_t/a_h$.
+We retain the low event of Section~\ref{pc:low}. For every fixed
+$F$, with uniformly positive probability all scores from zero
+at duration $t$ are below $-Fs_t$.
+
+Write $s=s_t,w=w_t$. On $t\psi(y)\le 2s$ we claim
+$|\psi'(y)|\le Cs/w$. Otherwise take
+$\Delta=|\psi'(y)|/2$ with $\Delta w/s\to\infty$ and use label
+$b=m+\psi'(y)/2$ with contact $x$. It stays in a slightly
+larger compact neighborhood since $s/t\to0$ and
+Theorem~\ref{tails:direction} applies uniformly. By convexity
+$x$ lies between $v$ and $y$, $\Delta|x-y|\le2s/t$, and
+\[
+ \psi_b(z)=\psi(z)-\psi(x)-(b-m)(z-x)
+                     \ge\Delta|z-x|-6s/t
+\]
+by the tangents at $v,y$. Thus for $V=S_b(t)$,
+\eqref{pc:width} gives $V^2\le C(V+s)/\Delta$, so $V=o(s)$.
+The preferred displacement at $b$ has speed $z$ with
+$t\psi_b(z)\le V$ and changing back costs at most
+$t\psi(x)+t\Delta|z-x|\le8s+V$. Markov's inequality contradicts
+the low event with $F=10$.
+
+Consequently $\ell(2s/t)\ge(1+c)\ell(s/t)$ since
+$\ell(s/t)\asymp w/t$. As $w_t/w_h\le Ct/h$ by
+\eqref{pc:width} and subadditivity, $s_t/t\le C\sqrt{h/t}\,s_h/h$.
+Take a sufficiently large fixed geometric spacing down from $t$
+to $h$, gaining the factor $1+c$ at each step. Using
+\eqref{pc:width} only at the ends gives the claimed power
+for $u_t/u_h$. Reduce $\kappa$ to cover all three ratios.
+
+The derivative estimate puts both sides of $v$ up to distance
+$cu_t$ in the unit sublevel. Applying it at a sufficiently small
+fixed fraction of $t$ gives for any fixed $D$
+\[
+ |y-v|\le Du_t\ \Longrightarrow\
+ t\psi(y)\le C_Ds,\qquad |\psi'(y)|\le C_Da_t .
+\]
+This gives \eqref{pc:near} by the sublevel contraction argument
+there. Testing $y=v\pm(D+1)u_t$ gives item 2's pressure lower
+bound. For item 1 use $q(\pm ca_j)\le C a_j u_j$ from
+\eqref{tails:intrinsic}. Take $j$ a small fixed fraction of $t$
+so $ca_j\ge B a_t$, or a large fixed multiple so
+$u_j/u_t$ is sufficiently small, then take $2\theta a_t\le ca_j$.
+Convexity gives the two upper bounds. For the matching lower bound
+use item 2 at a large fixed multiple $j$ with $D=1$ and $Ja_j\le a_t$,
+so $q(\pm a_t)\ge a_t u_j\gtrsim a_t u_t$.
+
+The proofs of Lemma~\ref{tails:chain} and
+Proposition~\ref{tails:localbox} now apply, requiring of item 2
+only the pressure bound. To obtain its pair estimate use the
+third box assertion at $\lfloor t/n\rfloor$ with a large fixed
+multiplier $n$. Since $n w_{\lfloor t/n\rfloor}\gtrsim w_t$,
+the box constants can be fixed before $n$. Thus a lower test at
+$-C_D s$ has probability at least half. The negative bands and
+floor restoration in Theorem~\ref{tails:volume} give the second norm.
+
+Finally take $h=\lfloor t/K\rfloor$ for large fixed $K$.
+The positive tube argument of Theorem~\ref{tails:volume} applies
+at $h$ as in Proposition~\ref{tails:select}, using the power ratios
+above and $s_{jh}\le C\sqrt j\,s_h$. Repeat its trial
+$\lfloor w/w_h\rfloor$ times. These independent trials use at
+most $t u_t/u_h$ steps, move $O(w)$ in the moving frame and gain
+at least $cs a_h/a_t$ on joint success. Their number is bounded
+at fixed $K$. For large $K$ at least half the time remains, so
+an independent correction to the prescribed endpoint costs
+$O_D(s)$ with probability at least half by the pair estimate.
+Choose $K$ so the gain dominates this loss and $Fs$, then confine
+by the charged upper bound.
+\end{proof}
+
+\subsection{Compactness by the same exit comparison}
+
+\begin{theorem}\label{tails:compact}
+Under the hypotheses of Theorem~\ref{tails:direction}, take
+units $T,W=w_T,S=s_T$ of time, moving space and centered score.
+Use the centered stationary heights pinned at the origin. Jointly
+the kernels off the time diagonal and the heights are tight
+locally in a positive H\"older exponent, interpolating first in
+moving space and then in time. Every limit $(L,B)$ satisfies
+\begin{align*}
+ L(x,s;y,t)&=\max_z\{L(x,s;z,u)+L(z,u;y,t)\},\quad s<u<t,\\
+ B_s(x)&=\max_y\{L(x,s;y,t)+B_t(y)\},\qquad s<t .
+\end{align*}
+The kernel is translation invariant in law, ordered by crossing
+and independent on disjoint time intervals. The height has
+jointly stationary centered increments with this kernel,
+independent of earlier kernels when taken from any deterministic
+time onwards. Its growth in space is sublinear locally uniformly
+in time. Uniformly on the same compact sets of parameters,
+\begin{equation}\label{tails:noncollapse}
+ \operatorname{Var}(H_0(r)-H_0(0))\asymp |r|\quad (|r|\ge1),
+ \qquad \E(B_t(x)-B_t(y))^2\asymp |x-y| .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For the lower variance bound suppose the centered increment
+over $r\to\infty$ is $o_{L^2}(\sqrt r)$. Take $t$ with
+$w_t\asymp r$, possible by doubling. Join zero to the nearest
+column to $vt$ and translate this pair by multiples of $Jr$.
+By Theorem~\ref{tails:alltimes} with $F=2$ these trials in their
+tubes are independent at fixed large $J$ and have uniformly
+positive success probability. For any fixed number of trials
+both endpoint heights change by $o_{L^2}(s_t)$ under these
+translations by telescoping and stationarity. Thus the original
+initial minus terminal height exceeds $s_t$ with probability
+tending to one, by first fixing the number and then increasing
+it. Its negative part has second norm $O(s_t)$ by the single
+unrestricted link, contradicting zero mean. For bounded $r$
+the two independent initial rewards suffice.
+
+\paragraph{Bounds on compact sets.}
+Write $x$ for moving columns in lattice units. On any fixed
+time window in scaled units, for $1/2<\xi<1-1/p$ with $p$
+from Proposition~\ref{tails:maxrow}, we have
+\[
+ K(\text{diameter}\ge bW)/S\le Z(1+|x|/W)^\xi-cb,\qquad
+ |H(r,x)|/S\le Z(1+|x|/W)^\xi .
+\]
+The first bound is for subintervals with either end at $x$.
+Use the charged estimate after \eqref{tails:intrinsic} at a
+fixed multiple of $T$ covering the window. Changing the moving
+frame costs a bounded number of widths by \eqref{pc:width}.
+Sum the failure bounds $Cz^{2-\rho}$ over width cells with
+$z=A(1+|j|)^\xi$ in cell $j$. Lemma~\ref{tails:chain} with
+the same thresholds gives a link from each site to the last
+row within $O(W)$ with loss at most $CzS$. On that row, pinned
+separately, the height bound with a multiplier bounded in
+$L^p$ follows from \eqref{tails:rowvar} on dyadic windows.
+Propagate by recursion, absorbing sublinear terminal growth
+into half the diameter penalty for the upper bound. Repin
+at the origin. The resulting $Z$ is uniformly integrable since
+absorption costs at most a constant times the terminal multiplier
+to power $1/(1-\xi)$. A polymer endpoint sum costs at most
+$O(\log T)$ before scaling.
+
+Restrict endpoints to a compact box with duration at least
+$dT$, $0<d<1$, allowing fixed margins and duration $dT/2$
+in estimates. There is also a uniform lower bound in probability
+for $K/S$. In Proposition~\ref{tails:localbox} take
+$t=\lfloor T/n\rfloor$ with large fixed $n$. Then
+$nw_t\gtrsim W$, so item 3 applies with fixed parameters
+and the limiting failure probability tends to zero with $n$.
+Consequently, outside arbitrarily small probability, paths
+moving more than $C W$ from the observed endpoint have aggregate
+at least $S$ below the unrestricted value, also with stationary
+terminal heights. Fix these bounds first.
+
+\paragraph{The modulus from propagation.}
+Use the same-side comparison in the proof of
+Lemma~\ref{tails:occupation}, now going from small times to
+large. Let $F$ be $K$ with one endpoint fixed, looking from
+the variable endpoint towards it, or $H$ looking forward.
+Take $0<e<\kappa/2$, large fixed $Q$ then large $A$.
+For integers $j$ with $1\le Q^j\le T^\omega$ use
+\[
+ t_j=\lfloor T/(A Q^j)\rfloor,\quad n_j=d A Q^{ej}/16,\quad
+ M_j=\lceil n_j t_j\rceil,\quad
+ V_j=n_j s_{t_j},\quad R_j=\gamma_0 n_j w_{t_j}.
+\]
+Here $\omega>0$ is small with $\rho\omega<\delta$ for
+$\tau_T\le CT^{-\delta}$. Index zero gives the largest test. By Theorem~\ref{tails:alltimes}, as $j$ decreases one step,
+$M_j,R_j,V_j$ increase by factors between $4$ and a constant
+$D$ depending on $Q$, and $a_{t_j}$ decreases by at least
+the factor $G$ used for \eqref{tails:exitgain}. Also
+\[
+ c_d Q^{-j}\le
+ \min(M_j/T,R_j/W,V_j/S)\le
+ \max(M_j/T,R_j/W,V_j/S)\le C_A Q^{-(\kappa-e)j}.
+\]
+In particular $M_0<dT/4$ and $R_0/W\gtrsim_d A^\kappa$.
+Take $A$ so large that the preceding confinement bound excludes
+exits at zero with loss $\zeta V_0$, choosing $\zeta$ small
+after $A$ so that $\zeta V_0<S/2$.
+
+Use both $B^\pm$ tests of the occupation proof at these scales.
+Include also the zero-tilt upper test in radius $R_j$ and free
+lower test there from the center for every duration at most
+$M_j$, with error $V_j$. The reduced radius applies by the
+same pressure bound. These tests hold throughout the enlarged
+compact box with arbitrarily high probability for large $A,T$.
+Indeed cover the centers at each scale by $O_d((AQ^j)^2)$
+boxes of dimensions $M_j,R_j$, enlarging by fixed factors for
+the test tubes. Apply \eqref{tails:boxerr} to all subintervals
+in each. The errors $C_N n_j^{-N}$ sum to an arbitrarily small
+quantity for large $N$ then $A$. For all cutoffs together use
+that the union lies in a box of $O_A(TW)$ sites and
+$\min_j V_j\gtrsim_d S T^{-\omega}$. The additional probability
+is $O_A(\tau_T T^{\rho\omega})=o(1)$.
+
+An exit at $j$ now implies one at $j-1$ by the proof of
+\eqref{tails:exitgain}. Only $V_{j-1}/D\le V_j$ and
+$V_{j-1}\ge4V_j$ were needed in the error comparison.
+Hence there are no exits. On a common row, starting from
+$x'$ within $R_j/4$ of $x$, keep paths in the $R_j$ tube
+about $x'$ for $M_j$ steps. This costs at most $\log 2$.
+Use the test centered at $x'$ to exchange them with wide
+tilted paths from $x$ ending beyond that tube, as after
+\eqref{tails:exitgain}. The loss is at most
+$C_b a_{t_j}|x-x'|+O(V_j)$. Reversing the roles gives
+\[
+                        |F(x)-F(x')|\le C V_j .
+\]
+For time changes up to $M_j$ in the direction of evolution,
+keep the same tube up to the new row. The restricted score
+including the new row prices differs from $F(x)$ by at most
+$\log 2$. The zero-tilt tests bound its free part by $\pm V_j$.
+All new prices in the tube differ by $O(V_j)$ by a bounded
+chain of the spatial comparisons. Here use $j$ large enough
+depending only on $A$ that $2R_j$ fits in the fixed margin.
+Thus the same modulus holds in time, with lattice rounding.
+
+For scaled distances at most $c_d Q^{-j}/10$ we have therefore
+bounded oscillations by $C_A Q^{-(\kappa-e)j}$ in scaled units.
+Use one coordinate at a time, with the other endpoint fixed
+for kernels. At the finest tested level this gives
+$O_A(T^{-\omega(\kappa-e)})$. Interpolation costs at most
+$C T$ times this last bound in Lipschitz norm within a mesh
+step, since $W\le CT$ and adjacent row meshes shift by at
+most one column. This proves tightness in every sufficiently
+small positive H\"older exponent by compact embedding.
+
+In either composition identity replacing a lattice aggregate
+at one cut by the largest term costs $O(\log T)/S$. The
+diameter bound localizes maxima to compact sets with arbitrarily
+high probability, including stationary continuation. Pass to
+the limit first at rational arguments and then everywhere by
+continuity and the same coercive bounds, which pass on countable
+sets with tight constants. The bounds give sublinear growth
+and passage of the height means. Stationarity, crossing and
+independence pass by common rounding of times, using future
+measurability of differences. Finally \eqref{tails:rowvar}
+gives uniform integrability of squared spatial increments,
+so the two-sided variance estimate passes as well.
+\end{proof}
+
 \paragraph{Scope.}
 The growth test in Proposition~\ref{tails:finitegrowth} combines two statistics. A power bound for
 either one separately suffices for the same lower bound on $S$.
-The tightness test of Proposition~\ref{tails:gain} for general
-power tails is still to be verified.
+Theorem~\ref{tails:alltimes} verifies the tightness test of
+Proposition~\ref{tails:gain} under all moments below six.
 The implication from growth to the finite field tests of
 Theorem~\ref{tails:rank} under a power tail alone remains open
 in this argument.
