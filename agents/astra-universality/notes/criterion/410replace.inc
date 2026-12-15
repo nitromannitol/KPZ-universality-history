@@ -143,7 +143,7 @@ paper use space $w=W_t$, height $\sqrt w$, displacement $\rho$ in
 physical units, so $r_n=\rho/w$. The density of the smoothing in
 physical units is $w^{-1/2}\phi_\epsilon(c/\sqrt w)$. The error
 in the smoothed expectation after dividing by $\sqrt w$ is
-$O_\epsilon(r_n n^{-c})$ by the bound following (36.1) in the
+$O_\epsilon(r_n n^{-c})$ by (36.7) in the
 proof of the Brownian comparison there. The coefficient for that
 orientation is $D=2\Gamma(m)$. The near-spacing cost comes from
 the short profile bound there. The companion proves a stronger

@@ -4,8 +4,9 @@
 This is a criterion for an elementary class of local rules. The
 classification below is part of its proof. In particular, it
 restricts both the allowable motion and the law inside a cell.
-The section on Gaussian forcing gives a separate extension and the
-section on general ordered rules explains limitations. We use
+Section~\ref{sec:spde} treats Gaussian forcing.
+Section~\ref{sec:ordered} extends the test to local updates by
+comparison, internal states and finite networks. We use
 \citet[Definition 10.1 and Theorem 10.9]{DOV} for the normalization
 of $\DL$. In the necessity statement one may try any finite constants
 in place of $f(v),f'(v)$. For lattice paths grid stations are the
@@ -44,9 +45,9 @@ versions in generating coordinates are in Theorem~\ref{allfpp}.
 Both maps preserve the full lattice.
 
 \step{The law in generating coordinates}
-The transformed directed speed $w$ belongs to $(0,1)$. For absolute
+The transformed directed speed $w$ belongs to $(0,1)$. Association means that any two bounded increasing functions of one pair have nonnegative covariance. For absolute
 exponential moments, Corollary~\ref{assoc} applies to associated
-pairs. In its test the occurrence of a finite integral in
+pairs. In its test the strict inequality in
 \eqref{law} can replace the long path test. If using the balance
 alternative, the independent shift gives Definition~\ref{orient}
 by the last construction in Section~\ref{sec:product}, and

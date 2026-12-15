@@ -10,6 +10,18 @@ A.~Auffinger and M.~Damron. \emph{Differentiability at the edge of the percolati
 \bibitem[Benjamini et al.(2003)]{BKS}
 I.~Benjamini, G.~Kalai and O.~Schramm. \emph{First passage percolation
 has sublinear distance variance}. \href{https://arxiv.org/abs/math/0203262}{arXiv:math/0203262}.
+\bibitem[Bou-Rabee et al.(2026a)]{Bu}
+A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\emph{Convergence from the Burgers equation to the directed landscape}.
+\href{https://github.com/nitromannitol/KPZ-universality/blob/e5941953286343c2624426cf16a023ba45ff8ba9/burgers/paper.pdf}{Research manuscript, revision e594195}, 2026.
+\bibitem[Bou-Rabee et al.(2026b)]{Ve}
+A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\emph{Strong KPZ universality for last-passage percolation}.
+\href{https://github.com/nitromannitol/KPZ-universality/blob/e5941953286343c2624426cf16a023ba45ff8ba9/lpp/paper.pdf}{Research manuscript, revision e594195}, 2026.
+\bibitem[Bou-Rabee et al.(2026c)]{Fi}
+A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\emph{Strong KPZ universality for planar first-passage percolation}.
+\href{https://github.com/nitromannitol/KPZ-universality/blob/e5941953286343c2624426cf16a023ba45ff8ba9/fpp/paper.pdf}{Research manuscript, revision e594195}, 2026.
 \bibitem[Boucheron et al.(2005)]{BBLM}
 S.~Boucheron, O.~Bousquet, G.~Lugosi and P.~Massart.
 \emph{Moment inequalities for functions of independent random variables}.
@@ -40,12 +52,25 @@ N.~Georgiou, F.~Rassoul-Agha and T.~Sepp\"al\"ainen.
 \bibitem[NIST(2026)]{NIST}
 NIST. \emph{Digital Library of Mathematical Functions},
 \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}.
+\bibitem[Planar growth project(2026a)]{CLT}
+Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
+\bibitem[Planar growth project(2026b)]{U}
+Planar growth project. \emph{Random growth and the directed landscape}. Research draft, 15 December 2026.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/d3b8fd169b5f5c7c0e060268345dddd3ded543a2/unified/kpz-unified-proof.tex}{Revision d3b8fd1}. References to source labels use this version.
 \bibitem[Planar growth project(2026c)]{Apps}
 Planar growth project. \emph{Checking an invariance principle for planar growth}. Companion paper, 2026.
+\bibitem[Planar growth project(2026d)]{BD}
+Planar growth project. \emph{Ballistic deposition and the directed landscape}. Companion paper, 2026.
 \bibitem[Planar growth project(2026e)]{M}
 Planar growth project. \emph{Planar growth and convergence to the directed landscape}. Companion paper, 2026.
+\bibitem[Yang's group(2026b)]{YV}
+Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Stationary contrasts, curvature and landscape limits}. Volume IV, Run 05, research draft of 15 December 2026.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/160e32fe90e8e980c35bbbd8a232d2e726b64082/work/zongrui/General\%20LPP\%20update\%20Dec\%2015\%209am.tex}{\texttt{work/zongrui/General LPP update Dec 15 9am.tex}}, revision 160e32f.
 \bibitem[Yang(2026)]{SP}
 Z.~Yang's project draft. \emph{General SPDE update Dec 15 9am.tex},
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4207c75/work/zongrui/General\%20SPDE\%20update\%20Dec\%2015\%209am.tex}{work/zongrui at 4207c75}, 2026. Unverified.
+\bibitem[Zhang's group(2026)]{UN}
+L.~Zhang's group. \emph{Random growth and the directed landscape}.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/cbffe63/unified/kpz-unified-proof.tex}{\texttt{unified/kpz-unified-proof.tex}}, revision cbffe63. Research draft, 2026.
 \end{thebibliography}
 \end{document}

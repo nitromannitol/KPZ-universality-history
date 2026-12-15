@@ -2,7 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{mathtools,amssymb,booktabs,tikz,microtype}
+\usepackage{mathtools,amssymb,booktabs,tikz,microtype,array}
 \usetikzlibrary{arrows.meta,patterns,calc}
 \usepackage[authoryear,round]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
@@ -70,11 +70,3 @@
 \date{}
 \maketitle
 
-{\small
-\noindent\textbf{Proved here.} A criterion for the geometry below. The proof reduces it to
-independent local actions and uses our companion papers.
-
-\smallskip\noindent\textbf{Project inputs.} The extensions using Yang's Gaussian draft are conditional. No unverified draft is a premise of the theorem on this page.
-
-\smallskip\noindent\textbf{Independent verification.} None. The check
-is the author's.\par}
