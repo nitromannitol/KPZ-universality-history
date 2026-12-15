@@ -43,7 +43,7 @@ If there are no base zero edges almost surely, the result follows
 from the elementary criterion. Otherwise zero is the minimum with
 mass strictly between zero and $1/2$. The unconditional cost grows
 at least linearly by comparison with the base in the proof of
-Proposition~\ref{prop:oneblock}. For (N) at fixed collars prescribe
+Proposition~\ref{prop:oneblock}. For (R) at fixed collars prescribe
 a shortest lattice path, consisting of at most two straight runs.
 Take a middle portion clear of the collars, with an additional
 margin of more than twice the reading range plus ten. Require
@@ -121,7 +121,56 @@ prescription therefore tends to zero. The prescription is
 independent of the frozen data. By conditional expectation, for
 a set of collars of probability tending to one it has a
 positive-probability realization of cost at most $\sqrt n$.
-This proves (N).
+This proves (R).
+
+\step{Changing the cell law}
+Here is a different proof for (N). Use base costs and auxiliary
+variables as the inputs, grouped in unit cells. Keep the conditional
+law of the auxiliary variables given the base costs. Give each
+base edge mass $p<1/2$ at zero, and on the positive part use
+the old conditional law restricted further to $(0,B]$ where
+$B$ is fixed large enough for positive probability. This is a
+bounded-density change, also after grouping a bounded number
+of edges per cell. The new base costs are i.i.d.
+
+We check carefully that the requirement on the changed edges
+survives this modification. For one edge fix a deterministic
+finite box of cells determining its change, containing all
+the base costs the function reads. Under the old law almost
+surely a changed edge has a surrounding zero circuit
+\emph{using just the base edges in that box}. Indeed if the
+box data lack such a circuit, require every further base edge
+meeting a much larger square to be positive. This has positive
+conditional probability. Any surrounding circuit then has
+to be outside that square. The chance of one using only
+the remaining independent edges is less than $1/2$ for a
+sufficiently large square by the hull bound. We would obtain
+positive probability of a violation if the specified box event
+had positive probability. Thus the local certificate holds,
+and transfers by absolute continuity. The comparison
+$\tau'_e\ge\tau_e$ and finiteness also transfer locally.
+All assertions hold simultaneously at the countably many edges.
+
+For each fixed $p<1/2$ with $p>0$ the new base is useful,
+so the exposed-vertex argument above applies to it. From a
+fixed vertex, passage to any selected closest exposed vertex
+costs a tight amount in both metrics, since an exposed vertex
+is at finite distance almost surely and the costs are finite.
+Use a translation-covariant tie rule. Thus the two distances
+differ by $O_{\PP}(1)$ on a specified pair, by comparison on
+the two exposed vertices and both triangle inequalities.
+The base time constant can be made arbitrarily small in
+the prescribed direction by $p\uparrow1/2$. In fact at
+$1/2$ it is zero by \citet{CT}. For any fixed nonzero integer
+direction, choose a long fixed multiple giving small expected
+cost per step, using convergence in probability and the
+bound $B$ times lattice distance. Restrict to a finite box
+large enough to retain this estimate by monotone approximation.
+The finite-box mean is continuous in $p$ by conditioning on
+the zero indicators, so concatenation gives the same small
+upper bound for nearby $p$. It suffices to do this for the
+two coordinate directions by the triangle inequality. The
+positive lower bound under the original law now proves (N).
 
 \step{Passage to the field}
 Implication 1 to 2 follows from Theorem~\ref{thm:windowtest},

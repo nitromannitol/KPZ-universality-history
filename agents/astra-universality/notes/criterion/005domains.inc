@@ -1,66 +1,65 @@
-\section*{Range proved and elementary checks}
+\section*{What the proof needs from the scores}\label{sec:needs}
 
-We first describe the elementary rules covered by the theorem.
-Use the plane convention for reversible edges and request every
-direction there. For directed motion one may request a single
-interior velocity.
+Here are the restrictions on the proof in terms of $G$ alone. In
+particular, we do not build a choice of graph or a dependence
+inequality into (S). Section~\ref{sec:guide} gives the examples.
+There are two distinct problems. Rare bad endpoints can destroy
+continuity even if every single long score is well behaved. Far
+from those endpoints one must still explain the powers and the
+law of the fluctuations.
 
-\smallskip\noindent
-\textbf{Geometry.} On $\Z^2$ take a connected simple translation-invariant
-straight-line planar graph without triangles. Either all edges advance
-time or all are reversible. In continuous time use homogeneous Poisson
-events of positive intensity. Between events wait on integer lanes,
-or on the line pay the integral of a finite strictly convex velocity cost
-whose translates differ from it by affine functions. At an event update
-only its station, reading that station and, on lanes, admitting entry
-from each side without crossing a waiting path.
+\begin{theorem}[Passage from ordinary stations to all stations]\label{thm:field}
+Use \textup{(S,I)} and the local cut comparison \eqref{localcut}.
+Then the weak part of \textup{(T)}, $u^5\PP(|W|>u)\to0$, is necessary
+for tightness with continuous limits. Under this weak test, for
+any affine centering, the modulus of continuity need only be
+proved on pairs of ordinary stations. One may drop all other
+pairs. Each specified station is ordinary with probability
+tending to one.
 
-\smallskip\noindent
-\textbf{Law.} Point marks are positive bounded. Lane gains are constants
-with central gain positive and average lateral gain between zero and the
-central gain. Reversible rewards are minus finite nonnegative costs $\tau$.
-On directed edges use pairs $(\eta_0,\eta_1)$ in order of increasing
-velocity, at departures or at arrivals. Require an absolute exponential
-moment and either association (nonnegative covariances of bounded
-increasing functions) or the local balance below. For $\eta_i=\eta+c_i$
-with constant $c_i$ require only $\PP(\eta>u)=O(u^{-6})$.
+\smallskip
+\noindent\emph{Sufficiency.}
+At a velocity passing \textup{(N)}, assume \textup{(T)}. The
+landscape limit follows from the following estimates.
+\begin{enumerate}
+\item On ordinary pairs, the centered scores have a tight modulus
+on compact sets. At a fixed pair the error about a parabola
+has upper limiting tails of every power, in the units of its duration.
+\item One can cut a path at a time or on leaving a strip, and
+use ordered scores in disjoint time intervals up to vanishing errors.
+\item Moving a group of prices on one remote score profile
+has, to first order in distance, the effect of adding one centered
+Gaussian price to that group, with positive variance per distance.
+\end{enumerate}
+The exact tests are \eqref{onemod}--\eqref{lagmean}. No profile
+with a specified law or invariance property is assumed.
 
-\smallskip\noindent
-\textbf{Evaluation of (N) under (T).} On reversible edges the atom at the minimum
-is below $1/2$ for minimum zero and below the oriented bond threshold
-otherwise. On directed edges let $w$ be the fraction of type one steps
-at $v$. For associated maxima with finite upper endpoints $b_i$ require
-some $\epsilon>0$ such that the chance of a path from zero with $h$ steps,
-$\lfloor hw\rfloor$ of type one, and loss $\sum(b_i-\eta_i)\le\epsilon h$
-tends to zero as $h\to\infty$. For associated sums exclude $e^{\eta_0}+e^{m+\eta_1}=c$ almost
-surely with $\E e^{m+\eta_1}=cw$ for constants $m,c$.
+\smallskip
+\noindent\emph{Converse.}
+For the full converse it suffices that the probability of a
+through score above $2^i$ in \emph{both} copies, after refreshing
+the exterior of the first experiment, be $O(2^{-(5+\delta)i})$
+for some $\delta>0$. See \eqref{twin}. For a common vertex
+reward this restriction is unnecessary by \citet[Theorem 51.1]{M}.
+\end{theorem}
 
-\smallskip\noindent
-\textbf{Local balance if association fails.} Adding a common independent
-shift with absolute exponential moment makes the entries independent.
-For some independent nonconstant $I,J$ with absolute exponential moments,
-independent of the pair, $X=I-J$, $T=\eta_0\oplus(\eta_1+X)$ satisfy
-$(T,T-X)\law(I,J)$ and $w=\Var I/\Var X$.
+\noindent
+\textsc{What remains.}
+The use of (N) is in proving the estimates. Once given those
+estimates, the implication no longer needs (N). In particular
+we have no general deduction of a positive response from
+a change of law. The two-copy bound is an extra restriction
+on gains for the converse. It has no part in sufficiency.
+We do not know a general proof of fifth-moment necessity on
+the favorable side.
 
-
-\smallskip\noindent
-\textbf{Evaluation of (T).} In this range (T) says $u^5\PP(B>u)\to0$
-for $B=\max(-\eta,0)$ with a common reward, $B=\min_{1\le i\le4}\tau_i$
-for independent incident costs, and $B=0$ otherwise. When the tests
-pass we also obtain $0<-f''(v)<\infty$.
-
-Without the upper bound on a common reward, the exact conditions
-are (T), now including $\E[(\eta^+)^5]<\infty$, and
-$0<-f''(v)<\infty$. The twelve solvable pairs, including
-beta, are in Section~\ref{sec:twelve}. The restrictions on the
-geometry and on the law, including balance if needed, are hypotheses
-of the proof.
-
-\smallskip\noindent
-\textbf{Further rules with the same test.} Allow local terms which
-telescope and finite entrance networks as in
-Corollary~\ref{cor:windowchanges}. On the reversible lattice also allow
-arbitrary local increases of useful i.i.d.\ costs inside zero-cost
-circuits as in Theorem~\ref{thm:holes}. The two extensions are
-proved separately. The latter needs the random-box test. No theorem
-for arbitrary planar rules is asserted.
+\smallskip
+\noindent
+\textsc{Origin of the tests.}
+The two notes \texttt{CRITERION-neon.md} and
+\texttt{CRITERION-astra.md} in \texttt{criterion-search}
+(15 December, 18:41 Eastern time) proposed the path axiom,
+the change of law in probability and the clipped form of (T).
+The fixed-box variables proposed there fail even with
+nonpositive scores, as shown in Section~\ref{sec:barriers}.
+\clearpage

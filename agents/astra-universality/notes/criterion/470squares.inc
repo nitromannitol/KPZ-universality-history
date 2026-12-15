@@ -115,8 +115,8 @@ $\sum_{m\ge4} m^2 H_m p_m^{1/s}<\infty$. This proves the
 neighbor moment claim. It also gives agreement of the limiting
 shapes in probability and mean with the bounded useful base law,
 since the excess is bounded by the sums at the two ends. The
-strict curvature of this shape follows from the first-page
-theorem for the base costs.
+strict curvature of this shape follows from
+Corollary~\ref{cor:elementary} for the base costs.
 
 \step{Every bounded escape test passes}
 Fix an integer $r\ge1$. Delete primal edges crossed by marks
@@ -138,7 +138,8 @@ fixed $r,R$.
 The base costs are useful. By the exponential lower deviation
 in the proof of Proposition~\ref{prop:oneblock}, the random
 cost grows at least linearly with a uniform positive rate,
-except with exponentially small probability. The conditional
+except with exponentially small probability. In (N) condition on a blank face with four successes.
+Under this law all costs vanish. The conditional
 best cost is $O_{\PP}(1)$ at fixed collar size. Prescribe a
 shortest lattice path and make all free incident faces blank
 with four successes. The finitely many edges affected by frozen
@@ -184,3 +185,31 @@ Thus even a family of vanishing tests, each with its own fixed
 bound on the number of draws, gives identical answers for the
 two laws. This proves the claimed impossibility.
 \end{proof}
+
+\step{Why a prescribed exit face does not repair a fixed box}
+There is also a direct failure of necessity for the conditional
+median tests in \texttt{CRITERION-neon.md} and
+\texttt{CRITERION-astra.md} (18:41 versions). Work under
+the convergent law $\nu$. In any fixed rectangular box about
+the start, consider paths confined to the box reaching its top
+face. Across the first level above the start, cover the entire
+width by a horizontal dual segment, extending past each side.
+Its length $L$ is fixed. Prescribe the $L+1$ consecutive labels
+on the bottom side of a size $m$ square, $m>L$, which mark the
+segment. The probability is $(q_m/2)^{L+1}$. Every such upward
+path must then pay at least $H_m$. At $u=H_m/2$ the weak fifth
+test for this escape costs at least
+\[
+                    2^{-5}m^4 q_m^{-4m}(q_m/2)^{L+1}
+                            \ \longrightarrow\ \infty .
+\]
+The other term in either proposed signed variable cannot cancel
+this lower bound. The positive part of a conditional median
+of a nonpositive crossing score is zero, and subtracting a
+fixed finite median before taking the positive part gives a
+bounded variable. Thus even testing every sufficiently large
+\emph{fixed} box rejects this convergent law. In the plane an
+incomplete arc has a free detour along its sides. A time face
+can require an artificial crossing of the arc. The free exit
+to the entire boundary at a fixed distance has the opposite
+defect just proved, missing a complete circuit of larger diameter.

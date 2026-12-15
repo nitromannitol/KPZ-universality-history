@@ -1,9 +1,7 @@
 
-\section*{Conventions and proof of the criterion}
+\section*{Verification in the elementary applications}
 
-This is a criterion for an elementary class of local rules. The
-classification below is part of its proof. In particular, it
-restricts both the allowable motion and the law inside a cell.
+This reduction is specific to Corollary~\ref{cor:elementary}.
 Section~\ref{sec:spde} treats Gaussian forcing.
 Section~\ref{sec:ordered} extends the test to local updates by
 comparison, internal states and finite networks. We use
@@ -14,7 +12,7 @@ ends of edges. Grid evaluation is extended by interpolation affine
 in each of the four coordinates separately on unit boxes, with zero
 assigned to infeasible grid entries before interpolation.
 
-\begin{proof}[Proof of the theorem on page one]
+\begin{proof}[Proof of Corollary~\ref{cor:elementary}]
 \step{The lattice geometry}
 Planarity means that elementary segments meet only at common
 endpoints, with no site inside an edge. Connectivity refers to
@@ -40,7 +38,7 @@ are those strictly between their two velocities. For reversible
 motion map them, in a suitable order and with suitable signs, to
 the coordinate unit vectors, choosing positive determinant and
 positive time component for the direction of travel. Use the plane
-convention for the reversible assertion on page one. The strip
+convention for the reversible assertion here. The strip
 versions in generating coordinates are in Theorem~\ref{allfpp}.
 Both maps preserve the full lattice.
 
@@ -58,7 +56,7 @@ The shape conclusion in the associated case follows from
 
 For a common reward remove the deterministic step bonuses,
 whose sum is a linear function of the total displacement. The
-tail test on $B$ implies all adverse moments of order below five.
+tail test on $\eta^-$ implies all adverse moments of order below five.
 The nonsaturation criterion is unchanged by the bonuses. Under
 these moments, in the maximum case it agrees with exclusion of the
 closed oriented site cone by \citet[Theorem 2.10 and Remark 2.11]{GRS},

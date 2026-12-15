@@ -8,14 +8,14 @@ strictly stronger condition, as we will prove in
 Section~\ref{sec:barriers}.
 
 For integer $i\ge1$ put $r=i^2$, $h=2^i$ and let $Q_a$ be the
-square of radius $a$ in maximum norm. Use all interior stations
+square of radius $a$ in maximum norm. Use all grid stations
 $z\in Q_r$. Let $M_i$ be the supremum of the absolute values of
 both free scores at these stations, to first hit and from last
 visit of $\partial Q_{2r}$, using that same boundary for every
 station. Write $U_{4r}$ for the nonnegative through trial of
-\eqref{twoexposures} on $Q_{4r}$. Use the same grid or continuous
-conventions as in that trial. For attachments take designated
-centers and lattice boundary vertices. Thus with $i$ independent
+\eqref{twoexposures} on $Q_{4r}$. As above the cutting boundary is the actual path boundary.
+For attachments one can keep both designated and lattice
+centers, using lattice boundary vertices. Thus with $i$ independent
 of the inputs and $\PP(i=k)=c k^{-4}$, where
 $c^{-1}=\sum_{k\ge1}k^{-4}$, we use
 \[

@@ -63,7 +63,7 @@
 \newcommand{\U}{\mathcal U}
 \newcommand{\ext}{\mathrm{ext}}
 \newcommand{\dual}{\mathrm{ind}}
-\newtheorem*{principal}{Theorem}
+\newtheorem*{principal}{Criterion}
 \newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
 \begin{document}
 \title[Local tests for planar growth]{Local tests for planar growth and the directed landscape}

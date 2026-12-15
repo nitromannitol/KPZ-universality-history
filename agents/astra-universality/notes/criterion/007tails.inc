@@ -49,7 +49,7 @@ $\hat\eta$ be an independent copy. Test (F) is exactly
 For a common reward up to two constants these are the positive
 fifth moment and $u^5\PP(\eta<-u)\to0$. For reversible edges
 (F) reduces to $u^5\PP(\min_{i\le4}\tau_i>u)\to0$ on independent
-copies. The isolated events of page two always pass.
+copies. The isolated events of Corollary~\ref{cor:elementary} always pass.
 \end{proposition}
 
 \begin{proof}

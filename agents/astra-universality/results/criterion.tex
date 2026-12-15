@@ -63,7 +63,7 @@
 \newcommand{\U}{\mathcal U}
 \newcommand{\ext}{\mathrm{ext}}
 \newcommand{\dual}{\mathrm{ind}}
-\newtheorem*{principal}{Theorem}
+\newtheorem*{principal}{Criterion}
 \newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
 \begin{document}
 \title[Local tests for planar growth]{Local tests for planar growth and the directed landscape}
@@ -71,68 +71,520 @@
 \maketitle
 
 {\small
-\noindent\textbf{Proved here.} The criterion below in the range specified on page two, using the companion papers.
-\par\noindent\textbf{Also proved.} No bounded sample suffices for (T) in general (Theorem~\ref{thm:wall}). The Gaussian extension uses Yang's unverified draft.
-\par\noindent\textbf{Independent checks.} None. A whole-proof check by the author accompanies this paper.\par}
+\noindent\textbf{Proved here.} The implication on page two and the applications marked P in Section~\ref{sec:guide}, using the companion proofs. \textbf{Open.} Deducing the estimates on page two from the four lines alone.
+\par\noindent\textbf{Draft input.} The viscous application uses Yang's unverified work.
+\par\noindent\textbf{Independent checks.} None. An author's check accompanies this paper.\par}
 
-\medskip
-\begin{principal}[Local passages]\label{maintheorem}
-Fix an interior velocity $v$ and write $G$ for the score.
+\begin{principal}[One law, one direction]\label{maintheorem}
+Fix an interior velocity $v$. Write $z_n=(\lfloor nv\rfloor,n)$.
 \begin{description}
-\item[(S)] A homogeneous planar rule adds scores along paths and takes the maximum or log sum of exponentials over alternatives.
-\item[(I)] Disjoint cells carry independent copies of one input.
-\item[(N)] With probability tending to one, refilling the interior with allowed inputs can improve the score by a positive amount per unit length.
-\item[(T)] The signed local observation $W$ satisfies
-\[
- \lim_{u\to\infty}\E\big[(W^+)^5\ind_{\{W>u\}}+u^5\ind_{\{W<-u\}}\big]=0 ,
- \qquad W^+=\max(W,0).
-\]
+\item[(S)] Aggregate additive finite-range scores over translation-invariant planar paths closed under concatenation and exchange of tails at crossings.
+\item[(I)] Disjoint unit cells carry independent inputs of the same law $P$.
+\item[(N)] Some bounded-density change $Q$ of $P$ and some $\epsilon>0$ give
+$\PP\{G^Q(0,z_n)>G^P(0,z_n)+\epsilon n\}\to1$.
+\item[(T)] $\displaystyle\lim_{u\to\infty}\E\big[|W\vee(-u)|^5\ind_{\{|W|>u\}}\big]=0.$
 \end{description}
 Under \textup{(S,I,N)}, the following convergence holds if and only if
-\textup{(T)} holds. For some $A,H>0$ and $p_n(x,s)=(nvs+A n^{2/3}x,ns)$,
+\textup{(T)} holds, subject to the estimates on page two. For some
+$b,c\in\R$ and $A,H>0$, writing $p_n(x,s)=(nvs+A n^{2/3}x,ns)$,
 \[
- \frac{G(p_n(x,s),p_n(y,t))-nf(v)(t-s)-f'(v)A n^{2/3}(y-x)}
+ \frac{G^P(p_n(x,s),p_n(y,t))-nb(t-s)-cA n^{2/3}(y-x)}
            {H n^{1/3}}\ \tod\ \DL(x,s;y,t)
 \]
-in law locally uniformly on $\D=\{(x,s,y,t)\in\R^4:s<t\}$ after grid
-interpolation. Here $\DL$ is the standard directed landscape and $f$ the
-limiting score per time, which exists under the tests.
+in law locally uniformly on $\{(x,s,y,t)\in\R^4:s<t\}$ after grid
+interpolation. Here $\DL$ is the standard directed landscape.
 \end{principal}
 
 \noindent
-\textsc{Two experiments with the input law.}
-In (N) keep the inputs within fixed distance of the two ends.
-Compare the original score from the origin to $(nv,n)$, rounded on
-the grid, with its conditional essential supremum over fresh copies
-of all remaining inputs. The difference, best minus original, must
-exceed $\epsilon n$ for some $\epsilon>0$ for every sufficiently
-large fixed distance. Equivalently, test one finite product of the
-input law by \eqref{oneblock} for the elementary rules.
+$G^P$ is the supremum or log integral of the exponential of the path
+score. A segment reads only cells within fixed distance of its trace.
+Exchanges preserve total score and the product of reference weights,
+with a Markov reference for the integral. Use independent media
+in (N), drawing every cell afresh with $Q\ll P$,
+$\|\dd Q/\dd P\|_\infty<\infty$ in the first.
+Interior means that scores per time stay tight in $\R$ at all nearby
+velocities, allowing missing paths with probability tending to zero.
 
 \smallskip
 \noindent
-For (T) draw $i\ge1$ with probability proportional to $i^{-4}$,
-put $r=i^2$, $h=2^i$, and use concentric squares. Test free
-passage in both directions between each station of the $r$-square
-and the boundary at $2r$. If all these scores are in $[-h,h]$
-set $W=0$. Otherwise set $W=h$ if a passage between two points
-of the boundary at $4r$ scores above $h$, and $W=-h$ if none does.
+\textsc{One signed observation.}
+Draw $i\ge1$ with probability proportional to $i^{-4}$,
+put $r=i^2$, $h=2^i$, and use concentric squares. Test free passage
+in both directions between each station of the $r$-square and the
+boundary at $2r$. If all scores lie in $[-h,h]$, set $W=0$.
+Otherwise set $W=h$ if a passage between two distinct points of the
+boundary at $4r$ scores above $h$, and $W=-h$ if none does.
+All trials stay inside their square. Here $\vee$ denotes maximum.
 
 \smallskip
 \noindent
-\textsc{Scope.}
-For the elementary rules the test reduces to one fixed box.
-Theorem~\ref{thm:wall} gives a rule with opposite answers for two
-input laws of likelihood ratio between $1/2$ and $2$. The random
-box test is exact there too. For arbitrary i.i.d.\ vertex rewards,
-(T) and $0<-f''(v)<\infty$ together are exact. See Section~\ref{sec:guide}.
+\textsc{Sharpness.}
+One fixed box often suffices. No bounded sample works in general
+(Theorem~\ref{thm:wall}). Only the losses are clipped in (T).
+For i.i.d.\ paid vertex rewards the exact tests in a nonsaturated
+direction are (T) and $0<-f''(v)<\infty$, where $f$ is the
+limiting score per time. Automatic curvature at the fifth moment
+is open.
 \clearpage
-\section*{Range proved and elementary checks}
+\section*{What the proof needs from the scores}\label{sec:needs}
 
-We first describe the elementary rules covered by the theorem.
-Use the plane convention for reversible edges and request every
-direction there. For directed motion one may request a single
-interior velocity.
+Here are the restrictions on the proof in terms of $G$ alone. In
+particular, we do not build a choice of graph or a dependence
+inequality into (S). Section~\ref{sec:guide} gives the examples.
+There are two distinct problems. Rare bad endpoints can destroy
+continuity even if every single long score is well behaved. Far
+from those endpoints one must still explain the powers and the
+law of the fluctuations.
+
+\begin{theorem}[Passage from ordinary stations to all stations]\label{thm:field}
+Use \textup{(S,I)} and the local cut comparison \eqref{localcut}.
+Then the weak part of \textup{(T)}, $u^5\PP(|W|>u)\to0$, is necessary
+for tightness with continuous limits. Under this weak test, for
+any affine centering, the modulus of continuity need only be
+proved on pairs of ordinary stations. One may drop all other
+pairs. Each specified station is ordinary with probability
+tending to one.
+
+\smallskip
+\noindent\emph{Sufficiency.}
+At a velocity passing \textup{(N)}, assume \textup{(T)}. The
+landscape limit follows from the following estimates.
+\begin{enumerate}
+\item On ordinary pairs, the centered scores have a tight modulus
+on compact sets. At a fixed pair the error about a parabola
+has upper limiting tails of every power, in the units of its duration.
+\item One can cut a path at a time or on leaving a strip, and
+use ordered scores in disjoint time intervals up to vanishing errors.
+\item Moving a group of prices on one remote score profile
+has, to first order in distance, the effect of adding one centered
+Gaussian price to that group, with positive variance per distance.
+\end{enumerate}
+The exact tests are \eqref{onemod}--\eqref{lagmean}. No profile
+with a specified law or invariance property is assumed.
+
+\smallskip
+\noindent\emph{Converse.}
+For the full converse it suffices that the probability of a
+through score above $2^i$ in \emph{both} copies, after refreshing
+the exterior of the first experiment, be $O(2^{-(5+\delta)i})$
+for some $\delta>0$. See \eqref{twin}. For a common vertex
+reward this restriction is unnecessary by \citet[Theorem 51.1]{M}.
+\end{theorem}
+
+\noindent
+\textsc{What remains.}
+The use of (N) is in proving the estimates. Once given those
+estimates, the implication no longer needs (N). In particular
+we have no general deduction of a positive response from
+a change of law. The two-copy bound is an extra restriction
+on gains for the converse. It has no part in sufficiency.
+We do not know a general proof of fifth-moment necessity on
+the favorable side.
+
+\smallskip
+\noindent
+\textsc{Origin of the tests.}
+The two notes \texttt{CRITERION-neon.md} and
+\texttt{CRITERION-astra.md} in \texttt{criterion-search}
+(15 December, 18:41 Eastern time) proposed the path axiom,
+the change of law in probability and the clipped form of (T).
+The fixed-box variables proposed there fail even with
+nonpositive scores, as shown in Section~\ref{sec:barriers}.
+\clearpage
+\subsection*{Endpoint cuts}
+
+Use lattice translates of a fixed observation station. One may
+keep a fixed finite number of stations per cell and ask for the
+same joint limit on all of them. An observation is identified with
+its grid location and type. Use the grid for the interpolation
+and for the centers of the free trials, with the \emph{actual}
+boundary for cutting paths. We assume all the scores and trials
+are measurable. A path with no competitor uses its own score.
+A missing connection has score $-\infty$. Local convergence requires
+that every grid entry on each compact be real with probability
+tending to one. Fill missing entries by zero for interpolation,
+affine separately in the four coordinates of each grid box.
+
+Put $h_i=2^i$, $r_i=i^2$, and write $Q_a(z)$ for the closed
+square of radius $a$ about $z$ in maximum norm. For
+$p\in Q_{r_i}(z)$ let $E_i^+(p,z)$ be the free score to first
+hit of $\partial Q_{2r_i}(z)$ and $E_i^-(p,z)$ the free score
+from last entrance. In each experiment aggregate the stopped paths,
+including all choices of the point of contact, with the prescribed
+payments and reference weights. Thus exponentiation in the integral
+case gives total stopped mass. Put
+\[
+ M_i(z)=\max_{p\in Q_{r_i}(z),\ \sigma=\pm}|E_i^\sigma(p,z)|,
+ \qquad M_i=M_i(0).
+\]
+Write $U_{4r_i}$ for the supremum of zero and the scores between
+distinct boundary points of the larger square, with the paths
+otherwise inside its open interior. The definition on page one gives
+\[
+ W=h_i\ind_{\{M_i>h_i\}}\big(2\ind_{\{U_{4r_i}>h_i\}}-1\big).
+\]
+The scale draw is independent. The weak part of (T) is equivalent
+to $h_i^5\PP(M_i>h_i)/r_i^2\to0$ by geometric summation.
+See \eqref{windowtest} for both parts.
+
+Use moving grid coordinates $(x,s)\mapsto(nvs+n^{2/3}x,ns)$,
+and put $\D=\{(x,s,y,t):s<t\}$. All comparisons below are on
+arbitrary fixed compact subsets of $\D$. Uniform statements about
+grid points allow enlarging the compact slightly within $\D$.
+Take
+\[
+     i=\lfloor\log_2(\epsilon n^{1/3})\rfloor,\quad
+     r=r_i,\quad k=\lfloor(\log_2 n)/300\rfloor,\qquad 0<\epsilon\le1 .
+\]
+The ordinary stations $p$ at size $n$ are those with
+$M_k(p)\le h_k$, using the grid location of $p$ as center.
+This test is independent of $\epsilon$. For a distant end $q$
+put $J^+(p)=G(p,q)$ and $J^-(p)=G(q,p)$, using the appropriate
+time order. For $p\in Q_r(z)$ let $B_i(z)$ consist of grid stations
+within distance $C$ of $\partial Q_{2r}(z)$, for a fixed $C$.
+
+\step{Local cut comparison}
+For each fixed $\epsilon$, with probability tending to one, for
+all such pairs and squares at once and both orientations, whenever
+$J^\sigma$ is real on $B_i(z)$ require
+\begin{equation}\label{localcut}
+ \min_{B_i(z)}J^\sigma-e_n
+ \ \le\ J^\sigma(p)-E_i^\sigma(p,z)\
+ \le\ \max_{B_i(z)}J^\sigma+e_n,\qquad e_n=o(n^{1/3}).
+\end{equation}
+Require also that the two terms in the difference be finite together.
+This comparison uses raw scores. In an exact splitting with grid
+boundary take $e_n=0$. Splitting according to the first exit makes
+the continuation a choice between the minimum and maximum displayed
+here, including for a sum of positive weights. Last entrance gives
+the reverse comparison. For integral kernels the comparison itself
+is the required estimate if densities at a cut are used.
+
+\begin{proof}[Proof of the endpoint assertions of Theorem~\ref{thm:field}]
+First suppose a continuous tight field is given. At $n=h_i^3$
+freeze a terminal, and in the other direction a start, separated
+in time by order $n$ from a rectangle of moving area bounded below.
+The compact modulus and affine centering bound the maximum
+oscillation of the raw $J^\sigma$ on all the squares in the
+rectangle by $o_{\PP}(h_i)$. Indeed the arguments within each
+square differ by $O(r_i/n^{2/3})$ and the centerings by $O(r_i)$.
+Use \eqref{localcut} with $\epsilon=1$. With probability tending
+to one, $M_i(z)\le h_i$ on all such squares. Select
+$c h_i^5/r_i^2$ of them using disjoint input sets by greedy
+deletion of $O(r_i^2)$ nearby centers at each choice. Translation
+invariance and the product bound give the weak test.
+
+Conversely suppose the weak test holds. For each fixed $\epsilon$
+cover all possible endpoints by $O(n^{5/3}/r^2)$ squares of radius
+$r/4$ with integer centers $z_0$. Indeed the physical moving
+parallelogram enlarged by $O(r)$ has area $O(n^{5/3})$ and both
+dimensions tend to infinity faster than $r$. For each small square
+use the 400 centers
+\[
+         z_j=z_0+(a_j,a_j),\qquad
+         a_j=\lfloor jr/800\rfloor,\qquad 1\le j\le400.
+\]
+Its endpoints are in all $Q_r(z_j)$. The union bound and the
+weak test give $M_i(z_j)\le h_i$ at every one of the centers
+with probability tending to one.
+
+\step{At least one entirely ordinary boundary}
+For a fixed small square, if every $B_i(z_j)$ contains an exceptional
+station, then at least 200 prescribed failures can be selected
+either on horizontal sides or on vertical sides. At corners assign
+either available side. In each choice of orientation, distinct
+indices give parallel sides at separation at least $r/800-1$,
+including opposite sides. For a fixed choice of stations there
+the 200 trials of $M_k$ are independent for all large $n$, since
+$r_k/r\to10^{-4}$ and
+\[
+                 4r_k+2C+O(1)<r/800-1
+\]
+with the constant allowing for the reading range. A specified
+station is exceptional with probability
+$o(r_k^2 h_k^{-5})\le n^{-1/60+o(1)}$.
+There are at most $C_0(1+r)^{200}$ choices of the index subset,
+orientation and stations, with $C_0$ absolute for fixed station
+conventions. The union bound over the entire cover is at most
+\[
+                      n^{5/3-200/60+o(1)}=o(1).
+\]
+This argument does not condition on any prior success or on
+the choice of the boundary.
+
+Choose a successful boundary in each small square. If all pairs
+with ordinary ends on a slightly larger compact are real, apply
+\eqref{localcut} first at the final end with every possible ordinary
+initial end, then at the initial end. This gives reality at all
+pairs. For a pair $(p,q)$ the centered scaled score lies between
+the minimum and maximum on the corresponding ordinary boundary
+pairs, with an error at most
+\[
+          2\epsilon+2e_n/n^{1/3}+O(r/n^{1/3}).
+\]
+All arguments used in the comparison are within $O(r/n^{2/3})$
+of the original arguments. This proves the modulus claim by
+first fixing $\epsilon$, then letting it decrease. Interpolation
+only adds comparisons at grid neighbors. The converse follows by
+restriction, and the estimate on a specified station was proved
+above.
+\end{proof}
+
+\step{Two copies for testing the converse}
+Keep the cells read by $M_i$ in both copies, for example all
+those meeting $Q_{2r_i}$ enlarged by the reading range. Sample
+the exterior twice independently. Write $\widetilde U_{4r_i}$
+for the second through score. The extra estimate for the converse is
+\begin{equation}\label{twin}
+       \PP(U_{4r_i}>h_i,\ \widetilde U_{4r_i}>h_i)
+                    \le C h_i^{-5-\delta}\quad(i\ge1).
+\end{equation}
+\begin{proof}[Proof of the converse in Theorem~\ref{thm:field}]
+Write $p_i$ for the conditional probability of $U_{4r_i}>h_i$
+given the retained data. Its second moment is the left side
+of \eqref{twin}. Under the necessary weak test,
+\[
+ \frac{h_i^5}{r_i^2}\E\big[\ind_{\{M_i>h_i\}}p_i\big]
+ \le \frac{h_i^5}{r_i^2}
+       \sqrt{\PP(M_i>h_i)\E p_i^2}
+ \le C r_i^{-1}h_i^{-\delta/2}.
+\]
+The sum is finite, giving (T). One may use the weaker requirement
+$\sum_i h_i^{5/2}r_i^{-1}\|p_i\|_2<\infty$.
+For a paid common vertex without \eqref{twin}, the necessity of
+the two tails in \eqref{pairtail} is \citet[Theorem 51.1]{M},
+and their equivalence to (T) is proved below.
+\end{proof}
+\subsection*{A test at one frequency}
+
+Here are the precise remaining estimates. The centered field $K^n$
+uses $A=H=1$ in the display on page one with fixed $b,c$.
+Either orientation of the entire field may be used, by the
+symmetry $(x,s;y,t)\mapsto(-y,-t;-x,-s)$. These field estimates
+are for sufficiency, so assume (T) throughout their verification.
+Write $\mathrm i=\sqrt{-1}$.
+
+\step{Size}
+In any compact $C_1\subset\D$ and for every $\eta>0$, require
+\begin{equation}\label{onemod}
+ \lim_{\rho\downarrow0}\limsup_n
+ \PP\left(\max_{\substack{p,p'\in C_1\ \mathrm{ordinary}\\
+                         |p-p'|_\infty\le\rho}}
+          |K^n(p)-K^n(p')|>\eta\right)=0 .
+\end{equation}
+Here $p,p'$ are grid pairs with both ends ordinary. Count
+nonreal scores there as failures. For some $\lambda>0$, all
+fixed $z\in\R$, $u\ge1$ and $m\ge1$ require
+\begin{equation}\label{onesize}
+       \limsup_n\PP\big\{|K^n_{0,1}(0,z)+\lambda z^2|>u\big\}
+                            \le C_m u^{-m}.
+\end{equation}
+The constant is independent of $z$. The notation puts the times
+in subscripts. We take an arbitrary deterministic rounding at
+fixed arguments, and interpolate for limits.
+
+\step{Cuts}
+For fixed space-time arguments require the following inequalities
+up to $o_{\PP}(1)$ in scaled scores,
+\begin{equation}\label{atcuts}
+\begin{split}
+ K^n_{s,t}(x,y)&\ge K^n_{s,l}(x,z)+K^n_{l,t}(z,y),\qquad s<l<t,\\
+ K^n_{s,t}(x,y)+K^n_{s,t}(x',y')&\ge
+ K^n_{s,t}(x,y')+K^n_{s,t}(x',y),\qquad x\le x',\ y\le y'.
+\end{split}
+\end{equation}
+Require finite lists in intervals separated by positive time
+gaps to admit approximations with $o_{\PP}(1)$ error using cells
+in arbitrarily small fixed time enlargements. Finally use the
+following strip comparison, \citet[Section 2]{Apps}. In the moving
+coordinates fix an end $y$ at time one, a radius $R\ge16$ and
+finitely many starts $|x-y|\le\sqrt R$ at time zero. At
+$a=y\pm R$ define
+\[
+ L^n(a)=\inf_{\substack{0\le t\le1\\|z-a|\le1}}
+                 \{K^n_{-1,t}(a,z)+K^n_{t,2}(z,a)\}.
+\]
+There should be scores $K^n_R(x,y)$ determined inside
+$|z-y|\le R+o(1)$ in moving coordinates, with
+\begin{equation}\label{atsides}
+\begin{split}
+ K^n_{0,1}(x,y)&\le
+ \max\left\{K^n_R(x,y),\
+    \max_{a=y\pm R}
+     \big(K^n_{0,2}(x,a)+K^n_{-1,1}(a,y)-L^n(a)\big)\right\},\\
+ K^n_R(x,y)&\le K^n_{0,1}(x,y),\\
+ K^n_R(x,y)&\le\sup_{|z-y|\le R+1}
+                  \big(K^n_{0,l}(x,z)+K^n_{l,1}(z,y)\big)
+                   \qquad(0<l<1).
+\end{split}
+\end{equation}
+Again allow $o_{\PP}(1)$ errors and simultaneous grid rounding.
+The strip scores can be taken from restricted paths, with
+$-\infty$ for the empty family. For a path exiting at $(z,t)$
+the two pieces can be extended to $(a,2)$ and back to $(a,-1)$.
+Subtracting the two extensions proves the first bound. A choice
+among polynomially many cuts costs $O(n^{-1/3}\log n)$ in a log
+sum. It suffices in all three comparisons to use auxiliary
+scores agreeing in probability with $K^n$ uniformly on the compact
+sets involved. Replace a whole expression on the right of the first
+line by one using the same auxiliary field throughout. The
+disjoint-strip measurability still applies to the restricted scores.
+
+\step{Prices}
+Use two nonempty finite ordered groups of positions $x_j$,
+every position on the left at most every position on the right.
+Give them arbitrary real prices $p_j$. On the row
+$Z(x)=K^n_{-L,0}(0,x)$, $L>0$, take the difference
+\[
+        \Delta_d=
+        \max_{j\ {\rm left}}\{Z(x_j)+p_j\}
+          -\max_{j\ {\rm right}}\{Z(x_j+d)+p_j\},
+        \qquad d\ge0 .
+\]
+At nonreal entries one may put $\Delta_d=0$. Require for some
+fixed $D>0$ and all such lists
+\begin{equation}\label{lagmean}
+ \lim_{d\downarrow0}\frac1d\limsup_{L\to\infty}\limsup_{n\to\infty}
+  \left|\E\left[e^{\mathrm i\Delta_d}
+                 -(1-Dd/2)e^{\mathrm i\Delta_0}\right]\right|=0 .
+\end{equation}
+This is a bounded test at \emph{one frequency}. It is enough
+to take the real part since all prices can be shifted on one side.
+The comparison is the infinitesimal effect of adding an independent
+$N(0,Dd)$ price to the right group. No uniformity in the lists is
+needed.
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:field}]
+The endpoint argument gives a tight modulus on the full grid.
+Every fixed grid pair is tight. Indeed by stationarity translate
+its start to zero and use \eqref{onesize} with the actual rounded
+duration as the size parameter. Rounding the prescribed end by
+a bounded amount has vanishing effect by the modulus. The
+duration ratios converge to the positive scaled duration.
+Finite nets and the modulus give tightness on compact sets.
+These arguments give the same limit on all the recorded types.
+
+Take any subsequential field limit $K$. Its law is translation
+invariant by the same rounding argument. Ordered differences and
+superadditivity pass by \eqref{atcuts}. The approximation in time
+and (I) give independence on intervals with positive gaps, hence
+on intervals with disjoint interiors by continuity. For every
+$p\ge1$ we have
+\[
+          \left\|K_{s,t}(x,y)+\lambda\frac{(y-x)^2}{t-s}\right\|_p
+               \le C'_p(t-s)^{1/3}.
+\]
+Indeed use the open exceedance event in \eqref{onesize} on
+passing to the limit, with the duration change just described,
+and integrate the bound with $m>p$. No moment of the unscaled
+scores is needed. This verifies condition 1 of
+\citet[Theorem 1.1]{Apps}.
+
+The comparison \eqref{atsides} is in the units of the duration,
+so using $\lfloor hn\rfloor$ as size gives it at each fixed
+duration $h>0$. Approximants from strips separated by $3R$ in
+terminal position use disjoint cells for large $n$ by finite
+range. Apply \citet[Proposition 2.1]{Apps}. To recall why, in
+\eqref{atsides} the two long scores have total parabolic loss
+at least $\lambda R^2/2$, against at most $\lambda R$ for the
+score of interest. The lower bound on the two extensions, uniformly
+in $t,z$, and the fluctuations about the parabolas on unit boxes
+have moments of every order in the limit by
+\citet[Lemma 1.2]{Apps}. Thus at cost $C_m R^{-m}$ in upper
+limiting probability per terminal one may keep just the restricted
+list, uniformly in mesh size. This gives composition by increasing
+$R$, and spatial decorrelation by independent strip replacements
+and passage to dense meshes. We have condition 2 there.
+
+\step{A profile from the scores}
+By \citet[Proposition 2.2]{Apps}, as $L\to\infty$,
+\[
+ K_{-L,0}(0,x)-K_{-L,0}(0,0)\ \longrightarrow\ X(x)
+\]
+in mean for the compact uniform norm. The continuous $X$ is
+pinned at zero, has stationary mean-zero increments, and is
+invariant after evolving from an independent copy and repinning.
+The proof bounds increments from all competing earlier starts by
+the increments from two extremal starts at a common cut. The
+mean gap is bounded by $C L^{-1/6}$ on the unit interval, using
+concavity of the mean and the parabolic estimate. Summing on
+doubling gives the stated convergence. This construction needs
+neither a profile from the model nor the price estimate.
+
+\step{Why one frequency suffices}
+For the list on $X$ use $\Delta_d(X)$ in the notation above.
+The difference cancels the pin. Taking first the subsequence
+and then $L\to\infty$ in the bounded test gives
+\[
+ \left.\frac{\dd}{\dd d^+}\E e^{\mathrm i\Delta_d(X)}
+          \right|_{d=0}
+       =-\tfrac D2\,\E e^{\mathrm i\Delta_0(X)}.
+\]
+The same equation holds at every $d$ by shifting the initial
+right group. For any $s>0$ repeat the argument on the sequence
+of sizes $\lfloor sn\rfloor$ along this subsequence. Its limit
+is $s^{-1/3}K_{su,st}(s^{2/3}x,s^{2/3}y)$ at $(x,u;y,t)$,
+and its remote profile has law $s^{-1/3}X(s^{2/3}\cdot)$ by
+the same construction. Choose $s=\theta^{-3}$, $\theta>0$,
+multiply positions by $\theta^2$ and prices by $\theta$ in
+this new test. Displacement $\theta^2d$ in it means displacement
+$d$ in the old list. Conjugation covers negative frequencies.
+Thus the continuous function $g(d)=\E e^{\mathrm i\theta\Delta_d(X)}$
+has right derivative $-D\theta^2 g(d)/2$. Multiplying by the
+integrating factor gives a constant. Indeed a real continuous
+function with zero right derivative cannot increase on $[a,b]$,
+since subtracting a sufficiently small positive linear slope
+would still leave a larger value at $b$ and hence a minimum before
+$b$, contrary to the negative right derivative. Apply also to
+its negative and to both components. Hence
+\[
+             \Delta_d(X)\law \Delta_0(X)+N(0,Dd)
+\]
+with an independent normal on the right.
+
+\step{Closing the gaps}
+The expected maximum over the list equals the expected left
+maximum plus $\E(-\Delta_d(X))^+$. Thus closing a gap of
+length $d$ and adding an independent price of variance $Dd$
+with the indicated Gaussian law to the right group preserves
+the expected maximum. Condition on the previous prices at
+each step. Closing every consecutive gap, from right to left,
+proves equality with the expected maximum on two-sided Brownian
+motion of variance rate $D$. The common value at the leftmost
+station has mean zero in either calculation. Include zero at
+variable price $c$. The right derivative in $c$ gives the
+probability that all other offers are at most $c$, by bounded
+convergence. Arbitrary prices give every joint distribution.
+This proves the Brownian law, including nonconstancy by $D>0$.
+
+Now conditions 3 and 4 of \citet[Theorem 1.1]{Apps} follow by
+the profile construction and independence of the next Brownian
+increment. That theorem, using \citet[Theorem 1.1]{CLT}, gives
+the result with
+\[
+             H=(D^2/(4\lambda))^{1/3},\qquad A=2H^2/D.
+\]
+Both constants are common to all subsequences. This proves
+sufficiency.
+\end{proof}
+
+In particular, given the other estimates, \eqref{lagmean} is
+equivalent to the Brownian law of every remote profile with one
+common variance rate. The reverse implication follows from
+independent increments after subtracting the value at the left
+end of the gap. Pass to an arbitrary subsequence first, using
+tightness. For a fixed $L$ the upper limit in $n$ can select
+different subsequential laws, but the $C L^{-1/6}$ approximation
+on each fixed compact is uniform by the common constants above.
+This justifies the order of limits in the reverse implication.
+Sections~\ref{sec:replacement} and~\ref{sec:five} describe ways
+of verifying the response before identifying the field.
+
+\section*{Application guide}\label{sec:elementary}
+We call the following examples elementary. The proof for each
+uses only its original rule and law. The table in
+Section~\ref{sec:guide} records the larger family, including
+extensions and open problems.
 
 \smallskip\noindent
 \textbf{Geometry.} On $\Z^2$ take a connected simple translation-invariant
@@ -155,44 +607,35 @@ increasing functions) or the local balance below. For $\eta_i=\eta+c_i$
 with constant $c_i$ require only $\PP(\eta>u)=O(u^{-6})$.
 
 \smallskip\noindent
-\textbf{Evaluation of (N) under (T).} On reversible edges the atom at the minimum
-is below $1/2$ for minimum zero and below the oriented bond threshold
-otherwise. On directed edges let $w$ be the fraction of type one steps
-at $v$. For associated maxima with finite upper endpoints $b_i$ require
-some $\epsilon>0$ such that the chance of a path from zero with $h$ steps,
-$\lfloor hw\rfloor$ of type one, and loss $\sum(b_i-\eta_i)\le\epsilon h$
-tends to zero as $h\to\infty$. For associated sums exclude $e^{\eta_0}+e^{m+\eta_1}=c$ almost
-surely with $\E e^{m+\eta_1}=cw$ for constants $m,c$.
-
-\smallskip\noindent
-\textbf{Local balance if association fails.} Adding a common independent
+\textbf{Example with local balance.}
+Write $w$ for the fraction of type one steps at $v$.
+Adding a common independent
 shift with absolute exponential moment makes the entries independent.
 For some independent nonconstant $I,J$ with absolute exponential moments,
 independent of the pair, $X=I-J$, $T=\eta_0\oplus(\eta_1+X)$ satisfy
 $(T,T-X)\law(I,J)$ and $w=\Var I/\Var X$.
 
 
-\smallskip\noindent
-\textbf{Evaluation of (T).} In this range (T) says $u^5\PP(B>u)\to0$
-for $B=\max(-\eta,0)$ with a common reward, $B=\min_{1\le i\le4}\tau_i$
-for independent incident costs, and $B=0$ otherwise. When the tests
-pass we also obtain $0<-f''(v)<\infty$.
 
-Without the upper bound on a common reward, the exact conditions
-are (T), now including $\E[(\eta^+)^5]<\infty$, and
-$0<-f''(v)<\infty$. The twelve solvable pairs, including
-beta, are in Section~\ref{sec:twelve}. The restrictions on the
-geometry and on the law, including balance if needed, are hypotheses
-of the proof.
+\begin{corollary}[Elementary applications]\label{cor:elementary}
+In each elementary example, subject to \textup{(N)}, the field
+limit on page one is equivalent to \textup{(T)}. For reversible
+edges take independent costs, the plane convention and request
+all directions in (N). The limit then holds in all directions.
+Otherwise one interior velocity suffices. In all cases of
+convergence here $b=f(v),c=f'(v)$ and $0<-f''(v)<\infty$.
+\end{corollary}
 
-\smallskip\noindent
-\textbf{Further rules with the same test.} Allow local terms which
-telescope and finite entrance networks as in
-Corollary~\ref{cor:windowchanges}. On the reversible lattice also allow
-arbitrary local increases of useful i.i.d.\ costs inside zero-cost
-circuits as in Theorem~\ref{thm:holes}. The two extensions are
-proved separately. The latter needs the random-box test. No theorem
-for arbitrary planar rules is asserted.
+The finite tests of the next pages check (N) and (T) in these
+examples. The proof of Corollary~\ref{cor:elementary} follows them.
+In the common reward case without the upper envelope, (T)
+together with $0<-f''(v)<\infty$ is exact away from saturation.
+The twelve solvable pairs, including beta, are in
+Section~\ref{sec:twelve}. For local terms which telescope,
+finite entrance networks, and arbitrary local increases of costs
+inside zero circuits see Corollary~\ref{cor:windowchanges} and
+Theorem~\ref{thm:holes}. The last example needs the variable
+sample size.
 
 \section*{Two local passage experiments}\label{sec:experiments}
 
@@ -242,7 +685,8 @@ exponential moment this equivalence needs no association or
 balance. For a common reward it needs no sixth-power bound.
 \end{proposition}
 
-Here are the precise conventions for (N). Use a fixed bounded
+We will also prove equivalence to an interior refilling test (R).
+Use a fixed bounded
 neighborhood of radius $l$ in maximum norm in generating coordinates
 around each end. Keep all cell inputs there, including cells incident
 on its boundary. Write $G^{[l]}$ for the essential supremum of the
@@ -254,10 +698,68 @@ original score conditional on these inputs. The condition is
 Test at displacement $nd$ rounded to the lattice. Require a feasible
 original connection in this event. Changing the norm or making bounded
 adjustments to the neighborhoods makes no difference by inclusion.
-Only the conditional supremum and the ordinary experiment enter,
+In (R) only the conditional supremum and the ordinary experiment enter,
 both determined by the input law. No limiting shape need be given.
 
 \begin{proof}
+\step{Change of the one-cell law}
+For directed pairs the following argument also holds without
+moment assumptions once a finite typical rate exists. The best
+attainable rate in \eqref{ceiling} can be approached by a
+single bounded-density change, used at every site. This proves
+the comparison proposed in the two \texttt{criterion-search}
+notes. We give a common proof for the two temperatures.
+
+Put $\theta=0$ for maxima and $\theta=1$ for sums. By the
+support calculation in Lemma~\ref{support}, for any $a<s(v)$
+one can choose a finite list of pairs $(a_j,b_j)$ in the support,
+probabilities $\alpha_j$, and choices $x_j\in[0,1]$ satisfying
+\[
+ \sum_j\alpha_jx_j=v,\qquad
+ \sum_j\alpha_j\{(1-x_j)a_j+x_jb_j+\theta e(x_j)\}>a,
+ \quad e(x)=-x\log x-(1-x)\log(1-x).
+\]
+Use $0\log0=0$. For a maximum or infinite ceiling one can
+take just $x_j=0,1$ and choose the respective entries high enough.
+Sample $j$ with weight $\alpha_j$ and condition the original pair
+on a sufficiently small open neighborhood of $(a_j,b_j)$. The
+resulting mixture $Q$ has bounded density. Keep the sampled
+indices as auxiliary variables. All payments under $Q$ are
+bounded in absolute value by a constant $B$. The strict inequality
+persists with the conditional means in place of $a_j,b_j$.
+
+At a visited site of index $j$ take step one with probability
+$x_j$, using new coins. Write $\pi$ for this random path.
+In the joint experiment the choices and payments encountered
+in successive layers are i.i.d. The mean displacement is $v$
+and the mean of the payment minus $\theta$ times the log of
+the chosen transition probability is greater than $a$. Zero
+probabilities are never chosen. Thus for $h'=\lfloor(1-\delta)h\rfloor$,
+$0<\delta<1$, with probability tending to one this corrected sum
+exceeds $a h'$ and the position is within
+$\delta h\min(v,1-v)/2$ of $h'v$. With probability tending
+to one over the environment and its indices, such paths have
+conditional probability at least $1/2$, by Markov's inequality
+for the complement. For a maximum use any such path. For sums
+the total weight of the good prefixes is at least
+$e^{a h'}/2$, since each weight is at least $e^{a h'}$
+times its conditional path probability. Continue each prefix
+deterministically to $\lfloor hv\rfloor$ at cost at most
+$B(h-h')$, preserving distinctness. Thus any rate strictly
+below $a$ is attained with probability tending to one by fixing
+$\delta$ small. Marginalizing the indices is valid since the
+score uses only the pairs. Reverse time for arrivals.
+
+Conversely the tilted upper bound of Lemma~\ref{support}
+holds under every $Q\ll P$. Therefore (N) is equivalent to a
+linear shortfall in probability under $P$ from $s(v)$ when
+finite. With an infinite ceiling tightness alone would only give
+bounded quantiles. In the applications here the ordinary score
+is below one fixed finite rate with probability tending to one,
+by \eqref{firstorder} or the first-order bounds of
+\citet[Sections 41 and 45]{M}. Thus (N) holds then as well.
+
+\step{The refilling and finite tests}
 For the directed lattice set $d=(v,1)$ in generating coordinates.
 In \eqref{onelimit}, writing $q(x,t)=ct-mx$ gives $c\ge C(m)$
 in \eqref{ceiling}, hence $b(d)=s(v)$. Stopping uses exactly $h$
@@ -295,7 +797,30 @@ The continuous event rules have infinite conditional supremum
 by taking the repeated profitable visits in the proof below in
 the middle of the time interval, clear of both collars. On the
 lanes one can wait at each end. On the line the straight trial
-can ignore all other marks. This proves the assertion for them.
+can ignore all other marks.
+
+For (N), as in \texttt{CRITERION-neon.md}, condition a
+\emph{unit cell} on a finite schedule, of arbitrarily small
+but fixed positive probability. On lanes prescribe at least $M$
+rings in the first half and at least one in each of $J>|v|+1$
+successive equal slots in the second half, in every cell. Wait
+through the first half and follow the integer parts of $vt$ at
+integer times, using distinct slots for the lateral moves.
+The gain per unit time is at least $Mc-O_v(1)$, where $c>0$
+is the stay gain. On the line use normalized quadratic cost.
+Choose a mark threshold $a>0$ of positive exceedance probability.
+In the middle half of a cell prescribe a point of mark above $a$
+in the middle third of each of $M$ equal time slots, at distance
+at most $1/(10M)$ from the spatial center. Use the cell of spatial
+index $\lfloor vj\rfloor$ in time interval $[j,j+1)$.
+Successive visits within a cell have gap at least $1/(6M)$
+and spatial difference at most $1/(5M)$, so their total
+kinetic cost is bounded by a constant. Joining across cells
+and to the endpoints costs $O_v(1)$ per unit time. Thus the
+gain per unit time is at least $Ma-O_v(1)$. In both cases a
+fixed large $M$ exceeds the original first-order rate by a
+positive amount. The changed law need not be homogeneous under
+a fraction of a cell translation. This proves the assertion.
 
 \step{Reversible edges}
 Here $b(d)=-a|d|_1$, with $a$ the essential infimum of the
@@ -303,7 +828,11 @@ cost, since $|q(e_i)|\le a$ for both unit vectors. The conditional
 best score differs from $-a$ times the lattice distance by
 $O_{\PP}(1)$ at fixed $l$. On one shortest path only boundedly
 many payments are frozen. Use all others arbitrarily close to
-$a$. The characterization of (N) now follows from
+$a$. For a change of law simply condition the cost of every edge
+in the cell to lie below $a+\delta$ for any fixed $\delta>0$,
+then use the same shortest path. The deterministic bound in
+the other direction holds for every $Q\ll P$. The characterization
+of (N) and (R) now follows from
 Theorem~\ref{allfpp} and its proof.
 
 For a useful law, for some $c,C>0$,
@@ -410,7 +939,7 @@ $\hat\eta$ be an independent copy. Test (F) is exactly
 For a common reward up to two constants these are the positive
 fifth moment and $u^5\PP(\eta<-u)\to0$. For reversible edges
 (F) reduces to $u^5\PP(\min_{i\le4}\tau_i>u)\to0$ on independent
-copies. The isolated events of page two always pass.
+copies. The isolated events of Corollary~\ref{cor:elementary} always pass.
 \end{proposition}
 
 \begin{proof}
@@ -558,14 +1087,14 @@ strictly stronger condition, as we will prove in
 Section~\ref{sec:barriers}.
 
 For integer $i\ge1$ put $r=i^2$, $h=2^i$ and let $Q_a$ be the
-square of radius $a$ in maximum norm. Use all interior stations
+square of radius $a$ in maximum norm. Use all grid stations
 $z\in Q_r$. Let $M_i$ be the supremum of the absolute values of
 both free scores at these stations, to first hit and from last
 visit of $\partial Q_{2r}$, using that same boundary for every
 station. Write $U_{4r}$ for the nonnegative through trial of
-\eqref{twoexposures} on $Q_{4r}$. Use the same grid or continuous
-conventions as in that trial. For attachments take designated
-centers and lattice boundary vertices. Thus with $i$ independent
+\eqref{twoexposures} on $Q_{4r}$. As above the cutting boundary is the actual path boundary.
+For attachments one can keep both designated and lattice
+centers, using lattice boundary vertices. Thus with $i$ independent
 of the inputs and $\PP(i=k)=c k^{-4}$, where
 $c^{-1}=\sum_{k\ge1}k^{-4}$, we use
 \[
@@ -695,11 +1224,9 @@ $O(r^2)$ give both tests by exponential Markov. This completes
 the proof.
 \end{proof}
 
-\section*{Conventions and proof of the criterion}
+\section*{Verification in the elementary applications}
 
-This is a criterion for an elementary class of local rules. The
-classification below is part of its proof. In particular, it
-restricts both the allowable motion and the law inside a cell.
+This reduction is specific to Corollary~\ref{cor:elementary}.
 Section~\ref{sec:spde} treats Gaussian forcing.
 Section~\ref{sec:ordered} extends the test to local updates by
 comparison, internal states and finite networks. We use
@@ -710,7 +1237,7 @@ ends of edges. Grid evaluation is extended by interpolation affine
 in each of the four coordinates separately on unit boxes, with zero
 assigned to infeasible grid entries before interpolation.
 
-\begin{proof}[Proof of the theorem on page one]
+\begin{proof}[Proof of Corollary~\ref{cor:elementary}]
 \step{The lattice geometry}
 Planarity means that elementary segments meet only at common
 endpoints, with no site inside an edge. Connectivity refers to
@@ -736,7 +1263,7 @@ are those strictly between their two velocities. For reversible
 motion map them, in a suitable order and with suitable signs, to
 the coordinate unit vectors, choosing positive determinant and
 positive time component for the direction of travel. Use the plane
-convention for the reversible assertion on page one. The strip
+convention for the reversible assertion here. The strip
 versions in generating coordinates are in Theorem~\ref{allfpp}.
 Both maps preserve the full lattice.
 
@@ -754,7 +1281,7 @@ The shape conclusion in the associated case follows from
 
 For a common reward remove the deterministic step bonuses,
 whose sum is a linear function of the total displacement. The
-tail test on $B$ implies all adverse moments of order below five.
+tail test on $\eta^-$ implies all adverse moments of order below five.
 The nonsaturation criterion is unchanged by the bonuses. Under
 these moments, in the maximum case it agrees with exclusion of the
 closed oriented site cone by \citet[Theorem 2.10 and Remark 2.11]{GRS},
@@ -2596,9 +3123,8 @@ equivalent to
 \]
 In fact \eqref{necessaryZ} for the new rule is equivalent to
 the same conditions with \eqref{necessaryZ} in place of (F)
-for $G$. In particular the first-page theorem extends to these
-rules under the restrictions on the underlying geometry and law
-on page two. There is no prior tail assumption on the change.
+for $G$. In particular Corollary~\ref{cor:elementary} extends to these
+rules under its restrictions on the base. There is no prior tail assumption on the change.
 \end{theorem}
 
 \begin{proof}
@@ -2608,7 +3134,12 @@ unprofitable visits to attachments give, at distinct stations,
     G'(x,y)=G(x,y)+\chi(y)-\chi(x)-C(x)-C(y).
 \]
 The corrections are fixed under refilling with sufficiently
-large collars, proving the assertion on (N). For the inner free
+large collars, proving the assertion on (R). For (N) they
+are $O_{\PP}(1)$ at a fixed pair under either law, being finite
+local functions. If auxiliary randomness was added one may keep
+its conditional law given the original inputs. Conversely a
+bounded-density change projects to a bounded-density change of
+the original cell law. For the inner free
 trial, whose remote end is on the original lattice, only the
 central attachment is charged. Outer trials charge no attachment.
 
@@ -2733,8 +3264,8 @@ later face and a bounded potential on the preceding face. A path
 through the center gives the same lower bound up to a constant
 in both trials. The larger square removes the common endpoint.
 For the pure Gaussian potential on the entropy rule it is (N)
-which fails, since the conditional supremum agrees with the
-original score. For the spur with the costly bridge it is (F)
+which fails, since every change of law preserves the deterministic
+rate and modifies only the two tight endpoint values. For the spur with the costly bridge it is (F)
 which fails. No test on the raw upper tails or on a cheapest
 incident edge explains all three outcomes.
 
@@ -2908,8 +3439,8 @@ $\sum_{m\ge4} m^2 H_m p_m^{1/s}<\infty$. This proves the
 neighbor moment claim. It also gives agreement of the limiting
 shapes in probability and mean with the bounded useful base law,
 since the excess is bounded by the sums at the two ends. The
-strict curvature of this shape follows from the first-page
-theorem for the base costs.
+strict curvature of this shape follows from
+Corollary~\ref{cor:elementary} for the base costs.
 
 \step{Every bounded escape test passes}
 Fix an integer $r\ge1$. Delete primal edges crossed by marks
@@ -2931,7 +3462,8 @@ fixed $r,R$.
 The base costs are useful. By the exponential lower deviation
 in the proof of Proposition~\ref{prop:oneblock}, the random
 cost grows at least linearly with a uniform positive rate,
-except with exponentially small probability. The conditional
+except with exponentially small probability. In (N) condition on a blank face with four successes.
+Under this law all costs vanish. The conditional
 best cost is $O_{\PP}(1)$ at fixed collar size. Prescribe a
 shortest lattice path and make all free incident faces blank
 with four successes. The finitely many edges affected by frozen
@@ -2977,6 +3509,34 @@ Thus even a family of vanishing tests, each with its own fixed
 bound on the number of draws, gives identical answers for the
 two laws. This proves the claimed impossibility.
 \end{proof}
+
+\step{Why a prescribed exit face does not repair a fixed box}
+There is also a direct failure of necessity for the conditional
+median tests in \texttt{CRITERION-neon.md} and
+\texttt{CRITERION-astra.md} (18:41 versions). Work under
+the convergent law $\nu$. In any fixed rectangular box about
+the start, consider paths confined to the box reaching its top
+face. Across the first level above the start, cover the entire
+width by a horizontal dual segment, extending past each side.
+Its length $L$ is fixed. Prescribe the $L+1$ consecutive labels
+on the bottom side of a size $m$ square, $m>L$, which mark the
+segment. The probability is $(q_m/2)^{L+1}$. Every such upward
+path must then pay at least $H_m$. At $u=H_m/2$ the weak fifth
+test for this escape costs at least
+\[
+                    2^{-5}m^4 q_m^{-4m}(q_m/2)^{L+1}
+                            \ \longrightarrow\ \infty .
+\]
+The other term in either proposed signed variable cannot cancel
+this lower bound. The positive part of a conditional median
+of a nonpositive crossing score is zero, and subtracting a
+fixed finite median before taking the positive part gives a
+bounded variable. Thus even testing every sufficiently large
+\emph{fixed} box rejects this convergent law. In the plane an
+incomplete arc has a free detour along its sides. A time face
+can require an artificial crossing of the arc. The free exit
+to the entire boundary at a fixed distance has the opposite
+defect just proved, missing a complete circuit of larger diameter.
 
 \subsection{Counting each circuit once}
 
@@ -3125,7 +3685,7 @@ If there are no base zero edges almost surely, the result follows
 from the elementary criterion. Otherwise zero is the minimum with
 mass strictly between zero and $1/2$. The unconditional cost grows
 at least linearly by comparison with the base in the proof of
-Proposition~\ref{prop:oneblock}. For (N) at fixed collars prescribe
+Proposition~\ref{prop:oneblock}. For (R) at fixed collars prescribe
 a shortest lattice path, consisting of at most two straight runs.
 Take a middle portion clear of the collars, with an additional
 margin of more than twice the reading range plus ten. Require
@@ -3203,7 +3763,56 @@ prescription therefore tends to zero. The prescription is
 independent of the frozen data. By conditional expectation, for
 a set of collars of probability tending to one it has a
 positive-probability realization of cost at most $\sqrt n$.
-This proves (N).
+This proves (R).
+
+\step{Changing the cell law}
+Here is a different proof for (N). Use base costs and auxiliary
+variables as the inputs, grouped in unit cells. Keep the conditional
+law of the auxiliary variables given the base costs. Give each
+base edge mass $p<1/2$ at zero, and on the positive part use
+the old conditional law restricted further to $(0,B]$ where
+$B$ is fixed large enough for positive probability. This is a
+bounded-density change, also after grouping a bounded number
+of edges per cell. The new base costs are i.i.d.
+
+We check carefully that the requirement on the changed edges
+survives this modification. For one edge fix a deterministic
+finite box of cells determining its change, containing all
+the base costs the function reads. Under the old law almost
+surely a changed edge has a surrounding zero circuit
+\emph{using just the base edges in that box}. Indeed if the
+box data lack such a circuit, require every further base edge
+meeting a much larger square to be positive. This has positive
+conditional probability. Any surrounding circuit then has
+to be outside that square. The chance of one using only
+the remaining independent edges is less than $1/2$ for a
+sufficiently large square by the hull bound. We would obtain
+positive probability of a violation if the specified box event
+had positive probability. Thus the local certificate holds,
+and transfers by absolute continuity. The comparison
+$\tau'_e\ge\tau_e$ and finiteness also transfer locally.
+All assertions hold simultaneously at the countably many edges.
+
+For each fixed $p<1/2$ with $p>0$ the new base is useful,
+so the exposed-vertex argument above applies to it. From a
+fixed vertex, passage to any selected closest exposed vertex
+costs a tight amount in both metrics, since an exposed vertex
+is at finite distance almost surely and the costs are finite.
+Use a translation-covariant tie rule. Thus the two distances
+differ by $O_{\PP}(1)$ on a specified pair, by comparison on
+the two exposed vertices and both triangle inequalities.
+The base time constant can be made arbitrarily small in
+the prescribed direction by $p\uparrow1/2$. In fact at
+$1/2$ it is zero by \citet{CT}. For any fixed nonzero integer
+direction, choose a long fixed multiple giving small expected
+cost per step, using convergence in probability and the
+bound $B$ times lattice distance. Restrict to a finite box
+large enough to retain this estimate by monotone approximation.
+The finite-box mean is continuous in $p$ by conditioning on
+the zero indicators, so concatenation gives the same small
+upper bound for nearby $p$. It suffices to do this for the
+two coordinate directions by the triangle inequality. The
+positive lower bound under the original law now proves (N).
 
 \step{Passage to the field}
 Implication 1 to 2 follows from Theorem~\ref{thm:windowtest},

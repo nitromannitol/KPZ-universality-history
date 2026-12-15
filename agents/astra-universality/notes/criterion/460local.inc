@@ -25,9 +25,8 @@ equivalent to
 \]
 In fact \eqref{necessaryZ} for the new rule is equivalent to
 the same conditions with \eqref{necessaryZ} in place of (F)
-for $G$. In particular the first-page theorem extends to these
-rules under the restrictions on the underlying geometry and law
-on page two. There is no prior tail assumption on the change.
+for $G$. In particular Corollary~\ref{cor:elementary} extends to these
+rules under its restrictions on the base. There is no prior tail assumption on the change.
 \end{theorem}
 
 \begin{proof}
@@ -37,7 +36,12 @@ unprofitable visits to attachments give, at distinct stations,
     G'(x,y)=G(x,y)+\chi(y)-\chi(x)-C(x)-C(y).
 \]
 The corrections are fixed under refilling with sufficiently
-large collars, proving the assertion on (N). For the inner free
+large collars, proving the assertion on (R). For (N) they
+are $O_{\PP}(1)$ at a fixed pair under either law, being finite
+local functions. If auxiliary randomness was added one may keep
+its conditional law given the original inputs. Conversely a
+bounded-density change projects to a bounded-density change of
+the original cell law. For the inner free
 trial, whose remote end is on the original lattice, only the
 central attachment is charged. Outer trials charge no attachment.
 
@@ -162,8 +166,8 @@ later face and a bounded potential on the preceding face. A path
 through the center gives the same lower bound up to a constant
 in both trials. The larger square removes the common endpoint.
 For the pure Gaussian potential on the entropy rule it is (N)
-which fails, since the conditional supremum agrees with the
-original score. For the spur with the costly bridge it is (F)
+which fails, since every change of law preserves the deterministic
+rate and modifies only the two tight endpoint values. For the spur with the costly bridge it is (F)
 which fails. No test on the raw upper tails or on a cheapest
 incident edge explains all three outcomes.
 
