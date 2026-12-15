@@ -115,7 +115,7 @@ Random growth and the directed landscape\par}
 \vspace{11pt}
 
 \textbf{Proposed field theorems.}
-For vertex last passage, Theorem~\ref{thm:joint} treats all nonconstant bounded weights in nonsaturated directions. Theorem~\ref{vx:unblpp} extends this to unbounded rewards with shifted submultiplicative survival. Theorem U and Section~\ref{l:variance} also give strict variance excess in specified classes. For planar first passage see Theorems~\ref{gf:main} and~\ref{gf:expfield} for densities and for useful laws with an exponential moment. Theorem~\ref{cb:closed} covers unit Poisson action. Theorem~\ref{thm:poly-law} includes bounded and certain unbounded polymer energies, with log-gamma treated separately in Theorem~\ref{pol:loggamma}.
+For vertex last passage, Theorem~\ref{thm:joint} treats all nonconstant bounded weights in nonsaturated directions. Theorem~\ref{vx:unblpp} extends this to unbounded rewards with shifted submultiplicative survival. Theorem U and Section~\ref{l:variance} also give strict variance excess in specified classes. For planar first passage see Theorems~\ref{gf:main} and~\ref{gf:expfield} for useful laws with a moment above one. Theorem~\ref{cb:closed} covers unit Poisson action. Theorem~\ref{thm:poly-law} includes bounded and certain unbounded polymer energies, with log-gamma treated separately in Theorem~\ref{pol:loggamma}.
 
 \textbf{The common argument.}
 A change of one endpoint gives a measure on profiles. Comparing two stationary inputs determines the row fluctuations and fixes the time scale. The same identification then gives the joint field law. Part W couples the stationary rows to Brownian motion and separates pointwise from averaged curvature bounds.
@@ -178,7 +178,8 @@ All four models & Couplings of a fixed stationary row & \pageref{vol:couplings}\
 For every bounded nonconstant law take each interior velocity strictly below saturation. Sections~\ref{vx:cf}--\ref{vx:full} use intervals of fixed raw length, including for singular laws and arbitrary ties. For unbounded nonnegative rewards satisfying \eqref{eq:nbu}, all interior velocities are allowed by Theorem~\ref{vx:unblpp}.
 
 \textbf{Planar FPP.}
-For nonnegative costs $Y$ with a density and a moment above one, local uniform convergence holds exactly when $\PP(Y>u)=o(u^{-5/j})$. In local $L^p$, $1\le p<\infty$, replace the exponent by $5p/[j(p+5)]$. Here $j=4,3,1$ for the plane, closed slab and open strip. See Proposition~\ref{strong:fpp-loc-moments} for moments, Section~\ref{fr:frames} for joint limits and Corollary~\ref{gf:uniform-curvature} for uniform curvature. Theorem~\ref{gf:expfield} and Corollary~\ref{gf:bias} give the field, coupling and uniform fluctuations for useful costs with an exponential moment, including atoms at zero. For more general useful laws Theorem~\ref{gf:atomscale} gives directional potentials.
+For useful nonnegative costs $Y$ with a moment above one, local uniform convergence holds exactly when $\PP(Y>u)=o(u^{-5/j})$. In local $L^p$, $1\le p<\infty$, replace the exponent by $5p/[j(p+5)]$. Here $j=4,3,1$ for the plane, closed slab and open strip. See Proposition~\ref{strong:fpp-loc-moments} for moments, Section~\ref{fr:frames} for joint limits and Corollary~\ref{gf:uniform-curvature} for uniform curvature. Theorem~\ref{gf:expfield} includes atoms at zero. Corollary~\ref{gf:bias} gives uniform variance and mean excess, with exponential deviations under an exponential moment.
+
 
 \textbf{Poisson action.}
 The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with the stationary surface and backward geodesics, also for planar first passage.
@@ -25415,7 +25416,7 @@ The field criterion gives the joint locally uniform limit.
 Section~\ref{sec:fpp-weak} gives the sharp local $L^p$ thresholds
 and the moment criterion for Wasserstein convergence.
 Section~\ref{gf:all-directions} derives uniform curvature of the limit
-shape from the velocity estimates. Sections~\ref{fr:frames} and~\ref{gf:atom} treat moving frames and the extent of the argument for useful laws.
+shape from the velocity estimates. Sections~\ref{fr:frames} and~\ref{gf:atom} treat moving frames and the proof for general useful laws, completed in Theorem~\ref{gf:expfield}.
 \end{enumerate}
 
 {\small\color{muted}Throughout Part F an M before a number refers to
@@ -29906,222 +29907,397 @@ condition automatic. The bounded costs make the cap errors
 zero also in the stationary couplings of Part W. This completes
 the proof of Theorem~\ref{gf:atomfield}.\hfill$\square$
 
-\subsection{Exponential upper tails}\label{gf:exp}
-
+\subsection{Removing the ceiling for useful costs}\label{gf:exp}
 \begin{theorem}\label{gf:expfield}
-The conclusions of Theorem~\ref{gf:atomfield} hold under its
-usefulness assumption if the finite ceiling is replaced by $\E e^{\lambda\tau}<\infty$ for some
-$\lambda>0$.
+Under the hypotheses of Theorem~\ref{gf:atomscale}, all conclusions
+of Proposition~\ref{gf:atomvar}, Theorems~\ref{gp:row}
+and~\ref{gf:main} hold. So do the sharp local and moment statements
+of Sections~\ref{sec:fpp-weak}--\ref{fr:frames}, including the joint
+limits of Theorem~\ref{fr:joint}, the couplings of
+Theorem~\ref{strong:fpp-window} and Proposition~\ref{strong:fpp-one},
+and Corollary~\ref{gf:uniform-curvature}. Use the calibrated
+potentials of Theorem~\ref{gf:atomscale}. In particular the respective
+tail tests for uniform convergence are still
+$\PP(\tau>u)=o(u^{-5/j})$ for $j=4,3,1$.
 \end{theorem}
 \begin{proof}
-We give the uniformity details for the contact arguments, where
-a ceiling growing with the size of the observation box would
-change the variance estimates. Work simultaneously with $Y=\tau$
-and $Y=\tau\wedge b$ for all sufficiently large $b$.
+Assume unbounded support. We prove uniform estimates in the preceding
+arguments. Use hard caps $b$ for convenience, with $b$ above a fixed
+threshold. An admissible cap at distance $k$ satisfies
+$b\le C\log^P(2+k)$ for fixed $C,P$. It is enough to treat such caps
+in all local arguments, increasing $P$ at polynomially related scales.
+In particular one cannot use a bound of order $b$ per collision
+in the variance proof. Below $p_0>1$ is a finite moment order.
 
-\paragraph{Local estimates.}
-In (M2.3) one may use a constant in place of $U$. Use (M2.2) throughout in place of the small-cost path bound of Section~\ref{fpass:cut}. The prescribed
-trials have the required exponential bound by Chernoff. In the
-entropy estimate for the negative restricted value on $F>F^{(i)}$ use
-$F-F^{(i)}\le Y'_i\mathbf1_{\{i\in\pi\}}$, with an independent
-replacement $Y'_i$. The factor multiplying $\theta^2$ now uses
-$\E[(Y'_i)^2 e^{|\theta|Y'_i}]$, uniformly bounded for
-$|\theta|\le\lambda/2$. Truncation followed by dominated convergence
-justifies the estimate for the length-restricted minimum. The
-same proof of the bias bound applies. In particular prescribed
-coordinate joins of length at most $u$ cost at most $C u$ with
-failure $C e^{-cu}$, also for a polynomial number in $u$ of
-such joins after changing constants. Thus the logarithmic angular
-tests, and the local tests with error $r\epsilon_r$ or $h$ in
-the rectangle, hold with their stated probabilities. For the
-latter include the short inward joins by this estimate. All
-tests on a ball of radius $r$ can use paths inside a fixed
-enlargement, since the required upper trials cost $O(r)$
-and by (M2.2) a path to its outer boundary costs more except
-with probability $C e^{-cr}$. Require this last test only on
-the portion reaching that boundary.
-Horizontal trials in moment estimates cost $O(u)$
-in each fixed $L^p$ for $u\ge1$. This suffices in particular
-for M6.3, the anchor widths in \eqref{gf:mid}, and truncating the
-lag integral to $[-Ck,Ck]$ with exponentially small error. For
-the latter use Chernoff on the root trials and Cauchy--Schwarz
-on the omitted tails.
+\paragraph{Local comparisons.}
+Use (M2.2) and the perimeter proof of Lemma~\ref{fpass:norm}.
+By a layer we mean the part in the rectangle of a square perimeter
+in maximum distance, connected up to the radii used here. A layer
+of cost $Cr$ exists between radii $r$ and $2r$ except with probability
+$Ce^{-cr}$, by the first moment and independent trials. It separates
+the two radial regions, even at a face or corner. Whenever a layer
+meets the terminal side we may stop there with a change of charge
+of order the radius if the old terminal was inside.
 
-The strict comparison used in the secant bounds is uniform.
-The cited Garet--Marchand Proposition 2.3 uses (H1), (H3)--(H5),
-including an exponential moment. Raise costs above $a+\theta$
-by one in the full law. The norm of this raised law at a single
-sufficiently large truncation still exceeds the original norm
-uniformly on the unit circle by the norm comparison of M2.
-Use that fixed raised law as a lower bound for all raised laws
-in the proof. Thus the same heavy-edge test and secant estimates
-hold. For the growing tube skeleton, count the rounded costs
-by compositions of their sum $\le C n$ into $O(n/m)$ parts,
-still costing $\exp(C(n/m)\log m)$. For a final correction
-of $O(m)$ steps require cheap edges, at cost $e^{-O(m)}$ by
-association, absorbed since $m=o(h\phi(h))$.
+We detail the distance tests in a box of radius $C r$. For
+$0<u<c$, $u^6r$ large, require the following, with error probability
+$C r^C e^{-c u^5 r}$. Every path between sites in the box costs at
+least its norm minus $ur$ by (M6.2). It suffices to exclude cheaper
+paths out to radius $C'r$ by (M2.2). Also any two connected traces
+from $z,w$ reaching distances $C_1 ur$ from their respective starts
+can be joined somewhere on these traces at cost
+$\mu(z-w)+C_2ur$. This is an existence test, decreasing in the
+costs, simultaneous in all traces. Indeed use the walk construction
+of M6.1 with step length $\lceil C u^{-4}\rceil$ on the chord
+moved inward by $O(ur)$ at the faces, keeping its end positions
+within $O(ur)$ of the prescribed ones. The parallel trials and
+their balls fit inside the rectangle. For clarity, for a shorter
+chord of length $d$ use parameter $ur/d$ up to a small fixed
+constant and translate the trials within a strip of width $O(ur)$.
+The conditions on the sixth power times length and the lower
+bound on the fifth power times length only improve. For
+$d\le C_3ur$ a single layer around both points suffices on taking
+$C_1$ large. Otherwise two layers, of radii a large constant times
+$ur$ but smaller than $d/4$, meet both the walk and the respective
+traces. Use their arcs. The same construction joins a trace to a
+terminal side by extending the target slightly beyond the side
+in an auxiliary plane and stopping at first hit, or using a layer
+meeting that side.
 
-\paragraph{Erasure at a selected site.}
-For a nonnegative weight $Z_p$ determined within radius $u\ge h$
-and independent of the lag, the integrated expected sum of $Z_p$
-over contacts satisfies \eqref{gf:erase} with $\epsilon$ replaced
-by $\sup_p\|Z_p\|_2$ and $v^3$ by $v^4$.
-Indeed for a fixed center the length of
-its possible lag interval is bounded by $C h$ plus a constant
-times the maximum cost of local trials from the center within
-radius $h$. Both witnesses can continue through the center.
-This bound has second norm $O(h)$ and uses no exterior edges.
-Thus Cauchy--Schwarz gives the root term, with independence
-of the preceding failed annulus. At $v\ge L/10$ use this direct
-bound everywhere since there are $O(v^3)$ sites and $h\le v$.
+For paths within one of optimality the chord argument of M6.1
+now works in the rectangle. Trim the enlarged path at its first
+and last end layers and compare only the intervening cost. A
+return from diameter $r$ to endpoints very close together is
+excluded by the cheaper layer arc as in M6.1. The old chord
+changes by $O(ur)$ on trimming and the new upper trial loses
+$O(ur)$, so the gradient error in one enlargement is
+$O((u+1/r)^{\omega/(1+\omega)})$. The initial comparison with
+the terminal charge uses the same trimming at the starting
+layer and a trial in a contact direction to the terminal side.
+If the last point of an individual optimum is horizontally far
+beyond $CL$, the lower bound after the starting layer contradicts
+the label margin. Sum on dyadic distances, using a fixed small
+relative tolerance. Excursions beyond this range with nearer
+terminals are excluded by the length bound on the trimmed path.
+Thus localization still has rapid error. For a path between two
+interior points on such a through route one also has the ordinary
+upper bound including the two points if the route extends by
+$C_1ur$ on either side of both. Indeed the portion between
+surrounding visits to each end layer costs at most its layer
+cost plus one. This is how we will use upper estimates at
+selected vertices. All small box tests are local. At the largest
+scales comparable to $L$ use the full depth, taking the tolerance
+small and moving chords into the rectangle as above.
 
-At smaller radii require also that the layer $|z-p|_\infty=v$
-inside the rectangle have total cost at most $C v$. It is
-connected and this test fails with probability $C e^{-cv}$.
-Use the annulus test with $c_1 A>2C$. Keep the layer and
-exterior fixed. If an old filling gives a contact, both strict
-prefixes to witnesses have prices at their first layer hits
-at most $d_0+C v$, where $d_0$ is the least first arrival
-there. Their preceding prices at radius $A v$ are below $d_0$,
-so both colors persist for any interior change.
-With conditional probability at least $1/2$ a fresh interior
-has joins between $p$ and every layer site of cost at most
-$C' v$, by one coordinate join and the retained layer.
-The new minimum cannot decrease by more than $O(v)$
-since the old layer bypasses the changed portion between
-extreme hits. If a terminal lies inside, move it to the
-terminal side on the layer at charge difference $O(v)$.
-The old route via $p$ can be restored through $p$ by the
-fresh joins, again at cost $O(v)$. This gives a new contact
-of allowance $O(v)$. On the old interior pay $\E Z_p$ times
-the probability of the preceding annulus failure if applicable,
-since their supports are disjoint and strictly inside this
-layer. Charge the exterior to the fresh contact as before.
+\paragraph{Saving a fixed amount per modified edge.}
+For the full law raise costs above $a+\theta$ by one.
+The raised law is still useful with unbounded support. By the
+one-edge case of \href{https://arxiv.org/pdf/2310.04091#page=3}
+{Jacquet, Theorem 1.5 and Theorem B}, every geodesic in this
+raised law between prescribed points at distance $n$ uses at
+least $cn$ edges above $a+\theta+1$ outside probability $Ce^{-cn}$.
+Evaluating such a path at the original costs and passing to means
+gives a uniform strict norm gap. The raised costs at a sufficiently
+large fixed truncation still have this gap against the full original
+norm by Lemma~\ref{fpass:norm}. They are dominated by all the
+raised capped laws. Thus the heavy-edge tests use only the lower
+comparison for the fixed raised truncation and the original upper
+trials. In the secant proof for the rate $I$ the required probability
+tending to one at error $Cn^{3/5}$ follows from (M2.8) at the
+additional cap $\log^2(2+n)$ and the perimeter bypass in M2.
+Joining the two ends costs $O(\log^2(2+n))$ in mean on success by
+fixed radial trials. The quadratic rate lower bound can be replaced
+by $c t^3$ from (M6.2), sufficient at
+$t=K^{-1/4}$. In the tube skeleton count the rounded costs by
+compositions of a total $O(n)$, still giving at most
+$\exp(C(n/m)\log m)$ choices. For the correction of $O(m)$ steps
+require cheap edges by association, costing $e^{-O(m)}$ in probability.
+The secant argument itself uses only convexity, the fixed gap and
+the indicated trials.
 
-\paragraph{Contacts and translations.}
-Include a good local test requiring all distances from the
-center to sites within $h$ to be at most $C h$. On its failure
-use the weighted bound with failure probability $C e^{-ch}$. Retain
-only good centers on the redrawn lists. This test uses only
-local joins within radius $C'h$ and hence is preserved for
-the original center when the change is at distance $R$. The
-metric order proof and continuation losses now use this bound
-in place of the ceiling. Include at $p$ all joins out to
-radius $4R$ with cost $O(R)$,
-for the tube price comparison and the end test, charging failure
-by the weighted bound. Use the short upper tests in the new box
-for the two joins to a translated tube and $C l$ for the cost
-bound on the middle portion, by the old upper link.
-Thus the recursion for $J$ acquires only
-exponentially weighted extra tails at enlarged scales and
-a constant reduction in the failure exponents, from the second
-norm. The same downward induction works. Indeed for
-$u\to\infty$ the terms with $v>2u$ under the inductive bound
-sum to $O(e^{-c'u})$, since $\phi(v)\to0$. The new local test
-contributes at most $C e^{-ch}(h^4+J(C h))$. The trivial
-polynomial bound follows by summing the local trial lag estimate
-over all sites.
+\paragraph{Contact counting without pointwise trials.}
+Keep the geometric definition \eqref{gf:ct}. For a center $p$ with
+both roots outside radius $8h$, impose a layer of cost $Ch$ at
+radius in $[2h,4h]$. On the route through $p$ between first and
+last layer visits the cost is at most $Ch+h$, by bypass. If it
+ends inside, use the alternative terminal on the layer. Hence the
+price at $p$ differs from the first arrival on the layer by $O(h)$.
+Each strict prefix to a witness hits the layer in its own color
+at a price within $O(h)$ of this arrival. Thus one can use those
+hits as witnesses within metric distance $O(h)$, including for
+the order proof, lag bound and two competing continuations.
 
-For a shift $m$ charge the actual nonnegative costs of the
-collisions before averaging, on both successful and unsuccessful
-trials. The expected cost of one collision conditional
-on the old table is bounded by a constant plus the sum of old
-costs within $C m$ of the traversal, by the independent reserves.
-Use this local weight for a unit shift in the weighted bound.
-For the fixed translation multiply it by the indicator of a failed
-local angular test at scale $r\ge c m$. Its second norm is
-at most $C m^2$ times the fourth root of the failure probability,
-by Cauchy--Schwarz. This preserves the vanishing collision
-bound by the same summation. Global localization and angle failures can
-be charged by Cauchy--Schwarz throughout since total costs in
-polynomial boxes have polynomial moments.
+Here is the weighted version of \eqref{gf:erase}. A local event of
+probability $\epsilon$ in radius $u\ge h$ may be weighted by one
+plus a sum of $O(u^2)$ edge costs there. Replace $\epsilon$ by
+$C u^2\epsilon^{1-1/p_0}$ and $v^3$ by $v^6$. Use
+$v=4u(4A)^i$ and stop if a root is within $Av$ or if a layer in
+$[v,2v]$ costs at most $Cv$ and crossings from $Av$ to $2v$
+cost at least $c_1 Av$. Failure has probability $Ce^{-cv}$.
+At a root stop, the lag interval for the two types within $h$
+has length at most twice the maximum distance between possible
+witnesses, by the triangle inequality. Indeed the threshold
+for each site is the difference of its individual arrivals
+up to the common shift. For each charged edge take local coordinate
+trials avoiding that edge, detouring around an incident square.
+There are $O(v^2)$ sites and trials from one fixed site of
+length $O(v)$ suffice. Products of the charged cost with the
+sum of these costs have $p_0$-norm $O(v^3)$ by independence.
+Apply H\"older to the local event and preceding failure, which
+have disjoint supports. This also gives the trivial polynomial
+bound, using this stop everywhere for $Av\ge L$.
 
-In the saving at the selected contact add two local requirements
-in the construction box of radius $C_1 S$. Prescribed joins
-of length $O(S)$ must cost at most $C S$, and every individual
-edge at most $\epsilon S$, for any required fixed $\epsilon>0$.
-The failure is $C_\epsilon e^{-c_\epsilon S}$ by Chernoff,
-so its integrated contribution tends to zero by the weighted
-bound. This covers in particular the step from $w$ to $x$.
-Use the uniform strict comparison for the red segment.
-All fresh edges on the joining path and the copied part can
-be required below $a+\epsilon'$ with a fixed sufficiently
-small $\epsilon'>0$, at probability at least $e^{-C S}$
-since only $O(S)$ edges are used. Their increase relative to
-the old costs is at most $\epsilon'$ per step. These estimates
-apply equally when $S$ is taken large and fixed.
+Otherwise select the first cheap layer scanning from outside.
+Keep it and its exterior. On the old contact both incoming
+prefixes hit this layer at prices within $O(v)$ of the least
+first arrival, by continuing around the layer. At radius $Av$
+their prices are strictly below that least arrival. Thus their
+colors persist there for any change of the interior. The minimum
+cannot decrease by more than $Cv$ by the old bypass, including
+relocation of a terminal. A fresh interior joins $p$ to the
+layer for $O(v)$ with probability at least $1/2$, by a single
+radius and Markov's inequality. The old route can then pass
+through $p$ with extra cost $O(v)$. This charges the exterior
+to a fresh contact of allowance $C'v$. The old local weight
+and preceding failure were strictly inside, with the same
+product bound as above. This proves the weighted estimate.
 
-\paragraph{Passage to the strip.}
-Here are details concerning caps, including the estimates preceding
-the contact argument. In the band proof of \eqref{gf:atomtail}
-truncate each cost in the polynomial box at $S/2$. The favorable
-segment test only improves and the jumps are at most $S$.
-For large $S$ this follows since the other terms in a jump
-are bounded. Restore by subtracting the sum of the positive excesses over
-all these edges from the score of a simple optimizer. The sum
-has uniformly bounded exponential moment at rate $\lambda/2$,
-since each factor is at most $1+C e^{-\lambda S/4}$ and
-$S\ge m^\xi$. Use the same argument with $S=\epsilon A$
-in Proposition~\ref{gf:atomhigh}. In (M4.12) one can directly
-dominate by the ordinary truncation at $\log^2(2+m)$ with
-the same label. The intercept error over $2m$ levels is
-$o(1)$ by M2, the scales compare by M4.7, and the two frames
-differ over these levels by $O(w_m)$ by (M4.17) applied to
-the two contact speeds. Indeed each contact has deficit
-$o(1/m)$ for the other norm. This proves the envelope with
-fixed constants. Whenever a finite polynomial box suffices,
-the two cost arrays agree there with failure smaller than
-every inverse power of $m$. For moment estimates use the
-coordinate trials on failure by Cauchy--Schwarz. This gives
-the stated uniformity also for the stationary moment and open
-kernel estimates through (M8.29), using logarithmic coordinate
-bounds at the short distances in their proofs.
+\paragraph{Redrawing the tube.}
+In the count of $J(h)$ discard centers within $C R$ of either
+root at polynomial cost in $R$ by the lag estimate just proved.
+Require the cheap $h$ layer, charging absence by weighted erasure.
+Within $4R$ of the terminal side also require a layer of radius
+between $5R$ and $10R$ of cost $O(R)$. The near-optimal route
+reaches $p$ within $O(R)$ of its first arrival there, and
+$V(p)=-dp_1+O(R)$ by going back to the layer, with the lower bound
+as in the terminal-side count. Elsewhere require the through
+connections at scale $R$ with small fixed tolerance. These give
+$T(p,x)\le CR$ at each candidate on the old tail. Indeed the
+route extends on both sides of both points and the layer arcs
+bound its end costs. These extra failures cost $Ce^{-cR}$ locally.
 
-For the proof of Theorem~\ref{gf:atomfield} on a window indexed
-by $n$, use $b=\log^2(2+n)$ in the strip. On intervals at polynomial heights
-the estimates just obtained have fixed constants. Every
-deterministic cost bound on short joins, altered edges, and
-trimming errors in Sections~\ref{gf:fchan}--\ref{gf:fupper}
-can now carry an extra factor $O(1+b)$, absorbed by decreasing
-the auxiliary exponent. In the product realization of M9 the
-absolute multipliers are $O(b^2)$ by (M9.5)--(M9.6), including
-the mixed leaf measure. Accordingly the upper bound for the
-signed density is $C b^2\#c$. These factors are absorbed in
-the arbitrarily small powers in Corollary~\ref{gf:fcount}
-and the first fine stopping bound. The lower comparison uses
-ordinary probabilities with fixed constants. The signed
-multiplier is integrated in the prefix on both sides, so it
-does not divide the probability of any suffix test. Thus
-\eqref{gm:pairFPP} and \eqref{gm:sumFPP} hold with fixed
-positive exponents.
+Around each candidate $x$ choose the redraw boundary at a radius in
+$[K_0l,K_0l+h]$, requiring every consecutive $h$ edges on the layer
+to cost at most $Ch$. For one radius, split into $O(K)$ pieces of
+length at most $h$. For $1<p\le\min(p_0,2)$ the probability of a
+bad sum on a piece is $O(h^{1-p})$, by centering, symmetrizing
+with independent copies and bounding the random-sign $p$th moment
+by the sum of the $p$th powers. In the improved count
+\eqref{gf:rectcount} use $K=h^\lambda$ with
+$0<\lambda<\min(1/100,p-1)$, leaving $K=\exp(\sqrt{\log h})$
+in the preliminary count. Each trial thus succeeds with probability
+at least one half. Absence of a boundary costs $Ce^{-ch}$. Scan
+from outside and redraw only edges strictly inside the selected
+boundary, including the inward edges from it. This preserves the
+product law since the choice uses only retained edges.
 
-For \eqref{gp:transfer} the full strip arrivals agree with the
-truncated ones to arbitrary polynomial accuracy in each fixed
-norm, by localization and agreement in the polynomial box.
-Use M6.3 for the full law and trim to the strip as in (M10.6)
-using the logarithmic join bound. The comparison (M10.7) for
-the truncated strip uses the uniform gradient modulus.
-This supplies all row inputs for the original law, including
-the coupling argument in Part W. The field and curvature
-arguments now proceed for the full law as in
-Theorem~\ref{gf:atomfield}. All endpoint moment requirements
-follow from the exponential moment.
+Use the preceding local comparisons on this box at tolerance
+$u=c/K$ in units $l$, including paths avoiding any proposed tube
+for the lower test after redraw. Before conditioning one can test
+the unrestricted lower bound, which implies every avoiding one.
+The Markov and chain argument now costs $Ce^{-ch/K^5}$ per bad
+tile and $Ce^{-c R/K^6}$ for a tail without a choice. Indeed the
+conditional failure estimate follows for each deterministic radius
+by Markov and the polynomial number of radii is absorbed. Upper
+connections are decreasing events, and the avoiding lower test
+does not use the tube edges. Thus the same association argument
+applies. The tube stays strictly inside the boundary.
+
+Each boundary point now offers a trace of length $C_1ur$ in
+diameter at cost $O(h)$ along the boundary, here $r\asymp l$.
+It connects to $x$ in the old metric within the norm plus $O(h)$.
+Consequently all old boundary arrivals exceed $D(p)+cR-h-Cl$.
+No root is inside, since either strict prefix to the small layer
+at $p$ must have price at most $D(p)+Ch$. First arrivals at the
+boundary are unchanged, so the small layer and the minimizing
+prefix to $p$ retain their prices and colors. The geometric
+witnesses inside the layer retain theirs too, even for high
+prices, by minimizing from the last visit to this layer. All costs of
+connections between exterior sites change by at most $Cl$ by
+the boundary bypass. Connect the extreme boundary visits of the
+old tail to the two ends of the fast path by the trace estimate,
+using this path itself as the two traces and keeping just the
+portion between the attachments. Its attachments near the two
+ends can be taken in order by stopping the traces on first
+exit from their respective neighborhoods. Comparing the three
+old pieces gives the same saving $\Delta-C_3h$ through $p$.
+
+Conversely a new route below $U-\Delta+C_4h$ must use a tube
+edge. Between its first and last boundary visits its cost is at
+most the norm of their displacement minus $\Delta-O(h)$, by
+the old upper join between them. Subtract the two avoiding pieces
+up to the first and after the last tube edge using their lower
+bounds. By the triangle inequality the middle saves at least
+$\Delta-O(h)$ against its own norm. In particular it costs $O(l)$
+with constant independent of $K_0$. It cannot even touch the
+retained boundary, by the avoiding lower test from the last tube
+point before such a hit. Thus the two-path exclusion is needed
+only on strictly interior edges, where the unconditional disjoint
+occurrence estimate applies after the boundary selection. After the last boundary visit the route
+still pays at least $V(p)-CR$ including terminal charge, since
+the old join from $p$ to that visit costs $O(R)$. Thus every tube
+visit is before price $D(p)+CR$. In the redrawn lists retain the
+cheap small layer and the root separation. The first hits on the
+small layer have prices within $O(h)$ of $D'$ at a listed site
+by the layer arcs and the triangle inequality for arrivals to
+the layer, provided the site itself is within metric distance
+$Ch$ of that layer. Impose this latter condition too. It holds at
+$p$ using the unchanged incoming route. Hence two late prefixes
+would still give two disjoint middle pieces. The order and list
+count follow. All changes in this recursion are polynomial factors,
+the local error $Ce^{-ch}$ charged at radius $O(h)$ and the
+replacement of $K^4$ by $K^6$. The downward induction is unchanged:
+at the uncapped radius $\phi(CR)=o(K^{-6})$, at the cap
+$R/K^6\gg\log k$, and $h\phi(h)=o(h)$.
+
+\paragraph{Translations and transfer.}
+For the two shifts we work at an admissible cap at $k$. The
+deterministic lag cutoff $C(1+b)k$ and every global failure cost
+only polynomial factors. M6.3 uses the calibrated rays of
+Theorem~\ref{gf:atomscale} and order at crossings. Bracketing
+errors retain their stated powers by increasing the auxiliary
+exponents, since adjacent changes are bounded by $b$. This
+also applies at the anchors for \eqref{gf:mid} and in trimming
+to the closed strip, at cost $O((1+b)\log k)$ in second norm.
+The variance sum starts with $\E X_1^2\le b^2=o(k)$.
+A collision charge is at most a constant in conditional mean
+plus the sum of old costs in a box of radius $C m$ for shift $m$,
+by independent reserves. The weighted erasure estimate thus
+gives the fixed bound for the unit shift. For the preliminary
+translation the angular test excludes collisions as before.
+Use $u=\epsilon_r$ in the local comparisons, with
+$\epsilon_r=(\log r)^{-1/900}$ below $r_0$ in the preliminary
+argument. Then $5/900<1/120$, so the errors still sum against
+the first contact bound. Above $r_0$ keep the original
+$\epsilon_r$, for which $r\epsilon_r^6$ grows. In the final
+fixed translation use $P>70$ in \eqref{gf:rectcount} against
+the errors with $\epsilon_r=(\log r)^{-12}$. The powers of $m$
+in the weighted erasure estimate are absorbed by these errors
+from $r\ge m/4$. This proves the same vanishing collision bound.
+
+The strict balls at the selected lag follow with probability
+tending to one by the label margin and the lower norm test between
+the roots. Indeed a layer about each root of small fixed relative
+radius costs $O(c'k)$ and can be reached from its root at this
+cost with high probability by a fixed radius and the weak law.
+Every point on it is then strictly of that color, which suffices
+by separation. In the saving all of $z,u,w,x$ are through vertices
+of routes within one, so the upper joins really do reach the
+specified points. Use the full cost of the red portion $u$ to
+$x$, including $w,x$, in the comparison with the join. Count
+heavy edges on this portion and lose at most one in the saving.
+The last edge either keeps its price or costs at most the old
+price plus $\epsilon$ when fresh and required cheap. Thus no
+individual upper-tail estimate is needed there.
+
+For clarity, we specify the order of the scale arguments with
+varying caps. We have \eqref{gf:linearupper} and
+\eqref{gf:prelim} at all admissible caps. M8.1 through (M8.8)
+works exactly at these caps, using the replacements after
+\eqref{gf:prelim}, and transfers deterministic bounds to all
+larger caps by (M2.10) and M4.7. For $A_h^2\le Cw_h$ take the
+divergent records in the desired law and test at the smaller
+of its cap and $\log^2(2+h)$. On heights in $[h^\epsilon,h]$
+they are still records up to a bounded factor by M4.7. For
+the chaining at $W=w_h$, stop at spatial distance $W^{1/8}$,
+bounding the last oscillations deterministically by
+$C(1+b) W^{1/8}=o(A_h)$. All larger distances use admissible
+caps. At these distances $m(r)$ is at least a fixed power of
+$h$ by the linear width bound, and the record comparison with
+earlier heights therefore suffices. The small earlier heights
+do not affect (M8.7) either, by $A_h\ge c h^{3/20}$ and the
+linear upper bound there. This proves the upper bound and
+$C^{1,1/2}$ estimate at all caps. Similarly
+$c w_h\exp(-C S(h))\le A_h^2$ transfers through M4.7 at height
+$h$. For contraction at records first test at
+$\min(b,\log^2(2+T))$ and keep the last half of the indices
+$j$ there. The corresponding widths are at least $w_T^{1/3}$,
+so these heights are polynomial in $T$. This still gives
+\eqref{gf:straight}, which transfers by M4.7.
+
+For the improved secant test use successive first exits at distance
+$s$, covering the last remainder by a box of volume $O(s^2)$.
+There are still $O(n/s)$ pieces. Use the trimmed comparison at
+tolerance $u=s^{-1/12}$, simultaneously in the polynomial box.
+Indeed $s u^6\to\infty$. Between its two trimming sites each
+piece costs at most its chord norm plus $O(us)$. Splitting at
+any intermediate vertex and applying the lower bounds to both
+legs gives a deficit $O(us)$ against the chord support on each.
+Outside the trimming sites the discarded ends stay within $O(us)$
+of the endpoints. For a leg longer than $s^{23/24}$ the normalized
+deficit is $O(s^{-1/24})$, so \eqref{gf:straight} and the sublevel
+bound following it give the same $\exp(-c(\log\log s)^2)$
+directional accuracy. Shorter legs fit in the rounding margin.
+Thus the same covering and replacement estimates apply.
+After the fixed translation, the lower bound follows at admissible
+caps and $A_h^2\ge c w_h$ transfers as before. The width tests,
+high crossings and (M8.27) now use only admissible caps on their
+polynomial scales. In particular the jumps in both band proofs
+are $O(1+b)=o(A)$ there. In the low-block contradiction for widely
+separated heights, test first at the cap $\min(b,\log^2(2+T))$.
+If $w_T/w_h$ stays bounded then $h\ge c T^{1/3}$ by the linear
+upper bound for $w_h$, so M4.7 applies at both heights.
+Strict convexity thus holds before we use the angular repair in F2.
+
+Finally apply Sections~\ref{gf:fchan}--\ref{gf:fupper} at
+$b=\log^2(2+n)$. Each deterministic cost bound on short joins,
+altered edges and trimming may carry an extra $O(1+b)$,
+absorbed by decreasing the auxiliary power. In \eqref{gf:fmod}
+below $s=n^{\eta/8}$ bound a launch by
+$C(1+b)(s+n^{\eta/8})$ using the vertical trial and (M9.1)
+outside rapid error. A horizontal difference at $k<n^\eta$
+costs at most $(b+C)k\le n^\eta\sqrt{k}$ for large $n$.
+The absolute
+multipliers in (M9.5)--(M9.6) are $O(b^2)$, including the mixed
+leaf measure. Thus $C b^2\#c$ bounds the signed densities and
+the arbitrarily small powers in Corollary~\ref{gf:fcount} and
+the first fine stopping bound absorb these factors. The lower
+comparison uses ordinary probabilities with fixed constants.
+The signed multiplier is integrated in the prefix on both sides,
+so it does not divide any suffix probability. This proves
+\eqref{gm:pairFPP} and \eqref{gm:sumFPP} with fixed powers.
+
+For the return to the full law use the local comparisons of M10. In M10.1--M10.8 take any calibrated limiting
+paths as above. The comparisons use order of values, the strict
+saving from a perimeter bypass, the angular bound and the four
+disjoint trials at an endpoint. All hold with (M2.2) and the
+finite $p_0$ moment. For example the minimum of the four radial
+costs has fourth moment $O(r^4)$ by independence and the first
+moment bound. There is no tie condition on the bypass. This
+gives \eqref{gp:transfer} and the stationary variance bounds
+for the genuine law. For higher moments of capped rows use M21
+with (M9.7) from Corollary~\ref{gf:fcount}. Thus F5 and the
+window and slab proofs in Part W apply. F6 through F11 use
+these estimates and the endpoint comparison of F1 with (M2.2).
+Their uncapping arguments use independence of disjoint exits,
+not continuity of their costs. The same rules apply in
+Theorem~\ref{fr:stat} when the corresponding uniform tail test
+holds. There one uses only existence of simple calibrated rays to infinite depth, since
+the uniqueness used to pass to their limit is in the limiting
+landscape.
 \end{proof}
 
 \subsection{Uniform fluctuations and mean excess}\label{gf:biassec}
 \begin{corollary}\label{gf:bias}
 For the laws in Theorem~\ref{gf:expfield}, uniformly in $z\in\Z^2\setminus\{0\}$,
 \[
-  \Var T(0,z)\asymp |z|^{2/3},\quad
-  \E T(0,z)-\mu(z)\asymp |z|^{1/3},\quad
-  \PP(|T(0,z)-\mu(z)|>u|z|^{1/3})\le C e^{-cu}\quad(u\ge1).
+   \Var T(0,z)\asymp |z|^{2/3},\qquad
+   \E T(0,z)-\mu(z)\asymp |z|^{1/3}.
 \]
-More precisely, use symmetry to write $z=(i,h)$ with $h\ge |i|$.
-For $v=i/h$, $d=f'(v)$, the law of $(\mu(z)-T(0,z))/(\alpha(d)h^{1/3})$
-converges, uniformly as $h\to\infty$, to the law of
-$\chi=\cL(0,0;0,1)$ in every finite Wasserstein order.
+Use symmetry to write $z=(i,h)$ with $h\ge |i|$.
+For $v=i/h$, $d=f'(v)$ the law of $(\mu(z)-T(0,z))/(\alpha(d)h^{1/3})$
+converges uniformly as $h\to\infty$ to that of $\chi=\cL(0,0;0,1)$
+in every finite Wasserstein order $q\ge1$ with $\E U_4^q<\infty$.
+If also $\E e^{\lambda\tau}<\infty$ for some $\lambda>0$, then
+$\PP(|T(0,z)-\mu(z)|>u|z|^{1/3})\le C e^{-cu}$ for $u\ge1$.
 \end{corollary}
 \begin{proof}
+The one-pair assertion follows from Proposition~\ref{strong:fpp-loc-moments}
+along arbitrary sequences of moving directions as in Section~\ref{fr:frames},
+by compactness. In particular $\E U_4^2<\infty$ by the first moment
+and independence. We first prove the additional exponential estimate
+under its stated moment hypothesis.
+
 Use the open box estimate at $v$ with $a_h^*=h^{1/3}$.
 For the lower tail of the time, the hard cap $M=\log^2(2+h)$
 only decreases the time. In the capped plane apply
@@ -30154,8 +30330,7 @@ iterating it. Its cost is measurable at that cut and the future
 is fresh. The last segment costs at most $B_1a_h^*$ in centered
 units. Summing the geometric series proves the other tail.
 
-The moving-velocity argument of Proposition~\ref{strong:fpp-loc-moments}
-and these tails give the moment assertion. Part E gives
+Return to the full class of Theorem~\ref{gf:expfield}. Part E gives
 $0<\Var\chi<\infty$. Composition gives $2^{1/3}\chi$ in law
 dominating the sum of two independent copies of $\chi$.
 Equality of means would give equality in law, impossible by the
