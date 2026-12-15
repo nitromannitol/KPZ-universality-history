@@ -1,7 +1,7 @@
 
 \section{An integral for two adjacent rewards}\label{sec:adjacent}
 
-We continue under the assumptions made after \eqref{weakfive}. Take a duration $T=H^3$ with $T$ integer. Use \emph{departure} rewards for two ordered starts $i<j$ on row zero and one terminal $a$ on row $T$. All moving positions are within $D H^2$ of zero, with $D$ fixed. Thus the paths are feasible with order $T$ to spare at large $T$. Write $Z_t(k)$ for the uncentered value from station $k$ on row $t$ to this terminal, including the departure reward, with terminal value zero at $a$ and $-\infty$ elsewhere. Write
+Continue with the hypotheses of Lemma~\ref{anglefive} and $H=S_T$, $T$ integer. Use \emph{departure} rewards for two ordered starts $i<j$ on row zero and one terminal $a$ on row $T$. All moving positions are within $D w(T)$ of zero, with $D$ fixed. Thus the paths are feasible with order $T$ to spare at large $T$. Write $Z_t(k)$ for the uncentered value from station $k$ on row $t$ to this terminal, including the departure reward, with terminal value zero at $a$ and $-\infty$ elsewhere. Write
 \[
        X(a,i)= Z_0(i)+m(a-i)-TP(m),\qquad
        \Delta_a=X(a,i)-X(a,j).
@@ -25,15 +25,16 @@ Use the original earlier rows, producing two centered values $X_1^*,X_2^*$ from 
 
 
 \begin{proposition}\label{finitebudget}
-Fix $i$, and use intervals $I,J_0$ of consecutive stations for $a,j$ respectively, each containing at least $c H^2$ stations and satisfying the preceding requirements. For any fixed $C_0$,
+Fix $i$, and use intervals $I,J_0$ of consecutive stations for $a,j$ respectively, each containing at least $c w(T)$ stations and satisfying the preceding requirements. For any fixed $C_0$,
 \begin{equation}\label{areaavg}
  \frac{1}{|I||J_0|}\sum_{a\in I,j\in J_0}
      \sum_{t,k}\E\int_{\R^2}
        W(\xi,\zeta)J(\xi,\zeta)
        \ind_{\{|X_1^*|\vee|X_2^*|\le C_0 H\}}
                          \dd\xi\dd\zeta
-                  \le C\,.
+                  \le C \Gamma(T)\,.
 \end{equation}
+More generally \eqref{transport} below holds with any smooth $g,\Phi$ vanishing at zero with derivatives in $[0,1]$, including $g(x)=\Phi(x)=x$. The sum of expected triangle terms in that formula is at most $C$ for \emph{each} $i,j,a$.
 \end{proposition}
 \begin{proof}
 Take $L=2(C_0+1)H$ and smooth $g,\Phi$ vanishing at zero with derivatives in $[0,1]$ equal to one on $[-L,L]$ and zero off $[-2L,2L]$. Write $\phi=\Phi'$. Integrate the form
@@ -83,7 +84,7 @@ by the two monotone parts. In $I_0$, station $i$ has already moved when $j$ move
  I_0=\E\int_{X(a,j)}^{X(a,j+1)+m}
                    g(X(a,i+1)+m-s)\phi(s)\dd s .
 \]
-Split the first difference at $X(a-1,j)$ and the second integral at $X(a,j+1)$. Apart from the shifts by $m$ we have a total bound $C L^2(|I|+|J_0|)$. Indeed in the first sum over $a$ use summation by parts, including telescoping the errors, since $g(\Delta_a)$ is monotone and both functions are bounded by $2L$. In the second sum over $j$ the integrals telescope with a primitive bounded by $8L^2$. By translation the remaining terms agree up to $m^2/2$ per pair: translate the first by one station, then compare $g(X(a,i+1)-X(a,j+1))$ to the integrand's $g$ on the last interval of length $|m|$. This proves the desired bound on the averaged outside terms. It proves \eqref{areaavg} for maxima.
+Split the first difference at $X(a-1,j)$ and the second integral at $X(a,j+1)$. Apart from the shifts by $m$ we have a total bound $C L^2(|I|+|J_0|)$. Indeed in the first sum over $a$ use summation by parts, including telescoping the errors, since $g(\Delta_a)$ is monotone and both functions are bounded by $2L$. In the second sum over $j$ the integrals telescope with a primitive bounded by $8L^2$. By translation the remaining terms agree up to $m^2/2$ per pair: translate the first by one station, then compare $g(X(a,i+1)-X(a,j+1))$ to the integrand's $g$ on the last interval of length $|m|$. Thus the averaged outside terms are bounded by $C(1+H^2/w(T))\le C'\Gamma(T)$. For the unbounded functions allowed in the statement one may first cut off the derivatives outside $[-L,L]$ with $L\to\infty$ at fixed $T$. On the two outside translations the absolute integrals are bounded by $C$ times one plus the squares of the maximum absolute centered values at the starts and ends tested, since on the terminal translation the best of the two spikes costs at most an extra $\log 2$. These have finite expectation. For the mixed terms use the integrability of $W$, and for the triangles use the bound below. This proves the assertions for maxima.
 
 
 \step{The two moving bases for sums}
@@ -155,7 +156,7 @@ Let $\widehat d_{t,k}$ be the normalized score in the second family of Section~\
           \le e^{\widehat d_{t,k}+2u_0-|z|}
                        \quad\text{on }E_{t,k}^\lambda(u_0).
 \]
-For $\widehat d_{t,k}\ge-4u_0$, the expected number of rows with any such pair is $O(u_0^3)$ by Proposition~\ref{nearcount}, choosing $h_N$ comparable to and at least $\max(h_*,4u_0)$, or counting all rows if $T-1$ is too small. The per-row bound gives the required contribution. On $-2l\le\widehat d_{t,k}<-l$ for $l=4u_0,8u_0,\ldots$, the expected number of individual positions and rows is $O(l^5)$ by the same proposition if $(T-1)^{1/3}\ge \max(h_*,2l)$, and $O(l^6)$ by counting the entire cones otherwise.
+For $\widehat d_{t,k}\ge-4u_0$, the expected number of rows with any such pair is $O(u_0^3)$ by Proposition~\ref{nearcount}, choosing $h_N$ comparable to and at least $\max(h_*,4u_0)$, or counting all rows if $T-1$ is too small. Indeed take the last scale above this threshold, using \eqref{stepbounds} and $t_N\le C h_N^3$ by \eqref{fivevol}. The per-row bound gives the required contribution. On $-2l\le\widehat d_{t,k}<-l$ for $l=4u_0,8u_0,\ldots$, the expected number of individual positions and rows is $O(l^5)$ by the same proposition using $t_Nw_N\le C h_N^5$ if $S_{T-1}\ge \max(h_*,2l)$, and $O(l^6)$ by counting the entire cones otherwise.
 
 Integration costs at most $2 e^{2u_0-l}$ for each of these positions. This proves the $C u_0^4$ bound, and \eqref{anglearea} is summable. Formula \eqref{transport} now proves \eqref{areaavg}.
 \end{proof}

@@ -1,12 +1,12 @@
 
 \section{A change of the preferred start}\label{sec:cancel}
 
-We return to the ordinary departure experiment of duration $T$, before any translations. For the rest of the proof choose
+In this section assume field convergence again, so that \emph{both} lines of \eqref{weakquad} hold. In the ordinary departure experiment before any translations take $H=S_T$ and
 \[
- i=-\lfloor H^2\rfloor,\qquad
- H^2\le j\le 2H^2,\qquad |a-vT|\le H^2,\qquad H=T^{1/3}.
+ i_1=-\lfloor w_0\rfloor,\qquad
+ w_0\le j\le 2w_0,\qquad |a-vT|\le w_0,\qquad w_0=w(T).
 \]
-All constants below are uniform over these choices. Denote the two uncentered scores by $F_1,F_2$ and their centered versions by $M_1,M_2$. Put $i_1=i,i_2=j$. For a row $s$ write $A_{q,s}(x)$ for the uncentered prefix score from $i_q$ to station $x$ there, excluding the reward on row $s$. Thus
+All constants below are uniform over these choices. Denote the two uncentered scores by $F_1,F_2$ and their centered versions by $M_1,M_2$. Put $i_2=j$. For a row $s$ write $A_{q,s}(x)$ for the uncentered prefix score from $i_q$ to station $x$ there, excluding the reward on row $s$. Thus
 \[
                F_q=\bigoplus_x[A_{q,s}(x)+Z_s(x)] .
 \]
@@ -16,14 +16,14 @@ For a real price $\lambda$ call a station left or right according as its first p
 For some $0<\alpha<1/10$, $B<\infty$ and $p>0$, with probability at least $p$,
 \begin{enumerate}
 \item $|M_1|\vee |M_2|\le B H$,
-\item at row $\lfloor\alpha T\rfloor$, each start has aggregate at most $F_q-H$ on paths of moving displacement at least $H^2/2$ in absolute value up to that row, measured at the row,
+\item at row $\lfloor\alpha T\rfloor$, each start has aggregate at most $F_q-H$ on paths of moving displacement at least $w_0/2$ in absolute value up to that row, measured at the row,
 \item $D_{\lceil 3T/4\rceil}\le-H$ in \eqref{disjointcost}.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
 First obtain item 3 with probability bounded below. Use Lemma~\ref{force} at $h=H$, with moving center zero, central time $T/2$, and cuts on rows nearest to $.01T$ and $.9T$. Take $M_0$ sufficiently large. The needed old estimates have arbitrarily high probability for large $M_0$ and then large $T$. Indeed use Section~\ref{sec:shell} with just one group, extending the environment on either side if necessary. For fixed $M_0$ a union over $O_{M_0}(H^5)$ sites costs $o(1)$ for any occurrence of \eqref{bigsite} exceeded, by \eqref{weakfive}. Lemma~\ref{shortrange} gives the clipped estimates. The unconditional probability of failed estimates in the refilled array is the same as before, so Markov's inequality gives the refill requirement.
 
-Use stations following the original moving positions at the first cut and following the terminal moving position at the second. Require the two prefixes to stay in disjoint moving intervals of radius $H^2/2$ about their starts. If needed decrease the fixed fraction $.01$ in the first cut. The two prefix scores in those intervals are bounded below by $-C H$ with probability at least $9/10$, in centered units. Indeed the unrestricted scores in units of the cube root of their durations are tight by the assumed convergence. In \eqref{fifthcharge} the forbidden diameter in width units grows as the fraction to the power $-2/3$ by \eqref{weakquad}. Choose the fraction small after fixing the tightness bound in those units. This excludes the other paths with an arbitrarily large gap in the same units. For the two suffix scores use tightness alone. Here a reward at a cut can be included at cost $o_{\PP}(H)$. Thus \eqref{anchorzero} holds with probability at least $3/4$ after increasing $M_0$, by also bounding $M_q$ from above and using disjointness of the restricted prefixes. The radius and time requirements of the lemma hold, with $\tau<1/8$. Integrating \eqref{dropD} over the exterior now gives item 3 with a fixed positive probability.
+Use stations following the original moving positions at the first cut and following the terminal moving position at the second. Require the two prefixes to stay in disjoint moving intervals of radius $w_0/2$ about their starts. If needed decrease the fixed fraction $.01$ in the first cut. The two prefix scores in those intervals are bounded below by $-C H$ with probability at least $9/10$, in centered units. Indeed the unrestricted scores in units of the cube root of their durations are tight by the assumed convergence. In \eqref{fifthcharge} the forbidden diameter in width units grows as the fraction to the power $-2/3$ by \eqref{weakquad}. Choose the fraction small after fixing the tightness bound in those units. This excludes the other paths with an arbitrarily large gap in the same units. For the two suffix scores use tightness alone. Here a reward at a cut can be included at cost $o_{\PP}(H)$. Thus \eqref{anchorzero} holds with probability at least $3/4$ after increasing $M_0$, by also bounding $M_q$ from above and using disjointness of the restricted prefixes. The radius and time requirements of the lemma hold, with $\tau<1/8$. Integrating \eqref{dropD} over the exterior now gives item 3 with a fixed positive probability.
 
 Keep half this probability in reserve. Obtain item 1 by tightness. For item 2 use \eqref{fifthcharge} again at duration $\lfloor\alpha T\rfloor$ at the two starts, and at duration $T$ at the terminal to bound all suffixes. The upper bound on each prefix with the indicated displacement is at most
 \[
