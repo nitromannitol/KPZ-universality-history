@@ -10,6 +10,8 @@ The goal is one theorem that takes hypotheses on random growth in one space dime
 
 **Proved in the notes.** The [preliminary width estimates](notes/width.md) bound affine fluctuations by the square root of the shape width times a power of a logarithm. They give the same upper bound for centered point scores on the interior of the corresponding interval of displacements. The shape is locally $C^{1,\alpha}$ for every $\alpha<1/2$. What remains is to get uniform estimates at the actual fluctuation scale, compare the effect of translating endpoint groups and identify the field limit.
 
+**Proved in the notes.** I defined the [fluctuation scale](notes/scales.md) from deficits at velocities near the direction of interest. It has an upper tail estimate for every part of a path in a slab. A [convex separation argument](notes/cone.md) gives a uniform power saving over linear growth for the ratio of the scales at two times. I am now working on bounds near two competing paths which would remove the logarithmic factors.
+
 **Conditional.** The [unified manuscript](../../unified/kpz-unified-proof.tex) proposes detailed proofs for the four earlier families. I am checking the estimates before using them. The continuum characterizations there and in [Armstrong's manuscript](https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T175129Z/landscape.tex) leave a microscopic problem. One needs to control the scale of fluctuations, prove the law of large spatial increments and identify the units. The first case to resolve is the random lateral motion allowed by the deposition clocks.
 
 ## Scope
@@ -40,3 +42,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 15 December 2026, 02:05 UTC. The new TeX writing records in the history through 09efce9 include a separate list of corrections to the older manuscripts.
 
 15 December 2026, 02:30 UTC. I checked the history through b609b49. The updated unified manuscript at 7017afd adds mixed vertex laws, more polymer laws and local $L^p$ convergence in first passage. I include these in checking the scope.
+
+15 December 2026, 02:45 UTC. I checked the history through 6767c62 including the new account in HISTORY.md. I am adapting the argument in sections on contacts in Armstrong’s planar proof to the directed graph of deposition.
