@@ -1,6 +1,6 @@
 
 \section{Matching the exterior values}\label{sec:match}
-Take two retained sites in two independent experiments with the same $n,v$ as in Section~\ref{sec:transfer}. Fix $r\in\D_n$ and use \eqref{coord} about each site. In this section all scores, offers, slack and maxima are in units $Q_r$, except where specified. We follow \citet[Proposition \texttt{y:main}, Lemmas \texttt{y:sep}, \texttt{y:hit}, \texttt{y:outside} and \texttt{y:restore}]{AP}. The central comparison will keep the original clock diagrams on two short bands so that even secondary scores can be compared by intersection.
+Take two retained sites in two independent experiments with the same $n,v$ as in Section~\ref{sec:transfer}. Fix $r\in\D_n$ and use \eqref{coord} about each site. In this section all scores, offers, slack and maxima are in units $Q_r$, except where specified. The construction that matches two exteriors is Armstrong's, from his archived planar manuscript \citep[Proposition \texttt{y:main}, Lemmas \texttt{y:sep}, \texttt{y:hit}, \texttt{y:outside} and \texttt{y:restore}]{AP}. The central comparison will keep the original clock diagrams on two short bands so that even secondary scores can be compared by intersection.
 
 Use indices $k,b\in\{1,2\}$. The \textbf{assignment} $(k,b)$ uses problem $k$ with all marks in $\mathcal C_r=\{|u|\leq1,\ |y|\leq D\}$ from sample $b$ by translation, including secondary data. Membership of a mark is determined by its time and ringing column. For small dyadic $h>0$, $0<w<1/4$ put
 \begin{equation}\label{windows}

@@ -63,3 +63,11 @@
 \title[One stationary row]{From one stationary row to the directed landscape\\with power tails}
 \date{}
 \maketitle
+
+\noindent\textbf{Proved here.} Sections 1--14 prove implications from hypotheses on the pressure and a stationary row, using the companion invariance principle \citep{CLT}. We give the arguments adapted from the unified draft and Zongrui Yang's last-passage draft \citep{U,Z}.
+
+\smallskip\noindent\textbf{Conditional on unverified project inputs.} The power-tail application in Section~\ref{sec:both}, including its assertion for almost every direction, depends on estimates in two revisions of the unified draft \citep{U,ZU}. Both tail powers in that application exceed five.
+
+\smallskip\noindent\textbf{Independent verification.} None. The accompanying check is the author's.
+\medskip
+

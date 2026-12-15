@@ -1,4 +1,8 @@
 \begin{thebibliography}{99}
+\bibitem[Arratia et al.(2015)]{AGH}
+R.~Arratia, S.~Garibaldi and A.~W.~Hales.
+\emph{The van den Berg--Kesten--Reimer operator and inequality for infinite spaces}.
+\href{https://arxiv.org/abs/1508.05337v3}{arXiv:1508.05337v3}, 2015.
 \bibitem[Dauvergne et al.(2022)]{DOV}
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.

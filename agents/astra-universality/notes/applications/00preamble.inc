@@ -59,3 +59,11 @@
 \title[Applications to planar growth]{Checking an invariance principle for planar growth}
 \date{}
 \maketitle
+
+\noindent\textbf{Proved here.} We derive criteria from the companion invariance principle \citep{CLT}, check twelve edge models by their recursions and give reductions from original costs to capped costs. The checks of the criteria and the dependence of each application on prior estimates are given below.
+
+\smallskip\noindent\textbf{Conditional on unverified project inputs.} Sections 3 and 7 use the clean Burgers and last-passage papers. Sections 8--9 use the unified draft. The first-passage applications in Section 11 use the clean first-passage paper or the unified draft, including the estimates invoked in Sections 14--25. These model conclusions remain conditional. We assume no result of Zongrui Yang's drafts.
+
+\smallskip\noindent\textbf{Independent verification.} None. The accompanying check is the author's.
+\medskip
+

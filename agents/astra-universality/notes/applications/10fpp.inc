@@ -44,7 +44,7 @@ The repairs use only same-row differences. A calibrated return to the starting r
 
 \subsection{A curvature estimate with a power lower bound}
 
-We strengthen the curvature lemma used at the end of Section~\ref{sec:tilt} for convex functionals. The change is to control the variation of the second derivative relative to its size, using a Gaussian convolution of a positive measure. This allows the arbitrary power $a$ in \eqref{lowerpower}.
+Here is the lemma used at the end of Section~\ref{sec:tilt}. For convex functionals we strengthen the estimate of \citet[common proof, One curvature lemma for the three lattice models, (4)--(7)]{U}. The change is to control the variation of the second derivative relative to its size, using a Gaussian convolution of a positive measure. This allows the arbitrary power $a$ in \eqref{lowerpower}.
 
 \begin{lemma}\label{strongcurve}
 Let $P$ satisfy the convexity and power hypotheses above and put $Q_m(r)=\Delta_m(r)/r^2$. Locally uniformly in $m$, suppose that for some $\xi>0$ and every sufficiently small fixed $\zeta>0$ the following hold for all sufficiently small $r>0$. There are $T>0$, $M\in\N$ with

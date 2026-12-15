@@ -1,6 +1,6 @@
 
 \section{The shape and equivalent normalizations}\label{sec:units}
-We give the conversion to the two scales in \citet[Theorem with label \texttt{tails:canon}]{U}. We also record the joint limit with actual stationary differences at prescribed times. All statements and steps in this and subsequent sections are proved unless expressly qualified.
+We give the conversion to the two scales in \citet[Theorem with label \texttt{tails:canon}]{U}. We also record the joint limit with actual stationary differences at prescribed times. The proofs through Section 14 are for the implications under the stated hypotheses. The application in Section~\ref{sec:both} is conditional.
 
 \subsection{Two definitions of the pressure}
 For rational $x\in[0,1]$ let $f(x)$ be the limit of $\E G_h(hx)/h$ along multiples of its denominator. The limit exists and equals the supremum by superadditivity, using \eqref{count} and the trial along a deterministic path. Concatenation gives concavity on the rationals, hence a unique continuous extension to $(0,1)$. At the ends $f(0)=f(1)=\E\eta$. We have

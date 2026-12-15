@@ -11,19 +11,9 @@ Start the rule \eqref{rule} from a single finite height at the origin, with all 
 \end{equation}
 \end{lemma}
 \begin{proof}
-Work first in a finite interval of columns containing the start and one finite target. Following a fixed route there and earning sufficiently many stays bounds $\tau$ by a sum of finitely many exponential waiting times. Write $v(h)$ for the mean remaining time. Until hitting, the numbers $p_i=v(h)-v(F_i h)$ are nonnegative by monotonicity and sum to one by conditioning on the first clock. In particular, for the conditional mean
-\begin{equation*}
- M_s=s\wedge\tau+v(H(s\wedge\tau))\,,
-\end{equation*}
-the jumps are bounded even for unbounded jumps of height. Between jumps before hitting, $M$ has derivative one. For fixed $s$, integration of the derivative of $(M-m)^2$ between the marks and Poisson insertion at its jumps gives
-\begin{equation*}
- \E(M_s-m)^2=\E\int_0^{s\wedge\tau}\sum_i p_i^2\dd u\leq m\,.
-\end{equation*}
-Here and for the exponential test the $p_i$ use the state immediately before $u$. Integrands up to a deterministic time are bounded since $v$ is nonincreasing along the path. Fatou gives the variance bound. For $|\theta|\leq1$ do the same with $\exp(\theta(M_s-m)-\theta^2(s\wedge\tau))$. The derivative and jump terms together have multiplier
-\begin{equation*}
- -\theta^2+\sum_i(e^{-\theta p_i}-1+\theta p_i)\leq0\,.
-\end{equation*}
-Hence the mean is at most one. At $s=m+r$ use $\theta=\pm r/(2(m+r))$ for the late and early events respectively. For the late event $M_s\geq m+r$ even at equality, and for the early event $M_s\leq m-r$. On increasing the finite interval the hitting times decrease to the full hitting time by \eqref{word}. The fixed-route bound gives convergence in second moment. Pass the tail inequality with a slightly smaller threshold, then take the indicated threshold.
+This is the remaining-time argument of \citet[Lemma 1.1]{Ald} and \citet[Section 4, especially (17)--(20)]{Sud}. We check its use for real rewards and arbitrary targets. If the initial height already suffices the assertion is immediate. Restrict first to a finite interval containing zero and a finite target. From every reachable state, a fixed route to that target followed by enough stays bounds the remaining time by a sum of a fixed number of exponential waiting times. The mean remaining time $v$ is bounded on these states, even if the state space is infinite. Before hitting, $v(h)-v(F_i h)\geq0$ by monotonicity and these decrements sum to one by the first clock equation. Thus the sum of their squares is at most one. This gives the variance bound by the stopped calculation of \citet[(1.4)--(1.8)]{Ald} and both tails by \citet[proof of Proposition 4.1]{Sud}. In both calculations stop also at a deterministic time, so the tests of $v$ are bounded. The fixed route gives second-moment convergence on removing this stop in the variance calculation.
+
+On exhaustion of the columns the hitting times decrease to $\tau$ by \eqref{word}. The same fixed route gives convergence in second moment. Pass the bounds with threshold slightly below $r$, then increase to $r$.
 \end{proof}
 
 The expected free score from one site is superadditive in time by concatenation and independence after a deterministic cut. It is nonnegative by staying and at most $C(1+|d|)t$ by \eqref{word}. Dividing into blocks of a fixed length and a remainder therefore gives

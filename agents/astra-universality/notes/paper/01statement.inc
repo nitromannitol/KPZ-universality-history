@@ -2,6 +2,14 @@
 \date{}
 \maketitle
 
+\noindent\textbf{Proved here.} Theorem~\ref{main} is an implication from five hypotheses on rescaled scores and a profile. The proof includes the comparison that identifies the limiting law.
+
+\smallskip\noindent\textbf{Project drafts.} The comparison adapts the unified draft \citep[Sections C11--C15]{U} and the SPDE draft in Zongrui Yang's directory \citep[Section 65]{SP}. Both are unverified. We give the arguments here and assume no conclusion of either draft.
+
+\smallskip\noindent\textbf{Independent verification.} None. The accompanying check is the author's.
+\medskip
+
+
 \section{A criterion for convergence to the directed landscape}\label{sec:main}
 Let $K^n_{s,t}(x,y)$ be a random score for travel from $(x,s)$ to $(y,t)$ in one space dimension, with its deterministic linear part already subtracted. We maximize scores. The arguments are in moving coordinates and may use preliminary units. For instance, for velocity $v$, score shape $f$ and transverse unit $W_n$, write
 \begin{equation}\label{raw}

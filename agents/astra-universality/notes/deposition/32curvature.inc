@@ -1,6 +1,6 @@
 
 \section{Identifying the curvature}\label{sec:calibrate}
-We compare short increments of the mean free height at a long time. The comparison and the use of a Gaussian coordinate to determine curvature follow \citet[Lemmas \texttt{j:loc} and \texttt{j:join}, Propositions \texttt{j:BM} and \texttt{j:CM}, Subsection \texttt{j:iterate}]{AP}. Here composition is exact. The small tilt interval needed for curvature permits using the linear estimate \eqref{slabupper} throughout.
+We compare short increments of the mean free height at a long time. The strategy of this comparison and of using a Gaussian coordinate to determine curvature is Armstrong's, from his archived planar manuscript \citep[Lemmas \texttt{j:loc} and \texttt{j:join}, Propositions \texttt{j:BM} and \texttt{j:CM}, Subsection \texttt{j:iterate}]{AP}. Here composition is exact. The small tilt interval needed for curvature permits using the linear estimate \eqref{slabupper} throughout.
 
 Let $z_0$ be the integer nearest $nv$, with lower choice at a tie. For $z\in\Z$ use the transposed score and write
 \begin{equation*}

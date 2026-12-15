@@ -2,6 +2,14 @@
 \date{}
 \maketitle
 
+\noindent\textbf{Proved here.} We derive the deposition estimates from the clock rule. We use the response, exchange and curvature arguments of Armstrong's archived planar manuscript \citep{AP}, with proofs for the present process.
+
+\smallskip\noindent\textbf{Project inputs.} The field conclusion uses the companion invariance principle \citep[Theorem 1.1]{CLT}. The division of paths in Section~\ref{sec:pieces} adapts the unverified unified draft \citep{Uref}. We assume no estimate on a model from that draft, the clean papers or Zongrui Yang's drafts.
+
+\smallskip\noindent\textbf{Independent verification.} None. The accompanying check is the author's.
+\medskip
+
+
 \section{Scores of deposition paths}\label{sec:model}
 At each $i\in\Z$ place an independent Poisson clock of rate one on the real line. For a fixed $a\in[0,1]$, a mark of clock $i$ replaces the single height $h_i$ by
 \begin{equation}\label{rule}

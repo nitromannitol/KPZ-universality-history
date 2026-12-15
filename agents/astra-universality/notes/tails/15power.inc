@@ -1,6 +1,6 @@
 
 \section{Power tails at both temperatures}\label{sec:both}
-We apply the preceding results to the row estimates in \citet{U}. We use the labels in that manuscript as locators. In particular \texttt{tails:canon} refers to its theorem on intrinsic units. We give the order of the applications since the quantitative estimates on the row there use the field law in those units.
+\noindent\textsc{Conditional.} We use the unverified project estimates listed below from \citet{U} and the common exponent from \citet{ZU}. We use the labels in that manuscript as locators. In particular \texttt{tails:canon} refers to its theorem on intrinsic units. We give the order of the applications since the quantitative estimates on the row there use the field law in those units.
 
 Take a nonconstant real reward law with
 \begin{equation}\label{powlaw}
@@ -20,7 +20,7 @@ We also use tests on one observation at each dyadic duration $h$. Write $F_h=G_h
 \end{align}
 for all large dyadic $h$, with $\beta>1/(q_+-2)$. Each test requires some such exponent and $c>0$. The last two use only the tilt and finite scores. The first of the three uses only the shape value at the prescribed velocity and the scores to its rounded stations.
 
-\begin{theorem}\label{both}
+\begin{theorem}[Conditional on the project estimates in this section]\label{both}
 For either choice of operation, under \eqref{powlaw} the five tests \eqref{powertest}--\eqref{jfin} are equivalent at each admissible $v$ and supporting slope. They are also equivalent to convergence of $(F_h-h f(v))/h^{1/3}$ in law to a positive constant times $\DL(0,0,0,1)$ along dyadic $h$. When they hold the supporting slope and contact are unique, and the conclusions of Theorem~\ref{rate} apply, with the joint field and stationary surface of Theorem~\ref{row} and Corollary~\ref{surface}. In particular all the fixed conventions converge locally uniformly with the same fixed multipliers. This holds at Lebesgue almost every admissible velocity, with exceptional set of Hausdorff dimension at most $1/(q_+-4)$. There exists an absolute $q_*\in(5,6)$ such that it holds at every admissible velocity if $q_+>q_*$. This includes the case of $\E(\eta_+)^\alpha<\infty$ for all $0<\alpha<6$ and $\E(\eta_-)^{q_-}<\infty$ for some $q_->5$.
 \end{theorem}
 

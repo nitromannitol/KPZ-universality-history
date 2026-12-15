@@ -1,6 +1,6 @@
 # Whole-proof check of An invariance principle for planar growth
 
-**Scope.** This is the author's check. I read all eight sections, checked the estimates and the passage to laws, and compared the inputs used from the literature with their statements. The status “proved” concerns the implication under the five stated hypotheses. It does not certify a model application without a proof of those hypotheses. I have separate checks for the applications. This is not independent refereeing.
+**Scope.** This is the author's check. I read all eight sections, checked the estimates and the passage to laws, and compared the inputs used from the literature with their statements. The status “proved” concerns the implication under the five stated hypotheses. It does not certify a model application without a proof of those hypotheses. I have separate checks for the applications. The comparison arguments adapted from the unified and SPDE drafts are included in full. No input theorem from either is assumed. Nothing here has been independently verified.
 
 ## Objects, limits and the spatial law
 

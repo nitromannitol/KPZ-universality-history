@@ -1,5 +1,9 @@
 
 \begin{thebibliography}{99}
+\bibitem[Aldous(2016)]{Ald}
+D.~J.~Aldous.
+\href{https://alea.impa.br/articles/v13/13-35.pdf}{Weak concentration for first passage percolation times on graphs and general increasing set-valued processes}.
+\emph{ALEA} 13, 925--940, 2016.
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. Research archive, 13 December 2026.
 \href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/main/research/archive/20261213T145302Z/planar.tex}{Version 20261213T145302Z}. References to source labels use this version.
@@ -40,6 +44,9 @@ Cambridge University Press, 2002. \href{https://www.stat.yale.edu/~pollard/Cours
 \bibitem[Sepp\"al\"ainen(1999)]{Sep}
 T.~Sepp\"al\"ainen. \emph{Strong law of large numbers for the interface in ballistic deposition}.
 Preprint, \href{https://arxiv.org/abs/math/9906193v1}{arXiv:math/9906193v1}, 28 June 1999.
+\bibitem[Sudijono(2026)]{Sud}
+T.~Sudijono. \emph{A linear variance bound for ballistic deposition}.
+\href{https://arxiv.org/abs/2609.24056v1}{arXiv:2609.24056v1}, 2026.
 \bibitem[van den Berg(1996)]{vdB}
 J.~van den Berg. A note on disjoint-occurrence inequalities for marked Poisson point processes.
 \href{https://ir.cwi.nl/pub/2208/2208D.pdf}{\emph{J. Appl. Probab.} 33}, 420--426, 1996.

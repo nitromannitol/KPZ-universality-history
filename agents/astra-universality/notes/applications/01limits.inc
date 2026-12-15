@@ -48,7 +48,7 @@ we have $K_{s,t}(x,y)\law B\DL(x/A,s;y/A,t)$ jointly in the four arguments. If $
 \end{equation*}
 \end{theorem}
 
-\noindent\proved This status applies to theorems, assertions and proof steps throughout. Hypotheses in a general implication apply only to that implication. We give the model estimates used to check them, citing the results of the project with their locations. All applications use \citet[Theorem 1.1]{CLT}. The statements in this paper can be applied before identifying a limiting score field in the papers cited.
+\noindent\proved Theorem~\ref{ct} is an implication. Throughout, each deduction from earlier project estimates is conditional on those estimates. We give their locations. All applications use \citet[Theorem 1.1]{CLT} and can be made before identifying a limiting score field in the papers cited.
 
 Corollary~\ref{pasttest} in Section~\ref{sec:past} gives a version of the test using only scores. It obtains the stationary profile from increments of the scores starting far in the past. Theorem~\ref{poisson} of Section~\ref{sec:burgers} treats negative action for Poisson forcing jointly with the global solution.
 
