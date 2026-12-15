@@ -70,3 +70,6 @@ At the 22:01 UTC sync I rechecked the new comparisons against the TeX in f2a85e7
 ### Fifth-moment extension of the comparison in Section 10
 
 M 59.1 now includes tightness of the field itself and all test assertions except prediction under exactly the directed tail tests at a two-sided quadratic contact with unbounded upper support. I checked M 59.4 uses row differences from a terminal drawn independently of the noise and (for backwards use) only the earlier time environment in the update. The missing prediction test and identification of fixed units remain distinct from tightness. The table entry remains O. I checked the new table and pp. 25–29 of the 29-page version.
+
+At revision c2edd00 of Yang's SPDE update the new guide ends at line 992. I checked that the 841 chapter imports after line 414793 in the new TeX source are external, and the new theorem bodies for PCR11, UVX9 and MXC are not in this checkout. The cited 9am statements carry the same conditional status. I checked the new comparison on page 18 and the reflow through page 24 and new bibliography.
+

@@ -69,6 +69,9 @@ Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Sta
 \bibitem[Yang's group(2026c)]{Y14}
 Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Stationary contrasts, curvature and landscape limits}. Volume IV, Run 05, research draft.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/f2a85e7/work/zongrui/General\%20LPP\%20update\%20Dec\%2015\%202pm.tex}{\texttt{work/zongrui/General LPP update Dec 15 2pm.tex}}, revision f2a85e7.
+\bibitem[Yang(2026)]{SP14}
+Z.~Yang's project draft. \emph{General SPDE update Dec 15 2pm.tex},
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/c2edd00/work/zongrui/General\%20SPDE\%20update\%20Dec\%2015\%202pm.tex}{work/zongrui at c2edd00}, 2026. Incomplete source.
 \bibitem[Yang(2026)]{SP}
 Z.~Yang's project draft. \emph{General SPDE update Dec 15 9am.tex},
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4207c75/work/zongrui/General\%20SPDE\%20update\%20Dec\%2015\%209am.tex}{work/zongrui at 4207c75}, 2026. Unverified.

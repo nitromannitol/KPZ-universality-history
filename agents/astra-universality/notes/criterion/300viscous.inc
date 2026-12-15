@@ -183,3 +183,10 @@ The general mixed case remains open.
 The bounds of Lemma~\ref{cellsp} alone do not prove a positive
 limiting spatial variance. The sign and the comparison of separated
 prices in NPS17 are substantial additional steps.
+
+The later source \citet[lines 340--992]{SP14} describes a sharper
+variance error and additional signed curvature comparisons, including
+PCR11, UVX9 and \texttt{mxc5:fixed}. At that revision the corresponding
+chapters are external inputs missing from the checkout. In particular
+we do not use its guide as a proof of those extensions. Its abstract
+also keeps general changes of curvature open.
