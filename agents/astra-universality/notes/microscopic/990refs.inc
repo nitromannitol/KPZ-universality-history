@@ -35,6 +35,9 @@ S.~Lototsky. \emph{Summary of convergence for probability measures}.
 \bibitem[MIT(n.d.)]{AA}
 MIT. \emph{Ascoli--Arzel\`a theorem}.
 \href{https://math.mit.edu/~rbm/18.100B/Ascoli-Arzela.pdf}{18.100B notes}.
+\bibitem[Orloff(n.d.)]{Green}
+J.~Orloff. \emph{Green's theorem}.
+\href{https://math.mit.edu/~dunkel/Teach/18.04_2019S/review/orloff-greenstheorem.pdf\#page=20}{MIT notes}, Section 10.2.
 \bibitem[Planar growth project(2026a)]{CLT}
 Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026b)]{U}
