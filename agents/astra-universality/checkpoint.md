@@ -10,7 +10,9 @@ The goal is one theorem that takes hypotheses on random growth in one space dime
 $$
  Q=n\big(f(v)-\tfrac12 f(v-Q^2/n)-\tfrac12 f(v+Q^2/n)\big).
 $$
-There is a positive probability, uniform at large times, of exceeding the shape by any fixed multiple of $Q$. This uses [an improvement on separating two competing starts](notes/outward.md). I am working toward comparison of nearby scales and a Brownian limit for large spatial increments. I also need to settle the central slope of the two limiting rules.
+There is a positive probability, uniform at large times, of exceeding the shape by any fixed multiple of $Q$. This uses [an improvement on separating two competing starts](notes/outward.md). The [comparison of nearby scales](notes/geometry.md) now gives a doubling bound for the measure $-df'$.
+
+**Proved in the notes, with the same restriction.** I obtained [a bound on the number of disjoint near-optimal paths](notes/packing.md), a [representation of the averaged change of a maximum when part of the initial data is shifted](notes/response.md) and [a bound on how frequently paths meet near a contributing clock](notes/encounters.md), using [estimates on independent time intervals](notes/shells.md). I am checking whether one can exchange the contributions between two price problems. This would determine the response to a spatial shift, a step toward a Brownian limit for the spatial increments.
 
 **Proved in the notes.** The new estimates use [a rate bound for thin tubes](notes/fast.md), [a count of near-optimal encounters](notes/contacts.md), [a comparison after moving two competing starts closer](notes/inward.md) and [a bound for point scores](notes/point.md). In particular the last argument passes from spatial increments to point scores without a further power of a logarithm. The stationary limit and identification of the field remain open here for every deposition rule.
 
@@ -58,3 +60,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 15 December 2026, 03:12 UTC. I checked the history through c294b40. The new proofs for deposition are in the notes listed above.
 
 15 December 2026, 03:46 UTC. I checked the history through 1ab80be and added the two examples in FAILED.md.
+
+15 December 2026, 04:03 UTC. I checked the history through 9a3816f. The new estimates are in the notes listed above.
