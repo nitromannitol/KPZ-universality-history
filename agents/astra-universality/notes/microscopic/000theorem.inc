@@ -18,11 +18,11 @@ Write $p_n(x,s)=(nvs+A n^{2/3}x,ns)$. Consider convergence in law, locally unifo
 \]
 Interpolate linearly in each physical coordinate on the unit grid, using zero at unavailable entries.
 
-Convergence holds for both Poisson rules and for the indicated pairs. Log-gamma, strict-weak and inverse-beta work at every $0<v<1$, also in the zero-temperature versions of Section~\ref{sec:solvable}, except that geometric strict-weak needs $v<\PP(\eta_0<0)$. For first passage the exact condition is $u^5\PP(B>u)\to0$ as $u\to\infty$. For a single directed reward convergence requires
+Convergence holds for both Poisson rules and for the indicated pairs. Log-gamma, strict-weak and inverse-beta work at every $0<v<1$, also in the zero-temperature versions of Section~\ref{sec:solvable}, except that geometric strict-weak needs $v<\PP(\eta_0<0)$. For first passage the exact condition is $u^5\PP(B>u)\to0$ as $u\to\infty$. For a single directed reward convergence holds if and only if
 \[
      \E[(\eta^+)^5]<\infty,\qquad u^5\PP(\eta<-u)\to0,\qquad
                          0<-f''(v)<\infty ,
 \]
-where $\eta^+=\max(\eta,0)$ and $f(w)$ is the limit in probability of $G((0,0),(\lfloor nw\rfloor,n))/n$ under the two tail tests. These conditions suffice if $\E[(\eta^+)^{5+\epsilon}]<\infty$ for some $\epsilon>0$. If $\PP(\eta>u)=O(u^{-6})$, the adverse tail test alone suffices. In all cases use $b=f(v)$ and $d=f'(v)$.
+where $\eta^+=\max(\eta,0)$ and $f(w)$ is the limit in probability of $G((0,0),(\lfloor nw\rfloor,n))/n$ under the two tail tests. If $\PP(\eta>u)=O(u^{-6})$, the adverse tail test alone suffices. In all cases use $b=f(v)$ and $d=f'(v)$.
 \end{principal}
 \clearpage

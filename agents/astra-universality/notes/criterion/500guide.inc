@@ -44,8 +44,8 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 &\cell{P, M 50.4. Removing curvature C for maxima, O for sums}\\
 \cell{Same}
 &\cell{$\E[(\eta^+)^5]<\infty$, $T(\eta^-)$}
-&\cell{Same and two-sided quadratic loss}
-&\cell{O, powers and tightness P by M 58.1, 59.1}\\
+&\cell{$0<-f''(v)<\infty$}
+&\cell{P, exact by M 51.1, 66.2. Removing curvature O}\\
 \cell{Pairs, independent by site}
 &\cell{Exponential both sides}
 &\cell{Theorem~\ref{faces}, association or local balance}
@@ -222,13 +222,15 @@ Take $n\to\infty$ before enlarging that cut. These arguments require
 no moments of the errors from restoring the inputs.
 
 At the fifth moment with unbounded upper support and a two-sided
-quadratic bound on shape loss, M 58.1 and 59.1 now give these five
-tests \emph{except} the prediction identity in test 4. In place
-of the Brownian input use stationary spatial differences towards
-a common distant terminal (M 59.4). This remaining identity tests
-the mean of an increment against functions of finitely many past
-differences. One must also identify the limiting units to infer
-fixed-unit convergence.
+quadratic bound on shape loss, M 58.1 and 59.1 give tests 1--3
+and 5. For test 4 take stationary differences to a common distant
+terminal (M 59.4). M 65.3 exchanges the two lattice area terms,
+and M 66.1 gives the exact identity $F(d,h)=F(0,h+Dd)$ for the
+expected maximum of two groups separated by an extra distance
+$d$ with a shared Gaussian price of variance $h$ on the right.
+Closing all gaps gives Brownian increments, hence prediction.
+M 66.2 gives bounded slowly varying units with this quadratic
+bound and fixed ones if $f''(v)$ exists.
 
 For local balance, the intermediate step is the four conditions on
 each subsequential limit in A 1.1. Indeed A 4.1, Section 4.6 and
@@ -320,5 +322,9 @@ scale. At revision \texttt{b58f795} of the same unified file,
 \texttt{tails:largecancel} cancels large favorable contributions in
 a signed sum of four areas. Our M Sections 53 and 57 bound the triangle and square
 in a different comparison separately, the square using the finite
-fifth moment. All stronger conclusions quoted from
+fifth moment. At \texttt{f436fc5}, \texttt{tails:quietwidth}
+and \texttt{tails:quietsing} reduce irregular directions to a
+singularity test for one kernel curve. M 66.1 needs a quadratic
+contact and does not cover the exceptional scales there.
+All stronger conclusions quoted from
 \citet{UN,YV,Y14} are conditional. The comparisons above are to unverified drafts.

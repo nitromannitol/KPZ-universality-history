@@ -49,9 +49,9 @@ for $B=\max(-\eta,0)$ with a common reward, $B=\min_{1\le i\le4}\tau_i$
 for independent incident costs, and $B=0$ otherwise. When the tests
 pass we also obtain $0<-f''(v)<\infty$.
 
-For a common reward a finite fifth moment of the positive part is
-necessary. With a moment strictly above five, the endpoint test together
-with $0<-f''(v)<\infty$ is exact. The twelve solvable pairs, including
+Without the upper bound on a common reward, the exact conditions
+are (T), now including $\E[(\eta^+)^5]<\infty$, and
+$0<-f''(v)<\infty$. The twelve solvable pairs, including
 beta, are in Section~\ref{sec:twelve}. The restrictions on the
 geometry and on the law, including balance if needed, are hypotheses
 of the proof.

@@ -52,6 +52,6 @@ of the boundary at $4r$ scores above $h$, and $W=-h$ if none does.
 For the elementary rules the test reduces to one fixed box.
 Theorem~\ref{thm:wall} gives a rule with opposite answers for two
 input laws of likelihood ratio between $1/2$ and $2$. The random
-box test is exact there too. A bare favorable fifth moment at
-vertices remains open. Section~\ref{sec:guide} lists the applications.
+box test is exact there too. For arbitrary i.i.d.\ vertex rewards,
+(T) and $0<-f''(v)<\infty$ together are exact. See Section~\ref{sec:guide}.
 \clearpage

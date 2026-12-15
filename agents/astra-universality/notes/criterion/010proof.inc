@@ -66,8 +66,9 @@ as checked in \citet[Sections 41.3 and 45]{M}. Indeed a bounded upper
 endpoint allows a shift to one and the limiting score is strictly
 below it exactly off the indicated set. A constant common reward
 would be excluded in either rule. The homogeneous theorem on page
-one of \citet{M} now gives the conclusion, including necessity of
-the endpoint tail when the law is in its direction range.
+one of \citet{M} gives the conclusion. In the absence of an
+upper envelope use Theorems 51.1 and 66.2 there for the
+equivalence with the two tails and the curvature condition.
 Even without that range, an adverse tail that fails the test
 precludes a continuous field limit. We give the direct argument
 below. For reversible edges use Theorem~\ref{allfpp} under its
