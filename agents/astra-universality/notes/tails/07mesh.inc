@@ -1,11 +1,11 @@
 
 \section{Lower bounds for all endpoints}\label{sec:mesh}
-In this section assume \eqref{opentest}. A tube restriction will always allow a deterministic multiple of the indicated width. The point of using several paths through each piece of the mesh is to make the error in \eqref{tube} summable even at very short durations.
+In this section we estimate the score $\bar K$ that omits four layers at each end. A tube restriction will always allow a deterministic multiple of the indicated width. The point of using several paths through each piece of the mesh is to make the error in \eqref{tube} summable even at very short durations.
 
 \begin{lemma}\label{parallel}
-Fix $D<\infty$ and a positive integer $k$. There are fixed nonnegative integers $u_1<\ldots<u_k$ and $l_0$ with the following property. For every pair of duration $l\geq l_0$ and $|\Delta|\leq D a_l^2$, translate both ends by $u_i$ stations, for $1\leq i\leq k$. There are deterministic disjoint sets of sites in which to make these $k$ connections, all within $C_{D,k}a_l^2$ of the original chord. For each $i$ the departure score $K_i$ for the corresponding restriction satisfies
+Fix $D<\infty$ and a positive integer $k$. There are fixed nonnegative integers $u_1<\ldots<u_k$ and $l_0$ with the following property. For every pair of duration $l\geq l_0$ and $|\Delta|\leq D a_l^2$, translate both ends by $u_i$ stations, for $1\leq i\leq k$. There are deterministic disjoint sets of sites in which to make these $k$ connections, all within $C_{D,k}a_l^2$ of the original chord. For each $i$ the arrival score $K_i$ for the corresponding restriction satisfies
 \begin{equation}\label{parallelprob}
- \PP(K_i<-z a_l)\leq C e^{-c z}+C l^{-1/24}/z\qquad(z\geq1)
+ \PP(K_i<-z a_l)\leq C e^{-c z}+C l^{-\nu/3}/z\qquad(z\geq1)
 \end{equation}
 with constants depending also on $D,k$. These scores are independent.
 \end{lemma}
@@ -14,7 +14,7 @@ Take a large fixed integer $d_0$, and use $d=d_0,2d_0,4d_0,\ldots$ up to the lar
 
 Split each segment into $n$ nearly equal pieces and round their endpoints down on the segment. For suitably large fixed $n$ then large $d_0$, each such piece of length $h$ has displacement at most $a_h^2$ in absolute moving coordinates, by \eqref{rel} applied to the finitely many comparison ratios $1/(2n)$ and $7/n$. In fact the displacement bound is $C_{D,k}a_d^2/n+O(1)$ and $a_h^2\geq c n^{-2/3}a_d^2$. Also $a_h^2\leq C n^{-2/3}a_d^2$. The tube in Proposition~\ref{pairs} at each such piece, using its constant for $C_2=1$, fits within $a_d^2/8$ of its segment by taking $n$ large. The same choice gives disjoint tubes on the junction rows, since at a common endpoint the separation is at least $a_d^2$ for each adjacent parameter $d$. Use the unions of the tubes for the separate restrictions.
 
-For each piece at parameter $d$ require the bound in \eqref{tube} with multiplier $z(l/d)^{1/10}$. The sum of the costs is at most $C_{D,k}z a_l$ by the upper ratio in \eqref{scale}. Summing the exceptional probabilities gives \eqref{parallelprob} after changing constants. Indeed $a_h^{-\nu}\leq C_n d^{-1/24}$ and $1/10>1/24$. Disjointness gives independence.
+For each piece at parameter $d$ require the bound in \eqref{tube} with multiplier $z(l/d)^{1/10}$. The sum of the costs is at most $C_{D,k}z a_l$ by the upper ratio in \eqref{scale}. Summing the exceptional probabilities gives \eqref{parallelprob} after changing constants. Indeed $a_h^{-\nu}\leq C_n d^{-\nu/3}$ and $1/10>\nu/3$. Disjointness gives independence.
 \end{proof}
 
 \begin{figure}[ht]
@@ -33,19 +33,18 @@ For each piece at parameter $d$ require the bound in \eqref{tube} with multiplie
 
 
 \begin{proposition}\label{mesh}
-Fix $D\geq1$. In a window of $D T$ times and $D a_T^2$ consecutive moving spatial units, let $E_T(z)$ be the event that some pair with duration in $[T/D,DT]$ has open score below $-z a_T$. One may restrict to paths in the window enlarged on each spatial side by $C_D a_T^2$. Then
+Fix $D\geq1$. In a window of $D T$ times and $D a_T^2$ consecutive moving spatial units, let $E_T(z)$ be the event that some pair with duration in $[T/D,DT]$ has $\bar K$ below $-z a_T$. One may restrict to paths in the window enlarged on each spatial side by $C_D a_T^2$. Then
 \begin{equation}\label{lowerall}
  \limsup_{T\to\infty}\PP(E_T(z))\leq C_D e^{-c_D z}\qquad(z\geq1)\,.
 \end{equation}
 The estimate is uniform over translates of the window.
 \end{proposition}
 \begin{proof}
-We use the following consequence of \eqref{opentest} at each fixed $b>0$,
+We use the following consequence of \eqref{implied} with $\sigma$ fixed as in Section~\ref{sec:strip},
 \begin{equation}\label{badpairs}
- T a_T^2 S(b a_T)^2=o(1)\,,\qquad
- T a_T^2 S(b a_T r^{-1/10})^2\leq C_b r^{1/2}\quad(r\geq1)\,.
+ T a_T^2 S(a_T l^{-1/10})^5\leq C a_T^{5-5\sigma} l^{\sigma/2}\qquad(l\geq1)\,.
 \end{equation}
-The second bound uses $T\leq a_T^3$ and \eqref{tails}.
+Indeed $T\leq a_T^3$.
 
 \step{Intervals and grids}
 Choose a large fixed minimal length $H$ as specified below. For an arbitrary pair in the test, take the first multiple of $H$ at least $3H$ after the start, and the last multiple at least $3H$ before the end. Between them partition into maximal aligned dyadic intervals of sizes $l=2^j H$, $j\geq0$, with length at most the distance to either end of the interval being partitioned, always admitting size $H$. They cover it since the $H$ intervals do, and distinct maximal intervals are disjoint except at their endpoints. At most a constant number of intervals of each size occur. Indeed a parent of twice the size fails, so the interval is within $4l$ of one end. Adjacent lengths differ by at most two in ratio. If the larger were at least four times the smaller, the parent of the smaller would have distance at least twice the smaller length from both ends by the condition on the larger. The two outer intervals have size $H$.
@@ -57,32 +56,31 @@ At each joining time round the moving coordinate of the full chord to a grid of 
 Indeed the two grids have comparable spacing and a bounded number of second points per first point. The constants here are independent of $H$.
 
 \step{Core intervals}
-Fix $k=128$. At either end of each interval reserve $B$ steps along the line of speed $v$ from its grid point, rounding the new stations to the nearest integer. Apply Lemma~\ref{parallel} on the remainder with these new ends. The displacement constant for the lemma depends only on $D$ and the constants in \eqref{scale}, provided $H\geq4B$. Choose the resulting translations $u_i$ first. Next take $B$ so large that every translated end can be joined to every translated start across the $2B$ steps at a grid point with at least one step of each type, using $v\in(0,1)$. Finally take $H$ sufficiently large for the lemma and for joining either actual endpoint to every translated point on the nearest core interval, again with both step types. Indeed the two outer joins have between $3H$ and $4H+B$ steps and moving displacements bounded by $C_D(a_H^2+1)+2u_k$, which is $o(H)$ as $H\to\infty$.
+Fix $k=128$. At either end of each interval reserve $B$ steps along the line of speed $v$ from its grid point, rounding the new stations to the nearest integer. Apply Lemma~\ref{parallel} on the remainder with these new ends. The displacement constant for the lemma depends only on $D$ and the constants in \eqref{scale}, provided $H\geq4B$. Choose the resulting translations $u_i$ first. Next take $B$ so large that every translated end can be joined to every translated start across the $2B$ steps at a grid point with at least one step of each type, using $v\in(0,1)$. Finally take $H$ sufficiently large for the lemma and for joining every possible first or last paid site on the layer four steps from the corresponding end to every translated point on the nearest core interval, again with both step types. Indeed the two outer joins have between $3H-4$ and $4H+B$ steps and moving displacements bounded by $C_D(a_H^2+1)+2u_k$, which is $o(H)$ as $H\to\infty$.
 
-Require that at least three connections succeed on each core with departure score at least
+Require that at least nine connections succeed on each core with arrival score at least
 \begin{equation*}
  -C_D z(1+T/l)^{1/10} a_l\,.
 \end{equation*}
 Independence in Lemma~\ref{parallel} bounds the failure probability for each test by
 \begin{equation*}
  C_D e^{-c_D z(1+T/l)^{1/10}}+
- C_D\left(l^{-1/24}z^{-1}(1+T/l)^{-1/10}\right)^{64}\,.
+ C_D\left(l^{-\nu/3}z^{-1}(1+T/l)^{-1/10}\right)^{64}\,.
 \end{equation*}
-Multiply by \eqref{gridcount} and sum in $l$. The exponential terms cost $C_D e^{-c'_D z}$. For the powers, $64/10>9/5$ and $64/24>0$, so the sum vanishes as $T\to\infty$, for example by splitting at $\sqrt T$.
+Multiply by \eqref{gridcount} and sum in $l$. The exponential terms cost $C_D e^{-c'_D z}$. For the powers, $64/10>9/5$ and $64\nu/3>0$, so the sum vanishes as $T\to\infty$, for example by splitting at $\sqrt T$.
 
 
 \step{Joining successive pieces}
-At an interior join with smaller adjacent size $l$ use the entire fixed box of possible joining sites, including both faces of the gap. Require at most one reward below $-a_T l^{-1/10}$ there. There are at most $C_D(1+T/l)^{9/5}$ such boxes by \eqref{gridcount}, or more precisely at most $C_D(T/l)(a_T^2/a_l^2)$ since $l\leq DT$. Thus the failure probability for this size is bounded by
+At an interior join with smaller adjacent size $l$ use the entire fixed box of possible joining sites, including both faces of the gap. Require at most four rewards below $-a_T l^{-1/10}$ there. There are at most $C_D(1+T/l)^{9/5}$ such boxes by \eqref{gridcount}, or more precisely at most $C_D(T/l)(a_T^2/a_l^2)$ since $l\leq DT$. Thus the failure probability for this size is bounded by
 \begin{equation*}
- \frac{C_D}{l a_l^2}\,T a_T^2 S(a_T l^{-1/10})^2\,.
+ \frac{C_D}{l a_l^2}\,T a_T^2 S(a_T l^{-1/10})^5\,.
 \end{equation*}
-For each fixed $l$ it tends to zero and the bounds sum by \eqref{badpairs}. At the two actual endpoints use boxes of fixed radius $C_D H$ about every possible site with threshold $-a_T$. There are at most $C_D T a_T^2$ boxes. Once again failure has probability $o(1)$.
+These bounds sum to $o(1)$ by \eqref{badpairs}, since $a_l^2\geq l^{2/3}$ and $\sigma/2<3/5$. At the two actual endpoints use boxes of fixed radius $C_D H$ about every possible site with threshold $-a_T$. There are at most $C_D T a_T^2$ boxes. Once again failure has probability $o(1)$.
 
-Now choose a successful connection on each core avoiding a bad site on its two faces. At each face only one choice can be lost by the disjointness of the translated points. For each joining interval use one of the two paths taking all steps of one type before the other. These paths have disjoint interiors since both step types occur. Hence one avoids the possibly bad site in the interior. The two original endpoints need no reward test, as they are omitted. Count departing rewards exactly once on the core and the joining paths, dropping the very first reward. Multiplication of the restricted partition functions or concatenation of the paths gives a lower bound. The total loss is at most
+Use the path taking all horizontal steps and then all vertical steps in each gap. A bad site can exclude at most one possible start of the gap on its horizontal line and one possible end on its vertical line, since each face is a time layer. Thus on each core we can choose a successful connection with an initial site allowed by the preceding gap and a terminal site allowed by the next. At most eight choices are lost. At the two outside gaps choose the first and last paid site, respectively, among the five candidates on the corresponding layer. At most four are excluded. This joins the chosen connections by paths paying no bad rewards in the gaps. Count arrivals exactly once on the interior pieces and joins, pay the first chosen site as well, and append or prepend unpriced steps to reach the actual endpoints. Multiplication of the restricted partition functions or concatenation of the paths gives a lower bound. The total loss is at most
 \begin{equation*}
  C_D\left(a_T+\sum_{l} \left(z(1+T/l)^{1/10}a_l+a_T l^{-1/10}+1\right)\right)
  \leq C'_D z a_T
 \end{equation*}
 by \eqref{scale}, since the number of pieces of each size on one path is bounded. All paths lie in the prescribed enlargement by the construction and \eqref{scale}. This proves \eqref{lowerall} after changing constants.
 \end{proof}
-

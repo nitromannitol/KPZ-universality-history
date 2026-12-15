@@ -4,15 +4,15 @@ Write $[s,i]=(i,s-i)$ for a site in $\Z^2$. A step increases time $s$ by one and
  \agg_j b_j=\max_j b_j\qquad\text{or}\qquad
  \agg_j b_j=\log\sum_j e^{b_j}\,.
 \end{equation*}
-Both give $-\infty$ on the empty list. The second operation gives the positive-temperature polymer, with the inverse temperature absorbed into the rewards. Let $G(U,V)$ be $\agg$ applied to the sums of the rewards over paths from $U$ to $V$, counting departures. The \textbf{open score} $G^\circ(U,V)$ omits both endpoints.
+Both give $-\infty$ on the empty list. The second operation gives the positive-temperature polymer, with the inverse temperature absorbed into the rewards. Let $G(U,V)$ be $\agg$ applied to the sums of the rewards over paths from $U$ to $V$, counting arrivals. More generally, for nonnegative integers $i_0,i_1$ the score $G^{i_0,i_1}$ from time $s$ to time $t$ pays the sites on layers $s+i_0$ through $t-i_1$ inclusive. Use an empty sum if there are no paid layers. Thus $G=G^{1,0}$, and the \textbf{open score} $G^\circ=G^{1,1}$ omits both endpoints. Let $\bar G=G^{4,4}$. We will compare all conventions to this last one, for which there are five possible first and last paid sites, even with the two outer endpoints fixed.
 
 For $h\geq1$ integral put $G_h(j)=G([0,0],[h,j])$ and define the pressure by
 \begin{equation}\label{press}
  P(l)=\sup_{h\geq1}\frac1h\E\agg_j\{G_h(j)+lj\}\qquad(l\in\R)\,.
 \end{equation}
-We assume, as $u\to\infty$, that
+Put $S(u)=\PP(\eta<-u)$. Assume
 \begin{equation}\label{tails}
- \PP(\eta>u)=o(u^{-5})\,,\qquad S(u):=\PP(\eta<-u)=O(u^{-5/2})\,.
+ \E|\eta|<\infty\,,\qquad \PP(\eta>u)=o(u^{-5})\quad(u\to\infty)\,.
 \end{equation}
 Fix a slope $m$ and $v\in(0,1)$ such that
 \begin{equation}\label{contact}
@@ -25,12 +25,12 @@ Use the following centering and finite scales, putting $U=[s,i]$, $V=[t,j]$,
  b_h=\min_{0\leq j\leq h}\E\negp{K_h(j)}\,,\nonumber\\
  a_T&=T^{1/3}+\max_{1\leq h\leq T}b_h\,,\qquad T=1,2,\ldots\,.\label{height}
 \end{align}
-Here $x_-=\max(-x,0)$. Put $K^\circ$ for $K$ with $G^\circ$ in place of $G$.
+Here $x_-=\max(-x,0)$. Use $K^{i_0,i_1}$, $K^\circ$ and $\bar K$ for the same centering with the corresponding score.
 
 \subsection{The row}
-Take a random potential $H$ up to a common additive constant, with stationary differences on the lattice. Differences on each row $t$ are independent of the rewards at times less than $t$. Assume
+Take a random potential $H$ up to a common additive constant, with stationary differences on the lattice. Differences on each row $t$ are independent of the rewards at times up to and including $t$. Assume
 \begin{align}
- H_s(i)&=\eta_{[s,i]}+\agg\big(H_{s+1}(i),H_{s+1}(i+1)\big)\,,\label{rec}\\
+ H_s(i)&=\agg_{j=i,i+1}\{\eta_{[s+1,j]}+H_{s+1}(j)\}\,,\label{rec}\\
  \E[H_s(i)-H_t(j)]&=(t-s)P(m)-m(j-i)\,.\nonumber
 \end{align}
 For $r>0$ use linear interpolation to define the reflected row
@@ -42,6 +42,12 @@ For some $p>2$ require
  \sup_{k\in\N,\,k\geq1}\E|X_k(1)|^p<\infty\,,\qquad
  \liminf_{k\to\infty}\E |X_k(1)|>0\,.
 \end{equation}
+The first moment in \eqref{tails} already follows from these row conditions. In fact
+\begin{equation}\label{implied}
+ S(u)\leq C u^{-p/2}\qquad(u\geq1)\,.
+\end{equation}
+To see this, require the differences of $H_1$ on stations zero to two to be bounded in absolute value by a fixed large constant, and the reward at $[1,2]$ to be bounded below by a fixed constant. These events have joint probability bounded below and are independent of the first two rewards on that row. If those two rewards are both below $-u$, then $H_0(2)-H_0(0)\geq u-C$ by \eqref{rec}. Use \eqref{moment} and Markov's inequality.
+
 Use one of the two following tests.
 \begin{enumerate}
  \item[\textbf{I.}] Every limit of $X_r$ as $r\to\infty$ is a two-sided Brownian motion with deterministic variance rate. The rate may depend on the subsequence. Also either $\liminf_T b_T^*/T^{1/3}>0$, where $b_T^*=\max_{h\leq T}b_h$, or
@@ -73,36 +79,43 @@ The pressure and row determine the following deterministic units,
  R_T&=2B_T^2/D_T\,,\qquad
  h_T=a_T B_T\,,\quad w_T=a_T^2 R_T\,.\label{units}
 \end{align}
-If a quantity is undefined or nonpositive at a finite index then use one for it. Give $[s,i]$ coordinates $((i-vs)/w_T,s/T)$ and use the analogous coordinates for $V$. Write $L_T^\circ$ for $K^\circ(U,V)/h_T$ in these variables on $\D=\{(x,s,y,t)\in\R^4:s<t\}$. Interpolate first on each spatial grid and then in each time, assigning zero for infeasible corners. We use $\DL$ in the normalization of \citet[Definition 10.1 and Theorem 10.9]{DOV}.
+If a quantity is undefined or nonpositive at a finite index then use one for it. Give $[s,i]$ coordinates $((i-vs)/w_T,s/T)$ and use the analogous coordinates for $V$. Write $L_T^{i_0,i_1}$ for $K^{i_0,i_1}(U,V)/h_T$ and $\bar L_T$ for $\bar K(U,V)/h_T$ in these variables on $\D=\{(x,s,y,t)\in\R^4:s<t\}$. Interpolate first on each spatial grid and then in each time, assigning zero for infeasible corners. Put $M_T=T a_T^2$ and $j=1+\min(i_0,i_1)$. For a finite list of points, evaluation may be at deterministic arguments approaching the listed ones. We use $\DL$ in the normalization of \citet[Definition 10.1 and Theorem 10.9]{DOV}.
 
 \begin{theorem}\label{row}
-Assume \eqref{tails}, \eqref{contact}, the row hypotheses \eqref{rec} and \eqref{moment} with their accompanying conditions, and \textbf{I} or \textbf{II}. Then $a_T^2=o(T)$. Tightness of $K^\circ/a_T$ in time units $T$ and moving space units $a_T^2$ is equivalent to
-\begin{equation}\label{opentest}
-  T a_T^2 S(\eps a_T)^2\longrightarrow0\qquad(\eps>0)\,.
-\end{equation}
-Under \eqref{opentest} the unmodified $D_T,Q_T$ are bounded above and bounded away from zero for large $T$. For each $u>0$,
+Assume \eqref{tails}, \eqref{contact}, the row hypotheses \eqref{rec} and \eqref{moment} with their accompanying conditions, and \textbf{I} or \textbf{II}. Then $a_T^2=o(T)$ and the unmodified $D_T,Q_T$ are bounded above and bounded away from zero for large $T$. For each $u>0$,
 \begin{equation}\label{ratios}
  \frac{h_{\lfloor uT\rfloor}}{h_T}\longrightarrow u^{1/3}\,,\qquad
  \frac{w_{\lfloor uT\rfloor}}{w_T}\longrightarrow u^{2/3}\,.
 \end{equation}
 Jointly in $C(\D)\times C(\R)$,
 \begin{equation}\label{joint}
- \left(L_T^\circ,\, B_T^{-1}X_{a_T^2}(R_T\cdot)\right)\tod(\DL,B)\,,
+ \left(\bar L_T,\, B_T^{-1}X_{a_T^2}(R_T\cdot)\right)\tod(\DL,B)\,,
 \end{equation}
-where the row is sampled independently of the field and $B$ is an independent two-sided Brownian motion of variance rate two. All choices of counting the two endpoints have the same joint limit on each fixed finite set of pairs of time layers in the rescaled coordinates, locally uniformly in both spatial variables. For each choice counting at least one endpoint, tightness and convergence on $C(\D)$ are both equivalent to
-\begin{equation}\label{closedtest}
-  T a_T^2 S(\eps a_T)\longrightarrow0\qquad(\eps>0)\,.
-\end{equation}
+where the row is sampled independently of the field and $B$ is an independent two-sided Brownian motion of variance rate two. 
+For every fixed $i_0,i_1$ the fields $L_T^{i_0,i_1}$ converge in law to this same landscape on finite lists of arguments and in local convergence in measure. For the topologies in the table, tightness is equivalent to convergence in law to $\DL$ and to the given test for every $\eps>0$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Topology & Test as $T\to\infty$\\
+\midrule
+Locally uniform on $\D$ & $M_T S(\eps a_T)^j\to0$\\
+Locally uniform on a fixed time pair & $a_T^2 S(\eps a_T)^j\to0$\\
+Local $L^r$ on $\D$, $1\leq r<\infty$ & $M_T S(\eps a_T M_T^{1/r})^j\to0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second line concerns the two spatial variables at fixed times $s<t$. All asserted convergences hold jointly for finitely many choices on the same rewards, with an independent copy of the row.
+
 If $q(b)\sim Q b^2/2$ as $b\to0$ and $\E X_r(1)^2\to D$ as $r\to\infty$, where $0<Q,D<\infty$, one can use
 \begin{equation}\label{fixed}
  h_T=B_* T^{1/3}\,,\qquad w_T=\frac{2 B_*^2}{D} T^{2/3}\,,\qquad B_*=(D^2 Q/2)^{1/3}
 \end{equation}
-in the field limit. In this case \eqref{opentest} says $S(u)=o(u^{-5/2})$ and \eqref{closedtest} says $S(u)=o(u^{-5})$.
+in all the field limits. In this case the three tests read $S(u)=o(u^{-\alpha})$ with $\alpha=5/j$, $2/j$, $5r/(j(5+r))$, respectively.
 \end{theorem}
 
 \noindent\proved This status applies to the theorem as an implication and to each assertion and step of its proof. A model application requires verification of the inputs.
 
-The proof uses the strip and median arguments of \citet[Section with label \texttt{pc:scale}]{U}. We give the details needed for the asymmetric tails. Our estimate for restoring a lower cutoff uses two ways to exchange axial steps and a cost for long straight runs. This permits $\PP(\eta<-u)$ of order $u^{-5/2}$ in the estimates at fixed endpoints. The open convention and its use at a time cut follow \citet[Section 347]{Z}. We check the hypotheses of the planar invariance principle \citep[Theorem 1.1]{CLT}.
+The proof uses the strip and median arguments of \citet[Section with label \texttt{pc:scale}]{U}. We give the details needed for the asymmetric tails. Our estimate for restoring a lower cutoff uses several disjoint replacements of a short piece of path and a cost for long straight runs. This permits a tail bound of any power strictly greater than one for negative rewards. The two usual cases have $j=2$ for the open convention and $j=1$ for each convention counting at least one end. The open convention and its use at a time cut follow \citet[Section 347]{Z}. We check the hypotheses of the planar invariance principle \citep[Theorem 1.1]{CLT}.
 
 Under \textbf{I} we first compute the curvature of the mean score from a tilted Brownian input, before proving tightness of the score field. Splitting a slab then determines ratios of finite scales and produces two trials on opposite sides of the prescribed velocity. Under \textbf{II} we get these trials directly from the pressure. For continuity, a path of nearly optimal score must have a short prefix where the squared displacement divided by the duration is small. Otherwise summing the costs on disjoint intervals contradicts the lower bound for the whole path. Only comparison with constant multiples of this quadratic cost is needed.
 

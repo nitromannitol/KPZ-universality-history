@@ -7,7 +7,7 @@ Continue on a subsequence in \eqref{cluster}. Put $a=a_T$, $w=a^2$ and $\lambda=
 locally uniformly. We use both the field limit at fixed durations and the upper bound for arbitrary lengths in Lemma~\ref{repeat}.
 
 \step{Lower bound}
-For each integer $n\geq1$ test \eqref{press} at length $nT$ with displacement nearest to $v nT+n w x$. The scores divided by $a$ have uniformly integrable negative parts, by Proposition~\ref{pairs} at $nT$ and \eqref{rel} with $n,x$ fixed. Adding a single endpoint has negligible mean cost. By \eqref{cluster},
+For each integer $n\geq1$ test \eqref{press} at length $nT$ with displacement nearest to $v nT+n w x$. The scores divided by $a$ have uniformly integrable negative parts, by Proposition~\ref{pairs} at $nT$ and \eqref{rel} with $n,x$ fixed. At this prescribed pair changing the finitely many paid layers has negligible mean cost. All possible sites within each of those layers are in a fixed-size cone from an endpoint. By \eqref{cluster},
 \begin{equation*}
  \liminf_T (T/a)q(z/a)
  \geq z x-\lambda x^2+B n^{-2/3}\E \DL(0,0,0,1)\,.
@@ -25,7 +25,7 @@ Use the ceiling of Lemma~\ref{largepen} for $D_1=4(1+|z|)$, with $N=n$, $l=2n$. 
 \end{equation}
 for a fixed $A=A(z)$, all fixed $n$ and sufficiently large $T$. Here $V$ includes the larger diameter payment of that lemma. Thus for every fixed $\Theta>0$, $e^{\Theta Y/n}$ is uniformly integrable in the successive limits $T\to\infty$ then $n\to\infty$, by taking $n$ sufficiently large depending on $\Theta$. The part of the aggregation from paths of diameter above $A' n w$ has value in units $a$ at most $V-2 A'n$. Choose $A'>A+1$, independently of $d$ and $\Theta$.
 
-For the remaining paths discard the ceiling in the upper bound. Removing the departure reward loses at most the maximum positive reward on the starting cell, $o_{\PP}(a)$ for each $n$. The diameter term costs at most $d A'n$ after scaling. The upper bound apart from this term, using \eqref{cluster}, converges or is bounded above in the limit by the supremum of
+For the remaining paths discard the ceiling in the upper bound. Changing from arrivals to $\bar K$ in the upper bound costs at most a constant times the largest positive reward on a fixed enlarged box, $o_{\PP}(a)$ for each $n$ by \eqref{sites}. The diameter term costs at most $d A'n$ after scaling. After translating the initial cell to the origin, use the supremum of the interpolated field on the enlarged compact set below as an upper bound, excluding this term and the vanishing error. By \eqref{cluster} this supremum with the tilt converges to that of
 \begin{equation*}
  B\DL(x/R,0,y/R,n)+z(y-x)
 \end{equation*}
@@ -44,12 +44,7 @@ For fixed $n$ use Lemma~\ref{repeat} on these slabs with height $a$, width $w'=\
 \end{equation*}
 Send $\Theta$ to infinity then $d$ to zero. This proves pointwise convergence in \eqref{qh}. Convexity gives uniform convergence on compact intervals by bounding secants there using two fixed exterior points.
 
-\subsection{Concluding the proof of Theorem~\ref{row}}
+\subsection{The units in Theorem~\ref{row}}
 Equation \eqref{qh} gives $Q_T\to1/(2\lambda)=R^2/(2B)$. Hence \eqref{units} gives $B_T\to B$ and $R_T\to R$. This proves \eqref{joint} on the full sequence and the bounds on $D_T,Q_T$ by subsequence selection. For $T'=\lfloor uT\rfloor$ pass to a further subsequence on which $a_{T'}/a_T\to r\in(0,\infty)$, possible by \eqref{rel}. Brownian scaling in \eqref{cluster} and uniform integrability of squared increments give $D_{T'}/D_T\to1$. By \eqref{qh} applied at $z=a_T/a_{T'}$ we have $Q_{T'}/Q_T\to u/r^3$. Substitution in \eqref{units} gives \eqref{ratios}, independently of the subsequence.
 
-On finitely many time slices, even including the layers used in interpolation, a spatial compact contains only $O(a_T^2)$ sites per slice. Their maximum absolute reward divided by $a_T$ tends to zero in probability by \eqref{tails}. This proves the joint convergence there for all endpoint choices. For whole compact boxes \eqref{closedtest} similarly suffices.
-
-For necessity of \eqref{opentest}, even before assuming it, use the exact recursion at the first step for open scores at times separated by at least two steps. If both successors have rewards below $-\eps a_T$, the initial value before scaling is at most the larger of their open scores minus $\eps a_T+O(1)$, with a bounded centering and aggregation error. Tightness excludes such an event anywhere in a fixed compact set of starts with a common distant end, since neighboring argument differences vanish in probability. In a positive-area box there are at least $cT a_T^2$ disjoint successor pairs for large $T$, and the events are independent with probability $S(\eps a_T)^2$. The chance of none tends to one only under \eqref{opentest}. For a counted start below $-\eps a_T$ use its first step in the counted recursion. Its value is again at most the larger successor value minus $\eps a_T$ up to a bounded term, independently of the terminal convention. Use the reversed recursion for a counted end. Counting distinct sites proves \eqref{closedtest}. These arguments use $a_T^2=o(T)$ from \eqref{scale} to ensure feasibility of the tested pairs.
-
-Finally under the two scalar limits in the statement, $Q_T\sim Q T/a_T^3$, giving \eqref{fixed} under \eqref{opentest}. Even without that condition the row limits in \textbf{I} give \eqref{prediction} by uniform integrability, so \textbf{II} holds under the two scalar limits. Hence $a_T\asymp T^{1/3}$ by Proposition~\ref{squares}. The two tail tests take the stated form by monotonicity of $S$ and comparison with integer cubes. This completes the proof.
-
+If the two scalar limits in the statement hold, $Q_T\sim QT/a_T^3$ gives \eqref{fixed}. In this case $a_T\asymp T^{1/3}$ since $Q_T$ is bounded above and bounded away from zero. The asserted powers in the tests follow by monotonicity of $S$ and comparison on consecutive integer values of $T$, since each argument of $S$ is comparable to the corresponding fixed power of $T$.
