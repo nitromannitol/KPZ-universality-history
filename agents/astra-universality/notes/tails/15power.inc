@@ -12,15 +12,28 @@ Assume $v\in(0,1)$ and, for a maximum, $f(v)<\operatorname{ess\,sup}\eta$. Call 
  s_T&\geq c T^\beta\quad\text{for large }T,\quad \beta>1/(q_+-2)\,,\label{powertest}\\
  q(b)+q(-b)&\geq c b^r\quad\text{for small }b>0,\quad 1\leq r<q_+-3\,.\label{qtest}
 \end{align}
-Each test requires some such exponent and $c>0$.
+We also use tests on one observation at each dyadic duration $h$. Write $F_h=G_h(\lfloor hv\rfloor)$. Take $i_h$ maximizing $\E G_h(i)+mi$ and let $Z_h=G_h(i_h)+mi_h$, $M_h=\E Z_h$. Consider the three separate tests
+\begin{align}
+ \E\pos{F_h-hf(v)}&\geq c h^\beta\,,\label{atv}\\
+ \E|Z_h-M_h|&\geq c h^\beta\,,\label{dfin}\\
+ M_{2h}-2M_h&\geq c h^\beta\,,\label{jfin}
+\end{align}
+for all large dyadic $h$, with $\beta>1/(q_+-2)$. Each test requires some such exponent and $c>0$. The last two use only the tilt and finite scores. The first of the three uses only the shape value at the prescribed velocity and the scores to its rounded stations.
 
 \begin{theorem}\label{both}
-For either choice of operation, under \eqref{powlaw} the two tests are equivalent at each admissible $v$ and supporting slope. When they hold the supporting slope and contact are unique, and the conclusions of Theorem~\ref{rate} apply, with the joint field and stationary surface of Theorem~\ref{row} and Corollary~\ref{surface}. In particular all the fixed conventions converge locally uniformly with the same fixed multipliers. This holds at Lebesgue almost every admissible velocity. It holds at every admissible velocity if $\E(\eta_+)^\alpha<\infty$ for all $0<\alpha<6$ and $\E(\eta_-)^{q_-}<\infty$ for some $q_->5$.
+For either choice of operation, under \eqref{powlaw} the five tests \eqref{powertest}--\eqref{jfin} are equivalent at each admissible $v$ and supporting slope. They are also equivalent to convergence of $(F_h-h f(v))/h^{1/3}$ in law to a positive constant times $\DL(0,0,0,1)$ along dyadic $h$. When they hold the supporting slope and contact are unique, and the conclusions of Theorem~\ref{rate} apply, with the joint field and stationary surface of Theorem~\ref{row} and Corollary~\ref{surface}. In particular all the fixed conventions converge locally uniformly with the same fixed multipliers. This holds at Lebesgue almost every admissible velocity, with exceptional set of Hausdorff dimension at most $1/(q_+-4)$. There exists an absolute $q_*\in(5,6)$ such that it holds at every admissible velocity if $q_+>q_*$. This includes the case of $\E(\eta_+)^\alpha<\infty$ for all $0<\alpha<6$ and $\E(\eta_-)^{q_-}<\infty$ for some $q_->5$.
 \end{theorem}
 
-For the kernels this is the implication from the growth test of Theorems \texttt{tails:single} and \texttt{tails:lowerheavy} of \citet{U}. Our verification uses their estimates through the spatial Brownian limit, then Theorem~\ref{row}, then their quantitative estimates for changing one site, and finally Lemma~\ref{hrow} and Theorem~\ref{rate}. The field in intrinsic units is identified by the same planar invariance principle \citep[Theorem 1.1]{CLT} as in the other applications. The project estimates are mathematical inputs from research manuscripts.
+For the implication from the height test to the kernel limit see \citet{U}, Theorems \texttt{tails:single} and \texttt{tails:lowerheavy}. Their finite tests on $Z_h$ are in \texttt{tails:finitegrowth} and \texttt{tails:single}. Here even the one-point limit along dyadic times implies the full field limit. The test \eqref{atv} only needs a growing mean of the positive part. Our verification uses their estimates through the spatial Brownian limit, then Theorem~\ref{row}, then their quantitative estimates for changing one site, and finally Lemma~\ref{hrow} and Theorem~\ref{rate}. The field in intrinsic units is identified by the same planar invariance principle \citep[Theorem 1.1]{CLT} as in the other applications. The project estimates are mathematical inputs from research manuscripts.
 
 \subsection{A lower test and the spatial row}
+First, each of \eqref{atv}--\eqref{jfin} implies \eqref{powertest}. Indeed \eqref{free} gives
+\begin{equation*}
+ \E\pos{F_h-h f(v)}\leq b_h+|m|\,,
+ \qquad 0\leq hP(m)-M_h\leq b_h\,.
+\end{equation*}
+Hence $\E|Z_h-M_h|\leq 2(\E\pos{U_h}+b_h)\leq4b_h$ and $M_{2h}-2M_h\leq2b_h$. Use the preceding dyadic time for a general $T$. Also the one-point limit in the theorem implies \eqref{atv} with exponent $1/3$, since $\DL(0,0,0,1)$ has the GUE Tracy--Widom law \citep[Definitions 1.2 and 10.1 and Theorem 2.3]{DOV}, with unbounded right support \citep[Theorems 1.1 and 1.3 with $\beta=2$]{RRV}. No convergence of moments is needed for this implication.
+
 In \texttt{tails:pressure} the pressure and velocity conventions agree with \eqref{shape}. That proposition gives \eqref{powertest} from \eqref{qtest} when both tails have exponent $q_+$. For the separate exponents use the first paragraph of the proof of \texttt{tails:lowerheavy}. In this use of the proposition the upper bound on the pressure change is obtained by restoring the ceiling in the repeated slab argument. The floor in the trial contributes at most $C T A^{1-q_-}=o(A)$ for $A\geq c T^{1/4}$. The pressure upper estimate at $b=c A/W$ and the width bound $W\leq C A^2$ force $A^{1+r}\geq c'T$, whenever $T A^{2-q_+}=o(1)$. In particular take $A=s_T+T^\beta$ with
 \begin{equation*}
  1/(q_+-2)<\beta<1/(1+r)\,.
@@ -99,6 +112,15 @@ These inputs precede the use of the field law to determine ratios in that proof.
 \end{equation*}
 with $c>0$ independent of $n$. Fix $1/(q_--2)<\beta'<1/3$ and take $n$ large with $c n^{1/3}>n^{\beta'}$. Iteration for all sufficiently large $T$ gives $s_T\geq c' T^{\beta'}$. Thus \eqref{sympower} holds with $\rho=q_-$, proving the remaining case.
 
-Finally the almost-everywhere assertion follows from Proposition \texttt{tails:pressure} with the smaller tail exponent, which gives $s_T\geq c_v T^{1/3}$ at Lebesgue almost every admissible velocity. For the last assertion of the theorem, Theorem \texttt{tails:volume} gives $s_T\geq c T^{1/4+\delta}$ for some $\delta>0$ at each such velocity. Its hypotheses on the two tails are a positive tail of order strictly above two and a negative tail $o(u^{-4})$. Now take $q_+$ sufficiently close to six for \eqref{powertest}. The velocity in this argument is fixed before taking the limit.
+In either case the field limit gives the stated one-point convergence. To see also \eqref{dfin} and \eqref{jfin}, use \eqref{charge} at duration $h$. Since $\E K_h(i_h)\geq-b_h$ and $b_h\leq a_h\asymp h^{1/3}$, all these maximizing columns have displacement $O(w_h)$ about $vh$. At any such columns with limiting scaled displacement $x$ the limiting mean of the centered score in height units is $\mu-x^2$ with $\mu=\E\DL(0,0,0,1)<0$, by Proposition~\ref{pairs} and the strict comparison proving $d_*>0$ in Section~\ref{sec:units}. Comparison with $\lfloor vh\rfloor$ forces $x=0$. Thus
+\begin{align*}
+ M_h&=hP(m)+\mu B_* h^{1/3}+o(h^{1/3})\,,\\
+ \E|Z_h-M_h|&\sim B_* h^{1/3}\E|\DL(0,0,0,1)-\mu|\,.
+\end{align*}
+This proves both tests since $(2^{1/3}-2)\mu>0$.
+
+For the exceptional set use the argument of \texttt{tails:pressure}. On compact interior intervals the measure $\lambda=-f''$ is locally finite. For $1/(q_+-4)<s\leq1$ we have $\lambda((v-h,v+h))\leq C_v h^s$ for all small $h$ outside a set of zero $s$-dimensional Hausdorff measure. Indeed for each $L>0$ cover the exceptions by arbitrarily short such intervals of mass at least $L h^s$, staying inside a slightly larger compact interval. Select disjoint intervals in descending dyadic classes of radii, taking a maximal disjoint family at each stage from the intervals still disjoint from earlier choices. Fivefold enlargements cover the exceptions. Thus the Hausdorff measure is bounded by $10^s$ times the mass on the larger compact divided by $L$, proving the assertion. At the remaining points $\Psi(v\pm h)\leq C_v h^{1+s}$ by integrating the slope change. Test $v\pm h$ at the two tilts $m\pm b$ with $h=c_v b^{1/s}$ and $c_v>0$ sufficiently small. Then \eqref{qtest} holds with $r=1+1/s$. Taking $s=1$ gives the almost-everywhere assertion, and letting $s$ decrease to $1/(q_+-4)$ gives the dimension bound.
+
+For the last assertion of the theorem use \texttt{tails:volume}, including the paragraph \emph{A common exponent} in the later revision \citep{ZU}. Since $\PP(|\eta|>u)=O(u^{-5})$, it gives $s_T\geq c T^{1/4+\delta}$ for an absolute $\delta>0$. Decrease $\delta$ below $1/12$ and take $q_*=2+1/(1/4+\delta)$. Then $q_+>q_*$ gives \eqref{powertest}. The velocity in this argument is fixed before taking the limit.
 \end{proof}
 

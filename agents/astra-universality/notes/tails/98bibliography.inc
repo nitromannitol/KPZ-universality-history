@@ -18,9 +18,16 @@ Planar growth project. \emph{Checking an invariance principle for planar growth}
 \bibitem[Planar growth project(2026c)]{U}
 Planar growth project. \emph{Random growth and the directed landscape}.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/d0358b0c4c091b33aeb784e216ad4eba093c1f23/unified/kpz-unified-proof.tex}{Research manuscript, revision d0358b0}, 2026. References by source label refer to this revision.
-\bibitem[Planar growth project(2026d)]{Z}
+\bibitem[Planar growth project(2026d)]{ZU}
+Planar growth project. \emph{Random growth and the directed landscape}.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/a16c4c65a0e192b743a37dc8e7fa69023d497da0/unified/kpz-unified-proof.tex}{Research manuscript, revision a16c4c6}, 2026. Used for the common exponent in the proof of \texttt{tails:volume}.
+\bibitem[Planar growth project(2026e)]{Z}
 Planar growth project. \emph{Planar last passage with general weights}.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/6a8c0bb40391e73800d5ace23284aff8d1391676/work/zongrui/General\%20LPP\%20last\%20checkpoint.pdf}{Research manuscript, revision 6a8c0bb}, 2026.
+\bibitem[Ram\'irez et al.(2009)]{RRV}
+J.~A.~Ram\'irez, B.~Rider and B.~Vir\'ag.
+\emph{Beta ensembles, stochastic Airy spectrum, and a diffusion}.
+\href{https://arxiv.org/abs/math/0607331v4}{arXiv:math/0607331v4}, 2009.
 \bibitem[Villani(2008)]{Vill}
 C.~Villani. \emph{Optimal transport, old and new}.
 \href{https://elenaher.dinauz.org/B07D.StFlour.pdf}{Version of 13 June 2008}.
