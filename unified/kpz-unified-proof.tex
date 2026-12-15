@@ -40141,10 +40141,11 @@ with no sampling losses other than the price slack $2b$.
 At an earlier mark $h,b,u$ take $z\in[z_0-2b,z_0-b]$.
 Consider the following test, with constants independent
 of the two marks. In the original product find an interval
-of length $3h$ and two left stations on its ends through
-which the left terminal can be reached staying left
-at loss at most $C b$. Require the old open score between
-them to be at most $C b$. At $c h$ or more middle-third
+of length between $3h$ and $C h$ and two left stations on
+its ends through which the left terminal can be reached
+staying left at loss at most $C b$. The trial may be
+restricted, factoring at the two stations. Require its old
+middle open score to be at most $C b$. At $c h$ or more middle-third
 times $t$, require that, conditionally on the original
 field, the changed product joins the two translated
 stations through the inserted station $(t,x_t)$ with open score at least $-C b$
@@ -40188,9 +40189,786 @@ More precisely one tests all such endpoints and middle sites
 simultaneously at each fixed middle time. Use charged
 tightness in the old field and the ordinary links in the
 changed product, then Markov over times and conditional
-errors. This alone does not give the hypothesis of
-Corollary~\ref{tails:flatpass}. The interval near a split,
-the box and the premium can all depend on the original field.
+errors.
+
+\paragraph{Ruling out the positive alternative.}
+We use the idea of counting increases of a restricted offer
+at the first successful scale from Yang's LPP argument.
+For the position estimate we will need two large rewards in
+one box. The strict inequality $\tau-w>1$ leaves enough
+room to count boxes in space as well as time in this part
+of the argument.
+
+\begin{theorem}\label{tails:quietonly}
+The stationary sample of Proposition~\ref{tails:pressureflags}
+has vanishing tail coordinates almost surely.
+\end{theorem}
+
+\begin{proof}
+Otherwise work in the positive case, where
+$w\ge2$ by Theorem~\ref{tails:clock}. Put $p=\tau+w$ locally.
+The two strict inequalities used below are
+\begin{equation}\label{tails:doublemargin}
+           p>\tau+1,\qquad 2(p-2)>p+1 .
+\end{equation}
+Use the thinning before \eqref{tails:clockangle}. Neither
+that estimate nor the upper and lower link estimates in the
+cut test use $w<2$. For a list of retained marks in increasing
+order write
+\[
+ (f_i,b_i,u_i),\quad a_i=\log_2(b_i/b_0),\quad
+ h_i=L f_i ,
+\]
+where $L$ is a large fixed dyadic integer. Base two logs
+are used throughout. In the lattice limit, uniformly from
+each mark, duration and width ratios have log errors
+$\epsilon |a_i-a_k|+C_\epsilon$ about slopes $\tau,w$
+per unit log height. Also
+\begin{equation}\label{tails:localpower}
+ f_i u_i F_+(Y b_i)\le C_\epsilon Y^{-p}2^{\epsilon|\log_2 Y|}
+\end{equation}
+for any fixed $Y>0$ by bracketing on either side. Use
+dyadic bounds with slack also at discontinuities. All
+counts at fixed ratios take the lattice limit first.
+
+Separate the marks by a sufficiently large fixed log spacing
+so the successive time and width ratios exceed a large
+constant times $(b_{i+1}/b_i)^{1+c}$ for some $c>0$,
+also between nonsuccessive marks. One can retain a stationary
+positive frequency subset, for example by keeping local
+minima of independent continuous labels in a fixed index
+radius and using the past power. We may take starts of
+positive frequency such that in every log range $[0,T]$
+from the start the part in gaps longer than $H$ has length
+at most $\epsilon T+C_H$, for fixed sufficiently large $H$.
+Indeed apply the ergodic theorem to indices in long gaps,
+whose frequency tends to zero, use bounded height increments,
+and bound the initial error by exhaustion. Include partial
+end gaps. The intermediate marks used from these starts need
+not themselves be starts. Take all slope and counting losses
+small compared with \eqref{tails:doublemargin}.
+
+\emph{Counting projected events.}
+Keep the flat data of Proposition~\ref{tails:flatbudget}. Write
+$Q_L=H_0,\ Q_R=H_k+z$ and include the premium in every right
+continuation. At a cut $j$ let $U_i$ be the prefix score through
+station $i$ and $L_i,R_i$ the two continuation scores omitting
+its reward. Put
+\[
+ Z_j=\log\sum_i e^{U_i}(e^{R_i}-e^{L_i})_+
+\]
+for polymers, and take the maximum of $U_i+R_i$ over right
+stations for maxima, allowing $-\infty$. Then $Z_j$ is
+nondecreasing in time and at most $Q_R$. Indeed positive
+part is subadditive, so one can advance a row and keep just
+right children. In particular $Z_j$ is bounded above by the
+score to the right restricted to paths staying right from
+$j$ through any specified later cut.
+
+\begin{lemma}\label{tails:projection}
+Use an earlier retained mark $f,b,u$ as after
+\eqref{tails:clocktail}, and $h=Lf$ with $L\ge1$ fixed.
+At a deterministic center time $t_0$ use relative times
+$[-4h,4h]$ inside the array, cuts $a=-h,e=h,s=2h$ and
+moving coordinate $y=i-x_{4h}-v(j-4h)$. Fix $D\ge2$.
+There are fixed $C>B>10D$ and tests supported on
+\[
+ |j|\le4h,\quad |y|\le Cu,\qquad
+             |j|\ge h/8\ \text{or}\ |y|>Bu/2 ,
+\]
+with failure probability as small as prescribed given the
+strict future of $4h$, at any fixed price. Only test thresholds
+need depend on the accuracy.
+
+Require these tests, $|z-z_0|\le2b$, and $|y|\le Du$ at
+the boundary $x_e$. Require trials to both terminals losing
+at most $3b$ each, through a common station $P$ at $-4h$,
+respective stations $T_L,T_R$ at $4h$, and on the right
+through a right station $T_*$ at $s$, all within $Du$.
+The two intervening scores from $P$ to $T_i$ in the trials
+are at most $C_0 b$ for any fixed $C_0$. For polymers use
+restrictions factoring at the specified stations.
+
+Let the exterior contain all original data off
+$\mathcal U=\{a<j\le e,\ |y|\le Bu\}$. For events $E_{t_0,z}$
+implying the requirements and of conditional probability
+at most $\pi$ given their respective exteriors, on a grid
+of centers of pitch $g\ge1$,
+\begin{equation}\label{tails:projectcount}
+ \int_{-C_1 A}^{C_1 A}\sum_{t_0}\Prob(E_{t_0,z})\,dz
+                   \lesssim \pi(1+h/g)b+o(1)
+\end{equation}
+for fixed $C_1$, in the lattice limit at fixed ratios.
+\end{lemma}
+
+\begin{proof}
+Exclude prices within $n^{-8}$ of a tie at any feasible
+station at $s$, costing $o(1)$ even summed over centers.
+Work with arrival scores. All lower tests below cost at
+most a fixed multiple of $b$, enlarged for the desired
+accuracy. They allow either end on a fixed cut window of
+width $O(u)$ or within three columns of a prescribed moving
+line over $O(h)$ cuts, with time separation comparable to
+$h$. Use the ordinary links in Proposition~\ref{tails:relinterval}
+and the moving line tree in Proposition~\ref{tails:timerestrict}.
+Indeed round to a spatial hull grid and advance $j$ or $2j$
+steps to the next coarser time grid at successive dyadic
+lengths $j$. This costs $O((h/j)\log^3(2h/j))$ links per
+level, with the same summable budgets and fourth moment
+restoration $O(h b^{-4}\log^{14}(2h))=o(1)$.
+Confinement radii can be fixed before accuracy. First obtain
+constant success probability for each link in a fixed multiple
+of its width by charged tightness after \eqref{tails:volbasic},
+then apply the negative bands on that restricted graph.
+
+\emph{Old bounds.}
+At each lateral edge $\pm Bu$ require links to its position
+at $2h$ and from its position at $-2h$ for all the indicated
+neighboring stations in $[a,e]$, confined within $R u$
+of the edge. Also require an auxiliary bridge at each offset
+$\pm(B+2R)u$ from $-2h$ to $2h$, confined within $Ru$ of
+its offset. Fix $R$ by translation before taking $B$ large
+compared with $D+R$. Require all links between distinct cuts
+of the same sign among $\pm4h,\pm2h,\pm h,\pm\lfloor h/2\rfloor$
+in windows of radius $(B+4R)u$. These tests have the stated
+support. In particular any station just preceding entry to
+$\mathcal U$ can be joined to either $T_i$, and any last
+station in it can be reached from $P$. On cuts $a,e$ use
+the extra half cuts to connect to a lateral edge. We can
+also join $P$ to either $T_i$ via the auxiliary bridges.
+
+Whenever the conditional event has positive probability,
+take any old witness. With $I$ the prefix at $P$ and $V_i$
+the continuation after $T_i$, we have $I+V_i=Q_i+O(b)$
+by the trials and lower links. Refill $\mathcal U$.
+For any competitor visiting it, split just before first
+entry and at the last visit. Its unchanged prefix and
+suffix together cost at most $Q_i+O(b)$ in score, by
+completing each separately in the old array with the
+links just constructed and subtracting $I+V_i$.
+
+Between the two cuts it suffices to consider paths confined
+to radius $(B+4R)u$, at cost $O(b)$. Pair with each confined
+auxiliary bridge in turn. Between consecutive intersections
+swap the pieces whenever either reaches beyond that outer
+edge on the indicated side. The rule is involutive on pairs
+and preserves joint weight. Both ends of the middle path
+are inside the walls, and each swapped excursion lies outside
+the corresponding wall between contacts. Thus the new
+auxiliary path avoids $\mathcal U$, and the middle path
+keeps all visits there. The aggregate for each new auxiliary
+path family costs at most $O(b)$ by completing from $P$
+to $T_i$ in the old array, whereas its initial restricted
+score is at least $-O(b)$. This proves the reduction.
+Polynomial cut and station sums cost $O(\log n)=o(b)$.
+
+\emph{Fresh bounds.}
+In an independent ordinary filling take a uniform site $X$
+at times $[e-m,e-m/2]$ and offsets
+$[-(D+4)u,-(D+3)u]$, for a small fixed ratio $m/f$ chosen
+below. Require $|\eta_X|\le b$, all confined subsegment
+scores on $(a,e]$ at most $C_2 b$ in the enlarged radius,
+and inside $\mathcal U$ a link arriving at $X$ from its
+moving offset at $a$ and a preferred link from $X$ to $e$,
+each of score at least $-C_2 b$. With the unchanged links
+up to $a$ and from $e$ these suffice to join $P$ through
+$X$ to both $T_i$ and to $T_*$. These interior tests have
+arbitrarily small failure for $C_2$ large independently of
+$m$, by the preceding link bounds and charged tightness.
+Indeed at length $j\le f$ the preferred offset is
+$O(w_j\log^2(2f/j))=O(u)$ by the past bound, so the required
+margin in $B$ can be fixed initially.
+
+Take $F$ large after these constants, and $F'>F+2$ with
+$fu\Prob((F+1)b<\eta\le F'b)\gtrsim1$ by the positive
+coordinates and \eqref{tails:volbasic}. Require also that
+confined subsegments on the final $m$ rows moving by at
+least $u$ lose at least $(F'+2C_2+5)b$. This has arbitrarily
+small failure for $m/f$ sufficiently small. Indeed choose
+an earlier mark $m$ with $(u/w_m)s_m/b$ arbitrarily large
+by $w>1$ and the retained comparisons. Apply
+\eqref{pc:envelope} clipped at $K s_m$ in $O(u/w_m)$ bins.
+The diameter penalty is independent of large fixed $K$.
+The mean total restoration is $O((u/w_m)s_m/K)$ by
+\eqref{tails:volbasic}. Take $K$ large first.
+
+As final exterior test require conditional failure of the
+fresh interior and confined tests, including the random
+choice of $X$, at most $1/2$. This uses only the annulus
+outside $\mathcal U$ on these rows and has the required
+accuracy by Markov. Now replace the reward at $X$ by an
+independent draw in the displayed band. This mixture has
+bounded conditional second moment of its density against
+ordinary filling. The density is the number of band sites
+in the candidate rectangle divided by its mean, bounded
+away from zero at fixed $m/f$. Thus consequences of success
+hold with conditional probability bounded below under
+ordinary filling.
+
+Writing hats for the resulting quantities and $J$ for the
+increase at $X$, the preceding comparisons give
+$\widehat Q_i=Q_i+J+O(b)$, $J\ge Fb$. Also
+$\widehat Z_s\ge Q_R+J-O(b)$ by the link to $T_*$ and
+the unchanged continuation through $T_R$. At $T_*$
+the positive difference retains a fraction $\gtrsim n^{-8}$
+of the right weight. Yet $\widehat Z_a\le Q_R+O(b)$
+independently of $F$. A path staying right through $e$
+that uses $X$ must move at least $u$ by its last filled
+station, either on a lateral edge or right at $e$.
+The short segment bound absorbs $J$ even after the wall
+exchanges, splitting at $X$ with its reward counted once.
+
+Consequently ordinary filling has probability at least $c$
+of $|Q_L-Q_R|\le C_3b$, $Z_s\ge Q_R-C_3b$ and
+$Z_s\ge Z_a+b$. Thus each event costs at most $\pi/c$
+times the unconditional probability of these three tests.
+Use one original field for all centers. At fixed price
+each disjoint set of intervals $[a,s]$ has at most
+$1+C_3$ successes by monotonicity. There are $O(1+h/g)$
+disjoint classes and all prices lie within $C_3b$ of the
+same $z_0$. Integration proves \eqref{tails:projectcount}.
+\end{proof}
+
+\emph{Why two sites are needed.}
+Fix a possible split in the cell $[0,f_0)$ in local time,
+using the left end of the cell as the common cut. Measure
+moving distances from its common station. Take two arms
+as in Proposition~\ref{tails:flatbudget}, with premium in
+$[z_0-2b_0,z_0-b_0]$. All segment comparisons below are
+legitimate with error $2b_0+O(\log n)$ by fixing the tested
+stations. We may impose also path restrictions from polynomial
+lists containing the samples as in that proposition, since
+the same union bound applies. Work in a parent time window
+$[-h_j,h_j]$ with diameter at most $D u_j$ for each arm.
+
+At a smaller index $i$ use units $f_i,u_i,b_i$, writing
+$\vartheta_i(t)=\min(1,((|t|+f_0)/f_i)^\delta)$ in original
+time. Take $\delta>0$ sufficiently small. For dyadic $J\ge L$
+test for two distinct sites within time and moving distance
+$C_1 J$ of the cut, with rewards in these units above
+\begin{equation}\label{tails:twolarge}
+                    \vartheta_i(t) J^{1-\delta}.
+\end{equation}
+It suffices to count sites in the available parent box.
+Here $C_1$ is a sufficiently large absolute constant.
+Off the light errors specified below, unless such a pair
+occurs, both arms have diameter at most $C_2 L u_i$ on
+$[-4h_i,4h_i]$. The constants $C_1,C_2$ are independent
+of $L$ and the parent diameter multiplier $D$.
+We can omit a fixed final log range depending on $D,L$.
+
+Here is the deterministic argument. As in the cut test call
+a chord central if its moving velocity in the current units
+is in a fixed small interval about zero. Use the estimates
+there with errors $O(J^{1-\nu})$, $\nu>0$ small, on
+intervals of length comparable to $J$, and on subpieces
+for the upper bound. They apply under the ceiling
+\eqref{tails:twolarge} except for an omitted endpoint.
+On a central parent chord with these bounds all interior
+positions are within $C J^{1-\nu'}$ of the chord for some
+$\nu'>0$. Indeed at a split of any proportions move the
+supporting price by $\pm s$ on the two pieces. A deviation
+$y$ costs at least $2s|y|-C J s^{1+\nu_0}-o(1)$ by
+\eqref{tails:clockangle} with exponent $\nu_0$. Use
+$s=J^{-\nu/2}$ and absorb the segment deficit.
+
+Descend in dyadic radii $J$ starting at $h_j/f_i$.
+Initially both velocities from zero to $\pm J$ are
+arbitrarily small and both arms confined to radius $c_*J$ for arbitrarily
+small fixed $c_*$
+by the separation of slopes. If there is no visited
+exceptional site at $J$, interpolate on both halves and
+descend to $J/2$, increasing the velocity bound by at
+most $O(J^{-\nu'})$. The same confinement follows too, keeping all velocity
+bounds below $c_*/4$.
+Treat one arm at a time and only sites on the current
+segment, opening its ends.
+
+If there is an exceptional site $y$ in this segment,
+use it as an endpoint. Its spatial distance is
+at most $c_*J$. Use first the chord to $y$ from the end
+on the opposite side of zero. Use also the other chord
+if the time distance to zero is at most $J/2$. Both
+chords used are central by the smallness of $c_*$. If $y$ is at positive time then the
+velocity of the chord from $-J$ to $y$ differs from the
+incoming velocity to zero by $O(J^{-\nu'})$, by interpolation
+at zero itself. The other velocity when used is at
+most three times the incoming bound in absolute value
+plus this error, by subtracting the two displacements.
+Only the first bound will be inherited on resuming at zero.
+Descend on both sides of $y$ with chords
+from $-J',J'$ to $y$ for $J'=J/2,J/4,\ldots$ while the
+time of $y$ is at most $J'/2$. These chords retain their
+velocities up to the geometrically summed errors. Indeed
+$y$ is still exceptional at the smaller radii, so no other
+interior site violates the ceiling. The boxes continue
+to fit since interpolation on the chord containing zero
+keeps $y$ within a small multiple of $J'$ of the origin.
+If the time of $y$ is negative interchange the roles.
+At zero time keep the two chords separately.
+Stop on reaching a radius between $8L$ and $64L$, giving
+the claimed diameter bound. Otherwise the last $J'$ (possibly $J$ itself) has
+$|t_y|/f_i\in(J'/4,J']$. Both halves at radius $J'/8$
+now lie on the chord containing zero up to interpolation
+error. Their velocities are bounded by the original bound
+plus $O((J')^{-\nu'})$. Resume descent from zero.
+This also restores
+the $c_*$ confinement at the resumed radius. All increases
+sum to $O(L^{-\nu'})$. The diameter bound at stopping uses
+the last confinement or the last interpolated chords.
+
+\begin{lemma}[Simultaneous link tests at a fixed cell]\label{tails:lightcell}
+In the positive case take $w\ge2$, $p=\tau+w$, and retained
+marks $f_i,b_i,u_i$ in increasing order, $0\le i\le j$, with
+the uniform comparisons preceding \eqref{tails:clockangle}.
+Put $h_i=Lf_i$, $L$ large dyadic, $T=\log_2(b_j/b_0)$, and
+fix the time and moving space origins. For fixed $C,D$, small
+$\delta>0$ and any $\epsilon,P>0$, take $L$ sufficiently large.
+Except with probability
+$O(2^{-PT})+o(1)$ the following tests hold at all but
+$\epsilon T$ indices, omitting also a bounded number of final
+indices. All ratios are fixed before taking the lattice limit.
+
+At $i$ use units $f_i,u_i,b_i$ and the dual $\psi$ of the test
+at a cut. Put $\vartheta_i(t)=\min(1,((|t|+f_0)/f_i)^\delta)$
+for lattice time $t$. For each dyadic $L\le J\le h_j/f_i$
+work within time and moving radius $CJ$, intersected with
+$|t|\le h_j$, moving radius $D u_j$ in lattice units.
+For duration $H$ and moving displacement $y$ the open score
+has upper bound
+\[
+              -H\psi(y/H)+O(J^{1-\nu})
+\]
+on paths there using only interior rewards at most
+$b_i\vartheta_i(t)J^{1-\delta}$, for some $\nu>0$.
+The matching lower bound without a ceiling holds for
+$H\ge J/C$ at central velocities, simultaneously for endpoints
+on the rows $0,\pm 2^k f_i$ ($k\ge0$), allowing
+one endpoint instead at any site of reward above
+$b_i\vartheta_i(t)L^{1-\delta}$. The trials stay in the same
+time span and within moving radius $B u_j$, $B>D+1$.
+Thus one can condition off this larger product. Only the
+final drop and the prefactor need depend on $D$ for
+$B\ge D+2$.
+\end{lemma}
+
+\begin{proof}
+The price and single-link estimates in the test at a cut
+use only $\tau>w>1$ and $p>3$, so apply here too.
+Split time on either side of zero into the central interval
+of length $f_0$ and rings $s\le |t|\le2s$, $s=2^k f_0$,
+assigning also size $f_0$ to the center. Write
+$d=s/f_i$, $v_0=\min(1,d)$. For each $i,J,s$ needed
+($d\lesssim J$) we use only a bounded enlargement in ring
+indices, with failure at most $C_A(J/v_0)^{-A}+o(1)$ for
+arbitrary $A$. Extend the product independently when needed.
+
+For the upper bound repeat the price grid proof following
+\eqref{tails:angularerror} separately in each ring, with
+clipping budget a large multiple of
+$U=J^{1-4\alpha}v_0^\kappa$. Take $\kappa>0$ below the
+shifted past exponent with $\kappa(p+1)<1/2$, then $\alpha>0$
+small. This dominates the shifted running deficit by the past
+bound and shifted contraction. The number of starting cells
+is polynomial in $J/v_0$ by width doubling backwards from
+$f_i$, \eqref{tails:volbasic} forwards, and the reserve prices
+at $f_i$ bounding the center displacement by $O(J)$.
+In these units the restoration has mean at most
+\[
+ C dJ\,J^{(1-4\alpha)(1-r)}v_0^{-\kappa(p+1)}
+                 \lesssim J^{1-2\alpha}v_0^{1/2}
+\]
+for some $2<r<3$. Indeed use first crossing above one and
+$f_i u_i F_+(y b_i)\lesssim y^{-p-1}$ below one by bracketing
+with earlier marks, at each fixed ratio in the inner limit.
+Restore up to $C v_0^\delta J^{1-\delta}$ only. Exponential
+Markov at its reciprocal and \eqref{pc:envelope} give error
+$O(J^{1-\beta}v_0^\beta)$ with the stated failure for
+$0<\beta<\min(\alpha,\kappa,\delta)/2$. Split rewards fit this
+error. Sum at the same price across rings and optimize. The
+logarithmic factor from $d\ge1$ is harmless, and cut entropy
+is $o(1)$ in these units.
+
+For the lower bound partition the chord at ring boundaries,
+merging any end fragment shorter than a small fixed fraction
+of its ring with its neighbor. Each piece thus has duration
+comparable to its ring size and uses only neighboring rings.
+The fraction can depend on $C$ since $H\ge J/C$.
+At each piece we test all endpoint positions in the box and
+a slightly enlarged central velocity interval. Its times are
+fixed ring cuts or prescribed dyadic cuts, except possibly
+at the high site. In the latter case sum over that site in
+the enlarged ring, conditioning on its reward. Its own open
+link omits it and the expected candidate count is polynomial
+in $J/v_0$ by the same tail comparisons. No other ring needs
+its location. Round the spatial joins along the chord to
+nearest lattice sites.
+
+For $d\ge1$ subdivide into comparable lengths
+$l\asymp\min(d,J^a)$, $0<a<w/(3\tau)$. For a fixed small
+$\zeta>0$ each sublink at velocity $x$ costs at most
+$l\psi(x)+C J^\zeta l^{1-3\alpha}$, within moving distance
+$C(J^a+J^\zeta)$ of its start. Indeed the central mean bound
+at its supporting price is $O(l^{1-4\alpha})$. A constant
+probability trial at this budget fits within radius $C l$
+by charged tightness at tilted duration $l f_i$ and the
+reserve width and center bounds there. Hence the negative
+bands before \eqref{tails:volbasic} apply on this restricted
+graph, with multiplier $J^\zeta$ and vanishing floor error.
+As in the cut test use unit grids and ordinary links of unit
+duration at both ends, using just ordinary links at bounded
+lengths. The grid corrections cost $O(1)$ in the main term
+by Lipschitz continuity. Summing over the sublinks costs
+$O(J^{1-3a\alpha+\zeta})$ beyond the main term.
+
+For $d<1$ take an original earlier mark $f',b',u'$ with
+$f'/s$ between $c d^\zeta$ and a small constant,
+$u'/f'\ge C u_i/f_i$, $b'/b_i\lesssim d^{1/\tau-\zeta}$
+and $u'/u_i\lesssim d^{w/\tau-\zeta}$. Use the tempered
+gaps and slopes with sufficiently small tolerance, stepping
+back a fixed distance if needed. Subdivide at this duration
+and use ordinary links with multiplier $(J/d)^\zeta$.
+The cost is $O(J^\zeta d^{1/\tau-3\zeta})$, within radius
+$O(J^\zeta)$ of the chord. All grid counts are polynomial in
+$J/v_0$. Switching endpoint conventions costs $o(1)$ on the
+fixed rows by $u_i=O(b_i^2)$ and the reward tails, omitting
+the exceptional site throughout. Taking $\zeta$ small gives
+the required summable errors. The radii fit since
+$J^a u_i\ll u_j$ after omitting boundedly many final indices
+by the slopes, for fixed $L$.
+
+For each ring let $X_s$ be the largest $1+|\log_2 d|$ of
+any failing test there, zero if none. Since $\log_2(J/v_0)$
+dominates $\log_2 L+|\log_2 d|$ up to fixed factors and an
+additive constant, summation gives
+$\Prob(X_s\ge k)\le C_A L^{-A}2^{-Ak}+o(1)$ for $k\ge1$.
+There are $O(T+\log L+1)$ rings and at most $2\sum_s X_s$
+bad indices. Color rings in boundedly many classes for
+independence within each. Exponential Markov in each class
+with sufficiently large exponent, then $A$ and $L$ large,
+proves the claim.
+\end{proof}
+
+In particular in $|t|\le4h_i$ and any fixed moving radius
+$D'u_i$ the old open scores are at most $C_* b_i$ on paths
+using rewards at most $M_*\vartheta_i(t)b_i$, for any fixed
+$M_*$. Use a fixed larger dyadic $J$ with
+$J^{1-\delta}\ge M_*$, omitting boundedly many more final
+indices if necessary.
+
+\emph{Counting large sites.}
+Here and below $T=a_j$. Suppose the common station at zero
+can range in a prescribed window of length $C_D u_j$,
+and fix the terminal premium and the split cell. The
+boundary $x_{4h_i}$ is determined by the rows strictly
+later than $4h_i$. Use only sites of the available product.
+Consider the following alternatives at index $i$.
+\begin{enumerate}
+\item A pair as in \eqref{tails:twolarge} occurs for some $J$.
+\item There is no such pair, but at $|t|\le4h_i$ there is
+a site of reward above $M_* b_i\vartheta_i(t)$, within
+$C_3 L u_i$ in moving distance both of the common station
+and of $x_{4h_i}$. Here $C_3$ is fixed and $M_*$ may
+be taken arbitrarily large after fixing $L$.
+\end{enumerate}
+If all but $\epsilon' T+O(1)$ indices satisfy one of these,
+the probability is
+\begin{equation}\label{tails:largecount}
+                 O(2^{-(\tau+1+c)T})
+\end{equation}
+for some $c>0$. Choose $\epsilon'$ sufficiently small
+after $H$. The estimate holds also conditionally with the
+exterior of the parent box given, provided the sites counted
+are inside and the boundary still uses only later data.
+We give details since simply summing over spatial bins
+for the second alternative would lose too much.
+
+For a site of reward $Y$ used at $i$, put
+\[
+ d_i=\log_2\frac{Y}{b_i L^{1-\delta}\vartheta_i(t)}\ge0 .
+\]
+If used again at $k\ge i$, then
+$a_k-a_i\le(1+C\delta)d_i+C_4$, by the uniform time powers
+and $\vartheta_k/\vartheta_i\ge(f_i/f_k)^\delta$.
+From a fixed bin of width $u_i$ the expected count of
+possible pair members with $d_i\in[d,d+1)$, $d$ integral,
+is at most
+\begin{equation}\label{tails:membercount}
+       C L^{-c_1}2^{-(p-2-\alpha)d},
+\end{equation}
+where $\alpha$ is arbitrarily small for small $\epsilon,\delta$.
+Indeed the two radii in mark units are at most
+$C L2^{d/(1-\delta)}$. For $|t|<f_i$ sum dyadic strips with
+$(|t|+f_0)/f_i\asymp2^{-v}$, $v\ge0$. Their relative time
+length $O(2^{-v})$ absorbs $2^{\delta(p+\epsilon)v}$
+from \eqref{tails:localpower}. This proves the estimate,
+with $c_1$ positive uniformly. For a single site in the
+second alternative use the bin about $x_{4h_i}$ of radius
+$C_3 L u_i$. Conditionally on the later rows the bound
+improves to $C L^{-c_1}2^{-(p-\alpha)d}$.
+All these integer sums can first be truncated on each
+finite range and then extended by first crossing, since
+the parent product is in a bounded box at fixed ratios.
+
+Scan the indices from small to large. At the first
+second alternative, say $s$, select its site, record
+$d=\lfloor d_s\rfloor$, and omit the log interval starting
+at $a_s$ of length
+\[
+             (1+C\delta)(d+1)+C_4
+\]
+including both ends, clipping at $T$. Resume after it
+and repeat. Call the omitted intervals single intervals,
+of total length $S$. On the complement retain the pair
+requirements. The following observations separate the
+successive lists of sites.
+
+For any retained pair at $i<s$ before the next single
+interval, its witnessing radius satisfies
+\begin{equation}\label{tails:pairradius}
+            J\le C L\,2^{(a_s-a_i)/(1-\delta)} .
+\end{equation}
+Otherwise both sites also witness a pair at $s$. Indeed
+shrink the radius in the new units by the smaller of
+$f_s/f_i,u_s/u_i$, rounding up dyadically and taking at
+least $L$. Both ratios grow faster than
+$2^{(a_s-a_i)/(1-\delta)}$ and $\vartheta_s\le\vartheta_i$.
+By the initial spacing both sites therefore lie at
+$|t|<4h_s$ and within $L u_s$ of the common station.
+Except for the selected single site, each has reward
+below $C_5 b_s L^{1-\delta}\vartheta_s(t)$, or together
+with that site it would witness a pair at $s$ with
+$J=O(L)$. Take $M_*>2 C_5 L^{1-\delta}$ and increase
+$C_4$ by a fixed constant if necessary. Thus no selected
+site from this list can recur beyond the single interval.
+
+Enumerate the lists in reverse order, starting with
+the final stretch of pair requirements. Consider a stretch
+of log length $l$ immediately preceding a single interval
+at $s$, or ending at the parent for the final stretch.
+In the first case choose the single site using the
+conditional estimate above. The possible common stations
+are then within $C_3 L u_s$ of this site. For the last
+stretch they are in the given parent window. Subdivide
+into bins of width at the first retained pair index in
+the stretch. There are at most
+$C_D L\,2^{(w+\epsilon)l}$ choices (the factor depending
+on $D$ is needed only once). For every distinct pair
+member other than the single site record its first use
+$i$ in the stretch and $\lfloor d_i\rfloor$. Count it
+by \eqref{tails:membercount}, enlarging boxes by the bin
+width, and credit length $(1+C\delta)(\lfloor d_i\rfloor+1)
++C_4+H$. This covers from its first to its last use,
+including up to $H$ beyond the last.
+
+If the single site itself occurs in these pairs starting
+at $i$, credit it also length $a_s-a_i+H$ for the pair
+count. In addition to the single-site exponent, we gain
+at least $(p-2-\alpha)(a_s-a_i)$ in the combined exponent
+of its count and the bin count. Indeed \eqref{tails:pairradius}
+restricts its time to length $C L f_i2^{(a_s-a_i)/(1-\delta)}$
+and restricts the possible common stations to distance
+$C L u_i2^{(a_s-a_i)/(1-\delta)}$ from it. The time saving
+holds with exponent $1-\delta(p+\epsilon)$ of the relative
+length by the same strip sum as above. The spatial saving
+is in the subdivision count, since the bin width is at most
+$C u_i$. Adding the savings proves the assertion on reducing
+$\epsilon,\delta$. All constant losses per single site,
+including $L$ from subdivision, can be absorbed in its
+bound by taking $M_*$ large enough, losing arbitrarily
+little in the exponent of $d$.
+
+To justify multiplication, sum over distinct labels.
+After fixing the exterior and the data at already listed
+sites the remaining sites are independent. The next single
+center is fixed on exposing the rows strictly after $4h_s$.
+Earlier lists, and all pair labels of this stretch, use only
+times below $4h_s$ by \eqref{tails:pairradius}. For the pair
+labels sum over their coordinates in the prescribed boxes,
+fixing just those values, without testing absence of any
+other sites. In proceeding to a smaller $s$ one can again
+expose the later rows, including any already assigned
+values there. Equivalently this bounds the successive
+factorial moments by iterated conditioning. Neither an
+absence condition nor the selection of a split is included
+in this integration.
+
+The credited pair lengths sum to at least
+$2(T-S)-O(\epsilon T+H\epsilon'T+H\,m+1+C_H)$, with
+$m$ the number of single intervals. Indeed each retained
+index is covered twice through the next gap of length at
+most $H$. Charge a gap meeting an interval end separately.
+Thus after summing bins the exponent, up to arbitrarily
+small losses per unit of $T$ and fixed costs per label,
+is at least
+\[
+             p S+\{2(p-2)-w\}(T-S).
+\]
+Explicitly, reserve a small part of each exponential weight
+for summing the nonnegative integer $d$ and, when applicable,
+the first-use distance $a_s-a_i$. There are at most two
+new pair labels and one single label starting per index.
+After paying all fixed costs depending on $H$, the total
+remaining factors sum to at most $(1+\epsilon)^{O(T+1)}$
+by first taking $L$ and then $M_*$ large. No list of later
+uses is required. This proves \eqref{tails:largecount}
+by \eqref{tails:doublemargin}.
+
+\emph{First success.}
+Use the grid of pitch $f_0$ for the split and relative
+time zero at the beginning of the chosen cell. A success
+at $i$ requires the two arms confined on $[-4h_i,4h_i]$
+within $C_2 L u_i$ of their common cut station, and scores
+at most $C_0 b_i$ on the confined intervening families
+through the specified stations of Lemma~\ref{tails:projection}.
+On the left fix also its station at $h_i$ and require
+the same upper bound for the restricted open piece from
+there to $4h_i$. Use Proposition~\ref{tails:flatbudget}
+with the additional sampling restrictions above. In testing the
+scores restrict the segments also by the local ceiling in
+Lemma~\ref{tails:lightcell} if satisfied by the sample.
+Factor all restrictions at these stations. Require both
+resulting trials to lose at most $3b_i$, available for
+large arrays by the sampling bounds.
+The ordered classes bracket $x_t$ for $h_i\le t\le4h_i$.
+Take $C_3$ larger than $4C_2+10$ and impose also the tests
+of Lemma~\ref{tails:projection} with diameter multiplier
+$C_3 L$. Finally require the changed connections of
+Corollary~\ref{tails:flatpass} on $[h_i,4h_i]$ for all
+ends in the $C_3 L u_i$ window, using the boundary at the middle times.
+In the latter test it suffices to connect all middle stations
+in the same window about the moving line through $x_{4h_i}$.
+Use a fixed enlargement for the links. At each deterministic
+price, given all later rows after $4h_i$, the failure
+probability can be made arbitrarily small. Indeed generate
+the translated rows backwards, apply ordinary links to
+each half at each fixed middle time, and apply Markov
+over the insertions and times. One can also give all
+original sites outside the enlarged spatial windows on
+these rows with one extra column of margin. At each step
+the remaining original draws supplying the translated
+window are still independent with the required law.
+
+We detail the uniformity of the search. For a fixed cell
+and price take a parent product up to index $j$, with the
+two arms confined within a fixed multiple of $u_j$,
+conditioning off its larger box as in
+Lemma~\ref{tails:projection}. This includes a fixed
+window for the common cut station of length $O(u_j)$.
+Then
+\begin{equation}\label{tails:nopass}
+ \Prob(\text{such arms with no success before }j
+                 \mid\text{exterior})
+           \lesssim 2^{-(\tau+1+c) a_j}+o(1)
+\end{equation}
+for some $c>0$. The same holds without conditioning when
+given ordinary parent confinement and a deterministic
+window. In applying the angular and light estimates use
+only the smaller parent interval $[-h_j,h_j]$ with the
+stated spatial margins. All tests at a confined index fit
+inside the parent product after dropping a fixed final
+log range. This is because at such an index $x_{4h_i}$
+is within $C_2 L u_i$ of the common station in moving
+coordinates. Fixed drops are allowed in \eqref{tails:largecount}.
+
+Indeed take a union over the $O(2^{(w+\epsilon)a_j})$
+possible bins of width $u_0$ for light errors, choosing $P$
+arbitrarily large. For the additional connection tests at
+confined indices, failure on $\epsilon' a_j/4$ or more
+indices is likewise negligible with any desired exponential
+rate in $a_j$. For the translated tests take a fixed lag
+giving disjoint time intervals and condition from smaller
+indices outwards on the strict future, retaining the center
+requirement but dropping the arm choices. For the original
+tests the same assertion uses annuli about the common bin.
+Given the center requirement, the supports specified in
+Lemma~\ref{tails:projection} are between two fixed boxes
+about this bin, with the smaller box removed. Indeed take
+$B$ sufficiently large compared with $C_3 L$.
+At a fixed lag these annuli are disjoint. Condition off a deterministic slightly enlarged innermost
+annulus about the fixed bin. Its center requirement is fixed
+by later data, and all the larger failures with their
+center requirements are measurable outside it.
+Thus in either argument one sums over subsets and residue
+classes, with a factor as small as desired per tested index.
+The lag for the original tests is fixed before their
+accuracy. For translated tests only the time lag matters.
+The support radius chosen for them affects only the fixed
+final drop. This proves the assertion even after the bin
+union.
+
+Outside these errors and the two alternatives of
+\eqref{tails:largecount}, the position bound and local
+score test give a success, taking $C_0$ large after $M_*$.
+Indeed all sites on the confined pieces obey the local
+ceiling or provide the second alternative, since the
+boundary at $4h_i$ is bracketed. Arrival rewards at
+the specified cuts are also bounded above by $M_* b_i$. This proves
+\eqref{tails:nopass}. The selection of an arm need not
+be measurable from the exposed data. All the probability
+bounds are for existence with the indicated properties.
+
+For a first success at $j$ apply
+\eqref{tails:projectcount} with $g=f_0$, $b=b_j$.
+The success gives the required exterior projection and
+the parent confinement for \eqref{tails:nopass}.
+Use the latter as the conditional probability bound,
+including the earlier failures. After division by $b_0$
+the integrated probability, summed over cells, is at most
+\[
+ C(1+h_j/f_0)(b_j/b_0)2^{-(\tau+1+c)a_j}
+                       \lesssim 2^{-c' a_j}
+\]
+in the first limit. Choose the slope tolerance below
+the strict margin. This argument is uniform in terminal
+spacing $k$.
+
+To end the search take a later start as the outer mark
+$n,A,W$. On an event of probability bounded below we have
+the common station and price bound of
+Proposition~\ref{tails:flatbudget}. We may require also
+that both terminals have scores at least $-C A$, all
+relevant paths stay in a fixed multiple of $W$ about
+the moving line, and the split is at least $c_4 n$ before
+the terminals. Here we take $b_0\le A$ and can discard
+families losing $10A$ in aggregate. The confinement follows
+from the charged bound at $n$ in reverse. For the last
+requirement the two terminals are separated by at least
+$W$, so a later split would force displacement at least
+$W/2$ on a short final piece. Use the short segment test
+in Lemma~\ref{tails:projection} at the outer mark to
+make this cost arbitrarily large in $A$ units with high
+probability. All complementary pieces in the confined
+window are bounded above by charged tightness at $n$.
+For polymers impose the corresponding restrictions on
+the samples as well. Thus the asserted event has a
+uniform positive lower probability averaged over the
+premium interval, since even after the price loss the
+restricted arms have at least inverse polynomial weight
+times $e^{-2b_0}$ relative to their terminals.
+
+Terminate at an intermediate mark $j$ with $4h_j<c_4 n/2$
+and $n/f_j$ bounded by a large fixed constant. We may
+require this by further positive frequency refinement
+of the outer starts alone, by recurrence of the retained
+marks. Then $W/u_j,A/b_j$ are bounded. The event of no
+success through this range costs at most
+\[
+        C(n/f_0)(A/b_0)2^{-(\tau+1+c)a_j}
+                     \lesssim 2^{-c'a_j}
+\]
+by \eqref{tails:nopass}, summing cells and integrating
+over $|z|\le C A$. Use also that the common station
+puts the split at time at least $n/4$.
+Consequently for sufficiently separated starts, a first
+success within a fixed log distance of the earlier start
+has average probability bounded below, by summing the
+geometric bounds. Its time and width are within fixed
+factors of the starting units. Its left arm and changed
+links therefore pass the test of
+Corollary~\ref{tails:flatpass} with fixed constants. This
+contradicts $w\ge2$ and proves the theorem.
+\end{proof}
 
 \subsection{A logarithmic pressure bound and the size of slow sets}
 
