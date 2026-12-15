@@ -10,7 +10,7 @@ For any $l$ the expectations in \eqref{press} are superadditive before division 
 \end{equation}
 for $1\leq k\leq h$ counted sites. Order the sites and list each of their two nondecreasing lattice coordinates, giving at most $\binom{h+k}{k}^2$ possibilities. Summing the lesser of the bound and one in $k$ gives $C h\sqrt{\PP(\eta>u)}$, including when the latter is below one. Integrate for $u\geq0$ and add $h(\log 2+|l|)$ to see that $P(l)$ is finite.
 
-For later use, lower bounds on the asymptotic free score hold in probability. More precisely, at lengths $N d$ with any fixed positive integer $d$, along multiples of every further fixed integer, the probability of a free score per step above $P(l)-\eps$ tends to one. It suffices here and below to take multiples of a block length $h$ at which the expected rate exceeds $P(l)-\eps/2$. Iterate the endpoint sampling just used. The successive sampled free scores are independent copies by conditioning on earlier slabs, and have finite variance since $h$ is fixed. Their conditional mean sum given the environment is a lower bound, and its variance is at most the sum of their variances. Chebyshev's inequality proves the assertion, also with a final incomplete block of bounded length.
+For later use, lower bounds on the asymptotic free score hold in probability. More precisely, as the length goes to infinity the probability of a free score per step above $P(l)-\eps$ tends to one. It suffices here and below to take multiples of a block length $h$ at which the expected rate exceeds $P(l)-\eps/2$. Iterate the endpoint sampling just used. The successive sampled free scores are independent copies by conditioning on earlier slabs, and have finite variance since $h$ is fixed. Their conditional mean sum given the environment is a lower bound, and its variance is at most the sum of their variances. Chebyshev's inequality proves the assertion, also with a final incomplete block of bounded length.
 
 Write $U_h(i)$ for the free score $\agg_j K([0,i],[h,j])$ and $U_h=U_h(0)$. The analogous score with a free start and fixed end also has nonpositive expectation. Indeed reversal and reflection change this to the arrival convention. For arrivals the same superadditivity holds and the limiting rate is unchanged. Replacing the initial reward by the terminal reward costs at most $|\eta_{[0,0]}|+\max_{0\leq j\leq h}|\eta_{[h,j]}|$ in absolute value, of mean $O((1+h)^{2/5})$. At prescribed ends the score has the same law in both conventions. We have
 \begin{equation}\label{free}
@@ -54,7 +54,7 @@ The switch preserves total weight and is injective since the first meeting is un
 \end{proof}
 
 \subsection{A bound with a cost for diameter}
-Use the coordinate $i-\rho s$ with $\rho=c_T/T$. A cell is an interval of $W$ consecutive units in this coordinate. The diameter of a path is the range of the coordinate along it. For a deterministic restriction on paths the score refers to the same aggregation over that family.
+Use the coordinate $i-\rho s$ with $\rho=c_T/T$. A cell is a half-open interval of length $W$ in this coordinate. The diameter of a path is the range of the coordinate along it. For a deterministic restriction on paths the score refers to the same aggregation over that family.
 
 \begin{lemma}\label{upper}
 For the scores with rewards replaced by $\eta\wedge a$, keeping all centering terms, the following upper bound holds on every subinterval of $[0,T]$, with either end in a given cell. For some $\delta,c,C>0$, outside an event of probability $Ce^{-cz}$,
@@ -89,18 +89,18 @@ Lower every reward above $a$ to $a$. Both tests only decrease. On a strip of len
 \end{equation}
 Indeed, from a given start stop at the first row where some restricted score exceeds $H/125$. At that row every score from this start in the strip is bounded by $H/125+a+|m|+|P(m)|+\log 2$. Splitting the high connection at that time costs at most a further $\log(T+1)$ in the aggregation. For large $T$ the sum of these bounds is below $H/8$, so a remaining connection has score above $(k-1)H/8$. Iterating gives $k$ certificates for the high test on disjoint sets of layers.
 
-Here we use the product bound for disjoint occurrences of increasing tests on independent coordinates \citep[Lemma with label \texttt{le:paired}]{U}. For strict tests involving finitely many continuous monotone functions of the rewards, apply the binary version to monotone quantiles of uniform variables rounded down to binary meshes, truncating the quantile at the bottom grid value when necessary. Equivalently restrict all coordinates first to a finite range by clipping, and then use the binary meshes. For certifying a high score use just the coordinates in the proposed subinterval and strip. The inequalities persist under approximation almost surely by continuity at almost every quantile argument. On the right in the product bound one can first enlarge the test by an arbitrarily small slack, then remove it at a continuity value. For strict thresholds in the displayed estimates one can increase the threshold from the outset and decrease to it. We will also use the bound for decreasing tests by reversing the coordinates.
+Here we use the product bound for disjoint occurrences of increasing tests on independent coordinates \citep[Lemma with label \texttt{le:paired}]{U}. For strict high score tests, apply the binary version to monotone quantiles of independent uniforms rounded down to binary meshes. At argument zero allow the essential infimum, possibly $-\infty$, with zero exponential weight. For certifying a high score use just the coordinates in the proposed subinterval and strip. The inequalities persist under approximation almost surely by continuity at almost every quantile argument, and the individual event probabilities can only decrease at finite meshes. This gives the asserted bound including for laws with atoms. We will also use the bound for decreasing tests by reversing the coordinates.
 
 \step{Crossing the strips}
 Start in a cell of width $DW$ and cut each path whenever it first moves distance at least $DW$ from its preceding cut position, including its starting position as a cut. A piece stays in a strip of width $8DW$ fixed by its initial cell, and the next cut lies in one of at most five cells. For a completed piece let $F$ be the larger of $e^{-\theta}$ and the supremum of $\exp(\theta K/H)$ for connections in that strip of absolute moving displacement at least $DW$. Use $F'=e^{\theta V/H}$ for the remainder. For each fixed $\theta>0$, \eqref{fail} and \eqref{disjoint} give
 \begin{equation*}
- \E F\leq e^{-\theta}+o_\epsilon(1)\,,\qquad \E F'\leq 2
+ \E F\leq e^{-\theta}+o_\epsilon(1)\,,\qquad \E F'\leq 2e^{\theta/8}
 \end{equation*}
 as $\epsilon\downarrow0$. Indeed $F>e^{-\theta}$ costs at most $\epsilon$, and the higher integer multiples of $H/8$ give a geometric series. For a specified sequence of cells the expected supremum of the products for disjoint choices of pieces is bounded by the product of these expectations. Integrate the simultaneous disjoint exceedance tests in positive thresholds. Each proposed product is the volume of a threshold rectangle contained in this event. The bound follows from the product inequality, allowing an empty certificate for a constant alternative.
 
 For $l$ completed pieces the probability that some such sum of piece scores exceeds $H(z-l/2)$ is therefore at most
 \begin{equation*}
- 2\cdot 5^{l+1}e^{-\theta z}
+ 2 e^{\theta/8}\cdot 5^{l+1}e^{-\theta z}
        \left(e^{\theta/2}(e^{-\theta}+o_\epsilon(1))\right)^l\,.
 \end{equation*}
 Choose $\theta$ large and then $\epsilon$ small so the series in $l$ converges. For fixed outer ends and cut data the log sum is bounded by the sum of the separate log sums. Counting all cut times and positions costs at most $C(l+1)\log(2T)$, less than $H(l+1)/8$ at large $T$. The diameter is at most $(l+2)(DW+1)$. Summing over $l$ with the remaining linear cost proves \eqref{charge}, after changing constants. Reversing the cut order proves it for a terminal cell. The same argument allows an additional payment of $\delta a$ per unit of diameter in cells inside the aggregation, by decreasing $\delta$.
@@ -140,7 +140,7 @@ Take slabs of $T$ steps, integer cell width $w$, height $s\geq T^\gamma$ with fi
 \begin{equation*}
  \agg_{\pi}\left\{K^{a'}(\pi)+s z\,\Delta/w+s d\,\diam(\pi)/w\right\}/s\,.
 \end{equation*}
-Here $K^{a'}(\pi)$ is the additive centered score with the ceiling, and $\Delta,\diam$ use speed $v'$. Suppose $d,\theta>0$, $z\in\R$ are fixed and $\sup_i\E e^{\theta Y_i}\leq L$. The supremum includes all lattice translates of the slabs and cells. Then for all sufficiently large $T$,
+Here $K^{a'}(\pi)$ is the additive centered score with the ceiling, and $\Delta,\diam$ use speed $v'$. Suppose $d,\theta>0$, $z\in\R$ are fixed and $\sup_i\E e^{\theta Y_i}\leq L$. The bound on expectations must hold uniformly for all translates of the slabs and cells. Then for all sufficiently large $T$,
 \begin{equation}\label{repeatbd}
  \frac T s\left(P(m+sz/w)-P(m)-v'sz/w\right)
  \leq\frac1\theta\log\left(2 L\sum_{j\in\Z}e^{-\theta d(|j|-1)_+/2}\right)

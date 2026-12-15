@@ -39,14 +39,14 @@ Choose $h$ attaining $b_T^*$. Let $j_0$ be a median of a maximizing terminal sit
 \end{equation*}
 The maximum is $o_{\PP}(a)$ from above by \eqref{opt}, $J_h=o_{\PP}(a)$ and the oscillations of the two rows about the two pins. Together with the prefix and suffix assertions this gives Lemma~\ref{lower} at $s=\gamma a$, $B=4$, $\beta=1/24$, for each fixed $0<\gamma<1$. Thus $\limsup b_T^*/a\leq C\gamma$ with $C$ independent of $\gamma$, a contradiction.
 
-Finally under \textbf{II}, at the two extremes $j$ of $I$ the mean score is at least $-C a$ by \eqref{link}. The definition of the pressure gives
+Finally under \textbf{II}, at the two extremes $j$ of $I$ the mean score is at least $-C a$ by \eqref{neglaw}. The definition of the pressure gives
 \begin{equation}\label{dual}
  b(j-vT)\leq C a+T q(b)\qquad(b\in\R)\,.
 \end{equation}
-Apply this with $b=\pm1/a$. Then $c a^2\leq W\leq C(a^2+T/a)$, and more precisely
+Apply \eqref{dual} to the two extremes with opposite signs, taking $b=\pm D/a$ for each fixed $D>0$ and large $T$. By \eqref{bilat},
 \begin{equation*}
- W-1\leq \frac{2C a^2}{D}+\frac{C' DT}{a}
+ W-1\leq \frac{2C a^2}{D}+\frac{C' DT}{a}\,.
 \end{equation*}
-using $b=\pm D/a$ for each fixed $D>0$ and large $T$. Fix $D$ to absorb the first term. This proves $a^3\leq C T$.
+Fix $D$ to absorb the first term using $W\geq c a^2$. This proves $a^3\leq C T$.
 \end{proof}
 

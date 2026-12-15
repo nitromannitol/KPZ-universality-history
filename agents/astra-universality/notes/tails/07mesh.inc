@@ -70,3 +70,19 @@ Independence in Lemma~\ref{parallel} bounds the failure probability for each tes
 \end{equation*}
 Multiply by \eqref{gridcount} and sum in $l$. The exponential terms cost $C_D e^{-c'_D z}$. For the powers, $64/10>9/5$ and $64/24>0$, so the sum vanishes as $T\to\infty$, for example by splitting at $\sqrt T$.
 
+
+\step{Joining successive pieces}
+At an interior join with smaller adjacent size $l$ use the entire fixed box of possible joining sites, including both faces of the gap. Require at most one reward below $-a_T l^{-1/10}$ there. There are at most $C_D(1+T/l)^{9/5}$ such boxes by \eqref{gridcount}, or more precisely at most $C_D(T/l)(a_T^2/a_l^2)$ since $l\leq DT$. Thus the failure probability for this size is bounded by
+\begin{equation*}
+ \frac{C_D}{l a_l^2}\,T a_T^2 S(a_T l^{-1/10})^2\,.
+\end{equation*}
+For each fixed $l$ it tends to zero and the bounds sum by \eqref{badpairs}. At the two actual endpoints use boxes of fixed radius $C_D H$ about every possible site with threshold $-a_T$. There are at most $C_D T a_T^2$ boxes. Once again failure has probability $o(1)$.
+
+Now choose a successful connection on each core avoiding a bad site on its two faces. At each face only one choice can be lost by the disjointness of the translated points. For each joining interval use one of the two paths taking all steps of one type before the other. These paths have disjoint interiors since both step types occur. Hence one avoids the possibly bad site in the interior. The two original endpoints need no reward test, as they are omitted. Count departing rewards exactly once on the core and the joining paths, dropping the very first reward. Multiplication of the restricted partition functions or concatenation of the paths gives a lower bound. The total loss is at most
+\begin{equation*}
+ C_D\left(a_T+\sum_{l} \left(z(1+T/l)^{1/10}a_l+a_T l^{-1/10}+1\right)\right)
+ \leq C'_D z a_T
+\end{equation*}
+by \eqref{scale}, since the number of pieces of each size on one path is bounded. All paths lie in the prescribed enlargement by the construction and \eqref{scale}. This proves \eqref{lowerall} after changing constants.
+\end{proof}
+
