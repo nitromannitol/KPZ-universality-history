@@ -185,7 +185,7 @@ For useful nonnegative costs $Y$ with a moment above one, local uniform converge
 The variance rate is $2c_*>0$. Section~\ref{fr:surface} gives joint limits with the stationary surface and backward geodesics, also for planar first passage.
 
 \textbf{Positive temperature.}
-Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} includes Gaussian energies plus bounded independent noise and two-sided exponentials with left rate above one. Theorem~\ref{po:one} needs only a right residual rate above one for nonnegative energies. Theorem~\ref{sx:full} also allows arbitrary positive rates for both exponential tails under its hypotheses, at every fixed temperature. For power tails Proposition~\ref{tails:pressure} gives lower bounds on the height scale. Theorem~\ref{tails:volume} improves the exponent beyond $1/4$ for both directed models even with a finite fourth moment, and controls the volume under all moments below six. The power-tail field result remains conditional.
+Theorem~\ref{thm:poly-law} assumes \eqref{eq:nbu} after translation, including bounded, exponential and geometric energies. Theorem~\ref{sg:full} includes Gaussian energies plus bounded independent noise and two-sided exponentials with left rate above one. Theorem~\ref{po:one} needs only a right residual rate above one for nonnegative energies. Theorem~\ref{sx:full} also allows arbitrary positive rates for both exponential tails under its hypotheses, at every fixed temperature. For power tails Proposition~\ref{tails:pressure} gives lower bounds on the height scale. Theorem~\ref{tails:volume} improves the exponent beyond $1/4$ for both directed models even with a finite fourth moment, and controls the volume under all moments below six. Under those moments Theorem~\ref{tails:direction} gives locally H\"older first derivatives and directional Busemann limits for both models. The power-tail field result remains conditional.
 
 \textbf{Stationary rows.}
 Section~\ref{sec:poisson-one} uses one two-sided Brownian path over all radii at a fixed label. Theorem~\ref{strong:as} gives almost sure approximation at all radii for all four models.
@@ -27143,23 +27143,683 @@ connections, all established above. It gives power growth of
 width and hence of height.
 \end{proof}
 
-Here is a sufficient stationary input, with no prescribed moment
-order. Suppose a centered terminal row independent of the slab
-has oscillation on each interval of length $r$ bounded by
-$Z\sqrt r$ with $\Prob(Z>z)\le C z^{-\nu}$, $\nu>0$, uniformly
-in the interval. Suppose the row of free scores with these
-terminal prices has the same oscillation bound. Then
-$D_h/\sqrt{W_h}$ is tight. Pin at the terminal characteristic.
-Outside radius $L W_h$, the price is less than half the linear
-diameter penalty with high probability as $L\to\infty$, by summing
-$C(2^j L)^{-\nu/2}$ over doubled radii and using $\sqrt{W_h}\le C S(h)$.
-Thus at start zero the priced score is at most the ordinary
-score plus $O_{\Prob}(\sqrt{W_h})$, by the charged bound and the
-preferred trial. For the reverse inequality at a start maximizing
-$U_h(x)$ over the window, confine the ordinary aggregate by the
-same bound simultaneously over the window, comparing with $U_h(0)$.
-On the confined interval the price oscillation is tight in
-$\sqrt{W_h}$ units. Subtract and use the priced row bound.
+\begin{proposition}\label{tails:onepair}
+Under the hypotheses of Proposition~\ref{tails:gain}, $W_h\asymp S(h)^2$ is equivalent
+to uniform tightness of either family
+\[
+ \frac{U_h(0)-\operatorname{med}U_h(0)}{\sqrt{W_h}},
+ \qquad \frac{(U_h(W_h)-U_h(0))_+}{\sqrt{W_h}} .
+\]
+It also follows if a centered row $H$ with stationary increments,
+independent of the slab, is invariant modulo constants under centered
+evolution and $\E|H(j)-H(0)|\le C\sqrt{|j|}$.
+\end{proposition}
+\begin{proof}
+Necessity follows from $\E|U_h(0)|\le2S(h)$, and the first test
+implies the second by translation. For sufficiency suppose $T$ runs through
+diverging records of $s/\sqrt w$, where $s=S(T)$ and $w=W_T$.
+Choose $h\le T$ with $\Prob(D_h\ge cs)\ge c$ by
+Proposition~\ref{tails:gain}. Thus $S(h)\asymp s$ by its mean
+bound and $W_h\asymp w$ by the record and \eqref{tails:volbasic}.
+
+The second test gives $U_h(W_h)-U_h(0)=o_{L^1}(s)$ by uniform
+integrability (charged upper bound and preferred negative second
+norm) and equality of means. This holds at every deterministic
+separation $O(w)$ by chaining, since the expected absolute gap
+is nondecreasing by \eqref{eq:affinediscrete} with a smooth convex
+approximation of absolute value and the affine terminal row of slope $m$.
+
+Fix small $\epsilon>0$. Take $a<h$ first reaching $S(a)\ge\epsilon s$,
+so $S(a)\sim\epsilon s$ and $W_a\ge\epsilon^2 w$ by the record.
+Confine the maximizing aggregate to cut columns $|y-c_a|\le Lw$
+at time $a$ by the charged bound and \eqref{pc:c}, with arbitrarily
+small failure for large fixed $L$. Prefix scores are at most $\delta s$
+except with probability $O_\delta(\epsilon^{\rho-4})$ by the
+one-slab upper tail over $O(\epsilon^{-2})$ cells. Cover the cut
+window by $O_L(\epsilon^{-2})$ translated integer hulls
+$x_i+\operatorname{hull}(I_a)$ with $|x_i|=O_L(w)$.
+Choose $y$ maximizing the free suffix
+there using only later rows. A prefix from the corresponding $x_i$
+costs $O_{\Prob}(\epsilon s)$ by independence. Hence
+\[
+ D_h\le\delta s+\max_i(U_h(x_i)-U_h(0))
+               +O_{\Prob}(\epsilon s)+O(\log T).
+\]
+Taking $T\to\infty$ before $\epsilon\downarrow0$ contradicts the
+choice of $h$ for $\delta<c$.
+
+For the row criterion write $H_b$ for the output after $b$ fresh
+rows. The mean of $H_b(0)-H(0)$ is additive and at most $o(b)$
+since $\E U_b\le0$ and the expected maximum price increase over
+$b$ columns is $o(b)$. Indeed a mesh of spacing $r$ costs
+$O(b/\sqrt r)$ in absolute increments and the maximum within-cell
+remainder costs $o_r(b)$ by integrability for fixed $r$. Send
+$r\to\infty$. Thus the mean is nonpositive, also with output at
+$-c_a$ by centering. Hence $\E(H_a(-c_a)-H(0))_+\le S(a)$
+by the preferred trial.
+
+Before these fresh rows choose $y$ maximizing
+$(H(y)-H(0))/(1+|y|/w)$ on any finite interval containing zero.
+Put $x_j=-c_a+jW_a$. Hopf's maximal inequality on the stationary
+absolute mesh increments in both directions gives
+\[
+ \sup_j\frac{|H_a(x_j)-H_a(x_0)|}{1+|j|}
+       =O_{\Prob}(\sqrt{W_a})=o_{\Prob}(s).
+\]
+For $y$ in the hull from $x_j$, $|j|\le1+|y|/W_a$ and
+$H(y)\le H_a(x_j)+O_{\Prob}(\epsilon s)$ by independence. Hence
+the weighted maximum is $o_{\Prob}(s)$ in successive limits.
+Translate the pin to $c_h$ and cover both reachable intervals.
+At starts $0,W_h$ the charged bound
+therefore confines priced endpoints to $O_{\Prob}(w)$ about the pin.
+Thus $H_h(x)-H(c_h)=U_h(x)+o_{\Prob}(s)$, using for the lower
+bound the independent price at an ordinary maximizing endpoint
+and allowing $O(\log T)$ entropy. The output increment bound now
+gives the same small gap, also in first norm by uniform integrability,
+yielding the preceding contradiction.
+\end{proof}
+
+\subsection{Scales for the local comparison}\label{tails:selection}
+
+Continue under the hypotheses of Proposition~\ref{tails:gain}.
+Write $s_t=S(t)$, $w_t=W_t$, $a_t=s_t/w_t$, $u_t=w_t/t$ and
+$q(b)=P(m+b)-P(m)-bv$. We use a selection of the kind introduced
+by Kwak and Zong, treating almost linear width by a change of slope.
+
+\begin{proposition}\label{tails:select}
+Fix $\epsilon,\zeta>0$. There are dyadic times $t_i=2^{k_i}$
+in increasing order with the following properties, writing
+$t=t_i,\ s=s_t,\ w=w_t,\ a=a_t$. For fixed spatial bounds
+and compact ranges of positive time ratios the assertions are
+for sufficiently large $i$ depending on those parameters.
+\begin{enumerate}
+\item For some $\kappa>0$,
+\[
+ \frac{s_h}s+\frac a{a_h}+\frac{u_t}{u_h}
+                  \le C(h/t)^\kappa,\qquad 1\le h\le t .
+\]
+For every fixed $B$, $tq(\pm Ba)\le C_B s$. For some fixed
+$\theta>0$ one has $tq(\pm 2\theta a)\le\zeta\theta s$.
+\item For every fixed $D<\infty$, $tq(\pm Ja)\ge DJs$ for
+some fixed $J\ge1$. At every duration comparable to $t$ and
+moving displacement at most $Dw$ in absolute value, the negative
+second norm is $O_D(s)$, allowing dependence on the time ratios.
+\item At some deterministic duration comparable to $t$ a return
+to the nearest column to speed $v$, restricted to a tube of
+radius $Cw$, scores at least $cs$ with probability at least $c$.
+\item For some $C_0$ and every sufficiently large $x$, there is
+an $i$ with $x\le s_{t_i}\le x^{1+\epsilon}$ and
+$k_j-k_i\le C_0(j-i)$ for all $j>i$. One can require any fixed
+minimum spacing of the $k_i$, increasing $C_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+On a compact neighborhood of $m$ the constants through
+Proposition~\ref{tails:finitegrowth} are uniform. All contacts
+remain interior and, for maxima, uniformly below saturation by
+compactness. The two-extremes and projection estimates use
+only these margins, two fixed separated intervals of rewards
+and the common tail bound. In the contradiction proving sublinear
+growth one can vary the slope with the sequence, keeping it fixed
+within each horizon. The final repetition to approximate pressure
+is at each fixed horizon. Fix $1/(\rho-2)<\alpha<\beta$.
+For $m'=m+b$ in this neighborhood,
+\begin{equation}\label{tails:move}
+ |b|\le Ba_t,\quad tq(b)\le Bs_t
+ \ \Longrightarrow\
+ S_{m'}(nt)+(nt)^\alpha\le C_B n^{1-\delta}s_t\qquad(n\ge1).
+\end{equation}
+Indeed use the original preferred displacements up to $t$,
+within $Cw_t$ of the characteristic by \eqref{pc:width}, then
+apply the power bound at $m'$. At the original slope
+$tq(\pm c a_t)\le C s_t$ by \eqref{tails:intrinsic}.
+
+\paragraph{Three increasing coordinates.}
+At dyadic times take the base two logarithms of
+$s_t,\ 1/a_t,\ 1/u_t$. Their sum is $\log_2 t$.
+Each is nondecreasing up to a bounded error by
+\eqref{tails:volbasic}, \eqref{pc:width} and subadditivity.
+Carry along the logarithm of the running maximum of $1/a_t$
+and the nondecreasing coordinate
+$-\log_2 \ell(\sup_{j\ge t}s_j/j)$ of \eqref{pc:width},
+within a constant of the third. Increments are bounded.
+As in Theorem~\ref{tails:volume} take any limiting empirical
+law over intervals of indices of diverging length, recentering
+all coordinates. For almost every profile the slopes at both
+infinities exist and agree by the two-sided ergodic theorem
+on the increments. They are nonnegative, the first three summing
+to one. When a slope vanishes its monotone version is constant
+almost surely on this invariant event, by integrating its
+nonnegative increments. Take a profile recurrent in both
+directions with positive first slope. Take limits at fixed
+translates first, along any sequence approaching the profile.
+Use $t,s,w$ for central units.
+
+The positive tube argument of Theorem~\ref{tails:volume} applies.
+The charged bounds hold at all times by
+Proposition~\ref{tails:pressure}. Replace $0.37$ in the bound
+at $nh$ by $1-\delta$ from \eqref{tails:move}. For the earlier
+ratios the argument needs only
+$\lim_{r\downarrow0}\limsup s_{\lfloor rt\rfloor}/s=0$ to
+choose the two small fixed fractions and bound $\tau/t$ below.
+This follows from positive first slope. Thus the positive
+probability and gain constants hold throughout a neighborhood
+by contradiction along converging sequences.
+
+The second slope must be positive. Otherwise
+$w_{jt}/w\asymp s_{jt}/s$ with common factors in the limit
+at all fixed dyadic ratios, hence by doubling at all ratios.
+Use the independent trials proof after \eqref{tails:recprofile}.
+The epigraph lower bound is now
+$G_m(x)\ge c|x|-C m^{1-\delta}$, still giving a strictly positive
+cost per displacement by repetition. Take arbitrarily large
+dyadic returns $j$ and replace $j^{1/3}$ in the trials by
+the limiting ratio $s_{jt}/s\to\infty$. For exact duration
+choose a fixed small dyadic fraction $r$ which is a backward
+return into the positive trial neighborhood. At the later
+returns use the trial at $rjt$, repeating and appending the
+independent remainder as before. The gain before appending
+is at least $c r^{-1}s_{rjt}\ge c' r^{-\delta}s_{jt}$, and
+the remainder costs $O(s_{rjt})$ in mean negative part.
+Also $w/t\to0$ by taking small ratios and using
+$s_{ht}/s\ge c h^{1-\delta}$ for $h<1$. These substitutions
+give the same contradiction.
+
+\paragraph{Excluding linear width by a small tilt.}
+If the third slope is zero, then for every fixed $L>0$,
+$\ell(Ls/t)/\ell(s/t)\to1$. Indeed the extra monotone coordinate
+is constant in the profile and the levels at fixed earlier and
+later dyadic translates bracket both levels by \eqref{tails:move}.
+The sublevels of $\psi$ are nested intervals. Thus their right
+endpoints all differ by $o(w/t)$ from the right endpoint $b$
+at level $s/t$. In particular for sufficiently small fixed
+$\lambda>0$,
+\[
+                 t q(\lambda a)=\lambda a(b-v)t+o(s)
+\]
+and likewise with $2\lambda$. For the upper bound all optimizers
+belong to a fixed larger sublevel by testing twice the tilt and
+using \eqref{tails:intrinsic}. For the lower bound use the
+right endpoint at level $L s/t$ and then send $L$ to zero.
+
+Use the proof of access to both sides in Theorem~\ref{tails:volume},
+now with frame $b$. At a fixed comparable duration, in any fixed
+window, a score $\ge-Hs$ moving right relative to $b$ by at
+least $\xi w$ has vanishing probability. Otherwise the short hull
+pads there, with $w_{rt}=O(rw)$ in the inner limit, give a fixed
+pair still moving right by at least $\xi w/2$ with mean cost $O(s)$.
+Its speed must be in a fixed sublevel, a contradiction.
+For the $n$ consecutive slabs of length $l=\tau-2h$, where
+$h$ is the small pad length, take the preferred displacement $y$
+at duration $nl$ for slope $m+\lambda a$. By \eqref{tails:move}
+its mean cost at that tilt is at most $C n^{1-\delta}s$.
+Testing the same pair at $m$ and $m+2\lambda a$, both of
+nonpositive centered mean, gives
+\[
+      |y-bnl|\le C_\lambda n^{1-\delta}w+o_n(w),\qquad
+      \E K_{nl}(y)^-\le C_\lambda n^{1-\delta}s+o_n(s)
+\]
+with the little-oh terms vanishing at each fixed $n$. Thus the
+list now ends at $o(nw)$ with score at least $-o_{\Prob}(ns)$
+in successive limits. Each rightward increment is $o_{\Prob}(w)$
+for fixed $n$. The grid count and truncation there give
+$\liminf\E V\ge0$ in the new frame. Indeed the total variation is
+$o_{\Prob}(nw)$ and the change of frame costs a bounded number of
+cells per slab. The two separated lanes with short hull links
+then contradict the nonpositive free mean exactly as there.
+
+\paragraph{Returns and displacements.}
+All three slopes are therefore positive. The access and short
+return arguments of Theorem~\ref{tails:volume} now apply at
+speed $v$. The four short ratios and the later width ratio used
+there follow from the three slopes and \eqref{tails:move}.
+In particular fixed pairs at every fixed multiple of $w$ have
+bounded negative second norm in $s$ units. These bounds are
+local in the profile for each fixed range.
+
+There is also a positive return as in item 3. Along a sequence
+of failures take the positive trial of gain $cs$ and moving
+displacement $x=O(w)$, passing to a limit for $x/w$. If this
+limit is zero, repeat a fixed large number of times and append
+a $t$-link to correct the displacement at mean negative cost
+$O(s)$. Otherwise use a later fixed dyadic return $j$ to the
+neighborhood giving access to both signs. There is an oppositely
+directed link of displacement magnitude between $c'w_{jt}$ and
+$C'w_{jt}$ with mean negative part at most $C's_{jt}$. Repeat
+the original trial just enough times to offset that displacement
+to within $|x|$, then use the opposite link and correct the
+remainder by a $t$-link. Since $w_{jt}/w$ can be made arbitrarily
+large relative to $s_{jt}/s$, the gain dominates both costs with
+fixed positive probability by independence and Markov's inequality.
+The number of trials is bounded at fixed $j$. Confine by the
+charged bound. This proves item 3 locally.
+
+\paragraph{Selecting indices.}
+At each such profile require item 3 and the two signs with fixed
+local constants, and an increase of at least one over a fixed
+number of forward steps in each monotone coordinate. Require
+also $u_{2^H t}/u_t$ as small as needed for item 1 at some fixed
+$H$. This suffices since $q(\pm c a_{2^H t})\le C s_{2^H t}/(2^H t)$,
+$a_{2^H t}\gtrsim_H a_t$, and $q$ is convex. All requirements
+hold on a neighborhood at large indices, with fixed slack.
+
+For each $\eta>0$ a finite union of these neighborhoods gives
+marked indices of density at least $\pi>0$ on every sufficiently
+long interval where log height increases by at least $\eta$ per
+step on average. Otherwise take a countable subcover and intervals
+with vanishing frequencies in increasing finite unions. An
+empirical limit gives no mass to the union, whereas its mean first
+slope is at least $\eta$ by telescoping. On the finite union take
+common constants, shrinking $\theta$ by convexity. All three
+monotone coordinates gain at least one over a common number
+$H_0$ of steps after each mark.
+
+Let $N(k)$ count marks through $k$. Retain strict records of
+$N(k)-\gamma k$ with $\gamma=\pi\eta/10$. At each retained index
+all preceding suffixes have mark density at least $\gamma$.
+Selecting disjoint $H_0$-blocks starting at marks gives item 1's
+power bounds. For the upper pressure bound use $c a_h\ge Ba$
+at a small fixed fraction $h/t$ and convexity. For item 2 take
+an earlier mark at distance between $l$ and $2(l+1)/\gamma$
+in indices. Its width per step is arbitrarily large compared
+with $u_t$ for large fixed $l$. Repetition of its two links as
+in Theorem~\ref{tails:volume} proves the negative second norm
+bound. Testing displacements $\pm(2D+1)w$ at duration $t$ then
+gives the pressure lower bounds for large $J$.
+
+Keep the first retained index and successively the next at least
+the required spacing later. On any sufficiently long interval
+$(h,k]$ as above with $k-h\ge\eta k$, the number kept is at least
+$\pi'(k-h)$ for some $\pi'>0$. Indeed the record maximum rises by
+at least $\pi(k-h)-\gamma k$ with jumps at most one and spacing
+discards only boundedly many per kept index. Choose $\eta$ small
+depending on $\epsilon,\beta$. From the first index $h$ reaching
+height $x$, maximize $k_i-C_0 i$ over $k_i\ge h$ for
+$C_0>2/\pi'$. A maximum exists by applying the count from zero.
+If the height there exceeded $x^{1+\epsilon}$, its logarithmic
+increase from $h$ would be at least
+$\epsilon\beta k_i/(1+\epsilon)-O(1)$. Since unit steps gain
+at most one, the count applies on $(h,k_i]$. The first kept
+index there beats the maximum, a contradiction. This proves item 4.
+\end{proof}
+
+\begin{lemma}[Simultaneous short connections]\label{tails:chain}
+Under Proposition~\ref{tails:gain} put $s=S(t)$, $w=W_t$,
+$\tau_t=tw s^{-\rho}\le Ct^{-\delta}$. Suppose
+$S(h)/s\le C(h/t)^\kappa$ for $1\le h\le t$, with $\kappa>0$.
+In the moving frame of $v$, for every integer subinterval of
+$[0,t]$ and every initial column $|x|\le Bw$, one can prescribe
+a deterministic endpoint so that the score restricted to distance
+$Cw$ from $x$ is at least $-zs$ simultaneously, except with
+probability $C_B(e^{-cz}+\tau_t z^{-\rho})$, $z\ge1$.
+For the full interval the endpoints lie on one grid with
+$O_B(1)$ possible values. Both directions and counting conventions
+are allowed.
+\end{lemma}
+\begin{proof}
+By \eqref{pc:width} and \eqref{tails:volbasic},
+$ch/t\le W_h/w\le C(h/t)^\kappa$, and hull displacements
+differ from $vh$ by $O(W_h)$. Split each interval into maximal
+aligned dyadic blocks, at most two per size. Traverse each block
+of length $d>1$ by steps $1,1,2,4,\ldots,d/2$, and singletons
+directly. For the full interval $t\ge4$ instead traverse the
+largest dyadic block starting at zero of length $\le t/2$, then
+take the remainder in one step. On each step of duration $h$
+land at the first multiple of $W_h$ in lattice coordinates
+reachable by a hull displacement (reflected in reverse).
+This exists since the hull contains $W_h$ consecutive columns.
+Restrict each link within $D W_h$ of its moving start.
+The radii sum to $O(w)$ by geometric summation, and the final
+full-interval mesh is comparable to $w$.
+
+Each link exceeds $-CS(h)$ with probability bounded below by
+the hull estimate and charged upper bound, taking $D$ large
+to discard exiting paths. Impose also the prefix and suffix
+upper bounds as at \eqref{pc:bk}. For
+$0<\gamma<\min(\kappa,\delta/\rho)$ put $a_h=s(h/t)^\gamma$.
+Raising the floor to $-a_h$ preserves the path-law test.
+Since $S(h)\le Ca_h$ and downward jumps cost $O(a_h)$, the
+negative bands give failure $Ce^{-cu}$ at loss $u a_h$.
+
+There are $O_B((t/h)^2)$ distinct links per size. Indeed
+$O(t/h)$ aligned blocks can contain that step, and unless $h=1$
+its starting mesh is comparable to $W_h$ by width doubling.
+Allow loss $c_0zs(h/t)^{\gamma/2}$ per step, summing to at most
+$zs/2$. The union bound sums to $C_Be^{-cz}$ since
+$u=c_0z(t/h)^{\gamma/2}$.
+
+Restoration costs at most the sum of $(-a_1-\eta)_+$ over
+$O_B(tw)$ sites in the common tube. Exceeding $zs/2$ requires
+$k$ sites above $czs/k^2$ in excess for some $k$. By independence
+the probability is bounded by
+\[
+ \sum_{k\ge1}\frac{C_B\tau_t k^{2\rho} z^{-\rho}
+       (C_Btw a_1^{-\rho})^{k-1}}{k!}
+ \le C'_B\tau_t z^{-\rho},
+\]
+since $tw a_1^{-\rho}=O(1)$. Concatenation proves the claim.
+\end{proof}
+
+\begin{proposition}\label{tails:localbox}
+At a selected $t$ put $M=nt,\ R=nw,\ V=ns$, $n\ge1$.
+Fix $A,B,\epsilon>0$. In a moving box of duration $AM$ and
+radius $AR$ take any deterministic site set $D$. Use tilts
+$|b|\le Ba$, adding $b(y-x)-h q(b)$ on $h$ steps in moving
+coordinates. The bounds below hold simultaneously on all
+subintervals, in either counting convention and either time
+direction (replace $q(b)$ by $q(-b)$ in reverse).
+\begin{enumerate}
+\item Every tilted score using only $D$ is at most $\epsilon V$.
+\item From every start the free tilted score within distance
+$C_B R$ is at least $-\epsilon V$ if this tube is available in
+$D$. Here $C_B$ may depend on the duration bound.
+\item At zero tilt every pair with $h\ge cM$, $|y-x|\le B R$
+has score at least $-C_{B,c} V$ inside distance $C_{B,c}R$
+of the start whenever available. These constants are independent
+of $A$ for $h\le M$.
+\end{enumerate}
+For every fixed $N$, the failure event $E$ satisfies
+\begin{equation}\label{tails:boxerr}
+ \Prob(E,\ \max_D|\eta|\le c_N V)\le C_N n^{-N},\qquad
+ \Prob(E)\le C_N(n^{-N}+\tau_t n^{2-\rho})
+\end{equation}
+for some $c_N>0$ at all sufficiently large selected times.
+In item 2 the radius can be reduced to $rR$ for fixed $r,d>0$
+if $h\le M$ and
+$t\max_{\pm}\{q(b\pm da)-q(b)\}\le drs/2$.
+\end{proposition}
+
+\begin{proof}
+First fix a tilt. For horizon $T=\lceil (A+2)M\rceil$ at the
+changed slope use the budget $H=C_0 n^{1-\delta}s$, decreasing
+$\delta>0$ as necessary. It exceeds $S_{m+b}(T)+T^{1/8}$ by
+\eqref{tails:move}, and $T H^{2-\rho}$ tends to zero uniformly.
+The width for this budget is at least $c n^{1-\delta} w$ by
+\eqref{pc:width}. Indeed the original sublevel at $s/t$ has
+length comparable to $w/t$, lies within $Cw/t$ of the characteristic
+and has changed deficit at most $C_Bs/t$. Dilate towards a new
+contact by the factor $c n^{-\delta}$. Any new contact is within
+$C_B w/t$ of $v$ by testing at $b\pm a$, and the preferred
+frame differs by at most a constant number of new width units
+over the horizon.
+
+With ceiling $H$ the strip argument for \eqref{pc:envelope}
+therefore gives item 1 before restoration with any fixed fraction
+of $V$ as error and failure $O_N(n^{-N})$. Indeed the entire box
+is covered by $O(1+n^\delta)$ moving cells and $V/H\gtrsim n^\delta$.
+The strip argument works with either convention, using fixed-pair
+tests which have the same law with either endpoint counted.
+We keep all centerings and budgets unchanged under truncation.
+
+For item 2 partition time into aligned $t$-slabs. Use
+Lemma~\ref{tails:chain} on the initial and final incomplete pieces
+and on the first full slab, if present, to reach its coarse grid.
+With no full slab at most two short pieces suffice. Before
+restoring their local floors, these pieces cost at most any fixed
+small fraction of $V$ with failure $O_N(n^{-N})$. Multiply all
+floor magnitudes in that proof by $n^{1-\delta}$ and use the
+same exponential bound at $z=c' n^\delta$ over $O_A(n^2)$
+translated boxes, noting $|b|w+tq(b)=O_B(s)$. Each short piece
+moves only $O(w)$ from its starting column in the moving frame.
+
+On the remaining whole slabs together use the preferred displacement
+at the changed slope for their total length. There are $O_A(n^3)$
+such tests including the possible grid starts. For each, the
+score in a tube of radius $C_B R/2$ exceeds $-C H$ with probability
+at least half under the original law. Indeed the full pair has
+mean negative part at most $H$. To exclude exits, take a first
+crossing and test the prefix at $b\pm a$ in its direction, the
+suffix at $b$. The prefix from the
+fixed start and suffix to the fixed end, over all possible cuts,
+have upper bounds $O_{\Prob}(H)$ at those tilts by stopping with
+preferred links as in Theorem~\ref{tails:volume} and using
+\eqref{tails:move}. The prefix loses at least $C_B V/2-O_B(hs/t)$ upon changing
+back, where $h$ is the full duration.
+For the smaller
+radius use $3rR/4$ for this link and test at $b\pm da$ instead,
+giving a loss of at least $dr V/4$.
+The entropy of all cuts is $O(\log(2T))=o(H)$. This also ensures
+that all needed final short pieces start in a fixed enlargement.
+Impose the fixed-start and fixed-end prefix and suffix upper
+bounds at $C H$ with sufficiently large constant by stopping
+as in Theorem~\ref{tails:volume}. The negative bands with floor
+$-H$ give failure $Ce^{-c V/H}$ at any prescribed fraction
+of $V$ for each restricted link. These arguments use large $n$,
+covering bounded $n$ by increasing the constants.
+
+All upper tests are applied to ceilings alone and all lower tests
+to floors alone, on prescribed families contained in $D$.
+For restoration the smallest cutoff magnitude is at least
+$c n^{1-\delta}s t^{-\gamma}$ in the proof of
+Lemma~\ref{tails:chain}. The expected number of larger absolute
+rewards in $D$ is at most
+$C\tau_t t^{\gamma\rho}n^{2-(1-\delta)\rho}\le Cn^{-c'}$.
+The binomial bound makes the probability of more than $K_N$
+of them $O_N(n^{-N})$. Otherwise the total change on any path
+is at most $K_N c_N V$ on the stated cutoff event. Choose
+$c_N$ small and use a union bound for the second estimate in
+\eqref{tails:boxerr}. No control outside $D$ is charged.
+Use a finite net in $b/a$ for uniformity, taking the net inside
+the admissible set for the reduced radius. Indeed the score
+changes by at most $C_{A,B}V$ times the mesh, by displacement
+and convexity of $tq(a\,\cdot)/s$ with the bounds on a larger
+compact interval.
+
+For item 3 take the two tilts $\pm Ja$ of
+Proposition~\ref{tails:select} with $Dc>2B+6$ there.
+For a pair from $x$ to $y$ use a common tube containing the
+wide tubes about both endpoints. Start forward from $x$ at
+tilt $Ja$ and backward from $y$ at tilt $Ja$ in reverse
+coordinates, whose pressure correction is $q(-Ja)$. Count
+arrivals in reverse when counting forward departures, and
+conversely. For $h\le M$ use the radius of item 2 for duration
+bound one in both cases, independently of $A$.
+Endpoints of displacement at most $(B+1)R$ in either of
+these comparisons have tilted score below $-2V$, by item 1
+at zero and the pressure lower bound, taking accuracy less
+than $1/4$. Item 2 and the $O(\log(2T))$ endpoint entropy
+therefore give a pair $x\to z$ with $z>y$ and another
+$z'\to y$ with $z'>x$, both of untilted score at least $-CV$.
+They must cross. Switching at the first intersection in the
+common tube gives $x\to y$ and $z'\to z$ injectively, preserving
+total weight since the same paid sites are used. Apply item 1
+at zero to $z'\to z$ to conclude.
+\end{proof}
+
+\paragraph{Uniformity for bounded approximations.}
+If all moments below six are finite, the constants in
+Propositions~\ref{tails:select} and~\ref{tails:localbox}
+can be taken common for sufficiently high two-sided clippings
+on compact sets of labels with all contacts interior and, for
+maxima, nonsaturated. Choose a contact for each clipped shape.
+The selected times may depend on the law. Indeed the proof of
+Theorem~\ref{tails:volume} works by contradiction with the
+clipping levels and labels varying between horizons. Indeed,
+failure of a common power gain would give such a sequence with
+$S(T)=T^{1/4+o(1)}$. Keep the law and label fixed within each
+horizon in the record and profile argument. The uniform shape
+approximation in Proposition~\ref{tails:pressure} preserves the
+contact margins. The two fixed reward intervals are unchanged,
+the negative restoration is uniform by domination, and the
+covariance projection uses a fixed inner clipping before sending
+the horizon to infinity. The bound $S(T)=o(T)$ is uniform by
+the same inner clipping and the bounded-law shape estimate in
+Proposition~\ref{tails:logclip}, first fixing the inner cutoff.
+Hence one can take common $\beta,\rho$ in the growth test.
+In the selection proof take empirical limits over intervals
+from any of these laws. The compactness and finite cover argument
+is unchanged.
+
+\subsection{Directional limits before the spatial variance estimate}
+\label{tails:directions}
+
+\begin{theorem}\label{tails:direction}
+Suppose $\E|\eta|^p<\infty$ for every $0<p<6$ and $\eta$ is
+nonconstant. Work on the interior velocities, excluding saturation
+for the maximum. Locally on this set $f$ is strictly concave and
+$C^{1,\nu}$ for some $\nu>0$. The dual pressure is locally
+$C^{1,\nu}$ at the corresponding labels. More precisely, for
+$m=-f'(v)$ there are $c,C>0$ and $p_0>2$ such that
+\[
+        c|y-v|^{p_0}\le P(m)-my-f(y)
+                           \le C|y-v|^{1+\nu},\qquad 0\le y\le1 .
+\]
+The same bounds hold for $q(b)$ in terms of $|b|\le1$.
+The constants can be taken uniform on compact subsets.
+
+For each such fixed $v$, almost surely for all fixed sites $z,z'$
+and all sequences of targets $z_n$ going to infinity at speed $v$,
+the uncentered differences
+\[
+               G(z,z_n)-G(z',z_n)
+                       \longrightarrow H(z)-H(z')
+\]
+exist. They form stationary differences solving the height recursion
+with spatial mean slope $m$ and mean time decrement $P(m)$.
+The spatial one-step differences have finite absolute moments
+of every order below four, locally uniformly. This holds at
+either temperature, including atomic laws.
+\end{theorem}
+
+\begin{proof}
+Work first in a compact neighborhood of a label whose contacts
+are interior and, for maxima, nonsaturated. These neighborhoods
+cover all labels in question. Indeed the boundary sums on the
+two sides of a thin rectangle exclude the axes at finite slopes,
+as in Section~\ref{l:scale}, and a nonsaturated contact excludes
+saturated ones as in Proposition~\ref{tails:pressure}.
+The uniformity argument above applies also when labels vary in
+such a neighborhood, with or without sufficiently high clipping.
+For each small $r>0$ take the selected time from item 4 at
+$x=r^{-\lambda}$, $0<\lambda<\beta/(1+\epsilon)$.
+Then $c r^{-\lambda}\le t\le C r^{-\lambda(1+\epsilon)/\beta}$.
+Consequently
+\[
+    r=o(\min(a_t,u_t)),\qquad
+    \max(a_t,u_t)\le C r^{\lambda\kappa},
+\]
+using $a_t,u_t\ge c/t$ and item 1 at $h=1$. The sublevel
+$\{\psi\le s_t/t\}$ contains the entire contact set and has
+diameter $O(u_t)$, so the contact is unique. The two tests at
+$\pm a_t$ give $q(\pm r)\le C r u_t$ by convexity. Item 2 at
+the rounded displacements $\pm 2w_t$ from $vt$ gives
+$\psi(v\pm r)\le C r a_t$ by the mean cost bound and convexity.
+In particular both derivatives exist. Taking secants out to twice
+the distance gives the asserted H\"older bounds. Maximizing
+$b(y-v)-C|b|^{1+\nu}$ over sufficiently small $b$ and using
+the reverse dual formula in the same way gives both power lower
+bounds, decreasing $\nu$ if needed. All supports at nearby
+velocities are in the enlarged label neighborhood by closedness
+and uniqueness, also for the clipped approximations by uniform
+shape convergence.
+
+\paragraph{A uniform estimate for straight runs.}
+Take the stationary solutions for the clipped laws from
+Proposition~\ref{vx:bounded} and Theorem~\ref{pol:gamma}.
+Use the uncentered recursion and the clipped contact $v$ in this
+paragraph. From a fixed start follow a calibrated path for maxima,
+or sample with transitions proportional to the exponentials of
+the two next heights. For any $\xi<4$ there is $\chi>0$ such that
+outside probability $C n^{-\xi}$ the initial velocity at length
+$n$ is within $C n^{-\chi}$ of $v$, uniformly in the clipping.
+
+Here are details. In a box of side $O(n)$ all pair scores of
+length $j\le2n$ differ from $jf(y)$ at their own speed $y$ by
+at most $C n^{1-\omega}$ with failure $C n^{-\xi}$ for some
+$\omega>0$. Choose $\rho<6$ and small $\omega$ with
+$(1-\omega)\rho>2+\xi$. Clip further at $\pm n^b$ with
+$2/\rho<b<1/2-\omega$, $b(\rho/2-1)>\omega$.
+The shape error per step is $O(n^{-b(\rho/2-1)})$ by the
+coordinate-list estimate. The bounded-law mean gap is at most
+$C n^b\sqrt{n\log(2n)}$ by the block proof in
+Proposition~\ref{tails:logclip}. Bounded differences and a
+polynomial union give the estimate for the further clipping.
+In restoring, the probability of more than $K$ changed sites
+is at most $C_K n^{(2-b\rho)(K+1)}$ and of any site exceeding
+$n^{1-\omega}$ in absolute value at most $C n^{2-(1-\omega)\rho}$.
+Take $K$ large. These bounds also cover the two parallel axis
+sums on every initial interval up to length $n$.
+
+Write $v_j$ for the sampled displacement divided by $j$.
+On doubling from $j$ to $2j$ the loss upon requiring the
+sampled middle column, given the last one, is zero at a maximum
+and exceeds $j^{1-\omega}$ with probability at most
+$(j+1)e^{-j^{1-\omega}}$ in the polymer, by composition.
+Thus on the preceding good events
+\[
+       2f(v_{2j})-f(v_j)-f(2v_{2j}-v_j)
+                     \le C j^{-\omega}.
+\]
+Whenever $v_{2j}$ lies in the fixed enlarged velocity neighborhood,
+its tangent bound yields $|v_j-v_{2j}|\le Cj^{-\omega/p_0}$.
+At each fixed clipping the velocities converge almost surely
+to the contact by the uniform shape limit, sublinear stationary
+row oscillation on the cone and uniqueness of the contact.
+Indeed the bounded-law row tails give the oscillation by a
+union bound and all endpoints outside a fixed neighborhood
+then have an order-$j$ deficit. Descend from arbitrarily large
+doublings of $n$. The errors sum to $C n^{-\omega/p_0}$, keeping
+the induction inside the neighborhood, and the failure
+probabilities sum to $O(n^{-\xi})$. This proves the estimate
+for any calibrated choice or for a sampled polymer path.
+
+Let $U=H(0,1)-H(0,0)$ in time-column coordinates. If $U>n$,
+start from column one and stop at the first zero step. At a
+turn by time $n$ the same site is reachable from column zero
+by all one steps. The two prefix sums differ by at most
+$C n^{1-\omega}$ on the axis event. Such a turn is impossible
+for a calibrated path and has conditional probability at most
+$n e^{-n/2}$ for the polymer at large $n$, comparing the two
+prefix probabilities to their common terminal site. Use the
+first one step from column zero for $U<-n$. No turn by $n$
+has probability $O(n^{-\xi})$ by the velocity estimate. This gives
+the moment assertion uniformly before passage to the limit.
+
+\paragraph{Passage to infinite targets.}
+Take a countable label set containing $m$ and sequences on both
+sides tending to it. Pass jointly to a weak limit of the clipped
+fields pinned at the origin, the environments and a path from
+every site at each label, along cutoffs tending to infinity.
+The spatial moment bounds and the recursion give tightness and
+uniform integrability of every fixed difference. Stationarity,
+the means, recursion and independence of row differences from
+earlier layers pass to the limit. So do calibration and the
+conditional polymer path law, by testing finite path prefixes
+against bounded continuous functions of the fields. The contacts
+converge by uniform shape approximation. The uniform velocity
+estimate passes at each fixed length by allowing an enlarged
+constant. With $\xi>1$ it gives almost sure convergence of all
+sampled path speeds to the respective contacts. Consequently
+in the polymer, conditionally on the limiting fields, endpoint
+mass in every fixed open neighborhood of that speed tends to one.
+
+For two adjacent starts on one row, take the score from the right
+minus that from the left. This difference is nondecreasing in
+the target column by crossing. At a label above $m$ the contact
+is strictly to the right by differentiability of $f$. For a
+sequence at speed $v$, test the path from the left start at this
+higher label. Its endpoint is eventually to the right of each
+target in the maximum case, so the limsup of the difference is
+bounded by the higher-label height gap. For the polymer sum the
+crossing comparison over endpoints to the right with their
+terminal weights. The same bound costs only minus the log of
+their mass from the left start, tending to zero. Interchange the
+starts and use a lower label for the liminf. These comparisons
+are simultaneous for every such sequence. The same squeeze
+applied to the path or endpoint mass at $m$ bounds its height gap
+between the two neighboring gaps. For the polymer, sum the
+ordered comparison over the two separated sets of endpoints
+of asymptotically full mass, one for each label.
+
+The expected width of the resulting bracket is exactly the
+label difference by the means. Taking summably close labels
+identifies the limit almost surely. These countably many
+adjacent differences determine all the others by the recursion,
+also for finite-target scores once the common target is past
+the fixed sites. In particular the limiting row differences
+are measurable in the future environment.
+\end{proof}
 
 \paragraph{Scope.}
 The growth test in Proposition~\ref{tails:finitegrowth} combines two statistics. A power bound for
