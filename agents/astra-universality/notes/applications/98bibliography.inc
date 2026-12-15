@@ -4,10 +4,14 @@
 Y.~Bakhtin, E.~Cator and K.~Khanin. Space-time stationary solutions for the Burgers equation.
 \emph{Journal of the American Mathematical Society} 27, 193--238, 2014.
 \href{https://arxiv.org/abs/1205.6721v4}{arXiv:1205.6721v4}.
-\bibitem[Bou-Rabee et al.(2026)]{Bu}
+\bibitem[Bou-Rabee et al.(2026a)]{Bu}
 A.~Bou-Rabee, Z.~Yang and L.~Zhang.
 \emph{Convergence from the Burgers equation to the directed landscape}.
 \href{https://github.com/nitromannitol/KPZ-universality/blob/e5941953286343c2624426cf16a023ba45ff8ba9/burgers/paper.pdf}{Research manuscript, revision e594195}, 2026.
+\bibitem[Bou-Rabee et al.(2026b)]{Ve}
+A.~Bou-Rabee, Z.~Yang and L.~Zhang.
+\emph{Strong KPZ universality for last-passage percolation}.
+\href{https://github.com/nitromannitol/KPZ-universality/blob/e5941953286343c2624426cf16a023ba45ff8ba9/lpp/paper.pdf}{Research manuscript, revision e594195}, 2026.
 \bibitem[Chaumont and Noack(2017)]{CN}
 H.~Chaumont and C.~Noack.
 \emph{Characterizing stationary $1+1$ dimensional lattice polymer models}.
