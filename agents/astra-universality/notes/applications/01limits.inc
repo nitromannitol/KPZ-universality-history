@@ -1,6 +1,6 @@
 
 \section{Tests using fixed endpoints}\label{sec:limits}
-Let $K^n_{s,t}(x,y)$ be centered scores for travel from $(x,s)$ to $(y,t)$ for $s<t$. We maximize scores. We work on $C(\D)$, with local uniform convergence on $\D=\{(x,s,y,t)\in\R^4:s<t\}$. Throughout the paper $\DL$ denotes the directed landscape in the normalization of \citet[Definition 10.1]{DOV}. Section~\ref{sec:escape} gives a common proof of spatial independence using only estimates at fixed endpoints and tightness. This lets us apply the same theorem to path maxima, negative distances and logarithms of partition functions.
+Let $K^n_{s,t}(x,y)$ be centered scores for travel from $(x,s)$ to $(y,t)$ for $s<t$. We maximize scores. We work on $C(\D)$, with local uniform convergence on $\D=\{(x,s,y,t)\in\R^4:s<t\}$. Throughout the paper $\DL$ denotes the directed landscape in the normalization of \citet[Definition 10.1]{DOV}. Section~\ref{sec:escape} uses tightness and estimates at fixed endpoints to control spatial dependence for paths that concatenate in a local random medium. This lets us apply the same theorem to path maxima, negative distances and logarithms of partition functions.
 
 \subsection{A test on each limit}
 For a possible limit $K$ set
