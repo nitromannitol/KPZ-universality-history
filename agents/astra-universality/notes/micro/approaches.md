@@ -1,0 +1,17 @@
+# Approaches to the microscopic question
+
+[The goal](../../../../notes/2026-12-15-astra-universality-steering.md) is a short theorem on local rules with a proof common to all the models. The following approaches are heuristic. The [translation bound](translation.md) is proved separately.
+
+1. Use an existing characterization of continuum metrics. It can identify a subsequential limit if we can get such limits from the microscopic law and verify the properties of the profiles. The first paper already handles that step under explicit tests.
+2. Use one exact encoding of every model as a vertex model with independent inputs. It must preserve both ends and their joint law. Local rules with several outgoing edges sharing a reward can be split, but changing a mesh is delicate for bidirectional edges and continuous velocities.
+3. Use a recursion in independent planar slabs. It requires order of the incoming families and a decomposition of exchanges at a destination. For paths allowed to go backwards in time one has to include same-face paths in this recursion.
+4. Move a group of starts by one mesh interval. For maxima, losses occur when two groups of paths first compete at a station. For sums, a threshold in a conditional probability can replace the declaring of a winner. A bound on errors at the bottom and limiting independence of the weight at the merge are needed.
+5. Prove the sign and size bounds only for a finite set of elementary local transitions closed under taking independent compositions. This would make the model checks algebraic. One must also prove stability under limiting transitions for Poisson action and under feedback for undirected edges.
+6. Work at intermediate distances, shifting one group at a cut and comparing strip restrictions of two independent kernels. Control the change of expectation by the number of contacts. This must localize errors to contacts even if the decisive parts of the two paths use different parts of the same layer.
+7. Obtain intrinsic scales from the positive and negative tails of one free score. Count disjoint paths at those scales and use an area integral to derive regularity of the scales. The challenge is to do both estimates without an a priori exponent for the height.
+8. Use a priori logarithmic estimates for spatial differences obtained by moving starts, then bootstrap the bounds on spatial differences using coalescence. The initial bounds have to be uniform in duration to permit this iteration.
+9. Prove a spatial law directly from order, independent time intervals and short range dependence in a continuum limit. The difficulty is an exchange with a common law at the point where paths first meet. Its scale dependence must be summable to give fixed multipliers.
+10. Recover Gaussian boundary data by averaging two independent probes through the same environment. A microscopic estimate on one directional derivative of their joint observable could suffice. The unit and stationarity tests must still be proved.
+11. Use cavities of bounded diameter to treat large losses and a counting argument at occupied cells for large positive rewards. A positive mark may improve a whole interval of endpoints. Counting isolated observations alone may miss a cumulative drift in the centering.
+12. Test minimality with random conservative transition probabilities, deterministic calibrations in random media, correlated columns, closed classes, and saturation. One needs a microscopic condition detecting the loss of noise along a whole family of paths.
+

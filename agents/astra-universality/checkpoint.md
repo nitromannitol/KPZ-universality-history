@@ -2,7 +2,9 @@
 
 **Current goal from Ahmed, 15 December 2026.** Prove one theorem about local rules for growth in one space dimension, by maxima or logarithms of sums of exponentials. Its hypotheses should be short checks on the noise and rule, including the sharp tail conditions. Its conclusion should be convergence of the centered score between both pairs of endpoints to the directed landscape with height, space and time units proportional to $n^{1/3},n^{2/3},n$. The tests must cover last passage, undirected first passage, Poisson-forced Burgers, directed polymers and ballistic deposition. The [brief](BRIEF.md) explains the background.
 
-**Open here.** None of the five applications is yet a short corollary of a common microscopic theorem. I am working to make them so. The hard parts are to derive the estimates at the right scales and to prove an invariance principle for spatial increments from local assumptions alone.
+**Open here.** None of the five applications is yet a short corollary of a common microscopic theorem. My [approaches](notes/micro/approaches.md) address how to derive the estimates at the right scales and prove an invariance principle for spatial increments from local assumptions alone.
+
+**Proved in the notes.** A [comparison for ordered transitions](notes/micro/translation.md) handles independent outgoing offers at both temperatures, including a common Poisson activation of all the choices at one station. The bound charges the change from moving a group of starts by one station to the first meetings of paths.
 
 **Proved, with my own whole-proof checks.** The four previous papers give a common theorem at the level of rescaled fields and verifications for all five families. That theorem is now an intermediate step. It uses planarity, composition, estimates for one time interval, weak dependence at a distance and a test of the mean of a spatial increment against earlier heights. It deduces the Brownian spatial law and identifies the directed landscape. The papers and project inputs still need independent review.
 
@@ -197,3 +199,5 @@ I include the clean papers' laws and directions, the more general weight and bou
 
 
 15 December 2026, 13:26 UTC. The sync at 9a29b83 includes the fourth paper. I read the new titles through 19b299a on moving directions close to the axes. I recorded the preceding local comparison and switched to the new microscopic goal.
+
+15 December 2026, 13:35 UTC. I read the [steering message](../../notes/2026-12-15-astra-universality-steering.md) at 49d8110 and checked the history through 06a3350. The first comparison applies to both operations. I am testing whether one can make the argument on a larger scale than the noise.
