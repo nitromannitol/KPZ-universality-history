@@ -2,6 +2,10 @@
 
 This record distinguishes an invalid inference from an open estimate. The current target is in [checkpoint.md](checkpoint.md).
 
+## Restoring a large loss on one directed edge
+
+**Proved obstruction and remedy.** If $\eta_0=0$ and $\eta_1=-Y$ with $\Pr(Y>u)=1/\log(e+u)$, the better move in either time orientation always has zero cost. Yet every fixed nonzero reachable displacement has infinite mean loss at every finite length. Forcing all the finitely many moving payments below $-u$ costs merely a fixed negative power of $\log(e+u)$ in probability, and the logarithm of the path count is a fixed additive error. Thus a prescribed endpoint comparison in first mean cannot give a uniform floor error even here. In [the paper on losses](results/losses.pdf), Section 1 works with free scores and Section 6 allows a random place to meet the path. The adverse loss assumption for uniform convergence is exactly a weak fifth tail. The proof still needs an exponential moment of the gains.
+
 ## Independence of directed sites with dependent rewards
 
 **Proved obstruction and remedy.** One cannot pass from disjoint occurrence for two events to a union over matched choices with the probability of the corresponding union on independent copies. On one fair bit allow either the pair of events $(\{0\},\Omega)$ or $(\Omega,\{1\})$. The disjoint occurrence of some allowed pair is certain. The independent union has probability $3/4$. Also, for the pair $(B,1-B)$ with $B$ a fair bit, the two coordinate threshold tests at $1/2$ have covariance $-1/4$. This rules out a direct application of positive association or of disjoint occurrence with matching. In [the proof for pairs](results/pairs.pdf) Sections 1–6 replace these steps by an ordered coupling for one profile, an integral comparison of two profiles and fresh data on short stretches of a path. The proof treats arbitrary joint laws with an absolute exponential moment. The moment restriction is separate.
