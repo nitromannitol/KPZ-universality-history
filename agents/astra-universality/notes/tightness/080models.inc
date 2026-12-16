@@ -3,8 +3,10 @@
 
 Use the conventions of \citet[Theorems 9 and 12]{C},
 abbreviated C, including measurability and testing actual
-scores on compacts. In particular (T) tests all spatial
-positions for length measure. Take the product of i.i.d.\
+scores on compacts. In particular require all such entries
+to be real with probability tending to one and to agree
+with continuous versions to vanishing error in probability,
+using all spatial positions for length measure. Take the product of i.i.d.\
 stationary inverse Monge kernels under maximum or log
 integration of exponentials against counting or length
 measure. Assume the following form of locality.
@@ -44,8 +46,7 @@ centered at the initial position of each entry, of radius
 $R$ in the scaled coordinates. Extend from each side to
 any fixed later point and back to any earlier point,
 on the times where both extensions have duration at
-least a fixed positive rational number. The durations of the extensions stay
-bounded away from zero in scaled units. Subtracting the
+least a fixed positive rational number. Subtracting the
 extensions at a side visit gives the expression
 in \eqref{texit} by cancellation of the affine terms.
 At visits within physical distance $n^{1/3}$ of the
@@ -55,10 +56,29 @@ the modulus on the longer of the two pieces of the
 original connection, integrating the shorter as in C.
 For a jump past this band use C, (0.9), uncrossing
 against a central transition with endpoints in the
-half band. The lower bound on its aggregate there
-uses the weak test of C, (0.1), forced by tightness
-by C, Theorem 9. The extension at either end of this
-transition again has vanishing error. Summing over
+half band. The extension at either end of this
+transition again has vanishing error. For clarity the
+central aggregate used on the left of C, (0.9),
+is bounded below by a fixed negative number in
+original units, with high probability simultaneously.
+Indeed on some fixed bounded square the aggregate of
+the raw kernel is above $-B$ with positive probability
+for finite $B$. This follows from one real product
+of length at least three with positive probability,
+by restricting both ends of an internal factor to
+increasing bounded intervals. In a log integral that
+factor must have positive mass. The affine correction
+is bounded on the square and its translates.
+Place at least $c n^{1/6}$ integer translates
+inside the half band, separated by $4n^{1/6}$ or
+more. In each use the approximation with $h=n^{1/6}$
+and $a=24$. These tests use independent inputs and
+succeed with probability bounded below on relaxing
+the threshold by one. A further relaxation by one
+gives the assertion on the original array, since
+even the sum of approximation errors in probability
+over the $O(n^{7/6})$ tests tends to zero.
+Summing over
 the possible layers and types of exits costs
 $O(n^{-1/3}\log n)$. Thus on a sequence
 with convergent times one can use every rational
@@ -80,8 +100,7 @@ in the time of the exit by stationarity and tightness.
 Pass to the limit for fixed width using the compact
 maximum, then let the width increase. With
 superadditivity this proves \eqref{tcomp}.
-This use of vertical
-extensions is prior to Lemma~\ref{texits}.
+This use of vertical extensions is prior to Lemma~\ref{texits}.
 
 
 \step{Local inputs}

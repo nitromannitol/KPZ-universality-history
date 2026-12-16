@@ -143,7 +143,7 @@ tests.
 
 
 M, Lemma 24.2, applies as well. In its use of M,
-Lemma 16.1 the support function is $F_l'(x)=2\lambda x$,
+Lemma 16.1 the derivative is $F_l'(x)=2\lambda x$,
 bounded on each fixed interval, and the local chord
 bounds are just those verified above after joining.
 All the constants in pressure comparisons here use the
@@ -307,9 +307,11 @@ medians on a redraw to within $G/40$ with rapid error.
 The unconditional changes have that bound with a spare
 constant, so missing the median entails a redraw
 discrepancy with conditional probability at least one
-half. The rare large values of the totals in M,
-(19.2)--(19.3) cost rapid error by the
-deterministic polynomial entry bounds. For separation
+half. Use the exterior cutoff $n^8$ of M, (21.2).
+In M, (19.2)--(19.3) the free totals have absolute
+value at most $2n^3$ with rapid error by the comparison
+to $K$ and the offer bounds. The deterministic polynomial
+entry bounds absorb every fixed moment on the exception. For separation
 of the two shifted entrance sets the movement bound
 on a slab is at most $\Lambda S_{r_*}/a_b=o(W_{r_*})$
 for the near winners by M, (21.1) and the argument
