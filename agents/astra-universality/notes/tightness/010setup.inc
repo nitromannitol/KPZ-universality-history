@@ -7,7 +7,12 @@ from the project. No independent verification is claimed.
 
 Write $K(p,q)=K(x,s;y,t)$ for an argument
 $p=(x,s),q=(y,t)$ of a possible limit, with $s<t$.
-Write $K^a$ as for $Y_n^a$.
+Write
+\[
+ K^a(x,s;y,t)=K(x+as,s;y+at,t)+2\lambda a(y-x)+\lambda a^2(t-s).
+\]
+This is the field in a frame of velocity $a$. The correction
+makes the parabola with coefficient $\lambda$ unchanged.
 Require the set of possible limits to be closed under
 \[
   K^{[h]}(x,s;y,t)=h^{-1/3}K(h^{2/3}x,hs;h^{2/3}y,ht),
@@ -38,61 +43,63 @@ For fixed endpoints and $s<u<t$, almost surely
 \step{(I)}
 For every such $K$ its two-time kernels on any finite list of
 time intervals with disjoint interiors are independent.
-On the same list require the following spatial approximation,
-with a joint coupling and independent column arrays for
-different intervals. We give the notation for one interval.
-
-Fix $s<t$, a grid $q\Z$ with $q>0$, and a width $R>0$.
-Use any finite list of pairs $(x,y)$ on this grid with
-$|x-y|<R$. On each side $r=x\pm R$ choose a finite list
-of probes $(b,a)$ with $b$ before time $s$ and $a$ after
-time $t$. Writing $p=(x,s)$ and $p'=(y,t)$ put
+For the spatial part take a single interval $[s,t]$,
+a grid $q\Z$ with $q>0$ and a width $R>0$. We ask for
+a local approximation whenever optimal paths stay in
+a strip. To state the test without assuming existence
+of paths put, for $p=(x,s)$ and $p'=(y,t)$,
 \begin{equation}\label{tprobe}
- U_r(b,a)=\max_{s\le u\le t}
-  \{K(p,a)-K((r,u),a)+K(b,p')-K(b,(r,u))\}.
+ E_R(x,y)=\sup_{\substack{s<u<t\\r=x\pm R}}
+          \{K(p;(r,u))+K((r,u);p')\}.
 \end{equation}
-For any $\epsilon>0$ there is a coupling to scores $L(x,y)$
-given by a common function of $y-x$ and the independent,
-identically distributed marks in columns $[x-2R,x+2R]$
-relative to $x$. The columns may have any spacing dividing
-$q$, and the marks may be uniforms. Except with probability
-$\epsilon$, simultaneously on the list,
+For any finite list of pairs $(x,y)$ on the grid with
+$|x-y|<R$, and any $\epsilon>0$, couple $K$ to scores
+$L(x,y)$ given by a common function of $y-x$ and the
+i.i.d.\ marks in columns $[x-2R,x+2R]$ relative to $x$.
+The columns may have any spacing dividing $q$, and the
+marks may be uniforms. Except with probability $\epsilon$,
+simultaneously on the list,
 \begin{equation}\label{tstrip}
  L(x,y)-\epsilon\le K(p,p')\le
-  \max\{L(x,y),\ \max_{r=x\pm R}\min_{b,a} U_r(b,a)\}+\epsilon .
+               \max\{L(x,y),E_R(x,y)\}+\epsilon .
 \end{equation}
-The scores $L$ may include $-\infty$.
-The collections of probes can depend on the pair and side.
-Only the part of the law of $K$ used in the tests need be
-coupled. One may extend such a coupling to the full
-continuous field by regular conditional probabilities
-\citep[Theorem 4.1.18]{Dur}.
+The scores $L$ may include $-\infty$. Thus if going via
+a side costs more than $\epsilon$, the entry has to be
+recovered to accuracy $\epsilon$. No rate of approximation
+is required. Section~\ref{tmodels} proves this condition
+for products, including log sums, and for some scores
+allowing returns.
 
-The test compares paths staying in the strip with paths
-going out. On a path reaching $(r,u)$ extend the first part
-to $a$ and the second back to $b$, then subtract the two
-extension scores. This gives the expression in braces in
-\eqref{tprobe}. The comparison holds for an aggregate if
-the cost of summing over possible exits vanishes in height
-units. No approximation rate at the original scale is
-required. Section~\ref{tmodels} gives checks before
-identifying the limit. A change to a fixed frame in
-\eqref{tprobe} adds the same deterministic correction to
-both sides by cancellation at $(r,u)$. The sides of a
-strip in the original test are vertical.
+These couplings can be made simultaneously on a finite
+list of intervals with disjoint interiors, with independent
+arrays between intervals. Indeed all scores with times
+in one interval are independent of those in the others.
+For finite times within each interval this follows by
+composition from consecutive two-time kernels, using
+rational intermediate positions and continuity. Then
+use countable dense sets. Condition in each coupling on
+the restriction of the field to its interval and draw
+independently from the conditional laws
+\citep[Theorem 4.1.18]{Dur}. All these data can be coded
+by countably many real variables. Use the sum of the
+individual error probabilities.
 
 \step{(T)}
-The second assertion on page one means that for every compact
-set $B$ of arguments with $s<t$,
+Given ordinary tightness, the second condition in (T)
+is equivalent to
 \begin{equation}\label{tframe}
-  \lim_{M\to\infty}\sup_{a\in\R}\limsup_n
-      \PP\{\|Y_n^a\|_B>M\}=0 .
+        \lim_{M\to\infty}\ \sup_{K,a}
+        \PP\{|K^a(0,0;0,1)|>M\}=0
 \end{equation}
-Equivalently the corresponding suprema are bounded in probability
-uniformly over limits and frames, by compactness of the original
-laws and the open and closed set bounds at each fixed $a$.
-Consequently they are bounded also uniformly over all time
-and space origins and scales in the indicated units.
+where $K$ ranges over all limits and $a$ over $\R$.
+Use compactness of the original laws and the open and
+closed set bounds at each fixed $a$. By stationarity and
+closure under rescaling this bounds
+\[
+        (t-s)^{-1/3}
+       \big(K(p,p')+\lambda(y-x)^2/(t-s)\big)
+\]
+in probability uniformly in the pair, also in every frame.
 No invariance under a change of slope is assumed.
 
 \subsection{What the proof has to show}

@@ -82,22 +82,18 @@ claimed exponent, so the box estimates now hold at that
 exponent too.
 \end{proof}
 
+
 \begin{remark}\label{tpoint}
-\proved As an alternative to \eqref{tframe}, given ordinary
-tightness it suffices to assume the fixed-end bound
+\proved Thus no rate in the one-point tightness
+condition is needed. The estimates now imply
 \[
- \sup_{x\in\R}\limsup_n\PP\{|Y_n(0,0;x,1)+\lambda x^2|>u\}
-                           \le C u^{-p},\qquad p>5 .
+      \lim_{u\to\infty}\sup_{K,a}
+                 \PP\{\|K^a\|_B>u\}=0
 \]
-In fact the bound passes to the limits in every frame at
-every duration in its own units. To obtain the compact
-lower bound above use spatial mesh $2^{-2j/3}$, or
-$2^{-\lfloor2j/3\rfloor}$, with temporal mesh $2^{-j}$.
-Then there are $C 2^{5j/3}$ links at level $j$. Use threshold
-$u2^{\alpha j}$ for $5/(3p)<\alpha<1/3$. The deterministic
-link cost is $O(2^{-j/3})$ and the sums converge. The upper
-bound by extension is unchanged. The same argument works
-if $p=5$ and the tail is $O(u^{-5}(\log u)^{-b})$ with
-$b>6$, using thresholds $u2^{j/3}(1+j)^{-a}$ for
-$1<a<(b-1)/5$.
+for every compact set $B$ in the open time domain.
+The order of the arguments matters. In the proof of
+Lemma~\ref{tgeo} the lower bound on translated compact
+sets was used for one field at a time. Only after
+the count of disjoint occurrences can we use such
+a bound uniformly in the velocity.
 \end{remark}

@@ -30,9 +30,11 @@ with $|x|\le n^6$.
 \end{lemma}
 \begin{proof}
 In \eqref{tstrip} take width $R_*$, tolerance $e^{-n}$,
-and all band pairs with $|x|\le 2n^6$. For each side use
-vertical probes at that side one step duration earlier
-and later than the interval. By Proposition~\ref{tsharp}
+and all band pairs with $|x|\le 2n^6$. To bound \eqref{tprobe} extend
+from each side vertically to the same position one step
+duration after the interval, and backwards to one step
+duration before it. Subtract the two extension scores by
+superadditivity. By Proposition~\ref{tsharp}
 each exit upper bound is at most $-c R_*^2/d$ with rapid
 error simultaneously, using \eqref{tbox} for the two
 vertical extensions. The allowed scores are at least
@@ -73,7 +75,7 @@ This proves the approximation.
 \end{proof}
 
 \begin{remark}\label{tmix}
-\proved The same vertical probes give the spatial dependence
+\proved The same vertical extensions give the spatial dependence
 estimate of \citet[condition 2 of Theorem 1.1]{Apps}.
 Indeed in duration-one units take positions $y$ in two
 lists at distance at least $3r$ and starts in the

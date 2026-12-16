@@ -10,25 +10,22 @@ Thus for $p_n(x,s)=(nvs+n^{2/3}x,ns)$,
  \frac{G(p_n(x,s),p_n(y,t))-n b(t-s)-n^{2/3}c(y-x)}{n^{1/3}},
                    \qquad s<t .
 \]
-Use continuous interpolation. Write $Y_n^a$ for the score in the
-frame of slope $a$ after correcting for a parabola of coefficient
-$\lambda>0$,
-\[
- Y_n^a(x,s;y,t)=Y_n(x+as,s;y+at,t)+2\lambda a(y-x)+\lambda a^2(t-s).
-\]
-Take $Z_n=Y_n(0,0;0,1)$ and an independent copy $\widetilde Z_n$.
-The following tests use no proposed distribution for any score.
+Use continuous interpolation. Fix $\lambda>0$.
+Write $Z_n(x)=Y_n(0,0;x,1)$, $Z_n=Z_n(0)$ and take
+an independent copy $\widetilde Z_n$.
+The following tests prescribe no distribution for any score.
 \begin{description}
 \item[(S)] The scores are asymptotically stationary planar path maxima.
-\item[(I)] Disjoint time intervals become independent and the scores
-inside a strip use independent local inputs.
+\item[(I)] Disjoint time intervals become independent. Paths
+confined to a strip use independent local inputs.
 \item[(N)] Resampling the unit interval gives a positive limit
 \[
  d_n=\E\frac{|Z_n^+-\widetilde Z_n^+|^2}{1+|Z_n^+-\widetilde Z_n^+|^2}
                     \longrightarrow d>0 .
 \]
-\item[(T)] $Y_n$ is locally uniformly tight and $Y_n^a$ is bounded
-in probability on compact sets, uniformly in fixed $a$ in the limit.
+\item[(T)] $Y_n$ is locally uniformly tight and
+$\displaystyle\lim_{M\to\infty}\sup_{x\in\R}\limsup_n
+   \PP\{|Z_n(x)+\lambda x^2|>M\}=0$.
 \end{description}
 
 \begin{principal}\label{tmain}
@@ -46,13 +43,23 @@ slowly varying units bounded above and away from zero.
 \noindent
 The precise meaning of \textup{(S,I)} is given on the next page.
 Returns and positive temperature are allowed before passing to
-the limit. In \textup{(T)} take the upper limit in $n$ before
-the supremum in $a$. The proof is the analogue of tightness
-and identification for the central limit theorem. The single
+the limit. Section~\ref{tmodels} verifies the tests for
+directed lattices at both temperatures, first passage, ballistic
+deposition and Poisson action. For products of independent
+stationary inverse Monge matrices with local i.i.d.\ inputs
+only \textup{(N,T)} need to be checked.
+
+\medskip\noindent
+The proof is the analogue of tightness and identification for
+the central limit theorem. The single
 exchange fixes a variance parameter. The proof must also
 control many exchanges at smaller scales. Here that control
 is deduced, including the Gaussian law of the spatial increments.
 The tail test concerns scores over growing intervals.
 The corresponding assertion for a fifth moment on one input
 is false with unrestricted returns \citep[Theorems 2--4]{C}.
+
+\medskip\noindent
+\textbf{Status.} Proof using companion manuscripts. No
+independent verification is claimed.
 \clearpage

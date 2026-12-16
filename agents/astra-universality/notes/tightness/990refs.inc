@@ -30,7 +30,7 @@ revision \texttt{7ef8020}, 2026.
 \bibitem[Planar growth project(2026b)]{C}
 C. \emph{Local tests for planar growth and the directed landscape}.
 Companion manuscript, \texttt{results/criterion.tex},
-revision \texttt{a0ef3d7}, 2026.
+revision \texttt{f9a37fd}, 2026.
 \bibitem[Planar growth project(2026c)]{P}
 P. \emph{Directed growth with dependent edge rewards}.
 Companion manuscript, \texttt{results/pairs.tex},

@@ -25,24 +25,8 @@ in units of each duration. Apply \eqref{tbox} on overlapping
 time windows with durations a fixed fraction of their sizes,
 using the proof there with $1/4$ in place of $1/2$.
 There are polynomially many tests with polynomial factors.
-On the same ranges we can use composition and optimal
-paths simultaneously. Indeed on any compact set with times
-separated from a proposed cut the two scores summed through
-a point on the cut tend to $-\infty$ uniformly as the point
-escapes, by \eqref{tcell} and summation over cells. Thus
-\eqref{tcomp} extends from a countable dense set by continuity
-and is attained. The same proof as in Lemma~\ref{tgeo} gives
-paths, since the bound of Lemma~\ref{tjump} works for the
-whole box and the exclusion in the proof of Lemma~\ref{tgeo}
-works uniformly for endpoints in a compact set. For this last
-assertion use the inequalities there on a fixed bounded time
-range with the middle time separated from the earlier or
-later endpoint by a fixed positive distance, extending to
-fixed times outside that range. The terms involving a
-displacement of order $R$ are uniformly negative of order
-$R^2$ by \eqref{tcell}, while the vertical terms have the
-compact bounds at the translated origin. Take a countable
-exhaustion. One may equally use finite maximizing lists.
+We may use optimal paths
+and composition simultaneously by Lemma~\ref{tgeo}.
 
 We record the elementary path estimate used several times
 below. If a path of slack $\psi$ between prescribed ends

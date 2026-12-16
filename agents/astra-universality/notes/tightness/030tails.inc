@@ -71,6 +71,28 @@ is bounded by $2^m 2^{m+k}2^k$ by the directions of the
 moves, the allocation of records to pieces and their types.
 Summing $2^{2m+2k}p^k$ subject to the displayed inequality
 with left side above $u/B$ proves the bound.
+
+We record a further consequence. For each $\epsilon>0$
+there are fixed $D,C$ such that with probability at
+least $1-\epsilon$ a maximizing path at these endpoints
+stays in $[-D,D]$ and every subpath scores at least $-C$,
+uniformly in the field. Indeed take first a lower bound
+on the full score in probability by \eqref{tframe}. The
+same sum with this lower bound and with $m$ above
+a threshold tends to zero as the threshold increases.
+This bounds the path, and then Lemma~\ref{tjump}
+bounds the prefix and suffix above, giving the
+subpath bound. This event is measurable by requiring
+existence of paths in a countable union of deterministic
+compact families up to a null set, by the almost sure
+modulus in Lemma~\ref{tgeo}. On any such family use
+closed score tests on rational partitions and compact
+projection. To choose the compact families, for each
+epsilon of the form $2^{-l}$ choose deterministic
+displacement thresholds at successively small time
+gaps from Lemma~\ref{tjump}, with summable failure
+probabilities of sum less than that epsilon, and
+use Arzelà--Ascoli \citep[p.~1, Theorem]{AA}.
 \end{proof}
 
 For the lower estimate we use spatial independence. The
@@ -95,7 +117,8 @@ duration one. Thus $K$ in this proof includes the change of
 frame. Write $L(x,t)=K(0,0;x,t)$ for $t>0$.
 For any $\zeta\in(0,1/100)$ choose $a\in(0,1/2)$ so small
 that $\PP\{|L(0,a)|>1\}<\zeta$, using the frame bounds
-at duration $a$. By Lemma~\ref{tgeo} there are fixed $D,B>10$,
+at duration $a$. By the end of the proof of
+Lemma~\ref{tupper} there are fixed $D,B>10$,
 independent even of $a$, such that on $[a,1]$ with probability
 at least $0.95$ a maximizing path from zero to zero stays
 within $D-1$ and every subpath scores above $-B+4$.
@@ -123,17 +146,19 @@ every consecutive segment of approximate score at least $-B$.
 For the choices, use continuity of $L$ on the compact set
 away from its source for $R$ small and then $h$ small.
 Require $|w|h<R/10$. A side in \eqref{tprobe} then stays at
-least $R/2$ from both ends in the moving coordinates. By
-Lemma~\ref{tjump} take the finitely many probes making
-both exit bounds less than $-B-1$ simultaneously in this
-box except with probability $\zeta$, further decreasing $h$.
-These probes can be transformed back to the original
-coordinates. The simultaneous error in \eqref{tstrip} can
-be taken below $\min(\zeta,1/(2m))$ on any finite list.
+least $R/2$ from both ends in the moving coordinates.
+The sum through any such point includes just the
+deterministic correction of the full step on changing
+frame. By Lemma~\ref{tjump} take $h$ small enough
+that all these sums are below $-B-1$ simultaneously
+except with probability $\zeta$. The simultaneous
+error in \eqref{tstrip} can be taken below
+$\min(\zeta,1/(2m))$ on any finite list.
 For the second assertion require also that a path as above
 has steps of size below $R/8$ in original coordinates at
 the selected times off an additional event of probability
-$0.05$. Use the compact family in Lemma~\ref{tgeo}.
+$0.05$. Here the almost sure modulus
+of Lemma~\ref{tgeo} suffices for the fixed field law.
 Finally take $q$ sufficiently small that rounding costs
 less than $1/(2m)$ on every step by continuity on a compact
 set at this fixed duration, with error probability below

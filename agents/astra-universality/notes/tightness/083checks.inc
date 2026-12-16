@@ -68,7 +68,7 @@ score at duration one at this label, independently
 of fixed $x$. The change of centering divided by
 $n^{1/3}$ is $-\lambda x^2+o(1)$ by M, (38.2),
 as in the paragraph on units in M, Theorem 40.2.
-This gives \eqref{tframe} by Remark~\ref{tpoint}.
+This gives \eqref{tframe}.
 
 \step{Structure}
 In directed steps use Corollary~\ref{tforward} and C,
@@ -107,7 +107,8 @@ counts and independent positions and rewards on each
 finite rectangle. An exiting path reaches the side,
 to within $O(1+|v|)$ in original distance in the discrete
 rules. Split there and use both extensions of
-\eqref{tprobe} on the two parts. In the discrete rules
+\eqref{texit} on the two parts whenever the extension
+durations exceed the given positive threshold. In the discrete rules
 with clock rings allow both conventions at the split,
 and for a mark of a continuous action count it on
 exactly one part. The comparisons to interpolations
@@ -116,7 +117,8 @@ For the undirected rule extend in the plane, where
 concatenation is allowed even with repeated edges.
 Use the comparison to open crossings on the extended
 intervals and both extensions, all with durations
-bounded below. This gives \eqref{tstrip}. On the
+bounded below. Apply Lemma~\ref{texits} and the coupling
+argument there to get \eqref{tstrip}. On the
 original plane field the required uniform comparison
 to the capped field follows from
 \citet[Section 13, proof of Theorem 13.1]{Apps}

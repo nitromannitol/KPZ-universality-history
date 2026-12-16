@@ -1,110 +1,136 @@
 
 \section{Control of paths from bounds in probability}\label{tgeometry}
 
-For the path and upper estimates use only \textup{(S)}, time
-independence and the frame bounds. Work with any member of
-$\mathfrak K$, in any frame and at any scale. All estimates
-are uniform over those choices. Successive changes of frame add
-their slopes, rescaling changes the frame slope by a constant
-factor, and the endpoint corrections telescope. In these
-sections denote the resulting field by $K$.
+In this section use only \textup{(S)}, time independence
+and \eqref{tframe}. Work with any member of $\mathfrak K$,
+in any frame and at any scale, again writing $K$.
+Successive changes of frame add their slopes, rescaling
+changes the slope by a constant factor, and the endpoint
+corrections telescope. In particular these fields
+satisfy the same assumptions. All probability bounds
+below are uniform unless stated otherwise.
 
 \begin{lemma}\label{tjump}
-On a fixed bounded space-time box all scores are bounded above
-in probability. For each $D,\delta>0$,
+On a fixed bounded space-time box all scores are bounded
+above in probability. For each $D,\delta>0$,
 \[
  \lim_{\gamma\downarrow0}\ \sup_K
  \PP\{\exists\ p,p'\text{ in the box}:
     0<t-s\le\gamma,\ |y-x|\ge\delta,\ K(p,p')\ge-D\}=0 .
 \]
-The bound holds also for the expression in braces in
-\eqref{tprobe} at any side $r$ with $|r-x|,|r-y|\ge\delta$
-in the box, with suitably chosen probes depending just on the
-box, the signs, $D,\delta$ and the desired probability.
 \end{lemma}
 \begin{proof}
-For a fixed $a$ later than the box,
-$K(p,p')\le K(p,a)-K(p',a)$, giving the first bound.
-For $y-x\ge\delta$ take $a=(T^{5/3},T)$ with $T$ large.
-In the frame of velocity $T^{2/3}$ in units of duration
-$T$, both terms after adding their corresponding linear
-and constant corrections are bounded by $M T^{1/3}$ in
-absolute value simultaneously, except with probability
-tending to zero as $M$ increases. Indeed the transformed
-arguments are in a common compact set since the original
-box is fixed. Thus the difference is at most
+Take a point $b$ one unit earlier than the box and $a$
+one unit later, both at position zero. By \eqref{tframe}
+each extension from $b$ or to $a$ at specified points
+in the box has score above $-C$ with probability at
+least $1/2$, for a common $C$.
+
+First test finitely many pairs in the box. On an
+exceedance above $M$, take the first terminal time
+of such an exceedance, breaking ties deterministically.
+Given all the scores through that time, the extension
+from the selected terminal to $a$ has its original law
+for that terminal. This follows by splitting over the
+finitely many choices of time and terminal and using
+time independence. Thus by superadditivity
 \[
-    -2\lambda T^{2/3}\delta+
-               \lambda T^{4/3}(t-s)+2 M T^{1/3}.
+ \PP\{\max K(p,p')>M\}\le
+       2\PP\{\max_p K(p,a)>M-C\}
+       \le 4\PP\{K(b,a)>M-2C\}.
 \]
-First choose $M$, then $T$, then $\gamma$. Use the opposite
-sign for $y-x\le-\delta$. For the second difference in
-\eqref{tprobe} with $b$ before the box use the time-reversed
-argument, with the sign chosen for the displacement from $r$
-to $y$. Both time lengths are bounded by $\gamma$. Take a
-union bound over the finitely many signs.
+For the second inequality take the latest starting
+time in the event on the right of the first inequality
+and extend backwards. Increase the finite tests to
+a dense set and use continuity. This proves the first
+assertion, by the one-point bound alone.
+
+For $y-x\ge\delta$ use velocity $w=T^{2/3}$ and
+duration unit $T$, for large $T$. The new positions
+$(x-ws)/T^{2/3},(y-wt)/T^{2/3}$ remain in a fixed
+bounded interval. By the upper bound just proved,
+simultaneously on the original box,
+\[
+      K(p,p')\le -2\lambda T^{2/3}(y-x)
+         +\lambda T^{4/3}(t-s)+M T^{1/3}
+\]
+off an event of uniformly small probability. Choose
+$M$ for this probability, then $T$ large and finally
+$\gamma$ small. Use the negative velocity for the
+opposite sign.
 \end{proof}
 
 \begin{lemma}\label{tgeo}
-For any fixed endpoints there is almost surely a continuous
-path between them whose score on every partition equals the
-full score. All subpaths have the same property and the score
-accumulated from the first point, starting at zero, is
-continuous. At duration one with both positions zero, for
-each $\epsilon>0$ there are a deterministic compact family of
-paths and $C<\infty$ such that with probability at least
-$1-\epsilon$ there is such a path in the family and every
-subpath scores at least $-C$.
+Almost surely for every pair of endpoints there is a
+continuous path between them whose score on every
+partition equals the full score. All subpaths have the
+same property. The score accumulated from the first
+point, starting at zero, is continuous.
+For each fixed field law, almost surely on every compact
+set of pairs these paths form a bounded equicontinuous
+family when linearly parametrized in time on $[0,1]$.
 \end{lemma}
 \begin{proof}
-Use $[0,1]$ and positions zero by translation, scaling and
-change of frame. On every dyadic partition the supremum
-over all intermediate positions is the full score $V$.
-Apply \eqref{tcomp} repeatedly, first on rational positions
-in intermediate suprema and using continuity on each fixed
-finite partition. Only countably many equalities are needed.
-
-A list within one of $V$ cannot go arbitrarily far.
-Indeed suppose it visits $z\ge R$ at $u\ge1/2$ in the
-interior. By \eqref{torder} followed by superadditivity,
+For this proof fix a field law. Work in a compact
+window with time gaps bounded below and with all
+positions and times bounded by $D$. Choose $a>D+1$.
+Any list on any partition with score within one
+of the full score $V=K(p,p')$ cannot go arbitrarily
+far. Indeed suppose it visits $z\ge R>D+1$ at an
+intermediate time $u\ge(s+t)/2$. By \eqref{torder}
+and superadditivity,
 \begin{align*}
- V-1
- &\le K(0,0;z,u)+K(z,u;0,1)\\
- &\le K(R,0;0,1)+K(0,0;R,2)
-            -K(R,0;R,u)-K(R,u;R,2).
+ V-1&\le K(p;(z,u))+K((z,u);p')\\
+ &\le K((R,s);p')+K(p;(R,a))
+          -K((R,s);(R,u))-K((R,u);(R,a)).
 \end{align*}
-The first two scores sum to $-3\lambda R^2/2+O_{\PP}(1)$
-by the frame bound. Both subtracted terms are bounded in
-probability uniformly in $u$ by spatial stationarity and
-compact bounds. For $u\le1/2$ reverse time in the inequality.
-Use $-R$ for the other direction. The exclusion holds
-simultaneously on all partitions with probability tending
-uniformly to one as $R\to\infty$, hence almost surely for
-some finite $R$.
+The two subtracted terms are bounded in probability
+simultaneously in $s,u$ by continuity on a translated
+compact set. Each positive-sign term is bounded above
+by $-c R^2+O_{\PP}(1)$ uniformly on the window.
+For the first extend from $(R,-a)$ and to $(0,a)$,
+subtracting the two connection scores. For the second
+extend from $(0,-a)$. The connection scores lie on
+fixed or translated compact sets, and the extended
+scores have the stated upper bound by \eqref{tframe}.
+Reverse time in the argument for $u\le(s+t)/2$.
+Use $-R$ for the other side. Since the infimum of
+$V$ on this window is finite, these bounds exclude
+every such visit with probability tending to one as
+$R\to\infty$. Thus almost surely some finite $R$
+works for all these lists.
 
-Inside this box Lemma~\ref{tjump} bounds all scores above.
-All sublists therefore score at least $V-1$ less two
-such upper bounds. For each $\delta=2^{-j}$ Lemma~\ref{tjump}
-gives a modulus on the partition times. Take $R$ and
-the score bounds deterministic with total error $\epsilon/2$,
-then sum errors $\epsilon 2^{-j-1}$ for $j\ge1$.
-Almost sure control follows by taking a countable union
-of such events.
+On this event \eqref{tcomp} holds with attainment
+for every intermediate time and pair in the window.
+Indeed use equality first on a countable dense set of
+triples of times and pairs of positions, restricting
+the cut to the compact interval just obtained. The
+restricted maximum is continuous at all such arguments
+with positive time gaps. One may start with a slightly
+larger window. Take a countable exhaustion.
 
-Choose lists within $2^{-k}$ of $V$ at mesh $2^{-k}$ and
-take a diagonal subsequence on dyadic times. The modulus
-gives a continuous extension with the indicated deterministic
-bounds on the chosen event. The set with those closed bounds
-is compact by Arzelà--Ascoli \citep[p.~1, Theorem]{AA}.
-By superadditivity each coarser dyadic partition sum on a
-list is between its score and $V$. Continuity and then
-density give equality on every partition of the path.
-Refining a partition gives the subpath assertion.
-The cumulative score at an interior time is the score from
-the start to that time, also $V$ minus the remaining score.
-These two continuous formulas extend respectively to the
-final and initial time. Existence in the deterministic
-compact family is measurable by projection with a compact
-path variable, using the equalities and lower bounds on
-rational partitions.
+Inside each bounded box Lemma~\ref{tjump} almost
+surely bounds all scores above. It also gives, for
+each fixed integer $D'>0$, almost sure uniform decay
+to zero of the displacement as duration tends to zero
+on pieces scoring at least $-D'$. Use countably many
+displacement thresholds and boxes. Every sublist of a
+maximizing list scores at least $V$ less twice the
+upper bound and is maximizing between its own ends.
+Thus we have a common modulus on partition times
+for all such lists in the original window.
+
+Use successive dyadic partitions of each time
+interval, choosing maximizing lists by composition.
+A diagonal subsequence on dyadic times gives a
+continuous path with this modulus. Each coarser
+partition score is preserved, by superadditivity
+and continuity. Approximation then gives equality
+on all partitions and hence on all subpaths.
+The cumulative score at an interior time is both
+the score from the start to that time and $V$ less
+the remaining score. These two continuous formulas
+extend respectively to the final and initial time.
+The bounds on all lists give the last assertion.
 \end{proof}
+
