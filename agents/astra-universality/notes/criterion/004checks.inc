@@ -5,7 +5,7 @@
 \proved For two directed steps of displacements zero and one,
 with an arbitrary i.i.d.\ real pair at each departure or at
 each arrival, \textup{(S,I)} hold for maxima and sums.
-Test \textup{(T)} is precisely \eqref{pairtail} below. Subject
+Test \textup{($\mathrm T_0$)} is precisely \eqref{pairtail} below. Subject
 to this test, \textup{(N)} is precisely the finite test
 \eqref{oneblock}, with the reduction for the two temperatures
 in Theorem~\ref{thm:allpairs}. This includes the exclusions
@@ -23,7 +23,7 @@ conditions include beta.
 More generally for bounded propagation on $\Z$ and finite
 spatial dependence of the rows, take a fair choice of the
 aggregate over the row or column at zero, say $Z$. Then
-\textup{(T)} is exactly
+\textup{($\mathrm T_0$)} is exactly
 \begin{equation}\label{zbounded}
         \E (Z^+)^5<\infty,\qquad u^5\PP(Z<-u)\longrightarrow0\,.
 \end{equation}
@@ -68,14 +68,14 @@ take
        K_t(x,y)=\sum_{j=x}^y\eta_{j,t}\quad(y\ge x),
        \qquad K_t(x,y)=-\infty\quad(y<x).
 \end{equation}
-For either product \textup{(S,I)} hold and \textup{(T)} is exactly
+For either product \textup{(S,I)} hold and \textup{($\mathrm T_0$)} is exactly
 \begin{equation}\label{horiztests}
     \E(\eta^+)^5<\infty,\qquad u^5\PP(\eta<-u)\longrightarrow0\,.
 \end{equation}
 At $v>0$ subject to these tests, \textup{(N)} has the same
 decision as in the two-band representation at speed $v/(1+v)$.
 For nonconstant rewards the field conclusion is equivalent to
-\textup{(N,T)} and finite strictly negative second derivative
+\textup{(N,$\mathrm T_0$)} and finite strictly negative second derivative
 of the step-count shape at this speed, with the derivative
 condition automatic under $\PP(\eta>u)=O(u^{-6})$.
 \end{proposition}

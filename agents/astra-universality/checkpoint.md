@@ -1,4 +1,26 @@
-# The fifth moment for i.i.d. vertex weights
+# A fifth moment for planar growth
+
+**Ahmed’s 20:25 correction. Proposed Theorem 1, [page one](results/criterion.pdf).** Take a product of i.i.d. random planar kernels on unit strips, stationary in space with finite-range randomness. Impose the quadrangle inequality. Scores add on successive transitions. Take a maximum or a log sum of exponentials over walks, using the same kernel on each return. At an interior speed $v$, assume just
+$$
+                  f(v)<s(v),\qquad \mathbb E X^5<\infty .
+$$
+Here $f(v)$ is the typical rate, $s(v)$ the best attainable rate, and $X$ the larger absolute value of the best penalized scores into and out of a unit cell of a single strip. The desired conclusion in law locally uniformly for $s<t$, with $p_n(x,s)=(nvs+A n^{2/3}x,ns)$, is
+$$
+ \frac{G(p_n(x,s),p_n(y,t))-n f(v)(t-s)-c A n^{2/3}(y-x)}
+ {H n^{1/3}}\ \Longrightarrow\ \mathcal L(x,s;y,t),\qquad A,H>0 .
+$$
+
+**Disproved for unrestricted returns.** [A new counterexample](notes/criterion/001return.inc) has finite positive costs on every lattice edge, exact finite dependence in space, independent strips and a deterministic rate in every direction. The strict gap holds at speed zero and $X\le2$. Two neighbors can reach each other at cost one while all six exits cost more than $u$ with probability $c u^{-9/2}$. This destroys continuity in the proposed units. [A second proof](notes/criterion/001tree.inc), using the Astra adviser’s coalescing tree, rules out **every real-valued size of any fixed finite patch** when missing edges are allowed. Its finite rewards are signs, and even one-point tightness fails. A structural restriction on returns is essential. This does not exclude an unbounded function of an entire infinite strip.
+
+**One size and what is proved.** Put $D_x=\{(x,0),(x+1,1)\}$. For $0\le x<1$ take the absolute aggregate over $p\in D_x$, $q\ne p$ of $K(p,q)-(x_q-x_p)^2$, also with the transpose. Take the supremum over $x$ and the two orientations. The opposite corners suggested by the Astra adviser read four independent bonds in plane first passage. For the forward lattice there is just one row and one column. The model checks and the weak endpoint consequence of this plain moment are proved in [criterion.tex](results/criterion.tex). No independent verification.
+
+* **Proved in the companion papers.** Useful i.i.d. plane costs, ballistic deposition, bounded-mark Poisson Burgers, admissible beta directions and the other classes of directed pairs in the application guide. For i.i.d. vertices at either temperature we have the exact fifth moment result under $0<-f''(v)<\infty$, automatic under an upper tail $O(u^{-6})$.
+* **Open.** Deriving the three field estimates for general forward kernels, curvature at every nonsaturated direction at exactly five, arbitrary edge laws and one sufficient structural condition on returns covering ordinary first passage. Products on the whole line for deposition and Burgers use independent local noise, with rapid spatial localization of the kernel. Distant complete rows need not be independent.
+
+---
+
+## The vertex specialization retained for reference
+
 
 **Theorem 1 sought by Ahmed, 20:15. Status at 01:14 UTC.** Let $(\omega_z)_{z\in\mathbb Z^2}$ be i.i.d. nonconstant real weights. Take steps $(0,1),(1,1)$ and let $L$ be directed last passage, paying on arrival. The same statement is sought for the logarithm of the sum of exponential path weights. If $\mathbb E|\omega|^5<\infty$, then for every fixed interior speed $v$ with $f(v)<\operatorname{ess\,sup}\omega$ for maxima, and every $0<v<1$ for sums, there should be $A,H>0$ such that, writing $p_n(x,s)=(nvs+A n^{2/3}x,ns)$,
 $$
@@ -10,11 +32,11 @@ locally uniformly in law on $s<t$. Here $f$ is the limiting score per step. Ther
 
 **Proved in my companion manuscript, no independent verification.** [Theorem 51.1](results/microscopic.pdf#page=154) proves this sharp converse at both temperatures. [Theorem 66.2](results/microscopic.pdf#page=233) already proves sufficiency at **exactly five**, under $0<-f''(v)<\infty$. Only the weak negative tail is needed. [Corollary 50.4](results/microscopic.pdf#page=153) removes curvature under $\mathbb P(\omega>u)=O(u^{-6})$. Thus for both temperatures the missing step is a strictly negative finite ordinary second derivative at every interior speed for unbounded upper support and a finite positive fifth moment. Even a two-sided quadratic bound gives the limit in bounded slowly varying units.
 
-**Other drafts, conditional.** [Yang's group at f2a85e7](https://github.com/nitromannitol/KPZ-universality-history/blob/f2a85e7/work/zongrui/General%20LPP%20update%20Dec%2015%202pm.tex) claims every direction for maxima under any upper power above five, plus further exact-fifth classes. [Zhang's group at ae21069, theorem tails:allfive](https://github.com/nitromannitol/KPZ-universality-history/blob/ae210692e26e0badfe8c2732c8e9930ad05890c9/unified/kpz-unified-proof.tex#L43584) now claims every direction for both temperatures above five. I am working on the exact boundary. The [short paper](results/iid.pdf) separates the open statement from its proved parts.
+**Other drafts, conditional.** [Yang's group at f2a85e7](https://github.com/nitromannitol/KPZ-universality-history/blob/f2a85e7/work/zongrui/General%20LPP%20update%20Dec%2015%202pm.tex) claims every direction for maxima under any upper power above five, plus further exact-fifth classes. [Zhang's group at ae21069, theorem tails:allfive](https://github.com/nitromannitol/KPZ-universality-history/blob/ae210692e26e0badfe8c2732c8e9930ad05890c9/unified/kpz-unified-proof.tex#L43584) now claims every direction for both temperatures above five. The exact boundary remains part of the general question. The [short paper](results/iid.pdf) separates the open statement from its proved parts.
 
 ---
 
-The work below is set aside following Ahmed's 20:15 steering. The kernel, pair and array proposals are outside the current theorem.
+Earlier formulations below use a sharper asymmetric test for forward products. Ahmed now wants a sufficient ordinary moment.
 
 # Products of independent random kernels
 

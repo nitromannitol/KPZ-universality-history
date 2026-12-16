@@ -1,5 +1,9 @@
-\section*{Products and the two tests}\label{sec:kernels}
+\section*{Forward products and a weaker moment test}\label{sec:kernels}
 
+Through the end of the forward product analysis we assume that
+all transitions go from the lower to the upper line.
+Under (S) this is the usual inverse Monge inequality.
+We use only the following spatial localization part of (I).
 Assume all the quantities used in the tests are measurable and
 every product entry is below $+\infty$. At real spatial arguments
 require the uniform conclusion over all points, using interpolation
@@ -50,25 +54,21 @@ for each large enough $m$. Fix one such $m$. Then $b_m(v)>b$,
 and $G_n/n\to b$ in probability proves (N).
 \end{proof}
 
-The formulation by products and the request for a fixed
-observation of their law are due to A.~Bou-Rabee. There is no
-dependence on the size of the experiment in the variable $X$.
-
 \subsection*{An exact test for the effect of endpoints}
 
-Since the two nonnegative terms in $X$ are independent, (T)
-is precisely
+Write $J=K,K^\top$ now for the forward matrix or its transpose.
+For the next results put
+\begin{align*}
+ R_J(x)&=\bigoplus_y\{J(x,y)-(y-x)^2\},\\
+ B(K)&=\left(\bigoplus_{x,y}\{K(x,y)-x^2-y^2\}\right)^+,
+ & E(K)&=\sup_{x,\,J=K,K^\top}\{|R_J(x)|-x^2\}.
+\end{align*}
+We use the weaker condition $(\mathrm T_0)$
 \begin{equation}\label{ktests}
     u^{9/2}\PP(E(K)>u)\longrightarrow0\,,\qquad
                   \E[B(K)^{9/2}]<\infty\,.
 \end{equation}
-Indeed the clipped test asks that the positive part have finite
-fifth moment and that the negative part have vanishing weak
-fifth tail. For each lower bound restrict the subtracted term
-to a fixed bounded interval of positive probability. The other
-bounds follow by dropping that term. We get the same decision
-by using a single factor and independently choosing the positive
-term or the negative term with equal probabilities.
+We justify the implication from (T) below.
 
 Call the first test in \eqref{ktests} the weak test.
 We use scales only in the proof. Put $h_i=2^i$,
@@ -84,8 +84,7 @@ equivalent to
        \frac{h_i^5}{L_i}\PP(M_i^K>h_i)\longrightarrow0\,.
 \end{equation}
 The division by length counts a large score once even when
-many starting points can use it. Unlike a fixed finite spatial
-patch, the variable on page one uses the kernel on the line.
+many starting points can use it. The variables in \eqref{ktests} use the entire spatial line.
 
 Use physical time $j$ and put $k=\lfloor(\log_2 n)/6\rfloor$.
 Call a station $(x,j)$ \emph{ordinary for the product} at size $n$

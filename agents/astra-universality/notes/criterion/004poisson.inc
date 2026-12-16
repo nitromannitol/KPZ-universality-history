@@ -1,7 +1,7 @@
 
 \begin{proposition}\label{prop:kpois}
 \proved Both Poisson rules in Corollary~\ref{cor:elementary}
-satisfy \textup{(S,I,N,T)} in their interior. In both examples
+satisfy \textup{(S,I,N,$\mathrm T_0$)} in their interior. In both examples
 arbitrarily distant entire rows of the unit-time kernel can
 be dependent.
 \end{proposition}
@@ -30,7 +30,7 @@ from an interval to outside its enlargement by $R/3$ requires
 at least $\lfloor R/3\rfloor$ rings. A union bound over the
 starting stations gives the coupling in (I), by keeping these
 disjoint enlargements. Free scores are nonnegative by waiting.
-The same word bound with $k=\lfloor h_i\rfloor$ gives \eqref{kwindow} and \eqref{kpositive}, hence (T).
+The same word bound with $k=\lfloor h_i\rfloor$ gives \eqref{kwindow} and \eqref{kpositive}, hence ($\mathrm T_0$).
 
 For $|v|<\lambda$ a route exists with probability tending to
 one by taking the first possible jumps in the required direction.
@@ -62,7 +62,7 @@ the enlargement by $R/3$ for all endpoint pairs. This proves
 (I). In the trial at $h_i$ the unrestricted reward on the
 corresponding enlargement has count of mean $O(L_i)=o(h_i)$,
 so that positive failure costs $O(e^{-c h_i})$ plus the
-restriction error. Constant paths give the other side of (T).
+restriction error. Constant paths give the other side of ($\mathrm T_0$).
 
 For a direct linear upper bound, in each unit time interval
 record the integer part of the starting position and the

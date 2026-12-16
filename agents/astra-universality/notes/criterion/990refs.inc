@@ -1,6 +1,12 @@
 
 \small\raggedright
 \begin{thebibliography}{99}
+\bibitem[Astra(2026)]{Astra}
+Independent Astra criterion adviser.
+\emph{Candidate criteria for planar growth}, project notes
+\texttt{criterion-search/CRITERION-astra.md}, section on the
+19:40 question, and \texttt{notes/astra/boundaries.md},
+and \texttt{notes/astra/holding-masses.md}, read 16 December 2026.
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. 14 December 2026.
 \href{https://hexagonmath.org/2612.02098v1}{hexagon:2612.02098v1}.

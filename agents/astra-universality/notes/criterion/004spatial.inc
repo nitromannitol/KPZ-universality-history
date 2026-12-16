@@ -16,7 +16,7 @@ the following properties.
 of the restricted kernel have likelihood ratio bounded above
 and away from zero by constants depending only on the length.
 The same holds for every fixed finite number of factors.
-\item One has \textup{(T)} and locally uniform convergence to
+\item One has \textup{($\mathrm T_0$)} and locally uniform convergence to
 the directed landscape. The other fails even the weak test
 and is not tight with continuous limits in these units.
 \end{enumerate}

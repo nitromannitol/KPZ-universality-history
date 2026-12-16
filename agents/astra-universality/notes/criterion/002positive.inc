@@ -67,11 +67,26 @@ $h_i^{9/2}$ the extra factors $4^{-9k/2}$ are summable.
 This proves the moment bound.
 \end{proof}
 
-\begin{remark}
-The same proof with the population of starts in a unit interval
-shows why the exponent is $9/10$ in the variable $X$. At raw
-height $h$ there are order $\sqrt h$ possible origins in the
-quadratically confined window. In the finite-range situation
-\eqref{zbounded} below the normalization restores the ordinary
-fifth moment of one local gain.
-\end{remark}
+\begin{corollary}\label{cor:simpletoold}
+\proved For forward products \textup{(T)} implies
+$(\mathrm T_0)$. In fact $\E E(K)^{9/2}<\infty$.
+\end{corollary}
+\begin{proof}
+The two terms in $X$ bound the absolute row and column
+aggregates $R_J$ on two unit intervals offset by one.
+Stationarity and a union bound on $[j,j+1)$ give
+\[
+ \PP(E(K)>h)\le
+ 2\sum_{j\in\Z}\PP\big(X>h+((|j|-1)^+)^2\big)
+ \le C\E[(1+\sqrt X)\ind_{\{X>h\}}].
+\]
+Integrate against $(9/2)h^{7/2}\dd h$. For the positive
+test in Lemma~\ref{lem:positivebulk}, $\mathcal B([-L_i,L_i])$
+is bounded by
+\[
+    4L_i^2+\log(2L_i+1)+\sup_{|x|\le L_i}R_K(x).
+\]
+Its probability of exceeding $h_i$ is therefore at most
+$C\sqrt{h_i}\,\PP(X>h_i/2)$ for large $i$.
+The sum in \eqref{kpositive} is finite by (T).
+\end{proof}

@@ -11,7 +11,7 @@ cuts will suffice even when disjoint time intervals use common inputs.
 
 For paths we use two tests, refilling the interior (R) and the
 tail test (E) at exits from squares. Their exact definitions are
-below. In the forward applications they agree with (N) and (T).
+below. In the forward applications they agree with (N) and ($\mathrm T_0$).
 The distinction allows for paths which return to a level.
 
 \begin{theorem}[Passage from ordinary stations to all stations]\label{thm:field}

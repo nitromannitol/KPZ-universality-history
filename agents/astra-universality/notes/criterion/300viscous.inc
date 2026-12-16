@@ -140,7 +140,7 @@ covariance.
 
 \begin{proposition}\label{prop:kgauss}
 \proved Use $K=\beta G$ at duration one for the quadratic
-bridge rule. In the white-time case \textup{(S,I,N,T)} hold
+bridge rule. In the white-time case \textup{(S,I,N,$\mathrm T_0$)} hold
 at every real velocity. In the space-time convolution case
 the order and composition still hold and the one-factor tail
 test passes, but successive factors are dependent.
@@ -183,7 +183,7 @@ bound over $O((1+L_i)^2)$ squares. For either aggregate in
 for an upper bound and over a unit interval near the fixed
 point for a lower bound. For \eqref{kpositive} the integral
 over the two endpoints costs at most an additional $O(\log h_i)$
-in log mass. This proves (T).
+in log mass. This proves ($\mathrm T_0$).
 
 For an interval of length at most $C R$, discard the noise
 outside its spatial enlargement by $R/3$. At fixed endpoints

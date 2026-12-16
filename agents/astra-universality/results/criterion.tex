@@ -63,81 +63,636 @@
 \newcommand{\U}{\mathcal U}
 \newcommand{\ext}{\mathrm{ext}}
 \newcommand{\dual}{\mathrm{ind}}
-\newtheorem*{principal}{Criterion}
+\newtheorem*{principal}{Theorem 1}
 \newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
 \begin{document}
 \title[Local tests for planar growth]{Local tests for planar growth and the directed landscape}
 \date{}
 \maketitle
 
-{\small
-\noindent\textbf{Open in general.} The four lines below are a proposed criterion.
-\par\noindent\textbf{Proved.} Theorems~\ref{thm:kend}, \ref{thm:kfield} and \ref{thm:kshape} give the endpoint test, field equivalence and first-order law.
-Section~\ref{sec:guide} marks the proved applications, using the companion proofs.
-\par\noindent\textbf{Status.} No independent check. The viscous limit uses an unverified draft.\par}
+\noindent
+Write $\bigoplus$ for a supremum or the log of an integral of
+exponentials, with counting measure on $\Z$ or length on $\R$.
+Put one random kernel on the two boundary lines of each unit
+time strip. Add its scores on successive transitions and take
+$\bigoplus$ over all finite walks from $p$ to $q$ to obtain $G(p,q)$.
+Use the same kernel on a return. For forward transitions alone
+this is ordinary kernel multiplication in the chosen arithmetic.
 
-\begin{principal}[One kernel law, one velocity]\label{maintheorem}
-Fix an interior velocity $v$.
+\begin{principal}[Proposed implication]\label{maintheorem}
+Fix an interior speed $v$. Suppose that
 \begin{description}
-\item[(S)] $G_{s,t}=K_{s+1}\otimes\cdots\otimes K_t$ is a product of inverse Monge kernels.
-\item[(I)] The factors are independent copies of a stationary, spatially local kernel $K$.
-\item[(N)] The typical rate $f(v)$ is below the best attainable rate $s(v)$.
-\item[(T)] $\displaystyle\lim_{u\to\infty}\E\big[|X\vee(-u)|^5\ind_{\{|X|>u\}}\big]=0.$
+\item[(S)] the kernels satisfy the planar quadrangle inequality,
+\item[(I)] they are i.i.d., stationary in space and use finite-range randomness,
+\item[(N)] the typical rate $f(v)$ is below the best attainable rate $s(v)$,
+\item[(T)] the one-strip size $X$ defined below satisfies $\E X^5<\infty$.
 \end{description}
-Under \textup{(S,I)}, the proposed conclusion is that \textup{(N,T)} are
-necessary and sufficient for the following convergence. For some
-$b,c\in\R$ and $A,H>0$, writing $p_n(x,s)=(nvs+A n^{2/3}x,ns)$,
+Then for some $A,H>0$ and $c\in\R$, writing
+$p_n(x,s)=(nvs+A n^{2/3}x,ns)$, we should have
 \begin{equation*}
- \frac{G(p_n(x,s),p_n(y,t))-nb(t-s)-cA n^{2/3}(y-x)}
+ \frac{G(p_n(x,s),p_n(y,t))-nf(v)(t-s)-cA n^{2/3}(y-x)}
            {H n^{1/3}}\ \tod\ \DL(x,s;y,t)
 \end{equation*}
-in law locally uniformly on $s<t$ after interpolation. Here
-$\DL$ is the standard directed landscape.
+in law locally uniformly on $s<t$ after interpolation, with
+$\DL$ the standard directed landscape.
 \end{principal}
 
 \noindent
-Use counting measure on $\Z$ or length on $\R$. Write $\bigoplus$
-for supremum or log integral of the exponential, with $-\infty$
-for no transition. Thus $(J\otimes K)(x,y)=\bigoplus_z(J(x,z)+K(z,y))$.
-For $x<x'$ and $y<y'$ require
-\begin{equation*}
-           K(x,y)+K(x',y')\geq K(x,y')+K(x',y)\,.
-\end{equation*}
-Stationarity means joint shifts of both indices. Restrictions to
-well separated intervals admit independent approximations as specified
-below. At an interior speed $G_n/n$ stays tight in $\R$ also at nearby
-speeds, where $G_n=G_{0,n}(0,\lfloor nv\rfloor)$.
-Missing entries must disappear on each scaled compact in the conclusion.
+\textsc{Planarity.}
+For two chords $ab,cd$ with four distinct alternating ends in
+boundary order require
+$K(a,d)+K(c,b)\ge K(a,b)+K(c,d)$.
+For forward kernels this reads
+$K(x,y)+K(x',y')\ge K(x,y')+K(x',y)$
+for $x<x'$, $y<y'$.
 
-\smallskip
-\noindent
-\textsc{Two rates.}
-Write $f(v)$ for the limit in probability of $G_n/n$.
-For $I_j=[j,j+1)$ in state space put
-\begin{equation*}
- s(v)=\sup_{m\ge1} b_m(v),\qquad
- b_m(v)=\frac1m\min_{j=\lfloor mv\rfloor,\lceil mv\rceil}
- \operatorname{ess\,sup}\inf_{x\in I_0,\,y\in I_j}G_{0,m}(x,y)\,.
-\end{equation*}
+\smallskip\noindent
+\textsc{One observation.}
+At opposite corners $D_x=\{(x,0),(x+1,1)\}$ take the best
+penalized score in each orientation. Write $x_p$ for the space
+coordinate of $p$ and set
+\[
+ X=\sup_{\substack{0\le x<1\\ J=K,K^\top}}
+ \left|\bigoplus_{\substack{p\in D_x\\q\ne p}}
+          \big\{J(p,q)-(x_q-x_p)^2\big\}\right|.
+\]
+Here $q$ ranges over the two lines. This uses one observation
+point in each orientation for forward lattice kernels.
 
-\noindent
-\textsc{One local variable.}
-Apply a kernel to a parabola.
-Using $J=K$ and its transpose, put
-\begin{align*}
-  R_J(x)&=\bigoplus_y\{J(x,y)-(y-x)^2\}\,,\\
-  B(K)&=\left(\bigoplus_{x,y}\{K(x,y)-x^2-y^2\}\right)^+\!,
- & E(K)&=\sup_{x,\,J=K,K^\top}\{|R_J(x)|-x^2\}\,.
-\end{align*}
-Use two independent factors and take
-$X=B(K_1)^{9/10}-E(K_2)^{9/10}$.
-Test (T) requires finite values almost surely.
-A gain $h$ can reach order $\sqrt h$ stations under a quadratic
-cost. The exponent accounts for this multiplicity,
-$5\cdot 9/10=5-1/2$. There is no scale draw.
+\smallskip\noindent
+\textbf{Status. Theorem 1 is false with unrestricted returns.}
+Even with finite positive costs on every lattice edge, a cheap
+move can stay inside a trap. With missing edges even a bounded
+alphabet can give fluctuations of order at least $\sqrt n$.
+Both obstructions are proved below. For forward products
+the implication is open. We prove the first-order and endpoint
+statements and give the additional estimates that suffice.
+
+\smallskip\noindent
+\textbf{Applications proved in these manuscripts.}
+These include useful i.i.d.\ first passage, ballistic deposition,
+Poisson action and classes of directed maxima and polymers,
+including the admissible beta directions.
+The full fifth moment problem for vertices and the general edge
+problem remain open. No independent verification is claimed.
 \clearpage
-\section*{Products and the two tests}\label{sec:kernels}
 
+\section*{One law on a strip}
+
+\step{Definitions for Theorem 1}
+Let $E=\Z$ or $\R$. A missing transition has score $-\infty$.
+Take $|-\infty|=\infty$. Order the boundary of a strip by
+following the bottom towards the right, then the top towards the
+left. Label each step by its strip, counting distinct labels
+separately. In an integral, integrate over intermediate positions
+and sum over their levels, the strip labels and the positive
+numbers of transitions. All relevant random quantities must be
+measurable and the scores below $+\infty$. Kernels that only
+go from the bottom to the top give exactly
+\[
+ G_{s,t}=K_{s+1}\otimes\cdots\otimes K_t,\qquad
+ (J\otimes K)(x,y)=\bigoplus_z\{J(x,z)+K(z,y)\}.
+\]
+The formulation by kernels is due to A.~Bou-Rabee.
+The two boundary lines and the opposite corners in the
+one-strip observation are suggested by the independent Astra
+criterion note \citep{Astra}. The supremum for $0\le x<1$
+keeps exceptional real endpoints.
+
+In (I) take independent copies of a spatially stationary kernel
+generated by local transitions from independent spatial cells
+with a fixed range of dependence. The kernel can optimize within
+the strip. We require localization of its restrictions as
+specified in the next section. The counterexamples have exact
+finite dependence even for the kernel itself.
+
+Write $G_n=G((0,0),(\lfloor nv\rfloor,n))$. Interiority means
+tightness of $G_n/n$ in $\R$ at $v$ and each nearby speed,
+allowing asymptotically vanishing chances of missing entries.
+In (N) use the deterministic limit $f(v)$ of $G_n/n$ in
+probability. With $I_j=[j,j+1)\cap E$, let $G^{[l]}_{0,m}$
+allow at most $lm$ transitions from time zero to time $m$.
+Set
+\[
+ b_m^{[l]}(v)=\frac1m\min_{j=\lfloor mv\rfloor,\lceil mv\rceil}
+ \operatorname{ess\,sup}\inf_{x\in I_0,\,y\in I_j}G^{[l]}_{0,m}(x,y),
+ \qquad s(v)=\sup_{l\in\N}\liminf_{m\to\infty} b_m^{[l]}(v).
+\]
+This measures the rate obtainable in a possible environment
+with any fixed linear budget of transitions. A bound of this
+kind prevents counting an arbitrary number of visits as a
+rate improvement. For forward products write $b_m=b_m^{[1]}$.
+Theorem~\ref{thm:kshape} proves existence of $f$ there under (T)
+and gives $s=\sup_m b_m$. For reversible costs on the square
+grid with common lower endpoint $a$ jointly attainable on any
+finite set, $s(v)=-a(1+|v|)$, by the minimum number of steps
+and a shortest coordinate path.
+
+\step{Why both corners}
+For the square lattice assign to the strip its vertical bonds
+and the horizontal bonds on its bottom line. For minus the
+i.i.d.\ bond costs the lower left corner sees three costs and
+the upper right sees an independent fourth. Thus
+\[
+ B=\min_{1\le i\le4}\tau_i\le X\le B+1 .
+\]
+At a directed vertex the two orientations read the outgoing
+and incoming rewards. The detailed application checks follow
+the obstructions.
+
+\subsection*{A trap of two neighboring vertices}
+
+\begin{theorem}\label{thm:dimers}
+\proved There are i.i.d.\ strips on the square lattice,
+stationary and finitely dependent in space, with every
+nearest-neighbor cost finite and at least one, for which
+$f$ exists at every speed and $f(0)<s(0)=-1$.
+Every site has a horizontal neighbor at cost one, so $X\le2$.
+The conclusion of Theorem 1 fails for every centering.
+\end{theorem}
+
+\begin{proof}
+In each row, independently at each station $x$, draw a fair
+bit and an independent $Y_x$ with
+$\PP(Y_x>u)=u^{-3/2}$ for $u\ge1$. All rows are independent.
+Select $x$ when its bit is one and all the other bits at
+distance at most five are zero. At a selected $x$ put cost
+$Y_x$ on both upward bonds at $x,x+1$ and on the two horizontal
+bonds immediately outside the pair $\{x,x+1\}$.
+Every other upward bond at $z$ has cost $Y_z$, and all
+remaining horizontal bonds cost one. Use these bonds in both
+directions in their assigned strip with scores minus costs.
+The selected pairs are spaced at least six apart. No two
+expensive horizontal bonds are adjacent. Thus $X\le2$.
+The four-end inequality holds since distinct crossing bonds
+are impossible. Both strip independence and the fixed spatial
+range follow from the construction.
+
+\step{First order}
+Every cost has bounded first moment uniformly. For any nonzero
+integer vector $d$ the distances from $id$ to $jd$ satisfy
+the subadditive ergodic theorem \citep[Theorem 6.4.1]{Dur}.
+Indeed they satisfy the triangle inequality, stationarity and
+a linear mean bound by the coordinate path. Each translation
+by a positive multiple of $d$ is ergodic, since cylinder events
+in the independent inputs are independent after large translations
+and these events approximate measurable events in probability.
+This gives deterministic rates on rational slopes, with a bounded
+rounding error in first mean. For any two slopes $v,w$ the
+expected absolute difference of the distances at time $n$
+is bounded by $C(1+n|v-w|)$, using the horizontal segment.
+The rational rates are Lipschitz. Approximation and Markov's
+inequality give convergence in probability to their continuous
+extension at each speed. Putting a finite set of costs within
+any positive tolerance of one has positive probability.
+
+For any fixed walk from zero to $(0,n)$, take its first
+upward step across each of the $n$ successive levels.
+Their costs are independent copies of $Y_0$ since the
+steps are prescribed and the rows are independent.
+For $\theta>0$ the probability that the total is at most
+$(1+\epsilon)n$ is bounded by
+\[
+ \left(e^{\theta\epsilon}\E e^{-\theta(Y_0-1)}\right)^n .
+\]
+A successful walk has length at most $2n$ if $\epsilon<1$.
+Choose $\theta$ large enough that the expectation is below
+$1/64$, then $0<\epsilon<1$ with $e^{\theta\epsilon}<2$.
+Summing over at most $2\cdot16^n$ walks gives
+$f(0)\le -1-\epsilon$.
+
+\step{A visible spatial difference}
+At a selected pair with left end $x$ ask that $Y_x>u$
+and that neither of the two stations in the row below
+be covered by a selected pair there. Require also both their
+$Y$ values above $u$. This has probability $c u^{-9/2}$,
+$c>0$, since the extra bit requirement has fixed positive
+probability. All six bonds leaving the pair now cost more
+than $u$. For a terminal $q$ outside the pair and its left
+vertex $p$, the first exit gives
+\[
+     G(p,q)\le -u+\max_{z\sim\{p,p+(1,0)\}}G(z,q),
+\]
+where the maximum uses the six exterior neighbors.
+On a fixed sublattice of sufficiently large mesh the events
+are independent. In $|x|\le n^{2/3}$, $0\le t\le n/4$
+there are at least $c'n^{5/3}$ such trials. With
+$u=n^{1/3}$ the expected count is at least $c''n^{1/6}$,
+so that with probability tending to one there is a success.
+Take $q=(0,n)$. The two starts in the inequality differ
+by at most two lattice steps, costing $O(1)$ in any fixed
+affine centering. Their rescaled coordinates are arbitrarily
+close in a common compact set but the centered normalized
+difference stays bounded away from zero. This contradicts
+the modulus required by a continuous limit.
+\end{proof}
+
+\subsection*{A bounded example with a rate in an open interval}
+
+Two motions, each available in only one of the two strips
+incident to a line, may be repeated together. In the example
+of \citet[project note on holding masses]{Astra} both motions
+are holds. We use only steps with distinct ends. Each individual
+strip is acyclic. We allow a fixed number of observations
+even in different strips, with a dependence range independent
+of this number.
+
+\begin{theorem}\label{thm:walks}
+\proved Fix $d\in\N$ and a countable family of real-valued
+Borel functions of at most $d$ entries of the strip kernels.
+There exists a law for log sums satisfying the following
+statements.
+\begin{enumerate}
+\item Strips are i.i.d., stationary in space and satisfy (S).
+Each entry uses independent inputs at its endpoint columns
+only. The allowed transitions have distinct ends, spatial
+length at most one and scores in $[-3,0]$. Both forward
+steps of displacements zero and one are always present.
+\item $X$ is bounded. Every prescribed function has finite
+absolute fifth moment. Its entries may be in any fixed
+positions and in any finite number of strips.
+\item At every $0<v<1$ the deterministic typical rate exists,
+is finite and is strictly below the attainable rate.
+Yet tightness with continuous limits fails in the units of
+Theorem 1 at each such $v$, with any fixed affine centering.
+\end{enumerate}
+In particular, for \emph{each} proposed real-valued size of
+a fixed patch there is a counterexample, even if the size
+is unbounded on bounded sets of scores.
+\end{theorem}
+
+\begin{proof}
+\step{A finite path matrix}
+Take $M>\max(2,d)$. On the vertices $0,\ldots,M$ let
+$Q(r)$ have right masses $r_i$ from $i-1$ to $i$ and left
+masses one on the reverse edges, $1\le i\le M$. All other
+entries are zero. Put $D(r)=\det(I-Q(r))$. At
+\[
+             r_1^*=r_M^*=1/2,\qquad
+             r_i^*=1/4\quad(1<i<M)
+\]
+one has $D=0$ and every proper principal minor of $I-Q$
+is positive. Indeed the determinants on consecutive initial
+sets of $j$ vertices start with $D_0=D_1=1$ and satisfy
+$D_{j+1}=D_j-r_j D_{j-1}$. This gives
+$D_j=2^{1-j}$ for $1\le j\le M$, then zero. Reversal
+gives the same computation on final intervals. Internal
+intervals of $j$ vertices have determinant $(j+1)/2^j$.
+General principal minors factor over consecutive intervals.
+Moreover $\partial_iD$ is minus the product of the determinants
+on the two intervals remaining after deleting $i-1,i$, as
+one sees by expansion on that edge.
+
+Fix a small compact box about $r^*$ in $(1/8,3/4)^M$
+where all proper principal minors are bounded below by
+a positive constant and $-C\le\partial_iD\le-c<0$.
+For $D>0$ the sum of all powers of $Q$ is $(I-Q)^{-1}$.
+Indeed by diagonal similarity $Q$ is the symmetric path
+matrix with off-diagonals $\sqrt{r_i}$ in new coordinates.
+The leading minors give positive definiteness of the
+symmetric version of $I-Q$, and changing alternating signs
+conjugates $Q$ to $-Q$. Thus every eigenvalue of $Q$ has
+absolute value below one. The diagonal of the inverse lies
+between $c'/D$ and $C'/D$ by cofactors, and all entries
+are at most $C'/D$. On any proper interval the same sum
+is uniformly bounded.
+
+\step{Choosing the scores after the tests}
+For each sufficiently small $\delta>0$ we have a distribution
+on this box with $D=\delta$ whose projection onto \emph{any}
+proper coordinate subset has bounded density uniformly in
+$\delta$. To see this, choose the first $M-1$ coordinates
+uniformly in a smaller fixed box about their indicated values.
+Solve $D=\delta$ for $r_M$. This stays in the original box
+by the derivative bounds and the choice of a sufficiently
+small first box and $\delta$. To omit $i<M$ instead, replace
+$r_i$ by $r_M$ in this parametrization. Conditionally on the
+other $M-2$ coordinates this change is monotone with
+derivative of absolute value $|\partial_iD/\partial_MD|$
+between positive constants. Further projections preserve
+bounded density.
+
+Enumerate the tests, padding to $d$ arguments and repeating
+if necessary. We choose $u_k\to\infty$ with $u_1$ sufficiently
+large and $u_{k+1}\ge2u_k$, and vectors $r(k)$ in the box with
+\[
+                         D(r(k))=e^{-u_k}.
+\]
+Given the preceding vectors, form every possible input to
+the first $k$ functions from $0,-\infty$, the logarithms of
+the preceding coordinates and the logarithms of coordinates
+of one new vector. Repetitions are allowed. There are finitely
+many expressions, each involving at most $d<M$ distinct
+new coordinates. As functions of these distinct coordinates
+the outputs are finite and measurable. Hence the volumes
+where their absolute values exceed $B$ tend to zero as
+$B\to\infty$. The projection bound gives a finite $B_k$
+such that simultaneously all absolute outputs are at most
+$B_k$ with positive probability under the indicated distribution,
+\emph{uniformly} in small $\delta$. This includes any
+expressions with no new coordinate. Take $u_k$ so large that
+\[
+             p_k=u_k^{-4/(M+1)},\qquad
+             p_k(1+B_k^5)\le 2^{-k-1}.
+\]
+Now choose a successful vector at $\delta=e^{-u_k}$.
+This induction fixes all masses and probabilities.
+
+\step{The strips}
+Use masses, that is, exponentials of the scores. Put mass
+one on each of the two forward moves. In each strip draw
+two mutually independent i.i.d.\ sequences on $\Z$, one for
+each line. The bottom labels are $(k,i)$ of probability
+$p_k/(M+1)$ each, $0\le i\le M$, with remaining probability
+given to an inactive label. The top labels are uniform on
+$\{0,\ldots,M\}$. On the bottom put a right arrow of mass
+$r_i(k)$ across any bond with successive labels
+$(k,i-1),(k,i)$. On the top put a left arrow of mass one
+across any bond with successive labels $i-1,i$ read from
+left to right. All other transitions are absent.
+
+Horizontal chords connect consecutive boundary points. No
+two of the forward moves strictly cross. This proves (S).
+Each strip is acyclic since one can only go right on its
+bottom, up, and left on its top. Each horizontal run has
+length at most $M$. The independence and locality assertions
+are immediate from the labels. The two forward moves bound
+$X$ above and below by fixed constants in absolute scores,
+since in each test at least one mass is one before the
+penalty and there are boundedly many choices. For a test
+of index $j$ split according to the largest $k$ among its
+observed right masses. Below $j$ only finitely many outputs
+are possible. At $k\ge j$ the chance is at most $2d p_k$
+and the absolute output is at most $B_k$. Summation gives
+the asserted moment.
+
+\step{Summing returns}
+On the common line at height $t$, the right and left arrows
+now come from different strips. Let $H_t(i,j)$ be the mass
+of all horizontal walks from $i$ to $j$ including the empty
+walk. Different $H_t$ are independent, since the two lines
+of each strip use independent labels. A walk has displacement
+at most $M$, since to move a net distance $l$ it needs
+$l$ consecutive arrows in the appropriate direction.
+Each strongly connected component with more than one point
+is an interval of bonds with both arrows present. Its right
+masses come from a single consecutive run of labels.
+Within such an interval the mass matrix is a restriction
+of $Q(r(k))$. A full interval of $M$ bonds requires both
+label sequences to run through $0,\ldots,M$ with a common
+bottom index $k$.
+
+A walk leaving a component cannot return, and it visits
+at most $2M+1$ components. A full interval is isolated,
+since neither line can continue at either end of a complete
+run. Consequently
+\[
+   H_t(i,j)\le C_M\exp(h_{i,t}),\qquad
+   H_t(i,i)\ge c_M\exp(h_{i,t}),
+\]
+where $h_{i,t}=u_k$ on a full interval of index $k$
+and zero elsewhere. Indeed sum over the finitely many
+possible ordered lists of components and intercomponent
+edges, using the inverse estimates inside each component.
+For a prescribed left endpoint of a full interval the
+probability at index $k$ is exactly
+\[
+       c_M' p_k^{M+1}=c_M' u_k^{-4},\qquad
+       c_M'=(M+1)^{-2(M+1)}.
+\]
+Thus $\PP(h_{i,t}>u)\le C_M(1+u)^{-4}$, by the geometric
+growth of $u_k$. Values in a given row at mutual distances
+greater than $2M$ are independent.
+
+\step{Existence of the rate}
+Write $A$ for the forward mass matrix and let $L(p,q)$ be
+the logarithm of the indicated entry of
+$(H_s A)\cdots(H_{t-1} A)$ for $p=(x,s)$ and $q=(y,t)$.
+The full mass has one additional factor $H_t$ on the right.
+This partitions walks uniquely by their upward moves, so
+all scores at accessible pairs are finite. On displacements
+between zero and the duration, $L\ge0$ and it is superadditive
+through any fixed intermediate station. It is stationary
+under translations.
+
+We give a linear upper bound on its mean for duration $n$.
+After each factor the possible displacements lie in
+$[-M,M+1]$, and an entry has log mass at most
+$C_M+h_{i,t}$ using its starting station. The log count of
+lists is at most $n\log(2M+2)$. For the maximum sum of $h$
+along a list, group the sites by spatial residue modulo
+$2M+1$. Within each class the $h$ are independent.
+Use the coordinates $(i+Mt,(M+1)t-i)$ starting from zero.
+They are nondecreasing along a list and bounded by
+$N=(2M+1)n$. If $p_u=\PP(h>u)$, the chance of $l$ or more
+exceedances along any one list in a given class is at most
+\[
+      \binom{N+l}{l}^2p_u^l
+               \le (C_M n\sqrt{p_u}/l)^{2l},\qquad 1\le l\le n .
+\]
+Indeed both ordered coordinate lists specify the visited
+sites. For $n\sqrt{p_u}\ge1$ sum with the bound one below
+$2C_M n\sqrt{p_u}$ and a geometric bound above it.
+Otherwise use the mean total count $O_M(n^2p_u)$.
+In either case the expected maximum count is
+$O_M(n\sqrt{p_u})$. Integrate in $u$, using the fourth
+power tail, and sum over classes. This proves the mean bound.
+
+The subadditive ergodic theorem \citep[Theorem 6.4.1]{Dur}
+for $-L$ on multiples of each integer vector with interior
+velocity gives finite deterministic rates. Indeed the
+time factors are independent with stationary spatial law,
+so the shifts on each such ray are ergodic. Joining two
+integer blocks and taking expectations gives concavity of
+the rational rates by using large multiples in any prescribed
+rational proportions of time. They extend continuously to
+$(0,1)$ by the secant bounds from the common rate bounds.
+For arbitrary endpoints with limiting speed $v$ in this
+interval, bound the coordinates $(x,t-x)$ from below and
+above by the last smaller and first larger multiples of
+a fixed nearby rational direction, in coordinatewise order.
+The corresponding log masses bound $L$ because one may
+append either forward move with mass one. The ratios of
+bounding times to the observation time tend to
+$\min(v/w,(1-v)/(1-w))$ and
+$\max(v/w,(1-v)/(1-w))$ for rational speed $w$.
+Let $w\to v$. This proves convergence in probability,
+also with bounded changes of the terminal station. The
+last $H_t$ is bounded in probability on that finite set
+and permits the empty walk. Thus the same rate holds for $G$.
+
+\step{Gap and failure}
+Along a prescribed forward path, at every departure prescribe
+a full interval of index $k$ beginning there. This has positive
+probability since the line data are independent. The horizontal
+return mass is at least $c_M e^{u_k}$ at each such departure.
+For fixed $k$ a fixed finite number $l_k$ of allowed horizontal
+steps at a departure gives at least half this amount by
+monotone convergence of the matrix series. Thus at either
+rounding $b_n^{[l_k+1]}(v)\ge u_k+\log(c_M/2)$ for all large
+$n$. This proves $s(v)=+\infty$.
+
+Take $n=\lfloor u_k^3\rfloor$ and use terminals $(x,t)$ with
+$n\le t\le2n$, $|x-vt|\le n^{2/3}$. At least $c_M n^{5/3}$
+of them give independent trials to begin a full interval of
+index $k$. Their expected number of successes grows at least
+as a positive multiple of $u_k$. With probability tending
+to one there is such a terminal $q$. Its parent $w=(x,t-1)$
+is accessible from zero, and
+\[
+            G(0,q)\ge G(0,w)+u_k+\log c_M
+\]
+by using the vertical step and the return series. The two
+scaled endpoints approach one another in a fixed compact
+set, while the normalized gap is bounded below by a positive
+constant after any fixed affine centering. This proves
+the failure of tightness.
+\end{proof}
+
+\subsection*{Why changing the local size alone cannot suffice}
+
+\begin{theorem}\label{thm:arrow}
+\proved In the class of Theorem 1, no real-valued function
+of the entries on a fixed finite set in a fixed finite number
+of strips can make the asserted implication true. This holds
+even if the set may depend on the law. The same holds for any
+size bounded on kernels of bounded range having a fixed finite
+alphabet of allowed scores and missing transitions.
+\end{theorem}
+\begin{proof}
+We give the construction of \citet[section on both time
+faces]{Astra}. At every $z\in\Z^2$ choose independently a
+fair bit $B_z$ and a fair sign $\sigma_z$. The only bond drawn
+upward from $z$ goes to $z+(B_z,1)$, with scores $\sigma_z$
+up and $-\sigma_z$ down. Take maxima. All finite scores are
+in $\{-1,1\}$. Within each strip no two bonds cross.
+The strips are i.i.d.\ with independent inputs at each lower
+station. In particular $X\le2$.
+
+There is no simple cycle, since a lowest vertex of a cycle
+would have two upward bonds. All upward rays coalesce almost
+surely. Indeed after bringing their starts to a common level
+the separation until meeting is the walk with step probabilities
+$1/4,1/2,1/4$ at $-1,0,1$. At initial distance $d$ the chance
+of avoiding zero for $k$ steps is at most
+$C d/\sqrt{k}$ for $d\ge1$. To see this, condition on the
+$\mathrm{Bin}(k,1/2)$ number $m$ of nonzero moves. The
+reflection principle \citep[Theorem 4.9.1]{Dur} gives the
+survival probability $\PP(1-d\le S_m<1+d)$ for simple
+symmetric walk $S$ started at zero, bounded by
+$C d/\sqrt{m+1}$ by the central binomial bound.
+Use Chebyshev's inequality below $k/4$.
+Countable intersection gives one tree on the plane.
+Every walk reduces by backtracking to its unique simple
+path with unchanged score.
+
+For endpoints $0,(\lfloor nv\rfloor,n)$ the length of
+this path is $n$ plus twice the further meeting time.
+The distance on alignment is $O(n)$, and is
+$O_{\PP}(\sqrt n)$ at $v=1/2$. Thus the length is
+$O_{\PP}(n^2)$ at all fixed speeds and $O_{\PP}(n)$ at
+the speed $1/2$. Conditional on the arrows the score is
+the sum of that many independent fair signs. Chebyshev's
+inequality, first on a fixed multiple of the length bound,
+gives interiority and $f(1/2)=0$. For both roundings a
+monotone ray of length $n$ with prescribed endpoint and
+all positive signs has positive probability. Hence $s(1/2)\ge1$.
+In fact the gap persists if the comparison freezes any
+fixed number of layers at each end. Extend the two rays to
+just above the frozen region of the upper endpoint. On the
+remaining free layers prescribe arrows to close the gap at
+one station per step. This takes at most $n+O(1)$ steps
+per ray, and one can choose all free traversal signs favorably.
+Only a bounded number of traversals use frozen signs.
+
+The largest atom of the conditional score distribution is
+at most $C/\sqrt n$ since the length is at least $n$.
+No interval of length $O(n^{1/3})$ can have probability
+bounded below. This precludes even one-point tightness
+for any deterministic centering. On every finite observation
+set there are only finitely many possible inputs, proving
+the claim about moments.
+\end{proof}
+
+\begin{remark}
+The example uses missing edges and requires a deterministic
+rate only at the tested speed. The preceding theorem on six
+exits has neither limitation, but it concerns the proposed
+one-step observation. A test assigning infinite size to
+a forbidden local pattern is a structural exclusion.
+Theorem~\ref{thm:arrow} does not concern arbitrary unbounded
+functions of a whole infinite strip.
+\end{remark}
+
+\subsection*{Which model checks survive?}
+
+\begin{proposition}\label{prop:singlemoment}
+\proved For the two directed steps of displacements zero and
+one with real i.i.d.\ pairs at departures or arrivals, (T)
+is finiteness of the absolute fifth moments of the better
+incoming and the better outgoing reward. For a single
+vertex reward it is $\E|\eta|^5<\infty$.
+For i.i.d.\ plane bond costs it is $\E(\min_{1\le j\le4}\tau_j)^5
+<\infty$ using independent copies. For the two Poisson rules
+of Proposition~\ref{prop:kpois} it holds with every power.
+\end{proposition}
+\begin{proof}
+For the directed steps each aggregate differs from its better
+entry by at most $1+\log 2$. One of the two orientations reads
+one pair itself and the other reads independently sampled
+coordinates. The vertex case follows since one orientation
+reads the same reward twice. The plane calculation follows
+from the four distinct bonds above.
+For deposition the chronological count in
+Proposition~\ref{prop:kpois} bounds every score out of or into
+one station from above with a factorial tail. Waiting gives zero
+as a lower bound on the aggregate. For the action the constant
+path gives the same lower bound. A unit-time path starting
+in $[0,2]$ in either time orientation with largest displacement
+in $[j,j+1)$ has score at most
+$bN([-j-1,j+3])-j^2/2$, where $N$ counts all points in the
+indicated interval in that unit of time. Hence even before
+subtracting the endpoint penalty, the probability of exceeding
+$u$ for some such path is at most
+\[
+       e^{-u}\sum_{j\ge0}
+            \exp\{\lambda(2j+4)(e^b-1)-j^2/2\}.
+\]
+\end{proof}
+
+\step{Implications}
+For plane costs require the gap in every direction, equivalently
+usefulness by Theorem~\ref{allfpp}. The moment implies the
+required endpoint bound, so the conclusion holds. For the two
+Poisson rules the gap and the conclusion hold at every interior
+speed by Proposition~\ref{prop:kpois} and
+Corollary~\ref{cor:elementary}. For the directed rules the
+gap is computed in Proposition~\ref{prop:kpair}. The conclusion
+holds under the additional assumptions of
+Corollary~\ref{cor:elementary}, with the explicitly solvable
+pairs in Section~\ref{sec:twelve}. For vertices, at precisely
+the fifth moment, the remaining condition is
+$0<-f''(v)<\infty$ by \citet[Theorems 51.1 and 66.2,
+Corollary 50.4]{M}. That condition follows there if the
+upper tail is $O(u^{-6})$. The general edge implication is
+open even for bounded pairs with arbitrary dependence
+outside the proved classes.
+
+\begin{remark}[Converse]
+Even for vertices (T) can be stronger than necessary. For example,
+let $\eta=-Y$ with $Y\ge0$ and
+$\PP(Y>u)=u^{-5}/\log u$ for $u\ge e$, with a continuous
+distribution. The fifth moment diverges by integration, but
+the adverse endpoint test holds and the upper support is
+bounded. Thus the field converges at every interior velocity
+for both rules by \citet[Corollary 50.4 and Theorem 50.3]{M}.
+\end{remark}
+\section*{Forward products and a weaker moment test}\label{sec:kernels}
+
+Through the end of the forward product analysis we assume that
+all transitions go from the lower to the upper line.
+Under (S) this is the usual inverse Monge inequality.
+We use only the following spatial localization part of (I).
 Assume all the quantities used in the tests are measurable and
 every product entry is below $+\infty$. At real spatial arguments
 require the uniform conclusion over all points, using interpolation
@@ -188,25 +743,21 @@ for each large enough $m$. Fix one such $m$. Then $b_m(v)>b$,
 and $G_n/n\to b$ in probability proves (N).
 \end{proof}
 
-The formulation by products and the request for a fixed
-observation of their law are due to A.~Bou-Rabee. There is no
-dependence on the size of the experiment in the variable $X$.
-
 \subsection*{An exact test for the effect of endpoints}
 
-Since the two nonnegative terms in $X$ are independent, (T)
-is precisely
+Write $J=K,K^\top$ now for the forward matrix or its transpose.
+For the next results put
+\begin{align*}
+ R_J(x)&=\bigoplus_y\{J(x,y)-(y-x)^2\},\\
+ B(K)&=\left(\bigoplus_{x,y}\{K(x,y)-x^2-y^2\}\right)^+,
+ & E(K)&=\sup_{x,\,J=K,K^\top}\{|R_J(x)|-x^2\}.
+\end{align*}
+We use the weaker condition $(\mathrm T_0)$
 \begin{equation}\label{ktests}
     u^{9/2}\PP(E(K)>u)\longrightarrow0\,,\qquad
                   \E[B(K)^{9/2}]<\infty\,.
 \end{equation}
-Indeed the clipped test asks that the positive part have finite
-fifth moment and that the negative part have vanishing weak
-fifth tail. For each lower bound restrict the subtracted term
-to a fixed bounded interval of positive probability. The other
-bounds follow by dropping that term. We get the same decision
-by using a single factor and independently choosing the positive
-term or the negative term with equal probabilities.
+We justify the implication from (T) below.
 
 Call the first test in \eqref{ktests} the weak test.
 We use scales only in the proof. Put $h_i=2^i$,
@@ -222,8 +773,7 @@ equivalent to
        \frac{h_i^5}{L_i}\PP(M_i^K>h_i)\longrightarrow0\,.
 \end{equation}
 The division by length counts a large score once even when
-many starting points can use it. Unlike a fixed finite spatial
-patch, the variable on page one uses the kernel on the line.
+many starting points can use it. The variables in \eqref{ktests} use the entire spatial line.
 
 Use physical time $j$ and put $k=\lfloor(\log_2 n)/6\rfloor$.
 Call a station $(x,j)$ \emph{ordinary for the product} at size $n$
@@ -525,14 +1075,29 @@ $h_i^{9/2}$ the extra factors $4^{-9k/2}$ are summable.
 This proves the moment bound.
 \end{proof}
 
-\begin{remark}
-The same proof with the population of starts in a unit interval
-shows why the exponent is $9/10$ in the variable $X$. At raw
-height $h$ there are order $\sqrt h$ possible origins in the
-quadratically confined window. In the finite-range situation
-\eqref{zbounded} below the normalization restores the ordinary
-fifth moment of one local gain.
-\end{remark}
+\begin{corollary}\label{cor:simpletoold}
+\proved For forward products \textup{(T)} implies
+$(\mathrm T_0)$. In fact $\E E(K)^{9/2}<\infty$.
+\end{corollary}
+\begin{proof}
+The two terms in $X$ bound the absolute row and column
+aggregates $R_J$ on two unit intervals offset by one.
+Stationarity and a union bound on $[j,j+1)$ give
+\[
+ \PP(E(K)>h)\le
+ 2\sum_{j\in\Z}\PP\big(X>h+((|j|-1)^+)^2\big)
+ \le C\E[(1+\sqrt X)\ind_{\{X>h\}}].
+\]
+Integrate against $(9/2)h^{7/2}\dd h$. For the positive
+test in Lemma~\ref{lem:positivebulk}, $\mathcal B([-L_i,L_i])$
+is bounded by
+\[
+    4L_i^2+\log(2L_i+1)+\sup_{|x|\le L_i}R_K(x).
+\]
+Its probability of exceeding $h_i$ is therefore at most
+$C\sqrt{h_i}\,\PP(X>h_i/2)$ for large $i$.
+The sum in \eqref{kpositive} is finite by (T).
+\end{proof}
 
 \subsection*{Which field estimates suffice for a product?}
 
@@ -563,7 +1128,7 @@ and $D$ the variance rate, the units are
 
 The three estimates are restrictions on the field. A microscopic
 proof of the proposed criterion must still obtain them from
-\textup{(N,T)}. For the converse it must also obtain the positive
+\textup{(N,$\mathrm T_0$)}. A sharp converse for the weaker tests would also require the positive
 moment in \eqref{ktests}.
 
 \begin{proof}
@@ -1093,7 +1658,7 @@ refilling and completes the proof.
 \proved For two directed steps of displacements zero and one,
 with an arbitrary i.i.d.\ real pair at each departure or at
 each arrival, \textup{(S,I)} hold for maxima and sums.
-Test \textup{(T)} is precisely \eqref{pairtail} below. Subject
+Test \textup{($\mathrm T_0$)} is precisely \eqref{pairtail} below. Subject
 to this test, \textup{(N)} is precisely the finite test
 \eqref{oneblock}, with the reduction for the two temperatures
 in Theorem~\ref{thm:allpairs}. This includes the exclusions
@@ -1111,7 +1676,7 @@ conditions include beta.
 More generally for bounded propagation on $\Z$ and finite
 spatial dependence of the rows, take a fair choice of the
 aggregate over the row or column at zero, say $Z$. Then
-\textup{(T)} is exactly
+\textup{($\mathrm T_0$)} is exactly
 \begin{equation}\label{zbounded}
         \E (Z^+)^5<\infty,\qquad u^5\PP(Z<-u)\longrightarrow0\,.
 \end{equation}
@@ -1156,14 +1721,14 @@ take
        K_t(x,y)=\sum_{j=x}^y\eta_{j,t}\quad(y\ge x),
        \qquad K_t(x,y)=-\infty\quad(y<x).
 \end{equation}
-For either product \textup{(S,I)} hold and \textup{(T)} is exactly
+For either product \textup{(S,I)} hold and \textup{($\mathrm T_0$)} is exactly
 \begin{equation}\label{horiztests}
     \E(\eta^+)^5<\infty,\qquad u^5\PP(\eta<-u)\longrightarrow0\,.
 \end{equation}
 At $v>0$ subject to these tests, \textup{(N)} has the same
 decision as in the two-band representation at speed $v/(1+v)$.
 For nonconstant rewards the field conclusion is equivalent to
-\textup{(N,T)} and finite strictly negative second derivative
+\textup{(N,$\mathrm T_0$)} and finite strictly negative second derivative
 of the step-count shape at this speed, with the derivative
 condition automatic under $\PP(\eta>u)=O(u^{-6})$.
 \end{proposition}
@@ -1250,7 +1815,7 @@ the same obstruction for every fixed positive power.
 
 \begin{proposition}\label{prop:kpois}
 \proved Both Poisson rules in Corollary~\ref{cor:elementary}
-satisfy \textup{(S,I,N,T)} in their interior. In both examples
+satisfy \textup{(S,I,N,$\mathrm T_0$)} in their interior. In both examples
 arbitrarily distant entire rows of the unit-time kernel can
 be dependent.
 \end{proposition}
@@ -1279,7 +1844,7 @@ from an interval to outside its enlargement by $R/3$ requires
 at least $\lfloor R/3\rfloor$ rings. A union bound over the
 starting stations gives the coupling in (I), by keeping these
 disjoint enlargements. Free scores are nonnegative by waiting.
-The same word bound with $k=\lfloor h_i\rfloor$ gives \eqref{kwindow} and \eqref{kpositive}, hence (T).
+The same word bound with $k=\lfloor h_i\rfloor$ gives \eqref{kwindow} and \eqref{kpositive}, hence ($\mathrm T_0$).
 
 For $|v|<\lambda$ a route exists with probability tending to
 one by taking the first possible jumps in the required direction.
@@ -1311,7 +1876,7 @@ the enlargement by $R/3$ for all endpoint pairs. This proves
 (I). In the trial at $h_i$ the unrestricted reward on the
 corresponding enlargement has count of mean $O(L_i)=o(h_i)$,
 so that positive failure costs $O(e^{-c h_i})$ plus the
-restriction error. Constant paths give the other side of (T).
+restriction error. Constant paths give the other side of ($\mathrm T_0$).
 
 For a direct linear upper bound, in each unit time interval
 record the integer part of the starting position and the
@@ -1376,7 +1941,7 @@ the following properties.
 of the restricted kernel have likelihood ratio bounded above
 and away from zero by constants depending only on the length.
 The same holds for every fixed finite number of factors.
-\item One has \textup{(T)} and locally uniform convergence to
+\item One has \textup{($\mathrm T_0$)} and locally uniform convergence to
 the directed landscape. The other fails even the weak test
 and is not tight with continuous limits in these units.
 \end{enumerate}
@@ -1552,7 +2117,7 @@ cuts will suffice even when disjoint time intervals use common inputs.
 
 For paths we use two tests, refilling the interior (R) and the
 tail test (E) at exits from squares. Their exact definitions are
-below. In the forward applications they agree with (N) and (T).
+below. In the forward applications they agree with (N) and ($\mathrm T_0$).
 The distinction allows for paths which return to a level.
 
 \begin{theorem}[Passage from ordinary stations to all stations]\label{thm:field}
@@ -4713,7 +5278,7 @@ covariance.
 
 \begin{proposition}\label{prop:kgauss}
 \proved Use $K=\beta G$ at duration one for the quadratic
-bridge rule. In the white-time case \textup{(S,I,N,T)} hold
+bridge rule. In the white-time case \textup{(S,I,N,$\mathrm T_0$)} hold
 at every real velocity. In the space-time convolution case
 the order and composition still hold and the one-factor tail
 test passes, but successive factors are dependent.
@@ -4756,7 +5321,7 @@ bound over $O((1+L_i)^2)$ squares. For either aggregate in
 for an upper bound and over a unit interval near the fixed
 point for a lower bound. For \eqref{kpositive} the integral
 over the two endpoints costs at most an additional $O(\log h_i)$
-in log mass. This proves (T).
+in log mass. This proves ($\mathrm T_0$).
 
 For an interval of length at most $C R$, discard the noise
 outside its spatial enlargement by $R/3$. At fixed endpoints
@@ -6576,6 +7141,12 @@ All stronger conclusions quoted from
 
 \small\raggedright
 \begin{thebibliography}{99}
+\bibitem[Astra(2026)]{Astra}
+Independent Astra criterion adviser.
+\emph{Candidate criteria for planar growth}, project notes
+\texttt{criterion-search/CRITERION-astra.md}, section on the
+19:40 question, and \texttt{notes/astra/boundaries.md},
+and \texttt{notes/astra/holding-masses.md}, read 16 December 2026.
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. 14 December 2026.
 \href{https://hexagonmath.org/2612.02098v1}{hexagon:2612.02098v1}.

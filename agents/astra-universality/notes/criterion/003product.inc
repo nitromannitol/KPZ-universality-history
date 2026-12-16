@@ -28,7 +28,7 @@ and $D$ the variance rate, the units are
 
 The three estimates are restrictions on the field. A microscopic
 proof of the proposed criterion must still obtain them from
-\textup{(N,T)}. For the converse it must also obtain the positive
+\textup{(N,$\mathrm T_0$)}. A sharp converse for the weaker tests would also require the positive
 moment in \eqref{ktests}.
 
 \begin{proof}
