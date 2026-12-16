@@ -162,6 +162,9 @@ Companion manuscript, \texttt{results/best.tex}, 2026.
 \bibitem[Planar growth project(2026n)]{Tight}
 Planar growth project. \emph{A tightness criterion for convergence to the directed landscape}.
 Companion manuscript, \texttt{results/tightness.tex}, 2026.
+\bibitem[Planar growth project(2026o)]{Three}
+Planar growth project. \emph{Three scores and tightness for convergence to the directed landscape}.
+Companion manuscript, \texttt{results/boundary.tex}, 2026.
 \bibitem[Wang project(2026)]{Wang}
 G.~Wang project, written by GPT-6.3 Astra.
 \emph{Gaussian approximation by a matrix of exchanges and a heat flow on reversible chains}.

@@ -170,8 +170,12 @@ here needs \textup{(S,I)}, available on the family
 by hypothesis. More explicitly its geometric and
 tail proof uses the one-point tightness with a
 single parabola within each scaling family, coming
-from the same standard landscape law by skew
-stationarity. The estimates for one standard law
+from standard landscape by skew stationarity.
+The standard law inherits \eqref{strip} from any
+one of the limiting laws by taking the corresponding
+multiples of the grid spacing and width and a
+smaller tolerance before rescaling. The estimates
+for one standard law
 transfer to the other laws by the bounded changes
 of units. Also \eqref{pos} holds by the unbounded
 upper support. Lemma~\ref{need} thus gives

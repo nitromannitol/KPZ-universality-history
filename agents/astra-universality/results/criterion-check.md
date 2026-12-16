@@ -2,7 +2,11 @@
 
 **Current check, 16 December 2026.** Theorem 1 is the requested proposal. It is false with unrestricted returns. Theorems 2–4 are proofs of failure with different scopes. None of these is a counterexample for forward products. I checked the claims for forward products and the added proofs as described below. My earlier checks of the later sections are retained below them. This is an author check. Even the proved applications rely on my companion manuscripts, and the extensions using other project drafts remain conditional.
 
-## Tightness criterion on page one
+## Three scores on page one
+
+**16 December, 08:14 UTC.** I checked the new statement against [Three scores and tightness](boundary-check.md), Theorem 1 and Corollary 10.1. The field here uses the two unit factors inside its definition. They are both set to one before the test. Thus the definition corresponds to the preliminary field in that theorem. Both resampling measurements use the positive part of the **uncorrected** score after affine centering and before any parabolic correction. The redraw is independent. No smoothness, common parabola or profile enters this criterion. The stronger single-strip assertion under unrestricted returns is still explicitly marked false. I checked page one of the 88-page build.
+
+## Earlier tightness criterion on page one
 
 **16 December, 07:40 UTC.** I checked both proved criteria on page one against [T](tightness-check.md) at dce8131 and [E](exchanges-check.md). The first uses the preliminary units $A=H=1$ and the one-point parabolic coefficient $\lambda$ before solving for $H,A$. The independent redraw is applied to the positive part. The bound on the signed resampling sum in the second criterion is in the chosen target units, with switches from the Brownian reference to the given field and the number of switches sent to infinity after the index of the field. In [T](tightness.tex), Corollary 8.2, locality means a factor of independent column marks with uniform accuracy on bounded restrictions. It is stronger than the bare approximation by independent separated restrictions in the older product theorem in C. In particular the theorem applies before one has any prediction law for the spatial profile. No later implication in C uses this summary. The three-pass build has 88 pages without unresolved references or overfull boxes.
 

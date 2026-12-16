@@ -14,6 +14,10 @@ S.~Boucheron, O.~Bousquet, G.~Lugosi and P.~Massart.
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.
 \href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Gueudr\'e et al.(2014)]{GLBR}
+T.~Gueudr\'e, P.~Le Doussal, J.-P.~Bouchaud and A.~Rosso.
+Revisiting directed polymers with heavy-tailed disorder.
+\href{https://arxiv.org/abs/1411.1242v1}{arXiv:1411.1242v1}.
 \bibitem[Planar growth project(2026a)]{M}
 M. \emph{Planar growth and the directed landscape}.
 Companion manuscript, \texttt{results/microscopic.tex},
