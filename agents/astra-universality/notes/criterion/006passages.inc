@@ -2,6 +2,15 @@
 \section*{Two local passage experiments}\label{sec:experiments}
 
 \step{A finite test of (N)}
+For comparison, the \textbf{one-cell test} (Q) asks whether
+there is a $Q\ll P$ with bounded density such that in independent
+media with all cells sampled from $Q$ and $P$, respectively,
+\begin{equation*}
+   \PP\{G^Q(0,z_n)>G^P(0,z_n)+\epsilon n\}\longrightarrow1
+                             \quad\text{for some }\epsilon>0\,.
+\end{equation*}
+Proposition~\ref{prop:bits} explains why we use (N) on page one.
+
 Use generating coordinates, constructed below. Each cell supplies
 the rewards of one local update. On an edge model the cells may
 equally be single edges, grouped by their incident station when
@@ -39,7 +48,7 @@ test away from a saturated cone.
 
 \begin{proposition}\label{prop:oneblock}
 For the elementary rules above under (T), test \eqref{oneblock}
-is equivalent to (N) in the range of directions requested.
+is equivalent to (N) and (Q) in the range of directions requested.
 For reversible edges one can test just the diagonal in either
 formulation. The statement about reversible edges also holds
 without (T) in the plane. For directed pairs with an absolute
@@ -47,7 +56,7 @@ exponential moment this equivalence needs no association or
 balance. For a common reward it needs no sixth-power bound.
 \end{proposition}
 
-We will also prove equivalence to an interior refilling test (R).
+Here are details of the interior refilling test (N).
 Use a fixed bounded
 neighborhood of radius $l$ in maximum norm in generating coordinates
 around each end. Keep all cell inputs there, including cells incident
@@ -60,7 +69,7 @@ original score conditional on these inputs. The condition is
 Test at displacement $nd$ rounded to the lattice. Require a feasible
 original connection in this event. Changing the norm or making bounded
 adjustments to the neighborhoods makes no difference by inclusion.
-In (R) only the conditional supremum and the ordinary experiment enter,
+In (N) only the conditional supremum and the ordinary experiment enter,
 both determined by the input law. No limiting shape need be given.
 
 \begin{proof}
@@ -113,13 +122,13 @@ $\delta$ small. Marginalizing the indices is valid since the
 score uses only the pairs. Reverse time for arrivals.
 
 Conversely the tilted upper bound of Lemma~\ref{support}
-holds under every $Q\ll P$. Therefore (N) is equivalent to a
+holds under every $Q\ll P$. Therefore (Q) is equivalent to a
 linear shortfall in probability under $P$ from $s(v)$ when
 finite. With an infinite ceiling tightness alone would only give
 bounded quantiles. In the applications here the ordinary score
 is below one fixed finite rate with probability tending to one,
 by \eqref{firstorder} or the first-order bounds of
-\citet[Sections 41 and 45]{M}. Thus (N) holds then as well.
+\citet[Sections 41 and 45]{M}. Thus (Q) holds then as well.
 
 \step{The refilling and finite tests}
 For the directed lattice set $d=(v,1)$ in generating coordinates.
@@ -161,7 +170,7 @@ the middle of the time interval, clear of both collars. On the
 lanes one can wait at each end. On the line the straight trial
 can ignore all other marks.
 
-For (N), as in \texttt{CRITERION-neon.md}, condition a
+For (Q), as in \texttt{CRITERION-neon.md}, condition a
 \emph{unit cell} on a finite schedule, of arbitrarily small
 but fixed positive probability. On lanes prescribe at least $M$
 rings in the first half and at least one in each of $J>|v|+1$
@@ -194,7 +203,7 @@ $a$. For a change of law simply condition the cost of every edge
 in the cell to lie below $a+\delta$ for any fixed $\delta>0$,
 then use the same shortest path. The deterministic bound in
 the other direction holds for every $Q\ll P$. The characterization
-of (N) and (R) now follows from
+of (Q) and (N) now follows from
 Theorem~\ref{allfpp} and its proof.
 
 For a useful law, for some $c,C>0$,

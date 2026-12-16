@@ -38,6 +38,10 @@ H.~Chaumont and C.~Noack.
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.
 \href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Dauvergne and Vir\'ag(2026)]{DV}
+D.~Dauvergne and B.~Vir\'ag.
+\emph{The scaling limit of the longest increasing subsequence}.
+\href{https://arxiv.org/abs/2104.08210v4}{arXiv:2104.08210v4}, 2026.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
@@ -55,6 +59,10 @@ A.~Jacquet.
 without any moment assumption and with possibly infinite passage times}.
 \href{https://doi.org/10.1016/j.spa.2024.104496}{Stochastic Processes and their Applications 179 (2025), 104496}.
 \href{https://arxiv.org/abs/2310.04091v1}{arXiv:2310.04091v1}.
+\bibitem[Martin(2004)]{Martin}
+J.~B.~Martin.
+\emph{Limiting shape for directed percolation models}.
+\href{https://arxiv.org/abs/math/0301055}{Ann. Probab. 32 (2004), 2908--2937}.
 \bibitem[NIST(2026)]{NIST}
 NIST. \emph{Digital Library of Mathematical Functions},
 \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}.

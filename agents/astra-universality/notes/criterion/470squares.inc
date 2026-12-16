@@ -8,7 +8,7 @@ $\mu,\nu$ of one input with
 \[
                          \tfrac12\le\frac{\dd\nu}{\dd\mu}\le 2 .
 \]
-Both have the same strictly curved shape, satisfy \textup{(N)}
+Both have the same strictly curved shape, satisfy \textup{(N)} and \textup{(Q)}
 in every direction, even \eqref{oneblock}, and pass \textup{(F)}
 for every fixed choice of radii. Each finite nonnegative edge
 cost reads just the two adjacent cells. Every fixed-distance
@@ -138,7 +138,7 @@ fixed $r,R$.
 The base costs are useful. By the exponential lower deviation
 in the proof of Proposition~\ref{prop:oneblock}, the random
 cost grows at least linearly with a uniform positive rate,
-except with exponentially small probability. In (N) condition on a blank face with four successes.
+except with exponentially small probability. In (Q) condition on a blank face with four successes.
 Under this law all costs vanish. The conditional
 best cost is $O_{\PP}(1)$ at fixed collar size. Prescribe a
 shortest lattice path and make all free incident faces blank

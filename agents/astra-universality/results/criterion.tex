@@ -80,15 +80,15 @@ Fix an interior velocity $v$. Write $z_n=(\lfloor nv\rfloor,n)$.
 \begin{description}
 \item[(S)] Aggregate additive finite-range scores over translation-invariant planar paths closed under concatenation and exchange of tails at crossings.
 \item[(I)] Disjoint unit cells carry independent inputs of the same law $P$.
-\item[(N)] Some bounded-density change $Q$ of $P$ and some $\epsilon>0$ give
-$\PP\{G^Q(0,z_n)>G^P(0,z_n)+\epsilon n\}\to1$.
+\item[(N)] For some $\epsilon>0$ and every fixed $l$,
+$\PP\{G^{[l]}(0,z_n)>G(0,z_n)+\epsilon n\}\to1$.
 \item[(T)] $\displaystyle\lim_{u\to\infty}\E\big[|W\vee(-u)|^5\ind_{\{|W|>u\}}\big]=0.$
 \end{description}
 Under \textup{(S,I,N)}, the following convergence holds if and only if
 \textup{(T)} holds, subject to the estimates on page two. For some
 $b,c\in\R$ and $A,H>0$, writing $p_n(x,s)=(nvs+A n^{2/3}x,ns)$,
 \[
- \frac{G^P(p_n(x,s),p_n(y,t))-nb(t-s)-cA n^{2/3}(y-x)}
+ \frac{G(p_n(x,s),p_n(y,t))-nb(t-s)-cA n^{2/3}(y-x)}
            {H n^{1/3}}\ \tod\ \DL(x,s;y,t)
 \]
 in law locally uniformly on $\{(x,s,y,t)\in\R^4:s<t\}$ after grid
@@ -96,12 +96,13 @@ interpolation. Here $\DL$ is the standard directed landscape.
 \end{principal}
 
 \noindent
-$G^P$ is the supremum or log integral of the exponential of the path
+$G=G^P$ is the supremum or log integral of the exponential of the path
 score. A segment reads only cells within fixed distance of its trace.
 Exchanges preserve total score and the product of reference weights,
-with a Markov reference for the integral. Use independent media
-in (N), drawing every cell afresh with $Q\ll P$,
-$\|\dd Q/\dd P\|_\infty<\infty$ in the first.
+with a Markov reference for the integral. In $G^{[l]}$ take the
+conditional essential supremum given all inputs within distance
+$l$ of either endpoint. Thus (N) tests possible improvement in
+the interior.
 Interior means that scores per time stay tight in $\R$ at all nearby
 velocities, allowing missing paths with probability tending to zero.
 
@@ -119,7 +120,8 @@ All trials stay inside their square. Here $\vee$ denotes maximum.
 \smallskip
 \noindent
 \textsc{Sharpness.}
-One fixed box often suffices. No bounded sample works in general
+A change of law on one cell can miss (N)
+(Proposition~\ref{prop:bits}). No bounded sample works in general
 (Theorem~\ref{thm:wall}). Only the losses are clipped in (T).
 For i.i.d.\ paid vertex rewards the exact tests in a nonsaturated
 direction are (T) and $0<-f''(v)<\infty$, where $f$ is the
@@ -176,7 +178,8 @@ reward this restriction is unnecessary by \citet[Theorem 51.1]{M}.
 The use of (N) is in proving the estimates. Once given those
 estimates, the implication no longer needs (N). In particular
 we have no general deduction of a positive response from
-a change of law. The two-copy bound is an extra restriction
+a possible improvement in the interior.
+Theorem~\ref{thm:refill} proves necessity of (N) under a cut assumption. The two-copy bound is an extra restriction
 on gains for the converse. It has no part in sufficiency.
 We do not know a general proof of fifth-moment necessity on
 the favorable side.
@@ -640,6 +643,15 @@ sample size.
 \section*{Two local passage experiments}\label{sec:experiments}
 
 \step{A finite test of (N)}
+For comparison, the \textbf{one-cell test} (Q) asks whether
+there is a $Q\ll P$ with bounded density such that in independent
+media with all cells sampled from $Q$ and $P$, respectively,
+\begin{equation*}
+   \PP\{G^Q(0,z_n)>G^P(0,z_n)+\epsilon n\}\longrightarrow1
+                             \quad\text{for some }\epsilon>0\,.
+\end{equation*}
+Proposition~\ref{prop:bits} explains why we use (N) on page one.
+
 Use generating coordinates, constructed below. Each cell supplies
 the rewards of one local update. On an edge model the cells may
 equally be single edges, grouped by their incident station when
@@ -677,7 +689,7 @@ test away from a saturated cone.
 
 \begin{proposition}\label{prop:oneblock}
 For the elementary rules above under (T), test \eqref{oneblock}
-is equivalent to (N) in the range of directions requested.
+is equivalent to (N) and (Q) in the range of directions requested.
 For reversible edges one can test just the diagonal in either
 formulation. The statement about reversible edges also holds
 without (T) in the plane. For directed pairs with an absolute
@@ -685,7 +697,7 @@ exponential moment this equivalence needs no association or
 balance. For a common reward it needs no sixth-power bound.
 \end{proposition}
 
-We will also prove equivalence to an interior refilling test (R).
+Here are details of the interior refilling test (N).
 Use a fixed bounded
 neighborhood of radius $l$ in maximum norm in generating coordinates
 around each end. Keep all cell inputs there, including cells incident
@@ -698,7 +710,7 @@ original score conditional on these inputs. The condition is
 Test at displacement $nd$ rounded to the lattice. Require a feasible
 original connection in this event. Changing the norm or making bounded
 adjustments to the neighborhoods makes no difference by inclusion.
-In (R) only the conditional supremum and the ordinary experiment enter,
+In (N) only the conditional supremum and the ordinary experiment enter,
 both determined by the input law. No limiting shape need be given.
 
 \begin{proof}
@@ -751,13 +763,13 @@ $\delta$ small. Marginalizing the indices is valid since the
 score uses only the pairs. Reverse time for arrivals.
 
 Conversely the tilted upper bound of Lemma~\ref{support}
-holds under every $Q\ll P$. Therefore (N) is equivalent to a
+holds under every $Q\ll P$. Therefore (Q) is equivalent to a
 linear shortfall in probability under $P$ from $s(v)$ when
 finite. With an infinite ceiling tightness alone would only give
 bounded quantiles. In the applications here the ordinary score
 is below one fixed finite rate with probability tending to one,
 by \eqref{firstorder} or the first-order bounds of
-\citet[Sections 41 and 45]{M}. Thus (N) holds then as well.
+\citet[Sections 41 and 45]{M}. Thus (Q) holds then as well.
 
 \step{The refilling and finite tests}
 For the directed lattice set $d=(v,1)$ in generating coordinates.
@@ -799,7 +811,7 @@ the middle of the time interval, clear of both collars. On the
 lanes one can wait at each end. On the line the straight trial
 can ignore all other marks.
 
-For (N), as in \texttt{CRITERION-neon.md}, condition a
+For (Q), as in \texttt{CRITERION-neon.md}, condition a
 \emph{unit cell} on a finite schedule, of arbitrarily small
 but fixed positive probability. On lanes prescribe at least $M$
 rings in the first half and at least one in each of $J>|v|+1$
@@ -832,7 +844,7 @@ $a$. For a change of law simply condition the cost of every edge
 in the cell to lie below $a+\delta$ for any fixed $\delta>0$,
 then use the same shortest path. The deterministic bound in
 the other direction holds for every $Q\ll P$. The characterization
-of (N) and (R) now follows from
+of (Q) and (N) now follows from
 Theorem~\ref{allfpp} and its proof.
 
 For a useful law, for some $c,C>0$,
@@ -887,6 +899,571 @@ chance at any one such site is at most $\theta$, by comparison
 with the full lattice. This gives the same inequality. Thus the
 original atom is strictly subcritical, including when survival
 at criticality is unknown to the argument.
+\end{proof}
+
+\subsection*{A direction test with no integrability on losses}
+
+The following strengthens the reduction for pairs. We use the
+binary reference path and the count of nearly axial blocks from
+\texttt{criterion-search/notes/astra/change-of-law.md}, subsection
+\emph{Maxima with nonintegrable individual losses} (15 December,
+18:51 Eastern time). That proof follows the reference with a
+path whose expected correction cost is finite. Here we repair
+whole intervals, so \emph{even the cheaper step can have infinite
+mean loss}. For sums we use the same bounded-cost connections at the final end.
+
+\begin{theorem}\label{thm:allpairs}
+At $0<v<1$ take any law on real pairs in generating coordinates,
+i.i.d.\ across sites. If both upper endpoints $b_0,b_1$ are finite,
+then \textup{(N)}, \textup{(Q)} and \eqref{oneblock} agree without
+any other hypothesis. For maxima the test uses only the joint law
+of the two top indicators. With $P_h(j)$ the probability of a
+path to $(j,h)$ making only steps attaining their respective
+upper endpoints, the test is
+\begin{equation}\label{onlyatoms}
+       \sum_{j=0}^h e^{a(j-hv)}P_h(j)<1
+                  \quad\text{for some }h\ge1,\ a\in\R .
+\end{equation}
+For sums the test is absence of \eqref{propagate}. Whenever
+the test fails in the finite upper case,
+\[
+            G_n(\lfloor nv\rfloor)/n\ \pto\ s(v)
+\]
+and no fixed-unit landscape limit is possible. If either upper
+endpoint is infinite, all three tests pass provided that the
+original score is below a fixed linear bound with probability
+tending to one. In particular the reductions apply under
+\textup{(T)} with no restriction on the pair law.
+\end{theorem}
+
+\begin{lemma}[Bounded-cost connections]\label{lem:cones}
+On the two-step directed lattice pay at departures. Given
+$0<\gamma<1/2$, take a field of independent good sites of common
+probability sufficiently close to one. There is a translation
+equivariant choice of a random set of sites, called anchors,
+with probability of containing zero tending to one with
+the good probability, with the following properties.
+\begin{enumerate}
+\item Two anchors at times $t,t+l$ with displacement between
+$\gamma l$ and $(1-\gamma)l$ are connected by a path of good
+departure sites, for all $l\ge l_0(\gamma)$.
+\item The chance that a deterministic list of $m$ sites at
+distinct times contains no anchor tends to zero uniformly in
+the list. One may also take a random list independent of the
+good sites.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First recall the high-density estimate on the oriented square
+lattice in coordinates with steps east and north. Put independent
+failures of probability $q$ on sites. Require success either at
+every departure or at every arrival, throughout using one
+convention. If the reachable set from the origin is finite,
+its edge boundary drawn in the dual lattice is even and contains
+a simple circuit surrounding the origin. Indeed membership
+changes an even number of times around each face. Decompose
+into simple circuits and count intersections with a horizontal
+ray starting at the origin, an odd number in total. The connected
+reachable set stays inside the selected circuit, as none of
+its internal paths can cross an edge of the dual boundary.
+Hence the inner end of each crossed edge is reachable and the
+outer end is not. Exactly half the boundary edges of a circuit
+of length $j$ are oriented outwards, by equality of the two
+counts of horizontal steps and of vertical steps on the circuit.
+These require at least $j/4$ different failures. There are at
+most $C j^2 4^j$ such circuits. For small $q$ the sum of
+$C j^2 4^j q^{j/4}$ is less than one. An infinite reachable
+set gives an infinite path by successive choices among finitely
+many first steps with arbitrarily long extensions.
+
+Fix an integer $b>4/\gamma$. Require at an anchor a forward
+infinite path of good departures with displacement at least
+$(1-1/b)l-b$ in its first $l$ steps and a backward infinite
+path with displacement in the original direction at most
+$l/b+b$ in its last $l$ steps, for every $l\ge1$.
+Both requirements use good sites at the original departures.
+For the forward path reflect space by $(x,t)\mapsto(t-x,t)$.
+In these coordinates use blocks of $b$ steps, waiting until
+the last step and then moving by zero or one. The full column
+of $b$ departure sites must be good. Columns indexed by
+the block time and spatial coordinate are disjoint. Thus
+the forward event has positive probability by the preceding
+departure estimate. For the backward path in the original
+coordinates move by zero or minus one first, then wait.
+This requires a column of $b$ good sites at the landing
+position, an arrival test in block coordinates. The two events
+use disjoint time layers and their intersection has positive
+probability. They imply the required inequalities also within
+blocks. For $l$ sufficiently large the forward path from the
+first anchor is to the right of the second at time $t+l$,
+while the backward path from the second is to the right of
+the first at time $t$. Since the paths cannot reverse order
+without meeting, they give a connecting path.
+
+An anchor is the decreasing limit of the same requirements for
+the first $N$ steps in both directions. This follows from finite
+branching. The finite events read at most $2N+1$ consecutive
+time layers. If $a>0$ is the anchor probability, first choose
+$j$ so $(1-a)^j$ is small, then $N$ so the approximation error
+times $j$ is small. From a sufficiently long list take $j$
+times at separations above $2N+1$. The probability of no anchor
+is bounded by $(1-a)^j$ plus the stated approximation error
+times $j$. This proves uniformity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allpairs}]
+\step{Linear upper bounds}
+Work at departures. Under (T), $V=\max(0,\eta_0,\eta_1)$ has
+finite fifth moment by Theorem~\ref{thm:windowtest}. In step-count
+coordinates extend paths with these nonnegative payments up to
+$(n,n)$. By \citet[Propositions 2.1 and 2.2]{Martin}, their
+maximum is below a fixed linear bound with probability tending
+to one, since $\int_0^\infty\PP(V>u)^{1/2}\dd u<\infty$.
+For sums add $n\log 2$. Thus if either upper endpoint is
+infinite the previous change of law and refilling arguments
+apply. At finite upper endpoints they show that both improvements
+are equivalent to a strict linear loss in probability from
+$s(v)$. Test \eqref{oneblock} implies such a loss by iteration
+as in the proof of Theorem~\ref{faces}, using exponential
+Markov instead of Jensen at the final step. A remainder of fewer
+than $h$ layers gives a bounded factor since the entries are
+bounded above.
+
+In using Lemma~\ref{lem:cones} below we take the good probability
+so close to one that the anchor probability exceeds $1-\zeta$,
+for an arbitrary $\zeta>0$. This follows from the same circuit
+sum, which tends to zero with the failure probability, at the
+fixed block length $b$.
+
+\step{Sums}
+Use the minimizing tilt of \eqref{ceiling}. At $h=1$ and
+$\lambda=1$ the tilted expectation in \eqref{law} is strictly
+less than one unless the total tilted mass is constant. If it
+is constant but the normalized mean displacement differs from
+$v$, vary the tilt in \eqref{law} a little. The derivative
+at the old tilt is that difference, so one sign gives the
+strict inequality.
+
+If \eqref{propagate} holds, normalize the two tilted weights
+to probabilities $Y_i=e^{\eta_i+mi}/c_*$. The deterministic
+upper bound is $n\log c_*-m\lfloor nv\rfloor$. At time
+$n-l$ with $l=\lceil n^{3/4}\rceil$, some point within
+$n^{3/5}$ of $(n-l)v$ has mass at least $1/(2n+2)$ with
+probability tending to one, by the binomial variance and
+Markov's inequality. Choose one using only those layers.
+In the fresh layers declare a site good if
+$\min_i Y_i\geq e^{-K}$. This has probability tending to one
+with $K$, since the entries are finite. Use Lemma~\ref{lem:cones}
+with $\gamma=\min(v,1-v)/2$ on these layers, extended by
+independent layers in both directions. For fixed $K=K(v,\zeta)$
+large enough, with probability at least $1-2\zeta$ the chosen
+point and the target are anchors. Their displacement fraction
+is between $\gamma$ and $1-\gamma$ for large $n$. Their
+connection loses at most $Kl$ in log mass. First let $n$ grow,
+then $\zeta$ decrease. This proves convergence in probability
+to $\log c_*-mv$ per step, necessarily $s(v)$ by the upper
+bound at every tilt.
+
+\step{Maxima and top indicators}
+Put $L_i=b_i-\eta_i\geq0$ and call a step perfect if $L_i=0$.
+If \eqref{onlyatoms} holds, take $h,a$ from that inequality
+and write $R_h(j)$ for the least total loss to $(j,h)$. Then
+for some finite $\lambda>0$,
+\begin{equation*}
+       \sum_j e^{a(j-hv)}\E e^{-\lambda R_h(j)}=\rho<1
+\end{equation*}
+by dominated convergence as $\lambda\to\infty$. If $\lambda>1$,
+iterate on $k$ slabs and use concavity of $x^{1/\lambda}$,
+first in expectation and then in the sum over endpoints.
+The corresponding sum with parameters $a/\lambda,1$ at
+length $kh$ is at most
+$(kh+1)^{1-1/\lambda}\rho^{k/\lambda}<1$ for large $k$.
+Writing out the deterministic linear part of $G$ gives
+\eqref{law} with the transverse tilt adjusted by $b_0-b_1$.
+
+Now suppose \eqref{onlyatoms} fails. Write
+$p_i=\PP(L_i=0)$. Both are positive, since for $h=1$ an
+absent type allows a tilt sending the sum to zero. We construct
+a reference path $Y$ ending exactly at $\lfloor nv\rfloor$
+which uses only the top indicators and auxiliary random coins.
+It has $o(n)$ imperfect steps in expectation. Moreover there
+exists $0<d<1/2$ such that when the path is divided into blocks
+of length $m$, the expected fraction with fewer than $dm$ steps
+of either type tends to zero as first $n$ and then $m$ grow.
+In this assertion discard an incomplete block at the end.
+
+If $p_0=1$, the rightmost perfect path takes type one whenever
+possible, by order, and its position at $h$ is binomial with
+parameters $h,p_1$. If $v>p_1$, the left side of
+\eqref{onlyatoms} is at most
+$(h+1)[e^{-av}(1-p_1+p_1e^a)]^h<1$ for small $a>0$ and large
+$h$, a contradiction. Thus take type one when possible with
+probability $v/p_1$. These are independent Bernoulli steps of
+mean $v$. For the two reference properties use the binomial
+variance on each block. Prescribe the last $\lceil n^{3/4}\rceil$
+steps to finish at the exact target, using a deterministic
+full path on the event of probability $o(1)$ that this is
+impossible. Reflection handles $p_1=1$.
+
+Otherwise choose $Y$ minimizing the number of imperfect steps.
+Apply Theorem~\ref{faces} to the bounded pair of scores
+$-\ind_{\{L_i>0\}}$. A strict gap would imply \eqref{onlyatoms}
+by keeping only the terms with zero loss in \eqref{law}.
+Thus the first property follows from \eqref{firstorder}.
+For the second put $p=\max_i p_i<1$ and choose $d$ so small
+that $p\exp(e(d))<1$, with $e$ the binary entropy above.
+At a fixed start the chance of a perfect block using fewer
+than $dm$ steps of either type is at most
+$2\exp(me(d))p^m\leq e^{-cm}$ for large $m$. For
+$k=\lfloor n/m\rfloor$ there are at most $(m+1)^k$ lists of
+starts at the block boundaries. For each list the tests use
+disjoint layers. The probability of seeing the event in
+at least $k/\sqrt m$ blocks on some list is at most
+$[2(m+1)\exp(-c\sqrt m)]^k$. The expected fraction of blocks
+containing an imperfect step tends to zero for fixed $m$.
+This proves the two reference properties.
+
+\step{Replacing whole intervals of the reference path}
+Apply Lemma~\ref{lem:cones} with $\gamma=d/8$.
+Conditional on the indicator field one can realize independent
+good bits, independent also of the reference path, such that
+both losses are at most $K$ on good sites. Indeed there are
+only four possible indicator values. Choose $K$ so large that
+in each state of positive probability the conditional probability
+of two losses at most $K$ is at least the required good
+probability. Thin the event to that probability with a fresh
+uniform variable at each site. Thus the anchor set is independent
+of $Y$. Take the endpoint anchors as given on their joint event
+of probability at least $1-2\zeta$.
+
+Use full blocks of length $m$, adding the final remainder to
+the last block. At each interior boundary time $t$ look for
+an anchor along $Y$ at times $[t,t+\lfloor dm/4\rfloor]$.
+If there is one, shift the cut forward to the first such anchor.
+Otherwise keep the cut and mark both incident blocks.
+Mark also the last block, all blocks with fewer than $dm$
+steps of either type before the shift, and each block whose
+shifted interval contains an imperfect step. If $B$ is the
+total number marked, then
+\begin{equation*}
+      \lim_{m\to\infty}\limsup_{n\to\infty}
+                            \E[B/k]=0\,.
+\end{equation*}
+Indeed the search failure probability tends uniformly to zero
+by independence and the second assertion of the lemma. The
+other terms follow from the reference properties. Every
+unmarked interval is perfect and still has at least $dm/2$
+steps of each type. All lengths are between $m/2$ and $2m$.
+
+If $2B\leq k$, partition the list into single unmarked blocks
+and intervals with equal numbers of marked and unmarked blocks.
+To obtain this partition cancel neighboring opposite signs
+until only unmarked signs remain. The gaps between survivors,
+including the two extreme gaps, have equal numbers of canceled
+signs of each type. Use these entire gaps, so every cut used is
+an anchor, since an interior cut used adjoins a surviving
+unmarked block. In a nonempty gap at least the fraction $d/8$
+of the steps are of each type, by the length and count bounds.
+The two anchor endpoints therefore admit a good path across the
+gap for sufficiently large $m$. Keep $Y$ on the surviving
+blocks. The total loss is at most $4KmB$.
+
+For each fixed $\zeta$ and $K$ the probability of total minimum
+loss above $\epsilon n$ has upper limit at most $2\zeta$ for
+each $\epsilon>0$, by Markov's inequality and the displayed
+double limit. Let $\zeta$ decrease. This proves saturation
+without a moment of either loss. At saturation the deterministic
+upper plane excludes the landscape as in Theorem~\ref{faces}.
+\end{proof}
+
+\subsection*{Why the choice of an input cell matters}
+
+Here is a limitation of the proposal to test only a change of the
+common law on one cell. It occurs even for nearest-neighbor scores
+with values in $\{-1,0\}$. We first give the compact convergence
+argument, to specify precisely the topology in this example.
+
+\begin{lemma}[Bernoulli horizontal costs]\label{lem:sj}
+\proved On the up-right square lattice let vertical edges have cost
+zero and horizontal edges have independent Bernoulli costs of mean
+$p\in(0,1)$. Write $T(m,j)$ for the minimum cost from the origin
+to $(m,j)$. For every fixed $v>(1-p)/p$ the field of negative
+minimum costs has the locally uniform limit on page one.
+\end{lemma}
+
+\begin{proof}
+Put $\gamma=(1-p)/p$ and $g(x)=(\sqrt x-\sqrt\gamma)^2/(1+\gamma)$
+for $x>\gamma$. Use $b=-g(v)$ and $c=-g'(v)$. Write
+$w=g'(v)(1-g'(v))$. The units are
+\begin{equation*}
+ A^3=2w/g''(v)^2,\qquad H^3=w^2/(2g''(v))\,.
+\end{equation*}
+After reflection in the time coordinate,
+\citet[Theorem 13.7]{DV} give joint hypograph convergence and
+convergence on every countable list of fixed time pairs.
+There one can take $m_n=\lfloor nv\rfloor$. The resulting changes in
+centering on compact sets are $O_v(1)$ before height scaling, and
+the change in the scaled coordinates tends uniformly to zero.
+We verify the extra lower-tail hypothesis of their
+Proposition 11.3 and Corollary 11.5.
+
+\step{Inverting at a single start}
+Let $X(j,k)$ be the rightmost position reachable at height $j$
+at cost at most $k$, for $j,k\geq0$. This position is finite
+almost surely. For $j,k>0$, begin scanning horizontal edges at
+\begin{equation*}
+        a=\max\{X(j-1,k),X(j,k-1)+1\}\,.
+\end{equation*}
+The first position in the maximum is reached from below. The second
+is reached by paying at most one more unit. No path can pay on an
+edge strictly beyond that second position with budget $k$ and no
+later entry from below is possible beyond the first. Thus $X(j,k)$
+is $a$ plus the run of free edges there, stopping at the next cost
+one. Omit missing terms on the axes and start at zero at the origin.
+For a finite rectangle of indices, scan successive rows and within
+each row increase $k$. The scan begins strictly beyond the last
+tested edge on its row. Conditional on earlier scans the run
+therefore has the geometric law on $\{0,1,\ldots\}$ of mean
+$\gamma$. This also proves finiteness by induction.
+Subtracting $k$ gives exactly geometric vertex last passage from
+$(0,0)$ to $(k,j)$, including both ends. All smaller positions
+at height $j$ are reachable at budget $k$ by truncation and vertical
+motion. In particular
+\begin{equation*}
+       T(m,j)>k\quad\text{exactly when}\quad X(j,k)<m\,.
+\end{equation*}
+
+\step{One-point bound}
+Fix $B<\infty$ and take $|m-vj|\leq B j^{2/3}$. Write
+$k_0=\lfloor jg(v)+g'(v)(m-vj)\rfloor$. For large $j$ this is positive
+and within $O_{p,v,B}(j^{2/3})$ of $jg(v)$. With
+$F(j,k)=\gamma(j+k)+2\sqrt{jk\gamma(1+\gamma)}$, we have
+\begin{equation*}
+ k_0+F(j,k_0)=m+O_{p,v,B}(j^{1/3})\,.
+\end{equation*}
+Indeed $k+F(j,k)=(\sqrt{(1+\gamma)k}+\sqrt{\gamma j})^2$
+equals $m$ at $k=jg(m/j)$, and the derivative in $k$ is bounded
+on this range. By \citet[(13.1), (13.11)]{DV} at the fixed ratio
+$g(v)>0$, there exist $C,c_0>0$ depending only on $p,v,B$ with
+\begin{equation*}
+ \PP\{X(j,k_0)<m-u j^{1/3}\}\leq C e^{-c_0 u^3}\qquad(u\geq0)\,.
+\end{equation*}
+The geometric endpoints are in a fixed scaled compact since the
+offset of $k_0$ is bounded in units of $j^{2/3}$. Using $j+1$ rows
+or shifting the starting index by one changes the deterministic shape
+by $O_{p,v,B}(1)$. The tangent centering in that estimate differs
+from $F$ by $O_{p,v,B}(j^{1/3})$, absorbed by increasing $C$ and
+decreasing $c_0$. The geometric convention omitting the first payment
+also gives this lower-tail bound since that payment is nonnegative.
+As $X(j,k_0+l)\geq X(j,k_0)+l$ for integers $l\geq0$, it follows that
+\begin{equation*}
+        \PP\{T(m,j)>k_0+u j^{1/3}\}\leq C' e^{-c'_0 u^3}
+                  \qquad (u\geq0)\,.
+\end{equation*}
+
+\step{All time pairs}
+Use the negative directed metric of \citet[Theorem 13.7]{DV}.
+In the notation of their Proposition 11.3 take
+$k(n)=\lfloor(3/4)\log_2 n\rfloor$.
+At levels $i\leq k(n)$ the links between consecutive grids in
+their (11.6) have vertical lengths $j\asymp n2^{-i}$ after
+rounding, and $|m-vj|\leq B j^{2/3}$ for a fixed $B=B(p,v)$.
+Indeed the two time offsets on consecutive grids differ by
+between $2^{-i-1}$ and $2^{1-i}$, and the spatial error is
+$O(2^{-2i/3})$ in scaled coordinates. Interpolation along the
+Bernoulli lines costs at most two before scaling by the bound on
+their slopes on page 101 of that paper. The same estimates hold
+for the links to the finest grid. At that grid $j=O(n^{1/4})$
+and $0\leq T(m,j)\leq m=O_{p,v}(n^{1/4})$, giving the two
+deterministic final errors $O_{p,v}(n^{-1/12})$. In (11.8),
+for each $\epsilon>0$ we may take
+\begin{equation*}
+        \beta_{i,n}(\epsilon)=C_1 2^{5i/3}
+                   \exp\{-c_1\epsilon^3 2^i/i^6\}\,,
+\end{equation*}
+by the preceding bound, with constants depending on $p,v$.
+Indeed $\epsilon n^{1/3}/i^2$ dominates bounded rounding errors
+uniformly for large $n$. The series has vanishing tails.
+Their Corollary 11.5 now gives graph convergence, using the
+countable list containing the times of its dense set. The limit
+is continuous, so this is uniform convergence on compact sets.
+Restricting to grid points and interpolating again preserves it.
+\end{proof}
+
+\begin{proposition}[A change of input variables]\label{prop:bits}
+\proved The same field law with bounded local payments and
+independent fair bits admits two finite-range descriptions.
+A common bounded-density change on one bit gives a linear
+improvement in one description and cannot do so in the other.
+In both descriptions the field has the locally uniform limit of
+page one and passes \textup{(T)}.
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:sj} at $p=1/2$ and $v>1$.
+In the first description each horizontal edge has cost equal
+to its own bit. Conditioning every bit to be zero saves
+$ng(v)+o_{\PP}(n)$, with $g(v)>0$ as in the proof of the lemma.
+In the second, let $B_{x,t}$ be the independent bits. Charge
+the horizontal edge from $(x,t)$ the cost
+$\ind_{\{B_{x,t}=B_{x,t+1}\}}$. For fair bits the costs are
+independent fair bits as well. In each consecutive run of $k$
+edges of the column, prescribing the $k$ equality indicators
+leaves two choices among $2^{k+1}$ bit strings, and separated
+runs use disjoint inputs. All free and through trials have scores
+of absolute value at most $16r$ at radius $4r$, so (T) holds.
+
+Under a common new bias $a\in[0,1]$, compare the score of a fixed
+pair one column at a time. Freeze all other columns. Each path
+uses exactly one horizontal edge in this column. Hence the score
+is $\max_t\{u_t-\ind_{\{B_{x,t}=B_{x,t+1}\}}\}$ with deterministic
+offers $u_t$ over a finite set. For it to be at most $z$, no offer
+may exceed $z+1$, and all offers above $z$ must have equal bits on
+their edges. A consecutive run of $k$ such constraints has probability
+\begin{equation*}
+                 a^{k+1}+(1-a)^{k+1}\geq 2^{-k}\,.
+\end{equation*}
+Multiplying over runs and averaging over the other columns proves
+stochastic domination of the new score by the fair score, for every
+endpoint. In independent copies the chance of strict improvement
+is at most $1/2$. In contrast, conditioning each disjoint vertical
+pair of bits to be different makes every even row free, so already
+a change on blocks of two raises the rate from the origin.
+\end{proof}
+
+The proposition concerns necessity of the change on \emph{one}
+specified cell. It does not refute an implication whose scope has
+already been restricted to laws passing that test.
+
+\subsection*{Necessity of improvement by changing the interior}
+
+One can test improvement without choosing a distinguished
+representation on independent cells. Keep the inputs within fixed
+distance $l$ of either end, and optimize only over the remaining
+randomness in the sense of conditional essential supremum. We prove
+necessity even when fairly long initial and final parts are fixed.
+
+\begin{theorem}\label{thm:refill}
+\proved Suppose the locally uniform conclusion on page one holds.
+Write $z_t=(\lfloor vt\rfloor,t)$ for integer $t$. Suppose there are
+translation-covariant lower bounds $L(p,q)$ on the scores, such that
+\begin{enumerate}
+\item for $h=t-s$ sufficiently large, $L(z_s,z_t)$ reads only
+cells at times in $[s-r(h),t+r(h)]$ for deterministic $r(h)=o(h)$,
+and for all $s<t$ on this grid
+\begin{equation*}
+  G(z_s,z_t)-L(z_s,z_t)=o_{\PP}(h^{1/3})
+                   \quad\text{uniformly in }s\text{ as }h\to\infty\,,
+\end{equation*}
+where nonfinite entries count as exceptions,
+\item $G(z_0,z_n)\geq\sum_i L(z_{t_{i-1}},z_{t_i})$
+for every partition $0=t_0<\dots<t_m=n$ with sufficiently
+large integer spacings.
+\end{enumerate}
+Then there exists $\delta>0$ such that, with probability tending
+to one, resampling just the cells with time in $[n/3,2n/3]$
+has positive conditional probability of increasing $G(z_0,z_n)$ by
+at least $\delta n$. In particular \textup{(N)} holds.
+\end{theorem}
+
+For an exact superadditive score reading at most a bounded time
+enlargement one takes $L=G$. For a positive density composing under
+Lebesgue integration one can take the infimum of the log density
+over unit intervals about both ends, if the limit holds also
+off grid. Restrict the intermediate integrals to these intervals,
+each of length one. For motion extending backwards in time one
+can take a restricted score if the first condition is proved.
+
+\begin{proof}
+\step{Conditioning near the ends of a segment}
+For large $h$ put
+$d_h=1+\max_{1\leq u\leq 64h}\lceil r(u)\rceil=o(h)$,
+setting $r$ equal to zero below its range of definition.
+Write $I_t$ for the entire set of cells with integer time
+within $d_h$ of $t$. Consider a segment from $p$ to $q$
+of duration $h$ with spatial displacement $j$ within one
+of $vh$. Put
+\begin{equation*}
+         Y_h=h^{-1/3}\{G(p,q)-bh-c(j-vh)\}\,.
+\end{equation*}
+Use zero at missing pairs.
+For a bounded Lipschitz function $f$, the conditional expectation
+of $f(Y_h)$ given $I_s,I_{s+h}$, where $s$ is the start time,
+differs from its mean by $o(1)$ in $L^1$. To see this, test
+against a function of these inputs bounded by one, translated
+together with the segment by
+$(\lfloor vk(2d_h+1)\rfloor,k(2d_h+1))$ for $0\leq k<J$.
+For fixed $J$ all the translated $Y_h$ differ by $o_{\PP}(1)$
+by the locally uniform convergence, since the time change is
+$o(h)$ and the transverse displacement is at most one. The centered translated
+tests are independent for large $h$ and their average has
+second norm at most $J^{-1/2}$. Translation invariance bounds
+the original covariance by $\|f\|_\infty J^{-1/2}+o(1)$ uniformly
+in the test. Use the sign of the conditional difference as test
+and then let $J$ grow.
+
+The assertion persists for $L$ by the approximation in probability.
+Take $0\leq f\leq1$ supported in $(1,\infty)$ with
+$\E f(H\DL(0,0;0,1))>0$, using the unbounded upper support of
+the one-point law. For all sufficiently large $h$, conditional
+on the two end strips, the event
+\begin{equation}\label{goodlink}
+ L(p,q)>bh+c(j-vh)+h^{1/3}
+\end{equation}
+has positive probability except on a set of pairs of strips of
+product measure less than $1/100$. This holds for each choice
+of $j$. This holds also for smaller strips by conditioning again.
+Fix $h_0$ so large that the assertion and $4d_h<h$ hold
+for all $h\geq h_0$.
+
+\step{Choosing the lengths}
+Cut at $t_0=\lfloor2n/5\rfloor$ and $n-t_0$. Working inward
+from both cuts, use lengths $2^j h_0$, then $2^{j-1}h_0$, down
+to $h_0$, where $2^j h_0$ is the largest such length at most
+$n/50$. This takes less than $2n/25$ in all. Divide the remaining
+interval, of length at least $n/10$, into segments of length $h_0$
+by adding a remainder less than $h_0$ to the last one.
+All neighboring lengths, including the first and last lengths
+$t_0$, have ratio between $1/64$ and $64$. At each interior cut
+take a strip of time radius one plus the maximum of the two
+neighboring values of $\lceil r\rceil$. The strips are disjoint,
+lie inside the resampled interval for large $n$, and have radius
+at most $d_h$ for each incident length $h$.
+The short middle segments alone supply total surplus at least
+$\alpha n$ for $\alpha=h_0^{-2/3}/20$.
+
+\step{Concatenating the trials}
+For each segment between the two outer cuts call two strip
+values compatible if the conditional probability of
+\eqref{goodlink} is positive at the prescribed endpoints
+$z_s,z_{s+h}$. At least $9/10$ of first-strip values have
+compatible successors of measure at least $9/10$, by Markov's
+inequality. From every such value the measure of compatible
+successors qualifying for the next segment is at least $8/10$.
+
+For each of the first and last segments of length $t_0$ require
+only that $L$ be at least its affine centering minus $\alpha n/4$.
+Each failure has probability $o(1)$ by tightness and the approximation.
+Given the cells outside $[n/3,2n/3]$, both conditional failure
+probabilities are below $1/10$ except on a set of exterior
+probability $o(1)$. Fix such exterior data. At either outer cut,
+more than $9/10$ of strip values allow their corresponding end
+event with positive conditional probability. The preceding
+intersection argument therefore applies also to the first and
+last joins. Successive integration gives positive product measure
+to the set of compatible lists. Conditional on the strips and
+the exterior, distinct segments use disjoint remaining cells.
+The integral of the product of their success probabilities is
+strictly positive since it is positive on this set. We require
+no lower bound uniform in the number of segments.
+
+Summing the scores gives at least the total centering plus
+$\alpha n/2$. The original score exceeds its centering by
+less than $\alpha n/4$ with probability tending to one. This
+gives the assertion with $\delta=\alpha/4$. For fixed $l$ the
+two endpoint neighborhoods lie in the exterior, so conditioning
+on them alone can only increase the conditional essential
+supremum, almost surely.
 \end{proof}
 
 \step{A fixed-box test (F)}
@@ -3115,7 +3692,7 @@ vertices. Set $C=0$ in the absence of attachments.
 
 No independence of the changes and the original rewards is
 assumed. Take $r=2l+3$ where all data at a station read cells
-at distance at most $l$, including cells of incident edges. Then (N) is unchanged, and (F) for the new rule is
+at distance at most $l$, including cells of incident edges. Then (N) and (Q) are unchanged, and (F) for the new rule is
 equivalent to
 \[
        \text{\rm (F) for $G$}\quad\text{and}\quad
@@ -3134,7 +3711,7 @@ unprofitable visits to attachments give, at distinct stations,
     G'(x,y)=G(x,y)+\chi(y)-\chi(x)-C(x)-C(y).
 \]
 The corrections are fixed under refilling with sufficiently
-large collars, proving the assertion on (R). For (N) they
+large collars, proving the assertion on (N). For (Q) they
 are $O_{\PP}(1)$ at a fixed pair under either law, being finite
 local functions. If auxiliary randomness was added one may keep
 its conditional law given the original inputs. Conversely a
@@ -3263,7 +3840,7 @@ squares can also fail. Take this exit on the
 later face and a bounded potential on the preceding face. A path
 through the center gives the same lower bound up to a constant
 in both trials. The larger square removes the common endpoint.
-For the pure Gaussian potential on the entropy rule it is (N)
+For the pure Gaussian potential on the entropy rule it is (Q)
 which fails, since every change of law preserves the deterministic
 rate and modifies only the two tight endpoint values. For the spur with the costly bridge it is (F)
 which fails. No test on the raw upper tails or on a cheapest
@@ -3332,7 +3909,7 @@ $\mu,\nu$ of one input with
 \[
                          \tfrac12\le\frac{\dd\nu}{\dd\mu}\le 2 .
 \]
-Both have the same strictly curved shape, satisfy \textup{(N)}
+Both have the same strictly curved shape, satisfy \textup{(N)} and \textup{(Q)}
 in every direction, even \eqref{oneblock}, and pass \textup{(F)}
 for every fixed choice of radii. Each finite nonnegative edge
 cost reads just the two adjacent cells. Every fixed-distance
@@ -3462,7 +4039,7 @@ fixed $r,R$.
 The base costs are useful. By the exponential lower deviation
 in the proof of Proposition~\ref{prop:oneblock}, the random
 cost grows at least linearly with a uniform positive rate,
-except with exponentially small probability. In (N) condition on a blank face with four successes.
+except with exponentially small probability. In (Q) condition on a blank face with four successes.
 Under this law all costs vanish. The conditional
 best cost is $O_{\PP}(1)$ at fixed collar size. Prescribe a
 shortest lattice path and make all free incident faces blank
@@ -3658,7 +4235,7 @@ edge lies inside a simple circuit of base zero edges, with the
 open edge strictly inside and its ends allowed on the circuit.
 For example, it suffices that both faces incident on every changed
 edge have all sides of base cost zero. Then in the plane
-\textup{(N)} holds and the following are equivalent.
+\textup{(N)} and \textup{(Q)} hold and the following are equivalent.
 \begin{enumerate}
 \item The landscape limit holds in at least one direction.
 \item The first limit in \eqref{windowtest} holds, equivalently (T).
@@ -3685,7 +4262,7 @@ If there are no base zero edges almost surely, the result follows
 from the elementary criterion. Otherwise zero is the minimum with
 mass strictly between zero and $1/2$. The unconditional cost grows
 at least linearly by comparison with the base in the proof of
-Proposition~\ref{prop:oneblock}. For (R) at fixed collars prescribe
+Proposition~\ref{prop:oneblock}. For (N) at fixed collars prescribe
 a shortest lattice path, consisting of at most two straight runs.
 Take a middle portion clear of the collars, with an additional
 margin of more than twice the reading range plus ten. Require
@@ -3763,10 +4340,10 @@ prescription therefore tends to zero. The prescription is
 independent of the frozen data. By conditional expectation, for
 a set of collars of probability tending to one it has a
 positive-probability realization of cost at most $\sqrt n$.
-This proves (R).
+This proves (N).
 
 \step{Changing the cell law}
-Here is a different proof for (N). Use base costs and auxiliary
+Here is a different proof for (Q). Use base costs and auxiliary
 variables as the inputs, grouped in unit cells. Keep the conditional
 law of the auxiliary variables given the base costs. Give each
 base edge mass $p<1/2$ at zero, and on the positive part use
@@ -3812,7 +4389,7 @@ The finite-box mean is continuous in $p$ by conditioning on
 the zero indicators, so concatenation gives the same small
 upper bound for nearby $p$. It suffices to do this for the
 two coordinate directions by the triangle inequality. The
-positive lower bound under the original law now proves (N).
+positive lower bound under the original law now proves (Q).
 
 \step{Passage to the field}
 Implication 1 to 2 follows from Theorem~\ref{thm:windowtest},
@@ -4295,6 +4872,10 @@ H.~Chaumont and C.~Noack.
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 \emph{The directed landscape}.
 \href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Dauvergne and Vir\'ag(2026)]{DV}
+D.~Dauvergne and B.~Vir\'ag.
+\emph{The scaling limit of the longest increasing subsequence}.
+\href{https://arxiv.org/abs/2104.08210v4}{arXiv:2104.08210v4}, 2026.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
@@ -4312,6 +4893,10 @@ A.~Jacquet.
 without any moment assumption and with possibly infinite passage times}.
 \href{https://doi.org/10.1016/j.spa.2024.104496}{Stochastic Processes and their Applications 179 (2025), 104496}.
 \href{https://arxiv.org/abs/2310.04091v1}{arXiv:2310.04091v1}.
+\bibitem[Martin(2004)]{Martin}
+J.~B.~Martin.
+\emph{Limiting shape for directed percolation models}.
+\href{https://arxiv.org/abs/math/0301055}{Ann. Probab. 32 (2004), 2908--2937}.
 \bibitem[NIST(2026)]{NIST}
 NIST. \emph{Digital Library of Mathematical Functions},
 \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}.

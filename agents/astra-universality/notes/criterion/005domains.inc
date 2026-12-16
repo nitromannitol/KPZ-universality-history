@@ -48,7 +48,8 @@ reward this restriction is unnecessary by \citet[Theorem 51.1]{M}.
 The use of (N) is in proving the estimates. Once given those
 estimates, the implication no longer needs (N). In particular
 we have no general deduction of a positive response from
-a change of law. The two-copy bound is an extra restriction
+a possible improvement in the interior.
+Theorem~\ref{thm:refill} proves necessity of (N) under a cut assumption. The two-copy bound is an extra restriction
 on gains for the converse. It has no part in sufficiency.
 We do not know a general proof of fifth-moment necessity on
 the favorable side.

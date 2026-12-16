@@ -17,7 +17,7 @@ vertices. Set $C=0$ in the absence of attachments.
 
 No independence of the changes and the original rewards is
 assumed. Take $r=2l+3$ where all data at a station read cells
-at distance at most $l$, including cells of incident edges. Then (N) is unchanged, and (F) for the new rule is
+at distance at most $l$, including cells of incident edges. Then (N) and (Q) are unchanged, and (F) for the new rule is
 equivalent to
 \[
        \text{\rm (F) for $G$}\quad\text{and}\quad
@@ -36,7 +36,7 @@ unprofitable visits to attachments give, at distinct stations,
     G'(x,y)=G(x,y)+\chi(y)-\chi(x)-C(x)-C(y).
 \]
 The corrections are fixed under refilling with sufficiently
-large collars, proving the assertion on (R). For (N) they
+large collars, proving the assertion on (N). For (Q) they
 are $O_{\PP}(1)$ at a fixed pair under either law, being finite
 local functions. If auxiliary randomness was added one may keep
 its conditional law given the original inputs. Conversely a
@@ -165,7 +165,7 @@ squares can also fail. Take this exit on the
 later face and a bounded potential on the preceding face. A path
 through the center gives the same lower bound up to a constant
 in both trials. The larger square removes the common endpoint.
-For the pure Gaussian potential on the entropy rule it is (N)
+For the pure Gaussian potential on the entropy rule it is (Q)
 which fails, since every change of law preserves the deterministic
 rate and modifies only the two tight endpoint values. For the spur with the costly bridge it is (F)
 which fails. No test on the raw upper tails or on a cheapest
