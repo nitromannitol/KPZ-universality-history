@@ -1,0 +1,2278 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,tikz,microtype,array}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nf}[2]{\tfrac{#1}{#2}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\DL}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\pin}{\mathsf p}
+\newcommand{\law}{\mathrel{\overset{\rm law}{=}}}
+\newcommand{\tod}{\xrightarrow{\ \mathrm{law}\ }}
+\newcommand{\pto}{\xrightarrow{\ \mathrm{prob.}\ }}
+\newcommand{\bl}{d_{\mathrm{BL}}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\os}{O(h^\infty)}
+\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
+\newcommand{\proved}{{\normalfont\scshape Proved.}\ }
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\newcommand{\conditional}{{\normalfont\scshape Conditional.}\ }
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\dual}{\mathrm{ind}}
+\renewcommand{\thetheorem}{\ifnum\value{section}>0 \thesection.\fi\arabic{theorem}}
+\newtheorem{principal}[theorem]{Theorem}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\begin{document}
+
+\title[Fifth moment]{The fifth moment forced by a landscape limit}
+\date{}
+\maketitle
+
+\noindent
+Put independent copies of a real pair $(\eta_0,\eta_1)$
+on $\Z^2$. A step $(i,1)$ earns $\eta_i$ at departure,
+or throughout at arrival. Let $G$ aggregate the path sums
+by maximum or log sum of exponentials. With
+$\hat\eta$ an independent copy, put
+\[
+ V=\max(0,\eta_0,\eta_1),\qquad
+ D=\max\{\min(\eta_0^-,\eta_1^-),\min(\eta_0^-,\hat\eta_1^-)\}.
+\]
+
+\begin{principal}\label{nmain}
+\proved Suppose for one $0<v<1$, some $A,H>0$ and
+$\alpha,\beta\in\R$, writing
+$p_n(x,s)=(nvs+A n^{2/3} x,ns)$, we have
+\[
+ \frac{G(p_n(x,s),p_n(y,t))-n\alpha(t-s)-\beta A n^{2/3}(y-x)}
+ {H n^{1/3}}\ \tod\ \mathcal L(x,s;y,t)
+\]
+locally uniformly in law on $s<t$. Here $\mathcal L$ is
+the standard directed landscape and one uses multilinear
+interpolation on the physical grid. Then
+\[
+             \E V^5<\infty,\qquad
+                     \lim_{u\to\infty}u^5\PP(D>u)=0.
+\]
+No independence of the two rewards at one site is needed.
+\end{principal}
+
+For a common vertex reward this is M, Theorem~51.1
+\citep{M}. For two independent edges of one law it forces a
+fifth moment on the gains and $o(u^{-5/2})$ on the loss
+tail. A single edge can have infinite mean loss if the
+other move is sufficiently cheap. The proof compares
+two starts, giving one of them a variable price advantage.
+It inserts independent \emph{pairs} on the boundary
+where the preferred start changes. This avoids a
+two-variable area calculation with competing moves of
+uncontrolled relative size.
+
+\smallskip\noindent
+\textbf{Why five.} For the Flory prediction see
+\citet[Section II, (6)--(7), Table I]{GLBR}, who credit
+Zhang (1990) and Krug (1991), and
+\citet[Section 3, (7)]{BBP}. See also the project
+simulations \citep[Sections 1--3, 5]{Num}. The first
+step here tests the same large rewards. That step alone
+gives $u^5\PP(V>u)\to0$. The full moment comes from
+adding gains on disjoint price intervals \emph{below}
+the fluctuation scale. For example the theorem rules out
+a gain tail $u^{-5}/\log u$ at either temperature.
+
+\smallskip\noindent
+\textbf{Status.} This is a proof using the companion papers.
+It has not been independently verified. The theorem
+is a converse. It leaves the sufficiency problem at
+the fifth moment open for general pairs.
+\clearpage
+
+\section{Two starts and a free end}
+
+Write $\oplus$ for the aggregate. By reflecting space
+and time together one can take departure rewards. After this change we
+use only tightness, the modulus of continuity, and
+unbounded upper support at zero spatial displacement,
+which persist under this reflection.
+Use a centered step score $\eta_i+mi-P(m)$, with
+$m=-\beta$. Here $P(m)$ is the limiting free rate with
+price $m$ per unit displacement. We justify this choice
+below. In particular when several starts are used we
+apply the price correction along the steps, including
+the actual displacement from each start.
+
+\begin{lemma}\label{nbase}
+\proved The conclusion about $D$ holds, as does
+$u^5\PP(V>u)\to0$. If $V$ has unbounded support,
+$P(m)=\alpha+mv$. For any fixed start and length $T$,
+let $F$ be the centered score with free endpoint.
+Then $\E|F|\le C T^{1/3}$ and for some $c,C>0$
+\begin{equation}\label{nquad}
+ c z^2\le P(m+z)-P(m)-vz\le C z^2
+                         \qquad(|z|\le c).
+\end{equation}
+The analogous bounds hold for
+$\psi(y)=P(m)-my-f(y)$ at $y=v+z$,
+where $f$ is the shape.
+\end{lemma}
+\begin{proof}
+From either end make one step of the recursion towards
+a remote fixed point. The uniform modulus on adjacent
+grid arguments shows that the best of the two incident
+rewards divided by $T^{1/3}$ tends uniformly to zero
+in probability in a window of $cT^{5/3}$ such stations.
+Indeed the maximum and the log sum differ by at most
+$\log 2$ and the plane corrections are bounded.
+Keep every other station of each row for independence.
+This proves both weak tails, as in C, Proposition~27
+and Theorem~28 \citep{C}.
+
+Use Q, Sections~1--3 \citep{Q}, with $r=5$ and
+artificial summand $t^{1/3}$. In particular a point
+score is replaced from below at uncentered value
+$-C_*t$ \emph{only} for taking expectations, and
+the negative part of this centered replacement is
+used in defining $b_t$. The limit in probability
+at speed $v$ gives $\alpha=f(v)$. Take any supporting
+label $m_0$ at $v$, so $P(m_0)=f(v)+m_0v$. Then
+$S_t=t^{1/3}+\max_{l\le t} b_l\le C t^{1/3}$.
+Indeed otherwise take $l$ attaining the maximum along
+a sequence with $S_t/t^{1/3}\to\infty$. At duration
+$l$ the rounded contact score divided by $S_t$
+tends to zero in probability. Its replaced loss in
+those units is uniformly integrable by Q, (3.6),
+at $s=S_t$, a contradiction. Q, (3.3), gives
+$\E |F|\le C t^{1/3}$ at that label.
+At one of the two displacements nearest $tv\pm t^{2/3}$
+a difference between $m_0$ and $m$ would force a
+positive score of order $t^{2/3}$ with high probability.
+Hence $m_0=m$.
+
+Both shifted displacements now give expected replaced
+loss $O(t^{1/3})$ by Q, (3.6). By Q, (3.3), and
+duality this gives the lower bound in \eqref{nquad}
+by taking $t=\lceil(C'/|z|)^3\rceil$ with $C'$ large.
+For the upper bound we record the estimates needed
+also later. For labels $m'$ in compact intervals
+the proof of Q, Proposition~4.1, holds at $r=5$,
+with $C e^{-cu}+o_t(1)u^{-3}$ in the upper estimate
+M, (4.8). Indeed Q, (3.1)--(3.6), Lemma~3.1 give
+$t w_t\le C S_t^5$ and $S_t\ge t^{1/3}$. For each
+small $\epsilon>0$ use the ceiling $\epsilon S_t$
+and use $\sup_{a\ge\epsilon t^{1/3}}a^5\PP(V>a)$
+in Q, (4.2). The coefficient there tends to zero.
+The diameter bonus can be taken $\sqrt\epsilon$
+in height units. Thus both the upper estimate and
+the iteration over slabs in that proof apply, with
+$\epsilon$ arbitrarily small in the near-linear
+growth contradiction. All its other steps use only
+Q, Sections~1--3, $S_t\ge t^{1/3}$ and unbounded $V$.
+In particular uniformly in those labels,
+\begin{equation}\label{nbasic}
+ W_t\asymp w_t,\quad W_t\le C S_t^2,\qquad
+ S_T/S_t\le C(T/t)^{1-\eta}\quad(T\ge t\ge1)
+\end{equation}
+for some $\eta>0$. Here $W_t$ is $t$ times the length
+of the sublevel at depth $S_t/t$ of the corresponding
+shape loss. At $m$ this implies $\psi(v+z)\ge c z^2$
+by taking $t\asymp |z|^{-3}$ with sufficiently large
+factor. By convex duality this gives the upper bound
+in \eqref{nquad}. The lower bound there gives the
+remaining upper bound on $\psi$, since $m$ is the
+only supporting label at $v$ and optimizing labels
+at nearby velocities stay bounded.
+\end{proof}
+
+For the remainder suppose $V$ is unbounded. Fix
+$a=T^{1/3}$, $w=a^2$, and two starts $0,j$ on row
+zero, $w\le j\le2w$. Use free ends on row $T$.
+Write $F_1,F_2$ for the full centered scores,
+$A_{q,s}(x)$ for the centered prefix from start $q$
+to station $x$ on row $s$. Assign unreachable values
+$-\infty$. Give start 2 a premium $z$. Compare
+$A_{1,s}(x)$ with $A_{2,s}(x)+z$. Omit the finitely
+many ties between finite offers. The first station
+class precedes the second by ordering of the minors.
+Extend the first to the left half-line with last
+column $x_s$ the last station preferring start 1,
+assigning any internal gap to the right.
+
+Move all pairs of the left class one station left,
+leave the right pairs fixed and insert an independent
+fresh pair $\xi_s$ at $x_s$. For deterministic price
+the result has product law, since the assignments
+are made before reading the pairs of the current
+layer. Use starts $-1,j$ in this array. Put
+\[
+ z_0=F_1-F_2,\qquad M=\max(F_1,F_2+z),\qquad
+                        G_z=(M'-M)^+ ,
+\]
+where $M'$ denotes the new maximum. Use this
+maximum also for logarithmic sums.
+
+\begin{lemma}\label{nbudget}
+\proved For each fixed $D_0>0$,
+\[
+      \sum_{w\le j\le2w}\int_{-D_0 a}^{D_0 a}\E G_z\,\dd z
+                                                \le C_{D_0}a^2.
+\]
+\end{lemma}
+\begin{proof}
+This is the insertion of \citet[Section \texttt{sec:r5Binsert}]{Y}
+with the flat data and signed weights of
+\citet[\texttt{tails:flatbudget}]{U}. For maxima
+a winning path stays on its side since its prefixes
+are optimal. For sums the positive part of the
+difference of the exponentiated offers at a station
+is at most the first mass reaching it along left
+stations. Indeed the signed differences propagate by
+a linear update with nonnegative coefficients, so
+dropping negative contributions gives this bound
+by induction. Reverse the signs for the right side.
+Summing at the free end and transferring the paths
+of the winning side gives
+$M'\ge M+\log(1-e^{-|z-z_0|})$. This costs a bounded
+integral per $j$ by the logarithmic singularity
+and exponential decay. Write $F(x)$ for the old
+free-end score from $x$. By translation,
+\[
+ \E(M'-M)=\E[(F(j+1)-F(0)+z)^+-(F(j)-F(0)+z)^+].
+\]
+Summing over $j$ telescopes at cost $O(a)$ for each
+$z$ by Lemma~\ref{nbase}. Since $w=a^2$, this proves
+the bound.
+\end{proof}
+
+\subsection{The two path estimates used in the proof}
+
+Use pairs of paths from the two starts with free
+ends. Their normalized score is the total centered
+score minus $F_1+F_2$. Aggregate over pairs with
+$\oplus$. Write $D_s$ for the normalized score of
+pairs disjoint through row $s$, and $d_{t,k}$ for
+that of pairs disjoint through row $t-1$ and both
+visiting station $k$ on row $t$. Subfamilies may
+impose further restrictions including on both suffixes.
+We use the next two propositions, versions of M,
+Lemma~56.1 and Proposition~53.1, respectively.
+They are proved in Sections~\ref{nlinks}--\ref{nbook}.
+
+\begin{proposition}\label{nbulk}
+\proved There exist $0<\alpha_0<1/10$, $C_0<\infty$
+and $p>0$ such that with probability at least $p$
+all three assertions hold.
+\begin{enumerate}
+\item $|F_1|\vee|F_2|\le C_0a$.
+\item On row $s_0=\lfloor\alpha_0 T\rfloor$, paths
+from either start with absolute displacement from its
+moving line at least $w/2$ have aggregate at most
+$F_q-a$ for that start $q$.
+\item $D_{s_1}\le-a$ at $s_1=\lceil 3T/4\rceil$.
+\end{enumerate}
+\end{proposition}
+
+Write $r=x-vs$ for moving position. A box of scale $h$
+has time radius $h^3$ and moving radius $h^2$, up to
+fixed factors. The constants in the next proposition
+are independent of $T$ and $j$.
+
+\begin{proposition}\label{nloc}
+\proved There is an event $\Omega$ of probability at least
+$1-p/16$ on which to count. The expected number of
+$(t,k)$, $s_0<t\le s_1$, with $d_{t,k}\ge-u$, multiplied
+before expectation by $\ind_\Omega$, is at most
+$C(1+u)^6$ for all $u\ge1$.
+Given $\epsilon>0$, there are constants $C_1,c_1>0$
+and $b_0$ such that for $b_0\le b\le c_1a$ we have
+the following assertion.
+
+There is a deterministic finite list of boxes $E$
+of scales $b\le h\le C_1 b$. Each comes with an event
+$B_E$ and price $z_E$ determined by the exterior of
+$E$, and weights $\nu_E>0$, such that
+\begin{equation}\label{ncharge}
+                      \sum_E\nu_E\PP(B_E)\le C_1 .
+\end{equation}
+Except on an event of probability $\epsilon$, the
+following holds for every $s_0<t\le s_1,k$ and every
+subfamily at $(t,k)$ of normalized score at least
+$-10b$. Boxes of total weight at least $1/2$ satisfy
+all the following conditions.
+\begin{enumerate}
+\item $B_E$ occurs and $|z_0-z_E|\le C_1 b$.
+\item There is a deterministic interval $[l_E,r_E]$
+associated with the box, of length at least $c_1 b^3$
+strictly before $t$. Restricting the subfamily to
+stay on this interval inside an inner moving window
+of the box leaves normalized score at least $-C_1 b$.
+Between any two stations of this window at $l_E,r_E$
+the old score restricted to stay there is at most
+$C_1 b$.
+\end{enumerate}
+The time interval lies in $E$. The inner window is
+centered on the box, has radius at most $C_1 b^2$ and
+has a margin of at least $b^2$ to the spatial sides.
+The test at a station of $E$ refers to its pair of
+departure rewards.
+\end{proposition}
+
+\section{Following the last change of preference}\label{nlast}
+
+Let $Z=[z_0-2b,z_0-b]$. For $z\in Z$ require a pair
+through a station $(k,t)$, $s_0<t\le s_1$, with the
+first path left throughout and the second right up
+to row $t-1$ and left from row $t$ on. Call its
+family the restricted family at $(k,t)$.
+
+\begin{lemma}\label{nlastchoice}
+\proved On the event of Proposition~\ref{nbulk},
+except on an event of probability at most $p/8$,
+for a set of prices in $Z$ of length at least $3b/4$
+some restricted family has normalized score at least
+$-10b$. The constants $b_0$ may be increased and
+$c_1$ decreased.
+\end{lemma}
+\begin{proof}
+For maxima the second optimal path is right at $s_0$,
+by the disjoint windows and $2b<a$. It cannot be right
+at $s_1$. Indeed any optimal second prefix ending on
+the right stays right, by propagating any strict loss.
+The optimal first path stays left. This would give
+$D_{s_1}=0$. At its change to the left the second
+optimal path can use only left stations from then on,
+by propagating the strict loss against its optimal
+prefixes. Substitute a winning first prefix there and
+keep its suffix. This gives the required pair at cost
+at most $2b$.
+
+For sums sample the second path with its normalized
+weight, without any price. Use the prefix ratio
+$\rho_s(x)=\exp(A_{1,s}(x)-A_{2,s}(x)-z)$ on
+second-reachable stations. Write $w_z=z-z_0$.
+The probability that the station at $s_0$ is left
+is at most $2e^{2b-a}$ by item 2 of
+Proposition~\ref{nbulk}. At every $s\ge s_1$ the mass of second
+prefixes staying right, with unrestricted suffixes,
+is at most $2 e^{-a}$ in second probability units,
+since first prefixes staying left supply at least
+$1-e^{w_z}\ge1/2$ of the first mass with unrestricted
+suffixes. Hence the second probability on right
+stations with $\rho_s\le1-e^{-a/4}$ is at most
+$2e^{-3a/4}$ by the positive difference estimate.
+At each station the excluded right prices have length
+at most $2e^{-a/4}$. This last error costs at most
+$2e^{-a/4}$ after integration since the second marginal
+on that row has total mass one and is independent of $z$.
+Sum over at most $T+1$ rows. Thus, on integrating over
+$Z$, at least $b-o(1)$ of the second mass is right at
+$s_0$ and never again right from $s_1$ on.
+
+For a step $e$ from $x$ on row $t-1$ to $k$ on row $t$
+let $\pi_e$ be its probability, and $\pi_e(z)$ the
+probability of using the step and staying left from
+$k$ on. Use these only at prices where $x$ is right
+and $k$ is left. The latter test is an interval in $z$.
+Write $\rho_-=\rho_{t-1}(x)$ and $\rho_+=\rho_t(k)$.
+By restricting prefixes on both sides, the restricted
+family has normalized exponential mass at least
+\begin{equation}\label{nlastmass}
+              e^{w_z}(1-\rho_-)(\rho_+-1)\pi_e(z)^2 .
+\end{equation}
+Indeed the second prefix on its side supplies the
+factor $1-\rho_-$, and at $k$ the first prefix on its
+side supplies at least the positive difference.
+One can use two independent copies of the left suffix
+sum. Using unrestricted suffixes gives the same lower
+bound for $e^{d_{t,k}}$ with $\pi_e$ instead.
+
+For an interval of crossing prices intersected with $Z$
+of length $l>0$, use the middle price in this last
+bound. Each factor in parentheses is at least
+$c\min(l,1)$. Hence
+\[
+        \int_{Z\cap\{x\ {\rm right},\, k\ {\rm left}\}}
+               \pi_e(z)\,\dd z
+                       \le C b e^{b+d_{t,k}/2}.
+\]
+For $d_{t,k}<-12b$, sum the expectations on $\Omega$ using dyadic
+bands and Proposition~\ref{nloc}. The total is at most
+$C b^7 e^{-5b}$. Among the remaining edges omit prices
+within $e^{-b}$ of either end of their interval and
+omit contributions with $\pi_e(z)<e^{-b}$.
+This costs at most $C b^7 e^{-b}$ in expectation on $\Omega$ by the
+same proposition. Allow $p/16$ for its complement. By Markov's inequality, apart from
+probability $p/8$ the retained integral exceeds $3b/4$
+on our event. Here $b_0$ is large. At each price
+the last change from right to left is unique on each
+counted path, so the retained sum of probabilities
+is at most one. At a retained contribution
+\eqref{nlastmass} is at least $c e^{-6b}$.
+This proves the lemma.
+\end{proof}
+
+\subsection{Keeping a random price inside a fixed interval}
+
+We use the following consequence of the hypothesis.
+In moving units $b^3,b^2$ of time and space take a
+bounded rectangle and a spatial subinterval with
+positive margin to its sides. For any $\delta>0$
+and $d>0$, except with probability at most $\delta$
+all pairs of stations in this subinterval with time
+gap at least $d$ have centered score at least $-C b$
+using only paths in the rectangle. The constant and
+the threshold on $b$ can be uniform with fixed bounds
+on the rectangle and fixed lower bounds on the two
+margins and $d$.
+
+Indeed divide each chord into $K$ nearly equal lengths
+and round the straight line at these cuts. In units
+$b^3/K, b^2/K^{2/3}$ each piece has bounded duration
+above and below and bounded moving displacement. Use
+overlapping boxes of bounded size in these units,
+in number polynomial in $K$. Apply Lemma~\ref{nslab}
+below at height $b/K^{1/3}$, with $L=K^{1/3}$,
+all constants in that lemma fixed first. There is
+only one time group. An arbitrary power of $L^{-1}$
+and an $o_b(1)$ for each fixed $K$ suffice by choosing
+$K$ large and then $b$ large. The spatial enlargement
+$O(K^{-1/3}b^2)$ fits in the margin and concatenation
+proves the bound. The lemma uses only Lemma~\ref{nbase}
+and earlier papers.
+
+\begin{proof}[Proof of Theorem~\ref{nmain} from the two propositions]
+Use Proposition~\ref{nloc} with $\epsilon=p/8$.
+In the changed array, require lower scores of $-C_2 b$
+from every translated left station of the inner window
+on $l_E$ to $(x_s,s)$ and from $(x_s+i,s+1)$ to every
+translated left station of the inner window on $r_E$.
+Here $s$ ranges over the middle third of $[l_E,r_E]$,
+$x_s$ must be in the window up to a unit, and
+$i=0,1$. In testing, use \emph{all} such spatial
+positions, translated or not, with two additional
+stations of margin, and use paths inside $E$ with a
+further margin of two stations to its sides. Neither
+link uses the payment on row $s$.
+
+For fixed $z$, conditional on the exterior of $E$,
+the changed array inside this last rectangle has the
+ordinary product law. Indeed each row uses distinct
+old sites from that row inside $E$ and possibly one
+fresh site. The allocation is fixed before the row
+is read, even with the exterior fixed. Thus the
+preceding consequence gives failure probability at most
+$\delta$ for all the tests together, on choosing
+$C_2$ sufficiently large. Given the old array, call a
+price bad for $E$ if conditional failure probability
+over fresh draws exceeds $1/2$. We have
+\[
+ \E\sum_E\nu_E\ind_{B_E}
+       \int_{|z-z_E|\le(C_1+2)b}
+              \ind_{\{z\ {\rm bad\ for}\ E\}}\,\dd z
+                   \le 4\delta(C_1+2)b C_1
+\]
+by conditioning and \eqref{ncharge}. This step uses
+the exterior measurability of the center price. With
+the whole price range of order $a$ in place of this
+interval the bound would be insufficient.
+
+Choose $\delta$ small. By the two propositions and
+Lemma~\ref{nlastchoice}, with probability at least
+$p/2$ we have $|z_0|\le2C_0 a$ and a set of prices
+of length at least $b/2$ in $Z$ with a restricted
+family and at least one of its boxes at which the price
+is not bad. Indeed a price failing at all these boxes
+charges weight at least $1/2$ to the last integral.
+Use Markov's inequality.
+
+At any such price the two paths bracket $x_s$ in the
+window on each middle row, since they are on opposite
+sides. The first path stays left throughout.
+For some two stations on $l_E,r_E$ its two exterior
+pieces restricted to stay left have combined score
+at least $F_1-C_3 b$. To see this, bound the other
+path by $F_2$ and the middle part by $C_1 b$.
+Summing over the two stations costs $O(\log b)$.
+The left exterior pieces transfer exactly after a
+unit translation, since they use only left payments.
+For a middle row $s$, connect by the two changed
+links and take step $i$ with the larger new reward
+at $x_s$. If $\max(\xi_{s,0},\xi_{s,1})>C_4 b$
+for a sufficiently large constant, the resulting
+gain is at least $b$. Here $M=F_1$ and the centering
+on the one new step costs a bounded amount.
+
+For each $s$ the two link tests at that $s$ have
+conditional probability at least $1/2$ given the
+old array. They do not use $\xi_s$, as all insertion
+positions use the old array alone. Writing
+$P_b=\PP(V>C_4 b)$, each trial therefore succeeds
+with probability at least $P_b/2$, and two distinct
+trials succeed together with probability at most $P_b^2$.
+Use $\lceil c b^3\rceil$ middle rows with fixed small
+$c>0$. Since $b^3P_b\to0$, the conditional expected
+gain is at least $c' b^4 P_b$ by inclusion-exclusion.
+The choice of box depends only on old data and price.
+All tests on subfamilies here use finite sums and
+inequalities, so the first eligible choice suffices.
+
+For $b=b_0 2^k\le c_1 a$, $k\ge0$, the price intervals
+$Z$ have disjoint interiors for each old array. Keep
+only the contributions just obtained, all with
+$|z|\le (2C_0+2)a$ for $c_1<1$. Integrate and sum over
+$j$. Lemma~\ref{nbudget} gives
+\[
+        c w\sum_{k:\ b_0 2^k\le c_1 a}
+              (b_0 2^k)^5\PP(V>C_4 b_0 2^k)\le C a^2 .
+\]
+As $w=a^2$, sending $T\to\infty$ and summing the
+fifth powers on these dyadic bands proves the theorem.
+\end{proof}
+
+\section{Uniform estimates in a box}\label{nlinks}
+
+We give the local estimates needed to count places
+of first meeting. M, Sections~52--54, use a vertex
+reward. For edge pairs we allow one whole payment
+layer to be exceptional, and make no tail assumption
+on an individual loss. On long chords the estimates
+will hold on every subinterval missing the exceptional
+layer. A path using the layer can retain its step
+there exactly.
+
+\subsection{Tilts and cutoffs}
+
+Write $q(p)=P(m+p)-P(m)-vp$. For $d$ large and
+$1\le J\le c_* d^{1/3}$, use
+\[
+             V_d(J)=d^{1/3}J^{2-\gamma}
+\]
+with $\gamma>0$ small. Given $C_*$, reduce $c_*$ so that
+\begin{align}
+ S_{m+p,d}&\le C V_d(J),&
+ w_{m+p,d}&\ge c d^{2/3}/J^2
+              &&(|p|\le C_* Jd^{-1/3}),\label{nangle}\\
+ \E\widehat K_d(dy)&\ge-d\psi(y)-C V_d(J)
+              &&&(|y-v|\le C_* Jd^{-1/3}).\label{nmean}
+\end{align}
+In \eqref{nmean} the displacement is integral. Use
+the replaced point score at $m$. For the first line
+take $r=\lfloor d/(C'J)^3\rfloor$ with fixed large
+$C'$. At every $l\le r$ the preferred displacement
+at $m$ differs from $lv$ by at most $C r^{2/3}$.
+This follows from Q, (3.3), and the lower quadratic
+bound on $\psi$, extended by convexity within the
+interior interval used in Q, with a changed constant.
+The price change on these trials costs at most
+$C r^{1/3}$ by \eqref{nquad}. Thus $S_{m+p,r}\le C r^{1/3}$.
+The sublevel of depth $S_{m+p,r}/r$ contains an
+interval of length $c r^{-1/3}$ about $v$ by the
+artificial summand and $C'$ large. Use \eqref{nbasic}
+and M, (5.5), to pass to $d$, taking $\gamma<3\eta$.
+The sublevel at duration $d$ itself lies in
+$|y-v|\le C Jd^{-1/3}$ by the quadratic bounds.
+
+For \eqref{nmean} use the negative centered point mean
+on the interior interval of Q at floor $d^{1000}$,
+centered using the original plane. This is convex in
+the displacement on the integer grid by ordering and
+translation invariance. Extend linearly. Q, (3.4),
+gives error $O(d^{-4})$ in using it in place of the
+replaced negative mean, at every tested price. The
+replaced convention uses the same uncentered lower
+bound at these prices. Its conjugate, in displacement
+relative to $dv$, therefore lies between
+$d q(p)-C V_d(J)$ and $d q(p)+C d^{-3/2}$
+on the price interval of \eqref{nangle}, by testing
+the preferred displacement and using Q, (3.3).
+Here and below enlarge $C_*$ in the price estimate
+before using the displacement estimate. As in M,
+Lemma~51.2, at both ends of the enlarged price interval
+the reverse dual objective is negative of order
+$d^{1/3}J^2$ by \eqref{nquad}, first for $J$ sufficiently
+large. At zero it is at least $-C d^{-3/2}$. By concavity
+no price outside is needed. This proves \eqref{nmean}
+by duality, increasing $J$ to a fixed large constant
+if necessary. At a supporting price for the chord
+the replaced expected loss is therefore $O(V_d(J))$
+by Q, (3.3). The same gives a success in probability
+with failure arbitrarily small on increasing the
+constant, by Q, (3.2).
+
+We will also use a uniform upper estimate with
+negative floor $-B$, $B\ge c d^{1/3}$, and positive
+ceiling $U\ge1$. Take $A_0\ge S_{m+p,d}+U$, $A_0=o(d)$.
+The upper estimate M, (4.8), holds at height $A_0$
+with exponential tail, with the width given by the
+probability test M, (4.1), at height $A_0$ on the
+original law. One may take that width enlarged by
+using $2 A_0$ throughout. We detail the verification.
+At $d,2d$ the upper comparison Q, (6.5), applies to
+the floor by Q, Proposition~2.1 with $r=5,w=2d+1$,
+since $B\ge(2d)^{1/3.02}$ for large $d$. The argument
+for ends outside the compact speed interval in Q also
+applies since all the tested labels are in a fixed
+compact set. The preferred and hull probability
+estimates of M, Lemma~4.1, hold at the enlarged
+height by using the original preferred stations and
+the two ends of this enlarged test in its proof.
+In particular the cyclic group calculation bounds
+the deviation of all shorter preferred displacements
+from the preferred line by twice the new width.
+In M, Lemma~4.2, the extension trials use those same
+original stations, whose scores improve at the floor.
+In its grid calculation the tests at a displacement
+of one new width on either side of the preferred
+station are outside the enlarged test. Apply the
+point version of Q, (6.5), with error one in score
+and $o(1)$ in probability as in Q, proof of Lemma~6.1,
+first fixing all strip constants. The free positive
+parts used there are bounded in probability on the
+original scale by Q, (3.3). This proves M, (4.6).
+Impose the ceiling, and use M, Proposition~4.3,
+with P, Section~1 \citep{P}. The overshoot is at most
+$A_0+O(1)$, absorbed by the fixed large $K_*$ in
+that proof. The same argument works with $A_0$
+a sufficiently small constant times $d$ as an upper
+range, since increasing the height only enlarges
+the hull, and the grid comparison outside the
+interior interval has a fixed linear gap there.
+We use the bound on ordinary centered scores
+without its diameter penalty.
+
+\subsection{The statement on one group}
+
+Use a large $h$ and let $t=h^3$. Choose
+\[
+ 0<\delta<\min(10^{-6},\gamma/100),\qquad
+ R\ge 10,\quad l=t R^{-3k},\quad
+ l\ge c_R h^{3-\delta/2},\quad k\ge0 .
+\]
+Rounding durations by bounded amounts is permitted.
+For $L\ge M$, $L/h\le c_0$ with $c_0$ sufficiently
+small, define
+\begin{equation}\label{nallow}
+   B_k=h L^{2-\delta}(1+k)^{-10},\qquad
+   e_k=\epsilon h L^2(1+k)^{-2},\qquad
+   Q_k=L^{\delta/16}(1+k)^3.
+\end{equation}
+The constant $\epsilon>0$ is arbitrary. A bad payment
+row in a box means one of the following values exceeds
+$C_R B_k$ in that row, with an arbitrary fixed positive
+factor $C_R$ in this test. The three values are
+\[
+  V(x),\quad \min(\eta_0^-(x),\eta_1^-(x)),\quad
+                 \min(\eta_1^-(x),\eta_0^-(x+1)).
+\]
+Use both pairs of the last test. We can use boundedly
+many factors, taking the most restrictive for the
+definition or the least restrictive when proving
+estimates on unmarked rows.
+
+\begin{lemma}\label{nslab}
+\proved Work in a time interval of length at most $D l$
+and a moving interval of radius $D L h^2$, $D$ fixed.
+Enlarge the spatial radius to $D' L h^2$. For every
+$A<\infty$, except on an event of probability at most
+$C_A (L R^k)^{-A}$, the following estimates hold for
+all chords whose payment rows have no bad row in the
+enlargement. Write $x$ for moving displacement and
+$d$ for duration.
+\begin{enumerate}
+\item For paths staying in the original box,
+the centered score is at most
+$-p x+d q(p)+e_k$ for all $|p|\le D_1 L/h$.
+\item If $l/D\le d\le D l$ and the chord speed
+$y$ satisfies $|y-v|\le D_1 L/h+10/d$, the centered
+score using paths in the enlargement is at least
+$-d\psi(y)-e_k$.
+\end{enumerate}
+Here $D_1$ is fixed. The exceptional event is measurable
+in the enlargement alone. Its probability bound holds
+also if at most $Q_k$ pairs there are prescribed
+arbitrarily and the others remain independent with
+the original law. Take $M$ large enough and then $h$
+large enough for the stated constants.
+\end{lemma}
+
+\begin{proof}
+A bound called rapid below means $O_A(h^{-A})$
+for each $A$, or for a prescribed sufficiently large
+$A$ when constants in a test depend on $A$.
+Since $L R^k\le C_R h^2$, this suffices.
+For bounds proved in a larger independent array
+take as exceptional event just failure of the stated
+implication on the data in the enlargement. This
+convention also applies to paths temporarily constructed
+in an infinite extension. Use fixed small losses in
+fractions of $e_k$ throughout.
+
+\step{Upper bounds}
+Take a ceiling and a negative floor of magnitude
+$C_R B_k$. Use all the chords, including those on
+bad rows, for the clipped estimate. On good rows
+this estimates the desired scores from above.
+With $J=1+L l^{1/3}/h$ we have
+\begin{equation}\label{nratio}
+           B_k/V_l(J)\ge c_R (L R^k)^{\delta}
+\end{equation}
+by \eqref{nangle} and $l^{1/3}=h R^{-k}$.
+Use the upper estimate just proved at height
+$C B_k$ in the changed tilt. To cover the spatial
+window by intervals of the width in that estimate
+costs only a polynomial in $L R^k$ by \eqref{nangle}.
+Indeed the preferred line differs from the moving
+line by $O(J l^{2/3})$ over this duration, by Q, (3.3),
+\eqref{nangle} and the quadratic lower bound on
+$\psi$. Use a tilt grid of spacing $c e_k/(Lh^2)$,
+including endpoints. Both the displacement bound and
+$|q'|\le C L/h$ on this interval (using one-sided
+derivatives) allow the interpolation. The tail
+$C\exp(-c e_k/B_k)$ suffices after both polynomial
+unions, since $e_k/B_k=\epsilon L^\delta(1+k)^8$.
+Coupling prescribed pairs with independent ones
+changes every clipped path by at most $C Q_k B_k$,
+less than the reserved error. This proves item 1.
+
+\step{Links on grids}
+For item 2, use scales $s$ from $s_0\asymp h^{1/2}$,
+doubling up to $s_1\asymp c l$, with small fixed
+$c$ depending on $D$. Beginning from either end use
+the next time on the grid of spacing $s$ at distance
+in $[s,2s]$, rounding as necessary, with moving
+position nearest to the chord on the spatial grid
+of spacing $\lfloor s^{2/3}\rfloor$. End the two
+chains by joining their last stations. The central
+link has length comparable to $l$, and we use $s=l$
+for it. A link of scale $s>s_0$ is between deterministic
+grid points. Put
+\[
+   N_s=L(t/s)^{1/3},\enspace J_s=1+L(s/t)^{1/3},\enspace
+   E_s=c' e_k(s/l)^{.01},\quad
+   B=\min(s^{.44},E_s/N_s^{\delta/2}),\quad
+   U=B/N_s^{\delta/2}.
+\]
+Use $c'$ small, with $\sum_s E_s\le e_k/10$ counting
+both chains. The list of grid links at scale $s$
+has cardinality at most a fixed power of $N_s$
+times a constant. Indeed there are $O(1+l/s)$
+time choices per grid and $O(1+L h^2/s^{2/3})$
+spatial choices. The speed at either rounding of
+the link differs from $v$ by at most $C J_s s^{-1/3}$.
+
+These parameters satisfy
+\begin{align}
+ &E_s/V_s(J_s)\ge c N_s^{4\delta},\qquad
+ Q_k\le C N_s^{\delta/8},\qquad N_s\le C s^4,\notag\\
+ & U\ge s^{1/3},\qquad Q_k B=o_M(E_s).
+                                                     \label{nmargin}
+\end{align}
+Indeed writing $r=(t/s)^{1/3}$, the first ratio
+is at least $c L^\gamma r^{.97}(1+k)^{-2}$,
+with $r\ge R^k$. The second follows the same way.
+For the last line, if the cap $s^{.44}$ is active,
+use $s^{.44}/N_s^{\delta/2}\ge s^{.43}$ at large $s$.
+The notation $o_M$ means that the ratio can be made
+arbitrarily small by taking $M$ large. Small $c_0$
+allows the indicated angles uniformly at these scales.
+
+\step{A fixed grid link}
+First test one pair with negative floor $-B$ and
+positive ceiling $U$, with endpoints moved horizontally
+by $O(B)$ deterministically as specified below. This
+changes the speed by $O(s^{-.56})$ and total shape
+terms by $O(B)$ on our compact set. First disregard
+prescriptions. At a supporting tilt for its new speed,
+of size at most $C J_s s^{-1/3}$, we have the original
+trial at cost $C V_s(J_s)$ by \eqref{nmean}. This trial
+can be confined to a tube of radius $C J_s s^{2/3}$,
+retaining fixed positive probability. In fact use
+the original upper test of Lemma~\ref{nbase} at the
+supporting tilt for suffixes, and that tilt plus or
+minus $J_s s^{-1/3}$ for prefixes. For an excursion
+to distance $D' J_s s^{2/3}$ the linear penalty
+$D' J_s^2s^{1/3}$ dominates both the tilt correction
+$O(J_s^2 s^{1/3})$ and the upper errors $O(V_s(J_s))$
+by taking $D'$ large enough. Summing over the possible
+excursion stations costs $O(\log s)$. Extend the
+constant slightly so the trial has the prefix and
+suffix bounds at the supporting tilt as well. There
+is no upper clipping anywhere in this tube with high
+probability. If the cap in $B$ is active, even
+$s^2\PP(V>U)=o(1)$. Otherwise use
+$U\ge c N_s^{3\delta}V_s(J_s)$ in
+$C J_s s^{5/3}\PP(V>U)$.
+
+Thus M, Lemma~4.4 applies to the unrestricted clipped
+link on this tilt at height $C(V_s(J_s)+B)$ exactly
+as in Q, proof of (6.2). The original successful path
+measure in the tube supplies the segment bounds.
+On a failure use the clipped prefixes, for which
+the negative jump is bounded by $B+C$. P, Section~1
+applies to the underlying independent pairs. Therefore,
+except on probability $C\exp(-c N_s^{\delta/2})$,
+the centered clipped score is at least the negative of
+the original deterministic loss minus $E_s/10$.
+Here and in what follows $c$ may depend on $c'$.
+The fixed prescriptions are harmless, since changing
+these pairs costs at most $2 Q_k B$.
+
+Moreover except on the same order of probability
+one can discard paths leaving a fixed enlargement
+by $C L h^2$, losing at most one in score. Test
+the clipped prefixes at tilts $\pm L/h$ and the
+suffixes at zero. The upper estimate before
+Lemma~\ref{nslab} applies at height $C(V_s(J_s)+B)$
+using \eqref{nangle}. Thus $E_s$ suffices as upper
+error with the stated probability, absorbing the
+changed pairs. Here it is enough to test from
+one specified end or to one specified end, on the
+two time faces. The resulting displacement penalty
+is $C L^2 h$ against costs $O(L^2h)$ for changing
+tilt, the original deterministic loss, and the
+allowed errors. Take the constant in the enlargement
+large. We use the unrestricted optimizer or path
+measure and this confinement simultaneously.
+
+\step{Which payments on this link use the floor}
+We verify the following variant of Q, Lemma~8.2.
+There exist $\sigma\in(0,1/4)$ and $\kappa>0$,
+independent of $s$, such that for
+\[
+                   m_0=\lfloor\kappa B\rfloor,\qquad
+                   m_1=\lceil4m_0/\sigma\rceil
+\]
+all maximizing paths, and paths carrying all but
+$e^{-c\log^2 h}$ of the clipped weight in a sum, avoid
+every originally $\le-B$ payment at least $2m_0$
+steps from the ends. Their first and last $m_1$ steps
+each have displacement at most $(1-3\sigma)m_1$.
+The error in probability is rapid. It suffices to
+require $M$ large after the required power of the error
+is fixed.
+
+To see this, use Q, Lemma~1.2, for the clipped law.
+For duration scales $a'\ge c B$ the three estimates
+there hold with the following changes.
+\begin{enumerate}
+\item In its first estimate, for full clipped scores
+use error $C(a')^{1-\nu/2}+(C_A+Q_k)U$ with
+$\nu=10^{-4}$. In a square of side $O(a')$ there
+are at most $C_A$ unprescribed sites with
+$V>(a')^{.998}$ off a rapid error, by the independent
+site count since $r=5$. Split a path just before
+and just after each such payment and each prescribed
+payment. On the remaining parts use the first
+estimate in a fresh extension to the prescribed
+sites, since these subfamilies do not use them.
+The original error multiplied by $C_A+Q_k+1$,
+and the entropy $O((C_A+Q_k+1)\log h)$ of specifying
+cuts, fit the first term since
+$Q_k\le C(a')^{\nu/4}$ by \eqref{nmargin} and
+$B\ge s^{1/3}$.
+\item For the lower and density estimates keep the
+same conclusions using paths of the given array and
+the shape of the unconditioned clipped law. In the
+parallel trials of Q, Lemma~1.2, use
+$\lceil(a')^{.01}\rceil$ initial blocks for the
+column tests. At most $Q_k$ of the $c(a')^{.04}$
+disjoint data regions are affected. The circuit
+estimate for a failed extension loses at most a factor
+$q_0^{-Q_k}$ for fixed closed probability $q_0>0$,
+absorbed by the exponential in $(a')^{.01}$.
+One may independently close some columns if necessary
+to make $q_0$ positive. In the density estimate
+the disjoint list of circuits loses the same factor
+just once and has exponential decay in $(a')^{.95}$.
+The same reasoning gives a station with all four
+column trials successful within distance $h^{.05}$
+of each grid station on its row. Indeed test the first
+$\lceil h^{.01}\rceil$ blocks at stations separated by
+$C h^{.01}$ and use the same extension bound. The
+four trials there need only hold with fixed positive
+joint probability, by a union bound since their
+individual failure probabilities can be taken small.
+\end{enumerate}
+
+For the lower bound on the whole grid link at the
+clipped shape use Q, (1.4), to bound a median, then
+bounded differences with layer oscillation $2B$ as
+in Q, Lemma~8.2. Since $B\le s^{.44}$ the error
+$C B\sqrt{s}\log s+2 Q_k B$ is $O(s^{.98})$
+including the prescribed sites. The estimates are
+uniform over the polynomially many tested grid pairs.
+
+Apply the path comparison Q, (2.2)--(2.3) and
+Lemma~8.2, to nominal nested intervals of lengths
+decreasing from the link length $d'$ to either
+$m_0$ or $m_1$. At a length $a'$ take the next
+length $\lceil(a')^{1-\nu/8}\rceil$ or the stopping
+length if larger. There are boundedly many levels
+since $B\ge s^{1/3}$. In the comparison of a subarc
+with its parent, after division by subarc length
+the error is at most
+\[
+                C(a')^{-\nu/4}
+                     +C(C_A+Q_k)U/(\kappa B).
+\]
+Indeed use the supporting tilt of the parent on
+both complementary pieces and each of the finitely
+many test tilts on the subarc, precisely as in Q,
+(2.3). The lower bounds at the whole link and later
+at good endpoints and the upper bounds just proved
+give this error also with the additive $2\log^2 h$
+from the sum restriction. Use the compact contact
+argument there a bounded number of times. It fixes
+interior margins, and an allowed strictly positive
+error in the displayed bound, before fixing
+$\sigma,\kappa$ or increasing $M$. Choose $\sigma$
+so that all the resulting speeds are at most
+$1-4\sigma$, then $\kappa$ small. The second term
+can be made arbitrarily small by \eqref{nmargin}
+and $U/B=N_s^{-\delta/2}$.
+
+Specifically, for a tested payment center the nominal
+intervals at that payment and translate minimally to
+fit the link. For a displacement test anchor at the
+indicated end. Move the two cuts inwards at level
+$i\ge1$ by between $3i\lceil B^{.97}\rceil$ and
+$(3i+2)\lceil B^{.97}\rceil$ to good stations on
+the path, available by the density assertion at
+scale $B$. This preserves nesting and leaves length
+comparable to the nominal one. Apply the speed
+comparison before using the good-end lower bound
+on that interval. The path increments in the sum
+case are the prefix log partition increments of
+Q, (2.2). The comparison simultaneously for all
+subarcs costs at most $e^{-c\log^2 h}$ in relative
+weight, by conditioning at the later cut as there.
+At the last interval of length at most $m_0$ the
+score increment is at least $-C\kappa B$ by the
+lower bound. A floored payment at its center forces
+an upper bound
+\[
+               -B+C\kappa B+C(C_A+Q_k)U+o(B)
+\]
+by splitting off the one step, impossible with these
+choices. The same speed comparison restored to the
+nominal end segments proves the displacement claim.
+
+\step{Joining the actual paths}
+Choose one of the stations within $h^{.05}$ of each
+grid station with all four column trials successful.
+These are the actual endpoints to be joined. In the
+clipped estimates above take \emph{deterministic}
+ends, the nominal initial grid point moved $4m_0$
+to the right and the nominal final one moved $4m_0$
+to the left. Since $h^{.05}=o(m_0)$, the successful
+fast path from each actual end towards the interior
+crosses the retained paths between $2m_0$ and $m_1$,
+in reversed coordinates at the terminal end. Indeed
+it cannot close the initial separation before $2m_0$
+and its speed by $m_1$ is at least $1-\sigma-o(1)$
+against $1-3\sigma$, using the columns with parameter
+$\sigma$. Every intervening clipped payment is at
+most the original. The discarded pieces have total
+positive score $O(B)$ by the short-scale upper bound
+above at $m_1$, and the two new pieces have loss
+$O(B)$ by the open columns. The preimage count is
+at most $(m_1+1)^2 2^{2m_1}$ by retaining both
+discarded step sequences and the meeting times.
+As in Q, Proposition~8.3, this costs $O(B)$ in score.
+We have thus joined the chosen stations at the prescribed
+loss for the nominal chord plus at most $E_s$,
+staying within the enlargement. This argument required
+the score estimates only between fixed grid points,
+even when the stations chosen in their neighborhoods
+depend on the full data.
+
+\step{The two outside links}
+For lengths of order $s_0$ use the fast paths in one
+direction and the slow paths from the opposite end,
+with speed margins fixed inside the two axes. They
+cross at stations. The open-column construction of L,
+Lemma~6.1 \citep{L}, gives these trials with displacement
+error at most $C h^{.05}$ and total loss at most
+\begin{equation}\label{nfirst}
+               C h^{1/2}+C(C_A+Q_k)B_k
+\end{equation}
+on every such piece with no bad payment row, except
+for rapid probability. To check this under the
+prescriptions, use blocks of fixed length as in L.
+Except on a rapid error no run of finite failed
+attempts before an infinite continuation uses more
+than $h^{.05}$ blocks in total. For a specified list
+of extinction lengths the bounds from the surrounding
+closed circuits multiply using disjoint time layers,
+even with the adaptive restart. Explicitly the
+probability of a finite attempt using $u$ blocks
+is at most $2^{-4u}$ times $q_0^{-q'}$ with $q'$ the
+number of prescriptions in those blocks. This follows
+by the circuit count of L after decreasing the fixed
+closed probability $q_0$, since the surrounding circuit
+has length at least $c u$ and at least one forced
+closure is required. Use a positive lower choice
+of $q_0$ by additional independent closures if needed.
+For all compositions of a total length $l'$ the
+bound is $2^{-3l'}q_0^{-Q_k}$, which suffices since
+$Q_k=o(h^{.05})$. The argument works in both time
+directions. In exceptional blocks use the greedy
+step of L. At most $Q_k$ payment rows contain a
+prescription. Of the other rows in such a short
+piece, at most $C_A$ can have a best-move loss
+above $h^{.4}$ within its reachable square, except
+for a rapid error. Indeed each row has at most
+ $C h^{1/2}$ tests of tail $O(h^{-2})$, and rows
+are independent. The union over all possible starts
+costs a fixed power of $h$. The remaining greedy
+payments in the at most $h^{.05}$ failed blocks cost
+at most $C h^{.45}$ in total. All costs on marked
+rows of this counting argument are bounded by
+$C_R B_k$ in the no-bad-row implication.
+The bound \eqref{nfirst} is smaller than $e_k/10$
+for $M$ sufficiently large, also allowing for
+bounded deterministic terms per step. These short
+pieces cannot exit the spatial enlargement.
+
+Finally the sum of the deterministic losses on grid
+links differs from $d\psi(y)$ by at most
+$C(l^{1/3}+L l^{2/3}/h+h^{1/2})$. Indeed at length
+$s$ the nominal speed error is $O(s^{-1/3})$ and
+the supporting slopes have size
+$O(L/h+s^{-1/3})$ by the quadratic bounds. Sum the
+resulting geometric series, treating the two short
+links by their lengths. This error is $o_M(e_k)$
+by \eqref{nallow}. All exponential errors for grid
+links sum to the asserted order since $N_s$ grows
+geometrically towards the smaller scales and bounds
+the grid counts by a fixed power. The argument also
+covers any subinterval of the indicated duration
+range. This proves the lemma.
+\end{proof}
+
+\section{Tests on nested boxes}\label{ngroups}
+
+We now implement the procedure of M, Sections~52--54.
+The widths and lengths here are exact powers of the
+heights. There will be no need for an extra move
+between adjacent stations or for a comparison at a
+boundary time.
+
+Choose very large $R$ and then $M$, and let
+\[
+ h_i=a R^{-i},\qquad t_i=h_i^3,\qquad w_i=h_i^2,
+                      \qquad 0\le i\le N .
+\]
+Require $h_N\ge h_*$, large after all these constants.
+For a center $P$ in moving position and time, take
+the layers whose times are within $t_i$ of its time.
+Group $j$ consists of the layers in this interval
+for $j$ but outside that for $j+1$, with all the
+remaining layers of the last interval assigned to $N$.
+Use the tests at $i$ with spatial allowance $L\ge M$
+and $L/h_i\le c_0$. Test in moving radius $D_0 L w_i$
+about $P$. In group $j\ge i$ use the threshold
+\begin{equation}\label{nthreshold}
+             b_{ij}=h_i\max(M,L/R^2)^{2-\delta}
+                                      (1+j-i)^{-10}
+\end{equation}
+on the three values before Lemma~\ref{nslab}.
+Call an exceedance a large value. Its support is
+one or two neighboring pairs. For the spatial
+location take the first pair in its support.
+We explain below a choice of disjoint representatives
+for large values. The test radius for the representatives
+is $D_0 Lw_i$, and only radius $D_0 Lw_i-3$ is
+needed for the estimates. A representative within
+one station of a large value with at least its size
+therefore suffices.
+
+Here are the estimates required when there is at
+most one large representative. Allow its entire
+payment layer as the exception. In radius $D_2 Lw_i$,
+$D_2\ge10$, use on chords missing that layer
+\begin{align}
+  G_{\rm inside}&\le -p x+d q(p)+\epsilon L^2 h_i
+                  &&(|p|\le D_3 L/h_i),\label{nupp}\\
+  G_{\rm enlarged}&\ge -d\psi(y)-\epsilon L^2h_i
+                  &&(d\ge d_* t_i).\label{nlow}
+\end{align}
+Scores are centered, $d_*>0$ small is fixed, and
+the two subscripts refer to the two radii, with
+the three-station margin on the larger one.
+Choose $D_3$ and $D_2,d_*$ before taking $R$ large.
+The small $c_0$ and the necessary spatial enlargement
+$D_0$ can be fixed before $R$. Take $\epsilon$
+sufficiently small depending on $R$.
+
+\subsection{Combining groups}
+
+Use the upper and lower estimates of Lemma~\ref{nslab}
+with $h=h_i$, $k=j-i$, and a small multiple of
+$\epsilon$ in its allowances. Stop the subdivision
+at the last $j\le N$ with $t_j\ge h_i^{3-\delta/2}$,
+combining the rest with this final group. For that
+test use $b_{ij}$ also for the deeper groups, which
+is permitted since the required thresholds there
+are smaller. Divide the upper path at each change
+of group. For maxima addition suffices. For sums
+the number of cuts is $O(1+\log h_i)$ and their
+positions have polynomially many choices each, so
+the extra $O((1+\log h_i)^2)$ is absorbed. Divide
+the lower chord at the same times, dropping the
+first or last internal cut if the corresponding
+outside length is less than one quarter of its
+group part. This uses at most three consecutive
+parts in a combined interval, with the possibility
+of one entire chord if the cuts disappear. Each
+length is comparable to $t_j$ for its outermost
+group $j$, with factors depending on $R,d_*$.
+The threshold for a union of these neighboring
+parts differs by at most fixed factors on the
+uncombined groups. Use the largest allowed threshold
+in proving the implication on the combined part.
+Round the intermediate stations to within one on
+the chord. The speeds are within $C L/h_i+10/d'$
+of $v$ at length $d'$, and the total change of the
+deterministic losses by rounding is $O(1+\log h_i)$
+by interior Lipschitz continuity. Pay always at
+departure. Thus the errors sum to the required ones.
+
+To keep the enlargement independent of $R$, divide
+each comparable-duration range into bounded-ratio
+ranges and cover its time interval in boxes of that
+duration. Apply the proof of Lemma~\ref{nslab} at
+these durations separately. They are between
+$c_R t_j$ and $C t_j$, with the upper constant
+absolute. The proof uses a spatial radius at most
+$C L w_i$ and angles limited by fixed multiples of
+$L/h_i$ including $D_3 L/h_i$, independently of
+$R$. Its inequalities for $B_k$ and the allowed
+powers persist with changed constants. In particular
+one may replace the lower bound on $l$ by any fixed
+$c_R h_i^{3-\delta/2}$. When $i=0$ we may extend
+the outside times by a fixed multiple, with the
+same interpretation.
+
+\subsection{Conditional tests}
+
+At an ordinary comparison, defined below, there
+will be no large representative. We need conditional
+success after replacing a small central region $E$
+by independent pairs. Use the following list of
+regions. Centers are rounded to a prescribed grid
+with time spacing $t_i/(100 R^3)$ and spatial spacing
+$w_i/100$, where $\tau<.01$ will be fixed. Use a
+nearest center and time radius $\tau t_i$. For
+each center take all integer spatial radii in
+$[Lw_i/4,Lw_i/3]$, with separation four, with uniform
+weights. We require that for at least half the radii
+the conditional probability after replacement is
+at least $.9$ of both estimates \eqref{nupp}--\eqref{nlow}
+throughout, with no exception. A fixed number of
+other choices of center can be used, separately.
+Use this condition only for
+\[
+               L\in\mathcal I_M=\{M R^{d\Delta}:
+                    0\le d\Delta<1,\ d\in\Z\}
+\]
+with a small fixed mesh $\Delta$ whose reciprocal
+is integral.
+
+Here is the probability bookkeeping for these tests.
+Call failure of a required estimate with no large
+values on its used rows a link failure. We also
+count failure of the conditional requirement in the
+absence of large values. It suffices to charge the
+following events.
+\begin{enumerate}
+\item A local failure charged to $j$ uses only
+the uncombined groups within two of $j$, with
+probability at most $C_A (L R^{j-i})^{-A}$.
+This bound holds conditionally given $q_j$ prescribed
+pairs in those five groups if
+\begin{equation}\label{nfew}
+                q_j\le c_R L^{\delta/16}(1+j-i)^3 .
+\end{equation}
+\item A failure using the combined innermost group,
+or the seam of a replacement, can be charged to $N$
+with probability at most $C_A(L R^{N-i})^{-A}$.
+This holds conditionally given any $q$ prescribed
+pairs in the tested box if
+$q\le c_R L^{\delta/16}(1+N-i)^3$.
+\end{enumerate}
+For the first assertion apply Lemma~\ref{nslab}
+and include the previous proof for the conditional
+test by integrating over the new data and the
+uniform choice of radius. Charge failure if this
+conditional average of the exceptional indicator
+at a particular $j$ exceeds $c'(1+j-i)^{-2}$,
+with $c'$ small. Markov's inequality at an increased
+power suffices. This test depends only on the same
+time groups, since only the link implication on
+those groups is tested. For tests involving the
+collapsed group use the same argument, with the
+first index $j'$ assigned to that piece. In this
+case $j'-i\ge c_\delta(N-i)-C_R$, since $t_N\ge1$.
+Increase the exponent and reduce $c_R$ to obtain
+item 2. This also covers the last few groups when
+no collapse is made.
+
+When there are no old large values, the probability
+of new large values supported entirely in the
+replacement is bounded above by
+\[
+                   C_R L^{-9+5\delta}
+                       \sum_{k\ge0} R^{-3k}(1+k)^{50}.
+\]
+Indeed sum the weak fifth tail in the full spatial
+radius at each group. Fixed newly drawn data are
+not prescribed in this calculation. For a value
+using one new and one unchanged pair, the conditional
+probability can depend on a single unfavorable old
+coordinate. This is why we vary the radius. In
+expectation over old data the sum of such probabilities
+for a fixed radius is at most
+$C_R h_i^{-2}(1+\log h_i)^{50}$
+by the weak fifth tail, since at most two such
+tests occur per row. The sums of conditional
+probabilities, functions of the old exterior pairs
+on the two spatial sides, are independent for
+the different radii. Discard the radii affected by
+prescriptions. At most $2q$ are lost among order
+$L h_i^2$ choices. By Markov's inequality and a
+union over subsets, except for rapid probability
+at most a tenth of the radii have sum above $.01$.
+This is an item 2 error. Taking $c'$ sufficiently
+small and $M$ large gives the promised conditional
+test by averaging, with room to spare.
+
+For simultaneous charges at different $i$ take only
+the strongest charged bound for each $j$, with
+one deterministic allowance per $i$. For the local
+ones take the geometric mean over the five classes
+modulo five, which have disjoint input groups within
+each class. Take a further geometric mean with the
+single bound charged to $N$. Increasing the starting
+power gives a joint bound
+\begin{equation}\label{nlight}
+       \prod_{j\ {\rm charged}}
+          C_A\left(\max_{i\ {\rm at}\ j} L_i R^{j-i}\right)^{-A}.
+\end{equation}
+Omit charges not covered by the respective prescription
+bound. The sum of $1+\log_R L_i+j-i$ over these omitted
+indices is at most $C q$ for $q$ prescribed pairs
+in all. Indeed a failed bound at a fixed $j$ requires
+$1+j-i\le C q_j^{1/3}$ and
+$\log_R L_i\le C(1+\log(1+q_j))$. Sum over $i$
+and use $\sum_j q_j\le5q$. For the last charge
+use the same calculation with $q$ and $j=N$.
+This verifies the conclusion of M, (52.15), including
+its bound on omitted charges.
+
+\subsection{Representatives and conditional independence}
+
+On each row in the finite search take the three
+types of values in decreasing order of size, using
+deterministic tie breaking. Keep a value if its
+support misses all previously kept supports. Include
+a margin of at least two sites beyond each tested
+region in making the list and make it once for the
+whole finite experiment. Thus kept supports are
+disjoint, and a value missed by this rule has a
+kept neighbor of at least its size, with position
+within one, on the \emph{same} row. Count only kept
+large values as representatives. A test is good
+when there is at most one large representative and
+the required estimates hold, including the conditional
+requirement when used and there is no large
+representative. If there is one large representative
+the estimates need only hold on chords avoiding
+its row.
+
+This selection rule is used solely to give witnesses
+to failures. No conditional product assertion is
+made about the selected values. When summing over
+specified values at disjoint supports, fix their
+positions, types and values and drop the test that
+they were selected. Their threshold events are
+independent, and the joint bound on link failures
+applies with the corresponding individual pairs
+fixed, at most two per value. If an additional
+representative is required it has support disjoint
+from those fixed. We can therefore sum over all
+disjoint supports with an ordinary one-value
+union bound. Dropping the selection rule is also
+valid with an arbitrary exterior fixed, provided
+the counted supports and the data for link failures
+are interior. Indeed the tests for links were
+defined on their actual regions without reference
+to the selection. At most one large representative
+in the search radius guarantees that all large
+values in the inner test radius are on its row.
+This explains the three-station margin above.
+
+\section{Forcing a meeting}\label{nforce}
+
+We need an exterior probability estimate which also
+works for anti-correlated coordinates. This argument
+specifies the changes to M, Lemma~53.3. Consider two
+starts, with the free ends above or with two specified
+ends instead. Write $F_1,F_2$ for the full scores with
+these ends and $D_s$ for the corresponding disjoint
+score. For a local scale $h$ write $t'=h^3$, $w'=h^2$.
+Take one of the small regions $E$ just described
+with parameter $L$ in a fixed finite set of large
+values and denote by $e$ the row just after its
+last payment row. Use deterministic cuts $a',f'$
+at time distances between $.12t'$ and $.8t'$ on
+the two sides of its center. Assume the tests
+\eqref{nupp}--\eqref{nlow} hold without exception
+with this $h,L$, on a region containing the cuts
+and moving distances up to $5Lw'$ throughout.
+Suppose also that they hold after independent
+replacement of $E$ with conditional probability
+at least $.9$. Fixed exterior data are allowed.
+
+For each start $q$ take one station on each cut
+within moving distance $3L w'$ of the center.
+Write $L_q,U_q$ for the ordinary prefix and suffix
+through those stations, respectively, $L_{12}$ for
+the prefix pair score disjoint through the first
+cut, without normalization. All scores are centered,
+and a segment pays from its starting time up to
+but excluding the end time. Suppose
+\begin{equation}\label{nanchors}
+       L_{12}+U_1+U_2\ge F_1+F_2-C_0' B',
+                            \qquad B'=L^2 h .
+\end{equation}
+
+\begin{lemma}\label{nforcelemma}
+\proved For $D_3$ sufficiently large and then
+$\tau$ sufficiently small, on every exterior
+admitting the indicated conditions, with conditional
+probability at least $p'>0$ a fresh filling has
+\begin{equation}\label{ndrop}
+          D_{a'}\ge-C' B',\qquad D_e\le-4C' B',
+\end{equation}
+and at least half the first path mass within moving
+distance $4Lw'$ of the center at $e$. In a maximum
+use a fixed maximizing path. The constant $C'$ is
+independent of $L$ and $h$. The probability can
+depend on $L$.
+\end{lemma}
+
+\begin{proof}
+By the lower links between any two cut stations,
+$|L_q+U_q-F_q|\le C B'$ and
+$L_{12}\ge L_1+L_2-C B'$ as in M, (53.3).
+All links from the first cut stations to any
+station at the times of $E$ or $e$ within moving
+distance $4Lw'+2$, and from such a station to
+the final cut stations, are at least $-C B'$.
+Here and below the constant in this comparison
+is independent of how small $\tau$ is, by
+\eqref{nquad}. By concatenation, any old prefix
+to such a station scores at most $L_q+C B'$,
+and any corresponding suffix at most $U_q+C B'$.
+Any piece between two such stations, including
+paths leaving the box, scores at most $C B'$.
+Choose $C_2$ bounding these constants and the
+local lower connection costs, and set
+$C'=1000(C_2+1)$. Within moving radius $4Lw'+2$
+between the extreme times of $E$ and $e$ the
+upper bound is $10B'$, improved to $-1000 C' B'$
+for moving displacement at least $Lw'$.
+Use \eqref{nupp} at zero and $\pm D_3 L/h$,
+taking $D_3$ large then $\tau$ small so the
+quadratic tilt correction fits. These last two
+bounds hold also when the local tests pass in
+the refilled array.
+
+Take all pieces from a departure in $E$ to
+the head of a step whose departure is in $E$.
+These pieces include that last payment. They
+can leave $E$ and return. Let $A$ be the maximum
+over choices of the two ends of the aggregate of
+such pieces with those ends. Write $\bar A$ for
+the aggregate over all ends, so
+$A\le\bar A\le A+O(\log h)$. Let $B_*$ denote
+the aggregate over pairs of pieces whose paid
+sites in $E$ are disjoint. With $\PP'$ denoting
+the fresh probability,
+\begin{equation}\label{np0}
+                     \PP'(A\le20 B')\ge .9 .
+\end{equation}
+Indeed, on the new local tests, excursions beyond
+radius $4Lw'$ between successive visits to $E$
+can be split at their first and last crossings of
+radius $3Lw'$. Each outside part between the
+visit and a crossing costs at least $1000C' B'$
+in loss. The middle part reads only unchanged data
+and scores at most $C_2 B'$. Cut stations can be
+taken within two of the stated radii. With $j$
+such excursions the at most $j+1$ remaining
+pieces cost at most $10(j+1)B'$ on the upper side.
+Specifying the cuts costs $O((j+1)\log h)$ in a
+sum, so summing the geometric bound gives
+\eqref{np0}. No payment is detached from its step.
+
+Put $b'=100 C' B'$. As in M, (53.6), for any $u$,
+\begin{equation}\label{nrace}
+ \PP'(A\ge u,\ B_*\ge2A-b')
+           \le2\left(\PP'(A\ge u-4b')+e^{-b'}\right)^2 .
+\end{equation}
+To check this for sums take two independent lists,
+each with $\lceil3 e^{2b'}\rceil$ rounds of independent
+unit exponentials for all pieces. In each round
+include a piece of score $s$ if its variable is
+at most $e^{s-u}$. Given the environment, on
+$A\ge u$ an arrival occurs with probability at least
+$1-e^{-1}$ in each list per round. The first
+arrival has the normalized path law of $\bar A$.
+On the event on the left the probability of disjoint
+paid sets in $E$ for two such draws is at least
+$e^{-b'-O(\log h)}\ge e^{-2b'}$. Hence a disjoint
+pair appears with probability at least $1/2$.
+Fix the lists of exponential variables. Disjoint
+occurrence on the \emph{independent pairs}, as in P,
+Section~1, bounds the probability by the product of
+the two single-list probabilities. This needs no
+order on the two coordinates. Integrate the lists.
+If $A<u-4b'$ the chance of any arrival is at most
+$\lceil3e^{2b'}\rceil e^{-4b'+O(\log h)}\le e^{-b'}$.
+For maxima use directly the two disjoint witnesses
+of scores at least $u-b'$.
+
+For $p_j=\PP'(A\ge(1+4j)b')$, and every fixed
+finite list of indices, we have
+$p_j\ge\exp(-C(1+j)^C)$ at all sufficiently large
+$h$. Indeed concatenate $m'$ independent links
+in the middle time interval of length $\tau t'$,
+following the center up to rounding. Each can supply
+at least the cube root of its duration in centered
+score with probability bounded below independently
+of $m'$ at sufficiently large $h$. This follows
+from the convergence hypothesis and the unbounded
+upper support used in M, Section~51. The upper
+estimate in Lemma~\ref{nbase} confines such trials
+to a fixed multiple of duration to the power $2/3$
+by first asking for twice as much gain. For $m'$
+large these tubes fit in $E$. The total gain is at
+least $c_\tau (m')^{2/3} h$ and a sufficiently large
+polynomial in $1+j$ for $m'$ proves the bound.
+Only unrestricted original product probabilities
+inside $E$ have been used.
+
+Thus for some $j\ge1$ on a fixed finite list,
+$p_j\ge8 p_{j-1}^2$. Otherwise by \eqref{np0}
+we would have $8p_j\le(.8)^{2^j}$ throughout.
+Take $u=(1+4j)b'$ and use \eqref{nrace}. We now
+check access to a high piece, since conditioning
+on its value need not improve the scores to its
+ends. For a fixed choice of ends, an exceedance
+at level $u$ is witnessed on its time layers.
+Failure of a link from either initial cut station
+to its beginning, or from its end to either final
+cut station, with loss at most $C_2 B'$, uses
+only earlier or later layers. Thus existence of
+such an exceedance with a failed connection implies
+disjoint occurrence of $A\ge u$ and failure of
+the simultaneous connection test. The probability
+of the latter is at most $.1$ by the conditional
+hypothesis. P, Section~1, therefore gives a cost
+of at most $.1 p_j$, as in the argument of P,
+Section~4. The use of a maximum over ends in $A$
+ensures a witness with the \emph{same} threshold.
+Consequently with probability at least
+$.9p_j-3p_{j-1}^2$, bounded below, we have
+\[
+ A\ge b',\qquad B_*<2A-b',
+\]
+and an attaining piece with all four connections.
+
+Attach this piece to the cut stations for each
+path separately. The new scores $F_q'$ satisfy
+\[
+                   |F_q'-F_q-A|\le10(C_2+1)B'.
+\]
+Indeed a path avoiding the region has unchanged
+score and one using it decomposes at the first
+and last paid visits into unchanged exterior
+parts and a piece counted by $\bar A$. The old
+comparisons bound those exterior parts. For
+the lower bound use the four connections.
+The same lower construction with disjoint
+prefixes through $a'$ proves the first inequality
+of \eqref{ndrop}. For disjointness through $e$
+one either avoids the region on at least one
+path or must use pieces counted by $B_*$.
+The gap $b'$ covers the two exterior errors,
+the $O(\log h)$ choices of ends and $4 C' B'$.
+Finally paths visiting $E$ but outside the
+specified window at $e$ have after their last
+paid visit an unchanged part crossing radius
+$3Lw'$ before $e$, with loss at least $1000C' B'$
+up to a bounded rounding of the displacement.
+The rest is bounded by the old suffix comparison.
+Their total contribution, also counting all last
+visits and crossing stations, is less than a
+quarter, as is the mass avoiding $E$.
+These paths cannot win at zero temperature.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{nbulk}]
+First obtain item 3. In Lemma~\ref{nforcelemma}
+use $h=a$, center time $T/2$, moving center zero,
+and cuts at times close to $\theta T,.9T$ with
+$\theta>0$ small. Take one time group and $L$
+a sufficiently large constant. Use stations on the
+two moving lines at the first cut and the central
+moving line at the second, rounded. The prefix
+scores to the first cut inside the two disjoint
+moving windows of radius $w/3$ are above $-C a$
+with probability at least $.95$ for suitable $\theta,C$.
+Indeed for the unrestricted scores this follows
+by tightness in units of the cube root of their
+durations, and leaving the window forces diameter
+at least $c\theta^{-2/3}$ in local width units.
+Use the diameter penalty in M, (4.8), from
+Lemma~\ref{nbase}. The suffix scores and $F_q$
+have tight absolute values in units of $a$ by
+Lemma~\ref{nbase}. Thus \eqref{nanchors} holds with
+probability at least $.8$ by taking $L$ large.
+The local tests hold with arbitrarily high probability
+by Lemma~\ref{nslab} and the union bound on
+$O_L(a^5)$ possible large values using the two
+weak fifth tails. For any one fixed region $E$
+the independent replacement has the same law,
+so Markov's inequality gives the conditional
+requirement. Applying the forcing lemma, then
+using the product law and monotonicity of $D_s$,
+gives item 3 with probability bounded below.
+
+Items 1 and 2 now cost arbitrarily little. For
+item 1 use the free first moment. For item 2
+put $\alpha_0=\lambda$ small. In the two prefix
+estimates use tilts $\pm \theta'/(\lambda a)$,
+with $\theta'>0$ a sufficiently small absolute
+constant depending on \eqref{nquad}. For each
+sign and for displacement in the corresponding
+direction of magnitude between $nw/2$ and
+$(n+1)w/2$, $n\ge1$, the prefix from a prescribed
+start is at most
+\[
+     -c n a/\lambda + O_{\PP}(\lambda^{-1+2\gamma/3}a)
+\]
+simultaneously in $n$. Indeed $J\asymp\lambda^{-2/3}$
+in \eqref{nangle}. Use Lemma~\ref{nbase} at the
+tilted labels and change back, paying at most
+$C(\theta')^2 a/\lambda$ for the pressure.
+For suffixes in these respective windows use at
+zero tilt the free upper bound from arbitrary
+starts there, by M, (4.8), at most $C n a$
+simultaneously with arbitrarily high probability
+by summing its tails in $n$. Summing over the
+cut stations costs $O(\log T)$ in the logarithm.
+Thus the indicated paths score below $F_q-a$
+except with probability tending to zero as
+$\lambda$ decreases after taking the upper limit
+in $T$. This proves the proposition.
+\end{proof}
+
+\section{Counting the possible meeting boxes}\label{nbook}
+
+\subsection{A descending sequence of tests}
+
+We prove Proposition~\ref{nloc}. We use an event
+$\Omega$ of probability at least $1-\min(p/16,\epsilon/2)$
+on which the normalized score of pairs having either
+maximum absolute moving position above $M w_0/4$
+is at most $-10a$. Such an event follows from the
+free first moments and the diameter penalty in
+M, (4.8), from Lemma~\ref{nbase}. The preferred line
+differs from the moving line by $O(w_0)$ at this
+duration. The entropy of the free ends costs
+$O(\log T)$. For the first assertion one can fix
+$\epsilon=p/8$ throughout. Take $R$ large enough
+that for the rows $s_0<t\le s_1$ all boxes about
+the meeting at indices $i\ge1$ are away from both ends.
+
+Fix $N\ge1$ and divide moving space and time into
+cells of widths $w_N/100,t_N/100$. For each use
+its center $P$. Consider subfamilies as in the
+proposition with normalized score at least $-h_N$,
+meeting at a prescribed station in this cell.
+We keep restrictions on both paths for times within
+$t_i$ of $P$, requiring moving distance at most
+$L_i w_i$ from $P$. This is called fitting at level
+$i$. After the initial restriction to the window in
+$\Omega$ the paths fit at $1$ with $L_1=MR^2$, and
+only $C R^{5(N-1)}$ cells are possible. At a failed
+test increase $L$ to $R^2 L$, so the restriction
+persists by inclusion. At a good test decrease
+to $\max(M,R^{-\beta_*}L)$ with
+$\beta_*=1-2\Delta$, $0<4\Delta<10^{-5}$.
+When $L/h_i>c_0$ declare success with no tests.
+This last case uses the speed bound, since
+$L_{i+1} w_{i+1}/t_{i+1}\ge R^{1-\beta_*} c_0$,
+large by choice of $R$.
+
+Here is the contraction at a tested success.
+For paths fitting at $i$ and not at $i+1$ the
+normalized aggregate is at most
+\begin{equation}\label{ndiscard}
+                         -c R^{-3} L_i^2 h_i.
+\end{equation}
+Use cuts at distances $.9 t_i$ on either side of
+$P$, or $.4 t_i$ when the exceptional layer is at
+distance at least $.5 t_i$. In the former case if
+an exceptional layer is present retain the actual
+step of each path on it, splitting immediately
+before and after the step. All remaining long
+pieces between these cuts have length at least
+$.3t_i$. Fix the cut positions and any two retained
+steps. Compare with independent ordinary paths,
+using the \emph{same} steps at the exception and
+joining by \eqref{nlow} on each long piece. In the
+upper bound use \eqref{nupp} at a supporting slope
+of $\psi$ at the speed of the piece. By the
+quadratic bounds it has magnitude $O(L_i/h_i)$.
+The deterministic terms agree since
+$-p x+d q(p)=-d\psi(v+x/d)$ at such a slope.
+
+A violation of the next fit entails, between
+the meeting and a violation, moving displacement
+at least $L_{i+1} w_{i+1}/2$ in time at most
+$3t_{i+1}$. The moving error of the meeting station
+from $P$ is at most $w_N/100$. Either before or
+after the retained step there is thus a subpiece
+with displacement at least
+$R^{1-\beta_*}(L_i/h_i)t_{i+1}/5$, for $h_*$
+large. Change the supporting slope on just this
+subpiece by $\pm L_i/h_i$ with the appropriate
+sign. This improves the bound by at least
+$(R^{1-\beta_*}/5-C) R^{-3}L_i^2 h_i$ by
+\eqref{nquad}. The needed multiple $D_3$ in
+\eqref{nupp} is fixed before increasing $R$.
+The errors $C\epsilon L_i^2 h_i$ and the cost
+$O(\log h_i)$ for specifying all cut positions
+are absorbed in this saving. For sums upper bound
+the restricted aggregate by factoring at those
+positions and ordinary outside sums, and compare
+each with the unrestricted product using the same
+positions except for the extra splits in the
+upper estimate. This proves \eqref{ndiscard}.
+
+Consequently every such subfamily retains normalized
+score at least $-2h_N$ after all fits, since
+$\sum_{i<N}\exp(-c R^{-3}M^2 h_i)\le e^{-h_N}/4$
+with these choices. We use $M$ sufficiently large
+after $R$. All the tests can be applied simultaneously
+to any subfamily meeting in a given cell. No union
+over the subfamilies is needed.
+
+\subsection{What can be read from the exterior}
+
+At a tested success with $L_i<M R^{\beta_*}$ and
+no large representative record an ordinary comparison.
+This covers all successful decreases for which
+truncation would be strict and there is no large
+representative. In that allowance range the tests
+are required since $h_*$ is sufficiently large.
+Take the grid of possible replacement regions in
+Section~\ref{ngroups}. Use cuts at distances
+$.6 t_i$ about the grid center. Fix four stations
+at those cuts in the fitted pairs. There is a
+choice leaving normalized score at least
+$-2h_N-O(\log h_i)$, since their number is
+polynomial in $h_i$. They are disjoint on the
+first cut. The upper bound \eqref{nupp} at zero tilt
+gives \eqref{nanchors} with an absolute $C_0'$.
+Take $C_0'$ sufficiently large also for the use
+below, before $D_3$ and $\tau$ are chosen.
+
+For every indicated radius passing the replacement
+test define $B_E$ by requiring conditional probability
+at least $p'$ of the conclusions of
+Lemma~\ref{nforcelemma}. This event is defined
+for every box by integration over its internal
+pairs. It is necessary on passing radii, of total
+weight at least $1/2$. At fixed $i,L_i$ and radius
+the sum of its probabilities over all centers is
+bounded. Indeed, in a full product sample any two
+intervals $[a',e]$ giving \eqref{ndrop} must intersect
+by monotonicity of $D_s$. The time grid permits
+only boundedly many such times. At any one time
+the half-mass assertion and bounded spatial overlap
+allow only boundedly many centers. Integrate and
+divide by $p'$. The same bound holds averaged over
+the radii. In particular one can use it for a
+union estimate on the interior, multiplying the
+averaged upper bound by two, if the additional
+necessary events are internal for every passing
+radius.
+
+There is also a price measurable outside $E$.
+Define $H_q$ to be the sum of the maximum initial
+prefix of $q$ to the first cut within moving
+distance $3L_i w_i$ of the grid center and the
+maximum corresponding final suffix from the
+second cut within the same distance. All these
+quantities use only the exterior. Put
+$z_E=H_1-H_2$, with value zero if a maximum
+is not finite. On the comparison,
+\[
+                      |H_q-F_q|\le C L_i^2 h_i .
+\]
+Indeed the two maximizing stations can be joined
+by \eqref{nlow}, giving one inequality. For the
+other, the stations in \eqref{nanchors} give the
+individual lower bounds, since their disjoint
+prefix aggregate is bounded by the product without
+the restriction. Therefore $|z_E-z_0|\le C L_i^2h_i$.
+
+Finally after the successful decrease we have
+$L_{i+1}=M$. Use an interval of integer rows between
+$.5 t_{i+1}$ and $.3 t_{i+1}$ before the grid center
+and an inner window of radius $L_i w_i/10$.
+The finer fit lies within this window on that
+interval, including the rounding of the center.
+This uses the time spacing $t_i/(100R^3)$ and
+the spatial spacing $w_i/100$. Its end is before
+the meeting. It lies inside every $E$ for
+$R^{-3}\ll\tau$ and the spatial margin is at
+least $w_i$. The required upper estimate there
+follows at once from \eqref{nupp}. Thus the
+remaining issue is the presence of an ordinary
+comparison within boundedly many indices of $N$.
+
+\subsection{A single large value on many levels}
+
+We first give the disjointness estimate of M,
+Lemmas~53.5--53.6, in these conventions.
+Let $s_i'$ be the row nearest to time $t_i/3$
+before $P$. At $s_i'$ use the moving window of
+radius $D_4 w_i$ about $P$. For fixed $D_4,D_5$
+and any $p_0>0$ the following test has probability
+at most $p_0$ for $j-i=m'$ sufficiently large and
+fixed, and $h_j$ sufficiently large thereafter.
+For some two ordered stations in each of the two
+windows at $s_i',s_j'$, require that disjoint
+pairs between these stations have aggregate within
+$D_5 h_j$ of the sum of the two ordinary point scores.
+One may also impose a common spatial restriction
+to moving radius $D_6w_i$ on disjoint and ordinary
+paths for fixed sufficiently large $D_6$.
+
+Here is the proof. It suffices to use the two
+extremes at each time. Indeed in sums the disjoint
+fraction is $1-Z_{12}Z_{21}/(Z_{11}Z_{22})$ for
+the two by two partition matrix by first-meeting
+exchange. The fraction is nondecreasing on expanding
+either pair of stations by ordering. For maxima
+use this at integer multiples of the step scores,
+take log and divide by the multiple, then take
+the limit. This also works within the common
+tube. For the two extreme chords the ordinary
+scores are tight in units $h_i$ by the assumed
+convergence and the tube restriction loses at
+most one with arbitrarily high probability for
+$D_6$ large, by the upper estimate of
+Lemma~\ref{nbase}. Thus we need only prove the
+unrestricted assertion with $D_5+2$.
+
+Follow the fits from $i$ to $j$ using minimum
+allowance $M_0$ arbitrarily large with $D_4,D_5$
+fixed. Start at $M_0$ and treat even one large
+value as a failure. At scale $i$ the whole
+short experiment fits with loss negligible against
+$\exp(-(D_5+2)h_j)$ in normalized mass, except
+with probability tending to zero as $M_0$ increases,
+by the preceding tightness and diameter bounds.
+For the contraction use the terminal window as
+the specified meeting location for each path.
+At $i$ use the two full chords. At subsequent
+levels take the earlier cut $.9t_k$ before $P$
+and the terminal as second cut. The window
+discrepancy is at most $D_4w_j$, absorbed by
+$M_0\gg D_4$. Thus the same argument as
+\eqref{ndiscard} with no retained step gives
+a normalized score at least $-(D_5+3)h_j$
+after all these restrictions on the test event.
+
+At any tested index $k$ the probability of a
+failure for any allowance $M_0 R^{d\Delta}$,
+$d=0,1,\ldots$, is $o_{M_0}(1)$ uniformly.
+Sum the link bounds and the single-value bounds
+of Section~\ref{ngroups}. Include at allowance
+$M_0$ the conditional test for center time $t_k/2$
+before $P$ and moving position $P$. One can extend
+the array independently for these local tests.
+The number of steps above $M_0$ is at most a fixed
+multiple of the number of failures, since a failure
+adds two to the log allowance and a success above
+the minimum subtracts $\beta_*$ or returns to the
+minimum. Thus apart from probability $o_{M_0}(1)$
+at least half the indices are successful at $M_0$.
+For $i<k<j$ with these properties use the two cuts
+at time distance $.2t_k$ on either side of the
+indicated center. As in the exterior argument we
+obtain \eqref{nanchors}, now with a constant
+independent of $D_5$ since $M_0^2\ge D_5+3$.
+The expected number of these implied exterior
+events counted with the uniform radius weights
+is bounded independently of $j-i$. Indeed in a
+full sample at most one level can have \eqref{ndrop},
+since the intervals are disjoint in increasing time
+and $M_0^2h_k$ decreases. Choose $M_0$ large, then
+$m'$ large by Markov's inequality, proving the
+test. The final event for the test needs only the
+layers $[s_i',s_j')$, also in the local version.
+
+Now specify disjoint intervals $[a',b']$ of indices
+in $1,\ldots,N-1$, numbering $s$ and totaling $n$
+indices. Fix $q$ prescribed representatives with
+their full pair data, having disjoint supports.
+We use the following necessary conditions.
+\begin{enumerate}
+\item At the first and last index of each interval
+there is a good step with $L_i<M R^{\beta_*}$.
+Throughout the interval at most one prescribed
+representative is large in each tested box.
+\item Some normalized subfamily of score at least
+$-2h_N$ remains after the indicated fits and its
+paths are disjoint before a meeting in the final
+cell. The choices may differ between intervals.
+\end{enumerate}
+Given the prescribed data the probability of these
+conditions is bounded by
+\begin{equation}\label{nexp}
+                            C^{q+s}e^{-c n}.
+\end{equation}
+As in Section~\ref{ngroups}, the conditional assertion
+bounds the intersection with the required selection
+and large-value witnesses by events on unfixed sites.
+The estimate still applies using only the tested
+data and local disjointness tests. One can omit the
+first fixed number $I$ of possible disjointness test
+starts at cost a fixed factor.
+
+Indeed at any failure inside an interval there
+must be an additional large representative disjoint
+from the fixed supports, or a link failure.
+For the former, charge its group $j$. For each
+$j$ take the largest $1+j-i$ among possible
+charges to $j$ from intervals, allowing every
+allowance, and zero if none. Include local link
+charges except those omitted by \eqref{nfew}.
+Call the result $X_j$. It is enough to use all
+supports disjoint from the fixed supports in
+this definition, without the representative test.
+Then
+\[
+ \PP(X_j\ge r)\le C_R M^{-6}
+     \sum_{i\ \mathrm{in\ intervals},\ 1+j-i\ge r}
+                           R^{-2(j-i)} \quad(r\ge1)
+\]
+by summing over allowances and positions at level $i$
+in group $j$ and using \eqref{nthreshold}. The
+factor $(1+j-i)^{50}$ is absorbed by $R^{j-i}$
+with a constant. The variables are independent
+within each class modulo five. For small fixed
+$\theta>0$, summing the tails and using H\"older
+as in M, Lemma~53.6, gives
+$\E\exp(\theta\sum_j X_j)\le\exp(C_R M^{-6}n)$.
+For the innermost or seam charges the same tail
+estimate at $j=N$ suffices on its own. Each maximum
+bounds the number of indices charged to it. The
+omissions cost at most $Cq$ indices. It follows
+that apart from probability as in \eqref{nexp},
+the number of failures is less than $10^{-4}n$,
+using the trivial estimate if $q$ is a sufficiently
+large fraction of $n$.
+
+Consequently fewer than $n/100+2s$ indices in these
+intervals are failures or above allowance $M$,
+by the same decrease count as before. Use the
+local disjointness test with $D_4=2M$, $D_5=10$,
+$p_0=1/100$. For every two allowance-$M$ indices
+$i,j=i+m'$ in the same interval with $j\le N-1$,
+the test must hold. Indeed both paths fit the tube
+on this part by the restriction at $i$. Split by
+the four stations on its faces. Failure of the
+test would give a gain of at least $D_5h_j$ on
+replacing the disjoint aggregate on this interval
+by ordinary independent path choices. For sums,
+drop all remaining constraints on the exterior
+portions and sum over the four stations. Every
+ordinary pair is counted at most once, so the
+original normalized score would be at most
+$-D_5h_j$. This contradicts the assumed near
+score. This step uses only the first-meeting
+family, without the extra move of M.
+
+By averaging, some residue class of starts modulo
+$m'$ has at least $.9 n/m'-6s-I$ such blocks,
+among at most $n/m'+s$ candidates. Drop blocks
+containing prescribed data, at most $2q$. The
+rest use disjoint time layers and have probability
+at most $p_0$ each for a fixed list. Summing over
+the $m'$ classes and all subsets costs at most
+\[
+              m' 2^{n/m'+s}p_0^{.9 n/m'-6s-I-2q}.
+\]
+This proves \eqref{nexp}.
+
+\subsection{Summing the witnesses}
+
+We finish the count. The accounting is included to
+specify how the use of two neighboring pairs, the
+long innermost test, and the absence of outside
+times enter M, Section~54. Write
+$\lambda_i=\log_R(L_i/M)$. Start just after the
+last ordinary comparison, at index $p'+1$, or at
+index one if there was none ($p'=0$). There are
+$d=N-1-p'$ remaining steps. At the start $\lambda$
+is zero or two. If $p'\ge1$ all tested regions for
+these steps are inside every passing $E$ at $p'$.
+Indeed spatial radii are nonincreasing and the first
+is $D_0 M w_{p'}/R^2$. Likewise $R^{-3}<\tau/10$.
+Leave room also for the two-station supports.
+In \eqref{nexp} omit a fixed initial number of
+disjointness test starts for the larger radius
+$D_6$ to fit. Thus the preceding conditional
+estimates apply after fixing the exterior. Per
+parent grid box there are at most $C R^{5d}$
+possible final cells. This also holds for $p'=0$
+using $\Omega$. Use only the position restriction
+from $\Omega$ in that case.
+
+Every good step with $\lambda_i<\beta_*$ now has
+one large representative. Record it. For each
+representative so recorded use the interval
+from its first to its last such record. These
+intervals are disjoint. In fact a value large at
+$i$ and still in the spatial and time box at $k>i$
+with $\lambda_k<\beta_*$ is large there by
+\[
+                b_{ij}/b_{kj}\ge
+                  R^{k-i}(1+k-i)^{-10}>1
+                  \qquad(j\ge k).
+\]
+The boxes are nested, and only one representative
+is allowed at each such record. Between its two
+records no other specified representative is large
+in a tested box. To see this for a value used
+earlier, it would be large at the first record
+if still in the box. For a value used later it
+lies in the box at the last record and would
+be large there if already large at an intervening
+level. This reasoning uses the threshold comparison
+also when the \emph{earlier} allowance is large.
+
+Call the stretches outside the intervals gaps, allowing
+empty gaps. In gaps a success subtracts exactly
+$\beta_*$, a failure adds two. Specify at each
+failure either a link failure or two large
+representatives. By the preceding argument a
+representative used in a gap and in any other
+part must belong to a neighboring interval.
+A representative serving one interval can have
+additional uses in its left and right gaps.
+On the intervals we need only their end allowances
+in $\mathcal I_M$, their return to $M$ on exit,
+the threshold witnesses, and \eqref{nexp}.
+
+Let $s$ be the number of intervals, $n$ their total
+length, $g=d-n$, and $q$ the number of distinct
+specified representatives. After fixing all their
+pair data, use the geometric mean of \eqref{nexp}
+and \eqref{nlight} with twice the desired exponent.
+Thus we have a factor
+$C^{q+s}e^{-c n}$ and the indicated link
+probability bounds, omitting the charges as specified
+there. We use $\le2q$ fixed pairs. We then integrate
+over the prescribed pairs using the independent
+threshold bounds. Distinct supports are disjoint,
+and their types cost at most three choices each.
+
+Measure a cost $x$ in units of $R^{-x}$ as a
+probability upper bound. Write $\rho=4\Delta$.
+The following costs include summable reserves for
+the choices of indices. Fixed costs per representative
+may be absorbed since the tail is little-oh.
+Indeed at group $j$ in any test the thresholds tend
+uniformly to infinity with $h_*$ by
+$h_i\ge h_* R^{j-i}$. Use $\mu$ for a coefficient
+per representative which can be taken as small as
+desired by increasing $h_*$ last.
+
+\step{One gap}
+If a representative serves only a single gap,
+write $i,k$ for its first and last use, $j\ge k$
+for its group. Its position has at most
+$C L_k w_k t_j$ choices. Applying the threshold
+at $i,k$ and using $t_iw_i=h_i^5$ bounds its
+contribution by
+\begin{equation}\label{nind}
+  \mu(1+j-i)^{50}R^{-3(j-k)}
+            R^{-\max(X_{ik},X_{kk})},
+ \quad X_{ik}=5(k-i)+(10-5\delta)\lambda_i-\lambda_k .
+\end{equation}
+The $\max(M,L/R^2)$ instead of $L$ costs only a
+fixed factor. If $F[i,k)$ counts failed steps in
+that gap on $[i,k)$, then
+\[
+                (2+\beta_*)F[i,k)
+                     =\beta_*(k-i)+\lambda_k-\lambda_i .
+\]
+The cost in \eqref{nind} pays $7.7$ for each
+failed use and $8.5\lambda_i$, leaving
+$.01(k-i)+(j-k)$ for summation. The use at $k$
+costs just a fixed factor. To check this take
+$.63 X_{ik}+.37 X_{kk}$. This gives at least
+$3.15(k-i)+6.29\lambda_i+2.69\lambda_k$,
+whereas $7.7F[i,k)+8.5\lambda_i$ is at most
+$2.57(k-i)+5.94\lambda_i+2.57\lambda_k$.
+The excess pays the polynomial factor as well.
+
+For any distinguished use $v'\in[i,k]$ we can
+instead pay $8.5\lambda_{v'}$ and $7.7$ per
+use strictly after $v'$, with the same
+summation reserves. Indeed apply the same threshold
+also at $v'$ and take $.98$ times the preceding
+mixture starting at $v'$ plus $.02 X_{ik}$.
+The coefficient of $\lambda_k$ remains above
+$2.57$, that of $\lambda_{v'}$ above $5.94$
+before combining equal indices, and there is
+$.1(k-i)$ to spare. Constants in the threshold
+bound absorb all per-site factors.
+
+\step{A representative of an interval}
+For an interval $[a',b']$ let $i$ be the first
+use in the gap to its left or $a'$ if absent,
+and $r'$ the last use to its right or $b'$ if
+absent. Use \eqref{nind} at $i,a'$ and count positions
+at $r'$ instead of $a'$. This adds cost
+$5(r'-a')-\lambda_{r'}+\lambda_{a'}$, with
+$3(j-r')$ instead of $3(j-a')$ for the group.
+Thus the same payments are available in the
+left gap, also in the distinguished form.
+Use $j-r'$ for summation. Pay the part of the
+polynomial in $b'-a'$ by half of the exponential
+factor in $n$, and that in $r'-b'$ at cost
+$\rho(r'-b')$, up to fixed factors. This leaves
+$5(b'-a'+1)$ for the interval, up to a fixed
+factor, and if $r'>b'$ the right gap receives an extra cost of
+\begin{equation}\label{nextra}
+                   (5-\rho)(r'-b')-\lambda_{r'} .
+\end{equation}
+If $r'=b'$ then $\lambda_{r'}<1$.
+
+\step{All failures in a gap}
+A link charge can pay $15.4$ for every failure
+assigned to it, up to a fixed factor per prescribed
+representative. Indeed one charged group $j$
+receives at most $1+\max(j-i)$ charges. Use
+\eqref{nlight} with sufficiently large exponent
+and take $M$ large after it. Omitted charges are
+at most $Cq$ in number. For each group keep a
+reserve $1+\max(j-i)$ for summation.
+
+For a gap of length $l'$ with initial allowance
+exponent at most two, if no site from the preceding
+interval is used, the cost is at least
+\[
+                15.4 F\ge 5.12 l'-O(1)
+\]
+where $F$ counts its failures. This follows from
+the allowance identity and nonnegativity of the
+last exponent. Otherwise let $k$ in local numbering
+$1,\ldots,l'$ be the last use of the preceding
+interval's representative. Use \eqref{nextra} for
+$(5-\rho)k-\lambda_k$. For the other representative
+at $k$ take $.8$ of its distinguished payment with
+distinguished use $k$ and $.2$ of its ordinary
+payment. This is available also if it belongs to
+the next interval. After $k$ there is the full
+cost $15.4$ for each failure, hence at least
+$5.12(l'-k)-5.14(\lambda_k+2)$ by the allowance
+identity. The extra $6.8\lambda_k$ covers both
+allowance debits. Through $k$ there remains at
+least $1.54$ per failure from links or other sites,
+hence at least $.5 k-O(1)$. Altogether we have
+at least $5.1 l'-O(1)$ per gap.
+
+\step{Number of descriptions}
+For completeness, use only the first and last uses
+and the group of each representative, recording any
+distinguished use separately. For a representative
+confined to a gap, put its first use in one of two
+slots at each step of that gap. The lengths and
+groups sum with the reserves after \eqref{nind}.
+The possible additional uses by an interval
+representative in each adjacent gap require at most
+four endpoints and the group, whose sum costs a
+fixed factor by the reserve $j-r'$. This costs
+at most a polynomial of fixed degree per gap in
+its length plus one, including the choice of
+distinguished slot. For links keep only the
+earliest charge at each used group among the
+non-omitted ones. At each failure allow either
+no such record or a choice of $j\ge i$, summing
+the latter with the reserved $1+j-i$. Charges
+omitted under the conditioning need no record.
+Include all binary lists of failures and their
+kinds within gaps. We sum only descriptions
+admitting an assignment consistent with these
+records. No test in the upper probability bound
+requires the remaining uses to be specified.
+End allowances for intervals have boundedly many
+choices and every gap allowance follows from its
+list. All factors are therefore at most
+$C_{\rm abs}^{g}$ times fixed factors per gap,
+interval or representative. Here $C_{\rm abs}$
+is independent of $R$.
+
+After multiplication by $C R^{5d}$ for the
+candidate cells and summing the exterior events
+as above, the bound at fixed lengths is at most
+\[
+               C\nu_0^s e^{-c n/2}
+                           (C_{\rm abs}R^{-.1})^g .
+\]
+Here $q\ge s$, so all constants per interval,
+per gap beyond the first, or per representative
+are absorbed by choosing $\mu$ small, and $\nu_0$
+can be arbitrarily small. Choose $R$ first with
+$C_{\rm abs}R^{-.1}<1/4$. Sum over all lists of
+positive interval lengths alternating with
+nonnegative gap lengths. After multiplying by
+$e^{c' d}$ for sufficiently small fixed $c'>0$
+the two sums over a length are finite. Choose
+$\nu_0$ small after this choice so that the
+geometric sum over $s$ is finite as well. Thus
+the expected number of possible final cells
+for this last comparison index is at most
+$C e^{-c' d}$.
+
+\begin{proof}[Conclusion of Proposition~\ref{nloc}]
+Summing over $d$ gives a uniform bound on the
+expected number of final cells with any near
+family, counting only on $\Omega$. Take $N$
+maximal with $h_N\ge\max(u,h_*)$. There are
+$O((1+u)^5)$ stations per cell. If $N<1$ or
+no index qualifies, simply use the $O(T^2)$
+stations of the cones, at most $C(1+u)^6$
+in this case. This proves the first assertion.
+
+For the second take $N$ maximal with $h_N\ge10b$,
+with $b_0$ large. Except for expected count
+$C e^{-c' l'}$, there is an ordinary comparison
+within the last $l'$ indices before $N$ provided
+$N>l'+1$. Choose $l'$ large for the requested
+error then $c_1$ small. The exterior events
+and weights of Section~\ref{nbook} at these
+$l'$ levels have bounded total expected weight.
+Only finitely many centers in the extended cones
+are needed and all $h_i$ on this list are between
+$10b$ and $10R^{l'+1}b$. The interval, fits and
+exterior price established there give the assertion
+with fixed $C_1$ and, if necessary, smaller $c_1$.
+This proves both propositions and completes the
+proof of Theorem~\ref{nmain}.
+\end{proof}
+
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem[Planar growth project(2026a)]{M}
+M. \emph{Planar growth and the directed landscape}.
+Companion manuscript, \texttt{results/microscopic.tex},
+revision \texttt{7ef8020}, 2026.
+\bibitem[Planar growth project(2026b)]{C}
+C. \emph{Local tests for planar growth and the directed landscape}.
+Companion manuscript, \texttt{results/criterion.tex},
+revision \texttt{7ef8020}, 2026.
+\bibitem[Planar growth project(2026c)]{P}
+P. \emph{Directed growth with dependent edge rewards}.
+Companion manuscript, \texttt{results/pairs.tex},
+revision \texttt{0fa6739}, 2026.
+\bibitem[Planar growth project(2026d)]{L}
+L. \emph{Directed growth with unbounded losses on edges}.
+Companion manuscript, \texttt{results/losses.tex},
+revision \texttt{d36b309}, 2026.
+\bibitem[Biroli et al.(2007)]{BBP}
+G.~Biroli, J.-P.~Bouchaud and M.~Potters.
+Extreme value problems in random matrix theory and other disordered systems.
+\href{https://arxiv.org/abs/cond-mat/0702244v1}{arXiv:cond-mat/0702244v1}.
+\bibitem[Gueudr\'e et al.(2014)]{GLBR}
+T.~Gueudr\'e, P.~Le Doussal, J.-P.~Bouchaud and A.~Rosso.
+Revisiting directed polymers with heavy-tailed disorder.
+\href{https://arxiv.org/abs/1411.1242v1}{arXiv:1411.1242v1}.
+\bibitem[KPZ numerics group(2026)]{Num}
+KPZ numerics group. \emph{Where KPZ scaling fails for heavy-tailed
+i.i.d.\ weights}. Numerical project note,
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/f2aae22/work/numerics-busemann-brownian/kpz_threshold_numerics.md}{\texttt{kpz\_threshold\_numerics.md}},
+revision \texttt{f2aae22}, 7 December 2026.
+\bibitem[Planar growth project(2026e)]{Q}
+Q. \emph{Power tails for directed edge rewards}.
+Companion manuscript, \texttt{results/powers.tex},
+revision \texttt{9122641}, 2026.
+\bibitem[Zhang's group(2026)]{U}
+L.~Zhang's group. \emph{Random growth and the directed landscape}.
+Research draft, \texttt{unified/kpz-unified-proof.tex},
+revision \texttt{ae21069}, source labels
+\texttt{tails:flatbudget}, \texttt{tails:flatpass}.
+\bibitem[Yang's group(2026)]{Y}
+Z.~Yang's group. \emph{Planar last-passage percolation with
+general weights}. Research draft,
+\texttt{work/zongrui/General LPP update Dec 15 2pm.tex},
+revision \texttt{f2a85e7}.
+\end{thebibliography}
+
+\end{document}

@@ -132,6 +132,10 @@ negative part can have infinite mean. The fifth moment
 alone on gains is still open.
 
 \begin{remark}[Converse]
+For pairs, convergence at one interior
+speed forces $\E\max(0,\eta_0,\eta_1)^5<\infty$
+and $u^5\PP(D>u)\to0$, with $D$ as in
+\eqref{pairtail}, by \citet[Theorem~1]{Necessary}.
 Even for vertices (T) can be stronger than necessary. For example,
 let $\eta=-Y$ with $Y\ge0$ and
 $\PP(Y>u)=u^{-5}/\log u$ for $u\ge e$, with a continuous
@@ -153,3 +157,7 @@ weak tail condition. The necessity of the favorable fifth
 moment in \citet[Theorem 51.1]{M} uses in addition a sum
 over smaller rewards, controlled by varying two adjacent
 payments and tracking the effect on two passage values.
+For arbitrary pairs, \citet[Sections 1--2]{Necessary}
+insert an independent pair where the preferred start
+changes and sum gains over disjoint ranges of prices.
+This too uses rewards below the fluctuation scale.

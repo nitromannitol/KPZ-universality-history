@@ -150,6 +150,9 @@ Companion manuscript, \texttt{results/exchanges.tex}, 2026.
 \bibitem[Planar growth project(2026j)]{Powers}
 Planar growth project. \emph{Power tails for directed edge rewards}.
 Companion manuscript, \texttt{results/powers.tex}, 2026.
+\bibitem[Planar growth project(2026k)]{Necessary}
+Planar growth project. \emph{The fifth moment forced by a landscape limit}.
+Companion manuscript, \texttt{results/necessity.tex}, 2026.
 \bibitem[Wang project(2026)]{Wang}
 G.~Wang project, written by GPT-6.3 Astra.
 \emph{Gaussian approximation by a matrix of exchanges and a heat flow on reversible chains}.

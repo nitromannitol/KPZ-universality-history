@@ -292,8 +292,11 @@ For M the curvature and one-slab estimates are proved in that paper.
 The use of A Section 13 to restore costs requires only its elementary
 endpoint comparisons once M 39.1 and 40.2 are available.
 
-For unbounded directed rewards M 51.1 proves the finite fifth
-moment necessity, including for logarithmic sums. For example an
+For directed vertex rewards M 51.1 proves the finite fifth
+moment necessity, including for logarithmic sums. For edge pairs
+\citet[Theorem~1]{Necessary} gives the same converse by a
+single insertion, with no assumption on the dependence of
+the two rewards. For example an
 upper tail $u^{-5}(\log u)^{-\gamma}$, $0<\gamma\le1$, pays the
 weak fifth price but fails by integration of $5u^4$ against that
 tail. Our proof draws on \citet[Sections \texttt{sec:price} and
