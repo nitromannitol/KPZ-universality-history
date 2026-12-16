@@ -138,6 +138,148 @@ Fubini, which is enough for disintegration. This is a comparison of
 two endpoints, not an assumption on the sign of the spatial
 covariance.
 
+\begin{proposition}\label{prop:kgauss}
+\proved Use $K=\beta G$ at duration one for the quadratic
+bridge rule. In the white-time case \textup{(S,I,N,T)} hold
+at every real velocity. In the space-time convolution case
+the order and composition still hold and the one-factor tail
+test passes, but successive factors are dependent.
+In the white-time case even rows with arbitrarily large
+separation need not be independent. These statements allow
+smoothing functions of either sign with integral one.
+\end{proposition}
+\begin{proof}
+Composition and order were just verified. For clarity, the
+exchange argument can first be applied to two independent
+unconditioned Brownian motions started in increasing order,
+with the common drift. For crossed terminal intervals their
+first meeting occurs by the terminal time. Conditional on the
+paths up to that stopping time, the two future increments
+are exchangeable. Switching them gives the ordered terminal
+event with the restriction of a meeting. The exponential
+weight of the pair is unchanged by the sum identity above.
+Integrate over terminal intervals, then take their lengths to
+zero using the continuous version. This proves the inequality
+simultaneously by first using countably many rational intervals.
+Similarly the bridge conditioning formula gives composition
+at fixed endpoints. To use it simultaneously, truncate the
+intermediate integral and then use the Gaussian heat factors
+and the uniform unit-square estimates below to obtain locally
+uniform convergence of these integrals for each fixed pair
+of durations. Spatial translations preserve the law, and
+disjoint time intervals use disjoint noise in the white-time
+case.
+
+\step{Spatial locality and tails}
+For unit duration the bounds in Lemma~\ref{cellsp} give all
+moments of the supremum of $|\log Z|$ on unit squares of
+endpoints, uniformly in their locations. The same proof works
+for any fixed duration and for the Gaussian integral restricted
+to any deterministic set. In particular on the square of
+radius $2L_i$, with probability $1-O_a(h_i^{-a})$ for every
+$a$, we have $|\log Z|\le h_i/4$ uniformly, by the union
+bound over $O((1+L_i)^2)$ squares. For either aggregate in
+\eqref{kwindow} use the heat kernel integral over the line
+for an upper bound and over a unit interval near the fixed
+point for a lower bound. For \eqref{kpositive} the integral
+over the two endpoints costs at most an additional $O(\log h_i)$
+in log mass. This proves (T).
+
+For an interval of length at most $C R$, discard the noise
+outside its spatial enlargement by $R/3$. At fixed endpoints
+inside the interval the full and restricted bridge integrands
+agree unless the centered bridge deviates by more than $R/4$
+for large $R$. The probability of such a deviation is
+$O_a(R^{-a})$ for every $a$, by the Brownian maximal inequality
+applied to the representation as Brownian motion minus its
+linear interpolation. The $L^q$ difference of the two partition
+functions $Z$ at these endpoints has the same decay for each
+$q<\infty$, by the deterministic variance bound and integration
+over the bridge. For the logarithms use the inverse moments
+and H\"older. For uniformity, on each unit square the $L^q$
+norm of the oscillation to mesh $2^{-j}$ is bounded by
+$C_q 2^{-j(1-2/q)}$ for $q>2$ by summing the dyadic estimates
+of Lemma~\ref{cellsp}. Given $k$, take $2^j$ between
+$R^{4k+8}$ and twice that, then sum over the polynomial mesh
+and unit squares. This gives the error in (I) by Markov's
+inequality. To obtain independent full copies, retain the
+noise in the disjoint enlargements and fill each exterior
+independently.
+
+\step{The rate comparison}
+For duration $n$ the squared norm of $H_\pi$ is at most $C n$
+for $n\ge1$. In the second formula use the bounded time support
+and the triangle inequality at each noise time before integrating
+its square. The Gaussian moment bound, heat factor and Markov's
+inequality give a fixed linear upper bound in probability with
+failure tending to zero. The corresponding lower bound at each
+velocity follows from Jensen's inequality and the same variance
+estimate. For unit time the Jensen lower bound can be made
+arbitrarily large on any fixed compact set of endpoint pairs.
+Indeed, for a sufficiently large square $D$ the scalar product
+of $\mathbf E_{\rm br}H_\pi$ with $\ind_D$ is at least
+$\sigma/2$ simultaneously on that compact. This follows by
+the mass normalization, bounded $L^1$ norm for each path,
+compact support of the smoothing and the centered bridge tail.
+Split off the common Gaussian in the direction $\ind_D$.
+The remainder of the lower bound is continuous on the compact,
+by the same dyadic argument, and is independent of that
+Gaussian. Its infimum is bounded below with positive probability.
+This proves $b_1(v)=+\infty$ and verifies (N) for white time.
+
+\step{Detecting dependence}
+It suffices to compute the covariance of two normalized partition
+functions $Z$ on unit intervals. Write $H_1,H_2$ for the noise
+integrands of independent bridges at the prescribed endpoints.
+The covariance is
+\begin{equation}\label{gausscov}
+ \mathbf E_{\rm br}\left[
+   e^{\beta^2(\|H_1\|_2^2+\|H_2\|_2^2)/2}
+           (e^{\beta^2\langle H_1,H_2\rangle}-1)\right].
+\end{equation}
+For space-time convolution put
+\[
+ C(t,x)=\sigma^2\int\psi(u,z)\psi(u+t,z+x)\dd u\dd z.
+\]
+Take the first chord on $[-1,0]$ from $d-V$ to $d$, and
+the next on $[0,1]$ from zero to $V$. Fix $d$ above the
+spatial support radius of $C$. Write $B_1,B_2$ for the
+centered bridges, pinned at both ends of $[0,1]$.
+The cross term is
+\begin{equation*}
+ \int_{[0,1]^2} C\big(-r-s,d-V(r+s)+B_1(1-r)-B_2(s)\big)
+       \dd r\dd s\,.
+\end{equation*}
+Multiply by $V^2$ and change variables to $Vr,Vs$. By continuity
+at the pins the result converges almost surely and in every
+finite moment to
+\[
+ \int_0^\infty t C(0,d-t)\dd t
+  = d\int_\R C(0,x)\dd x
+  = d\sigma^2\int\left(\int\psi(u,z)\dd z\right)^2\dd u>0 .
+\]
+Indeed $C(0,\cdot)$ is even and the rescaled domain of a nonzero
+integrand lies in a triangle with side bounded by a constant plus
+the two bridge suprema. Similarly the self terms tend to zero,
+since off the time diagonal their covariance integrands tend to
+zero. All original norms are bounded deterministically. Thus
+$V^2$ times \eqref{gausscov} tends to $\beta^2$ times the
+displayed positive number. This proves dependence even for
+signed smoothing.
+
+For white time on one interval put
+$C_0(x)=\sigma^2\int\rho(z)\rho(z+x)\dd z$.
+Use a pair of chords whose initial difference $d$ is larger
+than the support radius of $C_0$ and whose final difference
+is $-V$. Now the cross term is
+\[
+ \int_0^1 C_0\big(d-(V+d)t+B_1(t)-B_2(t)\big)\dd t.
+\]
+Multiplying by $V+d$ and proceeding as before gives the
+positive limit $\int C_0=\sigma^2$. Both self terms are
+constant. This proves the assertion about rows.
+\end{proof}
+
 \subsection{Exactly what the Gaussian draft gives}
 
 \noindent\textbf{Conditional on \citet{SP}.}
