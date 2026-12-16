@@ -18,9 +18,10 @@ No independence of distant entire rows is imposed.
 
 \begin{proposition}\label{prop:rate}
 \proved The order in \textup{(S)} passes to every product.
-The conclusion on page one implies \textup{(N)}, even if we ask
-only for tight local oscillations with continuous limits and a
-one-point limit of unbounded upper support at the central point.
+With the convergence on page one, $f(v)$ exists and \textup{(N)}
+holds. It suffices to have tight local oscillations with
+continuous limits and a one-point limit of unbounded upper
+support at the central point.
 \end{proposition}
 
 \begin{proof}
@@ -49,31 +50,42 @@ for each large enough $m$. Fix one such $m$. Then $b_m(v)>b$,
 and $G_n/n\to b$ in probability proves (N).
 \end{proof}
 
-\noindent
-The product formulation was suggested by A.~Bou-Rabee.
-The spatial width of the test is the one proposed in the
-Astra adviser note of 15 December for products in a time window.
-Here we use just one time step. The distinction between entire
-rows and restrictions to intervals matters even for bounded marks.
+The formulation by products and the request for a fixed
+observation of their law are due to A.~Bou-Rabee. There is no
+dependence on the size of the experiment in the variable $X$.
 
 \subsection*{An exact test for the effect of endpoints}
 
-For $h_i=2^i$, $L_i=\lceil h_i^{2/3}\rceil$ write
+Since the two nonnegative terms in $X$ are independent, (T)
+is precisely
+\begin{equation}\label{ktests}
+    u^{9/2}\PP(E(K)>u)\longrightarrow0\,,\qquad
+                  \E[B(K)^{9/2}]<\infty\,.
+\end{equation}
+Indeed the clipped test asks that the positive part have finite
+fifth moment and that the negative part have vanishing weak
+fifth tail. For each lower bound restrict the subtracted term
+to a fixed bounded interval of positive probability. The other
+bounds follow by dropping that term. We get the same decision
+by using a single factor and independently choosing the positive
+term or the negative term with equal probabilities.
+
+Call the first test in \eqref{ktests} the weak test.
+We use scales only in the proof. Put $h_i=2^i$,
+$L_i=\max(1,\lfloor\sqrt{h_i}/8\rfloor)$ and
 \begin{align*}
  A_i^+(J,x)&=\bigoplus_{|y-x|\leq L_i} J(x,y)\,,
  &A_i^-(J,x)&=\bigoplus_{|y-x|\leq L_i} J(y,x)\,,\\
- M_i^K&=\sup_{|x|\leq L_i,\ \sigma=\pm}|A_i^\sigma(K,x)|\,,
- &V_i^K&=\sup_{|x|\leq L_i,\ \sigma=\pm} A_i^\sigma(K,x)\,.
+ M_i^K&=\sup_{|x|\leq L_i,\ \sigma=\pm}|A_i^\sigma(K,x)|\,.
 \end{align*}
-Set $|-\infty|=+\infty$. By geometric summation (T) is precisely
-\begin{equation}\label{ktests}
- \frac{h_i^5}{L_i}\PP(M_i^K>h_i)\longrightarrow0\,,\qquad
- \sum_i\frac{h_i^5}{L_i}\PP(V_i^K>h_i)<\infty\,.
+Use $|-\infty|=+\infty$. We prove that the weak test is
+equivalent to
+\begin{equation}\label{kwindow}
+       \frac{h_i^5}{L_i}\PP(M_i^K>h_i)\longrightarrow0\,.
 \end{equation}
-Indeed (T) tests the finite positive fifth moment together with
-$u^5\PP(|Y|>u)\to0$. Call the first test in \eqref{ktests} the
-weak test. The division by length counts one observation even
-if many starting points use the same transition.
+The division by length counts a large score once even when
+many starting points can use it. Unlike a fixed finite spatial
+patch, the variable on page one uses the kernel on the line.
 
 Use physical time $j$ and put $k=\lfloor(\log_2 n)/6\rfloor$.
 Call a station $(x,j)$ \emph{ordinary for the product} at size $n$
@@ -153,6 +165,65 @@ test in a copy yields a row above $-B-1$ in the original on
 the coupling event. Choose the error power larger than $2a+2$.
 This proves the claim.
 
+\step{A large row on a bounded interval}
+Suppose first that the weak test holds. On the event of
+suitable neighbors for \eqref{ktwo}, evaluate its upper
+comparison with $F(y)=-(y-x)^2$. At the right tail,
+$F(y)\leq -(y-z_+)^2$ and the corresponding inequality
+holds on the left. Thus, for either $J=K,K^\top$,
+\begin{equation}\label{paracomp}
+ A_i^+(J,x)-L_i^2\le R_J(x)
+ \le A_i^+(J,x)+B+\log3+\max(0,R_J(z_-),R_J(z_+))\,.
+\end{equation}
+The lower bound is by restriction. For all $|x|\le L_i$
+we have the required neighbors except with probability
+$O_a(L_i^{-a})$ for every $a$ by a fixed finite cover and
+the preceding step. If $E(K)\le h_i/4$ then
+$|R_J(z)|\le h_i/4+4L_i^2$ for $|z|\le 2L_i$. This proves
+\eqref{kwindow} by \eqref{paracomp}.
+
+\step{Recovering the parabola}
+Assume \eqref{kwindow}. We first justify a change of constants.
+For fixed $c,D>0$ and all large real $h$, except with probability
+$o(h^{-9/2})$,
+\begin{equation}\label{kbox}
+      \left|\bigoplus_{|y-x|\le D\sqrt h}J(x,y)\right|
+        \le ch\qquad(|x|\le D\sqrt h,\ J=K,K^\top).
+\end{equation}
+Take $i$ such that $\epsilon h/2<h_i\le\epsilon h$, with
+$\epsilon$ small depending on $c,D$. On $|x|\le3D\sqrt h$
+we may impose $|A_i^\pm|\le h_i$ and the two neighboring
+bounds used in \eqref{ktwo}, by finitely many translates
+and the preceding supply estimate. This gives the lower
+bound by inclusion. For the right tail $x+L_i<y\le x+D\sqrt h$
+use the right neighbor in \eqref{ktwo} to replace the row
+by the row through $z_+$ at cost at most $h_i+B$. The interval
+now lies to the right of $z_+$ and its far end is closer by
+at least $L_i/3$. Aggregate its first $L_i$ using the bound
+through $z_+$, and repeat for the remaining tail. The left
+tail is treated using left neighbors. In total the upper bound
+is at most
+\[
+       (4+6D\sqrt h/L_i)(h_i+B+\log3)\le ch
+\]
+for small enough fixed $\epsilon$ and large $h$. This proves
+\eqref{kbox}, also for log integrals by partitioning the ranges.
+
+For a fixed $D$, on $|x|\le D\sqrt h$ both $|R_J(x)|$ are at
+most $h$, except with probability $o(h^{-9/2})$. For the lower
+bound restrict to distance $\sqrt h/2$ using \eqref{kbox}
+at $c=1/4$ and finitely many shifts. For the upper use the
+central range of radius $\sqrt h$, then shells of radii
+$2^j\sqrt h$ to $2^{j+1}\sqrt h$, $j\ge0$. At height $4^j h$
+use \eqref{kbox} with radius twice its square root and $c=1/2$.
+Each shell then contributes at most $-4^j h/2$.
+The probabilities sum to $o(h^{-9/2})$, since the supremum
+of the normalized error at all heights above $h$ tends to zero.
+The log sum of the central term and these bounds is at most $h$
+for large $h$. Finally use the same shells in $|x|$, with
+$D=2$ and heights $4^j h$. The penalty $x^2$ absorbs all the
+outer bounds. This proves the weak test.
+
 \step{Necessity}
 Use $n=h_i^3$ and a fixed space-time rectangle with interior
 in the moving coordinates. Choose the common distant end later
@@ -182,7 +253,7 @@ time, with the same Lipschitz argument. The sum has mean
 $\mu_i=N_i\E Z$ and variance at most $\mu_i+o(1)$.
 Cauchy--Schwarz bounds its probability of being positive below
 by $\mu_i^2/(\mu_i^2+\mu_i+o(1))$ whenever $\mu_i>0$.
-Consequently $\mu_i\to0$. This proves the weak test.
+Consequently $\mu_i\to0$. This proves \eqref{kwindow}.
 
 \step{Sufficiency for the modulus}
 Fix $\epsilon>0$, set $i=\lfloor\log_2(\epsilon n^{1/3})\rfloor$
@@ -198,11 +269,11 @@ $[x+L/3,x+2L/3]$ there is an ordinary station at the time
 of $x$. Use a mesh of spacing $\lfloor L/40\rfloor$. Every
 such interval contains four consecutive mesh points. For
 each group of four use (I) on the two relevant layers with
-parameter $L/100$, since $L_k=O(n^{1/9})=o(L)$.
+parameter $L/100$, since $L_k=O(n^{1/12})=o(L)$.
 Failure at all four points costs at most
 \[
    \big(2\PP(M_k^K>h_k)\big)^4+O(n^{-4})
-          =o(n^{-4\cdot13/18})+O(n^{-4})\,.
+          =o(n^{-4\cdot3/4})+O(n^{-4})\,.
 \]
 Indeed the independent copies must fail with the smaller
 threshold $h_k$. There are $O(n^{5/3})$ groups to check.
@@ -214,7 +285,7 @@ layers at distances $2,4,6,8$ consists entirely of ordinary
 stations in $[x-9L,x+9L]$. Use all integer centers and radius
 $10L$ to cover arbitrary centers. Failure at one layer costs
 \[
- C(L/L_k)\PP(M_k^K>h_k)=o(Lh_k^{-5})=o(n^{-11/18})
+ C(L/L_k)\PP(M_k^K>h_k)=o(Lh_k^{-5})=o(n^{-2/3})
 \]
 by covering the interval and using both orientations.
 At the four candidate layers the pairs of factors are disjoint.
@@ -247,12 +318,3 @@ to zero. Interpolation uses only additional grid neighbors.
 The reverse implication is immediate.
 \end{proof}
 
-\begin{remark}
-The proof does not require the precise exponent $2/3$ for $L_i$.
-Any fixed exponent $\alpha\in(0,1)$ works. The two single
-failure bounds with $k$ unchanged become
-$o(n^{-(5-\alpha)/6})$ and $o(n^{-(5-2\alpha)/6})$.
-The fourth powers again suffice. This freedom applies to the
-weak test and modulus assertion. We do not infer from it any
-equivalence of the positive series at different widths.
-\end{remark}

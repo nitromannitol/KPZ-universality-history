@@ -5,12 +5,12 @@ Section~\ref{sec:guide} marks the proved applications, using the companion proof
 \par\noindent\textbf{Status.} No independent check. The viscous limit uses an unverified draft.\par}
 
 \begin{principal}[One kernel law, one velocity]\label{maintheorem}
-Fix an interior velocity $v$. Write $G_n=G_{0,n}(0,\lfloor nv\rfloor)$.
+Fix an interior velocity $v$.
 \begin{description}
 \item[(S)] $G_{s,t}=K_{s+1}\otimes\cdots\otimes K_t$ is a product of inverse Monge kernels.
 \item[(I)] The factors are independent copies of a stationary, spatially local kernel $K$.
-\item[(N)] For some $m\ge1$ and $a<b_m(v)$, $\PP\{G_n<na\}\to1$.
-\item[(T)] $\displaystyle\lim_{u\to\infty}\E\big[|Y\vee(-u)|^5\ind_{\{|Y|>u\}}\big]=0.$
+\item[(N)] The typical rate $f(v)$ is below the best attainable rate $s(v)$.
+\item[(T)] $\displaystyle\lim_{u\to\infty}\E\big[|X\vee(-u)|^5\ind_{\{|X|>u\}}\big]=0.$
 \end{description}
 Under \textup{(S,I)}, the proposed conclusion is that \textup{(N,T)} are
 necessary and sufficient for the following convergence. For some
@@ -33,24 +33,34 @@ For $x<x'$ and $y<y'$ require
 \end{equation*}
 Stationarity means joint shifts of both indices. Restrictions to
 well separated intervals admit independent approximations as specified
-below. Interior means $G_n/n$ stays tight in $\R$ at all nearby speeds.
+below. At an interior speed $G_n/n$ stays tight in $\R$ also at nearby
+speeds, where $G_n=G_{0,n}(0,\lfloor nv\rfloor)$.
 Missing entries must disappear on each scaled compact in the conclusion.
 
 \smallskip
 \noindent
-\textsc{Best attainable rate.}
+\textsc{Two rates.}
+Write $f(v)$ for the limit in probability of $G_n/n$.
 For $I_j=[j,j+1)$ in state space put
 \begin{equation*}
+ s(v)=\sup_{m\ge1} b_m(v),\qquad
  b_m(v)=\frac1m\min_{j=\lfloor mv\rfloor,\lceil mv\rceil}
-    \operatorname{ess\,sup}\inf_{x\in I_0,\ y\in I_j}G_{0,m}(x,y)\,.
+ \operatorname{ess\,sup}\inf_{x\in I_0,\,y\in I_j}G_{0,m}(x,y)\,.
 \end{equation*}
 
 \noindent
-\textsc{One observation of one factor.}
-Draw $i\ge1$ independently with probability proportional to $1/L$,
-where $h=2^i$, $L=\lceil h^{2/3}\rceil$. At every $|x|\le L$ take the
-row and column aggregates $\bigoplus_{|y-x|\le L}K(x,y)$ and
-$\bigoplus_{|y-x|\le L}K(y,x)$. Set $Y=h$ if some aggregate
-exceeds $h$, otherwise $Y=-h$ if some falls below $-h$, otherwise
-$Y=0$. This counts a large score once even if many starts can use it.
+\textsc{One local variable.}
+Apply a kernel to a parabola.
+Using $J=K$ and its transpose, put
+\begin{align*}
+  R_J(x)&=\bigoplus_y\{J(x,y)-(y-x)^2\}\,,\\
+  B(K)&=\left(\bigoplus_{x,y}\{K(x,y)-x^2-y^2\}\right)^+\!,
+ & E(K)&=\sup_{x,\,J=K,K^\top}\{|R_J(x)|-x^2\}\,.
+\end{align*}
+Use two independent factors and take
+$X=B(K_1)^{9/10}-E(K_2)^{9/10}$.
+Test (T) requires finite values almost surely.
+A gain $h$ can reach order $\sqrt h$ stations under a quadratic
+cost. The exponent accounts for this multiplicity,
+$5\cdot 9/10=5-1/2$. There is no scale draw.
 \clearpage

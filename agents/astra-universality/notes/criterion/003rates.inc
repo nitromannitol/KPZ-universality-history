@@ -42,7 +42,7 @@ For counting measure or maxima take $Z_n=0$.
 
 \begin{proof}
 \step{Finite scores in bounded intervals}
-The weak test and summability of $L_i h_i^{-5}$ show that on
+The bound \eqref{kwindow} and summability of $L_i h_i^{-5}$ show that on
 every fixed compact interval, eventually in $i$, \emph{all}
 the row and column aggregates with radius $L_i$ are in
 $[-h_i,h_i]$, almost surely. This holds simultaneously on
@@ -96,7 +96,7 @@ itself with no error.
 A trial in $b$ steps observes $b$ fresh factors in coordinates
 relative to its start. It chooses a random path of positions
 $X_1,\ldots,X_b$ starting from $X_0=0$ and a real score $U$.
-Use fresh auxiliary randomness. Require finite second moments
+Use fresh auxiliary randomness. Require finite fourth moments
 of $U$ and $J=\max_{0\leq j\leq b}|X_j|$. For maxima require
 $U\leq\sum_{j=1}^b K_j(X_{j-1},X_j)$. For log integrals the
 requirement on the conditional law $Q$ given the factors is
@@ -124,7 +124,7 @@ first index $i$ with $-h_i\le A_i^+(K,0)\le h_i$, allowing the
 first finite such index. Earn $-h_i-1$ with displacement at
 most $L_i$, by a selection or by normalizing the restricted row.
 The probability the chosen index exceeds $i$ is bounded by
-$\PP(M_i^K>h_i)=o(h_i^{-13/3})$. Thus even fourth moments are
+$\PP(M_i^K>h_i)=o(h_i^{-9/2})$. Thus even fourth moments are
 finite. For $b$ repetitions the second norms of total absolute
 score and maximal displacement are at most $C b$. There is
 also such a reverse trial. Below call these the default choices.
@@ -180,10 +180,10 @@ accumulated \emph{including} that block from each end is at least
 \]
 with probability tending to one.
 
-Take $i=\lfloor(4/5)\log_2 n\rfloor$ and $L=L_i\asymp n^{8/15}$.
+Take $i=\lfloor(4/5)\log_2 n\rfloor$ and $L=L_i\asymp n^{2/5}$.
 With probability tending to one each block of either path stays
-within $L/20$ of its own starting point by the second moment and
-$n/L^2\to0$. All positions stay in $[-C n,C n]$ for a fixed $C$
+within $L/20$ of its own starting point by the fourth moment and
+$n/L^4\to0$. All positions stay in $[-C n,C n]$ for a fixed $C$
 large enough. Also, simultaneously at all layers and positions
 there, the one-step row aggregates at radius $L$ are at most
 $h_i$ with probability tending to one by the weak test and

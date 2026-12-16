@@ -33,7 +33,12 @@ exceedance at threshold $h_i$ of probability $p_i$ in the coin
 experiment, the probability somewhere in the interval, using
 both orientations, is between $c\min(L_i p_i,1)$ and $C L_i p_i$.
 Use the more likely orientation on a fixed spaced sublattice
-for the lower bound. Apply \eqref{ktests} and dyadic summation.
+for the lower bound. For the positive bulk test
+the full aggregate on the square dominates the row aggregates
+in the middle half and is at most the largest row aggregate
+plus $\log(2L_i+1)$. The analogous bounds hold for columns.
+Apply \eqref{kwindow}, Lemma~\ref{lem:positivebulk} and dyadic
+summation.
 For the pair, the two aggregates are within $\log 2$ of the
 maxima of the two outgoing and two incoming rewards. The latter
 use an independently resampled coordinate at the unpaid end,
@@ -78,10 +83,12 @@ condition automatic under $\PP(\eta>u)=O(u^{-6})$.
 The two finite crossed row sums have the same total as the
 uncrossed sums. Restrictions to disjoint intervals are independent.
 Put $h=h_i$, $L=L_i$. Since a path can stay put, the positive
-test includes each $\eta_{j,t}$, $|j|\le L$. Independence gives
+test \eqref{kpositive} includes each $\eta_{j,t}$, $|j|\le L$. Independence gives
 the positive moment by the proof of \eqref{zbounded}. Conversely
-the largest row or column aggregate is at most
-$\log(2L+1)+\sum_{|j|\le2L}\eta_{j,t}^+$. For already finite
+both
+the bulk score in \eqref{kpositive} and each row or column
+aggregate in \eqref{kwindow} are at most
+$2\log(2L+1)+\sum_{|j|\le2L}\eta_{j,t}^+$. For already finite
 first moment the probability of exceeding $h$ is at most
 \begin{equation}\label{horbound}
         (4L+1)\PP(\eta>h/64)+O(h^{-10})\,.

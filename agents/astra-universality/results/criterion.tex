@@ -77,12 +77,12 @@ Section~\ref{sec:guide} marks the proved applications, using the companion proof
 \par\noindent\textbf{Status.} No independent check. The viscous limit uses an unverified draft.\par}
 
 \begin{principal}[One kernel law, one velocity]\label{maintheorem}
-Fix an interior velocity $v$. Write $G_n=G_{0,n}(0,\lfloor nv\rfloor)$.
+Fix an interior velocity $v$.
 \begin{description}
 \item[(S)] $G_{s,t}=K_{s+1}\otimes\cdots\otimes K_t$ is a product of inverse Monge kernels.
 \item[(I)] The factors are independent copies of a stationary, spatially local kernel $K$.
-\item[(N)] For some $m\ge1$ and $a<b_m(v)$, $\PP\{G_n<na\}\to1$.
-\item[(T)] $\displaystyle\lim_{u\to\infty}\E\big[|Y\vee(-u)|^5\ind_{\{|Y|>u\}}\big]=0.$
+\item[(N)] The typical rate $f(v)$ is below the best attainable rate $s(v)$.
+\item[(T)] $\displaystyle\lim_{u\to\infty}\E\big[|X\vee(-u)|^5\ind_{\{|X|>u\}}\big]=0.$
 \end{description}
 Under \textup{(S,I)}, the proposed conclusion is that \textup{(N,T)} are
 necessary and sufficient for the following convergence. For some
@@ -105,26 +105,36 @@ For $x<x'$ and $y<y'$ require
 \end{equation*}
 Stationarity means joint shifts of both indices. Restrictions to
 well separated intervals admit independent approximations as specified
-below. Interior means $G_n/n$ stays tight in $\R$ at all nearby speeds.
+below. At an interior speed $G_n/n$ stays tight in $\R$ also at nearby
+speeds, where $G_n=G_{0,n}(0,\lfloor nv\rfloor)$.
 Missing entries must disappear on each scaled compact in the conclusion.
 
 \smallskip
 \noindent
-\textsc{Best attainable rate.}
+\textsc{Two rates.}
+Write $f(v)$ for the limit in probability of $G_n/n$.
 For $I_j=[j,j+1)$ in state space put
 \begin{equation*}
+ s(v)=\sup_{m\ge1} b_m(v),\qquad
  b_m(v)=\frac1m\min_{j=\lfloor mv\rfloor,\lceil mv\rceil}
-    \operatorname{ess\,sup}\inf_{x\in I_0,\ y\in I_j}G_{0,m}(x,y)\,.
+ \operatorname{ess\,sup}\inf_{x\in I_0,\,y\in I_j}G_{0,m}(x,y)\,.
 \end{equation*}
 
 \noindent
-\textsc{One observation of one factor.}
-Draw $i\ge1$ independently with probability proportional to $1/L$,
-where $h=2^i$, $L=\lceil h^{2/3}\rceil$. At every $|x|\le L$ take the
-row and column aggregates $\bigoplus_{|y-x|\le L}K(x,y)$ and
-$\bigoplus_{|y-x|\le L}K(y,x)$. Set $Y=h$ if some aggregate
-exceeds $h$, otherwise $Y=-h$ if some falls below $-h$, otherwise
-$Y=0$. This counts a large score once even if many starts can use it.
+\textsc{One local variable.}
+Apply a kernel to a parabola.
+Using $J=K$ and its transpose, put
+\begin{align*}
+  R_J(x)&=\bigoplus_y\{J(x,y)-(y-x)^2\}\,,\\
+  B(K)&=\left(\bigoplus_{x,y}\{K(x,y)-x^2-y^2\}\right)^+\!,
+ & E(K)&=\sup_{x,\,J=K,K^\top}\{|R_J(x)|-x^2\}\,.
+\end{align*}
+Use two independent factors and take
+$X=B(K_1)^{9/10}-E(K_2)^{9/10}$.
+Test (T) requires finite values almost surely.
+A gain $h$ can reach order $\sqrt h$ stations under a quadratic
+cost. The exponent accounts for this multiplicity,
+$5\cdot 9/10=5-1/2$. There is no scale draw.
 \clearpage
 \section*{Products and the two tests}\label{sec:kernels}
 
@@ -146,9 +156,10 @@ No independence of distant entire rows is imposed.
 
 \begin{proposition}\label{prop:rate}
 \proved The order in \textup{(S)} passes to every product.
-The conclusion on page one implies \textup{(N)}, even if we ask
-only for tight local oscillations with continuous limits and a
-one-point limit of unbounded upper support at the central point.
+With the convergence on page one, $f(v)$ exists and \textup{(N)}
+holds. It suffices to have tight local oscillations with
+continuous limits and a one-point limit of unbounded upper
+support at the central point.
 \end{proposition}
 
 \begin{proof}
@@ -177,31 +188,42 @@ for each large enough $m$. Fix one such $m$. Then $b_m(v)>b$,
 and $G_n/n\to b$ in probability proves (N).
 \end{proof}
 
-\noindent
-The product formulation was suggested by A.~Bou-Rabee.
-The spatial width of the test is the one proposed in the
-Astra adviser note of 15 December for products in a time window.
-Here we use just one time step. The distinction between entire
-rows and restrictions to intervals matters even for bounded marks.
+The formulation by products and the request for a fixed
+observation of their law are due to A.~Bou-Rabee. There is no
+dependence on the size of the experiment in the variable $X$.
 
 \subsection*{An exact test for the effect of endpoints}
 
-For $h_i=2^i$, $L_i=\lceil h_i^{2/3}\rceil$ write
+Since the two nonnegative terms in $X$ are independent, (T)
+is precisely
+\begin{equation}\label{ktests}
+    u^{9/2}\PP(E(K)>u)\longrightarrow0\,,\qquad
+                  \E[B(K)^{9/2}]<\infty\,.
+\end{equation}
+Indeed the clipped test asks that the positive part have finite
+fifth moment and that the negative part have vanishing weak
+fifth tail. For each lower bound restrict the subtracted term
+to a fixed bounded interval of positive probability. The other
+bounds follow by dropping that term. We get the same decision
+by using a single factor and independently choosing the positive
+term or the negative term with equal probabilities.
+
+Call the first test in \eqref{ktests} the weak test.
+We use scales only in the proof. Put $h_i=2^i$,
+$L_i=\max(1,\lfloor\sqrt{h_i}/8\rfloor)$ and
 \begin{align*}
  A_i^+(J,x)&=\bigoplus_{|y-x|\leq L_i} J(x,y)\,,
  &A_i^-(J,x)&=\bigoplus_{|y-x|\leq L_i} J(y,x)\,,\\
- M_i^K&=\sup_{|x|\leq L_i,\ \sigma=\pm}|A_i^\sigma(K,x)|\,,
- &V_i^K&=\sup_{|x|\leq L_i,\ \sigma=\pm} A_i^\sigma(K,x)\,.
+ M_i^K&=\sup_{|x|\leq L_i,\ \sigma=\pm}|A_i^\sigma(K,x)|\,.
 \end{align*}
-Set $|-\infty|=+\infty$. By geometric summation (T) is precisely
-\begin{equation}\label{ktests}
- \frac{h_i^5}{L_i}\PP(M_i^K>h_i)\longrightarrow0\,,\qquad
- \sum_i\frac{h_i^5}{L_i}\PP(V_i^K>h_i)<\infty\,.
+Use $|-\infty|=+\infty$. We prove that the weak test is
+equivalent to
+\begin{equation}\label{kwindow}
+       \frac{h_i^5}{L_i}\PP(M_i^K>h_i)\longrightarrow0\,.
 \end{equation}
-Indeed (T) tests the finite positive fifth moment together with
-$u^5\PP(|Y|>u)\to0$. Call the first test in \eqref{ktests} the
-weak test. The division by length counts one observation even
-if many starting points use the same transition.
+The division by length counts a large score once even when
+many starting points can use it. Unlike a fixed finite spatial
+patch, the variable on page one uses the kernel on the line.
 
 Use physical time $j$ and put $k=\lfloor(\log_2 n)/6\rfloor$.
 Call a station $(x,j)$ \emph{ordinary for the product} at size $n$
@@ -281,6 +303,65 @@ test in a copy yields a row above $-B-1$ in the original on
 the coupling event. Choose the error power larger than $2a+2$.
 This proves the claim.
 
+\step{A large row on a bounded interval}
+Suppose first that the weak test holds. On the event of
+suitable neighbors for \eqref{ktwo}, evaluate its upper
+comparison with $F(y)=-(y-x)^2$. At the right tail,
+$F(y)\leq -(y-z_+)^2$ and the corresponding inequality
+holds on the left. Thus, for either $J=K,K^\top$,
+\begin{equation}\label{paracomp}
+ A_i^+(J,x)-L_i^2\le R_J(x)
+ \le A_i^+(J,x)+B+\log3+\max(0,R_J(z_-),R_J(z_+))\,.
+\end{equation}
+The lower bound is by restriction. For all $|x|\le L_i$
+we have the required neighbors except with probability
+$O_a(L_i^{-a})$ for every $a$ by a fixed finite cover and
+the preceding step. If $E(K)\le h_i/4$ then
+$|R_J(z)|\le h_i/4+4L_i^2$ for $|z|\le 2L_i$. This proves
+\eqref{kwindow} by \eqref{paracomp}.
+
+\step{Recovering the parabola}
+Assume \eqref{kwindow}. We first justify a change of constants.
+For fixed $c,D>0$ and all large real $h$, except with probability
+$o(h^{-9/2})$,
+\begin{equation}\label{kbox}
+      \left|\bigoplus_{|y-x|\le D\sqrt h}J(x,y)\right|
+        \le ch\qquad(|x|\le D\sqrt h,\ J=K,K^\top).
+\end{equation}
+Take $i$ such that $\epsilon h/2<h_i\le\epsilon h$, with
+$\epsilon$ small depending on $c,D$. On $|x|\le3D\sqrt h$
+we may impose $|A_i^\pm|\le h_i$ and the two neighboring
+bounds used in \eqref{ktwo}, by finitely many translates
+and the preceding supply estimate. This gives the lower
+bound by inclusion. For the right tail $x+L_i<y\le x+D\sqrt h$
+use the right neighbor in \eqref{ktwo} to replace the row
+by the row through $z_+$ at cost at most $h_i+B$. The interval
+now lies to the right of $z_+$ and its far end is closer by
+at least $L_i/3$. Aggregate its first $L_i$ using the bound
+through $z_+$, and repeat for the remaining tail. The left
+tail is treated using left neighbors. In total the upper bound
+is at most
+\[
+       (4+6D\sqrt h/L_i)(h_i+B+\log3)\le ch
+\]
+for small enough fixed $\epsilon$ and large $h$. This proves
+\eqref{kbox}, also for log integrals by partitioning the ranges.
+
+For a fixed $D$, on $|x|\le D\sqrt h$ both $|R_J(x)|$ are at
+most $h$, except with probability $o(h^{-9/2})$. For the lower
+bound restrict to distance $\sqrt h/2$ using \eqref{kbox}
+at $c=1/4$ and finitely many shifts. For the upper use the
+central range of radius $\sqrt h$, then shells of radii
+$2^j\sqrt h$ to $2^{j+1}\sqrt h$, $j\ge0$. At height $4^j h$
+use \eqref{kbox} with radius twice its square root and $c=1/2$.
+Each shell then contributes at most $-4^j h/2$.
+The probabilities sum to $o(h^{-9/2})$, since the supremum
+of the normalized error at all heights above $h$ tends to zero.
+The log sum of the central term and these bounds is at most $h$
+for large $h$. Finally use the same shells in $|x|$, with
+$D=2$ and heights $4^j h$. The penalty $x^2$ absorbs all the
+outer bounds. This proves the weak test.
+
 \step{Necessity}
 Use $n=h_i^3$ and a fixed space-time rectangle with interior
 in the moving coordinates. Choose the common distant end later
@@ -310,7 +391,7 @@ time, with the same Lipschitz argument. The sum has mean
 $\mu_i=N_i\E Z$ and variance at most $\mu_i+o(1)$.
 Cauchy--Schwarz bounds its probability of being positive below
 by $\mu_i^2/(\mu_i^2+\mu_i+o(1))$ whenever $\mu_i>0$.
-Consequently $\mu_i\to0$. This proves the weak test.
+Consequently $\mu_i\to0$. This proves \eqref{kwindow}.
 
 \step{Sufficiency for the modulus}
 Fix $\epsilon>0$, set $i=\lfloor\log_2(\epsilon n^{1/3})\rfloor$
@@ -326,11 +407,11 @@ $[x+L/3,x+2L/3]$ there is an ordinary station at the time
 of $x$. Use a mesh of spacing $\lfloor L/40\rfloor$. Every
 such interval contains four consecutive mesh points. For
 each group of four use (I) on the two relevant layers with
-parameter $L/100$, since $L_k=O(n^{1/9})=o(L)$.
+parameter $L/100$, since $L_k=O(n^{1/12})=o(L)$.
 Failure at all four points costs at most
 \[
    \big(2\PP(M_k^K>h_k)\big)^4+O(n^{-4})
-          =o(n^{-4\cdot13/18})+O(n^{-4})\,.
+          =o(n^{-4\cdot3/4})+O(n^{-4})\,.
 \]
 Indeed the independent copies must fail with the smaller
 threshold $h_k$. There are $O(n^{5/3})$ groups to check.
@@ -342,7 +423,7 @@ layers at distances $2,4,6,8$ consists entirely of ordinary
 stations in $[x-9L,x+9L]$. Use all integer centers and radius
 $10L$ to cover arbitrary centers. Failure at one layer costs
 \[
- C(L/L_k)\PP(M_k^K>h_k)=o(Lh_k^{-5})=o(n^{-11/18})
+ C(L/L_k)\PP(M_k^K>h_k)=o(Lh_k^{-5})=o(n^{-2/3})
 \]
 by covering the interval and using both orientations.
 At the four candidate layers the pairs of factors are disjoint.
@@ -375,14 +456,82 @@ to zero. Interpolation uses only additional grid neighbors.
 The reverse implication is immediate.
 \end{proof}
 
+
+\begin{lemma}\label{lem:positivebulk}
+\proved For a bounded interval $I$ put
+$\mathcal B(I)=\bigoplus_{x,y\in I}K(x,y)$.
+Under the structural and independence assumptions and the weak test,
+the positive moment in \eqref{ktests} is equivalent to
+\begin{equation}\label{kpositive}
+       \sum_{i\ge1} h_i^{9/2}
+           \PP\{\mathcal B([-L_i,L_i])>h_i\}<\infty\,.
+\end{equation}
+The decision is unchanged by multiplying either the radius or
+the threshold by any fixed positive number. Thus positive
+integral weights are tested after integrating over \emph{both}
+endpoints. The weak test still looks at every endpoint.
+\end{lemma}
+
+\begin{proof}
+A score above $h_i$ in the square raises $B(K)$ above $h_i/2$
+for large $i$, by the choice of $L_i$. For the reverse implication
+we give the change of constants. For fixed $D,c>0$ we claim
+summability with interval $[-D\sqrt{h_i},D\sqrt{h_i}]$ and
+threshold $ch_i$ if \eqref{kpositive} holds.
+
+For some $d,b>0$, $\PP(\mathcal B([-d,d])>-b)>0$.
+Indeed the weak test supplies an almost sure lower bound over
+the rows of a unit interval at some finite radius, by
+\eqref{kwindow} and summability. The proof of the supply estimate
+in Theorem~\ref{thm:kend}, now testing a whole square of fixed
+radius, gives the following. In an interval of length $l$,
+except with probability $O_a(l^{-a})$ for every $a$, the middle
+third contains an interval $J$ of radius $d$ with
+$\mathcal B(J)\ge-b-1$.
+
+Let $I_-,I_+$ denote the left and right two thirds of $I$.
+For transitions not counted on these two intervals both indices
+lie outside the middle third and on opposite sides of it.
+Uncross with a transition whose two indices lie in $J$, and
+aggregate over the four positions as in \eqref{jumpover}.
+Each of the two remaining contributions is at most
+$\mathcal B(I_-)+\mathcal B(I_+)+b+1$. Thus on the indicated event
+\[
+        F(I)\leq F(I_-)+F(I_+),\qquad
+        F(I)=\mathcal B(I)^++b+1+\log4\,.
+\]
+Take $m$ successive subdivisions with $m$ fixed. The required
+events fail with probability decreasing faster than every power
+of $h_i$. Each of the $2^m$ final intervals has radius
+$D(2/3)^m\sqrt{h_i}$. Cover each by a translate of
+$[-L_j,L_j]$ with $j$ the smallest sufficient index, allowing
+an extra unit in rounding. Then
+$h_j\le C D^2(2/3)^{2m}h_i$ for large $i$, with $|i-j|$ bounded
+in terms of $D,m$. Choose $m$ so large that $C D^2(8/9)^m<c/2$.
+Unless a final interval has score above $h_j$, summing its
+bound and the additive constants gives at most $ch_i$ for large
+$i$. This proves the claim by \eqref{kpositive} and stationarity.
+The argument also starts from any fixed positive choices of
+radius and threshold multipliers.
+
+Finally split the plane into a central square of radius
+$\sqrt{h_i}$ and the surrounding shells of radii
+$2^k\sqrt{h_i},2^{k+1}\sqrt{h_i}$ for $k\ge0$. Use the claim
+at $D=2$, $c=1/2$ and heights $4^k h_i$. The parabolic cost
+on a shell is at least $4^k h_i$, so the log integral or
+supremum over the plane is at most $h_i$ for large $i$ unless
+one of the indicated events occurs. In the sum weighted by
+$h_i^{9/2}$ the extra factors $4^{-9k/2}$ are summable.
+This proves the moment bound.
+\end{proof}
+
 \begin{remark}
-The proof does not require the precise exponent $2/3$ for $L_i$.
-Any fixed exponent $\alpha\in(0,1)$ works. The two single
-failure bounds with $k$ unchanged become
-$o(n^{-(5-\alpha)/6})$ and $o(n^{-(5-2\alpha)/6})$.
-The fourth powers again suffice. This freedom applies to the
-weak test and modulus assertion. We do not infer from it any
-equivalence of the positive series at different widths.
+The same proof with the population of starts in a unit interval
+shows why the exponent is $9/10$ in the variable $X$. At raw
+height $h$ there are order $\sqrt h$ possible origins in the
+quadratically confined window. In the finite-range situation
+\eqref{zbounded} below the normalization restores the ordinary
+fifth moment of one local gain.
 \end{remark}
 
 \subsection*{Which field estimates suffice for a product?}
@@ -415,7 +564,7 @@ and $D$ the variance rate, the units are
 The three estimates are restrictions on the field. A microscopic
 proof of the proposed criterion must still obtain them from
 \textup{(N,T)}. For the converse it must also obtain the positive
-series in \eqref{ktests}.
+moment in \eqref{ktests}.
 
 \begin{proof}
 \step{Necessity}
@@ -600,7 +749,7 @@ For counting measure or maxima take $Z_n=0$.
 
 \begin{proof}
 \step{Finite scores in bounded intervals}
-The weak test and summability of $L_i h_i^{-5}$ show that on
+The bound \eqref{kwindow} and summability of $L_i h_i^{-5}$ show that on
 every fixed compact interval, eventually in $i$, \emph{all}
 the row and column aggregates with radius $L_i$ are in
 $[-h_i,h_i]$, almost surely. This holds simultaneously on
@@ -654,7 +803,7 @@ itself with no error.
 A trial in $b$ steps observes $b$ fresh factors in coordinates
 relative to its start. It chooses a random path of positions
 $X_1,\ldots,X_b$ starting from $X_0=0$ and a real score $U$.
-Use fresh auxiliary randomness. Require finite second moments
+Use fresh auxiliary randomness. Require finite fourth moments
 of $U$ and $J=\max_{0\leq j\leq b}|X_j|$. For maxima require
 $U\leq\sum_{j=1}^b K_j(X_{j-1},X_j)$. For log integrals the
 requirement on the conditional law $Q$ given the factors is
@@ -682,7 +831,7 @@ first index $i$ with $-h_i\le A_i^+(K,0)\le h_i$, allowing the
 first finite such index. Earn $-h_i-1$ with displacement at
 most $L_i$, by a selection or by normalizing the restricted row.
 The probability the chosen index exceeds $i$ is bounded by
-$\PP(M_i^K>h_i)=o(h_i^{-13/3})$. Thus even fourth moments are
+$\PP(M_i^K>h_i)=o(h_i^{-9/2})$. Thus even fourth moments are
 finite. For $b$ repetitions the second norms of total absolute
 score and maximal displacement are at most $C b$. There is
 also such a reverse trial. Below call these the default choices.
@@ -738,10 +887,10 @@ accumulated \emph{including} that block from each end is at least
 \]
 with probability tending to one.
 
-Take $i=\lfloor(4/5)\log_2 n\rfloor$ and $L=L_i\asymp n^{8/15}$.
+Take $i=\lfloor(4/5)\log_2 n\rfloor$ and $L=L_i\asymp n^{2/5}$.
 With probability tending to one each block of either path stays
-within $L/20$ of its own starting point by the second moment and
-$n/L^2\to0$. All positions stay in $[-C n,C n]$ for a fixed $C$
+within $L/20$ of its own starting point by the fourth moment and
+$n/L^4\to0$. All positions stay in $[-C n,C n]$ for a fixed $C$
 large enough. Also, simultaneously at all layers and positions
 there, the one-step row aggregates at radius $L$ are at most
 $h_i$ with probability tending to one by the weak test and
@@ -972,7 +1121,12 @@ exceedance at threshold $h_i$ of probability $p_i$ in the coin
 experiment, the probability somewhere in the interval, using
 both orientations, is between $c\min(L_i p_i,1)$ and $C L_i p_i$.
 Use the more likely orientation on a fixed spaced sublattice
-for the lower bound. Apply \eqref{ktests} and dyadic summation.
+for the lower bound. For the positive bulk test
+the full aggregate on the square dominates the row aggregates
+in the middle half and is at most the largest row aggregate
+plus $\log(2L_i+1)$. The analogous bounds hold for columns.
+Apply \eqref{kwindow}, Lemma~\ref{lem:positivebulk} and dyadic
+summation.
 For the pair, the two aggregates are within $\log 2$ of the
 maxima of the two outgoing and two incoming rewards. The latter
 use an independently resampled coordinate at the unpaid end,
@@ -1017,10 +1171,12 @@ condition automatic under $\PP(\eta>u)=O(u^{-6})$.
 The two finite crossed row sums have the same total as the
 uncrossed sums. Restrictions to disjoint intervals are independent.
 Put $h=h_i$, $L=L_i$. Since a path can stay put, the positive
-test includes each $\eta_{j,t}$, $|j|\le L$. Independence gives
+test \eqref{kpositive} includes each $\eta_{j,t}$, $|j|\le L$. Independence gives
 the positive moment by the proof of \eqref{zbounded}. Conversely
-the largest row or column aggregate is at most
-$\log(2L+1)+\sum_{|j|\le2L}\eta_{j,t}^+$. For already finite
+both
+the bulk score in \eqref{kpositive} and each row or column
+aggregate in \eqref{kwindow} are at most
+$2\log(2L+1)+\sum_{|j|\le2L}\eta_{j,t}^+$. For already finite
 first moment the probability of exceeding $h$ is at most
 \begin{equation}\label{horbound}
         (4L+1)\PP(\eta>h/64)+O(h^{-10})\,.
@@ -1123,7 +1279,7 @@ from an interval to outside its enlargement by $R/3$ requires
 at least $\lfloor R/3\rfloor$ rings. A union bound over the
 starting stations gives the coupling in (I), by keeping these
 disjoint enlargements. Free scores are nonnegative by waiting.
-The same word bound with $k=\lfloor h_i\rfloor$ gives (T).
+The same word bound with $k=\lfloor h_i\rfloor$ gives \eqref{kwindow} and \eqref{kpositive}, hence (T).
 
 For $|v|<\lambda$ a route exists with probability tending to
 one by taking the first possible jumps in the required direction.

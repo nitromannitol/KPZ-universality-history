@@ -29,7 +29,7 @@ and $D$ the variance rate, the units are
 The three estimates are restrictions on the field. A microscopic
 proof of the proposed criterion must still obtain them from
 \textup{(N,T)}. For the converse it must also obtain the positive
-series in \eqref{ktests}.
+moment in \eqref{ktests}.
 
 \begin{proof}
 \step{Necessity}

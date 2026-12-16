@@ -30,7 +30,7 @@ from an interval to outside its enlargement by $R/3$ requires
 at least $\lfloor R/3\rfloor$ rings. A union bound over the
 starting stations gives the coupling in (I), by keeping these
 disjoint enlargements. Free scores are nonnegative by waiting.
-The same word bound with $k=\lfloor h_i\rfloor$ gives (T).
+The same word bound with $k=\lfloor h_i\rfloor$ gives \eqref{kwindow} and \eqref{kpositive}, hence (T).
 
 For $|v|<\lambda$ a route exists with probability tending to
 one by taking the first possible jumps in the required direction.
