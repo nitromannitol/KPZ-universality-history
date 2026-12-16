@@ -1,6 +1,10 @@
 % ===== preamble =====
 % Concise companion to kpz-unified-proof.tex (ae21069), 15 December 2026.
-% The section and result numbers are shared by the two editions.
+% Model theorem numbers are shared with the full edition.
+% The literature inputs for the landscape now enter in C16.
+% Direct identification on rational wedges replaces the exchange in T.
+% The one-point law is stated at the definition of the target. The paired
+% data and the integrated stationary identity appear with their uses.
 % Edits: one proof of the equilibrium implication for the two recursions,
 % one identification at a vertex tangent, a common calculation for the action,
 % and shared estimates for the planar metric and the tests on stationary rows.
@@ -132,9 +136,9 @@ Random growth and the directed landscape\par}
 \vspace{10pt}
 Two nearby tilts displace the maximizing path. The identity
 \eqref{e:twotilt} measures this displacement on one square.
-Its integral gives a comparison on profiles. A stationary input
-then fixes the time scale, and the exchange in Part T identifies
-the joint law of the field.
+Its integral compares profiles. A stationary input fixes the time
+scale. Once the law from each finite set of starting heights is
+known, the characterization of Dauvergne and Zhang gives the joint field.
 
 \smallskip
 \textbf{Where to start.}
@@ -159,7 +163,7 @@ L1, U & Vertex laws, directions and units & \pageref{vol:general-laws}\\
 1--28 & Vertex LPP, scales and local comparison & \pageref{sec:axis}\\
 29--32 & Shared variance estimate and vector tests & \pageref{sec:overlap}\\
 R, C, K & Stationary row, curvature and tightness & \pageref{part:one-layer}\\
-A, H, T, E & Reference field and joint identification & \pageref{part:adjoint}\\
+U & Identification at a vertex tangent and path limits & \pageref{main:finish}\\
 N1--N15 & Ties, saturation and the two-point law & \pageref{vol:bits}\\
 L2--L9 & Vertex laws, variance and disjoint paths & \pageref{vol:common-lpp}\\
 B1--B9 & Poisson action & \pageref{vol:burgers}\\
@@ -173,10 +177,9 @@ J3--J13 & Local proofs for Poisson action & \pageref{vol:jmic}\\
 \end{tabular*}}
 
 \vspace{12pt}
-{\small\color{muted}This research draft uses directed exponential LPP
-for the reference field (page~\pageref{main:definition}). For the
-Airy sheet definition and external inputs see
-page~\pageref{main:sources}.\par}
+{\small\color{muted}For the directed landscape and the normalization
+of exponential last passage see page~\pageref{main:definition}.
+The external inputs are listed on page~\pageref{main:sources}.\par}
 
 \clearpage
 \renewcommand{\runningtitle}{Results and proof order}
@@ -212,9 +215,9 @@ At each fixed label Theorem~\ref{strong:as} gives one Brownian path at all radii
 The representation \eqref{eq:areaabel} alone does not control cancellation
 or match two rows across a fresh slab. Theorem~\ref{thm:fieldbridge}
 separates these requirements. The pair test is \eqref{eq:paircondition}.
-Section~\ref{sec:recover} first identifies single inputs against a reference
-subsequence. Part T then gives joint identification without using
-Theorem U or assuming uniqueness of the reference.
+Section~\ref{sec:recover} identifies one input at a time.
+Section~\ref{sec:dz} applies the characterization of Dauvergne
+and Zhang to rational finite sets of starting heights.
 
 \textbf{Vertex estimates.}
 For (B), the secant bound in Section~\ref{sec:slabs} precedes shape
@@ -2278,7 +2281,7 @@ fixed finite list. Assume the path hypotheses of
 Proposition~\ref{prop:strip} or its spatial locality conclusion.
 \end{enumerate}
 Then the normalized field converges locally uniformly in distribution
-to the directed landscape with the exponential convention of Part A.
+to the directed landscape with the exponential convention on page~\pageref{main:definition}.
 \end{theorem}
 \begin{proof}
 Use Theorem~\ref{thm:cal} and its units in the quantitative
@@ -2481,7 +2484,7 @@ The same assertion holds for an initial function finite on a nonempty
 finite set and equal to $-\infty$ elsewhere.
 \end{theorem}
 
-\paragraph{The one-sided version used in Part T.}\phantomsection\label{common:oneside}
+\paragraph{The one-sided version for the four tests.}\phantomsection\label{common:oneside}
 If $Q$ has reflected transpose law and $P$ already satisfies
 \eqref{eq:calib} with unit current, the comparison of one-input laws
 requires from $P^\top$ only the preservation of zero-drift Brownian
@@ -2492,8 +2495,9 @@ never used as a short update in that calculation. The longer outer
 transpose in Proposition~\ref{prop:barrier} is used for its size and
 for the zero-drift comparison after a bounded deterministic change of
 input on an interval. These are exactly the stated properties.
-Thus under T1--T4 of Part T, comparison to an exponential reference
-does not require spatial reflection of the candidate transpose.
+Thus for T1--T4 in Section~\ref{sec:dz}, comparison to the
+directed landscape works even without reflected transpose symmetry
+of the candidate.
 
 
 If $u(t)=t^{1/3}$ and $\widehat K_t(x,y)+(x-y)^2$ has uniform two-sided
@@ -3240,16 +3244,139 @@ proves Theorem~\ref{thm:compare}. \hfill$\square$
 
 
 \section{From single-input laws to the full field}\label{sec:dz}
-Let $Q$ be any exponential reference limit from Part A.
-It satisfies T1--T4. Reversing a slab and reflecting space gives the
-reflected transpose law, since the endpoint correction is bounded
-by twice the largest weight in polynomial windows, negligible by
-the exponential tail. Thus Theorem~\ref{thm:compare} applies with
-$u(t)=t^{1/3}$, $\kappa=1$ and locality from T4 with $a=1,b_0=1/2$.
-For its time-normalized competitor $P$ use single spikes and
-reflected transpose. Each individual row and column has the
-corresponding law of $Q$. We first recover the box bounds needed
-in Part T before identifying the joint law.
+Write $Q_t f(y)=\sup_x\{f(x)+\cL(x,0;y,t)\}$ for the KPZ fixed point
+coupled by the standard directed landscape. To identify a second flow
+we compare the laws of $Q_t f$ for one $f$ at a time, then use
+\href{https://arxiv.org/pdf/2412.13032#page=5}{Dauvergne and Zhang,
+(6) and Theorem~1.3}. Only finite rational collections of starting heights
+are needed in the second step.
+
+\phantomsection\hypertarget{transitions}{}\label{part:transitions}
+\paragraph{Four tests for an already normalized field.}
+Let $B$ be two-sided Brownian motion of variance rate two pinned at zero.
+Let $M(s,x;t,y)$ be a continuous random field on $s<t$ in the topology of uniform convergence on compact sets. Write $K_h(x,y)=M(0,x;h,y)$ and $P_h f(y)=\sup_x\{f(x)+K_h(x,y)\}$. For $h>0$ define
+\[
+ k_h(x,y)=h^{-1/3}K_h(h^{2/3}x,h^{2/3}y).
+\]
+Suppose the following hold.
+
+
+\noindent\textcolor{deep}{\textbullet}\enspace \textbf{T1.} The law is invariant under common spatial translations and common time translations. The fields of the individual time intervals in every finite family with disjoint interiors are independent. For each fixed $s<u<t$, almost surely for every $x,y$,
+\[
+ M(s,x;t,y)=\sup_z\{M(s,x;u,z)+M(u,z;t,y)\}.
+\]
+
+\noindent\textcolor{deep}{\textbullet}\enspace \textbf{T2.} There are $c,C>0$ independent of $h>0$ and unit intervals $I,J$ such that
+\[
+ \mathbb P\left\{\sup_{x\in I,y\in J}|k_h(x,y)+(y-x)^2|>u\right\}\le C e^{-cu},\qquad u\ge1 .
+\]
+
+\noindent\textcolor{deep}{\textbullet}\enspace \textbf{T3.} For every fixed $h>0$ and $m\in\mathbb R$, with $B_m(x)=B(x)+mx$ independent of $M$,
+\[
+ P_h B_m-P_h B_m(0)\ \stackrel{\rm law}{=}\ B_m,\qquad
+ \mathbb E[P_h B_m(0)]=h m^2/4 .
+\]
+The transpose with kernel $K_h(y,x)$ also preserves the increments of $B$ in law. For this last assertion it suffices that $K_h(y,x)$ has the law of $K_h(-x,-y)$ jointly in $x,y$.
+
+\noindent\textcolor{deep}{\textbullet}\enspace \textbf{T4.} For $h>0$, $r\ge1$ and every finite $S\subset\mathbb R$ there is a coupling of $k_h$ with $C([-r/2,r/2])$-valued variables $k_x^r$, $x\in S$, such that $k_x^r$ has the law of $k_h(x+\cdot,x)$ on this interval and
+\[
+ \mathbb P\{k_x^r\ne k_h(x+\cdot,x)\text{ on }[-r/2,r/2]\}\le C e^{-cr}.
+\]
+Families indexed by $G_i\subset S$ are mutually independent whenever the neighborhoods $G_i+[-r,r]$ are pairwise disjoint. The constants are uniform in $h,r,S,x$. It suffices to have this coupling for $0<h\le1$.
+
+Then $M(s,x;t,y)$ has the law of $\cL(x,s;y,t)$ jointly in all
+variables. Conversely the landscape satisfies these four tests.
+No shear symmetry or uniqueness of geodesics is assumed for $M$.
+At fixed $h$, a union bound in T2 gives
+$|k_h(x,y)+(y-x)^2|\le C_h\log(2+|x|+|y|)$ with uniformly
+exponential tails for $C_h$. Thus linear growth of a continuous input
+is preserved. For inputs with a common linear bound, maximizers over
+compact target sets lie in a common random compact set by the trial
+at zero. Hence the evolution is continuous for local uniform
+convergence on each such class.
+
+\paragraph{Verification for the landscape.}
+Use \href{https://arxiv.org/pdf/1812.00309#page=53}{Dauvergne,
+Ortmann and Vir\'ag, Definition~10.1 and Lemma~10.2} for T1,
+reflected transposition, scaling and shear. Thus for T2 it suffices
+to treat duration one and both unit intervals centered at zero.
+Indeed a shear aligns their centers without changing the parabolically
+corrected field in law. Now apply their
+\href{https://arxiv.org/pdf/1812.00309#page=59}{Corollary~10.7}.
+
+\phantomsection\hypertarget{horizon}{}\label{part:horizon}
+For T3 use \href{https://arxiv.org/pdf/2203.13242#page=7}{Busani,
+Sepp\"al\"ainen and Sorensen, Theorem~2.1 and Definition~D.1}.
+Their stationary horizon with index $m/2$ gives the pinned output
+at drift $m$. Its zero-drift case, T1 and T2 give the mean
+$hm^2/4$ by the calibration in Section~\ref{sec:tilt}, since the
+unit parabola fixes $\kappa=1$. Reflected transposition gives the
+transpose assertion.
+
+For completeness, the same theorem with two indices $a/2<b/2$
+gives the paired statement. For independent Brownian motions $B_1,B_2$
+with variance rate two and drifts $a,b$, let
+\[
+ M_*(x)=\sup_{z\le x}(B_2(z)-B_1(z)),\qquad
+ R_1=B_1,\qquad R_2=B_1+M_*-M_*(0). \tag{H1}
+\]
+The positive drift difference makes $M_*$ finite and continuous.
+Then $R_2\law B_2$ and for a common independent landscape
+\[
+ (Q_tR_i-Q_tR_i(0))_{i=1,2}\law(R_1,R_2). \tag{H2}
+\]
+Also $K(x,y)=\cL(x,0;y,t)$ satisfies
+\[
+ K(x,y)+K(x',y')\ge K(x,y')+K(x',y)
+       \qquad (x\le x',\ y\le y'). \tag{H3}
+\]
+Exchange tails of crossing exponential paths and use the compact
+convergence below, first on a countable dense set.
+
+\paragraph{Spatial locality.}
+In the coordinates on page~\pageref{main:definition}, the exponential
+array converges locally uniformly in law off the time diagonal by
+\href{https://arxiv.org/pdf/2104.08210#page=123}{Dauvergne and Vir\'ag,
+Corollary~16.1 and Lemma~7.2}. We give the strip argument of
+Proposition~\ref{prop:strip} for the larger interval required in T4.
+
+In unit coordinates put the terminal site at $0$ and take $|x|\le r/2$.
+If a path from $(x,0)$ to $(0,1)$ reaches $|z|=3r/4$ at time $u$,
+prepend and append vertical connections of duration one.
+The resulting upper bound on its centered score, in the limiting
+coordinates, is
+\[
+ \cL(x,-1;z,u)+\cL(z,u;0,2)-\cL(x,-1;x,0)-\cL(0,1;0,2).
+\]
+Its parabolic part is at most
+$-(|z-x|+|z|)^2/3\le-r^2/3$, whereas the direct parabola
+is $-x^2\ge-r^2/4$. By Corollary~10.7 above all five errors are
+at most $r^2/100$ simultaneously except with probability $Ce^{-cr^2}$
+for large $r$, since the durations lie in $[1,2]$ and the logarithmic
+factor is $O(\log^2(2+r))$. The strict gap transfers by compact
+convergence for each fixed $r$, including the vanishing overshoot
+of a lattice exit and the neighbors used for interpolation.
+At each center retain the original exponential weights within
+radius $r$ and resample the rest independently for each center. Apply the estimate to both arrays.
+On success the whole section agrees, since the confined scores
+are identical. Pass to a joint subsequential limit for the finite
+set of centers. Agreement on a compact interval is closed and
+independence for disjoint groups passes to the limit. This proves
+T4 with a bound per center, uniformly by translation and scaling.
+
+\paragraph{One input.}
+We now compare either a field satisfying T1--T4 or a field as in
+Theorem~\ref{thm:compare} after its time change. In the first case
+T1 gives independent restrictions to disjoint time intervals by
+subdividing at the finitely many requested cuts, using composition
+and then continuity. T2 supplies the box estimates with $u(h)=h^{1/3}$,
+$\nu=2$ and $b=1/2$. T3 and T4 allow the one-sided comparison
+on page~\pageref{common:oneside}. In both cases the conclusion of
+Section~\ref{sec:recover} gives the law of $Q_h f$ for each
+continuous sublinear $f$ and each finite collection of spikes.
+In particular rows agree with those of the landscape, and for
+a flow with reflected transpose the same holds for columns.
+This also yields the following box estimate.
 
 \begin{lemma}[Parabolic bounds from sections]\label{lem:sections}
 Suppose a continuous flow has stationary time increments and satisfies
@@ -3301,28 +3428,44 @@ Here $\mathcal L$ uses the exponential definition on
 page~\pageref{main:definition}.
 \end{proposition}
 \begin{proof}
-After time change, T1 follows by assumption, T2 by the preceding
-lemma, and T3 by \eqref{eq:calib} and reflected transpose.
-Enter the argument of Part T at \S5.3 on
-page~\pageref{joint:exchange}, using Theorem~\ref{thm:compare} in
-place of \S5.2 there. We justify precisely the hypotheses of this
-use. The estimates (T12) for confinement use the parabolic bounds.
-The one-profile comparison (T13) for the outer transpose uses these
-bounds and preservation of zero-drift Brownian increments.
-The two-slope inputs and the ordering inequality (H3) concern
-the exponential reference only, as proved in Part H.
-For a replacement on the marked cells, the input is fixed conditional
-on the outer data, continuous and constant on the two tails.
-The single-input equality in Theorem~\ref{thm:compare} therefore
-applies. Its proof on sublinear functions also supplies the weighted
-continuity and support needed in \S5.6.
-The independent short intervals used in that exchange come from T1.
-No use of the stronger locality T4 of the candidate occurs after
-\S5.2. Thus the exchange proved there identifies all finite lists on
-one interval. Sorting any finite list of times, using independence on
-consecutive slabs and applying composition gives the full law.
-This argument applies also to two exponential reference subsequences,
-so it does not presume uniqueness of the reference to identify it.
+\phantomsection\label{joint:exchange}
+Write $D_{s,t}=K_{s/\kappa,t/\kappa}$, or $D_{s,t}=M(s,\cdot\,;t,\cdot)$
+in the four-test characterization. For rational $s<t$ take $f$
+finite and rational on a nonempty finite subset $I_f$ of $\mathbb Q$ and
+$-\infty$ elsewhere. Set
+\[
+ \mathsf K_{s,t}f(y)=\max_{x\in I_f}\{f(x)+D_{s,t}(x,y)\},
+ \qquad \mathsf K_{s,s}f=f .
+\]
+These are the narrow-wedge combinations of Dauvergne and Zhang.
+For each $f$ the whole output profile has law $Q_{t-s}f$ by the
+one-input result. It therefore lies in their state space $\mathrm{UC}_0$,
+since finitely many landscape rows have parabolic decay by T2. The operators on disjoint intervals are independent,
+and adding a rational constant to the input adds it to the output.
+For rational $s<r<t$, if $g\le\mathsf K_{s,r}f$, the reverse
+triangle inequality gives
+\[
+ g(z)+D_{r,t}(z,y)\le
+ \max_{x\in I_f}\{f(x)+D_{s,r}(x,z)+D_{r,t}(z,y)\}
+ \le \mathsf K_{s,t}f(y)
+ \qquad(z\in I_g).
+\]
+Maximize over $z$. The case $s=r$ follows by monotonicity.
+These tests hold simultaneously by countability, first at rational
+$y$ and then by continuity.
+
+Thus \href{https://arxiv.org/pdf/2412.13032#page=5}{Dauvergne and
+Zhang, Theorem~1.3} realizes all these outputs on one directed
+landscape. Single spikes recover the joint law of every rational
+entry. This step also works for an array given only at rational
+points with independent increments and the reverse triangle
+inequality, provided each finite-spike output has the stated law
+there. Indeed each rational row then extends continuously almost
+surely, and the extension is measurable from that row, preserving
+independence. Finite maxima of the extensions have the required law
+by their rational evaluations. For the continuous fields here,
+density gives the entire law. Undoing the time change proves the
+proposition.
 \end{proof}
 
 \section{One spatial localization argument for four models}\label{sec:strip}
@@ -4652,20 +4795,69 @@ The statement is for one direction at a time. Replacing $\omega$ by $a+c\omega$,
 \medskip
 \phantomsection\label{main:definition}
 \textbf{Definition of the target.}
-We use the exponential construction of the standard directed landscape.
-In (U1) take independent rate-one exponential weights, $v=1/2$,
-$d=0$, $b=2$, $\beta=1$, $\alpha=2$. Write $\mathcal L(x,s;y,t)$ for
-the limit in law of this reference array. Existence and uniqueness
-are assertions to be proved here. Equivalently it is the unique
-continuous field law with the following four properties, detailed
-in Part T. It has stationary independent time increments with
-max-plus composition, exponential tails about the normalized parabola
-on unit boxes, tilted Brownian equilibria with the specified mean
-growth and a zero-drift transpose equilibrium, and the stated local
-independent couplings. Both definitions are independent of (B).
-The comparison on page~\pageref{main:dictionary} with the original Airy
-sheet definition uses a theorem of Dauvergne and Vir\'ag. Neither lattice limit proof
-uses that comparison.
+\phantomsection\label{main:dictionary}
+We use the standard directed landscape of
+\href{https://arxiv.org/pdf/1812.00309#page=53}{Dauvergne, Ortmann
+and Vir\'ag, Definition~10.1 and Theorem~10.9}. Equivalently it is the unique
+continuous field law satisfying T1--T4 of Section~\ref{sec:dz},
+or the limit of (U1) for rate-one exponential weights with
+$v=1/2$, $d=0$, $b=2$, $\beta=1$, $\alpha=2$.
+Indeed the vertex $(i,l-i)$ has rotated coordinates
+$(2i-l,l)=(2N^{2/3}x,Nt)$, so the distance in
+\href{https://arxiv.org/pdf/2104.08210#page=123}{Dauvergne and
+Vir\'ag, Corollary~16.1} is
+\[
+ \frac{L}{2N^{1/3}}-N^{2/3}(t-s)
+       =\frac{L-2N(t-s)}{2N^{1/3}}.
+\]
+Their graph convergence gives compact convergence on $s<t$ by
+\href{https://arxiv.org/pdf/2104.08210#page=55}{Lemma~7.2}
+and continuity of the limit. On any compact set the change of
+endpoint convention costs at most twice the largest of polynomially
+many exponential weights, hence $O_{\mathbb P}(\log N)$ before
+scaling. Rounding and interpolation preserve the limit by uniform
+continuity on slightly larger compact sets.
+
+\phantomsection\hypertarget{edge}{}\label{part:edge}
+\paragraph{One-point law.}
+Put
+\[
+ \operatorname{Ai}(s)=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}
+                   e^{u^3/3-su}\,\dd u,\qquad
+ K_{\rm Ai}(x,y)=\int_0^\infty\operatorname{Ai}(x+z)
+                           \operatorname{Ai}(y+z)\,\dd z .
+\]
+The GUE Tracy--Widom distribution function is the Fredholm series
+\[
+ F_2(s)=\sum_{j\ge0}\frac{(-1)^j}{j!}
+       \int_{(s,\infty)^j}\det[K_{\rm Ai}(x_a,x_b)]_{a,b=1}^j
+                      \,\dd x_1\cdots\dd x_j .
+ \tag{E1}
+\]
+The empty term is one. The contour gives $|\operatorname{Ai}(s)|\le
+C e^{-s}$. The Gram determinant bound thus gives absolute convergence
+locally uniformly in $s$ and continuity.
+Let $G_n$ be the passage value across an $n$ by $n$ rate-one
+exponential square including both endpoints. By
+\href{https://arxiv.org/pdf/math/9903134#page=9}{Johansson,
+Proposition~1.4 and Theorem~1.6}, $G_n$ has the law of the
+largest of $n$ nonnegative coordinates
+whose joint density is proportional to
+\[
+ \prod_{i<j}(x_i-x_j)^2\prod_{i=1}^n e^{-x_i}.
+ \tag{E2}
+\]
+Moreover $(G_n-4n)/(2^{4/3}n^{1/3})$ converges in law to $F_2$
+by Johansson, (1.22) at $\gamma=1$, with (1.7), (1.8) and
+(3.17) for the kernel. For $N=2n$ this is the height unit above.
+The translated square takes $2n-2$ steps, changing the centering
+by four and the endpoint convention by one exponential weight.
+Thus $\cL(0,0;0,1)$ has distribution function $F_2$.
+In particular $0<F_2(s)<1$ at every finite $s$ by the Painlev\'e II
+formula in Johansson, (1.9), since the squared solution
+is integrable with linear weight at $+\infty$ and has a nonzero
+Airy tail. T2 gives moments of all orders. For uniform integrability and
+the integrated stationary identity see page~\pageref{part:adjoint}.
 
 \textbf{The lattice comparison.}
 In the reversed array $H_i(l)=B(-(i,l-i),0)$ has past-measurable
@@ -4700,12 +4892,12 @@ to undirected first passage.
 
 \textbf{The limiting kernel.}
 At width $T^{2/3}$ and cost $T^{1/3}$ Part K supplies the tests
-of Part T. In particular a shift $m\alpha/(\beta N^{1/3})$
+of Section~\ref{sec:dz}. In particular a shift $m\alpha/(\beta N^{1/3})$
 of $d$ gives drift $m$ and growth rate $m^2/4$.
 The integrated error $o(h)$ in Sections~\ref{sec:local}--\ref{sec:recover}
 sums to zero over steps of duration $h$. This identifies one input.
-The paired equilibria of Part H give the joint laws in Part T.
-Part E computes the one-point law. See page~\pageref{main:finish}.
+The characterization in Section~\ref{sec:dz} gives the joint law.
+For the conclusion and path convergence see page~\pageref{main:finish}.
 
 % ===== examples =====
 \clearpage\phantomsection\label{laws:examples}
@@ -4806,7 +4998,7 @@ Uniformly in $n\geq1$ the arrival score from $(0,0)$ to $(n,n)$ equals
 $2n$ with probability at least $1/2$. An affine centering along this
 diagonal either leaves an atom after scaling or violates tightness.
 More generally an atom of this size under any deterministic centering
-and scaling rules out convergence to the continuous marginal of Part E.
+and scaling rules out convergence to the continuous marginal in (E1).
 Indeed in a tight sequence its locations stay bounded, so pass to a
 subsequence and apply the closed-set bound on shrinking neighborhoods
 of their limit.
@@ -9823,1040 +10015,6 @@ Finally, $\mathcal D f(y)\geq K_h(y,y)$ gives its lower tail. For its upper tail
 
 This proves Theorem K. $\square$
 
-% ===== exponential =====
-\module{adjoint}{A}{Exponential reference}{Construction of the exponential reference}
-
-We need a second family of kernels to which the comparison in Part T applies.
-We construct it from finite exponential arrays. Uniqueness of the limit will
-follow from that comparison. No integrable asymptotic formula is needed.
-
-\textbf{Theorem A.}
-Use the same grid, weights on arrival and interpolation as in Part K, but with
-independent exponential weights of rate one and parameters
-\[
- v=1/2,\qquad d=0,\qquad b=2,\qquad \beta=1,\qquad\alpha=2.
-\]
-The rescaled fields are tight in $C_{\rm loc}(\mathcal D)$.
-Every subsequential limit $M$ satisfies T1--T4 of Part T, with the error
-$Ce^{-cr}$ in T4. The finite lattice bound (A10) below gives uniform
-integrability of all powers of the centered, rescaled scores for deterministic pairs
-in a fixed compact subset of $\mathcal D$.
-
-Write $Q_t f(y)=\sup_x\{f(x)+M(0,x;t,y)\}$ and
-$\mu=\int_\R\operatorname{Law}(B+c)\,\dd c$, with $B$ two-sided Brownian
-motion of variance rate two pinned at zero and independent of $M$.
-We apply $Q_t$ to continuous inputs of at most linear growth.
-On this domain the supremum is finite and the output is continuous
-by T2 as explained in Section 4. This includes $\mu$-almost every input.
-For each $t>0$ and nonnegative measurable tests on $C(\R)$,
-\[
- \int F(f)\E G(Q_t f)\,\mu(\dd f)
- =\int G(f)\E F(-Q_t(-f))\,\mu(\dd f).
- \tag{A1}
-\]
-Only the reference kernels will use this identity.
-
-\subhead{1. Stationary walks and a finite rectangle}
-
-In this part $L$ denotes the exponential last-passage value. Write $K^d$ and
-$R^d$ for the kernel and individual path scores with the affine term
-$d\,\Delta i+b(d)\,\Delta l$ subtracted as in Part K. To specify the plane,
-take $0<p<1$ and put
-\[
- d=\frac1p-\frac1{1-p},\qquad b(d)=\frac1{1-p},\qquad
- v(d)=\frac{p^2}{p^2+(1-p)^2}.
- \tag{A2}
-\]
-These formulas give all $d\in\R$, $b'(d)=-v(d)$, $b''>0$ and
-$b''(0)=1/4$. The tangent of $f(v)=1+2\sqrt{v(1-v)}$ at $v(d)$ is
-$d\,v+b(d)$ as a function of $v$. We use this algebra without assuming
-a shape theorem. Constants below are uniform for $d$ in compact intervals.
-
-Start on any deterministic layer with a walk pinned at one station.
-Its independent increments $X_i=h_i-h_{i-1}$ have law $E/p-F/(1-p)$
-for independent rate-one exponentials $E,F$. Use fresh weights
-$\omega_i$ at the next layer and update $k_i=\max(h_{i-1},h_i)+\omega_i$.
-Then
-\[
- (A_i,C_i)=(k_i-h_{i-1},k_i-h_i)=(\omega_i+X_i^+,\omega_i+X_i^-)
-\]
-are independent pairs of independent exponentials of rates $p,1-p$,
-where $x^-=\max(0,-x)$. Indeed the minimum and difference of two
-independent exponentials of these rates are independent and the minimum
-has rate one, by factoring their density on either order. Regrouping to
-$(A_{i+1},C_i)$ gives the new walk increments $A_{i+1}-C_i$.
-Denote the evolving field by $H^d$ and its centered version by
-$Z^d(i,l)=H^d_i(l)-di-b(d)l$. Height differences from an arbitrary cut
-forward have the same law as from a fresh pinned walk, since the increments
-at the cut are independent of later layers. For several labels use the same
-$E,F$ at each input increment and the same subsequent array. The increments
-are increasing in $d$ on every layer since the new increment is
-$\omega_{i+1}-\omega_i+X_{i+1}^+-X_i^-$.
-
-From a fixed root the horizontal and vertical increments on its two positive
-axes are mutually independent of rates $p,1-p$ and independent of the
-strictly interior weights. To check this translate the root to $(0,0)$.
-At layer $l\ge1$ select $A_l,C_0$. Besides the independent pair property
-at layer one, the induction uses just $A_i$ for $i\le0$ or $i\ge l+1$ and
-$C_i$ for $i<0$ or $i\ge l$ to make the next inputs $X_i$ for $i\le0$
-or $i\ge l+1$. Thus the new exterior pairs, including both new selections,
-are independent of all previous selections. No strictly interior weight
-is used. The same argument from any translated root gives the product
-law along any fixed forward axis.
-
-For a rectangle of horizontal and vertical lengths $a,b_0$ let $G^{w,z}$
-be the value at its far corner with boundary rates $w,1-z$, starting
-at zero, and independent interior rates one. For $0<z<w<1$,
-\[
- \E\exp\{(w-z)G^{w,z}\}
-   =(w/z)^a\big((1-z)/(1-w)\big)^{b_0}.
- \tag{A3}
-\]
-Indeed the density relative to the boundary law with parameters $z,z$
-is $(w/z)^a\exp(-(w-z)G_{a,0})$, writing $G_{a,0}$ for the bottom
-boundary sum. The remaining exponential tests the right vertical sum,
-whose increments have the product law above.
-
-Take $T=a+b_0\ge1$, $|a-v(d)T|\le1$, and $g_0=a/p+b_0/(1-p)$.
-Under $p,p$ split according to the first step of the maximizer.
-For a horizontal first step its value is bounded by $G^{p,p-\theta}$
-when the bottom and interior are kept. For a vertical first step use
-$G^{p+\theta,p}$, keeping the left side and interior. Choose
-$\theta=c_0 T^{-1/3}$ with $c_0$ sufficiently small. The logarithms
-in (A3) after subtracting $\theta g_0$ are bounded by
-\[
- C\theta^2|a/p^2-b_0/(1-p)^2|+C T\theta^3\le C.
-\]
-The resulting upper tail is exponential on scale $T^{1/3}$. Since
-$\E G^{p,p}=g_0$ by summing increments along a fixed path,
-$\E|G^{p,p}-g_0|\le C T^{1/3}$. For this exponential reference
-the joint density is log-concave on the positive orthant.
-The score is a maximum of affine functions of the independent
-weights. Multiply the density by
-$(1+\exp\{b(G^{p,p}-x-b^{-1/2})\})^{-1}$ and integrate using
-the one-coordinate argument of Section~\ref{sec:tails} on truncated
-boxes, then exhaust the orthant and take $b\to\infty$. This proves
-log-concavity of the score CDF in $x$. At $g_0\pm4C T^{1/3}$
-Markov's inequality gives CDF bounds $1/4$ and $3/4$ respectively.
-Extend the secant of the log CDF to the left to get the exponential
-lower tail, trivially true if the lower value is zero. In particular
-\[
- \Prob\{|G^{p,p}-g_0|>uT^{1/3}\}\le C e^{-cu},\qquad u\ge1 .
- \tag{A4}
-\]
-
-\subhead{2. Uniform stationary bounds and all path pieces}
-
-Write $A=T^{1/3}$, $W=T^{2/3}$. In any interval of $T$ steps take
-\[
- x(i,l)=(i-v(d)l-c_*)/W,\qquad c_*\in\R .
-\]
-For two points $P=(i,l),P'=(j,l+k)$ let $D$ be the maximum of their
-absolute $x$-difference and $|k|/T$. For $e=d+z/A$, $|z|\le A$, use
-a walk of slope $e$, with $e$ in a slightly larger fixed compact interval.
-For $q\ge1$ we have
-\[
- \|Z^e(P')-Z^e(P)\|_q
- \le C q\big(|k|^{1/3}+|j-i-v(e)k|^{1/2}\big).
- \tag{A5}
-\]
-Indeed go from the earlier point to a nearest characteristic point on
-the other layer by (A4), then take a centered walk difference there.
-For $k=0$ use just the walk. The latter's tail at distance $n\ge1$ and
-threshold $s$ is $C\exp[-c\min(s^2/n,s)]$ by exponential Markov with
-parameter a small constant times $\min(s/n,1)$, since centered one-step
-log moments are bounded by $C\theta^2$ near zero. Rounding when
-$|k|\ge1$ is absorbed by the first term.
-
-For $|x|\le R$ at both points, (A5) is bounded by
-$C_R q A (1+\sqrt{|z|}) D^{1/3}$. Consequently, except with probability
-$C_R e^{-c_R u}$ for $u\ge1$, simultaneously on this box
-\[
- |Z^e(P')-Z^e(P)|/A\le C_R u(1+\sqrt{|z|})D^{1/4}.
- \tag{A6}
-\]
-For detail, partition a fixed enclosing square in scaled space and time
-dyadically, choosing a representative grid point in each nonempty cell.
-Compare representatives in cells within two grid indices in each coordinate
-and those of a child and parent. At depth $j$ there are $O_R(4^j)$ comparisons.
-With $q=C(u+j)$, Markov's inequality bounds failure at four times the
-moment norm by $4^{-q}$.
-Summing these errors and chaining from a common mesh comparable to $D$
-gives (A6), since $\sum_{j\ge n}(u+j)2^{-j/3}\le C u2^{-n/4}$.
-Every point is eventually its own representative.
-
-For a first-layer point $o$ nearest $x=0$ and fixed $\epsilon>0$ we also
-have, except with probability $C_\epsilon e^{-c_\epsilon u}$,
-\[
- |Z^e(P)-Z^e(o)|/A\le C_\epsilon(1+|z|)u+\epsilon |x(P)|
- \quad\text{at every site in the interval}.
- \tag{A7}
-\]
-Apply (A6) on translated strips $j\le x\le j+1$, enlarged by one,
-at threshold $u+C\log(2+|j|)$. The resulting bound is at most
-$C_\epsilon(1+|z|)u+\epsilon|j|/2$ by the elementary product inequality.
-For the first-layer pins nearest $x=j$ use the walk tail at threshold
-$A(u+\epsilon |j|/2)$. Its bound $C_\epsilon e^{-c_\epsilon(u+|j|)}$
-is summable, proving (A7).
-
-For any path in this interval with at least one endpoint in $|x|\le R$,
-put $D_*=\max_{\pi}|x|$. Simultaneously except with probability
-$C_R e^{-c_Ru}$,
-\[
- R^d(\pi)/A\le C_Ru-c D_* .
- \tag{A8}
-\]
-In fact the score at label $e$ of any piece from $P$ to $P'$ is at most
-$Z^e(P')-Z^e(P)$. Changing to label $d$ adds, in units of $A$,
-$z(x(P')-x(P))+O(z^2)$ by (A2). On the piece between the given endpoint
-and a point attaining $D_*$ take $z=1$ or $-1$ to make the linear term
-nonpositive. Its value is at most $R-D_*$. On the other piece take
-$z=0$. Using (A7) for these three fields with $\epsilon<1/8$ proves (A8).
-This argument works in either time order of the two pieces.
-
-\subhead{3. Bounds on a compact set of pairs}
-
-Fix $R\ge1$ and $\eta>0$ and work with $|x|\le R$ and time gaps at least
-$\eta T$. All pairs are feasible for sufficiently large $T$. For every
-$u\ge1$, except with probability $Ce^{-cu}$, at all such pairs and all
-such cuts $s<t$ we have
-\[
- \begin{aligned}
- |K^d_{s,t}(i,j)|/A&\le C u^3,\\
- |K^d_{s,t}(i,j)-K^d_{s,t}(i',j')|/A
- &\le C u^3\big((|i-i'|+|j-j'|)/W\big)^{1/4}.
- \end{aligned}
- \tag{A9}
-\]
-Constants in this paragraph may depend on $R,\eta$. We give the argument
-since this estimate also controls the truncation of stationary inputs.
-
-Suppose first that $u_0\le u\le A$ for a sufficiently large fixed $u_0$.
-Use the ordered walks of labels $d,e_\pm=d\pm u/A$ on the interval,
-started before or at its first cut. For $P=(i,s)$, $P'=(j,t)$ in the box
-the mean of
-\[
- (H^{e_\pm}-H^d)(P')-(H^{e_\pm}-H^d)(P)
-\]
-is at least $A(c\eta u^2-2Ru)$ by strict convexity in (A2).
-Formula (A6) at threshold $u$ bounds the absolute centered error by
-$CAu(1+\sqrt u)$ simultaneously. Hence both differences are positive
-on the stated good event. If $I_\pm$ maximizes the stationary update
-from layer $s$ to $P'$ with label $e_\pm$, then
-\[
- (H^{e_\pm}-H^d)(P')\le (H^{e_\pm}-H^d)(I_\pm,s).
-\]
-The difference profiles are respectively nondecreasing and nonincreasing,
-so $I_-<i<I_+$.
-
-For $j<j'$ the increment $L_{s,t}(i,j')-L_{s,t}(i,j)$ is at most
-$H^{e_+}_{j'}(t)-H^{e_+}_j(t)$. Indeed the path from $i$ to $j'$ meets
-the optimizer from $I_+$ to $j$. Exchanging their tails gives the bound.
-Use $I_-$ at $j'$ for the lower bound by the increment of $H^{e_-}$.
-For the upper bound only the optimizer at $j$ must lie to the right,
-so $j'$ may be outside the window if reachable. For a move to the left
-the corresponding upper bound uses the optimizer of $H^{e_-}$ at the
-original terminal. These comparisons apply also in the reversed array
-$(i,l)\mapsto(-i,-l)$, with walks constructed on its first cut. The
-forward value equals the reversed value plus the weight at $P'$ minus
-that at $P$. Thus the error for variations of the starting station inside
-the box is at most twice the maximum weight there, at most $C_R(u+\log(2T))$
-off an event of probability $C_R e^{-c_R u}$ by a union bound.
-For nonzero grid distances this fits in (A9) since $AW^{-1/4}=T^{1/6}$.
-After subtracting the plane of label $d$, (A6) and the extra drift
-$u|\Delta i|/W$ or $u|\Delta j|/W$ in scaled units give the second
-bound in (A9).
-
-For the lower bound let $I$ be a maximizing start of label $d$ for
-$P'$. The score $K^d_{s,t}(I,j)$ equals $Z^d(P')-Z^d(I,s)$.
-Using (A7) from below and (A8) from above with $P'$ in the window,
-we get $|x(I,s)|\le C u$ by choosing $\epsilon<c$ in (A8). The score
-therefore exceeds $-C u A$. In the reversed array apply the one-sided
-comparison just proved from terminal $-i$ to $-I$, using the appropriate
-$e_\pm$. With $\widehat Z$ the reversed centered walk it gives
-\[
- K^d_{s,t}(I,j)-K^d_{s,t}(i,j)
- \le \widehat Z^{e_\pm}(-I,-s)-\widehat Z^{e_\pm}(-i,-s)
-     +(e_\pm-d)(i-I)+\omega(i,s).
-\]
-Here the missing term is $-\omega(I,s)\le0$. By (A7) with $|z|=u$,
-centering the reversed strip at $-c_*$, the right side is at most
-$Cu^2 A$. This proves the lower bound. The upper bound follows from (A8).
-
-When $u>A$ every relevant path has weight at most $C_R(T+u)$ except
-with probability $C_R e^{-c_R u}$, by the exponential moment at $1/2$
-and a union bound over at most $C_R(1+T)^4 2^T$ paths.
-This estimate and nonnegativity give both bounds using $T<u^3$
-and $A W^{-1/4}\ge1$. Enlarge constants for $u<u_0$. Bounded $T$
-are treated on feasible pairs by the same elementary estimate.
-
-For a feasible deterministic pair with gap $T$ and $|j-i-v(d)T|\le R W$,
-(A9) gives $\E|K^d_{s,t}(i,j)|\le C_R A$. Its distribution function
-is log-concave by the same argument as for (A4). Its log-CDF secant
-and (A8) give the stronger two-sided bound
-\[
- \Prob\{|K^d_{s,t}(i,j)|>u T^{1/3}\}\le C_R e^{-c_R u},\qquad u\ge1 .
- \tag{A10}
-\]
-For a deterministic pair of exact speed $v(d)$ center the strip on its
-chord. If an optimizer reaches transverse distance $rW$, (A8) with
-$u$ a small multiple of $r$ contradicts (A10) except with probability
-$Ce^{-cr}$, increasing constants for bounded $r$. This is the version
-of (K19) we need, uniform over all these speeds.
-
-\subhead{4. Tightness, limits and the tilted inputs}
-
-For clarity we detail which parts of the compactness proof transfer.
-First obtain (K9) for paths with one endpoint in $|x|\le R$, replacing
-the logarithm there by a constant depending on $R$. Group durations $H$
-by $a\le H<2a$ for dyadic $a$. Use $O(T/a)$ overlapping time windows of
-length $4a$ and $O_R((T/a)^{2/3})$ transverse windows of width
-$(4a)^{2/3}$ covering the given endpoint. Apply (A8) in each window
-at threshold $u+C\log(2T/a)$. The union of all failures has probability
-at most $C_R e^{-c_R u}$ for sufficiently large $C$. Writing $D_\pi$
-for the transverse diameter in the original $W$ units, this gives
-\[
- R^d(\pi)/A\le C_R u(H/T)^{1/4}-c(T/H)^{1/3}D_\pi .
- \tag{A11}
-\]
-Indeed the diameter is at most twice the largest distance to the chosen
-center. The same covering with (A9) at fixed enlarged radius and
-$\eta=1/4$ gives (K12) with multiplier $C_R u^3$ and logarithm cubed.
-
-Now use $d=0$. The compact bounds (A9), (A11) and (K12) give the
-time comparison in Part K, Section 3, unchanged. At one end of an
-optimizer a short piece has a lower bound from the entire score minus
-the upper bound on the remaining piece. Thus (A11) localizes the cut,
-and (A9) controls the change of station. This proves tightness of the
-interpolants. The translation, independent slabs and composition arguments
-of Part K, Section 4, use exactly this tightness and (A11) to restrict
-the composition to a compact set. For reversal the maximum endpoint
-correction on a fixed compact is $O(\log N)$ in every fixed moment
-norm by the union bound above, hence negligible. This proves T1 and
-the reflected transpose symmetry.
-
-To obtain T2 fix a duration $h$ and take $T=\lfloor Nh\rfloor$.
-For stations tending to $x,y$ in the coordinates $i/W,(j-T/2)/W$
-use the plane at speed $(j-i)/T$ in (A10) with $R=1$. The change
-back to label zero adds
-\[
- \frac{T}{2A}\big[f((j-i)/T)-2\big]\ \longrightarrow\ -(y-x)^2 .
-\]
-The constants are independent of $h,x,y$ since all these speeds
-eventually lie in $[1/4,3/4]$. The open-set inequality gives the point
-bound (K20), and Part K, Section 6.1 gives T2 by composition.
-The same deterministic speed choice in the chord estimate following
-(A10) proves T4 by the independent strip construction in Part K,
-Section 6.2, with error $Ce^{-cr}$ in place of $Ce^{-cr^2}$. Finite
-geodesics are unique almost surely by continuity of the weights.
-
-Fix $m\in\R$, $t>0$ and use the stationary walk at
-$d_N=2m N^{-1/3}$, independent of the fresh slab at layer zero.
-Take $k=2\lfloor Nt/2\rfloor$. Write $H_N,V_N$ for its input at layer
-zero pinned at station zero and its output at layer $k$, respectively,
-centering the output by $2k$ without repinning. Use the same space
-and height units as in the theorem and linear interpolation. Along
-the converging kernel subsequence,
-\[
- (H_N,V_N)\ \Longrightarrow\ (B_m,Q_t B_m),\qquad B_m(x)=B(x)+mx.
- \tag{A12}
-\]
-Indeed the input converges to $B_m$. Its increments before scaling
-have mean $d_N$, variance $p_N^{-2}+(1-p_N)^{-2}\to8$ from (A2)
-and bounded third absolute moments. Expanding the characteristic
-functions of independent increments to second order proves convergence
-at finitely many sites, and (A6) gives tightness. The same holds for
-the output after subtracting its value at zero. The independent input
-and kernel converge jointly. At finitely many output sites the start
-restriction used for (A9), now at label $d_N$ and duration $k$, places
-every stationary maximizing input in a tight scaled window, since
-$k|v(d_N)-1/2|=O_{m,t}(N^{2/3})$. This argument applies at both lattice
-neighbors of an interpolated point. Maxima on a fixed compact pass
-by uniform convergence, and T2 and Brownian growth confine the limiting
-maxima almost surely. Indeed on integer intervals the parabolically
-corrected kernel grows at most logarithmically in the starting position,
-uniformly for terminals in each compact, by a union bound. The Brownian
-part is sublinear. Thus the limiting output is continuous and measurable
-by restriction to compact sets and to rational starting points.
-This proves finite
-dimensional convergence and tightness of the output at zero, hence (A12).
-
-The scaled output at zero is uniformly integrable by (A5) and the
-deterministic mean formula. Its mean tends to
-\[
- \lim_N\frac{k}{2N^{1/3}}[b(d_N)-2+d_N/2]=tm^2/4
-\]
-by $b''(0)=1/4$. This proves T3, including the transpose assertion
-by the symmetry proved above.
-
-\subhead{5. Integrated adjoint}
-
-At $p=1/2$ integrate the pin $h_0$ against Lebesgue measure.
-In the regrouped pairs $(A_{i+1},C_i)$ of Section 1 the minima
-$\widehat\omega_i$ are independent rate-one exponentials independent
-of all the output increments, and
-\[
- -h_i=\max(-k_i,-k_{i+1})+\widehat\omega_i.
-\]
-Replacing the integrated coordinate by any $k_j$ is a translation
-conditional on all increments and weights. The product law therefore
-holds also with this new Lebesgue coordinate. Subtracting two per
-layer gives the same centering in the reversed update on the negated
-profile. At physical coordinate $i-l/2$ the two parents in either
-direction are at offsets $-1/2,1/2$. Iterating the one-step identity
-of joint measures, using fresh weights and Tonelli's theorem, gives
-invariance of the integrated pair after an even number of steps under
-$(h,k)\mapsto(-k,-h)$ in the physical coordinates. The parity ensures
-the initial and final grids coincide.
-
-Take $m=0$ in (A12). The integrated law of $(H_N+c,V_N+c)$ has this
-symmetry, as rescaling the pin multiplies both sides by the same constant.
-Test with bounded continuous functions of both profiles supported where
-both zero heights have absolute value at most $J$. In either order
-only $|c|\le J$ contributes because $H_N(0)=0$. Bounded convergence
-and (A12) give the symmetry in the limit. Multiplication by continuous
-symmetric cutoffs on the zero heights gives finite measures, and the
-cutoffs can increase to one. Thus the full integrated pair measure
-has this symmetry. Sign invariance of $\mu$ proves (A1). \hfill$\square$
-
-% ===== horizon =====
-\module{horizon}{H}{Paired stationary inputs}{Two stationary profiles in one environment}
-
-A reference field is any subsequential limit from Part A. We need two
-profiles evolving through the \emph{same} kernel.
-
-\textbf{Proposition H.}
-Take independent two-sided Brownian motions $B_1,B_2$ pinned at zero,
-of variance rate two with drifts $a<b$ respectively. Put
-\[
- R_1(x)=B_1(x),\quad R_2(x)=B_1(x)+M(x)-M(0),\quad
- M(x)=\sup_{z\le x}\{B_2(z)-B_1(z)\}.
- \tag{H1}
-\]
-Almost surely $M$ is finite and continuous. $R_2$ has the law of $B_2$.
-For any $t>0$ let $Q_t$ act by variational composition with an
-independent reference kernel $K$ of duration $t$. Then
-\[
- (Q_tR_i-Q_tR_i(0))_{i=1,2}\ \law\ (R_1,R_2).
- \tag{H2}
-\]
-Also, almost surely
-\[
- K(x,y)+K(x',y')\ge K(x,y')+K(x',y)
- \qquad(x\le x',\ y\le y').
- \tag{H3}
-\]
-Indeed on fixed lattice layers the paths on the right cross, so exchange
-their tails, pass to the limit on a countable dense set and use continuity.
-
-\subhead{1. Two rows}
-For two-sided sequences modulo constants write $a_i=A_i-A_{i-1}$,
-and likewise for $S$. Here the lowercase letters denote increments.
-Suppose all increments are independent exponentials with rates
-$\lambda$ in $A$ and $\sigma$ in $S$, where $\lambda<\sigma$. Put
-\[
- M_j=\max_{k\le j}(A_k-S_{k-1}),\quad
- D(A,S)_j=S_j+M_j,\quad U(A,S)_j=A_j-M_j .
-\]
-The maximum exists by the strong law. $D$ adds one horizontal row of
-weights $s_i$, counting the first site. Write $W_i=D(A,S)_i-A_i$.
-Then
-\[
- d_i=s_i+(a_i-W_{i-1})^+,\quad u_i=\min(a_i,W_{i-1}),\quad
- W_i=s_i+(W_{i-1}-a_i)^+ .
- \tag{H4}
-\]
-
-If $W_{i-1}$ has rate $\sigma-\lambda$ independently of the new inputs,
-$(d_i,u_i,W_i)$ consists of independent exponentials of respective
-rates $\lambda,\sigma,\sigma-\lambda$. The map is an involution with
-absolute Jacobian one on either ordering, and
-$\lambda a_i+\sigma s_i+(\sigma-\lambda)W_{i-1}
-=\lambda d_i+\sigma u_i+(\sigma-\lambda)W_i$.
-Start at $-m$ with the indicated independent law. At a fixed later site
-the initial term in the running maximum is $W_{-m}+A_{-m}-S_{-m}$,
-tending to $-\infty$ in probability. On any fixed finite window the
-recursions therefore agree with the infinite one with probability tending
-to one. Induction in (H4) shows that $D,U$ have independent i.i.d. increment
-sequences with rates $\lambda,\sigma$ respectively.
-
-For independent $A,V,S$ with strictly increasing rates,
-\[
- D(D(A,V),S)=D\big(D(A,U(V,S)),D(V,S)\big)
- \tag{H5}
-\]
-modulo constants. Put $X_j=V_j-S_{j-1}$ and $M_j=\max_{k\le j}X_k$.
-For a fixed first index $p$ the contribution beyond $A_p$ at $t\ge p$
-on the left is $S_t-V_{p-1}+\max_{p\le j\le t}X_j$.
-On the right replace $X_j$ inside this last maximum by
-$X_j+M_{p-1}+M_t-M_j-M_{j-1}$. If there is no new record the entries
-are unchanged. Otherwise the modified maximum is $M_t$, attained at
-the first strict new record, since $X_j\le M_j$ and $M_{j-1}\ge M_{p-1}$.
-Maximize over $p$. Finiteness follows from the rates and (H4).
-
-Hence the increment pair of $(V,D(A,V))$ is invariant under updating
-both profiles with $S$. The updated pair is generated by the independent
-sequences $D(V,S)$ and $D(A,U(V,S))$ with the original rates of $V$
-and $A$. This iterates for independent rows of rate one whenever both
-input rates are below one. At any fixed station the expected increase
-for a rate-$\lambda$ profile is $1/(1-\lambda)$ by the law of $W_i$.
-
-\subhead{2. Diffusive limit of the pair}
-
-Use the scales $N$ defining the chosen reference limit. Give $V$ and
-$A$ rates $\lambda_a,\lambda_b$ with
-$\lambda_m^{-1}=2+mN^{-1/3}$ for $m=a,b$.
-For large $N$ the rates are in the required order. On row zero the
-original vertex $(i,0)$ has scaled spatial coordinate $x_i=i/(2N^{2/3})$.
-Pin the walks at the origin, subtract $2i$ and divide by $2N^{1/3}$.
-The independent input walks converge locally uniformly in law to
-$B_1,B_2$, since their step variances tend to four. On a finite window
-the one-site lag in the running maximum is negligible, since the largest
-individual service divided by $N^{1/3}$ tends to zero in probability.
-
-To remove a left cutoff, $A_{-j}-V_{-j}$ for $j>0$ has mean
-$-(b-a)jN^{-1/3}$. On $L\le j\le2L$ the centered walk cancels more
-than half this drift with probability at most $C N^{2/3}/L$ by the
-second moment maximal inequality. The lag costs at most a quarter of
-the drift except with probability $C L\exp(-cL N^{-1/3})$.
-Sum over dyadic multiples of $\lceil R N^{2/3}\rceil$. With probability
-tending to one as $R$ grows, all omitted scores are below $-cR$ in
-scaled units. A retained point left of the given compact has tight
-value. The Brownian cutoff follows from sublinear centered growth.
-This proves convergence of the pinned pair to (H1), including the
-subtraction at zero. The marginal assertion follows from (H4).
-
-\subhead{3. From horizontal rows to a fixed duration}
-
-Write $h_m(i)$ for the pinned input with drift parameter $m$. These
-inputs need not be independent of each other. They are independent
-of the weights on rows of strictly positive second coordinate.
-Evolve both profiles through $k=\lfloor Nt/2\rfloor$ rows. At vertex
-$(j,k)$ take $j=k+\lfloor 2N^{2/3}y\rfloor$. Subtract $2(j+k)$ and
-scale heights as above, retaining the initial pins. For either drift
-$m$ the expected full output is
-\[
- \frac{j(\lambda_m^{-1}-2)+k((1-\lambda_m)^{-1}-2)}{2N^{1/3}}
- \ \longrightarrow\ my+tm^2/4 .
- \tag{H6}
-\]
-Indeed $(1-\lambda_m)^{-1}=(2+mN^{-1/3})/(1+mN^{-1/3})$.
-
-More explicitly, if $L^+((i,1),(j,k))$ counts arrival weights from
-$(i,1)$ onwards, omitting $(i,1)$, the output before scaling is
-\[
- \max_{i\le j}\{h_m(i)+\omega_{(i,1)}+L^+((i,1),(j,k))\}.
-\]
-This follows by induction in the row update formula. The index $i$
-specifies the first site in row one. The subtracted plane splits into
-$2i$, a charge $2$ at the step into row one, and $2(j-i+k-1)$ on the
-remaining path. Restrict the first vertical step to a site $(i,1)$ with $|x_i|\le R$.
-From there to $(j,k)$ use the arrival kernel plus the first weight at
-$(i,1)$. On this window the weight correction and deterministic charge
-of one step vanish in scaled units. The times $(i+1)/N$ and $(j+k)/N$
-tend uniformly to $0$ and $t$, and the spatial coordinates are
-$x_i-1/(2N^{2/3})$ and $y+o(1)$. Complete the fresh positive rows by
-independent weights on the rest of the plane. Compact convergence along
-the reference subsequence independently of the inputs gives joint
-convergence of both restricted outputs at any finite list of sites to
-the corresponding truncated suprema in (H2) before repinning.
-
-The negative parts of the truncated values are uniformly integrable
-by testing at $i=0$ and the fixed-pair bound of Part A. Hence the lower
-limit of each expected truncated value dominates the expectation of
-its limit. By (H6), T3 and the marginal laws of $R_i$, the upper limit
-of the expected excess of full over truncated value is bounded by the
-corresponding expected excess in the reference field. In formulas, with
-$Y^N_m$ the full scaled output and $Y^N_{m,R}$ its truncation,
-\[
- \limsup_N \E(Y_m^N-Y^N_{m,R})
- \le \E\left[Q_tR_i(y)-
-        \sup_{|x|\le R}\{R_i(x)+K(x,y)\}\right],
-\]
-where $i=1$ for $m=a$ and $i=2$ for $m=b$.
-The right side tends to
-zero by monotone convergence after subtracting the integrable competitor
-at zero. Markov's inequality removes the cutoff for both profiles.
-
-Repin both outputs at $j=k$. By translation invariance of the pair of
-increment sequences and invariance under all $k$ updates, the resulting
-pair has the initial law on the corresponding grid. Passing to the limit
-proves (H2) on a countable dense set. Continuity follows from the
-parabolic bounds and subquadratic growth of the inputs. \hfill$\square$
-
-% ===== identification =====
-\module{transitions}{T}{Identification}{Identification by Brownian equilibria}
-
-We give the argument for a general kernel satisfying four tests.
-Part K verifies the tests for the lattice limits. The proof uses
-the single-input theorem above, Part A for the reference and Part H
-for two coupled inputs to that reference.
-
-\subhead{1. The test for a subsequential limit}
-
-We use the standard directed landscape normalization. Brownian variance per unit length is $2$, the parabola is $-(x-y)^2/t$ at duration $t$, and the mean speed of an equilibrium of slope $m$ is $m^2/4$. Let $B$ have this two-sided Brownian law, with $B(0)=0$.
-
-\textbf{Theorem T.} Let $M(s,x;t,y)$ be a continuous random field on $s<t$ in the topology of uniform convergence on compact sets. Write $K_h(x,y)=M(0,x;h,y)$ and $P_h f(y)=\sup_x\{f(x)+K_h(x,y)\}$. For $h>0$ define
-\[
- k_h(x,y)=h^{-1/3}K_h(h^{2/3}x,h^{2/3}y).
-\]
-Suppose the following hold.
-
-
-\noindent\textcolor{deep}{\textbullet}\enspace \textbf{T1.} The law is invariant under common spatial translations and common time translations. The fields of the individual time intervals in every finite family with disjoint interiors are independent. For each fixed $s<u<t$, almost surely for every $x,y$,
-\[
- M(s,x;t,y)=\sup_z\{M(s,x;u,z)+M(u,z;t,y)\}.
-\]
-
-\noindent\textcolor{deep}{\textbullet}\enspace \textbf{T2.} There are $c,C>0$ independent of $h>0$ and unit intervals $I,J$ such that
-\[
- \mathbb P\left\{\sup_{x\in I,y\in J}|k_h(x,y)+(y-x)^2|>u\right\}\le C e^{-cu},\qquad u\ge1 .
-\]
-
-\noindent\textcolor{deep}{\textbullet}\enspace \textbf{T3.} For every fixed $h>0$ and $m\in\mathbb R$, with $B_m(x)=B(x)+mx$ independent of $M$,
-\[
- P_h B_m-P_h B_m(0)\ \stackrel{\rm law}{=}\ B_m,\qquad
- \mathbb E[P_h B_m(0)]=h m^2/4 .
-\]
-The transpose with kernel $K_h(y,x)$ also preserves the increments of $B$ in law. For this last assertion it suffices that $K_h(y,x)$ has the law of $K_h(-x,-y)$ jointly in $x,y$.
-
-\noindent\textcolor{deep}{\textbullet}\enspace \textbf{T4.} For $h>0$, $r\ge1$ and every finite $S\subset\mathbb R$ there is a coupling of $k_h$ with $C([-r/2,r/2])$-valued variables $k_x^r$, $x\in S$, such that $k_x^r$ has the law of $k_h(x+\cdot,x)$ on this interval and
-\[
- \mathbb P\{k_x^r\ne k_h(x+\cdot,x)\text{ on }[-r/2,r/2]\}\le C e^{-cr}.
-\]
-Families indexed by $G_i\subset S$ are mutually independent whenever the neighborhoods $G_i+[-r,r]$ are pairwise disjoint. The constants are uniform in $h,r,S,x$. It suffices to have this coupling for $0<h\le1$.
-
-Then the law of $M$ as a continuous field equals that of \emph{every}
-subsequential limit in Theorem A. In particular there is only one such
-reference law. This gives the directed landscape in the convention of
-the opening definition.
-
-The constants in T2 and T4 are uniform over the entire specified class
-of durations and locations for the given field. No shear symmetry
-of the candidate or uniqueness of its geodesics is assumed.
-The argument uses the single-input comparison of
-Sections~\ref{sec:inputs}--\ref{sec:recover} and one short-interval
-exchange. The numbering of the latter is retained for cross-reference.
-
-\subhead{2. The two evolutions}
-
-We write $Q_h$ for the same variational map as $P_h$ with an arbitrary fixed reference limit of Part A, and use superscript $\top$ for transposing a kernel. For tests of functions, $\mathsf P_h G(f)=\mathbb E G(P_h f)$ and likewise for $\mathsf Q_h$. Each application in a composition uses an independent slab.
-
-\minorhead{2.1. Reference facts}
-
-Theorem A gives T1--T4 for the reference and proves its integrated
-adjoint identity. Proposition H adds (H2) for paired inputs and the
-order inequality (H3). These are properties of an arbitrary reference
-subsequence. We do not use uniqueness of that subsequential law, nor
-its shear or scaling invariance. Part A proves the reflected transpose
-law for the reference by reversing the exponential array.
-
-\minorhead{2.2. Variational estimates}
-
-For each fixed $h>0$, T2 and a union bound on the integer boxes show almost surely
-\[
- |k_h(x,y)+(x-y)^2|\le C_h(1+\log(2+|x|+|y|))
-\]
-for all $x,y$, where the random constants have a uniform exponential tail. This works also for the transpose and reference kernels. Thus on continuous inputs $f$ with $|f(x)|\le C(1+|x|)$, the output is continuous of at most linear growth. For endpoints in a fixed compact interval, maximization is over a random compact interval depending only on the upper growth bound, one finite lower test value such as $f(0)$ and the kernel. The variational map is continuous into the locally uniform topology for inputs converging locally uniformly with these common bounds. Measurability follows by taking suprema over the rationals. Finite combinations of narrow wedges are handled by finite maxima. T1 implies the semigroup rule on continuous inputs of at most linear growth by exchanging suprema. Use the identity as the time-zero map.
-
-Write $A$ for the unit evolution associated with $k_h$ or its reference counterpart, and $D_f(y)=Af(y)-f(y)$. Let $f=B+\phi$ with $\phi$ deterministic of Lipschitz constant at most $\ell$ and $B$ independent. For $y$ in a unit interval $I$ and starts in $I+j$ with $j\in\mathbb Z$, the candidate change is bounded above by
-\[
- G_j+\ell(|j|+1)+X_j-(|j|-1)_+^2 ,
-\]
-where $G_j$ is the supremum of the absolute Brownian differences between the two intervals and $X_j$ the supremum of the absolute corrected kernel there. The first has Gaussian tails at scale $C\sqrt{1+|j|}$ by reflection and the second has exponential tails at constant scale by T2. Staying at $y$ gives lower bound $-X_0$. Summing over $j$ gives, uniformly in $h,I$,
-\[
- \begin{aligned}
- \mathbb P\{\sup_{y\in I}|D_f(y)|>u\}&\le C_\ell e^{-c_\ell u},\\
- \mathbb P\{\text{some maximizing displacement for } y\in I\text{ exceeds }r
- \text{ in absolute value}\}&\le C_\ell e^{-c_\ell r^2}.
- \end{aligned}
- \tag{T5}
-\]
-For the second bound use $G_j+X_j+X_0\ge c j^2$ at a distant winner. No independence of these three random variables is required.
-
-With the coupling of T4, independent of $B$, put
-\[
- D_f^r(x)=\operatorname{clip}_{[-r,r]}
- \max_{|z|\le r/2}\{f(x+z)-f(x)+k_x^r(z)\}.
-\]
-For $x\in S$, T4 and (T5) give
-\[
- \mathbb P\{D_f^r(x)\ne D_f(x)\}\le C_\ell e^{-c_\ell r},\qquad
- \mathbb P\{|D_f^r(x)|>u\}\le C_\ell e^{-c_\ell u}.
- \tag{T6}
-\]
-For the last estimate use the error bound when $u\le r$ and clipping otherwise. These are the needed local comparisons. They hold for a common coupling, with the probability bound for each deterministic input drift. In unit coordinates T3 gives $A B_m-A B_m(0)\stackrel{\rm law}= B_m$ and $\mathbb E D_{B_m}(x)=m^2/4$. In the original coordinates the slope is $m h^{-1/3}$ and translation gives the mean at every site.
-
-\subhead{3. Comparison at a deterministic input}
-First, T1 gives independence of the restrictions to time intervals
-with disjoint interiors. In each interval, split at every endpoint in
-a finite list of requested subintervals. The consecutive kernels are
-independent by T1, and composition recovers each requested kernel from
-its own group. The suprema can be taken over rational cut points by
-continuity. Passing to a countable dense set of evaluations proves
-the assertion for restrictions.
-We apply Theorem~\ref{thm:compare} with $u(h)=h^{1/3}$,
-$b=1/2$ and $\nu=2$. The entrywise lower bound near the diagonal
-and the upper bound with this penalty follow from T2. Hypothesis
-\eqref{eq:zero} and the unit current are part of T3. The coupling
-in T4 gives the required locality with exponent one.
-There is one detail about transpose symmetry. For this application
-the reference $Q$ has reflected transpose law. For the candidate $P$,
-T3 postulates preservation of zero-drift Brownian increments by
-the transpose. This suffices by the one-sided version on
-page~\pageref{common:oneside}. Thus $P_t f$ and $Q_t f$ have the
-same law as continuous functions at each continuous sublinear $f$
-and at each finite list of spikes. This statement holds for any
-chosen reference subsequence.
-
-\subhead{4. Estimates for a short exchange}
-\minorhead{4.1. A Brownian profile with a Lipschitz shift}
-
-For the rest of Part T, $A_w$ is either $P_w$ or $Q_w$ at duration
-$w$, and $A_w^\top$ is defined by transposing the corresponding
-kernel. At duration zero take the identity.
-Let $Z=A_w Z_0$ or $A_w^\top Z_0$ where $Z_0$ is independent of the slab and has the law of Brownian motion plus a fixed Lipschitz function. For $0<w\le t\vee1$ the drift in unit coordinates has Lipschitz constant at most $(t\vee1)^{1/3}\operatorname{Lip}(Z_0-B)$, where $B$ here denotes the Brownian part. For $J_x=[x-1,x+1]$, rescaling (T5) and covering by at most $C(1+w^{-2/3})$ intervals yields
-\[
- \begin{aligned}
- \mathbb P(\sup_{J_x}|Z-Z_0|>w^{1/3}z)&\le C(1+w^{-2/3})e^{-cz},\\
- \mathbb P(\text{some maximizer for an endpoint in }J_x
-             \text{ lies outside }[x-R,x+R])&\le C e^{-cR^2},\qquad R\ge 2.
- \end{aligned}
- \tag{T12}
-\]
-In the second inequality the bound before simplification is $C(1+w^{-2/3})e^{-c(R-1)^2/w^{4/3}}$. For a fixed threshold $a\ge1$ the first probability with $w^{1/3}z=a$ is at most $C e^{-ca}$ uniformly over the durations. At time zero the changes and displacements vanish.
-
-Write $\Theta>1$, take $q>1$ and fix a large $D$. For an event
-depending on increments of one such output on $J_x$ and on auxiliary
-independent variables, let $p$ denote its probability with the output
-increments replaced by those of an independent Brownian motion.
-By T3 the map used preserves the increments of a drift-free Brownian
-input, also for the transpose. The actual probability is bounded by
-\[
-       C_D\Theta^{-D}+
-        \exp(C_{D,q}\sqrt{\log\Theta})(p+C_D\Theta^{-D})^{1-1/q}.
-       \tag{T13}
-\]
-Restrict all starts to $[x-R,x+R]$ with $R=C_D'\sqrt{\log\Theta}$.
-By (T12) this costs at most $C_D\Theta^{-D}$ for either input.
-Pin at $x$. On this interval the Gaussian translation density of
-the shift has $q$-norm at most $\exp(C_qR)$ since its derivative is
-bounded almost everywhere. This follows by multiplying the Gaussian
-increment densities for step derivatives and taking the $L^2$ limit
-of the derivatives, with the exponential moments uniformly bounded.
-Use H\"older's inequality and then restore unrestricted maxima for
-the input without the shift.
-
-\minorhead{4.2. A reflection estimate}
-Three independent Brownian motions of the same variance rate, starting
-at $-c_0 a,0,c_0 a$ for fixed $c_0>0$, have probability at most
-$C(a/\sqrt d)^3$ to remain in order for a time $d$. Scale to unit
-time. The transition density with killing at a collision is the
-determinant of three Gaussian transition densities. Reflection by
-exchanging the two tails at the first collision cancels the colliding
-paths in the alternating sum. A collision followed by non-strict order
-has probability zero by the strong Markov property. Replace the rows by
-the first row and first and second differences. Their $L^1$ norms
-are at most $1,Ca/\sqrt d,Ca^2/d$ by integrating the derivatives
-of the Gaussian density. Integrating the absolute determinant proves
-the estimate.
-
-\subhead{5. Identifying the field}
-\minorhead{5.1. Function spaces}
-Use the space $E$ of sublinear continuous functions and its pinned
-subspace $E_0$ in Section~\ref{sec:recover}, with the norm used there.
-In particular the Brownian law has full support on $E_0$.
-
-\minorhead{5.2. What is known at this point}
-For each deterministic $f\in E$, Section 3 of this part gives equality
-in law of the entire output profile for this input. We may condition
-on an independent random $f\in E$ by continuity on compact windows
-and the confinement estimate. This argument includes no assertion
-about joint laws for several different inputs.
-
-\minorhead{5.3. Joint laws by exchange of a short interval}\phantomsection\label{joint:exchange}
-
-Equality in law at a \emph{single} input does not directly specify the coupling at different inputs. We prove the joint assertion using the exchange and branching ideas of \href{https://arxiv.org/abs/2412.13032}{Dauvergne and Zhang, \S\S3--4}, with independent Brownian tests at both ends and cancellation of a linear Taylor term. We will use Proposition H only for two slopes at a time. All Brownian motions below have variance rate two.
-
-Fix $t>0$ and a finite number $k$ of coordinates. Take independent two-sided Brownian motions $B_i,C_i$ pinned at zero for $1\le i\le k$, independent of both fields. Put $g_i=C_i-|\cdot|$ and denote the collection of all Brownian tests by $\mathcal B$. Take independent reference and candidate fields. For $0\le s\le t$ define the vector
-\[
- Z_i(s)=\sup_z\{Q_s B_i(z)+P_{t-s}^\top g_i(z)\}.
-\]
-Each map is common to all $i$, with the identity map at duration zero. We prove that the joint law of $(\mathcal B,Z(s))$ is constant in $s$.
-
-We record two consequences of (T12). Uniformly over durations in $[0,t]$, the absolute values of $Q_s B_i(z)$ and $P_s^\top g_i(z)+|z|$ are bounded by $U+|z|/8$, with $\Prob(U>b)\le C e^{-cb}$ for $b\ge1$. Here $U$ may depend on the duration. On an integer unit interval use Brownian reflection for the initial function and (T12) for its change, allotting each half the threshold. Summing gives the stated bound. Thus the suprema are finite with uniformly bounded moments of every order. Also $Z(s)$ is continuous in probability in $s$ if each field is taken on intervals starting at time zero. Indeed the outer optimization localizes in probability on compacts by this growth estimate. For positive durations the inner optimizations do so by (T12), and we can then use continuity of the fields. At duration zero the changes tend to zero locally uniformly in probability by (T12).
-
-Fix $0<\tau<t/2$, let $s,s+h\in[\tau,t-\tau]$ and write
-\[
- H_i=Q_sB_i,\qquad G_i=P_{t-s-h}^\top g_i,\qquad
- U_i=\sup_z\{H_i(z)+G_i(z)\}.
-\]
-The outer data consist of $\mathcal B$ and these two slabs. Use a fresh independent slab of duration $h$ with map $A_h$ of type $P$ or $Q$ and set
-\[
- Y_i^A=\sup_z\{A_h H_i(z)+G_i(z)\}.
-\]
-By composition and independence, the joint laws with $\mathcal B$ are those of $Z(s)$ for $P$ and $Z(s+h)$ for $Q$. Conditional on the outer data, $Y_i^P$ and $Y_i^Q$ have identical laws for each $i$ by \S{}5.2, since $H_i$ is sublinear almost surely. In particular their conditional means agree.
-
-Use the parameters
-\[
- \epsilon=h^{1/3},\quad b=\log(1/\epsilon),\quad R=b^2,\quad
- \ell=\epsilon^2 b^6,\quad a=\epsilon b^8.
-\]
-All estimates below hold for sufficiently small $\epsilon$, uniformly in the indicated $s$. Call $z$ active for $i$ if $|z|\le R/2$ and $H_i(z)+G_i(z)\ge U_i-a$. Partition the line into closed grid cells of length $\ell$ with disjoint interiors. Mark a cell $I$ with $i$ if some point active for $i$ is within distance $2\ell$ of $I$. Only $O(1+R/\ell)$ cells can be marked. Let $\mathcal D$ be the event that a cell with marks $i,j$ has $H_i-H_j$ nonconstant there. This is an event on the outer data. We will show
-\[
- \Prob(\mathcal D)\le \epsilon^{4/3-o(1)}.
- \tag{T15}
-\]
-
-\minorhead{5.4. Bounding the probability of incompatible increments}
-
-Write $L=b^4$. For each $i$ augment $B_i$ with an input of slope $L$ as in Proposition H, sharing the zero-slope input $B_i$. Make the augmentations independently across $i$, independently of both fields and the $C_i$. Denote its output under the very same $Q_s$ by $H_i^+$. By (H1)--(H2) the pair of output increment processes of $H_i,H_i^+$ has the law of the increments of
-\[
- X(z),\qquad X(z)+\sup_{w\le z}\bigl(D(w)-X(w)\bigr),
- \tag{T16}
-\]
-where $X,D$ are independent Brownian motions of drifts $0,L$, respectively. This pair is independent of $G_i$.
-
-Except with probability $O(\epsilon^{20})$, simultaneously for all $i,j$,
-\[
- H_i^+(v)-H_i^+(u)\ \ge\ H_j(v)-H_j(u)
- \qquad(-R\le u\le v\le R).
- \tag{T17}
-\]
-In fact, for the tilted input all maximizing starts to $z\in[-R,R]$ are within $\tau L/8$ of $z+sL/2$, and for an untilted input within $\tau L/8$ of $z$, outside such an exception. To see this subtract the linear tilt and complete the square in the parabolic kernel. For a unit interval of $z$ the nominal starts $z+sL/2$ also range over a unit interval. For starts in its translate by an integer $m$ with $|m|\ge \tau L/8-1$, comparison with the nominal start requires an absolute Brownian difference or an absolute corrected kernel value at least $c_\tau m^2$, with constants allowed to depend on $t$. By reflection and T2 this costs at most $C_\tau e^{-c_\tau m^2}$, uniformly in the translate since $s\in[\tau,t]$. Sum over $m$ and $O(R)$ intervals. This uses only the marginal Brownian laws of the two inputs. For large $b$ the tilted maximizing start to $u$ lies to the right of every untilted maximizing start to $v$. Exchanging these starts by (H3) proves (T17).
-
-If a doubly marked cell has incompatible increments, (T17) implies that at least one of $H_i^+-H_i$, $H_j^+-H_j$ is nonconstant on the cell. Indeed constancy of both would imply the two opposite increment inequalities there. We bound the probability of a mark $i$ and nonconstancy of $H_i^+-H_i$ on a given cell with center $z$.
-
-Use (T16), and let $d=L^{-2}$. Near $z$, a mark requires a near maximum of $X+G_i$, and variation of the running supremum requires a new record of $D-X$ inside the cell. More precisely, outside an event of probability $O(\epsilon^{20})$, these two requirements imply
-\[
- \begin{aligned}
- \sup_{|u|\le d}\{X(z+u)-X(z)+G_i(z+u)-G_i(z)\}&\le 2a,\\
- \sup_{-d\le u\le0}\{D(z+u)-D(z)-X(z+u)+X(z)\}&\le 2a .
- \end{aligned}
- \tag{T18}
-\]
-For this implication each of $X,D,G_i$ need only oscillate by at most $a/4$ on $[z-3\ell,z+3\ell]$. For $X,D$ this follows by reflection since $L\ell=o(a)$ and $a^2/\ell=b^{10}$. For $G_i$ use the one-profile version of (T13) on $J_z$ with $\Theta=\epsilon^{-1}$ and exponent $40$. For the second inequality of (T18), a record larger than the past supremum at the left edge controls the interval to its left, and the remaining part up to the center is covered by the same oscillation estimate.
-
-To estimate (T18), replace $G_i$ locally by Brownian increments and remove the drift of $D$ on $[z-d,z+d]$. If the resulting probability is $p$, the actual probability is bounded by
-\[
- C\epsilon^{40}+\exp(C\sqrt b)\,(p+C\epsilon^{40})^{7/8}.
-\]
-Indeed apply the proof of (T13) to $G_i$ with localization radius $C\sqrt b$, and include the independent change for $D$ in the same H\"older inequality with exponent eight. The latter Gaussian density has bounded eighth norm since $L^2d=1$. Under replacement, the increments to the right and left are independent. On the right the first inequality costs at most $C a/\sqrt d$ by reflection. On the left, reading backwards from $z$, denote the three centered increments by $X',D',G'$. The constraints give
-\[
- D'\le X'+2a\le -G'+4a.
-\]
-By the three-particle reflection calculation in \S{}4.2 and Brownian scaling this costs at most $C(a/\sqrt d)^3$. Thus $p\le C(a/\sqrt d)^4$. The bound for each marked cell and index is at most $\epsilon^{7/2-o(1)}$, hence at most $\epsilon^{10/3}$ for small $\epsilon$. Summing over $O(k(1+R/\ell))$ cells and indices and adding the single exception in (T17) proves (T15).
-
-\minorhead{5.5. A single input on the marked cells}
-
-Construct a continuous $F$ pinned at zero by prescribing its increments on each marked cell to equal those of $H_i$ for the smallest mark $i$ there, with zero increments on every unmarked cell. Thus $F$ is constant on each of the two tails, so $F\in E$. Off $\mathcal D$, for every $z$ active for $i$, $F-H_i$ is constant throughout $[z-\ell,z+\ell]$. This follows cell by cell, with the constants agreeing at shared endpoints. The marks and $F$ are measurable since testing for an active point in a closed bounded interval uses a maximum of continuous functions.
-
-We give the localization details for this input. For either type $A$, except with probability $O(\epsilon^{20})$, the following hold simultaneously.
-\begin{enumerate}
-\item $|Y_i^A-U_i|\le a/2$ for every $i$ and every maximizing $z$ in $Y_i^A$ is active for $i$.
-\item For every $|z|\le R/2$ all optimizing starts for $A_h H_i(z)$ and $A_h F(z)$ lie within $\ell$ of $z$.
-\end{enumerate}
-Indeed, $H_i-H_i(0)$ is Brownian by T3 and independent of the short slab. Thus (T12) bounds the change $A_hH_i-H_i$. Summing on integer unit intervals as in \S{}5.3, we can bound its absolute value globally by $U'+|z|/8$ with a uniform exponential tail for $U'$. Together with the previous bounds, this gives
-\[
- A_h H_i(z)+G_i(z)\le 2U+U'-5|z|/8,
- \qquad A_h H_i(0)+G_i(0)\ge -2U-U'.
-\]
-The same inequalities hold for $H_i+G_i$. Thus both optimizations localize in $[-R/2,R/2]$ with failure probability at most $Ce^{-cR}$. The supremum of the absolute change there is at most $a/4$ by the first bound of (T12) and a union bound. This proves the first assertion. Cover this interval in units of $\epsilon^2$ and use (T5) at radius $\ell/\epsilon^2=b^6$ for the starts for $H_i$.
-
-For $F$, all marked cells have oscillation at most $\epsilon b^5$ except with probability $O(\epsilon^{20})$, by Brownian reflection for each $H_i$ on each possible cell. Thus
-\[
- |F(x)-F(z)|\le (2+|x-z|/\ell)\epsilon b^5.
-\]
-For $|z|\le R/2$ and $m\epsilon^2\le|x-z|\le(m+1)\epsilon^2$, $m$ a nonnegative integer, the absolute parabolically corrected short kernel is at most $C\epsilon(b^2+\log(2+m))$ with the same exception order, simultaneously in $z,x,m$. Apply T2 to $O(1+R/\epsilon^2)$ pairs of boxes at each $m$ and sum, taking $C$ sufficiently large. For $m\ge b^6-1$ the cost $\epsilon m^2$ then exceeds the possible gain from $F$ plus the errors at $(x,z)$ and $(z,z)$. This proves the second assertion.
-
-Off $\mathcal D$ and these exceptions we have simultaneously
-\[
- Y_i^A=\sup_{z\ {\rm active\ for}\ i}
- \{A_hF(z)-F(z)+H_i(z)+G_i(z)\}.
- \tag{T19}
-\]
-In fact the second localization gives equality of the two changes at every active $z$. The vector on the right has the same conditional law for both choices of $A$ given the outer data, by \S{}5.2 at the single input $F$. An empty active set can be assigned the value zero here. The restricted suprema are measurable, for instance by relaxing the activity threshold by $1/n$, taking suprema with strict relaxed inequality on a countable dense set in the compact interval and passing to the limit.
-
-Let $\varphi$ be bounded and twice continuously differentiable on $\R^k$ with bounded first and second derivatives, and let $W$ be any measurable function of $\mathcal B$ bounded by one in absolute value. On the complement of $\mathcal D$ the difference in expectations of $W\varphi(Y^A)$ costs at most $O(\epsilon^{20})$ by (T19), since $\mathcal D$ is measurable on the outer data. On $\mathcal D$ expand about the vector $(U_i)_i$. The constant and linear terms cancel after conditioning on the outer data by the one-coordinate laws in \S{}5.3. The remainders cost at most
-\[
- C_\varphi a^2\Prob(\mathcal D)+O_\varphi(\epsilon^{10})=o(h)
-\]
-by (T15) and the first localization, using Cauchy--Schwarz and the uniform fourth moments for exceptions. Thus the difference of $\E W\varphi(Z(s))$ and $\E W\varphi(Z(s+h))$ is uniformly $o(h)$ on the compact time interval. Subdivision gives constancy there. By arbitrariness of $\tau$ and continuity in probability this holds on $[0,t]$. Taking sines and cosines proves the asserted joint equality with $\mathcal B$.
-
-\minorhead{5.6. Recovering the field}
-
-In particular, conditional on the input tests, the vector
-\[
- \left(\sup_{x,y}\{B_i(x)+K_t(x,y)+C_i(y)-|y|\}\right)_{i=1}^k
-\]
-has the same law for both kernels, almost surely. For bounded continuous vector tests the conditional expectations given by integration over the kernel are continuous functions of the $2k$ inputs in $E_0$. Indeed by \S{}2.2 the logarithmic error is dominated at infinity by the negative parabola and $-|y|$, uniformly along any convergent sequence of these inputs. This restricts each supremum to a common random compact, and bounded convergence applies. The product law has full support by \S{}5.1, hence the equality holds for all deterministic choices in $E_0^{2k}$, and also in $E^{2k}$ by adding constants.
-
-For prescribed pairs $(x_i,y_i)$ choose functions replacing $B_i$ and $C_i-|\cdot|$ respectively by
-\[
- f_{i,n}(x)=\max\{-n,-n|x-x_i|\},\qquad
- g_{i,n}(y)=\max\{-n-|y|,-n|y-y_i|\}.
-\]
-For $n\ge2$ we have $f_{i,n}\in E$ and $g_{i,n}+|\cdot|\in E$. Their common upper bounds $0$ and $|y_i|-|y|$ give compact localization as before, using the pair $(x_i,y_i)$ as a competitor. Maximizing points then approach that pair. Continuity and the nonpositive penalties give convergence of each supremum to the kernel value at the pair. Thus all finite-dimensional distributions of the duration-$t$ kernel agree, hence so do the laws as continuous functions.
-
-Finally take any finite list of space-time pairs and sort their distinct times. Kernels on consecutive intervals have the common joint product law by T1 and the result just proved. Composition recovers every requested value measurably, using rational intermediate stations by continuity. Equality at rational arguments and continuity determine the law on the entire open domain. This proves Theorem T. \hfill$\square$
-
-% ===== edge =====
-\module{edge}{E}{One-point law}{The one-point distribution}
-
-We identify the unit-time, zero-displacement marginal directly. We use
-the Airy-kernel definition of the GUE Tracy--Widom distribution. Put
-\[
- \operatorname{Ai}(s)=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}
-                   e^{u^3/3-su}\,\dd u,\qquad
- K_{\rm Ai}(x,y)=\int_0^\infty\operatorname{Ai}(x+z)
-                           \operatorname{Ai}(y+z)\,\dd z .
-\]
-Its distribution function is the Fredholm series
-\[
- F_2(s)=\sum_{j\ge0}\frac{(-1)^j}{j!}
-       \int_{(s,\infty)^j}\det[K_{\rm Ai}(x_a,x_b)]_{a,b=1}^j
-                      \,\dd x_1\cdots\dd x_j .
- \tag{E1}
-\]
-The empty term is one. We check convergence below and prove that this
-is the law of the marginal constructed in the paper.
-
-\subhead{1. A finite array}
-Let $G_n$ here denote the maximum from $(1,1)$ to $(n,n)$ in an independent
-rate-one exponential square, with both endpoints included. We first
-prove that it has the law of the largest of $n$ nonnegative coordinates
-whose joint density is proportional to
-\[
- \prod_{i<j}(x_i-x_j)^2\prod_{i=1}^n e^{-x_i}.
- \tag{E2}
-\]
-Start with nonnegative integer weights. A partition is a nonincreasing
-finite list of nonnegative integers padded by zeros. Write $\nu\prec\mu$
-if $\mu_i\ge\nu_i\ge\mu_{i+1}$ for all $i$. Place zero partitions
-on both axes. At lattice site $(i,j)$ let the southwest, west and south
-partitions be $\kappa,\mu,\nu$. Given weight $w$ set
-\[
- \lambda_1=\max(\mu_1,\nu_1)+w,\qquad
- \lambda_{l+1}=\min(\mu_l,\nu_l)+\max(\mu_{l+1},\nu_{l+1})-\kappa_l .
-\]
-
-When $\kappa\prec\mu,\nu$, the second rule reflects $\kappa_l$ in
-$[\max(\mu_{l+1},\nu_{l+1}),\min(\mu_l,\nu_l)]$, so
-$\mu,\nu\prec\lambda$. The same reflection gives the inverse, with
-$w\ge0$ recovered from the first part. Length at $(i,j)$ is at most
-$\min(i,j)$ by interlacing. In the inverse step $\kappa_l=0$ for
-$l\ge\min(i,j)$, preserving this bound. Thus forward and reverse
-scans give a bijection to two interlacing chains of length $n$ from
-zero to a common $\lambda$ on the top and right boundaries. Its first
-part is the passage value by recursion, and its size is total weight by
-telescoping $|\lambda|+|\kappa|=|\mu|+|\nu|+w$.
-
-For decreasing $r_i=\lambda_i+n-i$ the number of choices of one chain is
-\[
- \det\left[\binom{r_i}{n-j}\right]_{i,j=1}^n
- =\frac{\prod_{i<j}(r_i-r_j)}{\prod_{l=0}^{n-1}l!}.
-\]
-Indeed the determinant for a predecessor has $n-1$ rows evaluated at
-integers $r_{i+1}\le u_i<r_i$. Summing each row by the binomial
-difference formula yields successive row differences of the displayed
-matrix with the last column omitted. Subtract the next row from each of
-the first $n-1$ rows and expand in the last column to get the recursion.
-The initial value is one. Leading coefficients give the product formula.
-
-Take independent weights $\lfloor E/\epsilon\rfloor$ with $E$ exponential
-of rate one. Each array has probability
-$(1-e^{-\epsilon})^{n^2}e^{-\epsilon|\lambda|}$. At fixed $n$ the
-two chain counts and this weight give Riemann sums on the ordered
-chamber at $x_i=\epsilon r_i$ for (E2), with constant factors
-absorbed by normalization. Indeed the powers of $\epsilon$ are
-$n^2-n(n-1)=n$ and polynomial times exponential decay controls the tails.
-Permute the coordinates uniformly at random. The scaled maximum differs from
-$\epsilon r_1$ by $\epsilon(n-1)$ and converges almost surely to $G_n$
-under the original coupling. This proves (E2).
-
-\subhead{2. A kernel identity}
-
-The polynomials
-\[
- L_j(x)=\frac{e^x}{j!}\frac{\dd^j}{\dd x^j}(e^{-x}x^j)
-       =\sum_{k=0}^j\binom jk\frac{(-x)^k}{k!}
-\]
-are orthonormal with weight $e^{-x}$ on the positive half-line.
-Indeed $j$ integrations by parts annihilate every lower degree, and
-$L_j^{(j)}=(-1)^j$ gives squared norm one. Write
-$\phi_j(x)=e^{-x/2}L_j(x)$ and
-$K_n(x,y)=\sum_{j=0}^{n-1}\phi_j(x)\phi_j(y)$.
-The determinant of the $n$ by $n$ kernel matrix is proportional to
-(E2) by factoring the evaluation matrix and its transpose. Its integral
-is $n!$ by expanding both determinants. For a $k$ by $k$ kernel
-determinant, integrating the last coordinate gives $n-k+1$ times the
-smaller determinant. Indeed permutations fixing that coordinate
-give a factor $n$ and inserting it into any of the $k-1$ other
-positions in permutation cycles gives a minus sign and contracts
-the two kernels by orthonormality. Inclusion-exclusion for the
-coordinates exceeding $u\ge0$ now gives $\Prob(G_n\le u)$ by (E1)
-with threshold $u$ and kernel $K_n$, with terms above rank $n$ zero.
-
-By the coefficients above, $\phi_j'=-\phi_j/2-\sum_{l<j}\phi_l$.
-Thus for $S_n=\sum_{j<n}\phi_j$ we have
-$(\partial_x+\partial_y)K_n(x,y)=-S_n(x)S_n(y)$, and
-\[
- K_n(x,y)=\int_0^\infty S_n(x+u)S_n(y+u)\,\dd u.
- \tag{E3}
-\]
-
-\subhead{3. Edge scaling}
-
-Set $\kappa=2^{4/3}n^{1/3}$ and $a=4/\kappa$. Summing the polynomial
-coefficients in the power series gives, for $|z|<1$,
-\[
- \sum_{n\ge1} S_n(x)z^{n-1}
- =\frac1{(1-z)^2}\exp\left\{-\frac x2\frac{1+z}{1-z}\right\}.
-\]
-Extract the coefficient on $|z|=e^{-a}$, using $z=-e^{-u}$ and
-reversing the direction of integration. With $x=4n+\kappa s$,
-\[
- (-1)^{n-1}\kappa S_n(x)
- =\frac1{2\pi i}\int_{a-i\pi}^{a+i\pi}
- \frac{\kappa}{4\cosh^2(u/2)}
- \exp\left\{nu-\frac x2\tanh(u/2)\right\}\,\dd u.
- \tag{E4}
-\]
-For $u=aw$ with $\Re w=1$ the exponent converges on compact sets
-to $w^3/3-sw$ by $\tanh(u/2)=u/2-u^3/24+O(|u|^5)$ and $na^3=4$.
-The prefactor including the change of variable tends to one.
-
-Here is a uniform bound for every $s\ge s_0$ with fixed $s_0$ and
-sufficiently large $n$. For $u=a+iv$, $|v|\le\pi$,
-\[
- \Re\tanh(u/2)=\frac{\sinh a}{\cosh a+\cos v}
- \ge \tanh(a/2)+c a v^2.
-\]
-Since $x\ge 2n$, the real part of the exponent is at most
-$C_{s_0}-c s-c n a v^2$. For $|v|\le\pi/2$ the reciprocal squared
-hyperbolic cosine is bounded. Beyond this interval its bound $C a^{-2}$
-is absorbed by half the Gaussian decay. Thus after the substitution
-the integrand is bounded by $C_{s_0}\exp(-cs-c|\Im w|^2)$.
-Dominated convergence proves that (E4) tends to $\operatorname{Ai}(s)$
-and is bounded by $C_{s_0}e^{-cs}$.
-
-It follows from (E3) that
-$\kappa K_n(4n+\kappa x,4n+\kappa y)\to K_{\rm Ai}(x,y)$, with
-diagonals bounded by $C_{s_0}e^{-2cx}$ on $x\ge s_0$. These are Gram
-kernels, so the determinants lie between zero and the product of
-their diagonals, by successive orthogonal projection. The resulting
-integrated series is bounded by an exponential series. Substitution and
-dominated convergence now yield
-\[
- \lim_{n\to\infty}\Prob\{G_n\le 4n+\kappa s\}=F_2(s).
-\]
-The same domination proves continuity of $F_2$. In Part A with $N=2n$
-the height unit is exactly $\kappa$. The translated square runs from
-$(0,0)$ to $(n-1,n-1)$ in $2n-2$ steps, so the centering differs by four and the
-endpoint convention by a single exponential weight. These changes
-vanish in scaled units. The limit proved in Part T and compact
-convergence therefore identify (E1) with the law of
-$\mathcal L(0,0;0,1)$, in particular proving it is a probability law.
 
 % ===== finish =====
 \clearpage\phantomsection\label{main:finish}
@@ -10865,15 +10023,7 @@ $\mathcal L(0,0;0,1)$, in particular proving it is a probability law.
 \setlength{\parskip}{2.2pt plus 1pt minus .6pt}
 {\sffamily\bfseries\color{ink}\LARGE Proof of Theorem U\par}
 \medskip
-First apply Theorem T to any two subsequential limits of Part A, using
-one as the candidate. They have the same law. Tightness proves convergence
-of the exponential fields along the whole sequence, so the definition
-on page~\pageref{main:definition} is unambiguous. Equivalently this is
-the unique law on continuous fields satisfying T1--T4. Its rescaling
-$M_h$ in Part K has T1--T4 as well. For a duration $r$ its normalized
-increment is $k_{hr}$, and a Brownian input of drift $m$ corresponds
-before rescaling to drift $mh^{-1/3}$. Thus the rescaling has the
-same law for every $h>0$.
+
 
 \paragraph{Identification at a vertex tangent.}
 Fix $v\in(0,1)$ and $d=f'(v)$. Under (B), Theorem~\ref{thm:main}
@@ -10885,7 +10035,7 @@ and~\ref{pr:slab-ready}. Part R gives (U3) and the moving row,
 and Theorem C gives the asserted regularity with $\lambda=1/b''(d)>0$.
 
 At any such tangent Theorem K gives tightness and all four tests
-of Part T. Composition and independence give T1, (K4) gives T2,
+of Section~\ref{sec:dz}. Composition and independence give T1, (K4) gives T2,
 and (K6) gives T4 since $r^2\ge r$ for $r\ge1$. For T3 use (K5)
 and reflected transposition. Indeed in (K14)--(K16) the independent
 row of label $d_N=d+m\alpha/(\beta N^{1/3})$ has limiting variance
@@ -10895,9 +10045,10 @@ rate $\beta D/\alpha^2=2$, and its excess mean at the moving origin is
        [b(d_N)-b(d)+v(d_N-d)]
  =\frac{hm^2\alpha}{2\lambda\beta^2}=\frac{hm^2}{4}.
 \]
-Each fixed $m$ tests the same subsequential law, so Theorem T
-identifies every limit. This gives (U2). Evaluation at $(0,0;1,0)$
-in time-first coordinates and Part E give the diagonal assertion.
+Each fixed $m$ tests the same subsequential law. Thus
+Section~\ref{sec:dz} identifies every limit, proving (U2).
+Evaluation at $(0,0;1,0)$ in time-first coordinates and (E1)
+give the diagonal assertion.
 \hfill$\square$
 
 \minorhead{Two consequences at deterministic endpoints}
@@ -10909,65 +10060,27 @@ Parametrize the maximizing path by elapsed time fraction, interpolating its scal
 At a subsequential joint limit use a Skorokhod representation and pass the exact optimality identities for every finite partition into rational time fractions, rounding to the nearest layers. Local uniform convergence suffices since each fixed partition has positive time gaps and the paths converge uniformly. By continuity the sum over every partition equals the full score.
 
 % ===== shear and uniqueness =====
-\minorhead{One shear argument for deterministic endpoints}
-Call such a continuous path a geodesic. Write $M$ for the limiting
-field in time-first coordinates. For $a\in\mathbb R$ put
-\[
- M^a(s,x;t,y)=M(s,x+as;t,y+at)+2a(y-x)+a^2(t-s).
-\]
-We verify the four tests for $M^a$ using the lattice limit representation
-of $M$. T1 follows by translating both coordinates, changing the
-intermediate station in composition and adding the affine terms.
-For T2 the parabolically corrected field is only translated on each
-fixed pair of time layers, since the square expands exactly.
-With $P_h^a$ denoting the new variational map,
-\[
- P_h^a B_m(y)=P_h B_{m-2a}(y+ah)+2ay+a^2h.
-\]
-The increments therefore have the required Brownian law, and the mean
-at zero is $h[(m-2a)^2/4+a(m-2a)+a^2]=hm^2/4$.
-The shear commutes with the reversal in Theorem K. This gives the
-transpose assertion in T3 as before.
-
-To verify T4 put $b=ah^{1/3}$. In the normalized units the required
-restriction at $y$ is
-\[
- k_h^a(y+z,y)=k_h(y+z,y+b)-2bz+b^2,\qquad |z|\le r/2.
-\]
-In Part K, \S{}6.2 replace the strip center $y$ at layer $l$ by
-$y+bl/T$, keeping the same radius $r$. Groups of strips with disjoint
-original neighborhoods are still disjoint, since their centers move
-by the same amount. In these moving coordinates the extreme chords
-are still within $r/2+o(1)$ of the center. Their endpoints differ in
-normalized transverse position by at most $|b|+r/2+o(1)$, a fixed
-bound before the lattice limit. Thus (K19) applies with the same
-constants independent of the offset. The ordering, interpolation and
-closedness argument of that section gives the required coupling with
-error at most $Ce^{-cr^2}$. Theorem T now gives $M^a\law M$ for every
-fixed $a$.
-
-Fix $s<u<t$ and deterministic $x,y$. Let
-\[
- F(z)=M(s,x;u,z)+M(u,z;t,y),\qquad
- D(q)=\sup_z\{F(z)+qz\}.
-\]
-Parabolic bounds give attainment and finiteness. Every optimizer
-is a subgradient of $D$, so ties occur at most at countably many $q$.
-Translate by the broken line with values $0,d,0$ at $s,u,t$.
-By independence and shear invariance on the two slabs,
-$F(z+d)+2(a_1-a_2)(z+d)$ plus a deterministic constant has the
-law of $F(z)$, where $a_1=d/(u-s)$ and $a_2=-d/(t-u)$.
-Thus the tie probability is constant in $q=2(a_1-a_2)$.
-Ties are measurable by comparing suprema on disjoint rational
-compact intervals with the global supremum. Fubini's theorem and the countable exceptional
-set show that this common probability vanishes. Intersecting over a
-dense countable set of intermediate times gives uniqueness of the
-continuous geodesic.
-Existence follows from the joint subsequential limit above. The
-conditional path law given the field is supported on that unique path,
-since the partition equalities at rational fractions are countably many
-Borel conditions. All joint subsequential laws therefore agree, proving
-joint convergence. \hfill$\square$
+By \href{https://arxiv.org/pdf/1812.00309#page=54}{Dauvergne,
+Ortmann and Vir\'ag, Lemma~10.2} and
+\href{https://arxiv.org/pdf/1812.00309#page=64}{Theorem~12.1},
+the landscape $M$ in time-first coordinates is invariant under
+the rescaling of Part K and under each shear
+$M^a(s,x;t,y)=M(s,x+as;t,y+at)+2a(y-x)+a^2(t-s)$.
+At each deterministic pair of endpoints the geodesic is almost surely
+unique, with the partition criterion just verified.
+For a fixed cut $u$, even the maximizer over $z$ of
+$M(s,x;u,z)+M(u,z;t,y)+qz$ is almost surely unique for each
+fixed $q$. By T2 the maximum is finite and attained. Two maximizers
+give two subgradients in $q$, hence ties occur at most countably
+often. Shearing the independent slabs with slopes $d/(u-s)$ and
+$-d/(t-u)$ shifts $q$ by $2d[(u-s)^{-1}+(t-u)^{-1}]$ up to a
+translation in $z$ and an additive constant. Thus the tie probability
+is constant and zero by Fubini. Ties are measurable by comparison
+on disjoint rational compact intervals.
+Since the rational partition equalities are countably many Borel
+conditions, every joint limit assigns conditional mass one to the
+unique geodesic given the field. This proves joint convergence.
+\hfill$\square$
 
 \paragraph{Separation on short intervals.}
 The local estimates also give a no-tie bound for restricted scores.
@@ -11062,13 +10175,8 @@ chosen within this open set.
 The exclusion has a direct probabilistic reason. At a saturated
 direction $d=0$, $b(d)=1$ and every arrival sum over $n$ steps
 is at most $n$. Thus even the one-point marginal with this
-centering cannot converge to $\mathcal L(0,0;0,1)$. Indeed by
-Part E, for large $s>0$ the integral
-$a_s=\int_s^\infty K_{\rm Ai}(x,x)\,dx$ is positive and tends
-to zero. The decay follows from the defining contour. The Airy
-function is analytic and not identically zero by Fourier inversion
-on that contour. The Gram determinant bound on each term of
-the series gives $F_2(s)\le1-a_s+\sum_{j\ge2}a_s^j/j!<1$.
+centering cannot converge to $\mathcal L(0,0;0,1)$, since
+$F_2(0)<1$ by the one-point law on page~\pageref{part:edge}.
 This argument also applies at criticality.
 
 \paragraph{Proof order.}
@@ -15526,7 +14634,7 @@ product and the same suprema control the interiors.
 
 Here only the averaged test is needed. Put
 $\sigma^2=\operatorname{Var}(\mathcal L(0,0;0,1))\in(0,\infty)$
-by the exponential reference estimates and Part E.
+by (E1) and T2.
 
 \begin{theorem}\label{bgr:intrinsiclimit}
 Under \eqref{bgr:bias}, for every $a>0$,
@@ -15779,8 +14887,8 @@ give
 \begin{equation}\label{bgr:duration}
                     h_{r_T T}/q_T\longrightarrow a\sigma r^{1/3}.
 \end{equation}
-Here $1:2:3$ rescaling preserves T1--T4, so Theorem T gives
-the duration factor. For a term $s_T$ within $o(q_T)$ of the
+Here $1:2:3$ scaling of the landscape gives the duration
+factor. For a term $s_T$ within $o(q_T)$ of the
 envelope supremum, $s_T/T$ stays in a compact subinterval of
 $(0,\infty)$ by Theorem~\ref{bgr:intrinsic} and
 $\alpha_-<1/5<1/2<\alpha_+$. At any limit $r$,
@@ -23253,7 +22361,7 @@ of speed $0<v<1$ use the units
 \]
 for time, moving position $i-vt$ and centered score. Interpolate $K/S_n$
 in the lattice indices. The tests and sharp exponents are due to Kwak
-and Zong. We use the exchange in Part T, the bands in
+and Zong. We use Section~\ref{sec:dz}, the bands in
 Section~\ref{pc:strip} and comparison with clipped rewards.
 
 \paragraph{Notation for the three statements.}
@@ -23381,26 +22489,12 @@ scaling the test applies on every rational interval. Taking the $d_j$
 to be negative thresholds recovers the joint law at all rational targets
 for a single finitely supported input. The transpose has the same
 property. In particular each rational row and column has a continuous
-extension in space. The crossing inequality makes differences between
-two rows monotone in the column and conversely. Thus on a rational box
-each change in one variable is bounded in absolute value by the largest
-absolute change on the two boundary sections. This gives a jointly
-continuous spatial extension. The extended kernels satisfy T2 by
-Lemma~\ref{lem:sections}, whose argument here needs only the reverse
-triangle inequality.
-
-At a rational intermediate time the supremum of the sum of a row
-and a column has the correct law by independence and composition in
-$\cL$. It is bounded above by the direct entry, which has the same
-law. This proves equality for rational endpoints, hence for all spatial
-endpoints by T2 and continuity. Finite grids followed by compact
-exhaustion give single-input equality for continuous inputs of at most
-linear growth by the same tail estimate. In particular T3 holds for
-both orientations. The proof of Proposition~\ref{prop:joint} from
-Part T, \S\S5.3--5.6 now applies on each rational interval. All its
-subdivisions can use equally spaced rational times, since its error is
-uniform in the position of the exchanged interval. Sorting times and
-composing gives the joint law of $\cL$ on rational points. This argument
+extension in space. For any rational finite set of starting heights
+the maximum of the extended rows with these shifts has the
+fixed-point law as a continuous function, by its rational evaluations.
+The rational-array argument in Proposition~\ref{prop:joint} now gives
+the joint law of $\cL$ on rational points. In particular this law
+has a continuous extension with composition, T2 and T3. This argument
 also works for arbitrary consistent approximations of these points
 having common lattice rows for common times.
 
@@ -24367,7 +23461,7 @@ centering. Subtraction gives the second. In composition at time one
 between the origins at times zero and two, going through spatial zero
 is strictly suboptimal with positive probability. Indeed equality almost surely would give
 $2^{2/3}\Var U=2\Var U$ by independence of the two time intervals,
-contrary to nondegeneracy and the finite moments in (K20).
+contrary to (E1) and the finite moments from T2.
 Thus $2^{1/3}\mu>2\mu$. Nondegeneracy
 gives the last assertion.
 
@@ -46898,7 +45992,7 @@ to $u=c_0h^{2/3}$. Keep this last bound up to $u=C_0h^{2/3}$
 and then use nonnegativity and a coordinate trial with the
 exponential moment, also for bounded $h$.
 
-Return to the full class of Theorem~\ref{gf:expfield}. Part E gives
+Return to the full class of Theorem~\ref{gf:expfield}. By (E1) and T2,
 $0<\Var\chi<\infty$. Composition gives $2^{1/3}\chi$ in law
 dominating the sum of two independent copies of $\chi$.
 Equality of means would give equality in law, impossible by the
@@ -47911,7 +47005,108 @@ Put $x=\E A-\mu_0$ and $y=\E B-\mu_0$. Direct substitution gives $xy=\sigma^2$, 
 \]
 The denominator in the second formula is bounded above on $[0,1]$.
 \end{proof}
+\phantomsection\hypertarget{adjoint}{}\label{part:adjoint}
+\paragraph{The exponential stationary evolution.}
+Here we record the joint input and output limit and its integrated
+adjoint identity. Use the forward arrival convention of (U1).
+For independent rate-one exponentials write
+\[
+ d=\frac1p-\frac1{1-p},\qquad b(d)=\frac1{1-p},\qquad
+ v(d)=\frac{p^2}{p^2+(1-p)^2}.
+ \tag{A2}
+\]
+The line of slope $d$ and intercept $b(d)$ is tangent to
+$1+2\sqrt{v(1-v)}$ at $v(d)$, with $b'(d)=-v(d)$ and $b''(0)=1/4$.
+Take $d$ in a compact interval. For a displacement $(a,b_0)$ put
+$T=a+b_0\ge1$, $\gamma=(\sqrt a+\sqrt{b_0})^2$ and
+$g_0=da+b(d)T$. Let $L$ omit the starting weight and let $G^{p,p}$
+use rates $p,1-p$ on the horizontal and vertical axes from that point.
+The latter value starts at zero. For $u\ge1$ we have
+\begin{align*}
+ \mathbb P\{|G^{p,p}-g_0|>uT^{1/3}\}
+   &\le C e^{-cu} && (|a-v(d)T|\le1),\tag{A4}\\
+ \mathbb P\{|L-g_0|>uT^{1/3}\}
+   &\le C_R e^{-c_Ru} && (|a-v(d)T|\le R T^{2/3}).\tag{A10}
+\end{align*}
+Indeed \href{https://arxiv.org/pdf/2204.06613#page=10}{Emrah,
+Georgiou and Ortmann, Theorems~2.1 and~2.8} bound the $L^q$ errors
+from $\gamma$ in an interior cone by
+$C q^{2/3}\max(q,T)^{1/3}\le CqT^{1/3}$ for $q\ge1$.
+For the bulk apply the bound at $(a+1,b_0+1)$ and remove the initial
+weight, costing $O(q)$ in this norm. For the boundary case take
+the maximum of the two first-step values. Both estimates of
+Theorem~2.8 apply since $|p-\sqrt a/(\sqrt a+\sqrt{b_0})|=O(T^{-1})$
+in the first window. Taylor expansion gives $|\gamma-g_0|\le C_RT^{1/3}$
+in either window. Treat bounded $T$ by a sum of exponentials
+and take $q$ proportional to $u$ in Markov's inequality. In particular
+the deterministic-pair scores in the exponential scaling on
+page~\pageref{main:definition} are uniformly integrable to every
+power on compact subsets of $s<t$.
 
+Start with independent increments $X_i=h_i-h_{i-1}$ distributed
+as the difference of independent exponentials of rates $p,1-p$.
+For $k_i=\max(h_{i-1},h_i)+\omega_i$ with fresh weights,
+\[
+ (A_i,C_i)=(k_i-h_{i-1},k_i-h_i)
+     =(\omega_i+X_i^+,\omega_i+X_i^-).
+\]
+As above, the minimum of two independent exponentials is independent
+of their difference. Thus all $A_i,C_i$ are independent with the
+original rates, the new increments are $A_{i+1}-C_i$, and the
+vertical mean is $b(d)$.
+
+Fix $t>0$ and take $d_N=2mN^{-1/3}$, $k=2\lfloor Nt/2\rfloor$.
+Pin the initial row at zero. Let $H_N,V_N$ denote the initial
+and final rows in units $(i-l/2)/N^{2/3}$ and $2N^{1/3}$ for
+space and height, subtracting $2k$ from the final heights before
+scaling, without repinning. Interpolate linearly. Then in
+$C_{\rm loc}(\R)^2$,
+\[
+ (H_N,V_N)\ \Longrightarrow\ (B_m,Q_t B_m),\qquad B_m(x)=B(x)+mx.
+ \tag{A12}
+\]
+Here $B$ has variance rate two and is independent of the landscape.
+The invariance principle applies to both pinned marginals since the
+unscaled increments have mean $d_N$, variance tending to eight and uniformly
+bounded fourth moments. The expected final height at scaled $y$ tends to
+\[
+ my+\lim_N\frac{k}{2N^{1/3}}\,[b(d_N)-2+d_N/2]=my+tm^2/4
+       =\E (Q_tB_m)(y)
+\]
+by T3. Restricting the starting sites to $[-R,R]$ in scaled units
+gives joint convergence with the input by independence and compact
+convergence of the field. At each $y$ the restricted output has
+uniformly integrable negative part by the trial from zero and (A10).
+Hence Fatou's lemma bounds the limsup of the expected loss by
+$\E[(Q_tB_m)(y)-(Q_t^R B_m)(y)]$, with the same restriction in
+$Q_t^R$. This tends to zero by monotone convergence from the
+integrable trial at zero. Markov's inequality removes the restriction
+at finitely many sites. Tightness of the pinned rows and the
+final height at zero finishes (A12).
+
+For $\mu=\int_\R\operatorname{Law}(B+c)\,\dd c$, $t>0$ and
+nonnegative measurable $F,G$ on $C(\R)$,
+\[
+ \int F(f)\E G(Q_t f)\,\mu(\dd f)
+ =\int G(f)\E F(-Q_t(-f))\,\mu(\dd f).
+ \tag{A1}
+\]
+Indeed at $p=1/2$ integrate the initial pin against Lebesgue
+measure. The minima $\widehat\omega_i$ of the regrouped pairs
+$(A_{i+1},C_i)$ are independent rate-one exponentials independent
+of the output increments, and
+$-h_i=\max(-k_i,-k_{i+1})+\widehat\omega_i$.
+Changing the pin to $k_0$ is a translation conditional on the
+increments and weights. Thus the reversed update on negated
+profiles has the same law, including subtraction of two per layer.
+At physical coordinates $i-l/2$ the offsets are $\pm1/2$ both ways.
+Iterating for an even number of layers gives symmetry of the integrated
+pair under $(h,k)\mapsto(-k,-h)$ on coincident grids.
+Apply (A12) at $m=0$ to $(H_N+c,V_N+c)$ with bounded continuous
+tests cut off symmetrically at absolute zero heights $J$. Only
+$|c|\le J$ contributes in either order. Bounded convergence gives
+symmetry of these finite measures. Increase the cutoffs to one and
+use sign invariance of $\mu$ to obtain (A1).
 \subsection{Log-gamma and the almost sure coupling}
 For the log-gamma polymer of P7.2 use shape parameter $\lambda$ and $0<r<\lambda$. There
 \[
@@ -190167,56 +189362,34 @@ The keys [Bil99], [BLM13] and [Kal21] are listed in the general references of th
 \phantomsection\label{main:sources}\pdfbookmark[1]{Sources and attribution}{sources}
 {\sffamily\bfseries\LARGE\color{ink}Sources and attribution\par}
 \begingroup\small\setlength{\parskip}{3pt}
-\subhead{Which facts enter the proof?}
-The target on page~\pageref{main:definition} is defined by a limit of
-rate-one exponential arrays. Part A constructs subsequential limits
-and verifies the four tests. Part H constructs two stationary inputs
-for each such limit. Sections~\ref{sec:inputs}--\ref{sec:recover}
-and Part T then identify any two limits, as explained on
-page~\pageref{main:finish}. In particular neither the existence of a
-landscape nor a characterization of its transition laws is assumed.
-Part E uses the Airy-kernel series (E1) as the definition of $F_2$.
+\subhead{Inputs for the common comparison}
+For the standard field we use
+\href{https://arxiv.org/abs/1812.00309}{Dauvergne, Ortmann and
+Vir\'ag, \emph{The directed landscape}}, Definition~10.1,
+Lemma~10.2, Corollary~10.7 and Theorems~10.9 and~12.1.
+The exponential normalization on page~\pageref{main:dictionary}
+uses \href{https://arxiv.org/abs/2104.08210}{Dauvergne and Vir\'ag,
+\emph{The scaling limit of the longest increasing subsequence}},
+Corollary~16.1 and Lemma~7.2. For the diagonal distribution (E1)
+we use \href{https://arxiv.org/abs/math/9903134}{Johansson,
+\emph{Shape fluctuations and random matrices}},
+Proposition~1.4 and Theorem~1.6.
 
-\subhead{Comparison with the Airy sheet definition}
-\phantomsection\label{main:dictionary}
-For this comparison we use
-\href{https://arxiv.org/pdf/2104.08210#page=123}{Dauvergne and
-Vir\'ag, \emph{The scaling limit of the longest increasing subsequence},
-arXiv:2104.08210, Corollary 16.1}. Their rotated exponential metric
-converges in graph law to the landscape in the sense of
-\href{https://arxiv.org/pdf/1812.00309#page=53}{Dauvergne, Ortmann
-and Vir\'ag, \emph{The directed landscape}, arXiv:1812.00309,
-Definition 10.1}. No other conclusion of the exponential convergence
-theorem is required.
-
-Indeed the vertex $(i,l-i)$ has rotated coordinates $(2i-l,l)$.
-At $(x,t)=((i-l/2)/N^{2/3},l/N)$ these are $(2N^{2/3}x,Nt)$.
-Their centered distance over a duration $t-s$ is
-\[
- \frac{L}{2N^{1/3}}-N^{2/3}(t-s)
-     =\frac{L-2N(t-s)}{2N^{1/3}},
-\]
-exactly the normalization of Part A. By
-\href{https://arxiv.org/pdf/2104.08210#page=55}{Dauvergne and
-Vir\'ag, Lemma 7.2}, graph convergence to a continuous limit implies
-compact convergence. Thus at any finite list of pairs strictly inside
-$s<t$, the values at converging rounded lattice pairs have the
-corresponding joint limit. On a fixed compact set changing the endpoint
-convention costs at most twice the largest of polynomially many
-exponential weights, hence $O_{\mathbb P}(\log N)$ before scaling.
-The two limiting laws agree at every such finite list and therefore,
-by continuity, on the whole field.
+The stationary laws in Section~\ref{sec:dz} use
+\href{https://arxiv.org/abs/2203.13242}{Busani, Sepp\"al\"ainen
+and Sorensen, arXiv:2203.13242}, Theorem~2.1 and Definition~D.1.
+The moment estimates on page~\pageref{part:adjoint} use
+\href{https://arxiv.org/abs/2204.06613}{Emrah, Georgiou and Ortmann,
+arXiv:2204.06613}, Theorems~2.1 and~2.8.
+Sections~\ref{sec:inputs}--\ref{sec:recover} identify the transition
+law for one input. For the joint identification on
+page~\pageref{joint:exchange} we apply
+\href{https://arxiv.org/abs/2412.13032}{Dauvergne and Zhang,
+\emph{Characterization of the directed landscape from the KPZ fixed
+point}}, Theorem~1.3. Neither the two-drift coupling (H2) nor the
+integrated identity (A1) is required for this step.
 
 \subhead{Methods and attribution}
-We derive (A3) directly. The same rectangle identity appears in
-\href{https://arxiv.org/abs/2105.09402}{Emrah, Janjigian and
-Sepp\"al\"ainen, arXiv:2105.09402, Proposition 2.1}.
-The pair (H1) is the two-drift form of the stationary horizon in
-\href{https://arxiv.org/abs/2203.13242}{Busani, Sepp\"al\"ainen and
-Sorensen, arXiv:2203.13242, Definition D.1}, with indices $a/2,b/2$.
-Part T, \S\S5.3--5.6 develops the short-interval argument of
-\href{https://arxiv.org/abs/2412.13032}{Dauvergne and Zhang,
-arXiv:2412.13032, \S\S3--4}. The proofs here do not invoke those results.
 
 The lattice arguments and figures build on the C1 and Lingfu LPP work.
 Part N develops the lattice distribution and tie arguments of the
