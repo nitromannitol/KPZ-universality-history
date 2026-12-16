@@ -72,8 +72,8 @@
 
 {\small
 \noindent\textbf{Open in general.} The four lines below are a proposed criterion.
-\par\noindent\textbf{Proved.} Necessity of (N), the field implication below and the
-applications marked P in Section~\ref{sec:guide}, using the companion proofs.
+\par\noindent\textbf{Proved.} Theorems~\ref{thm:kend}, \ref{thm:kfield} and \ref{thm:kshape} give the endpoint test, field equivalence and first-order law.
+Section~\ref{sec:guide} marks the proved applications, using the companion proofs.
 \par\noindent\textbf{Status.} No independent check. The viscous limit uses an unverified draft.\par}
 
 \begin{principal}[One kernel law, one velocity]\label{maintheorem}
@@ -555,6 +555,652 @@ limit satisfies conditions 1 and 2 of \citet[Theorem 1.1]{Apps}.
 The proof beginning at \emph{A profile from the scores} below
 uses only these conditions and \eqref{lagmean}. It identifies the
 limit and gives \eqref{kunits}, proving sufficiency.
+\end{proof}
+
+\subsection*{A first-order law for general products}
+
+There are two rates in (N). Both exist as limits. We prove this
+before discussing examples. In particular the first-order rate
+appearing implicitly in (N) does not require any shape input
+in addition to interiority. In this subsection the spatial mixing
+in (I) is unnecessary. We use the usual measurable interpretation
+of stationarity. A kernel can be viewed in the frame of any
+starting position by a measurable joint translation preserving
+its law. Evaluations are jointly measurable, and we complete
+probability spaces for selections. In a supremum one can select
+a path meeting a strict threshold whenever one exists by
+\citet[Theorem 2.20]{ET}, applied to the Borel space of finite
+position lists.
+
+\begin{theorem}\label{thm:kshape}
+\proved Assume \textup{(S,I)} and the weak test in \eqref{ktests}.
+On any open interval of interior velocities there exist a finite
+concave function $f$ and a concave function $s$ taking values in
+$\R\cup\{+\infty\}$ such that, at each velocity $v$ there,
+\begin{equation}\label{kshape}
+ \frac{G_{0,n}(0,\lfloor nv\rfloor)}n\ \pto\ f(v)\,,\qquad
+ \lim_{m\to\infty}b_m(v)=\sup_m b_m(v)=s(v)\,.
+\end{equation}
+An undefined finite-length lower bound may be $-\infty$.
+For each fixed $l\ge1$ keep just the first and last $l$ factors
+and take the conditional essential supremum of
+$G_{0,n}(0,\lfloor nv\rfloor)$. Dividing by $n$, it converges
+in probability to $s(v)$. Thus \textup{(N)} says precisely
+$f(v)<s(v)$, or equivalently that replacing the interior factors
+can yield a fixed linear improvement with probability tending to
+one. When $s(v)$ is finite there are $C<\infty$ and identically
+distributed in $n$, almost surely finite errors $Z_n\ge0$ such that
+\begin{equation}\label{ktop}
+        G_{0,n}(0,\lfloor nv\rfloor)\leq ns(v)+C+Z_n
+                     \qquad(n\ge2)
+\end{equation}
+almost surely, with $Z_n$ measurable on the two end factors.
+For counting measure or maxima take $Z_n=0$.
+\end{theorem}
+
+\begin{proof}
+\step{Finite scores in bounded intervals}
+The weak test and summability of $L_i h_i^{-5}$ show that on
+every fixed compact interval, eventually in $i$, \emph{all}
+the row and column aggregates with radius $L_i$ are in
+$[-h_i,h_i]$, almost surely. This holds simultaneously on
+an exhaustion and over the countably many factors. Thus from
+any compact interval we have a uniform finite lower bound
+for passage in either orientation to a sufficiently large
+bounded interval with the other endpoint free. We also have
+a uniform finite upper bound when both arguments are confined
+to a given bounded interval. All these bounds may be random.
+For a fixed number of steps the assertions persist if we enlarge
+the allowed interval for every intermediate position sufficiently.
+This follows by successive enlargement and aggregation. In the
+integral case these assertions concern total mass, including
+integration over the free endpoint.
+
+\step{A point versus a spatial average}
+For log integrals with length measure put $B(x,y)=e^{K(x,y)}$.
+For every fixed $x$, almost surely for all $y$,
+\begin{equation}\label{ksmoothing}
+      B(x,y)\leq C_x \int_{x-1}^{x+1} B(z,y)\dd z
+\end{equation}
+for an almost surely finite $C_x\ge1$ depending on the factor,
+with law independent of $x$. The transposed statement also holds.
+To prove this, for each rational compact interval $J$ consider
+the random measurable set of $z$ for which
+$\int_{z+J} B(z,w)\dd w>0$. Almost surely the fixed $x$ is a
+density point of each such set containing it, by the Lebesgue
+density theorem, Fubini and stationarity. Since the row at $x$
+has positive mass on a bounded interval, take two disjoint
+rational intervals $J_-,J_+$ with a strict gap and positive masses
+at $x$. Choose $c$ between the two translated intervals.
+For some small rational $a>0$ and all $x<z<x+a$ the interval
+$z+J_-$ lies below $c$. For $y\ge c$ integrate
+\[
+         B(x,y) B(z,w)\leq B(x,w) B(z,y)
+\]
+over $w\in z+J_-$ and those $z$. The double integral multiplying
+$B(x,y)$ is positive by the density point property. The integrals
+of $B(x,w)$ are uniformly bounded by the compact bound.
+For $y<c$ use $x-a<z<x$ and $J_+$. Making choices by countable
+enumeration in relative coordinates gives \eqref{ksmoothing}.
+In particular for every $m\ge1$ the log mass from a given
+point to within one of a given target is at least the log
+density there minus an almost surely finite error with a fixed
+law, by using the transposed estimate on the last factor.
+The same assertion in reverse uses the first factor. In a
+supremum or a sum with counting measure we can use the target
+itself with no error.
+
+\step{Trials of fixed duration}
+A trial in $b$ steps observes $b$ fresh factors in coordinates
+relative to its start. It chooses a random path of positions
+$X_1,\ldots,X_b$ starting from $X_0=0$ and a real score $U$.
+Use fresh auxiliary randomness. Require finite second moments
+of $U$ and $J=\max_{0\leq j\leq b}|X_j|$. For maxima require
+$U\leq\sum_{j=1}^b K_j(X_{j-1},X_j)$. For log integrals the
+requirement on the conditional law $Q$ given the factors is
+domination of measures on the positions,
+\begin{equation}\label{kdom}
+ \int_{\R} e^u Q(\dd X_1\cdots\dd X_b,\dd u)
+ \ \leq\ \exp\left\{\sum_{j=1}^b K_j(X_{j-1},X_j)\right\}
+                       \prod_{j=1}^b \dd X_j\,.
+\end{equation}
+Use the state measure also in this formula. Restricting the mass
+on the right to a measurable set of paths and normalizing it
+permits any score at most the logarithm of that mass. The
+selection for maxima and the restriction for integrals can
+depend on all the observed factors. Concatenation of trials
+with addition of scores is again a trial, by conditioning on
+the earlier path. In particular the relative displacements
+and scores are independent across successive uses, by independence
+of the factors and stationarity. The reversed experiment uses
+transposed kernels in reverse order. Call its velocity the
+negative of mean displacement divided by duration, so that all
+velocities use forward coordinates.
+
+There is a trial available without a prescribed target. Use the
+first index $i$ with $-h_i\le A_i^+(K,0)\le h_i$, allowing the
+first finite such index. Earn $-h_i-1$ with displacement at
+most $L_i$, by a selection or by normalizing the restricted row.
+The probability the chosen index exceeds $i$ is bounded by
+$\PP(M_i^K>h_i)=o(h_i^{-13/3})$. Thus even fourth moments are
+finite. For $b$ repetitions the second norms of total absolute
+score and maximal displacement are at most $C b$. There is
+also such a reverse trial. Below call these the default choices.
+
+For any interior $w$ we can approach velocity $w$ in either
+orientation by trials with finite mean score. Indeed start on
+the corresponding side of the pair at displacement $\lfloor bw\rfloor$.
+For any fixed $\zeta>0$, interiority and \eqref{ksmoothing} give
+a constant $B$ so that for all large $b$, except with probability
+at most $\zeta$, passage to within one of the required other end
+has score greater than $-Bb$. Increase a fixed bound on all
+positions, depending on $b$, until this holds with failure
+probability at most $2\zeta$, by monotone convergence. On success
+take this restricted trial and score $-Bb$.
+On failure use the default choices throughout the block. Their
+contribution in absolute mean per step, to displacement or
+score, is at most $C\sqrt{2\zeta}$ by Cauchy--Schwarz applied
+to the default trial sampled even on success. Thus the velocity
+error is at most $2/b+2|w|\zeta+C\sqrt{2\zeta}$. In particular
+there are forward and reverse trials on each side of $v$.
+
+\step{Crossing two trials}
+Take a forward trial of velocity $w_+>v$ and mean score per step
+$r_+$ and a reverse trial with $w_-<v$ and $r_-$. By repetition
+use the same fixed duration $b$. Put
+\[
+        \theta=\frac{v-w_-}{w_+-w_-}\in(0,1)\,.
+\]
+We claim that for every $\epsilon>0$,
+\begin{equation}\label{kcross}
+ \PP\{G_n/n\geq \theta r_++(1-\theta)r_- -\epsilon\}\to1\,.
+\end{equation}
+In the same $n$ factors sample independently given the factors
+the forward trials from zero and the reverse trials from
+$\lfloor nv\rfloor$. Use the remainder of $n$ modulo $b$ at
+the initial end of the forward path, with the default choices.
+Observe both paths at the resulting common block boundaries.
+At physical time $j$ on this grid the two positions are
+\[
+      w_+j+o_{\PP}(n),\qquad nv-w_-(n-j)+o_{\PP}(n),
+\]
+and their accumulated scores from their respective ends are
+$r_+j+o_{\PP}(n)$ and $r_-(n-j)+o_{\PP}(n)$, uniformly over the
+grid by the maximal inequality for independent partial sums.
+Each estimate uses just one orientation. With probability tending
+to one there is a block at whose beginning the forward position
+is strictly to the left of the reverse position and at whose end
+it is weakly to the right. Every such block is at
+$\theta n+o_{\PP}(n)$. In particular the sum of the scores
+accumulated \emph{including} that block from each end is at least
+\[
+                 a_n=n\{\theta r_++(1-\theta)r_- -\epsilon/2\}
+\]
+with probability tending to one.
+
+Take $i=\lfloor(4/5)\log_2 n\rfloor$ and $L=L_i\asymp n^{8/15}$.
+With probability tending to one each block of either path stays
+within $L/20$ of its own starting point by the second moment and
+$n/L^2\to0$. All positions stay in $[-C n,C n]$ for a fixed $C$
+large enough. Also, simultaneously at all layers and positions
+there, the one-step row aggregates at radius $L$ are at most
+$h_i$ with probability tending to one by the weak test and
+$O(n^2/L)$ translates. On a crossing block the two starting
+positions in their respective orientations are within $L/20$
+of each other by the reversed order at its two ends. Thus both
+whole pieces lie in a common interval of length at most $L$
+from a fixed list of $O(1+n/L)$ overlapping intervals, enlarged
+slightly in the preceding estimate.
+
+Write $P$ for the product on that block restricted throughout
+to one such interval. It is ordered, since restrictions of
+factors preserve order. At the two ends of the block the
+forward path uses $u\to z$ and the reverse path, written forward,
+uses $p\to q$ with $u<p$, $q\le z$. We have
+\begin{equation}\label{kdet}
+             P(u,z)+P(p,q)\leq P(u,q)+P(p,z)\,.
+\end{equation}
+For maxima, $P(p,z)\leq b h_i$. Concatenating the retained
+outer pieces via $P(u,q)$ gives $G_n\ge a_n-bh_i$ on this event.
+
+For log integrals we give the mass argument. With probability
+tending to one in the factors, conditional probability at least
+$1/2$ of the sampled pairs satisfies the crossing and score
+bounds, by Markov's inequality for the complement. For each
+choice of block and interval retain only the forward and reverse
+prefixes up to and including this block. Multiplying their
+conditional mass by $e^{a_n}$ on the event of interest costs
+at most weighting by the exponential of the sum of their scores.
+Drop restrictions on the unused continuations and apply
+\eqref{kdom} to both prefixes. Integrate out the internal positions
+on the common block to get $\exp(P(u,z)+P(p,q))$. Use
+\eqref{kdet}, then drop the order restriction. The integration
+over $p,z$ in the unused factor is at most
+$(1+L)e^{b h_i}$ by successive row integration within the
+interval. The other integrals join the initial piece, $P(u,q)$
+and the terminal piece and are at most $e^{G_n}$. At a fixed
+original end omit integration over its position. There is no
+point restriction at any internal joining position. Summing
+over the polynomial list gives
+\[
+             \tfrac12 e^{a_n}\leq n^{O(1)} e^{b h_i+G_n}\,.
+\]
+This proves \eqref{kcross} because $b$ is fixed and $h_i=o(n)$.
+
+\step{The typical rate}
+Let $\mathcal C$ be the closed convex hull of the pairs
+$(\E X_b/b,\E U/b)$ from all forward trials. The upper
+boundary $f(v)=\sup\{r:(v,r)\in\mathcal C\}$ is concave and
+greater than $-\infty$ at interior velocities, by the two
+straddling trials. Every finite convex combination can be
+approximated by a single forward trial by repetition, using
+integer block counts with the desired proportions of total
+duration. For every finite $(v,r)\in\mathcal C$, mix in a
+vanishing share of a fixed faster trial and approximate from
+the side $w_+>v$ with mean score rate tending to $r$. Fix a
+single reverse trial with $w_-<v$ and apply \eqref{kcross}
+to each of these choices. Since $\theta\to1$, this gives
+$\PP(G_n/n>r-\epsilon)\to1$ for every $\epsilon>0$.
+Tightness at $v$ proves finiteness of $f(v)$ and the desired
+lower bound at $f(v)$.
+
+Suppose for a contradiction that for some $\delta,p>0$
+we have $\PP(G_b/b>f(v)+\delta)>p$ along arbitrarily large
+$b$. By \eqref{ksmoothing} and the lower bound just proved,
+one can take $\epsilon_b\downarrow0$ on that sequence so that
+the score to within one of the target exceeds
+$b(f(v)-\epsilon_b)$ with probability tending to one, and
+exceeds $b(f(v)+\delta/2)$ with probability at least $p/2$.
+Truncate positions at some deterministic radius depending on
+$b$, losing at most $1/b$ in these two probability bounds.
+Use the higher score as the trial score when possible, the
+lower score on the remaining success event, and the default
+choices only upon failure. The second norm bound for the
+default gives $o(1)$ in its contributions to the two means
+per step. Thus the trial velocities tend to $v$ while the
+mean score rates are bounded and have lower limit at least
+$f(v)+p\delta/4$. This contradicts the definition of
+$\mathcal C$, proving convergence in probability.
+
+\step{Attainable rates}
+Write
+\[
+           a_m(j)=\operatorname{ess\,sup}
+              \inf_{x\in I_0,\, y\in I_j}G_{0,m}(x,y)\,.
+\]
+Two finite strict lower bounds in this definition add over
+concatenated durations and displacements. Indeed the corresponding
+events have positive probability in independent blocks, and the
+intermediate interval has measure one. Thus
+$a_{m+m'}(j+j')\ge a_m(j)+a_{m'}(j')$ whenever the right hand
+side is defined.
+
+First, for some $\delta>0$ and all sufficiently large $m$,
+$a_m(j)>-\infty$ simultaneously for $|j-mv|\le\delta m$.
+To see this, take starts $p_-=-1,p_+=2$ and the two terminals
+\[
+       q_+=p_-+\lfloor m(v+2\delta)\rfloor,\qquad
+       q_-=p_++\lfloor m(v-2\delta)\rfloor
+\]
+at nearby interior velocities. With probability tending to one
+the two crossed entries are finite, so the four corner entries
+are finite by order. For each such realization restrict intermediate
+positions to a sufficiently large compact interval to retain
+this property. We may increase the interval so that on the
+rectangle $[p_-,p_+]\times[q_-,q_+]$ every row and every column
+has a uniform lower bound for its aggregate with the free
+variable allowed in the larger interval, by the first step.
+All such aggregates have a uniform upper bound as well.
+Denote the restricted product by $P$.
+
+These bounds imply a uniform lower bound for $P$ on the
+rectangle. For a column at $y$ split its free row positions
+$z$ at $p=p_\pm$. For $z\le p$ use
+\[
+         P(z,y)+P(p,q_-)\le P(z,q_-)+P(p,y),
+\]
+and for $z>p$ use $q_+$ instead. Aggregate in $z$ and use
+the upper bounds on the two outer columns. This gives a
+uniform lower bound on $P(p_\pm,y)$. Now split the free
+positions of the row through any $x$ at $y$, using $p_-$
+on the left and $p_+$ on the right in the transposed
+calculation. This proves the assertion. In particular every
+indicated unit rectangle has a finite lower bound with
+positive probability.
+
+Define $s(v)$ as the upper envelope at velocity $v$ of finite
+convex combinations of
+\[
+              (j/m,a/m),\qquad a\in\R,\quad a<a_m(j)\,.
+\]
+It is concave and greater than $-\infty$ near $v$. We claim
+that for every integer sequence $j_n=nv+O(1)$,
+\begin{equation}\label{rateboxes}
+                  a_n(j_n)/n\longrightarrow s(v)\,.
+\end{equation}
+For the lower bound fix a combination at $v$ with coefficients
+$\alpha_i$, durations $m_i$ and displacements $j_i$. Take
+$\lfloor\alpha_i(n-M)/m_i\rfloor$ copies of each, leaving
+between $M$ and $M+\sum_i m_i$ steps. The required remaining
+displacement differs from $v$ times that duration by at most
+$\sup_n|j_n-nv|+\sum_i|j_i-vm_i|$. Choose $M$ fixed large
+enough to apply the preceding finite lower bounds. Only finitely
+many remainders occur, so the lost score is bounded independently
+of $n$. Add the strict lower bounds, divide by $n$ and take the
+supremum. For the upper bound when $s(v)$ is finite, every point
+in the defining set lies below a common affine supporting
+line through $(v,s(v))$. Indeed the slopes of secants on the
+right are bounded above by those on the left, with finite
+points on both sides. In particular for some $c\in\R$
+\begin{equation}\label{boxceil}
+             a_m(j)\le ms(v)+c(j-mv)
+\end{equation}
+for all $m,j$. This proves \eqref{rateboxes}. Interpolating
+the two possible roundings of $mv$ also shows $b_m(v)\le s(v)$,
+which gives the supremum assertion in \eqref{kshape}.
+
+\step{End factors}
+Suppose first that $s(v)$ is finite. The score aggregated over
+both endpoints in $I_0\times I_j$ is at most
+$ns(v)+c(j-nv)+C$ almost surely, for one deterministic $C$
+independent of $n,j$. Indeed pad the product on both ends
+with independent blocks of the same fixed length $M$, each
+with displacement $\lfloor Mv\rfloor$ and a fixed finite lower
+bound on the entire corresponding unit rectangle, an event of
+positive probability. The aggregate plus these lower bounds
+is a lower bound across the resulting entire outer rectangle.
+Apply \eqref{boxceil} there. Integer translates have the same
+bound with the corresponding change in displacement.
+For maxima and counting measure this proves \eqref{ktop}.
+For length measure in a log integral apply \eqref{ksmoothing}
+at the first layer and its transpose at the last. The resulting
+double integral is covered by four unit rectangles, and the
+two random factors have fixed laws on independent end layers.
+Taking positive parts of their logarithms proves \eqref{ktop}.
+It follows in particular that $f(v)\leq s(v)$.
+
+For the conditional lower bound at fixed $l$, the initial
+product from zero to some unit interval $I_a$ has a finite
+lower bound after aggregation over that interval. So does
+the terminal product from $I_{\lfloor nv\rfloor+b}$ to the
+prescribed endpoint for some $b$. By the compact aggregate
+bounds at the start of the proof and stationarity, with
+probability arbitrarily close to one we may use a deterministic
+finite set of integers $a,b$ and a deterministic finite lower
+bound for both. The middle product can achieve every strict
+lower bound for the unit rectangle in the definition of
+$a_{n-2l}(\lfloor nv\rfloor+b-a)$ with positive conditional
+probability. Apply \eqref{rateboxes} on this finite list and
+join at the two intervals. This proves the lower bound also
+when $s(v)=+\infty$. The upper bound when finite follows by
+conditioning \eqref{ktop}, since its right side is then fixed.
+Together with \eqref{kshape} this proves the equivalence with
+refilling and completes the proof.
+\end{proof}
+
+\subsection*{Checking the kernel tests}
+
+\begin{proposition}\label{prop:kpair}
+\proved For two directed steps of displacements zero and one,
+with an arbitrary i.i.d.\ real pair at each departure or at
+each arrival, \textup{(S,I)} hold for maxima and sums.
+Test \textup{(T)} is precisely \eqref{pairtail} below. Subject
+to this test, \textup{(N)} is precisely the finite test
+\eqref{oneblock}, with the reduction for the two temperatures
+in Theorem~\ref{thm:allpairs}. This includes the exclusions
+at the critical atom and at a conserved mean velocity.
+\end{proposition}
+\begin{proof}
+Use the two bands $K(x,x+j)$, $j=0,1$, one factor per
+step-count layer. Two finite strictly crossed entries are
+impossible. The rows at departure are independent. With payment
+at arrival only adjacent rows share an input. The multiplication
+is exactly the recursion. No sign of the dependence within a
+pair is used. In particular both the order and independence
+conditions include beta.
+
+More generally for bounded propagation on $\Z$ and finite
+spatial dependence of the rows, take a fair choice of the
+aggregate over the row or column at zero, say $Z$. Then
+\textup{(T)} is exactly
+\begin{equation}\label{zbounded}
+        \E (Z^+)^5<\infty,\qquad u^5\PP(Z<-u)\longrightarrow0\,.
+\end{equation}
+Indeed for all large $i$ the aggregates at $L_i$ include the
+whole support. For either a positive exceedance or an absolute
+exceedance at threshold $h_i$ of probability $p_i$ in the coin
+experiment, the probability somewhere in the interval, using
+both orientations, is between $c\min(L_i p_i,1)$ and $C L_i p_i$.
+Use the more likely orientation on a fixed spaced sublattice
+for the lower bound. Apply \eqref{ktests} and dyadic summation.
+For the pair, the two aggregates are within $\log 2$ of the
+maxima of the two outgoing and two incoming rewards. The latter
+use an independently resampled coordinate at the unpaid end,
+giving \eqref{pairtail}.
+
+Under this test the linear upper bound follows from the first
+step of the proof of Theorem~\ref{thm:allpairs}. A lower bound
+in probability at each interior speed follows from the
+bounded-cost connections of Lemma~\ref{lem:cones}, making
+both endpoints anchors with probability arbitrarily close to
+one by choosing the cost bound. Thus Theorem~\ref{thm:kshape}
+applies. The best rate $s(v)$ of that theorem equals
+\eqref{ceiling} by Lemma~\ref{support}, also valid with either
+rounding and without moment assumptions by its proof. That
+theorem on pairs proves the asserted strict gap test. For the
+beta weights $(\log B,\log(1-B))$ the tilted mass
+$B+e^m(1-B)$ is constant only for $m=0$ if $B$ is nonconstant.
+The excluded velocity for logarithmic sums is therefore
+$\E(1-B)$ even when the shape has strictly negative second
+derivative there.
+\end{proof}
+
+\begin{proposition}[A whole row as one factor]\label{prop:horiz}
+\proved Let $\eta_{j,t}$ be i.i.d.\ real vertex rewards. On $\Z$
+take
+\begin{equation}\label{rowread}
+       K_t(x,y)=\sum_{j=x}^y\eta_{j,t}\quad(y\ge x),
+       \qquad K_t(x,y)=-\infty\quad(y<x).
+\end{equation}
+For either product \textup{(S,I)} hold and \textup{(T)} is exactly
+\begin{equation}\label{horiztests}
+    \E(\eta^+)^5<\infty,\qquad u^5\PP(\eta<-u)\longrightarrow0\,.
+\end{equation}
+At $v>0$ subject to these tests, \textup{(N)} has the same
+decision as in the two-band representation at speed $v/(1+v)$.
+For nonconstant rewards the field conclusion is equivalent to
+\textup{(N,T)} and finite strictly negative second derivative
+of the step-count shape at this speed, with the derivative
+condition automatic under $\PP(\eta>u)=O(u^{-6})$.
+\end{proposition}
+\begin{proof}
+The two finite crossed row sums have the same total as the
+uncrossed sums. Restrictions to disjoint intervals are independent.
+Put $h=h_i$, $L=L_i$. Since a path can stay put, the positive
+test includes each $\eta_{j,t}$, $|j|\le L$. Independence gives
+the positive moment by the proof of \eqref{zbounded}. Conversely
+the largest row or column aggregate is at most
+$\log(2L+1)+\sum_{|j|\le2L}\eta_{j,t}^+$. For already finite
+first moment the probability of exceeding $h$ is at most
+\begin{equation}\label{horbound}
+        (4L+1)\PP(\eta>h/64)+O(h^{-10})\,.
+\end{equation}
+Indeed truncate each summand to zero above $h/64$ and use
+exponential Markov with $\theta=12\log h/h$. The log moment
+of the sum is at most
+$(4L+1)\theta h^{12/64}\E\eta^+=o(1)$ by the mean value
+theorem. This proves sufficiency for the positive series and
+also the equivalence of the weak positive tests, since a weak
+fifth tail already implies a finite first moment.
+
+Each row and column contains its diagonal payment, so the
+negative test follows from the second part of \eqref{horiztests}.
+Conversely under just the weak test we now have finite positive
+first moment. For $|j|\le L$ count $\eta_{j,t}<-2h$ when the
+sum of all other positive parts on $[-2L,2L]$ is below $h/2$.
+This gives a row below $-h$ for large $i$. The expected count
+is at least $L\PP(\eta<-2h)$ by independence and Markov's
+inequality. Its second moment is bounded above by that of
+the count without the sum restriction. Cauchy--Schwarz yields
+a probability at least $c\min(1,L\PP(\eta<-2h))$ and hence
+the necessary weak negative test.
+
+A product from $(x,s)$ to $(y,t)$ counts each up-right path
+between $(x,s+1)$ and $(y,t)$ exactly once, paying both ends.
+In step-count coordinates the time indices become $x+s+1$
+and $y+t$. At a typical prescribed displacement the duration
+is $(1+v)n+O(1)$ and only the extra initial payment has to
+be removed. The first-order proof of Theorem~\ref{thm:kshape}
+is unchanged for any bounded rounding error, both in the
+crossing argument and in constructing the upper trial.
+The finite-endpoint support bound is also the same after
+multiplying rates by $1+v$. Indeed with upper endpoint $c_0$
+the best score on $m$ rows with displacement $j$ is
+$(m+j)c_0$ plus, for sums, $\log\binom{j+m-1}{m-1}$, by
+requiring every involved vertex near its upper endpoint.
+An unbounded upper endpoint gives infinity. This proves the
+assertion on (N).
+
+For field convergence in either direction the weak tests
+already make all extra endpoint payments negligible by a union
+bound over $O(n^{5/3})$ sites. From convergence for \eqref{rowread}
+they follow by Theorem~\ref{thm:kend} and the weak calculations
+above. The linear change of coordinates, using size $(1+v)n$
+in step-count time, changes the scaled times by $O(n^{-1/3})$
+and divides the unnormalized transverse coordinate in scaled
+units by $(1+v)^{5/3}$. Pull back the plane and multiply the
+step-count height unit by $(1+v)^{1/3}$. The inverse change
+uses the same grid, up to the specified unit shift. The compact
+modulus in the converging coordinate system takes care of all
+rounding. The characterization now follows from
+\citet[Theorems 51.1 and 66.2 and the homogeneous theorem]{M},
+with saturation excluded by Proposition~\ref{prop:rate}.
+\end{proof}
+
+\begin{remark}[Why the unrestricted free score fails]
+For rate-one exponentials the unrestricted best row score in
+\eqref{rowread} is infinite almost surely. Compact convergence
+for maxima already follows from \citet[Theorem 13.8(2)]{DV}.
+Even subtracting $d(y-x)$ for any fixed real $d$ cannot always
+give a necessary test. Take a positive reward with tail $u^{-6}$
+for $u\ge1$. A payment above $2u$ in the first
+$\lfloor u/(1+|d|)\rfloor$ positions gives a free score above
+$u$ after the subtraction. Its probability is at least
+$c_d u^{-5}$ for all large $u$ by independence. This defeats
+even the weak fifth tail, although the field converges by
+Proposition~\ref{prop:horiz}. Staying on the other rows gives
+the same obstruction for every fixed positive power.
+\end{remark}
+
+\begin{proposition}\label{prop:kpois}
+\proved Both Poisson rules in Corollary~\ref{cor:elementary}
+satisfy \textup{(S,I,N,T)} in their interior. In both examples
+arbitrarily distant entire rows of the unit-time kernel can
+be dependent.
+\end{proposition}
+\begin{proof}
+Use the normalizations in the proof of the corollary. It
+suffices to keep the clock intensity $\lambda>0$ arbitrary,
+the stay reward one and the lateral reward in $[0,1]$.
+For the action take cost $\dot x^2/2$, positive marks bounded
+by $b$ and intensity $\lambda>0$. Multiplication cuts a path
+at the integer times. Deterministic cuts have no marks almost
+surely. The factors are stationary and independent across time.
+
+\step{Deposition}
+At a ring one can wait, or enter the marked station from either
+neighbor. The only nondiagonal entries are jumps of size one
+to the same station. Thus no two finite entries are strictly
+crossed. The order passes to the product, first on bounded
+regions, then on all finite queries by the following estimate.
+The probability of a chronological sequence of $k$ usable
+rings from one station in time $t$, in either orientation,
+is at most $(3\lambda t)^k/k!$. Indeed there are at most $3^k$
+station words and the ordered time simplex has volume $t^k/k!$,
+also for repeated stations by the Poisson factorial moment
+formula \citep[Corollary 4.10]{LP}. In unit time a departure
+from an interval to outside its enlargement by $R/3$ requires
+at least $\lfloor R/3\rfloor$ rings. A union bound over the
+starting stations gives the coupling in (I), by keeping these
+disjoint enlargements. Free scores are nonnegative by waiting.
+The same word bound with $k=\lfloor h_i\rfloor$ gives (T).
+
+For $|v|<\lambda$ a route exists with probability tending to
+one by taking the first possible jumps in the required direction.
+Their waiting times are independent exponentials of rate
+$\lambda$. The word bound gives a fixed linear upper bound
+with probability tending to one. In one factor prescribe
+arbitrarily many rings at the start and then a prescribed
+finite sequence of jumps. This gives $b_1(v)=+\infty$ and (N).
+For distinct starts $x<x'<y$, reachability of $y$ from $x$
+in unit time implies reachability from $x'$, by waiting until
+the path visits $x'$. Each event has probability strictly
+between zero and one. This proves dependence at every separation.
+
+\step{Poisson action}
+Two crossing continuous paths exchange their tails at a meeting.
+Allocation of any mark there to the departing portion counts
+the same total on the pair. Taking approximate maximizing paths
+proves the order. For finiteness and (I), take endpoints in
+one interval of length at most $C R$. A path extending distance
+$u$ beyond that interval has excess kinetic cost at least
+$u^2/2$ relative to its straight chord in unit time, by applying
+Cauchy--Schwarz to the difference from the chord. For maximum
+excursion in $[j,j+1)$, the total reward is bounded by $b$
+times the number of marks in the interval enlarged by $j+1$,
+of mean at most $\lambda(CR+2j+2)$. Exponential Markov and
+summation over $j\ge\lfloor R/3\rfloor$ show that, except with
+probability $C' e^{-cR^2}$ for large $R$, one can restrict to
+the enlargement by $R/3$ for all endpoint pairs. This proves
+(I). In the trial at $h_i$ the unrestricted reward on the
+corresponding enlargement has count of mean $O(L_i)=o(h_i)$,
+so that positive failure costs $O(e^{-c h_i})$ plus the
+restriction error. Constant paths give the other side of (T).
+
+For a direct linear upper bound, in each unit time interval
+record the integer part of the starting position and the
+integer part $d\ge0$ of the largest deviation from that
+position. The next integer part has at most $2d+5$ choices,
+all marks are in an interval of length $2d+4$, and kinetic
+cost is at least $d^2/2$. Independence on the time intervals
+and exponential Markov give
+\begin{equation*}
+ \PP(G_n>An)\le e^{-An}
+ \left(\sum_{d\ge0}(2d+5)
+           e^{\lambda(2d+4)(e^b-1)-d^2/2}\right)^n .
+\end{equation*}
+A straight path gives the linear lower bound at any fixed
+velocity. To raise the entire infimum in either unit rectangle
+of $b_1(v)$, put an arbitrary number $k$ of marks above a
+common positive threshold in the middle third of the time
+interval, separated by at least $1/(6k)$ in time and within
+$1/(10k)$ of zero in space. This event has positive probability.
+Straight joins to and from the endpoint intervals have cost
+$O_v(1)$, and the total remaining cost is bounded independently
+of $k$. Thus (N) holds.
+
+Finally fix two starts and one common end, at any finite
+separation. For each start let $E_j$ be the event that the best
+score is minus the straight chord cost. It has positive
+probability. Empty a sufficiently large bounded interval
+containing both chords. Given this emptiness, the excursion
+bound just proved still holds for paths leaving the interval,
+since deleting marks only helps that bound. There is also a
+set of positive finite intensity of marked points any one of
+which would strictly improve \emph{both} chords. Indeed close
+enough to time one the two lines differ by $O(1-t)$, and the
+excess kinetic cost of visiting a point $z$ at time $t$ equals
+its squared distance from the chord divided by $2t(1-t)$.
+Use a small common neighborhood there and marks above a
+fixed positive threshold. Let $F$ be emptiness of this set.
+Both $E_j$ imply $F$. Conditional on $F$ they are decreasing
+events of the remaining Poisson process. The Harris inequality
+\citep[Theorem 20.4]{LP} gives
+\[
+       \PP(E_1\cap E_2)\geq
+       \PP(E_1)\PP(E_2)/\PP(F)>\PP(E_1)\PP(E_2)\,.
+\]
+This proves the assertion about rows.
 \end{proof}
 \section*{What the proof needs from the scores}\label{sec:needs}
 
@@ -1446,7 +2092,7 @@ times $j$. This proves uniformity.
 
 \begin{proof}[Proof of Theorem~\ref{thm:allpairs}]
 \step{Linear upper bounds}
-Work at departures. Under (E), $V=\max(0,\eta_0,\eta_1)$ has
+Pay on departure. By (E), $V=\max(0,\eta_0,\eta_1)$ has
 finite fifth moment by Theorem~\ref{thm:windowtest}. In step-count
 coordinates extend paths with these nonnegative payments up to
 $(n,n)$. By \citet[Propositions 2.1 and 2.2]{Martin}, their
@@ -5505,6 +6151,13 @@ S.~Karlin. \emph{Total positivity, absorption probabilities and applications}.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[El Karoui and Tan(2013)]{ET}
+N.~El Karoui and X.~Tan.
+\emph{Capacities, measurable selection and dynamic programming. Part I, abstract framework}.
+\href{https://arxiv.org/abs/1310.3363}{arXiv:1310.3363}, 2013.
+\bibitem[Last and Penrose(2017)]{LP}
+G.~Last and M.~Penrose. \emph{Lectures on the Poisson Process}.
+\href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Cambridge University Press}, 2017.
 \bibitem[Garet et al.(2017)]{GMPT}
 O.~Garet, R.~Marchand, E.~B.~Procaccia and M.~Th\'eret.
 \emph{Continuity of the time and isoperimetric constants in supercritical percolation}.

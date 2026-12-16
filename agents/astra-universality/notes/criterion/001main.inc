@@ -1,7 +1,7 @@
 {\small
 \noindent\textbf{Open in general.} The four lines below are a proposed criterion.
-\par\noindent\textbf{Proved.} Necessity of (N), the field implication below and the
-applications marked P in Section~\ref{sec:guide}, using the companion proofs.
+\par\noindent\textbf{Proved.} Theorems~\ref{thm:kend}, \ref{thm:kfield} and \ref{thm:kshape} give the endpoint test, field equivalence and first-order law.
+Section~\ref{sec:guide} marks the proved applications, using the companion proofs.
 \par\noindent\textbf{Status.} No independent check. The viscous limit uses an unverified draft.\par}
 
 \begin{principal}[One kernel law, one velocity]\label{maintheorem}

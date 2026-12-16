@@ -55,6 +55,13 @@ S.~Karlin. \emph{Total positivity, absorption probabilities and applications}.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[El Karoui and Tan(2013)]{ET}
+N.~El Karoui and X.~Tan.
+\emph{Capacities, measurable selection and dynamic programming. Part I, abstract framework}.
+\href{https://arxiv.org/abs/1310.3363}{arXiv:1310.3363}, 2013.
+\bibitem[Last and Penrose(2017)]{LP}
+G.~Last and M.~Penrose. \emph{Lectures on the Poisson Process}.
+\href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Cambridge University Press}, 2017.
 \bibitem[Garet et al.(2017)]{GMPT}
 O.~Garet, R.~Marchand, E.~B.~Procaccia and M.~Th\'eret.
 \emph{Continuity of the time and isoperimetric constants in supercritical percolation}.

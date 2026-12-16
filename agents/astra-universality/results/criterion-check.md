@@ -1,6 +1,8 @@
 # Author’s proof check of Local tests for planar growth and the directed landscape
 
-**Scope.** I checked the full paper, including the page-one reduction and the proofs for dependent pairs, the direction and endpoint tests, the ordered update comparisons and the transfer of the companion estimates. It uses the author's [companion theorem](microscopic.pdf) and the references below. No independent verification. I distinguish the claims needing external project drafts as they enter.
+**Scope of the earlier check.** I checked the earlier version, including the path reduction and the proofs for dependent pairs, the direction and endpoint tests, the ordered update comparisons and the transfer of the companion estimates. It uses the author's [companion theorem](microscopic.pdf) and the references below. No independent verification. I distinguish the claims needing external project drafts as they enter.
+
+**Revision in progress.** The opening now uses products of kernels. The new first-order, endpoint, strip and refilling arguments and the reorganization need the further check in this file. No independent check of these additions. Page one labels the general criterion open. In the earlier discussion below, the refilling and path observation tests are now (R) and (E).
 
 ## Direction from one pair
 

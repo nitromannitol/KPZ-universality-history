@@ -111,7 +111,7 @@ times $j$. This proves uniformity.
 
 \begin{proof}[Proof of Theorem~\ref{thm:allpairs}]
 \step{Linear upper bounds}
-Work at departures. Under (E), $V=\max(0,\eta_0,\eta_1)$ has
+Pay on departure. By (E), $V=\max(0,\eta_0,\eta_1)$ has
 finite fifth moment by Theorem~\ref{thm:windowtest}. In step-count
 coordinates extend paths with these nonnegative payments up to
 $(n,n)$. By \citet[Propositions 2.1 and 2.2]{Martin}, their
