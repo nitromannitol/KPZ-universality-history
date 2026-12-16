@@ -1,6 +1,10 @@
 
 \section{The structural assumptions}\label{tsetup}
 
+\noindent\proved The statements and steps are claims
+of proof by the author, subject to the specified inputs
+from the project. No independent verification is claimed.
+
 Write $K(p,q)=K(x,s;y,t)$ for an argument
 $p=(x,s),q=(y,t)$ of a possible limit, with $s<t$.
 Write $K^a$ as for $Y_n^a$.

@@ -1,0 +1,2236 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,tikz,microtype,array}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nf}[2]{\tfrac{#1}{#2}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\DL}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\pin}{\mathsf p}
+\newcommand{\law}{\mathrel{\overset{\rm law}{=}}}
+\newcommand{\tod}{\xrightarrow{\ \mathrm{law}\ }}
+\newcommand{\pto}{\xrightarrow{\ \mathrm{prob.}\ }}
+\newcommand{\bl}{d_{\mathrm{BL}}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\os}{O(h^\infty)}
+\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
+\newcommand{\proved}{{\normalfont\scshape Proved.}\ }
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\dual}{\mathrm{ind}}
+\renewcommand{\thetheorem}{\ifnum\value{section}>0 \thesection.\fi\arabic{theorem}}
+\newtheorem{principal}[theorem]{Theorem}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\begin{document}
+
+\title[Tightness and the directed landscape]{A tightness criterion for convergence to the directed landscape}
+\date{}
+\maketitle
+
+\noindent
+Write $Y_n$ for a centered planar score in $1:2:3$ units.
+Thus for $p_n(x,s)=(nvs+n^{2/3}x,ns)$,
+\[
+ Y_n(x,s;y,t)=
+ \frac{G(p_n(x,s),p_n(y,t))-n b(t-s)-n^{2/3}c(y-x)}{n^{1/3}},
+                   \qquad s<t .
+\]
+Use continuous interpolation. Write $Y_n^a$ for the score in the
+frame of slope $a$ after correcting for a parabola of coefficient
+$\lambda>0$,
+\[
+ Y_n^a(x,s;y,t)=Y_n(x+as,s;y+at,t)+2\lambda a(y-x)+\lambda a^2(t-s).
+\]
+Take $Z_n=Y_n(0,0;0,1)$ and an independent copy $\widetilde Z_n$.
+The following tests use no proposed distribution for any score.
+\begin{description}
+\item[(S)] The scores are asymptotically stationary planar path maxima.
+\item[(I)] Disjoint time intervals become independent and the scores
+inside a strip use independent local inputs.
+\item[(N)] Resampling the unit interval gives a positive limit
+\[
+ d_n=\E\frac{|Z_n^+-\widetilde Z_n^+|^2}{1+|Z_n^+-\widetilde Z_n^+|^2}
+                    \longrightarrow d>0 .
+\]
+\item[(T)] $Y_n$ is locally uniformly tight and $Y_n^a$ is bounded
+in probability on compact sets, uniformly in fixed $a$ in the limit.
+\end{description}
+
+\begin{principal}\label{tmain}
+Under \textup{(S,I)}, \textup{(N,T)} are necessary and sufficient for
+\[
+ Y_n(x,s;y,t)\tod H\DL(x/A,s;y/A,t)
+                  \quad\text{in } C_{\rm loc}(\{s<t\}),
+       \qquad A,H>0,\quad H/A^2=\lambda .
+\]
+With only $\liminf d_n>0$ in \textup{(N)}, and still
+\textup{(S,I,T)}, convergence holds after normalization by
+slowly varying units bounded above and away from zero.
+\end{principal}
+
+\noindent
+The precise meaning of \textup{(S,I)} is given on the next page.
+Returns and positive temperature are allowed before passing to
+the limit. In \textup{(T)} take the upper limit in $n$ before
+the supremum in $a$. The proof is the analogue of tightness
+and identification for the central limit theorem. The single
+exchange fixes a variance parameter. The proof must also
+control many exchanges at smaller scales. Here that control
+is deduced, including the Gaussian law of the spatial increments.
+The tail test concerns scores over growing intervals.
+The corresponding assertion for a fifth moment on one input
+is false with unrestricted returns \citep[Theorems 2--4]{C}.
+\clearpage
+
+\section{The structural assumptions}\label{tsetup}
+
+\noindent\proved The statements and steps are claims
+of proof by the author, subject to the specified inputs
+from the project. No independent verification is claimed.
+
+Write $K(p,q)=K(x,s;y,t)$ for an argument
+$p=(x,s),q=(y,t)$ of a possible limit, with $s<t$.
+Write $K^a$ as for $Y_n^a$.
+Require the set of possible limits to be closed under
+\[
+  K^{[h]}(x,s;y,t)=h^{-1/3}K(h^{2/3}x,hs;h^{2/3}y,ht),
+      \qquad h>0 .
+\]
+This is automatic for the scores on page one since on
+replacing $n$ by $\lfloor hn\rfloor$ one uses the same
+field at a change of units tending to this one. Rounding,
+continuous extensions and replacements of missing entries
+are allowed with errors tending to zero in probability
+locally uniformly for this comparison.
+
+\step{(S)}
+Each possible limit $K$ is stationary in law under joint
+translations in space and time. Almost surely it satisfies
+the ordered inequality
+\begin{equation}\label{torder}
+ K(x,s;y,t)+K(x',s;y',t)
+ \ge K(x,s;y',t)+K(x',s;y,t)
+                  \qquad(x\le x',\ y\le y')
+\end{equation}
+and is superadditive through all intermediate points.
+For fixed endpoints and $s<u<t$, almost surely
+\begin{equation}\label{tcomp}
+ K(x,s;y,t)=\sup_z\{K(x,s;z,u)+K(z,u;y,t)\}.
+\end{equation}
+
+\step{(I)}
+For every such $K$ its two-time kernels on any finite list of
+time intervals with disjoint interiors are independent.
+On the same list require the following spatial approximation,
+with a joint coupling and independent column arrays for
+different intervals. We give the notation for one interval.
+
+Fix $s<t$, a grid $q\Z$ with $q>0$, and a width $R>0$.
+Use any finite list of pairs $(x,y)$ on this grid with
+$|x-y|<R$. On each side $r=x\pm R$ choose a finite list
+of probes $(b,a)$ with $b$ before time $s$ and $a$ after
+time $t$. Writing $p=(x,s)$ and $p'=(y,t)$ put
+\begin{equation}\label{tprobe}
+ U_r(b,a)=\max_{s\le u\le t}
+  \{K(p,a)-K((r,u),a)+K(b,p')-K(b,(r,u))\}.
+\end{equation}
+For any $\epsilon>0$ there is a coupling to scores $L(x,y)$
+given by a common function of $y-x$ and the independent,
+identically distributed marks in columns $[x-2R,x+2R]$
+relative to $x$. The columns may have any spacing dividing
+$q$, and the marks may be uniforms. Except with probability
+$\epsilon$, simultaneously on the list,
+\begin{equation}\label{tstrip}
+ L(x,y)-\epsilon\le K(p,p')\le
+  \max\{L(x,y),\ \max_{r=x\pm R}\min_{b,a} U_r(b,a)\}+\epsilon .
+\end{equation}
+The scores $L$ may include $-\infty$.
+The collections of probes can depend on the pair and side.
+Only the part of the law of $K$ used in the tests need be
+coupled. One may extend such a coupling to the full
+continuous field by regular conditional probabilities
+\citep[Theorem 4.1.18]{Dur}.
+
+The test compares paths staying in the strip with paths
+going out. On a path reaching $(r,u)$ extend the first part
+to $a$ and the second back to $b$, then subtract the two
+extension scores. This gives the expression in braces in
+\eqref{tprobe}. The comparison holds for an aggregate if
+the cost of summing over possible exits vanishes in height
+units. No approximation rate at the original scale is
+required. Section~\ref{tmodels} gives checks before
+identifying the limit. A change to a fixed frame in
+\eqref{tprobe} adds the same deterministic correction to
+both sides by cancellation at $(r,u)$. The sides of a
+strip in the original test are vertical.
+
+\step{(T)}
+The second assertion on page one means that for every compact
+set $B$ of arguments with $s<t$,
+\begin{equation}\label{tframe}
+  \lim_{M\to\infty}\sup_{a\in\R}\limsup_n
+      \PP\{\|Y_n^a\|_B>M\}=0 .
+\end{equation}
+Equivalently the corresponding suprema are bounded in probability
+uniformly over limits and frames, by compactness of the original
+laws and the open and closed set bounds at each fixed $a$.
+Consequently they are bounded also uniformly over all time
+and space origins and scales in the indicated units.
+No invariance under a change of slope is assumed.
+
+\subsection{What the proof has to show}
+Let $\mathfrak K$ be any family of continuous fields satisfying
+\textup{(S,I)}, closed under the rescalings above, satisfying
+the uniform bounds of \eqref{tframe} for the fields themselves,
+and with
+\begin{equation}\label{tpos}
+       \inf_{K\in\mathfrak K}\PP\{K(0,0;0,1)>c_0\}>c_0
+\end{equation}
+for some $c_0>0$. Families mean families of laws. In particular
+we allow a single field and its rescalings.
+
+\begin{theorem}\label{tidentify}
+Each $K\in\mathfrak K$ has law $H\DL(x/A,s;y/A,t)$
+for some $H,A>0$ with $H/A^2=\lambda$.
+\end{theorem}
+
+We use three companion proofs. The invariance principle
+\citep[Theorem 1.1]{IP} needs a conditional mean for a
+stationary profile. We derive it by comparing translations
+of a set of starting offers as in \citet[Sections 18--39]{M}
+and \citet[Sections 4--7]{P}, abbreviated M and P.
+Those papers in turn use the first-passage argument of
+\citet{AP}. We specify the parts applying to independent
+matrices, including all changes needed here. The principal
+new issues are to obtain quantitative estimates from
+qualitative tightness, construct suitable matrices, and
+establish a bound on concentration without an order assumption
+on the noise. Throughout, rapid error in a parameter $n$
+means $O_a(n^{-a})$ for every $a>0$.
+
+
+\section{Control of paths from bounds in probability}\label{tgeometry}
+
+For the path and upper estimates use only \textup{(S)}, time
+independence and the frame bounds. Work with any member of
+$\mathfrak K$, in any frame and at any scale. All estimates
+are uniform over those choices. Successive changes of frame add
+their slopes, rescaling changes the frame slope by a constant
+factor, and the endpoint corrections telescope. In these
+sections denote the resulting field by $K$.
+
+\begin{lemma}\label{tjump}
+On a fixed bounded space-time box all scores are bounded above
+in probability. For each $D,\delta>0$,
+\[
+ \lim_{\gamma\downarrow0}\ \sup_K
+ \PP\{\exists\ p,p'\text{ in the box}:
+    0<t-s\le\gamma,\ |y-x|\ge\delta,\ K(p,p')\ge-D\}=0 .
+\]
+The bound holds also for the expression in braces in
+\eqref{tprobe} at any side $r$ with $|r-x|,|r-y|\ge\delta$
+in the box, with suitably chosen probes depending just on the
+box, the signs, $D,\delta$ and the desired probability.
+\end{lemma}
+\begin{proof}
+For a fixed $a$ later than the box,
+$K(p,p')\le K(p,a)-K(p',a)$, giving the first bound.
+For $y-x\ge\delta$ take $a=(T^{5/3},T)$ with $T$ large.
+In the frame of velocity $T^{2/3}$ in units of duration
+$T$, both terms after adding their corresponding linear
+and constant corrections are bounded by $M T^{1/3}$ in
+absolute value simultaneously, except with probability
+tending to zero as $M$ increases. Indeed the transformed
+arguments are in a common compact set since the original
+box is fixed. Thus the difference is at most
+\[
+    -2\lambda T^{2/3}\delta+
+               \lambda T^{4/3}(t-s)+2 M T^{1/3}.
+\]
+First choose $M$, then $T$, then $\gamma$. Use the opposite
+sign for $y-x\le-\delta$. For the second difference in
+\eqref{tprobe} with $b$ before the box use the time-reversed
+argument, with the sign chosen for the displacement from $r$
+to $y$. Both time lengths are bounded by $\gamma$. Take a
+union bound over the finitely many signs.
+\end{proof}
+
+\begin{lemma}\label{tgeo}
+For any fixed endpoints there is almost surely a continuous
+path between them whose score on every partition equals the
+full score. All subpaths have the same property and the score
+accumulated from the first point, starting at zero, is
+continuous. At duration one with both positions zero, for
+each $\epsilon>0$ there are a deterministic compact family of
+paths and $C<\infty$ such that with probability at least
+$1-\epsilon$ there is such a path in the family and every
+subpath scores at least $-C$.
+\end{lemma}
+\begin{proof}
+Use $[0,1]$ and positions zero by translation, scaling and
+change of frame. On every dyadic partition the supremum
+over all intermediate positions is the full score $V$.
+Apply \eqref{tcomp} repeatedly, first on rational positions
+in intermediate suprema and using continuity on each fixed
+finite partition. Only countably many equalities are needed.
+
+A list within one of $V$ cannot go arbitrarily far.
+Indeed suppose it visits $z\ge R$ at $u\ge1/2$ in the
+interior. By \eqref{torder} followed by superadditivity,
+\begin{align*}
+ V-1
+ &\le K(0,0;z,u)+K(z,u;0,1)\\
+ &\le K(R,0;0,1)+K(0,0;R,2)
+            -K(R,0;R,u)-K(R,u;R,2).
+\end{align*}
+The first two scores sum to $-3\lambda R^2/2+O_{\PP}(1)$
+by the frame bound. Both subtracted terms are bounded in
+probability uniformly in $u$ by spatial stationarity and
+compact bounds. For $u\le1/2$ reverse time in the inequality.
+Use $-R$ for the other direction. The exclusion holds
+simultaneously on all partitions with probability tending
+uniformly to one as $R\to\infty$, hence almost surely for
+some finite $R$.
+
+Inside this box Lemma~\ref{tjump} bounds all scores above.
+All sublists therefore score at least $V-1$ less two
+such upper bounds. For each $\delta=2^{-j}$ Lemma~\ref{tjump}
+gives a modulus on the partition times. Take $R$ and
+the score bounds deterministic with total error $\epsilon/2$,
+then sum errors $\epsilon 2^{-j-1}$ for $j\ge1$.
+Almost sure control follows by taking a countable union
+of such events.
+
+Choose lists within $2^{-k}$ of $V$ at mesh $2^{-k}$ and
+take a diagonal subsequence on dyadic times. The modulus
+gives a continuous extension with the indicated deterministic
+bounds on the chosen event. The set with those closed bounds
+is compact by Arzelà--Ascoli \citep[p.~1, Theorem]{AA}.
+By superadditivity each coarser dyadic partition sum on a
+list is between its score and $V$. Continuity and then
+density give equality on every partition of the path.
+Refining a partition gives the subpath assertion.
+The cumulative score at an interior time is the score from
+the start to that time, also $V$ minus the remaining score.
+These two continuous formulas extend respectively to the
+final and initial time. Existence in the deterministic
+compact family is measurable by projection with a compact
+path variable, using the equalities and lower bounds on
+rational partitions.
+\end{proof}
+
+\section{Exponential bounds}\label{ttails}
+
+\step{Disjoint occurrence}
+We use the product bound for disjoint occurrence of any finite
+number of Borel events on a finite product of independent real
+variables \citep[Theorem 6, (21)]{AGH}. A witness for an event
+specifies coordinates whose values imply the event for every
+completion. Only the product of the individual probabilities
+will be used. A continuous kernel may be coded by one real.
+For example interleave the binary digits of its countable
+rational evaluations transformed to $(0,1)$, with a fixed
+enumeration of all digit places, using expansions with
+infinitely many zeros. The conditions for decoding and for
+local uniform continuity of the rational list are Borel,
+and one may supply a fixed continuous kernel on invalid codes.
+
+\begin{lemma}\label{tupper}
+In every frame in Section~\ref{tgeometry},
+\[
+              \PP\{K(0,0;0,1)>u\}\le C e^{-cu}\qquad(u\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Fix $p=2^{-20}$. For every integer $i$ test scores on
+$[i-1,i+1]\times[0,1]$. Two events are
+\begin{enumerate}
+\item a score above $B$,
+\item a score above $-3B$ at displacement of magnitude at least
+one and duration less than $\gamma$.
+\end{enumerate}
+Choose $B>1$ large and then $\gamma>0$ small so each has
+probability at most $p$, by Lemma~\ref{tjump}.
+
+For a specified list of $k$ such events the probability
+of witnessing them on intervals with disjoint interiors is
+at most $p^k$. Indeed shorten the witnessing intervals to
+dyadic endpoints from within, keeping their spatial arguments.
+The strict inequalities persist. Use first a fixed dyadic
+mesh and the consecutive two-time kernels as the independent
+variables. All scores with times on this grid are measurable
+functions of the intervening variables by \eqref{tcomp} and
+density, first on rational arguments and then everywhere.
+Equivalently compute suprema over rational intermediate
+positions. For tests over spatial arguments rational
+positions suffice by density, also at displacement one.
+Use the same formulas on all inputs in the product, so
+an interval witnesses the event for every completion.
+Apply disjoint occurrence and then increase the dyadic grid.
+The grid events for the original scores are nested.
+
+Use the path of Lemma~\ref{tgeo}. Stop each time it moves
+one unit from the last stop, starting at zero. The number
+$m$ of such moves is finite by continuity. Include one
+final partial piece, possibly empty. Each piece is in the
+box of its starting integer $i$. If its score $v$ is
+positive, record $\lfloor v/(2B)\rfloor$ occurrences of the
+first event at $i$. They have disjoint witnessing intervals
+by the intermediate value theorem for the accumulated score,
+using successive increases by $2B$. For each full move
+of duration below $\gamma$ with no such record and score
+greater than $-3B$, record one occurrence of the second
+event. The total number $k$ of records satisfies
+\[
+       K(0,0;0,1)/B\le -3m+2+5/\gamma+7k .
+\]
+Indeed a piece with $j$ records of the first kind scores at
+most $2B(j+1)$, while at least $m-k-1/\gamma$ full moves
+score at most $-3B$. The count of possible lists at $m,k$
+is bounded by $2^m 2^{m+k}2^k$ by the directions of the
+moves, the allocation of records to pieces and their types.
+Summing $2^{2m+2k}p^k$ subject to the displayed inequality
+with left side above $u/B$ proves the bound.
+\end{proof}
+
+For the lower estimate we use spatial independence. The
+level argument on a finite graph is in
+\citet[Lemma 4.4]{M}, following the argument there credited
+to the unified draft. A step of a continuum approximation
+can read a whole neighborhood. The next proof uses separations
+of level sets in the continuous field to cope with that
+neighborhood.
+
+\begin{lemma}\label{tlower}
+In every frame in Section~\ref{tgeometry},
+\[
+             \PP\{K(0,0;0,1)<-u\}\le C e^{-cu}\qquad(u\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix the original field, scale and frame, writing $w$ for
+the chosen slope after rescaling the original field to
+duration one. Thus $K$ in this proof includes the change of
+frame. Write $L(x,t)=K(0,0;x,t)$ for $t>0$.
+For any $\zeta\in(0,1/100)$ choose $a\in(0,1/2)$ so small
+that $\PP\{|L(0,a)|>1\}<\zeta$, using the frame bounds
+at duration $a$. By Lemma~\ref{tgeo} there are fixed $D,B>10$,
+independent even of $a$, such that on $[a,1]$ with probability
+at least $0.95$ a maximizing path from zero to zero stays
+within $D-1$ and every subpath scores above $-B+4$.
+Use translation and the units of $1-a$.
+
+Use a spatial grid $q\Z$ in the original coordinates and
+write positions in the chosen frame by subtracting $wt$.
+On $[a,1]$ take $m$ equal steps of size $h$. Allow every
+list with positions within $D$, rounded zero at the two
+ends, and steps of displacement at most $R/4$ in original
+coordinates. Approximate the steps by \eqref{tstrip} with
+width $R<1$, applying the deterministic change of frame
+to the approximants too. We can make the following assertions
+with the indicated probabilities.
+\begin{enumerate}
+\item Except with probability $3\zeta$, all step scores in
+the approximation are at most the $K$ scores plus $1/(2m)$
+and agree to within that error whenever the $K$ score
+is at least $-B$. The variation of $L$ between any two
+positions in the box within distance $6R$ and time difference
+at most $h$ is below one.
+\item With probability at least $3/4$ some allowed list has
+every consecutive segment of approximate score at least $-B$.
+\end{enumerate}
+For the choices, use continuity of $L$ on the compact set
+away from its source for $R$ small and then $h$ small.
+Require $|w|h<R/10$. A side in \eqref{tprobe} then stays at
+least $R/2$ from both ends in the moving coordinates. By
+Lemma~\ref{tjump} take the finitely many probes making
+both exit bounds less than $-B-1$ simultaneously in this
+box except with probability $\zeta$, further decreasing $h$.
+These probes can be transformed back to the original
+coordinates. The simultaneous error in \eqref{tstrip} can
+be taken below $\min(\zeta,1/(2m))$ on any finite list.
+For the second assertion require also that a path as above
+has steps of size below $R/8$ in original coordinates at
+the selected times off an additional event of probability
+$0.05$. Use the compact family in Lemma~\ref{tgeo}.
+Finally take $q$ sufficiently small that rounding costs
+less than $1/(2m)$ on every step by continuity on a compact
+set at this fixed duration, with error probability below
+$0.05$. Rounding this path gives the second assertion.
+
+Suppose $L(0,1)<-u$ and the first assertion and
+$|L(0,a)|\le1$ hold. Then $-L$ goes from at most two to
+above $u-1$ on every allowed list, changing by less than
+one per step. Use disjoint bands of values of $-L$ of
+width $B+6$, separated by three, between $3$ and $u-2$.
+There are at least $c u-C$ such bands. In each, every list
+has a segment wholly inside the band on which $-L$ increases
+by more than $B+1$. For example stop on first reaching two
+below the top, and start at the last value below two above
+the bottom before this stop. Each such segment scores
+strictly below $-B$ in the approximation by superadditivity
+and the step error.
+
+For a band, specify the data read on one such segment for
+each allowed list. This witnesses failure of the second
+assertion in the sense of disjoint occurrence, since the
+family of allowed lists is deterministic. Neither the level
+function nor the coupling to it is needed to certify the
+failure after these coordinates are specified. Distinct bands
+read disjoint sets. At a common step, intersecting sets
+would imply entrances within $4R$ of one another, contradicting
+the variation bound for $L$. Different steps use different
+independent arrays. Hence the probability of this strict
+lower tail is at most $4\zeta+4^{-c u+C}$ by disjoint
+occurrence. The constants do not depend on the choices
+after $\zeta$. Send $\zeta$ to zero.
+\end{proof}
+
+\subsection{The exponent $3/2$}
+
+Write
+\[
+  R(p,p')=K(p,p')+\lambda (y-x)^2/(t-s).
+\]
+The estimates below are uniform in all the frames of
+Section~\ref{tgeometry}. The proof of the lower bound used
+the strip approximation only in the original coordinates.
+
+\begin{proposition}\label{tsharp}
+For $u\ge1$,
+\[
+ \PP\{|R(p,p')|>u(t-s)^{1/3}\}\le C\exp(-c u^{3/2}).
+\]
+For $0\le s<t\le1$ and $x\in[i,i+1],y\in[j,j+1]$, $i,j\in\Z$,
+\begin{align}
+ \PP\{\sup(K(p,p')+c_1(y-x)^2)>u\}&\le C e^{-c u^{3/2}},\label{tcell}\\
+ \PP\{\sup_{t-s\ge1/2}|R(p,p')|>u\}&\le C (1+|i-j|)^2 e^{-c u^{3/2}} .
+ \label{tbox}
+\end{align}
+Here $c_1>0$ is fixed. In \eqref{tbox} at fixed times the
+polynomial factor can be omitted.
+\end{proposition}
+\begin{proof}
+First use the point estimate with exponent one from
+Lemmas~\ref{tupper} and~\ref{tlower}, translating and
+shearing along the chord. We give the deduction of the
+box estimates for either exponent $\beta=1,3/2$.
+
+Connections of bounded length in a bounded box at
+durations bounded below have a simultaneous lower bound
+$-C u$ except with probability $C e^{-c u^\beta}$,
+where constants also depend on the box and duration bounds.
+Use the short connections of
+\citet[Lemma 1.2]{Apps}. For clarity, to move inward from
+either time use a dyadic grid of spacings $2^{-j}$ in both
+variables. Round the position down and the time down
+plus two steps on the initial side, down minus one step
+on the terminal side. From the next finer grid each
+inward link takes one or two steps of the finer grid
+and moves by at most one such step. At level $j$ at most
+$C4^j$ links are possible. Use the point estimate with
+threshold $u(1+j)^2$ in the units of these links.
+Both the sum of failure probabilities and the sum of
+losses have the asserted bounds. Stop at a fixed mesh
+sufficiently fine to leave at least half the duration,
+use the point estimates on the remaining finite list,
+and pass to the endpoints by superadditivity and
+continuity of the full score.
+
+Extend both ends outward to times $-1,2$ at the two
+cell centers. The subtracted connections have the
+preceding lower estimates in translated bounded boxes.
+This gives \eqref{tcell} for a sufficiently small $c_1$.
+For \eqref{tbox}, translate to $i=0$, shear at an integer
+nearest the chord velocity and use unit boxes for the
+transformed positions. Their separation is bounded.
+There are at most $C(1+|i-j|)$ velocities and as many
+initial cells in the new coordinates. At fixed times one
+can use a single slope with boundedly many cells. Each
+comparison uses the invariance of $R$ under the
+deterministic change of coordinates and the bounds just
+proved for the two signs.
+
+To improve the point exponent use duration one and both
+positions zero. In $m$ equal intervals take cells of width
+$m^{-2/3}$ and multiply all scores by $m^{1/3}$. By
+\eqref{tcell} at exponent one the exponential moment at
+a fixed small positive parameter $\theta$ of the supremum
+between cells $i,j$ is at most $C e^{-c(i-j)^2}$.
+For a sum along a list of cells multiply these bounds by
+time independence, then sum over all lists starting at zero.
+By composition the expectation of $\exp(\theta m^{1/3}V)$
+is at most $C_0^m$ for $V=K(0,0;0,1)$. Using the path with
+all intermediate positions zero and the point lower estimate
+gives the same bound on $\E\exp(-\theta m^{1/3}V)$.
+Take $m=\lfloor c_2 u^{3/2}\rfloor$ for sufficiently small
+$c_2>0$ and $u$ large. Markov's inequality gives the
+claimed exponent, so the box estimates now hold at that
+exponent too.
+\end{proof}
+
+\begin{remark}\label{tpoint}
+\proved As an alternative to \eqref{tframe}, given ordinary
+tightness it suffices to assume the fixed-end bound
+\[
+ \sup_{x\in\R}\limsup_n\PP\{|Y_n(0,0;x,1)+\lambda x^2|>u\}
+                           \le C u^{-p},\qquad p>5 .
+\]
+In fact the bound passes to the limits in every frame at
+every duration in its own units. To obtain the compact
+lower bound above use spatial mesh $2^{-2j/3}$, or
+$2^{-\lfloor2j/3\rfloor}$, with temporal mesh $2^{-j}$.
+Then there are $C 2^{5j/3}$ links at level $j$. Use threshold
+$u2^{\alpha j}$ for $5/(3p)<\alpha<1/3$. The deterministic
+link cost is $O(2^{-j/3})$ and the sums converge. The upper
+bound by extension is unchanged. The same argument works
+if $p=5$ and the tail is $O(u^{-5}(\log u)^{-b})$ with
+$b>6$, using thresholds $u2^{j/3}(1+j)^{-a}$ for
+$1<a<(b-1)/5$.
+\end{remark}
+
+\section{Local matrices for a continuous field}\label{tmatrix}
+
+We next work with a member $K$ of $\mathfrak K$ in the original
+frame. Use
+\[
+ S_l=l^{1/3},\qquad W_l=l^{2/3},\qquad
+ a_l=S_l/W_l,\qquad u_l=W_l/l,\qquad F_l(x)=\lambda x^2 .
+\]
+A change of scale in $\mathfrak K$ is allowed at every $n$.
+Here $n$ is an auxiliary size, unrelated to the index of
+the microscopic fields on page one. We will use the matrix
+argument of M at this size. We state in detail the bounds
+supplying its hypotheses.
+
+\subsection{Consequences of the point estimates}
+
+With rapid error in $n$, for all positions and times in a
+box of radius $n^{10}$ and $t-s\ge n^{-100}$,
+\begin{equation}\label{tall}
+        |R(p,p')|\le (\log n)^2 (t-s)^{1/3}.
+\end{equation}
+Cover the durations dyadically and the positions and times
+in units of each duration. Apply \eqref{tbox} on overlapping
+time windows with durations a fixed fraction of their sizes,
+using the proof there with $1/4$ in place of $1/2$.
+There are polynomially many tests with polynomial factors.
+On the same ranges we can use composition and optimal
+paths simultaneously. Indeed on any compact set with times
+separated from a proposed cut the two scores summed through
+a point on the cut tend to $-\infty$ uniformly as the point
+escapes, by \eqref{tcell} and summation over cells. Thus
+\eqref{tcomp} extends from a countable dense set by continuity
+and is attained. The same proof as in Lemma~\ref{tgeo} gives
+paths, since the bound of Lemma~\ref{tjump} works for the
+whole box and the exclusion in the proof of Lemma~\ref{tgeo}
+works uniformly for endpoints in a compact set. For this last
+assertion use the inequalities there on a fixed bounded time
+range with the middle time separated from the earlier or
+later endpoint by a fixed positive distance, extending to
+fixed times outside that range. The terms involving a
+displacement of order $R$ are uniformly negative of order
+$R^2$ by \eqref{tcell}, while the vertical terms have the
+compact bounds at the translated origin. Take a countable
+exhaustion. One may equally use finite maximizing lists.
+
+We record the elementary path estimate used several times
+below. If a path of slack $\psi$ between prescribed ends
+at duration $l$ has an intermediate point at time distance
+$h$ from its beginning, compare the two pieces to the full
+chord. If the three parabolic errors are bounded in absolute
+value by $Z S_l$, its deviation $z$ from the chord satisfies
+\begin{equation}\label{tchord}
+ \lambda z^2 l/(h(l-h))\le 3Z S_l+\psi .
+\end{equation}
+This is subtraction of the three parabolas. The same
+comparison applies to every subinterval because substitution
+cannot increase slack. Thus, when the bounds hold at each
+required scale with a common $Z\ge1$, the displacement on
+a segment of duration $b$ differs from $b$ times the full
+velocity by at most
+\begin{equation}\label{tangle}
+                    C(\sqrt Z W_b+\sqrt{\psi b}).
+\end{equation}
+Enlarge the segment by successive factors two up to the
+full interval, with a final factor in $[1,2]$. Compare the
+two child endpoints to the parent chord. The velocity changes
+are bounded by $C(\sqrt Z j^{-1/3}+\sqrt{\psi/j})$ at
+parent duration $j$, summable starting at $b$. This argument
+also works with consecutive parent lengths in ratios between
+$3/2$ and three, apart from one final bounded ratio. One can
+use just equal halves for a segment at one end. For a free
+terminal, comparison with the trial of displacement zero
+also bounds the full velocity by the same expression at $l$.
+
+In using \eqref{tall} to estimate paths between ends of
+magnitude at most $n^5$, durations in $[1,100n]$ and
+slack at most $n$, one may assume all intermediate
+positions lie within $n^8$, with rapid error. Indeed
+for a displacement to a position outside this range
+one of the two parts has score at most $-c n^{15}$
+by \eqref{tcell} on the whole duration scale with summation
+over the outer cells. The other part is bounded above by
+$(\log n)^2 S_{100n}$ up to constants using the same estimate
+from the specified end. Compare the lower full chord bound
+from \eqref{tall}. For free endpoints take first the analogous
+upper bound from the given start, excluding displacement
+greater than $n^3$ by the trial at zero displacement. In
+all these tests the endpoints range over time and space
+boxes of polynomial size.
+
+In particular at any endpoint of a score of duration in
+$[1,100n]$ and positions of magnitude below $n^5$, changing
+position by at most $2 n^{-100}$ costs at most $n^{-20}$
+with rapid error, simultaneously. Use the segment at that
+end of duration $b=n^{-90}$ on an optimal path. Its
+displacement is at most $C n^5 b+C(\log n) W_b$ by
+\eqref{tangle}. Replace just this piece from the new
+endpoint. Both its original and new absolute scores are
+$O((\log n)^2 S_b)$ by \eqref{tall}. Reverse the change for
+the other inequality.
+
+
+\subsection{Construction and repair}
+
+Take $n^{31/32}\le d\le n^{1-1/64}$ dyadic and
+$0<\sigma<10^{-5}$. Use station grid $q\Z$, $q=n^{-100}$,
+with integer $n$. Set
+\[
+   R_0=n^\sigma W_d,\qquad R_*=R_0/10,\qquad J=n^{\sigma/2} W_d .
+\]
+Use steps of duration $d$, allowing also a last step of duration
+in $[d,2d]$. For each duration take the same rule in each
+step and independent inputs on different steps. We can take
+the column spacing common to all the steps in comparisons
+using the same duration. Positions for matrix entries below
+lie in $q\Z$.
+
+\begin{lemma}\label{tlocal}
+There are stationary matrices such that
+\begin{enumerate}
+\item the allowed displacements are exactly $|y-x|\le J$,
+their scores have absolute value at most $n^{250}$, and
+\eqref{torder} holds identically;
+\item the row from $x$ reads only independent marks within
+$R_0$ of $x$, by a rule commuting with grid translations;
+\item for a polynomial number of consecutive steps they
+can be coupled to the corresponding kernels of $K$ with
+rapid error, to accuracy $n^{-1000}$ on all allowed entries
+with $|x|\le n^6$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In \eqref{tstrip} take width $R_*$, tolerance $e^{-n}$,
+and all band pairs with $|x|\le 2n^6$. For each side use
+vertical probes at that side one step duration earlier
+and later than the interval. By Proposition~\ref{tsharp}
+each exit upper bound is at most $-c R_*^2/d$ with rapid
+error simultaneously, using \eqref{tbox} for the two
+vertical extensions. The allowed scores are at least
+$-C(J^2/d+(\log n)^2 S_d)$ on the same estimate. Thus
+all local entries approximate the full entries to the
+stated tolerance. Use the stationary rule on the whole grid.
+Each step can be coupled independently given its kernel by
+the conditional law given the two-time kernel alone, with
+independent draws on different steps. Indeed the desired
+accuracy is a test on these two arrays alone, and the
+kernels are independent.
+
+Clip the local entries in the band to $[-n^{20},n^{20}]$
+using the bottom value at a missing entry. This does not
+affect the approximation off a rapid exception. Write
+$U_{ij}$ for the resulting values in grid indices. At every
+unit square wholly in the band set
+\[
+  D_{ab}=(U_{a,b+1}+U_{a+1,b}-U_{a,b}-U_{a+1,b+1})^+
+\]
+and set it to zero on the other squares. Use the entries
+\begin{equation}\label{trepair}
+       V_{ij}=U_{ij}-\sum_{a<i,\ b\ge j}D_{ab}
+                 \quad\text{in the band}.
+\end{equation}
+Set all other entries to $-\infty$. There are at most
+$C(1+J/q)^2$ terms since $b-a\le J/q$. All the rows
+read by the sum have distance at most $2J+2q$ from
+row $i$ in space units, leaving room for the $2R_*$
+input intervals. This proves the deterministic bounds.
+The mixed difference $V_{ij}+V_{i+1,j+1}-V_{i,j+1}-V_{i+1,j}$
+is the old difference plus $D_{ij}$ on every full square.
+If two reversed assignments are allowed the whole rectangle
+lies in the band, so summing gives \eqref{torder}.
+On the indicated coupling all terms needed for any row
+under test have $D_{ab}\le4e^{-n}$ by order of $K$.
+This proves the approximation.
+\end{proof}
+
+\begin{remark}\label{tmix}
+\proved The same vertical probes give the spatial dependence
+estimate of \citet[condition 2 of Theorem 1.1]{Apps}.
+Indeed in duration-one units take positions $y$ in two
+lists at distance at least $3r$ and starts in the
+$\sqrt r$ windows around $y$. Take width $r/2$ about
+each start, so the input sets are disjoint between
+the lists for large $r$. Per terminal, \eqref{tbox} and
+\eqref{tcell} show simultaneously for a finite grid of
+starts that the exit bounds lie strictly below the true
+scores except with probability $C e^{-c r^3}$,
+uniformly in grid size. To see uniformity when the side
+varies with the start, cover the ranges in unit boxes,
+including the vertical subtractions whose durations
+are between one and two. There are polynomially many
+boxes. Round arbitrary finite positions to a common grid,
+using slightly larger windows and decreasing the tolerance.
+Use the product law between groups on the approximants,
+putting zero at missing entries, and compare in bounded
+Lipschitz tests. Pass to continuous sections by dense grids
+and linear interpolation. This gives the required
+$C_a k r^{-a}$ for any power $a$, with $k$ the total
+number of terminal positions. Rescaling is permitted in
+$\mathfrak K$.
+\end{remark}
+
+
+\subsection{Estimates on products}
+
+Write $K^{\rm m}$ for the maximum of the sums on the station grid.
+The inequalities below apply also to consecutive subintervals
+with ends at cuts. Use the coupling of Lemma~\ref{tlocal}
+with a full field. Take a total duration at most $100n$ and
+initial positions of magnitude below $n^4$. All possible
+cut positions stay within $n^5$ by the deterministic range.
+
+\begin{proposition}\label{tproducts}
+\proved The following estimates hold with rapid error.
+\begin{enumerate}
+\item Each list scores at most $K$ between its endpoints plus
+$n^{-900}$. For $l$ the duration and $|y-x|\le C l d^{-1/3}$
+with $C$ fixed, the matrix optimum agrees with $K$ to within
+$n^{-15}$. This agreement holds for the free score with
+either end prescribed.
+\item M, Corollary 17.3 and (17.7), hold with the indicated
+$S_l,W_l$ and with $\Lambda$ denoting a fixed power of
+$\log(2+n)$ times a fixed constant, allowed to increase in
+each bound. In particular moving the prescribed station by
+at most $W_r\log^{C_0}(2+n)$ or independently redrawing a
+consecutive piece of length at most $4r$ changes the free
+score by at most $\Lambda S_r$, $d\le r\le n$.
+\item M, (25.2)--(25.3) and (29.1), hold in their time and
+space ranges, up to rapid error in probability. In (25.2)
+one may use a fixed positive multiple of the \emph{square}
+of the normalized diameter instead of a multiple of the
+diameter.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Sum the step errors and use superadditivity. In the indicated
+cone take a path attaining $K$. By \eqref{tangle} and
+\eqref{tall} its step displacements have size at most
+$C'(1+\log n)W_d$. Round all positions to the station grid
+at a cost at most $2n^{-20}$ per step by the endpoint
+estimate above. For a free end the maximizing displacement
+is at most $C(1+\log n)W_l$ by comparison with the zero
+displacement trial using \eqref{tall} and the exclusion
+of distant ends. This fits the band needed at the step
+level by the same argument. The proof also works within
+any deterministic region if the chosen trial path has
+room for the input sets at every step.
+
+Here are details for the movement assertions. In $r,W_r,S_r$
+units take a matrix list within $E$ of the free optimum, or
+of the optimum for fixed ends with bounded velocity at duration
+at least one. Its slack for the continuous field evaluated
+on the list is at most $E+n^{-10}$, by item 1. A sublist
+of duration $j$ therefore has displacement of magnitude
+at most
+\[
+    C\{j+(1+\log n) j^{2/3}+\sqrt{(E+n^{-10})j}\}
+\]
+by \eqref{tangle} applied on cuts. For this use one may
+interpolate a list by optimal continuous paths on each step.
+For free ends use the full velocity estimate there too.
+Its score has absolute value at most $C(j+E+\Lambda)$ by
+\eqref{tall}, squaring this bound for the displacement
+and dividing by $j$, and using the slack bound on the
+sublist. These estimates give M, (17.6). If the total
+duration is shorter than a large fixed power of the logarithm
+the free score has absolute value at most $\Lambda$.
+Otherwise for a change at an end or a redraw take a part of
+the optimizer covering the change of length between $L$ and
+$3L$ where $L$ is a sufficiently large power of the logarithm.
+The same ends after the change have bounded velocity
+in these units. Item 1 and \eqref{tall} furnish a new piece
+losing at most $\Lambda$ against the old one. Reverse the
+comparison and take maxima with arbitrary offers. The estimates
+hold for polynomially many prescribed redraws by the union bound.
+For a piece of duration at most four and score at least $-B$
+in these units, split at any cut and use \eqref{tall} on
+both parts to bound displacement by $C\sqrt{B+\Lambda}$.
+This gives M, (17.7).
+
+For item 3 take units of a given interval. A piece starting
+in a specified unit cell has score $V$ and diameter $D$
+in these units. Split at a cut attaining greatest distance
+from its start. Use \eqref{tcell} on the first portion
+and the remainder, taking the trivial zero for an empty
+portion. Summing over the other two cells, reserving half
+the squared penalties for summation, gives
+\[
+       \PP\{\sup(V+cD^2)>u\}\le C e^{-c' u^{3/2}}
+                         +O_a(n^{-a}),\qquad u\ge1 .
+\]
+The ending-cell test follows in the same way. This proves
+the asserted (25.2). For the independent-interval estimates
+use the proof by multiplying exponential moments and summing
+cell indices in M, (25.3) and (29.1), with the following
+precaution. In each interval intersect the events for a
+specified transition with success of the coupling for that
+interval, involving an independent full field in that interval.
+On success the supremum is bounded by that in the full field
+plus the uniform error. Thus the expectation of the exponential
+times the success indicator is bounded by $C e^{-c|i-j|}$
+at a small fixed parameter, including for $V+V^++cD$ after
+decreasing $c$. The same holds for pieces on partial intervals.
+The omitted failure probabilities add to rapid error over the
+polynomial list of intervals. This does not use an exponential
+moment of a matrix entry on a coupling failure.
+\end{proof}
+
+
+\section{A uniform concentration estimate without association}\label{tconc}
+
+The following is the principal change to the comparison at
+a potential meeting. In P, Lemma 5.1, raising the input at
+a box used an ordered realization of one profile by quantiles.
+An ordered matrix need not admit that realization. We will
+instead raise the score on \emph{every regular crossing} that
+touches the changed data. The probability of the change will
+be a power of the desired accuracy. It is important that the
+power be independent of how many opportunities we use.
+
+\begin{proposition}\label{tanti}
+\proved Fix $\nu>0$, $B,D\ge1$. Take a dyadic duration
+$l\le n$ made of equal steps $d$ with
+$l/d,W_l/R_0\ge n^\nu$. Use the matrices of
+Lemma~\ref{tlocal}. In a common window $[-B W_l,B W_l]$
+on each face take separate lists of arbitrary prices,
+at least one finite on each face. Allow a spatial interval
+restriction containing $[-H W_l,H W_l]$, requiring stations
+and step data to be inside. Write $V$ for the best total.
+There is $L$ so that, for large $H$ and $n\ge H^L$,
+\begin{equation}\label{tantiineq}
+                \sup_z\PP\{|V-z|\le H^{-L} S_l\}\le H^{-D}.
+\end{equation}
+Translations of the windows are allowed.
+\end{proposition}
+\begin{proof}
+Use the station grid and round all cell centers to it, enlarging
+fixed radii by at most two grid spacings. The proof of the
+uniform bound can extend by independent data on either side
+of a restriction. Thus it also applies after conditioning on
+exterior data that fixes the prices.
+
+\step{Choice of sizes}
+Take dyadic integers
+\[
+ H\le g<2H,\qquad H^{B_0}\le b<2H^{B_0},\qquad
+ H^A\le m<2H^A,\qquad k=l/m,
+ \qquad B_0=10(D+10).
+\]
+We choose $A>2B_0$ sufficiently large below, then $L$ last.
+In particular $k/d,W_k/R_0\ge n^{\nu/2}$. We may require
+any fixed power of $H$ used below to be less than $n^{\nu/100}$
+by the final choice of $L$. For fixed $A$ we use errors
+smaller than every power of $1/H$. This includes rapid
+errors at $n$.
+
+Work in the coupling to $K$. At each dyadic division into
+intervals of length $r$ between $k$ and $l$ impose
+\[
+        |R(p,p')|\le H^{1/5} S_r
+\]
+on all pairs on the two faces in the spatial range of radius
+$2H W_l$. Also require for pieces in such an interval
+starting or ending in that spatial range the upper bound
+\begin{equation}\label{tupglobal}
+           K(p,p')\le
+         S_r\{H^{1/5}-c_1 |y-x|^2/W_r^2\}.
+\end{equation}
+Here and below decrease $c_1$ by a fixed factor if needed.
+These events have the stated small error by
+Proposition~\ref{tsharp}. There are polynomially many cells
+in $H$ for fixed $A$, and we can reserve half the penalty
+in \eqref{tcell} to sum any exterior cells. Include the
+estimates of Proposition~\ref{tproducts}.
+
+For all endpoint choices in the windows the full matrix
+optimum stays within $H W_l/4$. In fact its lower bound
+is $-C(B^2+H^{1/5}) S_l$ by the fixed-end comparison.
+A visit outside that radius costs at least $c H^2 S_l$
+on the scale of the two upper bounds \eqref{tupglobal}.
+Thus the restriction is immaterial, including the required
+room for the input sets. The optimum is finite, also directly
+by following the chord up to rounding. Fix an optimizer
+giving $V$, taking a deterministic tie rule. As a list in
+$K$ its slack between its own ends is at most $n^{-10}$.
+By the dyadic argument for \eqref{tangle} every displacement
+at a dyadic division of size $r\ge k$ is bounded by
+$C H^{1/10} W_r$. The trajectory between those two times
+on all the fine cuts has the same bound on its diameter.
+Indeed the lower comparison of its $K$ score between the
+two ends, with this slack, and \eqref{tupglobal} applied
+on both sides of any cut give that bound.
+
+
+\step{Counting exceptions}
+On each interval of length $bk$ record one center at a
+multiple of $W_{bk}$ nearest to the position at its beginning.
+The whole trajectory there is within $H W_{bk}$ of the
+center for large $H$. For a fixed list of these centers
+test each interval of length $gk$, within its assigned
+spatial range of radius $2H W_{bk}$. Write
+\[
+                 Z=C_0(\log H)^{2/3}
+\]
+where $C_0$ will depend on $B_0$ and the field bounds,
+independently of $A$. Test all the preceding parabolic
+bounds with $Z$ in place of $H^{1/5}$ at each dyadic
+subinterval down to length $k$. Require \eqref{tupglobal}
+just for both positions inside this range. The tests are
+on $K$ in this time interval alone. In fact the restrictions
+to the whole time intervals with disjoint interiors are
+independent, by taking increasing finite sets of cuts,
+composition and continuity.
+
+Each test of a $gk$ interval fails with probability at most
+$H^{-2 B_0}$ for $C_0$ sufficiently large. Indeed there are
+$O(g)$ time intervals and $O(1+H b^{2/3})$ cells per
+spatial range even at the smallest size. Apply
+\eqref{tcell}--\eqref{tbox} and absorb the polynomial factors.
+For a fixed list, independence and the exponential moment at
+one for the indicator sum give probability at most
+\[
+            \exp\{-m H^{-D-4}/(2g)\}
+\]
+that more than $m H^{-D-4}/g$ of the intervals fail.
+There are at most $(C H m)^{m/b}$ lists since positions
+are confined on the scale $W_l$. The union bound is smaller
+than every power of $1/H$, by the choices of $A,B_0$.
+In particular the count holds for the list of the optimizer,
+without conditioning on that list.
+
+Discard the first and last $k$ intervals as locations of a
+trial. Among the rest call an interval regular if its own
+$gk$ interval and those containing the two neighboring
+$k$ intervals all passed. There are at most $3m H^{-D-4}$
+irregular intervals on this event. On a regular interval
+and its two neighbors the displacement and diameter bound
+improves to
+\begin{equation}\label{tregular}
+                       C \sqrt Z W_k .
+\end{equation}
+Indeed at size $gk$ the global velocity bound in units
+$k,W_k$ is $C H^{1/10}g^{-1/3}$, which is bounded. Now
+use the local tests on the successive dyadic halves. The
+sum of changes of velocity is bounded by
+$C\sqrt Z$ in these units by \eqref{tchord}. Use the
+local upper bound at $k$ at intermediate cuts as above.
+Every station used is in the indicated range by the
+global bounds. The score over the three intervals is at
+most $4 Z S_k$ by the upper bounds at $k$.
+
+\step{An independent change in the middle interval}
+In each of the interior $k$ intervals take the boxes $Q$
+of radius $2 W_k$ about multiples of $W_k$ within
+$H W_l/2$ of zero. The time range is exactly this $k$
+interval. A trial concerns only the marks of $Q$.
+Call it touched when a reading interval of some step
+of the chosen path intersects the box. A time interval
+has at least one touched trial and at most $C H$ of them
+on the global event, by the diameter bound and
+$R_0/W_k\to0$. Every touched regular trial has a center
+at distance at most $C\sqrt Z W_k$ from both ends of the
+three consecutive intervals by \eqref{tregular}. Thus one
+can reach the center at the beginning of the middle
+interval from the beginning of the preceding one, and
+reach the end of the following one from that center at
+the end of the middle interval, at total cost at most
+$C_1 Z S_k$. These two connections use unchanged data.
+Indeed the two local face tests give the lower bounds
+in $K$ by the parabola, and the fixed-end comparison gives
+them in the matrices. The center lies in each required
+spatial test range since the corresponding path stations
+are within $H W_{bk}$ and the extra distance is at most
+$C\sqrt Z W_k$. The connections fit the imposed spatial
+restriction by \eqref{tupglobal} at $k$ as in the
+confinement argument. The constants $C,C_1$ here are
+independent of $A$.
+
+Let $E_Q$ be the event of a matrix path staying and reading
+only within $Q$ between the two copies of its center with
+score at least $(C_1+10)Z S_k$. Then
+\begin{equation}\label{tforce}
+                     p_Q=\PP(E_Q)\ge H^{-C_2}
+\end{equation}
+where $C_2$ is independent of $A$. To prove this divide the
+interval into $j$ equal intervals at cuts, with $j$ the
+first dyadic integer above $C_3 Z^{3/2}$. Require in each
+a crossing with both positions at the center and score
+at least $c_0 S_{k/j}/2$. Each has probability at least
+$c_0/2$ by \eqref{tpos} and Proposition~\ref{tproducts},
+also if it must stay and read within distance $C_4 W_{k/j}$
+from that center. Indeed the diameter tail in that proposition
+makes the loss less than $c_0/4$ by taking $C_4$ large,
+and the data margin fits by $W_{k/j}/R_0\to\infty$.
+Multiply the probabilities and take $C_3$ large since
+$j S_{k/j}=j^{2/3} S_k$. This proves \eqref{tforce}.
+
+Replacing $Q$ independently conditional on $E_Q$, while
+keeping its exterior, gives a new value $V'_Q$. On any
+touched regular trial, substitution and the two unchanged
+connections give
+\[
+                             V'_Q\ge V+S_k .
+\]
+If the box is untouched the old optimizer still gives $V$.
+Both comparisons apply to the same optimizer for all trials.
+A loss is possible only on touched irregular trials or
+on the exceptional events.
+
+
+\step{Projection}
+Now choose $A$ large enough that $H^{(C_2+1)/2}m^{-1/6}
+=o(H^{-D})$. Increase $L$ to meet all scale conditions
+and $S_k>2H^{-L}S_l$. For any $z$ take
+$\phi(V)=\ind_{\{V>z+H^{-L} S_l\}}$. On $|V-z|\le H^{-L} S_l$
+the gain forces a change from zero to one on at least
+$m/2$ trials, off the exceptions. On the other samples
+the total loss in this indicator is at most
+$C m H^{-D-3}$ off the exceptions. The number of all
+trials is at most $C m H W_l/W_k=C H m^{5/3}$.
+Consequently, with $Y_Q=\ind_{E_Q}/p_Q-1$,
+\begin{align*}
+ \frac m2\PP\{|V-z|\le H^{-L}S_l\}
+ &\le \sum_Q\E[\phi(V'_Q)-\phi(V)]+o(m H^{-D})\\
+ &=\E\Big[\phi(V)\sum_Q Y_Q\Big]+o(m H^{-D})\\
+ &\le C (H^{1+C_2}m^{5/3})^{1/2}+o(m H^{-D}).
+\end{align*}
+The last line uses Cauchy--Schwarz, bounded overlap degree
+and independence on disjoint boxes. This proves
+\eqref{tantiineq}. The coupling to the continuous field
+was for the estimates on the old optimizer. In the
+middle line only the product law on columns is used.
+\end{proof}
+
+
+\section{Exchanging neighborhoods of meetings}\label{tresponse}
+
+We give the reduction to the comparisons of M and P.
+We specify both the output of those comparisons and the
+checks needed to use their proofs. In particular we will not
+assume the conclusion of a model universality theorem.
+
+Take $n$ dyadic. Use time steps $d$ of Lemma~\ref{tlocal} up
+to time $n$. Give two ordered finite groups $A<B$ of starts
+separate deterministic offers and optimize to a free end.
+Write $M_A,M_B$ for the best totals and $M_B^+$ for the
+total when all starts in $B$ are moved right by $\rho$,
+carrying their offers. Put $\Delta=M_A-M_B$,
+$\Delta^+=M_A-M_B^+$. For a bounded test $\phi$ the change
+integrated over a common lag on the second group is
+\begin{equation}\label{tchange}
+ \mathcal R(\phi)=\int_{\R}\phi(u)
+       \E[\max(M_A,M_B^++u)-\max(M_A,M_B+u)]\dd u .
+\end{equation}
+Stationarity gives equal means for $M_B,M_B^+$, so one can
+subtract their difference above lag zero to obtain absolute
+integrability also inside the expectation.
+
+\begin{proposition}\label{tresponseprop}
+\proved There are $\mu,\theta>0$ and choices of $d,\sigma$
+as above and $\rho$ on the grid such that with
+$t=n^{1-\mu}$ and $w=W_t$,
+\[
+  \rho/w\to0,\qquad
+  \mathcal R(\phi)=\rho\Gamma_n\,\E\phi(\Delta)
+       +O\left(\rho n^{-c}(1+\sqrt w\,\Lip(\phi))\right)
+            \qquad (|\phi|\le1)
+\]
+for a common $\Gamma_n\ge0$ for all the experiments with
+starts in $[-n^\theta w,n^\theta w]$, separation between
+groups at least $n^{-\theta}w$ and offers bounded by $n^3$
+in magnitude. The constants are uniform for the given
+family of laws. The coefficient is for one field law at
+a time.
+\end{proposition}
+
+We prove the proposition in the next three subsections.
+We use M, Theorem 35.1, with P, Sections 3--6. More
+precisely we use their matrix proofs with the following
+inputs. This matters since $V_{ij}$ in \eqref{trepair}
+is neither an independent pair update nor necessarily
+increasing in any of its inputs.
+
+\subsection{Time intervals and the first meeting}
+
+All dyadic times in the required ranges are retained, in
+the terminology of M. Take the exponent $\eta$ in the
+growth and ratio bounds of M to be $1/100$ or smaller.
+The powers $1/3,2/3$ and $u_l=a_l=l^{-1/3}$ satisfy
+M, (11.3), the growth bounds on ratios used in Sections
+23--35, and (31.2). In particular, at fixed $l$, $F_l$
+and its conjugate are locally uniformly Lipschitz, and
+for each $p$ the chord inequality is
+\[
+        -\lambda x^2/j\le -p x+j p^2/(4\lambda).
+\]
+The moving velocity is zero. We use the time cutoffs of M,
+(23.2) and (25.1), so $L_0/d,r/L_0,W_r/R_0$ are at least
+a fixed positive power of $n$. When an earlier size is
+needed between fixed powers of a parameter we may choose
+any dyadic size between them, ensuring the smaller margins
+specified there by taking $n$ larger. All comparisons
+between grid positions by translation use multiples of $q$.
+In particular integer translations and cell boundaries
+of M are allowed. A polynomial list of sites remains
+polynomial on this finer grid.
+
+\step{The hypotheses of M, Lemma 23.1}
+Here are details since the tests must be measurable on
+their own time intervals, even though the comparison to
+$K$ was on a larger probability space. Take an interval
+of length $h$ in M, (23.3), test in units $l,W_l,S_l$,
+and use $j$ for duration in these units, $x$ for
+displacement, $y$ for either specified end position
+relative to the moving origin. For $h\ge l$ and $j\ge1/32$
+use dyadic durations $J/2\le j\le J$ and
+\eqref{tbox}, giving error at most
+\[
+ C z J^{1/3}
+  (1+\log(2+h/l+|y|+|x|))^C
+\]
+above or below $-\lambda x^2/j$ for the continuous
+scores, with exception $C e^{-c z}$ for $z\ge1$.
+Indeed at each such size cover the times and positions
+by boxes in its units. The polynomial counts in $1+h/l$
+and the distance of each position from the origin,
+including the factor in \eqref{tbox}, are summable after
+the indicated logarithmic enlargement. Transfer upper
+bounds for every path by Proposition~\ref{tproducts}.
+At $|x|\le D j$ transfer the lower bound too, since
+$l\ge d$ and this is a permitted cone. In the upper bound
+to remove $|x|$ inside the logarithm for large velocities
+one may instead use \eqref{tcell} from the indicated end,
+reserving half its quadratic penalty for summation.
+The term $-c x^2/J$ absorbs $D|x|$ for $|x|>C_D J$.
+This gives the two chord bounds in M, (23.5)--(23.6),
+with room in the exponent $1-\eta/2$.
+
+For $j\le1$ use boxes at duration $h'=\min(h,l)$,
+with \eqref{tcell} for every shorter piece. In $l$ units
+this gives an upper bound for the score plus $D|x|$
+of order
+\[
+ C z (h'/l)^{1/4}(1+\log(2+h/l+|y|))^C .
+\]
+Indeed the point scale gives $(h'/l)^{1/3}$ and the
+quadratic term absorbs $D|x|$ at cost $C_D h'/l$.
+For $h<l$ use part of the difference of exponents
+to pay the factor $O(1+W_l/W_h)$ in the number of
+spatial cells. For a short trial with one end free
+take the same station at both ends. Apply \eqref{tbox}
+on all dyadic lengths from $h'$ down to $d$, using
+the same slack in the exponent for the time and space
+counts. Use Proposition~\ref{tproducts} in the zero
+velocity cone. At $1/32\le j\le h/l<1$ the lower chord
+comparison above applies with the bounded change in
+scale. This verifies the short trial and all three
+bounds for any sufficiently small $\kappa_1>0$ in M,
+Lemma 23.1. The approximation errors are smaller than
+the smallest error allowances since $d\ge n^{31/32}$.
+As there, use as $Z_{I,l}$ the first integer threshold
+passing these tests on the matrices themselves. This
+uses no input outside $I$. The preceding estimates
+prove its tail up to rapid error.
+
+Consequently M, Lemma 23.2, Proposition 23.3 and
+Proposition 24.1, apply. Their proofs use deterministic
+joining, the dyadic scale ratios and independence between
+the time intervals. In the version with multiple
+transpositions a translated exchange preserves the array
+law since the columns are independent copies. Each
+arrangement within a time interval still depends just on
+the two samples there. This gives both the frequency
+estimate and its conditional refresh version in M, including
+the modulus and short-connection conclusions on passing
+tests.
+
+
+M, Lemma 24.2, applies as well. In its use of M,
+Lemma 16.1 the support function is $F_l'(x)=2\lambda x$,
+bounded on each fixed interval, and the local chord
+bounds are just those verified above after joining.
+All the constants in pressure comparisons here use the
+quadratic cost $\lambda x^2$ directly. No information
+about derivatives of a microscopic shape is used.
+
+\step{Forcing and counting}
+For each fixed $B'$ at every required size $r$ there is a
+crossing with both positions zero and score at least
+$B'S_r$ in a fixed tube in $r$ units with probability
+bounded below. For this statement take $B'>0$ and use the
+construction of \eqref{tforce} with a fixed number of
+subintervals depending on $B'$. It applies also at each
+of the earlier sizes used there, retaining a smaller fixed
+margin above $d$. The trial at any translated station has
+the same bound. In particular the lower bound required
+for M, (25.7), follows by taking the product of fixed
+positive probabilities across the indicated time bands.
+For connections at bounded velocities and durations between
+two fixed positive constants in $r$ units, with ends
+in a fixed compact interval, the simultaneous lower bound
+$-C z S_r$ and confinement in radius $C z W_r$ hold
+except with probability $C e^{-c z}$ up to rapid error.
+Use \eqref{tbox}, Proposition~\ref{tproducts} and its
+diameter bound on crossing paths. These events may be
+tested on the local matrices when the conclusion is
+restricted to the existence of the indicated connections.
+
+Now P, Proposition 4.1, applies. To make precise the
+independence required in its proof, define a meeting as
+distance at most $3R_0+10$ at a common cut, and designate
+the full reading interval of radius $R_0$ about the
+entrance for each step. With no meeting the sets of
+columns for the two steps are disjoint. The upper tests
+on such paths have disjoint witnesses on the finite arrays
+of independent marks. Likewise a test on the failure
+of the access link preceding a high crossing reads only
+steps before the crossing, and the final link only steps
+after it. Thus both uses of disjoint occurrence in P,
+Section 4, hold on these product spaces. Its link estimates
+follow from M, Proposition 24.1, already verified, since
+$R_0/W_r$ is small by a power. In the replacement of a
+short band all steps reading changed data have both ends
+in the enlarged region there, since their displacements
+are at most $J<R_0$. The construction of the two new
+witnesses, and the reconstruction at earlier centers
+in the second moment proof, use only substitution of
+matrix paths and the link estimates. No part of those
+operations needs values at times interior to a fine
+step. The changes have bounded density also given the
+exterior in P, Proposition 4.1, since the independent
+columns resampled are internal. We have thereby the
+first and second conditional moment bounds M, (25.5),
+and M, Corollary 25.2, including its restoration
+property by the same link argument.
+
+\subsection{Closeness and meetings for separate prices}
+
+Use the problem of M, Proposition 29.1, with separate
+additive prices on the two faces. Recall its conclusion.
+In $r$ units, with a fixed time range bounded above and
+away from zero, test paths with positions on the faces of
+magnitude at most $H$, score at least $-H$, and distance
+at least $1/H$ from any imposed walls. For any $D>0$,
+at sufficiently large $L,H$ and $n\ge H^L$, all such paths
+within $H^{-L}$ of optimal total are pairwise within $1/H$
+at all cuts of time distance at least $1/H$ from the faces,
+except with probability $H^{-D}$. In any fixed closed
+interval of positive length strictly between the faces
+each such pair also has a meeting, with the same conclusion
+after increasing $L$. The bounds are conditional given
+the exterior determining the separate prices.
+
+For the first assertion use P, Proposition 5.2, with
+Proposition~\ref{tanti} replacing P, Lemma 5.1. The
+reduction in that proof uses M, (25.2) and (29.1),
+for the following choice. Failure of closeness gives
+a time band and a box crossed inside half its radius
+by one path while the other reads no data there.
+Only polynomially many boxes in $H$ are used. One
+can select a shorter interval within that band and
+two ends of the first path there in a common bounded
+window in the shorter units. Its distance from the
+box walls is at least $2H$ in those units. Again
+only polynomially many choices are used. All shorter
+lengths have the margins for Proposition~\ref{tanti}
+by increasing the final $L$ as in P.
+
+In this application the comparison at the selected
+interval is exact. Give the window its best prefix
+and suffix prices, determined outside that time
+interval. For $V$ use the matrix maximum restricted
+to read only the data in the box during the interval.
+The best offer avoiding the whole box is measurable
+off these data. If the failure occurs, this last
+offer and $V$ are both within $H^{-L}S_r$ of the
+full maximum. Indeed the second path gives the
+avoiding offer, and the first path within half the
+radius reads inside the box by the margin for $R_0$.
+Both are allowed in the original optimization.
+Apply \eqref{tantiineq} as in P with error exponent
+larger than the sum of the enumeration exponents
+plus $D+2$, then enlarge $L$ so the last tolerance
+fits that of the estimate. This proves the first
+assertion without a comparison to a microscopic graph.
+
+For the second assertion the proof of P, Proposition 5.3,
+now applies, using the first moment just verified. Its
+cell-list bound is M, (29.1). The local tests on each
+list use M, (25.3), Proposition 24.1 and the internal
+input event of P, Proposition 4.1. All are tested using
+only their indicated times, conditionally on the
+exterior. The sum over lists uses independent time
+intervals in each residue class. The resulting
+$C/m$ bound on absence of a meeting over $m$ short
+intervals needs only the first moment over all
+potential centers, counted once each. Thus one may
+take $m$ a sufficiently large fixed power of $H$.
+As in P no bound for compatible tuples of events
+on independent samples is required.
+
+
+\subsection{The displacement comparison}
+
+\begin{proof}[Proof of Proposition~\ref{tresponseprop}]
+Take the ranges in M, Section 31, with the above $\eta$,
+$\delta_1\in(0,10^{-8}\eta)$, $\delta_2=\delta_1/100$,
+and $\sigma\in(0,10^{-5})$. Take $d,b,r_*$ dyadic
+as in M, (31.1), and $h_0$ as in (31.4) using the common
+separation exponent at $\nu=1/2000$. In the notation of
+this paper $\mu=h_0/1000$, $\theta=\mu/1000$.
+These produce M, (31.5)--(31.8), with horizon $n$ and
+a common initial duration in the range for $q$ there,
+which is a time unrelated to our station spacing $q$.
+In particular, take
+\[
+ \rho=\lceil W_{r_*}\rceil,\qquad
+ \tau_*=n^{2\sigma}S_d,\qquad
+ G=S_{r_*}\log^{C_5}(2+n),\qquad z=n^{-3\delta_1}.
+\]
+Then $G^2/\rho=O(\log^{2 C_5}(2+n))$ and
+$\rho/w$ tends to zero by a power.
+The inequalities M, (21.1), (31.2)--(31.3), hold by
+the same powers there, with $S_l^2=W_l$ exactly.
+The steps of duration $d$ are grouped into slabs of
+duration $b$. We use $C_5$ sufficiently large for the
+movement estimates in M, Sections 21 and 31.
+
+\step{Comparing one slab}
+M, Sections 18--20, compare the shift moved across a
+single slab with two independent copies of that slab.
+Use P, Proposition 3.3, for the signed covariance.
+Here are the inputs to those comparisons.
+Stationarity applies also after shifting all later
+data. The matrices have finite deterministic ranges,
+nonempty rows and exact order, preserved on composition.
+The localization and redraw requirements are supplied
+by Proposition~\ref{tproducts}. In detail, free totals
+and continuations concentrate around their conditional
+medians on a redraw to within $G/40$ with rapid error.
+The unconditional changes have that bound with a spare
+constant, so missing the median entails a redraw
+discrepancy with conditional probability at least one
+half. The rare large values of the totals in M,
+(19.2)--(19.3) cost rapid error by the
+deterministic polynomial entry bounds. For separation
+of the two shifted entrance sets the movement bound
+on a slab is at most $\Lambda S_{r_*}/a_b=o(W_{r_*})$
+for the near winners by M, (21.1) and the argument
+at M, (21.4). Thus one can use independent copies
+there, since the reading radius $R_0$ is smaller still.
+
+P, Lemmas 3.1--3.2, compare the union and the intersection
+of the two tightened exit tests. At a fine cut, decide
+the designation of each station before exposing the
+next step. Opposite groups have prefix margin at least
+$\tau_*$ at the untightened lag. For the relevant prefixes,
+redirection through the last $\lceil n^\sigma\rceil$
+steps to any station within $3R_0+10$ costs at most
+$C n^\sigma S_d<\tau_*/2$. Indeed at positive slab
+exit time their duration is at least $b$,
+$G/S_d+\Lambda=o(b/d)$, and the bounded velocity and
+movement comparisons of Proposition~\ref{tproducts}
+apply, with \eqref{tall} for the new lower chord.
+At the first few steps use separation of the initial
+positions as in P. Thus one can require this ability
+to redirect in the designation, or proximity to the
+corresponding starts on the early cuts. The input
+sets to use from the two independent arrays are disjoint.
+The resulting union and intersection comparisons justify
+the two nonnegative weights of P without a sign assumption.
+The weight estimates of M, Lemma 18.2, Proposition 19.3,
+Lemma 20.1 and its comparison on two windows, now hold
+by P, Proposition 3.3. These include stability with
+loss $C/z$ on integrating in lag and level. In particular
+there is no requirement of a continuous distribution
+at fixed prices.
+
+\step{Where to exchange}
+Use M, Proposition 31.1, with the closeness and meeting
+assertions just proved. The meeting test there uses
+terminal offers equal to continuations on later,
+independent times. For a shift and a redraw the prefix
+repair uses the free comparisons in
+Proposition~\ref{tproducts}. The preceding redirection
+applies to both strict labels up to the entrance of a
+contributing slab. The assertions of that proposition
+therefore give the two retained mass bounds M, (31.9),
+and the simultaneous location assertions on the
+retained list. There are at most $n^{3\delta_1}$ retained
+slab and cell pairs since the cell width is
+$\lfloor W_n n^{-6h_0}\rfloor$, independent of the
+finer station spacing.
+
+Use M, Proposition 32.1, on the intervening dyadic
+radii $[n^{1-4h_0},n^{1-3h_0}]$, with the time cutoff
+comparable to $n^{1-6h_0}$. Its regular occurrences use
+M, Lemma 24.2 and Corollary 25.2. Its test inside a
+cylinder has separate prefix and suffix prices determined
+outside, exactly as required above. In the nested expectation
+the smaller boxes are contained in the larger cylinder.
+The second conditional moment is available by P,
+Proposition 4.1. This supplies the two meeting conclusions
+on the specified fraction of radii, including for the
+selected sites.
+
+\step{The four rows and the involution}
+For M, Section 33, use P, Proposition 6.1. Its version of
+the changes on prescribed lines uses just the confined
+high crossing proved above, the tail M, (25.2), and
+the link estimates at durations comparable to the
+chosen scale. Those estimates were verified in the
+first subsection. The internal existence tests used in
+a row depend only on its indicated columns and times.
+Replacing a tube by an independent draw conditional
+on its test has bounded output density. For each link
+through at most three such time intervals the density
+bound is the cube of the reciprocal of a fixed success
+probability. This gives the changed links even though
+old connections can be lost. The comparison on data
+untouched between the marked steps uses the deterministic
+reading intervals in Lemma~\ref{tlocal}, including on a
+conditioning failure. The original bounds on fast
+motions and on summed scores used there are just M,
+(25.2)--(25.3).
+
+The application of the resulting operation in M,
+Sections 34--35, is as in P, Section 6.1. In particular,
+the lower bounds on the prescribed lines use the new
+links, and the connectors through the middle are
+unchanged. Matching exterior prices on meeting bands
+uses \eqref{tall} at durations comparable to $n^\sigma d$
+with the redirection above. At bounded velocities
+in $d$ units its error is at most
+$C(\log n)^2 n^{\sigma/3}S_d$, so the total cost
+is at most $C n^\sigma S_d$ as required. All identified
+inputs in the comparison are copies of the same array
+under a translation by grid stations and whole time
+steps. The product law and deterministic reading
+intervals give exactly the conditional exterior and
+interior measures in M, Section 35. In particular a
+transposition is a measure-preserving involution, and
+the augmented interval tests are those of M,
+Proposition 23.3. The conditional density argument for
+finding a successful exchange uses no monotonicity
+by P, Section 6.1.
+
+These verifications allow the proof of M, Theorem 35.1,
+from its comparison of the retained weights, with no
+use of M, Sections 22 or 26--28. Specifically the common
+$\Gamma_n$ is the sum of expected displacement weights
+of the reference experiment at the beginning of M,
+Section 35, divided by $\rho$. It is nonnegative, at
+most $4G^2/\rho$. The error in that theorem is
+$O(G^2 n^{-c}(1+\sqrt w\Lip(\phi)))$. Absorb the
+logarithmic power into the exponent to finish.
+\end{proof}
+
+
+\section{Identification}\label{tidentification}
+
+\begin{proof}[Proof of Theorem~\ref{tidentify}]
+Fix $K\in\mathfrak K$. Write
+\[
+        U_L(x)=\sup_y K(x,0;y,L),\qquad \pin f=f-f(0).
+\]
+Apply \citet[Proposition 2.2]{Apps} to the time reversal
+$K^\leftarrow(x,s;y,t)=K(y,-t;x,-s)$ with zero input
+profile. Its hypotheses follow from \textup{(S)}, time
+independence and Proposition~\ref{tsharp}. Thus
+$\pin U_L\to X$ locally uniformly in probability.
+The pinned continuous $X$ has stationary mean-zero
+increments, integrable suprema on compact sets, and
+is invariant in law under the reversed evolution and
+repinning, using an independent kernel.
+
+\step{The characteristic function of a gap}
+Take two fixed finite groups of positions with strict
+separation, the right group translated by $s\ge0$.
+Give the positions arbitrary prices. Write $\Delta_s(X)$
+for the difference of the left and right maxima on $X$
+including these prices, and
+\[
+                       g(s)=\E e^{\mathrm i\xi\Delta_s(X)}.
+\]
+Use Proposition~\ref{tresponseprop} at the field
+$K^{[1/t]}$ with its choices of $n,t,w,\rho$.
+Multiply the original positions by $w$, round to the
+grid, and multiply the prices by $S_t$. Translate the
+right list by $j\rho$, $j\ge0$. Denote the characteristic
+function of the resulting matrix gap divided by $S_t$ at
+frequency $\xi$ by $g_{n,j}$. All list conditions hold for
+large $n$ on each fixed bounded interval of $s_j=j\rho/w$.
+Then on that interval
+\begin{equation}\label{tg}
+                   \sup_j|g_{n,j}-g(s_j)|\to0 .
+\end{equation}
+Indeed Proposition~\ref{tproducts} gives the simultaneous
+comparison with $U_{n/t}$ at the rescaled positions.
+The pin cancels, $n/t\to\infty$, and the limiting continuous
+profile is uniformly continuous on the compact interval
+containing these positions. Use the convergence in
+probability in the supremum norm and boundedness of the
+exponentials.
+
+The second derivative in lag of the expected difference
+in \eqref{tchange} is the difference of the two gap
+laws, in the same order. Each hinge has derivative one
+to the right of its threshold and zero to the left.
+For the finite matrices the expected difference vanishes
+outside a bounded interval by the equal means and the
+deterministic entry bounds. Integrate twice against
+$\exp(\mathrm i\xi u/S_t)$, or against its real and
+imaginary parts, to obtain
+\[
+ g_{n,j+1}-g_{n,j}
+      =-\xi^2(\rho/w)\{\Gamma_n g_{n,j}+O_\xi(n^{-c})\}.
+\]
+Here $w=S_t^2$.
+
+First take singleton groups at zero and one with zero
+prices. For a fixed small nonzero frequency the real
+part of $g$ is greater than $3/4$ on some interval
+$[0,s_*]$ by continuity at $(\xi,s)=(0,0)$.
+Sum the last display over this interval and use
+\eqref{tg}. Since $\rho/w\to0$ and the real parts on
+the left telescope to a number in $[-2,2]$, the
+nonnegative $\Gamma_n$ stay bounded. Pass to a
+subsequence with limit $\Gamma$. This same subsequence
+works for all finite lists and all frequencies, by
+commonality of the coefficient. Riemann sums then give
+\[
+       g(s)-g(0)=-\xi^2\Gamma\int_0^s g(u)\dd u,
+       \qquad g(s)=g(0)e^{-\xi^2\Gamma s}.
+\]
+Continuity also gives the formula when the two lists
+touch initially. Thus opening a gap $s$ adds an
+independent centered normal of variance $2\Gamma s$
+to the gap in law.
+
+\step{Closing all gaps}
+The expected maximum is the mean of the left maximum
+plus $\E(-\Delta_s(X))^+$. Consequently closing a gap
+and adding a centered Gaussian price of variance $2\Gamma s$
+to the right group preserves this expectation. Close all
+consecutive gaps of a list from right to left, conditioning
+on the previous independent prices each time. The value
+at the leftmost point has mean zero. Hence the expected
+maximum agrees with that for a pinned two-sided Brownian
+motion of variance rate $2\Gamma$, including the zero
+process if $\Gamma=0$. As in \citet[proof of Theorem 19]{C},
+include position zero at variable price $a$. The right
+derivative of the expectation in $a$ is the probability
+that all other offers are at most $a$, by bounded
+convergence. Vary the other prices to get every joint
+distribution. This identifies the law of $X$.
+
+Apply \citet[Theorem 1.1]{IP} to the constant laws of
+$(x,s;y,t)\mapsto K^\leftarrow(-x,s;-y,t)$ and an
+independent $X(-\,\cdot\,)$. The ordered
+inequality and composition hold after reversal, the
+latter with compact tests by attainment. Use $l^{1/3},l^{2/3}$
+at duration $l$, the bounds of Proposition~\ref{tsharp},
+and Remark~\ref{tmix}, which works also with the two
+positions exchanged between the lists. Reversal does
+not change the disjointness of the input regions there.
+Invariance of the profile gives the evolution test by
+increasing compact maxima. The prediction test is just
+the zero conditional mean of the next increment, also
+when $X$ vanishes. The first alternative for nondegeneracy
+holds by \eqref{tpos} after rescaling. Hence the profile
+is nonconstant and the field is a rescaled directed
+landscape. Its coefficient of parabolic loss is $\lambda$
+by the uniform one-point bound as $|y-x|\to\infty$ at
+time one. Thus, also by \citet[Theorem 1.1]{Apps},
+\[
+      H=\big((2\Gamma)^2/(4\lambda)\big)^{1/3},
+              \qquad A=2H^2/(2\Gamma).
+\]
+Here reflection of space accompanies time reversal, so
+\citet[Lemma 10.2(3)]{DOV} gives the stated law in the
+original coordinates. This proves the result.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{tmain}]
+Use tightness to consider all limiting laws. Take
+$\liminf d_n>0$. For independent copies $Z,\widetilde Z$,
+\[
+ \E\frac{|Z^+-\widetilde Z^+|^2}{1+|Z^+-\widetilde Z^+|^2}
+       \le c^2+2\PP(Z>c)\qquad(c>0).
+\]
+The expectation is continuous in the law of $Z$ by bounded
+continuity and convergence of product laws. Thus the family
+of all limits satisfies \eqref{tpos}. Apply
+Theorem~\ref{tidentify}.
+
+For $V=\DL(0,0;0,1)$ let $d(H)$ be the expression on the
+left with $Z=H V$. It is strictly increasing and continuous
+for $H>0$, since $V^+$ is nonconstant by the unbounded
+upper support of the one-point law
+\citep[Definitions 1.2 and 10.1, Theorem 2.3]{DOV}
+\citep[Theorems 1.1 and 1.3, $\beta=2$]{RRV}.
+Hence if $d_n\to d>0$ all limits have the same $H$,
+and $A=\sqrt{H/\lambda}$ is common too. Tightness gives
+convergence in law. Conversely for the claimed landscape
+limit $d_n\to d(H)>0$. By skew stationarity
+\citep[Lemma 10.2(4)]{DOV} every fixed frame has
+the same limiting law, so \eqref{tframe} holds.
+
+For the last assertion use $H_n=d^{-1}(d_n)$,
+$A_n=\sqrt{H_n/\lambda}$. These are eventually well
+defined and stay in compact subintervals of $(0,\infty)$.
+Indeed every subsequence has a further one converging
+in law to a landscape in finite positive units, and
+the corresponding $d_n$ converge to an interior point
+of the range of $d(\cdot)$. Assign one to the units at
+any exceptional initial indices. The same argument gives
+$H_n^{-1}Y_n(A_n x,s;A_n y,t)\tod\DL$. Along any such
+subsequence the fields at sizes $\lfloor rn\rfloor$,
+$r>0$ fixed, have the same limit by the relation at the
+start of Section~\ref{tsetup} and the scaling symmetry
+\citep[Lemma 10.2(5)]{DOV}. Hence both ratios of units
+at $\lfloor rn\rfloor$ and $n$ tend to one.
+\end{proof}
+
+
+\section{Checking the hypotheses}\label{tmodels}
+
+\subsection{A deduction for products}
+
+Use the conventions of \citet[Theorems 9 and 12]{C},
+abbreviated C, including measurability and testing actual
+scores on compacts. In particular (T) tests all spatial
+positions for length measure. Take the product of i.i.d.\
+stationary inverse Monge kernels under maximum or log
+integration of exponentials against counting or length
+measure. Assume the following form of locality.
+The inputs are independent identically distributed marks
+in unit columns, independent between layers. For each
+interval of length at most $C h$, restriction of both
+indices to that interval can be computed with error
+$h^{-a}$ apart from probability $O_{C,a}(h^{-a})$
+using only the marks within distance $h$ of the interval,
+for every $a,C\ge1$, matching missing entries.
+Use the same rule on integer translates, in a common
+realization with the field. In particular this includes
+finite dependence on the marks.
+
+\begin{corollary}\label{tforward}
+\proved For such a product, \textup{(N,T)} on page one
+are necessary and sufficient for the landscape limit
+there, with no further tests.
+\end{corollary}
+\begin{proof}
+Assume \textup{(T)}. Locality gives the approximation in
+C for separated intervals by using one third of the
+separation for the extra data. Stationarity and
+independence on intervals of disjoint interiors pass
+to limits by common rounding of faces and translations,
+using the modulus. Order follows by C, Proposition 8.
+Superadditivity through an intermediate point follows
+by restriction to that point, or to a unit interval
+for length measure. Its mass is one and the oscillation
+of each centered score there, in scaled units, vanishes
+in probability. Use a countable dense set and continuity.
+
+\step{Probes}
+The proof of C, Theorem 12, paragraphs on sides and jumps,
+gives \eqref{tstrip} before taking a limit, with vanishing
+errors. We detail the modifications. Use a moving interval
+centered at the initial position of each entry, of radius
+$R$ in the scaled coordinates. Extend from each side to
+any of the indicated later points and back to any of the
+earlier points. The durations of the extensions stay
+bounded away from zero in scaled units. Subtracting the
+extensions at a side visit gives the expression in braces
+in \eqref{tprobe} by cancellation of the affine terms.
+At visits within physical distance $n^{1/3}$ of the
+side the centered extension errors tend to zero in
+scaled units by the modulus. For an integral also use
+the modulus on the longer of the two pieces of the
+original connection, integrating the shorter as in C.
+For a jump past this band use C, (0.9), uncrossing
+against a central transition with endpoints in the
+half band. The lower bound on its aggregate there
+uses the weak test of C, (0.1), forced by tightness
+by C, Theorem 9. The extension at either end of this
+transition again has vanishing error. Summing over
+the possible layers and types of exits costs
+$O(n^{-1/3}\log n)$. The contribution through a
+specified side is bounded for each probe, hence also
+using the minimum on a fixed finite list of probes.
+The restricted score is a lower bound.
+
+\step{Coupling}
+On a subsequence converging to $K$, use the representation
+theorem \citep[Theorem 6.7]{Bil} on the continuous
+interpolations, and conditional laws given the interpolations
+to retain their input data. The maxima over times in
+\eqref{tprobe} are continuous functionals here. On a grid
+$q\Z$ use physical sites $\lfloor vj\rfloor+i m_n$ for
+position $i q$ at integer time $j$, where $m_n$ is
+nearest to $q n^{2/3}$. The rounding error in scaled
+space vanishes for a finite table. In the computation
+inside the moving intervals use the same translated rule
+for every center, taking the hull of the two consecutive
+physical intervals with $h=R n^{2/3}/4$ in the locality
+condition. Its length is $O_{v,R}(h)$. Nonexpansion
+of either aggregate gives total error at most
+$O(n h^{-a})$ in original units except with probability
+$O(n h^{-a})$, choosing $a>3$. In each spatial column
+group the marks along the interval of layers after the
+shifts by $\lfloor vj\rfloor$. The resulting independent
+columns have spacing $q/m_n$ in the indexing of
+\eqref{tstrip}, and the marks used at $x$ are within
+$2R$ for large $n$. Different time intervals use disjoint
+marks. This gives the joint approximation at any desired
+tolerance by taking one sufficiently large index.
+
+\step{Composition}
+At a fixed cut the restricted score is bounded above by
+the maximum of the two full scores summed through a
+position in the strip, up to a vanishing error. For a
+log aggregate use the mass bound $O_R(n^{2/3})$ at the
+cut. Use vertical probes at each side one interval
+duration before and after the interval. For fixed
+endpoints and width tending to infinity the first and third
+scores in \eqref{tprobe} sum to at most
+$-cR^2+O_{\PP}(1)$ in the limit by \eqref{tframe}.
+The two subtractions are bounded in probability uniformly
+in the time of the exit by stationarity and tightness.
+Pass to the limit for fixed width using the compact
+maximum, then let the width increase. With
+superadditivity this proves \eqref{tcomp}.
+Theorem~\ref{tmain} now applies.
+\end{proof}
+
+
+\subsection{Finding the scale without a limiting distribution}
+
+We give a scalar version when the response to a random
+boundary price is available. Write $\B$ for an independent
+two-sided standard Brownian motion pinned at zero and
+$[x]_L=\max(-L,\min(x,L))$. Use either orientation of
+the score, fixed throughout. Set
+\begin{equation}\label{tcal}
+ M_n(D,R)=\max_{|x|\le R}
+                \{Y_n(0,0;x,1)+\sqrt D\,\B(x)\}.
+\end{equation}
+
+\begin{corollary}\label{tcalibration}
+\proved Under \textup{(S,I,T)} and a uniform positive
+lower bound on $\PP\{Z_n>c_0\}$ for some $c_0>0$ and
+all large $n$, \textup{(N)} is equivalent to existence
+of a $D>0$ such that
+\begin{equation}\label{tzeromean}
+ \lim_{L\to\infty}\limsup_{R\to\infty}\limsup_n
+               |\E[M_n(D,R)]_L|=0 .
+\end{equation}
+Then $D=2H^2/A$.
+\end{corollary}
+\begin{proof}
+The positive lower bound passes to all limits with
+threshold reduced by half. By Theorem~\ref{tidentify}
+all limits are landscapes in possibly different units.
+Their multipliers $H$ are bounded above and away from
+zero by tightness and the positive lower bound,
+using the common unbounded one-point law before
+multiplication. The same holds for $A=\sqrt{H/\lambda}$.
+Pass on each subsequence to such a limit for fixed
+$L,R$. Removal of $R$ and then $L$ for these limits
+is uniform in their units. Indeed
+\eqref{tcell} summed over the integer cells leaves a
+negative quadratic upper bound plus a variable with
+uniformly bounded second moment, and the trial at
+zero gives a lower bound with the same moment control.
+For the input use the Brownian bound by a random
+constant plus $|x|$, as in M, Section 37.
+
+At the variance $2H^2/A$ the resulting mean is
+zero by Brownian invariance, composition and scaling
+\citep[Lemma 4.1 and its proof]{IP}. The mean is
+strictly increasing in $D$. To see this add an independent
+Brownian motion of the difference of variances.
+Condition on everything but this new input. Compare
+an old maximizing site and a site one unit to its
+right. The conditional expectation of the new maximum
+at these two sites strictly exceeds the old value,
+since the added increment has full support and the
+added value at the first site has mean zero. One may
+take the leftmost old maximizer, measurable by testing
+maxima on compact intervals with rational boundaries.
+This proves uniqueness of the zero. Thus
+\eqref{tzeromean} fixes $D$ for every limit, and so
+fixes both multipliers. The equivalence follows from
+Theorem~\ref{tmain}.
+\end{proof}
+
+
+\subsection{Examples with checks before identification}
+
+The following verifications use earlier estimates for the
+individual models. We specify the stopping points in the
+companion papers. In particular the comparisons producing
+curvature and the scalar calibration in those papers are
+substantial parts of the applications.
+
+\begin{lemma}\label{tstepchecks}
+\proved Use the following scores of M, Section 1.
+\begin{enumerate}
+\item On $\Z^2$ use two directed steps $(0,1),(1,1)$
+with i.i.d.\ pairs of real rewards at departures or
+at arrivals and arbitrary dependence within a pair.
+Take maxima or log sums of exponential scores.
+Assume $\E\exp(c\max_i|\eta_i|)<\infty$ for some $c>0$.
+Use $0<v<1$ with $f(v)<s(v)$ as in C, Proposition 14.
+\item On $\Z$ at the rings of independent rate-one Poisson
+clocks replace a height by the maximum of that height
+plus one and the neighbors' heights plus $a\in[0,1]$.
+Use $|v|<1$ and the score from one given site.
+\item For a planar homogeneous Poisson process of positive
+intensity with i.i.d.\ bounded positive marks, maximize
+collected marks less half the integral of squared velocity.
+Use any $v\in\R$.
+\item Take minus the first-passage time in the plane
+on the square lattice, using i.i.d.\ finite nonnegative
+costs $\tau$. Require mass at the infimum below $1/2$
+if it is zero and below the oriented bond threshold
+otherwise. Take any finite $v$ and
+$u^5\PP(\tau>u)^4\to0$.
+\end{enumerate}
+All satisfy the tests on page one with $b=f(v),c=f'(v)$,
+$\lambda=-f''(v)/2$. Here the tilted pressure is
+$P(m)=\sup_z(f(z)+mz)$ and $m=-f'(v)$. One may use
+$D=2\Gamma(m)$ in \eqref{tcal}, where $\Gamma$ is
+the coefficient of M, Proposition 36.1, in the
+orientation starting at time zero.
+\end{lemma}
+
+\begin{proof}
+For first passage work first with cost cap $\log^2(2+n)$
+and with open crossings, which may visit the two end levels
+only at the prescribed ends. Curvature and the available
+scales are M, Theorem 38.2 and Corollary 38.3, including
+the compact range of labels in M, Section 41.1.
+For pairs use P, Section 7, up through the application
+of M, Section 39. In particular the supplied estimates
+allow any dependence within a pair.
+Use the cap-dependent center and label in the fourth
+case. The changes in affine centering to the original
+ones vanish after division by $n^{1/3}$, the second
+derivatives converge, and the $\Gamma$'s converge,
+by M, (36.2)--(36.3), (38.2)--(38.3) and the proof
+of Corollary 41.1. Thus the required relation under
+change of scale holds using the original field once
+the comparison below is made.
+
+\step{Tightness}
+M, Proposition 39.1 gives ordinary tightness,
+also for the plane at the given cap. For fixed $x$
+use the label with contact velocity $v+x n^{-1/3}$
+up to rounding. The compact label estimates in
+M, (4.8), Lemma 15.1 and Corollary 38.3, give
+upper limiting tails of every power for the centered
+score at duration one at this label, independently
+of fixed $x$. The change of centering divided by
+$n^{1/3}$ is $-\lambda x^2+o(1)$ by M, (38.2),
+as in the paragraph on units in M, Theorem 40.2.
+This gives \eqref{tframe} by Remark~\ref{tpoint}.
+
+\step{Structure}
+In directed steps use Corollary~\ref{tforward} and C,
+Proposition 14. For both Poisson rules we give the
+direct path check, also covering noninteger times.
+For first passage use the open intervals for
+independence. The horizontal edges on the end levels
+are unused. Time independence and order follow for
+all limits by common rounding, M, Lemma 17.1,
+and the compact comparison with the interpolations.
+Stationarity follows by rounding a common translation.
+Composition is exact in the Poisson rules at any
+deterministic time. For an open crossing take a first
+hit of the intermediate level and bound the two
+pieces by the corresponding plane scores. Conversely
+concatenate open crossings. The intermediate position
+can be restricted to a large compact interval with
+arbitrarily small upper limiting failure probability
+by the diameter estimate in the first step of M,
+Proposition 39.1. There also the plane and open
+scores are compared uniformly on these compacts.
+This proves composition and superadditivity by the
+same compact cutoff argument as in M, Theorem 40.2.
+
+\step{Space}
+Use the moving column construction of
+Corollary~\ref{tforward} with the actual path restricted
+to the moving interval. In continuous space one may
+use unit columns after subtracting $v$ times physical
+time and take the same physical centers $i m_n$
+in these coordinates. Column data are restrictions of
+the marked processes, or the edge data indexed by the
+left or lower end with a bounded margin. The mark
+spaces can be coded by uniforms, for example by sampling
+counts and independent positions and rewards on each
+finite rectangle. An exiting path reaches the side,
+to within $O(1+|v|)$ in original distance in the discrete
+rules. Split there and use both extensions of
+\eqref{tprobe} on the two parts. In the discrete rules
+with clock rings allow both conventions at the split,
+and for a mark of a continuous action count it on
+exactly one part. The comparisons to interpolations
+hold in both conventions by M, Proposition 39.1.
+For the undirected rule extend in the plane, where
+concatenation is allowed even with repeated edges.
+Use the comparison to open crossings on the extended
+intervals and both extensions, all with durations
+bounded below. This gives \eqref{tstrip}. On the
+original plane field the required uniform comparison
+to the capped field follows from
+\citet[Section 13, proof of Theorem 13.1]{Apps}
+as in M, Corollary 41.1. Only the comparison is
+needed. The maximum of the endpoint errors in
+that proof is negligible precisely under the indicated
+tail bound. The inputs for the capped field used there
+are its compact control above and localization by M,
+Section 2. This completes the checks of \textup{(S,I)}.
+
+\step{One observation}
+The high trial of M, Corollary 11.2, at a retained
+duration comparable to $n$ by M, Corollary 38.3,
+gives $\PP\{Z_n>c_0\}>c_0$ for sufficiently small
+$c_0>0$. M, (37.5) gives $D>0$. Use just \emph{one}
+starting station at zero and zero price in M, Lemma
+40.1. The expectation of that output tends to zero.
+The tested maximum there has uniformly bounded
+second moment and its maximizing position is bounded
+in probability. For fixed $R$ the restricted maximum
+in scaled units has the same limit along any convergent
+subsequence as \eqref{tcal}, by the dense grid, the
+modulus and Brownian continuity. Any extra low trial
+at an unavailable station has vanishing effect in
+probability. For fixed $L$ the clipped mean changes
+by at most $2L$ times the probability of a maximizing
+site beyond $R$, up to a vanishing error. The change
+on clipping the unrestricted test is $O(1/L)$.
+This proves \eqref{tzeromean}, also on passing to the
+uncapped plane field since the compact tests are bounded.
+Use Corollary~\ref{tcalibration} to finish.
+\end{proof}
+
+\begin{remark}
+\proved The first example includes a common vertex
+reward $\eta_0=\eta_1$ and also the beta polymer.
+For the latter take $(\log B,\log(1-B))$ with
+$B$ beta distributed with positive parameters.
+A negative moment of both probabilities is finite
+at a sufficiently small power by integration of the
+beta density. The associated tilted mass
+$B+e^m(1-B)$ is constant precisely at $m=0$.
+By C, Proposition 14, the excluded velocity for
+the log sum is $\E(1-B)$. That proposition also
+gives the finite gap test at zero temperature.
+\end{remark}
+
+
+\begin{lemma}\label{tpower}
+\proved In the directed example of Lemma~\ref{tstepchecks}
+put $V=\max(0,\eta_0,\eta_1)$ and, for $\hat\eta_0$ an
+independent copy, put
+\[
+  D_-=\max\{(-\max(\eta_0,\eta_1))^+,
+                 (-\max(\eta_1,\hat\eta_0))^+\}.
+\]
+The same checks hold under
+\[
+ \PP(V>u)=O(u^{-r}),\qquad u^5\PP(D_->u)\to0,\qquad
+ r>5,
+\]
+requiring also $0<-f''(v)<\infty$ if $r<6$.
+\end{lemma}
+\begin{proof}
+Use the bounded modifications of
+\citet[Proposition 5.3]{L} for bounded $V$, or
+\citet[Proposition 7.1 and Lemma 8.1]{Q} for unbounded
+$V$, decreasing $r$ to six if necessary. More precisely,
+in the first case use just the lower floor there of
+sufficiently large logarithmic power. In the second use
+both cutoffs of (8.1) there. The gap, including for the
+two bands at any fixed position of payment, is the
+one of C, Proposition 14. C, Proposition 14 and
+Corollary~\ref{tforward} apply to the original product.
+Thus the only checks needed are tightness and
+\eqref{tframe}, the central positive trial and
+\eqref{tzeromean}.
+
+For the modifications the proof of M, Section 39,
+up to the modulus in probability, the single-point
+trial of M, Corollary 11.2, and the proof of M, Lemma
+40.1, are verified in those citations. In the second
+case use the resolutions above $n^{1-\omega}$ of
+\citet[Lemma 8.1]{Q}. The elementary change of contact
+for \eqref{tframe} is within the same enlarged
+intervals of labels. The needed derivative and variance
+estimates are (5.2) of \citet{L} or Section 7 and the
+proof in Section 9 of \citet{Q}. In the latter argument
+only the deduction of the regularity estimates from
+the strict power or the given curvature is used.
+The calibration needs just the scalar comparison of
+the preceding proof. Finally, (6.2) of \citet{L} and
+the two bounds in the proof of \citet[Proposition 8.3]{Q}
+transfer compact tightness and give vanishing differences
+in probability on every compact between original and
+modified fields. These comparisons use only tightness
+with continuous limits for the modified fields at this
+step. They thus transfer all four checks, since the
+positive trial allows a reduction of threshold and
+the compact tests in \eqref{tzeromean} are clipped.
+\end{proof}
+
+\step{Scope of the reduction at the exact fifth moment}
+For pairs with $\E(V+D_-)^5<\infty$ and
+$0<-f''(v)<\infty$ the tests also hold, by
+\citet[Theorem 1]{B} and the necessary implication
+in Theorem~\ref{tmain}. This last observation uses
+a field theorem. In that proof Proposition 6.1 already
+gives ordinary tightness and a positive trial. The
+passage from the bounds on means to a common parabola
+uses the identification there. We do not infer that
+the present argument proves curvature at every such
+velocity. The single-input moment does not give the
+tests for arbitrary rules with returns, even under a
+strict growth gap, by C, Theorems 2--4. The restriction
+in \eqref{tstrip} specifies exactly where the present
+proof needs a comparison with paths confined in time
+and space.
+
+
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem[Armstrong(2026)]{AP}
+S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. 14 December 2026.
+\href{https://hexagonmath.org/2612.02098v1}{hexagon:2612.02098v1}.
+\bibitem[Arratia et al.(2015)]{AGH}
+R.~Arratia, S.~Garibaldi and A.~W.~Hales.
+\emph{The van den Berg--Kesten--Reimer operator and inequality
+for infinite spaces}.
+\href{https://arxiv.org/abs/1508.05337v3}{arXiv:1508.05337v3}, 2015.
+\bibitem[Billingsley(1999)]{Bil}
+P.~Billingsley. \emph{Convergence of Probability Measures}.
+Second edition, Wiley, 1999.
+\href{https://www.ceremade.dauphine.fr/~bouchard/pdf/Billi.pdf\#page=79}{Page 70}.
+\bibitem[Dauvergne et al.(2022)]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+\emph{The directed landscape}.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Durrett(2019)]{Dur}
+R.~Durrett. \emph{Probability: Theory and Examples}.
+\href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[MIT(n.d.)]{AA}
+MIT. \emph{Ascoli--Arzel\`a theorem}.
+\href{https://math.mit.edu/~rbm/18.100B/Ascoli-Arzela.pdf}{18.100B notes}.
+\bibitem[Planar growth project(2026a)]{M}
+M. \emph{Planar growth and the directed landscape}.
+Companion manuscript, \texttt{results/microscopic.tex},
+revision \texttt{7ef8020}, 2026.
+\bibitem[Planar growth project(2026b)]{C}
+C. \emph{Local tests for planar growth and the directed landscape}.
+Companion manuscript, \texttt{results/criterion.tex},
+revision \texttt{a0ef3d7}, 2026.
+\bibitem[Planar growth project(2026c)]{P}
+P. \emph{Directed growth with dependent edge rewards}.
+Companion manuscript, \texttt{results/pairs.tex},
+revision \texttt{0fa6739}, 2026.
+\bibitem[Planar growth project(2026d)]{L}
+L. \emph{Directed growth with unbounded losses on edges}.
+Companion manuscript, \texttt{results/losses.tex},
+revision \texttt{d36b309}, 2026.
+\bibitem[Planar growth project(2026e)]{Q}
+Q. \emph{Power tails for directed edge rewards}.
+Companion manuscript, \texttt{results/powers.tex},
+revision \texttt{9122641}, 2026.
+\bibitem[Planar growth project(2026g)]{IP}
+\emph{An invariance principle for planar growth}.
+Companion manuscript, \texttt{results/universality.tex},
+revision \texttt{542de7e}, 2026.
+\bibitem[Planar growth project(2026h)]{Apps}
+\emph{Checking an invariance principle for planar growth}.
+Companion manuscript, \texttt{results/applications.tex},
+revision \texttt{3ff852e}, 2026.
+\bibitem[Planar growth project(2026i)]{B}
+\emph{A moment condition on the best incoming and outgoing moves}.
+Companion manuscript, \texttt{results/best.tex},
+revision \texttt{f9a37fd}, 2026.
+\bibitem[Ram\'irez et al.(2009)]{RRV}
+J.~A.~Ram\'irez, B.~Rider and B.~Vir\'ag.
+\emph{Beta ensembles, stochastic Airy spectrum, and a diffusion}.
+\href{https://arxiv.org/abs/math/0607331v4}{arXiv:math/0607331v4}, 2009.
+\end{thebibliography}
+\end{document}

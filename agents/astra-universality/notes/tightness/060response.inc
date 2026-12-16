@@ -15,7 +15,7 @@ carrying their offers. Put $\Delta=M_A-M_B$,
 $\Delta^+=M_A-M_B^+$. For a bounded test $\phi$ the change
 integrated over a common lag on the second group is
 \begin{equation}\label{tchange}
- {\cal R}(\phi)=\int_{\R}\phi(u)
+ \mathcal R(\phi)=\int_{\R}\phi(u)
        \E[\max(M_A,M_B^++u)-\max(M_A,M_B+u)]\dd u .
 \end{equation}
 Stationarity gives equal means for $M_B,M_B^+$, so one can
@@ -28,7 +28,7 @@ as above and $\rho$ on the grid such that with
 $t=n^{1-\mu}$ and $w=W_t$,
 \[
   \rho/w\to0,\qquad
-  {\cal R}(\phi)=\rho\Gamma_n\,\E\phi(\Delta)
+  \mathcal R(\phi)=\rho\Gamma_n\,\E\phi(\Delta)
        +O\left(\rho n^{-c}(1+\sqrt w\,\Lip(\phi))\right)
             \qquad (|\phi|\le1)
 \]
@@ -307,8 +307,8 @@ medians on a redraw to within $G/40$ with rapid error.
 The unconditional changes have that bound with a spare
 constant, so missing the median entails a redraw
 discrepancy with conditional probability at least one
-half. The rare large values of the totals in M, (19.3)
-and the subsequent tail test cost rapid error by the
+half. The rare large values of the totals in M,
+(19.2)--(19.3) cost rapid error by the
 deterministic polynomial entry bounds. For separation
 of the two shifted entrance sets the movement bound
 on a slab is at most $\Lambda S_{r_*}/a_b=o(W_{r_*})$
