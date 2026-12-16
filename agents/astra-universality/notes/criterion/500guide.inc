@@ -47,8 +47,8 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 &\cell{$0<-f''(v)<\infty$}
 &\cell{P, exact by M 51.1, 66.2. Removing curvature O}\\
 \cell{Pairs, independent by site}
-&\cell{Exponential both sides}
-&\cell{Theorem~\ref{faces}, arbitrary dependence}
+&\cell{Exponential on gains, $T(D)$ in \eqref{pairtail}}
+&\cell{Theorem~\ref{thm:allpairs}, arbitrary dependence}
 &\cell{P, Corollary~\ref{assoc}. Fifth moment alone O}\\
 \cell{All twelve solvable pairs}
 &\cell{Exponential both sides}
@@ -266,7 +266,10 @@ quantile update of a single profile and selects data for two
 competing prefixes before exposing each step. The first moment
 of the number of possible first meetings then gives the needed
 meeting test without association. The same field estimates and
-the same Brownian test as in M follow.
+the same Brownian test as in M follow. For unbounded losses
+\citet{Losses} averages free scores over finishing times and
+uses fast paths from the two endpoints to join a nearby
+crossing. No individual negative moment is needed.
 
 \subsection{Comparison with project proofs}\label{sec:credit}
 

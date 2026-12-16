@@ -231,21 +231,27 @@ points, a contradiction. Equivalently the argument with
 \end{proof}
 
 \begin{corollary}[A single direction test]\label{assoc}
-\proved Assume \eqref{exp} with arbitrary dependence in the pair.
-At each interior speed, convergence to the directed landscape
-with fixed positive units holds if and only if the test of
-Theorem~\ref{faces} passes. In that case $f$ is locally
+\proved Assume an exponential moment of $\max(0,\eta_0,\eta_1)$
+with arbitrary dependence in the pair. At each interior speed
+convergence to the directed landscape with fixed positive units
+holds if and only if the test of Theorem~\ref{thm:allpairs}
+passes and $u^5\PP(D>u)\to0$ for $D$ in \eqref{pairtail}.
+In that case $f$ is locally
 $C^{2,\alpha}$ for some $\alpha>0$ with $f''(v)<0$.
 \end{corollary}
 
 \begin{proof}
-Necessity follows from saturation. For sufficiency and the shape
-use \citet[Theorem~1]{Pairs}. That proof uses
+Necessity follows from Theorem~\ref{th:localnecessary}
+and saturation. The weak fifth tail implies $\E D^2<\infty$.
+Use \citet[Theorem~1]{Losses} for sufficiency and the
+shape. Its input for each fixed finite floor on the rewards
+is \citet[Theorem~1]{Pairs}. The latter proof uses
 Theorem~\ref{faces} and Lemma~\ref{support} of this paper and
 the rate formula of Theorem~\ref{thm:kshape}. All three results
 are independent of this corollary.
 
-For comparison, when bounded increasing functions of the pair
+For comparison, under \eqref{exp}, when bounded
+increasing functions of the pair
 have nonnegative covariance the original proof of \citet{M}
 suffices. For sums, if the tilted total is constant, both terms
 are bounded and their covariance is the negative of the variance

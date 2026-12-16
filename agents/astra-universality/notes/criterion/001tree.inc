@@ -124,9 +124,11 @@ pairs in Section~\ref{sec:twelve}. For vertices, at precisely
 the fifth moment, the remaining condition is
 $0<-f''(v)<\infty$ by \citet[Theorems 51.1 and 66.2,
 Corollary 50.4]{M}. That condition follows there if the
-upper tail is $O(u^{-6})$. The general edge implication is
-open even for bounded pairs with arbitrary dependence
-outside the proved classes.
+upper tail is $O(u^{-6})$. For edges \citet[Theorem 1]{Losses} proves the
+implication under an exponential moment of the positive
+parts alone. In particular the individual negative parts
+can have infinite mean. The fifth moment alone on gains
+is still open.
 
 \begin{remark}[Converse]
 Even for vertices (T) can be stronger than necessary. For example,

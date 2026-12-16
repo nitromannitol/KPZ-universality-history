@@ -51,9 +51,8 @@ For the elementary rules above under (E), test \eqref{oneblock}
 is equivalent to (R) and (Q) in the range of directions requested.
 For reversible edges one can test just the diagonal in either
 formulation. The statement about reversible edges also holds
-without (E) in the plane. For directed pairs with an absolute
-exponential moment this equivalence needs no association or
-balance. For a common reward it needs no sixth-power bound.
+without (E) in the plane. For directed pairs this equivalence needs
+no association or balance. For a common reward it needs no sixth-power bound.
 \end{proposition}
 
 Here are details of the interior refilling test (R).
@@ -127,8 +126,8 @@ linear shortfall in probability under $P$ from $s(v)$ when
 finite. With an infinite ceiling tightness alone would only give
 bounded quantiles. In the applications here the ordinary score
 is below one fixed finite rate with probability tending to one,
-by \eqref{firstorder} or the first-order bounds of
-\citet[Sections 41 and 45]{M}. Thus (Q) holds then as well.
+by Proposition~\ref{prop:kpair} and
+Theorem~\ref{thm:kshape}. Thus (Q) holds then as well.
 
 \step{The refilling and finite tests}
 For the directed lattice set $d=(v,1)$ in generating coordinates.
@@ -144,7 +143,11 @@ apply the construction of that lemma. A bounded change in displacement
 there is absorbed by rounding. An unbounded upper endpoint gives
 infinite conditional supremum by prescribing one path using that step
 away from both ends. These statements hold for either aggregation.
-Theorem~\ref{faces} proves the assertion for the pair law.
+Theorem~\ref{faces} proves the assertion under
+\eqref{exp}. For arbitrary losses apply the proof of
+Theorem~\ref{thm:allpairs} below, which uses just the
+comparisons of (Q) and (R) with the rate shortfall
+proved up to this point.
 
 For a common reward subtract the two linear bonuses. The unbounded
 upper case is already covered. Under (E) the negative part has

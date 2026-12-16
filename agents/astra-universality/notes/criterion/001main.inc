@@ -61,8 +61,9 @@ estimates that suffice.
 \textbf{Applications proved in these manuscripts.}
 These include useful i.i.d.\ first passage, ballistic deposition,
 Poisson action and, at either temperature, arbitrary i.i.d.\
-pairs of directed edge rewards with an absolute exponential
-moment in every direction satisfying (N). This includes beta.
-The fifth moment alone remains open for vertices and edges. The viscous extension uses a project draft.
+pairs of directed edge rewards with an exponential moment on
+gains, at every speed satisfying (N) and (T). This includes beta.
+The fifth moment alone on gains is open for vertices and edges.
+The viscous extension uses a project draft.
 No independent verification is claimed.
 \clearpage

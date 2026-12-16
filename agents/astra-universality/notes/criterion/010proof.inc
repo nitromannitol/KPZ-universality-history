@@ -44,9 +44,10 @@ Both maps preserve the full lattice.
 
 \step{The law in generating coordinates}
 The transformed directed speed $w$ belongs to $(0,1)$. For arbitrary
-dependence inside a pair with an absolute exponential moment,
-apply Corollary~\ref{assoc}. In its direction test
-\eqref{law} can replace the long path test. An independent
+dependence inside a pair with an exponential moment on
+gains, apply Corollary~\ref{assoc}. In fact \eqref{pairtail}
+gives the loss bound required there. Use Theorem~\ref{thm:allpairs}
+for the direction test. An independent
 way of obtaining the conclusion when a product law is
 available is Theorem~\ref{product}, which also gives the
 units. In that case the independent shift in the example

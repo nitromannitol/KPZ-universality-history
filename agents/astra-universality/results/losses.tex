@@ -1,0 +1,1446 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,tikz,microtype,array}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nf}[2]{\tfrac{#1}{#2}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\DL}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\pin}{\mathsf p}
+\newcommand{\law}{\mathrel{\overset{\rm law}{=}}}
+\newcommand{\tod}{\xrightarrow{\ \mathrm{law}\ }}
+\newcommand{\pto}{\xrightarrow{\ \mathrm{prob.}\ }}
+\newcommand{\bl}{d_{\mathrm{BL}}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\os}{O(h^\infty)}
+\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
+\newcommand{\proved}{{\normalfont\scshape Proved.}\ }
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\newcommand{\conditional}{{\normalfont\scshape Conditional.}\ }
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\dual}{\mathrm{ind}}
+\renewcommand{\thetheorem}{\ifnum\value{section}>0 \thesection.\fi\arabic{theorem}}
+\newtheorem{principal}[theorem]{Theorem}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\begin{document}
+
+\title[Unbounded losses]{Directed growth with unbounded losses on edges}
+\date{}
+\maketitle
+
+\noindent
+Give each site of $\Z^2$ an independent copy of a real pair
+$(\eta_0,\eta_1)$. A path takes steps $(i,1)$ of score
+$\eta_i$ at the departure site, or consistently at the
+arrival site. Write $G$ for the maximum of path scores
+or the logarithm of the sum of their exponentials. With an
+independent copy $\hat\eta$ put
+\[
+ V=\max(0,\eta_0,\eta_1),\qquad
+ D=\max\{\min(\eta_0^-,\eta_1^-),\min(\eta_0^-,\hat\eta_1^-)\}.
+\]
+Thus the two terms in $D$ test the loss on the better move
+for each orientation. There is no independence assumption
+within a pair.
+
+\begin{principal}\label{lost}
+\proved Suppose $\E\exp(c V)<\infty$ for some $c>0$ and
+$\E D^2<\infty$. Fix $0<v<1$. Write $f(v),s(v)$ for the
+limits in probability of
+\[
+ \frac1nG((0,0),(\lfloor nv\rfloor,n)),\qquad
+ \frac1n\operatorname{ess\,sup}G((0,0),(\lfloor nv\rfloor,n))
+\]
+respectively. Suppose $f(v)<s(v)$. Then $f$ is locally
+$C^{2,\alpha}$ for some $\alpha>0$ with $f''(v)<0$.
+For some $A,H>0$, with $p_n(x,s)=(nvs+A n^{2/3}x,ns)$,
+\[
+ \frac{G(p_n(x,s),p_n(y,t))-n f(v)(t-s)-f'(v)A n^{2/3}(y-x)}
+ {H n^{1/3}}\ \tod\ \DL(x,s;y,t)
+\]
+in finite-dimensional laws on $s<t$, with $\DL$ the standard
+directed landscape. The convergence is locally uniform in law
+if and only if
+\[
+                     u^5\PP(D>u)\longrightarrow0 .
+\]
+Interpolate multilinearly on the physical grid with zero for
+missing entries. At equality of the two rates, even one-point
+convergence at the central pair is impossible with fixed
+positive units and affine centering.
+\end{principal}
+
+\noindent
+In particular a finite fifth moment of the one-strip size of
+\citet[Theorem 1]{C} suffices on the loss side. Either individual
+loss may have infinite mean. For example, take
+$\eta_0=0,\ \eta_1=-Y$, where $\PP(Y>u)=1/\log(e+u)$
+for $u\ge0$. Here $D=V=0$ and every interior speed passes
+the rate test, by \citet[Theorem 22]{C}.
+For random transition probabilities $(1-q,q)$ strictly
+between zero and one, use their logarithms. For the sum,
+a nonconstant $q$ excludes just $\E q$. Only the product
+of the two tail probabilities for the logarithms matters
+for the field test.
+
+\smallskip\noindent
+\textbf{Status.} This is a proof using the companion manuscripts
+M, C and P. Independent verification is needed. The fifth
+moment in place of the exponential bound on $V$ remains open.
+\clearpage
+
+\section*{Proof plan}
+
+We use the floor $\eta_i\vee(-B)$, $B\ge1$, allowing
+$B=\infty$ for the original law. Objects with a subscript
+$B$ use these rewards. Write $\bigoplus$ for either
+aggregation. A price $m$ adds $m i$ to a step of type $i$.
+Reversal of time and station followed by reversal of the
+path interchanges the payment conventions and keeps the
+type of each step. A result for all prescribed pairs in
+one convention therefore holds in the other.
+
+There are three issues in using \citet{P}, the result for
+pairs with an absolute exponential moment. The first is to
+estimate the pressure uniformly in $B$. We average over
+durations before exposing a time layer. The mean increase
+when both moves are available controls the possible drop
+when one of them is expensive. These mean increases telescope.
+This is the argument of Section~\ref{lsmooth}.
+
+Next we show that changing the floor hardly affects the
+shape. On an interior chord a very expensive step in the
+middle of an optimizer can be bypassed. We first prove this
+on polynomial ranges of lengths. These suffice to rule out
+an affine interval with a strict rate gap and obtain a
+modulus for the first derivative, by the early estimates of M
+\citep{M}. This extends the comparison to exponentially
+long intervals, as in M, Sections~43--44. In the last step
+we let the endpoints of the problem move a little. Fast
+paths from the original endpoints meet the long middle of
+the displaced path. A finite random number of failed
+attempts costs only the tail of the better move.
+
+We give the details, including which proofs in M and P
+are used for varying $B$. All constants can depend on the
+law, the indicated compact intervals and fixed parameters.
+They are uniform for the floors under discussion. A rapid
+error at $n$ is bounded by $C_a n^{-a}$ for every $a>0$.
+
+
+\section{Averaging over finishing times}\label{lsmooth}
+
+\begin{proposition}\label{lpressure}
+\proved For either convention let $F_n$ be the free score
+\[
+       F_n=\bigoplus_{j=0}^n\{G_B((0,0),(j,n))+m j\}.
+\]
+There is a common deterministic pressure $P_B(m)$ for the two
+conventions. Uniformly on bounded sets of prices and for
+$1\le B\le\infty$,
+\begin{align}
+ 0\le nP_B(m)-\E F_n&\le C n^{3/4}\log(2+n),\label{lrate}\\
+ \E e^{\lambda(F_n-\E F_n)}&\le
+   \exp\{C\lambda n^{3/4}+C\lambda^2 n^{3/2}\},
+             \quad 0\le\lambda\le c n^{-1/4}.\label{lmgf}
+\end{align}
+Also $P_B\downarrow P_\infty$ uniformly on compact sets.
+\end{proposition}
+
+\begin{proof}
+Fix the convention and price. The greedy rule taking the
+better of the two rewards at each step has successive losses
+bounded in law by $D$, independently in time. In the arrival
+convention the two candidates at that step use distinct
+pairs. Thus $\|F_n^-\|_2\le C n$. For a path of length $n$
+the positive parts are bounded by independent copies of
+$V+|m|$. Exponential Markov and the count $2^n$, allowing
+$n\log 2$ for sums, give
+\begin{equation}\label{ltop}
+         \PP(F_n>C n+u)\le C e^{-c u}\qquad(u\ge0).
+\end{equation}
+The expectations are superadditive, by choosing a best cut
+station for a maximum and Jensen's inequality with the
+normalized weights at the cut for a sum. Thus
+$\lim_n \E F_n/n=\sup_n\E F_n/n$, initially denoted $P$.
+Here and below the limit follows by division with a bounded
+remainder.
+
+\step{The extra layer}
+Start with an arbitrary finite nonempty list of finite
+offers $U_x$ on distinct stations. Let $a_r$ be the expected
+free score starting with these offers for $r$ new layers.
+Let $C_r(y)$ be free continuation values from $y$ on the
+same $r$ layers including the price. Set
+\[
+ T_i=\bigoplus_x\{U_x+C_r(x+i)\},\qquad
+ M_r=\max(T_0,T_1),\qquad
+ d_r=\E M_r-a_r=\tfrac12\E|T_1-T_0|.
+\]
+The last identity uses spatial stationarity. Insert one
+independent layer $K$ before the continuations. Write
+$Y_r(K)$ for the expectation over only the continuation
+layers of the resulting score. The inserted rewards at $x$
+on the two edges are $R_{x,i}$. No price is included in $R$.
+We have
+\begin{align}
+ Y_r(K)&\le a_r+d_r+C+\max_{x,i}R_{x,i}^+,\label{lup}\\
+ \E_K Y_r(K)&=a_{r+1}\ge a_r+\tfrac12 d_r-C,\label{ldrift}\\
+ \|(a_r-Y_r(K))^+\|_{2,K}&\le C+d_r.\label{ldown}
+\end{align}
+
+To check these, the upper bound follows by aggregation over
+the two moves. For each $i$ choose $X_i$ attaining $T_i$
+for a maximum. For a sum sample $X_i$ from the probabilities
+proportional to $\exp(U_x+C_r(x+i))$. Use any coupling of
+the two choices independent of $K$, given the continuations.
+Before averaging over the continuations, the inserted score
+is at least the conditional average over these choices of
+\[
+              \max_i\{T_i+R_{X_i,i}+mi\}.
+\]
+Indeed for a sum the new total mass is the expectation
+of the sum of the two exponentials and we use Jensen.
+Let $I$ choose the larger $T_i$ before revealing $K$.
+For $L$ fixed with $\max_i\PP(\eta_i<-L)\le1/4$, the
+loss from $M_r$ is bounded above, inside this average, by
+\[
+       |m|+L+\min_i R_{X_i,i}^-
+               +|T_1-T_0|\ind_{\{R_{X_I,I}<-L\}} .
+\]
+The minimum has second norm at most $\|D\|_2$, since the
+two edges use the same pair or different pairs. Taking
+expectations proves \eqref{ldrift}. For \eqref{ldown}
+use $\min_i T_i-|m|-\min_i R_{X_i,i}^-$ instead as lower
+bound before averaging. Its first term has expectation
+$a_r-d_r$. Jensen gives the claim.
+
+\step{A conditional martingale bound}
+For $n\ge2$ let $l=\lceil n^{3/4}\rceil$ and
+$Z=l^{-1}\sum_{k=0}^{l-1} F_{n+k}$ on one sequence of layers.
+Reveal them in order. Just before layer $j$, take for $U$
+the attained scores at the $j$ possible positions, including
+the price. The martingale difference for $Z$ is
+\[
+       D_j=\frac1l\sum_{r\in J_j}(Y_r(K_j)-a_{r+1}),
+       \qquad
+       J_j=[\max(0,n-j),n+l-1-j]\cap\Z .
+\]
+For this fixed list of offers, telescope \eqref{ldrift}.
+At every $0\le r\le 2n$ we have
+\[
+           \left|a_r-\bigoplus_x U_x\right|\le C n .
+\]
+For the upper bound use \eqref{ltop} on at most $2n$
+continuations, and for the lower bound use the greedy
+trial from the largest offer, losing at most $\log(2n)$
+from the list. Thus $\sum_{J_j}d_r\le C n$.
+The bound $|a_{r+1}-a_r|
+\le d_r+C\log(2+n)$ follows from \eqref{lup} and
+\eqref{ldrift}. With $\E_{j-1}$ conditional on the revealed
+layers, \eqref{lup} and \eqref{ldown} give
+\[
+ D_j^+\le C n^{1/4}+\max_{x,i}R_{x,i}^+,\qquad
+                  \E_{j-1}(D_j^-)^2\le C n^{1/2}.
+\]
+The maximum has an exponential upper tail above
+$C\log(2+n)$ by a union bound. Therefore
+$\E_{j-1}[D_j^2 e^{\lambda D_j^+}]\le C n^{1/2}$ for the
+$\lambda$ of \eqref{lmgf}. Taylor's formula and centering,
+iterated through the at most $2n$ layers, give
+\[
+           \E e^{\lambda(Z-\E Z)}
+                     \le e^{C\lambda^2 n^{3/2}} .
+\]
+Given the first $n$ layers, the conditional expectation
+of $Z$ is at least $F_n-C l$ by the greedy extension and
+Jensen. Its mean is at most $\E F_n+C l$ by \eqref{ltop}
+for each of the at most $n+1$ possible continuations of
+each length less than $l$. Conditional Jensen now proves
+\eqref{lmgf}. Increase constants for $n=1$.
+
+\step{Convergence of the means}
+Cut a free score of length $kn$ into $k$ pieces of length
+$n$. It is bounded by the maximum, over at most $(n+1)^k$
+lists, of sums of $k$ free scores, plus $k\log(n+1)$.
+At a fixed list the scores are independent. Bound the
+exponential of the maximum by the sum, apply
+\eqref{lmgf} at $\lambda=c n^{-3/4}$, then use Jensen
+and let $k$ tend to infinity. This proves \eqref{lrate}
+with $P$. At duration $n$ the free maximum is at least
+each point score. The free value for the other convention
+is at most the largest of its $n+1$ point scores plus
+$\log(n+1)$. Since the corresponding point laws coincide,
+the same exponential bound and a union over those $n+1$
+choices show that its expectation is at most
+$\E F_n+C n^{3/4}\log(2+n)$. Interchanging conventions
+gives a common limit. At fixed $n$, dominated convergence
+by the greedy trial and \eqref{ltop} gives convergence of
+the means as $B\to\infty$. The mean error in
+\eqref{lrate} is uniform, and the mean divided by $n$ is
+$1$-Lipschitz in $m$, giving the last assertion.
+\end{proof}
+
+
+\section{Interior chords}\label{llanes}
+
+Put
+\[
+       f_B(z)=\inf_{m\in\R}(P_B(m)-mz),\qquad
+       \psi_{B,m}(z)=P_B(m)-mz-f_B(z),\quad 0\le z\le1 .
+\]
+By \eqref{lrate} the pressure is convex, nondecreasing and
+$1$-Lipschitz. At each $m$ its left and right derivatives
+give contacts, that is, velocities with $\psi_{B,m}=0$.
+For each $0<\gamma<1/2$, there is a constant $C_\gamma$
+such that, simultaneously for all $B$,
+\begin{equation}\label{lcompact}
+  |f_B(z)|\le C_\gamma,\qquad
+  |m|\le C_\gamma\ \text{at every support of }z,\quad
+                         \gamma\le z\le1-\gamma .
+\end{equation}
+Indeed, for a fast trial take step one whenever its original
+reward is at least $-K$, otherwise the better move. For
+a slow trial interchange the steps. For large fixed $K$
+their speeds lie above $1-\gamma/2$ and below $\gamma/2$.
+Their expected scores per step without price are bounded
+below by $-K-\E D$. The corresponding two lines bound
+$P_B$ below, proving \eqref{lcompact} by the uniform bound
+on $P_B(0)$. Thus $f_B$ is concave, uniformly Lipschitz on
+compact interior intervals and decreases there uniformly to
+$f_\infty$. Contacts are closed under simultaneous convergence
+of $B$ to infinity, bounded prices and velocities, even at an
+axis. Indeed the supporting inequalities for $P_B$ pass to
+the limit for every comparison price.
+
+\step{A cheap connection}
+For a prescribed pair with duration $h$ and speed in
+$[\gamma,1-\gamma]$, run the fast trial from the start and
+the slow trial backwards from the end, measuring both speeds
+in forward coordinates. Each uses independent increments in
+its own time order. The two paths must meet if the fast
+path ends to the right of the target and the backward path
+starts to the right of the initial point. These inequalities
+hold except with probability $C e^{-c h}$ by exponential
+Markov on bounded increments with the indicated drift.
+The sum of losses of each entire trial has mean at most
+$C h$ and variance at most $C h$. Thus we can join the pair
+with loss at most $C h+r$ except with probability at most
+\begin{equation}\label{lcheap}
+                C e^{-c h}+C h/r^2\qquad(r>0)
+\end{equation}
+by using initial portions up to a meeting. This holds with
+the original payments and all floors together.
+
+\begin{lemma}\label{ltube}
+\proved Fix a compact interval in $(0,1)$. For each pair of
+duration $l$ with velocity $z$ in that interval, in the
+tube of radius $l^{9/10}$ about its chord the score at floor
+$B$ is at least
+\[
+                     l f_B(z)-C l^{9/10}
+\]
+with probability tending to one uniformly in $z$ and $B$.
+In particular $f_\infty=f$ on the open interval $(0,1)$.
+\end{lemma}
+
+\begin{proof}
+For a block of $h=\lfloor\sqrt l\rfloor$ layers, take
+\[
+ b(m)=h^{-1}\E\max_{0\le j\le h}
+           \{G_B((0,0),(j,h))+mj\}.
+\]
+This is a maximum over end positions even for sums, with
+loss in the numerator at most $\log(h+1)$. The two greedy
+lines still give lower bounds for $b$. A minimizing price
+of $b(m)-mz$ thus lies in a fixed compact. At such a
+price take the least or greatest attaining displacement
+in each sample. The means of these two choices divided by
+$h$ bracket $z$, by the left and right derivatives of
+$b$ (difference quotients are bounded by one).
+Mix the choices with fixed probabilities to have mean $hz$.
+With $J$ the resulting displacement, the block score $R$
+to that station satisfies
+\[
+        \E R\ge h f_B(z)-C h^{3/4}\log(2+h),\qquad
+                          \E R^2\le C h^2 .
+\]
+Use \eqref{lrate}, the greedy lower trial, bounded prices
+and \eqref{ltop}.
+
+Take successive such trials, starting each at the preceding
+terminal, until the time remaining is in
+$[l^{7/8},l^{7/8}+h)$. Their displacement and score pairs
+are independent by stationarity and fresh layers. With
+probability tending to one the partial displacements differ
+from the line by at most $c_0 l^{7/8}$ and the total score
+differs from its mean by at most $l^{7/8}$. Indeed both
+total variances are at most $C l h$, and we use the maximal
+inequality for the centered displacements
+\citep[Theorem 2.5.5]{Dur}. Choose the fixed $c_0>0$ small
+enough that the remaining connection is in a fixed interior
+interval. Use \eqref{lcheap} there with $r$ equal to the
+remaining duration. Each whole block stays in the tube,
+including all its paths, since its length is at most $h$
+except for the short final link. The sum of the losses from
+the mean rate is at most $C l^{7/8}\log(2+l)$, which proves
+the bound. The auxiliary randomness causes no loss since
+success implies the claimed inequality on the medium.
+For the upper estimate use \eqref{lmgf} with
+$\lambda=c l^{-3/4}$ and a supporting price in
+\eqref{lcompact}, together with the upper bound on the
+mean. This also proves the stated first-order limit at
+$B=\infty$.
+\end{proof}
+
+\begin{lemma}\label{lsim}
+\proved Fix a compact interval $I\subset(0,1)$ and $M<\infty$.
+There is $\nu>0$ such that for each large $l$ and any floor
+the following hold simultaneously in a box of diameter $N$,
+except with probability at most $C N^C e^{-c l^\nu}$.
+\begin{enumerate}
+\item At each duration $d\le 2l$, for all displacements $j$
+and all $|m|\le M$ the score is at most
+$dP_B(m)-mj+C l^{1-\nu}$.
+\item There is a set of stations meeting every directed
+path of length $\lceil l^{.98}\rceil$. Between stations of
+this set, at durations $l/2\le d\le 2l$ and speeds $z\in I$,
+the score is at least $d f_B(z)-C l^{1-\nu}$.
+\item If $B\le 2l^{1/8}$ the last lower bound holds at
+all such pairs.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use \eqref{lmgf} with $\lambda=c l^{-3/4}$, the mean upper
+bound and a mesh of prices spaced $l^{-1}$. This proves the
+first assertion. At the finite floors of item 3 use the
+proof of M, Lemma~43.1 and the following layer estimate.
+For clarity, upper clipping at $l^{1/8}$ changes the mean
+by $O(l^2 e^{-c l^{1/8}})$ in a cone of length at most $2l$.
+The analogous change of rate per step is exponentially
+small by the count of visited sites in M, Section~6,
+applied to the upper excess of $V$. Revealing a layer
+changes the conditional mean of a prescribed clipped score
+by at most $3l^{1/8}$. Its mean is concave on the grid of
+displacements by planarity and translation. Division into
+blocks of size $d$, exponential Markov with parameter
+$l^{-5/8}$ and the count of at most $(1+d)^k$ lists in $k$
+blocks therefore bound the bias by $C l^{5/8}\log(2+l)$
+as in that lemma. The same bounded differences estimate
+gives the required probability bound. At finite floors the
+dual shape used there agrees with ours by M, Section~3.1,
+or by Lemma~\ref{ltube}.
+
+\step{The selected stations}
+Choose $0<\gamma<1/4$ with $I\subset[2\gamma,1-2\gamma]$
+and use the fast and slow trials of \eqref{lcompact}.
+Put $L=\lfloor l^{.94}\rfloor$. At a selected station
+require connections of loss at most $C L+2 l^{.97}$ to
+every station $L$ layers later at speed in
+$[\gamma,1-\gamma]$, and likewise from every such station
+$L$ layers earlier. Test this in the original law.
+On a given row, a whole interval of $L$ consecutive stations
+passes these tests with failure probability at most
+\[
+                     C L(e^{-cL}+L l^{-1.94}).
+\]
+Indeed all connections use the same fast trial from each
+starting station and the same reverse slow trial from each
+terminal, hence only $O(L)$ trials. In particular the
+failure probability tends to zero. Follow any proposed path
+at times $3L$ apart, recording the interval of a fixed
+partition into such intervals. For any fixed list the failures
+use disjoint time layers. Each next interval has at most
+five choices. Summing the product bound over these choices
+and all first sites proves the hitting assertion with a
+stretched exponential error.
+
+For a chord of item 2 shorten it by $L$ at each end.
+Use its rounded positions on these cuts shifted by a
+common integer in $[-\gamma L/2,\gamma L/2]$. Choose
+shifts at spacing $\lceil 6l^{9/10}\rceil$. The trials in
+Lemma~\ref{ltube} are on disjoint sets of sites, each with
+success probability at least $1/2$ for large $l$. There
+are at least $c l^{.04}$ trials. This estimate is before
+testing the endpoints. On success and selection of both
+ends, join by the two short links. The central speed differs
+from $z$ by $O(1/l)$, so \eqref{lcompact} pays for
+rounding. This gives item 2 after a union over pairs,
+with, for example, $\nu=1/200$ for the three items.
+\end{proof}
+
+
+\section{Changing large losses in the interior}\label{lskip}
+
+\step{The upper rate}
+Let $b_i^+=\operatorname{ess\,sup}\eta_i$.
+For maxima $s(z)=(1-z)b_0^++z b_1^+$ and for sums
+\[
+     s(z)=\inf_m\{\operatorname{ess\,sup}
+              \log(e^{\eta_0}+e^{\eta_1+m})-mz\}.
+\]
+The limit assertion is C, Lemma~1.2, whose proof uses
+finite possible values and the support of the pair, without
+integrating its losses. If either upper endpoint is infinite
+then any prescribed path using that type forces the infinite
+upper value, by using independent pairs in a bounded set
+elsewhere. Otherwise C, Theorem~22, applies. For sums
+equality holds exactly when at some $m$ the tilted total
+is a deterministic $b>0$ and
+$z=b^{-1}\E e^{\eta_1+m}$. For maxima equality fails if
+and only if the test in that theorem on the top indicators
+passes. The upper bound by $ns(z)+O(1)$ at equality
+excludes even the central limit in Theorem~\ref{lost}
+by C, Proposition~8 and its proof.
+For finite floors write $s_B$ for the upper rate. In the
+maximum case $s_B=s$ for large $B$. In the sum case with
+both endpoints finite the tilted log totals at bounded $m$
+converge in essential supremum by monotonicity and the
+added upper mass at most $(1+e^m)e^{-B}$. Minimizing labels
+for the upper rate stay bounded on compact interior intervals
+by comparison with the two individual upper offers. Thus
+$s_B\to s$ locally uniformly there.
+
+\begin{lemma}\label{laxis}
+\proved If a label has an axis and an interior point among
+its contacts at $B=\infty$, the rule is a maximum, the
+step in that axis has constant reward, and the other
+step has a finite upper endpoint with a positive atom there.
+Every interior contact at this label is saturated.
+\end{lemma}
+\begin{proof}
+Consider the zero axis. By comparison to fixed floors,
+$f_\infty(0)\le\E\eta_0$, including a possible value
+$-\infty$, since $f_B(0)=\E(\eta_0\vee(-B))$ at finite
+floors. Following a straight path gives the opposite
+inequality when the mean is finite. Only this case can
+give a contact. Suppose $\eta_0$ is nonconstant. For
+$n$ steps compare staying at zero to moving right
+immediately and staying at one. Use departures. Allow the
+second path only if $\eta_1\ge-K$ and $|\eta_0|\le K$
+at the origin. This event has fixed positive probability
+for some $K$. It is independent of the two columns over
+the remaining $n-1$ steps. On the event the switch costs
+at most $2K+|m|$ apart from the difference of the sums
+on those columns. The expected positive part of that difference
+is at least $c\sqrt n$ for large $n$. Indeed truncate
+the absolute values of the independent symmetric differences
+at one, which can only decrease the mean absolute sum
+by conditioning on the magnitudes and averaging over
+each sign. Apply the central limit theorem to the bounded
+nonconstant differences \citep[Theorem 3.4.1]{Dur}.
+Thus $\E F_n>n\E\eta_0$ for large $n$, excluding contact.
+
+If $\eta_0$ is constant, the free score in a single step
+excludes contact for sums and also for maxima unless
+$b_1^++m\le\eta_0$. Then $P_\infty(m)=\eta_0$ and an
+interior contact forces equality in this inequality,
+and saturation, by the linear upper bound. In the absence
+of a type-one top atom the only path using top rewards
+at every step would be the straight one. In C, Theorem~22,
+the weighted sum for $h=1$ is then $e^{-az}<1$ at any
+$a>0$ and interior $z$, a contradiction. Reflect the
+step labels for the other axis.
+\end{proof}
+
+\begin{proposition}\label{lpower}
+\proved On every compact interior interval $I$, for each
+$A>0$,
+\[
+       0\le f_B-f_\infty\le C_{I,A}B^{-A}.
+\]
+The same bound holds for $P_B-P_\infty$ on compact price
+intervals whose contacts for $P_\infty$ are interior.
+\end{proposition}
+\begin{proof}
+We can exclude a constant pair, for which the result
+is immediate. Fix $D_0>10$ and take a large finite floor
+$B$. Consider every pair in a box of diameter $B^{D_0}$
+with duration at least $B^8$ and speed in $I$. We show
+that, except with probability $C e^{-c B^\beta}$ for
+some $\beta>0$, at each such pair all maximizing paths,
+or paths accounting for a fraction at least
+$1-C e^{-c B^\beta}$ of the mass, never use a reward
+$\eta_i\le-B$ at time distance at least $2B^8$ from the ends.
+
+For sums write $R$ on a path segment for the increment
+of the log partition function from the given start.
+For maxima take the paid sum. As in M, (43.5), we have
+simultaneously for all segments of the retained paths,
+with $G_B$ taken at the segment ends,
+\begin{equation}\label{lprefix}
+          G_B\le R\le G_B+B^{1/16}.
+\end{equation}
+For sums, given the terminal station of a segment on a
+sampled path, the conditional probability of a specified
+initial station is $\exp(G_B-R)$. Sum over choices of
+times and stations to discard exceptional paths. No
+change of the score convention is made at the two cuts.
+
+Apply Lemma~\ref{lsim} at every integer scale between
+$B^{1/3}$ and $2B^{D_0}$, with finitely many fixed intervals
+and price bounds specified below. The sum of the error
+probabilities has the stated form. Consider a parent arc
+of duration $d\ge B^{1/2}/2$ with lower bound
+$d f_B(z)-C d^{1-\nu}$ at its velocity $z$ in a compact
+interior interval. Use any label $m$ supporting $z$.
+For each child arc of duration $h\ge d^{1-\nu/2}$ and
+velocity $y$, subtract the upper estimates at that label
+on the two complementary arcs. By \eqref{lprefix},
+the child score satisfies
+\begin{equation}\label{lchild}
+        G_B\ge h(P_B(m)-my)-C d^{1-\nu}.
+\end{equation}
+The upper estimates at any other fixed bounded price $m'$
+therefore give
+\begin{equation}\label{lcontact}
+     P_B(m')-m'y\ge P_B(m)-my-C d^{-\nu/2}.
+\end{equation}
+Consequently any limiting child velocity must be a contact
+of the limiting label. For the compactness assertion here
+one needs only a finite set of comparison prices for any
+closed set of excluded triples $(z,m,y)$. Indeed each
+noncontact violates a strict supporting inequality at
+some finite price, which holds on a neighborhood by
+Proposition~\ref{lpressure}. Apply compactness using
+\eqref{lcompact} and the closed contact relation.
+
+Except in the case of Lemma~\ref{laxis}, the children are
+thus in a new compact interior interval. In the exceptional
+case take the constant reward at step zero and write
+$p=\PP(\eta_1=b_1^+)>0$. In every arc of velocity at
+most $p/2$ and length at least $B^{1/3}$ the score is
+exactly the upper rate times its length except with a
+stretched exponential error, simultaneously. Indeed take
+departures and greedily move right when possible at the
+top until the displacement is reached. The number of
+possible moves before stopping is controlled by a binomial
+variable of parameter $p$ on extending the greedy trial.
+A union over the polynomial box suffices. The arrival
+statement follows by reversal. On such an arc a maximizing
+path cannot use a floored payment, so a descent into such
+an arc can stop. All other children are bounded away from
+both axes by the preceding argument for axis one and
+the lower bound $p/2$. This covers the reflected exception
+as well.
+
+Fix a step in the indicated middle. From the full chord
+reduce to arcs containing the step, of successive lengths
+$\lceil d^{1-\nu/4}\rceil$ stopped at $\lceil B^8\rceil$,
+keeping the last such arc centered on the step to within
+rounding. This is possible by nesting, and the initial
+and new lower bounds come from Lemma~\ref{lsim}, item 3.
+Then use the nominal child length
+\[
+       l=\max(\lceil B^{1/2}\rceil,\lceil d^{1-\nu/4}\rceil)
+\]
+until $d\le 2\lceil B^{1/2}\rceil$. Center on the step
+and adjust both ends inwards by at most $2l^{.98}$
+to stations of item 2 at scale $l$. These arcs fit inside
+their parents for large $B$ since the ratio of nominal
+child length to parent length is at most $1/2+o(1)$.
+The actual duration is between $l/2$ and $l$ and at least
+$d^{1-\nu/2}$. The child lower bound now uses item 2.
+The number of reductions in both parts is bounded solely
+in terms of $D_0,\nu$. Thus all interior intervals and
+price ranges above can be chosen in advance, successively.
+At the last arc $R\ge-C B^{1/2}$, whereas a floored
+payment would give $R\le -B+C B^{1/2}$ by \eqref{lprefix}
+on that step and the simultaneous upper bounds on the
+other two parts. This proves the assertion.
+
+At $n=\lfloor B^{D_0}/2\rfloor$ compare the two floors
+$B$ and $2B$. Restoring the end payments costs at most
+$C B^9$ in score and discarding exceptional paths in a
+sum costs at most one in log mass. On the exceptional
+event the loss is at most $n B$. The finite-floor mean
+bound in M, (43.3) with the proof given in
+Lemma~\ref{lsim}, bounds the bias by
+$C(1+B)\sqrt n\log^3(2+n)$. This proves the asserted
+estimate between these floors, taking $D_0>20+2A$ and
+using \eqref{lcompact} for rounding. Sum over dyadic
+floors and use convergence of the shapes. For the stated
+prices, all contacts remain in a compact interior interval
+at large floors. Test the same maximizing velocity at
+the two floors to finish.
+\end{proof}
+
+
+\section{Excluding a linear piece}\label{lfaces}
+
+In this section we apply M at a fixed finite floor while
+allowing its value to vary between applications. We need a
+conclusion uniform on polynomial ranges of lengths. Simply
+knowing strict concavity at every finite floor would not
+suffice.
+
+Use the notation of M, Sections~4--5, with $\xi=1/16$.
+Specifically at a fixed $m$ let $K_h(j)$ be the score of
+duration $h$ and displacement $j$, plus $mj-h P_B(m)$.
+Set
+\[
+ b_h=\min_j\E K_h(j)^-,\qquad
+ S_t=t^\xi+\max_{h\le t}b_h,\qquad
+ W_t=t\ell_m(S_t/t),\qquad
+ \ell_m(a)=|\{z:\psi_{B,m}(z)\le a\}|.
+\]
+The absolute value denotes length. These are common to the
+two orientations by the point laws. Let the prices range
+over a compact interval with a fixed enlargement such that
+the contacts for $B=\infty$ are interior. For all sufficiently
+large $B$ they remain in a common compact interior interval.
+Call $t$ admissible here if $B\le t^{\xi/2}$.
+
+\begin{lemma}\label{learly}
+\proved The following estimates hold uniformly at admissible
+lengths tending to infinity.
+\begin{enumerate}
+\item M, Sections~4--5, Proposition~8.1 and Lemma~9.1 hold.
+In particular $S_t=o(t)$ and for some $C,\epsilon>0$,
+\begin{equation}\label{lslow}
+                 S_T\le C(T/t)^{1-\epsilon}S_t
+                              \qquad(T\ge t).
+\end{equation}
+The estimates at each fixed positive multiple of $t$
+also hold when $B=o(t^\xi)$.
+\item If $m$ supports $z$ in the interior, $f_B$ is
+differentiable there and $s_B(z)-f_B(z)$ is bounded
+below by a positive constant, then
+\begin{equation}\label{lwidth}
+                          W_t\le C S_t^2
+\end{equation}
+uniformly on this family of supporting pairs.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We check the uses of integrability, direction and
+dependence in these results. One can throughout take
+$B=o(t^\xi)$ along the sequence of lengths.
+
+\step{Initialization}
+For $h\ge \sqrt t$ use the rounded contact displacement
+with M, (43.3), and the deviation bound of
+Lemma~\ref{lsim}, item 3. In expectation the centered
+negative part is at most
+$C(1+B)\sqrt h\log^3(2+h)$, by the same bounded
+differences argument with upper clipping at $\log^2(2+h)$.
+At smaller $h$ a prescribed path costs at most
+$C(1+B)\sqrt t$ in negative part. This gives the required
+uniform $S_t=o(t)$. The upper estimate away from contacts
+uses Proposition~\ref{lpressure} at neighboring prices.
+For example for a displacement fraction separated on
+the right from all contacts in the enlargement, a fixed
+increase in price gives a linear loss. The same argument
+at a finite set of prices works on any compact set of
+noncontacts of the limiting law. In the proof that the
+width in M, (4.2), is at least $c S_t$, replace the two
+axial trials by velocities $1/3,2/3$ at duration
+$\lfloor S_t\rfloor$. They have loss at most $C S_t$
+with probability tending to one by \eqref{lcheap}. The
+one-step increase of $S_t$ is now $O(1+B)=o(S_t)$.
+The estimates by concatenation, including the exact
+subadditivity of $b_h$, are unchanged.
+
+\step{Upper and lower tails}
+The rest of M, Sections~4--5, uses order, independent
+time layers, the mean inequalities and disjoint occurrence.
+Use P, Section~1, for disjoint occurrence with a pair as a
+single independent coordinate. The lower estimates
+M, (4.12), and M, Lemma~9.1, use a bound on the
+downward jump in a single step, now deterministic
+since $B+O(1)=o(t^\xi)$. The argument with disjoint bands
+therefore has no exceptional probability to absorb, even
+for large levels. All estimates involving large positive
+values use the fixed exponential moment of $V$.
+This proves the estimates of Sections~4--5 and the window
+estimate. The proof of M, Proposition~8.1, uses just these
+estimates, concatenation and the simultaneous decreasing
+events on one free profile there. Use the arrival orientation
+of P, Section~2, in that comparison. This proves
+\eqref{lslow} in both orientations. In particular none of
+the three proofs uses M, (6.3), the variance lower bound.
+
+\step{Width and height}
+Apply the proof of M, Proposition~7.1, as in P, Section~2,
+at the single differentiability point $z$. The limit
+over the terminal box there is taken for each fixed floor
+first, so no uniform convergence of the integrals with
+the box is required. For maxima one of the two upper
+endpoints exceeds $P_B(m)-mi$ by a common positive
+amount by taking the average with weights $1-z,z$.
+The corresponding insertion has a uniform probability,
+since the upper tails above these bounded thresholds are
+unchanged for large $B$. For sums the constants in M,
+(7.9), can be chosen uniformly. On a convergent subsequence
+of prices and floors tending to infinity, a failure of
+the separation of the two independent linear forms there
+would force a deterministic pair or constant tilted
+total at the limiting price, by P, Section~2. In the
+latter case normalize the factors by that constant.
+The expected mass at displacement $j$ in the departure
+rule is the binomial probability with parameter
+$\E e^{\eta_1+m}/b$, by independence along each path.
+Thus any contact must be its mean velocity by exponential
+Markov for a binomial tail and Markov on the mass,
+provided $P_\infty(m)=\log b$. This equality follows
+from the deterministic free mass in the departure rule.
+Consequently the limiting contact is saturated, contrary
+to the gap and convergence of both rates. At bounded
+converging finite floors the identical argument works
+by continuity, using the common bound on the lower
+losses there. The redraw of a large entry uses only
+the uniform upper tail. Hence the lower bound on the
+mean absolute difference in M, Section~7.5, is uniform.
+Its comparison to the extreme displacements of M, (4.2),
+uses the already checked point tails. The first conclusion
+of M, (7.1), follows, giving \eqref{lwidth}. We do not
+use the subsequent application of the variance bound.
+\end{proof}
+
+\begin{proposition}\label{lstrict}
+\proved Any label supporting an interior $v$ with $f(v)<s(v)$
+has that point as its only contact.
+\end{proposition}
+\begin{proof}
+If the assertion fails, there is an affine interval with
+a point $v_0$ in its interior satisfying a strict gap.
+Indeed both rates are continuous in the interior, or the
+upper rate is identically infinite. Let $m$ be minus
+the slope, with limiting contact interval $[a,b]$ of
+positive length. By Lemma~\ref{laxis} this is a compact
+interior interval. Thus an enlarged compact price
+neighborhood of $m$ is available for Lemma~\ref{learly}.
+
+By Proposition~\ref{lpower}, the gap at $v_0$ holds
+uniformly at large finite floors. By P, Theorem~1, $f_B$
+is then differentiable there. Put $m_B=-f_B'(v_0)$.
+Comparison of the two fixed secants from $v_0$ inside
+the face, one on each side, gives
+\[
+             m_B-m=O_A(B^{-A})\qquad(A>0).
+\]
+Use Lemma~\ref{learly} at $m_B$. Uniformly for
+$B^{40}\le t\le B^{250}$ and every fixed $L>0$,
+\begin{equation}\label{lflat}
+ \{z:\psi_{B,m_B}(z)\le L S_t/t\}\ \longrightarrow [a,b]
+\end{equation}
+in Hausdorff distance. Indeed the whole interval
+$[a,b]$ has deficit $O_A(B^{-A})$ for every $A$ by
+Proposition~\ref{lpower}, and the reverse inclusion in
+shrinking neighborhoods follows by compactness and
+$S_t/t\to0$. Thus $W_t\asymp t$ and
+$S_t\ge c\sqrt t$ by \eqref{lwidth}.
+
+\step{Choosing a length}
+Maximize $S_t/t^{1/4}$ over integers $1\le t\le B^{200}$.
+For $t\le B^{41}$ the ratio is at most
+$C(1+B)t^{3/4}$ by a prescribed path, whereas at the
+last length it is at least $c B^{50}$. Hence the selected
+$t$ exceeds $B^{41}$. Write $s=S_t,w=W_t$. For every
+$0<\delta<1$,
+\[
+       S_{\lfloor\delta t\rfloor}\le\delta^{1/4}s,\qquad
+       W_{\lfloor\delta t\rfloor}\le C\delta w .
+\]
+In particular $s/w\to0$, $t^\xi=o(s)$, and the small
+length requirements of M, Lemma~10.1, are satisfied.
+
+\step{A long trial at the right endpoint}
+Here are the details verifying the other input of that
+lemma. Write $q(z)=P_B(m_B+z)-P_B(m_B)-v_0 z$. For some
+fixed sufficiently small $\lambda>0$ and $z=\lambda s/w$,
+\begin{equation}\label{llinear}
+                q(iz)=iz(b-v_0)+o(s/t),\qquad i=1,2.
+\end{equation}
+Use the trial at $b$ with deficit $o(s/t)$.
+Every contact at the increased price tends to $[a,b]$
+by closedness, proving the reverse bound since $w\asymp t$.
+At price $m_B+z$ the height at $t$ is at most $C s$,
+by testing the old preferred displacements for every
+$h\le t$. The centering changes by $O(t z)=O(s)$.
+Then \eqref{lslow} gives, for every fixed $0<c_0<1$
+and $n\ge1/c_0$, a preferred displacement $y$ at duration
+$nl$, $c_0t\le l\le t$, with expected negative part
+at most $C n^{1-\epsilon}s$ there. Its centered mean
+at $m_B$ and $m_B+2z$ is nonpositive. Subtracting the
+two deterministic changes of centering as in M, (10.15),
+gives
+\[
+    z|y-bnl|\le C n^{1-\epsilon}s+o_n(s),\qquad
+        \E K_{nl}(y)^-\le C' n^{1-\epsilon}s+o_n(s)
+\]
+at $m_B$, where the errors divided by $s$ vanish for
+each fixed $n$. This is M, (10.7), in the frame of $b$.
+
+Apply M, Lemma~10.1, to these lengths. Its proof uses,
+from the profiles of M, Section~10, only the two small
+length bounds above, $s/w\to0$, $t^\xi=o(s)$ and the
+long trial. More explicitly the first pair of added
+links uses $W_{\lfloor\delta t\rfloor}/w\to0$ in the
+successive limits. The length attaining the largest
+$b_h$ is comparable to $t$ by the bound on
+$S_{\lfloor\delta t\rfloor}$. The window proof uses
+the tails in Lemma~\ref{learly}, then translations,
+disjoint sets of sites and fresh time layers. The last
+two links use $S_{\lfloor\delta t\rfloor}/s$ small.
+Thus the same proof gives some duration $h\asymp t$
+and displacement $j\ge b h+c w$ with
+$\E K_h(j)^-\le C s$. The mean upper bound at a fixed
+displacement gives $\psi_{B,m_B}(j/h)\le C s/h$.
+Since $w\asymp t$, this contradicts \eqref{lflat}
+at a sufficiently large fixed $L$. This proves the
+proposition.
+\end{proof}
+
+
+\section{Uniform estimates at growing floors}\label{luniform}
+
+Fix $v$ with $f(v)<s(v)$. By Proposition~\ref{lstrict}
+all prices supporting $v$ have just this contact. By
+compactness, choose a compact interval of prices containing
+these supports in its interior, and successive fixed
+enlargements, so that all contacts stay in a compact
+subset of the interior with uniform strict gap. This
+holds at $B=\infty$ and at all sufficiently large finite
+floors by closedness and convergence of both rates.
+Work on these intervals with the usual allowance of a
+fixed margin. For finite floors we may already use P,
+Theorem~1, separately for each law.
+
+\begin{proposition}\label{lgradient}
+\proved There are $C,\alpha>0$ such that for all large
+$B$ including infinity and contacts $v_i$ at prices $m_i$
+in the indicated interval,
+\[
+                   |m_1-m_2|\le C|v_1-v_2|^\alpha .
+\]
+\end{proposition}
+\begin{proof}
+First work with $B\le t^{\xi/2}$. In addition to
+Lemma~\ref{learly} we need the uniform estimate
+\begin{equation}\label{lvol}
+                       t\le C W_t S_t^2 .
+\end{equation}
+
+\step{The variance estimate}
+We give the required changes to P, Proposition~1.2.
+Use the same moving tube for the free value, since its
+confinement follows from M, Sections~4--5. Choose a compact
+neighborhood $J\subset(0,1)$ of the limiting contacts,
+with $s\ge f_\infty+8\delta$ there for some $\delta>0$.
+For all $j/L\in J$ at a sufficiently large fixed $L$,
+the probability of
+\[
+       G_{B,L}(j)>L(f_B(j/L)+2\delta)
+\]
+is bounded below uniformly at large $B$, where
+$G_{B,L}(j)$ denotes the point score. Indeed use the
+original law for the success event with $f_\infty+3\delta$
+on the right. Use the original upper rate at a limiting
+velocity and a final short extension in which both step
+types are affordable, exactly as in P, proof of
+Proposition~1.2. There are then only finitely many tests.
+Increase the minimum floor using uniform convergence on $J$.
+
+In the list estimate replace the full shape by
+$g_B(y)=\inf_{|u|\le M}(P_B(u)-uy)$ with $M$ fixed large
+enough to include the prices of $J$ and a neighborhood
+of all the prices used. This agrees with $f_B$ on $J$.
+The deficit $P_B(m)-m y-g_B(y)$ is bounded below by a
+positive constant off $J$, since equality in the limit
+at an interior price of $[-M,M]$ would force a contact.
+In place of the absolute errors in P use only
+\[
+                     D_i=(G_i/L-g_B(j_i/L))^+ .
+\]
+At a fixed list these are independent and, by
+\eqref{lmgf} at minimizing prices for $g_B$, for
+$\lambda=(\log L)^{3/2}$,
+\[
+       \log\E e^{\lambda D_i}
+          \le\log 2+C\lambda L^{-1/4}+C\lambda^2 L^{-1/2}.
+\]
+This proves the same $o_L(1)$ bound per block on the
+expected maximum of the sum over lists. Only an upper
+bound on the short final score is needed, supplied by
+\eqref{ltop} with a union over starting stations. The
+mean lower bound on the free score is \eqref{lrate}.
+Thus the proof of P, (1.5), applies, with $g_B$ for
+the deficit and the original $f_B$ on $J$ for the
+excess test. The singleton windows, multiplicity bound
+and conditional projections of P, Section~1, now give
+\eqref{lvol}. Every probability used for raising a
+crossing here is at the single length $L$.
+
+\step{Transfer to all floors}
+The estimates of Lemma~\ref{learly} and \eqref{lvol}
+give M, (13.1), for $B\le T^{\xi/40}$. Specifically
+use lengths from $T^{1/10}$ to $T$ in that proof.
+M, Proposition~11.1, on this interval uses just the
+preceding height, width and tail estimates, including
+\eqref{lslow} at perturbed prices, and the order argument
+on one free profile as in P, Section~2. The estimates
+at fixed multiples of all these lengths still have
+$B=o(t^\xi)$. In particular the arbitrarily small
+fixed factor in the window test of M, Lemma~9.1,
+is allowed. The proof of (13.1) now gives
+$S_T/W_T\le C T^{-\alpha}$ with a common $\alpha>0$.
+
+At the midpoint price of $m_1<m_2$ use these scales
+at floor $\min(B,T^{\xi/40})$. By Proposition~\ref{lpower}
+the change of the deficit on the sublevel defining the
+width is $O(T^{-3})$. This sublevel stays in the interior
+uniformly by the contact margin and compactness.
+The midpoint deficit at the original floor is at least
+$(m_2-m_1)\dist(y,[v_1,v_2])/2$ by the two supporting
+lines. Thus $W_T\le T|v_1-v_2|+8 S_T/(m_2-m_1)$.
+Take $T=\lfloor1/|v_1-v_2|\rfloor$ for small positive
+separation and let $T\to\infty$ for zero separation.
+Since $W_T\ge c S_T$ and \eqref{lvol} give
+$W_T\ge c T^{1/3}$, this proves the result.
+\end{proof}
+
+\begin{lemma}\label{llong}
+\proved For some $\zeta>0$, at a large finite floor $B$
+consider a box of diameter $\exp(B^\zeta)$ and all chords
+of duration at least $B^8$ with a supporting price in
+the indicated interval. Except with probability at most
+$C e^{-c B^\zeta}$ the following hold for all maximizing
+paths, or on a family of mass fraction at least
+$1-C e^{-c B^\zeta}$ for each sum.
+\begin{enumerate}
+\item All subarcs of length at least $B^8$ have velocities
+in a common compact interior interval and supporting
+prices in a fixed enlargement.
+\item No step at time distance at least $2B^8$ from
+the ends uses a reward at most $-B$.
+\end{enumerate}
+Moreover $0\le P_B-P_\infty\le C e^{-c B^\zeta}$.
+\end{lemma}
+\begin{proof}
+In Proposition~\ref{lpower} take the box of this lemma
+and halve the parent length at every reduction, allowing
+child lengths at least a quarter of the parent length.
+The probability bounds still hold after all unions by
+taking $\zeta$ sufficiently small, since the minimum
+tested scale is $B^{1/3}$. In \eqref{lchild} the deficit
+of the child at the parent price is now at most
+$C d^{-\nu}$, by using item 1 of Lemma~\ref{lsim} at a
+support of the child, which is in a compact interior
+velocity interval by \eqref{lcontact}. If a support at
+the child exceeds the parent label $m$ by $r>0$, take
+contacts $u,u'$ at $m+r/2,m+3r/4$. First truncate $r$
+to the remaining fixed price margin. By
+Proposition~\ref{lgradient} and the order of contacts,
+$y-u\ge u'-u\ge c r^{1/\alpha}$. Thus
+$\psi_{B,m}(y)\ge r(y-u)/2\ge c r^{1+1/\alpha}$ by
+the support at $u$. Use the reflected argument for
+a smaller label. Each change is therefore at most
+$C d^{-\nu\alpha/(1+\alpha)}$ and the sum through
+all reductions is $o(1)$. This justifies staying in
+the enlargement by induction.
+
+For an arbitrary subarc of length at least $B^8$ use
+nested intervals containing it, stopping exactly there.
+For the step test use the final descent of
+Proposition~\ref{lpower}, adjusting both ends at each
+halving and stopping at duration comparable to $B^{1/2}$.
+These are the two assertions. To compare pressures take
+$n=\lfloor \exp(B^\zeta)/2\rfloor$ and round a contact
+at the lower floor. By Proposition~\ref{lgradient}
+and the same intermediate contact argument all its
+supports stay in the enlargement for large $B$.
+Use the comparison of the two floors $B,2B$ in the
+last paragraph of Proposition~\ref{lpower}, now testing
+the same displacement for the pressure at $2B$.
+Rounding costs $O(1/n)$ per step by \eqref{lcompact}.
+The error is $O(e^{-c B^\zeta})$. Summing proves
+the pressure assertion, decreasing $\zeta$ if necessary.
+\end{proof}
+
+\begin{proposition}\label{lapply}
+\proved For every fixed $C_0,D_0<\infty$, the convergence
+in P, Theorem~1, holds uniformly with
+$B_0\le B\le C_0\log^{D_0}(2+n)$ at the velocities and
+prices under consideration, using the centering and
+units of that floor. The pressures have uniformly
+positive and locally H\"older second derivatives, with
+a common bound and exponent, also at infinity. For some
+$\omega>0$, on compact subintervals and in both orientations,
+\begin{equation}\label{lclose}
+   \|P_B-P_\infty\|_{C^2}+
+   \|\Gamma_B-\Gamma_\infty\|_\infty\le C e^{-c B^\omega},
+\end{equation}
+where $\Gamma_B$ is the coefficient of M, Proposition~36.1.
+These coefficients are uniformly positive and H\"older.
+\end{proposition}
+\begin{proof}
+We use the comparison in M, Proposition~44.1. We detail
+the inputs for the present law, since uniformity of this
+step is necessary for removing the floor.
+
+\step{At one floor}
+At every polynomial length the estimates through
+M, (13.1), were verified above. For the simultaneous
+crossings of M, Proposition~11.3, use the three independent
+portions of P, Section~2. The initial grid link in M,
+(11.6), and the short links in Section~15 cost at most
+$C(1+B)d_0$ in negative part at length $d_0$.
+This is $o(t^\xi)$ at $d_0\le 2t^{\xi/4}$.
+Thus P, Proposition~2.1, and the estimate in
+M, (13.2), apply as well. Keep the same floor during
+each comparison of prices. Use Proposition~\ref{lgradient}
+for all floors for the global price estimate.
+
+For M, Sections~15--35, apply P, Sections~3--7, in
+the order of P, Section~7. Here are the uniform bounds
+for these uses. On a polynomial box every absolute payment
+is at most $B+\log^2(2+n)$ except for rapid error. All
+fixed moments of the maximum are bounded by the corresponding
+powers of $C(1+B+\log(2+n))$, by integration of the
+upper tail. Every prescribed short trial costs at most
+its length times $C(1+B)$ in negative part, deterministically.
+These give the logarithmic factors in the chord and matrix
+comparisons and the polynomial moment bounds also on the
+exceptional sets, just as in M, Proposition~44.1. The
+signed comparison and the counting argument in P use the
+resulting estimates on the score matrices, independent
+copies of sets of sites, and disjoint occurrence for
+whole pairs. The positive probabilities in the
+anti-concentration and high crossing arguments come from
+the retained times and the conditional quantile projection
+for one profile. They require no lower bound on the
+probability of an atom of a floored pair. Increasing the
+powers on logarithms preserves all polynomial margins.
+This gives M, Theorem~35.1, and hence the proof of
+M, (36.1) and (36.5), with uniform power errors. When
+taking the dyadic limit of the two-start variance keep
+the floor fixed, which preserves its admissibility.
+
+\step{Comparing the true free scores}
+Take $\log^R(2+n)\le B\le B'\le C_0\log^{D_0}(2+n)$
+with $R\zeta>2$. For all chords in a polynomial box
+with duration at least $B^8$ and a supporting price
+at $B$ in the indicated intervals, Lemma~\ref{llong}
+gives
+\[
+        0\le G_B-G_{B'}\le C(1+B^8 B')
+\]
+except for rapid error. The end portions use at most
+$4B^8+4$ changed rewards. For sums keep the good mass
+of the lower floor. At a fixed label, all velocities
+outside a small neighborhood of its limiting contacts
+lose a fixed amount per step in the free problem by
+testing at finitely many prices as in \eqref{lcontact}.
+This is uniform in the price and velocity jointly off
+a neighborhood of the limiting contact graph. At
+durations $n^{\xi/4}\le h\le n$ the free upper estimate
+\eqref{lmgf} there and an interior trial at a rounded
+contact by Lemma~\ref{lsim}, item 3, exclude these
+velocities with rapid error, also for the total mass
+of a sum up to an exponentially small fraction.
+The preferred displacements minimizing the expected
+negative parts likewise stay near the graph by the
+mean bound on the deficit and $S_h=o(h)$. All supports
+there belong to the enlarged price interval by
+Propositions~\ref{lstrict} and \ref{lgradient} and
+compactness. Hence the free scores at $N=n$ in the two
+comparisons of M, (36.1), differ in second norm by at
+most $\log^C(2+n)$ for a fixed $C$. Use the polynomial
+moment bounds above on the exceptional event.
+
+At the preferred displacements the first norms of the
+negative parts differ by the same bound, including the
+rapidly small pressure error. For $h<n^{\xi/4}$ use the
+prescribed path bound. Thus the heights differ by at
+most $C n^{\xi/3}$, and the widths agree to a factor
+two for $n^{1/2}\le t\le n$ by sublevel dilation. In
+this last step the shape error near the graph is rapid
+by Lemma~\ref{llong} applied at the supporting prices
+of both shapes. Now the same integer $k=\lceil W_t\rceil$
+can be used at both floors in the comparison of
+M, (36.1), with $t=\lfloor n^{1-\lambda}\rfloor$ as
+in the proof there. It satisfies $k\ge n^{1/4}$.
+Taking square roots of the variances first, the
+second norm bound divided by $\sqrt k$ is small by a
+power. The variance divided by $k$ is subpolynomial
+by the proof of (36.1), so squaring gives
+$|\Gamma_B-\Gamma_{B'}|\le C n^{-c}$.
+
+\step{The limiting units}
+For $B'\in[B,2B]$ take $n=\lfloor\exp(B^{1/R}/2)\rfloor$
+and fixed sufficiently large $D_0$. Summing over dyadic
+intervals gives the estimate for $\Gamma$ in
+\eqref{lclose} and uniform boundedness by the estimate
+at bounded floors. M, (36.5), at
+$n=\lfloor|m'-m|^{-1/4}\rfloor$ gives the common
+H\"older modulus, reducing larger floors to
+$\log^{R'}(2+n)$ with $R'$ sufficiently large.
+This is exactly the comparison for M, (36.2), in the
+proof of Proposition~44.1. The remaining uses there
+of a change of floor are the positivity argument of
+M, (37.5), and the pressure comparison in M, (38.3).
+For those uses the pressure and both variance coefficients
+now have rapid error under the same reduction.
+Consequently the Gaussian comparison and iteration of
+M, Sections~37--38, give the common positive lower
+bounds and uniform H\"older estimates there. Applying
+the interpolation of derivatives in M, (38.3), to
+the bound of Lemma~\ref{llong} gives the $C^2$ estimate
+in \eqref{lclose}. Finally the tightness and identification
+arguments of M, Sections~39--40, with the step bounds
+above, give the asserted uniform field limit, as in
+the last step of P, Section~7.
+\end{proof}
+
+
+\section{Returning to every station}\label{lends}
+
+It remains to use the true rewards in the short initial and
+final portions. Even at a finite duration a prescribed
+interior displacement can have infinite mean loss. For
+example, in the first example on page one all the finitely
+many type-one rewards in a cone can be less than $-u$
+with probability equal to a fixed negative power of
+$\log(e+u)$. We therefore allow the point of joining
+the middle part of a path to vary.
+
+\begin{lemma}\label{lfast}
+\proved For every $\delta>0$, from a given station there
+is a path with the following bounds on the displacement
+$J_h$ and sum of losses $R_h$ of its first $h$ steps,
+simultaneously for all $h\ge1$,
+\begin{equation}\label{lfastbounds}
+           J_h\ge(1-\delta)h-T,\qquad R_h\le C h+Y ,
+           \qquad \PP(T>u)\le C e^{-c u} .
+\end{equation}
+Here $Y$ is finite almost surely, and
+$u^5\PP(Y>u)\to0$ if $u^5\PP(D>u)\to0$. This works for
+either payment convention, also in reversed coordinates
+from a terminal station. Bounds are uniform in the station.
+\end{lemma}
+\begin{proof}
+Use the column construction of C, Lemma~23, in reflected
+coordinates $(x,t)\mapsto(t-x,t)$. Fix an integer
+$b>2/\delta$. In each block of $b$ time steps use either
+a stationary column or one move to the right and otherwise
+wait, in these coordinates. Put the move last when paying
+departures, first when paying arrivals. Thus the $b$ paid
+sites are on one column at the departure or arrival station,
+respectively. Call this column open if all $b$ pairs have
+both rewards at least $-K$. The tests on the block lattice
+are independent, with failure probability $q$ arbitrarily
+small for $K$ large. If $q=0$, follow the fastest path.
+
+Try to continue forever through open columns, from a
+specified starting station. If the last reachable block
+generation is $r<\infty$ (the initial generation is zero),
+the failure is seen by the end of block $r+1$.
+By the dual circuit count in C, proof of Lemma~23,
+\[
+       \PP(\text{last generation }r)\le C e^{-c r},
+       \qquad
+       \PP(\text{finite last generation})=\theta<1 .
+\]
+Indeed a surrounding circuit of length $j$ requires at
+least $j/4$ failed sites of the block lattice, with at
+most $C j^2 4^j$ choices. The circuit contains the
+whole reachable set in its interior, so $j\ge c_0 r$
+by the coordinate ranges. The first bound remains true
+with a changed constant even conditional on arbitrary
+data at two specified original sites, by omitting at
+most two column tests in each circuit count, a factor
+at most $q^{-2}$. All these statements apply to either
+choice of paid end.
+
+On failure, take an open path to a station of generation
+$r$ and advance through block $r+1$ by always choosing the
+better available move of the original problem. Restart
+the experiment there. Since extinction at $r$ and the choice
+of continuation up to the restart use only the first $r+1$
+blocks, the successive attempts use fresh data in
+translated coordinates. After finitely many failures
+the construction succeeds almost surely. Use fixed
+tie rules, choosing an infinite successful path by
+successive tests for arbitrarily long extensions.
+Each fully open block advances at least $b-1$ in the
+original coordinates. Each failed attempt has just one
+exceptional block of length $b$. Hence one may use
+$T=b(1+N)$ where $N$ is the number of failures, with
+$\PP(N\ge i)=\theta^i$.
+
+Let $Y_i$ be the loss on the exceptional block of attempt
+$i$, zero if it does not occur. Given the start of an
+attempt and last generation $r$, its exceptional block
+lies in a deterministic set, relative to its start, of
+at most $C_b(r+1)^2$ possible stations. At each station
+the greedy loss uses at most two sites and is bounded
+in law by $D$. Use the conditional circuit estimate
+given those two sites, then the union bound over the
+possible stations and the sum over $r$. This gives
+\[
+         \PP(Y_i>u)\le C_b\theta^{i-1}\PP(D>u/b).
+\]
+Take $Y=\sum_i Y_i$. Then \eqref{lfastbounds} holds
+with $C=K$ by the successful steps. For the tail test
+sum the last probability bound with threshold
+$u/(2i^2)$. After multiplication by $u^5$ each summand
+tends to zero and is dominated by $C i^{10}\theta^{i-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lost}]
+The two rates and the assertion at saturation have been
+proved in Sections~\ref{llanes}--\ref{lskip}. At the
+specified velocity with a gap, the duality in
+Propositions~\ref{lstrict}, \ref{lgradient} and
+\ref{lapply} gives
+\[
+    m=-f'(v),\qquad P_\infty'(m)=v,\qquad
+                     f''(v)=-1/P_\infty''(m)
+\]
+on a neighborhood, with local H\"older continuity by
+inversion. Use
+\[
+ C_m=2\Gamma_\infty^{\rm rev}(m),\qquad
+ H=(C_m^2P_\infty''(m)/2)^{1/3},\qquad A=2 H^2/C_m ,
+\]
+where the free values for $\Gamma^{\rm rev}$ use the
+reversed rule as in P. Put $B=\log^R(2+n)$ with
+$R\min(\zeta,\omega)>2$ using
+Lemma~\ref{llong} and Proposition~\ref{lapply}.
+For the floored field at the same $v$ the supporting
+price and the two affine coefficients differ from their
+limits by rapid errors by \eqref{lclose} and the uniform
+lower derivative bound for $P_B'$. Its multipliers
+converge to $A,H$. Thus the floored field has the
+required local uniform convergence, in these fixed units.
+
+\step{Changing both ends}
+Consider a compact set of scaled pairs with positive
+time separation, and a fixed slight enlargement. All
+grid chords there have support at $B$ in the indicated
+interval for large $n$, by the preceding estimates.
+We use Lemma~\ref{llong} simultaneously. There is
+$0<\delta<1/4$ such that every subarc of the retained
+paths of length at least $B^8$ has displacement at most
+$(1-3\delta)$ times its length.
+Use the fast paths of Lemma~\ref{lfast} in the two time
+orientations at all relevant stations. There are
+$O(n^{5/3})$ stations. With probability tending to one
+all their $T$'s are at most $\lceil B^8\rceil$,
+and the largest positive reward on the enlarged
+polynomial box is at most $\log^2(2+n)$.
+
+For a pair $p=(x,s),q=(y,t)$ of original grid stations
+use the floored problem with ends
+\[
+    \tilde p=(x+4r,s),\quad \tilde q=(y-4r,t),\qquad
+               r=\lceil B^8\rceil,\quad h=\lceil 4r/\delta\rceil .
+\]
+The new scaled arguments remain in the enlargement.
+From $p$ the fast path is strictly to the left of every
+retained path through time $s+2r$, by the initial offset
+and the step bound. At time $s+h$ it is strictly to
+their right because
+$(1-\delta)h-r>4r+(1-3\delta)h$. Hence it meets each
+of them at a time between these two cuts. The same
+argument backwards from $q$ with space reversed gives
+a meeting with the other end. The intervening segment
+uses only unchanged rewards. Follow the two fast paths
+to the meetings and keep this middle portion.
+
+This proves, simultaneously on the stated event,
+\begin{equation}\label{lsand}
+ G_B(\tilde p,\tilde q)-Y_p-Y_q-C h\log^2(2+n)
+               \ \le G(p,q)\le G_B(p,q).
+\end{equation}
+Indeed the abandoned portions have score at most
+$2h\log^2(2+n)$. For sums choose a meeting deterministically
+in each interval. A resulting path has at most
+$(h+1)^2 2^{2h}$ preimages by specifying the two meeting
+times and the discarded step lists. This factor and
+the loss of at most half the mass through retention
+are covered by the displayed error.
+
+On a finite list of pairs the endpoint charges divided
+by $n^{1/3}$ tend to zero in probability by finiteness
+and stationarity. Under the tail test this holds for
+the maximum over the whole compact by the count of
+stations and Lemma~\ref{lfast}. The deterministic error
+and the change in centering are negligible in those units.
+The two floored fields in \eqref{lsand} differ by a
+quantity tending to zero in probability on the whole
+compact after centering and scaling, by tightness with
+continuous limits and $r=o(n^{2/3})$. Interpolation uses
+a bounded number of grid neighbors for each pair. This
+proves the two convergence assertions. For necessity use
+C, Theorem~28 and Proposition~27, at radius one. In the
+present lattice these give exactly the two weak fifth
+tails defining the test on $D$.
+\end{proof}
+
+
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem[Durrett(2019)]{Dur}
+R.~Durrett. \emph{Probability: Theory and Examples}.
+\href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.
+\bibitem[Planar growth project(2026a)]{M}
+M. \emph{Planar growth and the directed landscape}.
+Companion manuscript, \texttt{results/microscopic.tex},
+revision \texttt{b8345ee}, 2026.
+\bibitem[Planar growth project(2026b)]{C}
+C. \emph{Local tests for planar growth and the directed landscape}.
+Companion manuscript, \texttt{results/criterion.tex},
+revision \texttt{0fa6739}, 2026.
+\bibitem[Planar growth project(2026c)]{P}
+P. \emph{Directed growth with dependent edge rewards}.
+Companion manuscript, \texttt{results/pairs.tex},
+revision \texttt{0fa6739}, 2026.
+\end{thebibliography}
+
+\end{document}

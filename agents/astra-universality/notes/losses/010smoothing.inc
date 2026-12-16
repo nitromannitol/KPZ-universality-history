@@ -106,7 +106,7 @@ For the upper bound use \eqref{ltop} on at most $2n$
 continuations, and for the lower bound use the greedy
 trial from the largest offer, losing at most $\log(2n)$
 from the list. Thus $\sum_{J_j}d_r\le C n$.
-The bound $\E_K |a_{r+1}-a_r|=|a_{r+1}-a_r|
+The bound $|a_{r+1}-a_r|
 \le d_r+C\log(2+n)$ follows from \eqref{lup} and
 \eqref{ldrift}. With $\E_{j-1}$ conditional on the revealed
 layers, \eqref{lup} and \eqref{ldown} give
