@@ -70,7 +70,7 @@ Put $w(t)=\sqrt{t S_t}$, $a(t)=w(t)/t$ at the given
 contact. The widths $W_t,w_t$ are respectively $t$ times
 the length of the shape sublevel of depth $S_t/t$, and
 the number of integer stations in the hull of endpoints
-of the probability test M, (4.1).
+of the probability test M, (4.1)--(4.2).
 
 \begin{proposition}\label{fscale}
 \proved At a quadratic contact, M, Lemmas~51.2, 51.4
@@ -261,8 +261,8 @@ assumption of Theorem~\ref{fmain}.
 If there are two supports at a speed, use their
 midpoint label. At this label $\psi$ grows at least
 linearly away from the speed, so $W_t\asymp S_t$
-and $S_t\ge c t^{1/3}$ by the compact-label part
-of Proposition~\ref{fscale}. Hence every fixed
+and $S_t\ge c t^{1/3}$ by $t\le C W_t S_t^2$,
+M, (6.3), verified in Proposition~\ref{fscale}. Hence every fixed
 multiple of the length also has negligible added
 summand. The profile argument of M, Lemma~51.3,
 applies directly with the present height. Its

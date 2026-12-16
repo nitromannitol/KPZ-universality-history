@@ -11,7 +11,7 @@ for the essential supremum. We make no assumption on
 the dependence of the two rewards at a site.
 
 \begin{principal}\label{fmain}
-\textit{Draft statement under proof.}
+\proved
 Suppose
 \[
                       \E\max(|\eta_0|,|\eta_1|)^5<\infty .
@@ -53,6 +53,7 @@ with slowly varying units. The converse moment test in
 \citet[Theorem 1]{N} only requires a fifth moment of the
 positive gains, with separate weak tails on the better
 of the available losses at each end.
+No independent verification is claimed.
 \clearpage
 
 \section{Estimates at a quadratic contact}
@@ -65,7 +66,13 @@ over $n$ steps, by C, Theorem~13 \citep{C}, and L and Q.
 Take departure rewards. Rotation of both coordinates
 and reversal of the paths give the other convention
 by the same symmetry of the landscape used in M,
-Section~66. For bounded gains L, Theorem~1, proves
+Section~66. For the prediction of the threshold five
+see \citet[Section II, (6)--(7) and Table I]{GLBR}.
+Only the weak tail test in N uses the same large
+rewards. Its full moment bound sums contributions
+below the fluctuation scale.
+
+For bounded gains L, Theorem~1, proves
 both assertions at every speed with the strict gap.
 For the rest of the proof assume $\max_i\eta_i$ unbounded
 above. Then $s(v)=\infty$ in the interior by using
@@ -83,10 +90,10 @@ $K$. We use the estimates at $m$ with
 The quadratic contact assumption is that, for some
 $c_0,C_0>0$,
 \begin{equation}\label{fq}
-              c_0 z^2\le q(z),\ \psi(v+z)\le C_0 z^2
-                 \qquad (|z|\le c_0),
+        c_0 z^2\le \min\{q(z),\psi(v+z)\}
+        \le\max\{q(z),\psi(v+z)\}\le C_0 z^2
+                 \quad (|z|\le c_0).
 \end{equation}
-meaning both bounds on each function.
 It follows by convexity and duality from item 2 of
 Theorem~\ref{fmain}, with $m=-f'(v)$.
 

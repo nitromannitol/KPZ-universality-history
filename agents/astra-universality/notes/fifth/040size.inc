@@ -68,7 +68,7 @@ bound for the two starts. The difference at a
 fixed station between a row and its successor
 has the recursion
 \[
-     -P(m)+\eta_0\oplus(\eta_1+m+\Delta),
+     -P(m)+\big(\eta_0\oplus(\eta_1+m+\Delta)\big),
 \]
 where the addition of $-P(m)$ is to the aggregate
 and $\Delta$ is the centered difference at neighboring

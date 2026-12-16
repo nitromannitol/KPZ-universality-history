@@ -34,5 +34,9 @@ revision \texttt{f2a85e7}.
 \emph{An invariance principle for planar growth}.
 Companion manuscript, \texttt{results/universality.tex},
 revision \texttt{542de7e}, 2026.
+\bibitem[Gueudr\'e et al.(2014)]{GLBR}
+T.~Gueudr\'e, P.~Le Doussal, J.-P.~Bouchaud and A.~Rosso.
+Revisiting directed polymers with heavy-tailed disorder.
+\href{https://arxiv.org/abs/1411.1242v1}{arXiv:1411.1242v1}.
 \end{thebibliography}
 \end{document}

@@ -113,8 +113,8 @@ Use the necessary exterior event of conditional
 probability at least $p'>0$ of the drop in $D_a$
 and the half-mass assertion. Sum its probabilities
 over all distinct deterministic centers on the
-grid of the band. The sum is bounded by $C_L/p'$:
-in one sample the intervals from the earlier
+grid of the band. To bound the sum by $C_L/p'$,
+observe that in one sample the intervals from the earlier
 anchor to the row after the refill must intersect
 for all successes, by monotonicity and the
 common threshold $C'L^2h'$. They occupy at most

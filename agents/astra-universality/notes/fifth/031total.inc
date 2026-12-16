@@ -91,8 +91,8 @@ requiring all terms finite. We use
      \sum_{t,k}\E\int G_k\ind_{E_l}\dd\lambda\le C l^4.
 \end{equation}
 Here is the argument from M, (57.6). For
-$|\lambda+F_2-F_1|\le2l+2$ sum $G_k\le1$
-in the sense $\sum_k G_k\le1$. To the right of
+$|\lambda+F_2-F_1|\le2l+2$ use
+$\sum_k G_k\le1$. To the right of
 this price interval, at the marked station $x$
 with $C_x=y_*$ we need
 $A_2(x)+C_x\ge F_2-l-\log2$. Take the leftmost

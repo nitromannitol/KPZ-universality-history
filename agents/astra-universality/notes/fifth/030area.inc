@@ -31,8 +31,8 @@ to zero if $y_*=-\infty$.
 
 For $y_*$ finite, let $M_1^*,M_2^*$ be the centered
 outputs when using the following uncentered entries
-on row $t$, propagating by the original earlier
-layers:
+on row $t$ and propagating by the original earlier
+layers.
 \begin{equation}\label{frow}
  \left(T_{P_x}(y_{x+1},y_{x+2})\right)_{x<k-1},
  \quad y_*+\xi,\quad y_*+\zeta,\quad
