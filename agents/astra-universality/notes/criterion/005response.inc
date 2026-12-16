@@ -1,7 +1,8 @@
 \subsection*{A test at one frequency}
 
 Here are the precise remaining estimates. The centered field $K^n$
-uses $A=H=1$ in the display on page one with fixed $b,c$.
+uses $A=H=1$ in the display on page one with fixed $b,c$,
+writing $b$ for the time coefficient there.
 Either orientation of the entire field may be used, by the
 symmetry $(x,s;y,t)\mapsto(-y,-t;-x,-s)$. These field estimates
 are for sufficiency, so assume (E) throughout their verification.

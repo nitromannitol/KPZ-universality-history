@@ -63,7 +63,8 @@
 \newcommand{\U}{\mathcal U}
 \newcommand{\ext}{\mathrm{ext}}
 \newcommand{\dual}{\mathrm{ind}}
-\newtheorem*{principal}{Theorem 1}
+\renewcommand{\thetheorem}{\ifnum\value{section}>0 \thesection.\fi\arabic{theorem}}
+\newtheorem{principal}[theorem]{Theorem}
 \newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
 \begin{document}
 \title[Local tests for planar growth]{Local tests for planar growth and the directed landscape}

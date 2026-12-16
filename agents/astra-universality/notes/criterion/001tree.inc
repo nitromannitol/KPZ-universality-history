@@ -66,7 +66,7 @@ the claim about moments.
 
 \begin{remark}
 The example uses missing edges and requires a deterministic
-rate only at the tested speed. The preceding theorem on six
+rate only at the tested speed. Theorem~\ref{thm:dimers} on six
 exits has neither limitation, but it concerns the proposed
 one-step observation. A test assigning infinite size to
 a forbidden local pattern is a structural exclusion.

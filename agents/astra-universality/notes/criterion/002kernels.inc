@@ -83,8 +83,9 @@ equivalent to
 \begin{equation}\label{kwindow}
        \frac{h_i^5}{L_i}\PP(M_i^K>h_i)\longrightarrow0\,.
 \end{equation}
-The division by length counts a large score once even when
-many starting points can use it. The variables in \eqref{ktests} use the entire spatial line.
+Dividing by the length counts a large score once even when
+many starting points can use it. Both variables in
+\eqref{ktests} use the entire spatial line.
 
 Use physical time $j$ and put $k=\lfloor(\log_2 n)/6\rfloor$.
 Call a station $(x,j)$ \emph{ordinary for the product} at size $n$

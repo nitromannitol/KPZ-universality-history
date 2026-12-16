@@ -49,12 +49,13 @@ point in each orientation for forward lattice kernels.
 
 \smallskip\noindent
 \textbf{Status. Theorem 1 is false with unrestricted returns.}
-Even with finite positive costs on every lattice edge, a cheap
-move can stay inside a trap. With missing edges even a bounded
-alphabet can give fluctuations of order at least $\sqrt n$.
-Both obstructions are proved below. For forward products
-the implication is open. We prove the first-order and endpoint
-statements and give the additional estimates that suffice.
+A cheap step can stay in a trap even with finite costs on
+every edge. More generally, for \emph{any} countable list of
+real-valued tests of finite patches, Theorem~\ref{thm:walks}
+gives one law passing all their moments with no field limit.
+For forward products the implication is open. We prove the
+first-order and endpoint statements and give the additional
+estimates that suffice.
 
 \smallskip\noindent
 \textbf{Applications proved in these manuscripts.}
@@ -62,5 +63,6 @@ These include useful i.i.d.\ first passage, ballistic deposition,
 Poisson action and classes of directed maxima and polymers,
 including the admissible beta directions.
 The full fifth moment problem for vertices and the general edge
-problem remain open. No independent verification is claimed.
+problem remain open. The viscous extension uses a project draft.
+No independent verification is claimed.
 \clearpage

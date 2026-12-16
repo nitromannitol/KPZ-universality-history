@@ -4,8 +4,9 @@
 There are two rates in (N). Both exist as limits. We prove this
 before discussing examples. In particular the first-order rate
 appearing implicitly in (N) does not require any shape input
-in addition to interiority. In this subsection the spatial mixing
-in (I) is unnecessary. We use the usual measurable interpretation
+in addition to interiority. We use spatial localization in (I) only to deduce
+\eqref{kwindow} from the weak test. If given \eqref{kwindow},
+we need no spatial mixing. We use the usual measurable interpretation
 of stationarity. A kernel can be viewed in the frame of any
 starting position by a measurable joint translation preserving
 its law. Evaluations are jointly measurable, and we complete
