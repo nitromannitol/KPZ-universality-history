@@ -14,15 +14,15 @@ of tilts satisfying
 \end{equation}
 All constants may depend on that set and the pair law.
 Here $s(v)$ is the best attainable rate of C, page one.
-By M, Section 3.1, $f$ is continuous including at the two
+By M, Section~3.1, $f$ is continuous including at the two
 axes. Its proof uses independence between sites and absolute
 exponential integrability. Write $U_t$ for the centered free
 value at time $t$ from zero and use $W_t,S_t$ as in M,
-Sections 4--5.
+Sections~4--5.
 
 \subsection{Disjoint occurrence}
 
-\proved All uses in M, Sections 4--5, of the product bound
+\proved All uses in M, Sections~4--5, of the product bound
 for disjoint witnesses on the directed lattice hold with no
 association within a pair. Treat one pair as one independent
 coordinate. The events in question are Borel tests on finitely
@@ -30,13 +30,14 @@ many pairs. Code the two values as a single real by mapping
 each value bijectively and continuously to $(0,1)$ and
 interleaving binary digits, using expansions with infinitely
 many zeros. The coding map and inverse on its Borel image
-are Borel. Each witness is still a witness. Apply
-\citet[Theorem 6, (21)]{AGH} to any fixed number of events.
+are Borel. Extend the inverse outside the image by a fixed pair
+and test the original events on these decoded values. Each witness is still a witness. Apply
+\citet[Theorem~6, (21)]{AGH} to any fixed number of events.
 This includes the decreasing tests of the proof with bands
 of prefix scores. When a joint test has extra compatibility
 requirements we may forget them before using the product
-bound. In particular M, Propositions \texttt{charged},
-\texttt{tailslow} and \texttt{costwidth}, hold with their
+bound. In particular M, Propositions~4.3,
+4.5 and 5.1, hold with their
 original constants allowed to depend on the new pair law.
 We need only the product of the individual probabilities
 when applying disjoint occurrence in those arguments.
@@ -60,7 +61,7 @@ Use the $L$ rows of payments of the indicated convention.
 \begin{proof}
 The contact set in the velocity coordinate is compact.
 The best rate is concave on the interior, or identically
-infinite, by C, Theorem \texttt{kshape}. Thus we may choose
+infinite, by C, Theorem~13. Thus we may choose
 $V$ with $s\ge f+12\delta$ on a neighborhood of $V$.
 At each velocity there is a fixed integer length and a
 pattern on the finite cone giving score per step at least
@@ -130,9 +131,9 @@ for all large $t$,
 \begin{proof}
 The upper bound and confinement of the optimizer or at least
 $99$ percent of the free path mass with probability at least
-$0.99$ follow from M, Section 6, opening of the proof of
-Proposition \texttt{projection}. Those steps use only the
-estimates of Sections 4--5. Use the moving tube there, of
+$0.99$ follow from M, Section~6, opening of the proof of
+Proposition~6.1. Those steps use only the
+estimates of Sections~4--5. Use the moving tube there, of
 radius $D W_t$ about a contact chord. Fix $R$ and then $L$
 large. Divide time into $q=\lfloor t/L\rfloor$ complete
 intervals, leaving a last interval of length less than $L$.
@@ -156,7 +157,7 @@ $D_i=|G_i/L-f(j_i/L)|$ are independent. For each $\gamma>0$
 their probabilities of exceeding $\gamma$ are at most
 $C_\gamma\exp(-c_\gamma L/\log^4(2+L))+
 C L^2\exp(-c\log^2(2+L))$ by the clipped concentration and
-mean approximation of M, Section 3.1. For $z\ge C_1$,
+mean approximation of M, Section~3.1. For $z\ge C_1$,
 $\PP(D_i>z)\le C\exp(-c L z)$ by the exponential moment
 along a fixed path, counting $2^L$ paths and allowing
 $L\log2$ for the entropy. Consequently
@@ -167,7 +168,7 @@ exponential of the maximum by a sum gives
 \[
              \E\max_{\rm lists}\sum_i D_i\le o_L(1)\,q .
 \]
-The free value has mean $-o(t)$ uniformly by M, Section 4.
+The free value has mean $-o(t)$ uniformly by M, Section~4.
 In logarithmic sums the entropy of the list of cuts including
 the final point is at most $(q+1)\log(L+1)$. The expected
 supremum of the absolute final short score, including its

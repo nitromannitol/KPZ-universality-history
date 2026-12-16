@@ -2,7 +2,7 @@
 \section{A conditional comparison for competing prefixes}\label{pcompete}
 
 This section replaces the association argument of M,
-Sections 18--21. All notation for the matrices, scores, offsets
+Sections~18--21. All notation for the matrices, scores, offsets
 and integration is that of those sections. We work on the fine
 mesh of M, including when a matrix entry is a logarithmic sum.
 Between matrices use maxima. This choice allows the same proof
@@ -45,7 +45,7 @@ integrated error.
 
 \subsection{The two probabilities}
 
-Use $E_J(l,u),F_J(l,u)$ from M, Section 18.2, for $J=A,B$.
+Use $E_J(l,u),F_J(l,u)$ from M, Section~18.2, for $J=A,B$.
 Probabilities $\PP_i$ are conditional on the exterior of the
 coarse slab. Write
 \begin{align*}
@@ -64,8 +64,8 @@ Its negative part and its excess over $a+b$ are
 
 \begin{lemma}\label{psigned}
 \proved Assuming the motion, localization and redraw estimates
-of M, Corollary \texttt{meshang}, in the ranges of M,
-Section 21, the sum of the terms in \eqref{pexcess} has
+of M, Corollary~17.3, in the ranges of M,
+Section~21, the sum of the terms in \eqref{pexcess} has
 expected integral over $\mathcal D_L$ at most
 $C(\xi L^2+G\tau_*)$, with $\xi$ decreasing faster than
 every power of $n$.
@@ -73,7 +73,7 @@ every power of $n$.
 
 \begin{proof}
 \step{The exterior rectangle}
-Use the exterior estimates of M, Section 21. Along with $M_J^0$
+Use the exterior estimates of M, Section~21. Along with $M_J^0$
 choose an exterior approximation for each unrestricted free
 continuation $H_i(x)$ at a possible slab entrance, by its
 conditional median. These hold simultaneously within $g=G/40$
@@ -118,7 +118,7 @@ and lag discrepancies in the rectangle, two exterior errors,
 the shift error and $\tau_*$. Its duration to the exit is at
 least $b_{\rm time}$, the minimum coarse length, called $b$
 in M. Thus by the free estimate at $d$ in M, Corollary
-\texttt{meshang}, it has bounded chord velocity in $d$ units,
+17.3, it has bounded chord velocity in $d$ units,
 since $G/S_d+\Lambda=o(b_{\rm time}/d)$. Use the fixed-end
 estimate at $d$ with zero slack on this prefix.
 
@@ -143,7 +143,7 @@ earlier the prefix segment has moving displacement
 $O(n^\sigma W_d)$ and absolute score $O(n^\sigma S_d)$.
 To reach any indicated station instead one still has bounded
 velocity in $d$ units. The lower chord and matrix comparison
-estimates used in M, Section 21, give score at least
+estimates used in M, Section~21, give score at least
 $-C n^\sigma S_d$ simultaneously. This costs less than
 $\tau_*/2=n^{2\sigma}S_d/2$ for large $n$. All these uses
 are of simultaneous estimates on the original array. The
@@ -168,9 +168,9 @@ rectangle is $40g$. This proves the bound.
 
 \begin{proposition}\label{psplit}
 \proved Under the same estimates, the response and transfer
-bounds of M, Sections 18--21, hold with no association within
+bounds of M, Sections~18--21, hold with no association within
 the pairs. Use the following replacement of the weight of M,
-Section 18.2. Define for $0\le z\le1$
+Section~18.2. Define for $0\le z\le1$
 \[
    \alpha_-(z)=1-\min\{1,(d')^-/\max(z,a)\},
    \qquad
@@ -186,7 +186,7 @@ Set a ratio with denominator zero to zero. Use the weight
 The conditional expectation at zero is
 $a-\min(a,(d')^-)+\min(b,(d')^+)$, the projection of $a+d'$
 onto $[0,a+b]$. The two errors are covered by
-Lemma~\ref{psigned}. At $z>0$ the integrated absolute change
+Lemma~\ref{psigned}. At $z>0$ the expected absolute change
 in the weight under $\PP_i$ is at most $z$ at each lag and
 level. Indeed at most one coefficient changes, and then only
 on an event of probability at most $z$.
@@ -194,20 +194,19 @@ on an event of probability at most $z$.
 Both coefficients lie in $[0,1]$. With the original assignment
 to the first losing label and translation of the continuation
 for the second label, all pathwise upper bounds of M, Lemma
-\texttt{pathmass}, therefore hold. In discarding levels more
+18.2, therefore hold. In discarding levels more
 than $G$ below the maximum the first event is impossible on
 the exterior success event. The second term has conditional
 mean at most $(d')^+\le\PP_i(E_A^c\cap E_B^c)$, which is at
 most $\zeta$ below $M^0-2g$. This argument applies separately
 to the two offset conventions. The proof of M, Proposition
-\texttt{comparison}, now uses the same upper bounds, including
+19.3, now uses the same upper bounds, including
 the error from changing $z$ inside the retained region. Finally
 for $z>0$ both coefficients are $C/z$-Lipschitz functions of
 $a,b,d'$, by truncating the numerators at the denominators.
 Each argument is a fixed polynomial of probabilities of
 Boolean combinations of the entrance and exit tests. Thus
-the integrated indicator comparison in M, Lemma on comparing
-candidates in Section 20, gives its same bound for the new
+the integrated indicator comparison in M, Lemma~20.1, gives its same bound for the new
 weights. Neither the stricter lag nor the selection of the
 first witnessing cell has been changed.
 \end{proof}

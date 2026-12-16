@@ -2,14 +2,14 @@
 \section{Counting locations by replacing one region}\label{pcount}
 
 Work with the directed matrices and conventions of M, Sections
-24--26. For this section we need the estimates there, the high
-crossing at retained times in the corollary labelled \texttt{regular}
-and the estimate \texttt{meshnear}. As in M the score of a
+23--25. For this section we need the estimates there, the high
+crossing at retained times in the corollary labelled 11.2
+and the estimate (17.3). As in M the score of a
 sequence of stations on the cuts is the sum of the entries of
 the step matrices. A meeting means distance at most $3R_0+10$
 at a cut. With no meeting, the regions of data of two sequences
 are disjoint, by the bound $R_0+2$ about each entrance. Use
-\citet[Theorem 6]{AGH} on the independent pairs whenever we
+\citet[Theorem~6]{AGH} on the independent pairs whenever we
 test disjoint occurrence.
 
 We allow a fixed interval in the moving coordinate and require
@@ -17,7 +17,7 @@ each step used by a competitor to stay and read data within it.
 It may also be the whole line. The offers at the two
 ends are separate functions, allowing $-\infty$ as a value.
 When requiring connections we include the spatial restriction.
-Use the definitions of $a,z,Q_z,E_z(C_0)$ in M, Section 26,
+Use the definitions of $a,z,Q_z,E_z(C_0)$ in M, Section~25,
 with $Q_z$ and one additional $W_r$ on either side contained
 in the permitted interval. We use $G_z$ for a test on the
 inputs of $Q_z$.
@@ -31,7 +31,7 @@ take $\PP(G_z)\ge1-\epsilon$ and obtain
        \qquad j=1,2 .
 \]
 The time margins, multiplicity and uniformity are as in M,
-Proposition \texttt{countmeet}. This includes taking the two
+Proposition~25.1. This includes taking the two
 problems equal.
 \end{proposition}
 
@@ -59,31 +59,31 @@ $h<1/2$.
 The tests use only the steps of the band within $Q_z$.
 
 Indeed take an earlier retained size $l$, with $J=r/l$ as
-large as necessary within fixed bounds, by M, \texttt{between}.
+large as necessary within fixed bounds, by M, (24.1).
 Use a further halving of the retention parameter and reduce
 the fixed lower exponent in the scale margins of M if needed.
-For the estimates of M, Proposition \texttt{compact}, at $l$
+For the estimates of M, Proposition~24.1, at $l$
 use centers on a grid of spacings $l,W_l$, rounded to stations,
 covering this band enlarged to time $[-1,1]$ and space
 $[-2,2]$ in the original units. Apply the proposition on
 fixed windows, say of radius ten, with $Z=(C\log J)^C$.
-There are $O(J^2)$ centers by M, \texttt{ratios}. By M,
-\texttt{singlefreq}, the probability of any failure is as
+There are $O(J^2)$ centers by M, (5.5). By M,
+(23.12), the probability of any failure is as
 small as desired. We may extend by independent data to make
 these estimates. Write $P=(C'\log J)^{C'}$ for an upper bound
 on the constants. For a duration at most $l$, from a given
-state in the range, item 3 of \texttt{compact} gives a
+state in the range, item 3 of 24.1 gives a
 connection of score at least $-P S_l$ with other end within
 $P W_l$, in either orientation. To bound the whole spatial
 range of this connection, apply item 2 on an enlarged window
 of size $P+10$ at the same center, on the same passing event.
 This costs another fixed power of $P$. All such bounds are
 less than $W_r/4$ in space and $S_r$ in score for large $J$
-by M, \texttt{pastpower}. There is room for the data regions
-by M, \texttt{thin}. This proves the first assertion when
+by M, (11.3). There is room for the data regions
+by M, (25.1). This proves the first assertion when
 $h\le1/J$. For the second join consecutive durations $l$
 at the same moving position up to rounding, using item 1
-and then item 2 of \texttt{compact} on each, and the preceding
+and then item 2 of 24.1 on each, and the preceding
 free connection for any final partial duration. The sum of
 the losses is at most a fixed multiple of $(1+J)P^C S_r$.
 Taking the bound over the fixed allowed range of $J$ gives
@@ -96,7 +96,7 @@ for their probability estimates.
 Keep $M_0=200C_0$, the two regions $N_0,N_1$ of radii
 $W_r,3W_r$, the earlier scale $s$, the integer $k$, the
 function $F$ and the choices $B,B_1,D,\theta,b$ of the
-proof of M, Proposition \texttt{countmeet}. Thus $h=ks/r$,
+proof of M, Proposition~25.1. Thus $h=ks/r$,
 $H=b k S_s$, $H_* S_r=B_1 k S_s$ and
 \[
  F=F(b)\ge e^{-C_B k},\qquad
@@ -104,9 +104,9 @@ $H=b k S_s$, $H_* S_r=B_1 k S_s$ and
      \theta k S_s>M_0 S_r,\qquad H>2 M_0 S_r .
 \]
 Those choices use the single high crossing and the estimate
-\texttt{bandupper} of M, valid here by concatenation,
+(25.3) of M, valid here by concatenation,
 independence on time intervals and the estimate
-\texttt{diamcharge}. In particular the probability of any
+(25.2). In particular the probability of any
 piece within $N_1$ scoring strictly above $H$ is at most
 $C F+e^{-3 C_B k}$. Indeed a piece of diameter less than
 $W_r/2$ is covered by a fixed number of translates of the
@@ -121,7 +121,7 @@ in the band by an independent draw conditional on the event
 defining $F$. This event uses only the replaced data. The
 density of the output is its indicator divided by $F$, also
 given all inputs outside $Q_z$. The three conclusions of
-M, \texttt{countmeet}, in the step forcing a high piece, hold
+M, 25.1, in the step forcing a high piece, hold
 with arbitrarily high probability for that output. More
 precisely a piece within $N_0$ scores strictly above $H$.
 The bounds $H_* S_r$ on scores and $-8 H_* S_r$ for pieces
@@ -268,9 +268,9 @@ by the density bound, the bounded count and the first
 moment estimate. This completes the proof.
 \end{proof}
 
-In particular M, Corollary \texttt{detect}, holds verbatim.
+In particular M, Corollary~25.2, holds verbatim.
 Its independent refresh uses the simultaneous original and
-refreshed bounds of Proposition \texttt{compact}. The only
+refreshed bounds of Proposition~24.1. The only
 input from the preceding change of law is the first moment.
-The second moment will be used in M, Section 32.
+The second moment will be used in M, Section~32.
 
