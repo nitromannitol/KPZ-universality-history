@@ -105,8 +105,8 @@ Lemma~3.1, starting at $s_0\asymp h^{1/2}$ up to
 a sufficiently small fixed multiple of $l$.
 Indeed $s_0=o(l)$. At scale $s$ use spatial
 spacing $\lfloor w(s)\rfloor$ and time spacing $s$,
-rounded to integers. The following parameters replace
-those of N, with $s=l$ on the middle link:
+rounded to integers. Replace the parameters of N by the following,
+setting $s=l$ on the middle link.
 \[
  N_s=L(t/s)^{1/3},\qquad
  E_s=c' e_k(s/l)^{.01},\qquad
@@ -156,9 +156,9 @@ at error $E_s/10$ holds except with probability
 $C e^{-c N_s^{\delta/2}}$. For confinement use
 prefixes at $\pm L a(t)$ and suffixes at zero,
 with the clipped upper bound at this same height,
-increasing the constant. The linear penalty at
-displacement $D' Lw(t)$ dominates all costs:
-$J_s^2 S_s\le C L^2 h$, including rounding.
+increasing the constant. As $J_s^2 S_s\le C L^2 h$ including rounding,
+the linear penalty at displacement $D' Lw(t)$
+dominates all costs for $D'$ large.
 Here the tested height is $o(s)$ uniformly at large
 $s$ and $M$, by the subquadratic exponent in
 $V(s,J_s)$ and $J_s a(s)\le c$ for fixed $c$.

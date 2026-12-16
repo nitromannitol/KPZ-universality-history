@@ -231,3 +231,82 @@ the claimed formula.
 \end{proof}
 
 
+
+\begin{theorem}\label{bslow}
+\proved Under \eqref{bq} with $\E X^5<\infty$
+and $V$ unbounded put $D_*=m^2+2(q^+-q^-)$. Then
+$D_*>0$ and
+\[
+ \lambda(n)=n^{2/3}\psi(v+n^{-1/3}),\qquad
+ H(n)=\left(\frac{D_*^2}{4\lambda(n)}\right)^{1/3},
+                    \qquad A(n)=2H(n)^2/D_*
+\]
+are eventually bounded above and away from
+zero and slowly varying. We have \eqref{bland}
+with $c=-m$ and $H(n),A(n)$ in place of the
+two constants.
+\end{theorem}
+\begin{proof}
+Use F, proof of Theorem~8.1 with the following
+checks. For the two groups of any fixed finite
+sizes apply its Lemma~3.1 with the common floor
+for remote durations in $[T,2T]$ and set
+\[
+              \Psi(x)=s^2\E(x/s-\sqrt h\,Z)^+,\quad
+              g=\Psi',\quad s=n^{1/3},\quad h>0
+\]
+with $Z$ standard normal. The estimates on both
+outside integrals hold by Proposition~\ref{bvalues}.
+At fixed $s$ first take the remote-terminal limit
+there. Shortening by one row and shifting the
+terminal by one costs vanishing total variation
+in this average, including for the comparison
+of stationary laws, since the floor is unchanged.
+Next take $s\to\infty$ with group separation
+at least $\delta s^2$ and diameter at most
+$D s^2$. Apply Theorem~\ref{bexchange} at the
+bounded test $g'$ after rescaling by a fixed
+constant depending on $h$. The error tends
+to zero uniformly, by taking arbitrarily large
+terminals on any violating sequence. This gives
+M, (66.5) with coefficient $D_*/2$ as in F.
+Only second moments at fixed separation and
+stationarity enter the Taylor estimate.
+
+The summation and identification in M, Section~66
+now give the stationary Brownian row of rate
+$D_*$, initially allowing zero. It satisfies
+the prediction identity there. Together with
+Proposition~\ref{bvalues} this gives all
+hypotheses of \citet[Theorem 1.1]{IP} for the
+original field. Thus $D_*>0$, and every sequence
+has a subsequence giving a landscape in fixed
+positive units $H_*,A_*=2H_*^2/D_*$. These
+arguments after the row limit use no floors.
+For identifying the units use the replaced
+means of Lemma~\ref{bbasic}. Their uniform
+integrability after rescaling and the vanishing
+replacement probability give the same convergence
+at a fixed displacement and duration as in F.
+The extra upper error $O(d^{-3/2})$ at length
+$d$ is negligible. Thus along this subsequence
+\[
+       n^{2/3}\psi(v+x n^{-1/3})\longrightarrow
+                         (H_*/A_*^2)x^2
+\]
+locally uniformly in $x$ by the last step of
+F, Theorem~8.1. The assertion follows by taking
+$x=1$ and $x$ tending to $b^{-1/3}$ for each
+$b>0$, and using subsequences.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{bmain}]
+The derivative condition gives \eqref{bq} and
+$\lambda(n)\to-f''(v)/2$. Apply
+Theorem~\ref{bslow} and Remark~\ref{bnec}
+in the unbounded case. The bounded gain case
+follows from L, Theorem~1, with the identification
+of units in F, Section~8.
+\end{proof}
+
+

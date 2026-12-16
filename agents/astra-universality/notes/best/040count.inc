@@ -103,7 +103,9 @@ at failure take $\lambda_{i+1}=\lambda_i+2$.
 This subscripted $\lambda_i$ denotes the exponent
 of the spatial allowance and has no relation to the
 price $\lambda$. Use success automatically if
-$L_i a_i>c_0$. At a level with $\lambda_i<\beta_i$
+$L_i a_i>c_0$, since bounded speed alone then
+gives the next fit when $c_0 R^{\rho/2}>10$.
+At a level with $\lambda_i<\beta_i$
 record a boundary comparison whenever within $t_i$
 of an outer time. Otherwise record an ordinary
 comparison when all tests pass with no large
@@ -125,9 +127,9 @@ The chords on both sides have length at least
 $.3t_i$, using the $.9t_i$ or $.4t_i$ cuts.
 At a boundary no exceptional layer is allowed,
 and the comparison on the whole chord with
-\eqref{bdown} works even with an initial free move:
-the old upper estimate starts after this move
-and the unrestricted lower link starts at the
+\eqref{bdown} works even with an initial free move
+because the upper estimate starts after this move
+and the ordinary lower link starts at the
 prescribed start. The changed displacement costs
 only a bounded price term. Thus the upper estimate
 at the supporting slope and the lower estimate on

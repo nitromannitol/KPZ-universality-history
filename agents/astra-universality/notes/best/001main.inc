@@ -6,11 +6,13 @@ $\eta_i$ at departure, or throughout at arrival.
 Let $G$ be the maximum of the path sums or the log
 of the sum of their exponentials. Write $f(v)$ for
 the limiting score per step at speed $v$ and $s(v)$
-for the corresponding rate for the essential supremum.
+for the rate of the essential supremum. Both rates
+use paths from $(0,0)$ to $(\lfloor nv\rfloor,n)$,
+with convergence in probability for the former.
 Use a hat for an independent copy.
 
 \begin{principal}\label{bmain}
-\conditional Draft under verification.
+\proved
 Put
 \[
        X=\max\big\{|\max(\eta_0,\eta_1)|,\,
@@ -31,20 +33,22 @@ landscape and we use multilinear interpolation. Necessarily
 \]
 \end{principal}
 
-This is the single-strip size of C \citep{C} up to
-an additive constant, at either temperature. The two
+Up to a bounded error this is the single-strip size
+in \citet{C} at either temperature. The two best
+moves at the ends of the displacement-one step
+share $\eta_1$ and use independent sites for
+their other two coordinates. The two
 moves can have arbitrary dependence. For example take
 $\eta_0$ to have unbounded upper support and a finite
 fifth moment, and take $\eta_1=-Y$ for any $Y\ge0$,
-even with infinite mean. Only the upper tail of the
-first entry and its cost when negative need be tested
-in this example.
+even with infinite mean. In this example $X\le
+\max(|\eta_0|,|\hat\eta_0|)$.
 
 Our proof uses tightness and identification. In comparing
 two offers we may have to change which move a path takes.
-The unused move can have arbitrarily large loss. We show
-that two large payments in the same small region are
-needed to obstruct the change away from the ends. A
+The unused move can have arbitrarily large loss. Outside an error of arbitrarily high polynomial
+order, a failure away from the ends requires two
+large values on disjoint sites in the same region. A
 second path can also obstruct the comparison at a remote
 location. The proof counts the possible times by changing
 the data near that path while keeping the two offers.

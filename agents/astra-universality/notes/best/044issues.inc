@@ -125,8 +125,9 @@ For the successive dyadic enlargements use the
 initial test at allowance $L\ge C(1+\sqrt{r/h_0})$
 up to the speed bound. Any specified position
 farther away with the required score forces
-failure of this test at a comparable allowance:
-use the largest excursion on the witnessing paths,
+failure of this test at some comparable or
+larger allowance by considering the largest
+excursion on the witnessing paths,
 as in the initial test of M, Section~53.1.
 One may sum the discarded masses over all larger
 allowances since the discard exponent is $c L^2 h_0$

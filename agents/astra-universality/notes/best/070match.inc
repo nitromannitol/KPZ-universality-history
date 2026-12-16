@@ -111,8 +111,11 @@ The last $\ell$ prefix layers leading to $x$
 and first $\ell$ suffix layers from $x+e$ use
 disjoint rows. On at least one side all relevant
 values of \eqref{bthree} are at most $h^{.9}$.
-Here include all reachable cones out to that
-distance with three spare columns. For either
+For each side include all its paid layers up
+to that distance and all stations on them
+within physical distance $2\ell$ of $x$,
+with three spare columns. The union still fits
+the $5\ell$ test. For either
 such side and any length
 $h^{.94}\le d\le\ell$ we have the two chord
 bounds of Section~\ref{bswitch} on its subarcs,
@@ -125,15 +128,10 @@ Indeed use the local proof there on the scale $d$,
 with $h^{.9}<d^{.998}$ in place of $b_r$. The
 tests are local by using the failure of a chord
 estimate on rows with the indicated bounds
-in the reachable cone. For the lower bound the
-short trials from each end and the middle
-crossings stay within this cone for the chords
-from the inner end, allowing a fixed margin
-at the outer cut. Equivalently require the same
-bound on all stations within moving or physical
-distance $2\ell$ of $x$ on each side, including
-the unused portion of these rows. Their union
-still fits the $5\ell$ test. A union over all
+in the indicated window. For the lower bound
+the short trials from each end and the middle
+crossings fit inside this window for the chords
+from the inner end, also after shifting it by one. A union over all
 lengths and stations costs only a polynomial
 factor on a rapid error.
 

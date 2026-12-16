@@ -35,6 +35,9 @@ inside each passing region $E$. Indeed the radii
 are nonincreasing starting with $D_0 M w_p/R^2$
 and $t_{p+1}\le R^{-2}t_p$. This permits interior
 probability estimates with arbitrary exterior data.
+At an ordinary comparison the successful decrease
+gives $\lambda_{p+1}=0$. At a boundary comparison
+we still have $\lambda_{p+1}\le3.35$ even on failure.
 For the first count the sum of the exterior probabilities
 is bounded as just proved. We address the second
 count below. The remaining steps have no comparisons.

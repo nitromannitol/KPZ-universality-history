@@ -156,6 +156,9 @@ Companion manuscript, \texttt{results/necessity.tex}, 2026.
 \bibitem[Planar growth project(2026l)]{Fifth}
 Planar growth project. \emph{Directed growth at the fifth moment}.
 Companion manuscript, \texttt{results/fifth.tex}, 2026.
+\bibitem[Planar growth project(2026m)]{Best}
+Planar growth project. \emph{A moment condition on the best incoming and outgoing moves}.
+Companion manuscript, \texttt{results/best.tex}, 2026.
 \bibitem[Wang project(2026)]{Wang}
 G.~Wang project, written by GPT-6.3 Astra.
 \emph{Gaussian approximation by a matrix of exchanges and a heat flow on reversible chains}.

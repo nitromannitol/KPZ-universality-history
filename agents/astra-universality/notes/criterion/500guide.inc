@@ -2,11 +2,13 @@
 \clearpage
 \section{Which local rules pass?}\label{sec:guide}
 
-In the table M denotes \citet{M}, A denotes \citet{Apps},
-D denotes \citet{BD} and S denotes \citet{SP}. UAll denotes \citet[Theorem \texttt{tails:allfive}]{UAll}. Letters in the
-last column give the status of the \emph{landscape} conclusion.
-P means proved here or in a companion, C conditional on an unverified
-draft, O open. No P entry denotes independent verification.
+\begingroup\small
+Use M for \citet{M}, A for \citet{Apps}, B for \citet{Best},
+D for \citet{BD}, S for \citet{SP} and UAll for
+\citet[Theorem \texttt{tails:allfive}]{UAll}.
+For the landscape conclusion, P means proved here or in a companion,
+C conditional on an unverified draft, O open. No P entry denotes
+independent verification.
 Use velocities in generating coordinates. Write $T(B)$ for
 $u^5\PP(B>u)\to0$ and $E_r$ for $\PP(\eta>u)=O(u^{-r})$,
 using the larger reward for a pair.
@@ -18,9 +20,8 @@ nothing if $p<p_c$, $\{1/2\}$ if $p=p_c$ and $[1-\beta_p,\beta_p]$
 if $p>p_c$. For sums a common reward need only be nonconstant.
 
 \medskip
-\begingroup\small
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.24}
+\renewcommand{\arraystretch}{1.15}
 \newcommand{\cell}[1]{\raggedright\arraybackslash #1}
 \noindent
 \begin{tabular}{@{}p{.212\linewidth}p{.247\linewidth}p{.269\linewidth}p{.210\linewidth}@{}}
@@ -50,7 +51,11 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 \cell{Pairs, independent by site}
 &\cell{$E_6$, $T(D)$ in \eqref{pairtail}}
 &\cell{Theorem~\ref{thm:allpairs}, arbitrary dependence}
-&\cell{P, Corollary~\ref{assoc}. See also \citet{Fifth} below}\\
+&\cell{P, Corollary~\ref{assoc}}\\
+\cell{Same}
+&\cell{\textup{(T)} on the two best moves}
+&\cell{Same and $0<-f''(v)<\infty$}
+&\cell{P, B 1. Removing curvature O}\\
 \cell{All twelve solvable pairs}
 &\cell{Exponential both sides}
 &\cell{Section~\ref{sec:twelve}, two tables}
@@ -278,8 +283,8 @@ dimension at most $1/(r-4)$. That proof cuts a path on
 both sides of an exceptionally large payment, then uses
 a fixed starting point to make simultaneous changes in the
 price profile on many scales.
-With $\E\max_i|\eta_i|^5<\infty$, any dependence and
-the strict gap, \citet[Theorem 1]{Fifth} proves the
+With \textup{(T)}, any dependence and
+the strict gap, \citet[Theorem 1]{Best} proves the
 field limit in fixed units exactly at $0<-f''(v)<\infty$.
 The proof compares the changes of two passage times
 when each of two neighboring stations receives a
@@ -288,6 +293,15 @@ different price. Both integrals in the formula of
 A separate estimate at the other end of a long path
 allows the argument to work without assuming symmetry
 of the joint law under time reversal.
+In the extension to the two best moves, an unused
+payment can have infinite mean loss. The price integral
+is estimated by changing the station on one side of
+the payment. A failure requires two large values nearby
+away from the ends, except on an event smaller than
+every inverse power of the testing length. The argument
+counts possible rows of such a failure together with
+an interaction between the two starts anywhere on
+that row \citep[Sections 2--5]{Best}.
 
 \subsection{Comparison with project proofs}\label{sec:credit}
 

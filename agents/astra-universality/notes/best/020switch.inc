@@ -137,7 +137,7 @@ no conditional assertion given the selected representatives.
 Descend through the indicated $r$ in decreasing order.
 At each $r$ use cuts at time distance $r$ about $t$,
 trimming to the experiment. If the single exceptional
-row in the square has time distance at least $.8r$,
+row in the square has time distance at least $.68r$,
 use $.6r$ instead. When inside the cuts, retain the
 actual step of the path on this row, including its
 two endpoints, and remove this step from consideration

@@ -170,8 +170,8 @@ data with probability $o(1)$ for fixed $L$ by
 $t'w'\le C h_p^5$. With the cap, read the fresh
 layers in order and stop the first time the
 running maximum $A$ exceeds $20 B'$. The probability
-of stopping is at most $.1$. The overshoot
-is at most $(C_2+3)B'$: split at the preceding
+of stopping is at most $.1$. To bound the overshoot
+by $(C_2+3)B'$, split at the preceding
 paid visit, if any, use the old upper bound on
 the connecting piece which sees no modified
 payment, and add the new payment, counting
@@ -228,8 +228,8 @@ conclusion for some one of the two starts and
 a normalized second family of score at least
 $-C_L h_p$ somewhere in the time window of this
 grid element. The window can be taken of length
-$2\tau t'$. Its probability sum is bounded:
-in a fresh sample the expected number of the
+$2\tau t'$. To bound the probability sum observe that in
+a fresh sample the expected number of the
 possible time windows is bounded by the cell
 count of Proposition~\ref{bpair} at $p$, allowing
 a fixed multiple of $h_p$. Each cell meets a

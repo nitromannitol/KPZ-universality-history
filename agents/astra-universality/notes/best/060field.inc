@@ -26,11 +26,12 @@ use the upper estimate with floor verified in
 Proposition~\ref{bpair}. For the negative side
 use the replaced moment up to $C_* d$ in uncentered
 units at length $d$. Above that use Q, (3.2)
-and a union over $O(T^2)$ ends, giving
+and a union over $O(T^2)$ pairs of ends, giving
 $C T^2(x^{-5}+e^{-cT})$ at loss $x$, up to the
 deterministic $O(T^2)$ cutoff. This is sufficient
-for the $5/2$ moment. A union over at most $C T^2$
-\emph{pairs} of ends was used here.
+for the $5/2$ moment. Indeed the integrated power error in that
+range is $O(T^{-1/2})$, and the exponential
+one is negligible even up to the cutoff.
 
 Use F, Lemma~3.1 at $g(x)=x$ and
 Proposition~\ref{barea}. The signed difference
@@ -134,9 +135,8 @@ to one by the weak fifth tail. This gives M,
 Lemma~59.2 with its upper limiting bounds of
 every fixed power in the spatial allowance,
 both on the original data and with a floor as
-above. Keep the half-open convention throughout:
-for departure payments \emph{no} estimate on
-changing which end pays is required. Apply M,
+above. The half-open convention keeps all payments
+at departure throughout the argument. Apply M,
 Proposition~59.3 and its field argument as in
 F, Proposition~4.1. In particular the original
 field is tight in the indicated units and

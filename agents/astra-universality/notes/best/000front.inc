@@ -56,7 +56,6 @@
 \newcommand{\proved}{{\normalfont\scshape Proved.}\ }
 \setcounter{tocdepth}{1}
 \allowdisplaybreaks[1]
-\newcommand{\conditional}{{\normalfont\scshape Conditional.}\ }
 \newcommand{\A}{\mathcal A}
 \newcommand{\B}{\mathcal B}
 \newcommand{\C}{\mathcal C}

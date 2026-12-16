@@ -160,7 +160,7 @@ pairs were needed. There is bounded multiplicity
 in this transfer since a station can change by at
 most one. Consequently $Z<Z^0-l/8$ requires a
 total ordinary probability at least $1/2$ on
-the three kinds of exceptions: fresh failures,
+the union of fresh failures,
 failures in Lemma~\ref{bswitchlemma}, or stations
 of probability below $e^{-l}$. This holds for all
 sufficiently large $l$ by summing the transferred

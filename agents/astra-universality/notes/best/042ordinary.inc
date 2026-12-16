@@ -54,8 +54,8 @@ successful at $M_0$, by Markov and the allowance
 rule. The $D_4 w_j$ terminal displacement is
 absorbed in the fit calculation for $M_0$ large.
 The proof of M, Lemma~53.5 now applies with the
-drop obtained above: at each such interior step
-the disjointness test requires the two cut anchors
+drop obtained above. We use the two cut anchors
+in its disjointness test at each such interior step
 at time distances $.2t_k$ on the two sides of
 this new center. The loss tolerance $D_5 h_j$
 is absorbed by $M_0^2 h_k$. The expected count
@@ -134,8 +134,8 @@ number of sites in $E$ and number of positions
 counted for it are now bounded in terms of the
 fixed parameters. Delete comparisons with any
 original individual reward there outside $[-B,B]$.
-The expected cost tends to zero as $B\to\infty$:
-sum the product of the necessary exterior probability
+To see that the expected cost tends to zero as
+$B\to\infty$, sum the product of the necessary exterior probability
 and this interior probability, using the radius
 weights. Likewise require bounded new payments in
 the force event, at cost less than half its positive

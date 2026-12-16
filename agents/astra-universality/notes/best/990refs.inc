@@ -25,11 +25,6 @@ revision \texttt{9122641}, 2026.
 N. \emph{The fifth moment forced by a landscape limit}.
 Companion manuscript, \texttt{results/necessity.tex},
 revision \texttt{9dab304}, 2026.
-\bibitem[Yang's group(2026)]{Y}
-Z.~Yang's group. \emph{Planar last-passage percolation with
-general weights}. Research draft,
-\texttt{work/zongrui/General LPP update Dec 15 2pm.tex},
-revision \texttt{f2a85e7}.
 \bibitem[Planar growth project(2026h)]{F}
 F. \emph{Directed growth at the fifth moment}.
 Companion manuscript, \texttt{results/fifth.tex},

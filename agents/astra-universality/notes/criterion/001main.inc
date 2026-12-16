@@ -64,8 +64,8 @@ Then $Y_n\tod\DL$ for $b=f(v)$ and suitable $c,A,H$.
 \noindent
 Theorem~\ref{thm:walks} defeats any countable list of finite-valued
 tests of finite patches. For forward products Theorem~1 remains
-open. We cover useful first passage, deposition, Poisson action
-and i.i.d.\ pairs at either temperature, the last with gain tail
-$O(u^{-6})$ or absolute fifth moments and $0<-f''(v)<\infty$.
-No independent check is claimed.
+open. We cover useful first passage, deposition and Poisson
+action. For real i.i.d.\ edge pairs at either temperature,
+under (N,T) the conclusion is equivalent to $0<-f''(v)<\infty$
+\citep[Theorem 1]{Best}. No independent check is claimed.
 \clearpage
