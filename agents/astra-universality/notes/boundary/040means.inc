@@ -124,16 +124,9 @@ use any one optimizer for the whole list.
 For $Z=e^{\alpha V}$ use
 $\operatorname{Ent}(Z)=\E[Z\log Z]-\E Z\log\E Z$.
 It is bounded by the sum of expected conditional
-entropies integrating one layer at a time. For
-completeness, split off one coordinate by the
-conditional entropy identity and proceed by induction
-on the entropy of the conditional mean. Averaging
-one coordinate cannot increase the expected entropy
-in another, by joint convexity of
-$(u,v)\mapsto u\log(u/v)-u+v$, applied to $Z$ and
-its mean in that other coordinate. Joint convexity
-follows from convexity of $r\log r$ by weighting by
-$v$. This proves the asserted inequality. Jensen on
+entropies integrating one layer at a time by
+\citet[Section 3.1, Lemma 1 and the deduction before
+it]{BBLM} with $\phi(u)=u\log u$. Jensen on
 the logarithm of the conditional mean and symmetry
 bound the $i$th term by
 \[

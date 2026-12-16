@@ -1,0 +1,2246 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,tikz,microtype,array}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nf}[2]{\tfrac{#1}{#2}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\DL}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\pin}{\mathsf p}
+\newcommand{\law}{\mathrel{\overset{\rm law}{=}}}
+\newcommand{\tod}{\xrightarrow{\ \mathrm{law}\ }}
+\newcommand{\pto}{\xrightarrow{\ \mathrm{prob.}\ }}
+\newcommand{\bl}{d_{\mathrm{BL}}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\os}{O(h^\infty)}
+\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
+\newcommand{\proved}{{\normalfont\scshape Proved.}\ }
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\dual}{\mathrm{ind}}
+\renewcommand{\thetheorem}{\ifnum\value{section}>0 \thesection.\fi\arabic{theorem}}
+\newtheorem{principal}[theorem]{Theorem}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\begin{document}
+
+
+\title[Three scores and tightness]{Three scores and tightness\\ for convergence to the directed landscape}
+\date{}
+\maketitle
+
+\noindent
+Let $G$ be a planar random score. Fix a velocity $v$ and
+affine centering $b,c$. Put $p_n(x,s)=(nvs+n^{2/3}x,ns)$ and
+\[
+ Y_n(x,s;y,t)=\frac{G(p_n(x,s),p_n(y,t))-nb(t-s)
+                                -c n^{2/3}(y-x)}{n^{1/3}}
+             \qquad(s<t)
+\]
+with continuous interpolation. Use the three scores
+$Z_n(i)=Y_n(0,0;i,1)$, $i=-1,0,1$. Consider the following
+conditions.
+\begin{description}
+\item[(S)] The limiting fields are stationary planar path maxima.
+\item[(I)] Disjoint time intervals are independent in the limit.
+Paths staying in a strip use independent local inputs.
+\item[(N)] For every $M>0$,
+$\displaystyle\liminf_n\PP\{Z_n(0)>M+\max(0,Z_n(-1),Z_n(1))\}>0$.
+\item[(T)] The fields $Y_n$ are tight locally uniformly on $s<t$.
+\end{description}
+
+\begin{principal}\label{main}
+Under \textup{(S,I)}, conditions \textup{(N,T)} are necessary
+and sufficient for
+\[
+ H_n^{-1} Y_n(A_n x,s; A_n y,t)\tod \DL(x,s;y,t)
+              \quad\text{in } C_{\rm loc}(\{s<t\}),
+\]
+where $\DL$ is the directed landscape and the two units
+$A_n,H_n$ are slowly varying, bounded above and away from zero.
+
+Constant units suffice if and only if, in addition, the two
+numbers below converge, using an independent copy $\widetilde Z_n$,
+\[
+ d_n(i)=\E\frac{(Z_n(i)^+-\widetilde Z_n(i)^+)^2}
+                   {1+(Z_n(i)^+-\widetilde Z_n(i)^+)^2},
+                     \qquad i=0,1 .
+\]
+\end{principal}
+
+\noindent
+Section~\ref{setup} makes \textup{(S,I)} precise.
+For products of i.i.d.\ stationary inverse Monge kernels with
+local independent inputs, only \textup{(N,T)} and the desired
+normalizations need checking. Both maxima and logarithms of
+partition functions work. The limiting formulation also
+allows returns.
+
+\medskip\noindent
+This is the analogue of the tightness and identification proof
+of the central limit theorem. The two resampling measurements
+fix the units. We derive the quadratic loss, the tail estimates
+and a Gaussian law for the spatial increments. No prediction
+of the shape away from the given direction enters the tests.
+A fifth moment on individual local data alone fails with
+unrestricted returns \citep[Theorems 2--4]{C}.
+
+\medskip\noindent
+\textbf{Status.} Author's proof using companion manuscripts.
+No independent verification is claimed.
+\clearpage
+
+
+\section{The limiting fields}\label{setup}
+
+\noindent\proved All results and proof steps are claims of
+proof by the author with the indicated dependencies.
+We give the new arguments, in particular the geometric
+estimates needed to use the exchange proof of
+\citet{T}. We abbreviate that paper T and use M, P, C
+and B for \citet{M}, \citet{P}, \citet{C} and \citet{B}.
+We distinguish condition \textup{(T)} by parentheses.
+
+Let $\mathfrak K$ be the family of all subsequential weak
+limits of the fields in the stated topology, regarded as
+laws. We also use $K$ for a random field with one of
+these laws. Write $p=(x,s)$, $p'=(y,t)$, and $K(p,p')$
+or $K(x,s;y,t)$ for its values. Use units
+\[
+ S_l=l^{1/3},\qquad W_l=l^{2/3},\qquad u_l=W_l/l,\qquad
+ K^{[l]}(x,s;y,t)=S_l^{-1}K(W_l x,ls;W_l y,lt) .
+\]
+We use that $\mathfrak K$ is closed under all these
+rescalings. On page one, at fixed $l>0$ replace $n$
+by $\lfloor ln\rfloor$. It is the same field at the
+corresponding change of units. Allow rounding and
+interpolation with discrepancies tending to zero locally
+uniformly in probability for this comparison. When
+using just a family, we assume compactness of
+$\mathfrak K$ in law and closure under rescaling.
+Tightness on page one gives compactness of the
+family of limits.
+
+\step{(S)}
+Each $K$ is stationary under common space and time
+translations. Almost surely it is superadditive
+through all intermediate points and
+\begin{equation}\label{order}
+  K(x,s;y,t)+K(x',s;y',t)\ge
+  K(x,s;y',t)+K(x',s;y,t)
+                  \qquad(x\le x',\ y\le y').
+\end{equation}
+For each fixed pair of endpoints and $s<a<t$, almost
+surely
+\begin{equation}\label{comp}
+   K(p,p')=\sup_{z\in\R}\{K(p;z,a)+K(z,a;p')\}.
+\end{equation}
+We use a semicolon also to separate an abbreviated endpoint.
+
+\step{(I)}
+Kernels on finite lists of intervals of disjoint interiors
+are independent. We require T, Section 1, spatial locality
+in the following form. At fixed $s<t$, on any grid $q\Z$,
+$q>0$, take $R>0$ and a finite list of position pairs
+with $|y-x|<R$. For every $\eps>0$ couple $K$ to
+scores $L(x,y)$ computed by a common rule from
+$y-x$ and i.i.d.\ column marks within $2R$ of $x$
+in coordinates relative to $x$. The columns can be on
+any grid of spacing dividing $q$ and marks can be
+uniform random variables. Except with probability $\eps$,
+simultaneously on the list,
+\begin{equation}\label{strip}
+    L(x,y)-\eps\le K(p,p')\le
+       \max\{L(x,y),E_R(x,y)\}+\eps,
+\quad
+ E_R(x,y)=\sup_{\substack{s<a<t\\z=x\pm R}}
+        \{K(p;z,a)+K(z,a;p')\}.
+\end{equation}
+Missing entries in $L$ have value $-\infty$. We may
+couple separately on disjoint intervals. Indeed the
+restrictions to their entire interiors and faces are
+independent by \eqref{comp} and continuity, first on
+finite lists, as in T, Section 1. Use regular conditional
+laws given these restrictions.
+
+\step{(N)}
+In a family require
+\begin{equation}\label{peak}
+ \inf_{K\in\mathfrak K}\PP\{Z(0)>M+\max(0,Z(-1),Z(1))\}>0
+                  \qquad(M>0)
+\end{equation}
+where $Z(x)=K(0,0;x,1)$. Under tightness this is
+equivalent to \textup{(N)} by the open and closed
+set inequalities with a change of threshold by one.
+It gives T, (1.6), namely
+\begin{equation}\label{pos}
+           \inf_K\PP\{K(0,0;0,1)>c_0\}>c_0
+\end{equation}
+for some $c_0>0$.
+
+\begin{theorem}\label{id}
+Each member of any such family has the law of
+$H\DL(x/A,s;y/A,t)$ for some $H,A>0$.
+\end{theorem}
+
+Constants in the proof of this theorem are uniform over
+the family. The argument has two parts. First, we recover
+the score estimates needed at every scale. Secondly we
+check their use in T, Sections 4--7, where exchanging
+the data around path meetings determines a stationary
+profile. The difficulty is that our first estimates
+only sandwich the loss between two quadratic functions.
+At long durations we have a convex rate function, for
+which we know neither differentiability nor strict
+convexity except at the origin in the sense of quadratic
+upper and lower bounds there.
+
+
+\section{Very short paths}\label{short}
+
+\begin{lemma}\label{jump}
+On each bounded space-time box the supremum of $K$ over
+pairs with $s<t$ is bounded in probability. For every
+$D,\delta>0$,
+\begin{equation}\label{fast}
+ \lim_{\gamma\downarrow0}\ \sup_K
+ \PP\{\exists\,p,p'\text{ in the box}:\,
+ 0<t-s\le\gamma,\ |y-x|\ge\delta,\ K(p,p')\ge-D\}=0.
+\end{equation}
+These assertions hold before establishing composition,
+order or spatial locality, provided time independence
+holds for restrictions to whole intervals.
+\end{lemma}
+
+\begin{proof}
+For the first assertion extend to a point one unit
+beyond each time face. With the positions and times
+in the indicated box the extensions are bounded below
+in probability by compactness on positive gaps.
+Thus the proof with two stops in T, Lemma 2.1, applies.
+More explicitly take finitely many pairs, select the
+first terminal time of an exceedance, and extend from
+that end with conditional probability at least $1/2$
+of losing at most a constant $C$. For the resulting
+exceedance to the common final point use the latest
+start and extend from the earlier point in the same
+way. Thus the original probability at threshold $u$
+is at most four times the probability of exceeding
+$u-2C$ on the one fixed connection. Increase the
+tests to a countable dense set.
+
+For \eqref{fast} use finite lists again. Take the
+\emph{latest initial time} of a qualifying pair,
+using a deterministic tie rule. Given this choice,
+$(x,s;y,t)$, look back from $(x,s)$ by a duration
+$l=|y-x|^{3/2}$ to $a=(x,s-l)$. By time independence,
+stationarity, rescaling and \eqref{peak},
+\[
+       K(a;x,s)>K(a;y,s)+D+1
+\]
+has conditional probability at least $c(D,\delta)>0$.
+Indeed $S_l\ge\sqrt\delta$, the two tested positions
+are zero and $\pm1$ in these units, and the selection
+uses only times from $s$ onward. Split over the
+finitely many possible selections. By superadditivity
+on this event $K(a;y,t)>K(a;y,s)+1$. Both arguments
+belong to a fixed compact set of positive gaps.
+The probability of an oscillation of one there on
+time differences at most $\gamma$ tends to zero
+uniformly by tightness. Divide by $c(D,\delta)$.
+Use dense tests with $\delta/2$, $2\gamma$ and $D+1$
+to include every pair by continuity.
+\end{proof}
+
+In particular, by using units $l=R^{3/2}$,
+\begin{equation}\label{far}
+ \lim_{R\to\infty}\sup_K\PP\{K(0,0;\pm R,t)\ge-\sqrt R\}=0
+\end{equation}
+uniformly for $t$ bounded above and positive. Optimal
+continuous paths now exist, with the simultaneous
+properties of T, Lemma 2.2. In the proof there use
+\eqref{far} at the two long horizontal displacements
+after extension, in place of the bound
+$-cR^2+O_{\PP}(1)$. Tending to minus infinity in
+probability suffices. The subtractions on translated
+compact sets are tight, and Lemma~\ref{jump} gives
+the same almost sure moduli for maximizing lists.
+Thus one has attainment and equality of the score
+on every partition, jointly on all pairs, including
+continuity of the cumulative score.
+
+\begin{remark}
+\proved The part of \eqref{peak} used in this lemma
+is only that $Z(0)-Z(1)$ and $Z(0)-Z(-1)$ have
+unbounded upper support separately in each law.
+Uniform probabilities at each threshold follow by
+compactness and lower semicontinuity. Thus one can
+replace \eqref{peak} throughout the sufficiency proof
+by this support condition and \eqref{pos}.
+\end{remark}
+
+
+\section{Upper and lower costs}\label{rough}
+
+\begin{proposition}\label{roughquad}
+There are $c,C>0$ for which the following estimates
+hold at $u\ge1$, uniformly over all $i,j\in\Z$. Take
+$x\in[i,i+1],y\in[j,j+1]$, $0\le s<t\le1$. Then
+\begin{align}
+ \PP\big\{\sup\big(K(p,p')+c(y-x)^2\big)>u\big\}
+                      &\le C e^{-c u^{3/2}},\label{up}\\
+ \PP\big\{\inf_{t-s\ge1/4}\big(K(p,p')+C(y-x)^2\big)<-u\big\}
+                      &\le C e^{-c u^{3/2}}.\label{lo}
+\end{align}
+For every $\delta\in(0,1)$ the same holds with $\delta$
+in place of $1/4$ and constants depending on $\delta$.
+\end{proposition}
+
+\begin{proof}
+\step{Unit size}
+For any fixed velocity bound $D$ we may use the proofs
+of T, Lemmas 3.1 and 3.2, in the frames of velocities
+$|w|\le D$ over one unit of time. Here make just the
+coordinate change $x\mapsto x+ws$ at time $s$, with
+no change in score. The upper bound in probability on
+bounded boxes and the exclusion of quick moves there
+hold uniformly by Lemma~\ref{jump}. Compactness gives
+the lower bound in probability on the full score to a
+specified bounded endpoint. At each smaller duration
+$h\le1$ in its own units the moving velocity is
+$h^{1/3}w$, still bounded. Time independence, path
+existence and continuity hold after the shear. For
+the spatial approximation use \eqref{strip} in the
+original coordinates and take the step short enough
+that the moving center shifts less than one tenth
+of the width, exactly as in T. These are all the
+inputs of those two lemmas, so
+\begin{equation}\label{firsttail}
+      \sup_{|w|\le D}\PP\{|K(0,0;w,1)|>u\}\le C_D e^{-c_D u}.
+\end{equation}
+In particular no estimate on unbounded velocities
+was used for the lower bound.
+
+We also need, for arbitrary $i,j$,
+\begin{equation}\label{line}
+ \PP\{\sup K(p,p')>u-b|i-j|\}\le C e^{-c u}\qquad (u\ge0)
+\end{equation}
+for some $b>0$. Here are details of the modification
+of the upper count in T. Start a maximizing path
+anywhere in the first cell. Stop on first reaching
+either boundary, then each time the path moves one
+unit from its last stop. Before that first boundary
+and after the last full step there are at most two
+partial pieces. Each full piece lies within one of
+its starting integer. The number $m$ of full pieces
+satisfies $m\ge |i-j|-2$.
+
+Take $B,\gamma$ as in T, Lemma 3.1, so either a
+piece above $B$ in one such box or a move of one
+unit in duration below $\gamma$ scoring above $-3B$
+has probability at most $2^{-20}$ per specified test.
+Record $\lfloor v/(2B)\rfloor$ high occurrences
+on a piece of positive score $v$ by continuity of
+the accumulated score. On a full short move of
+score above $-3B$ and no such records, count one
+quick move. With $k$ records the score divided by
+$B$ is at most $-3m+4+5/\gamma+7k$ by the same
+summation as there. The number of lists for specified
+$m,k$ is at most $C\,2^{2m+2k}$, allowing the first
+boundary choice and two partial pieces. The product
+bound $2^{-20 k}$ for each list follows by the
+dyadic witnesses of T, Lemma 3.1, using
+\citet[Theorem 6, (21)]{AGH}. With $b=B/2$, summing
+over $7k\ge u/B+(5/2)m-C_\gamma$ proves \eqref{line}.
+
+\step{Many time intervals}
+For $V=K(0,0;x,1)$ take $m$ equal intervals and
+spatial cells of width $m^{-2/3}$. For the maximum
+over cell pairs $i,j$ on one interval the exponential
+moment of the score in its own units at a small fixed
+positive parameter $\theta$ is at most $C e^{-c|i-j|}$
+by \eqref{line}. Multiply over intervals by independence
+and sum the intermediate cells by composition,
+retaining half the penalty for the total displacement.
+This gives
+\[
+ \PP\{V>u-\epsilon x^2\}
+ \le C\exp\{C m-c m^{2/3}|x|
+                      -\theta m^{1/3}(u-\epsilon x^2)\}.
+\]
+Write $R=|x|+\sqrt u$ and take $m=\lceil a^3 R^3\rceil$
+with fixed $a>0$ small. For $aR\ge1$ the two negative
+terms dominate $c' a^2 R^3$, using $|x|\ge R/2$ or
+$\sqrt u\ge R/2$. Choose $a$ first and then $\epsilon$
+small, giving an upper bound $C e^{-c' R^3}$ with a
+new constant, also for bounded $R$.
+
+For the lower tail take $m=\lceil |x|^3+a^3 u^{3/2}\rceil$.
+Use the $m$ equally spaced chords. Each scaled displacement
+has magnitude at most one. By \eqref{firsttail} we have
+\[
+ \PP\{V<-u-C_1 x^2\}
+ \le\exp\{C m-\theta m^{1/3}(u+C_1 x^2)\}.
+\]
+Taking $a$ small and $C_1$ large gives the desired
+exponent, since $m^{2/3}\le 1+x^2+a^2u$.
+
+\step{Passing to cells}
+In bounded boxes and at durations bounded below the
+simultaneous lower estimate follows by the dyadic
+connections in T, proof of Proposition 3.3. Each link
+at spacing $h$ moves at most $h$ in duration $h$ or
+$2h$, so both the additional deterministic losses
+$C h$ and the allowances $C u h^{1/3}(1+|\log h|)^2$
+are summable. To obtain \eqref{lo} between distant
+cells use these same links at each end separately.
+Leave a middle chord of duration at least $\delta/2$
+on a fixed mesh, moving at most $|y-x|+C$.
+There are boundedly many choices relative to the two
+cells for the middle chord. For \eqref{up} extend
+to times $-1,2$ at the cell centers. The two subtractions
+have the simultaneous lower estimate in bounded
+translated boxes. Apply the one-point upper bound at
+duration three and decrease $c$.
+\end{proof}
+
+
+\begin{lemma}\label{need}
+Suppose \eqref{up}--\eqref{lo}, \eqref{pos} and
+\textup{(S,I)} hold on a family closed under rescaling.
+Then \eqref{peak} holds.
+\end{lemma}
+
+\begin{proof}
+Use the final interval $[1-h,1]$ at small $h$.
+With probability at least $1/2$, uniformly in $h<1/2$,
+all scores from the origin to the initial face of this
+interval are at most $B$ and the one to position zero
+is at least $-B$. Use \eqref{up} with half of the
+quadratic cost for summation over terminal cells, and
+\eqref{lo}. Fix such a $B>1$.
+
+Write $K_h(x,y)$ for the last interval kernel.
+For $M>0$ the event
+\[
+       K_h(0,0)>M+2B+5
+\]
+has probability at least $p_h=\exp(-C_{M,B}/\sqrt h)$.
+Indeed divide into $m=\lceil A_{M,B}/\sqrt h\rceil$
+equal parts and require an increase $c_0 S_{h/m}$
+at position zero in each. Choose $A_{M,B}$ so
+$c_0 A_{M,B}^{2/3}>M+2B+5$, and use \eqref{pos}.
+
+We show this event with the threshold decreased by one
+can be accompanied by
+\[
+                 \sup_x K_h(x,\pm1)\le 2
+\]
+for both signs, with probability at least $p_h/4$
+for small fixed $h$. Choose $R=1/8$ and a fixed
+$\delta\in(0,R/10)$ sufficiently small below. By
+\eqref{up}, except with probability $C_\delta e^{-c_\delta/h^2}$,
+the two suprema outside $|x-(\pm1)|<\delta$ are
+at most zero. Indeed in $h$ units the distance is
+at least $\delta/W_h$ and we sum over unit cells.
+The unrestricted suprema are at most one with
+probability tending to one, by the same bound at
+threshold $1/S_h$.
+
+Apply \eqref{strip} at width $R$ to the central
+entry and finite grids of the two remaining ranges.
+Except with probability $C e^{-c/h^2}$ all exit sums
+are strictly below the corresponding full scores by
+at least one, uniformly over the grids. For the exit
+use \eqref{up} in $h$ units on the two pieces, each
+of displacement at least $R-\delta$ in original
+position. Use \eqref{lo} for the full step, taking
+$C\delta^2$ small compared to $c R^2$ in those bounds.
+Thus one has a margin of order $R^2/h$ in original
+height. Only polynomially many cells in $1/h$ are used.
+The approximants for the two ranges are independent
+of the central one since the input regions are disjoint.
+Choose tolerance below $\min(1/4,p_h/100)$.
+The probability for the central approximant with threshold
+decreased by $1/2$ is at least $9p_h/10$, and for
+the two outer maxima of approximants with threshold
+$3/2$ it is at least $3/4$ for small $h$. Multiply
+and return to the full entries, subtracting the errors
+just bounded. Pass to increasing finite grids with
+dense union by continuity and include the outer ranges.
+This proves the claimed joint estimate.
+
+Intersect with the independent event for the earlier
+interval and use \eqref{comp}. This gives \eqref{peak}
+with probability at least $p_h/8$.
+\end{proof}
+
+
+\section{A convex cost for long intervals}\label{cost}
+
+For $t>0$ write $m_t(x)=\E K(0,0;x,t)$. Order and
+stationarity imply that $m_t$ is concave. Indeed
+\eqref{order} in expectation gives the midpoint
+inequality, and \eqref{up}--\eqref{lo} give continuity
+by dominated convergence on compact sets. They give
+also
+\begin{equation}\label{mrough}
+ -C x^2/t-C S_t\le m_t(x)\le -c x^2/t+C S_t .
+\end{equation}
+In particular for $t\ge1$ on $|x|\le D t$ the
+Lipschitz constant is bounded by $C_D$, by the two
+outer secants to $\pm(D+1)t$. Put
+\[
+          F(v)=-\lim_{t\to\infty} m_t(vt)/t
+              =\inf_{t>0}(-m_t(vt)/t).
+\]
+The equality follows by superadditivity. Use any
+fixed block length and one remaining part of length
+below it, whose mean is bounded below by \eqref{mrough}.
+Consequently $F$ is convex and
+\begin{equation}\label{Fbound}
+        c v^2\le F(v)\le C v^2 .
+\end{equation}
+For $K^{[l]}$ the corresponding function is
+$F_l(v)=l^{2/3}F(l^{-1/3}v)$. Thus \eqref{Fbound}
+holds in all units with the same constants.
+Each supporting slope has magnitude at most $C'|v|$
+by the secants at $0,2v$, or the derivative zero
+at $v=0$.
+
+\subsection{Concentration around the mean}
+
+\begin{lemma}\label{entropy}
+For some fixed $\eta,\theta>0$ independent of $D$,
+for $t,z\ge1$ and $|x|\le D t$,
+\[
+ \PP\{|K(0,0;x,t)-m_t(x)|>z t^{1-2\eta}\}
+          \le C_D \exp\{-c_D (z t^\eta)^\theta\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use $k=\lfloor t\rfloor$ independent layers of
+duration $t/k$. Write $K_i(a,b)$ for these kernels.
+At a level $L\ge1$ clip each entry to
+\[
+        [-C(b-a)^2-L,\ -c(b-a)^2+L] .
+\]
+Choose $0<c<C$ by Proposition~\ref{roughquad}.
+Use all positions in $[-B t\sqrt L,B t\sqrt L]$
+on the intermediate faces, with fixed large $B=B_D$.
+The maximum $V$ for the clipped layers is attained
+and bounded by $C_D L t$ in magnitude by comparison
+with the straight chord. The maximum is measurable
+by continuity.
+
+We have
+\begin{equation}\label{clip}
+ \PP\{V\ne K(0,0;x,t)\}\le C_D(tL)^{C'}e^{-c L^{3/2}} .
+\end{equation}
+Indeed the clips can be imposed simultaneously in
+the box by \eqref{up}--\eqref{lo} with a polynomial
+number of unit cell pairs. The full score is at least
+$-C_D Lt$ up to the indicated error, by
+\eqref{lo} in $t$ units. In the same units a path
+via $|y|>B t\sqrt L$ has one piece of displacement
+at least $B t^{1/3}\sqrt L$. Apply \eqref{up}
+to both pieces, reserving half the cost for summation
+over the possible cells of $y$. Take $B$ sufficiently
+large to exclude all such cuts. This proves \eqref{clip}
+by composition.
+
+\step{The largest step}
+Use any optimizer of the clipped problem. For step
+increments $d_i$ and each interval $I$ of consecutive
+indices let $Q(I)=\sum_{i\in I}d_i^2$. Substitution
+of the straight chord is allowed on every $I$ since
+the spatial interval is convex. Thus, deterministically,
+\begin{equation}\label{reverse}
+ Q(I)\le C_1\left(L|I|+
+                \frac{(\sum_{i\in I}d_i)^2}{|I|}\right),
+\end{equation}
+where $C_1$ is independent of $D$. For $J\subset I$
+with $|J|\le a |I|$, Cauchy--Schwarz on $J$ and
+its complement bounds the second term in parentheses
+by $2a Q(I)+2(Q(I)-Q(J))$. Choose
+$a\in(0,1/(8C_1))$. This gives
+\[
+           Q(J)\le \rho Q(I)+C_2 L|I|,
+                   \qquad 0<\rho<1.
+\]
+Decrease $a$ if needed so $a<\rho$. Starting at
+the full interval with $Q\le C_D L t$, follow
+any chosen step through nested intervals of lengths
+$\lfloor a|I|\rfloor$ down to bounded length.
+While $|I|\ge2/a$ the ratio is in $[a/2,a]$.
+Summing the geometric estimates gives, for some
+$\delta\in(0,1)$ independent of $D$,
+\begin{equation}\label{largest}
+          \max_i d_i^2\le C_D L t^{1-\delta}.
+\end{equation}
+For example use
+$\delta=\min(1/2,\log(1/\rho)/\log(2/a))$.
+
+\step{Entropy}
+Use the replacement calculation in M, Section 2.
+We include the details because the influence bound
+now depends on the optimizer. For an independent
+replacement of layer $i$ let $V_i'$ be the new optimum.
+By the original path the decrease is bounded by
+$C(L+d_i^2)$. Thus for every input and every list
+of replacements
+\[
+     \max_i (V-V_i')^+\le C_D L t^{1-\delta},
+ \qquad
+     \sum_i ((V-V_i')^+)^2\le C_D L^2 t^{2-\delta}
+\]
+by \eqref{reverse} and \eqref{largest}. These bounds
+use any one optimizer for the whole list.
+
+For $Z=e^{\alpha V}$ use
+$\operatorname{Ent}(Z)=\E[Z\log Z]-\E Z\log\E Z$.
+It is bounded by the sum of expected conditional
+entropies integrating one layer at a time by
+\citet[Section 3.1, Lemma 1 and the deduction before
+it]{BBLM} with $\phi(u)=u\log u$. Jensen on
+the logarithm of the conditional mean and symmetry
+bound the $i$th term by
+\[
+       \E[(Z-e^{\alpha V_i'})\alpha(V-V_i')
+                            \ind_{\{V>V_i'\}}].
+\]
+For $|\alpha|\le c_D/(Lt^{1-\delta})$ use the mean
+value theorem, then the sum of squares. This gives
+$\operatorname{Ent}(Z)\le C_D\alpha^2 L^2 t^{2-\delta}\E Z$.
+Divide by $\alpha^2\E Z$ and integrate the derivative
+of $\alpha^{-1}\log\E Z$ from zero, using either sign.
+Exponential Markov then gives
+\[
+ \PP\{|V-\E V|>s\}
+ \le 2\exp\left\{-c_D\min\left(
+   \frac{s^2}{L^2 t^{2-\delta}},\,\frac{s}{L t^{1-\delta}}\right)\right\}.
+\]
+
+Take $L=z^{1/4}t^{\delta/8}$ and $\eta=\delta/32$.
+Use \eqref{clip}, Cauchy--Schwarz, the deterministic
+bound on $V$ and the $O_D(t)$ second norm of the
+full score by Proposition~\ref{roughquad}. The mean
+error is below $z t^{1-2\eta}/2$ for $zt$ large.
+Apply the last inequality at this same half threshold.
+The two exponents are bounded below by positive
+multiples of $z^{3/4}t^{\delta/2}$, and
+$L^{3/2}=z^{3/8}t^{3\delta/16}$. These prove the
+claim, enlarging constants for bounded $zt$.
+\end{proof}
+
+
+\subsection{Comparison with the limiting cost}
+
+\begin{proposition}\label{rate}
+For $D\ge1$, $t\ge1$, $|x|\le Dt$,
+\[
+       -C_D t^{1-2\eta}\le m_t(x)+tF(x/t)\le0 .
+\]
+In a prescribed box of length and width at most $D T$
+for $T\ge1$ and for $z\ge1$, the following estimates
+hold simultaneously except with probability
+$C_D\exp(-c_D(zT^\eta)^\theta)$, decreasing $\theta>0$
+if needed. Use $j$ for the duration in $[T/2,T]$,
+$w$ for displacement and $R'$ for score. Then
+\begin{align}
+       |R'+j F(w/j)| &\le C_D z T^{1-2\eta}
+                  && (|w|\le Dj),\label{meanbox}\\
+       R'&\le -p w+j F^*(p)+C_D z T^{1-2\eta}
+                  && (|p|\le D).\label{linebox}
+\end{align}
+In \eqref{linebox} the spatial restriction on one
+of the two ends may be dropped.
+Here $F^*(p)=\sup_v(pv-F(v))$.
+\end{proposition}
+
+\begin{proof}
+\step{Doubling with an allowance for extension}
+For $t\ge4$, $|v|\le D$, put $h=t-1$.
+Use the midpoint at time $h$ on an optimal path to
+$(2hv,2h)$. This midpoint $y$ lies in $[-C_Dt,C_Dt]$
+except with probability $C e^{-c t}$, by
+\eqref{up}--\eqref{lo} as in \eqref{clip}.
+Round $y$ to a nearest integer $a$. Extend the first
+piece forward by duration one and the second backward
+by duration one to position $a$. The subtracted
+connections are bounded below by $-t^{1-2\eta}$
+simultaneously off a stretched exponentially small
+exception in $t$, by \eqref{lo} with a union over
+the integers. For the extended chords apply
+Lemma~\ref{entropy} to all these $a$. Thus, up to
+the same type of error, the score to $(2hv,2h)$ is
+at most
+\[
+       \max_a \{m_t(a)+m_t(2hv-a)\}+4t^{1-2\eta}
+          \le 2m_t(tv)+C_D t^{1-2\eta},
+\]
+by concavity and the uniform slope bound on $m_t$.
+Taking expectations costs at most a constant on the
+exception by the second moment estimate.
+Iterate this inequality with $t_{i+1}=2(t_i-1)$ and
+$t_0=t$, so $t_i=2+2^i(t-2)$. Divide at step $i$ by
+$2^{i+1}$ and sum to get
+\[
+                 -(t-2)F(v)\le m_t(tv)+C_D t^{1-2\eta}.
+\]
+This proves the mean bound, since $F\ge0$ and
+bounded durations are covered by \eqref{mrough}.
+
+\step{The box}
+For $T$ large use unit grids in both variables.
+Move the two endpoints outward for an upper bound
+and inward for a lower bound as in T, Proposition 3.3,
+by between one and two time units and at most one
+space unit. All connections cost at most
+$C z T^{1-2\eta}$ by \eqref{lo}, with a polynomial
+number of boxes. At bounded velocities the change of
+$jF(w/j)$ costs at most $C_D$ by the slope bounds.
+Use the mean bound and Lemma~\ref{entropy} on the
+polynomial list of grid chords, absorbing polynomials
+into the indicated error. At bounded $T$ use
+\eqref{up}--\eqref{lo} directly. This proves
+\eqref{meanbox}. For \eqref{linebox} apply
+\eqref{meanbox} on an enlarged box for all
+$|w|\le C_D T$, then use $F(v)\ge pv-F^*(p)$.
+For larger $|w|$ use \eqref{up} in units of a fixed
+large multiple of $T$, reserving part of the
+quadratic cost for summation over the remote cells.
+The remaining negative term absorbs $D|w|$
+since $C_D$ can be arbitrarily large and $F^*\ge0$.
+\end{proof}
+
+\subsection{A fixed relative tolerance}
+
+The next improvement is needed to obtain polynomial
+probabilities when forcing a crossing. All estimates
+remain uniform over the family of laws.
+
+\begin{proposition}\label{relative}
+In \eqref{meanbox} and \eqref{linebox} one may use
+the error $\epsilon T$ for any fixed $\epsilon>0$
+with failure probability at most
+$C_{D,\epsilon}\exp(-c_{D,\epsilon}T)$.
+\end{proposition}
+
+\begin{proof}
+It suffices to get the point estimate at duration
+$t$ and displacement $vt$, $|v|\le D$, with error
+$\epsilon t$. The extension proof of
+Proposition~\ref{rate} then applies with reduced
+tolerance. The short links have exponent $3/2$
+and the far velocity upper has failure probability
+at most $C e^{-c T}$ after summation.
+
+Take $0<\epsilon<1$. Divide a sufficiently long
+interval into $m$ equal parts of length
+$l\in[L,2L]$, with $L$ large fixed. For the lower
+bound concatenate $m$ chords with common velocity
+$v$. By Proposition~\ref{rate} their means are at
+least $-l(F(v)+\epsilon/4)$. The scores divided
+by $l$ have uniformly bounded exponential moments
+of their absolute values at a fixed parameter, by
+Proposition~\ref{roughquad}. Thus the sum falls
+below $-t(F(v)+\epsilon)$ with probability at most
+$C_\epsilon e^{-c_\epsilon m}$. Indeed for a centered
+variable with such a bound use
+$e^x\le1+x+x^2 e^{|x|}$ at a small fixed parameter.
+
+For an upper bound take cells now of width
+$\alpha l$ with fixed $\alpha\in(0,1)$.
+For the transition supremum $U_b$ over one part
+from cell zero to cell $b$, set
+\[
+  D_b(p)=\frac{U_b}l+p\alpha b-F^*(p),\qquad
+                       |p|\le C_D
+\]
+where $C_D$ includes the supporting slopes at all
+$|v|\le D$. We claim that for some $\tau>0$
+\begin{equation}\label{tiltmoment}
+         \sum_{b\in\Z}\E e^{\tau D_b(p)}
+                     \le e^{\tau\epsilon/2}
+\end{equation}
+uniformly in these slopes.
+
+
+To prove this, \eqref{up} in $l$ units, using
+$O((1+l^{1/3})^2)$ cell pairs, gives
+\[
+      D_b(p)\le C'_D-c'(\alpha b)^2+Y_b,
+ \qquad \PP\{Y_b>u\}\le C e^{-c u^{3/2}}\quad(u\ge1)
+\]
+for nonnegative $Y_b$ tending to zero in probability
+uniformly as $L\to\infty$. In fact the union costs
+a polynomial in $l$ against $e^{-c l u^{3/2}}$
+at fixed $u>0$. Hence for $\alpha|b|>B_D$ the
+summands are bounded by
+$2 e^{-\tau c'(\alpha b)^2/2}$ for every fixed
+$\tau\ge1$ once $L$ is large depending on $\tau$.
+For the remaining $b$, \eqref{linebox} gives
+$D_b(p)\le\epsilon/8+C_D\alpha$ with probability
+tending to one, uniformly, by the possible motion
+within the cells. Choose $\alpha$ so $C_D\alpha\le
+\epsilon/8$. Use uniform integrability from the
+displayed bound at this fixed $\tau$ to bound
+the remaining summands by $2e^{\tau\epsilon/4}$.
+Take $\tau$ large compared with the logarithm of
+the finite count divided by $\epsilon$, then $L$
+large. This proves \eqref{tiltmoment}.
+
+For the full chord choose a support $p$ at $v$.
+Sum the products of these bounds over cell lists
+starting at zero, using independence in time.
+The main terms $p\alpha b$ telescope with total
+error bounded by $C_D\alpha$ since the final
+cell contains $vt$. By composition,
+\[
+       \E\exp\{\tau(K(0,0;vt,t)+tF(v))/l\}
+           \le e^{\tau C_D\alpha+\tau m\epsilon/2}.
+\]
+Exponential Markov proves the upper estimate,
+and bounded $t$ are covered by enlarging constants.
+\end{proof}
+
+
+\section{Control of velocity without derivatives}\label{motion}
+
+This section replaces T, (4.2)--(4.3), and the
+differentiability argument in M, Lemma 16.1.
+We use two comparisons. For paths whose overall
+displacement is typical of their duration we get a sharp
+probability bound, also with slack. At general bounded
+velocity we allow losses by powers of logarithms.
+
+\subsection{A comparison on nested intervals}
+
+By an arc of a path of slack $\psi\ge0$ we mean
+a subinterval of a continuous path with additive
+scores on pieces, each score no larger than $K$
+between its ends, whose whole score is at least
+the full $K$ less $\psi$. Then every arc satisfies
+the same slack bound by substitution. We may work
+with finite lists of cuts by inserting optimal paths
+on each step.
+
+\begin{lemma}\label{shrink}
+There are $J\ge 4$, $\epsilon_0>0$ and $D_0<\infty$
+depending only on \eqref{Fbound} with the following
+property. Let a parent arc of duration $h$ contain
+a child of duration $j$ where
+$J\le h/j\le J^2$. Take $B\ge1$ and units
+$a=j/B^3,W_a,S_a$. Suppose the parent velocity in
+these units has magnitude at most $J^{-1/4}$.
+In the same units require the lower chord bound
+$-l F_a(w/l)$ on the parent and the upper line
+bounds $-p w+l F_a^*(p)$ for $|p|\le D_0$ on
+the child and on the at most two complementary arcs.
+Here $l,w$ denote the respective durations and
+displacements in these units. Allow errors at most
+$\epsilon_0 B^3$ on each bound including slack in
+the lower bound. Then the child velocity has
+magnitude at most one in these units, that is, at
+most $B u_j$ in the original units.
+\end{lemma}
+
+\begin{proof}
+Take a support $p$ at the parent velocity $v$. Then
+$|p|\le C'J^{-1/4}$. Apply that line to the
+complementary pieces. The child's score is at least
+\[
+            -p w+B^3 F_a^*(p)-3\epsilon_0 B^3 .
+\]
+If $|w|\ge B^3$ apply to the child the line of
+slope $q\,\operatorname{sign}(w)$ for a fixed small
+$q>0$. Choose $q$ so $F_a^*(\pm q)\le q/4$ by
+\eqref{Fbound}. Take $J$ large so $|p|\le q/4$.
+The two estimates contradict one another since
+$F_a^*(p)\ge0$ and we can take
+$\epsilon_0<q/16$. Choose $J$ a power of two.
+\end{proof}
+
+\begin{remark}\label{unitschange}
+\proved The cost $l F_a(w/l)$ multiplied by $S_a$
+is independent of the units at given physical velocity
+and duration. The same holds for each line after a
+corresponding change of slope. Indeed a slope $p$
+in these units has physical slope $p u_a$, and
+$F_a^*(p)=a^{2/3} F^*(p u_a)$. Hence a nearest
+dyadic time unit may be used in applying estimates,
+at the cost of enlarging fixed velocity and slope
+ranges and multiplying errors by constants.
+\end{remark}
+
+\subsection{Simultaneous estimates on polynomial ranges}
+
+Here $n$ is a large auxiliary parameter. A rapid error
+means $O_b(n^{-b})$ for every $b>0$. Write $\Lambda$
+for a constant times a fixed power of $\log(2+n)$,
+allowing increases. Take positions and times of
+magnitude at most $n^{10}$, positive durations
+$h$ between $n^{-400}$ and $100n$, and displacements
+$w$. With rapid error
+\begin{equation}\label{global}
+  -C w^2/h-\Lambda S_h\le K(p,p')
+                   \le -c w^2/h+\Lambda S_h .
+\end{equation}
+In units $a\in[n^{-300},100n]$, for any fixed
+bounded velocities we have the two chord estimates of
+\eqref{meanbox} at durations $l=h/a\ge1/32$ in these
+units with error $\Lambda(1+l)^{1-\beta}$,
+$\beta=\eta$ from Lemma~\ref{entropy}. Also for
+\emph{all} durations in the physical range above
+we have the upper line estimates for any fixed
+bounded slopes with that error. These assertions
+follow by Proposition~\ref{roughquad} and
+Proposition~\ref{rate}, using dyadic units and
+duration ranges, translated boxes, and enlarging
+$\Lambda$ for the polynomial counts. For $l\le1$
+the upper line follows also from \eqref{global} by
+absorbing the linear term with half the quadratic
+penalty. We may include any fixed larger polynomial
+ranges by the same reasoning.
+
+For applications to paths with both ends of
+magnitude at most $n^5$, duration in $[1,100n]$
+and slack at most $n^3$, we may assume all positions
+lie within $n^8$ with rapid error, as in T,
+Section 4.1. Indeed the penalty to such a distant
+position is at least $c n^{15}$ by \eqref{up} at
+scale $100n$ with half the penalty for summation,
+while \eqref{global} gives a lower bound of order
+$-C n^{10}$. The same argument from one specified
+end and the trial of no displacement exclude free
+end displacements over $n^3$ for slack at most $n^3$.
+
+\begin{lemma}\label{natural}
+For a path of duration $h$ and slack $0\le\psi\le
+n^3$ within these ranges, suppose its whole
+displacement has magnitude at most
+$\Lambda W_h+C\sqrt{\psi h}$. In particular this
+holds when it is within $\psi$ of optimal with
+one end free. Every arc of duration $j\ge n^{-90}$
+has displacement and absolute score bounded respectively by
+\begin{equation}\label{naturalbound}
+        \Lambda W_j+C'\sqrt{\psi j},
+            \qquad \Lambda S_j+C'\psi,
+\end{equation}
+on the preceding estimates.
+\end{lemma}
+
+\begin{proof}
+For a free end compare with the trial of zero
+displacement using \eqref{global}. Take
+$B_j=L+C_2\sqrt{\psi/S_j}$, with $L$ a sufficiently
+large power of the logarithm times a constant and
+$C_2$ large. Starting with the full arc, propagate
+the velocity bounds $B_j u_j$ from each parent of
+duration $h'$ to a child of duration $j$ with
+$J\le h'/j\le J^2$. In the units of Lemma~\ref{shrink}
+the parent velocity has magnitude at most
+$(j/h')^{1/3}$. Errors from the simultaneous estimates
+are bounded by $C_J\Lambda B_j^{3-3\beta}$, which
+fit by the choice of $L$. The slack is at most
+$B_j^3/C_2^2$ in these units. Thus the induction
+holds. All units used lie in the specified range,
+since $a=j/B_j^3\ge n^{-300}$ for large $n$.
+One can compare down to any requested arc with
+$h/j\ge J$ by successive extensions with duration
+ratios in $[J,J^2]$. For $h/j<J$ use
+\eqref{global} on the parent, the child and the
+remaining pieces to get the bound directly.
+Zero length pieces are omitted. For complementary pieces shorter than $n^{-400}$
+use
+\[
+          K(p,p')\le \Lambda S_{n^{-400}}
+                           -c w^2/n^{-400}
+\]
+by \eqref{up} and the same union. This gives the
+same upper line allowance since $n^{-400}/a\le1$.
+Finally \eqref{global} and slack give the absolute
+score bound.
+\end{proof}
+
+
+\subsection{Prescribed endpoints}
+
+\begin{lemma}\label{fixed}
+Use the simultaneous estimates just given.
+For a duration $h$ and units $a_0$ with
+$1\le h/a_0\le n^{100}$ and
+$n^{-90}\le a_0\le100n$, let a path have slack
+at most $S_{a_0}$ and whole velocity at most
+$D u_{a_0}$ in magnitude. Then on every subarc
+of duration $j\ge a_0$ its velocity has magnitude
+at most $\Lambda u_{a_0}$. The power in $\Lambda$
+depends only on the fixed test parameters and $D$.
+\end{lemma}
+
+\begin{proof}
+Take nested intervals from the whole arc to the
+given one by halving, with at most one ratio below
+two and all ratios in $[1,2]$. The intervals can
+be chosen to have a common left or right endpoint
+at each step when the requested arc is at an end.
+In general the following argument allows two
+complementary pieces.
+
+Start with an amplitude $A\ge1$ fixed above $D$,
+in units $a=a_0/A^3$. The starting velocity is at
+most one in magnitude in these units. We shall
+restart with a fixed multiple of $A$ whenever a
+velocity of magnitude above a certain constant $B$
+is reached. Write $T$ for the current starting
+duration in units $a$. We follow the nested list
+until just before a parent of duration below a
+large fixed power of the logarithm, or up to and
+including the first crossing of $B$, or until
+the desired interval is reached.
+
+\step{The cost of crossing}
+Use a fixed large slope cutoff $P$ and put
+\[
+   f(z)=\sup_{|p|\le P}\big(pz-F_a^*(p)\big).
+\]
+Choose $B>2$ so large, then $P$ large enough, that
+$f=F_a$ on $[-B,B]$ and the following convex
+function $g$ has $g(z)\ge1$ for $|z|\ge B$.
+Set $g=0$ on $[-1,1]$. To the right use $f$
+less its supporting line at $1$, and to the left
+$f$ less its supporting line at $-1$. This works
+by \eqref{Fbound} and the uniform slope bounds at
+$\pm1$. Both $g$ and $f-g$ are convex by their
+one-sided slopes at the joins.
+
+At a parent of duration $l$ before crossing,
+velocity $v$, split off the requested child and
+write $l_i,v_i$ for the durations and velocities
+of all the resulting nonempty pieces, in these
+units. Thus $\sum l_i v_i=lv$ and $\sum l_i=l$.
+Use the lower chord on the parent, which has
+$|v|\le B$, and the upper lines with $|p|\le P$
+on the pieces. In the current units the slack is
+at most $A$, whence
+\[
+ \sum_i l_i g(v_i)-l g(v)
+ \le \sum_i l_i f(v_i)-l f(v)
+ \le C\Lambda l^{1-\beta}+A.
+\]
+The first bound is Jensen for $f-g$. The argument
+for short complementary pieces in Lemma~\ref{natural}
+applies here too. Drop the complementary $g$ terms
+and sum down the list, whose length is $O(\log n)$.
+Since $g$ vanishes at the initial velocity, a
+crossing at duration $T'$ requires
+\begin{equation}\label{reset}
+        T'\le C\Lambda T^{1-\beta}+C A\log(2+n).
+\end{equation}
+In this proof we can take $\beta$ at most $1/4$.
+As $A^3\le T$, the right side is bounded by
+$\Lambda T^{1-\beta}$ with an enlarged $\Lambda$.
+
+\step{Iteration}
+On crossing, if the last parent duration $l$ is
+at least a sufficiently large power of the logarithm,
+the new velocity has magnitude at most a constant
+$B_1>B$. Indeed apply the rough quadratic estimates
+\eqref{global} using the parent lower bound and
+the upper bounds for the child and the rest. The
+child has length at least $l/2$, and
+$A\le l^{1/3}$ since every parent has physical
+duration at least $a_0$. Thus the terms
+$\Lambda l^{1/3}+A$ are at most $l$ after increasing
+the logarithmic threshold. Restart at amplitude
+$B_1 A$ with duration at most
+$B_1^3\Lambda T^{1-\beta}$ by \eqref{reset}.
+
+After $k$ such restarts the logarithm of the current
+duration is at most
+\[
+        (1-\beta)^k\log T_{\rm initial}
+                 +\beta^{-1}\log(B_1^3\Lambda).
+\]
+After $O(1+\log\log n)$ restarts this is
+$O(1+\log\log n)$. Throughout these restarts $A$
+is bounded by a fixed power of the logarithm, so
+all the units used have $a\ge n^{-300}$, as
+promised. If the target has already been reached
+this proves the desired velocity bound. If any
+starting or last parent duration is bounded by a
+power of the logarithm, its velocity was bounded
+by a fixed constant before the last step.
+Use the rough lower bound on that parent and
+the upper bounds on the target and remaining pieces,
+with slack at most $A$. The target duration in the
+same units is at least $A^3\ge1$, so this also gives
+a logarithmic power for its velocity. This proves
+the lemma.
+\end{proof}
+
+In particular, changing an endpoint of any chord
+of duration in $[1,100n]$ and positions of magnitude
+at most $n^5$ by at most $2n^{-100}$ in space
+costs at most $n^{-20}$ with rapid error, uniformly.
+Apply Lemma~\ref{fixed} at $a_0=n^{-90}$.
+The full velocity is at most $3 n^5<u_{a_0}$.
+Replace the initial or final piece of duration
+$a_0$ on an optimal path. Its displacement and
+that of the replacement are bounded by
+$\Lambda W_{a_0}$, and both optimal scores have
+absolute value at most $\Lambda S_{a_0}$ by
+\eqref{global}. Reverse the change to get both
+inequalities.
+
+
+\section{Approximation by local matrices}\label{matrix}
+
+We now check the inputs to the displacement comparison
+of T. In the terminology of M the velocity is zero,
+all sizes are retained, $a_l=u_l=l^{-1/3}$,
+and the cost at each size is $F_l$ of Section~\ref{cost}.
+We use any sufficiently small value, at most $\beta$
+and $1/100$, for the exponent $\eta$ of M.
+In particular M, (11.3), and the growth and ratio
+bounds used in T, Section 6, hold for these powers.
+Use T, Section 4, with integers $n$, station spacing
+$q=n^{-100}$ and a dyadic step duration $d$ with
+$n^{31/32}\le d\le n^{1-1/64}$. For $0<\sigma<10^{-5}$
+set
+\[
+      R_0=n^\sigma W_d,\qquad R_*=R_0/10,\qquad
+                          J_0=n^{\sigma/2}W_d.
+\]
+The symbol $J_0$ denotes the band radius denoted
+by $J$ in T. Allow a final duration in $[d,2d]$.
+
+\begin{proposition}\label{matrixprop}
+With these choices, T, Lemma 4.1 and Remark 4.2,
+hold. In T, Proposition 4.3, items 1 and 3 hold,
+and in item 2 the free estimates, including movement
+and redraw, hold. For a matrix optimizer between
+fixed ends with bounded whole velocity in $d$ units,
+each step has displacement at most $\Lambda W_d$
+and absolute score at most $\Lambda S_d$, with rapid
+error. The comparison in item 1 holds also for
+every fixed power of the logarithm in place of
+the bounded whole velocity in $d$ units.
+\end{proposition}
+
+\begin{proof}
+\step{Construction}
+The construction of T, Lemma 4.1, uses the upper
+estimate for exiting through either side at distance
+$R_*$ and the lower bound in the band of width $J_0$.
+These follow from \eqref{up}--\eqref{lo}. The former
+is at most $-cR_*^2/d$ by the two pieces of the exit,
+and the latter at least
+$-C J_0^2/d-\Lambda S_d$ with rapid error. One may
+use \eqref{up} directly for the partial pieces,
+including when their durations tend to zero.
+The same estimates give T, Remark 4.2, the spatial
+independence bound for separated sections with
+error $C e^{-c r^3}$ per terminal in the notation
+there. Apply the clipping and repair T, (4.4), to
+the local entries given by \eqref{strip}. The
+repair uses the ordered inequality only. We obtain
+stationary matrices with exact order, deterministic
+band $J_0$, absolute entry bound $n^{250}$ in
+the band, and each row computed from the i.i.d.\
+columns of its step within $R_0$ of the entrance.
+In a coupling, uniformly for polynomially many
+steps and all allowed pairs with starting position
+of magnitude at most $n^6$, each entry differs
+from the corresponding $K$ by at most $n^{-1000}$
+up to rapid error. All these assertions follow
+by the same deterministic sums and independent
+step couplings in T.
+
+\step{Comparison of optima}
+For total duration at most $100n$ and specified
+starting positions of magnitude below $n^4$, all
+possible matrix positions have magnitude below
+$n^5$ by range. Every matrix list scores at most
+the full $K$ between its ends plus $n^{-900}$
+by summation. To approximate $K$ with whole velocity
+bounded by $\Lambda u_d$, apply Lemma~\ref{fixed}
+to an optimal path with $a_0=d/\Lambda^3$.
+Each step then has displacement at most a fixed
+power of the logarithm times $W_d$, inside the band.
+Round its positions to the grid by the endpoint
+estimate after Lemma~\ref{fixed}. This costs at
+most $2n^{-20}$ per step. The total error is
+less than $n^{-15}$. Compare also with one end
+free by the same argument, since
+\eqref{global} and the trial with zero displacement
+bound the whole optimizing velocity by
+$\Lambda u_d$. Existence of a free maximizer follows
+by continuity and \eqref{up} with summation at
+infinity. The estimate is simultaneous since one
+may exclude all remote positions as in
+Section~\ref{motion}. These comparisons apply in
+either orientation.
+
+Thus a matrix optimizer in the stated velocity cone,
+regarded as a list in $K$, has slack at most $n^{-10}$.
+Apply Lemma~\ref{fixed} again and \eqref{global}
+to bound the step displacements and scores. Indeed
+one can insert optimal paths of $K$ on each step.
+The global confinement estimate covers this choice
+by the total slack.
+
+\step{Free estimates and counting}
+For a matrix list of slack $E S_r$ against a free
+optimum, $d\le r\le n$ and $E S_r\le n^3$, its
+slack for the free $K$ is at most $E S_r+n^{-10}$.
+Use Lemma~\ref{natural}, allowing a constant increase
+of the slack range at its upper end. In $r$ units
+a piece of duration $j$ has displacement and absolute
+score bounded respectively by
+\[
+    \Lambda j^{2/3}+C\sqrt{(E+n^{-10})j},
+        \qquad \Lambda j^{1/3}+C(E+n^{-10}).
+\]
+This gives M, (17.6), by absorbing powers of the
+logarithm using $j$. On a change of prescribed
+position by at most $W_r\log^{C_0}(2+n)$ or
+a redraw of at most $4r$ consecutive time units,
+use the proof of T, Proposition 4.3, item 2.
+At total duration below $3Lr$ use
+\eqref{global} and the zero displacement trial,
+where $L$ is a sufficiently large fixed power of
+the logarithm. Otherwise the optimizer gives a
+piece of duration between $Lr$ and $3Lr$ covering
+the change, with bounded velocity in $r$ units
+also after the change. Use the new chord and
+the just proved matrix comparison. This gives
+the cost $\Lambda S_r$ in either direction.
+For M, (17.7), and T, Proposition 4.3, item 3,
+the proof there uses the upper on arbitrary
+pieces and a sum over cells, now given by
+\eqref{up}. In particular the estimates M, (25.2),
+(25.3) and (29.1), hold with the same convention
+of summing the probabilities of coupling failures.
+\end{proof}
+
+\begin{corollary}\label{redirect}
+Suppose a matrix prefix is optimal to its own
+exit, its duration is at least $b$ and it belongs
+to a path within $100G$ of free optimality from
+its own start. Take the choices in T, Section 6.3,
+so $G/S_d+\Lambda=o(b/d)$, $\tau_*=n^{2\sigma}S_d$.
+At a cut at least $2n^\sigma d$ from its start the
+prefix can be redirected by at most $3R_0+10$
+at cost at most $\Lambda n^\sigma S_d<\tau_*/2$.
+At earlier cuts its distance from the initial
+station is at most $\Lambda n^\sigma W_d$.
+The statements hold uniformly with rapid error,
+also on time reversal.
+\end{corollary}
+
+\begin{proof}
+The whole prefix velocity in $d$ units is bounded
+by the free movement estimate at $r=d$.
+Use Proposition~\ref{matrixprop} on the prefix.
+For the later cuts replace its last $\lceil n^\sigma\rceil$
+steps up to the cut by a connection to the new station.
+The new velocity in $d$ units is bounded by a
+logarithmic power, so the matrix comparison and
+\eqref{global} give the stated loss. At early cuts
+sum the step bounds. The same proof permits
+$4n^\sigma d$ as the division between early
+and late cuts.
+\end{proof}
+
+
+\section{Uniform estimates at selected centers}\label{shell}
+
+Use M, (23.1)--(23.3), at a center $o$ and radius
+$r$ with $L_0/d,r/L_0\ge n^\nu$, for fixed $\nu>0$.
+The independent time intervals are the two lists of
+consecutive lengths $L_0,L_0,2L_0,4L_0,\ldots$
+on either side of the time of $o$. All fine steps
+in this part are of duration $d$. A test at level $Z$
+uses the data of each indicated interval separately,
+allowing its thresholds to grow by a small power of
+the ratio of its length to $r$ or the reciprocal.
+The conclusion needed is deterministic when the
+tests pass. We verify the comparisons to M here
+including the modifications for a merely convex cost.
+
+\subsection{Testing and joining}
+
+We obtain M, Lemma 23.1. For its long duration
+bounds M, (23.5)--(23.6), take units $l,W_l,S_l$
+at any tested dyadic $l\in[L_0,n]$ and apply
+\eqref{meanbox}--\eqref{linebox} on dyadic
+duration ranges from $1/32$ up. The estimates
+with lower cutoff $1/32$ follow by
+Proposition~\ref{roughquad} at bounded durations.
+For an interval of length $h$ there are polynomially
+many boxes in $2+h/l+|y|$ up to distance $|y|$
+from the center in the tested units. The bound on
+the line needs only one end localized. Thus a union
+gives errors
+\[
+      C z(1+\log(2+h/l+|y|))^{C'} (1+j)^{1-\beta}
+\]
+for duration $j$ in $l$ units, with probability
+of failure at most $C e^{-c z^\theta}$ for $z\ge1$.
+Use summation over each possible unit range for $|y|$.
+At short durations use the proof in T, Section 6.1,
+with \eqref{up} on the whole interval of size
+$\min(h,l)$ and \eqref{lo} at zero displacement on
+dyadic subinterval sizes. Specifically, absorbing
+the bounded linear term by the quadratic gives
+the factor $C(\min(h/l,1))^{1/3}$ in the upper
+error on pieces of duration at most one in $l$ units.
+For the lower trial take zero displacement at the
+actual requested duration, gaining the factor
+$j^{1/3}$. Use a smaller exponent, say $1/8$,
+to pay the polynomial counts by the stretched
+exponential estimates, as in T. This gives
+M, (23.7), and the short line estimates.
+
+Proposition~\ref{matrixprop} transfers all the bounds
+to the matrices, since lower tests at bounded velocity
+in $l$ units have bounded velocity in $d$ units.
+The errors $n^{-15}$ are smaller than the smallest
+allowance. Use the first integer level passing these
+matrix tests as the variable $Z_{I,l}$ of M, with
+infinite value on failure of all tests. This proves
+the required tails up to rapid error, and the tests
+are measurable from each interval's own independent
+inputs. The same applies after each deterministic
+translation and transposition of the arrays in
+M, Proposition 23.3. Consequently the frequency,
+conditional refresh and multiple exchange bounds of
+that proposition apply by its proof. In particular
+one has the augmented tests of M, Section 34, since
+the interval with the redraw has length $L_0$ and
+$r/L_0$ exceeds a power of $n$.
+
+Use M, Lemma 23.2, joining these tests on its
+passing event. Write $P_0\ge2$ for a bound on
+the absolute time distances of both ends from $o$
+in $l$ units, on one absolute position relative
+to $o$ in these units, and on
+$\max(r/l,l/r)$. Then for every sufficiently small
+$\epsilon>0$ and a sufficiently small choice of
+the growth exponent of the testing thresholds,
+the joined upper lines and lower chords hold
+with error
+\begin{equation}\label{joined}
+       C Z^2 P_0^\epsilon (1+j)^{1-\beta_0}
+\end{equation}
+in $l$ units. Here $\beta_0>0$ is fixed, for
+example half the exponent used for $\eta$ in M.
+Lower chords require $j\ge1$ and bounded velocities.
+The slopes of lines and velocity ranges are any
+fixed ones chosen before fixing the tests. Indeed
+the proof uses convex duality and the local
+Lipschitz bounds from \eqref{Fbound}, a geometric
+sum of errors and one longest piece for the
+lower bound. It applies also to $l>r$ here:
+for a participating interval of length $h$ the
+two threshold factors in that proof have product
+at most
+\[
+    \max(h/r,r/h)^\omega\max(h/l,l/h)^\omega
+          \le C P_0^{3\omega}\max(1,l/h)^{2\omega}.
+\]
+This is exactly the same estimate since $h/l\le
+C P_0$. The later absorption of logarithms and
+rounding of positions are unchanged. The allowed
+range is $P_0\le n^3$ with all participating
+stations as in M. A nearest dyadic change of $l$
+is permitted by Remark~\ref{unitschange}.
+
+\subsection{Window estimates and a visit of a long path}
+
+\begin{proposition}\label{window}
+On the passing tests one has M, Proposition 24.1,
+including a positive power modulus for changes
+of either endpoint. In M, Lemma 24.2, one has the
+same conclusions for the following long arcs from
+a visit in a fixed box in $r$ units. The slack
+on each subarc is at most $B S_r$ for fixed $B$.
+At a duration $h$ with $h/r$ larger than a fixed
+positive power of $n$, $h\le n$, require displacement
+of magnitude at most $\Lambda W_h$. This works in
+either time direction, with fixed $Z$.
+\end{proposition}
+
+\begin{proof}
+The absolute bounds, displacement modulus for
+all paths of bounded loss, short upper and short
+free trial of M, Proposition 24.1, use only the
+joined estimates, the short trials in the individual
+intervals and the scale ratios. Thus the proof in
+its paragraphs on absolute bounds and short arcs
+applies. It includes the possible extra position jump
+with no score. In particular for endpoints in
+$[-B,B]^2$ in $r$ units at duration at least $1/B$,
+the optimal scores, all positions on optimizers
+and absolute scores of their pieces are bounded
+by a polynomial in $B+Z$. The corresponding
+motion and short score bounds for durations below
+$q'$ include a factor $(q'+L_0/r)^{\varrho}$
+for some $\varrho>0$. We keep the size restrictions
+of M, with $B,Z\le n^{\delta_0}$ and $\delta_0$
+sufficiently small.
+
+\step{Comparing nested chords}
+Put $\omega_1=1/24$ and for duration $j$ define
+\[
+ z=j/r,\quad U(z)=z+1/z,\quad
+              B_j=P\,U(z)^{\omega_1},\qquad a=j/B_j^3,
+\]
+where $P=C(B+Z)^C$ is a sufficiently large
+polynomial, fixed below. Follow a nested list of
+prefixes from an endpoint of an optimizer in the
+preceding box or from the indicated visit. Use
+length ratios in $[J,J^2]$ with $J$ of
+Lemma~\ref{shrink}. If a parent of duration $h'$
+has velocity of magnitude at most $B_{h'}u_{h'}$,
+then in the child's units $a$ the parent velocity is
+bounded by
+\[
+        (j/h')^{1/3-\omega_1}\le J^{-1/4}.
+\]
+We use these units when $L_0\le a\le n$.
+
+The tests for the comparison are valid with
+$P_0=C_J(B+1) B_j^4 U(z)^2$ in \eqref{joined}.
+Indeed the parent has duration at most $J^2 B_j^3$
+in these units and bounded velocity. The common
+end lies in the fixed box, or the box of radius
+$B$, in $r$ units. The factors for converting its
+coordinates are $r/a=B_j^3/z$ and $(r/a)^{2/3}$.
+Each upper line test needs only the near child
+endpoint or the far parent endpoint. The same
+bound covers $a/r$. These parameters are within
+$n^3$ for small enough $\delta_0$: $U(z)\le
+2n^{1/32}$ on the ranges used. Thus the errors,
+including any slack of $B S_r$, are at most
+\[
+ C_J Z^2\big((B+1)B_j^4 U(z)^2\big)^\epsilon
+            B_j^{3-3\beta_0} + B B_j z^{-1/3},
+\]
+where the slack term occurs only for the visit
+and there $z\ge1$. Choose
+$\epsilon<\beta_0\omega_1/10$ and then $P$ with
+sufficiently large constant and exponent. This is
+at most $\epsilon_0 B_j^3$. Lemma~\ref{shrink}
+applies to matrix paths by substitution and proves
+the required velocity bound $B_j u_j$ at the child.
+All fixed test ranges here can be chosen from
+Lemma~\ref{shrink} and the scale comparison, before
+choosing $P$.
+
+
+\step{Endpoint changes}
+Write $e=q'+L_0/r$ where the change in position
+and time is at most $q'$ in $r$ units and both
+pairs obey the box and duration conditions.
+Assume $e\le (C P)^{-C'}$ for large fixed constants.
+Otherwise the absolute bounds imply the claimed
+modulus with a larger polynomial. The initial
+velocity condition holds on the full optimizer by
+the endpoint bounds and the choice of $P$.
+Descend to a prefix of duration $j$ between
+$e^{1/3}r$ and $2e^{1/3}r$ in physical time.
+Use lengths at cuts. The duration ratio from
+the whole exceeds $J^2$. One may repeatedly take
+a child of length the parent length divided by $J$
+rounded down to a multiple of $d$ until the
+remaining ratio to the requested length fits
+$[J,J^2]$, choosing at the one rounding near
+$J^2$ the next multiple if necessary. More
+explicitly for integer lengths in steps and
+target $k$, when the current length $m>J^2 k$,
+use $\lfloor m/J\rfloor\ge Jk$ and continue.
+The smallest $a$ occurs at the last length and
+\[
+     a/r\ge c P^{-3}e^{(1+3\omega_1)/3}\gg e
+\]
+by the choice of the cutoff on $e$. All tests
+therefore fit and moving the endpoint changes
+space and time by bounded amounts in the last
+units. The original and replacement prefix have
+bounded velocities there. The upper line at
+zero on the first and lower chord on the second,
+with \eqref{joined} as above, give a loss at most
+$C B_j^3 S_a=C B_j^2 S_j$. In $r$ units this is
+at most $C P^2 e^{(1/3-2\omega_1)/3}$. Reverse
+the change. A suffix uses the same argument in
+the other direction.
+
+\step{From a visit}
+At the large initial duration $h$ the hypothesis
+gives the starting bound since $B_h$ dominates
+every logarithmic power. Descend to a duration
+between $C_* r$ and $2C_* r$, for any desired
+fixed $C_*\ge1$. All $a$ used are at least $c_P r$,
+which exceeds $L_0$ for large $n$. Thus the terminal
+position of this portion is bounded in $r$ units.
+By the lower chord and slack, or the absolute
+bounds already proved in this section with an
+enlarged fixed box, its score is bounded below.
+Apply the short arc and absolute bounds to the
+portion between the visit and that position.
+Taking $C_*$ large enough proves the last assertion.
+\end{proof}
+
+
+\section{An estimate for short score intervals}\label{anti}
+
+\begin{proposition}\label{antiprop}
+T, Proposition 5.1, holds with the matrices of
+Proposition~\ref{matrixprop}. Thus for duration $l$
+with $l/d,W_l/R_0\ge n^\nu$, separate prices in
+bounded windows in $l$ units on the two faces and
+a possible restriction to an interval containing
+$[-H,H]$ in these units, the best total $V$ satisfies
+\[
+        \sup_z\PP\{|V-z|\le H^{-L} S_l\}\le H^{-D}
+\]
+for every $D>0$ with $L$ sufficiently large,
+$H$ sufficiently large and $n\ge H^L$. We keep the
+dyadic, grid and finiteness conventions of that
+proposition.
+\end{proposition}
+
+\begin{proof}
+In T the proof imposes estimates on the old optimizing
+path. An improvement is forced by redrawing a box
+touching it on one of many short intervals. We
+verify the regularity requirements with the same
+logarithmic powers. This matters because the probability
+of an improvement must be bounded below by a power
+of $1/H$ independent of the number of intervals.
+
+Use the sizes in T. We may take $D\ge1$. Take
+$g,b,m$ to be dyadic roundings up of $H,H^{B_0},H^A$,
+respectively, $B_0=10(D+10)$ and $A>2B_0$ to be
+increased later, and $k=l/m$. Take $L$ large
+depending also on $A$, so $k/d,W_k/R_0\ge n^{\nu/2}$
+and every fixed power of $H$ used for a scale margin
+is below $n^{\nu/100}$. Use the coupling and
+comparisons of Proposition~\ref{matrixprop}.
+
+\step{Tests on dyadic subintervals}
+Here are tests for a dyadic interval of length
+$r\ge k$ with amplitude $B_r\ge1$ and a given
+spatial range. Use \eqref{up} and \eqref{lo} at
+scale $r$ with allowance $B_r^2 S_r$. Use the
+upper for arbitrary pieces in that interval and
+the lower for its two faces. We will also allow
+pieces with one end outside the range in the upper,
+summing with half of the penalty. The failure
+probability is at most $C e^{-c B_r^3}$ times
+a polynomial in one plus the length of the range
+divided by $W_r$.
+
+For each such interval considered as child test
+every dyadic ancestor of duration $h\in[J r,J^2 r]$
+in the time window of the tests. Use the bounds
+in Lemma~\ref{shrink} on the parent, child and
+complementary pieces with errors at most
+$\epsilon_0 B_r^3/2$ in units $a=r/B_r^3$,
+at the same spatial range. A nonempty complementary
+piece has length at least $r$. Thus each duration
+in $a$ units lies in $[B_r^3,J^2 B_r^3]$.
+Apply Proposition~\ref{relative} with a fixed
+sufficiently small tolerance, for example
+$\epsilon_0/(4J^2)$, at each of these durations.
+It suffices to take bounded velocities on the
+parent, and one specified end in range for each
+line estimate. Cover the spatial range by intervals
+of length $W_a$ in physical units and include a
+bounded multiple of the duration in the new units
+for the other end of a parent with bounded velocity.
+Thus the same failure bound applies with an extra
+polynomial in $B_r$, which is absorbed into the
+exponential. All tests use $K$ within the indicated
+window.
+
+\step{The full window}
+For all dyadic divisions between $k$ and $l$ use
+the preceding tests with $B_r=H^{1/20}$ and
+spatial radius $2H W_l$, allowing the upper with
+one end outside. For fixed $A$ the probability of
+failure is smaller than every power of $1/H$.
+All matrix optimizers for the prescribed endpoints
+stay within $H W_l/4$, including their reading sets.
+Indeed the full lower bound is
+$-C(H^{1/10}+1)S_l$ by the fixed-end comparison,
+whereas a visit outside would lose at least
+$cH^2 S_l$ up to the same error. The reading radius
+is negligible. Thus the spatial restriction has
+no effect. Select one optimizer for $V$ with the
+tie rule of T. Its slack for $K$ between its own
+ends is at most $n^{-10}$.
+
+On every interval of the dyadic divisions its
+displacement and diameter at cuts are at most
+$C H^{1/20} W_r$. To prove the displacement bound
+start with the full interval, where the velocity
+is bounded in $l$ units by the endpoint windows.
+Descend to the desired interval using dyadic ratios
+in $[J,J^2]$. This is possible when the overall
+ratio is at least $J$, since $J$ is a power of two.
+The parent velocity in the child's testing units
+is at most $J^{-1/3}$. Apply Lemma~\ref{shrink},
+using the remaining half allowance for the slack.
+For an overall ratio smaller than $J$ use the
+rough bounds on the whole and its pieces.
+The diameter bound follows by splitting at any
+cut, using the lower bound just for the chord
+and the two upper bounds for the pieces. This
+also gives the diameter bound in the next step.
+
+\step{A short window}
+On each time interval of length $bk$ record the
+nearest multiple of $W_{bk}$ to the initial position
+of the selected path. For a fixed list of such
+centers, test each interval of length $gk$
+independently using the spatial range of radius
+$2H W_{bk}$ about its assigned center. Test all
+dyadic divisions between $k$ and $gk$ within
+this interval as above with
+\[
+             B_r=(C_0\log H)^{1/3}(r/k)^{1/15}.
+\]
+The probability of failure per $gk$ interval is at
+most $H^{-2B_0}$ for a choice of $C_0$ independent
+of $A$: the number of tested intervals and required
+range in their own units are polynomial in $H$ with
+exponents depending only on $B_0$. The tests are
+independent for the fixed list by time independence.
+
+On the list determined by the selected path, each
+tested range contains the relevant path by the
+global estimate. At duration $gk$, the displacement
+bound $C H^{1/20} W_{gk}$ lies below $B_{gk} W_{gk}$
+for large $H$. In the descent to $k$ the parent
+velocity in the child's units is at most
+$J^{-1/3+1/15}\le J^{-1/4}$. Thus on a passing
+interval the displacement and diameter at every
+one of its $k$ intervals are bounded by
+\[
+                  C (C_0\log H)^{1/3} W_k.
+\]
+The bound on the score of each is
+$(C_0\log H)^{2/3} S_k+n^{-900}$. These are exactly
+the powers in T, (5.3), and the associated upper test.
+
+\step{Counting and changing trials}
+The counting argument of T, Section 5, applies.
+For clarity the number of lists is at most
+$(C H m)^{m/b}$. The probability for a fixed
+list of more than $m H^{-D-4}/g$ failures is
+at most $\exp(-mH^{-D-4}/(2g))$ by the exponential
+moment of the indicator sum. This pays for the
+list enumeration with room for every power of
+$1/H$. Thus except for the two end intervals
+and at most $3m H^{-D-4}$ further intervals of
+length $k$, each interval and both its neighbors
+satisfy the new bounds. Call these trials regular.
+
+On a touched regular trial use the box $Q$ of
+T of radius $2W_k$. The two connections in unchanged
+data to and from its center before and after the
+middle interval cost at most
+$C_1 (C_0\log H)^{2/3} S_k$ in total by
+\eqref{lo} in the short tests and the matrix
+comparison. Their velocities in $d$ units are
+bounded by the margin at $k$. The center lies
+within each tested range by the global bound at
+$bk$ and the regular displacement bound. The
+connections stay inside the outer restriction by
+the global upper on pieces. Thus one may use
+T, (5.4), with $Z=(C_0\log H)^{2/3}$ and an
+increased fixed $C_1$. Its proof uses about
+$C Z^{3/2}$ independent crossings from the center
+to itself with gain at least $c_0/2$ in their
+respective units. These have probability bounded
+below by \eqref{pos}, the matrix comparison and
+the diameter bound in T, Proposition 4.3, item 3.
+The margin for the reading sets holds by increasing
+$L$. Consequently the probability of the required
+high crossing in $Q$ is at least $H^{-C_2}$ with
+$C_2$ independent of $A$.
+
+The remainder is the projection in T, Section 5.
+In each time interval at least one box and at most
+$C H$ boxes touch the chosen path. Conditioning the
+data in a touched regular box on the high crossing
+raises $V$ by at least $S_k$, and an untouched
+box cannot reduce it. The loss count is bounded
+by $O(m H^{-D-3})$ on the good event, discarding
+the end intervals from the list of trials altogether.
+The exceptional probability times the polynomial
+number of trials is negligible. The sum of the
+centered densities has second norm at most
+$C(H^{1+C_2}m^{5/3})^{1/2}$ by bounded overlap
+and independence. Choose $A$ so this is
+$o(mH^{-D})$, and then take $L$ so large that
+$S_k>2H^{-L}S_l$. Apply the indicator of the
+upper half-line beyond the tested interval and
+sum its expected changes. This proves the result
+as in T, including conditional tests given the
+data outside a deterministic restriction.
+\end{proof}
+
+
+\section{Exchanges and identification}\label{identify}
+
+\subsection{The displacement of one set of offers}
+
+\begin{proposition}\label{response}
+T, Proposition 6.1, holds uniformly over the present
+family of laws.
+\end{proposition}
+
+More explicitly, use $n$ dyadic with the matrices
+above and horizon $n$. For groups of initial offers
+$A<B$, optimize to a free terminal position. Write
+$M_A,M_B$ for the two best totals. Translate the starts
+of $B$ by $\rho$ to the right, carrying their prices,
+and write $M_B^+$ for the new total. Use the parameters
+of T, Section 6.3, with $t=n^{1-\mu}$, $w=W_t$ and
+$\rho/w\to0$. For the groups in that proposition one
+has, for $|\phi|\le1$ Lipschitz,
+\begin{align*}
+ &\int_{\R}\phi(u)
+  \E\big[\max(M_A,M_B^++u)-\max(M_A,M_B+u)\big]\dd u\\
+ &\hspace{12mm}=\rho\Gamma_n\,\E\phi(M_A-M_B)
+       +O\big(\rho n^{-c}(1+\sqrt w\,\Lip(\phi))\big)
+\end{align*}
+with $\Gamma_n$ nonnegative, common to the experiments
+for a given law and size.
+
+\begin{proof}
+Use T, Section 6, which gives the matrix form of
+M, Theorem 35.1, with P, Sections 3--6. We check
+the replacements for its uses of the exact quadratic
+approximation and movement. The arguments concern
+the matrices just constructed, with the same
+deterministic band, reading intervals, translation
+rules, order and independence as in T.
+
+\step{First meetings and separate prices}
+T, Section 6.1, uses M, (23.5)--(23.7), joining
+and the frequency and compactness estimates.
+These hold by Section~\ref{shell}. The uses of
+M, Lemma 24.2, on long arcs are specified below.
+The remaining requirements for the first meeting
+proof of P are the forced crossings and the lower
+and confinement estimates on bounded connectors.
+The forcing proof in T, (5.4), uses just
+\eqref{pos}, the approximation and diameter tests
+in Proposition~\ref{matrixprop}, also with a fixed
+number of subintervals for fixed gains. The lower
+bound for bounded connectors follows from
+\eqref{lo} and that approximation. Confinement
+follows by \eqref{up} applied on both sides of
+a visit. All these estimates on existence of
+paths are valid in the local matrices, by the
+same margin for the reading sets as in T.
+Thus the two conditional moment estimates and
+restoration for first meetings hold with the
+same proofs using disjoint occurrence in P.
+
+For T, Section 6.2, use Proposition~\ref{antiprop}
+and M, (25.2)--(25.3) and (29.1), supplied by
+Proposition~\ref{matrixprop}, with the preceding
+first meeting result. The reduction to polynomial
+lists of separated boxes and the proof for separate
+prices use only these estimates, the reading
+intervals and independence of the boxes' inputs
+from their exteriors. Thus the same separation
+exponent $L_{\rm sep}$ can be chosen in the sense
+of those results, possibly larger here. Choose
+the smaller parameters after this choice as in
+M, (31.4).
+
+\step{The two prefix groups}
+For T, Section 6.3, take $d,b,r_*,\rho,G,\tau_*$
+and all other sizes as there, with
+$0<\delta_1<10^{-8}\eta$ using the smaller
+exponent of Section~\ref{matrix}. The powers
+$1/3,2/3$ give M, (31.2)--(31.3), directly.
+Take the logarithmic power in $G$ sufficiently
+large for the free movement and redraw bounds.
+The free estimates in Proposition~\ref{matrixprop}
+give the same conditional median, exterior and
+separation tests of T, Section 6.3. For the
+designation in P, Lemmas 3.1--3.2, use
+Corollary~\ref{redirect}. In the early tests enlarge
+the radius around the starts to
+$\Lambda n^\sigma W_d$. This is still smaller by
+a power than the initial separation. Later use the
+same cost threshold $\tau_*/2$ in the definition
+of designation. The enlarged bound on actual cost
+is below the threshold. Thus the conditional
+covariance comparisons including union and
+intersection in P and the stability estimates of
+T require no further change.
+
+\step{Selected sites}
+In M, Proposition 31.1, all free comparisons use
+Proposition~\ref{matrixprop}. In particular for the
+repair of a displaced path and the strict margins
+before a drop, apply Corollary~\ref{redirect} to
+the repaired paths with the same strict margins.
+Two opposite labels cannot occur within the
+meeting distance since the higher prefix can
+be redirected to the other station. The free
+movement bound also gives the stronger long chord
+input needed in Proposition~\ref{window}. In M,
+Proposition 32.1, and the input tests in Section 34,
+take a duration comparable to $h=r n^{h_0/2}$
+from the visit in each required direction. The
+margins M, (31.7)--(31.8), allow this. The ordinary
+witnesses, including a path of group slack at most
+one $r$ unit, have slack at most $C S_r$ against
+their own free value. For displaced or redrawn
+options take the repaired prefix in the array
+used and the suffix from its new start as in M,
+proof of Proposition 31.1, with slack $O(G)$.
+Thus \eqref{naturalbound} gives displacement
+$\Lambda W_h$ on both chords, since $G=o(S_r)$
+and $S_r\le S_h$. The possible shift at the visit
+is $o(W_r)$. Hence the application of M, Lemma 24.2,
+to the original and redrawn arrays holds by
+Proposition~\ref{window}. This gives all regular
+occurrence bounds before the nested conditional
+expectations in M, Proposition 32.1, and the
+corresponding input conditions before testing
+the fillings. The arranged samples after an
+exchange use the passing tests, including the
+augmented test, without conditioning their
+global movement estimates on the success of
+the exchange.
+
+\step{Matching prices}
+T, Section 6.3, uses the forced crossings,
+bounded connectors and M, (25.2)--(25.3), for
+P, Proposition 6.1. These have all been checked.
+For the comparison on the two meeting bands
+in M, Section 34, the prescribed larger portions
+have duration comparable to $r$ with endpoints
+bounded in $r$ units. They are optimal between
+their own ends in the original sample by the
+compact bounds of Proposition~\ref{window} as in M.
+They therefore satisfy the fixed-end conclusion
+of Proposition~\ref{matrixprop} in $d$ units.
+On the $\lceil n^\sigma\rceil$ steps adjacent to
+the meeting one can reconnect to the other
+station as in Corollary~\ref{redirect}. This costs
+at most $\Lambda n^\sigma S_d<\tau_*/2$ for
+each link. The added range including reading
+sets is at most $\Lambda n^\sigma W_d=o(W_r)$
+by a power. Hence the connected paths still read
+only common data. One may use $\tau_*$ as the error
+allowance at this step as in T. If a comparison
+uses a constant times $n^\sigma S_d$ before
+absorbing into $\tau_*$, the same absorption holds
+for this larger bound.
+
+The proof of T, Proposition 6.1, now gives the
+assertion. In particular the same translation
+preserves the independent columns in the matching
+of the two experiments, and the common coefficient
+is the total expected reference displacement weight
+divided by $\rho$. The error estimate there uses
+$G^2/\rho$ bounded by a fixed power of $\log(2+n)$,
+unchanged here.
+\end{proof}
+
+
+\subsection{From the displacement to the field}
+
+\begin{proof}[Proof of Theorem~\ref{id}]
+Fix a field $K$. Define
+\[
+        U_L(x)=\sup_y K(x,0;y,L),\qquad
+                         \pin f=f-f(0).
+\]
+We first claim $\pin U_L$ converges in probability
+locally uniformly as $L\to\infty$ to a continuous
+pinned $X$ with stationary mean-zero increments,
+integrable suprema on compact intervals, invariant
+in law under backward evolution with an independent
+kernel and repinning.
+
+Use the proof of \citet[Proposition 2.2]{Apps}
+on the reversed field $K^\leftarrow(x,s;y,t)=
+K(y,-t;x,-s)$ with zero input. That proposition is
+stated with a common parabola. We specify its proof
+with the weaker estimates here. The mean over duration
+$h$ is concave by order and bounded in absolute value
+on $[-3h^{5/6},3h^{5/6}]$ by $C h^{2/3}$ for $h\ge1$
+by \eqref{mrough}. The Lipschitz bound $C h^{-1/6}$
+on the interval of two thirds this radius follows
+by secants. This gives the same first moment bound
+on the ordered difference of increments from
+$\pm h^{5/6}$ over $[-1,1]$. For the common cut
+in the proof there, the trial through zero and the
+second norms of values at the prescribed starts
+and terminals need only \eqref{up}--\eqref{lo}
+at bounded positions in $h$ units. For remote cut
+cells at distance $j$ in space units $W_h$, use
+the upper \eqref{up}, with cost $c j^2 S_h$
+on at least one piece. This gives the same summable
+error. Hence the first mean estimate for the pinned
+profiles over durations in $[2h,4h]$ is $C h^{-1/6}$.
+Summing over doublings and rescaling gives the same
+limit and both bounds of that proposition. For the
+evolution identity the estimate for the positive
+supremum on $[-R,R]$ at shorter durations uses just
+the upper in \eqref{up} and the lower for the pin
+in \eqref{lo}. Removing remote annuli and comparing
+an input to the point start uses just that positive
+supremum and the negative quadratic in \eqref{up}.
+This verifies the proof there including convergence
+from zero input. It gives the claim.
+
+The rest of T, proof of Theorem 1.1, through the
+identification of the profile, now applies using
+Propositions~\ref{matrixprop} and~\ref{response}.
+To recall the passage, use $K^{[1/t]}$ in the
+matrix comparison, and divide positions and
+scores by $W_t,S_t$ respectively. The horizon
+becomes $n/t\to\infty$. For fixed finite lists
+of starting offers split into two separated groups,
+let $g(s)$ be the characteristic function at
+frequency $\xi$ of the difference of their maxima
+on $X$ when the second list is moved right by $s$.
+The matrix analogues $g_{n,j}$ at $s=j\rho/W_t$
+converge uniformly on compact intervals of $s$
+on this grid by the preceding profile convergence
+and the simultaneous free comparison. Two integrations
+by parts in lag, with the second derivatives of the
+hinges giving point masses, yield
+\[
+       g_{n,j+1}-g_{n,j}
+        =-\xi^2(\rho/W_t)\{\Gamma_n g_{n,j}+O_\xi(n^{-c})\}
+\]
+as in T, Section 7. The coefficient stays bounded
+by summing the real parts for two singletons at
+small nonzero frequency over a short fixed interval.
+Pass to a limit $\Gamma$ of the common coefficients.
+The Riemann sum gives $g(s)=g(0)e^{-\xi^2\Gamma s}$.
+By continuity touching groups are allowed. As in
+T this permits closing a gap of length $s$ while
+adding a common centered Gaussian offer of variance
+$2\Gamma s$ to the right list in expected maxima.
+Close all gaps and take the right derivative in
+a variable offer at the pin. This determines all
+joint distribution functions and gives two-sided
+Brownian motion with variance rate $2\Gamma$,
+including for now the zero process.
+
+Use \citet[Theorem 1.1]{IP} on the reversed and
+spatially reflected field with $X(-\,\cdot\,)$
+independent, as in T. The sizes are $S_l,W_l$.
+Condition 2 there uses an upper with linear loss
+and a lower at bounded displacement. Both follow
+from \eqref{up}--\eqref{lo}. The spatial test follows
+from Proposition~\ref{matrixprop}, also for the
+reversal as in T, Remark 4.2. Stationarity, order,
+composition, time independence, the profile identity
+and the prediction test have just been checked or
+are hypotheses. The positive probability in
+\eqref{pos} works at all durations in their own
+units and excludes the zero profile by that theorem.
+We conclude that $K$ has the law of
+$H\DL(x/A,s;y/A,t)$ for some $H,A>0$,
+using the simultaneous reflection in space and
+time \citep[Lemma 10.2(3)]{DOV}.
+In particular $F(v)=H v^2/A^2$ for this field by
+skew stationarity and scaling
+\citep[Lemma 10.2(4)--(5)]{DOV}.
+\end{proof}
+
+\subsection{Fixing the two units}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Under the four hypotheses Theorem~\ref{id}
+applies to the compact family of limiting laws.
+For one such law put $V=\DL(0,0;0,1)$ and
+$\lambda=H/A^2$. The marginal laws at zero and
+one are $HV$ and $HV-\lambda$ respectively.
+Here $V$ has unbounded upper support by
+\citet[Definitions 1.2 and 10.1, Theorem 2.3]{DOV}
+and \citet[Theorems 1.1 and 1.3, $\beta=2$]{RRV}.
+Also $\PP\{V<0\}>0$. Indeed $\E V\le0$
+by concatenation of two vertical trials and
+scaling, and the expectation is finite by
+the one-point estimates of \citet{DOV}.
+Write
+\[
+ d(H,\lambda)=
+      \E\frac{((HV-\lambda)^+-(H\widetilde V-\lambda)^+)^2}
+                {1+((HV-\lambda)^+-(H\widetilde V-\lambda)^+)^2},
+\]
+with an independent copy. This is continuous
+by bounded convergence. For $\lambda=0$ it
+increases strictly with $H>0$. For fixed $H$
+it decreases strictly as $\lambda$ increases
+on $[0,\infty)$. Indeed the absolute difference
+does not increase, and it decreases strictly with
+positive probability by the two support properties.
+Along the subsequence we have $d_n(0)\to d(H,0)$
+and $d_n(1)\to d(H,\lambda)$ by weak convergence
+of product laws. Thus the pair of limits identifies
+$H$ and $A$.
+
+For varying units solve
+\[
+      d(H_n,0)=d_n(0),\qquad
+      d(H_n,\lambda_n)=d_n(1),\qquad
+      A_n=\sqrt{H_n/\lambda_n}.
+\]
+These formulas with strictly positive finite
+parameters work eventually. Indeed each subsequence
+has a further one with both measurements converging
+to those of a landscape in positive finite units.
+On it the first root exists eventually and converges
+to $H$ by strict monotonicity. For the second bracket
+the root at two fixed positive numbers on either side
+of $\lambda$ and use continuity and strict monotonicity
+again. Give both units value one at any exceptional
+initial indices. This proves convergence after the
+change of units and compactness of the units within
+$(0,\infty)$. On replacing $n$ by $\lfloor l n\rfloor$
+for fixed $l>0$ the same limiting field occurs along
+any such subsequence by scaling of the landscape and
+the use of the same microscopic field. Both ratios
+of units therefore tend to one.
+
+Conversely, convergence in the asserted varying units
+gives tightness and every limit has the indicated law
+by taking a further subsequence of units. These
+limits obey \eqref{up}--\eqref{lo} uniformly, for
+example by T, Proposition 3.3, applied at standard
+units and a compact change of units. The use of T
+here needs \textup{(S,I)}, available on the family
+by hypothesis. More explicitly its geometric and
+tail proof uses the one-point tightness with a
+single parabola within each scaling family, coming
+from the same standard landscape law by skew
+stationarity. The estimates for one standard law
+transfer to the other laws by the bounded changes
+of units. Also \eqref{pos} holds by the unbounded
+upper support. Lemma~\ref{need} thus gives
+\textup{(N)}. The assertions about constant units
+follow from the uniqueness from two measurements
+proved above.
+\end{proof}
+
+
+\section{Products and other scores}\label{models}
+
+\begin{corollary}\label{forward}
+Let $G$ be a product of i.i.d.\ stationary inverse
+Monge kernels on $\Z$ or $\R$, with maximum or
+logarithmic aggregation, i.i.d.\ local inputs
+and the interpolation conventions of T, Section 8.2.
+Then only \textup{(N,T)} are needed for the
+equivalence of Theorem~\ref{main}. The statement
+about the two measurements also holds.
+\end{corollary}
+
+Here the product at positive temperature integrates
+exponentials against counting or length measure and
+takes the logarithm. Locality means i.i.d.\ marks in
+unit columns of each layer. For every $a,C\ge1$,
+entries in a square over an interval of length at
+most $C h$ must be computable to accuracy $h^{-a}$
+except with probability $O_{C,a}(h^{-a})$, using
+the columns within $h$ of the interval and the
+same rule on integer translates. Missing entries
+must be matched. A finite dependence radius for
+the inputs suffices. Test actual scores on compacts
+in the open domain, requiring reality and agreement
+with the continuous versions up to vanishing errors
+in probability as in T.
+
+\begin{proof}
+Assume \textup{(N,T)}. In T, proof of Corollary 8.2,
+order, stationarity, superadditivity and time
+independence use just ordinary tightness and the
+stated conventions. Time independence holds for
+restrictions to entire intervals by common rounding,
+first for finite lists with all the endpoints in
+the corresponding intervals. Hence Lemma~\ref{jump}
+and \eqref{far} apply. The probes against an exiting
+path, including uncrossing a jump and the integral
+comparisons there, use the same original hypotheses.
+For composition at a fixed cut use \eqref{far} for the
+two extended terms at a remote side. The subtractions
+are bounded in probability uniformly in exit time
+by stationarity and tightness on translated compact
+sets. This proves \eqref{comp} by the compact cutoff
+there. T, Lemma 8.1, now applies by the optimal path
+property and Lemma~\ref{jump}. Thus we have
+\eqref{strip} by the same moving columns and rounding
+construction of T, Section 8.2. Theorem~\ref{main}
+gives the result.
+
+Conversely the asserted convergence gives local
+tightness. Its limiting laws, by passing to limits
+of the units, are landscapes with parameters in
+a compact subset of $(0,\infty)^2$. Thus
+Lemma~\ref{jump}'s conclusion follows already by
+T, Lemma 2.1, applied to the standard landscape and
+a bounded change of units. Indeed its one-point
+hypothesis follows by skew stationarity, and
+spatial locality is not used there. The same
+probes and construction as above now prove
+\eqref{strip}. Apply the necessity part of
+Theorem~\ref{main}.
+\end{proof}
+
+\begin{lemma}\label{checkpeak}
+To verify \textup{(N)} given \textup{(S,I,T)}, it
+suffices to check \eqref{pos} and, for every
+limiting law,
+\[
+           K(0,0;\pm1,h)\longrightarrow-\infty
+                 \quad\text{in probability as }h\downarrow0 .
+\]
+The same holds in Corollary~\ref{forward} under
+\textup{(T)} alone.
+\end{lemma}
+
+\begin{proof}
+For $M>0$ the probability of
+$K(0,0;0,h)>K(0,0;\pm1,h)+M$ for \emph{both}
+signs exceeds $1/2$ with some fixed $h>0$,
+uniformly over the family, if the displayed
+convergence is uniform. The vertical term tends
+to zero uniformly by closure under rescaling and
+tightness. Without uniformity select a finite list
+of such $h$ so at least one works for each law.
+This follows by compactness and the strict
+inequalities. Now in the proof of Lemma~\ref{jump},
+look back by $h |y-x|^{3/2}$ for a duration chosen
+from this list in the scaled law with
+$M=(D+1)/\sqrt\delta$. The choice is deterministic
+for each of the finitely many selected pairs.
+The gap has a common positive lower bound. Thus
+\eqref{fast} and \eqref{far} follow and in the
+product case the proof of Corollary~\ref{forward}
+supplies \textup{(S,I)}. Section~\ref{rough}
+then gives the required condition.
+\end{proof}
+
+
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem[Arratia et al.(2015)]{AGH}
+R.~Arratia, S.~Garibaldi and A.~W.~Hales.
+\emph{The van den Berg--Kesten--Reimer operator and inequality
+for infinite spaces}.
+\href{https://arxiv.org/abs/1508.05337v3}{arXiv:1508.05337v3}, 2015.
+\bibitem[Boucheron et al.(2005)]{BBLM}
+S.~Boucheron, O.~Bousquet, G.~Lugosi and P.~Massart.
+\emph{Moment inequalities for functions of independent random variables}.
+\href{https://arxiv.org/abs/math/0503651}{Ann. Probab. 33}, 514--560, 2005.
+\bibitem[Dauvergne et al.(2022)]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+\emph{The directed landscape}.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Planar growth project(2026a)]{M}
+M. \emph{Planar growth and the directed landscape}.
+Companion manuscript, \texttt{results/microscopic.tex},
+revision \texttt{7ef8020}, 2026.
+\bibitem[Planar growth project(2026b)]{C}
+C. \emph{Local tests for planar growth and the directed landscape}.
+Companion manuscript, \texttt{results/criterion.tex},
+revision \texttt{f9a37fd}, 2026.
+\bibitem[Planar growth project(2026c)]{P}
+P. \emph{Directed growth with dependent edge rewards}.
+Companion manuscript, \texttt{results/pairs.tex},
+revision \texttt{0fa6739}, 2026.
+\bibitem[Planar growth project(2026d)]{L}
+L. \emph{Directed growth with unbounded losses on edges}.
+Companion manuscript, \texttt{results/losses.tex},
+revision \texttt{d36b309}, 2026.
+\bibitem[Planar growth project(2026e)]{Q}
+Q. \emph{Power tails for directed edge rewards}.
+Companion manuscript, \texttt{results/powers.tex},
+revision \texttt{9122641}, 2026.
+\bibitem[Planar growth project(2026g)]{IP}
+\emph{An invariance principle for planar growth}.
+Companion manuscript, \texttt{results/universality.tex},
+revision \texttt{542de7e}, 2026.
+\bibitem[Planar growth project(2026h)]{Apps}
+\emph{Checking an invariance principle for planar growth}.
+Companion manuscript, \texttt{results/applications.tex},
+revision \texttt{3ff852e}, 2026.
+\bibitem[Planar growth project(2026i)]{B}
+\emph{A moment condition on the best incoming and outgoing moves}.
+Companion manuscript, \texttt{results/best.tex},
+revision \texttt{f9a37fd}, 2026.
+\bibitem[Planar growth project(2026j)]{T}
+T. \emph{A tightness criterion for convergence to the directed landscape}.
+Companion manuscript, \texttt{results/tightness.tex},
+revision \texttt{dce8131}, 2026.
+\bibitem[Ram\'irez et al.(2009)]{RRV}
+J.~A.~Ram\'irez, B.~Rider and B.~Vir\'ag.
+\emph{Beta ensembles, stochastic Airy spectrum, and a diffusion}.
+\href{https://arxiv.org/abs/math/0607331v4}{arXiv:math/0607331v4}, 2009.
+\end{thebibliography}
+\end{document}
