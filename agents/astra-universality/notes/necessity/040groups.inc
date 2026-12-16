@@ -110,7 +110,7 @@ will be no large representative. We need conditional
 success after replacing a small central region $E$
 by independent pairs. Use the following list of
 regions. Centers are rounded to a prescribed grid
-with time spacing $\tau t_i/100$ and spatial spacing
+with time spacing $t_i/(100 R^3)$ and spatial spacing
 $w_i/100$, where $\tau<.01$ will be fixed. Use a
 nearest center and time radius $\tau t_i$. For
 each center take all integer spatial radii in
@@ -127,3 +127,94 @@ Use this condition only for
 \]
 with a small fixed mesh $\Delta$ whose reciprocal
 is integral.
+
+Here is the probability bookkeeping for these tests.
+Call failure of a required estimate with no large
+values on its used rows a link failure. We also
+count failure of the conditional requirement in the
+absence of large values. It suffices to charge the
+following events.
+\begin{enumerate}
+\item A local failure charged to $j$ uses only
+the uncombined groups within two of $j$, with
+probability at most $C_A (L R^{j-i})^{-A}$.
+This bound holds conditionally given $q_j$ prescribed
+pairs in those five groups if
+\begin{equation}\label{nfew}
+                q_j\le c_R L^{\delta/16}(1+j-i)^3 .
+\end{equation}
+\item A failure using the combined innermost group,
+or the seam of a replacement, can be charged to $N$
+with probability at most $C_A(L R^{N-i})^{-A}$.
+This holds conditionally given any $q$ prescribed
+pairs in the tested box if
+$q\le c_R L^{\delta/16}(1+N-i)^3$.
+\end{enumerate}
+For the first assertion apply Lemma~\ref{nslab}
+and include the previous proof for the conditional
+test by integrating over the new data and the
+uniform choice of radius. Charge failure if this
+conditional average of the exceptional indicator
+at a particular $j$ exceeds $c'(1+j-i)^{-2}$,
+with $c'$ small. Markov's inequality at an increased
+power suffices. This test depends only on the same
+time groups, since only the link implication on
+those groups is tested. For tests involving the
+collapsed group use the same argument, with the
+first index $j'$ assigned to that piece. In this
+case $j'-i\ge c_\delta(N-i)-C_R$, since $t_N\ge1$.
+Increase the exponent and reduce $c_R$ to obtain
+item 2. This also covers the last few groups when
+no collapse is made.
+
+When there are no old large values, the probability
+of new large values supported entirely in the
+replacement is bounded above by
+\[
+                   C_R L^{-9+5\delta}
+                       \sum_{k\ge0} R^{-3k}(1+k)^{50}.
+\]
+Indeed sum the weak fifth tail in the full spatial
+radius at each group. Fixed newly drawn data are
+not prescribed in this calculation. For a value
+using one new and one unchanged pair, the conditional
+probability can depend on a single unfavorable old
+coordinate. This is why we vary the radius. In
+expectation over old data the sum of such probabilities
+for a fixed radius is at most
+$C_R h_i^{-2}(1+\log h_i)^{50}$
+by the weak fifth tail, since at most two such
+tests occur per row. The sums of conditional
+probabilities, functions of the old exterior pairs
+on the two spatial sides, are independent for
+the different radii. Discard the radii affected by
+prescriptions. At most $2q$ are lost among order
+$L h_i^2$ choices. By Markov's inequality and a
+union over subsets, except for rapid probability
+at most a tenth of the radii have sum above $.01$.
+This is an item 2 error. Taking $c'$ sufficiently
+small and $M$ large gives the promised conditional
+test by averaging, with room to spare.
+
+For simultaneous charges at different $i$ take only
+the strongest charged bound for each $j$, with
+one deterministic allowance per $i$. For the local
+ones take the geometric mean over the five classes
+modulo five, which have disjoint input groups within
+each class. Take a further geometric mean with the
+single bound charged to $N$. Increasing the starting
+power gives a joint bound
+\begin{equation}\label{nlight}
+       \prod_{j\ {\rm charged}}
+          C_A\left(\max_{i\ {\rm at}\ j} L_i R^{j-i}\right)^{-A}.
+\end{equation}
+Omit charges not covered by the respective prescription
+bound. The sum of $1+\log_R L_i+j-i$ over these omitted
+indices is at most $C q$ for $q$ prescribed pairs
+in all. Indeed a failed bound at a fixed $j$ requires
+$1+j-i\le C q_j^{1/3}$ and
+$\log_R L_i\le C(1+\log(1+q_j))$. Sum over $i$
+and use $\sum_j q_j\le5q$. For the last charge
+use the same calculation with $q$ and $j=N$.
+This verifies the conclusion of M, (52.15), including
+its bound on omitted charges.

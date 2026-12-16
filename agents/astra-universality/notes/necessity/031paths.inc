@@ -51,7 +51,7 @@ link has length comparable to $l$, and we use $s=l$
 for it. A link of scale $s>s_0$ is between deterministic
 grid points. Put
 \[
-   N_s=L(t/s)^{1/3},\quad J_s=1+L(s/t)^{1/3},\quad
+   N_s=L(t/s)^{1/3},\enspace J_s=1+L(s/t)^{1/3},\enspace
    E_s=c' e_k(s/l)^{.01},\quad
    B=\min(s^{.44},E_s/N_s^{\delta/2}),\quad
    U=B/N_s^{\delta/2}.
@@ -64,7 +64,7 @@ time choices per grid and $O(1+L h^2/s^{2/3})$
 spatial choices. The speed at either rounding of
 the link differs from $v$ by at most $C J_s s^{-1/3}$.
 
-Here are the margins we need:
+These parameters satisfy
 \begin{align}
  &E_s/V_s(J_s)\ge c N_s^{4\delta},\qquad
  Q_k\le C N_s^{\delta/8},\qquad N_s\le C s^4,\notag\\
@@ -324,16 +324,13 @@ directions. In exceptional blocks use the greedy
 step of L. At most $Q_k$ payment rows contain a
 prescription. Of the other rows in such a short
 piece, at most $C_A$ can have a best-move loss
-above $h^{.7}$ within its reachable square, except
+above $h^{.4}$ within its reachable square, except
 for a rapid error. Indeed each row has at most
-$C h^{1/2}$ tests of tail $O(h^{-3.5})$, and rows
+ $C h^{1/2}$ tests of tail $O(h^{-2})$, and rows
 are independent. The union over all possible starts
 costs a fixed power of $h$. The remaining greedy
-payments cost at most $C h^{.75}$ if this estimate
-is used directly. Decreasing the intermediate
-threshold to $h^{.4}$ gives the stated
-\eqref{nfirst}, since the expected number of exceptional
-rows is still $O(h^{-1})$. All costs on marked
+payments in the at most $h^{.05}$ failed blocks cost
+at most $C h^{.45}$ in total. All costs on marked
 rows of this counting argument are bounded by
 $C_R B_k$ in the no-bad-row implication.
 The bound \eqref{nfirst} is smaller than $e_k/10$

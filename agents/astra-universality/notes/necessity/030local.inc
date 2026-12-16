@@ -17,8 +17,7 @@ $1\le J\le c_* d^{1/3}$, use
 \[
              V_d(J)=d^{1/3}J^{2-\gamma}
 \]
-with $\gamma>0$ small. For any fixed $C_*$, by reducing
-$c_*$, the following estimates hold:
+with $\gamma>0$ small. Given $C_*$, reduce $c_*$ so that
 \begin{align}
  S_{m+p,d}&\le C V_d(J),&
  w_{m+p,d}&\ge c d^{2/3}/J^2
@@ -130,7 +129,7 @@ small, define
 The constant $\epsilon>0$ is arbitrary. A bad payment
 row in a box means one of the following values exceeds
 $C_R B_k$ in that row, with an arbitrary fixed positive
-factor $C_R$:
+factor $C_R$ in this test. The three values are
 \[
   V(x),\quad \min(\eta_0^-(x),\eta_1^-(x)),\quad
                  \min(\eta_1^-(x),\eta_0^-(x+1)).

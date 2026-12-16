@@ -34,7 +34,7 @@ maximum also for logarithmic sums.
 \]
 \end{lemma}
 \begin{proof}
-This is the insertion of Yang's group \citep{Y}
+This is the insertion of \citet[Section \texttt{sec:r5Binsert}]{Y}
 with the flat data and signed weights of
 \citet[\texttt{tails:flatbudget}]{U}. For maxima
 a winning path stays on its side since its prefixes

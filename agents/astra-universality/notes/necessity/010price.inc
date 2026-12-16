@@ -5,8 +5,11 @@ fixed factors. The constants in the next proposition
 are independent of $T$ and $j$.
 
 \begin{proposition}\label{nloc}
-\proved The expected number of $(t,k)$, $s_0<t\le s_1$,
-with $d_{t,k}\ge-u$ is at most $C(1+u)^6$, $u\ge1$.
+\proved There is an event $\Omega$ of probability at least
+$1-p/16$ on which to count. The expected number of
+$(t,k)$, $s_0<t\le s_1$, with $d_{t,k}\ge-u$, multiplied
+before expectation by $\ind_\Omega$, is at most
+$C(1+u)^6$ for all $u\ge1$.
 Given $\epsilon>0$, there are constants $C_1,c_1>0$
 and $b_0$ such that for $b_0\le b\le c_1a$ we have
 the following assertion.
@@ -119,13 +122,13 @@ $c\min(l,1)$. Hence
                \pi_e(z)\,\dd z
                        \le C b e^{b+d_{t,k}/2}.
 \]
-For $d_{t,k}<-12b$, sum the expectations using dyadic
+For $d_{t,k}<-12b$, sum the expectations on $\Omega$ using dyadic
 bands and Proposition~\ref{nloc}. The total is at most
 $C b^7 e^{-5b}$. Among the remaining edges omit prices
 within $e^{-b}$ of either end of their interval and
 omit contributions with $\pi_e(z)<e^{-b}$.
-This costs at most $C b^7 e^{-b}$ in expectation by the
-same proposition. By Markov's inequality, apart from
+This costs at most $C b^7 e^{-b}$ in expectation on $\Omega$ by the
+same proposition. Allow $p/16$ for its complement. By Markov's inequality, apart from
 probability $p/8$ the retained integral exceeds $3b/4$
 on our event. Here $b_0$ is large. At each price
 the last change from right to left is unique on each

@@ -61,7 +61,10 @@ the fifth moment open for general pairs.
 \section{Two starts and a free end}
 
 Write $\oplus$ for the aggregate. By reflecting space
-and time together one can take departure rewards.
+and time together one can take departure rewards. After this change we
+use only tightness, the modulus of continuity, and
+unbounded upper support at zero spatial displacement,
+which persist under this reflection.
 Use a centered step score $\eta_i+mi-P(m)$, with
 $m=-\beta$. Here $P(m)$ is the limiting free rate with
 price $m$ per unit displacement. We justify this choice
