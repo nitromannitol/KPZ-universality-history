@@ -1,0 +1,1408 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,tikz,microtype,array}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nf}[2]{\tfrac{#1}{#2}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\DL}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\pin}{\mathsf p}
+\newcommand{\law}{\mathrel{\overset{\rm law}{=}}}
+\newcommand{\tod}{\xrightarrow{\ \mathrm{law}\ }}
+\newcommand{\pto}{\xrightarrow{\ \mathrm{prob.}\ }}
+\newcommand{\bl}{d_{\mathrm{BL}}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\os}{O(h^\infty)}
+\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
+\newcommand{\proved}{{\normalfont\scshape Proved.}\ }
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\dual}{\mathrm{ind}}
+\renewcommand{\thetheorem}{\ifnum\value{section}>0 \thesection.\fi\arabic{theorem}}
+\newtheorem{principal}[theorem]{Theorem}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\begin{document}
+
+
+\title[Products of planar kernels]{Products of random planar kernels\\ with a bounded band}
+\date{}
+\maketitle
+
+\noindent
+Take i.i.d.\ matrices $Q_i$ on the integers. Our field is
+\[
+          G(x,s;y,t)=\log (Q_{s+1}\cdots Q_t)(x,y)
+                         \qquad (s<t).
+\]
+A zero entry has logarithm $-\infty$. The following
+conditions concern only one matrix $Q$.
+\begin{description}
+\item[(S)] $Q$ is positive exactly on $0\le y-x\le d$,
+$d\ge1$, and all ordered minors of size two are nonnegative.
+\item[(I)] Row $x$ on this band is a fixed nondecreasing
+function of i.i.d.\ uniforms $(U_{x+i})_{|i|\le r}$, $r<\infty$.
+\item[(N)] At least one entry is nonconstant.
+\item[(T)] The logarithms on the band are bounded.
+\end{description}
+Here $d,r$ are integers. Nondecreasing uses coordinate order.
+The same uniforms are used in overlapping rows. They may
+be vectors of a fixed number of independent coordinates.
+
+\begin{principal}\label{main}
+\proved Under \textup{(S,I,T)}, \textup{(N)} is necessary
+and sufficient for the following assertion at any one
+velocity $v\in(0,d)$, and gives it at all of them.
+There exist $A,H>0$ such that, with
+$p_n(x,s)=(nvs+A n^{2/3}x,ns)$,
+\[
+ \frac{G(p_n(x,s),p_n(y,t))-n f(v)(t-s)-A n^{2/3} f'(v)(y-x)}
+      {H n^{1/3}}\ \tod\ \DL(x,s;y,t).
+\]
+This is convergence in law locally uniformly on $s<t$,
+using multilinear interpolation in the physical coordinates.
+Here $\DL$ is the directed landscape,
+$f(v)$ the limiting score per unit time.
+Under \textup{(N)}, $f$ has locally H\"older continuous
+second derivative and $0<-f''<\infty$ on the interior.
+\end{principal}
+
+\noindent
+For instance take $Q(x,y)=a_x b_y c_{y-x}$ on the band
+for a positive log concave sequence $c$.
+The two fields $a,b$ may use the same independent uniforms
+on overlapping windows, subject to \textup{(I,T)}.
+Paths need never meet at a station to reverse order.
+
+The proof uses tightness and identification as in the
+central limit theorem. It applies the general argument
+of M \citep{M}. The new width estimate comes from
+randomly cutting the list of prices on a row.
+It uses only minors of size two, even for wide bands.
+This paper concerns ordinary matrix products.
+Whether positivity, locality and a fifth moment alone
+give such a result is open.
+\clearpage
+
+
+\section{The score and its two scales}\label{shape}
+
+All assertions below are proved. We use the notation
+and numbered results of M in the version in the bibliography.
+For a step of size $j$ the reward from station $x$ is
+$\log Q(x,x+j)$. Thus $G$ is the log sum of
+exponentials of path scores. The shape, pressure, deficit,
+centered score and free value are
+\begin{align*}
+ f(v)&=\lim_{h\to\infty}h^{-1}\E G(0,0;\lfloor vh\rfloor,h),
+ & P(m)&=\max_{0\le v\le d}(f(v)+mv),\\
+ \psi_m(v)&=P(m)-mv-f(v),
+ &K(x,s;y,t)&=G(x,s;y,t)+m(y-x)-(t-s)P(m),\\
+ K_h(y)&=K(0,0;y,h),&
+ U_h(x)&=\log\sum_y\exp K(x,0;y,h).
+\end{align*}
+A contact at label $m$ is any maximizer in the pressure.
+All estimates are uniform on fixed compact label intervals
+with arbitrary fixed enlargements allowed. Positive constants
+$c,C$ may change from one line to the next. The notation
+$\Lambda$ denotes bounds by powers of $\log(2+n)$ at
+comparison size $n$, with constants and exponents allowed
+to change. Rapid error means $O_D(n^{-D})$ for every $D>0$.
+Constants may depend on the law and on fixed ranges and
+exponents in a test.
+
+\subsection{Elementary estimates}
+
+Minors of size two stay nonnegative under products.
+For a minor on two fixed rows and columns expand in
+intermediate pairs in increasing order by Cauchy--Binet
+\citep[Section~0.8.7]{HJ}. Only finitely many terms occur.
+Consequently $g_h(j)=\E G(0,0;j,h)$ is concave in the
+integer $j\in[0,dh]$. Apply the ordered inequality in
+logs to two successive starts and ends with equal
+matched displacements and take expectations by stationarity.
+
+The proof of M, Section 3.1, of existence of $f$ and
+its continuity and concavity on $[0,d]$ applies.
+Here and below we give the changes needed to use results
+for a smaller band or independent sites. Superadditivity
+follows by fixing intermediate stations. For the rational
+net argument the adjustment by bounded steps realizes
+any remaining displacement in the band of the remaining
+duration. The number of paths to $j$ is at most
+$\binom{h+j}{j}$. Along each, the mean differs from the
+mean on the zero axis by $O(j)$ and centered deviations
+have subgaussian scale $C\sqrt h$ by bounded differences
+on time layers \citep[Theorem~1]{War}. Thus the mean rate
+tends to the mean on the axis as $j/h\to0$. Indeed
+the excess from maximizing is at most $C\sqrt{h\log\binom{h+j}{j}}$
+and the log sum costs at most $\log\binom{h+j}{j}$ on
+top of the maximum. Reflect $x$ to $dt-x$ at time $t$
+for the other end. This proves also uniform convergence
+at possible displacements as in M, (3.3).
+
+In fact
+\begin{equation}\label{mean}
+       0\le h f(j/h)-g_h(j)\le C\sqrt{h\log(2+h)}
+                            \qquad (0\le j\le dh).
+\end{equation}
+To see this, divide a passage to $2j$ of duration $2h$
+into halves. Each of the two tables differs from its
+means by at most $C\sqrt{h\log(2+h)}$ in expected maximum
+absolute value, again by bounded differences on time layers,
+since a changed layer costs at most a fixed constant.
+By concavity the sum of means at any intermediate station
+is at most $2g_h(j)$. Add $\log(1+dh)$ for the log sum,
+then sum on successive doublings after division by length.
+This gives \eqref{mean}. The shape is also the limit
+of the score rate in probability.
+
+All contacts are interior. Indeed by Jensen's inequality
+the limit shape at $u\in(0,1)$ dominates the linear
+interpolation of the two one-step means on steps zero and
+one plus the binary entropy of $u$, just by using those
+two steps as in M. This excludes finite supports at zero,
+and reflection excludes the other end. The interior margin
+is uniform by compactness. Therefore
+\begin{equation}\label{freemean}
+        -C\sqrt{h\log(2+h)}\le\E U_h(x)\le0 .
+\end{equation}
+The lower bound uses \eqref{mean} at a rounded contact,
+where $f$ is locally Lipschitz by concavity.
+The upper bound follows from superadditivity of expected
+free values as in M, (3.1), since $h^{-1}\E U_h(x)\to0$
+by \eqref{mean} and bounded differences. The same arguments
+hold in the other orientation, transposing the matrices
+and reflecting space. The radius in (I) may have to increase
+by $d$.
+
+
+\subsection{The scales used in M}
+
+Take $\xi=1/16$. Write
+\begin{align}
+ b_h&=\min_{0\le y\le dh}\E K_h(y)^-,&
+ S_t&=t^\xi+\max_{1\le h\le t} b_h,\nonumber\\
+ I_t&=\{y:\PP(K_t(y)\ge-K_* S_t)\ge p_*\},&
+ w_t&=1+\max I_t-\min I_t,\nonumber\\
+ W_t&=t|\{x:\psi_m(x)\le S_t/t\}|,&
+ a_t&=S_t/W_t,\qquad u_t=W_t/t .
+ \label{scales}
+\end{align}
+Here $x^-=\max(-x,0)$, the bars in the last line
+give length, and parameters $p_*>0$ small and $K_*$
+large are as in M, Lemma 4.2.
+We first justify the following inputs to the proof in M.
+\begin{proposition}\label{first}
+M, Propositions 4.3, 4.5 and 5.1 hold.
+In particular $w_t\asymp W_t$, $c S_t\le W_t\le Ct$,
+and for $s\ge S_t$ and fixed $p>0$,
+\begin{equation}\label{tail}
+ \PP\{K_t(y)\ge-s\}\ge p
+    \ \Longrightarrow\
+ \PP\{K_t(y)<-us\}\le C e^{-c u^\theta}\quad(u\ge1)
+\end{equation}
+with $\theta>0$. The free score has bounded moments of
+every fixed order in units $S_t$.
+\end{proposition}
+
+\begin{proof}[Proof of the upper estimates]
+Use M, Lemmas 4.1--4.2. The arguments on the running
+maximum and the hull are unchanged by allowing all steps
+up to $d$ and using an entire layer at a time. In particular
+the ordering needed for M, (4.5), follows from the minors
+of the product. Stopping at an earliest finish or a latest
+start uses independence of the untouched layers. The
+two estimates for a crossing in a strip therefore hold
+in M, (4.6), in the frame of speed $c_t/t$ with $c_t$
+the least minimizer for $b_t$.
+
+For the high score inside a fixed strip in the proof of
+M, Proposition 4.3, let $H$ have the meaning there, a large
+fixed multiple of $S_t$. Start at time zero. Stop at the
+earliest time by which some piece in the strip has log score
+over $H/3$, and restart on the succeeding layers. Each
+success costs at most $\epsilon$ in conditional probability
+by M, Lemma 4.2. The score of any piece between successive
+cuts is at most $H/3+C$, by the one-layer bound including
+$\log(d+1)$. A score above $jH$ requires at least $j$
+successes. Otherwise the piece splits over at most $j$
+intervals, at cost $O(\log t)$ per cut for the station
+sum. This proves M, (4.9). To pass from strip to strip
+increase the line spacing in M by $2d$, allowing the
+extra overshoot. For a prescribed list the disjoint
+witnesses to the lower bounds on the successive charges
+use disjoint time layers, including in a sum restricted
+between two cuts. Thus M, Lemma 19.1, applies to the
+i.i.d.\ uniforms. The entropy at cut lists is unchanged.
+This proves the charge estimate M, (4.8). It bounds
+scores divided by $S_t$ plus a fixed positive multiple
+of the moving diameter divided by $w_t$ by a variable
+with exponential upper tail, simultaneously on pieces
+with one end in a prescribed moving interval of width
+$w_t$. For sums take the score restricted to paths
+with at least the specified diameter.
+\end{proof}
+
+
+\section{Keeping the tests of low scores disjoint}\label{thinsec}
+
+At different columns on one layer, two paths can depend
+on common inputs. To separate certificates of low scores
+we will bound differences of nearby prefix scores.
+The next lemma is for a random axis. Compare
+\citet[Theorem~2.4]{Mar} for the limiting shape with
+i.i.d.\ vertex weights. We need the finite mean with
+dependence between nearby columns.
+
+\begin{lemma}\label{axis}
+Let $\mu$ be the mean reward on step zero. For
+$0\le j\le h$,
+\[
+               |g_h(j)-\mu h|\le C\sqrt{h(j+1)}.
+\]
+If this reward is nonconstant, then for some $0<b<\infty$,
+as $j\to\infty$, $j/h\to0$,
+\[
+                 g_h(j)=\mu h+(b+o(1))\sqrt{hj}.
+\]
+\end{lemma}
+\begin{proof}
+Let $T(h,j)$ be the largest sum of the centered rewards
+on step zero read on a weakly increasing list of $h$
+columns in $[0,j]$, one per time, with arbitrary jumps.
+If $M_0$ bounds the absolute rewards then
+\[
+     |G(0,0;j,h)-\mu h-T(h,j)|
+                 \le 2M_0 j+\log\binom{h+j}j .
+\]
+For the upper bound take the departure columns of each
+path, allowing for at most $j$ moves and the path count.
+For the lower bound follow a maximizing list $x_i$ by
+unit steps and stays. At step $i$ from station $x$ move
+if $x<x_i$ or $j-x=h-i+1$, staying otherwise. Until a
+forced step the path never overtakes the list, and after
+a forced step all remaining steps are moves. Thus every
+stay matches its column and the end is $j$.
+
+Here is a uniform estimate for $T$. Take $1\le j\le h$.
+At level $k\ge0$ round each list by copying the first
+column of each of $j2^k$ nearly equal time intervals
+throughout that interval. Use integer parts of exact
+subdivision times as cuts, so the partitions are nested.
+Ignore empty intervals and stop once all intervals have
+at most one time. There are at most
+$\binom{j2^k+j}j\le\exp(Cj(k+1))$ rounded lists.
+The expected maximum of the sums on the initial lists
+is at most $C\sqrt{hj}$ by bounded differences in
+the time inputs. At level $k$ before stopping the change
+by the next refinement involves at most $j$ intervals
+of total length at most $2h\,2^{-k}$. For fixed lists
+each change is centered. The expected maximum absolute
+change is at most
+\[
+                         C\sqrt{hj(k+1)2^{-k}}
+\]
+by the same inequality and integration of the union bound.
+This proves $0\le\E T(h,j)\le C\sqrt{hj}$, also for
+$j>h$ by boundedness and for $j=0$ directly.
+
+For fixed $j$ the limit $b_j=\lim_h h^{-1/2}\E T(h,j)$
+exists, using $b_j$ locally in this proof. Indeed fix the
+partition first and apply \citet[Theorem~3.10.7]{Dur}
+to the vector of column sums on each interval.
+The vectors are independent between intervals. After
+division by $\sqrt h$, bounded second moments give
+convergence of the expectation of the finite maximum
+of sums. The errors just proved are summable uniformly
+after normalization. Some $b_j>0$ when the direction
+is random. Compare two constant lists at columns farther
+apart than $2r$. Their limiting normal sums are independent
+with positive variance. Put $b=\sup_{j\ge1}b_j/\sqrt j$.
+
+For $j\to\infty$, $j/h\to0$, take any fixed integer
+$L\ge1$ and $q=\lfloor j/L\rfloor$ nearly equal
+time intervals. Using $T$ in each with column budget $L$
+and each new left boundary at the preceding right boundary
+gives lower limit at least $b_L/\sqrt L$ for
+$\E T(h,j)/\sqrt{hj}$. For an upper bound maximize the
+same sum with budgets $i_a\ge0$ summing to $j$ and consecutive
+column intervals. One may take each internal boundary at the
+last column used in the earlier interval. At a fixed list
+of budgets the sum fluctuates on subgaussian scale $C\sqrt h$.
+Maximizing over at most $\binom{j+q}q$ lists costs at most
+$C\sqrt{h q\log(eL)}$ in expectation when $j\ge2L$.
+For $i_a\le D$ and interval lengths $h_a$ the means are
+bounded by $(b\sqrt{i_a}+o(1))\sqrt{h_a}$ uniformly at
+fixed $D$. For $i_a>D$ their sum is at most
+$C\sqrt{(h/q+1)j^2/D}$ by Cauchy--Schwarz and the count
+$j/D$. Thus the upper limit is at most
+\[
+                     b+C\sqrt{L/D}+C\sqrt{\log(eL)/L}.
+\]
+Send $D$ and then $L$ to infinity. The entropy and step
+corrections are $o(\sqrt{hj})$ in this limit and bounded
+by $C\sqrt{hj}$ throughout $1\le j\le h$.
+\end{proof}
+
+
+\subsection{Prefixes at near columns}
+
+Set $\gamma=\xi/2$, $\nu=\gamma/10$. Require all reachable
+scores of durations $h\le t$ in a fixed polynomial box
+to differ from their means by at most $t^{\nu/4}\sqrt h$.
+This has failure probability at most
+$C\exp(-c t^{\nu/2})$. At a fixed pair of endpoints call
+a path good if on every subarc, prescribing its station at
+any one cut costs at most $t^\nu$ in the log sum for that
+subarc. In the path measure proportional to exponential
+weight the probability of failure is at most
+$C t^4 e^{-t^\nu}$. Indeed condition on both subarc
+endpoints, apply composition at the cut, then sum over
+the cut stations and times.
+
+At a random lower axis consider a good path of duration
+$h\ge t^\gamma$, displacement $j$, $j/h\ge t^{-5\nu}$.
+Each initial or terminal portion of length
+$h'\in[h/4,3h/4]$ has velocity at least
+\begin{equation}\label{split}
+                    \min\{u_0,(3/4)^\nu j/h\}
+\end{equation}
+for some fixed $u_0>0$ and all sufficiently large $t$.
+Indeed on any subsequence with $j/h\to0$,
+$j\to\infty$ and both the fluctuation errors and the
+allowed deficit are $o(\sqrt{hj})$. Divide the comparison
+of the three means after linear subtraction by $b\sqrt{hj}$.
+If $h'/h\to a$ and the fraction of displacement in
+the portion tends to $a'$, Lemma~\ref{axis} gives
+\[
+                  1\le\sqrt{aa'}+\sqrt{(1-a)(1-a')}.
+\]
+Use the upper bound there on portions with fraction
+tending to zero. Hence $a'=a$. For a positive limit
+of $j/h$ a limiting portion velocity zero would force
+equality in concavity of $f$ between zero and a positive
+velocity with mixing weights bounded away from zero.
+This contradicts exclusion of finite supports at zero.
+These two alternatives prove \eqref{split} by subselection.
+Reflect for the other axis when random.
+
+For a good path at any velocity in a fixed compact
+interior interval this gives velocity at least $t^{-2\nu}$
+away from each random axis on every prefix of length
+$h\ge t^\gamma$. Indeed descend to the prefix by reversing
+doublings from $h$, combining the last two extensions
+if necessary to keep ratios in $[1/4,3/4]$. If the
+desired fraction exceeds $3/4$, use instead the initial
+half and monotonicity of displacement. The number of
+reductions is at most $1+\log_{4/3} t$. Starting from
+the minimum of $u_0$ and the velocity margin, the final
+lower bound is at least $c t^{-\nu}$. The same descent
+works for terminal portions.
+
+\begin{lemma}\label{near}
+Fix an initial interval of stations and use centered prefix
+log sums $L$ from that interval, with no restriction on paths.
+Consider vertices on paths which start there and satisfy
+the preceding prefix inequalities at the random axes.
+At any two such vertices on one layer within fixed distance
+$D$ of each other, $L$ differs by at most $C_D t^\gamma$
+on the simultaneous concentration event, for all large $t$.
+\end{lemma}
+\begin{proof}
+Use the trivial bound, including $O(\log t)$ for initial
+stations, up to duration $4t^\gamma$. At greater duration $h$,
+first fix a vertex and consider the possible starting points.
+They give an interval of feasible displacements.
+At a random lower axis we may discard displacements
+$j/h<t^{-3\nu}$ at cost at most one in $L$. Indeed
+if any occur there is an available displacement within
+one of $h t^{-2\nu}$ by the hypothesis at this vertex.
+The two bounds in Lemma~\ref{axis}, including the tilt
+term $mj$ at bounded $m$, show a gain at least
+$c h t^{-\nu}$ over every discarded term, even after
+the concentration errors. This dominates the logarithm
+of the number of starts. Discard the analogous upper
+extreme if random. One can make these two comparisons
+to retained terms whenever they are needed.
+
+To lower the terminal position by at most $D$ at a
+random lower axis, keep good paths at each retained
+pair. By \eqref{split} starting at velocity at least
+$t^{-3\nu}$, the final $\lceil t^\gamma\rceil$ steps
+have velocity at least $c t^{-4\nu}$, hence make more
+than $D$ units of displacement. Reconnect only those
+steps. The loss is $O_D(t^\gamma)$ including the log
+multiplicity of the possible old continuations.
+If the lower axis is deterministic, reduce the last
+positive step by one and keep the subsequent stays.
+This costs a bounded amount, with at most $t$ preimages
+since the changed time recovers the old path. When
+already at zero displacement, move the entire path of
+stays one column to the left, still starting in the
+interval since the lower endpoint is reachable from
+that interval. Iterate, allowing $t+1$ preimages per
+step. Reflect for increases and reverse the comparison
+between the vertices to obtain the absolute bound.
+\end{proof}
+
+
+\begin{proof}[Completion of Proposition~\ref{first}]
+For $s\ge c_0 t$ the tail bound follows by boundedness
+at reachable pairs. Choose $c_0$ sufficiently small in
+terms of the uniform pressure gap at the axes. Otherwise
+the probability test puts the velocity in a fixed compact
+interior by \eqref{mean} and concentration. Apply the
+proof of M, Proposition 4.5, with the deterministic family
+of paths obeying the prefix velocity inequalities
+from Lemma~\ref{near}. On the common success event of
+that proof discard paths outside this family and renormalize,
+at cost at most $\log 2$ in M, (4.10), by the bound on the
+mass of good paths. Use the full prefix log sums $L$ from
+the specified start. The segment comparison of M, Lemma 4.4,
+still holds and $-L$ increases along any step by at most
+a fixed constant.
+
+To apply the disjoint occurrence step in that lemma take
+its bands of $-L$ separated by $s$. Although a uniform
+can affect several departing stations, they are on the
+same layer at mutual distances at most $2r$.
+Lemma~\ref{near} and $t^\gamma=o(s)$ keep any two such
+departures in different bands from sharing a uniform
+on the concentration event. Thus the obstruction lists
+in that proof are disjoint witnesses on the original
+independent uniforms. Each witnesses failure of the
+same path measure test by its specified segments, without
+any condition on how the bands would be recomputed.
+Use M, Lemma 19.1. The exceptional probability in
+Lemma~\ref{near} is absorbed into \eqref{tail} with a smaller
+exponent since only $u\le Ct$ matters. This proves the
+point bound. At the preferred displacement it and M, (4.8),
+give the moment bounds for the free score, adding at most
+$\log(1+dt)$ for the number of endpoints.
+The argument of M, Proposition 5.1, now uses just
+the charge estimate on each slab, time independence,
+the shape, and the negative mean bound on the hull of $I_t$.
+All are available, giving the width comparison and M, (5.5).
+\end{proof}
+
+The same change gives M, Lemma 9.1, between initial and
+terminal intervals. Use common source and sink and the whole
+initial interval in Lemma~\ref{near}. By the polynomial
+count of endpoints the success test at budget below
+$c_0 t$ may use only interior velocities after losing
+an exponentially small probability. Larger budgets are again
+trivial since the success test requires at least one
+feasible pair. In the smaller budget case use the measure
+at any successful pair as in M. The band separations
+there can be as small as $\epsilon t^\xi$ with $\epsilon>0$
+fixed. Our error $O(t^\gamma)$ is still negligible, so
+the constants are independent of $\epsilon$ for sufficiently
+large $t$ depending on $\epsilon$.
+
+
+\section{A variance bound and supporting slopes}\label{pressure}
+
+Assume (N) from now on. Choose a step $i$ whose reward
+is nonconstant and write $\eta(x,l)$ for its reward on
+leaving $x$ at time $l$. We first show that this step is used
+with positive density in expectation. No condition on
+dependence between directions at a fixed departure is
+needed beyond (I).
+
+\begin{lemma}\label{vol}
+For the scales in \eqref{scales} one has
+\[
+               t\le C W_t\Var U_t(0)\le C'W_t S_t^2.
+\]
+Also $f(v)<s(v)$ at every interior $v$, where $s(v)$ is
+the limiting rate of the essential supremum of $G$ at
+that velocity.
+\end{lemma}
+\begin{proof}
+Use the free path measure with tilt $m$ over $t$ layers.
+We give the path count also for a prescribed endpoint
+within one of an interior contact displacement $vt$.
+
+\step{Interior velocities on fixed blocks}
+Fix a small $\delta>0$ such that velocities off
+$[\delta,d-\delta]$ have deficit at least $\delta$,
+decreasing $\delta$ using the compact label range.
+Take $L$ a sufficiently large fixed integer. Divide time
+into $q=\lfloor t/L\rfloor$ full blocks and a final part
+of length less than $L$. For any fixed list of cut
+positions with at least half the full blocks outside
+the indicated velocity range, the centered score summed
+between successive cuts has expectation at most
+$-\delta qL/2$. Its probability of exceeding $-\delta qL/4$
+is at most $e^{-c_\delta t}$ by bounded differences
+in the independent layers. There are at most
+$(1+dL)^{q+1}$ lists. Choose $L$ to absorb this count
+both in the probability estimate and in summing their
+weights. The full score is at least $-o(t)$ with probability
+tending to one by \eqref{mean}, \eqref{freemean} and
+concentration. Hence with probability tending to one
+at least half the mass has a list with at least half
+the full blocks interior. In such a block, conditional on
+the list, the probability to take step $i$ first is bounded
+below by a fixed constant. At least one such route is
+possible since $L\delta\ge d$, and there are at most
+$(1+d)^L$ paths of score bounded in absolute value by $CL$.
+In particular the sum of the expected masses $p_{x,l}$
+on steps of this direction is at least $ct$.
+
+In the free problem it still exceeds $c't$ when restricted
+to $|x-vl|\le D W_t$ for a sufficiently large fixed $D$.
+Indeed the expected mass outside can be made arbitrarily
+small as a fraction of $t$, by M, (4.8), in that frame,
+the count of endpoints and Proposition~\ref{first} for
+the free lower tail.
+
+\step{Changing a local reward}
+Fix $u\in\R$, $a>0$ so that $\eta\ge u$ and
+$\eta\le u-a$ have positive probabilities.
+In the input interval for $(x,l)$ impose the first event.
+The increase coupling of M, Section 6, applies to the
+independent uniforms. Condition the fresh inputs on this
+increasing event and couple to dominate the old ones,
+keeping all other inputs. In the event $\eta\le u-a$,
+the resulting log sum rises by at least
+\[
+           \log(1+(e^a-1)p_{x,l})\ge a p_{x,l}.
+\]
+Other steps affected by the same uniforms can only help.
+Given the outside data the masses $p_{x,l}$ at all
+realizations of the interval compare within a fixed
+factor. Only one layer changes and every path weight
+changes by a bounded factor. The expected increase
+is therefore at least $c\,\E p_{x,l}$. The input boxes
+have bounded overlap degree. In the free problem
+M, (6.2), applied to at most $Ct W_t$ intervals gives
+the first inequality. For the second use
+Proposition~\ref{first}.
+
+Finally replacing all entries by their essential
+suprema realizes the finite essential supremum in the
+sense of approximation. Indeed one can require each of
+finitely many entries within any positive tolerance of
+its supremum simultaneously by association of increasing
+events. This gives $s$ by the deterministic shape argument.
+Under the path measure at the prescribed endpoint, Jensen's
+inequality bounds the gain in this change below by the
+average total increase on the old paths. The preceding
+low reward estimate bounds its expectation below by $ct$.
+Every interior velocity admits a supporting label, so
+this proves the strict inequality.
+\end{proof}
+
+\begin{proposition}\label{rough}
+The conclusions of M, Sections 8--13, hold. In particular
+$f$ is continuously differentiable on the interior and
+on compact label ranges there is $\alpha>0$ such that
+\begin{equation}\label{hol}
+       |m_1-m_2|\le C |v_1-v_2|^\alpha
+          \qquad (v_j\text{ a contact at }m_j).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The point, charge, window and variance estimates needed
+there are proved above. Those sections precede any use of
+the estimate $W_t\le C t^\epsilon S_t^2$ in the argument
+for general growth rules. We detail the transfer.
+
+In M, Section 8, endpoint entropy is at most $\log(1+dt)$.
+The failures used for the zero limiting free loss are
+decreasing events of independent uniforms. Thus M, (8.1),
+holds. The rest of Section 9 and Section 10 use independence
+on disjoint time intervals, the bounds just obtained,
+and the ordered inequality for arbitrary prescribed
+endpoints. The trial strips used to obtain independent
+copies can be enlarged by $r+d$ on both sides for the input
+sets, since these strips are placed apart by a fixed margin
+in units of a diverging width. The product of disjointly
+supported probability bounds in the cell comparisons uses
+the independent layers. All motions over short durations
+have deterministic speed bound $d$. Integer concavity
+used in M, Lemma 10.2, was checked in Section~\ref{shape}.
+Consequently the selection in M, Proposition 11.1, and
+its Corollary 11.2 apply without any change in the
+criterion for selection.
+
+For M, Proposition 11.3, the first links use deterministic
+paths with bounded costs. In its second assertion use the
+increasing events for the different middle pairs on the
+common uniforms. The resulting event reads in the same
+strip enlarged by the fixed input radius. It allows the
+coupling in M, Proposition 12.1, on the entire input box.
+The boxes still have bounded overlap degree. The
+contribution of each block to the log sum is taken at
+its two cut positions. On a coupled increase all other
+contributions cannot decrease. This proves both estimates
+of that proposition. In particular the proof does not
+need a representation with independent outgoing rows.
+Now apply M, Lemma 13.1 and Proposition 13.2, including
+the scaled slope estimate there. The proof on a label
+interval gives \eqref{hol} on any compact label range
+by using an enlarged interval. Concavity then gives
+the stated differentiability on $(0,d)$.
+\end{proof}
+
+
+\section{Prices at a distant horizon}\label{future}
+
+The next aim is
+\begin{equation}\label{width}
+                  W_t\le C\log^C(2+t)\,S_t^2 .
+\end{equation}
+The translation by one column in M, Section 7, would
+normally change correlations across the cut. Here we
+translate farther, retaining the contribution of the
+changed correlations. We use a large \emph{finite} free
+horizon. This will give small errors at both ends of
+a calculation along the rows.
+
+Write $N$ for the horizon and
+\[
+ T_l(x,y)=Q_{l+1}(x,y)e^{m(y-x)-P(m)},\qquad
+ h_l(x)=(T_l T_{l+1}\cdots T_{N-1}{\bf1})(x)
+                         \quad(0\le l\le N).
+\]
+In particular $\log h_0(x)=U_N(x)$.
+In this and the next two sections $\Lambda$ and rapid
+errors use size $N$.
+
+\subsection{A deterministic extreme step}
+
+\begin{lemma}\label{shiftfree}
+If step zero has deterministic reward then, with rapid
+error, simultaneously for $0\le l\le N$, $|x|\le N^3$,
+\[
+                         h_l(x)\le\Lambda h_l(x+1).
+\]
+For deterministic step $d$ one has $h_l(x)\le\Lambda h_l(x-1)$.
+\end{lemma}
+\begin{proof}
+We give the details controlling the multiplicity in moving
+a starting point. With rapid error, every log score between
+reachable stations in a fixed enlargement of the box differs
+from duration times the shape by at most
+$\log^2(2+N)\sqrt{u}$ at duration $u$. Use \eqref{mean}
+and bounded differences. Free centered values differ from
+zero by the same bound with a constant by \eqref{freemean}.
+
+For a fixed free path measure we may discard mass with
+rapid error and then every segment of every remaining
+path has the following property. The score between its
+ends is at most the sum of the two scores through its
+station at any one cut plus $\log^2(2+N)$. Moreover the
+score to the final station of the path is within
+$\log^2(2+N)$ of the free value. These statements follow
+by the cut probability argument of Section~\ref{thinsec}
+including the sum over final stations. We use the same
+concentration event for every start.
+
+For some fixed $C_0$ large enough, all initial portions
+of such a path of length at least
+$L=\lceil\log^{C_0}(2+N)\rceil$ have velocities a fixed
+distance inside $(0,d)$. Here are details. The deficit
+at the whole velocity for any such length of the full
+path is at most $C\log^2(2+N)/\sqrt{u}$, where $u$
+is its duration. Its supporting label thus differs from
+$m$ by $o(1)$, uniformly in the labels. This follows by
+compactness and \eqref{hol}. If the velocity of a parent
+portion of length $u$ has supporting label $p$ at distance
+at most one from $m$, each of its two pieces of length
+at least $u/4$ has deficit at $p$ at most
+$C\log^2(2+N)/\sqrt u$. Indeed use the comparison through
+the cut, subtract the supporting line and discard the
+other nonnegative deficit. Both velocities are in a
+compact interior interval for all large $N$, by the
+contact margin. There the difference of the supporting
+label at $z$ from $p$ is bounded by
+$C\psi_p(z)^{\alpha/(1+\alpha)}$, decreasing $\alpha$ in
+\eqref{hol} to be at most one. This follows by moving
+from $z$ opposite to the sign of $\psi_p'(z)$ through
+a small constant times $|\psi_p'(z)|^{1/\alpha}$, using
+H\"older continuity on a slightly larger interval and
+nonnegativity. For the larger interval use the fact
+that slopes on compact interior velocity sets are bounded.
+The errors in labels on descending to a prescribed
+initial length by ratios in $[1/4,3/4]$ sum to $o(1)$
+by the geometric series and choice of $C_0$.
+For a final partial reduction of ratio greater than
+$3/4$ one can use just the first half of the parent and
+monotonicity of displacement from either axis.
+This proves the interior assertion.
+
+Thus the first positive step occurs by $L$ if the
+remaining duration is at least $L$. Shift the start
+one to the right and reduce the first positive step
+by one. Previous stationary steps have the same
+reward by determinism. The total change is bounded
+and each path has at most $L$ preimages by specifying
+the time. On shorter durations a path with only stays
+can move its whole trajectory by one, permitting one
+extra preimage. Summing the bounds and allowing for the
+discarded mass proves the first assertion. Reflect
+the argument for the second.
+\end{proof}
+
+\subsection{Conditional variance}
+
+Write $R$ for a fixed positive integer with
+$R>2r+2d+4$. Set $\mathcal I=\{i:\log Q(0,i)
+\text{ is nonconstant}\}$. It is nonempty.
+Condition off row of time $l$, meaning off the whole
+matrix $T_l$, leaving its original independent data
+to be drawn. Denote the conditional mean and variance
+by $\E_l,\Var_l$.
+For $l\le N-2$, on a test using only times strictly
+after $l$, with rapid error, one has
+\begin{equation}\label{singlevar}
+       \Var_l h_l(x)\ge\Lambda^{-1}(\E_l h_l(x))^2
+                   \qquad (|x|\le N^2).
+\end{equation}
+Indeed put $z_y=h_{l+2}(y)$ and let $a,b$ be the least
+and greatest members of $\mathcal I$. By (T) and
+association within the random matrix,
+\[
+ \E_l h_l(x)\le C\max_{0\le j\le 2d} z_{x+j},\qquad
+ \Var_l h_l(x)\ge c\max_{a\le j\le b+d} z_{x+j}^2 .
+\]
+Every integer in the shorter interval admits a first
+step in $\mathcal I$ by using $a$ or $b$. Expand the
+variance in the first-step terms, keeping the diagonal
+term for such a step and using (T) on the next layer.
+For $a>0$, Lemma~\ref{shiftfree} for the deterministic
+step zero controls the terms to the left by a power
+of the logarithm times $z_{x+a}$. For $b<d$ use the
+same lemma at the other end. This proves
+\eqref{singlevar}.
+
+
+\subsection{Two tilted endpoint distributions}
+
+Start at $0$ and $j>0$. At time $l$ let $A_x,B_x$
+be the two rows of $T_0\cdots T_{l-1}$ from these
+starts, without adding any price. Take the identity
+product at $l=0$. Write $\pi_A,\pi_B$ for the rows
+normalized to sum one.
+
+\begin{lemma}\label{closeend}
+There is $\delta>0$ such that for $l=N-2$,
+$1\le j\le 2N^\delta$,
+\[
+               \E\|\pi_A-\pi_B\|_1\le C N^{-\delta}.
+\]
+\end{lemma}
+\begin{proof}
+Take $\alpha\le1$ from \eqref{hol} on the label range
+enlarged by two, decreasing it if needed for the
+velocity compact set in the proof of Lemma~\ref{shiftfree}.
+Put $\epsilon=N^{-\alpha/20}$, $\delta=\alpha/100$.
+In each of the two rows, multiply column $x$ by
+$e^{\lambda x}$ for $\lambda=0,\pm\epsilon$ and
+normalize. This changes the tilt to $m+\lambda$.
+Except with rapid error, each of the resulting
+probability vectors puts all but $O(e^{-cN^{2/3}})$
+of its mass on endpoints with velocity deficit at
+most $N^{-1/4}$ at the new tilt. Use the uniform
+concentration estimate in the preceding proof and
+a rounded contact. Every such column is reachable
+from both starts by the interior margin and $j=o(N)$.
+
+On these sets the velocity labels are within
+$C N^{-\alpha/(4+4\alpha)}=o(\epsilon)$ of the new
+tilt by the deficit estimate in the preceding proof.
+It follows from \eqref{hol} and the order of supporting
+labels that every retained column at negative tilt
+change lies strictly before all retained columns at
+zero change. Those at positive change lie strictly
+after them. Indeed the velocity separation is at least
+$c\epsilon^{1/\alpha}$ before allowing for $j/l$,
+which is much smaller.
+
+The ratio $B_x/A_x$ is nondecreasing on the common
+support by the minors. Thus for each retained $x$ at
+zero change, with exponentially small errors,
+\[
+ D_{-\epsilon}\le \log(B_x/A_x)\le D_{\epsilon},
+ \qquad
+ D_\lambda=\log\frac{\sum_y B_y e^{\lambda y}}
+                        {\sum_y A_y e^{\lambda y}} .
+\]
+For the upper bound sum over the retained endpoints
+of the positively changed first row, which have at
+least that ratio. For the lower bound use the
+negatively changed second row. All $D_\lambda$ are
+bounded by $CN$. Since $\E D_\lambda=\lambda j$ by
+translation, the expected positive part of
+$D_\epsilon-D_{-\epsilon}$ is at most $2\epsilon j$
+up to rapid error. On the union of retained central
+columns the ratios therefore have small log oscillation
+in expectation. More precisely if the oscillation is
+$z\le1$, normalization on this union gives ratios in
+$[e^{-z},e^z]$. Its complement costs exponentially
+little in both rows. For $z>1$ use the bound two.
+This proves the lemma.
+\end{proof}
+
+
+\section{Translating a random part of a row}\label{cuts}
+
+We give an identity for positive temperature. It replaces
+the comparison of line integrals in M, Section 7.
+Fix the starts $0,j$ and a price $s\in\R$ on the second
+start. For every time $l$, on the increasing list of
+columns $x$ with $D_x=A_x+e^sB_x>0$ put
+\[
+                         p_x=e^s B_x/D_x .
+\]
+This is a nondecreasing list, by the ordered minors.
+Choose a cut $K$ on that list, allowing the empty left
+or right part, with
+\[
+                         \PP_K(x>K)=p_x .
+\]
+Here the cut law uses the given prefix through time $l$.
+We represent each cut by the last station on the left,
+using $-\infty$ for empty left. For $|a|\le1$ define
+\begin{equation}\label{fun}
+ I_l(a)=\E_K\log\left(
+       \sum_{x\le K} D_x h_l(x)
+       +e^a\sum_{x>K}D_x h_l(x+R)\right).
+\end{equation}
+In particular with $b(s)=\log(1+e^s)$ and
+$H_j(s)=\E b(s+U_N(j)-U_N(0))$,
+\begin{equation}\label{ends}
+                  \E I_0(a)=\E U_N(0)+H_{j+R}(s+a).
+\end{equation}
+For $j$ as in Lemma~\ref{closeend},
+\begin{equation}\label{endres}
+ \left|\E I_{N-2}(a)-\E U_N(0)-H_j(s)-a H_j'(s)\right|
+                               \le C N^{-\delta}.
+\end{equation}
+To see this write
+$\mu_x=D_x/\sum_y D_y$ and $\bar p=\sum_x\mu_x p_x$
+at this later cut. Use a uniform $u$ for the cut, putting
+$x$ on the right if $u<p_x$. Putting all stations on the
+right for $u<\bar p$, all on the left otherwise, changes
+an expected fraction
+\[
+            \sum_x\mu_x |p_x-\bar p|
+                =\bar p(1-\bar p)\|\pi_A-\pi_B\|_1
+\]
+of the mass. The remaining two-layer values $h_l$
+are bounded above and below by positive constants,
+so the same error up to a fixed factor applies to
+the expected logarithm. Given the prefix, the common
+translation of the remaining values preserves their law.
+With all stations unshifted the full expected log sum
+is $\E U_N(0)+H_j(s)$. Its price derivative before
+expectation is the average of the $p_x$ with weights
+$D_x h_l(x)$, differing from $\bar p$ by at most
+$C\sum_x\mu_x|p_x-\bar p|$. The derivative is bounded
+by one. Apply Lemma~\ref{closeend} to obtain \eqref{endres}.
+
+\begin{proposition}\label{cutgain}
+Uniformly for $j$ as in Lemma~\ref{closeend}, $s\in\R$,
+$|a|\le1$, $0\le l<N-2$, the gains
+\[
+                g_l(a)=\E [I_l(a)-I_{l+1}(a)]
+\]
+satisfy
+\[
+                 0\le g_l(a)\le \Lambda g_l(0)
+                                             +O(N^{-10}).
+\]
+\end{proposition}
+
+\subsection{Two contributions}
+
+Condition on the prefix and fix a cut $K$ at time $l$.
+Use $h(y)=h_{l+1}(y)$ and $T=T_l$.
+With the same realization of $T$ for both parts of
+the cut, put
+\begin{align*}
+ c_y^-&=\sum_{x\le K}D_x T(x,y),&
+ c_y^+&=\sum_{x>K}D_x T(x,y),&
+ c_y&=c_y^-+c_y^+ .
+\end{align*}
+For $c_y>0$ the list $q_y=c_y^+/c_y$ is nondecreasing by
+the ordered minors of $T$, summing over one row on each
+side. Use a new cut $J$ of the children with
+$\PP_J(y>J)=q_y$.
+Averaging this law over $K$ gives the cut law at time
+$l+1$. In fact $c_y$ is the updated $D_y$, independent
+of $K$ when $T$ is given, and
+$\E_K c_y^+=\sum_x e^s B_x T(x,y)$.
+Write
+\[
+ Z_J(a)=\sum_{y\le J}c_y h(y)
+          +e^a\sum_{y>J}c_y h(y+R),\qquad
+ Z(a)=\E_J Z_J(a).
+\]
+In particular the expected logarithm of $Z_J(a)$
+averaged over the two cuts is the expected value in
+\eqref{fun} at $l+1$.
+
+The logarithm of $Z(a)$ first gives the Jensen difference
+\begin{equation}\label{Jterm}
+                   B(a)=\log Z(a)-\E_J\log Z_J(a)\ge0 .
+\end{equation}
+Here
+\[
+ Z(a)=V+e^a W,\qquad
+ V=\sum_y c_y^-h(y),\qquad W=\sum_y c_y^+h(y+R).
+\]
+To obtain \eqref{fun} at $l$ we must use $T(x+R,y+R)$
+in place of $T(x,y)$ on the right of the cut.
+Given $h$, the two resulting sums are independent with
+the old marginal laws, by (I) and $R>2r$.
+Thus, besides \eqref{Jterm} we get the contribution
+\[
+ D(a)=\E_l[\log(V+e^a W')-\log(V+e^a W)]
+\]
+with $W'$ an independent copy of $W$ over this layer.
+We have
+\begin{equation}\label{Dterm}
+                      0\le D(a)\le e D(0).
+\end{equation}
+Indeed the difference is zero if one side is empty.
+Otherwise integrate the mixed derivative of $\log(v+e^a w)$
+over the two coordinate ranges from fixed positive lower
+bounds. The additive terms in individual coordinates cancel.
+This gives
+\[
+ D(a)=\iint \frac{e^a}{(v+e^a w)^2}
+           \Cov_l(\ind_{\{V>v\}},\ind_{\{W>w\}})\dd v\dd w .
+\]
+The covariance is nonnegative by (I), and the density
+factor changes by at most $e$. This proves \eqref{Dterm}.
+Averaging the two contributions over the prefix, the cut
+and all remaining data proves the nonnegativity assertion
+of Proposition~\ref{cutgain}.
+
+
+\subsection{The Jensen difference}
+
+Keep $K,T$ fixed and denote the possible child cuts by
+$k$, with probabilities $\lambda_k>0$. For two different
+such cuts $k<k'$ the children moved from one side to
+the other lie in at most $d$ consecutive columns.
+Indeed any such $y$ has $0<q_y<1$ and therefore is
+a child of a parent on each side of $K$, so
+$K< y\le K+d$. Omit children with $c_y=0$.
+Thus
+\begin{equation}\label{localdiff}
+ Z_{k'}(a)-Z_k(a)=P-e^a Q,\qquad
+ P=\sum_{k<y\le k'} c_y h(y),\quad
+ Q=\sum_{k<y\le k'} c_y h(y+R).
+\end{equation}
+Condition now off $T_{l+1}$ and use $\E_*$ for expectation
+over that matrix. The two sums in \eqref{localdiff}
+use disjoint input sets. Within each sum the terms are
+associated. On the event for \eqref{singlevar}, since
+$l+1\le N-2$, we have
+\[
+ \E_* (P-Q)^2\ge \Var_* P+\Var_* Q
+    \ge\Lambda^{-1}\big((\E_*P)^2+(\E_*Q)^2\big).
+\]
+The last estimate sums the variances of at most $d$
+individual terms in each sum. By (T), each such term,
+and each positive sum of terms in the exposed row,
+varies by at most a fixed factor over all redraws.
+Consequently
+\begin{equation}\label{twocuts}
+ \E_* |Z_{k'}(a)-Z_k(a)|^2
+       \le\Lambda \E_*|Z_{k'}(0)-Z_k(0)|^2.
+\end{equation}
+
+Here is the passage to logarithms, keeping the constants
+uniform also when a cut is assigned very little probability.
+For $z>0$ put $\Phi(z)=z-1-\log z$. Then
+\[
+                 B(a)=\sum_k\lambda_k
+                    \Phi\big(Z_k(a)/Z(a)\big).
+\]
+Write $M=\E_* Z(0)$ and $m_k=\E_* Z_k(0)$.
+The arguments of $\Phi$ are within fixed factors of
+$m_k/M$, by (T) and $|a|\le1$. Put in a set $F$ the
+indices with $m_k/M$ outside $[1/C_0,C_0]$, taking
+$C_0$ so large that these arguments are outside
+$[1/2,2]$ on $F$. For such $k$ the summand without its
+weight is comparable to
+$1+m_k/M+|\log(m_k/M)|$ for every $a$. Thus their
+contribution to $B(a)$ is at most $C B(0)$. Put
+$J_0=\sum_{k\in F}\lambda_k(1+m_k/M)\le2$, also bounded
+by $CB(0)$.
+
+For the other indices $\Phi$ is comparable to the squared
+deviation from one. For $k\notin F$, write
+$Z_k(a)-Z(a)$ as the weighted average of the pair
+differences. Those with second index in $F$ contribute
+at most $C M J_0$ in magnitude. Squaring, using Jensen
+on the rest, gives
+\[
+ B(a)\le C B(0)+\frac C{M^2}
+  \sum_{k,k'\notin F}\lambda_k\lambda_{k'}
+                   |Z_k(a)-Z_{k'}(a)|^2.
+\]
+Take $\E_*$ and apply \eqref{twocuts}. At zero the sum
+divided by $M^2$ is bounded by $C B(0)$ by subtracting
+$Z(0)$ from both terms. This gives
+$\E_* B(a)\le\Lambda\E_* B(0)$ on the event in use.
+On the exceptional event $B(a)\le CN$ since the row
+sums $h(y)$ have logarithms of size at most $CN$ and
+the same coefficients $c_y$ occur for every cut.
+All column ranges are inside $[-N^2,N^2]$ for large $N$.
+The failure probability is rapid, so averaging and using
+\eqref{Dterm} proves Proposition~\ref{cutgain}.
+
+
+\subsection{The width estimate}
+
+Let $L=\lceil t^b\rceil$ with fixed $b>10/\delta$.
+Average $N$ uniformly over $[L,2L]\cap\Z$, writing a
+bar for this average. Take $1\le j\le w_t$, so Lemma
+\ref{closeend} applies for every such $N$. By
+\eqref{ends}--\eqref{endres} and Proposition~\ref{cutgain},
+\[
+ \bar H_{j+R}(s+a)-\bar H_j(s)-a\bar H_j'(s)
+        =\overline{\sum_{l=0}^{N-3} g_l(a)}+O(L^{-\delta}).
+\]
+For $a=0$ this gives $\bar H_{j+R}\ge \bar H_j-CL^{-\delta}$
+pointwise. Average the display at $a=\pm1$, using that
+lower bound on the two translated arguments and the upper
+bound of Proposition~\ref{cutgain} on the right. We obtain
+for $\rho=c/\log^{C}(2+L)\in(0,1/4]$ sufficiently small,
+\begin{equation}\label{stepcall}
+ \bar H_{j+R}(s)\ge (1-2\rho)\bar H_j(s)
+      +\rho\bar H_j(s-1)+\rho\bar H_j(s+1)-C L^{-\delta}.
+\end{equation}
+The constants are independent of $j,s$.
+
+By stationarity $\bar H_1(s)\ge b(s)$ by Jensen's
+inequality. Take $k$ maximal with $j=1+kR\le w_t-1$.
+Iterate \eqref{stepcall} at zero. The lower bound is
+at least $\E B_k^+-CkL^{-\delta}$ for the walk $B_k$
+started at zero with steps $-1,0,1$ of probabilities
+$\rho,1-2\rho,\rho$. Its variance is $2k\rho$ and
+its fourth moment is at most $2k\rho+12(k\rho)^2$.
+Since $k\ge c W_t\ge c't^\xi$ by Proposition~\ref{first},
+Cauchy--Schwarz on $\{B_k^2\ge k\rho\}$ and symmetry
+give $\E B_k^+\ge c\sqrt{k\rho}$. Therefore
+\begin{equation}\label{startvar}
+       \overline{\E |U_N(j)-U_N(0)|}\ge c\sqrt{W_t\rho}
+\end{equation}
+for large $t$, using $b(x)\le\log 2+|x|$.
+
+Prepend an independent passage of duration $t$ to either
+of two stations at distance $j$ in the hull of $I_t$.
+Both losses have mean at most $CS_t$ by \eqref{tail}
+and M, (4.5). The free value using both slabs dominates
+the maximum of these two continued values, giving
+\[
+ \tfrac12\E |U_N(j)-U_N(0)|
+      \le \E U_{N+t}(0)-\E U_N(0)+CS_t
+\]
+by stationarity. After averaging, only $2t$ boundary
+terms survive in the difference, of total cost
+$O(t\sqrt{\log(2+L)/L})$ by \eqref{freemean}.
+This proves \eqref{width} using \eqref{startvar}.
+
+
+\section{Completion of the argument}\label{finish}
+
+We prove Theorem~\ref{main}. For the nonconstant case we
+now check the inputs to the remainder of M. We specify
+the changes for a band wider than one and for the common
+inputs of neighboring rows. In references to the scales
+of M write $d_0$ for the fine time length denoted there
+by $d$, to keep the band parameter separate.
+
+\subsection{From widths to matrices}
+
+By Lemma~\ref{vol} and \eqref{width},
+\[
+     S_h\ge c h^{1/4}/\log^C(2+h),\qquad
+     W_h\ge c h^{1/3},\qquad
+     R_h:=S_h^2/W_h\ge c/\log^C(2+h).
+\]
+For the middle estimate use $W_h\ge c S_h$ as well.
+These are enough for the assumption on heights in M,
+Proposition 11.1, on every sufficiently late interval
+and for M, (22.5). The estimates of M, Sections 15--16,
+apply by Propositions~\ref{first} and \ref{rough} and
+the selection and projection at retained times checked
+in their proofs. In particular the shorter connections
+in M, Lemma 15.1, use stays on the shortest pieces and
+the first links of M, Proposition 11.3, at the next cutoff.
+Each such displacement is feasible using the full band
+and each microscopic step costs a bounded amount. The simultaneous
+supporting line and lower chord estimates M, (15.4)--(15.5),
+have the same exponents as there.
+
+In M, Section 17, use the same tube about the entrance
+on each fine time interval. The log sum in \emph{that}
+tube is computed by multiplying the corresponding matrices
+and setting to zero the mass outside the tube at each
+successive time. Its exponential table still has all
+ordered minors of size two nonnegative. Indeed start
+with two point masses at $x<x'$. At each step multiply
+the two current rows by the common matrix, preserving
+their ordered minors. Then mask them to their two
+prescribed intervals. Both left endpoints are ordered
+and both right endpoints are ordered. If both crossed
+entries at two columns survive the masks, so do both
+ordered entries. This proves preservation. In particular
+no exchange at a common vertex is needed when two
+jumps cross. There is a finite entry in every row of
+a fine matrix by following the rounded velocity.
+
+Take the tube of radius $R_0$ as in M, (17.2), reducing
+the radius for the path by $2(r+d+1)$ if needed so that
+all data for every entry including the endpoints are
+within $R_0$ in moving coordinates from the entrance.
+All interior margins in M, Proposition 17.2, are
+unaffected. Indeed its path bounds use a fixed power
+of the logarithm times $W_{d_0}$, whereas
+$R_0=n^\sigma W_{d_0}$ for fixed $\sigma>0$.
+Each entry is increasing in the original uniforms
+in that tube and the sets of such inputs are deterministic.
+The approximation by a maximum over cuts applies.
+The segment comparison under the exponential path law
+is the same cut probability calculation as in
+Section~\ref{thinsec}. On a polynomial box the number
+of possible cuts and stations stays polynomial, and
+each cut in a sum costs $O(\log n)$. All absolute scores
+of feasible pairs or cut lists have deterministic polynomial
+bounds. Thus M, Proposition 17.2 and Corollary 17.3, give
+the free and fixed-end approximation, motion and redraw
+bounds, with the original allowances. Independent
+time intervals use disjoint layers at their cuts.
+
+\subsection{Comparisons on the matrices}
+
+We give details of the use of M on these inputs, since
+several different forms of independence occur in that
+argument.
+\begin{enumerate}
+\item In M, Sections 18--21, the matrices at successive
+fine times are independent, stationary under common
+translations and ordered in logs as just proved.
+Conditionally on the exterior of any coarse step the
+marks inside it remain independent uniforms. The two
+tests on it with fixed entrance labels are increasing
+in them. The region centers can be translated by
+any integer together with their input intervals.
+Separation of the translated searches in M, Proposition 21.1,
+uses the input radius and the orders of their entrance
+stations. With the radius chosen above, the margin
+$3R_0$ used for the two witnesses there also gives
+disjoint input sets. Hence all conditional tests use
+M, Lemma 19.1, on the uniforms themselves. The rest
+of the comparison is on maxima, including when the
+entries are log sums.
+\item For the lower pair test of M, Lemma 22.1,
+independent translates of a tube can again include the
+fixed additional input margin. Association of failure
+events holds for (I). The initial charge and point
+loss bounds and the uniform growth estimate needed
+there were proved above. M, Lemma 22.2 and Proposition
+22.3, now use the preceding matrix comparison and
+the choice of retained times with M, (12.2).
+They give $R_h\le C_\epsilon h^\epsilon$ for every
+$\epsilon>0$. Together with \eqref{width} this gives
+M, (26.5), without the argument for Poisson points.
+Corollary 22.4 gives the separated powers of $S,a,u$.
+\item In M, Sections 23--25, use the matrix convention
+called case 1 there. Propositions 23.3 and 24.1 use
+independent time intervals, the selected scales,
+the supporting line tests and the uniform approximation
+at cuts. The definition of a meeting in Section 25 is
+distance at most $3 R_0+10$ on a common cut.
+With no meeting the data for the specified steps are
+disjoint, even when one mark affects several rows
+of a one-layer matrix. A witness fixes a list of cuts
+and the inputs in its tubes. For the change on a box
+in Proposition 25.1, a high crossing with every step
+reading inside the box is an increasing event of exactly
+its internal independent uniforms. The conditional
+increase coupling of M, Section 6, thus preserves
+the other witnesses and gives the stated density
+bound. The diameter tests there use M, (4.8), for the
+aggregate restricted to the list of cuts. It is bounded
+by the unrestricted sum with the same diameter lower
+bound. This proves the assumptions for the count
+and for the exterior test after redrawing the box.
+\item In M, Sections 27--30, the separated powers
+give the density of retained times. The true free
+mean is nonpositive by \eqref{freemean}. The independent
+tube trial of Lemma 27.1 uses the internal inputs and
+the estimate on any trajectory reading that tube.
+The simultaneous high test in Section 29 is furnished
+by M, Proposition 11.3, as transferred in
+Proposition~\ref{rough}, followed by the free-space
+matrix comparison on fixed pairs and exclusion
+of large diameter. Restrict the event to steps reading
+in the given box as in M, (29.2). Confinement in half
+of it supplies the input margin. It remains increasing
+in its inputs and disjoint boxes have independent
+ones. Thus the counting and changes for Propositions
+28.3, 29.1 and 30.2 apply, including the use of
+disjoint occurrence for compatible tuples in the
+associated setting.
+\item In M, Sections 31--35, the paths and weights
+use only the ordered maxima over cuts, the preceding
+interval and meeting estimates and independent box
+inputs. The conditioned high scores on lines in
+Proposition 33.1 use the same internal tests. For
+Proposition 34.1 and Theorem 35.1, translation and
+exchange of disjoint boxes act on the uniforms by
+a permutation. At a change across the edge of a
+box, all steps reading it are counted as affected,
+with the same deterministic bound $R_0$ from their
+entrance. In particular unchanged lists keep their
+values and the matching of the redraws uses identical
+inputs on matched regions. The regularization of
+the integrated weights and comparison of exterior
+prices require no factorization at a station.
+This verifies the use of the displacement response
+of Theorem 35.1.
+\end{enumerate}
+
+
+\subsection{Identification and the constants}
+
+M, Propositions 36.1 and 36.2, now apply to expected
+maxima with arbitrary prices. In returning to the actual
+scores the only approximation is M, (17.3)--(17.4).
+At two labels paths use the same scores before the
+change of plane and have displacement at most $dh$
+in duration $h$, sufficient for the continuity comparison
+in Proposition 36.1. In the first slab in M, Section 37,
+the continuation is independent of it. Maximizing a
+sum of scores over a cut instead of taking the log sum
+costs $O(\log n)$ on the entire polynomial range by the
+band bound. Hence M, (37.2), holds with the same power
+error, allowing a decrease of the exponent. The signed
+coefficient in the displacement comparison therefore
+has the positive lower bound of M, Proposition 37.2.
+Both orientations are admissible throughout, with
+exactly the same prescribed-pair means and scales.
+
+M, Theorem 38.2 and Corollary 38.3, use these comparisons
+and the convex duality of $f,P$. They give
+$0<P''(m)<\infty$ with locally H\"older second derivative,
+unique contact $v=P'(m)$, and
+$S_h\asymp h^{1/3}, W_h\asymp h^{2/3}$.
+Every interior velocity occurs, with
+$m=-f'(v)$ and $f''(v)=-1/P''(m)$.
+The field estimates of M, Proposition 39.1, apply
+by the same count of intermediate positions, the uniform
+boundedness per step, the Gibbs segment inequality used
+in Section~\ref{thinsec}, and charge at either end.
+On compact subsets of $s<t$ the interpolated entries
+are eventually all feasible since the velocity is
+interior.
+
+Finally use M, Theorem 40.2, with the checks just made.
+Order is exact on the grid. The log sum at an intermediate
+time differs from a maximum by $O(\log n)$ in original
+units and the moving diameter estimate permits a compact
+restriction with arbitrarily small limiting error.
+For the spatial independence test in that theorem enlarge
+input strips by the fixed radius of (I) at both sides.
+This is a vanishing fraction of the horizontal unit.
+A common rounding of time cuts leaves independent
+disjoint intervals. The expectation comparison on the
+reversed products in M, Section 40, thus supplies the
+same Brownian input required for identification. In the
+notation of M, (40.3), with $\Gamma^{\rm rev}$ the
+coefficient of Proposition 36.1 in that orientation, use
+\[
+          D_m=2\Gamma^{\rm rev}(m),\qquad
+          H=(D_m^2 P''(m)/2)^{1/3},\qquad
+          A=2H^2/D_m.
+\]
+This proves the asserted convergence.
+
+If (N) fails, all scores are deterministic. A weak limit
+at a fixed point of deterministic variables is deterministic,
+whereas the directed landscape has a nonconstant one-point
+law \citep[Definition 10.1]{DOV}. This proves necessity.
+
+
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem[Dauvergne et al.(2022)]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+\emph{The directed landscape}.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Durrett(2019)]{Dur}
+R.~Durrett. \emph{Probability: Theory and Examples}.
+\href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}
+{Fifth edition}, Cambridge University Press, 2019.
+\bibitem[Horn and Johnson(2013)]{HJ}
+R.~A.~Horn and C.~R.~Johnson.
+\emph{Matrix Analysis}, second edition.
+Cambridge University Press, 2013.
+\bibitem[Martin(2004)]{Mar}
+J.~B.~Martin. Limiting shape for directed percolation models.
+\href{https://arxiv.org/abs/math/0301055}{Ann. Probab. 32},
+2908--2937, 2004.
+\bibitem[Planar growth project(2026)]{M}
+M. \emph{Planar growth and the directed landscape}.
+Companion manuscript, \texttt{results/microscopic.tex},
+revision \texttt{7ef8020}, 2026.
+\bibitem[Warnke(2012)]{War}
+L.~Warnke. On the method of typical bounded differences.
+\href{https://arxiv.org/abs/1212.5796}{arXiv:1212.5796}.
+\end{thebibliography}
+\end{document}
+

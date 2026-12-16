@@ -200,3 +200,57 @@ step. Reflect for increases and reverse the comparison
 between the vertices to obtain the absolute bound.
 \end{proof}
 
+
+\begin{proof}[Completion of Proposition~\ref{first}]
+For $s\ge c_0 t$ the tail bound follows by boundedness
+at reachable pairs. Choose $c_0$ sufficiently small in
+terms of the uniform pressure gap at the axes. Otherwise
+the probability test puts the velocity in a fixed compact
+interior by \eqref{mean} and concentration. Apply the
+proof of M, Proposition 4.5, with the deterministic family
+of paths obeying the prefix velocity inequalities
+from Lemma~\ref{near}. On the common success event of
+that proof discard paths outside this family and renormalize,
+at cost at most $\log 2$ in M, (4.10), by the bound on the
+mass of good paths. Use the full prefix log sums $L$ from
+the specified start. The segment comparison of M, Lemma 4.4,
+still holds and $-L$ increases along any step by at most
+a fixed constant.
+
+To apply the disjoint occurrence step in that lemma take
+its bands of $-L$ separated by $s$. Although a uniform
+can affect several departing stations, they are on the
+same layer at mutual distances at most $2r$.
+Lemma~\ref{near} and $t^\gamma=o(s)$ keep any two such
+departures in different bands from sharing a uniform
+on the concentration event. Thus the obstruction lists
+in that proof are disjoint witnesses on the original
+independent uniforms. Each witnesses failure of the
+same path measure test by its specified segments, without
+any condition on how the bands would be recomputed.
+Use M, Lemma 19.1. The exceptional probability in
+Lemma~\ref{near} is absorbed into \eqref{tail} with a smaller
+exponent since only $u\le Ct$ matters. This proves the
+point bound. At the preferred displacement it and M, (4.8),
+give the moment bounds for the free score, adding at most
+$\log(1+dt)$ for the number of endpoints.
+The argument of M, Proposition 5.1, now uses just
+the charge estimate on each slab, time independence,
+the shape, and the negative mean bound on the hull of $I_t$.
+All are available, giving the width comparison and M, (5.5).
+\end{proof}
+
+The same change gives M, Lemma 9.1, between initial and
+terminal intervals. Use common source and sink and the whole
+initial interval in Lemma~\ref{near}. By the polynomial
+count of endpoints the success test at budget below
+$c_0 t$ may use only interior velocities after losing
+an exponentially small probability. Larger budgets are again
+trivial since the success test requires at least one
+feasible pair. In the smaller budget case use the measure
+at any successful pair as in M. The band separations
+there can be as small as $\epsilon t^\xi$ with $\epsilon>0$
+fixed. Our error $O(t^\gamma)$ is still negligible, so
+the constants are independent of $\epsilon$ for sufficiently
+large $t$ depending on $\epsilon$.
+
