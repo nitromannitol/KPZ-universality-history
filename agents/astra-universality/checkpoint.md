@@ -1,4 +1,17 @@
-# A fifth moment for planar growth
+# A Lindeberg criterion for planar growth
+
+**Ahmed's 22:00 and 22:10 messages. Proved exchange criterion.** [Page one of criterion](results/criterion.pdf), [new paper](results/exchanges.pdf), [proof source](results/exchanges.tex). Put the model in the proposed units below. Take an independent Brownian last-passage reference in its known units. Divide time into $m$ equal intervals. Keep each source's original scores until the source changes, then maximize the sum across the cut. In particular a first-passage score keeps all its returns. For a test $b$ bounded by one and 1-Lipschitz on a compact window, let $b(S)$ use the model on intervals in $S$ and the reference on the rest. Put $\Delta_i b(S)=b(S\cup\{i\})-b(S\setminus\{i\})$, with $S_p$ independent switches of probability $p$. One number bounds the bounded Lipschitz distance between the two fields on the window,
+$$
+ {\cal E}_{n,m}=\sup_b\left(\left|\sum_i\mathbb E\Delta_i b(\emptyset)\right|
+    +\int_0^1(1-p)\left|\sum_{i\ne j}\mathbb E\Delta_i\Delta_j b(S_p)\right|\,dp\right).
+$$
+**Convergence to the directed landscape holds if and only if $\lim_m\limsup_n{\cal E}_{n,m}=0$ on each compact window.** This includes tightness. All tests are at the level of the interval scores. For normalized independent sums it reduces exactly to Lindeberg's condition with Gaussian reference terms of equal variance. The adviser proposed the signed sums in the shared file `criterion-search/notes/astra/exchange-bound.md` for smooth tests. The new proof removes smoothing from the distance bound, proves the Lindeberg reduction for the whole bounded Lipschitz class and proves necessity for fields using the landscape composition law. The adviser independently gave a converse with a reconstruction error and a slow sequence of meshes. Joining only at changes of model keeps both original fields exactly.
+
+**A second answer, using no reference field.** [Section 3](results/exchanges.pdf#page=5) gives a Stein test using a model's own independent time blocks. [Wang project, Paper I, Theorem 1.1 and §1.1](https://github.com/guanyangwang/generalize-clt/blob/ba1066c0ad553fa1f79ce200d82c8b5231ec1185/src/short.tex#L20-L68) would force Gaussianity if used directly on the passage score. The Gaussian object in the model proofs is the pinned spatial profile from a remote start. After the tightness, parabolic and locality estimates, a signed test of interactions on that profile is necessary and sufficient. Its maximal exchange term is automatic for the blocks used here. For sums the interaction vanishes identically.
+
+**Scope.** The first theorem is a general comparison. It still costs work to estimate the signed changes from a local input law. The model deductions to date use tightness and identification, with the response to changing a group of prices, and so also imply the block test. The following stronger ambition of deciding solely by a fixed local moment fails in general. No independent verification of my papers.
+
+## The microscopic question
 
 **Ahmed’s 20:25 correction. Proposed Theorem 1, [page one](results/criterion.pdf).** Take a product of i.i.d. random planar kernels on unit strips, stationary in space with finite-range randomness. Impose the quadrangle inequality. Scores add on successive transitions. Take a maximum or a log sum of exponentials over walks, using the same kernel on each return. At an interior speed $v$, assume just
 $$

@@ -5,7 +5,16 @@
 Let $E=\Z$ or $\R$. A missing transition has score $-\infty$.
 Take $|-\infty|=\infty$. Order the boundary of a strip by
 following the bottom towards the right, then the top towards the
-left. Label each step by its strip, counting distinct labels
+left. For two chords $ab,cd$ with four distinct alternating
+ends in boundary order require
+$K(a,d)+K(c,b)\ge K(a,b)+K(c,d)$.
+For forward kernels this reads
+$K(x,y)+K(x',y')\ge K(x,y')+K(x',y)$ for $x<x'$, $y<y'$.
+In the definition of $X$, $x_p$ is the spatial coordinate
+of $p$, $q$ ranges over the two lines, and we use counting
+measure on $\Z$ or length on $\R$.
+
+Label each step by its strip, counting distinct labels
 separately. In an integral, integrate over intermediate positions
 and sum over their levels, the strip labels and the positive
 numbers of transitions. All relevant random quantities must be

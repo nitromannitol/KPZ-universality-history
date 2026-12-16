@@ -1,0 +1,794 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,tikz,microtype,array}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nf}[2]{\tfrac{#1}{#2}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\DL}{\mathcal L}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\pin}{\mathsf p}
+\newcommand{\law}{\mathrel{\overset{\rm law}{=}}}
+\newcommand{\tod}{\xrightarrow{\ \mathrm{law}\ }}
+\newcommand{\pto}{\xrightarrow{\ \mathrm{prob.}\ }}
+\newcommand{\bl}{d_{\mathrm{BL}}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\os}{O(h^\infty)}
+\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
+\newcommand{\proved}{{\normalfont\scshape Proved.}\ }
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\newcommand{\conditional}{{\normalfont\scshape Conditional.}\ }
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Rcal}{\mathcal R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\dual}{\mathrm{ind}}
+\renewcommand{\thetheorem}{\ifnum\value{section}>0 \thesection.\fi\arabic{theorem}}
+\newtheorem{principal}[theorem]{Theorem}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\begin{document}
+
+\title[Exchanges and the directed landscape]{A test by one and two exchanges\\for the directed landscape}
+\date{}
+\maketitle
+
+\noindent
+Let $Y_n$ be any continuous random field of scores on
+$\D=\{(x,s;y,t):s<t\}$. A typical example is an interpolated
+passage field $G$ in the units
+\begin{equation}\label{exunits}
+ Y_n(x,s;y,t)=
+   \frac{G(p_n(x,s),p_n(y,t))-nb(t-s)-cA n^{2/3}(y-x)}
+        {H n^{1/3}},\qquad
+ p_n(x,s)=(nvs+A n^{2/3}x,ns).
+\end{equation}
+Take an independent reference $Z_n$ from Brownian last passage
+in its known units. Fix a compact observation window $K\subset\D$.
+Divide time into $m$ equal intervals covering the window.
+
+Use $Y_n$ in the intervals of $S\subseteq[m]$ and $Z_n$ elsewhere.
+Keep each score until a change of source. At a change, maximize the
+sum across the cut. Write $F(S)$ for the resulting field on $K$.
+The precise convention near a cut is on the next page.
+In particular $F([m])=Y_n|_K$ and $F(\varnothing)=Z_n|_K$.
+
+For $\phi:C(K)\to[-1,1]$ of Lipschitz constant at most one
+in uniform norm, let $b(S)=\phi(F(S))$. Write
+$\Delta_i b(S)=b(S\cup\{i\})-b(S\setminus\{i\})$ and
+take independent switches $S_p$ of probability $p$. Set
+\begin{equation}\label{exswitch}
+\boxed{\displaystyle
+ \mathcal E_{n,m}(K)=\sup_\phi\left\{
+  \left|\sum_i \E\Delta_i b(\varnothing)\right|
+  +\int_0^1(1-p)
+        \left|\sum_{i\ne j}\E\Delta_i\Delta_j b(S_p)\right|\dd p
+                                  \right\}.}
+\end{equation}
+
+\begin{principal}\label{exthm}
+\proved This one quantity bounds the bounded Lipschitz distance
+on $K$ between the laws of $Y_n$ and $Z_n$. Moreover
+\begin{equation}\label{exiff}
+ Y_n\tod\DL\ \text{locally uniformly}
+ \quad\Longleftrightarrow\quad
+ \lim_{m\to\infty}\limsup_{n\to\infty}\mathcal E_{n,m}(K)=0
+                  \quad\text{for every }K .
+\end{equation}
+For independent centered sums of total variance one, use one
+switch per summand and reference terms $N(0,1/m)$. The test
+tends to zero exactly under Lindeberg's condition.
+\end{principal}
+
+\noindent
+This is a Lindeberg comparison. There is no tightness assumption.
+The inputs to the test are interval scores of the two models.
+It applies also to polymers and to paths with returns.
+Estimation of the signed sums from the microscopic law is a
+separate problem. Section~\ref{sec:stein} gives a second,
+Stein test that uses only the model itself once tightness,
+a parabolic bound and locality estimates are available.
+
+\smallskip\noindent
+\textbf{Status.} The first theorem uses published inputs. The
+Stein application uses project manuscripts. No independent
+check is claimed.
+\clearpage
+
+\section{Switches between two fields}\label{exsec}
+
+\step{The rule}
+Fix $T\ge2$ with all coordinates in $K$ in $[-T,T]$ and
+$t-s\ge1/T$. Take $m$ large, divide $[-T,T]$ equally,
+and assign a source to each interval as on page one.
+Use only cuts where the source changes. For $(x,s;y,t)\in K$
+use the subintervals formed by these cuts strictly inside
+$(s,t)$. Sum their scores and maximize over the intermediate
+spatial positions in $[-m,m]$. On an interval $(u,v)$ of
+length $d$ using source $U$ and endpoints $a,b$, use
+\begin{equation}\label{exreg}
+    \theta(m^{12}d)U(a,u;b,v)
+             -(1-\theta(m^{12}d))(b-a)^2/d,\qquad
+    \theta(r)=\min(1,(r-1)^+).
+\end{equation}
+The interpolation at very small lengths just puts the identity
+at length zero. It never affects either unmixed field.
+For a maximum on a graph or for a free energy, first compute
+the model scores with their own rule throughout each run.
+Only the joining rule at changes of source is a maximum.
+
+This gives a continuous function on $K$. With the subdivision
+fixed and lengths positive this follows by compact maximization.
+At most two end intervals can shrink to zero, and the total
+length stays positive. At a shrinking end the neighboring
+position can be taken equal to the prescribed end. All other
+terms with lengths bounded below are bounded on their compact
+sets, so a maximizing choice tends to that end, by the quadratic
+penalty. Uniform continuity of the remaining terms gives the
+claim also when a cut enters or leaves. For fixed $m$ this is
+a continuous map of the two fields in the topology of uniform
+convergence on compacta. In fact a uniform input error on
+$|a|,|b|\le m$, $|u|,|v|\le T$, $d\ge m^{-12}$ costs at
+most $m$ times that error. It suffices to define both fields
+on this larger compact.
+
+\step{Reference}
+One may use any independent $Z_n\tod\DL$. For example at
+grid times $s,t\in n^{-1}\Z$ use
+\begin{equation}\label{exbrown}
+ Z_n(x,s;y,t)=n^{1/6}
+ \left(B_n[(s+2xn^{-1/3},-sn)\to(t+2yn^{-1/3},-tn)]
+     -2(t-s)\sqrt n-2(y-x)n^{1/6}\right)
+\end{equation}
+with standard Brownian last passage in the convention of
+\citet[Theorem 1.5]{DOV}. Interpolate in times. On each fixed
+compact the entries used are available for all large $n$.
+The theorem gives the convergence, since interpolation
+of the continuous limiting function has vanishing error
+on that compact. If necessary extend to $\D$ by using the
+same formula on a growing exhaustion and interpolating to zero
+outside a slightly larger exhaustion. One may also choose $Z_n$
+equal in law to $\DL$ throughout.
+
+\step{Relation to other comparisons}
+The starting point is the matrix of changes in
+\citet[Theorem 1.1 and Section 1.1]{Wang}. There the operator
+norm controls Gaussian approximation for a statistic of
+independent inputs. Small norm in units of its standard deviation
+would give a Gaussian at one point, whereas the one-point
+landscape law at unit time is GUE Tracy--Widom
+\citep[Definitions 1.2 and 10.1 and Theorem 2.3]{DOV}.
+For exchanges of time intervals in an identification theorem
+see \citet[Section 1, p.~10, and Section 3.2]{DZ}.
+
+The signed trace and sum in \eqref{exswitch} and their calibration
+for smooth tests are due to the independent criterion adviser
+\citep{Adv}. We prove the equivalence for fields by the choice
+of cuts above, including the converse, and use all bounded
+Lipschitz tests even in the calibration. This removes a smoothing
+power in the distance bound. The adviser's subsequent note
+on blocks gives a related converse with a reconstruction
+error and a sufficiently slow choice of meshes. Joining only
+at changes keeps both unmixed scores exactly and yields
+\eqref{exiff} on the displayed deterministic meshes.
+
+If the topology requires simultaneous accessibility on the
+underlying grid, assign the scaled score $n$ at any missing
+point before interpolation. Tightness on a slightly larger
+compact then forces the accessibility requirement. Any other
+filling gives the same limit once this is known.
+
+The changes are measured in a
+common realization. For example if the four fields at two
+switches are $z,z+a,z+b,z+a+b+c$, the mixed entry is
+\[
+ \{\phi(z+a+b+c)-\phi(z+a+b)\}
+       +\{\phi(z+a+b)-\phi(z+a)-\phi(z+b)+\phi(z)\}.
+\]
+Only the first brace involves the mixed change $c$ in the score.
+In a finite path maximum, resampling one site has zero effect
+if some optimal path avoids that site in each environment.
+For a logarithmic sum the derivative in a reward is the
+fraction of mass paying it, by differentiation of the sum.
+These observations alone give no bound on the signed total.
+
+\begin{proof}[Proof of Theorem~\ref{exthm} for fields]
+For a given test put $g(p)=\E b(S_p)$. If each switch has its
+own probability then the expectation is affine in each of them
+separately. Thus the trace and off-diagonal sum in
+\eqref{exswitch} are $g'(0)$ and $g''(p)$, respectively,
+counting ordered pairs. The integral formula for
+$g(1)-g(0)$ proves the asserted bound. It gives in particular
+\begin{equation}\label{excompare}
+ \bl(\Law(Y_n|_K),\Law(\DL|_K))
+ \le\mathcal E_{n,m}(K)+\bl(\Law(Z_n|_K),\Law(\DL|_K)).
+\end{equation}
+Here $\bl$ is the supremum over the tests on page one. No
+independence among the model's own interval scores was used.
+The right side of \eqref{exiff} therefore suffices. Indeed
+bounded Lipschitz distance metrizes weak convergence on a
+separable metric space \citep[Theorem 2.1 citing Dudley, Theorem 11.3.3]{Dud}. Compact
+restrictions along a countable exhaustion give the assertion
+in the local uniform topology. To see this, choose compact
+sets of restrictions with summable failure probabilities.
+The set satisfying all these constraints is compact by
+diagonal selection, and the laws of the restrictions determine
+the whole law.
+
+\step{Necessity}
+For each fixed $m$ the two fields converge jointly to independent
+landscapes, by independence. The resulting fields for every
+subset converge in law by the continuity already proved.
+The expression \eqref{exswitch} changes by at most
+$C m^2$ times the largest bounded Lipschitz distance between
+corresponding subset laws. This follows by taking the triangle
+inequality on the at most four expectations in a mixed change,
+then averaging in $S_p$. It therefore suffices to evaluate
+the test on two independent landscapes.
+
+For a fixed choice of sources the restrictions used in different
+runs are independent. Their joint law is that of the restrictions
+of just one landscape on these intervals. Indeed use independence
+of disjoint time increments and metric composition
+\citep[Definition 10.1 and Theorem 10.9]{DOV} first on any
+finite subdivision, then use countably many dense endpoints
+and continuity. In that realization unrestricted joining without
+\eqref{exreg} gives exactly $\DL|_K$.
+
+We give the uniform error bounds. By
+\citet[Proposition 10.6]{DOV} one may use for fixed $T$ a single random $C_T$
+with moments of every order for which
+\begin{equation}\label{exenv}
+ \left|\DL(a,u;b,v)+(b-a)^2/d\right|
+ \le C_T d^{1/3}\log^2(4r/d),\quad
+    r\ge2,\quad |a|,|b|,|u|,|v|\le r,\quad d=v-u\in(0,2T] ,
+\end{equation}
+where $\log$ is the natural logarithm. Indeed we use the proposition on dyadic boxes. Its
+constant has tail at most $c r^{12}e^{-c' w^{3/2}}$
+above $w$ and the displayed logarithm there has power $4/3$.
+Divide the constants by $\log^{2/3}(2r)$ and sum the tails.
+For $d\le2T$ this proves \eqref{exenv}.
+
+If the largest absolute value $r$ of any joining position
+exceeds $m$, the sum of the quadratic costs is at least
+$(r-T)^2/(2T)$ by Cauchy--Schwarz up to that position.
+All fluctuations together are bounded by
+$C_T m\log^2(4r)$, by \eqref{exenv} and the boundedness
+of $d^{1/3}\log^2(2T/d)$ for $0<d\le2T$. The full score
+on $K$ is bounded below by $-C'_T(1+C_T)$ with deterministic
+$C'_T$. Thus the spatial restriction costs nothing
+simultaneously on $K$, except with probability $O_{T,a}(m^{-a})$
+for every $a$, by excluding $C_T>c_T m/\log^2(4m)$.
+In the restricted problem only the first and last pieces can
+use \eqref{exreg} with coefficient below one. Their total
+change in uniform norm is at most
+$C''_T C_T m^{-4}\log^2(4m)$ by \eqref{exenv}.
+
+Consequently every subset law has bounded Lipschitz distance
+$O_T(m^{-4}\log^2(4m))$ from the very same law.
+For a constant table of laws both signed sums vanish.
+Multiplication by $O(m^2)$ proves the converse.
+\end{proof}
+
+\section{Independent sums}\label{exsec:cal}
+
+\begin{proof}[Proof of Theorem~\ref{exthm} for sums]
+Take independent centered $X_i$, $1\le i\le m$, with
+$v_i=\E X_i^2$ summing to one. The independent reference
+terms $Y_i$ are centered normal with common variance $q=1/m$.
+Use $F(S)=\sum_{i\in S}X_i+\sum_{i\notin S}Y_i$ in
+\eqref{exswitch} with the same test class on $\R$.
+
+For $\phi(x)=\cos x$ the trace is
+\[
+ e^{-(1-q)/2}
+ \left(\sum_i \E[\cos X_i-1+X_i^2/2]
+                    +m(1-e^{-q/2})-1/2\right).
+\]
+The expression inside the expectation is nonnegative, and
+at $|X_i|\ge\epsilon$ it is at least $c_\epsilon X_i^2$
+by strict inequality off zero and the ratio at infinity.
+The other two terms sum to $o(1)$. This proves necessity.
+Matching the individual variances could miss a macroscopic
+Gaussian summand.
+
+Conversely suppose
+$\sum_i\E X_i^2\ind_{\{|X_i|>\epsilon\}}\to0$ for every
+$\epsilon>0$. Put
+\[
+ d_i=(v_i-q)/2,\qquad
+ r_i=\E[X_i^2(1\wedge|X_i|)+Y_i^2(1\wedge|Y_i|)] .
+\]
+We have $\max_i v_i+\sum_i r_i=o(1)$ by splitting at
+$\epsilon$ and then decreasing $\epsilon$. With
+$T_i f(x)=\E[f(x+X_i)-f(x+Y_i)]$, Taylor's formula gives
+\begin{align}
+ \|T_i f\|_\infty&\le(v_i+q)\|f''\|_\infty/2,\notag\\
+ \|T_i f-d_i f''\|_\infty&\le
+     C r_i(\|f''\|_\infty+\|f'''\|_\infty).
+ \label{exop}
+\end{align}
+Use the cubic remainder for shifts of size at most one and
+the quadratic bound for larger shifts. For the trace use the
+convolution of $\phi$ with $N(0,1-q)$, common to all omitted
+indices and having uniformly bounded derivatives for large $m$.
+Since $\sum_i d_i=0$, \eqref{exop} proves that the trace is
+$o(1)$ uniformly over all tests.
+
+\step{Every fixed fraction of Gaussian terms}
+For a smooth bounded $f$ with derivatives through order five
+bounded by $A$, \eqref{exop} and commutation with differentiation
+give
+\[
+ \|T_i T_j f-d_i d_j f^{(4)}\|_\infty
+       \le C A\big(r_i(v_j+q)+|d_i|r_j\big).
+\]
+Summing the errors costs $o(1)A$. In the leading term
+replace the switched background omitting $i,j$ by the full
+one, at total cost at most
+$2A\sqrt{\max_i(v_i+q)}(\sum_i|d_i|)^2=o(1)A$.
+The remaining coefficient is $-\sum_i d_i^2=o(1)$.
+This proves $g''(p)\to0$ for smooth tests uniformly in $p$.
+
+For the original Lipschitz tests fix $p<1$.
+In the background omitting $i,j$ the number $N$ of Gaussian
+terms is binomial with parameters $m-2,1-p$. Except with
+probability $O_p(e^{-c_p m})$, $N/m\ge(1-p)/3$.
+This follows by exponential Markov using
+$\E e^{-N}=(1-(1-p)(1-e^{-1}))^{m-2}$.
+Condition on the switches. On this event the preceding
+estimates apply after convolution with $N(0,N/m)$ with
+$A=C_p$, up to replacing the leading derivative.
+For this replacement one may convolve first with the common
+variance $(1-p)/4$, leaving independent Gaussians with the
+remaining total variance. More explicitly, given the
+background switches, insert the omitted random summands
+into the convolution at cost at most
+$2 C_p\sqrt{\max_i(v_i+q)}$. Define the full leading term
+as the fourth derivative at zero of the expectation of
+$\phi$ translated by the full sum conditional on all
+switches, setting it to zero if the full Gaussian variance
+is below $(1-p)/3$. This is bounded by $C_p$ and is the
+same for all pairs. The exceptional backgrounds cost at
+most $C_p m^2 e^{-c_p m}$. The same cancellation proves
+$g''(p)=o(1)$, deterministically at each fixed $p<1$,
+uniformly over the Lipschitz class.
+
+\step{Near the last switch}
+If $N>0$, Gaussian convolution gives a fourth derivative
+bounded by $C(m/N)^{3/2}$, by integrating the fourth
+derivative of the density against the first difference
+of $\phi$. Apply the first bound in \eqref{exop} twice.
+For $N=0$ use instead
+$2(\E|X_i|+\E|Y_i|)$ per ordered pair, summing to
+$O(m^{3/2})$. Thus, for $m\ge4$,
+\[
+ |g''(p)|\le C m^{3/2}\E(1+N)^{-3/2}
+      \le C m^{3/2}(1+m(1-p))^{-3/2}.
+\]
+The last inequality uses the same exponential bound below
+one third the mean. The product with $1-p$ is dominated
+by $C(1-p)^{-1/2}$. Dominated convergence, applied to
+any sequence of tests, finishes the proof.
+\end{proof}
+
+\section{A test within one model}\label{sec:stein}
+
+For the model proofs a second comparison is useful. The
+object that must become Gaussian is the spatial profile from
+a distant source. We can test it by resampling the model's
+own blocks. In particular the reference model is unnecessary.
+Here is the underlying scalar estimate.
+
+\subsection{Interactions}
+
+Take a square-integrable statistic $F=F(X_1,\ldots,X_k)$ of
+independent random elements. Use independent copies $X'_i$.
+For $A\subseteq[k]$ write $F^A$ for the score with the inputs
+in $A$ replaced by the copies. Use the same copies in all
+evaluations. Let $A_i$ be the predecessors of $i$ in a uniform
+random permutation independent of these data. Put
+\begin{align*}
+ a_i&=F-F^{\{i\}},&
+ b_i&=F^{A_i}-F^{A_i\cup\{i\}},&
+ d_i&=\E[a_i\mid X_i,X_i'],\\
+ J&=\|\max_i |a_i|\|_2,&
+ V_1&=\tfrac12\sum_i\E d_i^2,&
+ W_i&=\tfrac12(a_i b_i-d_i^2).
+\end{align*}
+Write $U_{x,y}$ for uniform probability on the segment
+between $x$ and $y$, with $U_{x,x}=\delta_x$. For a signed
+measure use $\|\cdot\|_{\rm BL}$, the dual norm for functions
+bounded by one of Lipschitz constant at most one. The test at
+variance $v\ge0$ is the number
+\begin{equation}\label{exstein}
+ \boxed{\displaystyle
+ \mathcal S_v(F)=J+
+ \left\|\sum_i\E[W_i U_{F,F^{\{i\}}}]
+            -(v-V_1)\Law(F)\right\|_{\rm BL}.}
+\end{equation}
+It is unchanged by adding a constant. Its second term is at
+least $|\Var F-v|$, by testing the constant one and using
+\eqref{excha} below. It vanishes identically on sums of
+separate inputs of matched variance.
+
+Here $d_i$ is the change in the additive projection
+$\sum_i(\E[F\mid X_i]-\E F)$. For clarity, with
+$\partial_i F^A=F^A-F^{A\cup\{i\}}$ for $i\notin A$,
+\[
+ b_i-a_i=-\sum_{j\in A_i}\partial_j\partial_i F^{A_j},
+ \qquad
+ 2W_i=a_i(b_i-a_i)+(a_i+d_i)(a_i-d_i).
+\]
+Also $a_i-d_i$ is the conditional mean, given $X,X_i'$,
+of $a_i-\partial_i F^{[k]\setminus\{i\}}$. The latter
+is the sum of mixed differences on replacing all the other
+inputs, one at a time. Thus the first term in \eqref{exstein}
+uses one exchange, and the weights in the second use the
+signed mixed differences. Taking absolute values on individual
+entries can discard cancellations. This is a test after
+projection onto the score, with averaging along a jump.
+It can be small even when the path that gives the score
+changes substantially.
+
+For a real variable $W$ let $d_1(W,N_v)$ be the supremum
+of the absolute differences of expectations over $1$-Lipschitz
+functions, with $N_v$ centered normal of variance $v$.
+
+\begin{theorem}\label{exbound}
+\proved Put $R=\mathcal S_v(F)$. For $0\le v\le D$ and $R\le1$,
+\begin{equation}\label{exrate}
+ d_1(F-\E F,N_v)\le C_D R^{1/3}.
+\end{equation}
+For $v$ bounded below by a positive constant the exponent
+can be replaced by one, with a constant depending also on
+that bound. Conversely, for any coupling of
+$F-\E F$ with $N_v$ and $\Var F\le D+1$,
+\begin{equation}\label{exreverse}
+       R\le C_D\left(J+\|F-\E F-N_v\|_2\right).
+\end{equation}
+On independent sums of variance one the test $\mathcal S_1$
+is exactly the maximal exchange of \citet[Section 1.1]{Wang},
+so its convergence to zero is equivalent to Lindeberg's
+condition.
+\end{theorem}
+
+\begin{proof}
+Center $F$. The covariance identity of
+\citet[Lemma 2.3]{Cha} uses exactly the probabilities of the
+sets $A_i$. For $\psi$ bounded Lipschitz and
+$h(x)=\int_0^x\psi(t)\dd t$, it gives
+\begin{equation}\label{excha}
+ \E[F h(F)]=\tfrac12\sum_i\E[b_i(h(F)-h(F^{\{i\}}))]
+       =\tfrac12\sum_i\E[a_i b_i U_{F,F^{\{i\}}}(\psi)].
+\end{equation}
+This measure divided by $\Var F$, if positive, is the
+zero-bias law of \citet[Definition 1.1 and Lemma 2.1]{GR}.
+In particular the full measure is determined by the law of
+the score. Separating the additive contribution is what
+makes the mixed part disappear for sums.
+
+\step{The additive contribution}
+Let $V=\Var F$, so $V_1\le V$ by orthogonality of the
+one-coordinate projections. We claim for $V\le D+1$
+\begin{equation}\label{exadd}
+ \left\|\tfrac12\sum_i\E[d_i^2 U_{F,F^{\{i\}}}]
+          -V_1\Law(F)\right\|_{\rm BL}\le C_D J.
+\end{equation}
+First $\|\max_i |d_i|\|_2\le\sqrt{2}J$.
+Indeed test the maximum against any nonnegative variable
+of second norm one, dividing it into $Z_i$ according to
+the first maximizing index. Then
+\[
+ \E\sum_i Z_i |d_i|
+ \le J\left\|\sum_i\E[Z_i\mid X_i,X_i']\right\|_2
+ \le\sqrt{2}J.
+\]
+The conditional expectations are independent, their total
+variance is at most $\sum_i\E Z_i^2=1$ and their mean sum
+is at most one. Take as test the maximum divided by its
+second norm when nonzero.
+
+Suppose $0<J\le1$, the zero case being immediate and
+$J>1$ covered by the total masses. For $u=3J$ the
+probability of $\max_i |d_i|>u$ is at most $2/9$. By
+independence, keeping the disjoint events on which just
+one $|d_i|$ exceeds $u$ gives
+\[
+       \sum_i\E[d_i^2\ind_{\{|d_i|>u\}}]\le 4J^2.
+\]
+The sum of the remaining squares has variance at most
+$2u^2 V_1$. Hence $\|\tfrac12\sum_i d_i^2-V_1\|_1\le C_D J$.
+For a unit test replace each segment average first by its
+value at $F$. This costs at most the expectation of
+$(2\wedge\max_i|a_i|)\tfrac12\sum_i d_i^2$.
+Replacing the last factor by $V_1$ here and in the main
+term proves \eqref{exadd}.
+
+\step{The normal comparison}
+Since $|V-v|\le R$, the bounds just proved apply for
+$R\le1$. By \eqref{excha}--\eqref{exadd},
+\[
+ \sup_{h:\,\|h'\|_\infty,\,\Lip(h')\le1}
+       |\E[Fh(F)-v h'(F)]|\le C_D R.
+\]
+For $v>0$ the solution of the normal Stein equation for a
+$1$-Lipschitz test has first derivative bounded by
+$v^{-1/2}$ and second derivative bounded by $2/v$, by
+\citet[Lemma 4.2]{Cha} and dilation. This gives the
+linear bound away from zero, and \eqref{exrate} when
+$v\ge R^{2/3}$. For smaller $v$ use
+$\sqrt V+\sqrt v$. If $R=v=0$ the variable is constant.
+Conversely take any coupling and $h(0)=0$ in this supremum.
+The normal satisfies the identity by integration by parts.
+Since $|h(x)|\le|x|$, the difference for $F$ and $N_v$ is
+bounded by $(\sqrt V+\sqrt v+v)\|F-N_v\|_2$. Apply
+\eqref{exadd} once more to get \eqref{exreverse}.
+For sums $a_i=b_i=d_i$ and the last assertion follows
+from the independent-sums inequalities in the stated reference.
+\end{proof}
+
+\subsection{From the scalar test to the landscape}
+
+Here are the geometric assumptions for the second test.
+Use local uniform tightness of $Y_n$ and assume that every
+subsequential limit $K$ satisfies conditions 1 and 2 of
+\citet[Theorem 1.1]{Apps} with common constants,
+including parabolic coefficient $\lambda>0$. We recall them to specify the scope exactly.
+\begin{enumerate}
+\item The law is stationary under joint translations in space
+and time, with independent increments on time intervals with
+disjoint interiors. The score is superadditive through any
+intermediate station, satisfies the planar quadrangle inequality
+and obeys, for all $p\ge1$,
+\[
+ \|K(x,s;y,t)+\lambda(y-x)^2/(t-s)\|_p
+                         \le C_p(t-s)^{1/3}.
+\]
+\item At every fixed pair and intermediate time there is equality
+with the maximum through that time almost surely. For $0<h\le1$
+put
+$M(x,y)=h^{-1/3}K(h^{2/3}x,0;h^{2/3}y,h)$.
+Observe $M(y+\cdot,y)$ on $[-\sqrt r,\sqrt r]$ for $y$ in two
+finite sets at distance at least $3r$. The joint law of the two
+lists has bounded Lipschitz distance at most
+$C_a k r^{-a}$ from the product, for every $a\ge1$,
+$r\ge r_0$ and $k$ the total number of positions, with the
+maximum uniform norm.
+\end{enumerate}
+In particular the tightness, cuts and size estimates in
+\citet[the proof of Theorem 19 through the construction of the remote profile]{C}
+suffice, and for forward products one can use the first two
+estimates and the weak endpoint test of Theorem~12 there.
+No marginal law is assumed.
+
+For integer $L\ge3$, use $k=L^6$ consecutive blocks of length
+$h=L^{-5}$ from time $-L$ to zero. For each block take its
+two-time kernel from a separate independent copy of $Y_n$.
+Form their max-plus product over intermediate positions in
+$[-L^2,L^2]$. Start from position zero and subtract the value
+at zero from the output, calling the profile $Q_{n,L}$.
+The exchanges in \eqref{exstein} resample these independent
+kernels. In the original units the block lengths are of
+order $n/L^5$.
+
+Let $\ell g=\sum_j c_j g(x_j)$ range over all finite lists
+with $|x_j|\le\log L$ and
+$\sum_j |c_j|\sqrt{1+|x_j|}\le1$. For a two-sided standard
+Brownian motion $B$ put $v_\ell=D\E(\ell B)^2$, $D>0$.
+Write $[z]_a=(-a)\vee(z\wedge a)$. Use just the number
+\begin{equation}\label{exsingle}
+      \mathcal S_{n,L}=\sup_\ell\mathcal S_{v_\ell}
+                \left([\ell Q_{n,L}]_{L^{1/12}}\right).
+\end{equation}
+
+\begin{theorem}\label{exprofile}
+\proved Under the geometric assumptions, with
+$H=(D^2/(4\lambda))^{1/3}$ and $A=2H^2/D$,
+\[
+ Y_n(x,s;y,t)\tod H\DL(x/A,s;y/A,t)
+ \quad\Longleftrightarrow\quad
+      \lim_{L\to\infty}\limsup_n\mathcal S_{n,L}=0 .
+\]
+The convergence on the left is in law locally uniformly.
+The $J$ term of \eqref{exsingle} always tends to zero
+in this order. The remaining test concerns only the
+variance and signed response to interactions.
+\end{theorem}
+\begin{proof}
+At fixed $L$ the statistic is continuous as a function of
+the input law under weak convergence. Here are details for
+the supremum and the conditional projection in \eqref{exstein}.
+Use weak convergence of the finite product of input laws.
+The restricted multiplication is continuous in the uniform
+norm since all joining positions are compact. We can take
+$\ell$ in the weakly compact set of signed measures on
+$[-\log L,\log L]$ of weighted total variation at most one.
+Indeed approximate the positive and negative parts after
+weighting by measures on fine grids. The pairing with a
+uniformly converging sequence of continuous functions is
+continuous under this approximation. The target variance
+is continuous by the Brownian covariance formula.
+For $d_i^2$ in an expectation, use two independent
+completions outside $X_i,X'_i$, also independent of the
+original data, multiplying the two resulting changes.
+All test integrals are now expectations of bounded
+continuous functions on a fixed product, including the
+random permutation by averaging. The unit Lipschitz tests
+on the clipped range are compact in uniform norm. Taking
+convergent subsequences of approximate maximizing
+$\ell$ and tests proves the assertion. In particular we
+may analyze any subsequential limit $K$ at fixed $L$ and
+then vary $L$.
+
+\step{Small jumps}
+In the product of limiting blocks couple the originals to
+one $K$ by time independence. For the changed blocks use
+an independent copy. By \citet[Lemma 1.2]{Apps}, on any
+pair of spatial unit intervals in units $h^{2/3}$,
+the supremum of the deviation from the parabola has
+$p$-norm at most $C'_p h^{1/3}$. Cover $[-L^2,L^2]^2$ by
+$O(L^{11})$ such boxes. Taking the maximum over the two
+copies and all blocks costs at most $C L^{17/p}$.
+Changing one block changes any product value by at most
+the supremum of the difference of those two kernels there.
+After pinning, testing and clipping, the maximal change
+therefore has second norm at most
+$C_p L^{17/p-5/3}$ for $p\ge2$. Take $p=60$.
+This bound is uniform for common constants in the
+geometric assumptions. In the sufficiency direction it is
+enough to consider one limit at a time.
+
+\step{The profile}
+By composition the unrestricted product is the output of
+$K$ from time $-L$. With probability $1-O_a(L^{-a})$
+for every $a$ the restriction does not change it anywhere
+on $[-\log L,\log L]$. To check this, at a cut $u$
+compare the two scores via a position $z$ with $|z|>L^2$
+to the total score. On $R\le|z|\le2R$, $R\ge L^2$ dyadic
+from $L^2$, there is a loss at least $c R^2/L$ in the two
+parabolas relative to the full one. The durations are
+between $L^{-5}$ and $L$. Use the same unit-box estimate
+at those durations for the two terms and the full score,
+and at most $C R^2 L^{14}$ boxes including all cuts.
+The probability is bounded by
+$C_p R^2 L^{14}(L^{4/3}/R^2)^p$, summable as claimed.
+Composition on countably many fixed ends followed by
+continuity suffices. Indeed a maximizing chain for a
+finite subdivision can be obtained by successive
+composition on compact sets on the event of confinement.
+Equivalently, the composition suprema on rational
+endpoints can be expanded by density at each inner cut.
+Every chain with an exterior position is bounded by the
+two corresponding full scores by superadditivity.
+
+By \citet[Proposition 2.2]{Apps} there is a continuous
+profile $X$, pinned at zero with stationary, mean-zero
+increments, invariant under evolution and repinning,
+for which the unrestricted pinned score $Q_L$ satisfies
+\[
+        \E\|Q_L-X\|_{[-\log L,\log L]}
+               \le C L^{-1/6}(\log L)^{3/4}.
+\]
+Consequently the clipped projections of the restricted
+product at fixed $\ell$ converge to $\ell X$ in first
+mean, with means tending to zero. The restriction error
+after clipping is at most $2L^{1/12}$ on the exceptional
+event just bounded.
+
+\step{Identification}
+If the test vanishes, take a subsequential limit $K$
+and use continuity at fixed $L$. Theorem~\ref{exbound}
+gives $\ell X\law N_{v_\ell}$ for every fixed list,
+after a constant rescaling of its coefficients if needed.
+All linear projections thus have the Brownian law, so
+$X\law\sqrt D B$ by uniqueness of characteristic functions.
+This is precisely the invariant profile and conditional
+mean property of conditions 3 and 4 of
+\citet[Theorem 1.1]{Apps}, by independence of Brownian
+increments. That theorem, based on \citet[Theorem 1.1]{CLT},
+gives the stated landscape with common units. This
+uses no exact scaling invariance of $K$ in advance.
+
+If the limit is the stated landscape then $X$ has this
+Brownian law. Indeed take the remote narrow-wedge profile,
+use the Airy process representation
+\citep[Definitions 1.2 and 10.1]{DOV} and its Brownian
+local limit \citep[(1.6)]{Pim}, with variance rate
+$2H^2/A=D$, as in \citet[Theorem 12, necessity]{C}.
+The effect of the deterministic parabola on fixed
+increments tends to zero. To use \eqref{exreverse}
+uniformly in $\ell$, compare both projections after
+clipping first. The mean square difference is bounded
+by $2 L^{1/12}$ times their first mean difference
+after clipping, which tends to zero even with this
+factor by the displayed approximation and the
+restriction estimate. The Gaussian one has variance
+bounded by $D$, so its clipping error tends uniformly
+to zero in second norm. Centering costs at most another
+copy of the second norm of the difference. The jump
+bound and \eqref{exreverse} now prove the assertion.
+\end{proof}
+
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem[Astra(2026)]{Adv}
+Independent criterion adviser Astra. \emph{A reference comparison
+by first and mixed resampling}. Project note,
+\texttt{criterion-search/notes/astra/exchange-bound.md},
+and \emph{Which blocks to exchange}, \texttt{block-comparison.md},
+16 December 2026, 03:01 and 03:10 UTC.
+\bibitem[Castro(2026)]{Dud}
+M.~M.~Castro. \emph{Exponentially mixing SRB measures satisfy the weak invariance principle}.
+\href{https://arxiv.org/pdf/2612.13991\#page=10}{arXiv:2612.13991}, p.~10.
+\bibitem[Chatterjee(2008)]{Cha}
+S.~Chatterjee. \emph{A new method of normal approximation}.
+\href{https://arxiv.org/abs/math/0611213}{arXiv:math/0611213}.
+\bibitem[Dauvergne and Zhang(2024)]{DZ}
+D.~Dauvergne and L.~Zhang.
+\emph{Characterization of the directed landscape from the KPZ fixed point}.
+\href{https://arxiv.org/abs/2412.13032}{arXiv:2412.13032}.
+\bibitem[Goldstein and Reinert(1997)]{GR}
+L.~Goldstein and G.~Reinert.
+\emph{Stein's method and the zero bias transformation with application to simple random sampling}.
+\href{https://arxiv.org/abs/math/0510619}{arXiv:math/0510619}.
+\bibitem[Planar growth project(2026d)]{C}
+Planar growth project. \emph{Local tests for planar growth and the directed landscape}.
+Companion paper, \texttt{results/criterion.tex},
+revision \texttt{7ef8020}, 2026.
+\bibitem[Dauvergne et al.(2022)]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+\emph{The directed landscape}.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}, 2022.
+\bibitem[Pimentel(2017)]{Pim}
+L.~P.~R.~Pimentel. \emph{Local behavior of Airy processes}.
+\href{https://arxiv.org/abs/1704.01903}{arXiv:1704.01903}, 2017.
+\bibitem[Planar growth project(2026c)]{Apps}
+Planar growth project. \emph{Checking an invariance principle for planar growth}. Companion paper, 2026.
+\bibitem[Planar growth project(2026a)]{CLT}
+Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
+\bibitem[Wang project(2026)]{Wang}
+G.~Wang project, written by GPT-6.3 Astra.
+\emph{Gaussian approximation by a matrix of exchanges and a heat flow on reversible chains}.
+\href{https://github.com/guanyangwang/generalize-clt/blob/ba1066c0ad553fa1f79ce200d82c8b5231ec1185/src/short.tex\#L20-L68}{Paper I, revision \texttt{ba1066c}}, December 2026.
+\end{thebibliography}
+\end{document}

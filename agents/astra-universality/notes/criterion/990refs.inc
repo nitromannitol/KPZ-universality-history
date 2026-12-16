@@ -6,7 +6,7 @@ Independent Astra criterion adviser.
 \emph{Candidate criteria for planar growth}, project notes
 \texttt{criterion-search/CRITERION-astra.md}, section on the
 19:40 question, \texttt{notes/astra/boundaries.md},
-and \texttt{notes/astra/holding-masses.md}, read 16 December 2026.
+\texttt{notes/astra/holding-masses.md} and the signed comparison in \texttt{notes/astra/exchange-bound.md}, read 16 December 2026.
 \bibitem[Armstrong(2026)]{AP}
 S.~Armstrong. \emph{Fluctuations and curvature in planar first-passage percolation}. 14 December 2026.
 \href{https://hexagonmath.org/2612.02098v1}{hexagon:2612.02098v1}.
@@ -144,5 +144,12 @@ KPZ numerics group. \emph{Where KPZ scaling fails for heavy-tailed
 i.i.d.\ weights}. Numerical project note,
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/f2aae22/work/numerics-busemann-brownian/kpz_threshold_numerics.md}{\texttt{kpz\_threshold\_numerics.md}},
 revision \texttt{f2aae22}, 7 December 2026.
+\bibitem[Planar growth project(2026i)]{Exchange}
+Planar growth project. \emph{A test by one and two exchanges for the directed landscape}.
+Companion manuscript, \texttt{results/exchanges.tex}, 2026.
+\bibitem[Wang project(2026)]{Wang}
+G.~Wang project, written by GPT-6.3 Astra.
+\emph{Gaussian approximation by a matrix of exchanges and a heat flow on reversible chains}.
+\href{https://github.com/guanyangwang/generalize-clt/blob/ba1066c0ad553fa1f79ce200d82c8b5231ec1185/src/short.tex\#L20-L68}{Paper I, revision \texttt{ba1066c}}, December 2026.
 \end{thebibliography}
 \end{document}

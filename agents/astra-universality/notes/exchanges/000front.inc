@@ -68,6 +68,3 @@
 \newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
 \begin{document}
 
-\title[Power tails]{Power tails for directed edge rewards}
-\date{}
-\maketitle

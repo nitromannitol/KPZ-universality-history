@@ -1,69 +1,70 @@
 \noindent
-Write $\bigoplus$ for a supremum or the log of an integral of
-exponentials, with counting measure on $\Z$ or length on $\R$.
-Put one random kernel on the two boundary lines of each unit
-time strip. Add its scores on successive transitions and take
-$\bigoplus$ over all finite walks from $p$ to $q$ to obtain $G(p,q)$.
-Use the same kernel on a return. For forward transitions alone
-this is ordinary kernel multiplication in the chosen arithmetic.
+At speed $v$ put $p_n(x,s)=(nvs+A n^{2/3}x,ns)$ and use
+the interpolated field
+\[
+ Y_n(x,s;y,t)=\frac{G(p_n(x,s),p_n(y,t))-nb(t-s)-cA n^{2/3}(y-x)}
+                         {H n^{1/3}},\qquad A,H>0.
+\]
+The goal is convergence in law locally uniformly on $s<t$ to
+the standard directed landscape $\DL$.
 
-\begin{principal}[Proposed implication]\label{maintheorem}
-Fix an interior speed $v$. Suppose that
-\begin{description}
-\item[(S)] the kernels satisfy the planar quadrangle inequality,
-\item[(I)] they are i.i.d., stationary in space and use finite-range randomness,
-\item[(N)] the typical rate $f(v)$ is below the best attainable rate $s(v)$,
-\item[(T)] the one-strip size $X$ defined below satisfies $\E X^5<\infty$.
-\end{description}
-Then for some $A,H>0$ and $c\in\R$, writing
-$p_n(x,s)=(nvs+A n^{2/3}x,ns)$, we should have
-\begin{equation*}
- \frac{G(p_n(x,s),p_n(y,t))-nf(v)(t-s)-cA n^{2/3}(y-x)}
-           {H n^{1/3}}\ \tod\ \DL(x,s;y,t)
-\end{equation*}
-in law locally uniformly on $s<t$ after interpolation, with
-$\DL$ the standard directed landscape.
+\noindent\textbf{Lindeberg criterion (proved).}
+On any compact window divide time into $m$ equal intervals.
+Use the scores of $Y_n$ on intervals in $S$ and an independent
+Brownian last-passage reference in its known units elsewhere.
+Keep the original scores until a change of source, maximizing
+the sum across changes. Use the boundary convention of
+\citet[Section 1]{Exchange}. Let $B(S)$ be any test of this field
+bounded by one and $1$-Lipschitz in uniform norm.
+Write $\Delta_i B(S)=B(S\cup\{i\})-B(S\setminus\{i\})$.
+Let $S_p$ include each interval independently with probability $p$.
+Set
+\[
+ \mathcal E_{n,m}=\sup_B\left\{
+ \left|\sum_i \E\Delta_i B(\varnothing)\right|+
+ \int_0^1(1-p)\left|\sum_{i\ne j}\E\Delta_i\Delta_j B(S_p)\right|\dd p
+ \right\}.
+\]
+This bounds the bounded Lipschitz distance to the reference.
+Moreover,
+\[
+ Y_n\tod\DL\quad\Longleftrightarrow\quad
+ \lim_{m\to\infty}\limsup_{n\to\infty}\mathcal E_{n,m}=0
+                    \quad\text{on every window}.
+\]
+For independent sums with equal-variance Gaussian reference
+terms this reduces exactly to Lindeberg's condition
+\citep[Theorem 1]{Exchange}. The signed comparison uses the
+adviser's idea \citep{Astra}, inspired by \citet{Wang}.
+The model proofs here use tightness and identification by a
+Gaussian response on one spatial profile
+(Theorems~\ref{thm:kfield} and~\ref{thm:field}).
+
+\medskip\noindent
+\textbf{Can one check only a single strip?}
+Put one kernel on the boundary lines of each unit strip.
+Sum its scores over successive transitions, reusing it on a
+return. Take $\bigoplus$, a supremum or log integral of
+exponentials, over finite walks for $G$.
+
+\begin{principal}[Proposed implication, false with unrestricted returns]\label{maintheorem}
+At an interior speed $v$ take
+\textup{(S)} planar kernels, \textup{(I)} i.i.d.\ strips
+stationary in space with finite-range randomness,
+\textup{(N)} typical rate $f(v)$ below the best attainable rate
+$s(v)$, and \textup{(T)} $\E X^5<\infty$ with
+\[
+ X=\sup_{\substack{0\le x<1\\ J=K,K^\top}}
+ \left|\bigoplus_{\substack{p\in\{(x,0),(x+1,1)\}\\q\ne p}}
+          \{J(p,q)-(x_q-x_p)^2\}\right|.
+\]
+Then $Y_n\tod\DL$ for $b=f(v)$ and suitable $c,A,H$.
 \end{principal}
 
 \noindent
-\textsc{Planarity.}
-For two chords $ab,cd$ with four distinct alternating ends in
-boundary order require
-$K(a,d)+K(c,b)\ge K(a,b)+K(c,d)$.
-For forward kernels this reads
-$K(x,y)+K(x',y')\ge K(x,y')+K(x',y)$
-for $x<x'$, $y<y'$.
-
-\smallskip\noindent
-\textsc{One observation.}
-At opposite corners $D_x=\{(x,0),(x+1,1)\}$ take the best
-penalized score in each orientation. Write $x_p$ for the space
-coordinate of $p$ and set
-\[
- X=\sup_{\substack{0\le x<1\\ J=K,K^\top}}
- \left|\bigoplus_{\substack{p\in D_x\\q\ne p}}
-          \big\{J(p,q)-(x_q-x_p)^2\big\}\right|.
-\]
-Here $q$ ranges over the two lines. This uses one observation
-point in each orientation for forward lattice kernels.
-
-\smallskip\noindent
-\textbf{Status. Theorem 1 is false with unrestricted returns.}
-A cheap step can stay in a trap even with finite costs on
-every edge. More generally, for \emph{any} countable list of
-real-valued tests of finite patches, Theorem~\ref{thm:walks}
-gives one law passing all their moments with no field limit.
-For forward products the implication is open. We prove the
-first-order and endpoint statements and give the additional
-estimates that suffice.
-
-\smallskip\noindent
-\textbf{Applications proved in these manuscripts.}
-These include useful i.i.d.\ first passage, ballistic deposition,
-Poisson action and, at either temperature, arbitrary i.i.d.\
-pairs of directed edge rewards with an exponential moment on
-gains, at every speed satisfying (N) and (T). This includes beta.
-The fifth moment alone on gains is open for vertices and edges.
-The viscous extension uses a project draft.
-No independent verification is claimed.
+Theorem~\ref{thm:walks} defeats any countable list of finite-valued
+tests of finite patches. For forward products Theorem~1 remains
+open. Our results include useful first passage, deposition,
+Poisson action and directed pairs at both temperatures with an
+exponential moment on gains. No independent check is claimed.
 \clearpage
