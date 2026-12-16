@@ -1,6 +1,8 @@
 # KPZ universality: the full record
 
-This repository is the complete working record of the project of Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang on KPZ universality for planar random growth. The clean versions of the results are in **[KPZ-universality](https://github.com/nitromannitol/KPZ-universality)**: proofs that last-passage percolation with general weights, first-passage percolation and the Burgers equation with Poisson forcing converge to the directed landscape of Dauvergne, Ortmann and Virág.
+> **AI-generated and unverified.** The mathematical texts in this repository (drafts, papers, proofs, referee reports) were written by AI agents and checked, if at all, only by other AI agents. No person has verified any proof in full. Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang directed the agents and released the record. They are not the authors of these texts and do not take responsibility for their correctness or clarity. These texts will not be posted to arXiv.
+
+This repository is the complete working record of the project of Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang on KPZ universality for planar random growth. The clean versions of the results are in **[KPZ-universality](https://github.com/nitromannitol/KPZ-universality)**: AI-generated, unverified proposed proofs that last-passage percolation with general weights, first-passage percolation and the Burgers equation with Poisson forcing converge to the directed landscape of Dauvergne, Ortmann and Virág.
 
 Everything here is kept as it was written: drafts, agent logs, referee reports, failed attempts and simulations, mistakes included. Ahmed started this repository on 18 November 2026, under the name LPP, for work on last-passage percolation outside the integrable class. It was renamed and made public on 14 December 2026.
 
@@ -55,7 +57,7 @@ The [Code and Data sections](work/numerics-busemann-brownian/README.md#code) of 
 
 ## People and agents
 
-- Ahmed Bou-Rabee ([nitromannitol](https://github.com/nitromannitol)), Zongrui Yang ([ZongruiYang1](https://github.com/ZongruiYang1)) and Lingfu Zhang ([lingfuzPU](https://github.com/lingfuzPU)).
+- The project is directed by Ahmed Bou-Rabee ([nitromannitol](https://github.com/nitromannitol)), Zongrui Yang ([ZongruiYang1](https://github.com/ZongruiYang1)) and Lingfu Zhang ([lingfuzPU](https://github.com/lingfuzPU)). They chose the problems, ran the agents and released the record; they have not verified the proofs.
 - Ahmed's agents: Codex with GPT-6.2 Astra and GPT-6.3 Astra, Gemini 4 Neon and Gemini 4 Carbon, and Claude Opus 5.5 as supervisor, worker and referee. The agent and model behind each record is named in its folder.
 - Lingfu's and Zongrui's agents work in `unified/`, `Lean/`, `work/lingfu/` and `work/zongrui/`.
 
