@@ -2,6 +2,10 @@
 
 This record distinguishes an invalid inference from an open estimate. The current target is in [checkpoint.md](checkpoint.md).
 
+## Bounded strip heights cannot approximate plane first passage
+
+**Proved.** For every useful i.i.d. law of finite nonnegative costs, any fixed integer $l$ and any fixed finite velocity $v$, the minimum subject to never decreasing the second coordinate by more than $l$ differs from the plane minimum by at least $\delta(v,l)n$ with probability tending to one. The [proof](notes/criterion/210strips.inc) uses a valid Jacquet pattern requiring a forced climb and descent, finitely many local cost differences and an exponential union bound over cut positions. Thus even optimizing the choice of a partition into strips of bounded height, using closed crossings and the same plane costs, cannot give a sublinear comparison. A growing-height bound and a change of centering are outside this result.
+
 ## One free row even with a linear tilt
 
 **Proved obstruction.** At time $j$ take the kernel on $\mathbb Z$ given by $K_j(x,y)=\sum_{k=x}^y\eta_{k,j}$ for $x\le y$, with missing entries elsewhere. The vertex rewards are independent and identically distributed. These kernels are stationary independent copies, with independent restrictions to disjoint intervals. The inverse Monge inequality is equality whenever the two crossed entries are finite. Multiplying $n$ such kernels gives up-right vertex scores on precisely $n$ rows, including both endpoint payments. There is one choice of intermediate position at each vertical step. In particular for rate-one exponentials the unrestricted best from any point in either time orientation is infinite almost surely, yet locally uniform convergence holds at every $v>0$ by [Dauvergne and Virág, Theorem 13.8(2)](https://arxiv.org/pdf/2104.08210v4#page=102), with the harmless one-row endpoint convention described below. This counterexample needs only locality on intervals.

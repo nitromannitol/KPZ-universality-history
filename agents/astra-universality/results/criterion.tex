@@ -137,10 +137,10 @@ interpolation only. For any fixed compact in the scaled open time
 domain all its grid entries must be real with probability tending to one.
 An interior velocity allows failure of any specified connection with
 probability tending to zero. In (I), restrict \emph{both} indices of
-a factor to each of finitely many intervals of length at most $R$
+a factor to each of finitely many intervals of length at most $C R$
 separated by at least $R$. Require a coupling of these restrictions
 to independent copies with uniform error at most $R^{-k}$ except
-with probability at most $C_{k,l}R^{-k}$, for every $k\ge1$, where
+with probability at most $C_{k,l,C}R^{-k}$, for every $k,C\ge1$, where
 $l$ is the number of intervals. Missing entries must match.
 No independence of distant entire rows is imposed.
 
@@ -166,6 +166,9 @@ Each two by two minor is nonnegative, so its integral product
 over ordered intermediate pairs is nonnegative. Exponentiating
 the score inequality shows exactly why that sign is needed.
 
+For the directed landscape the one-point upper support follows from
+\citet[Definitions 1.2 and 10.1, Theorem 2.3]{DOV} and
+\citet[Theorems 1.1 and 1.3, $\beta=2$]{RRV}.
 The centered scores on both unit rectangles in the definition of
 $b_m$ have oscillation $o_{\PP}(m^{1/3})$, including their union,
 by the modulus. The centering differs there from $mb$ by $O(1)$.
@@ -180,6 +183,379 @@ The spatial width of the test is the one proposed in the
 Astra adviser note of 15 December for products in a time window.
 Here we use just one time step. The distinction between entire
 rows and restrictions to intervals matters even for bounded marks.
+
+\subsection*{An exact test for the effect of endpoints}
+
+For $h_i=2^i$, $L_i=\lceil h_i^{2/3}\rceil$ write
+\begin{align*}
+ A_i^+(J,x)&=\bigoplus_{|y-x|\leq L_i} J(x,y)\,,
+ &A_i^-(J,x)&=\bigoplus_{|y-x|\leq L_i} J(y,x)\,,\\
+ M_i^K&=\sup_{|x|\leq L_i,\ \sigma=\pm}|A_i^\sigma(K,x)|\,,
+ &V_i^K&=\sup_{|x|\leq L_i,\ \sigma=\pm} A_i^\sigma(K,x)\,.
+\end{align*}
+Set $|-\infty|=+\infty$. By geometric summation (T) is precisely
+\begin{equation}\label{ktests}
+ \frac{h_i^5}{L_i}\PP(M_i^K>h_i)\longrightarrow0\,,\qquad
+ \sum_i\frac{h_i^5}{L_i}\PP(V_i^K>h_i)<\infty\,.
+\end{equation}
+Indeed (T) tests the finite positive fifth moment together with
+$u^5\PP(|Y|>u)\to0$. Call the first test in \eqref{ktests} the
+weak test. The division by length counts one observation even
+if many starting points use the same transition.
+
+Use physical time $j$ and put $k=\lfloor(\log_2 n)/6\rfloor$.
+Call a station $(x,j)$ \emph{ordinary for the product} at size $n$
+if
+\begin{equation}\label{ordinarykernel}
+      |A_k^+(K_{j+1},x)|\vee |A_k^-(K_j,x)|\leq 2h_k\,.
+\end{equation}
+This depends on two factors near that station. We observe
+the field on each compact in the open time domain of page one,
+including all spatial positions on the line when using length.
+The modulus in the next theorem counts nonreal scores at
+the tested pairs as failures.
+
+\begin{theorem}[Endpoints of a product]\label{thm:kend}
+\proved Under \textup{(S,I)} at an interior velocity, tightness
+with continuous limits in the units on page one forces the
+weak test. In fact one may use just the two profiles to and
+from fixed distant stations, with the same centering.
+Conversely under the weak test any specified station is ordinary
+with probability tending to one. For every fixed affine centering
+the tight modulus on compact sets restricted to pairs of ordinary
+stations is equivalent to the tight modulus on all pairs.
+\end{theorem}
+
+\begin{proof}
+\step{Controlling long jumps by two nearby rows}
+Write $L=L_i$ and $A=A_i^+$. In raw scores let
+$J(x)=\bigoplus_y(K(x,y)+F(y))$. Suppose that at
+$z_-\in[x-2L/3,x-L/3]$ and $z_+\in[x+L/3,x+2L/3]$ the
+restricted row aggregates over $|w-z_\pm|\leq L/4$ are both
+at least $-B$, $B\ge0$. Then
+\begin{equation}\label{ktwo}
+\begin{split}
+ A(K,x)+\inf_{|y-x|\leq L} F(y)
+ &\leq J(x)\\
+ &\leq A(K,x)+\log 3+
+ \max\Big\{\sup_{|y-x|\leq L} F(y),B+J(z_-),B+J(z_+)\Big\}.
+\end{split}
+\end{equation}
+Use this when $F$ is bounded in the indicated interval and both
+neighboring scores are real. For $y>x+L$ and $|w-z_+|\leq L/4$,
+\[
+ K(x,y)+K(z_+,w)\leq K(x,w)+K(z_+,y)\,.
+\]
+Aggregate in $w$ first, then add $F(y)$ and aggregate on this
+right tail. It contributes at most $A(K,x)+B+J(z_+)$.
+The left tail uses $z_-$. Combining three ranges gives the
+upper bound, including in the log integral case. The lower
+bound uses just the central interval. In particular $J(x)$
+and $A(K,x)$ are real together if the product score is below
+$+\infty$. Transposition proves the assertion for columns.
+This comparison involves no propagation bound.
+
+\step{A supply of finite neighboring scores}
+For either orientation there are fixed $d,B<\infty$ for which
+an aggregate on a row at zero over $|w|\leq d$ exceeds $-B$
+with positive probability. Indeed a real product from a fixed
+point with positive probability forces a nonempty row there,
+of positive mass for an integral. Use monotone convergence
+in $d$. Apply the same argument at the terminal point for
+columns and use stationarity.
+
+In any interval of length $R$ the probability of no such row
+with threshold relaxed to $-B-1$ is $O_a(R^{-a})$ for every
+$a>0$. To see this, use at the integer sites the test given by
+the row aggregate plus $B+1/2$, clipped to $[0,1]$. Its mean is
+positive, and the covariance between two such tests at distance
+$l>4d+4$ is $O((1+l)^{-2})$ by (I). This uses the Lipschitz
+bound one in uniform kernel distance, with missing entries
+matched. On an interval of length $\sqrt R$ the probability
+that all tests vanish is $O(R^{-1/2})$ by the variance bound
+and Chebyshev's inequality. Place $\lceil 2a+2\rceil$ such
+intervals in the large interval, separated by at least $3\sqrt R$.
+Couple their restrictions enlarged by $d$ to independent copies
+by (I) with parameter $2\sqrt R$. For all large $R$ a positive
+test in a copy yields a row above $-B-1$ in the original on
+the coupling event. Choose the error power larger than $2a+2$.
+This proves the claim.
+
+\step{Necessity}
+Use $n=h_i^3$ and a fixed space-time rectangle with interior
+in the moving coordinates. Choose the common distant end later
+than the whole rectangle and the common distant start earlier,
+with positive scaled gaps. In all one-step recursions there
+one may use \eqref{ktwo} in the two orientations at once, with
+a fixed bound $B+1$, with probability tending to one. Indeed
+cover by polynomially many intervals of length $L_i/30$ on
+integer layers and use the preceding estimate. The raw scores
+in each comparison of the same profile differ by $o_{\PP}(h_i)$
+uniformly. This follows from the compact modulus since physical
+spatial distances are $O(L_i)$, time differences are at most one
+and the affine errors are $O(1+L_i)=o(h_i)$. Hence the maximum
+of $|A_i^\pm|$ on the rectangle is $o_{\PP}(h_i)$.
+
+Pack $N_i\asymp h_i^5/L_i$ translates of the trial in this
+rectangle, spacing centers on the same layer by $10L_i$.
+Their restrictions have radii $2L_i$. Test each by
+\[
+       Z=\min\{1,(2 M_i^K/h_i-1)^+\}\,.
+\]
+The maximum of these tests tends to zero in probability and,
+in fact, they all vanish with probability tending to one.
+For distinct trials the covariances are $O_a(L_i^{-a})$ for
+every $a$, by independence across times and (I) within each
+time, with the same Lipschitz argument. The sum has mean
+$\mu_i=N_i\E Z$ and variance at most $\mu_i+o(1)$.
+Cauchy--Schwarz bounds its probability of being positive below
+by $\mu_i^2/(\mu_i^2+\mu_i+o(1))$ whenever $\mu_i>0$.
+Consequently $\mu_i\to0$. This proves the weak test.
+
+\step{Sufficiency for the modulus}
+Fix $\epsilon>0$, set $i=\lfloor\log_2(\epsilon n^{1/3})\rfloor$
+and $L=L_i$. In any fixed enlarged compact set of possible
+endpoints all the following events hold together with probability
+tending to one.
+\begin{enumerate}
+\item At every station the two aggregates at index $i$ lie
+in $[-h_i,h_i]$. Use $O(n^{5/3}/L)$ translates of the trial
+and the weak test.
+\item In each interval $[x-2L/3,x-L/3]$ and
+$[x+L/3,x+2L/3]$ there is an ordinary station at the time
+of $x$. Use a mesh of spacing $\lfloor L/40\rfloor$. Every
+such interval contains four consecutive mesh points. For
+each group of four use (I) on the two relevant layers with
+parameter $L/100$, since $L_k=O(n^{1/9})=o(L)$.
+Failure at all four points costs at most
+\[
+   \big(2\PP(M_k^K>h_k)\big)^4+O(n^{-4})
+          =o(n^{-4\cdot13/18})+O(n^{-4})\,.
+\]
+Indeed the independent copies must fail with the smaller
+threshold $h_k$. There are $O(n^{5/3})$ groups to check.
+The same single-point bound proves the assertion on a specified
+station. At an ordinary neighbor the restricted aggregate
+of radius $L/4$ is at least $-2h_k$ by monotonicity.
+\item For each $(x,j)$ in each time direction, one of the
+layers at distances $2,4,6,8$ consists entirely of ordinary
+stations in $[x-9L,x+9L]$. Use all integer centers and radius
+$10L$ to cover arbitrary centers. Failure at one layer costs
+\[
+ C(L/L_k)\PP(M_k^K>h_k)=o(Lh_k^{-5})=o(n^{-11/18})
+\]
+by covering the interval and using both orientations.
+At the four candidate layers the pairs of factors are disjoint.
+Their fourth power bound suffices over $O(n^{5/3})$ choices.
+\end{enumerate}
+Enlarge the compact slightly to allow all comparisons. Its
+physical area is $O(n^{5/3})$ and all the indicated translations
+shrink to zero in scaled coordinates.
+
+First keep an ordinary initial station and compare an arbitrary
+final station to ordinary ones by the column version of
+\eqref{ktwo}. Begin on the entirely ordinary layer from item 3
+before the final time. Proceed towards the final time one step
+at a time, reducing the interval radius by $L$ at each step.
+In \eqref{ktwo} the two neighboring values use ordinary stations
+on the current layer and the same initial point. They are
+therefore available without induction. The central term uses
+the preceding layer. This proves reality and bounds the score
+between the extrema of ordinary scores used, up to
+$8(h_i+2h_k+\log 3)$ in raw units. Now the final station may
+be arbitrary. Apply the row comparison starting from an entirely
+ordinary layer after the initial time and working backwards.
+We have trapped the centered scaled score between values at
+ordinary pairs within $O((L+1)n^{-2/3})$ of its arguments, up
+to error at most $16\epsilon+o(1)$ in units of $n^{1/3}$, including
+the change in centering. This is simultaneous over the compact.
+A tight modulus on ordinary pairs therefore gives a tight modulus
+everywhere by first fixing $\epsilon$ and then decreasing it
+to zero. Interpolation uses only additional grid neighbors.
+The reverse implication is immediate.
+\end{proof}
+
+\begin{remark}
+The proof does not require the precise exponent $2/3$ for $L_i$.
+Any fixed exponent $\alpha\in(0,1)$ works. The two single
+failure bounds with $k$ unchanged become
+$o(n^{-(5-\alpha)/6})$ and $o(n^{-(5-2\alpha)/6})$.
+The fourth powers again suffice. This freedom applies to the
+weak test and modulus assertion. We do not infer from it any
+equivalence of the positive series at different widths.
+\end{remark}
+
+\subsection*{Which field estimates suffice for a product?}
+
+\begin{theorem}[An equivalence for products]\label{thm:kfield}
+\proved Under \textup{(S,I)} at an interior velocity, convergence
+on page one is equivalent to the weak test in \eqref{ktests}
+and the following three estimates for some fixed centering.
+\begin{enumerate}
+\item The centered scores have a tight modulus on pairs of
+ordinary stations \eqref{ordinarykernel}.
+\item At unit time the error at any fixed spatial offset from
+a single downward parabola has upper limiting tails of every
+power, uniformly in the choice of offset.
+\item On one remote profile, moving a group of prices to
+the right has to first order the effect of a centered Gaussian
+price of positive variance per unit displacement.
+\end{enumerate}
+The precise tests are \eqref{onemod}, \eqref{onesize} and
+\eqref{lagmean} below, using all spatial arguments in continuous
+space and \eqref{ordinarykernel} for the first. In particular,
+there is no extra hypothesis about paths or composition in
+the limit. With $\lambda$ the coefficient of parabolic loss
+and $D$ the variance rate, the units are
+\begin{equation}\label{kunits}
+             H=(D^2/(4\lambda))^{1/3}\,,\qquad A=2H^2/D\,.
+\end{equation}
+\end{theorem}
+
+The three estimates are restrictions on the field. A microscopic
+proof of the proposed criterion must still obtain them from
+\textup{(N,T)}. For the converse it must also obtain the positive
+series in \eqref{ktests}.
+
+\begin{proof}
+\step{Necessity}
+Use Theorem~\ref{thm:kend}. In units $A=H=1$ of the estimates
+the limiting field is $H\DL(x/A,s;y/A,t)$. At duration one
+the parabolic coefficient is $\lambda=H/A^2$, and the errors
+have the scaled GUE Tracy--Widom law
+\citep[Definitions 1.2 and 10.1 and Theorem 2.3]{DOV}.
+This gives \eqref{onesize}, using closed exceedance events in
+the upper limit. At time zero the limiting profile started
+from zero at time $-L$, with its value at zero subtracted, has
+law
+\begin{equation*}
+ H L^{1/3}\left\{\mathcal A_2(x/(A L^{2/3}))-\mathcal A_2(0)
+                       -x^2/(A^2 L^{4/3})\right\}\,,
+\end{equation*}
+where $\mathcal A_2$ is the stationary Airy process.
+By \citet[(1.6)]{Pim} this tends on every finite list to
+two-sided Brownian motion of variance rate $D=2H^2/A$.
+One may translate the leftmost point to zero and repin.
+The exponential test in \eqref{lagmean} is bounded and the pin
+cancels. For Brownian motion the effect of inserting a gap
+$d$ is multiplication of the characteristic function by
+$\exp(-Dd/2)$, by independent increments and stationarity of
+increments to the right of the gap. This proves necessity and
+the stated units.
+
+\step{Order, superadditivity and time independence}
+For sufficiency Theorem~\ref{thm:kend} gives the full modulus.
+The argument from \eqref{onemod} and \eqref{onesize} below now
+gives tightness. The product has the required order by
+Proposition~\ref{prop:rate}. Superadditivity through a fixed
+point is exact except for a log integral with length measure.
+There restrict the intermediate position to the unit interval
+starting at that point. Its length is one, and both scaled
+profiles vary by $o_{\PP}(1)$ there. We obtain \eqref{atcuts}.
+Disjoint time intervals use independent factors. We prove the
+remaining strip estimates for any finite lists at once.
+
+\step{A side of a strip}
+Work first with duration $n$, preliminary units $A=H=1$ and
+moving spatial coordinates, so the physical location of
+a side $a=y\pm R$ at integer time $j$ is $vj+n^{2/3}a$.
+Restrict every intermediate position to the moving strip
+$[y-R,y+R]$ in scaled coordinates. Its score $K_R^n(x,y)$
+is at most the full score. At an internal cut the aggregate
+over the strip is at most the supremum plus $O_R(\log n)$ in
+raw units, since the strip has measure $O_R(n^{2/3})$. Thus
+the last two lines of \eqref{atsides} hold. To prove the first
+line split the remaining contributions into those visiting a
+thin band about a side and those jumping across it. All affine
+terms cancel in the comparisons below. Aggregation still
+precedes height rescaling for logarithmic sums.
+
+Write $w_n=n^{1/3}$ in physical space. At an intermediate layer
+$j$ first consider all terms passing within $w_n$ of the side.
+Extend the prefix from each position $z$ in this band to the
+side at time $2n$, and extend the suffix backwards to the side
+at time $-n$. In maxima the sum of the two extended scores
+bounds the contribution plus the two extensions. For log sums
+or integrals one must justify this comparison after integrating
+in $z$. Suppose $j\le n/2$. The suffix score oscillates by
+$o_{\PP}(n^{1/3})$ after centering on the band, uniformly in $j$,
+by the full modulus. The same holds for both extensions.
+The aggregate of the prefixes over the band plus the infimum
+of the first extension is bounded by the forward extended score.
+The supremum of the suffixes plus the infimum of the second
+extension is bounded by the backward extended score up to the
+oscillation error, since the band has measure at least one.
+For $j>n/2$ use the oscillation of the prefixes. Thus in scaled
+units the subtraction is at least $L^n(a)-o_{\PP}(1)$ as in
+\eqref{atsides}. This reasoning uses the centered factors,
+obtained by subtracting $b+c(z'-z-v)$ on a transition $z\to z'$.
+
+\step{A jump over the band}
+Consider a transition $u\to z$ on the right, with $u$ below
+the side by more than $w_n$ at layer $j$ and $z$ above it
+by more than $w_n$ at $j+1$. For positions $p,q$ within $w_n/2$
+of the respective sides at these times, order gives
+\begin{equation}\label{jumpover}
+ K_{j+1}(u,z)+K_{j+1}(p,q)
+ \leq K_{j+1}(u,q)+K_{j+1}(p,z)\,.
+\end{equation}
+Here and below we can subtract the affine terms just given.
+The same comparison applies to the other side. The aggregate
+over the central $p,q$ on the left has centered score at least
+$-o_{\PP}(n^{1/3})$ uniformly over the layers. Indeed take $p$
+in a unit interval about the side and $|q-p|\le L_i$ with
+$i=\lfloor\log_2(\epsilon n^{1/3})\rfloor$. These positions
+are allowed for every fixed small $\epsilon$ at all large $n$.
+Use item 1 of the modulus proof. The affine corrections cost
+$O(1+L_i)$, and $\epsilon$ can be arbitrarily small.
+
+Add the prefix to $u$, suffix from $z$, the extension from
+time $-n$ to $p$ and the extension from $q$ to time $2n$.
+Aggregate over all four positions. The right side splits into
+two extended scores, bounded by the full scores from $(x,0)$
+to $(a,2)$ and from $(a,-1)$ to $(y,1)$ in scaled coordinates.
+The left side contains the score of the crossing terms plus
+the auxiliary central aggregate and at least the sum of the
+infima of the two extensions. In scaled units that last sum is
+at least $L^n(a)-o_{\PP}(1)$ by the full modulus at durations
+at least one. This proves the desired comparison, including
+for positive temperature. For a first or last transition use
+the prescribed endpoint for $u$ or $z$ without integrating it.
+There are $O(n)$ choices of bands, jumps, sides and times,
+so the logarithmic sum costs $O(\log n)$ more in raw units.
+Every exiting sequence has one of the two kinds of visits.
+This proves \eqref{atsides}.
+
+\step{Approximating by independent strips}
+For two groups of terminal positions separated by $3R$, at
+each layer take the hulls of the intervals used by each strip
+in the adjacent layers. Distinct groups have gap at least
+$R n^{2/3}-O_v(1)$. Merge intervals with gap less than
+$R n^{2/3}/2$. Each resulting interval involves only one group,
+and has length $O_l(R n^{2/3})$ for $l$ fixed terminals.
+By (I) we may approximate the restrictions on all merged
+intervals by independent copies with error at most $n^{-3}$
+in raw scores, except with probability $O_l(n^{-3})$ per layer.
+Do this independently over the layers. On success every
+restricted list differs by at most $n^{-2}$ from the list
+computed with these copies, with all missing entries matched.
+Indeed each product has $n$ factors and either aggregate is
+nonexpansive in the uniform norm. Thus the two groups admit
+independent approximations with vanishing error in probability.
+
+The proof of \citet[Proposition 2.1]{Apps} applies with these
+approximations. More explicitly, in its last bounded Lipschitz
+comparison replace the restricted lists, using zero for
+missing entries, by the independent lists just constructed.
+For the joint law and for each marginal the additional error
+tends to zero for each fixed mesh, which is all that is needed
+before passing to arbitrarily fine meshes. A fixed other duration
+uses its rounded actual duration in place of $n$. Hence every
+limit satisfies conditions 1 and 2 of \citet[Theorem 1.1]{Apps}.
+The proof beginning at \emph{A profile from the scores} below
+uses only these conditions and \eqref{lagmean}. It identifies the
+limit and gives \eqref{kunits}, proving sufficiency.
+\end{proof}
 \section*{What the proof needs from the scores}\label{sec:needs}
 
 We now give a field implication which also applies outside the
@@ -3032,6 +3408,187 @@ $5/4$, $5/3$ or $5$ according to the convention. The theorem concerns
 local uniform convergence, with no moment requirement on the scaled
 norms.
 
+\subsection{The cost of using strips of fixed height}
+
+There is a first-order obstruction to a deduction from a fixed
+product of open crossings. We give a quantitative version. Write
+$T$ for unrestricted distance. For a path $\pi$ write $T(\pi)$
+for its cost and $D(\pi)$ for the largest decrease in its second
+coordinate between two successive or nonsuccessive vertices taken
+in path order.
+
+\begin{theorem}\label{thm:boundedreturns}
+\proved Assume the costs are i.i.d., finite, nonnegative and useful.
+For each fixed $v\in\R$ and $l<\infty$ there is $\delta>0$ such
+that, with $z_n=(\lfloor nv\rfloor,n)$,
+\begin{equation}\label{retgap}
+ \PP\Big\{\inf_{\pi:0\to z_n,\ D(\pi)\leq l} T(\pi)
+              \ge T(0,z_n)+\delta n\Big\}\longrightarrow1\,.
+\end{equation}
+In particular even the best concatenation of strip crossings over
+all partitions into integer heights at most $l$ loses linear order.
+This includes closed crossings, allowing motion along the cuts.
+\end{theorem}
+
+\begin{proof}
+We may take $l$ a nonnegative integer. Put $d=l+1$. Choose
+$0<c_1<c_2$ with $\PP(\tau\leq c_1)\PP(\tau\geq c_2)>0$.
+Usefulness excludes a constant law. Choose an integer $a$ so large
+that $c_2a>c_1(a+2d)$. In the box $[0,a]\times[0,d]$ take the
+two bottom corners as entries. Require both vertical sides and
+the top side to have costs at most $c_1$, and all other horizontal
+edges to have costs at least $c_2$. This pattern is valid by
+\citet[Definition 1.2]{Jaq}, with opposite horizontal exterior
+normals. Any optimal traversal of the pattern must reach height
+$d$ above the entries, since otherwise its cost is at least
+$c_2a$. It must then descend by $d$ in either traversal direction.
+Consequently, for any two prescribed endpoints with vertical
+separation $m$, the probability of an unrestricted simple geodesic
+between them with $D\leq l$ is at most $C e^{-cm}$ by
+\citet[Theorem 1.5]{Jaq}.
+
+\step{From minimizers to paths within a linear error}
+Fix $C_0$ such that $\PP\{T(0,z_n)>(C_0-1)n\}\to0$ by joining
+the two coordinate legs. Each leg of growing length has cost
+divided by its length converging in probability to a finite
+constant by \citet[Theorem 4]{CT} and stationarity. By
+\citet[Lemma 2.1, part 1]{M}, except with probability $C e^{-cn}$,
+all simple paths from zero of cost at most $C_0n$ have length
+at most $C_1n$ for a fixed $C_1$. Indeed a longer path would
+have a cheap prefix. Choose a fixed integer
+$B>16(C_0+C_1+1)$.
+
+For endpoints $p,q$ of height difference $m$ and horizontal
+distance at most $Bm$ let $T_*(p,q)$ be the minimum using simple
+paths of length at most $B'm$, with $B'>B+1$ a sufficiently large
+fixed integer. Define a local bad event by existence of a simple
+path from $p$ to $q$ with
+\begin{equation*}
+   \text{length}\leq Bm,\qquad T(\pi)\leq Bm,\qquad
+   D(\pi)\leq l,\qquad T(\pi)\leq T_*(p,q)+\xi_m\,.
+\end{equation*}
+For $\xi_m=0$ this event has probability at most $C e^{-c m}$.
+Indeed either that path is an unrestricted minimizer or there
+is a simple path of length greater than $B'm$ and cost at most
+$Bm$. Bound the latter using the same prefix estimate and choose
+$B'$ large enough. The event involves only finitely many paths.
+By continuity of probability from above one may choose $\xi_m>0$
+with probability still at most $2C e^{-cm}$, uniformly over the
+finitely many possible displacements. No bound on a density is
+needed.
+
+\step{Counting the cut positions}
+Take the first visits of a simple path of length at most $C_1n$
+and cost at most $C_0n$ to the levels $jm$ for
+$0\leq j\leq k=\lfloor n/m\rfloor$. If $n\ge2m$ the signed
+horizontal increments have sum of absolute values at most $2C_1mk$.
+Hence there are at most
+\[
+       2^k\binom{\lfloor 2C_1mk\rfloor+k}{k}\leq(C_2m)^k
+\]
+possible lists. For a prescribed list consider only indices with
+horizontal distance at most $Bm$. Local bad events for intervals
+with indices in a common residue class modulo $2B'+3$ use
+disjoint edge sets, by the length cutoff. Thus the chance that
+some list contains at least $k/4$ bad events is at most
+\begin{equation*}
+ (C_2m)^k(2B'+3)2^k
+     (2C e^{-cm})^{k/(4(2B'+3))}\,.
+\end{equation*}
+Fix $m$ large enough that this tends to zero. At most $k/4$
+intervals on the actual path can violate either the short length
+or low cost bound by the choice of $B$. If $D(\pi)\leq l$, on
+at least $k/2$ intervals the actual subpath therefore costs
+more than $T_*$ plus $\xi_m$. Replace those subpaths by the
+local trials defining $T_*$. Their
+union with the remaining pieces is an allowed walk, saving at
+least $k\xi_m/2\geq n\xi_m/(4m)$. Deleting loops in the original
+path only lowers its cost and cannot increase $D$. Taking
+$\delta=\min(1,\xi_m/(4m))$ proves \eqref{retgap}. A concatenation of
+the prescribed strip crossings has $D\leq l$, as claimed.
+\end{proof}
+
+\subsection{A product approximation with growing strip height}
+
+\begin{theorem}\label{thm:tallstrips}
+\proved In the same setting, suppose
+$u^5\PP(\tau>u)^4\to0$. Fix $2/3<\alpha<1$, put
+$d_n=\lceil n^\alpha\rceil$ and cap costs at $M_n=\log^2(2+n)$.
+For every integer $j$ form the kernel of negative open crossing
+costs between heights $(j-1)d_n$ and $jd_n$ in this capped plane.
+They are i.i.d.\ inverse Monge kernels. Use their max-plus
+products, with the plane centering and scales, on the time grid
+of mesh $d_n/n$. Interpolate in the \emph{moving} positions
+and scaled times. On each compact in $s<t$ the supremum difference
+from the uncapped plane field tends to zero in probability.
+Consequently either field limit implies the other. The product
+uses no partial end strips.
+\end{theorem}
+
+\begin{proof}
+The ingredients are the same-height excursion estimate in
+\citet[Section 39, proof of Proposition 39.1]{M} and the
+endpoint comparison in \citet[Lemma 13.2]{Apps}.
+The unrestricted choice of partition in the following deterministic
+comparison is from the Astra adviser note on open strips of
+15 December. We work directly on one common grid.
+
+Fix an enlarged compact with a positive time gap. With probability
+tending to one all its capped plane pairs admit simple minimizers
+on which the displacement between any two visits to the same
+level is at most $\Lambda=C\log^C(2+n)$, simultaneously in the
+pairs. This is the large-window estimate just cited. The change
+of cap and velocity in its centering is permitted by
+\citet[proof of Corollary 41.1]{M}. Take any partition of the
+height interval at integer levels with gaps at least two.
+For one such minimizing path record its first hits of interior
+cut levels, and the prescribed endpoints. Between consecutive
+recorded vertices use the first hit of the upper level and
+the last visit to the lower level before that hit. The subarc is
+an open crossing. Each of its two ends differs in position from
+the recorded vertex by at most $\Lambda$. Replace its first and
+last vertical edges by vertical edges at the recorded positions,
+joining at the adjacent interior levels by horizontal segments.
+This also works for a gap of two, when the interior levels coincide.
+Any loops may be deleted. The total extra cost is at most
+$2M_n(\Lambda+1)$ per interval. Conversely concatenating the
+open crossings is allowed in the plane. Planar separation in
+the strip gives intersection of crossed traversals, hence order
+by exchanging tails. Different strips use disjoint edge sets,
+including at common cuts where they use no horizontal edges.
+
+On the common time grid this bounds the error on the given
+compact in height units by
+\[
+        O\big(n^{-1/3}(1+n/d_n)M_n(\Lambda+1)\big)=o(1)\,.
+\]
+The capped plane fields have a tight modulus before identification
+of their limit by the cited proposition. For interpolation
+first interpolate in each moving spatial coordinate at fixed
+grid times, then in each time at fixed moving positions.
+All corners used are within $O(d_n/n+n^{-2/3})$ in scaled
+coordinates. Hence the error relative to the capped plane
+tends to zero also between grid times. Finally the endpoint
+comparison bounds the error of removing the cap on the plane
+side by $C n^{-1/3}(M_n+J_p+J_q)$ up to events of vanishing
+probability. At $u=\epsilon n^{1/3}$ the bound there for
+$\PP(J>u)$ is
+\[
+      C\PP(\tau>cu)^4+C\{M_n\PP(\tau>cu/M_n)\}^{8}
+                    =o(n^{-5/3})\,.
+\]
+A union bound over $O(n^{5/3})$ endpoint positions proves the
+assertion. The modulus used for interpolation is an input on
+the capped plane. No field convergence theorem for a varying
+sequence of kernel laws has been assumed.
+\end{proof}
+
+In particular this is a comparison to independent products in
+a triangular array. A theorem for one fixed law cannot simply
+be applied along that array. Theorem~\ref{thm:boundedreturns}
+explains the need for a growing scale in this particular
+comparison. It does not exclude some other representation.
+
 \section{Smoothed Gaussian forcing}\label{sec:spde}
 
 We use the current guide, lines 62--188 of \citet{SP}, and the
@@ -4566,7 +5123,7 @@ the first limit in \eqref{windowtest}, as required.
 \section{Which local rules pass?}\label{sec:guide}
 
 In the table M denotes \citet{M}, A denotes \citet{Apps},
-D denotes \citet{BD} and S denotes \citet{SP}. Letters in the
+D denotes \citet{BD} and S denotes \citet{SP}. UAll denotes \citet[Theorem \texttt{tails:allfive}]{UAll}. Letters in the
 last column give the status of the \emph{landscape} conclusion.
 P means proved here or in a companion, C conditional on an unverified
 draft, O open. No P entry denotes independent verification.
@@ -4604,7 +5161,7 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 \cell{Same}
 &\cell{$E_r$, $5<r<6$, and $T(\eta^-)$}
 &\cell{Same and $0<-f''(v)<\infty$}
-&\cell{P, M 50.4. Removing curvature C for maxima, O for sums}\\
+&\cell{P, M 50.4. Removing curvature C for both, UAll}\\
 \cell{Same}
 &\cell{$\E[(\eta^+)^5]<\infty$, $T(\eta^-)$}
 &\cell{$0<-f''(v)<\infty$}
@@ -4969,6 +5526,13 @@ J.~B.~Martin.
 \bibitem[NIST(2026)]{NIST}
 NIST. \emph{Digital Library of Mathematical Functions},
 \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}.
+\bibitem[Pimentel(2017)]{Pim}
+L.~P.~R.~Pimentel. \emph{Local behavior of Airy processes}.
+\href{https://arxiv.org/abs/1704.01903}{arXiv:1704.01903}, 2017.
+\bibitem[Ram\'irez et al.(2009)]{RRV}
+J.~A.~Ram\'irez, B.~Rider and B.~Vir\'ag.
+\emph{Beta ensembles, stochastic Airy spectrum, and a diffusion}.
+\href{https://arxiv.org/abs/math/0607331v4}{arXiv:math/0607331v4}, 2009.
 \bibitem[Planar growth project(2026a)]{CLT}
 Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026b)]{U}
@@ -4992,8 +5556,11 @@ Z.~Yang's project draft. \emph{General SPDE update Dec 15 2pm.tex},
 \bibitem[Yang(2026)]{SP}
 Z.~Yang's project draft. \emph{General SPDE update Dec 15 9am.tex},
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4207c75/work/zongrui/General\%20SPDE\%20update\%20Dec\%2015\%209am.tex}{work/zongrui at 4207c75}, 2026. Unverified.
-\bibitem[Zhang's group(2026)]{UN}
+\bibitem[Zhang's group(2026a)]{UN}
 L.~Zhang's group. \emph{Random growth and the directed landscape}.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/cbffe63/unified/kpz-unified-proof.tex}{\texttt{unified/kpz-unified-proof.tex}}, revision cbffe63. Research draft, 2026.
+\bibitem[Zhang's group(2026b)]{UAll}
+L.~Zhang's group. \emph{Random growth and the directed landscape}.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/ae210692e26e0badfe8c2732c8e9930ad05890c9/unified/kpz-unified-proof.tex}{\texttt{unified/kpz-unified-proof.tex}}, revision ae21069. Research draft, 2026.
 \end{thebibliography}
 \end{document}

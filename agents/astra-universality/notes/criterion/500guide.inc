@@ -3,7 +3,7 @@
 \section{Which local rules pass?}\label{sec:guide}
 
 In the table M denotes \citet{M}, A denotes \citet{Apps},
-D denotes \citet{BD} and S denotes \citet{SP}. Letters in the
+D denotes \citet{BD} and S denotes \citet{SP}. UAll denotes \citet[Theorem \texttt{tails:allfive}]{UAll}. Letters in the
 last column give the status of the \emph{landscape} conclusion.
 P means proved here or in a companion, C conditional on an unverified
 draft, O open. No P entry denotes independent verification.
@@ -41,7 +41,7 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 \cell{Same}
 &\cell{$E_r$, $5<r<6$, and $T(\eta^-)$}
 &\cell{Same and $0<-f''(v)<\infty$}
-&\cell{P, M 50.4. Removing curvature C for maxima, O for sums}\\
+&\cell{P, M 50.4. Removing curvature C for both, UAll}\\
 \cell{Same}
 &\cell{$\E[(\eta^+)^5]<\infty$, $T(\eta^-)$}
 &\cell{$0<-f''(v)<\infty$}

@@ -76,6 +76,13 @@ J.~B.~Martin.
 \bibitem[NIST(2026)]{NIST}
 NIST. \emph{Digital Library of Mathematical Functions},
 \href{https://dlmf.nist.gov/5.15\#E1}{Section 5.15}.
+\bibitem[Pimentel(2017)]{Pim}
+L.~P.~R.~Pimentel. \emph{Local behavior of Airy processes}.
+\href{https://arxiv.org/abs/1704.01903}{arXiv:1704.01903}, 2017.
+\bibitem[Ram\'irez et al.(2009)]{RRV}
+J.~A.~Ram\'irez, B.~Rider and B.~Vir\'ag.
+\emph{Beta ensembles, stochastic Airy spectrum, and a diffusion}.
+\href{https://arxiv.org/abs/math/0607331v4}{arXiv:math/0607331v4}, 2009.
 \bibitem[Planar growth project(2026a)]{CLT}
 Planar growth project. \emph{An invariance principle for planar growth}. Companion paper, 2026.
 \bibitem[Planar growth project(2026b)]{U}
@@ -99,8 +106,11 @@ Z.~Yang's project draft. \emph{General SPDE update Dec 15 2pm.tex},
 \bibitem[Yang(2026)]{SP}
 Z.~Yang's project draft. \emph{General SPDE update Dec 15 9am.tex},
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4207c75/work/zongrui/General\%20SPDE\%20update\%20Dec\%2015\%209am.tex}{work/zongrui at 4207c75}, 2026. Unverified.
-\bibitem[Zhang's group(2026)]{UN}
+\bibitem[Zhang's group(2026a)]{UN}
 L.~Zhang's group. \emph{Random growth and the directed landscape}.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/cbffe63/unified/kpz-unified-proof.tex}{\texttt{unified/kpz-unified-proof.tex}}, revision cbffe63. Research draft, 2026.
+\bibitem[Zhang's group(2026b)]{UAll}
+L.~Zhang's group. \emph{Random growth and the directed landscape}.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/ae210692e26e0badfe8c2732c8e9930ad05890c9/unified/kpz-unified-proof.tex}{\texttt{unified/kpz-unified-proof.tex}}, revision ae21069. Research draft, 2026.
 \end{thebibliography}
 \end{document}
