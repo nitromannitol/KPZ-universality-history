@@ -2,6 +2,10 @@
 
 **Current check, 16 December 2026.** Theorem 1 is the requested proposal. It is false with unrestricted returns. Theorems 2–4 are proofs of failure with different scopes. None of these is a counterexample for forward products. I checked the claims for forward products and the added proofs as described below. My earlier checks of the later sections are retained below them. This is an author check. Even the proved applications rely on my companion manuscripts, and the extensions using other project drafts remain conditional.
 
+## Finite bandwidth on page one
+
+**16 December, 09:03 UTC.** I checked the ordinary-product statement against the [whole-proof check for the band](band-check.md). Its logarithmic entries are bounded on the full indicated band. These conditions give the two aggregates in (T) bounded above and below. Monotone dependence on local independent uniforms permits the simultaneous essential suprema used for the two roundings of the prescribed speed. At positive temperature the strict gap is equivalent to a random entry. The proposed theorem with just a fifth moment and unrestricted returns remains marked false. I checked the first page of the 88-page build.
+
 ## Three scores on page one
 
 **16 December, 08:14 UTC.** I checked the new statement against [Three scores and tightness](boundary-check.md), Theorem 1 and Corollary 10.1. The field here uses the two unit factors inside its definition. They are both set to one before the test. Thus the definition corresponds to the preliminary field in that theorem. Both resampling measurements use the positive part of the **uncorrected** score after affine centering and before any parabolic correction. The redraw is independent. No smoothness, common parabola or profile enters this criterion. The stronger single-strip assertion under unrestricted returns is still explicitly marked false. I checked page one of the 88-page build.

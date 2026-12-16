@@ -24,11 +24,9 @@ slowly varying units bounded away from zero. Constant units
 work exactly when both $\E[r_i^2/(1+r_i^2)]$, $i=0,1$,
 converge, with $r_i=Z_i^+-\widetilde Z_i^+$ using an independent
 redraw. This parallels tightness and identification for
-the central limit theorem. The proof derives the parabola
-and Gaussian spatial increments. The exchanges fix the units.
-For i.i.d.\ stationary planar forward kernels with local
-i.i.d.\ inputs the structural checks follow
-\citep[Theorem 1 and Corollary 10.1]{Three}.
+the central limit theorem. Stationary planar forward products
+with i.i.d.\ layers and local i.i.d.\ inputs meet the structural
+checks \citep[Theorem 1 and Corollary 10.1]{Three}.
 
 \medskip\noindent
 \textbf{Lindeberg comparison (proved).}
@@ -68,5 +66,8 @@ tests of finite patches. For forward products Theorem~1 remains
 open. We cover useful first passage, deposition and Poisson
 action. For real i.i.d.\ edge pairs at either temperature,
 under (N,T) the conclusion is equivalent to $0<-f''(v)<\infty$
-\citep[Theorem 1]{Best}. No independent check is claimed.
+\citep[Theorem 1]{Best}. For ordinary products of any finite
+bandwidth with bounded log scores increasing in local i.i.d.\
+inputs, one nonconstant entry suffices
+\citep[Theorem 1]{Band}. No independent check is claimed.
 \clearpage

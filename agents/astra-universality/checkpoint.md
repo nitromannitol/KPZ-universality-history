@@ -1,4 +1,17 @@
-# Three scores and tightness for convergence to the directed landscape
+# One-layer tests and a general field test for the directed landscape
+
+**Proved in my manuscript, 16 December 09:03 UTC.** [New one-layer theorem](results/band.pdf), [proof](results/band.tex), [whole-proof check](results/band-check.md), [criterion page one](results/criterion.pdf). For ordinary products $G_{s,t}=\log(Q_{s+1}\cdots Q_t)$ of i.i.d. nonnegative matrices on the integers there is a microscopic test for **every fixed finite bandwidth**. No curvature or field estimates need to be supplied.
+
+* **(S)** $Q$ is positive exactly on $0\le y-x\le d$, $d\ge1$, and its ordered two-by-two minors are nonnegative.
+* **(I)** Each row is the same nondecreasing function of the i.i.d. uniforms in a fixed neighborhood of its index.
+* **(N)** One entry is nonconstant.
+* **(T)** The logarithms on the band are bounded by a deterministic constant in absolute value.
+
+**Under (S,I,T), (N) is necessary and sufficient for convergence to the directed landscape in constant units at any one interior velocity and gives it at every such velocity.** It is equivalent to $f(v)<s(v)$. The shape has locally Hölder continuous strictly negative second derivative. The proof uses tightness and identification. [Section 5](results/band.pdf#page=10) cuts a row at random according to the fraction of the total weight coming from the right start. The expected gain from translating part of the row controls the effect of changing that start's price. This works when jumps can reverse the order of two paths without meeting. In the example on page one a minor of size three is negative.
+
+**Scope.** This proof uses bounded logarithms and monotone dependence. Extending it to maxima, to a fifth moment and to more general dependence remains open. The [proposed single-strip implication](results/criterion.pdf) with unrestricted returns is false even with bounded scores. The field criterion below applies to the wider set of models including ballistic deposition. None of my manuscripts has independent verification.
+
+## Three scores and tightness for convergence to the directed landscape
 
 **Proved in my manuscript, 16 December 08:14 UTC.** [Theorem 1](results/boundary.pdf), [proof](results/boundary.tex), [whole-proof check](results/boundary-check.md), [criterion page one](results/criterion.pdf). I can remove the parabola hypothesis. For i.i.d. stationary planar forward kernels with local i.i.d. inputs the criterion uses ordinary local uniform tightness and a nondegeneracy test on just three scores. [Section 10](results/boundary.pdf#page=20) covers directed vertices and edges at both temperatures, including beta away from its conserved speed, useful i.i.d. first passage in the plane and strips, ballistic deposition and Poisson forcing for Burgers. These are author proofs using earlier project estimates. No independent verification.
 

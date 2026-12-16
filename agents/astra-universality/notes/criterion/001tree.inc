@@ -134,6 +134,19 @@ criterion. With two-sided quadratic bounds at the speed,
 the units may be taken slowly varying and bounded
 above and away from zero \citep[Theorem 8.2]{Best}.
 
+For ordinary products let $Q=e^K$ on $\Z$, supported exactly
+on $0\le y-x\le d$ for any fixed integer $d\ge1$.
+Take bounded log entries there and assume each row is the same
+nondecreasing Borel function of the independent uniforms in
+a fixed finite neighborhood of its index. Planarity is exactly
+nonnegativity of the ordered two by two minors.
+Now (I,T) hold, and (N) at one interior speed is equivalent to
+one nonconstant entry. Indeed \citet[Lemma 3.1]{Band} gives the
+strict gap at every such speed, using the essential supremum
+at both rounded displacements. In the deterministic case the
+two rates agree. Its Theorem~1 proves the conclusion at every
+$0<v<d$ under this single nondegeneracy test.
+
 \begin{remark}[Converse]
 For pairs, convergence at one interior
 speed forces $\E\max(0,\eta_0,\eta_1)^5<\infty$

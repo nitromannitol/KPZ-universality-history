@@ -12,14 +12,12 @@ Take i.i.d.\ matrices $Q_i$ on the integers. Our field is
 A zero entry has logarithm $-\infty$. The following
 conditions concern only one matrix $Q$.
 \begin{description}
-\item[(S)] $Q$ is positive exactly on $0\le y-x\le d$,
-$d\ge1$, and all ordered minors of size two are nonnegative.
-\item[(I)] Row $x$ on this band is a fixed nondecreasing
-function of i.i.d.\ uniforms $(U_{x+i})_{|i|\le r}$, $r<\infty$.
+\item[(S)] $Q\ge0$ has support $0\le y-x\le d$ and nonnegative ordered $2\times2$ minors.
+\item[(I)] Row $x$ on the band is $F((U_{x+i})_{|i|\le r})$ for i.i.d.\ uniforms and nondecreasing $F$.
 \item[(N)] At least one entry is nonconstant.
-\item[(T)] The logarithms on the band are bounded.
+\item[(T)] The logarithms on the band are bounded by a deterministic constant in absolute value.
 \end{description}
-Here $d,r$ are integers. Nondecreasing uses coordinate order.
+Here $d\ge1,r\ge0$ are integers and $F$ is Borel. Nondecreasing uses coordinate order.
 The same uniforms are used in overlapping rows. They may
 be vectors of a fixed number of independent coordinates.
 
@@ -46,7 +44,15 @@ For instance take $Q(x,y)=a_x b_y c_{y-x}$ on the band
 for a positive log concave sequence $c$.
 The two fields $a,b$ may use the same independent uniforms
 on overlapping windows, subject to \textup{(I,T)}.
-Paths need never meet at a station to reverse order.
+Indeed if the two
+crossed entries are positive, both matched displacements
+are between the two crossed displacements and have the same sum.
+Log concavity gives the minor inequality after canceling
+the factors $a,b$. For $d=2$, $c=(1,1,1)$ and
+$a_x=1+U_x,\ b_y=1+U_{y-1}$ this checks all four conditions.
+The minor on rows $0,1,2$ and columns $1,2,3$ is negative,
+since after removing the factors its determinant is $-1$.
+Paths can reverse order without ever meeting at a station.
 
 The proof uses tightness and identification as in the
 central limit theorem. It applies the general argument
@@ -54,7 +60,9 @@ of M \citep{M}. The new width estimate comes from
 randomly cutting the list of prices on a row.
 It uses only minors of size two, even for wide bands.
 This paper concerns ordinary matrix products.
-Whether positivity, locality and a fifth moment alone
-give such a result is open.
+Lemma~\ref{vol} also identifies (N) with a strict gap
+between the typical and best attainable rates.
+Replacing the bounded logarithms by a fifth moment in
+this theorem remains open.
 \clearpage
 

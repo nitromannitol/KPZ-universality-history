@@ -9,7 +9,7 @@ dependence between directions at a fixed departure is
 needed beyond (I).
 
 \begin{lemma}\label{vol}
-For the scales in \eqref{scales} one has
+For the scales in \eqref{scales} at all sufficiently large $t$ one has
 \[
                t\le C W_t\Var U_t(0)\le C'W_t S_t^2.
 \]
@@ -46,7 +46,7 @@ the list, the probability to take step $i$ first is bounded
 below by a fixed constant. At least one such route is
 possible since $L\delta\ge d$, and there are at most
 $(1+d)^L$ paths of score bounded in absolute value by $CL$.
-In particular the sum of the expected masses $p_{x,l}$
+In particular the sum of the expectations of the path masses $p_{x,l}$
 on steps of this direction is at least $ct$.
 
 In the free problem it still exceeds $c't$ when restricted

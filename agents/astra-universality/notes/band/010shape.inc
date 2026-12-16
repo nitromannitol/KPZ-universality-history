@@ -1,7 +1,9 @@
 
 \section{The score and its two scales}\label{shape}
 
-All assertions below are proved. We use the notation
+All assertions below are proved. We work on the event
+of probability one that the band, minor and deterministic
+bounds hold at all rows and all times. We use the notation
 and numbered results of M in the version in the bibliography.
 For a step of size $j$ the reward from station $x$ is
 $\log Q(x,x+j)$. Thus $G$ is the log sum of

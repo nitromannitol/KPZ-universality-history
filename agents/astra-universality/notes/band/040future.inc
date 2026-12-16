@@ -81,8 +81,10 @@ The errors in labels on descending to a prescribed
 initial length by ratios in $[1/4,3/4]$ sum to $o(1)$
 by the geometric series and choice of $C_0$.
 For a final partial reduction of ratio greater than
-$3/4$ one can use just the first half of the parent and
-monotonicity of displacement from either axis.
+$3/4$ use just the first half of the parent and monotonicity
+of displacement from either axis. In this use it is
+enough that the parent length be at least $L$, as
+the error of the cut comparison uses the parent length.
 This proves the interior assertion.
 
 Thus the first positive step occurs by $L$ if the
