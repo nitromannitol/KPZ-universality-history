@@ -128,8 +128,11 @@ upper tail is $O(u^{-6})$. For edges with arbitrary
 dependence at a site, \citet[Theorem 1]{Powers} gives the
 same sufficient test under $\PP(\max_i\eta_i>u)=O(u^{-r})$,
 $r>5$, with curvature automatic at $r=6$. An individual
-negative part can have infinite mean. The fifth moment
-alone on gains is still open.
+negative part can have infinite mean. With no power
+above five, \citet[Theorem 1]{Fifth} proves the same
+curvature criterion under $\E\max_i|\eta_i|^5<\infty$.
+Replacing this absolute moment by (T) for arbitrary
+pairs is open.
 
 \begin{remark}[Converse]
 For pairs, convergence at one interior

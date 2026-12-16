@@ -50,7 +50,7 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 \cell{Pairs, independent by site}
 &\cell{$E_6$, $T(D)$ in \eqref{pairtail}}
 &\cell{Theorem~\ref{thm:allpairs}, arbitrary dependence}
-&\cell{P, Corollary~\ref{assoc}. Fifth moment alone O}\\
+&\cell{P, Corollary~\ref{assoc}. See also \citet{Fifth} below}\\
 \cell{All twelve solvable pairs}
 &\cell{Exponential both sides}
 &\cell{Section~\ref{sec:twelve}, two tables}
@@ -278,6 +278,16 @@ dimension at most $1/(r-4)$. That proof cuts a path on
 both sides of an exceptionally large payment, then uses
 a fixed starting point to make simultaneous changes in the
 price profile on many scales.
+With $\E\max_i|\eta_i|^5<\infty$, any dependence and
+the strict gap, \citet[Theorem 1]{Fifth} proves the
+field limit in fixed units exactly at $0<-f''(v)<\infty$.
+The proof compares the changes of two passage times
+when each of two neighboring stations receives a
+different price. Both integrals in the formula of
+\citet[Lemma 3.1]{Fifth} can occur even for maxima.
+A separate estimate at the other end of a long path
+allows the argument to work without assuming symmetry
+of the joint law under time reversal.
 
 \subsection{Comparison with project proofs}\label{sec:credit}
 
