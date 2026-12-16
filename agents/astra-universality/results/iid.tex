@@ -1,0 +1,149 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\DL}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
+\newcommand{\proved}{{\normalfont\textsc{Proved.}}\ }
+\newcommand{\companion}[2]{\href{https://github.com/nitromannitol/KPZ-universality-history/blob/9027e3a/agents/astra-universality/results/microscopic.tex\#L#1}{#2}}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\begin{document}
+\title{The fifth moment for planar last passage}
+\date{}
+\maketitle
+
+On $\Z^2$ put independent copies $\omega_z$ of a nonconstant real
+random variable $\omega$. A path takes steps $(0,1)$ and $(1,1)$.
+Its score is the sum of the weights after the starting point.
+Write $L(p,q)$ for the maximum score from $p$ to $q$. The same
+statement concerns the polymer free energy obtained by taking
+the logarithm of the sum of exponentials of the scores.
+
+Write $f(v)$ for the limit in probability of
+$n^{-1}L((0,0),(\lfloor nv\rfloor,n))$. Fix $0<v<1$.
+For maxima exclude saturation, that is, require
+$f(v)<\esssup\omega$. In particular every interior speed is
+allowed for a continuous law.
+
+\begin{theorem}[Fifth moment criterion]\label{main}
+\textup{\textbf{The forward implication is open in general.}}
+If $\E|\omega|^5<\infty$, there are constants $A,H>0$ such
+that, writing
+\[
+               p_n(x,s)=(nvs+A n^{2/3}x,ns),
+\]
+we have
+\begin{equation}\label{limit}
+ \frac{L(p_n(x,s),p_n(y,t))-nf(v)(t-s)-f'(v)A n^{2/3}(y-x)}
+      {H n^{1/3}}
+ \ \xrightarrow{\ \mathrm{law}\ }\ \DL(x,s;y,t)
+\end{equation}
+locally uniformly on $s<t$. Here $\DL$ is the standard directed
+landscape. Conversely convergence in these units forces
+\begin{equation}\label{sharp}
+ \E[(\omega^+)^5]<\infty,\qquad
+             \lim_{u\to\infty}u^5\PP(\omega<-u)=0 .
+\end{equation}
+\end{theorem}
+
+Interpolate linearly in each physical coordinate before rescaling.
+On each compact subset of $s<t$ all the required entries are
+reachable for large $n$. The assertion is for each fixed speed.
+It also applies with payment on departure by reversing paths and
+reflecting both coordinates.
+
+\begin{theorem}[Proved in the companion manuscript]\label{reduction}
+At either temperature, \eqref{limit} is equivalent to
+\eqref{sharp} together with
+\begin{equation}\label{curvature}
+                        0<-f''(v)<\infty .
+\end{equation}
+In particular the converse in Theorem~\ref{main} holds.
+The forward implication holds under the additional bound
+$\PP(\omega>u)=O(u^{-6})$.
+\end{theorem}
+
+\noindent\textbf{The remaining problem.}
+Prove \eqref{curvature} at every interior speed for unbounded
+upper support under \eqref{sharp}. This would give the sharp
+form, including upper tails with no moment above five.
+No independent verification of the companion proofs is claimed.
+\clearpage
+
+\section*{Proof and scope of the reduction}
+
+\begin{proof}[Proof of Theorem~\ref{reduction}]
+Let M denote \emph{Planar growth and convergence to the directed
+landscape}, the companion manuscript. Its
+\companion{5457}{Theorem 51.1} proves \eqref{sharp} for either
+choice of aggregation, even with arbitrary fixed affine centering.
+It also proves $-f''(v)=2H/A^2$ at the tested speed. The ordinary
+derivative here uses \companion{5567}{Lemma 51.3} and the
+secant argument following it.
+
+For sufficiency, \eqref{sharp} gives $\E(\omega^-)^p<\infty$
+for each $p<5$ with $p>0$, by integrating the tail.
+If $\PP(\omega>u)=O(u^{-6})$, use
+\companion{5419}{Corollary 50.4} and
+\companion{5314}{Theorem 50.3} of M with upper exponent six
+and lower exponent $9/2$. This includes bounded upper support.
+For the other laws the upper support is unbounded.
+At $m=-f'(v)$ the loss
+\[
+        \psi_m(v+z)= f(v)+f'(v)z-f(v+z)
+\]
+is asymptotic to $-f''(v)z^2/2$ under \eqref{curvature}.
+The dual pressure $P(a)=\sup_{0\le w\le1}(f(w)+aw)$ then has
+$P(m+h)-P(m)-hv$ between two positive multiples of $h^2$
+for small $h$. Indeed this is the supremum of
+$hz-\psi_m(v+z)$. Outside any small interval about zero
+$\psi_m$ is bounded away from zero by convexity, and inside
+use the two quadratic bounds. These are precisely the
+quadratic contact assumptions of
+\companion{10471}{Theorem 66.2} of M. It gives \eqref{limit},
+with fixed constants
+\[
+          H=(D^2/(-2 f''(v)))^{1/3},\qquad A=2H^2/D,
+\]
+where $D>0$ is the variance per unit length in the Brownian
+profile of \companion{10255}{Section 66} of M.
+\end{proof}
+
+\step{Nondegeneracy}
+For a finite upper endpoint translate it to one.
+\href{https://arxiv.org/pdf/1404.7786v4\#page=15}{Georgiou,
+Rassoul-Agha and Sepp\"al\"ainen, Theorem 2.10 and Remark 2.11}
+exclude saturation in every direction when the atom at the upper
+endpoint is below the oriented site threshold. Their one-sided
+integrability requirement follows from \eqref{sharp}.
+At saturation the centered maximum at the central argument is
+bounded above by a rounding error. Its limit cannot have the
+unbounded upper support of the one-point landscape law, as in
+\companion{4473}{M, Section 41.3}.
+
+\step{Other manuscripts}
+The following comparisons are conditional on unverified drafts.
+For maxima
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/f2a85e7/work/zongrui/General\%20LPP\%20update\%20Dec\%2015\%202pm.tex}{Z.~Yang's group},
+Theorems \texttt{th:r5allpower} and \texttt{th:r5allunits},
+give all nonsaturated directions under an upper tail of order
+$O(u^{-q})$ for any $q>5$ and the negative tail of \eqref{sharp}.
+There are additional exact fifth moment classes, including the
+condition of \texttt{th:r5allpeak}. For both temperatures
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/ae21069/unified/kpz-unified-proof.tex\#L43584}{L.~Zhang's group},
+Theorem \texttt{tails:allfive}, give all such directions above
+five, with the paid endpoint condition as in \eqref{sharp}.
+The reduction in Theorem~\ref{reduction} uses neither of these
+extensions.
+\end{document}
