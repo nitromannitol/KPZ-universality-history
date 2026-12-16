@@ -51,6 +51,7 @@
 \DeclareMathOperator{\diam}{diam}
 \DeclareMathOperator{\Lip}{Lip}
 \DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
 \newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
 \newcommand{\proved}{{\normalfont\scshape Proved.}\ }
 \setcounter{tocdepth}{1}

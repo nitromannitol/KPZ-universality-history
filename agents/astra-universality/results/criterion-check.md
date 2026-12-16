@@ -166,3 +166,7 @@ I checked the replacement of the extra favorable-power requirement for common re
 ### Source check, 16 December
 
 I checked [Gueudré, Le Doussal, Bouchaud and Rosso](https://arxiv.org/pdf/1411.1242#page=3) at Section II, (6)–(7), Table I and their references [25]–[27], [Biroli, Bouchaud and Potters](https://arxiv.org/pdf/cond-mat/0702244#page=8) at Section 3, (7), and the project numerical note at f2aae22, Sections 1–3 and 5. The clipping data concern rewards above the fluctuation scale. The equivalence with the weak tail test in that note applies to the comparison quantity in Section 3. The necessity proof in M, Section 51 through the end of Section 56, charges smaller rewards as well. No physical prediction or numerical agreement enters the proof. The PDF was rebuilt in three passes without warnings.
+
+### First and mixed exchanges, 16 December
+
+Page one also states the signed Lindeberg comparison proved in [the exchanges manuscript](exchanges.pdf). Its [whole-proof review](exchanges-check.md) includes the deterministic time cuts, recovery of both original fields and the order of limits. This does not use the proposed Theorem 1, which remains false with unrestricted returns. The new proof for the model's own block exchanges uses the earlier geometric estimates and the project’s identification theorem. Theorems 12 and 19 remain unchanged. I checked their cross-references on the rendered first page.
