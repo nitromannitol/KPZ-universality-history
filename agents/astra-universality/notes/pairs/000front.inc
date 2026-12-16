@@ -68,6 +68,6 @@
 \newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
 \begin{document}
 
-\title[Pairs of edge rewards]{Directed growth with dependent edge rewards at each site}
+\title[Pairs of edge rewards]{Directed growth with dependent edge rewards}
 \date{}
 \maketitle

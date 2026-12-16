@@ -231,23 +231,27 @@ points, a contradiction. Equivalently the argument with
 \end{proof}
 
 \begin{corollary}[A single direction test]\label{assoc}
-Assume \eqref{exp} and positive association, meaning nonnegative
-covariance of any two bounded increasing functions of the pair. At
-each interior speed, convergence to the directed landscape with fixed
-positive units holds if and only if the test of Theorem~\ref{faces}
-passes. For logarithmic sums the test is just nonconstancy.
+\proved Assume \eqref{exp} with arbitrary dependence in the pair.
+At each interior speed, convergence to the directed landscape
+with fixed positive units holds if and only if the test of
+Theorem~\ref{faces} passes. In that case $f$ is locally
+$C^{2,\alpha}$ for some $\alpha>0$ with $f''(v)<0$.
 \end{corollary}
 
 \begin{proof}
-Necessity follows from saturation. For sums, constant total tilted mass
-implies both terms are bounded and their covariance is the negative
-of the variance of either. Association forces both constant, and for
-a deterministic pair every speed is its binomial mean at some tilt.
-Otherwise apply the homogeneous theorem of \citet[p.~1]{M}. For
-maxima, if any label supporting a passing speed had another contact,
-the segment between them would be affine. It would have to be
-saturated in the interior and hence at the given speed by continuity,
-impossible. In particular no axis can share the label. Thus the
-criterion of \citet[Lemma 41.2]{M} holds and the same homogeneous
-theorem applies.
+Necessity follows from saturation. For sufficiency and the shape
+use \citet[Theorem~1]{Pairs}. That proof uses
+Theorem~\ref{faces} and Lemma~\ref{support} of this paper and
+the rate formula of Theorem~\ref{thm:kshape}. All three results
+are independent of this corollary.
+
+For comparison, when bounded increasing functions of the pair
+have nonnegative covariance the original proof of \citet{M}
+suffices. For sums, if the tilted total is constant, both terms
+are bounded and their covariance is the negative of the variance
+of either. Association forces both constant. For maxima, any
+other contact at a label supporting a passing speed would give
+an affine interval saturated up to that speed by continuity.
+This rules out even a second contact on the axis and gives the
+test of \citet[Lemma~41.2]{M}.
 \end{proof}

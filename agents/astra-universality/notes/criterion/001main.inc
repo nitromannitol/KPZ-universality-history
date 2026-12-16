@@ -60,9 +60,9 @@ estimates that suffice.
 \smallskip\noindent
 \textbf{Applications proved in these manuscripts.}
 These include useful i.i.d.\ first passage, ballistic deposition,
-Poisson action and classes of directed maxima and polymers,
-including the admissible beta directions.
-The full fifth moment problem for vertices and the general edge
-problem remain open. The viscous extension uses a project draft.
+Poisson action and, at either temperature, arbitrary i.i.d.\
+pairs of directed edge rewards with an absolute exponential
+moment in every direction satisfying (N). This includes beta.
+The fifth moment alone remains open for vertices and edges. The viscous extension uses a project draft.
 No independent verification is claimed.
 \clearpage

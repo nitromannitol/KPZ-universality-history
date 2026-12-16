@@ -21,8 +21,7 @@ with central gain positive and average lateral gain between zero and the
 central gain. Reversible rewards are minus finite nonnegative costs $\tau$.
 On directed edges use pairs $(\eta_0,\eta_1)$ in order of increasing
 velocity, at departures or at arrivals. Require an absolute exponential
-moment and either association (nonnegative covariances of bounded
-increasing functions) or the local balance below. For $\eta_i=\eta+c_i$
+moment, with unrestricted dependence inside the pair. For $\eta_i=\eta+c_i$
 with constant $c_i$ require only $\PP(\eta>u)=O(u^{-6})$.
 
 \smallskip\noindent

@@ -3,7 +3,7 @@
 
 Work with the directed matrices and conventions of M, Sections
 23--25. For this section we need the estimates there, the high
-crossing at retained times in the corollary labelled 11.2
+crossing at retained times in Corollary~11.2
 and the estimate (17.3). As in M the score of a
 sequence of stations on the cuts is the sum of the entries of
 the step matrices. A meeting means distance at most $3R_0+10$
@@ -72,7 +72,7 @@ There are $O(J^2)$ centers by M, (5.5). By M,
 small as desired. We may extend by independent data to make
 these estimates. Write $P=(C'\log J)^{C'}$ for an upper bound
 on the constants. For a duration at most $l$, from a given
-state in the range, item 3 of 24.1 gives a
+state in the range, item 3 of Proposition~24.1 gives a
 connection of score at least $-P S_l$ with other end within
 $P W_l$, in either orientation. To bound the whole spatial
 range of this connection, apply item 2 on an enlarged window
@@ -83,7 +83,7 @@ by M, (11.3). There is room for the data regions
 by M, (25.1). This proves the first assertion when
 $h\le1/J$. For the second join consecutive durations $l$
 at the same moving position up to rounding, using item 1
-and then item 2 of 24.1 on each, and the preceding
+and then item 2 of Proposition~24.1 on each, and the preceding
 free connection for any final partial duration. The sum of
 the losses is at most a fixed multiple of $(1+J)P^C S_r$.
 Taking the bound over the fixed allowed range of $J$ gives
@@ -121,7 +121,7 @@ in the band by an independent draw conditional on the event
 defining $F$. This event uses only the replaced data. The
 density of the output is its indicator divided by $F$, also
 given all inputs outside $Q_z$. The three conclusions of
-M, 25.1, in the step forcing a high piece, hold
+M, Proposition~25.1, in the step forcing a high piece, hold
 with arbitrarily high probability for that output. More
 precisely a piece within $N_0$ scores strictly above $H$.
 The bounds $H_* S_r$ on scores and $-8 H_* S_r$ for pieces

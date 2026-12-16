@@ -48,8 +48,8 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 &\cell{P, exact by M 51.1, 66.2. Removing curvature O}\\
 \cell{Pairs, independent by site}
 &\cell{Exponential both sides}
-&\cell{Theorem~\ref{faces}, association or local balance}
-&\cell{P, Corollary~\ref{assoc} and Theorem~\ref{product}. General case O}\\
+&\cell{Theorem~\ref{faces}, arbitrary dependence}
+&\cell{P, Corollary~\ref{assoc}. Fifth moment alone O}\\
 \cell{All twelve solvable pairs}
 &\cell{Exponential both sides}
 &\cell{Section~\ref{sec:twelve}, two tables}
@@ -253,15 +253,20 @@ conclusions pass to upper limits along the sequence by the
 subsequence principle, using a closed exceedance at a smaller
 threshold in probability bounds.
 
-Thus the field hypotheses are derived from the microscopic assumptions
-on page one. The logical work in the common argument is the production
+Thus the stated applications give the field hypotheses
+within their respective ranges. The logical work in the common argument is the production
 of the bounds and of a nonzero invariant variance. In particular
 M Sections 4, 6--8, 11, 18--19 and 22 use association for comparisons
 with disjoint successes, conditioning on favorable changes and
 simultaneous tests on strips. The argument in Theorem~\ref{faces}
 removes this dependence for the direction test. The proof through
-A Section 4 bypasses it for a product law. This leaves a gap between
-the two methods for a general dependent pair.
+A Section 4 bypasses it for a product law. For every pair
+with an absolute exponential moment \citet{Pairs} uses a
+quantile update of a single profile and selects data for two
+competing prefixes before exposing each step. The first moment
+of the number of possible first meetings then gives the needed
+meeting test without association. The same field estimates and
+the same Brownian test as in M follow.
 
 \subsection{Comparison with project proofs}\label{sec:credit}
 

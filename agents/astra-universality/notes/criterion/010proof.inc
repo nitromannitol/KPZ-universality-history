@@ -43,16 +43,15 @@ versions in generating coordinates are in Theorem~\ref{allfpp}.
 Both maps preserve the full lattice.
 
 \step{The law in generating coordinates}
-The transformed directed speed $w$ belongs to $(0,1)$. Association means that any two bounded increasing functions of one pair have nonnegative covariance. For absolute
-exponential moments, Corollary~\ref{assoc} applies to associated
-pairs. In its test the strict inequality in
-\eqref{law} can replace the long path test. If using the balance
-alternative, the independent shift gives Definition~\ref{orient}
-by the last construction in Section~\ref{sec:product}, and
-Theorem~\ref{product} applies. It already implies nonsaturation,
-so the direction exclusion is redundant in that alternative.
-The shape conclusion in the associated case follows from
-\citet[Theorem 38.2 and Section 41.3]{M}.
+The transformed directed speed $w$ belongs to $(0,1)$. For arbitrary
+dependence inside a pair with an absolute exponential moment,
+apply Corollary~\ref{assoc}. In its direction test
+\eqref{law} can replace the long path test. An independent
+way of obtaining the conclusion when a product law is
+available is Theorem~\ref{product}, which also gives the
+units. In that case the independent shift in the example
+gives Definition~\ref{orient} by the last construction in
+Section~\ref{sec:product}.
 
 For a common reward remove the deterministic step bonuses,
 whose sum is a linear function of the total displacement. The

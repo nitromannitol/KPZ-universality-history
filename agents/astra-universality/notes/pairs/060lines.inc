@@ -61,7 +61,7 @@ cut either prescription suffices.
 For each small interval this requirement fails with
 probability at most $K^{-40}$, for large $n$. Indeed in
 the original law the estimate follows from M,
-15.1 at $l$, (17.3) and
+Lemma~15.1 at $l$, (17.3) and
 (25.2), by the same bounded velocity argument
 as for the first original test. Apply the marginal density
 bound to these actual link events, separately in each
@@ -138,10 +138,10 @@ which suffices for the uniform mixture.
 
 \proved The proof in M, Sections~34--35, requires no
 further order hypothesis. To specify this point, replace
-the word increasing in the statements of 34.1
+the word increasing in the statement of Proposition~34.1
 and the use of the resulting operation $\Xi_r$ by the
 bounded density conclusion of Proposition~\ref{plinesprop}.
-In M, 34.2, the lower bound via the four
+In M, Lemma~34.2, the lower bound via the four
 line crossings uses the initial prefix up to $-2$, the
 suffix from $2$, and connectors in $[-1/2,1/2]$. These
 three parts are unchanged since every designated box
@@ -155,7 +155,7 @@ uses common data on the two bands of (34.10),
 also disjoint in time from all the changes. Thus the
 same choices give all comparisons for the four assignments,
 simultaneously over admissible fillings. In M,
-35.2 and 35.1 the
+Lemma~35.2 and Theorem~35.1 the
 requirements on larger radii are preserved by the
 separate test (35.6), using only locality,
 the row laws and the bound (35.5). Neither

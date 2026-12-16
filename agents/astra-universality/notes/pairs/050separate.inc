@@ -10,7 +10,7 @@ for meetings will use Proposition~\ref{pfirst} directly.
 
 \subsection{Concentration in a short interval of scores}
 
-Assume the estimates of M through Section~24 in the ranges
+Assume the estimates established through Section~24 of M with the preceding modifications in the ranges
 used in Sections~25--30. Use the centered scores of M.
 Consider a retained $l$ with the retained ancestors of
 M, (24.1), and with $l\ge n^\nu$ for some fixed

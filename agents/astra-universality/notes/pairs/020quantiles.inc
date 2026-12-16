@@ -1,48 +1,9 @@
 
-\section{Conditioning the score at one end}\label{pcondition}
+\section{The first scale estimates}\label{pcondition}
 
 We give the replacement for the order arguments in M, Sections
-7--12 and 22. It will apply also to a short interval with a
-price at each end in Section~\ref{pnoise}.
+7--12 and 22.
 
-\subsection{The order of one profile}
-
-For arrival payments, start with arbitrary fixed prices at the
-initial stations. Missing prices are $-\infty$. With the tilt and
-centering absorbed into $\eta$, a new profile has the entries
-\begin{equation}\label{pupdate}
-       h'(x)=(h(x)+\eta_0(x))\oplus(h(x-1)+\eta_1(x)).
-\end{equation}
-Here $\oplus$ means maximum or logarithmic sum. Deterministic
-restrictions to a graph may delete terms of the formula. Given
-$h$ these entries are independent. Write $Q_x(u,h)$ for the
-lower quantile of the right side at $0<u<1$, assigning
-$-\infty$ when there are no finite terms. It is increasing
-in $u$ and coordinatewise in $h$. Deleting terms only decreases
-it. The update may therefore be made at independent uniforms,
-successively on each row. This gives the full law of all
-profiles from this one initial condition. In particular the
-scores from a fixed start to all endpoints of a common duration
-are associated, by product association as in M, Section~19.1 after Lemma~19.1. For departure pairs the
-corresponding statement holds with the terminal prices fixed
-and the rows traversed in reverse, replacing $x-1$ by $x+1$.
-
-We may do this while retaining the old paths. On each site
-let $F$ be the conditional distribution function of its
-update given the preceding profile in the chosen order. Use
-a fresh uniform on the quantile interval
-$[F(h'(x)-),F(h'(x))]$, with the only point if the interval
-is a singleton. The result is uniform conditionally on
-everything so far, by the distributional transform
-\citep[Proposition~2.15 and Theorem~2.16]{Oer}. It recovers the given update
-under $Q_x$ almost surely. A deterministic missing value
-uses an independent uniform. Different rows and sites thus
-give independent uniforms. Conversely given these uniforms
-one may draw the original pairs by regular conditional
-probability \citep[Theorem~4.1.18]{Dur}. We only need
-finite graphs throughout this construction.
-
-\subsection{The first scale bounds}
 
 By C, Theorem~1.1, the gap at an interior velocity
 implies that each supporting label has that velocity as its
@@ -100,111 +61,6 @@ This proves the simultaneous high score assertion. It will
 also hold for the quantile update from one fixed boundary
 condition in the following sense.
 
-
-\subsection{Projection in a finite graph}
-
-Work in the order of \eqref{pupdate}, reversing time if
-necessary. In a directed graph take a score $V$ between
-two nonempty finite sets on given time faces with prices
-on both sets, aggregating with the same operation also
-over the two sets. We assume a finite score and use
-deterministic restrictions on the allowed sites and
-edges. Missing prices are allowed. Use any deterministic
-centering additive over steps.
-
-Take a partition of time and finitely many boxes $Q$ in its
-intervals, one interval per box. For each $Q$ of duration
-$h_Q$ choose fixed sets $I_Q,J_Q$ of stations on its
-initial and final faces and real thresholds $B_Q,D_Q$,
-$D_Q>0$. Assume that with probability at least $p>0$ the
-score from every $x\in I_Q$ to every $y\in J_Q$ using
-just the graph and data in the box is at least $B_Q+D_Q$.
-An interval of a path passes at $Q$ if it has these ends
-and the full graph score in the interval at those ends is
-at most $B_Q$. In the maximum take one maximizing path.
-For sums use the normalized path measure at $V$. Write
-$M_Q$ for the mass passing at $Q$ under this choice.
-
-\begin{lemma}\label{praise}
-\proved There are variables $Y_Q$ on the enlarged space of
-pairs and uniforms, with
-\[
- \E Y_Q=0,\qquad \E Y_Q^2\le p^{-1},\qquad
- \E Y_Q Y_{Q'}=0\quad\text{for disjoint boxes}.
-\]
-Here disjointness is for the sites charged in the two
-boxes. Write $r_y$ for the old mass at exit $y$ on the final face
-of this interval, and $m_y$ for the mass there passing
-at $Q$, so $\sum m_y=M_Q$. For each nondecreasing bounded
-function $\phi$,
-\begin{equation}\label{pgain}
- \E[\phi(V)Y_Q]\ge
- \E[\phi(V+L_Q)-\phi(V)],\qquad
- L_Q=\frac{D_Q}2\sum_{y:\ m_y\ge e^{-D_Q/2}r_y}m_y.
-\end{equation}
-We may also use $\phi(x)=x$ if $V$ is integrable.
-\end{lemma}
-\begin{proof}
-At the start of the interval let $h$ be the profile
-from the initial prices. If all $h(x)$ on $I_Q$ are
-missing take $Y_Q=0$, since $M_Q=0$. Otherwise put
-$c_Q=\bigoplus_{x\in I_Q}h(x)$. Generate a profile on the
-restricted box graph with these initial values on $I_Q$
-and no others. Use its own quantile map on the original
-uniforms, with missing terms deleted. Write $A_Q$ for the
-event that all outputs on $J_Q$ are at least
-$c_Q+B_Q+D_Q$. This event is increasing in the uniforms
-inside $Q$, depends otherwise just on the prices at the
-beginning of the interval, and has conditional probability
-$p_Q\ge p$ by the simultaneous crossing hypothesis and
-aggregation over all entrances. Use
-\[
-                       Y_Q=\ind_{A_Q}/p_Q-1 .
-\]
-The first two assertions are immediate by conditioning on
-the past. The orthogonality follows by that conditioning
-for different intervals, and by conditional independence
-for disjoint boxes in the same interval.
-
-Given the past, condition these uniforms on $A_Q$ by
-coupling them upwards by product association and
-\citet[Section~1, (2)]{Lin}. One may do this separately
-for every fixed past in evaluating the expectations. Keep
-the other uniforms of the interval and the actual pairs
-strictly afterwards. At the end of the interval every
-new unrestricted price $h'(y)$ dominates the old one
-$h_0'(y)$ by monotonicity, and on $J_Q$ also dominates
-$c_Q+B_Q+D_Q$ by comparison with the restricted update.
-The new value $V'$ is obtained with the same remaining data.
-The conditional-law comparison gives
-$\E[\phi(V)Y_Q]=\E[\phi(V')-\phi(V)]$, understood as iterated
-integrals. The unused uniforms afterwards need not be kept.
-
-For a maximum the gain is at least $D_Q$ if $M_Q=1$.
-For a sum the mass in the profile at $y$ from all
-passing entrances, before normalization, is at most
-$e^{c_Q+B_Q}$. The ratio to the total there,
-$e^{h_0'(y)}$, is $m_y/r_y$ when $r_y>0$ since all
-continuations are given the same weight for this $y$.
-Thus the gain factor for this exit is at least
-$\max(1,e^{D_Q}m_y/r_y)$. Jensen's inequality gives
-\[
- V'-V\ \ge\ \sum_{y:r_y>0}r_y\log\max(1,e^{D_Q}m_y/r_y)
-             \ \ge\ L_Q .
-\]
-This proves \eqref{pgain}, including for the identity by
-truncation since $L_Q\le D_Q$ and $Y_Q$ is bounded.
-\end{proof}
-
-If at most $C_1$ exit windows in the same interval contain
-any given station, and $D_Q=D$ throughout, then over this
-interval we have deterministically
-\begin{equation}\label{pmissing}
-          \sum_Q L_Q\ge
-                 (D/2)\left(\sum_Q M_Q-C_1e^{-D/2}\right).
-\end{equation}
-In particular the small mass discarded is controlled
-independently of the number of entrance windows.
 
 \begin{proposition}\label{plong}
 \proved M, Proposition~12.1, holds.

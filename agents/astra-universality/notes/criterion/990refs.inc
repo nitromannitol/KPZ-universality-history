@@ -106,7 +106,10 @@ Planar growth project. \emph{Checking an invariance principle for planar growth}
 \bibitem[Planar growth project(2026d)]{BD}
 Planar growth project. \emph{Ballistic deposition and the directed landscape}. Companion paper, 2026.
 \bibitem[Planar growth project(2026e)]{M}
-Planar growth project. \emph{Planar growth and convergence to the directed landscape}. Companion paper, 2026.
+Planar growth project. \emph{Planar growth and the directed landscape}. Companion paper, 2026.
+\bibitem[Planar growth project(2026f)]{Pairs}
+Planar growth project. \emph{Directed growth with dependent edge rewards}.
+Companion paper, \texttt{results/pairs.tex}, 2026.
 \bibitem[Yang's group(2026b)]{YV}
 Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Stationary contrasts, curvature and landscape limits}. Volume IV, Run 05, research draft of 15 December 2026.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/160e32fe90e8e980c35bbbd8a232d2e726b64082/work/zongrui/General\%20LPP\%20update\%20Dec\%2015\%209am.tex}{\texttt{work/zongrui/General LPP update Dec 15 9am.tex}}, revision 160e32f.
