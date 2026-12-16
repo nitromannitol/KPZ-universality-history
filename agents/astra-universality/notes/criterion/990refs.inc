@@ -131,5 +131,18 @@ L.~Zhang's group. \emph{Random growth and the directed landscape}.
 \bibitem[Zhang's group(2026b)]{UAll}
 L.~Zhang's group. \emph{Random growth and the directed landscape}.
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/ae210692e26e0badfe8c2732c8e9930ad05890c9/unified/kpz-unified-proof.tex}{\texttt{unified/kpz-unified-proof.tex}}, revision ae21069. Research draft, 2026.
+\bibitem[Biroli et al.(2007)]{BBP}
+G.~Biroli, J.-P.~Bouchaud and M.~Potters.
+Extreme value problems in random matrix theory and other disordered systems.
+\href{https://arxiv.org/abs/cond-mat/0702244v1}{arXiv:cond-mat/0702244v1}.
+\bibitem[Gueudr\'e et al.(2014)]{GLBR}
+T.~Gueudr\'e, P.~Le Doussal, J.-P.~Bouchaud and A.~Rosso.
+Revisiting directed polymers with heavy-tailed disorder.
+\href{https://arxiv.org/abs/1411.1242v1}{arXiv:1411.1242v1}.
+\bibitem[KPZ numerics group(2026)]{Num}
+KPZ numerics group. \emph{Where KPZ scaling fails for heavy-tailed
+i.i.d.\ weights}. Numerical project note,
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/f2aae22/work/numerics-busemann-brownian/kpz_threshold_numerics.md}{\texttt{kpz\_threshold\_numerics.md}},
+revision \texttt{f2aae22}, 7 December 2026.
 \end{thebibliography}
 \end{document}

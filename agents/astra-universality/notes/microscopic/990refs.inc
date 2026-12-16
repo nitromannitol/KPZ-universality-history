@@ -88,5 +88,18 @@ Z.~Yang's group. \emph{Planar last-passage percolation with general weights. Sta
 L.~Zhang's group. Updates to \emph{Random growth and the directed landscape}, \texttt{unified/kpz-unified-proof.tex},
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/c31d8f39477b99a11c9130e13ab1e0a1604e970f/unified/kpz-unified-proof.tex}{c31d8f3} and
 \href{https://github.com/nitromannitol/KPZ-universality-history/blob/df13ff42277bab4b8fbad17b2be3281ff262cf5e/unified/kpz-unified-proof.tex}{df13ff4}, with \href{https://github.com/nitromannitol/KPZ-universality-history/blob/6f8a05dc55db33ed70f518eaf94c0e023444a0ed/unified/kpz-unified-proof.tex}{6f8a05d} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/4487f6f261f0631d6dc6799f411596c516b718f2/unified/kpz-unified-proof.tex}{4487f6f} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/ecbbf6acd7d51f7eb8bd70859c32b023827dedee/unified/kpz-unified-proof.tex}{ecbbf6a} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/0711d59ee93b9022dd036f8573778e874145e720/unified/kpz-unified-proof.tex}{0711d59} and \href{https://github.com/nitromannitol/KPZ-universality-history/blob/12ffe6771bf3ea93a7bd695e055557c0fd1d2d40/unified/kpz-unified-proof.tex}{12ffe67} of 15 December 2026.
+\bibitem[Biroli et al.(2007)]{BBP}
+G.~Biroli, J.-P.~Bouchaud and M.~Potters.
+Extreme value problems in random matrix theory and other disordered systems.
+\href{https://arxiv.org/abs/cond-mat/0702244v1}{arXiv:cond-mat/0702244v1}.
+\bibitem[Gueudr\'e et al.(2014)]{GLBR}
+T.~Gueudr\'e, P.~Le Doussal, J.-P.~Bouchaud and A.~Rosso.
+Revisiting directed polymers with heavy-tailed disorder.
+\href{https://arxiv.org/abs/1411.1242v1}{arXiv:1411.1242v1}.
+\bibitem[KPZ numerics group(2026)]{Num}
+KPZ numerics group. \emph{Where KPZ scaling fails for heavy-tailed
+i.i.d.\ weights}. Numerical project note,
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/f2aae22/work/numerics-busemann-brownian/kpz_threshold_numerics.md}{\texttt{kpz\_threshold\_numerics.md}},
+revision \texttt{f2aae22}, 7 December 2026.
 \end{thebibliography}
 \end{document}

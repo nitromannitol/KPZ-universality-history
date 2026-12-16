@@ -139,3 +139,16 @@ the adverse endpoint test holds and the upper support is
 bounded. Thus the field converges at every interior velocity
 for both rules by \citet[Corollary 50.4 and Theorem 50.3]{M}.
 \end{remark}
+
+\step{Why five}
+For the Flory prediction on favorable vertex rewards see
+\citet[Section II, (6)--(7) and Table I]{GLBR}, citing
+Zhang (1990) and Krug (1991), and
+\citet[Section 3, (7)]{BBP}. The project simulations
+\citep[Sections 1--3 and 5]{Num} support the exponents
+predicted for $2<\alpha<5$. The large-site mechanism
+appears in the endpoint test below. It gives only the
+weak tail condition. The necessity of the favorable fifth
+moment in \citet[Theorem 51.1]{M} uses in addition a sum
+over smaller rewards, controlled by varying two adjacent
+payments and tracking the effect on two passage values.

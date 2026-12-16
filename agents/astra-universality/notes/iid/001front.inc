@@ -1,4 +1,5 @@
 \documentclass[11pt]{amsart}
+\usepackage[authoryear,round]{natbib}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,mathtools,amssymb,microtype,xcolor}

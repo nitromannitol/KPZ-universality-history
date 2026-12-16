@@ -13,6 +13,28 @@ At a nonsaturated interior velocity of a nonconstant law, the plane must be tang
 \end{equation}
 \end{theorem}
 
+\step{The threshold five}
+The Flory prediction for the favorable tail and the exponents
+below five is discussed by
+\citet[Section II, (6)--(7) and Table I]{GLBR}, who trace
+the argument to Zhang (1990) and Krug (1991).
+See also \citet[Section 3, (7)]{BBP}. Their favorable events
+are deep energy minima, corresponding to large positive
+rewards here. The project simulations
+\citep[Sections 1--3 and 5]{Num} support the predicted
+exponents for $2<\alpha<5$. For rewards above the fluctuation
+scale they also compare the clipping gain with a quantity
+that vanishes exactly when $u^5\PP(\eta>u)\to0$.
+
+Only the first step of the necessity proof shares this
+single-scale mechanism. It detects large rewards directly
+through continuity of the field. For the full moment we
+bound the sum over disjoint ranges of smaller rewards
+using the change in two passage values when two neighboring
+rewards vary. This distinguishes, for example,
+$u^{-5}/\log u$ from $u^{-5}/\log^2 u$ on the favorable
+side. We do not prove the predicted exponents below five.
+
 We prove the theorem over the following sections. In fact for the first assertion we use only the order of the fluctuations, the one-point upper support of the limit and the second estimate in \eqref{fifth}, together with $x^5\PP(\eta>x)\to0$. The extra summation on the positive side is essential. We use the two-site integral and the descent towards a first meeting from \citet[Sections \texttt{sec:price} and \texttt{sec:r4-sparse}]{YV}, and the method of counting disjoint pairs in \citet[Section \texttt{tails:pairs}]{U}. For the earlier arguments of Kwak and Zong see also the credits in \citet[Section \texttt{tails:pairs}]{U}. The proof below gives the estimates for both aggregations. The logarithmic sum requires control of an additional area swept out during a row update, as well as a way of following a cancellation of two positive masses. We include the argument for maxima throughout so that ties need no additional hypothesis.
 
 \subsection{What uniform convergence implies}

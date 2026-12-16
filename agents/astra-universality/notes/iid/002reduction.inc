@@ -64,3 +64,25 @@ Theorem \texttt{tails:allfive}, give all such directions above
 five, with the paid endpoint condition as in \eqref{sharp}.
 The reduction in Theorem~\ref{reduction} uses neither of these
 extensions.
+
+\step{The threshold five}
+The Flory prediction for the favorable tail and the exponents
+below five is discussed by
+\citet[Section II, (6)--(7) and Table I]{GLBR}, who trace
+the argument to Zhang (1990) and Krug (1991).
+See also \citet[Section 3, (7)]{BBP}. Their favorable events
+are deep energy minima, corresponding to large positive
+rewards here. The project simulations
+\citep[Sections 1--3 and 5]{Num} support the predicted
+exponents for $2<\alpha<5$. For rewards above the fluctuation
+scale they also compare the clipping gain with a quantity
+that vanishes exactly when $u^5\PP(\omega>u)\to0$.
+
+Only the first step of the necessity proof shares this
+single-scale mechanism. It detects large rewards directly
+through continuity of the field. For the full moment we
+bound the sum over disjoint ranges of smaller rewards
+using the change in two passage values when two neighboring
+rewards vary. This distinguishes, for example,
+$u^{-5}/\log u$ from $u^{-5}/\log^2 u$ on the favorable
+side. We do not prove the predicted exponents below five.
