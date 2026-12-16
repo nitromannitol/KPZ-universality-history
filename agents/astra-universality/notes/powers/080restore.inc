@@ -67,7 +67,7 @@ time separation bounded below by a positive constant.
 Use all their grid pairs, including a fixed slight
 enlargement. Except for a rapid error, all optimizers
 of $G^*$ avoid every payment originally $\le-B_-$ at
-distance at least $2h_0$ in time from either end.
+distance at least $2h_0$ in time from each end.
 There is $\delta\in(0,1/4)$ such that with
 $h=\lceil4h_0/\delta\rceil$ the first and last $h$
 steps each have displacement at most $(1-3\delta)h$.

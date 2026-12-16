@@ -21,7 +21,7 @@ sufficiently small. Use any
            n^{-2\tau} S_n\le B_+,B_-\le n^{-\tau} S_n .
 \]
 For durations $h$ in $[n^{1-\omega},n^{1+\omega}]$
-up to fixed factors we have M, Lemma~48.1, with both
+up to fixed factors we have the conclusions of M, Lemma~48.1, with both
 cutoffs. In particular M, (4.8), holds for the modified
 scores at this label and at $m'=m+z$ for $|z|\le D a_t$
 at any retained $t$ in this range. With or without

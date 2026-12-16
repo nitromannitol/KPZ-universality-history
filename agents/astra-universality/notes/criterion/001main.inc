@@ -65,6 +65,6 @@ Then $Y_n\tod\DL$ for $b=f(v)$ and suitable $c,A,H$.
 Theorem~\ref{thm:walks} defeats any countable list of finite-valued
 tests of finite patches. For forward products Theorem~1 remains
 open. Our results include useful first passage, deposition,
-Poisson action and directed pairs at both temperatures with an
-exponential moment on gains. No independent check is claimed.
+Poisson action and arbitrary directed pairs at both temperatures
+with gain tail $O(u^{-6})$. No independent check is claimed.
 \clearpage

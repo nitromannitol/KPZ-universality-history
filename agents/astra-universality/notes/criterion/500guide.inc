@@ -8,7 +8,8 @@ last column give the status of the \emph{landscape} conclusion.
 P means proved here or in a companion, C conditional on an unverified
 draft, O open. No P entry denotes independent verification.
 Use velocities in generating coordinates. Write $T(B)$ for
-$u^5\PP(B>u)\to0$ and $E_r$ for $\PP(\eta>u)=O(u^{-r})$.
+$u^5\PP(B>u)\to0$ and $E_r$ for $\PP(\eta>u)=O(u^{-r})$,
+using the larger reward for a pair.
 All directed vertex entries concern paid arrivals or departures.
 Use the exclusion \textup{M (41.5)} only for maxima. In that
 exclusion $p$ is the top atom, $p_c$ the oriented site threshold
@@ -47,7 +48,7 @@ if $p>p_c$. For sums a common reward need only be nonconstant.
 &\cell{$0<-f''(v)<\infty$}
 &\cell{P, exact by M 51.1, 66.2. Removing curvature O}\\
 \cell{Pairs, independent by site}
-&\cell{Exponential on gains, $T(D)$ in \eqref{pairtail}}
+&\cell{$E_6$, $T(D)$ in \eqref{pairtail}}
 &\cell{Theorem~\ref{thm:allpairs}, arbitrary dependence}
 &\cell{P, Corollary~\ref{assoc}. Fifth moment alone O}\\
 \cell{All twelve solvable pairs}
@@ -270,6 +271,13 @@ the same Brownian test as in M follow. For unbounded losses
 \citet{Losses} averages free scores over finishing times and
 uses fast paths from the two endpoints to join a nearby
 crossing. No individual negative moment is needed.
+With $E_r$ for $5<r<6$, \citet[Theorem 1]{Powers} gives
+the same pair result precisely at finite strictly negative
+curvature. The exceptional velocities have Hausdorff
+dimension at most $1/(r-4)$. That proof cuts a path on
+both sides of an exceptionally large payment, then uses
+a fixed starting point to make simultaneous changes in the
+price profile on many scales.
 
 \subsection{Comparison with project proofs}\label{sec:credit}
 

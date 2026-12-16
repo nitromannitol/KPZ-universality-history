@@ -6,7 +6,7 @@ $\PP(D>u)\le C u^{-5}$. Denote a score with the two
 cutoffs by $G_{B,H}$ and the corresponding free score by
 \[
  F_n=\bigoplus_{j=0}^n(G_{B,H}((0,0),(j,n))+mj),
- \qquad P_{B,H}(m)=\sup_{n\ge1}n^{-1}\E F_n,\qquad
+ \quad P_{B,H}(m)=\sup_{n\ge1}n^{-1}\E F_n,\qquad
  f_{B,H}(z)=\inf_m(P_{B,H}(m)-mz).
 \]
 Use $P,f$ for $B=H=\infty$, and only the subscript $B$
@@ -95,10 +95,13 @@ uniform boundedness of supporting prices in interior
 intervals, which proves the assertion on shapes.
 At fixed finite cutoffs the axis shapes are the means of
 the corresponding straight payments, as in L, Lemma~3.1.
-For $H=\infty$ this follows by uniform upper comparison
+For $H=\infty$ with finite $B$ use uniform upper comparison
 in \eqref{acutpress}, which is independent of price for
 that comparison. At $B=H=\infty$ the proof of that lemma
-applies unchanged. A contact at an axis would require
+applies. First pass to the limit in the upper bound
+from finite floors. A straight trial gives the reverse
+inequality at finite mean. The two-column argument there
+uses only the first moment along the axis in this case. A contact at an axis would require
 a constant reward there and a finite upper endpoint
 for the other reward, contrary to unbounded $V$.
 Apply closedness of the contact relation under local

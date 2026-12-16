@@ -147,6 +147,9 @@ revision \texttt{f2aae22}, 7 December 2026.
 \bibitem[Planar growth project(2026i)]{Exchange}
 Planar growth project. \emph{A test by one and two exchanges for the directed landscape}.
 Companion manuscript, \texttt{results/exchanges.tex}, 2026.
+\bibitem[Planar growth project(2026j)]{Powers}
+Planar growth project. \emph{Power tails for directed edge rewards}.
+Companion manuscript, \texttt{results/powers.tex}, 2026.
 \bibitem[Wang project(2026)]{Wang}
 G.~Wang project, written by GPT-6.3 Astra.
 \emph{Gaussian approximation by a matrix of exchanges and a heat flow on reversible chains}.

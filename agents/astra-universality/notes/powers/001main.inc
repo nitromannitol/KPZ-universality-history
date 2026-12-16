@@ -67,8 +67,11 @@ losses when the gains have an exponential moment.
 C \citep{C} gives the rate and endpoint tests. We prove
 the additional estimates required for power tails. We
 can assume that $V$ has unbounded support, so that
-$s(v)=\infty$ for every $0<v<1$ by C, Lemma~1.2.
-The upper bounded case is covered by L, Theorem~1.
+$s(v)=\infty$ for every $0<v<1$ by the prescribed path argument of C,
+Lemma~1.2. At either temperature use a single path
+with a step of the unbounded type and restrict every
+other pair to a fixed bounded set of positive probability.
+The bounded gain case is covered by L, Theorem~1.
 In particular no assumption of a density is used.
 
 There are two obstacles even to passing the fluctuation

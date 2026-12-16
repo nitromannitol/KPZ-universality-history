@@ -170,3 +170,7 @@ I checked [Gueudré, Le Doussal, Bouchaud and Rosso](https://arxiv.org/pdf/1411.
 ### First and mixed exchanges, 16 December
 
 Page one also states the signed Lindeberg comparison proved in [the exchanges manuscript](exchanges.pdf). Its [whole-proof review](exchanges-check.md) includes the deterministic time cuts, recovery of both original fields and the order of limits. This does not use the proposed Theorem 1, which remains false with unrestricted returns. The new proof for the model's own block exchanges uses the earlier geometric estimates and the project’s identification theorem. Theorems 12 and 19 remain unchanged. I checked their cross-references on the rendered first page.
+
+## Update for power tails, 16 December
+
+I updated the page-one scope, the paragraph on one-strip implications, the one-direction corollary and the guide to use the companion [power theorem](powers.pdf) with [its check](powers-check.md). The corollary now assumes just $O(u^{-6})$ on the larger positive reward. Its direction test is exactly the earlier local test by Theorem 22, and Theorem 28 with Proposition 27 supplies the two minima. The power paper uses only earlier statements here that do not use this corollary or any field conclusion for powers. The finite upper endpoint case uses the paper on losses. For $5<r<6$ the direction test includes ordinary finite strictly negative curvature. The extra assumption is not claimed redundant. I rebuilt the criterion and checked page one.

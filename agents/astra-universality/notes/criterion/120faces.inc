@@ -231,7 +231,7 @@ points, a contradiction. Equivalently the argument with
 \end{proof}
 
 \begin{corollary}[A single direction test]\label{assoc}
-\proved Assume an exponential moment of $\max(0,\eta_0,\eta_1)$
+\proved Assume $\PP(\max(\eta_0,\eta_1)>u)=O(u^{-6})$
 with arbitrary dependence in the pair. At each interior speed
 convergence to the directed landscape with fixed positive units
 holds if and only if the test of Theorem~\ref{thm:allpairs}
@@ -243,9 +243,10 @@ $C^{2,\alpha}$ for some $\alpha>0$ with $f''(v)<0$.
 \begin{proof}
 Necessity follows from Theorem~\ref{th:localnecessary}
 and saturation. The weak fifth tail implies $\E D^2<\infty$.
-Use \citet[Theorem~1]{Losses} for sufficiency and the
-shape. Its input for each fixed finite floor on the rewards
-is \citet[Theorem~1]{Pairs}. The latter proof uses
+Use \citet[Theorem~1]{Powers} for sufficiency and the
+shape. With an exponential moment on gains this also
+follows from \citet[Theorem~1]{Losses}, using
+\citet[Theorem~1]{Pairs} at each finite floor. The latter proof uses
 Theorem~\ref{faces} and Lemma~\ref{support} of this paper and
 the rate formula of Theorem~\ref{thm:kshape}. All three results
 are independent of this corollary.

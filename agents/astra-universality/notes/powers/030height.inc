@@ -6,7 +6,8 @@ Write $K_t(y)=G((0,0),(y,t))-tP(m)+my$ and
 $U_t=\bigoplus_y K_t(y)$. Use the analogous centering for
 segments with other endpoints. Choose a closed interval
 $I\Subset(0,1)$ containing every contact of the enlargement
-strictly inside it, for all large cutoffs as well.
+strictly inside it, for all large cutoffs as well. Enlarge it to include
+$[1/4,3/4]$.
 Let $\widehat K$ mean replacing the \emph{uncentered}
 point score by its maximum with $-C_*t$.
 Use it only for point moments in $I$ and for the
@@ -76,7 +77,8 @@ cost $O(t^2/B)$. This proves \eqref{alargemean}.
 \proved With $p_*$ small and $K_*$ large as in M, Lemma~4.2,
 the assertions of M, Lemma~4.1 hold, with
 \eqref{afreemean} for the free means and an additive
-$C k^2 t^{-4}$ error in M, (4.3), at all large $t$.
+$C k^2 t^{-4}$ error in M, (4.3), at all large $t$. Use $c_0=0$ for the zero-duration
+preferred displacement.
 Also $S_{t+1}/S_t\to1$. We have
 \begin{equation}\label{awfirst}
                          w_t\le C S_t^2.
