@@ -4,7 +4,7 @@ Here are the precise remaining estimates. The centered field $K^n$
 uses $A=H=1$ in the display on page one with fixed $b,c$.
 Either orientation of the entire field may be used, by the
 symmetry $(x,s;y,t)\mapsto(-y,-t;-x,-s)$. These field estimates
-are for sufficiency, so assume (T) throughout their verification.
+are for sufficiency, so assume (E) throughout their verification.
 Write $\mathrm i=\sqrt{-1}$.
 
 \step{Size}
@@ -110,7 +110,7 @@ These arguments give the same limit on all the recorded types.
 Take any subsequential field limit $K$. Its law is translation
 invariant by the same rounding argument. Ordered differences and
 superadditivity pass by \eqref{atcuts}. The approximation in time
-and (I) give independence on intervals with positive gaps, hence
+and independence of the inputs give independence on intervals with positive gaps, hence
 on intervals with disjoint interiors by continuity. For every
 $p\ge1$ we have
 \[

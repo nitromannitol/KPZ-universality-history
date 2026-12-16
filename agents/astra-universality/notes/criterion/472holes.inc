@@ -2,7 +2,7 @@
 \subsection{An input test for arbitrary charges inside zero circuits}
 \label{sec:filled}
 
-The test on page one works for much more than prescribed squares.
+The test (E) works for much more than prescribed squares.
 The charges below can be arbitrary local functions of the inputs,
 including dependence between the base costs and the charges. Their
 size need not have a positive moment.
@@ -16,15 +16,15 @@ edge lies inside a simple circuit of base zero edges, with the
 open edge strictly inside and its ends allowed on the circuit.
 For example, it suffices that both faces incident on every changed
 edge have all sides of base cost zero. Then in the plane
-\textup{(N)} and \textup{(Q)} hold and the following are equivalent.
+\textup{(R)} and \textup{(Q)} hold and the following are equivalent.
 \begin{enumerate}
 \item The landscape limit holds in at least one direction.
-\item The first limit in \eqref{windowtest} holds, equivalently (T).
+\item The first limit in \eqref{windowtest} holds, equivalently (E).
 \item The landscape limit holds in every direction, jointly
 with the base field in the same units for each direction.
 \end{enumerate}
 In particular Theorems~\ref{thm:wall} and~\ref{prop:circuit}
-are covered by the \emph{same} signed observation $W$ as on page one.
+are covered by the \emph{same} signed observation $W$ as in \eqref{windowtest}.
 \end{theorem}
 
 In this statement the local inputs may carry the base cost as a
@@ -43,7 +43,7 @@ If there are no base zero edges almost surely, the result follows
 from the elementary criterion. Otherwise zero is the minimum with
 mass strictly between zero and $1/2$. The unconditional cost grows
 at least linearly by comparison with the base in the proof of
-Proposition~\ref{prop:oneblock}. For (N) at fixed collars prescribe
+Proposition~\ref{prop:oneblock}. For (R) at fixed collars prescribe
 a shortest lattice path, consisting of at most two straight runs.
 Take a middle portion clear of the collars, with an additional
 margin of more than twice the reading range plus ten. Require
@@ -121,7 +121,7 @@ prescription therefore tends to zero. The prescription is
 independent of the frozen data. By conditional expectation, for
 a set of collars of probability tending to one it has a
 positive-probability realization of cost at most $\sqrt n$.
-This proves (N).
+This proves (R).
 
 \step{Changing the cell law}
 Here is a different proof for (Q). Use base costs and auxiliary

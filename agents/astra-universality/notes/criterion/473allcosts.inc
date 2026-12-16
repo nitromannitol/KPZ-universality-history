@@ -1,5 +1,5 @@
 
-\subsection{What (T) measures for every finite-range cost law}
+\subsection{What (E) measures for every finite-range cost law}
 
 The full criterion for arbitrary dependent costs is open. The
 adverse test by itself has the following general meaning. Use
@@ -14,7 +14,7 @@ and set $a_n=(\log n)^2$.
 \begin{theorem}\label{thm:allcosts}
 For these costs the following are equivalent.
 \begin{enumerate}
-\item Test (T) holds.
+\item Test (E) holds.
 \item For every $D>0$,
 \[
  \max_{x,y\in K_n,\ |x-y|_\infty\le D a_n}
@@ -54,7 +54,7 @@ into simple cycles. A straight dual ray from a central dual vertex
 crosses the boundary an odd number of times, so some cycle contains
 the vertex in its interior. It surrounds all of $Q_r$.
 
-Now assume (T). As in Theorem~\ref{thm:holes} use $h=2^i$
+Now assume (E). As in Theorem~\ref{thm:holes} use $h=2^i$
 just below $\epsilon n^{1/3}$ and $r=i^2$. Cover by squares
 translated on the grid of mesh $r$, extending the rectangle by
 $O_D(r)$. With probability tending to one all have $M_i\le h$

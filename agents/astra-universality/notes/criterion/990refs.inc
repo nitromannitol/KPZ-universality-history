@@ -42,6 +42,16 @@ D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
 D.~Dauvergne and B.~Vir\'ag.
 \emph{The scaling limit of the longest increasing subsequence}.
 \href{https://arxiv.org/abs/2104.08210v4}{arXiv:2104.08210v4}, 2026.
+\bibitem[Burkard et al.(1996)]{BKR}
+R.~E.~Burkard, B.~Klinz and R.~Rudolf. \emph{Perspectives of Monge
+properties in optimization}. \href{https://doi.org/10.1016/0166-218X(95)00103-X}{Discrete Appl. Math. 70}, 95--161, 1996.
+\bibitem[Gawrychowski et al.(2025)]{GGK}
+P.~Gawrychowski, E.~Gorbachev and T.~Kociumaka.
+\emph{Core-sparse Monge matrix multiplication. Improved algorithm and applications}.
+\href{https://arxiv.org/abs/2408.04613v2}{arXiv:2408.04613v2}, 2025.
+\bibitem[Karlin(1964)]{Karlin}
+S.~Karlin. \emph{Total positivity, absorption probabilities and applications}.
+\href{https://www.ams.org/tran/1964-111-01/S0002-9947-1964-0168010-2/S0002-9947-1964-0168010-2.pdf}{Trans. Amer. Math. Soc. 111}, 33--107, 1964.
 \bibitem[Durrett(2019)]{Dur}
 R.~Durrett. \emph{Probability: Theory and Examples}.
 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Version 5}, 11 January 2019.

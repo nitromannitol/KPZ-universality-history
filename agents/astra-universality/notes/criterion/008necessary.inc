@@ -68,7 +68,7 @@ paying $u^5\PP(r>\sqrt u)=o(1)$ for the remainder.
 \end{proof}
 
 For a common vertex payment \eqref{necessaryZ} falls short of
-(T). The upper-tail example $u^{-5}/\log u$ for $u\ge e$, with
+(E). The upper-tail example $u^{-5}/\log u$ for $u\ge e$, with
 remaining mass at zero, passes \eqref{necessaryZ} by the proof
 of Proposition~\ref{prop:escape} using a union bound in place of
 the moment estimate. Its fifth moment diverges. The exclusion

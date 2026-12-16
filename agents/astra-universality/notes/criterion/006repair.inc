@@ -13,7 +13,7 @@ mean loss}. For sums we use the same bounded-cost connections at the final end.
 \begin{theorem}\label{thm:allpairs}
 At $0<v<1$ take any law on real pairs in generating coordinates,
 i.i.d.\ across sites. If both upper endpoints $b_0,b_1$ are finite,
-then \textup{(N)}, \textup{(Q)} and \eqref{oneblock} agree without
+then \textup{(R)}, \textup{(Q)} and \eqref{oneblock} agree without
 any other hypothesis. For maxima the test uses only the joint law
 of the two top indicators. With $P_h(j)$ the probability of a
 path to $(j,h)$ making only steps attaining their respective
@@ -31,7 +31,7 @@ and no fixed-unit landscape limit is possible. If either upper
 endpoint is infinite, all three tests pass provided that the
 original score is below a fixed linear bound with probability
 tending to one. In particular the reductions apply under
-\textup{(T)} with no restriction on the pair law.
+\textup{(E)} with no restriction on the pair law.
 \end{theorem}
 
 \begin{lemma}[Bounded-cost connections]\label{lem:cones}
@@ -111,7 +111,7 @@ times $j$. This proves uniformity.
 
 \begin{proof}[Proof of Theorem~\ref{thm:allpairs}]
 \step{Linear upper bounds}
-Work at departures. Under (T), $V=\max(0,\eta_0,\eta_1)$ has
+Work at departures. Under (E), $V=\max(0,\eta_0,\eta_1)$ has
 finite fifth moment by Theorem~\ref{thm:windowtest}. In step-count
 coordinates extend paths with these nonnegative payments up to
 $(n,n)$. By \citet[Propositions 2.1 and 2.2]{Martin}, their

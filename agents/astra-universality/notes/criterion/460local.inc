@@ -17,7 +17,7 @@ vertices. Set $C=0$ in the absence of attachments.
 
 No independence of the changes and the original rewards is
 assumed. Take $r=2l+3$ where all data at a station read cells
-at distance at most $l$, including cells of incident edges. Then (N) and (Q) are unchanged, and (F) for the new rule is
+at distance at most $l$, including cells of incident edges. Then (R) and (Q) are unchanged, and (F) for the new rule is
 equivalent to
 \[
        \text{\rm (F) for $G$}\quad\text{and}\quad
@@ -36,7 +36,7 @@ unprofitable visits to attachments give, at distinct stations,
     G'(x,y)=G(x,y)+\chi(y)-\chi(x)-C(x)-C(y).
 \]
 The corrections are fixed under refilling with sufficiently
-large collars, proving the assertion on (N). For (Q) they
+large collars, proving the assertion on (R). For (Q) they
 are $O_{\PP}(1)$ at a fixed pair under either law, being finite
 local functions. If auxiliary randomness was added one may keep
 its conditional law given the original inputs. Conversely a
@@ -172,7 +172,7 @@ which fails. No test on the raw upper tails or on a cheapest
 incident edge explains all three outcomes.
 
 \begin{corollary}\label{cor:windowchanges}
-In Theorem~\ref{thm:nested} the same equivalences hold with (T)
+In Theorem~\ref{thm:nested} the same equivalences hold with (E)
 in place of (F) and the first limit in \eqref{windowtest} in
 place of \eqref{necessaryZ}.
 \end{corollary}

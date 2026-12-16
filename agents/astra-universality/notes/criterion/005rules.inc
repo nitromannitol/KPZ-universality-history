@@ -37,17 +37,17 @@ $(T,T-X)\law(I,J)$ and $w=\Var I/\Var X$.
 
 
 \begin{corollary}[Elementary applications]\label{cor:elementary}
-In each elementary example, subject to \textup{(N)}, the field
-limit on page one is equivalent to \textup{(T)}. For reversible
+In each elementary example, subject to \textup{(R)}, the field
+limit on page one is equivalent to \textup{(E)}. For reversible
 edges take independent costs, the plane convention and request
-all directions in (N). The limit then holds in all directions.
+all directions in (R). The limit then holds in all directions.
 Otherwise one interior velocity suffices. In all cases of
 convergence here $b=f(v),c=f'(v)$ and $0<-f''(v)<\infty$.
 \end{corollary}
 
-The finite tests of the next pages check (N) and (T) in these
+The finite tests of the next pages check (R) and (E) in these
 examples. The proof of Corollary~\ref{cor:elementary} follows them.
-In the common reward case without the upper envelope, (T)
+In the common reward case without the upper envelope, (E)
 together with $0<-f''(v)<\infty$ is exact away from saturation.
 The twelve solvable pairs, including beta, are in
 Section~\ref{sec:twelve}. For local terms which telescope,

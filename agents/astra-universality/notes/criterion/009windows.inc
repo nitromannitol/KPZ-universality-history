@@ -1,5 +1,5 @@
 
-\section*{The tail experiment on page one}
+\section*{The tail experiment for local paths}
 
 There is a reason for dividing by the area of the test square.
 A single obstacle may surround many stations. The field must
@@ -21,7 +21,7 @@ $c^{-1}=\sum_{k\ge1}k^{-4}$, we use
 \[
           W=h\ind_{\{M_i>h\}}\big(2\ind_{\{U_{4r}>h\}}-1\big).
 \]
-The law in these events is at fixed $i$. Test (T) is exactly
+The law in these events is at fixed $i$. Test (E) is exactly
 \begin{equation}\label{windowtest}
  \frac{h^5}{r^2}\PP(M_i>h)\longrightarrow0,\qquad
  \sum_{i\ge1}\frac{h^5}{r^2}\PP(M_i>h,\ U_{4r}>h)<\infty.
@@ -43,7 +43,7 @@ The first limit in \eqref{windowtest} is necessary for continuous
 field tightness in the general setting of
 Theorem~\ref{th:localnecessary}. For all laws of
 Proposition~\ref{prop:escape}, including arbitrary directed real
-pairs, \textup{(T)} and \textup{(F)} are equivalent.
+pairs, \textup{(E)} and \textup{(F)} are equivalent.
 \end{theorem}
 
 \begin{proof}

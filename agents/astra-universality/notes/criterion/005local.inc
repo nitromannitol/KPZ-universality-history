@@ -26,11 +26,11 @@ case gives total stopped mass. Put
 \]
 Write $U_{4r_i}$ for the supremum of zero and the scores between
 distinct boundary points of the larger square, with the paths
-otherwise inside its open interior. The definition on page one gives
+otherwise inside its open interior. Independently choose $i$ with probability proportional to $r_i^{-2}$ and put
 \[
  W=h_i\ind_{\{M_i>h_i\}}\big(2\ind_{\{U_{4r_i}>h_i\}}-1\big).
 \]
-The scale draw is independent. The weak part of (T) is equivalent
+The weak part of (E) is equivalent
 to $h_i^5\PP(M_i>h_i)/r_i^2\to0$ by geometric summation.
 See \eqref{windowtest} for both parts.
 
@@ -156,9 +156,9 @@ of \eqref{twin}. Under the necessary weak test,
        \sqrt{\PP(M_i>h_i)\E p_i^2}
  \le C r_i^{-1}h_i^{-\delta/2}.
 \]
-The sum is finite, giving (T). One may use the weaker requirement
+The sum is finite, giving (E). One may use the weaker requirement
 $\sum_i h_i^{5/2}r_i^{-1}\|p_i\|_2<\infty$.
 For a paid common vertex without \eqref{twin}, the necessity of
 the two tails in \eqref{pairtail} is \citet[Theorem 51.1]{M},
-and their equivalence to (T) is proved below.
+and their equivalence to (E) is proved below.
 \end{proof}

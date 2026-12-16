@@ -39,7 +39,7 @@ almost surely. For $j,k>0$, begin scanning horizontal edges at
 \end{equation*}
 The first position in the maximum is reached from below. The second
 is reached by paying at most one more unit. No path can pay on an
-edge strictly beyond that second position with budget $k$ and no
+edge ending beyond that second position with budget $k$ and no
 later entry from below is possible beyond the first. Thus $X(j,k)$
 is $a$ plus the run of free edges there, stopping at the next cost
 one. Omit missing terms on the axes and start at zero at the origin.
@@ -119,7 +119,7 @@ independent fair bits admits two finite-range descriptions.
 A common bounded-density change on one bit gives a linear
 improvement in one description and cannot do so in the other.
 In both descriptions the field has the locally uniform limit of
-page one and passes \textup{(T)}.
+page one and passes \textup{(E)}.
 \end{proposition}
 
 \begin{proof}
@@ -134,7 +134,7 @@ independent fair bits as well. In each consecutive run of $k$
 edges of the column, prescribing the $k$ equality indicators
 leaves two choices among $2^{k+1}$ bit strings, and separated
 runs use disjoint inputs. All free and through trials have scores
-of absolute value at most $16r$ at radius $4r$, so (T) holds.
+of absolute value at most $16r$ at radius $4r$, so (E) holds.
 
 Under a common new bias $a\in[0,1]$, compare the score of a fixed
 pair one column at a time. Freeze all other columns. Each path
@@ -186,7 +186,7 @@ large integer spacings.
 Then there exists $\delta>0$ such that, with probability tending
 to one, resampling just the cells with time in $[n/3,2n/3]$
 has positive conditional probability of increasing $G(z_0,z_n)$ by
-at least $\delta n$. In particular \textup{(N)} holds.
+at least $\delta n$. In particular \textup{(R)} holds.
 \end{theorem}
 
 For an exact superadditive score reading at most a bounded time
@@ -200,7 +200,9 @@ can take a restricted score if the first condition is proved.
 \begin{proof}
 \step{Conditioning near the ends of a segment}
 For large $h$ put
-$d_h=1+\max_{1\leq u\leq 64h}\lceil r(u)\rceil=o(h)$,
+\begin{equation*}
+       d_h=1+\max_{1\leq u\leq 64h}\lceil r(u)\rceil=o(h)\,,
+\end{equation*}
 setting $r$ equal to zero below its range of definition.
 Write $I_t$ for the entire set of cells with integer time
 within $d_h$ of $t$. Consider a segment from $p$ to $q$

@@ -52,10 +52,10 @@
 \DeclareMathOperator{\Lip}{Lip}
 \DeclareMathOperator*{\argmax}{arg\,max}
 \newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\ }
-\newcommand{\proved}{\textsc{Proved.}\ }
+\newcommand{\proved}{{\normalfont\scshape Proved.}\ }
 \setcounter{tocdepth}{1}
 \allowdisplaybreaks[1]
-\newcommand{\conditional}{\textsc{Conditional.}\ }
+\newcommand{\conditional}{{\normalfont\scshape Conditional.}\ }
 \newcommand{\A}{\mathcal A}
 \newcommand{\B}{\mathcal B}
 \newcommand{\C}{\mathcal C}

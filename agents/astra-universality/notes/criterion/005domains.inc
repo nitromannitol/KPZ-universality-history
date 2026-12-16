@@ -1,16 +1,22 @@
 \section*{What the proof needs from the scores}\label{sec:needs}
 
-Here are the restrictions on the proof in terms of $G$ alone. In
-particular, we do not build a choice of graph or a dependence
-inequality into (S). Section~\ref{sec:guide} gives the examples.
-There are two distinct problems. Rare bad endpoints can destroy
-continuity even if every single long score is well behaved. Far
-from those endpoints one must still explain the powers and the
-law of the fluctuations.
+We now give a field implication which also applies outside the
+product setting. Use a translation-invariant family of planar
+paths closed under concatenation and exchange of tails at
+crossings, with additive scores depending on i.i.d.\ cells within
+fixed range of the trace. Use the aggregation of page one with
+Markov reference weights in the integral case. Exchanges preserve
+the combined score and reference weight. A comparison of fields at
+cuts will suffice even when disjoint time intervals use common inputs.
+
+For paths we use two tests, refilling the interior (R) and the
+tail test (E) at exits from squares. Their exact definitions are
+below. In the forward applications they agree with (N) and (T).
+The distinction allows for paths which return to a level.
 
 \begin{theorem}[Passage from ordinary stations to all stations]\label{thm:field}
-Use \textup{(S,I)} and the local cut comparison \eqref{localcut}.
-Then the weak part of \textup{(T)}, $u^5\PP(|W|>u)\to0$, is necessary
+Assume the local cut comparison \eqref{localcut}.
+Then the weak part of \textup{(E)}, $u^5\PP(|W|>u)\to0$, is necessary
 for tightness with continuous limits. Under this weak test, for
 any affine centering, the modulus of continuity need only be
 proved on pairs of ordinary stations. One may drop all other
@@ -19,7 +25,7 @@ tending to one.
 
 \smallskip
 \noindent\emph{Sufficiency.}
-At a velocity passing \textup{(N)}, assume \textup{(T)}. The
+At a velocity passing \textup{(R)}, assume \textup{(E)}. The
 landscape limit follows from the following estimates.
 \begin{enumerate}
 \item On ordinary pairs, the centered scores have a tight modulus
@@ -45,11 +51,11 @@ reward this restriction is unnecessary by \citet[Theorem 51.1]{M}.
 
 \noindent
 \textsc{What remains.}
-The use of (N) is in proving the estimates. Once given those
-estimates, the implication no longer needs (N). In particular
+The use of (R) is in proving the estimates. Once given those
+estimates, the implication no longer needs (R). In particular
 we have no general deduction of a positive response from
 a possible improvement in the interior.
-Theorem~\ref{thm:refill} proves necessity of (N) under a cut assumption. The two-copy bound is an extra restriction
+Theorem~\ref{thm:refill} proves necessity of (R) under a cut assumption. The two-copy bound is an extra restriction
 on gains for the converse. It has no part in sufficiency.
 We do not know a general proof of fifth-moment necessity on
 the favorable side.
@@ -57,10 +63,9 @@ the favorable side.
 \smallskip
 \noindent
 \textsc{Origin of the tests.}
-The two notes \texttt{CRITERION-neon.md} and
-\texttt{CRITERION-astra.md} in \texttt{criterion-search}
+The Neon and Astra adviser notes in \texttt{criterion-search}
 (15 December, 18:41 Eastern time) proposed the path axiom,
-the change of law in probability and the clipped form of (T).
+the change of law in probability and the clipped form of (E).
 The fixed-box variables proposed there fail even with
 nonpositive scores, as shown in Section~\ref{sec:barriers}.
 \clearpage

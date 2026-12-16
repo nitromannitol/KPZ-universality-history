@@ -1,7 +1,7 @@
 
 \section*{Two local passage experiments}\label{sec:experiments}
 
-\step{A finite test of (N)}
+\step{A finite test of (R)}
 For comparison, the \textbf{one-cell test} (Q) asks whether
 there is a $Q\ll P$ with bounded density such that in independent
 media with all cells sampled from $Q$ and $P$, respectively,
@@ -9,7 +9,7 @@ media with all cells sampled from $Q$ and $P$, respectively,
    \PP\{G^Q(0,z_n)>G^P(0,z_n)+\epsilon n\}\longrightarrow1
                              \quad\text{for some }\epsilon>0\,.
 \end{equation*}
-Proposition~\ref{prop:bits} explains why we use (N) on page one.
+Proposition~\ref{prop:bits} explains why (Q) depends on the choice of input cells.
 
 Use generating coordinates, constructed below. Each cell supplies
 the rewards of one local update. On an edge model the cells may
@@ -47,16 +47,16 @@ itself to be an upper plane in \eqref{onelimit} can spoil the
 test away from a saturated cone.
 
 \begin{proposition}\label{prop:oneblock}
-For the elementary rules above under (T), test \eqref{oneblock}
-is equivalent to (N) and (Q) in the range of directions requested.
+For the elementary rules above under (E), test \eqref{oneblock}
+is equivalent to (R) and (Q) in the range of directions requested.
 For reversible edges one can test just the diagonal in either
 formulation. The statement about reversible edges also holds
-without (T) in the plane. For directed pairs with an absolute
+without (E) in the plane. For directed pairs with an absolute
 exponential moment this equivalence needs no association or
 balance. For a common reward it needs no sixth-power bound.
 \end{proposition}
 
-Here are details of the interior refilling test (N).
+Here are details of the interior refilling test (R).
 Use a fixed bounded
 neighborhood of radius $l$ in maximum norm in generating coordinates
 around each end. Keep all cell inputs there, including cells incident
@@ -69,7 +69,7 @@ original score conditional on these inputs. The condition is
 Test at displacement $nd$ rounded to the lattice. Require a feasible
 original connection in this event. Changing the norm or making bounded
 adjustments to the neighborhoods makes no difference by inclusion.
-In (N) only the conditional supremum and the ordinary experiment enter,
+In (R) only the conditional supremum and the ordinary experiment enter,
 both determined by the input law. No limiting shape need be given.
 
 \begin{proof}
@@ -147,7 +147,7 @@ away from both ends. These statements hold for either aggregation.
 Theorem~\ref{faces} proves the assertion for the pair law.
 
 For a common reward subtract the two linear bonuses. The unbounded
-upper case is already covered. Under (T) the negative part has
+upper case is already covered. Under (E) the negative part has
 finite second moment by the escape test below. When the upper
 endpoint $b_*$ is finite, the proof of \eqref{mgflayer} uses
 just this second moment. For maxima, the first-order limit in the
@@ -203,7 +203,7 @@ $a$. For a change of law simply condition the cost of every edge
 in the cell to lie below $a+\delta$ for any fixed $\delta>0$,
 then use the same shortest path. The deterministic bound in
 the other direction holds for every $Q\ll P$. The characterization
-of (Q) and (N) now follows from
+of (Q) and (R) now follows from
 Theorem~\ref{allfpp} and its proof.
 
 For a useful law, for some $c,C>0$,
