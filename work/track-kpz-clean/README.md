@@ -1,28 +1,37 @@
-# A shorter proof of planar KPZ universality
+# The directed landscape for planar last passage
 
-The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/sections/sec01.tex#L91-L127) with its normalization, directional quantifiers, strict variance inequality and four-parameter convergence. The [status and sources](STATUS.md) distinguish proofs of reductions from assumptions on the underlying random models.
+**[Read the 58-page LPP proof](manuscript/general/lpp.pdf)** · [Standalone LaTeX](manuscript/general/lpp.tex) · [Hypotheses and reading guide](synthesis/general.md)
 
-## A common argument for five models
+Theorem 1.1 on page 1 starts with i.i.d. vertex weights. It gives convergence of the full field of passage times to the directed landscape, locally uniformly for positive time differences. It also gives strict curvature, directional Busemann limits and GUE Tracy–Widom fluctuations. The proof derives the Brownian limit of the stationary increments and includes identification of the limiting field. It uses standard analysis and probability. It requires no theorem from DOV, DV or DZ.
 
-**[Read the 23-page proof](manuscript/common/growth.pdf)** · [Standalone LaTeX](manuscript/common/growth.tex) · [Hypotheses and connection with LPP](synthesis/common.md)
+The theorem covers every nonconstant bounded law, including Bernoulli, at each fixed interior speed where the shape is strictly below the upper endpoint. The two tail inequalities in (1.2) also cover Gaussian and perturbed exponential weights. Section 19 explains why the restriction on directions is necessary. The optimal tail hypotheses remain open.
 
-The paper gives a common conditional proof for lattice last passage, directed polymers, planar first passage, Poisson forcing of Burgers and Brownian last passage. It starts with stationary heights at nearby slopes, a quadratic expansion at one slope, spatial moment estimates and a Brownian limit for a single row. It derives estimates for time fluctuations and paths, then identifies the limiting field. The Brownian example is included. For lattice LPP the general draft below supplies the inputs through Section 13. The other models still require their own verification of the hypotheses.
+The [original theorem](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/sections/sec01.tex#L91-L127) has more restrictive hypotheses. For a shorter version with additional assumptions on the weights, see the [52-page proof](manuscript/round-06/lpp.pdf).
 
-**[Read the 27-page version with weaker moment assumptions](manuscript/tails/growth.pdf)** · [Standalone LaTeX](manuscript/tails/growth.tex) · [The new estimates and the tail question](synthesis/tails.md)
+All the papers here are AI-generated, unrefereed drafts. The [working record](STATUS.md) describes their sources and checks.
 
-The shorter paper assumes a spatial moment of order above $15/2$. The longer paper needs only an order above three together with the necessary tail test on individual weights or edges. The stationary hypotheses remain part of both theorems. Both proofs include a comparison with arbitrary stationary solutions for the Brownian example.
+## What carries over to the other models?
 
-These are AI-generated, unrefereed research drafts. Each proof can be read separately.
+[The common proof, 23 pages](manuscript/common/growth.pdf) · [Standalone LaTeX](manuscript/common/growth.tex) · [Hypotheses and connection with LPP](synthesis/common.md)
 
-## General vertex weights
+**Conditional theorem.** For vertex LPP, directed polymers, planar first passage, Poisson forcing of Burgers and Brownian last passage, assume the following properties of stationary heights.
 
-**[Read the 58-page proof for general weights](manuscript/general/lpp.pdf)** · [Standalone LaTeX](manuscript/general/lpp.tex) · [Statement, hypotheses and reading guide](synthesis/general.md)
+1. The heights exist and satisfy the growth rule for slopes near the chosen slope.
+2. Their mean growth rate has a quadratic expansion with strictly positive quadratic coefficient at the chosen slope.
+3. Centered increments along a row satisfy uniform moment bounds of order $\rho>15/2$ on the square-root scale, with the local oscillation bound in (1.3).
+4. At the chosen slope the centered row converges under diffusive scaling to a Brownian motion of positive variance rate.
 
-The proposed Theorem 1.1 covers every nonconstant bounded law, including Bernoulli weights, at each fixed interior speed where the shape is strictly below the upper endpoint. It also covers unbounded laws under the two tail inequalities on page 1, including the Gaussian and perturbed exponential examples. The proof allows ties and includes identification of the directed landscape. Section 19 explains which powers and hypotheses are known to be necessary within this argument.
+Theorem 1.1 on page 2 gives the directed landscape limit, $N^{1/3}$ fluctuations with the GUE Tracy–Widom one-point law, and $N^{2/3}$ wandering. It also gives joint convergence with the stationary evolution. The proof compares scores in disjoint strips to bound fluctuations in time by differences in space. Varying the stationary slope controls the probability of leaving a strip.
 
-This is an AI-generated, unrefereed research draft. The proof for general weights builds on the six rounds below. For a shorter argument with more restrictive distributional hypotheses, use the 52-page paper.
+The [LPP proof](manuscript/general/lpp.pdf) derives the hypotheses through Section 13. The common paper verifies them for Brownian last passage. Their verification for directed polymers, planar first passage and Poisson forcing is separate work.
 
-## Round 6
+[The 27-page proof with weaker moment assumptions](manuscript/tails/growth.pdf) · [Standalone LaTeX](manuscript/tails/growth.tex) · [The estimates and the tail question](synthesis/tails.md)
+
+This version uses $\rho>3$ together with the necessary tail test on individual weights or edges. The remaining hypotheses are the same.
+
+## The six rounds of the LPP proof
+
+### Round 6
 
 **[Read the 52-page LPP draft](manuscript/round-06/lpp.pdf)** · [Standalone LaTeX source](manuscript/round-06/lpp.tex) · [Guide to the proof and hypotheses](synthesis/06-assembly.md)
 
@@ -32,7 +41,7 @@ Section 18 distinguishes the sharp powers from the question of optimal assumptio
 
 This is an AI-generated, unrefereed working draft. The paper is a proposed proof and has not received human mathematical verification. The earlier rounds below record intermediate arguments and alternatives.
 
-## Round 5
+### Round 5
 
 [Read the combined 68-page draft](manuscript/round-05/candidate.pdf) · [Download the LaTeX](manuscript/round-05/candidate.tex) · [Read the guide to the hypotheses](synthesis/05-assembly.md)
 
@@ -42,19 +51,19 @@ The separate [53-page supplement on the hypotheses](manuscript/round-05/hypothes
 
 This is a working paper for discussion. Some local references still use the numbering of the longer manuscript, with the correspondence on pp. 50–51. The arguments have not received independent mathematical verification.
 
-## Round 4
+### Round 4
 
 [From a stationary profile to the directed landscape](manuscript/round-04/candidate.pdf) · [LaTeX](manuscript/round-04/candidate.tex) · [How to join the two arguments](synthesis/04-assembly.md)
 
 The new 18-page section starts from three lattice estimates and gives a direct comparison with Brownian last passage, the finite GUE identity, the joint law and the [sharpness statements](synthesis/04-sharpness.md). It replaces the identification in the 58-page paper, which still supplies the earlier lattice arguments. The guide includes a shorter alternative using two reference theorems.
 
-## Round 3
+### Round 3
 
 [Read the 58-page PDF](manuscript/round-03/candidate.pdf) · [LaTeX](manuscript/round-03/candidate.tex) · [Outline and dependencies](synthesis/03-assembly.md)
 
 The third version brings the LPP arguments into one working paper. Its main additions are a common integration identity, a proof of positive scores from one long trial and a simpler comparison between the two terminal choices. The proof of identification uses three external results. Some cross-references still point to the numbering of the source paper.
 
-## Round 2
+### Round 2
 
 Start with [the argument in time layers](synthesis/02-assembly.md). It supersedes the first version where specified there.
 
@@ -65,7 +74,7 @@ Start with [the argument in time layers](synthesis/02-assembly.md). It supersede
 
 The final curvature and identification arguments are those from round 1 with the new inputs. The largest retained parts of the LPP proof are the two translation arguments, the repeated estimates on spatial scales and the construction that forces a meeting inside a box.
 
-## Round 1
+### Round 1
 
 Start with [the assembled argument](synthesis/01-assembly.md). It gives a conditional proof by replacement of specified parts of the released text. Four notes supply the replacements in proof order.
 

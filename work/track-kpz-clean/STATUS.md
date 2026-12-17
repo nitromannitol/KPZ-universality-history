@@ -1,6 +1,6 @@
 # Working record
 
-This track contains AI-generated mathematical drafts. None is marked REFEREED. Each occurrence of proved under hypotheses means a derivation in this draft. The applications to the named random models remain conditional on all the indicated inputs and on the correctness of the arguments. The release and history texts are working sources. No claim of human verification or of a new Lean verification is made.
+This track contains AI-generated mathematical drafts. None is marked REFEREED. Each occurrence of proved under hypotheses means a derivation in this draft. The 58-page LPP paper gives a proof from the weight and direction hypotheses in its Theorem 1.1. The common theorem in the separate 23- and 27-page papers assumes properties of stationary heights. The distinction concerns the hypotheses of the theorems. All the drafts still require independent mathematical verification. The release and history texts are working sources. No claim of human verification or of a new Lean verification is made.
 
 - The source for the LPP theorem is [KPZ-universality at da25e8f](https://github.com/nitromannitol/KPZ-universality/tree/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp).
 - The sources for alternative proofs are [KPZ-universality-history at fbcb42f](https://github.com/nitromannitol/KPZ-universality-history/tree/fbcb42f661cd549cc745d9839349a4045c7695a6), in particular [the short unified text](../../unified/kpz-unified-short.tex) and [the comparison papers](../../agents/astra-universality/results).
@@ -83,7 +83,7 @@ The coordinator combined the [58-page paper](manuscript/general/lpp.pdf) using t
 
 ## From stationary increments to the directed landscape
 
-The [22-page paper](manuscript/common/growth.pdf) is a common proof conditional on (1.2)–(1.4) and the stationary growth assumptions of Section 1. It includes the Brownian example. The [guide](synthesis/common.md) spells out the independent inputs supplied for lattice LPP by the 58-page draft. It also lists the three applications still requiring proofs of the assumptions. The coordinator supplied the comparison of two strips, the deduction of compactness from crossing and the passage from a single Brownian slope to all slopes without assuming independence of the limiting initial row. The proof of identification adapts the one in round six.
+The [initial 22-page paper](https://github.com/nitromannitol/KPZ-universality-history/blob/ab1635100d679bcaeeb0c9f300384d88932a2895/work/track-kpz-clean/manuscript/common/growth.pdf) is a common proof conditional on (1.2)–(1.4) and the stationary growth assumptions of Section 1. It includes the Brownian example. The [guide](synthesis/common.md) spells out the independent inputs supplied for lattice LPP by the 58-page draft. It also lists the three applications still requiring proofs of the assumptions. The coordinator supplied the comparison of two strips, the deduction of compactness from crossing and the passage from a single Brownian slope to all slopes without assuming independence of the limiting initial row. The proof of identification adapts the one in round six.
 
 The standalone LaTeX source compiled without unresolved references or box warnings. All 22 pages were rendered and inspected. These are layout and file checks. The mathematical argument is unrefereed.
 
