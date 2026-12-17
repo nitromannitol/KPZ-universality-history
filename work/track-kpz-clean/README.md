@@ -2,6 +2,16 @@
 
 The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/sections/sec01.tex#L91-L127) with its normalization, directional quantifiers, strict variance inequality and four-parameter convergence. The [status and sources](STATUS.md) distinguish proofs of reductions from assumptions on the underlying random models.
 
+## Round 6
+
+**[Read the 52-page LPP draft](manuscript/round-06/lpp.pdf)** · [Standalone LaTeX source](manuscript/round-06/lpp.tex) · [Guide to the proof and hypotheses](synthesis/06-assembly.md)
+
+Page 1 states the proposed theorem and its corollary. They cover uniform weights, Gaussian weights and exponential weights with arbitrary independent bounded perturbations. The conclusion includes convergence of the full field to the directed landscape, the GUE Tracy–Widom limit, local regularity and strict curvature of the shape, and directional Busemann limits. The two appendices treat negative weights and mixtures. The proof includes the identification step, with no specialized theorem from DOV, DV or DZ assumed. It uses standard analysis and probability, including Brownian motion and Itô calculus.
+
+Section 18 distinguishes the sharp powers from the question of optimal assumptions. The proof of necessity of a vanishing fifth tail concerns convergence of the field. Sufficiency at all nonsaturated directions remains open in this argument.
+
+This is an AI-generated, unrefereed working draft. The paper is a proposed proof and has not received human mathematical verification. The earlier rounds below record intermediate arguments and alternatives. Use the round-six paper for the current proof.
+
 ## Round 5
 
 [Read the combined 68-page draft](manuscript/round-05/candidate.pdf) · [Download the LaTeX](manuscript/round-05/candidate.tex) · [Read the guide to the hypotheses](synthesis/05-assembly.md)
