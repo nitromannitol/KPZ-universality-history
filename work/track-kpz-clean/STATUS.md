@@ -29,3 +29,14 @@ The optional redraw estimates at finer scales and the alternative proof using on
 The coordinator supplied the exact last-coordinate formula and its quantitative Brownian comparison, including the lattice and continuum applications. The three authors exchanged their arguments and checked them against that formula. In the synthesis the lower bound uses the exterior interval at the same levels as the upper comparison. A single arrival in the bounded part of a density suffices. The last pair of independent differences in the suffix gives the density bound by convolution. Gaussian smoothing in consecutive differences controls the endpoint estimate, including a moving suffix of observations.
 
 The result is conditional on the stated manuscript inputs. In particular the exterior regularity and central meeting tests remain imported. The possible change of density hypothesis is recorded separately and is outside the theorem. [The arithmetic check](verification/check_endpoint.py) tests (E4) in 420 finite cases by isolating the translation discrepancy in a periodically shifted row. It verifies algebra in those cases only.
+## Round 3
+
+| Assignment | Independent start | Independent close | Elapsed |
+| --- | --- | --- | --- |
+| A, translation and age | 20:22:35 | 20:33:22 | 10m47s |
+| B, comparison in the first part of a box | 20:22:42 | 20:33:23 | 10m41s |
+| C, frequency of tests | 20:22:52 | 20:33:22 | 10m30s |
+
+The coordinator supplied the proof of positive scores by clipping each slab at zero, the two-trial inequality for the mean loss and the derivations of insertion, path counting, high intervals and the observations used in the comparison. The independent authors compared all three drafts and the high-score proof. They checked the use of arbitrary fillings, the dependence on the width of a box and the order of the tests on fresh layers. The version for a fixed number of time intervals now uses only the mean of the long path by Jensen's inequality.
+
+The reading copy has 58 letter pages in 11-point type with one-inch margins. It is a working assembly with local numbering and references to the release. The three external identification inputs remain explicit. Its compilation, page inspection and source checks are separate from the mathematical review. No relaxation of Condition B is claimed.

@@ -2,6 +2,12 @@
 
 The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/sections/sec01.tex#L91-L127) with its normalization, directional quantifiers, strict variance inequality and four-parameter convergence. The [status and sources](STATUS.md) distinguish proofs of reductions from assumptions on the underlying random models.
 
+## Round 3
+
+[Read the 58-page PDF](manuscript/round-03/candidate.pdf) · [LaTeX](manuscript/round-03/candidate.tex) · [Outline and dependencies](synthesis/03-assembly.md)
+
+The third version brings the LPP arguments into one working paper. Its main additions are a common integration identity, a proof of positive scores from one long trial and a simpler comparison between the two terminal choices. The proof of identification uses three external results. Some cross-references still point to the numbering of the source paper.
+
 ## Round 2
 
 Start with [the argument in time layers](synthesis/02-assembly.md). It supersedes the first version where specified there.
