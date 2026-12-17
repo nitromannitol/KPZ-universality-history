@@ -2,6 +2,14 @@
 
 The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/sections/sec01.tex#L91-L127) with its normalization, directional quantifiers, strict variance inequality and four-parameter convergence. The [status and sources](STATUS.md) distinguish proofs of reductions from assumptions on the underlying random models.
 
+## General vertex weights
+
+**[Read the 58-page proof for general weights](manuscript/general/lpp.pdf)** · [Standalone LaTeX](manuscript/general/lpp.tex) · [Statement, hypotheses and reading guide](synthesis/general.md)
+
+The proposed Theorem 1.1 covers every nonconstant bounded law, including Bernoulli weights, at each fixed interior speed where the shape is strictly below the upper endpoint. It also covers unbounded laws under the two tail inequalities on page 1, including the Gaussian and perturbed exponential examples. The proof allows ties and includes identification of the directed landscape. Section 19 explains which powers and hypotheses are known to be necessary within this argument.
+
+This is an AI-generated, unrefereed research draft. The proof for general weights builds on the six rounds below. For a shorter argument with more restrictive distributional hypotheses, use the 52-page paper.
+
 ## Round 6
 
 **[Read the 52-page LPP draft](manuscript/round-06/lpp.pdf)** · [Standalone LaTeX source](manuscript/round-06/lpp.tex) · [Guide to the proof and hypotheses](synthesis/06-assembly.md)
@@ -10,7 +18,7 @@ Page 1 states the proposed theorem and its corollary. They cover uniform weights
 
 Section 18 distinguishes the sharp powers from the question of optimal assumptions. The proof of necessity of a vanishing fifth tail concerns convergence of the field. Sufficiency at all nonsaturated directions remains open in this argument.
 
-This is an AI-generated, unrefereed working draft. The paper is a proposed proof and has not received human mathematical verification. The earlier rounds below record intermediate arguments and alternatives. Use the round-six paper for the current proof.
+This is an AI-generated, unrefereed working draft. The paper is a proposed proof and has not received human mathematical verification. The earlier rounds below record intermediate arguments and alternatives.
 
 ## Round 5
 
