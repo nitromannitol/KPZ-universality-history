@@ -2,6 +2,12 @@
 
 The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/sections/sec01.tex#L91-L127) with its normalization, directional quantifiers, strict variance inequality and four-parameter convergence. The [status and sources](STATUS.md) distinguish proofs of reductions from assumptions on the underlying random models.
 
+## Round 4
+
+[From a stationary profile to the directed landscape](manuscript/round-04/candidate.pdf) · [LaTeX](manuscript/round-04/candidate.tex) · [How to join the two arguments](synthesis/04-assembly.md)
+
+The new 18-page section starts from three lattice estimates and gives a direct comparison with Brownian last passage, the finite GUE identity, the joint law and the [sharpness statements](synthesis/04-sharpness.md). It replaces the identification in the 58-page paper, which still supplies the earlier lattice arguments. The guide includes a shorter alternative using two reference theorems.
+
 ## Round 3
 
 [Read the 58-page PDF](manuscript/round-03/candidate.pdf) · [LaTeX](manuscript/round-03/candidate.tex) · [Outline and dependencies](synthesis/03-assembly.md)

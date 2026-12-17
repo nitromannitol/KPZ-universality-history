@@ -1,0 +1,74 @@
+# An intrinsic reference from Brownian last passage
+
+On independent two-sided standard Brownian motions $b_j$, let $L_m(u,v)$ be the supremum of the sum of increments on rows $1,\ldots,m$ over subdivisions $u=x_0\leq\cdots\leq x_m=v$. Use the corresponding intervening rows for intervals with a different first row. At time $s$ take boundary $\lfloor ns\rfloor$, at which position $x$ has coordinate $\lfloor ns\rfloor+2n^{2/3}x$ on the horizontal axis. For two boundaries at times $s<t$ write $m=\lfloor nt\rfloor-\lfloor ns\rfloor$ and define
+$$
+ Q_n(s,x;t,y)=n^{-1/3}\{L_m(u,v)-2m-2n^{2/3}(y-x)\},
+ \qquad X=v-u=m+2n^{2/3}(y-x).
+ \tag{BL1}
+$$
+Each row belongs to just one of two adjacent intervals.
+
+**Proposition, proved under elementary Brownian facts.** At all rational times $s<t$ these random kernels are jointly tight in uniform convergence on compact spatial rectangles, disregarding finitely many $n$ on each rectangle where some pairs are infeasible. Every simultaneous subsequential limit is stationary in space and time, invariant under reversing space and time together, and has independent increments and composition. It has the single-point estimate (CL1), separation in condition 4 of the transition comparison, and the stationary pair in [the joint-law argument](04-pair.md).
+
+Together with the intrinsic comparison, this identifies all limits with the limit of the lattice model at rational time cuts. In particular it proves universality relative to Brownian last passage without importing a theorem about the directed landscape. For agreement with the construction using Airy lines one may use [Dauvergne, Ortmann and Virág, Theorem 11.1](https://arxiv.org/pdf/1812.00309v7). The variance calculation below is the exit-position argument for stationary last passage, in the form used for positive temperature by [Seppäläinen and Valkó, Theorem 3.6 and §4](https://alea.math.cnrs.fr/articles/v7/07-20.pdf). We give the zero-temperature argument.
+
+## A stationary boundary
+
+**Horizontal and vertical increments, proved.** Start with $F_0(x)=b_0(x)+a x$, $a>0$, and set $F_j=T_{b_j}F_{j-1}$, using (QP1) at variance rate one. At any fixed $X$,
+$$
+ Z_a=F_m(X)=\sup_{u\leq X}\{b_0(u)+a u+L_m(u,X)\}
+ =b_0(X)+aX+\sum_{j=1}^m E_j,
+ \qquad E_j=F_j(X)-F_{j-1}(X).
+$$
+The $E_j$ are independent exponentials of rate $a$. Each is the maximum over the backwards half-line of a variance-two Brownian motion with drift $-a$. The exponential law follows by stopping the exponential martingale between two levels and sending the lower level to $-\infty$. In the reversible-walk proof of (QP1) the earlier increments of $2S-W$ are independent of the present state $S-W$, since the reversed steps have the same conditional law at each state. This passes to Brownian motion. The independent sum of the two input motions therefore gives independence of the earlier increments of $F_j$ and $E_j$. Induction proves that the earlier increments are independent of the whole list through row $j$ and the $E_j$ are mutually independent. No independence from $b_0(X)$ is required.
+
+**Variance, proved.** For $X>0$ denote the maximizing start by $U_a$. The maxima exist since the finitely many driving motions grow sublinearly. The leftmost and rightmost choices are the two derivatives in $a$ of $Z_a$, by compact localization for nearby slopes. The derivatives are bounded by difference quotients at $a/2$ and $3a/2$, which are integrable. Since $\mathbb E Z_a=aX+m/a$, the derivatives agree almost surely for each fixed slope and $\mathbb E U_a=X-m/a^2$. In particular $U_a$ is unique at fixed $m,X,a$.
+
+Shifting the drift of $b_0$ on $[0,X]$ by $w$ multiplies its density by $\exp(w b_0(X)-w^2X/2)$. Differentiate the mean of $Z_a$ at $w=0$. The derivative of the maximizing value is $(U_a)_+$, bounded by $X$. Thus $\operatorname{Cov}(Z_a,b_0(X))=\mathbb E(U_a)_+$. Using $\operatorname{Var}(Z_a-b_0(X))=m/a^2$ gives
+$$
+ \operatorname{Var}Z_a=m/a^2-X+2\mathbb E(U_a)_+
+ =X-m/a^2+2\mathbb E(U_a)_- .
+ \tag{BL2}
+$$
+
+At $X=m/a^2$ write $A=\mathbb E(U_a)_+=\mathbb E(U_a)_-$. Uniformly on compact positive slope intervals, $A\leq C m^{2/3}$. In fact if $0<r\leq X$ and $w=cr/m$ for a sufficiently small fixed $c>0$, then $U_a\geq r$ implies $Z_{a+w}-Z_a\geq wr$. The mean of this difference is $mw^2/(a^2(a+w))\leq wr/2$. Ordered maximizers give $(U_{a+w})_-\leq(U_a)_-$, hence (BL2) bounds both variances by $C(A+r)$. Chebyshev gives
+$$
+ \mathbb P(U_a\geq r)\leq C m^2(A+r)r^{-4}.
+$$
+Integrate from $R m^{2/3}$ to $X$, bounding the earlier integral by $R m^{2/3}$. The coefficient of $A$ is at most $C/R^3$, which can be absorbed. At a general $X$, the start relative to $X-m/a^2$ has the characteristic law by translation. These statements are uniform also under reversing the row order and the horizontal coordinate.
+
+## Compact spatial windows and fixed-pair tails
+
+**Compactness, proved.** Fix a duration in a compact subset of $(0,\infty)$. On a bounded spatial rectangle bracket all horizontal terminal increments by the stationary output increments with $a=1\pm D n^{-1/3}$. For large fixed $D$, with probability $1-O(1/D)$ the optimizer of the larger slope at the leftmost terminal starts to the right of every starting site, and the optimizer of the smaller slope at the rightmost terminal starts to their left. This follows from the center $X-m/a^2$ and the first moment bound just proved. Switching paths gives increasing differences and monotone extreme maximizing origins. Thus, for all $y<y'$ in the window, the increments of $Q_n$ in $y$ lie between the two centered stationary increments. For example, testing at $y'$ the starting point that wins for the larger slope at $y$ gives the upper bound on the point-to-point increment. The normalized bounds are Brownian increments of variance rate two with drifts $\pm2D$. Reverse the rows and space for the start variable. Taking $D$ large and then a small mesh gives tight oscillations and equicontinuity in probability.
+
+At $X=m$, (BL2) bounds $\|(Z_1-2m)/m^{1/3}\|_2$ uniformly. The optimizer has $|U_1|/m^{2/3}$ tight. On $|U_1|\leq Rm^{2/3}$ the difference between $Z_1$ and $L_m(0,m)$ is at most the oscillation of $b_0$ on that window plus the oscillation of $u\mapsto L_m(u,m)+u$, both tight in units $m^{1/3}$. This establishes tightness at one point, hence compact spatial tightness. Diagonal extraction gives joint convergence on all rational time intervals along a subsequence.
+
+**Exponential tails, proved.** By [the matrix calculation](04-gue.md) the ordered values of the Gaussian unitary ensemble have a density proportional to a Gaussian times the squared product of their positive differences. This is log-concave on the ordered region. Integrating over the intersection with either half-space on the top value gives a log-concave function of its threshold. Each tail of $(L_m(0,m)-2m)/m^{1/3}$ therefore has log-concave dependence on its threshold. Tightness supplies two fixed levels at which the lower tail is at most $1/4$ and at least $3/4$ respectively, uniformly in $m$. Extending the secants for the two logarithms gives uniform exponential tails. Brownian scaling thus gives for $X>0$ and $z\geq1$
+$$
+ \mathbb P\left(|L_m(0,X)-2\sqrt{mX}|
+       >z\,m^{1/3}\sqrt{X/m}\right)\leq Ce^{-cz}.
+ \tag{BL3}
+$$
+Expanding $2\sqrt{mX}$ in (BL1) gives (CL1) for every fixed pair, with uniform constants after the stated parabolic correction. The centered one-point law at a displaced endpoint agrees with its centered diagonal law in the limit.
+
+## Exit from a strip
+
+**Uniform exterior connections, proved.** Use duration one and horizontal center $z$ in (BL1), taking the time cuts at $-1,0,1,2$. Consider positions $u_j=j+2n^{2/3}z$, $0\leq j\leq n$. From row boundary $-n$ at $u_{-n}$ to every boundary $j$ at $u_j$, the unnormalized scores after subtracting $2(n+j)$ are bounded below simultaneously by $-C a n^{1/3}$ except with probability $Ce^{-ca}$ for $a\geq1$. Indeed take the whole first interval of $n$ rows, then decompose $[0,j]$ into dyadic integer intervals, at most one per length. On each candidate interval of length $l$ use (BL3) with $C(a+\log(2n/l))$, summing over at most $2n/l$ choices at that length. The sum of losses is at most $C'a n^{1/3}$ by the geometric series. Use reversal for all connections from $j$ to $2n$. In row $j$ put the strip boundary at $u_j-1/2$. The exterior connections to a crossing there use the diagonal scores to boundary $j-1$ and from boundary $j$, filling the two halves in row $j$. The sum of the two extra increments is $b_j(u_j)-b_j(u_{j-1})$. Its minimum over all $n$ rows exceeds $-a n^{1/3}$ except with probability $Cn\exp(-c a^2 n^{2/3})\leq C'e^{-c'a}$.
+
+**Confinement and separation, proved.** For an optimizer from spatial coordinate $x$, $|x|\leq r/2$, to zero, cut at the first crossing of a side of the moving strip of radius $r\geq1$. For an excursion to the right, the first row using horizontal increments to the right of its boundary passes exactly through the crossing $u_j-1/2$, with $z=r$. For the left side reverse row order and the horizontal coordinate, which preserves the half-unit convention with the reflected sign. The two exterior connections and splitting at the crossing imply
+$$
+ Q_n(0,x;1,0)-Ca\leq Q_n(0,x;2,z)+Q_n(-1,z;1,0)
+$$
+outside the exceptional event, since the linear centerings cancel. Thus for any fixed finite list of starts the limiting upper probability of an exit is at most the list size times $Ce^{-cr^2}$ by (CL1) and the uniform exterior estimate, using $a=c_0 r^2$ with small $c_0$. Indeed the parent costs at most $r^2/4$ in the parabolic term and the right term for the zero endpoint costs $r^2/2$. Under reversal the same two exterior costs just interchange. Bounded radii are covered by increasing $C$. For a continuum of starts take the extreme two and the leftmost and rightmost paths to the common terminal. Their order follows by sorting the two lists of subdivision points at every row boundary, which preserves the sum of scores. Compactness and closure under taking maxima and minima give the extreme paths. The same argument with extreme endpoints covers both endpoints in a fixed interval by translation and increasing the radius by an absolute constant. For other fixed rational intervals translate and use the number of rows in that interval in place of $n$, rescaling by the associated powers, which tend to the required duration factors.
+
+Retain row increments inside a strip and refresh all exterior increments independently. Increments in disjoint intervals on each row are independent. The section to the center from the inner half agrees before and after refresh unless one of the two arrays has an exit. Marginal tightness gives joint subsequential limits preserving independence for disjoint strips and the probability of equality by closedness. This gives localized sections. The separation assertion for two entire half-lines follows by applying this same argument at a fixed dividing line to just the two extreme paths, as detailed in [the field argument](04-limits.md). The same confinement applied at a fixed intermediate boundary localizes composition. For fixed rational cuts and fixed endpoints first take compact maxima, then send the compact radius to infinity. The full score minus the compact maximum is zero with probability tending to one. In the limit superadditivity holds by continuity in space. The logarithmic upper bound on the corrected scores used to make the composed maximum continuous follows by the same exterior argument on unit boxes as below. Spatial translation, reversal and independent increments follow from the finite laws. Rounding times for translation or reversal can change the numbers of rows by a bounded amount. The next paragraph justifies this passage.
+
+**Spatial upper bound and rounding, proved.** At rational time cuts in a subsequential limit, superadditivity and (CL1) already give exponential tails on unit products. Normalize time by the fixed duration and space by its two-thirds power, and remove the straight line of centers with its affine correction. In these units the bound (CL1) is unchanged. Approximate a start at time zero and an end at time one from inside, using times $2^{-j-3},1-2^{-j-3}$ and rounding space down on the mesh $2^{-j-3}$ for $j\geq0$. All these cuts correspond to rational times in the original units. The possible links between consecutive approximations have length in time $2^{-j-4}$ and spatial displacement at most $2^{-j-3}$. There are $O(2^j)$ such links. By (CL1), except with probability $Ce^{-ca}$ their scores all exceed $-C(a+j)2^{-j/3}$, and the finitely many initial connections exceed $-Ca$. For each fixed endpoint the extra link between it and its approximation tends to zero almost surely by (CL1) and summability. Apply this on a countable dense set of endpoints and sum the losses. Superadditivity and spatial continuity give a simultaneous lower bound $-C'a$. Extending the pair one duration at each end along the same line and subtracting the exterior lower bounds gives the upper tail. Summing over integer boxes gives the claimed logarithmic bound.
+
+To compare $m$ rows with $m+1$ at a fixed endpoint pair use the same $m$ rows and an independent extra row. Put $f(w)=L_m(u,w)$ and let $Y$ be the output of the $m$ rows under a stationary input of slope $1/2$. By the start estimate the winning origin for $Y(v)$ lies to the left of $u$ with probability $1-O(m^{-1/3})$, since its center is $v-4m$. On this event $f(v)-f(w)\geq Y(v)-Y(w)$ for every $u\leq w\leq v$ by switching. Thus the increase in the score is between zero and
+$$
+ \sup_{w\leq v}\{Y(w)-Y(v)+b_{m+1}(v)-b_{m+1}(w)\},
+$$
+which has the unconditioned exponential law of rate $1/2$. Moving the raw endpoint by one changes the normalized score by $o_{\mathbb P}(1)$ by spatial equicontinuity. This proves that the rounding difference vanishes jointly at finitely many pairs, including bounded changes of the row count by iteration. Apply it to the laws of the independent adjacent kernels and use composition. This proves the asserted symmetries on rational time cuts.
+
+**Stationary pair, proved.** In (BL1) the boundary functions in raw units have Brownian variance rate one and drifts $1,1+1/(2n^{1/3})$. Subtract the horizontal coordinate and scale to recover variance rate two and drifts zero and one. Transformation (QP1) commutes with this common affine change and the spatial rescaling. The pair after repinning has the required law at every boundary by (QP2) and stationarity under spatial translation. The normalized maximizing starts of either input at any fixed terminal are tight by (BL2) and the first moment estimate for $U_a$. Thus joint convergence with the independent inputs passes the repinned pair law to the limit on compact sets, first on finite lists of terminals and then by spatial continuity.

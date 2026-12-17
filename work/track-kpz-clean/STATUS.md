@@ -40,3 +40,14 @@ The result is conditional on the stated manuscript inputs. In particular the ext
 The coordinator supplied the proof of positive scores by clipping each slab at zero, the two-trial inequality for the mean loss and the derivations of insertion, path counting, high intervals and the observations used in the comparison. The independent authors compared all three drafts and the high-score proof. They checked the use of arbitrary fillings, the dependence on the width of a box and the order of the tests on fresh layers. The version for a fixed number of time intervals now uses only the mean of the long path by Jensen's inequality.
 
 The reading copy has 58 letter pages in 11-point type with one-inch margins. It is a working assembly with local numbering and references to the release. The three external identification inputs remain explicit. Its compilation, page inspection and source checks are separate from the mathematical review. No relaxation of Condition B is claimed.
+## Round 4
+
+| Assignment | Independent start | Independent close | Elapsed |
+| --- | --- | --- | --- |
+| A, Brownian reference law | 20:43:51 | 20:54:50 | 10m59s |
+| B, joint kernel law | 20:43:58 | 20:54:38 | 10m40s |
+| C, single-input law | 20:44:04 | 20:54:43 | 10m39s |
+
+A replaced exponential last passage by Brownian rows and checked the Hermitian density. B and the coordinator independently obtained the first-order cancellation. The coordinator gave the construction using a single common upper profile and the proofs of compactness from the stationary variance, the matrix identity and sharpness. C passed from finite tests to entire profiles and simplified the comparison with two barriers. During comparison all three authors checked the other two drafts and the coordinator's versions. They identified a necessary repair to spatial separation. A probability bound for each of finitely many terminals does not by itself give a uniform bound for whole half-lines. The proof now uses the extreme optimizer for one endpoint pair on each side. They also supplied the short one-row comparison, the cut at the half-unit abscissa, the spectral Jacobian, the clipped Taylor test and the extension of composition to all real time cuts.
+
+This is a replacement of the identification step. It assumes the three indicated lattice conclusions. The direct version uses no specialized input from DOV, DV or DZ for the definitions in the released theorem. The references acknowledge the construction and source arguments. The short alternative imports DOV and DZ. The draft is unverified. All eighteen pages were rendered and inspected.
