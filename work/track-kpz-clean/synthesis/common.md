@@ -1,6 +1,6 @@
 # From stationary increments to the directed landscape
 
-[22-page paper](../manuscript/common/growth.pdf) · [Standalone LaTeX](../manuscript/common/growth.tex) · [Lattice LPP proof](../manuscript/general/lpp.pdf) · [Status](../STATUS.md)
+[23-page paper](../manuscript/common/growth.pdf) · [Standalone LaTeX](../manuscript/common/growth.tex) · [Lattice LPP proof](../manuscript/general/lpp.pdf) · [27-page version with weaker moments](tails.md) · [Status](../STATUS.md)
 
 **Conditional theorem, unrefereed.** The same proof gives a limit of the full field for lattice last passage, a positive-temperature lattice polymer, planar first passage, Poisson forcing of the inviscid Burgers equation, and Brownian last passage. The hypotheses are verified inside this paper for Brownian last passage. The [general LPP draft](general.md) supplies them for vertex last passage as explained below. The other applications still require proofs of the stationary hypotheses.
 
@@ -25,12 +25,12 @@ The end of Section 13 gives $d=f'(v)$ and a strictly decreasing inverse $v(q)$ o
 | Pages | Argument |
 | --- | --- |
 | 1–3 | State the five growth rules and the common assumptions. |
-| 3–4 | Construct the Brownian stationary example and its pair of invariant inputs. |
-| 4–8 | Compare two well separated strips on the same environment. The difference of two stationary time increments is a difference of spatial increments on the two end rows. Independent strip scores therefore bound the fluctuations of a single height. Changing the slope controls the probability of leaving the strip. |
-| 8–11 | Cross paths from opposite ends to control a prescribed pair. Use the same comparison to vary an endpoint. Recover composition and independence in the limit. |
-| 11–13 | Recover the stationary row from past kernels, prove Brownian invariance at every drift and improve the bounds in the limit using Brownian spatial increments. |
-| 13–20 | Compare limiting fields, first at one input and then at a pair of inputs. |
-| 20–22 | Identify the one-point law, the full field and the sharp spatial scale. Prove necessary tail tests. |
+| 3–5 | Construct the Brownian stationary example and its pair of invariant inputs. Compare it to all other solutions satisfying the stated bounds. |
+| 5–9 | Compare two well separated strips on the same environment. The difference of two stationary time increments is a difference of spatial increments on the two end rows. Independent strip scores therefore bound the fluctuations of a single height. Changing the slope controls the probability of leaving the strip. |
+| 9–11 | Cross paths from opposite ends to control a prescribed pair. Use the same comparison to vary an endpoint. Recover composition and independence in the limit. |
+| 11–14 | Recover the stationary row from past kernels, prove Brownian invariance at every drift and improve the bounds in the limit using Brownian spatial increments. |
+| 14–20 | Compare limiting fields, first at one input and then at a pair of inputs. |
+| 20–23 | Identify the one-point law, the full field and the sharp spatial scale. Prove necessary tail tests. |
 
 For the Poisson model, shear gives $b(q)=b(0)+q^2/2$ once the stationary solution at slope zero is available. For the polymer the probability of visiting prescribed intermediate vertices gives the comparison of path pieces, with a logarithmic error. In first passage, the proof permits paths to return across a time cut and derives independence from the future only after passing to the limit.
 

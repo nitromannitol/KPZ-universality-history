@@ -4,11 +4,15 @@ The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannit
 
 ## A common argument for five models
 
-**[Read the 22-page paper](manuscript/common/growth.pdf)** · [Standalone LaTeX](manuscript/common/growth.tex) · [Hypotheses and connection with LPP](synthesis/common.md)
+**[Read the 23-page proof](manuscript/common/growth.pdf)** · [Standalone LaTeX](manuscript/common/growth.tex) · [Hypotheses and connection with LPP](synthesis/common.md)
 
 The paper gives a common conditional proof for lattice last passage, directed polymers, planar first passage, Poisson forcing of Burgers and Brownian last passage. It starts with stationary heights at nearby slopes, a quadratic expansion at one slope, spatial moment estimates and a Brownian limit for a single row. It derives estimates for time fluctuations and paths, then identifies the limiting field. The Brownian example is included. For lattice LPP the general draft below supplies the inputs through Section 13. The other models still require their own verification of the hypotheses.
 
-This is an AI-generated, unrefereed research draft. The two papers can be read separately.
+**[Read the 27-page version with weaker moment assumptions](manuscript/tails/growth.pdf)** · [Standalone LaTeX](manuscript/tails/growth.tex) · [The new estimates and the tail question](synthesis/tails.md)
+
+The shorter paper assumes a spatial moment of order above $15/2$. The longer paper needs only an order above three together with the necessary tail test on individual weights or edges. The stationary hypotheses remain part of both theorems. Both proofs include a comparison with arbitrary stationary solutions for the Brownian example.
+
+These are AI-generated, unrefereed research drafts. Each proof can be read separately.
 
 ## General vertex weights
 
