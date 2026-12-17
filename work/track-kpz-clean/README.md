@@ -4,9 +4,11 @@ The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannit
 
 ## Round 5
 
-[Read the combined 68-page draft](manuscript/round-05/candidate.pdf) · [Download the LaTeX](manuscript/round-05/candidate.tex)
+[Read the combined 68-page draft](manuscript/round-05/candidate.pdf) · [Download the LaTeX](manuscript/round-05/candidate.tex) · [Read the guide to the hypotheses](synthesis/05-assembly.md)
 
 The first page gives the statement and the normalization. The lattice argument occupies §§2–17. Section 18 checks the estimates needed for the remainder of the proof. Sections 19–24 construct and identify the limit, including its joint law and the GUE normalization. Section 25 gives necessary conditions. In this version the weights have a continuous log-concave distribution function on a bounded interval. There is no integrability requirement on the density beyond having mass one.
+
+The separate [53-page supplement on the hypotheses](manuscript/round-05/hypotheses.pdf) ([source](manuscript/round-05/hypotheses.tex)) gives the proposed extensions to Gaussian and perturbed exponential weights and to bounded laws with atoms away from saturation. Pages 41–53 separate the necessary fifth-power condition from two remaining probability estimates under general tails.
 
 This is a working paper for discussion. Some local references still use the numbering of the longer manuscript, with the correspondence on pp. 50–51. The arguments have not received independent mathematical verification.
 
