@@ -2,6 +2,14 @@
 
 The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/sections/sec01.tex#L91-L127) with its normalization, directional quantifiers, strict variance inequality and four-parameter convergence. The [status and sources](STATUS.md) distinguish proofs of reductions from assumptions on the underlying random models.
 
+## A common argument for five models
+
+**[Read the 22-page paper](manuscript/common/growth.pdf)** · [Standalone LaTeX](manuscript/common/growth.tex) · [Hypotheses and connection with LPP](synthesis/common.md)
+
+The paper gives a common conditional proof for lattice last passage, directed polymers, planar first passage, Poisson forcing of Burgers and Brownian last passage. It starts with stationary heights at nearby slopes, a quadratic expansion at one slope, spatial moment estimates and a Brownian limit for a single row. It derives estimates for time fluctuations and paths, then identifies the limiting field. The Brownian example is included. For lattice LPP the general draft below supplies the inputs through Section 13. The other models still require their own verification of the hypotheses.
+
+This is an AI-generated, unrefereed research draft. The two papers can be read separately.
+
 ## General vertex weights
 
 **[Read the 58-page proof for general weights](manuscript/general/lpp.pdf)** · [Standalone LaTeX](manuscript/general/lpp.tex) · [Statement, hypotheses and reading guide](synthesis/general.md)
