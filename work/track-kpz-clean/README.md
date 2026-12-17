@@ -2,6 +2,14 @@
 
 The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/sections/sec01.tex#L91-L127) with its normalization, directional quantifiers, strict variance inequality and four-parameter convergence. The [status and sources](STATUS.md) distinguish proofs of reductions from assumptions on the underlying random models.
 
+## Round 5
+
+[Read the combined 68-page draft](manuscript/round-05/candidate.pdf) · [Download the LaTeX](manuscript/round-05/candidate.tex)
+
+The first page gives the statement and the normalization. The lattice argument occupies §§2–17. Section 18 checks the estimates needed for the remainder of the proof. Sections 19–24 construct and identify the limit, including its joint law and the GUE normalization. Section 25 gives necessary conditions. In this version the weights have a continuous log-concave distribution function on a bounded interval. There is no integrability requirement on the density beyond having mass one.
+
+This is a working paper for discussion. Some local references still use the numbering of the longer manuscript, with the correspondence on pp. 50–51. The arguments have not received independent mathematical verification.
+
 ## Round 4
 
 [From a stationary profile to the directed landscape](manuscript/round-04/candidate.pdf) · [LaTeX](manuscript/round-04/candidate.tex) · [How to join the two arguments](synthesis/04-assembly.md)
