@@ -2,6 +2,17 @@
 
 The initial target is [Theorem 1.1 on vertex LPP](https://github.com/nitromannitol/KPZ-universality/blob/da25e8f9c4893f5211330b84a2c29365deeadd5c/lpp/sections/sec01.tex#L91-L127) with its normalization, directional quantifiers, strict variance inequality and four-parameter convergence. The [status and sources](STATUS.md) distinguish proofs of reductions from assumptions on the underlying random models.
 
+## Round 2
+
+Start with [the argument in time layers](synthesis/02-assembly.md). It supersedes the first version where specified there.
+
+1. [Time layers](synthesis/02-layers.md) derive both width powers, path estimates and tails from two preliminary inputs. A finite Gaussian argument gives the upper side of the support estimate.
+2. [Comparison at a split](synthesis/02-comparison.md) uses two prices visible outside a box. Their difference controls both the ordinary meeting probability and the interval on which the two routes exchange order. There is no terminal height bin.
+3. [Strict excess](synthesis/02-excess.md) compares a shifted pair of weights using a single bounded part of an arrival density.
+4. [The last endpoint](synthesis/02-endpoint.md) derives quantitative Brownian approximation for LPP and FPP and gives the continuum calculation for Burgers. The inputs to the three applications are distinct.
+
+The final curvature and identification arguments are those from round 1 with the new inputs. The largest retained parts of the LPP proof are the two translation arguments, the repeated estimates on spatial scales and the construction that forces a meeting inside a box.
+
 ## Round 1
 
 Start with [the assembled argument](synthesis/01-assembly.md). It gives a conditional proof by replacement of specified parts of the released text. Four notes supply the replacements in proof order.

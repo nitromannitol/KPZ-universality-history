@@ -18,3 +18,14 @@ Each round has three independent GPT-6.3 Astra drafts at xhigh reasoning effort,
 The coordinator supplied the argument from independent low events, the two tangents and the comparison of sublevels. The three authors exchanged drafts and checked how to join the arguments. Their comparisons gave the direct construction of nearby velocities and a common choice of the two trials in the curvature argument. The assembled version uses only the fixed-accuracy estimate for exact geodesics. It retains the formula for the two refined densities in §10.7, the exponential one-pair bound and the separate proof of (5.1).
 
 The optional redraw estimates at finer scales and the alternative proof using only time layers are outside this version. The mathematical status is conditional on the estimates identified in the assembled argument. The source proofs of those estimates have not been independently verified here.
+## Round 2
+
+| Assignment | Independent start | Independent close | Elapsed |
+| --- | --- | --- | --- |
+| A, strict variance inequality | 20:05:46 | 20:16:31 | 10m45s |
+| B, comparison without terminal height bins | 20:05:54 | 20:16:32 | 10m38s |
+| C, scales and paths on time layers | 20:06:04 | 20:16:37 | 10m33s |
+
+The coordinator supplied the exact last-coordinate formula and its quantitative Brownian comparison, including the lattice and continuum applications. The three authors exchanged their arguments and checked them against that formula. In the synthesis the lower bound uses the exterior interval at the same levels as the upper comparison. A single arrival in the bounded part of a density suffices. The last pair of independent differences in the suffix gives the density bound by convolution. Gaussian smoothing in consecutive differences controls the endpoint estimate, including a moving suffix of observations.
+
+The result is conditional on the stated manuscript inputs. In particular the exterior regularity and central meeting tests remain imported. The possible change of density hypothesis is recorded separately and is outside the theorem. [The arithmetic check](verification/check_endpoint.py) tests (E4) in 420 finite cases by isolating the translation discrepancy in a periodically shifted row. It verifies algebra in those cases only.
