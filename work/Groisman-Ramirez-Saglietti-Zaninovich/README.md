@@ -1,4 +1,4 @@
-# grsz
+# Groisman-Ramirez-Saglietti-Zaninovich
 
 > **AI-generated and unverified.** Everything in this folder was written with GPT-6.3 Astra agents. No proof here has yet been verified in full by a person.
 
