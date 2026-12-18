@@ -12,6 +12,8 @@ All the papers here are AI-generated, unrefereed drafts. The [working record](ST
 
 ## What carries over to the other models?
 
+[Notes for the other proof groups](synthesis/parallel.md) cover the current work on the displacement comparison, including the finite polymer calculation and the question about conditioning on the exterior of a box.
+
 [The common proof, 23 pages](manuscript/common/growth.pdf) · [Standalone LaTeX](manuscript/common/growth.tex) · [Hypotheses and connection with LPP](synthesis/common.md)
 
 **Conditional theorem.** For vertex LPP, directed polymers, planar first passage, Poisson forcing of Burgers and Brownian last passage, assume the following properties of stationary heights.
