@@ -12,7 +12,11 @@ All the papers here are AI-generated, unrefereed drafts. The [working record](ST
 
 ## What carries over to the other models?
 
-[Proposed general theorem and model list](synthesis/scope.md) covers the scope of the next proof, including particle currents and equations without an exact path formula. The general statement remains open.
+**[An equilibrium criterion for the KPZ fixed point, 11 pages](manuscript/evolution/evolution.pdf)** · [Standalone LaTeX](manuscript/evolution/evolution.tex) · [Proposed scope and model list](synthesis/scope.md)
+
+Theorem 1.1 classifies limiting height evolutions. Assume an ordered, translation invariant Markov evolution continuous in the initial profile. Its spatial increments preserve Brownian motion. The expected height at one point is submodular in the starting profile. In equilibrium the changes in height far from a spatial cut must decouple across it at a scale $t^\gamma$ with $\gamma>1/2$, as specified in (1.2). The conclusion is the KPZ fixed point up to deterministic translations and a time multiplier. The multiplier can vanish, giving a deterministic evolution. The proof recovers the three constants and uses only DOV as a specialized input. Corollary 6.1 uses DZ to couple several starting profiles. The Edwards–Wilkinson example shows why the strict threshold matters.
+
+This is a conditional identification theorem. For general microscopic models the remaining questions include tightness, equilibrium, spatial separation and nondegeneracy. See [the first general round](synthesis/general-01.md) for the proof strategy and the specific work that remains.
 
 [Moving a set of starting points, 11 pages](manuscript/moves/moves.pdf) · [Standalone LaTeX](manuscript/moves/moves.tex) · [Exact finite checks](verification/check_moves.py)
 

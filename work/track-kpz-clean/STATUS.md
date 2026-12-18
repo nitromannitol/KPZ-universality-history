@@ -102,3 +102,19 @@ The coordinator derived the weaker spatial hypothesis by keeping the two compari
 The sources are Armstrong's displacement argument in Sections 21–22 and the matrix comparison in Sections 18–20 of [Planar growth and the directed landscape](../../agents/astra-universality/results/microscopic.tex). This version uses a single draw in a triangle. A path quantile gives disjoint witnesses in a polymer interval. The nested conditional argument in Lemma 5.1 uses the conditional variances of martingale differences. The final Gaussian comparison uses one deterministic smoothing at each gap. [Notes for the other groups](synthesis/parallel.md) list the related work and what remains to be proved.
 
 Numerical checks use [exact rational arithmetic and finite enumeration](verification/check_moves.py). For each of Bernoulli probabilities 1/2, 1/3 and 4/5 the displacement, the conditional sums and the weighted losses agree for each of four unit price intervals and affine tests on that interval. Each law uses 1,024 environments and 32,768 triangles. The integrated values equal 29/256, 1096/6561 and 4376/390625. The polymer check enumerates 2,340 ordered pairs, including 1,754 meeting the separation condition and 314 of these having positive meeting probability. A further 1,506 conditional second moment identities agree on finite binary trees. These are checks of formulas. They do not verify the infinite-volume estimates.
+
+## General round 1
+
+18 December 2026 UTC. [An equilibrium criterion for the KPZ fixed point](manuscript/evolution/evolution.pdf) is the selected draft from the first round on general models. It gives a conditional classification, with a proof under the hypotheses of Theorem 1.1 and the DOV results listed in Section 3. The joint extension uses DZ. The proof remains unrefereed. [What the three approaches contribute](synthesis/general-01.md) and [the range of the proposed result](synthesis/scope.md) distinguish a statement about limiting evolutions from a proof that particular microscopic models converge.
+
+| Assignment | Independent start | Independent close | Time |
+| --- | --- | --- | --- |
+| A, Brownian increments and nested boxes | 00:30:15 | 00:51:41 | 21m26s |
+| B, Poisson forcing and first passage | 00:30:23 | 00:51:16 | 20m53s |
+| C, independent departure vectors and stochastic heat kernels | 00:30:31 | 00:52:11 | 21m40s |
+
+All three then compared the other drafts and the coordinator's proposed transition argument, starting at 00:53:16, 00:53:22 and 00:53:29 respectively. Each comparison lasted more than ten additional minutes. The comparisons tested the signs of both switches, the conditional use of separation, the terminal order inequality, the Brownian approximation for the reference and the passage to a common coupling. They also identified the positive-temperature counterexample to a proposed initial-data condition. These are internal checks. Independent refereeing is outstanding.
+
+The coordinator combined the short-interval comparison from Section 9 of [the earlier paper](manuscript/common/growth.tex) with a single obstacle, a slope response computed from the stationary change and a new sum of mean differences for overlapping triangular functions. A median argument removed the fluctuation moment assumption. A conditional expectation onto a central interval removed a second time from the separation hypothesis. A bounded-change convexity argument reduced the mean hypothesis to bounded inputs. The paper includes a direct derivation of Brownian invariance and a counterexample to including the diffusive exponent.
+
+[Exact finite checks](verification/check_evolution.py) cover 13,122 overlapping lowerings, 15,250 discrete switch tests and 93 series coefficients. These are checks of finite examples. All eleven pages were inspected and the source compiles without unresolved references or overfull boxes.

@@ -6,7 +6,7 @@ Updated 18 December 2026 UTC. This track is on `codex/clean-kpz-proof` in KPZ-un
 
 ## General theorem
 
-[The proposed scope](scope.md) explains the target for scalar heights, including models without a microscopic variational formula. We are checking an argument from equilibrium, spatial separation and submodularity of a scalar mean.
+[The proposed scope](scope.md) explains the target for scalar heights, including models without a microscopic variational formula. [An equilibrium criterion for the KPZ fixed point](../manuscript/evolution/evolution.pdf) gives the classification under four hypotheses in Theorem 1.1. This argument needs no slope parameter for the unknown evolution. In (6.1), the constant, linear and quadratic responses follow by multiplying the stationary change at one point by the first three Gaussian polynomials of a single Brownian increment. All higher coefficients vanish by additivity and short-time separation. In Section 5 a single obstacle replaces the two used in the earlier argument. Submodularity of the scalar mean controls changes to the remaining input by a sum of decreasing weights. It suffices to establish submodularity along each convergent subsequence. [Current model questions](general-01.md) distinguish that issue from constructing the Brownian profile.
 
 ## A possible lower bound for the variance
 

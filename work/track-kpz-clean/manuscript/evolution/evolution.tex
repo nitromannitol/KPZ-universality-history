@@ -1,0 +1,412 @@
+\documentclass[11pt]{amsart}
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{sea}{HTML}{115568}
+\definecolor{clay}{HTML}{963B24}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\newcommand{\nf}[2]{{#1}/{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\mathsf s}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\enspace}
+\newcommand{\result}[1]{\par\smallskip\noindent\textsc{#1.}\enspace}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+
+\title[An equilibrium criterion for the KPZ fixed point]{An equilibrium criterion for the KPZ fixed point}
+\date{Unrefereed working draft, December 2026}
+\maketitle
+
+\section{The height evolution}\label{sec:statement}
+
+Let $E$ be the continuous real functions on $\R$ with $f(x)=o(|x|)$ at both ends, with norm $\sup_x |f(x)|/(1+|x|)$. Write $B$ for two-sided Brownian motion of variance rate two with $B(0)=0$. We ask which Markov evolutions of height profiles can preserve the law of the increments of $B$.
+
+Write $P_t f$ for a random output with input $f\in E$ at duration $t\geq0$. Assume a time-homogeneous, measurable Markov transition on $E$, with $P_0$ the identity. We impose the following hypotheses.
+\begin{enumerate}
+\item \textbf{Order and continuity.} For $f\leq g$ there is a coupling with $P_t f\leq P_t g$. The laws commute with spatial translations and addition of constants. For each $t>0$ convergence in $E$ of deterministic inputs gives weak convergence of the outputs locally uniformly. For the zero input and each $t>0$, the height at zero has a finite first moment.
+\item \textbf{Submodularity of the mean.} For each $t,y$ and bounded continuous input put $F(f)=\E(P_t f)(y)$. Require
+\begin{equation}\label{eq:sub}
+ F(f\vee g)+F(f\wedge g)\leq F(f)+F(g)
+ \qquad(f,g\text{ bounded and continuous})\,.
+\end{equation}
+\item \textbf{Equilibrium.} Start the Markov process $X$ at $X_0=B$. At each duration the repinned profile $X_t-X_t(0)$ has law $B$. Write $D_t=X_t-B$.
+\item \textbf{Spatial separation.} Split the line at an arbitrary deterministic point. On either side record the increments of $B$ internal to that side and the values of $D_t$ on that side at distance at least $r$ from the cut. For some $\gamma>1/2$ and every $k>0$, require the total variation distance between the joint law and the product of its marginals to be at most
+\begin{equation}\label{eq:sep}
+ C_k(t^\gamma/r)^k\qquad(0<t\leq1,\ r\geq t^\gamma)\,.
+\end{equation}
+
+\end{enumerate}
+
+Let $\mathcal L$ be the directed landscape in the normalization of \citet{DOV}. Write
+\begin{equation}\label{eq:S}
+ S_t f(y)=\sup_{x\in\R}\{f(x)+\mathcal L(x,0;y,t)\},\qquad S_0 f=f\,.
+\end{equation}
+We use this formula only for the reference transition.
+
+\begin{theorem}\label{th:main}
+Under the four hypotheses there are $m,v\in\R$ and $\kappa\geq0$ such that for every $t\geq0$ and $f\in E$,
+\begin{equation}\label{eq:main}
+ (P_t f)(\,\cdot-vt)-mt\ \overset{\rm law}=\ S_{\kappa t} f\,.
+\end{equation}
+Thus the law of the evolution from each initial profile is determined by three numbers. In the case $\kappa=0$ it consists of deterministic translations.
+\end{theorem}
+
+The assumptions refer to the limiting evolution. Verifying them and proving compactness for a microscopic model are separate questions. In particular Brownian equilibrium here is an assertion about spatial increments, with no hypothesis on fluctuations of the height in time. Separation is tested on just one time step at a time. We derive the time scale and its sign without using invariant measures at nearby slopes.
+
+Condition \eqref{eq:sub} concerns a mean at one point. It holds before averaging for $f\mapsto\sup_x(f(x)+k(x))$, since the larger value is preserved on replacing the inputs by their maximum and minimum. It also holds for $f\mapsto \tau\log\int e^{f/\tau}\dd\mu$ with $\tau>0$ and positive finite integrals. The two integrals keep their sum and their larger member can only increase, so their product can only decrease. Both arguments allow arbitrary randomness independent of the input. We require neither formula for $P$.
+
+Theorem~\ref{th:main} and the steps of its proof are conditional on the four stated hypotheses. We prove the theorem by observing Brownian initial and final profiles alternately over a short time step. Away from an obstacle we observe the final profile. Very close to the obstacle we observe the initial profile instead. A correlation inequality will bound the effect of the observations we miss. Section~\ref{sec:ref} proves the reference estimates from \citet{DOV}. Only Corollary~\ref{cor:joint}, on coupling several inputs, uses the operator theorem of \citet{DZ}. Constants in estimates may depend on the fixed transition, on stated moment orders, on the fixed test functions and on a fixed upper time bound. They are uniform in the shorter times and spatial positions under consideration except for estimates explicitly made at fixed times.
+
+\section{The response to a change of slope}\label{sec:response}
+
+\step{Moments}
+The field $D_t$ is stationary in space, jointly with the increments of $B$. This follows by repinning after a spatial translation and commuting with addition of constants. Write $b_t$ for a median of $D_t(0)$. For $0<t\leq1,\ z\geq1$ and $r=t^\gamma z$, use \eqref{eq:sep} at $r$ to compare $D_t(0)$ and $D_t(2r)$. With $u=t^{\gamma/2}z$ this gives
+\begin{align*}
+ \tfrac12\Prob(D_t(0)>b_t+u)
+ &\leq\Prob(D_t(0)-D_t(2r)>u)+C_k z^{-k}\\
+ &\leq 4e^{-c z}+C_k z^{-k}\,.
+\end{align*}
+Indeed the difference is a difference of two centered Gaussian increments of variance $4r$. Apply the same bound on the other side. Thus all moments exist. By the Markov property, repinning and equilibrium, $D_{s+t}(0)-D_s(0)$ has law $D_t(0)$, giving integrability at all times. The measurable additive mean equals $mt$ for some $m\in\R$. In particular for each $1\leq p<\infty$,
+\begin{equation}\label{eq:change}
+ \|D_t(x)-mt\|_p\leq C_p t^{\gamma/2}\quad(0<t\leq1)\,.
+\end{equation}
+Moments are bounded on every bounded time interval by subdivision. Decreasing $\gamma$ as needed, take $1/2<\gamma<2/3$.
+
+\step{Bounded changes}
+All bounded inputs have finite output means by order and shifts. Inequality \eqref{eq:sub} also holds for inputs $f,g\in E$ with bounded difference as soon as the output for one of them is integrable at the site in question. Indeed all four outputs are then integrable by order and shifts. Clip both inputs at $\pm n$. The clipped outputs converge in law. At every quantile level in $(0,1)$ their scalar quantiles differ by at most $\|f-g\|_\infty$, also when using either lattice extreme. Quantiles converge almost everywhere by weak convergence. Apply bounded convergence to the differences of quantiles and integrate to obtain \eqref{eq:sub}.
+
+On such a class of bounded changes the mean is convex. Given $f,g$ in the class, let $c$ be halfway between the supremum and infimum of $g-f$. Replace the pair by the minimum and maximum of $f+c/2$ and $g-c/2$. The pointwise sum is unchanged and the sum of the means cannot increase. The new difference $|g-f-c|$ is at most half the previous oscillation. Iteration gives uniform convergence to the midpoint. Order and constant shifts imply uniform Lipschitz continuity for bounded changes, so we have midpoint convexity and hence convexity.
+
+\step{Gaussian tilts}
+For $W=B$ or another profile with Brownian increments, write
+\begin{equation*}
+ H_{[u,v]}(W,z)=\exp\{z(W(v)-W(u))-(v-u)z^2\},
+ \qquad H_R(W,z)=H_{[-R,R]}(W,z)\,.
+\end{equation*}
+Use formal series throughout. The coefficient of degree $j$ in the interval factor has $p$-norm at most $C_{p,j}(v-u)^{j/2}$ by Gaussian scaling. The series
+\begin{equation}\label{eq:response}
+ A_t(z)=\lim_{R\to\infty}\E D_t(0)H_R(B,z)\qquad(0<t\leq1)\,,
+\end{equation}
+exists coefficient by coefficient. For $R\geq t^\gamma$ the error at degree $j$ is bounded, for every $k>0$, by
+\begin{equation}\label{eq:cutoff}
+ C_{j,k} R^{j/2}(t^\gamma/R)^k\,.
+\end{equation}
+Indeed compare to each cutoff in $[R,2R]$, cutting at $-R,R$. Each exterior increment factor has expectation one and can be separated using \eqref{eq:sep}. Here and below, total variation error $\epsilon$ for a product test gives expectation error bounded by $\sqrt{2\epsilon}$ times the sum of its two $L^2$ norms, by Cauchy--Schwarz with the absolute difference measure. Apply this to each coefficient using \eqref{eq:change} and H\"older. Sum over doublings with a sufficiently large power. The same estimate allows the observation point to move within the middle half of the cutoff interval, by first comparing with a centered interval of radius $R/2$ about that point.
+
+\step{Additivity}
+Fix $s,t>0$ with $s+t\leq1$. Put $W=X_s-X_s(0)$ and $Z=X_{s+t}(0)-X_s(0)$. The pair $(W,Z)$ has law $(B,D_t(0))$. Conditional on the past through $s$ the mean of $Z$ is a function $G(W)$ by the Markov and shift properties. We claim that
+\begin{equation}\label{eq:add}
+ \E Z H_R(B,z)=\E Z H_R(W,z)+O(R^{-\infty})\,,
+\end{equation}
+where the error in each coefficient is $O_k(R^{-k})$ for every $k>0$ at fixed $s,t$.
+
+First replace $G(W)$ by its conditional expectation $G_0$ given $W$ on $[-R/4,R/4]$. The $L^1$ error is $O(R^{-\infty})$. Indeed test against an arbitrary measurable function of $W$ of modulus at most one. In the term with $Z$ separate the two exterior increment processes of $W$ by \eqref{eq:sep} applied to the pair $(W,Z)$ at the two endpoints. The resulting expectation is exactly the term with $G_0$, since the three Brownian increment processes are independent. Uniformity in the test gives the claim. The error in $L^2$ has the same decay by interpolation with the bounded fourth moments.
+
+Now $H_R(W,z)$ equals $H_R(B,z)$ times $\exp\{z(D_s(R)-D_s(-R))\}$. Cut at $\pm R/2$ and group the two extra endpoint factors with the respective exterior Brownian factors. By \eqref{eq:sep} at time $s$, these two groups and the interior group containing $G_0$ may be treated as independent to the same accuracy. All fixed coefficients have norms growing at most polynomially. The product of the exterior expectations equals one up to this error, as seen by the identical splitting with $G_0$ omitted, since both full Brownian factors have expectation one. This proves \eqref{eq:add}. Letting $R\to\infty$ gives $A_{s+t}=A_s+A_t$. Each coefficient is bounded on $(0,1]$ by \eqref{eq:cutoff} at $R=1$, so $A_t=t A_1$.
+
+\step{Only three coefficients remain}
+Fix
+\begin{equation}\label{eq:scales}
+ \tfrac12<a<b<\gamma,\qquad g=h^a,\qquad l=h^b\,.
+\end{equation}
+Write $O(h^\infty)$ for a bound $C_k h^k$ for every $k>0$ as $h\downarrow0$. At time $h$ use cutoff $l$ in \eqref{eq:response}, at cost $O(h^\infty)$ by \eqref{eq:cutoff}. For $j\geq3$ the coefficient is $O_j(l^{(j+1)/2})=o(h)$ by \eqref{eq:change}, hence vanishes by additivity. Thus
+\begin{equation*}
+ A_t(z)=t(m+2vz+\kappa z^2),\qquad \kappa\geq0\,.
+\end{equation*}
+Indeed the finite-cutoff expectation at real $z$ is the mean output at zero for input $B(x)+2z\max(-R,\min(x,R))$, by the Gaussian increment density. It is convex by the preceding argument, and the second derivative exists by Gaussian moments and \eqref{eq:change}. Pass its sign to the limit.
+
+Replace $P_t f$ by $(P_t f)(\cdot-vt)-mt$. This preserves all four hypotheses. In \eqref{eq:sep} reduce $r$ by $|v|t$ when $r\geq2|v|t$ and bound total variation by one when the ratio $r/t^\gamma$ is bounded. The response becomes $\kappa t z^2$, by moving the observation point and using $\E B(-vt)H_R(B,z)=-2vtz$ for large $R$. We keep the name $P$ for this centered evolution.
+
+\section{The reference evolution}\label{sec:ref}
+
+Let $Q_t=S_{\kappa t}$, and let $Q_t^\top$ act by the same formula with the two space coordinates exchanged. When $\kappa=0$ both are the identity. We give the details for $S$ itself. Time multiplication by a fixed constant changes only constants in the bounds below. We use \citet[Theorems 1.5, 1.7 and 1.8, Lemma 10.2 and Corollary 10.7]{DOV}. In particular the transpose has the spatially reflected law. Scaling by duration $u$ divides distances by $u^{2/3}$ and heights by $u^{1/3}$ to reduce to duration one. The landscape has independent time intervals and composes by taking maxima.
+
+\step{Confinement}
+At duration one we have, for all $x,y$,
+\begin{equation}\label{eq:parabola}
+ |\mathcal L(x,0;y,1)+(x-y)^2|
+ \leq C\log^2(3+|x|+|y|),\qquad
+ \Prob(C>z)\leq C_1 e^{-c_1 z^{3/2}}\,.
+\end{equation}
+In particular $S$ acts continuously from $E$ to local uniform convergence, maps $E$ into itself and has the required first moments. Indeed on each compact of endpoints, a common linear upper bound and a common lower bound at zero confine the maximizing starts by \eqref{eq:parabola}. For sublinearity bound $|f(x)|$ by $C_\epsilon+\epsilon|x|$, use $x=y$ for a lower bound and absorb the logarithmic error into $C'_\epsilon+\epsilon(|x|+|y|)$ for the upper bound. Order, the symmetries and \eqref{eq:sub} follow directly.
+
+For input $B$ plus a deterministic function of Lipschitz constant at most $K$, the probability that some endpoint $y\in[0,1]$ has a maximizing start with $|x-y|>d$ is at most
+\begin{equation}\label{eq:tail}
+ C_K\exp(-c_K d^3)\qquad(d\geq1)\,.
+\end{equation}
+Compare to $x=y$. On shells $m\leq |x-y|<m+1$ for large $m$, this requires a Brownian oscillation of order $m^2$ on $[-m-2,m+2]$ or a parabolic error of order $m^2$. By spatial and skew stationarity the corrected score on each product of unit intervals has the law on $[0,1]^2$, so \eqref{eq:parabola} there bounds the latter probability by $C e^{-c m^3}$. Apply reflection to the former and sum. The estimate holds on every translated unit interval. The same bounds give moments of all orders for the supremum of the absolute height change there, uniformly in these inputs. For instance use Cauchy--Schwarz and \eqref{eq:tail} on the shell of the maximizing start. After scaling, at duration $0<u\leq U$ use $d/u^{2/3}$ in the bound and cover a unit interval by $O(1+u^{-2/3})$ intervals. The Lipschitz constant after scaling is at most $Ku^{1/3}$.
+
+\step{Brownian invariance}
+This is the one-profile case of \citet[Theorem 2.9]{DZ}. We give a proof to make explicit that only the landscape results above are needed for Theorem~\ref{th:main}.
+
+For independent two-sided Brownian motions $a,b$ of variance rate one and drifts $\rho>0,0$, put $W=a-b$ and $M(x)=\sup_{u\leq x}W(u)$. Passing through one Brownian row sends $a$ to $b+M$. Its increments have the law of those of $a$ and the mean gain at each point is $1/\rho$. For the mean use the maximum of a variance-two Brownian motion with drift $-\rho$, whose tail is $e^{-\rho z}$ for $z\geq0$ by stopping its exponential martingale. For the increments, $a+b$ is independent of $W$, so it suffices to show that $2M-W$ has the increments of $W$.
+
+First use a two-sided unit-step walk with up probability $p>1/2$. The stationary chain $M-W$ increases with probability $1-p$, decreases with probability $p$ and holds at zero instead of decreasing there. It is reversible by detailed balance with geometric ratio $(1-p)/p$. A positive step of $2M-W$ corresponds to a decrease or hold of this chain read backwards, of conditional probability $p$ in every state. This gives the independent steps. Take time step $1/n$, space step $\sqrt{2/n}$ and $2p-1=\rho/\sqrt{2n}$. The Brownian limit follows by the functional central limit theorem. One may truncate the past first. On each dyadic time interval beyond distance $L$ in the past, the probability of overcoming half the drift is at most $C e^{-c 2^j L}$ on the $j$th interval, by the exponential maximal inequality for bounded independent increments. The first height on each fixed observation interval is tight. This justifies passage of the running maxima to the limit.
+
+In the Brownian last passage approximation of \citet[Theorem 1.5]{DOV} from time zero to one, the $n+1$ rows run between stations $2xn^{-1/3}$ and $1+2yn^{-1/3}$. Subtract $2\sqrt n+2(y-x)n^{1/6}$ and multiply by $n^{1/6}$ to obtain the score $\mathcal L_n(x,y)$, taking value $-\infty$ for unordered stations. Let
+\begin{equation*}
+ H_p(y)=\sup_x\{B(x)+px+\mathcal L_n(x,y)\},
+ \qquad \rho=\sqrt n+\tfrac12 p n^{1/6}\,.
+\end{equation*}
+The input in station coordinates has drift $\rho$ and variance rate one. Iterating the preceding row identity, $H_p$ has Brownian increments of drift $p$ and variance rate two, and
+\begin{equation*}
+ \E H_p(y)=p y+n^{1/6}\big((\rho-\sqrt n)^2+1\big)/\rho\,.
+\end{equation*}
+Use $p=0,\pm1$ with the same Brownian data. Each maximizing start for $H_0$ has absolute value at most $H_1+H_{-1}-2H_0$, bounded in mean uniformly in $n$. Thus convergence of the scores on compacts, independence of the input and \eqref{eq:tail} give convergence at every finite list of endpoints. This proves equilibrium for $S_1$, hence for $S_u$ by scaling.
+
+\step{Response}
+The mean at zero in this equilibrium is additive and scales as $u^{1/3}$, so is zero. For input $B(x)+2zx$ the mean at zero is $uz^2$. Indeed the process $\mathcal L(x,0;0,u)+x^2/u$ is stationary by skew stationarity. Complete the square about $uz$ and repin $B$ there. The cutoff tilt in \eqref{eq:response} therefore has limiting coefficients those of $uz^2$. To justify the derivatives, for $|z|\leq1$ the cutoff and linear inputs give equal outputs except for error probability $O(R^{-\infty})$ by \eqref{eq:tail}. The means differ by the same order by the moment bound. Every fixed derivative of the cutoff expectation is polynomially bounded in $R$ on this interval by differentiating the Gaussian density under the tilted law. For a derivative of order $j$ use a forward difference of step $R^{-N}$ with $N$ larger than the polynomial exponent for order $j+1$. This proves convergence. The same argument applies to the transpose.
+
+\step{Separation on two half-lines}
+We show \eqref{eq:sep} with exponent $2/3$. By translation and scaling take the cut at zero, duration one and $r\geq1$. We first couple the landscape score with two independent copies so that, except with probability $C e^{-c r^3}$, it agrees with the left copy on all $x,y\leq-r/2$ and the right copy on all $x,y\geq r/2$.
+
+In the Brownian approximation keep on row $-j$ precisely the increments to the left of station $j/n$ for the left copy, replacing the rest by independent increments. Use the opposite prescription and fresh randomness for the right copy. These copies are independent. For the pair $x=y=-r/2$ a maximizing path stays strictly to the left of these cuts with probability at least $1-Ce^{-cr^3}-o_n(1)$. Indeed the rescaled horizontal offset at station $w$ on row $-j$ is $(nw-j)/(2n^{2/3})$. By convergence of the paths and the geodesic bound of \citet[Theorems 1.7 and 1.8]{DOV}, the limiting path stays below $-r/4$ with the indicated probability. At a jump use both limiting row values. This applies to the original and left copy and, with the signs reversed, to the original and right copy.
+
+For all smaller ordered endpoints in the left half, there is then a maximizing path on the same side in each array. Indeed take its minimum in station coordinates with the preceding maximizing path. Taking minimum and maximum of the two lists of jump stations preserves the sum of scores by addition of Brownian increments on every row. Each path must therefore still maximize. Restriction to the common increments proves equality of the two scores, and the same holds on the right. Pass to a subsequential joint limit on a countable dense set of endpoints on these half-lines. The equality event is closed for each finite set, so exhaustion and continuity give simultaneous equality with the same probability bound. The copies remain independent.
+
+Couple independent Brownian initial increments by the same prescription at zero. For endpoints $y\leq-r$ all maximizing starts in either array are below $-r/2$ except with probability $C e^{-c r^3}$, by summing \eqref{eq:tail} on successive unit intervals. The analogous estimate holds on the other side. Thus the two full lists in the separation hypothesis agree with independent copies except with the stated small probability. This proves the hypothesis, including the internal increments right up to the cut.
+
+\section{Observing two profiles over a short interval}\label{sec:record}
+
+\step{Boundary increments}
+Use \eqref{eq:scales}. For $R=P,Q,Q^\top$ set $Y=R_h B$. On a deterministic interval $[p,q]$, possibly a singleton, let
+\begin{equation*}
+ U_d=Y(p)-B(p-d),\quad Z=(Y(x)-Y(p))_{p\leq x\leq q},
+ \quad V_d=B(q+d)-Y(q)\,.
+\end{equation*}
+We prove that $(U_g,Z,V_g)$ differs from the product of its marginals by $O(h^\infty)$ in total variation, uniformly in $p,q$. Also $U_g^R$ and $-V_g^{R'}$ have laws agreeing to this accuracy for every pair of choices $R,R'$.
+
+For measurable $|\phi|\leq1$ put
+\begin{equation*}
+ F_\phi(u,v)=\E[\phi(Z)e^{uU_l+vV_l-l(u^2+v^2)}],
+ \qquad L(u)=F_1(u,0),\quad N(v)=F_1(0,v)\,.
+\end{equation*}
+Use formal Taylor series at zero, writing $\simeq$ for equality of every fixed coefficient up to $O(h^\infty)$ uniformly in the interval and test. We have
+\begin{equation}\label{eq:factor}
+ F_\phi(u,v)N(u)L(v)\simeq \E\phi(Z)\,.
+\end{equation}
+Indeed add $B(p-l)-Y(p-2l)$ and $Y(q+2l)-B(q+l)$ to the two outside increments. The sums are independent Brownian increments of variance $4l$, independent of $Z$. By cutting at $p-l,q+l$ the additions have laws $V_l,U_l$ independently of each other and of the triple to the required accuracy. Cauchy--Schwarz on a coupling gives the coefficient errors since $\|U_l\|_k+\|V_l\|_k\leq C_k\sqrt l$ for each fixed $k$ by \eqref{eq:change}.
+
+At $p=q$ the identity $U_l+V_l=B(p+l)-B(p-l)$ gives $F_1(z,z)=1$, hence $LN\simeq1$. Differentiate \eqref{eq:factor} in $u$ and set $u=v=z$. The Gaussian part of $U_l$ cancels the derivative of the centering. Thus
+\begin{align*}
+ L'/L\simeq-N'/N\simeq\partial_u F_1(z,z)
+ &=\E\big[(Y(p)-B(p))e^{z(B(p+l)-B(p-l))-2lz^2}\big]\simeq \kappa h z^2\,.
+\end{align*}
+The last step uses \eqref{eq:cutoff} and the centered response for all three transitions. It follows that $L(z)\simeq N(-z)\simeq\exp(\kappa hz^3/3)$, and \eqref{eq:factor} gives $F_\phi(u,v)\simeq L(u)N(v)\E\phi(Z)$. The same cuts at $p-l,q+l$ separate the triple from the Brownian increments extending the two outside coordinates to $g$. Increasing $l$ to $g$ therefore convolves both coordinates with independent centered normals of variance $2(g-l)$ up to $O(h^\infty)$ in total variation, also for the marginals. After convolution a unit bounded test has derivatives of order $k$ bounded by $C_k g^{-k/2}$ in those coordinates. Taylor polynomials through degree $k-1$ match in expectation by the coefficient identities, with coefficients that may depend measurably on $Z$. Each expected remainder is $O_k((l/g)^{k/2})$. Arbitrarily large $k$ proves both assertions.
+
+\step{Changing which path is observed}
+For $R=P,Q$ compare
+\begin{equation}\label{eq:twopairs}
+ (+)\quad(X,Y)=(B,R_hB),\qquad
+ (-)\quad(X,Y)=(-Q_h^\top(-B),B)\,.
+\end{equation}
+Divide a deterministic interval into polynomially many cells of length $2g$. Start with $Y$. Observe one path on a whole cell, then either continue on the next cell or skip one cell and switch. Each decision can use all past observations. Subtract the first observed height from both paths throughout. The record laws agree to $O(h^\infty)$ in total variation uniformly over the rules.
+
+For a run of one path $C$ from $p$ to $q$ take its incoming, internal and outgoing increments
+\begin{equation*}
+ C(p)-B(p-g),\qquad (C(x)-C(p))_{p\leq x\leq q},\qquad B(q+g)-C(q)\,.
+\end{equation*}
+For each deterministic run these have product law to the stated accuracy by the preceding step, also for the negated path by changing the sign of $B$. The interior is Brownian. A switch adds the outgoing and next incoming increments.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.93cm,y=.71cm,font=\footnotesize,>=Stealth]
+\fill[gray!10] (4,.05) rectangle (6,3.1);
+\foreach \x in {0,2,4,6,8,10} \draw[gray!65,thin] (\x,.12)--(\x,3);
+\draw[sea,very thick] (0,2.35)--(.6,2.1)--(1,2.55)--(1.5,2.43)--(2,2.64)--(2.8,2.18)--(3.3,2.39)--(4,2.02);
+\draw[clay,very thick] (6,1.12)--(6.6,.71)--(7,.97)--(7.35,.63)--(8,1.12)--(8.5,.72)--(9,.87)--(10,.64);
+\draw[dashed] (4,2.02)--(5,1.24)--(6,1.12);
+\fill (5,1.24) circle (1.8pt) node[below=3pt]{$B(q+g)$};
+\draw[<->] (4,2.68)--node[above]{$g$}(5,2.68);
+\draw[<->] (5,2.68)--node[above]{$g$}(6,2.68);
+\node[above,sea] at (1,2.72) {observe $X$};
+\node[above,clay] at (8,1.44) {observe $Y$};
+\node[below] at (4,0) {$q$};
+\node[below] at (6,0) {$q+2g$};
+\end{tikzpicture}
+\caption{One cell is skipped at a switch. The midpoint height splits the change into two increments and is never observed.}
+\end{figure}
+
+For random runs replace the triples by independent ones in decreasing order of possible starts. At start $p$ the decision to start and all earlier data including the previous outgoing increment use changes through $p-2g$ and Brownian increments through $p-g$. A fixed candidate triple uses changes from $p$ on and increments from $p-g$ on. Split at $p-g$. For each possible $q$ test against the indicator of this start and end times a bounded function of the record, integrating the already replaced future. Omit the past and incoming increment for the first run. Summing over $q$ implements one Brownian path until the rule ends the run, with an independent outgoing increment drawn then, since it is never used to decide the end. Only polynomially many pairs occur. The simulated jumps from $X$ to $Y$ have respective laws $U_g^R$ and $-V_g^{Q^\top}$ convolved with a centered normal of variance $2g$. In the other direction use $V_g^R$ and $-U_g^{Q^\top}$. The boundary increment comparison proves the assertion. The first and last observed $Y$ runs may extend to the two infinite ends of the line, with switching confined to the finite interval. Truncate those extensions at arbitrary distances and use a fixed point of the first run as origin of heights. The estimates are uniform in the lengths and the initial and final cells where decisions are possible do not change. Equivalently one may take infinite end runs by exhaustion of the increment sigma fields in the two total variation bounds. This also allows a decision based on the whole observed past.
+
+\section{Comparison at one obstacle}\label{sec:compare}
+
+Fix $T>0$. Let $L$ have a bounded density relative to the law of $B(x)-|x|$ plus a deterministic constant. Let $\chi$ be a smooth compactly supported function of the heights at finitely many specified terminal sites, at least one. Distinct transition steps and initial functions are sampled independently unless a dependence is specified. For $R=P,Q$ write $G_s(f)=\E\chi(R_s f)$ and
+\begin{equation*}
+ J_R(s)=\E\int_\R \ind_{\{Q_{T-s}L\leq B+c\}}G_s(B+c)\dd c,\qquad 0\leq s\leq T\,.
+\end{equation*}
+Here the reference formula also acts on $L$, which has linear decay. The absolute integral is bounded uniformly by the length of the support projection to one coordinate times $\|\chi\|_\infty$, since constants commute with the transition. For $0<h\leq T-s$ put $A=Q_{T-s-h}L$. With the independent pair from \eqref{eq:twopairs} we have
+\begin{equation}\label{eq:move}
+ J_R(s+h)-J_R(s)=(\E_+-\E_-)\int_\R \ind_{\{A\leq X+c\}}G_s(Y+c)\dd c\,.
+\end{equation}
+For the first term use the Markov property. For the second use $Q_h A\leq B+c$ exactly when $A\leq -Q_h^\top(-B)+c$. Only the reference transition is transposed.
+
+\step{Bounds on the obstacle}
+Put $\Lambda=\log(1/h)$ and $\eta=\sqrt g\,\Lambda^2$. On each $[x-1,x+1]$ consider an event of the increments of $A$ and independent auxiliary variables. Write $p$ for its probability with the increments of $A$ replaced by Brownian increments. For every $\epsilon>0$ its probability is at most
+\begin{equation}\label{eq:localbrownian}
+ h^{-o(1)}p^{1-\epsilon}+O(h^\infty)\,,
+\end{equation}
+uniformly in $x,s$. Indeed bound the initial density by its supremum and confine the maximizing starts to $[x-D,x+D]$ with $D=\Lambda^{2/3}$. By \eqref{eq:tail} the failure probability is $O(h^\infty)$ for drift $-|x|$ and for zero drift, since $D^3=\Lambda^2$ and the bound after scaling absorbs the covering factor uniformly in duration. At duration zero the restriction costs nothing. Subtract the input value at the center. The Gaussian increment density for the piecewise linear trend, splitting at its corner, has $1/\epsilon$ norm at most $\exp(C_\epsilon D)$. Apply H\"older, remove the restriction and use Brownian invariance.
+
+Choose $M=2g\lceil h^{-1}/(2g)\rceil$. Use the variable $z=Y(-M)+c$. Restrict to $|z|\leq M/4$ at cost $O(h^\infty)$ in \eqref{eq:move}. Indeed $R_sY$ has the law of $R_{s+h}B$ in the plus case and $R_s B$ in the minus case. Its value at a fixed terminal site has uniformly bounded moments of every order. Also $\|Y(-M)\|_p=O_p(\sqrt M)$ by Brownian increments and \eqref{eq:change}. Commute the shift with the random transition before integrating and use compact support at that site.
+
+Except on an event of probability $O(h^\infty)$, uniformly over these shifts, the following statements hold.
+\begin{enumerate}
+\item Within $[-M,M],\ |X-Y|\leq\eta$. Each of $X,Y,A$ oscillates by at most $\eta$ on every interval of length $10g$ there.
+\item For $|x|\geq M-10g$ both $X(x)+c$ and $Y(x)+c$ exceed $A(x)$ by at least $M/4$.
+\end{enumerate}
+For the first claim apply Brownian reflection, \eqref{eq:localbrownian} and a union bound over a grid of spacing $g$. For the difference at grid points use \eqref{eq:change} and $h^{\gamma/2}=o(\sqrt g)$ by a positive power, then use the oscillation bounds with smaller constants. For the second use $|Y(-M)|\leq M/16$ and bound $|X(x)|,|Y(x)|,|A(x)+|x||$ by $|x|/8$ there. The latter bounds follow by summing over exterior unit intervals, using Brownian reflection, the height moments and the supremum moment estimate following \eqref{eq:tail}. The latter is uniform on unit intervals after scaling, since for moment order $p\geq2$ and $0<u\leq U$ the factor $u^{p/3}(1+u^{-2/3})$ is bounded.
+
+\step{What to observe}
+Fix $z$ and the independent obstacle. Observe $Y+c$ on the left half-line up to $-M$ and then on the first cell of length $2g$. Continue with the present profile unless the following rule requests a switch. At the right endpoint of a $Y$ cell switch to $X$ when $Y+c-A\leq10\eta$. At the right endpoint of an $X$ cell switch to $Y$ when $X+c-A\geq16\eta$. Skip exactly one cell at each switch. End with $Y$ on the right half-line from $M$. Return zero for an impossible ending or a failed test $A\leq X+c$ anywhere on an observed $X$ cell. This procedure only uses the record relative to $Y(-M)$, with $z$ added.
+
+On the stated good event the ending is possible and the test is exact. In a continuing $Y$ run the margin at the previous endpoint exceeds $10\eta$, so on the next cell the margin for $X$ exceeds $7\eta$. At the first switch out of such a run the margin for $Y$ is in $[8\eta,10\eta]$. At the switch back the $X$ margin is in $[16\eta,18\eta]$, since at the start of the run it is at most $13\eta$. These bounds use oscillation at most $2\eta$ for each margin over the skipped cell and the next cell together. In particular the first cell after switching back cannot request a switch. Every skipped cell is safe and the exterior bound forces the last run to use $Y$.
+
+On success form a continuous profile $\widehat Y+c$ from the record. On the observed $X$ cells take $X+c-5\eta$. Lower $Y+c$ by $5\eta$ at every endpoint adjoining a skipped cell, tapering the lowering linearly to zero within the adjacent observed $Y$ cell. Interpolate linearly across each skipped cell between the resulting values. Use $G_s(\widehat Y+c)$ as the recorded answer. On the good event
+\begin{equation}\label{eq:loss}
+ 0\leq Y-\widehat Y\leq 10\eta\,\ind_{E_\eta},\qquad
+ E_\eta=\{x:A(x)-Y(x)\geq\sup(A-Y)-40\eta\}\,.
+\end{equation}
+Indeed the two interpolated endpoints lie between $4\eta$ and $6\eta$ below the true values and the oscillation there is at most $\eta$. Wherever a change was made the $Y$ margin is at most $24\eta$ by the switching bounds. On success all $Y$ margins are at least $-\eta$. A change also requires
+\begin{equation}\label{eq:shiftlength}
+ \sup(A-Y)-\eta\leq c\leq \sup(A-Y)+10\eta\,,
+\end{equation}
+by the first switch. Thus for fixed paths the range of shifts that cost anything has length at most $11\eta$. The expected recorded answers for the two signs, integrated over $|z|\leq M/4$, differ by $O(h^\infty)$ by Section~\ref{sec:record}. The exceptional events cost the same by boundedness and the polynomial length.
+
+\step{The error from a changed profile}
+At each terminal site $y$ the mean $F(Y)=\E[(R_s Y)(y)\mid Y]$ is finite almost surely by equilibrium and \eqref{eq:change}. So are the means for all bounded changes of this input, by order and shifts. Couple the two ordered terminal profiles for fixed inputs. The cost in $G_s$ is bounded by $\Lip(\chi)$ times the sum of $F(Y)-F(\widehat Y)$ over the sites. The shift $c$ has cancelled.
+
+Use triangular functions $\phi_i(x)=(1-|x-ig|/g)_+$ for a finite consecutive list of integers $i$ covering $[-M,M]$, chosen so their sum is one there. The sum is at most one everywhere. Lower $Y$ successively by $10\eta\phi_i$, writing $Y_i$ for the result through index $i$ and starting at $Y$. Set
+\begin{equation}\label{eq:weights}
+ w_i(Y)=\frac{F(Y_{i-1})-F(Y_i)}{10\eta}\geq0,\qquad
+ \sum_i w_i(Y)\leq1\,.
+\end{equation}
+These weights are invariant under constant shifts. Each decreases when the input is raised by a bounded function outside $I_i=[ig-g,ig+g]$. Indeed for such a raise $u\geq0$ apply \eqref{eq:sub} to $Y_{i-1}$ and $Y_i+u$, whose maximum and minimum are $Y_{i-1}+u$ and $Y_i$.
+
+Telescope instead along $Y_i\vee\widehat Y$. This starts at $Y$ and ends at $\widehat Y$ by \eqref{eq:loss}. Each mean decrease is at most $10\eta w_i(Y)$ by \eqref{eq:sub} applied to $Y_{i-1}$ and $Y_i\vee\widehat Y$, since their minimum dominates $Y_i$. It vanishes unless $I_i$ meets the changed set. For the latter indices both ends of $I_i$ are within $42\eta$ of the maximum of $A-Y$, by \eqref{eq:loss} and oscillation. We use here that the modified region is at least $2g$ from the exterior, by the last margin bound. Let $E_i$ be the event that on the two unit intervals immediately outside $I_i$, the increase of $A-Y$ from the adjacent endpoint never exceeds $42\eta$. Thus
+\begin{equation}\label{eq:grid}
+ F(Y)-F(\widehat Y)\leq10\eta\sum_i w_i(Y)\ind_{E_i}\,.
+\end{equation}
+The bound is independent of $c$. Integrate using \eqref{eq:shiftlength}, then discard the good event and success indicators on the right.
+
+Conditional on $A$ and the increments of $Y$ inside $I_i$, read the two independent exterior Brownian motions outwards. The event $E_i$ increases in their increments and $w_i$ decreases. To see this precisely, repin at the left endpoint and sample finite partitions of the two unit intervals. Condition also on the Brownian bridges between partition points and the increments beyond the intervals. Increasing one partition increment raises $Y$ by a bounded nonnegative function outside $I_i$. The opposite monotonicities bound the expectation of the product by the product of expectations for the event tested at partition points. This follows by induction on independent increments from the one-variable covariance identity using two independent copies. The conditional probability of that event depends only on $A$. Average, exhaust dense sets by continuity and use independence of $A$ and $Y$ to get
+\begin{equation*}
+ \E[w_i(Y)\ind_{E_i}]\leq\E w_i(Y)\Prob(E_i)\,.
+\end{equation*}
+With an independent Brownian obstacle the event has probability at most $C\eta^2$, by reflection for a variance-four Brownian motion on each side. By \eqref{eq:localbrownian}, with the window enlarged to radius two by the same proof, and \eqref{eq:weights}, the expected right side of \eqref{eq:grid} is at most $C_\epsilon h^{-o(1)}\eta^{3-2\epsilon}+O(h^\infty)$. Including the length in \eqref{eq:shiftlength} gives
+\begin{equation*}
+ |J_R(s+h)-J_R(s)|\leq C_\epsilon h^{-o(1)}\eta^{4-2\epsilon}+O(h^\infty)=o(h)\,,
+\end{equation*}
+uniformly in $s$, by taking $a(2-\epsilon)>1$. Sum with $h=T/n$. Thus $J_R(T)=J_R(0)$ and the right side is the same for $P,Q$.
+
+\step{Recovering the transition}
+The support of $B$ in $E$ is the subspace pinned at zero. Indeed division by $1+|x|$ identifies $E$ with the separable space of continuous functions vanishing at infinity. Two independent paths in the same small ball of positive measure show by their difference divided by $\sqrt2$ that every ball about zero has positive probability. Translation by a pinned compactly supported piecewise linear function preserves equivalence of measures by the Gaussian increment density. These functions are dense in the pinned subspace.
+
+Consequently the equality at $T$ holds for every deterministic $L\in-|\cdot|+E$. Condition the random input on shrinking balls about the pinned target and restore its constant. The lower limit $\sup(L-B)$ of the shift integral is continuous under these approximations, since the linear penalty confines the supremum to a common random compact. Use the uniform bound for the integral. For finitely many $x_i$ and prices $l_i$, take
+\begin{equation*}
+ L_n(x)=\max\{-n-|x|,d-n|x|,\max_i(l_i-n|x-x_i|)\}\,.
+\end{equation*}
+Let $n\to\infty$. The supremum decreases to $\max(d,\max_i(l_i-B(x_i)))$ by compactness and divergence of the penalties off the given sites. Taking the negative right derivative in $d$ at zero now gives equality for $R=P,Q$ of
+\begin{equation*}
+ \E\big[\ind_{\{B(x_i)\geq l_i\ \text{for all }i\}}\chi(R_T B)\big]\,.
+\end{equation*}
+The difference quotients are bounded by $\|\chi\|_\infty$. This determines the joint law of $B,R_T B$. Condition on shrinking balls for $B$ and use continuity in law and constant shifts. This proves \eqref{eq:main} after restoring the translation and mean.\hfill$\square$
+
+\section{What the criterion gives for a scaling limit}\label{sec:joint}
+
+\step{Constants}
+The parameters in \eqref{eq:main} can be read from the equilibrium pair at time one. If $V=B(R)-B(-R)$, then \eqref{eq:response} gives
+\begin{equation}\label{eq:constants}
+ m=\E D_1(0),\quad 2v=\lim_{R\to\infty}\E D_1(0)V,\quad
+ 2\kappa=\lim_{R\to\infty}\E D_1(0)(V^2-4R)\,.
+\end{equation}
+For example, suppose a sequence of rescaled evolutions is tight and every limit satisfies the hypotheses of Theorem~\ref{th:main}. Suppose also the three numbers in \eqref{eq:constants} are common to the limits. Then the finite-time profile laws from each fixed input converge, by applying the theorem on every subsequence and composing the transitions. This identifies the process law in each space of continuous trajectories with the usual local uniform topology. One can first pass to a subsequence at fixed $R$ in \eqref{eq:constants} given joint convergence and uniform integrability of the displayed variables. No interchange with a growing cutoff is required. The degenerate case is excluded when in every limit the equilibrium output at time one differs with positive probability from the deterministic translation $B(\cdot+v)+m$.
+
+Spatial separation has content even at a single fixed time. Adding an independent scalar Brownian motion in time to $S$ preserves the other hypotheses and all three constants. At two distant points the covariance of the changes tends to the variance of the added variable, by separation and finite moments for $S$. This contradicts \eqref{eq:sep}. Also, in the nondegenerate case one cannot have $\gamma>2/3$. Indeed \eqref{eq:change} and scaling would then force $S_1B(0)$ to be constant. It has unbounded upper support by using the single start $x=1$ in \eqref{eq:S} and independence of $B$.
+
+\step{Sharpness of the exponent threshold}
+One cannot replace $\gamma>1/2$ by $\gamma=1/2$ in Theorem~\ref{th:main}. For the heat kernel $p_t$ of $\partial_{xx}$ and space-time white noise $W$ take the Edwards--Wilkinson evolution
+\begin{equation*}
+ P_t f(x)= (p_t*f)(x)+2\int_0^t\int_\R p_{t-s}(x-y)W(\dd s,\dd y)\,.
+\end{equation*}
+This is Markov by convolution and independent increments, is ordered and has linear mean. Its spatial derivative at Brownian equilibrium is centered Gaussian with spectral density
+\begin{equation*}
+ 2e^{-2t\xi^2}+4\xi^2\int_0^t e^{-2s\xi^2}\dd s=2\,,
+\end{equation*}
+so the repinned output is Brownian. The two independent contributions to its increments have variances bounded by $2|x-y|$ each. This gives continuous sublinear versions of the stationary noise term by Gaussian moments on unit intervals and summation. The deterministic convolution is continuous in the input norm. The three constants in \eqref{eq:constants} vanish by centering, reflection and Gaussian symmetry, yet the conditional variance at zero is positive. Indeed, every translated fixed point has the parameters in \eqref{eq:constants} by the reference calculation and the formula for a translation.
+
+We verify total variation separation even with the whole half-lines observed. By parabolic scaling take $t=1$ and cut at zero. For $x\leq-r,\ r\geq1$, remove from $D_1(x)$ the contributions to the two convolutions from $y>0$. On this half-line their sum agrees with a smooth function $f$ supported in $x\leq-r/2$ such that $\E\|f\|_{H^2(\R)}^2\leq C e^{-cr^2}$. Indeed multiply their sum by a smooth cutoff equal to one for $x\leq-r$ and zero for $x\geq-r/2$, with bounded first two derivatives. For $j\leq2,\ 0<s\leq1$ and $y>0$, the heat kernel derivatives are bounded there by $C s^{-(1+j)/2}e^{-(x-y)^2/(8s)}$. Integrate using $\|B(y)\|_2=\sqrt{2y}$ and the white noise isometry.
+
+Conditional on all initial data and the right noise, shift the left noise by the deterministic density $(f-s f'')/2$ at time $s$. Its effect at time one is $f$, since $s f$ solves the forced heat equation. Thus the shift leaves every right observation unchanged and exactly restores the removed left contribution. Its conditional total variation cost is at most $C\|f\|_{H^2}$, by the one-dimensional Gaussian shift along the given direction. Remove the left contribution to the right observations by the reflected argument. The resulting two lists are independent. Taking marginals and applying the triangle inequality gives error $C e^{-c r^2}$ to the product of the original marginals. This proves the claim and leaves open weaker decay requirements when $\gamma>1/2$.
+
+\begin{corollary}\label{cor:joint}
+In the case $\kappa>0$, center and change time so that \eqref{eq:main} reads $P_t f\overset{\rm law}=S_t f$. Suppose there are jointly measurable random maps $K_{s,t}:E\to E$ with these transition laws at duration $t-s$, for rational $s<t$. Assume independent maps on successive disjoint time intervals, order and commutation with constants almost surely as maps, and $K_{r,t}K_{s,r}=K_{s,t}$ for $s<r<t$. Then there exists one directed landscape such that for each fixed $f\in E$ almost surely
+\begin{equation}\label{eq:joint}
+ K_{s,t}f(y)=\sup_x\{f(x)+\mathcal L(x,s;y,t)\}
+ \quad\text{for all rational }s<t\text{ and all }y\in\R\,.
+\end{equation}
+The equality holds simultaneously for each specified countable family. Pathwise continuity in the input gives simultaneity on $E$.
+\end{corollary}
+
+Here independence includes intervals sharing only endpoints, with an independent source of randomness for the map on each interval in such a family. If independent increments hold for every finite partition of real times and composition holds there, the same conclusion in law for finite lists of real times follows by the same proof on a countable dense set containing those times, using \citet[Remark 1.4]{DZ}.
+
+\begin{proof}
+Let $f$ be finite at finitely many rational points $x_i$ with rational values $a_i$ and $-\infty$ elsewhere. Approximate from above by
+\begin{equation*}
+ f_n(x)=\max\{-n,\max_i(a_i-n|x-x_i|)\}\,.
+\end{equation*}
+For $s<t$ define $K_{s,t}f$ by the decreasing limit of the outputs. The limit has the continuous fixed point law and convergence is locally uniform almost surely. Indeed each approximation has the reference law, converging locally uniformly in the reference coupling by \eqref{eq:parabola} and compactness. Tightness in continuous functions and monotonicity then give a continuous limit. More explicitly, for every $\epsilon>0$ a fixed compact set of continuous functions contains infinitely many outputs with probability at least $1-\epsilon$. A converging subsequence there fixes the decreasing limit everywhere, giving uniform convergence on compacts. Take $K_{s,s}$ to be the identity on these inputs.
+
+We verify the order condition of \citet[Theorem 1.3]{DZ}. For such inputs $f,g$ consider $g\leq K_{s,r}f$ with $s<r<t$. Fix $m$ and write $H=K_{s,r}f_m$. Then
+\begin{equation*}
+ K_{r,t}(g_n\wedge H)\leq K_{s,t}f_m,\qquad
+ K_{r,t}(g_n\wedge H)\leq K_{r,t}g_n\,.
+\end{equation*}
+Conditional on $H$, on the event $g\leq H$, the left side and the second upper bound have the same limiting marginal law. Indeed their separate laws are computed with the reference formula by independence. In that formula $g_n\wedge H$ decreases to $g$ on this event. The suprema converge by confinement and continuity, or \citet[Proposition 2.4]{DZ}. Apply a bounded strictly increasing function at each rational endpoint and use monotonicity to see that the two limits are equal there almost surely on $g\leq H$. Thus $K_{r,t}g\leq K_{s,t}f_m$ there. Let $m\to\infty$ and use continuity. For $s=r$ use order of the approximations.
+
+The independent increments and rational shift conditions pass to these limits. For the shifts one can use the same argument with ordered approximations having floors $-n$ and $-n+c$, since the two limits have the same law. The cited theorem gives one landscape for all the finite rational inputs. For a fixed $H\in E$ repeat the minimum argument with deterministic $H$ to obtain $K_{s,t}g\leq K_{s,t}H$ whenever $g\leq H$. Taking single rational spikes below $H$ and using continuity bounds $K_{s,t}H$ below by the right side of \eqref{eq:joint}. Equality follows from the common marginal laws.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem[Dauvergne et~al.(2022)Dauvergne, Ortmann and Vir\'ag]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag.
+The directed landscape. \emph{Acta Math.} 229 (2022), 201--285.
+Numbering from \href{https://arxiv.org/pdf/1812.00309v7}{arXiv 1812.00309v7}.
+
+\bibitem[Dauvergne and Zhang(2025)]{DZ}
+D.~Dauvergne and L.~Zhang.
+Characterization of the directed landscape from the KPZ fixed point.
+\href{https://arxiv.org/pdf/2412.13032v3}{arXiv 2412.13032v3} (2025).
+
+\end{thebibliography}
+\end{document}

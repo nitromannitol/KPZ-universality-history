@@ -11,7 +11,7 @@ $$
  \tag{GS1}
 $$
 
-At time zero subtract $qz$ and divide heights by $H n^{1/3}$ at positions $z=A n^{2/3}x$. Suppose the resulting profiles converge to $f$. For continuous data use local uniform convergence and a common linear upper bound. For a narrow wedge and more general upper semicontinuous data use hypograph convergence and the upper bound. At time $nt$ put $z=vnt+A n^{2/3}y$. The proposed limit is
+At time zero subtract $qz$ and divide heights by $H n^{1/3}$ at positions $z=A n^{2/3}x$. Suppose the resulting profiles converge to $f$. For continuous data use local uniform convergence and a common linear upper bound. For a maximum with a localized continuous kernel, a narrow wedge and more general upper semicontinuous data can be treated by convergence of hypographs and the upper bound. Positive temperature also requires enough mass near the starting points, as detailed below. At time $nt$ put $z=vnt+A n^{2/3}y$. The proposed limit is
 
 $$
  \frac{h(nt,z)-qz-nt b(q)}{H n^{1/3}}
@@ -25,12 +25,12 @@ The drafts here are AI-generated and unrefereed. The program is conjectural for 
 
 ## The common mathematical problem
 
-We can ask which random evolution can occur as a limit, and what microscopic assumptions put a particular model in that class. The proposed identification theorem addresses the first question. It is under review. It assumes no Tracy–Widom marginals, paths, exact solvability or variational representation for the unknown evolution.
+We can ask which random evolution can occur as a limit, and what microscopic assumptions put a particular model in that class. The [11-page identification theorem](../manuscript/evolution/evolution.pdf) addresses the first question. It is an unrefereed proof under the hypotheses below. It assumes no Tracy–Widom marginals, paths, exact solvability or variational representation for the unknown evolution.
 
-Start with a continuous-profile Markov evolution on the line, with stochastic order, translation symmetry in space and time and commutation with addition of constants. Suppose a Brownian spatial profile of variance rate two is stationary after subtracting the value at zero. Require moment bounds on changes of height, continuity in the input and the following tests.
+Start with a continuous-profile Markov evolution on the line, with stochastic order, translation symmetry in space and time and commutation with addition of constants. Suppose a Brownian spatial profile of variance rate two is stationary after subtracting the value at zero. Require measurability in time, continuity in law in the input, a finite first moment at zero from a flat profile and the following tests.
 
-1. **Spatial separation.** On each side of a cut observe the Brownian increments on that side and the changes in height on that side at distance at least $r$ from the cut. At short duration $t$ the error from treating these observations independently should decrease faster than every power of $r/t^\gamma$ for some $\gamma>1/2$. Test also two fixed times at large separation. Total variation bounds suffice.
-2. **The effect of changing the initial profile.** At one terminal point at a time set $F(f)=\mathbb E h_t(f)$. Ask for submodularity,
+1. **Spatial separation.** On each side of a cut observe the Brownian increments on that side and the changes in height on that side at distance at least $r$ from the cut. At short duration $t$ the error from treating these observations independently should decrease faster than every power of $r/t^\gamma$ for some $\gamma>1/2$. Use total variation, retaining the initial increments all the way to the cut.
+2. **The effect of changing the initial profile.** At one terminal point at a time set $F(f)=\mathbb E h_t(f)$. Ask for submodularity on bounded continuous profiles,
 
 $$
  F(f\vee g)+F(f\wedge g)\le F(f)+F(g)\,.
@@ -39,7 +39,7 @@ $$
 
 3. **Nondegeneracy.** Some stationary time step changes the initial profile by more than a deterministic translation in space and height.
 
-The proposed conclusion is the KPZ fixed point transition up to deterministic centering and units. The first test concerns only equilibrium. The second concerns a scalar mean. One can check it after passage to subsequences. The [operator theorem of Dauvergne and Zhang, Theorem 1.3](https://arxiv.org/pdf/2412.13032v3) can then identify the coupling with independent time increments. Tightness and verification of the hypotheses are separate problems.
+Theorem 1.1 gives the KPZ fixed point transition up to deterministic centering and units under these tests. Dropping test 3 permits only one additional possibility, a deterministic translation. Formula (6.1) recovers all constants from the equilibrium pair at time one. The proof derives moments at equilibrium and uses no bound on two successive time steps. The Edwards–Wilkinson example in Section 6 shows that allowing the exponent $1/2$ would invalidate this classification. The first test concerns only equilibrium. The second concerns a scalar mean. One can check it after passage to subsequences. The [operator theorem of Dauvergne and Zhang, Theorem 1.3](https://arxiv.org/pdf/2412.13032v3) can then identify the coupling with independent time increments. Tightness and verification of the hypotheses are separate problems.
 
 **Proved elementary checks of (GS3).** For $F(f)=\sup_x(f(x)+k(x))$, the value at the maximum of two inputs is the larger output and the value at the minimum is at most the smaller output. For $F(f)=\tau\log\int\exp(f/\tau)\,d\mu$ with $\tau>0$, the two integrals for the maximum and minimum have the same sum as the original two, and their larger member is at least the larger original integral. Their product can only decrease. Both inequalities survive averaging. Neither check requires planarity.
 
@@ -63,3 +63,14 @@ A boundary or a finite circumference can change the limit. The [half-space lands
 ## A check on the need for locality
 
 **Proved.** Add the same independent Brownian motion of time to the KPZ fixed point at every spatial position. Order, the mean, submodularity and every spatial increment of every row are unchanged. At a fixed characteristic in equilibrium the variance acquires an extra term linear in time. Two far-separated changes retain a common random component. Thus equilibrium spatial increments and the mean response alone cannot force the desired transition. The example leaves open how far the quantitative separation test can be weakened.
+
+## What counts as a narrow wedge for a polymer?
+
+**Proved, conditional on convergence and localization of the kernel.** Suppose the scaled output is $\tau_n\log\int e^{(f_n(x)+K_n(x,y))/\tau_n}\,\mu_n(dx)$, where $\tau_n\downarrow0$, $K_n\to K$ locally uniformly and $K$ is continuous. Suppose compact volumes have $\limsup_n\tau_n\log\mu_n(C)\le0$, the hypographs satisfy the upper bound $\limsup_n f_n(x_n)\le f(x)$ whenever $x_n\to x$, and the contributions of $|x|>R$ on the scaled logarithmic scale tend to $-\infty$ as $R\to\infty$ after a limsup in $n$, uniformly on compact sets of $y$. Require also at every $x$ with $f(x)>-\infty$ and every neighborhood $I$ of $x$,
+$$
+ \liminf_n\tau_n\log\int_I e^{f_n(z)/\tau_n}\,\mu_n(dz)\ge f(x)\,.
+ \tag{GS4}
+$$
+Restrict to a small neighborhood of a nearly maximizing start to get the lower bound. Bound the compact integral by its volume times the largest integrand and then let the compact increase for the upper bound. These arguments apply along every sequence $y_n\to y$ and give the claimed maximum at $y$ when it is finite.
+
+**Proved obstruction.** A continuous triangular spike of height zero at zero and base width $2e^{-1/\tau_n^2}$ above a floor $-n$ converges in hypographs to the narrow wedge of height zero. For Lebesgue measure and kernel $-x^2$ the unscaled integral is at most $2e^{-1/\tau_n^2}+\sqrt{\pi\tau_n}\,e^{-n/\tau_n}$. Its scaled logarithm tends to $-\infty$. This rules out hypograph convergence alone. An actual point mass gives the correct narrow wedge with the normalization in (GS4).
