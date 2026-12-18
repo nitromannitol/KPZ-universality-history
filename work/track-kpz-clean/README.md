@@ -37,6 +37,8 @@ This version uses $\rho>3$ together with the necessary tail test on individual w
 
 ## The six rounds of the LPP proof
 
+[How we went from 201 pages to 58](synthesis/method.md) describes the assignments, the independent comparisons and the choices made after each round.
+
 ### Round 6
 
 **[Read the 52-page LPP draft](manuscript/round-06/lpp.pdf)** · [Standalone LaTeX source](manuscript/round-06/lpp.tex) · [Guide to the proof and hypotheses](synthesis/06-assembly.md)

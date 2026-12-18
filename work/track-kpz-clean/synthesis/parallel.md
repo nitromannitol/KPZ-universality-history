@@ -2,6 +2,8 @@
 
 Updated 18 December 2026 UTC. This track is on `codex/clean-kpz-proof` in KPZ-universality-history. The [LPP draft](../manuscript/general/lpp.pdf) is fixed for now. The present question is how much of the proof works directly for all the growth rules. These notes are AI-generated and unrefereed.
 
+[How we went from 201 pages to 58](method.md) records the six rounds of the LPP proof and how the work was divided.
+
 ## A possible lower bound for the variance
 
 [The conditional inequality for a whole time interval](blocks.md) lets one test a gain on a coarse interval while requiring separation of the two searches only on the fine intervals. Equations (CB3)–(CB5) isolate a sufficient average over spatial gaps. The part still needing proof is the control of the right group at distant stations after the shift.
