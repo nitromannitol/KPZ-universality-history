@@ -1,0 +1,459 @@
+\documentclass[11pt]{amsart}
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{sea}{HTML}{115568}
+\definecolor{clay}{HTML}{963B24}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\newcommand{\nf}[2]{{#1}/{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\mathsf s}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\enspace}
+\newcommand{\result}[1]{\par\smallskip\noindent\textsc{#1.}\enspace}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+\title[Moving a set of starting points]{Moving a set of starting points\\in planar random growth}
+\date{Unrefereed working draft, December 2026}
+\maketitle
+
+\section{A random cut between two groups of paths}\label{sec:start}
+
+Fix independent time intervals. A path through their boundary times earns the sum of its scores between consecutive boundaries. Let $U(x)$ be the largest total from $x$ to a free endpoint. The scores are stationary under spatial translations. Take nonempty finite groups of starts $A<B$ with prices $p_x$. Write
+\begin{equation*}
+ M_J=\max_{x\in J}\{p_x+U(x)\},\qquad
+ M_B^+=\max_{x\in B}\{p_x+U(x+\rho)\},\qquad
+ \Delta=M_A-M_B\,,
+\end{equation*}
+where $\rho>0$ is a shift to the right. Give every start in $B$ an additional price $l$. For a bounded measurable test $\phi$ set
+\begin{equation}\label{eq:change}
+ \mathcal R(\phi)=\int_{\R}\phi(l)
+ \E\{\max(M_A,M_B^++l)-\max(M_A,M_B+l)\}\dd l\,.
+\end{equation}
+How does the change depend on the price? As a comparison, take $U$ to be Brownian motion of variance rate $D$, with stationary increments. In expected maxima, moving $B$ inserts a common independent Gaussian increment of variance $\rho D$ in all its offers. At small shifts this gives $\mathcal R(\phi)\simeq \rho D\,\E\phi(\Delta)/2$. We shall work in the reverse direction.
+
+Choose a price near the tie and a level just below both best scores. Give each station the label of the better group there. Trace the losing group until it first becomes impossible to beat the level through a station with its label. The interval where this happens carries a number in $[0,1]$. Its mean gives a variance estimate and its dependence on $\Delta$ gives the error in the Brownian comparison.
+
+\subsection{The setting}
+Number the cuts $0,\ldots,p$. On a common lattice of stations let $K_i(x,y)$ be the score across interval $i$ from $x$ at cut $i$ to $y$ at cut $i+1$, with $-\infty$ for an impossible step. Suppose the matrices are independent, each has translation invariant law and
+\begin{equation}\label{eq:order}
+ K_i(x,y)+K_i(x',y')\geq K_i(x,y')+K_i(x',y)
+ \quad (x\leq x',\ y\leq y')\,.
+\end{equation}
+Suppose each matrix has positive association, meaning nonnegative covariance for bounded increasing functions of its entries. Let $\rho$ be a multiple of the lattice spacing. Require finite free values of finite second moment, finite upper bounds on the shifted optimizations below, measurable maxima and attainment for every nonempty optimization. A deterministic bounded range of displacements with at least one available step per station and square integrable bounds on finite entries suffices for these finiteness requirements.
+
+For $J=A,B$ write $D_i^J(x)$ for the best prefix total from $J$ to $x$ at cut $i$, including the initial price but excluding $l$. At each reachable station take the better of $D_i^A(x),D_i^B(x)+l$, denoting the value by $D_i(x)$ and its label by $J_i(x)$. Ties between labels at a station occur for only countably many $l$ and can be decided in favor of $B$. The labels are ordered by \eqref{eq:order}. Indeed sorting two paths on every cut cannot lower their combined score. Along each maximizing prefix the label is constant outside the exceptional prices.
+
+Let $H_i(x)$ be the best continuation, with $H_p=0$. Put
+\begin{equation*}
+ C_i^J(l)=\max_{x:\,J_i(x)=J}\{D_i(x)+H_i(x)\},\qquad M=\max(M_A,M_B+l)\,.
+\end{equation*}
+Empty maxima have value $-\infty$. Each list $C_i^J(l)$ is nonincreasing in $i$, since a winning prefix can be cut one step earlier. The larger value stays $M$.
+
+\step{The random choice}
+Fix $G>0$. Independently of the sample draw $(\lambda,r)$ uniformly from the triangle $|\lambda|<r<G$, of area $G^2$. Set
+\begin{equation}\label{eq:triangle}
+ l=\Delta+\lambda,\qquad u=M-r\,.
+\end{equation}
+The losing label $J$ is $A$ for $\lambda>0$ and $B$ for $\lambda<0$. Its starting total exceeds $u$ as in Figure~\ref{fig:drop}. Select the unique $i$ with
+\begin{equation}\label{eq:drop}
+ C_i^J(l)>u\geq C_{i+1}^J(l)\,.
+\end{equation}
+If there is none, then give the sample value $T=0$. Otherwise compute $T$ at this $i$ by \eqref{eq:thin} below.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.68cm,font=\footnotesize,>=Stealth]
+\fill[sea!10] (-1.6,2.5)--(0,0)--(1.6,2.5)--cycle;
+\draw[gray,->] (-2,0)--(2,0) node[right]{$\lambda$};
+\draw[gray,->] (0,-.25)--(0,3) node[above]{$r$};
+\draw[sea,thick] (-1.6,2.5)--(0,0)--(1.6,2.5)--cycle;
+\node at (-.55,1.98) {$B$};
+\node at (.55,1.98) {$A$};
+\node[left] at (-1.6,2.5) {$G$};
+\fill[clay] (.52,1.5) circle (1.5pt);
+\begin{scope}[shift={(3.25,0)}]
+\fill[clay!9] (2.3,-.1) rectangle (4,3.15);
+\foreach \xx in {0,1.1,2.3,4,5.2,6.4} \draw[gray!65] (\xx,-.1)--(\xx,3.15);
+\draw[sea,very thick] (0,.25)--(1.1,.75)--(2.3,.4)--(4,1.4);
+\draw[clay,very thick] (0,2.9)--(1.1,2.14)--(2.3,2.58)--(4,1.4)--(5.2,1.9)--(6.4,1.7);
+\fill (4,1.4) circle (1.45pt) node[right=2pt,below]{$y$};
+\node[left] at (0,.25) {$A$};
+\node[left] at (0,2.9) {$B$};
+\node[below] at (2.3,-.1) {$i$};
+\node[below] at (4,-.1) {$i+1$};
+\node[below] at (6.4,-.1) {$p$};
+\end{scope}
+\end{tikzpicture}
+\caption{The label in the triangle is the losing one. On the right a path from $A$ can still beat the level at cut $i$, but $B$ owns its exit $y$.}\label{fig:drop}
+\end{figure}
+
+\subsection{The statement}
+Take $L\geq 10G$ and $g=G/40$. Write $\Prob_i$ for resampling just interval $i$ and set $D_*=\max(|M_A|,|M_B|,|M_B^+|)$. We use three bounds.
+\begin{enumerate}
+\item \textbf{Separation.} The comparison \eqref{eq:decouple} below between a separated search and two independent searches costs at most $\xi$ in probability.
+\item \textbf{Changes of score.} For each $i$ there are estimates $m_A,m_B$ measurable off interval $i$, bounded by $L/4$ in modulus, for which outside probability $\xi$,
+\begin{equation}\label{eq:small}
+ |M_J-m_J|\leq g,\qquad |H_{i+1}(y+e)-H_{i+1}(y)|\leq g\quad(e=\pm\rho)\,,
+\end{equation}
+for both groups and every reachable exit $y$ before applying the offset. Also $\E[D_*^2\ind_{\{D_*>L/4\}}]\leq\xi L^2$.
+\item \textbf{Disjoint paths.} Use \eqref{eq:two} below with tolerances $a,b\geq0$ in price and level. Both vanish for planar path maxima. For a directed polymer at temperature $\tau>0$ one may take $a=\tau\log(4(m+1))$ and $b=\tau\log 2$ when each interval contains at most $m$ time steps.
+\end{enumerate}
+Here $0\leq\xi\leq1$. The first two bounds concern finite intervals only. Section~\ref{sec:instances} gives the model calculations.
+
+\begin{theorem}\label{th:main}
+Under these hypotheses the choice $0\leq T\leq1$ in \eqref{eq:drop} is independent of the test and for $|\phi|\leq1$ satisfies
+\begin{equation}\label{eq:representation}
+ \left|\mathcal R(\phi)-G^2\E[T\phi(\Delta)]\right|
+ \leq C p\{\xi L^2+G(a+b)\}+G^3\Lip\phi\,.
+\end{equation}
+One has exactly
+\begin{equation}\label{eq:second}
+ \mathcal R(1)=\tfrac12\E\big[(M_A-M_B^+)^2-\Delta^2\big]\,.
+\end{equation}
+The constant $C$ is numerical. Replacing $\phi(\Delta)$ in \eqref{eq:representation} by $\phi(l)$ at \eqref{eq:triangle} removes the term with $\Lip\phi$.
+\end{theorem}
+
+The argument starts with the displacement comparison of \citet[Sections 21--22]{AP} and its matrix version in \citet[Sections 18--20]{M}. We use one randomly chosen loss of a label both to sample a location and to compute the contribution at that location. Section~\ref{sec:instances} deals directly with the distribution of a polymer within each interval. The martingale estimate below allows a comparison to depend on the interior of a smaller box. We use no theorem from those manuscripts.
+
+Proposition~\ref{prop:model} verifies the path comparisons. Lemma~\ref{lem:stable} gives the effect of perturbing the prices, and Lemma~\ref{lem:mart} in Section~\ref{sec:mart} controls dependence across scales. Theorem~\ref{th:row} in Section~\ref{sec:normal} states the resulting bound on expected maxima.
+
+The finite formula is a statement about each score law. Its use in a limit requires estimates. We give the estimates needed to turn it into Brownian increments below. The formula on its own does not imply convergence to the directed landscape. \textbf{Proved under the stated hypotheses.} This status applies to each finite statement and each step of its proof. The last subsection specifies the conditional application to limits.
+
+\section{One change of the spatial displacement}\label{sec:proof}
+
+For every interval $i$ and pair of offsets $e_A,e_B$ use
+\begin{align*}
+ U_J&=\max_{x,y:\,J_i(x)=J}
+       \{D_i(x)+K_i(x,y)+H_{i+1}(y+e_J)\},\\
+ V_J&=\max_{y:\,J_{i+1}(y)=J}
+       \{D_{i+1}(y)+H_{i+1}(y+e_J)\}\,.
+\end{align*}
+Thus $V_J\leq U_J$. Write $E_J(l,u)=\{U_J>u\}$ and $F_J(l,u)=\{V_J>u\}$. When $K_i$ is resampled, all labels through cut $i$ stay fixed and the labels at $i+1$ are recomputed. In particular $E_J$ is increasing in this matrix.
+
+\step{The two probability bounds}
+Use offsets $(0,\rho)$ and set
+\begin{equation*}
+ Z_i(l)=\max_x\{D_i(x)+H_i(x+\rho\ind_{\{J_i(x)=B\}})\}\,.
+\end{equation*}
+In $Z_i$ the displacement occurs just before interval $i$. In $Z_{i+1}=\max(V_A,V_B)$ it occurs just after. We require for $(l,u)\in\mathcal D=[-L,L]\times[-3L,3L]$,
+\begin{equation}\label{eq:decouple}
+ \left|\Prob(Z_i(l)>u)-\E\{1-(1-\Prob_i(E_A))(1-\Prob_i(E_B))\}\right|\leq\xi\,.
+\end{equation}
+For the second bound, off interval $i$ require almost surely, at almost every $(l,u)$,
+\begin{equation}\label{eq:two}
+ \Prob_i\big(F_A(l+a,u+b)\cap F_B(l-a,u+b)\big)
+       \leq \Prob_i(E_A(l,u))\Prob_i(E_B(l,u))\,.
+\end{equation}
+
+\step{The probability attached to the selected interval}
+For given $l,u$ and offsets write
+\begin{align*}
+ d_i&=\Prob_i(E_A\setminus F_A)+\Prob_i(E_B\setminus F_B),\\
+ g_i&=1-(1-\Prob_i(E_A))(1-\Prob_i(E_B))-\Prob_i(F_A\cup F_B)\\
+    &=d_i+\Prob_i(F_A\cap F_B)-\Prob_i(E_A)\Prob_i(E_B)\,.
+\end{align*}
+Positive association of $E_A,E_B$ gives $g_i\geq\Prob_i(E_A\cup E_B)-\Prob_i(F_A\cup F_B)\geq0$. Define
+\begin{equation}\label{eq:thin}
+ t_i=\min(1,g_i/d_i),\qquad
+ T=t_i(l,u)\quad\text{at the interval in \eqref{eq:drop}}\,,
+\end{equation}
+with value zero at $d_i=0$. In $T$ use offsets $(0,\rho)$ for label $A$ and $(-\rho,0)$ for label $B$. Hold the numerical values $l,u$ fixed throughout the conditional probabilities. This prescription uses no auxiliary choice of paths.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+\step{Telescoping}
+Subtract from each maximum in \eqref{eq:change} its first offer plus the difference of the two offers times $\ind_{\{l>0\}}$. The subtractions cancel in expectation by stationarity. Each remainder is nonnegative with integral half the square of the price giving a tie. This proves \eqref{eq:second} and permits truncation to $|l|\leq L$ at cost $C\xi L^2$. Project both original maxima to $[-3L,3L]$ at the same cost by the tail bound. Write the difference as an integral of exceedance indicators in $u$ and telescope from $Z_0$ to $Z_p$. By \eqref{eq:decouple},
+\begin{equation*}
+ \mathcal R(\phi)=\sum_{i<p}\iint_{\mathcal D}\phi(l)\E g_i\dd l\dd u+O(p\xi L^2)\,.
+\end{equation*}
+Here we still use $(0,\rho)$ for both labels.
+
+\step{The two small intervals of integration}
+Put $m=\max(m_A,m_B+l)$ and $\delta=m_A-m_B$. Write $\zeta$ for the conditional failure probability of \eqref{eq:small}. On success,
+\begin{equation*}
+ m-2g\leq\max_J V_J\leq\max_J U_J\leq m+2g,\qquad
+ U_J\leq m_J+l\ind_{\{J=B\}}+2g\,.
+\end{equation*}
+The lower bound tests the ordinary winning path through its exit. Below this band in $u$ we have $g_i\leq\zeta$, and above it $g_i\leq2\zeta$. Inside the band when $|l-\delta|>8g$, only the group winning at the estimates can exceed the level on success, and its best entrance offer also wins at its exit. Indeed a better opposite prefix there with its own offset would lose at most $2g$ on changing the offset, less than the separation of the two offers whenever the first exceeds $u$. Thus $g_i\leq2\zeta$ there as well.
+
+It follows that replacing $g_i$ by $t_i d_i$ outside
+\begin{equation*}
+ |l-\delta|\leq8g,\qquad |u-m_A|\leq11g\,,
+\end{equation*}
+costs at most $C L^2\zeta$ in integral. Inside this rectangle the excess is $(g_i-d_i)_+$. By \eqref{eq:two} it is bounded by the loss of the intersection when the two $F$ tests are tightened. At fixed $u$ the $A$ test decreases and the $B$ test increases in $l$, and at fixed $l$ both decrease in $u$. Integrating the losses first for the price changes and then for the level changes costs at most $44ga+32gb$. This calculation is conditional on the exterior. Its average uses $\E\zeta\leq\xi$.
+
+\step{Returning to a single sample}
+There remain the two terms $t_i\ind_{E_J\setminus F_J}$, averaged and integrated. In each keep only
+\begin{equation*}
+ u\geq M^{(J)}-G,\qquad M^{(J)}=\max_y\{D_{i+1}(y)+H_{i+1}(y+e_J)\}\,.
+\end{equation*}
+Outside the preceding rectangle the total discarded integral is bounded by the estimate for $g_i$. Inside it, on \eqref{eq:small}, we have $M^{(J)}\leq m_A+10g$ so the restriction is automatic. Thus the cost per interval is again $C\xi L^2$ in expectation.
+
+In the term for $B$ replace $H_{i+1}(y)$ everywhere by $H_{i+1}(y-\rho)$ before evaluating the integrals. This preserves the joint law with all preceding matrices, including the conditional probability calculation in $t_i$. Now the offset of the contributing group in each term is zero, $M^{(J)}=M$ and $E_J\setminus F_J$ means precisely \eqref{eq:drop}. Only the losing label can contribute. Since its initial total is $M-|\Delta-l|$, the integration domain is exactly \eqref{eq:triangle} up to null boundaries and the truncation to $\mathcal D$. The change of variables has unit absolute Jacobian. When $D_*\leq L/4$ the triangle is inside $\mathcal D$. Otherwise extending the sum of the integrals costs at most $G^2$ on this sample by uniqueness of the selected interval. This proves the formula with $\phi(l)$. Finally $|l-\Delta|\leq G$ in the triangle.
+\end{proof}
+
+\step{Two paths supplied by the choice}
+At \eqref{eq:drop}, take an entrance $x$ of label $J$ and an exit $y$ giving a total above $u$ with the ordinary continuation. The opposite label owns $y$. Use its prefix to the same $y$ and continue together. Each path loses less than $G$ from its own group's optimum and they have opposite labels on every earlier cut. More precisely, for $s>0$ one may require that the entrance still beats the level on making its label less favorable by $2s$ in $l$, at cost at most $8ps/G$ in probability. Indeed at fixed $u$ each tightened test loses length at most $2s$ in $l$, and $M_A-G\leq u\leq M_A+G$ on \eqref{eq:triangle}. At the intermediate price both prefixes then win by at least $s$ through the entrance cut. The other prefix wins at the original price at $y$ and hence on every earlier cut along it. The first wins through $x$ at the less favorable price. For the first path use the prefix and step selected by the stricter test.
+
+\section{The calculations within one interval}\label{sec:instances}
+
+Only the following models are needed for the comparison. One can subtract the increment of a deterministic affine function from each score. Stationarity here refers to the environment and to the score matrices. There is no assumption of a stationary height function.
+
+\begin{enumerate}
+\item For directed passage on the square lattice a path moves by zero or one station at each time step. Sum i.i.d.\ real rewards on arrivals and maximize. For a directed polymer with temperature $\tau>0$ use $\tau\log\sum_\pi\exp(S(\pi)/\tau)$ on the interval, with $S(\pi)$ the same sum. Use nonconstant laws of finite second moment.
+\item For planar first passage take the negative minimum of the sum of independent identically distributed positive edge costs on nearest-neighbor paths. On each interval take paths strictly between its boundary lines except at the two ends. Vertices on these lines have integer spatial coordinates. The paths can turn back. For finiteness one may take costs in $[a_0,b_0]$ with $0<a_0<b_0$ and absolute spatial slope less than $a_0$.
+\item For the Poisson forcing of Burgers take a homogeneous Poisson process in space and time with independent bounded positive rewards. Maximize the sum of rewards at points visited less half the integral of squared speed over absolutely continuous paths. Use a fixed positive spatial mesh at the cuts. Between them positions are real.
+\item In ballistic deposition put independent Poisson clocks of rate one at the integers. At a ring at $x$, a path can stay at $x$ and gain one, or move from a neighbor to $x$ and gain $\alpha\in[0,1]$. Waiting is free. Maximize the total.
+\end{enumerate}
+
+\begin{proposition}\label{prop:model}
+For these scores the matrices have the order and association properties in Section~\ref{sec:start}. They satisfy \eqref{eq:two} with the stated tolerances. For directed passage and its polymer \eqref{eq:decouple} is exact for intervals of at most $m$ steps when $\rho\geq m$. For every model the error in \eqref{eq:decouple} is bounded by the probabilities of leaving the regions specified below.
+\end{proposition}
+
+\begin{proof}
+\step{Finiteness}
+On an open strip of height $h\geq2$, going up one step, across and then up gives cost at most $b_0(h+|y-x|)$. The opposite bound $a_0(h+|y-x|)$ forces finite choices in every maximization against the allowed plane. At height one only the vertical step is allowed. For a finite horizon and fixed starts a vertical trial and the same lower bound restrict all relevant total lengths by a deterministic constant, also with one fixed shift.
+
+In the clock model the expected number of ordered sequences of $k$ usable rings from one start in duration $h$ is at most $(3h)^k/k!$, by integrating times and summing choices of moves. In the planar Poisson model a competitive list of $k$ points over fixed duration $h$ has total spatial variation at most $C_h(1+\sqrt k)$ against a fixed trial. Indeed the energy is at least the square of that variation divided by $2h$, and the rewards and the plane contribute at most $C(1+k)$ plus a linear term in the variation. A fixed spatial shift changes the constants only. In a strip of this radius the chance of at least $k$ points is at most $(C_h(1+\sqrt k))^k/k!$ by the Poisson factorial moments. These two counts follow by conditioning on the number of points in each bounded region, where the locations are independent uniform draws. Thus the number of points used, path range and absolute free values have moments of every fixed order. For a given ordered list join visits by straight segments. The finite choice of mesh positions and lists on compact sets proves attainment. These arguments apply with fixed starts and duration, and after taking the union over countably many prescribed starts and cuts. In an independent field at a cut a free continuation grows sublinearly in the absolute starting station almost surely by the moment bounds and summation. This permits the mixed optimizations with that continuation as well.
+
+\step{Ordering}
+In the three maximum rules a pair with endpoints in reversed order must meet. In the open strip this follows by planar separation, applied after deleting loops. In deposition distinct rings have distinct times almost surely and a jump is to a neighbor. In the Poisson plane use continuity of the spatial paths. Exchange the tails at an intersection. In first passage erase resulting loops, and in the Poisson plane count a reward at the intersection on the incoming portion only. This proves \eqref{eq:order}. For the polymer exchange at the first meeting. This is an injection from reversed pairs into ordered pairs preserving the product of their weights. Sum over the pairs and take logarithms.
+
+\step{Independence on disjoint regions}
+The open strips read disjoint edge sets. In directed passage and its polymer omit the starting layer. In both Poisson models deterministic time cuts almost surely contain no ring or point. Association for independent real weights follows successively from the one-coordinate covariance calculation with two independent copies. Use negative costs as the variables for first passage. For Poisson configurations condition on the counts in a finite partition of a bounded region. The conditional expectations of increasing functions are increasing in the counts by adding independent points, also with independent marks. Refine the partitions and exhaust space. The conditional expectations converge in second mean for bounded functions by martingale convergence, proving association.
+
+We use the following consequence of independence. Suppose two increasing events admit witnesses determined by two disjoint prescribed sets of independent coordinates, with a finite list of allowed pairs of sets. Each witness event on its own set must be increasing and imply the corresponding test. The probability that some pair of witnesses occurs is at most the product of the two test probabilities. Indeed give the two tests independent copies of one coordinate at a time, retaining the same list. Conditional on all other coordinates the old union is either certain or the union of two increasing events in the shared coordinate, according to which witness uses it. By association, replacing the coordinate by independent copies can only increase that probability. At the end drop the list restriction. This proof allows independent associated configurations as the coordinates and countable unions by exhaustion.
+
+\step{Disjoint witnesses for maxima}
+Use winning prefixes in $F_A(l,u)$ and $F_B(l,u)$. Their entrance labels are $A,B$ respectively. A meeting in the interval would let the two prefixes exchange tails. The sum of the rival offers would then be at least the sum of the two winning offers at the exits, contradicting the strict labels. For the open strip delete cycles as above. Thus their disjoint visited sites or edges suffice to witness $E_A,E_B$. In the Poisson models the finitely many used points or rings can be separated by disjoint unions of rational boxes or time intervals at fixed stations. Compute each restricted score with only the corresponding configuration, keeping the exterior prefix and continuation prices. Each score remains above the required level. Further points can only help. Subdivide each finite list of regions at all boundaries before applying the independent-coordinate comparison. This proves \eqref{eq:two} with $a=b=0$.
+
+\step{Disjoint witnesses for polymers}
+Use exits $y_A,y_B$ for the two tightened tests in \eqref{eq:two}. At those exits choose maximizing entrance stations $x_A,x_B$ in the update of $D_{i+1}$. At price $l$ they have their respective labels in order at both cuts. Comparing with the opposite prefix at each exit and adding gives
+\begin{equation}\label{eq:crosspoly}
+ K_i(x_A,y_A)+K_i(x_B,y_B)
+ \geq K_i(x_A,y_B)+K_i(x_B,y_A)+2a\,.
+\end{equation}
+With the environment held fixed take independent paths on the two chosen pairs, with probabilities proportional to their exponential weights. Swapping at the first meeting maps intersecting pairs back into the reversed pairs with unchanged product. By \eqref{eq:crosspoly} the meeting probability is at most $\delta^2$ for $\delta=e^{-a/\tau}$.
+
+At each layer take the least integer $z$ for which the first path lies at or below $z$ with probability at least $1-\delta$. It lies at or above $z$ with probability at least $\delta$. Hence the second path is at or below $z$ with probability at most $\delta$, by independence and the meeting bound. Use the stations at or below $z$ for the first path and strictly above $z$ for the second. These disjoint regions retain at least $1-(m+1)\delta\geq3/4$ of each sum. The loss of score is less than $b$. On restoring price $l$ the two entrance labels still hold and neither offer decreases. Testing just on these regions proves \eqref{eq:two} by the preceding comparison, taking the finite union over positions and separating integers. The regions may be found using the whole sample since every test on a prescribed region uses only its own data.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.52cm,font=\footnotesize]
+\foreach \xx/\zz in {0/1,1/1,2/2,3/3,4/3,5/4,6/4}{
+ \foreach \yy in {0,...,6}{
+ \ifnum\yy>\zz\relax \fill[clay!52] (\xx,\yy) circle (1.55pt);
+ \else\fill[sea!58] (\xx,\yy) circle (1.55pt);\fi}}
+\draw[black,dashed] (0,1.5)--(1,1.5)--(2,2.5)--(3,3.5)--(4,3.5)--(5,4.5)--(6,4.5);
+\draw[sea,very thick] (0,0)--(1,1)--(2,1)--(3,2)--(4,2)--(5,3)--(6,3);
+\draw[clay,very thick] (0,3)--(1,4)--(2,4)--(3,4)--(4,5)--(5,5)--(6,6);
+\node[left] at (0,0) {$x_A$};
+\node[left] at (0,3) {$x_B$};
+\node[right] at (6,3) {$y_A$};
+\node[right] at (6,6) {$y_B$};
+\end{tikzpicture}
+\caption{Each layer is divided at a quantile of the lower path. In the fixed environment each of the two regions retains at least three quarters of its own partition sum.}
+\end{figure}
+
+\step{The separation error}
+Condition off the interval. For every entrance $x$ restrict the data for steps from $x$ to a prescribed region translated by $x$. Choose the region so its translates at distance greater than $\rho$ are disjoint. For instance use a strip of width $\rho$ around a common deterministic line through the entrance, with a fixed boundary convention. Use only paths in that region. In $Z_i$ the translated right entrances are more than $\rho$ from all left entrances. The two collections of restricted data are therefore independent. Translating the right data back gives the restricted version of the two independent searches in \eqref{eq:decouple}. Thus that error is at most the sum of the probabilities that either side of this comparison changes upon restriction. For the directed lattice use all displacements from zero through $m$ when $\rho\geq m$.
+\end{proof}
+
+\subsection{What a cut costs}
+For directed passage by a maximum the calculation on cuts is exact. For a polymer between fixed endpoints over $n$ steps the difference between the true score and the maximum of the sums of the interval scores lies in $[0,\tau(p-1)\log(n+1)]$. Indeed the exponential sum splits according to the stations on the $p-1$ interior cuts, with at most $(n+1)^{p-1}$ choices. One more such factor suffices for a free end. In the open first passage model the concatenated paths give trials in the plane. A bound in the opposite direction requires control of returns to a cut. The Poisson action requires control of rounding the spatial position at a cut. The finite theorem concerns exactly the indicated matrices.
+
+\section{Comparing two sets of prices}\label{sec:stable}
+
+Fix one interval $i$ and divide its exits into an ordered sequence of cells. At a loss in this interval record the first cell admitting an entrance and exit for the losing test $E_J$ with offset zero. Assume this first cell exists. One may require the test at the less favorable price from the end of Section~\ref{sec:proof}, with $0\leq s\leq G/10$, and use a separate symbol in the absence of such a cell. We want to compare two samples that may have different scores outside a neighborhood of this interval. The prices can differ there by arbitrary constants, one per group and one for the continuation.
+
+For $0<z\leq1$ let $T_z$ be given by the same rule as $T$, using
+\begin{equation*}
+ t_{i,z}=\frac{\min(g_i,d_i)}{\max(d_i,z)}\,.
+\end{equation*}
+This change costs little in mean. Under \eqref{eq:small},
+\begin{equation}\label{eq:discard}
+ \E |T-T_z|\leq Cp(z+\xi)\,.
+\end{equation}
+Indeed a change requires $d_i<z$. On success in \eqref{eq:small} the triangle lies in $|l-m_A+m_B|\leq2G,\ |u-m_A|\leq2G$. At fixed $l,u$ in that rectangle condition off interval $i$. For each orientation its own loss event has conditional probability at most $d_i$ since the losing offset is zero. Integrate on this exterior rectangle, divide by $G^2$ and add the failure probabilities.
+
+In two given samples designate one interval and one cell in each. Use the same $G,\rho,s$. For each pair of stations and $e=0,\pm\rho$ form the numbers
+\begin{equation}\label{eq:values}
+ D_i^J(x)+K_i(x,y)+H_{i+1}(y+e)-M_J,\qquad J=A,B\,.
+\end{equation}
+Under a redraw replace only $K_i$, keeping the original $M_J$. For $0\leq h\leq G/100$ suppose one can match subsets of the entrance and exit stations by bijections so that whenever a number on either side is at least $-10G$ the stations are matched and the numbers differ by at most $h$. Use the same matching for all groups and offsets. Membership of exits in the designated cell and in the union of earlier cells must agree. Suppose further that one can couple redraws in the two samples, each with its ordinary law, so that the same comparison of numbers holds with probability at least $1-\zeta$. The matching under a redraw may change. These hypotheses concern the scores before the draw in \eqref{eq:triangle}.
+
+\begin{lemma}\label{lem:stable}
+Under the matching hypotheses, use the same $(\lambda,r)$ for the two samples. Write $I,\widetilde I$ for the indicators of a loss recorded in the respective designated cells. With expectations over the triangle only,
+\begin{equation}\label{eq:cell}
+ \E |I-\widetilde I|\leq Ch/G,\qquad
+ \E |I T_z-\widetilde I\widetilde T_z|\leq (C/z)(h/G+\zeta)\,.
+\end{equation}
+The first conclusion requires only the comparison before a redraw.
+\end{lemma}
+
+\begin{proof}
+Use coordinates $\lambda$ and $t=u-M_A=\max(0,\lambda)-r$ in $[-G,G]^2$. Add $\lambda$ to the numbers for $B$. For $E_J$ ask whether some number for $J$ exceeds $t$ and beats the rival with the same entrance, exit and offset. For $F_J$ require that it beat all rivals at that exit, with the same offset but arbitrary entrance. These tests work also for a subset of exits. They are decreasing in $t$ and monotone in $\lambda$, with direction determined by the group.
+
+A true test transfers when we lower $t$ by $2h$ and change $\lambda$ in its favor by $3h$. Indeed the original number exceeds $-3G$ before adding the price, and every rival that could defeat the transferred offer also exceeds $-10G$ on the side where it is needed. The two changes of score cost at most $2h$ in the comparison. This holds in both directions and also with the extra price change $2s$. Ties in the price take zero area. For $h=0$ the tests agree.
+
+Slicing the square in each coordinate, the integral of the absolute difference of the indicators is at most $CGh$ by monotonicity. Use the two tests in the loss, the test on the cell and the test on earlier cells. This proves the first bound. For redrawn tests integrate over the coupling and add $CG^2\zeta$. Products and sums defining $g_i,d_i$ cost at most a constant times this total error. The quotient defining $t_{i,z}$ is $C/z$-Lipschitz on the nonnegative quadrant since its numerator never exceeds its denominator. Dividing by $G^2$ proves the second bound.
+\end{proof}
+
+\step{A sufficient condition for matching}
+Suppose the samples use identical scores between two cuts bracketing the interval, on a common region up to translation. Compare prefix prices on a window at the earlier cut for each group and continuation prices on a window at the later cut. Suppose they agree up to constants $c_A,c_B,c_*$ with uniform error $q\leq G/400$ for each list. Require that every number in \eqref{eq:values} at least $-10G$ have a maximizing representative passing through the windows in that region, with the same requirement after the coupled redraws except on probability $\zeta$. Include the jump by $e$ before testing the later window, and require the translation to respect the cells. Then the hypotheses hold with $h=4q$. Indeed the maximizing representatives at zero offset first compare the two $M_J$ to within $2q$ after adding $c_J+c_*$. Each relevant representative now transfers with error at most $4q$ after normalization. For the reverse bound, if the opposite number is larger, then it too is relevant. This argument also works with the original normalizations after redraws.
+
+\section{Conditioning on success at several scales}\label{sec:mart}
+
+The contribution $T$ may depend on the entire sample. Estimate \eqref{eq:cell} allows a local comparison after matching the two groups. The next point is how to use repeated opportunities for such a comparison. To separate it from the starting price difference, compare two experiments through successively finer observations. For example one can record the interval and cell in Section~\ref{sec:stable} and reveal the data outside decreasing boxes about the cell. At a given scale one wants a part of each conditional law of the same positive mass on which the two contributions have close means. Membership in this part may involve smaller scales. The following estimate quantifies how much of the interior one needs to see.
+
+\begin{lemma}\label{lem:mart}
+Let $(\mathcal F_j)_{j=0}^m$ be a filtration, write $\E_j$ for conditional expectation and take an $\mathcal F_m$-measurable variable $|D|\leq1$. Fix $c>0,\ C_0\geq1,\ 0<\theta<1,\ 0\leq\eta\leq1$ and $\varepsilon\geq0$. For $0\leq i<m$ let $B_i\in\mathcal F_i$. Suppose on $B_i$ there is a weight $0\leq R_i\leq1$ with
+\begin{equation}\label{eq:common}
+ \E_i R_i\geq c,\qquad |\E_i(R_iD)|\leq\varepsilon\,,
+\end{equation}
+and for each $i\leq j<m$ an $\mathcal F_j$-measurable $0\leq R_{ij}\leq1$ with
+\begin{equation}\label{eq:early}
+ \E_i|R_i-R_{ij}|\leq C_0\theta^{j-i}+\eta\,.
+\end{equation}
+Then for each integer $k\geq0$,
+\begin{equation}\label{eq:decay}
+ \E(\E_0D)^2\leq
+ \Prob\Big\{\sum_{i<m}\ind_{B_i}<k\Big\}+\Lambda^{-k}
+       +C(\varepsilon^2+\eta)\,,
+\end{equation}
+where $\Lambda>1$ and $C<\infty$ depend only on $c,C_0,\theta$.
+\end{lemma}
+
+\begin{proof}
+Set $D_j=\E_jD,\ d_j'=D_j-D_{j-1}$ for $j\geq1$ and $\beta=\sqrt\theta$. Put
+\begin{equation*}
+ U_i'=\sum_{j=i+1}^m\beta^{j-i-1}\E_i(d_j')^2,\qquad Z_i'=D_i^2+\beta U_i'\,.
+\end{equation*}
+Here and below the conditional second moments mean the conditional expectations of the squares. On $B_i$ we claim
+\begin{equation}\label{eq:variance}
+ D_i^2\leq C_1(\varepsilon^2+\eta+U_i')\,.
+\end{equation}
+In fact $c|D_i|\leq\varepsilon+|\E_i[R_i(D-D_i)]|$. In the expansion against $d_j'$ subtract $R_{i,j-1}$ from $R_i$. For $j-i-1$ with $\theta^{j-i-1}\geq\eta$, conditional Cauchy--Schwarz and \eqref{eq:early} bound the sum in absolute value by
+\begin{equation*}
+ \sqrt{C_0+1}\sum_{j>i}\beta^{j-i-1}\sqrt{\E_i(d_j')^2}
+ \leq\sqrt{(C_0+1)U_i'/(1-\beta)}\,.
+\end{equation*}
+If there is a remaining tail starting at $j$, then subtract $R_{i,j-1}$ just once against $D-D_{j-1}$. Its cost is at most $2(C_0+1)\eta$. This proves \eqref{eq:variance}.
+
+Orthogonality gives $\E_i Z_{i+1}'=Z_i'+(1-\beta)U_i'$. Thus it is at least $Z_i'$ everywhere and at least $\Lambda Z_i'-C_2(\varepsilon^2+\eta)$ on $B_i$, with $\Lambda=1+(1-\beta)/(C_1+\beta)$. Divide by $\Lambda^{N_{i+1}}$, where $N_j=\sum_{i<j}\ind_{B_i}$. The divisors are known at time $i$, and $\sum_{i<m}\ind_{B_i}\Lambda^{-N_{i+1}}\leq1/(\Lambda-1)$. Summing and using $Z_m'=D^2\leq1$ proves \eqref{eq:decay}.
+\end{proof}
+
+\subsection{Application to the displacement}
+Take independent experiments and use the product of their filtrations. For $D=T-\widetilde T$ write $\overline T=\E\widetilde T$. A way to verify \eqref{eq:common} is to find weights in the two conditional laws of equal mass $b\geq c$, with weighted means of the two contributions differing by at most $\varepsilon$. Each weight may use both current histories and the remaining data on its own side. Take $R_i$ to be the product of the weights. Its conditional mass is $b^2$ and its signed integral against $D$ is at most $b\varepsilon$ in modulus. Products of approximations in \eqref{eq:early} cost the sum of the errors. In particular the two full samples are still independent. A coupling of the weighted laws suffices to estimate their difference of means.
+
+Let $a_0$ be the square root of the right side of \eqref{eq:decay}. For every $\mathcal F_0$-measurable estimate $\widehat\Delta$ using only the first sample put $h_0=\E|\widehat\Delta-\Delta|$. Under the hypotheses of Theorem~\ref{th:main} and Lemma~\ref{lem:mart}, for every bounded Lipschitz test,
+\begin{align}
+ |\mathcal R(\phi)-w\E\phi(\Delta)|
+ &\leq e_0\|\phi\|_\infty + h_1\Lip\phi,\qquad w=G^2\overline T,\label{eq:heat}\\
+ e_0&=Cp\{\xi L^2+G(a+b)\}+G^2 a_0,\qquad h_1=G^2(G+h_0)\nonumber\,.
+\end{align}
+Indeed $\E[(T-\overline T)\phi(\Delta)]=\E[D\phi(\Delta)]$. Replace $\Delta$ by its estimate and apply Cauchy--Schwarz to $\E_0 D$. The same argument works with $T_z,\widetilde T_z$ by adding $CpG^2(z+\xi)$ to $e_0$ and using $w=G^2\E\widetilde T_z$. In this form only the first sample needs the error bound \eqref{eq:discard}. The comparison experiment can be fixed throughout a family of starting offers.
+
+\section{From a displacement to Gaussian increments}\label{sec:normal}
+
+We give the finite calculation that turns \eqref{eq:heat} into a statement about a row. For a stationary field $U$ of integrable free values let
+\begin{equation*}
+ F(l)=\E\max(M_A,M_B+l),\qquad F^+(l)=\E\max(M_A,M_B^++l)\,.
+\end{equation*}
+For a function on the line let $P_v$ denote convolution with the centered normal of variance $v$, with $P_0$ the identity. Moving the group $B$ should act on the price like $P_{2w}$. This follows from the fact that the second derivative of $F$ is the law of $\Delta$.
+
+\begin{lemma}\label{lem:one}
+If \eqref{eq:heat} holds with $w\geq0$, then for every $\sigma>0$,
+\begin{equation}\label{eq:smooth}
+ \|P_{\sigma^2}F^+-P_{\sigma^2+2w}F\|_\infty
+ \leq C\left(\frac{e_0}{\sigma}+\frac{h_1}{\sigma^2}+
+                    \frac{w^2}{\sigma^3}\right)\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $F(l)=\E M_A+\E(l-\Delta)_+$. For $v>0$ let $\gamma_v$ be the normal density. Differentiation under the Gaussian integral followed by two integrations by parts gives
+\begin{equation*}
+ \frac{\partial}{\partial v}P_v F(l)=\tfrac12\E\gamma_v(l-\Delta)\,.
+\end{equation*}
+Apply \eqref{eq:heat} to the translate of $\gamma_{\sigma^2}$. Its supremum and Lipschitz constant are bounded respectively by $C/\sigma$ and $C/\sigma^2$. Integration of the derivative from $\sigma^2$ to $\sigma^2+2w$ costs at most $Cw^2/\sigma^3$ beyond the first term since $\|\partial_v\gamma_v\|_\infty\leq Cv^{-3/2}$.
+\end{proof}
+
+Take $d\geq2$ stations $x_1<\cdots<x_d$ and prices $p_1,\ldots,p_d$. Let $q$ be a positive multiple of the station spacing. For a gap $r_j=x_{j+1}-x_j$ put
+\begin{equation*}
+ k_j=\max(0,\lfloor(r_j-q)/\rho\rfloor),\qquad
+ b_*=\sup_{0<r<q+\rho}\E|U(r)-U(0)|\,,
+\end{equation*}
+with the supremum over stations. Write $B$ for standard Brownian motion on the positive half line started at zero.
+
+\begin{theorem}\label{th:row}
+Assume \eqref{eq:heat} with the same $w\geq0,e_0,h_1$ for all prices, for a single left station and the remaining right stations of each suffix of the list, with the first gap of that suffix reduced by $j'\rho$ for $1\leq j'\leq k_j$ at gap $j$. Then for all $\sigma>0$,
+\begin{align}
+ &\left|\E\max_{j\leq d}\{p_j+U(x_j)\}-\E U(0)
+       -\E\max_{j\leq d}\{p_j+\sqrt{2w/\rho}\,B(x_j-x_1)\}\right|\nonumber\\
+ &\quad\leq C d(\sigma+b_*)+C\sqrt{d w(q+\rho)/\rho}\nonumber\\
+ &\qquad +C\sum_{j<d}\sum_{a'=0}^{k_j-1}
+ \left(\frac{e_0}{s_{a'}}+\frac{h_1}{s_{a'}^2}+\frac{w^2}{s_{a'}^3}\right),
+ \qquad s_{a'}=\sqrt{\sigma^2+2wa'}\,.\label{eq:row}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+At the first gap smooth the price of the whole suffix by a normal of standard deviation $\sigma$. The maximum is one-Lipschitz in this price, so this costs at most $\sigma$. Shorten the gap successively by $\rho$ and add $2w$ to the price variance at each step. Lemma~\ref{lem:one} bounds the total cost by the first inner sum times $C$. Remove the initial smoothing at the same cost as before. The gap is now positive and less than $q+\rho$. Moving the first station to the second changes the expected maximum by at most $b_*$. Replace the two prices there by their maximum, retaining the normal addition of variance $2wk_1$ on all prices from the second onward before taking that maximum. Translate the stations back by stationarity. Condition on the new prices and repeat for each gap with fresh normals.
+
+At the last station the expected free value contributes $\E U(0)$. The remaining expression is the expected maximum of the original prices plus partial sums of the independent normals. To replace $2wk_j$ by $2wr_j/\rho$ add independent normals of variance at most $2w(q+\rho)/\rho$ at each gap. The largest absolute partial sum of these additions has expectation at most twice the standard deviation of their total by the martingale maximal inequality. This gives the stated bound.
+\end{proof}
+
+\step{Recovering the law}
+Consider a sequence of such comparisons with fixed $d$, and divide heights and prices by a common positive scale at each stage. Suppose the right side of \eqref{eq:row} divided by that scale tends to zero and the Gaussian increments converge to a vector of positive finite variances. Multiply each price by the scale before applying \eqref{eq:row}. The centered expected maxima then converge as functions of the rescaled prices. The right derivative in the first price is the probability that every difference from the first height lies below or at its corresponding price difference. Two difference quotients bound this derivative, and the limiting Gaussian vector has no ties at fixed prices. Sending the quotient lengths to zero proves convergence of all joint distribution functions of the increments. No independence between the row and its value at the first station was required.
+
+\step{Uniformity over prices}
+For a finite family of configurations it is enough to control relative prices within each group on a large bounded range. Indeed let the maximum absolute centered free value over all stations used in both configurations be $V$, centering by a common deterministic number. Raise each price smaller than its group maximum less $R$ to that threshold. For either group maximum the change is at most $(2V-R)_+$. The same bound holds for the total maximum, also with a random price added to one group. Thus one may apply \eqref{eq:smooth} at each step to truncated prices with additional cost $2\E(2V-R)_+$. Constants subtracted from the two groups separately only translate the argument $l$ and the value of $F$.
+
+\subsection{What remains for a limit theorem}
+The finite bounds are proved for the stated hypotheses. In a growth model the matrices and $\rho$ vary with the time horizon. For a Brownian row the principal estimates still needed here are
+\begin{equation*}
+ \frac{2G^2\E\widetilde T}{\rho}\longrightarrow D\in(0,\infty),\qquad
+ \frac{\text{right side of \eqref{eq:row}}}{\text{height scale}}\longrightarrow0\,.
+\end{equation*}
+In particular one needs control of the conditional laws in \eqref{eq:common}--\eqref{eq:early} at enough scales, with the same reference law for different starting prices. Proving the change of displacement formula for one interval does not settle these estimates. Passage from a free row to the full field also requires control of the shape and of paths outside the spatial windows.
+
+\begin{thebibliography}{9}
+\bibitem[Armstrong(2026)]{AP}
+S.~Armstrong.
+\emph{Fluctuations and curvature in planar first-passage percolation}.
+\href{https://hexagonmath.org/2612.02098v1}{14 December 2026}.
+
+\bibitem[Planar growth project(2026)]{M}
+\emph{Planar growth and the directed landscape}.
+\href{https://github.com/nitromannitol/KPZ-universality-history/blob/7ef80200af16d003d5255054e5064348d772ce1d/agents/astra-universality/results/microscopic.tex}{KPZ universality history, revision 7ef8020}.
+\end{thebibliography}
+\end{document}

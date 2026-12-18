@@ -12,6 +12,10 @@ All the papers here are AI-generated, unrefereed drafts. The [working record](ST
 
 ## What carries over to the other models?
 
+[Moving a set of starting points, 11 pages](manuscript/moves/moves.pdf) · [Standalone LaTeX](manuscript/moves/moves.tex) · [Exact finite checks](verification/check_moves.py)
+
+**Finite comparison.** One formula applies to vertex LPP, directed polymers, first passage in open strips, Poisson forcing of Burgers on a mesh and ballistic deposition. It expresses the change in an expected maximum as the contribution of one randomly chosen interval, up to the explicit errors in Theorem 1.1. Lemma 5.1 controls dependence across scales. Theorem 6.2 gives a quantitative Brownian comparison under uniform estimates. Verifying those estimates from the individual growth rules is ongoing.
+
 [Notes for the other proof groups](synthesis/parallel.md) cover the current work on the displacement comparison, including the finite polymer calculation and the question about conditioning on the exterior of a box.
 
 [The common proof, 23 pages](manuscript/common/growth.pdf) · [Standalone LaTeX](manuscript/common/growth.tex) · [Hypotheses and connection with LPP](synthesis/common.md)

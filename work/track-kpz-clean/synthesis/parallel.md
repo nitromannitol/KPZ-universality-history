@@ -2,6 +2,12 @@
 
 Updated 18 December 2026 UTC. This track is on `codex/clean-kpz-proof` in KPZ-universality-history. The [LPP draft](../manuscript/general/lpp.pdf) is fixed for now. The present question is how much of the proof works directly for all the growth rules. These notes are AI-generated and unrefereed.
 
+## Displacement formula now available
+
+[Read the 11-page proof](../manuscript/moves/moves.pdf) or [use the source](../manuscript/moves/moves.tex). The finite comparison on pages 1–4 chooses a price $l$ near the tie between two groups of starts. It then picks the first interval where the losing group can no longer beat a random level through a station with its own label. At this one interval a conditional probability calculation gives a contribution $T\in[0,1]$. The integral of the displacement against a test function of price equals $G^2\mathbb E[T\phi(l)]$ up to the errors in (1.6), where $G$ is the size of the price window. With constant test the integral is exactly half the change in the second moment of the difference.
+
+Pages 5–6 give the calculation within each model. Pages 7–9 compare the contributions conditional on the exterior. Lemma 5.1 permits a nonzero error $\eta$ in the conditional approximation. The resulting bound is uniform in the number of scales. Pages 9–11 give the Gaussian comparison, including the cost of each shortened gap. The next step is to control the conditional mass in (5.1) and its approximation in (5.2).
+
 ## Two observations about the displacement comparison
 
 **Proved for a finite interval under the indicated hypotheses.** For a nearest-neighbor directed polymer at temperature $\tau$, take two ordered entrance and exit pairs. Suppose each wins over the opposite prefix at its exit by at least $a=\tau\log(4(m+1))$, where $m$ is the number of steps. Conditional on the weights, independent samples from their two path laws meet with probability at most $\delta^2$ for $\delta=\exp(-a/\tau)$. Indeed exchange at the first meeting. The ratio of the two products of partition sums is at most $\exp(-2a/\tau)$ by adding the two price inequalities.
