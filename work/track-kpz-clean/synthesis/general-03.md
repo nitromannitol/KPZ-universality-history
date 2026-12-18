@@ -1,6 +1,6 @@
 # Which models does the common proof cover?
 
-[Local growth and the KPZ fixed point, 48 pages](../manuscript/unified/unified.pdf) · [Standalone LaTeX](../manuscript/unified/unified.tex) · [Working record](../STATUS.md)
+[Local growth and the KPZ fixed point, 49 pages](../manuscript/unified/unified.pdf) · [Standalone LaTeX](../manuscript/unified/unified.tex) · [Working record](../STATUS.md)
 
 This is an AI-generated, unrefereed mathematical draft. Theorem 1.1 on page 2 is conditional. It gives convergence of a collection of height evolutions in the same noise to evolution by **one directed landscape**. Sections 12, 13, 15 and 16 give model proofs starting with the rates or equations. Section 17 gives the four-variable limit from a point. The [58-page LPP proof](../manuscript/general/lpp.pdf) is separate.
 
@@ -11,7 +11,7 @@ This is an AI-generated, unrefereed mathematical draft. Theorem 1.1 on page 2 is
 * For two or three regular or fresh stationary inputs, the evolution of the maximum agrees with the maximum of the evolutions up to the error in (1.6). For a maximum of scores this error is zero. For logarithms of positive integrals it is at most the temperature times $\log 3$.
 * For some finite $p>2$ the symmetric difference $G(r)$ of the stationary growth rate at slopes $d\pm r$ satisfies $\limsup_{r\downarrow0}G(r)/r^p=\infty$. The exponent of the maximum error is at most $1/(p+1)$. Section 19 derives this power condition for a class of updates with independent additive noise when the error is $o(N^{1/4})$ and the stationary hypotheses hold.
 
-The common proof takes pages 1–20. The model checks can skip Section 4 when $2<p<3$ already works. The only specialized references are [Dauvergne, Ortmann and Virág](https://arxiv.org/pdf/1812.00309v7) for the reference evolution and [Dauvergne and Zhang](https://arxiv.org/pdf/2412.13032v3) for the joint coupling. Standard analysis, probability and stochastic calculus are used throughout.
+The common proof takes pages 1–20. The model checks can skip Section 4 when $2<p<3$ already works. The only specialized inputs are [Dauvergne, Ortmann and Virág](https://arxiv.org/pdf/1812.00309v7) for the reference evolution and [Dauvergne and Zhang](https://arxiv.org/pdf/2412.13032v3) for the joint coupling. The reference to [Kołodziejek, Sorensen and Zeng](https://arxiv.org/pdf/2612.24334v1) in Theorem 12.2 credits the family of models and the example on page 24. Its proofs of the local conditions are included. Standard analysis, probability and stochastic calculus are used throughout.
 
 ## What follows
 
@@ -32,6 +32,7 @@ The initial profiles converge locally uniformly with a common linear bound. The 
 | --- | --- |
 | Asymmetric simple exclusion, including a bounded varying symmetric part at fixed positive bias | None beyond the rates in Theorem 12.1 and Corollary 13.1. Includes step data. |
 | Bounded totally asymmetric zero range with the condition on successive differences in Theorem 12.1 | None beyond the specified rates. Includes an infinite pile and more general initial data in Theorem 17.1. |
+| Simultaneous random updates from two parents on the line | Theorem 12.2 checks all the hypotheses from order, the local inequality (12.3) with the stated error, and the product identity (12.7). Includes finite integer examples and the real example on page 24. The equality case of the integer example has a zero limit at the proposed scale. |
 | Brownian heights with one-sided drift $g(h_i-h_{i-1})$ | Theorem 15.1 starts with mixtures of exponentials or the stated polynomial and convexity conditions. Corollary 17.2 gives the exact extra integral test for a point source. |
 | Stochastic heat equation with multiplicative space-time white noise, or the Cole–Hopf KPZ equation | Theorem 16.1 derives equilibrium and growth speed, including the normalization of the noise correction, and gives convergence of the point kernel. |
 | General lattice directed polymers, other local height rules, random viscous equations | The tests for maxima and forcing only handle parts of the hypotheses. In particular the construction and estimates of stationary rows remain model dependent. |
