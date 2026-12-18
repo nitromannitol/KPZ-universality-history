@@ -12,6 +12,14 @@ All the papers here are AI-generated, unrefereed drafts. The [working record](ST
 
 ## What carries over to the other models?
 
+**[Stationary heights and the scale of KPZ growth, 25 pages](manuscript/scale/scale.pdf)** · [Standalone LaTeX](manuscript/scale/scale.tex) · [Assumptions, models and proof guide](synthesis/general-02.md)
+
+Theorem 1.1 gives a common proof for local ordered height models. It requires control of the error in evolving a maximum, nearby stationary states, moment bounds along rows, a Brownian limit at one slope and a lower bound on the departure of the mean growth rate from linearity along one sequence. It derives the scales, which can include a slowly varying factor. It gives joint convergence to the evolution by one directed landscape for continuous inputs with a linear bound. Sections 12–13 give proofs from the rates for asymmetric exclusion, including a varying symmetric part, and a class of zero range processes. Section 14 checks the estimate on evolving maxima for some nonlinear updates and viscous equations. Their remaining hypotheses are separate.
+
+[A variance criterion for the KPZ fixed point, 13 pages](manuscript/variance/variance.pdf) · [Standalone LaTeX](manuscript/variance/variance.tex)
+
+This alternative classification of limiting transitions replaces the half-line independence estimate below by monotone dependence of the heights at just two times and a single variance estimate. It permits a zero time multiplier. All three papers in this section use DOV for the reference law and DZ for the coupled conclusion.
+
 **[An equilibrium criterion for the KPZ fixed point, 11 pages](manuscript/evolution/evolution.pdf)** · [Standalone LaTeX](manuscript/evolution/evolution.tex) · [Proposed scope and model list](synthesis/scope.md)
 
 Theorem 1.1 classifies limiting height evolutions. Assume an ordered, translation invariant Markov evolution continuous in the initial profile. Its spatial increments preserve Brownian motion. The expected height at one point is submodular in the starting profile. In equilibrium the changes in height far from a spatial cut must decouple across it at a scale $t^\gamma$ with $\gamma>1/2$, as specified in (1.2). The conclusion is the KPZ fixed point up to deterministic translations and a time multiplier. The multiplier can vanish, giving a deterministic evolution. The proof recovers the three constants and uses only DOV as a specialized input. Corollary 6.1 uses DZ to couple several starting profiles. The Edwards–Wilkinson example shows why the strict threshold matters.

@@ -118,3 +118,18 @@ All three then compared the other drafts and the coordinator's proposed transiti
 The coordinator combined the short-interval comparison from Section 9 of [the earlier paper](manuscript/common/growth.tex) with a single obstacle, a slope response computed from the stationary change and a new sum of mean differences for overlapping triangular functions. A median argument removed the fluctuation moment assumption. A conditional expectation onto a central interval removed a second time from the separation hypothesis. A bounded-change convexity argument reduced the mean hypothesis to bounded inputs. The paper includes a direct derivation of Brownian invariance and a counterexample to including the diffusive exponent.
 
 [Exact finite checks](verification/check_evolution.py) cover 13,122 overlapping lowerings, 15,250 discrete switch tests and 93 series coefficients. These are checks of finite examples. All eleven pages were inspected and the source compiles without unresolved references or overfull boxes.
+
+
+## General round 2
+
+18 December 2026 UTC. [Stationary heights and the scale of KPZ growth](manuscript/scale/scale.pdf) contains a conditional theorem on local evolution, proofs from the rates for two kinds of particle system and partial tests for other models. [A variance criterion for the KPZ fixed point](manuscript/variance/variance.pdf) is a separate conditional theorem about limiting transitions. Both are unrefereed. [The reading guide](synthesis/general-02.md) distinguishes their conclusions and assumptions.
+
+| Assignment | Independent start | Independent close | Time | Comparison |
+| --- | --- | --- | --- | --- |
+| A, scalar mean, nonlinear updates and comparison | 01:08:08 | 01:30:53 | 22m45s | 14m23s |
+| B, conservative particle systems | 01:08:15 | 01:29:56 | 21m41s | 14m56s |
+| C, equilibrium and compactness | 01:08:23 | 01:32:00 | 23m37s | 13m43s |
+
+A and B independently found a comparison by ordering binary discrepancies. B extended it to packets at a zero range site. A supplied the entropy and viscous tests. The coordinator contributed the selection and interpolation of radii, the convexity proof by shifting stationary rows, a compactness argument on linearly growing inputs and the covariance and smoothing proof for the separate variance theorem. In comparison, B removed the restriction on the power by a bounded change of Brownian drift. A and C both reduced the dependence test in the variance proof to pairs. C gave another construction using only stationary test trajectories. The selected manuscript uses regular initial tests as well. All three authors checked the other approaches. These comparisons do not constitute independent refereeing.
+
+Both standalone sources compiled without unresolved references or box warnings. All 25 and 13 pages were visually inspected. The [finite calculations](verification/check_scale.py) checked 1,020 inversion weights, 1,538 exchanges, 5,664 ordered prefix updates, 15,368 packet comparisons, 28,230 consecutive group comparisons and 24 exponent and normalization examples. The [checks of the obstacle calculation](verification/check_evolution.py) also pass. These are finite tests only.
