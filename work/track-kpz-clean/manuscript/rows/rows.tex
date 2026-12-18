@@ -1,0 +1,354 @@
+\documentclass[11pt]{amsart}
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{sea}{HTML}{115568}
+\definecolor{clay}{HTML}{963B24}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\newcommand{\nf}[2]{{#1}/{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\mathsf s}
+\newcommand{\step}[1]{\par\smallskip\noindent\textsc{#1.}\enspace}
+\newcommand{\result}[1]{\par\smallskip\noindent\textsc{#1.}\enspace}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+
+\title[Stationary rows]{When is a stationary row Brownian?}
+\date{Unrefereed working draft, December 2026}
+\maketitle
+
+\section{A test on the first conditional moment}\label{sec:models}
+
+Let a height on a line evolve with fresh randomness in successive time intervals. Write $b(q)$ for the mean growth per unit time in a stationary state of slope $q$. At slope $d$ measure its deviation from linearity by
+\begin{equation*}
+ G(r)\coloneqq \tfrac12\{b(d+r)+b(d-r)\}-b(d)\,.
+\end{equation*}
+Our assumption on $b$ is that for some finite $p>2$,
+\begin{equation}\label{eq:nonflat}
+ \limsup_{r\downarrow0} G(r)/r^p=\infty\,.
+\end{equation}
+We study the spatial law of a stationary row. The main step is to compare two stationary rows started independently in the same noise. In each scaling limit used below, the difference of their final profiles is locally of bounded variation near almost every point, at each fixed positive time. We use this to identify the variance of a limiting spatial martingale.
+
+Here are the precise hypotheses. Space is $\R$ or $\Z$ and time is continuous or discrete. Use linear interpolation in space. In continuous time allow paths with jumps, and use the uniform distance to continuous interpolations on compact sets as specified below.
+
+\step{Order and local comparison}
+Write $K_{s,t}f$ for the output at time $t\geq s$ from an admissible height $f$ at time $s$. Use standard Borel noise spaces and assume measurable maps, the identity at time zero, composition on successive intervals and a noise law invariant under translations of space and time. Maps use only the noise in their time interval. Noises on successive time intervals are independent, as are restrictions to disjoint spatial regions varying deterministically with time. We allow a fixed finite range of spatial dependence provided the noise can be redrawn independently outside a collar of fixed width. The laws of the maps are equivariant under translations. Assume pathwise order and commutation with addition of constants. For integer heights allow integer constants, rounding all comparisons outwards with an error of at most one. Assume admissibility is preserved under the dynamics, constants and pointwise maxima.
+
+For each fixed speed $v$ use cylinders $a\leq x-v(t-s)\leq b$, with a fixed collar width $C_0$ on the lateral boundary. Whenever two evolutions use the same noise there, order on the base and throughout the two lateral collars implies order inside. Here agreement of noise is required on the cylinder including a collar of width $C_0$ outside it. Ordering the heights within distance $C_0$ on both sides of each edge suffices. When resampling across a cut we use a cylinder a fixed distance inside the common region.
+
+\step{Stationary differences}
+For every $q$ in an open interval about $d$, start with a row of slope $q$ independent of future noise. Assume the resulting field $H_q$ has stationary space-time increments with mean $qx+b(q)t$ for displacement $(x,t)$. Write $Z_q(x,t)=H_q(x,t)-qx-b(q)t$. Require, locally uniformly in $q$, for each $1\leq k<\infty$,
+\begin{equation}\label{eq:row}
+ \|Z_q(x,t)-Z_q(y,t)\|_k\leq C_k\sqrt{1+|x-y|},
+ \qquad \|\osc_{[0,1]^2}Z_q\|_k\leq C_k\,.
+\end{equation}
+For continuous space assume continuous initial rows. Pinning a row means subtracting its value at a specified point.
+
+\step{Evolution of a maximum}
+Take two or three independent stationary inputs $f_j$ of slopes in a fixed smaller open interval about $d$, pinned at specified sites and shifted by arbitrary constants. At a single terminal, with common future noise, write
+\begin{equation*}
+ e_t(x)=K_{0,t}(\max_j f_j)(x)-\max_j K_{0,t} f_j(x)\geq0\,.
+\end{equation*}
+Assume for some $0\leq\alpha\leq1/(p+1)$ and every finite $k\geq1$, uniformly in the indicated choices,
+\begin{equation}\label{eq:approx}
+ \|e_t(x)\|_k\leq C_k t^\alpha\qquad (t\geq1)\,.
+\end{equation}
+The bound is for each list and each terminal individually. No deterministic profiles are tested. A maximum of scores satisfies it with zero error. For $\tau\log\int\exp(f/\tau)\dd\mu$ with $\tau>0$, the error is at most $\tau\log3$.
+
+\step{The initial row}
+Write $Z(x)=Z_d(x,0)-Z_d(0,0)$ and $B_m(x)=Z(mx)/\sqrt m$. For every $k\geq1,\ x_1,\ldots,x_k\leq0,\ u>0$ and bounded continuous $\Phi$ on $\R^k$ assume
+\begin{equation}\label{eq:pred}
+ \lim_{m\to\infty}\E B_m(u)\Phi(B_m(x_1),\ldots,B_m(x_k))=0\,.
+\end{equation}
+A sufficient condition is $\|\E[Z(m)\mid (Z(x))_{x\leq0}]\|_1=o(\sqrt m)$. For lattice rows it suffices that the conditional mean of $Z(j)-Z(j-1)$ given the same past have first norm $o(j^{-1/2})$, by summation. A Brownian limit implies \eqref{eq:pred} by uniform integrability. Condition \eqref{eq:pred} alone is a first moment condition.
+
+Fix a sufficiently small $r_0>0$ and take $r_n\downarrow0$ satisfying
+\begin{equation}\label{eq:chosen}
+ \lambda_n\coloneqq G(r_n)/r_n^p=\max_{r_n\leq r\leq r_0}G(r)/r^p\,.
+\end{equation}
+We prove continuity of $G$ below, so such sequences exist by \eqref{eq:nonflat}. Put
+\begin{equation}\label{eq:units}
+ S_n=1/r_n,\qquad W_n=S_n^2,\qquad T_n=S_n/(4G(r_n))\,.
+\end{equation}
+Omit initial indices with $G(r_n)\leq0$.
+
+\begin{theorem}\label{th:row}
+Under the assumptions above, on every subsequence on which $\Var Z(W_n)/W_n\to D>0$, the processes $B_{W_n}$ converge in law, locally uniformly, to two-sided Brownian motion with variance rate $D$.
+\end{theorem}
+
+In particular, suppose $0<c r^2\leq G(r)\leq C r^2$ at small radii, $\alpha<1/3$ and $\Var Z(m)/m\to D>0$. Then the conclusion holds at all spatial scales $m\to\infty$. Indeed one can take $p=2$ in the estimates below, using $r_n=1/\sqrt{m_n}$ for an arbitrary $m_n\to\infty$ and $\lambda_n=G(r_n)/r_n^2$. The upper estimate \eqref{eq:upper} holds with an additional factor $C/c$, and $\lambda_n$ stays between two positive constants. In this case $o(t^{1/3})$ in \eqref{eq:approx} suffices.
+
+The theorem and its proof are conditional on the hypotheses in this section. We give the time estimates as well, so there are no special inputs about a limiting evolution. Constants may depend on the hypotheses, compact slope intervals, moment orders and fixed observation windows.
+
+\section{Moments from a spatial row}\label{sec:timem}
+
+\step{Convexity of the mean}
+First use the bound of order $\sqrt H$ proved below at speed zero. At a fixed slope its proof uses only that the growth rates at that slope and two fixed neighboring slopes are finite. Take $q=(1-\rho)q_1+\rho q_2$ with $q_1<q_2$ in the interval of tests and $0<\rho<1$. Pin three independent rows at zero. Shift the two outer rows by $H(\bar b-b(q_i))$, where $\bar b=(1-\rho)b(q_1)+\rho b(q_2)$. The expected initial lines of these rows agree at some $x_*=O(H)$ and there equal $qx_*$. Their maximum exceeds $qx$ by at least $c|x-x_*|$ with $c>0$. Thus the shifted maximum plus $\epsilon H$ dominates the middle row on the entire line with probability tending to one. Indeed the spatial supremum estimate below on $|x|\leq C H$ costs $O(\sqrt H)$, and on doubled intervals farther out the excess is linear. Sum the moment bounds. At the terminal $(0,H)$ both shifted rows have mean $H\bar b$. The fluctuation bound, order and \eqref{eq:approx} now give $b(q)\leq\bar b+\epsilon$ by division by $H$ and passage to the limit. This proves convexity, hence continuity on the open interval.
+
+Choose a supporting slope $-v$ at $d$ and set $\Delta(u)=b(d+u)-b(d)+vu$. Then $G$ is continuous and nondecreasing for small positive radii and $0\leq\Delta(u)\leq 2G(|u|)$.
+
+\step{Choice of scales}
+Use \eqref{eq:chosen} and \eqref{eq:units}. Then $\lambda_n\to\infty$ by \eqref{eq:nonflat}. We have
+\begin{equation}\label{eq:upper}
+ 0\leq\Delta(u)\leq 2\lambda_n\max(|u|,1/S_n)^p\qquad(|u|\leq r_0)\,.
+\end{equation}
+For larger arguments this follows from \eqref{eq:chosen}, and for smaller ones from monotonicity of $G$.
+
+Use moving coordinates $z=x-vt$, with the initial point taken as the origin. Round to nearest sites and times when necessary. Write $Y_q(H)$ for the increment of $Z_q$ over duration $H$ along this moving line. For $1\leq H\leq T_n$ use the auxiliary scales
+\begin{equation}\label{eq:aux}
+ S=(4\lambda_n H)^{1/(p+1)},\quad W_0=S^2,\quad R_q=1+(S|q-d|)^{p-1}\,.
+\end{equation}
+In particular $S=S_n$ at $H=T_n$. We will prove for a fixed $q_0>0$ and every $k\geq1$,
+\begin{equation}\label{eq:time}
+ \|Y_q(H)\|_k\leq C_k S\sqrt{R_q}\qquad(|q-d|\leq q_0)\,.
+\end{equation}
+It suffices to work at all sufficiently large orders. Take $q_0$ small enough to allow comparisons at slopes up to distance $3q_0$ from $d$.
+
+\step{Comparison in a cylinder}
+Consider a cylinder $|z|\leq L$ up to duration $H$, and a copy with the same noise inside, including the outer collar, with a fresh stationary input of slope $q$. Both inputs are pinned at the origin. Denote the original and copied heights by $X,\widetilde X$. Run on the original noise two further stationary rows of slopes $q_-<q<q_+$, pinned lower by $b_0>0$. Let $V_-,V_+$ denote their evolutions. Suppose that
+\begin{enumerate}
+\item at the base $\widetilde X\leq X+A$ for $A\geq0$,
+\item on the two lateral collars $V_-,V_+$ respectively dominate $\widetilde X$,
+\item at the terminal over the center both $V_-,V_+$ lie below $X$.
+\end{enumerate}
+Then $\widetilde X\leq X+A+e_H$ at that terminal, allowing bounded rounding errors. Indeed evolve the maximum of the three initial profiles for $X+A,V_-,V_+$. Order gives the required comparison on the collars, so local comparison gives the upper bound by this evolution. Apply \eqref{eq:approx} at the terminal. Reverse the roles for the other bound.
+
+Use this argument in two cylinders with centers separated by $4L+O(1)$ at the initial time. Keep the same original stationary process in both cylinders, repinning it at each base center. Redraw the exterior independently for each copy. The two copies have independent changes with the original law by disjointness of the retained noises. The original changes in the two cylinders differ in $L^k$ by at most $C_k\sqrt L$, by two spatial increments in \eqref{eq:row}. For lattice space the centers are integer translates so the rounding convention is identical.
+
+\step{Spatial and temporal suprema}
+A spatial supremum of centered differences over distance $L\geq1$ has norm at most $C_k\sqrt L$ by summing successive dyadic grids. At level $j$ the maximum of $O(2^j)$ increments of length $O(2^{-j}L)$ costs at most $C_k 2^{j/k-j/2}\sqrt L$ until unit scale. Finish by the unit bound. Take $k>p+3$.
+
+For fixed $n$ let $M$ be one plus the supremum of the ratio in \eqref{eq:time} with the constant omitted. It is finite by summing unit increments. On a moving box of duration $H$ and width $O(L)$ with $L=rW_0,\ r\geq1$,
+\begin{equation}\label{eq:box}
+ \|\osc Z_q\|_k\leq C_k S(M\sqrt{R_q}+\sqrt r)\,.
+\end{equation}
+At level $j$ divide time into $2^{\lfloor(p+1)j\rfloor}$ parts and space into $2^{2j}$ parts. By \eqref{eq:row}, \eqref{eq:aux} and the definition of $M$, the norm of the maximum of differences between neighboring grid points and from points to their parents is at most
+\begin{equation*}
+ C_k 2^{j((p+3)/k-1)} S(M\sqrt{R_q}+\sqrt r)\,.
+\end{equation*}
+Stop when the time mesh is of order one. The spatial mesh then has order $rS^2 H^{-2/(p+1)}$, bounded below uniformly for large $n$. In a final cell use a spatial supremum on its first row and the maximum of the unit oscillations over its width. This costs at most a constant times the square root of the width in $L^k$, so the same geometric sum applies. This proves \eqref{eq:box}. Once $M$ is bounded, for bounded $r,R_q$ the tail of the sum proves tightness in the scaled moving box with continuous limits, including vanishing oscillation in the last cells.
+
+For the coarser estimate below, without $M$, we have
+\begin{equation}\label{eq:coarsebox}
+ \|\osc Z_q\|_k\leq C_k(H+\sqrt L)\quad (H,L\geq1)\,,
+\end{equation}
+on the corresponding boxes at every comparison slope. To see this divide time into $2^j$ and space into $2^{2j}$ parts, keeping the spatial grid at unit scale once reached. Up to unit time, increments over time $h\geq1$ cost $C_k h$ by summing unit increments and the bounded speed. Thus the maximum costs at most $C_k2^{j(3/k-1)}(H+\sqrt L)$. In the last cells of width $O(1+L/H^2)$ use the same spatial argument.
+
+\step{A bound of order $\sqrt H$}
+Fix $1\leq u\leq H$ and use $L=C_* uH$ with $C_*$ sufficiently large, slopes $q_\pm=q\pm q_0$ and $b_0=q_0L/2$. At the collars and terminal the required mean margins are at least $q_0 L/4$, since the time terms are bounded by $C H$. Hence \eqref{eq:coarsebox} gives failure probability at most $C_k u^{-k/2}$. Take $A=u\sqrt H$ for the initial comparison. This and the comparison between the two original changes have the same failure bound at threshold $A$ by the spatial supremum estimate. The errors in \eqref{eq:approx} exceed $A$ with probability at most $C_k u^{-k}$, since $\alpha<1/2$. Thus two independent copies $Y,Y'$ of $Y_q(H)$ satisfy
+\begin{equation*}
+ \Prob(|Y-Y'|>C u\sqrt H)\leq C_k u^{-k/2}\,.
+\end{equation*}
+For $u>H$ use $\|Y\|_k\leq C_k H$ directly. Integration with $k$ arbitrarily large and Jensen using centering prove $\|Y_q(H)\|_j\leq C_j\sqrt H$ for every fixed $j\geq1$.
+
+\step{Absorbing the unknown moment}
+Fix $\nu=1/2+1/(p-1)$ and $1/\nu<\tau<2$. Take $u\geq U$ with $U$ large and set
+\begin{equation*}
+ r=u^\tau R_q,\qquad L=rW_0,\qquad A=u S\sqrt{R_q}\,.
+\end{equation*} When $r\geq c_* S^{p-1}$ for a fixed small $c_*>0$, the preceding bound at order $j\geq2k/(1-\tau/2)$ gives
+\begin{equation*}
+ \Prob(|Y-Y'|>A)\leq C_k u^{-2k}\,,
+\end{equation*}
+since $H/S^2\leq C S^{p-1}$ and $\sqrt H/A\leq C u^{\tau/2-1}$.
+
+Otherwise put $a=\beta r^{1/(p-1)}/S$ with $\beta>0$ small. Choose $c_*$ small enough that $a\leq q_0$. Take $q_\pm=d\pm a$ and $b_0=a L/2$. For $U$ large, $|q-d|\leq a/10$ and $1/S_n\leq1/S\leq a$. By \eqref{eq:upper},
+\begin{equation*}
+ H\Delta(\pm a),\ H\Delta(q-d)\leq 2H\lambda_n a^p
+ =\frac{\beta^{p-1}}{2}a L\leq aL/100\,.
+\end{equation*}
+The required mean margins in the cylinder comparison are at least $aL/4$, including bounded collar errors for large $U$. Since $R_{q_\pm}=1+\beta^{p-1}r$, \eqref{eq:box} bounds the probability of a failed margin by
+\begin{equation*}
+ C_k\left(\frac{MS\sqrt r}{a L}\right)^k
+ \leq C_k M^k u^{-k\tau\nu}\,.
+\end{equation*}
+At threshold $A$ the spatial costs have failure probability $C_k u^{-2k}$ by the bound at order $j$ and $\sqrt L/A\leq C u^{\tau/2-1}$. The same holds for \eqref{eq:approx} by using order $2k$ and $H^\alpha\leq C S$. Hence
+\begin{equation*}
+ \Prob(|Y-Y'|>C A)
+ \leq C_k u^{-2k}+ C_k M^k u^{-k\tau\nu}\,.
+\end{equation*}
+The last exponent in absolute value exceeds $k$ by the choice of $\tau$. Integrating above $U$ against $u^{k-1}$ and applying Jensen as before gives
+\begin{equation*}
+ M^k\leq C_k(1+U^k)+C'_k U^{-k(\tau\nu-1)}M^k\,.
+\end{equation*}
+Fix $U$ large and absorb the last term. This proves \eqref{eq:time}.
+
+\step{Longer durations}
+For each fixed $A_0<\infty$ consider slopes $q=d+\theta S_n/W_n$ with $|\theta|\leq A_0$. At the scales $W_n,T_n,S_n$, \eqref{eq:box} gives tightness on compact space-time boxes, splitting at multiples of $T_n$ for longer durations. Write $U^\theta$ for the rescaled stationary trajectory, initially pinned at zero, given by
+\begin{equation*}
+ U^\theta(x,t)=\{H_q(vT_n t+W_nx,T_nt)-H_q(0,0)-d(vT_nt+W_n x)-b(d)T_n t\}/S_n\,.
+\end{equation*}
+Use nearest stations and times, adjusting the plane accordingly. Its mean is
+\begin{equation}\label{eq:tilts}
+ \theta x+c_n(\theta)t,\qquad c_n(\theta)=T_n\Delta(\theta S_n/W_n)/S_n\,,
+\end{equation}
+up to vanishing rounding errors. The coefficients are uniformly bounded by \eqref{eq:upper}. For every $\epsilon>0$ and fixed $T_*>0$ the positive parts of
+\begin{equation}\label{eq:envelope}
+ \sup_{t\leq T_*,\,x\in\R}\{|U^\theta(x,t)-\theta x|-\epsilon |x|\}\,,
+\end{equation}
+have bounded moments of each fixed order uniformly for these slopes. On every unit interval about $j\in\Z$ the norm of the first term has bound $C_k\sqrt{1+|j|}$ by \eqref{eq:row} on the base and \eqref{eq:box} in a translated box. Use Markov's inequality of arbitrarily high order and sum over $j$.
+
+\section{Changing the slope before the limit}\label{sec:recenter}
+
+Take a sequence as in Theorem~\ref{th:row}. By \eqref{eq:upper} and convexity, extract a subsequence with $c_n\to c$ uniformly on compacts. Then
+\begin{equation}\label{eq:cx}
+ c\geq0,\qquad c(0)=0,\qquad c(1)+c(-1)=1/2,\qquad
+ c(\theta)\leq C(1+|\theta|)^p\,.
+\end{equation}
+Use countably many independent initial rows with every integral tilt $\theta$ in \eqref{eq:tilts}, independently of the common future noise. Extract joint limits, still denoted $U^\theta$, of their trajectories on $[0,1]$. We use different letters for different copies at the same tilt. All row differences satisfy
+\begin{equation}\label{eq:space}
+ \|U^\theta(x,t)-U^\theta(y,t)-\theta(x-y)\|_k
+ \leq C_k\sqrt{|x-y|}\,,
+\end{equation}
+with constants independent of the integral tilt by \eqref{eq:row}. For $U=U^0$ the row at every fixed time has, modulo constants, the same law $Y$ as the limiting input. On each interval $[a,b]$ the process $Y(x)-Y(a)$ is a martingale in $x$. This follows from \eqref{eq:pred} by translating the origin to the conditioning site and using uniform integrability. In lattice space translation by the nearest site suffices by \eqref{eq:row}. Stationarity of the increments and orthogonality now give
+\begin{equation}\label{eq:diff}
+ \E(Y(x)-Y(y))^2=D|x-y|\,.
+\end{equation}
+
+\step{An estimate at large tilts}
+For $M\geq1$ put $L_M=1+\max(c(3M),c(-3M))/M$. We claim
+\begin{equation}\label{eq:tilted}
+ \|U^\theta(0,t)-t c(\theta)\|_k\leq C_k\sqrt{L_M}
+ \qquad(|\theta|\leq M,\ 0\leq t\leq1)\,.
+\end{equation}
+To see this repeat the moment proof with the central slope changed to $d'=d+\theta/S_n$, keeping the speed $v$ and the same units. For fixed $M$ and all sufficiently large $n$,
+\begin{equation}\label{eq:offset}
+ |\Delta(\theta/S_n+u)-\Delta(\theta/S_n)|
+ \leq C\lambda_n\big(L_M |u|/S_n^{p-1}+|u|^p\big)
+ \quad (|u|\leq r_0/2)\,.
+\end{equation}
+For $|u|S_n\leq M$ use the two outer secants of $c_n$ from the endpoints of $[-3M,3M]$ and nonnegativity. Otherwise use \eqref{eq:upper}. All constants are independent of $M$.
+
+In \eqref{eq:aux} replace $R_q$ by $L_M+(S|q-d'|)^{p-1}$. This quantity is still nonincreasing under subdivision of the duration. The coarse bound and the large-width case are unchanged. In the remaining comparison the first term of \eqref{eq:offset} over time $H$ costs at most $C a S^2 L_M$, at most $aL/100$ for large $U$ since $L=rS^2$ with $r\geq U^\tau L_M$. Decrease $\beta$ for the second term. Both auxiliary $R_{q_\pm}$ are at most $C r$ as before. Thus \eqref{eq:time} holds with this replacement. Taking $q=d'$ and passing to the limit proves \eqref{eq:tilted}.
+
+\step{Two possible behaviors at large tilts}
+After reflecting space as needed we claim there is one of the following alternatives.
+\begin{enumerate}
+\item There are positive integers $M_j\to\infty$ with $c(M_j)/M_j\to\infty$ and $L_{M_j}=O(c(M_j)/M_j)$.
+\item The numbers $a_+=\lim_{m\to\infty}c(m)/m$ and $a_-=\lim_{m\to\infty}c(-m)/(-m)$ are finite and
+\begin{equation*}
+ a_+m-c(m)\longrightarrow\infty\,.
+\end{equation*}
+\end{enumerate}
+Both limits of the ratios exist as extended real numbers by convexity. If either is infinite, take $F(M)=\max(c(M),c(-M))$ on powers of three. Infinitely often $F(3M)\leq3^{p+1}F(M)$ by \eqref{eq:cx}. Extract one sign attaining $F$ there. This gives the first alternative.
+
+Suppose both limits are finite. Then $a_-<a_+$ by \eqref{eq:cx}. We show that bounded deficits at both ends are impossible.
+
+\step{Comparison of three stationary rows}
+At each fixed terminal $(0,h)$ with $0<h\leq1$, an order of one limiting input below a maximum of two others implies the corresponding order of the outputs whenever the two outer slopes strictly bracket the inner slope. Indeed add an arbitrarily small slack to the maximum. The linear bounds in \eqref{eq:envelope} after subtracting the slopes can be included in subsequential convergence, taking the coefficient of $|x|$ smaller than a quarter of either slope gap. Thus outside a finite random interval the base order is automatic. Inside, use uniform convergence. Apply order and \eqref{eq:approx} at that terminal and remove the slack. The scaled errors vanish since $T_n^{1/(p+1)}/S_n\to0$, or by the little-oh hypothesis in the case of two quadratic bounds. The conclusion holds for random shifts too by taking all rational shifts first and rounding outwards.
+
+Suppose $a_\pm m-c(m)$ stays bounded at the corresponding ends $m\to\pm\infty$. These differences tend to finite limits $b_\pm$ by convexity. Fix the positive end first, put $z=h a_+$, and subtract the respective initial value at $z$ from each trajectory. For $m=0,M,2M$ let
+\begin{equation*}
+ X_m(x)=U^m(x,0)-U^m(z,0),\qquad A_m=U^m(0,h)-U^m(z,0)\,.
+\end{equation*}
+All the $A_m$ have uniformly bounded moments by \eqref{eq:space}, \eqref{eq:tilted} and the bounded deficits. Put $w=(A_{2M}-A_0)/2$. Then
+\begin{equation}\label{eq:average}
+ X_M\leq\max(X_0+w,X_{2M}-w)+e_M,\qquad \E e_M\to0,\quad e_M\geq0\,.
+\end{equation}
+Indeed at $x=z+l$ the centered fluctuations of each row around $ml$ are bounded in absolute value by $C_m |l|^{1/4}$ for $|l|\leq1$ and $C_m|l|^{3/4}$ otherwise, with $\sup_m\|C_m\|_k<\infty$ for each fixed $k$. This follows from \eqref{eq:space} by summing the dyadic supremum bounds about $z$. The maximum of the two shifted lines exceeds the middle line by $|Ml-w|$. On bounded sets of the three $C_m$ and $w$ this gives vanishing error by first restricting to small $|l|$. The positive excess has uniformly bounded second moment by maximizing the same bounds with $M\geq1$. This proves \eqref{eq:average}.
+
+Apply the comparison. At the terminal the two shifted outputs agree, so
+\begin{equation*}
+ U(0,h)\geq U(z,0)+2A_M-A_{2M}-2e_M\,.
+\end{equation*}
+The last two $A$ terms are jointly independent of the initial central row, since their inputs and the future noise are independent of that row. Their combination has mean tending to $-h b_+$. Repeat at the other end using $z=h a_-$ and negative tilts. Take expectations of the larger bound, conditioning first on the central input and then sending $M$ to infinity. This gives
+\begin{equation*}
+ 0\geq \tfrac12\E|Y(h a_+)-Y(h a_-)|-h\max(b_+,b_-)\,.
+\end{equation*}
+The first term is at least $c_*\sqrt h$ for some $c_*>0$ by \eqref{eq:diff} and interpolation with the fourth moment in \eqref{eq:space}. This is impossible for all small $h$. Reflection therefore gives the claimed alternative.
+
+\section{Order of two differences}\label{sec:order}
+
+Fix a duration $0<h\leq1$. Use the joint limits of three rows $U=U^0,\ V=U^M$ and $W=U^m$ with $0<m<M$. We allow constant shifts of $V,W$. Suppose for a finite $R$,
+\begin{equation}\label{eq:base}
+ V(x,0)<U(x,0)\quad (x\leq R),\qquad
+ W(x,0)>U(x,0)\quad (x\geq R)\,.
+\end{equation}
+Then almost surely there are no $x<y$ such that
+\begin{equation}\label{eq:contra}
+ V(x,h)>U(x,h),\qquad
+ U(y,h)>\max(V(y,h),W(y,h))\,.
+\end{equation}
+
+\step{Tracing the two inequalities}
+It suffices to exclude the strict inequalities for fixed rational shifts, $R,x,y$, by continuity and the linear bounds at both ends. Couple the countable list of trajectories to converge uniformly on compact sets, including the random bounds in \eqref{eq:envelope} at all positive rational coefficients. Keep also the scaled error in \eqref{eq:approx} for the pair $V,W$ at the station nearest $y$ and the time nearest $h$. For integer heights use shifts rounded to integer heights. The error tends to zero, as in Section~\ref{sec:recenter}.
+
+Suppose the inequalities hold. Work in microscopic moving coordinates, denoting the corresponding heights by the same letters. Let $X$ be the evolution from the maximum of the initial profiles of $V,W$. Thus $X\geq V,W$ by order. At the two terminal sites we have respectively $V-U>\delta S_n$ and $U-X>\delta S_n$ for a fixed $\delta>0$ and all large $n$. For integer heights round the threshold down once, keeping it positive. Take a large fixed box in scaled coordinates containing the terminals and $R$ in its interior. Throughout the time interval $V-U$ is negative near its far left edge and positive near its far right edge by \eqref{eq:envelope}. The box can be chosen on the realization, since the argument uses countably many possible sizes.
+
+Divide time backwards into slabs of one microscopic unit, allowing a shorter last piece in continuous time. In a slab mark the spatial positions in the moving frame at which the first strict inequality holds at some time, and mark separately those where the second holds at some time. Marks of opposite kinds are farther apart than $10(C_0+|v|+2)$ for all large $n$. Indeed at the latter marks $V-U<-\delta S_n$ by order, whereas the scaled oscillation of $V-U$ on each such neighborhood tends uniformly to zero by convergence to continuous trajectories.
+
+At the top of the slab suppose a first mark is to the left of a second. For each take the component of marks of its kind obtained by joining positions at distances at most $4(C_0+|v|+2)$. Their convex hulls are disjoint and in the same order. The first component cannot reach the left edge, nor can the second reach the right edge, by the signs just proved. Thus each component has a cylinder with both lateral collars free of marks of its kind, obtained by enlarging its hull by $2(C_0+|v|+2)$ on both sides. The two cylinders are disjoint. In each there must be a mark of that kind at the bottom of the slab. Otherwise local comparison with the threshold as a constant shift contradicts the mark at the top. This argument uses no oscillation bound on $X$.
+
+Iterate to the initial row. There the first mark has to lie to the right of $R$ in scaled coordinates and the second to its left by \eqref{eq:base}, a contradiction. The strict base inequalities persist on the chosen compact set for large $n$. This proves the assertion. Suppose $W$ loses on a terminal interval and \eqref{eq:base} holds for all shifts of $V$ near the value making it tie $U$ at an interior point. Then $V-U$ is nondecreasing in a neighborhood of that point at time $h$. Indeed a decrease between two nearby points would allow a shift giving \eqref{eq:contra}.
+
+\step{Choosing the slopes}
+Take two independent central initial rows, denoting their evolutions by $U$ and $\widetilde U$. They share the future noise with all other rows. We will find, with arbitrarily high probability, common choices of $0<m<M$ and a neighborhood of zero on which both $V-U$ and $V-\widetilde U$ are nondecreasing at time $h$. The shifts used to prove monotonicity can differ. For \eqref{eq:base} at the shift giving the terminal tie it suffices that
+\begin{align}
+ \sup_{x\leq R}\{V(x,0)-U(x,0)\}&<V(0,h)-U(0,h)\,,\label{eq:right}\\
+ \inf_{x\geq R}\{W(x,0)-U(x,0)\}&>W(0,h)-U(0,h)\,.\label{eq:left}
+\end{align}
+The second inequality allows us to lower $W$ slightly more than for a tie. Strictness and continuity then apply on a neighborhood. The corresponding inequalities for $\widetilde U$ have the same individual bounds.
+
+For bounded $R$ the left sides of \eqref{eq:right} and \eqref{eq:left} are $MR+O_{\Prob}(1)$ and $mR+O_{\Prob}(1)$, uniformly over the slopes by the spatial supremum estimate for \eqref{eq:space} and the at least unit linear trend on the outward ray. In the first alternative of Section~\ref{sec:recenter}, take $m=1$ and first choose $R$ sufficiently large for \eqref{eq:left}. Then take $M=M_j$ large enough for \eqref{eq:right}. Indeed $V(0,h)$ has mean $h c(M)$ and centered norm $O(\sqrt{L_M})=o(c(M))$.
+
+In the second alternative the centered terminal norms are uniformly bounded. Put $B_m=a_+m-c(m)$. Choose $m$ large and
+\begin{equation*}
+ R=h a_+-h B_m/(2m)\,.
+\end{equation*}
+The mean margin for \eqref{eq:left} is $h B_m/2$ up to a bounded error. For this fixed $m$ the mean margin for \eqref{eq:right} tends to infinity as $M\to\infty$ since $c(M)/M\to a_+$. This proves the required comparisons with arbitrarily high probability.
+
+Consequently for each fixed $h$ the difference $U(\cdot,h)-\widetilde U(\cdot,h)$ is almost surely of bounded variation on some neighborhood of zero. The same holds at every fixed spatial point by translation, or by doing the comparisons with the pins translated. The neighborhoods can be random. By Fubini the difference is locally of bounded variation near Lebesgue almost every point almost surely.
+
+\section{The quadratic variation}\label{sec:variance}
+
+For a row $Y$ as in \eqref{eq:diff} let $Q(Y)$ be the limit in $L^2$ of sums of squared increments on uniform dyadic partitions of a fixed bounded interval $[a,b]$. Here is an elementary verification of existence. On refining a partition from mesh $\delta$, the difference of the two sums on each old interval has conditional mean zero given the spatial past there, by the martingale property. Its second norm is at most $C\delta$ by \eqref{eq:space} and the triangle inequality, uniformly in the refinement. The differences are orthogonal across old intervals, proving the Cauchy property. Thus $Q$ is a measurable function of the increments and $\E Q=D(b-a)$.
+
+For $U,\widetilde U$ as in Section~\ref{sec:order} write $L(x)=U(x,h)-\widetilde U(x,h)$. At almost every $x$ the derivative of $L$ exists and is finite almost surely, since functions of bounded variation are differentiable almost everywhere. The increments of the pair are jointly stationary in space by translation and repinning. Thus
+\begin{equation*}
+ \E |L(x+\delta)-L(x)|^2=o(\delta)\,,
+\end{equation*}
+uniformly in $x$, by the fourth moment in \eqref{eq:space} and uniform integrability after division by $\delta$. Cauchy--Schwarz on the partition gives
+\begin{equation*}
+ Q(U(\cdot,h))=Q(\widetilde U(\cdot,h))\qquad\text{almost surely}\,.
+\end{equation*}
+The second variable is independent of $U(\cdot,0)$. This independence holds before passage to the limit because the second initial row and the common future noise are independent of the first input.
+
+Now let $h$ decrease to zero along a countable sequence. The laws of the rows modulo constants are the same at all times. For a fixed partition the sums converge to the initial sum by trajectory continuity, and their $L^2$ approximation errors for $Q$ are independent of $h$. Thus $Q(U(\cdot,h))\to Q(U(\cdot,0))$ in probability. Independence passes to the limit. Being independent of the row of which it is a function, the latter variable equals $D(b-a)$ almost surely.
+
+For completeness, conditionally on the spatial past at $a$, the squared increment over $[a,b]$ has conditional mean $D(b-a)$, by orthogonality and convergence of the sums. Apply this to each subinterval of a deterministic partition. The conditional characteristic function of a centered increment of length $\delta$ at argument $z$ differs from $\exp(-Dz^2\delta/2)$ by $O_z(\delta^{3/2})$ in first norm by Taylor expansion and \eqref{eq:space}. Replace the factors from right to left and refine. This gives the conditional normal law of the increment over the whole interval, independently of the preceding increments. Taking a leftmost point before all observations and repinning at zero gives the two-sided Brownian law. Every extracted limit has this law. This proves Theorem~\ref{th:row}.\hfill$\square$
+
+\step{Why a first moment test by itself is insufficient}
+For the spatial hypotheses alone take $Z(x)=A B(x)$ with $B$ standard two-sided Brownian motion and $A$ an independent variable equal to $1$ or $2$ with equal probabilities. This process has stationary increments, satisfies \eqref{eq:pred} exactly and has $\Var Z(m)/m=5/2$. Its rescalings all have the same non-Gaussian law, since their fourth moment at one exceeds $3(5/2)^2$. The argument with two independent inputs in the same noise excludes this possibility in the theorem.
+
+\step{Another way to test prediction}
+Suppose $\Var Z(m)/m\to D$ and for each finite collection of disjoint intervals the centered increment on the last interval has covariance of one fixed sign with every bounded increasing function of the preceding increments. The sign may depend on the collection. Then \eqref{eq:pred} holds. Indeed use the successive increments on the mesh of the observations up to zero as coordinates, divided by $\sqrt m$. The covariance of each with $B_m(u)$ tends to zero by polarization of the variances. For a Lipschitz test, a sufficiently large multiple of the sum of the coordinates plus or minus the test is increasing. Apply the sign assumption, with truncation, to these two functions. Thus the covariance with the test also tends to zero. Approximate bounded continuous tests on compact sets and use the uniform moment bounds for the tails. This verification of \eqref{eq:pred} needs only a sign for covariances with a single increment, without a rate of spatial mixing.
+\end{document}
