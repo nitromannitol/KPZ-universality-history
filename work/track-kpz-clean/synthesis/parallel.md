@@ -8,6 +8,10 @@ Updated 18 December 2026 UTC. This track is on `codex/clean-kpz-proof` in KPZ-un
 
 [The proposed scope](scope.md) explains the target for scalar heights, including models without a microscopic variational formula. [An equilibrium criterion for the KPZ fixed point](../manuscript/evolution/evolution.pdf) gives the classification under four hypotheses in Theorem 1.1. This argument needs no slope parameter for the unknown evolution. In (6.1), the constant, linear and quadratic responses follow by multiplying the stationary change at one point by the first three Gaussian polynomials of a single Brownian increment. All higher coefficients vanish by additivity and short-time separation. In Section 5 a single obstacle replaces the two used in the earlier argument. Submodularity of the scalar mean controls changes to the remaining input by a sum of decreasing weights. It suffices to establish submodularity along each convergent subsequence. [Current model questions](general-01.md) distinguish that issue from constructing the Brownian profile.
 
+## Deducing the power of the curvature
+
+[The selection of scales](curvature.md) explains how a supporting line and unbounded $G(r)/r^p$ along a sequence for some $2<p<3$ can suffice to force regular variation of index two. The proof uses the transition classification only on the selected sequences. It still needs model estimates which give the two hypotheses in that note.
+
 ## A possible lower bound for the variance
 
 [The conditional inequality for a whole time interval](blocks.md) lets one test a gain on a coarse interval while requiring separation of the two searches only on the fine intervals. Equations (CB3)–(CB5) isolate a sufficient average over spatial gaps. The part still needing proof is the control of the right group at distant stations after the shift.
