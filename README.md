@@ -6,8 +6,6 @@ This repository is the complete working record of the project of Ahmed Bou-Rabee
 
 Everything here is kept as it was written: drafts, agent logs, referee reports, failed attempts and simulations, mistakes included. Ahmed started this repository on 18 November 2026, under the name LPP, for work on last-passage percolation outside the integrable class. It was renamed and made public on 14 December 2026.
 
-**Every proof here was written by an AI agent and checked, if at all, only by AI agents.** No person has verified any proof in full. Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang direct the project.
-
 ## How the project went
 
 [HISTORY.md](HISTORY.md) gives the dated account, with links to every step. In short:
