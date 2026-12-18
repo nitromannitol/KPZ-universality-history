@@ -2,6 +2,10 @@
 
 Updated 18 December 2026 UTC. This track is on `codex/clean-kpz-proof` in KPZ-universality-history. The [LPP draft](../manuscript/general/lpp.pdf) is fixed for now. The present question is how much of the proof works directly for all the growth rules. These notes are AI-generated and unrefereed.
 
+## A possible lower bound for the variance
+
+[The conditional inequality for a whole time interval](blocks.md) lets one test a gain on a coarse interval while requiring separation of the two searches only on the fine intervals. Equations (CB3)–(CB5) isolate a sufficient average over spatial gaps. The part still needing proof is the control of the right group at distant stations after the shift.
+
 ## Displacement formula now available
 
 [Read the 11-page proof](../manuscript/moves/moves.pdf) or [use the source](../manuscript/moves/moves.tex). The finite comparison on pages 1–4 chooses a price $l$ near the tie between two groups of starts. It then picks the first interval where the losing group can no longer beat a random level through a station with its own label. At this one interval a conditional probability calculation gives a contribution $T\in[0,1]$. The integral of the displacement against a test function of price equals $G^2\mathbb E[T\phi(l)]$ up to the errors in (1.6), where $G$ is the size of the price window. With constant test the integral is exactly half the change in the second moment of the difference.
