@@ -2,6 +2,10 @@
 
 **Research target, 18 December 2026.** Take the large-time limit at fixed microscopic parameters. Another problem sends the asymmetry or noise strength to zero to obtain the KPZ equation. The fixed equation is itself one example for the large-time problem. [Quastel's survey](https://epubs.siam.org/doi/10.1137/25M1805643) explains the distinction.
 
+## Current result
+
+The [combined draft](../manuscript/unified/unified.pdf) gives the conditional scalar theorem on pages 1–20, with applications to exclusion, zero range, interacting Brownian heights and space-time white noise. The [guide](general-03.md) lists the exact restrictions on the dynamics, equilibrium and starting data. The table below is a list of tests for the larger research question.
+
 ## The statement we want to prove
 
 Follow one scalar height near a characteristic in the bulk. It can be a current, a moving interface, a passage score, the logarithm of a partition function or a solution of a random evolution equation. At local slope $q$ let $b(q)$ be the mean growth per unit time and $D$ the limiting variance of a spatial height difference divided by distance in equilibrium. Orient the height so that $\lambda=b''(q)>0$. Put

@@ -138,3 +138,17 @@ Both standalone sources compiled without unresolved references or box warnings. 
 ## Stationary rows in general round 3
 
 18 December 2026 UTC. The [eight-page row argument](manuscript/rows/rows.pdf) gives a conditional proof of the spatial Brownian limit at the selected radii from (1.4) and convergence of the variance per unit length to a positive constant. It is unrefereed. The local comparison, moment, mean and maximum assumptions are specified on pages 1 and 2. Two of the general round 3 approaches led independently to comparing profiles by using a row of intermediate slope. The coordinator used comparison in successive time intervals to avoid having to assume a crossing property. Section 5 uses equality of quadratic variations for two profiles evolved in the same noise. All eight pages have been inspected. This draft does not derive (1.4) for an arbitrary stationary row.
+
+## General round 3
+
+18 December 2026 UTC. [Local growth and the KPZ fixed point](manuscript/unified/unified.pdf) contains the common proof on pages 1–20, applications, point sources and additional criteria in 48 pages. The draft is unrefereed. The [guide](synthesis/general-03.md) distinguishes the general hypotheses from the models verified in the paper.
+
+| Assignment | Independent start | Independent close | Time | Comparison |
+| --- | --- | --- | --- | --- |
+| A, local forcing, curvature and Brownian drifts | 01:49:10 | 02:14:10 | 25m00s | 14m50s |
+| B, point sources, upper semicontinuous data and particle comparisons | 01:49:18 | 02:14:21 | 25m03s | 16m12s |
+| C, white noise, equilibrium and positive kernels | 01:49:25 | 02:14:24 | 24m59s | 12m41s |
+
+The coordinator extended the exponential drift argument to polynomial drifts using a spatially varying parameter in the logarithmic sum, proved the first moment criterion for the limiting row and extended it to slowly varying variance. A derived the response estimate for finite curvature at a single slope. B supplied the proof for the infinite pile, the entrance criterion, and the shorter comparison at a crossing. C supplied the direct stationary calculation and a proof of equality of quadratic variations by covering the intervals of bounded variation. All three comparisons led to using the same point source argument for the stochastic heat kernel. The estimates requiring ordered minors were removed from this draft. The alternatives for testing a spatial row remain a subject of investigation. These checks are exchanges among authors, without independent referee status.
+
+The source compiles without unresolved references or box warnings. All 48 final pages were inspected, using rendered page hashes to identify unchanged pages in the last editing pass. The [new finite checks](verification/check_unified.py) cover 65,892 slant comparisons, 6,936 particle label rates, 53 discrete crossings, 22,308 tests of convexity after changing the temperature, 108 normalizations and 630 reward changes. The earlier [obstacle](verification/check_evolution.py) and [particle](verification/check_scale.py) calculations were also rerun. None verifies a limiting argument.

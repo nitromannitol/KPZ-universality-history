@@ -1,4 +1,12 @@
-# The directed landscape for planar last passage
+# The directed landscape for one-dimensional growth
+
+**[Local growth and the KPZ fixed point, 48 pages](manuscript/unified/unified.pdf)** · [Standalone LaTeX](manuscript/unified/unified.tex) · [Which models does it cover?](synthesis/general-03.md)
+
+Theorem 1.1 on page 2 gives a conditional theorem for ordered local height evolutions. The common proof takes pages 1–20. Starting with the rates or equations, the draft gives model proofs for asymmetric exclusion, a class of totally asymmetric zero range processes, nonlinear interacting Brownian heights and the stochastic heat equation. Section 17 gives joint convergence from point sources to the directed landscape and exhibits a case where the result for continuous data holds and a point source fails. Sections 18–22 give additional tests for curvature, forcing and the equilibrium row. The [model list](synthesis/scope.md) includes open cases.
+
+These are AI-generated, unrefereed proofs. The general theorem uses DOV for the reference evolution and DZ for the joint coupling.
+
+## The directed landscape for planar last passage
 
 **[Read the 58-page LPP proof](manuscript/general/lpp.pdf)** · [Standalone LaTeX](manuscript/general/lpp.tex) · [Hypotheses and reading guide](synthesis/general.md)
 
