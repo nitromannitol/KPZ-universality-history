@@ -1,0 +1,29 @@
+\begin{tikzpicture}[bd,x=1cm,y=1cm]
+ \foreach \l/\r/\y/\txt in {0/12.8/2.7/\ell,4/10.4/1.8/{\ell+1},5.2/8.4/.9/{\ell+2},6.2/7.8/0/H}{
+ \node[note,left] at (-.14,\y) {$I_{\txt}$};
+ \draw[frame] (\l,\y+.18) rectangle (\r,\y-.18);
+ }
+ \foreach \l/\r/\y/\s in {0/4/2.7/sea,10.4/12.8/2.7/sea,4/5.2/1.8/axis,8.4/10.4/1.8/axis,5.2/6.2/.9/ink,7.8/8.4/.9/ink,6.2/7.8/0/ochre}{
+ \draw[draw=\s,fill=\s!14] (\l,\y+.18) rectangle (\r,\y-.18);
+ }
+ \foreach \l/\r/\y in {4/10.4/2.7,5.2/8.4/1.8,6.2/7.8/.9}{
+ \draw[guide] (\l,\y-.18)--(\l,\y-.72) (\r,\y-.18)--(\r,\y-.72);
+ }
+ \node[note,text=sea] at (2,2.7) {$5q_\ell/4$};
+ \node[note,text=sea] at (11.6,2.7) {$3q_\ell/4$};
+ \node[note,text=ochre,right] at (7.9,0){last piece};
+ \node[note,above] at (6.4,3.04) {time in parent units};
+ \draw[frame,bdar] (0,3.05)--(12.8,3.05);
+ \draw[frame] (-1.08,-.46)--(12.85,-.46);
+ \foreach \x/\step in {0/a,3.8/{a+\ell},8/{a+\ell+1},12.2/{b_0}}{
+ \node at (\x,-.88) {$\step$};
+ \node[endpoint] (v\x) at (\x,-1.36) {};
+ }
+ \draw[selected,bdar] (0.11,-1.36)--(3.67,-1.36);
+ \draw[fresh,bdar] (3.91,-1.36)--(7.87,-1.36);
+ \draw[option,dashed,bdar] (8.11,-1.36)--(12.07,-1.36);
+ \node[note,below] at (0,-1.52){start in $C$};
+ \node[note,below] at (3.8,-1.52){retain a certificate\\for $D_\ell$};
+ \node[note,below,text=sea] at (8,-1.52){reveal the pieces\\of $I_\ell\setminus I_{\ell+1}$};
+ \node[note,below,text=ochre] at (12.2,-1.52){compare the two\\ratios};
+\end{tikzpicture}

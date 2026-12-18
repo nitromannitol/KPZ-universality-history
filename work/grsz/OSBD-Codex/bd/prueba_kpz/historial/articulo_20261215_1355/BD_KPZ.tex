@@ -1,0 +1,238 @@
+% Working draft for discussion
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[margin=30mm,top=28mm,bottom=30mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,enumitem,xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{21,52,77}
+\definecolor{cross}{RGB}{20,66,112}
+\definecolor{refink}{RGB}{0,87,80}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\usepackage[font=small,labelfont={bf,color=ink},labelsep=period,hypcap=false]{caption}
+\definecolor{ochre}{RGB}{158,64,26}
+\definecolor{sea}{RGB}{0,101,103}
+\definecolor{axis}{RGB}{67,86,104}
+\tikzset{
+ bd/.style={font=\small,text=ink,line cap=round,line join=round,>=Stealth},
+ frame/.style={draw=axis!70,line width=.45pt},
+ guide/.style={draw=axis!60,line width=.38pt,dash pattern=on 2.4pt off 2pt},
+ option/.style={draw=axis,line width=.68pt},
+ selected/.style={draw=ink,line width=1.16pt},
+ rival/.style={draw=ochre,line width=1.08pt},
+ fresh/.style={draw=sea,line width=1pt},
+ endpoint/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=4.4pt,line width=.78pt},
+ event/.style={circle,fill=ochre,inner sep=0pt,minimum size=4.5pt},
+ note/.style={font=\footnotesize,inner sep=1.5pt,align=center},
+ bdar/.style={-{Stealth[length=4.5pt,width=4.25pt]}}
+}
+\usepackage[unicode,colorlinks,linkcolor=cross,citecolor=refink,urlcolor=refink,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={KPZ Universality for Ballistic Deposition and Convergence to the Directed Landscape},
+ pdfsubject={Working draft for discussion},pdfauthor={}}
+\setcounter{tocdepth}{2}
+\setlist{leftmargin=*,labelsep=.6em,itemsep=.25\baselineskip,parsep=0pt,topsep=.45\baselineskip}
+\setlist[enumerate,1]{label=\textup{(\roman*)},ref=\textup{(\roman*)}}
+\setlength{\emergencystretch}{2em}
+\frenchspacing
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=3000
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\fancyfoot[L]{\footnotesize\color{ink}Ballistic deposition}
+\fancyfoot[R]{\footnotesize\color{ink}Working draft for discussion}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand{\headrulewidth}{.28pt}
+\numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\eqd}{\stackrel{\mathrm d}{=}}
+\newcommand{\law}{\mathop{\mathrm{Law}}\nolimits}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\wto}{\Longrightarrow}
+\begin{document}
+\pagenumbering{roman}
+\thispagestyle{empty}
+\pdfbookmark[0]{Title and abstract}{title}
+\noindent{\small\color{ink}\textsc{Working draft for discussion}\hfill December 2026}\par
+\medskip\hrule\par
+\vspace{17mm}
+{\centering\color{ink}\LARGE\bfseries
+KPZ Universality for Ballistic Deposition\\[.36em]
+and Convergence to the Directed Landscape\par}
+\vspace{10mm}
+
+\begin{abstract}
+We study the continuous-time ballistic deposition model on $\Z$
+in which a particle attaches to the side of a taller neighboring
+column or lands on top of its own column. We prove convergence
+of the rescaled point-to-point reward field, jointly in both
+space-time endpoints, to the directed landscape. The convergence
+is locally uniform at positive durations and holds along any
+deterministic sequence of directions in an interior compact,
+including the vertical. The height and transverse scales are
+determined by the curvature of the speed and the asymptotic
+variance of stationary height differences. We construct the
+stationary gradients, prove a spatial Brownian limit and obtain
+strict curvature without a regularity hypothesis on the shape.
+The estimates first use scales defined by differences of
+characteristic speeds. To identify the field we compare the
+effect of short time intervals on Brownian data and then recover
+joint transitions using the stationary horizon. Consequences
+include the GOE and GUE Tracy--Widom limits for flat and seed
+data, the Baik--Rains limit at equilibrium, precise variance
+asymptotics, and approximation of geodesics by discrete optimizers.
+\end{abstract}
+
+\vspace{6mm}
+\begin{center}
+\small\color{ink}
+\textsc{Keywords}\\[.5em]
+Random growth \enspace$\cdot$\enspace Last passage percolation
+\enspace$\cdot$\enspace Stationary gradients\\
+KPZ fixed point \enspace$\cdot$\enspace Directed landscape
+\end{center}
+
+\clearpage
+\pdfbookmark[0]{Contents}{contents}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{sections/00_introduction}
+\clearpage
+\part{Growth, shape and stationary gradients}
+\input{sections/01_clocks}
+\input{sections/02_support}
+\input{sections/03_stationarity}
+\input{sections/04_strips}
+\clearpage
+\part{Spatial increments and contacts}
+\input{sections/05_origins}
+\input{sections/06_separation}
+\input{sections/07_adjoint}
+\input{sections/08_height}
+\input{sections/09_facets}
+\input{sections/10_crossing}
+\input{sections/11_contacts}
+\input{sections/12_activation}
+\input{sections/13_spatial}
+\clearpage
+\part{Intrinsic scales and random geometry}
+\input{sections/14_scales}
+\input{sections/15_seeds}
+\input{sections/16_zeros}
+\input{sections/17_variance}
+\input{sections/18_segments}
+\input{sections/19_compactness}
+\input{sections/20_geodesics}
+\input{sections/21_branches}
+\input{sections/22_ties}
+\clearpage
+\part{Local changes around a separation}
+\input{sections/23_stability}
+\input{sections/24_frequency}
+\input{sections/25_rewards}
+\input{sections/26_gates}
+\input{sections/27_switching}
+\input{sections/28_recovery}
+\input{sections/29_exteriors}
+\input{sections/30_coupling}
+\input{sections/31_matching}
+\clearpage
+\part{Response, compressibility and curvature}
+\input{sections/32_response}
+\input{sections/33_auxiliary}
+\input{sections/34_measures}
+\input{sections/35_rings}
+\input{sections/36_compressibility}
+\input{sections/37_brownian}
+\input{sections/38_curvature}
+\input{sections/39_exponents}
+\input{sections/40_transversal}
+\clearpage
+\part{Identification of the limit}
+\input{sections/41_fields}
+\input{sections/42_locality}
+\input{sections/43_currents}
+\input{sections/44_reading}
+\input{sections/45_barriers}
+\input{sections/46_transition}
+\input{sections/47_horizon}
+\input{sections/48_joint}
+\clearpage
+\part{Profiles, geodesics and height laws}
+\input{sections/49_profiles}
+\input{sections/50_exact}
+\input{sections/51_laws}
+\clearpage
+\appendix
+\input{appendices/90_stationary_law}
+\input{appendices/91_measurability}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

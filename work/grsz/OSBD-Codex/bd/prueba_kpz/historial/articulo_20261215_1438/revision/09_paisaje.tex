@@ -1,0 +1,188 @@
+\section{Cómo se identifica el paisaje común}
+
+\subsection{Una obstrucción a la identificación directa}
+
+\obj{La ley del máximo para cada entrada puede ocultar la dependencia}
+Sea $K_{ij}=2\ind_{\{i=j\}}+b_{ij}$ en dos por dos, con cuatro
+bits uniformes condicionados a paridad par o impar. Las dos
+matrices satisfacen Monge estricto y sus leyes tienen soportes
+disjuntos. Las cotas de un ortante sobre la salida para un dato
+$f$ imponen umbrales $t_j-f_i$ sobre $K_{ij}$. Para que estas
+pruebas distingan los cuatro bits, la suma diagonal debería ser
+al menos cuatro y la suma cruzada menor que dos. Las sumas son
+iguales. Se observan por tanto a lo sumo tres bits en un suceso
+no vacío y las leyes de salida coinciden para cada $f$. Véase
+la \ver{rem:parity}. Es una objeción al salto lógico con una hoja
+aislada. La estructura de intervalos temporales es información
+adicional.
+
+\punto{Reserva sobre un argumento externo}
+En Dauvergne y Zhang, versión 3, al final de la sección 3,
+\href{https://arxiv.org/pdf/2412.13032v3\#page=24}{página 24},
+hay dos dificultades al justificar (30). Para $i=1$, función
+identidad y $y>x_1$, la segunda cota impresa justo después de
+la discusión de (29) exigiría
+\[
+ y-x_1\le\sup_{x_1\le z<z'\le y}(z-z')=0 .
+\]
+Además, si $j<i$ y $x_j<x_i-\epsilon$, la rampa de índice $j$
+decrece en el intervalo inmediatamente a la izquierda de $x_i$.
+No se puede usar allí la monotonía creciente de todas las rampas.
+Estas objeciones apuntan a la justificación impresa. No son
+contraejemplos al teorema de caracterización. El artículo conserva
+la idea de poner varios perfiles en un mismo horizonte y prueba
+directamente los pasos necesarios.
+
+\subsection{Una columna y las dos ramas correctas}
+
+\punto{Qué se puede deducir sin conocer la ley conjunta}
+Para un destino $y$, el suceso $G(x_i)\le b_i$ para todo $i$
+es una sola consulta con alturas $-b_i$ y umbral cero. Para
+repeticiones se usa la menor cota. Por la inversión simultánea
+de espacio y tiempo de la referencia se obtiene
+\art{eq:onecolumn}, con origen $-y$ y destino $-x$.
+No se acoplan dos columnas de esta manera.
+
+Los brownianos $B_i$ de deriva $a_i$ y varianza dos alimentan
+el horizonte estacionario con parámetro $a_i/2$, por BSS (D.1),
+definición D.1 y observación D.2. El teorema 2.1 se aplica con
+la misma referencia para todas las filas. Al proyectar a dos
+índices se puede usar la representación
+\[
+ C_1(x),\qquad C_1(x)+\sup_{r\le x}(C_2-C_1)(r)
+\]
+tras reanclar, con $C_1,C_2$ independientes en esa representación.
+No se identifican sin más con las filas del mismo índice de la
+lista inicial.
+
+\obj{El ancla en cero puede mezclar las ramas}
+En el corte $z_0$, los incrementos del perfil de mayor deriva
+hacia la izquierda usan sólo incrementos hasta $z_0$, al restar
+$(C_2-C_1)(z_0)$ dentro de los dos supremos. Los de menor deriva
+hacia la derecha usan sólo incrementos posteriores de $C_1$.
+Quedan independientes incluso si $z_0<0$. Esta es precisamente
+la orientación de las dos \emph{cotas inferiores} del
+\ver{lem:twoBrownian} en la coordenada reflejada. Ver también
+la \art{fig:branches}.
+
+Con $\Lambda=u^{12}$ y duración $w\ge\gamma>0$, el óptimo
+determinista está en $b_*=v\pm w\Lambda/2$. Para los orígenes
+del lado incorrecto se tiene $|b-b_*|\ge\gamma\Lambda/4$.
+La razón del error a la pérdida parabólica es
+$O_\gamma(u|b-b_*|^{-5/4})=O_\gamma(u^{-14})$ en el evento
+de buenas envolventes. Se excluyen así todos los óptimos del
+lado incorrecto. Monge permite encerrar los incrementos de la
+columna entre los de las dos salidas. La ley browniana es la
+ley íntegra, antes de restringir al éxito.
+
+\punto{Coste de un aumento junto a un máximo}
+En el \ver{lem:increase} se fija una celda $[z-q,z]$. Si el máximo
+corrido aumenta se alcanza en ella su valor hasta $z$. Un punto
+casi óptimo a distancia a lo sumo $q$ cae en $[z-2q,z+q]$.
+El módulo de las tres funciones da holguras $3\alpha,2\alpha$
+en \art{eq:twoorders}. Se sustituye la columna por sus dos cotas
+inferiores y se descartan las demás condiciones. Sólo entonces
+se usa la independencia de las ramas con los dos brownianos del
+par. El acoplamiento auxiliar puede variar con la celda y el par.
+
+Sobre longitud $u^{-28}$, multiplicando por $u^{14}$, las derivas
+son acotadas y las separaciones iniciales se pueden tomar iguales
+a $h=4\alpha u^{14}$. A la derecha se requiere orden de dos
+movimientos y a la izquierda de tres. El determinante de transición
+sin colisiones aporta los factores $h$ y $h^3$ por el producto de
+diferencias de Vandermonde. La reflexión en el primer choque se
+prueba para deriva cero y la razón de densidades de los extremos
+incorpora las derivas. Así el coste por celda es
+$O(\lambda^2u^{72})$ más errores rápidos.
+
+Hay $O(\lambda^{-1}u^7)$ celdas con $u=\lambda^{-1/1000}$.
+El exponente resultante es $0.921$, suficiente para la cota
+$\lambda^{9/10}$.
+
+\subsection{Cancelación antes de imponer el éxito}
+
+\punto{Cómo se reduce la consulta múltiple en el caso compatible}
+Se usa $R$ hasta $s$ y $A$ desde $t=s+d$ hasta uno. El exterior
+contiene además todos los $B_i$. Al comparar la losa intermedia
+$P$ se tienen $H_i=R_sU_i$ y $G_i(z)=A(z,t;y_i,1)$. Los máximos
+$m_i$ y sus conjuntos $E_i$ de déficit a lo sumo $\alpha$ para
+$H_i+G_i$ son exteriores. La invariancia conjunta se aplica a
+$R_sU_i$ en ley, sin condicionar en los $B_i$ específicos.
+Se llama incompatible a un exterior si en una celda a distancia
+a lo sumo $q$ de $E_i$ y de $E_j$ no es constante $H_j-H_i$.
+La probabilidad se estima sin condicionar, por la columna de
+$i$ y la ley del par.
+
+Si el exterior es compatible, se construye $F$ copiando en cada
+celda los incrementos de cualquier perfil activo, y cero si no
+hay ninguno, uniendo continuamente. Para $z\in E_i\cap[-L,L]$
+esto da $F(x)-F(z)=H_i(x)-H_i(z)$ si $|x-z|\le q$, incluso si
+$E_i$ tiene varias componentes. A distancia $\le\lambda<q$
+se atraviesan a lo sumo dos celdas en longitud positiva. El factor
+dos en el módulo no impide que el coste cuadrático confine los
+orígenes a distancia $q$. Así la expresión \ver{eq:onepatched}
+sólo requiere una salida $PF$. Se compara esa expresión en su ley
+condicional completa, pagando aparte el fallo de representación.
+
+\lupa{En los exteriores incompatibles se prueba con
+$\psi(B)\varphi(V)$, con $\psi$ boreliana acotada y $\varphi$
+con dos derivadas acotadas. Cada coordenada $V_i$ de
+\art{eq:jointV} tiene la misma ley condicional para ambas
+hojas centrales por la transición de un dato independiente. El
+término constante y los de primer orden del desarrollo alrededor
+de $m$ tienen coeficientes exteriores, incluso tras multiplicar
+por $\psi$ y por el indicador de incompatibilidad. Por tanto
+se cancelan sus esperanzas \emph{antes} de imponer la localización
+de los máximos. No se cancela ningún producto mixto de segundo
+orden. El resto cuesta $C\alpha^2\lambda^{0.9}$ más el error de
+fallo, por Cauchy--Schwarz con momentos cuartos. Con
+$\alpha=\sqrt\lambda\,u^4$, la potencia es $1.892$, suficiente
+frente a los $O(\lambda^{-3/2})$ pasos de \art{eq:jointcost}.
+Con error lineal sería $1.396$ y no alcanzaría. Se envía
+primero la malla a cero a $\gamma$ fijo y luego $\gamma$ a cero,
+con error de la última losa $O(\gamma^{1/3})$.}
+
+\subsection{Concentración de la lista entera}
+
+\obj{Conservar únicamente las alturas no permitiría el cambio de ley}
+La igualdad en \ver{eq:jointSH} retiene los movimientos
+brownianos $B$. Para $W$ fijo se pueden trasladar por las
+funciones $\phi_j-\phi_j(0)$ de la \art{fig:ramps}. La densidad
+respecto de la ley inicial se obtiene de los incrementos en los
+tramos afines, separando en cero, y es
+\[
+ \exp\left\{\sum_j\left[
+ \tfrac12\int\phi_j'\,\dd(B_j-a_jx)
+       -\tfrac14\int|\phi_j'|^2\dd x\right]\right\}.
+\]
+La igualdad ya es exacta. Se pesa por truncación con $W$ fijo
+y no se requiere control uniforme de la densidad.
+
+Ordenados $x_1\le\cdots\le x_k$, la porción de pendiente positiva
+de la fila $j$ va de $x_j-1$ a $x_j$ con pendiente $jW$.
+El recorrido $p_i\le\cdots\le p_1$ cambia a filas de menor índice.
+Desde la primera porción positiva las siguientes quedan en el mismo
+intervalo de longitud uno, pues los picos sólo se desplazan a la
+izquierda. La fila $i$ pierde al menos longitud
+$l=\min(1,(x_i-p_i)_+)$ de subida y las otras suben con pendiente
+a lo sumo $(i-1)W$. Además, en el trecho recorrido a la derecha de
+$x_i$ y hasta $x_i+1$ todas las pendientes son $-2W$.
+Las pérdidas se suman en \ver{eq:ramploss},
+\[
+ |p|_\phi\le iW-Wl-2W\min(1,(p_1-x_i)_+).
+\]
+Esto incluye picos coincidentes y destinos sin ordenar.
+
+En cada realización el supremo sin perturbación difiere en una
+cantidad finita de la oferta de la lista constante en $x_i$.
+Por tanto, al crecer $W$ se excluye \emph{toda} lista que tenga
+alguna coordenada fuera de un entorno fijado de $x_i$. Vale
+simultáneamente para los dos supremos de cada consulta. La
+continuidad permite restar el valor inicial transformado en
+$x_i$, observable porque se retuvo la marca browniana.
+La fórmula \art{eq:concentratelist} recupera la ley de la hoja completa.
+Se repite en cada intervalo reescalando la candidata y usando
+la simetría de escala sólo de la referencia. Con intervalos que
+se solapan se ordenan los tiempos y se componen las hojas
+consecutivas independientes por supremos racionales. Éste es
+el paso a las cuatro coordenadas del \ver{thm:landscape}.

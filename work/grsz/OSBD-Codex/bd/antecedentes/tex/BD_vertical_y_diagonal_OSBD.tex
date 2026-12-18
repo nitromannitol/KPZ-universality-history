@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[margin=2.45cm,top=2.25cm,bottom=2.15cm]{geometry}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{173F59}
+\hypersetup{colorlinks=true,urlcolor=azul,pdftitle={La diagonal de OSBD y los retornos del BD bilateral}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small KPZ Universality}\rhead{\small Diagonales y retornos en deposición balística}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\newcommand{\secc}[1]{{\large\bfseries\color{azul}#1}\par}
+\newcommand{\pp}[1]{\textbf{#1}\enspace}
+\newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\distle}{\preceq_{\mathrm{st}}}
+\begin{document}
+{\color{azul}\LARGE\bfseries La diagonal de OSBD y los retornos\\ del BD bilateral\par}
+{\large Un acoplamiento a escala de fluctuaciones para una excursión\par}
+{\small Nota de investigación \(\,\cdot\,\) 25 de noviembre de 2026\par}
+\medskip
+La idea de poner el retorno vertical en la diagonal funciona exactamente al contar pasos a derecha e izquierda. En ese rectángulo, las visitas repetidas a una columna reutilizan su reloj. Para un itinerario de saltos fijado, separar esas copias produce una comparación estocástica con el OSBD usual. Una excursión que va hasta una columna fijada y vuelve, con instante de giro libre, hereda Tracy--Widom para todo \(0<a<9/13\) como corolario del Teorema 14.3 del borrador unilateral. Construimos los relojes de OSBD de modo que la diferencia de las dos alturas sea despreciable a escala de fluctuaciones. Para el máximo sobre itinerarios, el efecto es macroscópico. Con adhesión de esquina, el BD vertical supera, a igual tiempo físico, incluso al mejor terminal unilateral. Demostramos también una aproximación de la altura bilateral por composición de núcleos unilaterales de corta duración.
+
+\secc{1. La diagonal del retorno y la diagonal física}
+Ponemos relojes \(Q_x\) de Poisson independientes de tasa uno en \(x\in\Z\) y una semilla de altura cero en el origen, con altura \(-\infty\) en los demás sitios. La regla de esquina actualiza \(h_x\) a \(1+\max(h_{x-1},h_x,h_{x+1})\); la de adhesión lateral clásica, a \(\max(h_{x-1},h_x+1,h_{x+1})\). La versión unilateral conserva sólo el vecino izquierdo [1,2]. Escribimos \(\kappa=1\) para esquina y \(\kappa=0\) para lateral. Una trayectoria puede esperar o saltar en una marca de la columna de llegada; cada marca visitada sin cambiar de sitio suma uno y cada salto suma \(\kappa\). Las marcas pueden omitirse.
+
+Sea \(r\) el número acumulado de saltos a derecha y \(\ell\) el de saltos a izquierda. La columna física es \(x=r-\ell\), y los saltos se vuelven pasos al este y al norte. El tiempo físico sigue siendo una variable adicional. Si \(G_T(r,\ell)\) es el máximo puntaje hasta esa celda, con relojes \(Q_{r-\ell}\) y las reglas anteriores, hay una identidad en los mismos relojes:
+\[
+ H_{\rm BD}(T,k)=\sup_{r-\ell=k}G_T(r,\ell),\qquad
+ H_{\rm BD}(T,0)=\sup_{j\ge0}G_T(j,j).                                \tag{1}
+\]
+En particular, el retorno optimiza también el tamaño del cuadrado. Las celdas \((0,0),(1,1),(2,2),\ldots\) usan todas \(Q_0\).
+
+Una diagonal \emph{física} del OSBD, en cambio, es el terminal \((T,\lfloor\lambda T\rfloor)\) en coordenadas tiempo--columna. Para \(0<\lambda<1\) es una dirección interior de aspecto fijo. La diagonal literal \(\lambda=1\) está en el frente: la primera llegada a \(k\) es la suma de \(k\) exponenciales independientes de media uno, con lo que
+\[
+ \Pp\{H_{\to}(T,\lfloor T\rfloor)>-\infty\}\longrightarrow\tfrac12 .
+\]
+El retorno bilateral a \(0\) está siempre definido. En \(\lambda<1\) la probabilidad de llegada tiende a uno. El régimen cerca del eje del trabajo de OSBD [1] corresponde a \(k/T\to0\).
+
+\newpage
+\secc{2. Un acoplamiento unilateral para cada itinerario}
+Fijemos la palabra determinista de signos \(\omega=(\varepsilon_1,\ldots,\varepsilon_J)\). Sean \(x_0=0,\ x_j=\sum_{i\le j}\varepsilon_i\) y \(H_\omega(T)\) el máximo sobre los caminos que ejecutan exactamente esos saltos, con tiempos de salto y marcas de espera libres. Desplegar las visitas en filas \(0,1,\ldots,J\) da, trayectoria por trayectoria, el OSBD unilateral cuyos relojes son
+\[
+                         Q_{x_0},Q_{x_1},\ldots,Q_{x_J}.                \tag{2}
+\]
+En (2) se premian los saltos con la misma convención que en BD. Al avanzar de una fila virtual a la siguiente se usa una marca de su reloj, exactamente como al efectuar el salto físico. Esta equivalencia es independiente de cuántas veces se repita una columna.
+
+\pp{Proposición.}
+Sea \(H_{\to}(T,J)\) la altura unilateral de semilla con \(J+1\) relojes independientes. Para cada plazo \(T\), terminal e itinerario fijados,
+\[
+                         H_\omega(T)\distle H_{\to}(T,J).               \tag{3}
+\]
+Por el acoplamiento por cuantiles se pueden realizar estas dos variables con la desigualdad casi segura. (3) es una afirmación sobre una marginal; el conjunto de representantes acoplados de este modo no especifica la dependencia conjunta de distintos itinerarios.
+
+\pp{Prueba.}
+En una malla temporal registramos si cada reloj anilla en cada celda y permitimos a un camino usar a lo sumo una marca por celda temporal. Las ocupaciones de celdas temporales distintas son independientes. Dentro de una celda, las filas correspondientes a una misma columna física comparten un Bernoulli de parámetro \(p\). Condicionemos en todas las demás celdas y grupos y fijemos un umbral de altura. Si el umbral puede alcanzarse sin usar ese grupo, el éxito es seguro. En otro caso, sea \(d\) el número de filas del grupo a través de las cuales una sola marca permitiría alcanzarlo. Este conjunto se determina por el pasado y el futuro condicionados. Para \(d>0\), un Bernoulli común da probabilidad \(p\); con Bernoulli independientes, la probabilidad es \(1-(1-p)^d\ge p\). Para \(d=0\), las dos probabilidades son cero. Se separan así todos los grupos, celda por celda. Para \(T,J\) fijos, al refinar la malla desaparecen con probabilidad tendiente a uno las colisiones de marcas de distintos relojes o de dos anillos del mismo reloj. Las copias síncronas de una misma marca física sólo se pueden usar una vez. Pasando al límite probamos (3).
+
+En el retorno con \(2j\) saltos hay \(\binom{2j}{j}\) palabras equilibradas. Así, por ejemplo,
+\[
+ \Pp\{\max_{\omega\ {\rm equilibrada},\,|\omega|=2j}H_\omega(T)\ge h\}
+ \le \binom{2j}{j}\Pp\{H_{\to}(T,2j)\ge h\}.                           \tag{4}
+\]
+La dependencia importa ya en un ejemplo mínimo. Si, para una comparación combinatoria, se prohíben las esperas puntuadas y se despliegan los pasos \(\pm1\) como este/norte, los primeros tiempos de las celdas \((1,0),(0,1),(1,1)\) usan relojes distintos en el retorno bilateral. El último tiempo tiene probabilidad cero de coincidir con el primero. Al codificar los dos pasos del OSBD como avanzar o permanecer en la fila, las celdas \((1,0),(1,1)\) usan la misma fila. Si el reloj de \((0,1)\) suena primero, la marca inicial de la otra fila sirve para completar \((1,1)\) y los dos tiempos coinciden. Este evento tiene probabilidad \(1/2\).
+
+\newpage
+\secc{3. Una diagonal unilateral que se puede plegar}
+Sea \(F_j(T)=H_{(+1)^j(-1)^j}(T)\), el retorno que primero avanza hasta \(j\) y luego vuelve, con instante de giro libre. Escribamos \(A_j\) para el OSBD de \(0\) a \(j\) en \([0,T/2]\), y \(B_j\) para el OSBD reflejado de \(j\) a \(0\) en \((T/2,T]\). En los mismos relojes,
+\[
+ A_j+B_j\le F_j(T)\le H_{\rm BD}(T,0),\qquad
+ F_j(T)\distle H_{\to}(T,2j).
+\]
+La cota inferior fija el giro en \(T/2\); la última resulta de (3). Para \(j\) determinista, \(A_j,B_j\) son independientes, ambos de ley \(H_{\to}(T/2,j)\). Si \(2j/T\to\lambda\in(0,1)\), de aquí se deduce
+\[
+             F_j(T)/T\ \xrightarrow{\Pp}\ g_\kappa(\lambda),
+\]
+donde \(g_\kappa(\lambda)\) es la velocidad del OSBD ordinario en esa diagonal. Es una igualdad de primer orden para el retorno con un giro. El acoplamiento también proporciona cotas a tiempo finito.
+
+\pp{Existencia de la velocidad usada aquí.}
+Sea \(D(k,h)\) el primer tiempo de conseguir \(k\) avances y \(h\) esperas puntuadas en OSBD, con posibilidad de omitir marcas. Escribamos \(f(k,h)=\E D(k,h)\). La concatenación y Markov fuerte dan subaditividad en \((k,h)\). Además \(f(k,0)=k\) y \(0\le f(k,h+1)-f(k,h)\le1\), pues se puede esperar una marca más al final. Fekete en los múltiplos de cada vector entero y esta cota en \(h\) dan
+\[
+ \phi(s)=\lim_{k\to\infty}f(k,\lfloor sk\rfloor)/k,\qquad s\ge0.
+\]
+Para \(s\) racional se comparan los índices intermedios con los múltiplos vecinos anexando un vector acotado de costo medio a lo sumo la suma de sus coordenadas. Las pendientes restantes siguen por Lipschitz. La subaditividad da convexidad. Esta función es no decreciente, \(\phi(0)=1\) y diverge: la media del número de cadenas de \(n=k+h\) marcas antes de \(t\) es a lo sumo \((2t)^n/n!\). Tomar \(t=n/(4e)\) da \(f(k,h)\ge t(1-2^{-n})\).
+
+Para justificar la inversión aleatoria, seguimos el conjunto creciente de pares de conteos alcanzados en \([0,k]\times[0,h]\). Un evento de la fila \(i\) añade todos los avances y esperas factibles desde el conjunto inmediatamente anterior. Si \(u\) es la media restante hasta \((k,h)\), el decremento por un evento satisface \(0\le d_i\le1\): esperar un evento de \(i\) en el estado inicial cuesta en media uno y deja un estado al menos tan avanzado. La ecuación de primer salto da \(\sum_i d_i=1\) antes de la meta. La martingala de la media restante más el tiempo transcurrido tiene corchete esperado hasta la meta a lo sumo \(\E D(k,h)\), pues \(\sum_i d_i^2\le1\). Por parada e isometría, \(\mathrm{Var}\,D(k,h)\le f(k,h)\le k+h\); domina el tiempo de una palabra de \(k+h\) marcas prescritas, de segundo momento finito. Para \(0<\lambda<1\), la convexidad, monotonía y divergencia dan una única solución \(s_\lambda\) de \(\phi(s_\lambda)=1/\lambda>1\). Tomar \(h/k\) a cada lado de \(s_\lambda\) e invertir \(D(k,h)\le T\) da \(g_\kappa(\lambda)=\lambda(s_\lambda+\kappa)\).
+
+\newpage
+\secc{4. Tracy--Widom para la excursión con un giro}
+Tomamos como hipótesis el enunciado sobre evaluaciones finitas del Teorema 14.3 de la versión de trabajo de OSBD [5, p. 48]. Sea \(K=2j=T^{a+o(1)}\), \(0<a<9/13\). Para el retorno \(F_j(T)\) de la sección 3, en la regla de esquina, se tiene
+\[
+       \frac{F_j(T)-(T+2\sqrt{TK})}{\sqrt T\,K^{-1/6}}
+                  \ \Longrightarrow\ {\rm TW}_{\rm GUE}.               \tag{5}
+\]
+Con adhesión lateral se obtiene la misma conclusión restando \(K\) al centro: todos los caminos de este itinerario efectúan exactamente \(K\) saltos. En la prueba, \(\sigma\sim\sqrt T K^{-1/6}\) y \(b\sim2TK^{-1/3}\) son las escalas exactas de [5, (14.5)]. En coordenadas virtuales \((x,s)\), la posición física en el rectángulo unilateral es \((Ts+bx,\lfloor Ks\rfloor)\). El centro de un incremento es la diferencia de valores de la función afín \(C(x,s)=(T+2\sqrt{TK})s+(1+\sqrt{K/T})bx\).
+
+\pp{Las dos ramas.}
+Escribamos \(P=(0,0),\ Q=(0,1),\ m=1/2,\ M_x=(x,m)\).
+En la primera rama, la fila virtual \(i\) es la columna física \(i\); en la segunda, es \(K-i\). Denotemos por \(A(x),B(x)\) los núcleos de ambas ramas de \(P\) a \(M_x\) y de \(M_x\) a \(Q\), restando en cada uno su incremento de \(C\) y dividiendo por \(\sigma\). El tiempo de empalme es \(Tm+bx\) en las dos ramas. En cualquier conjunto finito fijo \(D\subset\mathbb R\), la concatenación da
+\[
+ (F_j(T)-C(Q))/\sigma\ \ge\ \max_{x\in D}\{A(x)+B(x)\}.
+\]
+Cada rama por separado tiene la ley conjunta del núcleo OSBD en sus filas. Las dos ramas comparten los relojes de las columnas físicas.
+
+\pp{Independencia en el límite.}
+Para \(0<d<1/2\) fijo, sustituimos el extremo de \(A\) por \((x,m-d)\) y el inicio de \(B\) por \((x,m+d)\), centrando los nuevos incrementos con la misma función \(C\). Los dos vectores recortados son independientes para todo \(T\) grande: sus intervalos físicos están separados, pues \(b\max_{x\in D}|x|=o(T)\). Dentro de cada rama, el vector original y su versión recortada convergen conjuntamente por el Teorema 14.3 a evaluaciones del mismo landscape. Por continuidad, para cada \(\varepsilon>0\), la probabilidad de una diferencia mayor que \(\varepsilon\) al normalizar tiende a cero en el límite iterado \(T\to\infty\), \(d\downarrow0\). Por tanto \((A(x), B(x))_{x\in D}\) converge a las dos secciones independientes \((\mathcal L_1(P;M_x),\mathcal L_2(M_x;Q))_{x\in D}\).
+
+Al agotar un conjunto numerable denso con conjuntos finitos \(D\), la continuidad y la composición métrica [6] identifican el supremo límite con \(\mathcal L(P;Q)\), de ley Tracy--Widom GUE. Ésta da la cota inferior en distribución. La cota superior (3) tiene el mismo centro y escala, y converge por el mismo Teorema 14.3 a esa ley continua. Se deduce (5). Basta tomar cada malla fija antes de pasar al límite. No se requiere acotar dónde cae el giro óptimo.
+
+El mismo argumento se itera para un número fijo de giros prescritos en las filas \(\lfloor Ks_i\rfloor\), con \(0<s_1<\cdots<s_m<1\) fijos. Se usa una malla finita en cada giro, se recortan las ramas en ambos extremos interiores y se aplica la composición en esos tiempos.
+
+\newpage
+\secc{Un acoplamiento explícito a escala de fluctuaciones}
+Podemos realizar, en el mismo espacio de probabilidad, un OSBD de relojes independientes \(\widetilde Q_0,\ldots,\widetilde Q_K\) cuya altura diagonal \(\widetilde H_{\to}(T,K)\) verifica
+\[
+             \frac{F_j(T)-\widetilde H_{\to}(T,K)}{\sigma}
+                         \ \xrightarrow{\Pp}\ 0.                        \tag{6}
+\]
+Aquí se conserva el ruido bilateral que se usa antes y después del giro macroscópico. Es un control de la diferencia bajo un acoplamiento concreto, adicional a la convergencia de las leyes marginales.
+
+\pp{Construcción.}
+En cada fila virtual \(i<j\), usamos \(Q_i\) antes de \(T/2\) y un reloj independiente nuevo después de \(T/2\). En cada fila \(i>j\), usamos otro reloj independiente nuevo antes de \(T/2\) y \(Q_{K-i}\) después. En la fila \(j\) conservamos \(Q_j\) durante todo el intervalo. Las piezas nuevas son independientes entre sí y del ambiente original. Las dos apariciones de una misma columna física utilizan intervalos temporales disjuntos. En consecuencia, los \(K+1\) relojes construidos son procesos de Poisson independientes de tasa uno.
+
+Para un conjunto finito \(D\), sean \(Y_D, X_D\) los máximos de las sumas de dos ramas empalmadas en \(M_x\), \(x\in D\), en el modelo plegado y en el unilateral construido, respectivamente. Se usa el centro y la escala de la sección 4. En un recorte fijo de tamaño \(d>0\), los correspondientes núcleos exteriores de las dos construcciones son \emph{idénticos} para todo \(T\) suficientemente grande: el izquierdo sólo ve tiempos anteriores a \(T/2\), y el derecho, posteriores. Por la comparación entre cada núcleo centrado y su recorte, probada en la sección 4 para cada conjunto finito, obtenemos \(X_D-Y_D\to0\) en probabilidad. Ambos convergen en ley a
+\[
+ Z_D=\max_{x\in D}
+   \{\mathcal L_1(P;M_x)+\mathcal L_2(M_x;Q)\}.
+\]
+
+\pp{Paso de las mallas a los máximos completos.}
+Sean \(X,Y\) las alturas unilaterales y plegadas completas, centradas y normalizadas. Tenemos \(X\ge X_D\) e \(Y\ge Y_D\) en el acoplamiento, y tanto \(X\) como \(Y\) convergen a \(Z\sim{\rm TW}_{\rm GUE}\) por la sección 4. Tomemos \(f=\arctan\). La desigualdad triangular y la monotonía de \(f\) dan
+\[
+ \limsup_{T\to\infty}\E|f(X)-f(Y)|
+     \le 2\big(\E f(Z)-\E f(Z_D)\big).
+\]
+Si alguna altura vale \(-\infty\), usamos \(f(-\infty)=-\pi/2\); la probabilidad de ese evento tiende a cero. Al aumentar \(D\) sobre una malla densa, \(Z_D\uparrow Z\) bajo la realización por composición. Así el lado izquierdo es cero. La tensión de \(X,Y\) y la continuidad de la inversa de \(f\) en compactos interiores dan (6).
+
+Las alturas de esquina y lateral para la excursión y para su comparación unilateral difieren exactamente en \(K\). Por ello (6) también compara los dos modelos con adhesión lateral, y especifica la corrección determinista necesaria si se usa el OSBD de esquina para aproximar la excursión de BD clásico.
+
+\newpage
+\secc{5. Comparación de todas las diagonales en la regla de esquina}
+A tiempo físico común \(T\), con la misma tasa y unidad de altura, se tiene
+\[
+ \Pp\left\{ H_{\rm BD}^{\rm esq}(T,0)
+       -\max_{k\ge0} H_{\to}^{\rm esq}(T,k)
+                 \ge (3/29-\epsilon)T\right\}\longrightarrow1
+ \quad(\epsilon>0).                                                     \tag{7}
+\]
+Incluso puede elegirse el terminal unilateral después de observar el ambiente. La prueba sólo usa las leyes marginales en el límite de primer orden.
+
+\pp{Cota unilateral.}
+Un camino unilateral al sitio \(k\) recoge una subsucesión de marcas de filas no decrecientes de \(0\) a \(k\). Permitir cambios de fila libres da la cota superior \(P(T,k+1)\) de Poisson LPP en líneas. Este máximo es no decreciente en el número de filas. El frente unilateral tiene ley \({\rm Pois}(T)\). Para cualquier \(\delta>0\), con probabilidad tendiente a uno toda la altura unilateral queda acotada por \(P(T,1+\lceil(1+\delta)T\rceil)\). La forma de Poisson en líneas es \(t+2\sqrt{tn}\) para \(n\) filas [3, corolario 13.3]. Al dejar \(\delta\downarrow0\) resulta la cota de velocidad \(3\). Para una pendiente interior \(\lambda\) la cota es \(1+2\sqrt\lambda\). Ésta es una cota superior para OSBD; la fórmula exacta corresponde al modelo relajado.
+
+\pp{Cota bilateral por dos marcas.}
+Empecemos en \(0\) y detengamos el primer camino que consigue dos marcas. La primera marca posible es la primera de \(\{-1,0,1\}\), con espera media \(1/3\). Si ocurre en \(0\), el tiempo adicional medio es \(1/3\). Si ocurre, por ejemplo, en \(1\), una marca en \(0,1,2\) completa el par. Una marca en \(-1\) crea otra posible primera marca. Esperamos el primer evento en esos cuatro sitios, de media \(1/4\). Si fue en \(-1\), cualquiera de cinco sitios completa ahora el par, con espera adicional media \(1/5\). Por simetría,
+\[
+ \E\tau_2=\frac13+\frac13\frac13+
+              \frac23\left(\frac14+\frac14\frac15\right)=\frac{29}{45}.
+\]
+Reiniciamos en el sitio donde se completó el par. Los episodios son independientes por Markov fuerte; los desplazamientos son simétricos y de módulo a lo sumo dos. Para \(n=\lfloor(1-\delta)T/\E\tau_2\rfloor\), la posición después de \(n\) episodios es \(o_{\Pp}(T)\), y queda un tiempo de orden \(\delta T\) para volver a \(0\) mediante saltos monótonos con esperas exponenciales frescas. Enviando \(\delta\) a cero, la velocidad vertical inferior es \(90/29>3\). Esto prueba (7).
+
+\pp{Adhesión lateral.}
+En una trayectoria unilateral a \(k\) hay exactamente \(k\) saltos; por eso \(H_{\to}^{\rm lat}=H_{\to}^{\rm esq}-k\) cuando se alcanza el terminal. Su cota de velocidad es \(1+2\sqrt\lambda-\lambda\). En el modelo bilateral el número de saltos depende del camino. El cálculo de \(90/29\) premia esos saltos y se aplica exclusivamente a esquina. Las comparaciones (1)--(4) valen para las dos convenciones.
+
+\newpage
+\secc{6. Cuántas veces debe cambiar de dirección el óptimo}
+Para la regla de esquina existe \(c>0\) tal que, con probabilidad tendiente a uno, \emph{toda} geodésica bilateral de \(0\) a \(0\) en tiempo \(T\) cambia de dirección horizontal al menos \(cT\) veces. Se cuentan los cambios de signo entre saltos sucesivos, omitiendo las marcas de espera.
+
+\pp{Una cola exponencial para el unilateral.}
+Sea \(\sigma_h\) la primera vez que algún terminal unilateral alcanza \(h\) marcas. Partir de nuevo desde ese terminal en episodios i.i.d.\ mostraría una velocidad al menos \(h/\E\sigma_h\). Por la cota superior de la sección 5, \(\mu_h=\E\sigma_h\ge h/3\); también \(\mu_h\le h\) quedándose en el origen.
+
+Podemos usar la martingala del tiempo medio restante [4]. Si \(u(\eta)\) es la espera media desde el perfil \(\eta\) hasta el umbral \(h\), el decremento \(d_i\) por un anillo de \(i\) satisface \(0\le d_i\le1\): desde el estado original, esperar un anillo en ese sitio cuesta en media uno y deja un estado que domina el de la actualización inmediata. Antes de alcanzar la meta, la ecuación del primer salto da \(\sum_i d_i=1\). La martingala
+\(u(\eta_{t\wedge\sigma_h})+t\wedge\sigma_h-\mu_h\) tiene saltos de módulo acotado por uno y variación cuadrática predecible a lo sumo \(t\). Sólo hay un número finito de sitios activos en cada ventana acotada; se puede localizar en cajas crecientes. Por la desigualdad de Freedman, para \(h\ge(3+\eta)T\), \(\eta>0\),
+\[
+ \Pp(\sigma_h\le T)
+ \le \exp\!\left\{-\frac{(\mu_h-T)^2}{2(T+(\mu_h-T)/3)}\right\}
+ \le e^{-c_\eta T}.                                                    \tag{8}
+\]
+En particular (3) y (8) controlan \emph{cada} itinerario determinista, con la misma constante, independientemente de su longitud.
+
+\pp{Conteo.}
+Toda trayectoria desde la semilla tiene a lo sumo \(CT\) saltos con probabilidad \(1-e^{-c'T}\), para \(C\) grande. En efecto, la media del número de secuencias de \(n\) saltos cronológicamente ordenados es a lo sumo \((2T)^n/n!\). Entre las palabras de longitud a lo sumo \(CT\), el número con a lo sumo \(\alpha T\) cambios de signo es a lo sumo
+\[
+ 1+2(\lceil CT\rceil+1)\sum_{r\le\alpha T}\binom{\lceil CT\rceil}{r}.
+\]
+Su logaritmo dividido por \(T\) tiende uniformemente a cero al enviar \(\alpha\downarrow0\) después de \(T\to\infty\). Elijamos \(3<3+\eta<90/29\) y luego \(\alpha\) tal que esa tasa sea menor que \(c_\eta\). Por (8), (3) y la cota de unión, ninguna de esas palabras alcanza \((3+\eta)T\) con alta probabilidad. El retorno bilateral sí lo alcanza, por la sección 5. Ésta es una obstrucción para cualquier número sublineal de tramos monótonos, incluso si sus extremos se optimizan en el ambiente observado.
+
+\pp{Fluctuaciones del máximo bilateral.}
+La separación es en las unidades microscópicas comunes. Tras centrar y reescalar por separado, aún puede haber una misma ley universal en una dirección interior. Haría falta controlar las fluctuaciones de la optimización sobre signos, o identificar una descripción conjunta de los dos ambientes. El teorema de OSBD cerca del eje por sí solo no aporta esa comparación en una pendiente fija.
+
+\newpage
+\secc{7. Una comparación constructiva mediante núcleos unilaterales}
+En un intervalo temporal \(I\), sea \(S_I(x,y)\) el núcleo de OSBD dirigido desde \(x\) hacia \(y\); para \(y<x\) reflejamos el espacio, y para \(x=y\) sólo usamos esa columna. Elegimos la misma regla de adhesión que en BD y usamos los relojes físicos. Para una partición de \([0,T]\), maximizamos la suma de estos núcleos sobre todos los sitios intermedios. El resultado \(V_\pi(0,y)\) es exactamente el máximo de BD con la condición de monotonía espacial en cada intervalo. En particular,
+\[
+ H_{\rm BD}(T,0)\ge
+ \sup_{k\ge0}\big\{H_{\to}(0,0;T/2,k)+
+                        H_{\leftarrow}(T/2,k;T,0)\big\}.
+\]
+Para un \(k\) determinista, los sumandos son independientes e idénticamente distribuidos. Este pliegue usa dos rectángulos OSBD auténticos, de pendientes opuestas. Las dos orientaciones de un mismo intervalo usan el mismo ambiente.
+
+\pp{Error para una malla fina.}
+Si el tamaño máximo de celda es \(\delta\le1\), en el acoplamiento anterior, para todo entero \(r\ge1\),
+\[
+ \Pp\!\left\{\sup_{y\ {\rm alcanzable}}
+      \big(H_{\rm BD}(T,y)-V_\pi(0,y)\big)>3r\right\}
+             \le e^{24\sqrt{\delta}\,T}\,2^{-r}.                        \tag{9}
+\]
+Para verlo, en una celda se puede podar el camino a uno monótono con los mismos extremos, tomando en orden los primeros cruces necesarios. Para cero o una marca visitada se conserva todo. Con \(j\ge2\) marcas visitadas la pérdida es a lo sumo \(j\le3\lfloor j/2\rfloor\). Por consiguiente, una pérdida superior a \(3r\) exige una cadena de \(r\) pares disjuntos de marcas consecutivas en la trayectoria, cada par separado a lo sumo por \(\delta\), con sitios iguales o vecinos. Estos pares pueden encontrarse en cualquier parte del intervalo.
+
+Por Mecke multivariada, integremos los tiempos ordenados de los pares. Sea \(g\) el tiempo entre el final del par anterior y el inicio del siguiente (o desde la semilla), y \(d\) la duración del par. En el intervalo abierto de largo \(g\), los sitios alcanzables desde el extremo anterior forman un intervalo de longitud media \(1+2g\) en número de sitios, por las dos fronteras de Poisson. La primera marca insertada puede estar en ese intervalo ampliado un sitio por cada lado. La segunda tiene a lo sumo tres sitios posibles. Las ventanas intermedias son disjuntas y tienen incrementos independientes. Sumando e integrando sucesivamente, el número esperado de cadenas está acotado, para \(\lambda>0\), por
+\[
+ e^{\lambda T}
+ \left[\int_0^\infty 3(3+2g)e^{-\lambda g}\,dg
+                   \int_0^\delta e^{-\lambda d}\,dd\right]^r
+ \le e^{\lambda T}\left[\delta(9/\lambda+6/\lambda^2)\right]^r .
+\]
+Con \(\lambda=24\sqrt\delta\) se obtiene (9). Así, \(\delta=o(T^{-4/3})\) da un error \(o_{\Pp}(T^{1/3})\) para ambas reglas. Es una estimación del acoplamiento: aún se necesita un teorema para el producto aleatorio de muchos núcleos en régimen de ventanas cortas para identificar el límite bilateral.
+
+\newpage
+\secc{8. Una cota para la adhesión lateral clásica}
+Para la dinámica \(h_i\leftarrow\max(h_{i-1},1+h_i,h_{i+1})\), se puede separar una franja de pendientes mediante otra construcción. Empezamos cada episodio con una semilla, permitimos que crezca el intervalo alcanzable hasta tener ancho \(W\) y después impedimos que siga ensanchándose. Paramos la primera vez que un sitio obtiene altura \(h\). Las trayectorias así construidas están permitidas en el BD completo. Al reiniciar en el sitio ganador obtenemos episodios independientes. El desplazamiento tiene ley simétrica y está acotado por \(W\), por lo que el argumento de regreso de la sección 5 se aplica de nuevo.
+
+\pp{Cálculo reproducible.}
+Un estado del episodio es la palabra \(z=(z_1,\ldots,z_l)\) de alturas en el intervalo ocupado, con \(1\le l\le W\) y \(0\le z_i<h\). Sea \(m(z)\) la espera media restante y démosle el valor cero a estados con una altura al menos \(h\). Pongamos \(I=\mathbf{1}_{\{l<W\}}\), \(z_0=z_{l+1}=-\infty\), \(y_i=\max(z_i+1,z_{i-1},z_{i+1})\), y llamemos \(z^{(i)}\) al perfil con \(z_i\) sustituido por \(y_i\). La ecuación del primer evento da
+\[
+ (l+2I)m(z)=1+\sum_{i=1}^l m(z^{(i)})
+     +I\big[m((z_1,z))+m((z,z_l))\big],
+\]
+donde se omiten los términos de expansión si \(I=0\). Cada sucesor aumenta la longitud de la palabra o, a longitud constante, la suma de alturas. Por tanto basta recorrer las longitudes en orden decreciente y, dentro de cada una, las palabras en orden decreciente de suma. Para \((h,W)=(2,5)\) se obtienen \(2^1+\dots+2^5=62\) estados y \(m((0))=708421721/607500000\). Para \((h,W)=(4,7)\), con \(4^1+\dots+4^7=21844\) estados, resulta
+\[
+ \frac4{m((0))}=
+ \frac{4094018198525560125231607662473304342528000000000}
+      {2297491768446646693449418911386663324926025193421}
+ > \frac{89}{50}.
+\]
+Así, con probabilidad tendiente a uno la altura vertical clásica supera \((89/50)T\). La cota unilateral de la sección 5 separa las dos velocidades laterales para \(0<\lambda<(1-\sqrt{0.22})^2\). Si se compara el bilateral clásico directamente con el unilateral de esquina, la separación obtenida vale para \(0<\lambda<(0.39)^2\). Para las pendientes restantes, estas cuentas dejan abierta la posible coincidencia de velocidades.
+
+{\small\pp{Referencias}
+[1] Groisman, Ramírez, Saglietti y Zaninovich, \href{https://arxiv.org/abs/2504.15837}{\emph{GUE Fluctuations Near the Axis in One-Sided Ballistic Deposition}}.
+[2] Seppäläinen, \href{https://arxiv.org/abs/math/9906193}{\emph{Strong Law of Large Numbers for the Interface in Ballistic Deposition}}.
+[3] Dauvergne y Virág, \href{https://arxiv.org/abs/2104.08210}{\emph{The scaling limit of the longest increasing subsequence}}.
+[4] Aldous, \href{https://arxiv.org/abs/1604.06418}{\emph{Weak Concentration for First Passage Percolation Times on Graphs and General Increasing Set-valued Processes}}. [5] \emph{Near-axis fluctuations in one-sided ballistic deposition}, borrador revisado del proyecto, 31 de octubre de 2026, Teorema 14.3 y (14.5)--(14.6). [6] Dauvergne, Ortmann y Virág, \href{https://arxiv.org/abs/1812.00309}{\emph{The directed landscape}}.\par}
+\end{document}

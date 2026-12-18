@@ -1,0 +1,308 @@
+\section{Competition between strips and the fronts}\label{sec:strips}
+
+A facet is a nontrivial interval on which $g$ is affine. We will
+first rule out facets reaching $1$ or $-1$. Later we will reuse the
+comparison of strips to detect almost affine intervals whose lengths
+may tend to zero. It is important in both applications that the
+number of competing strips can be kept fixed.
+
+\subsection{Three incompatible properties}\label{sub:compete}
+
+Let $p$ be an attained price as in Proposition~\ref{prop:stationary},
+$j=v(p)$, and write $Z=P+p\Delta X-js$ for the corrected reward of
+a path of duration $s$ and reward $P$. Take $e_\pm=d\pm a\in[-1,1]$,
+$a>0$, and use a band of test displacements in \eqref{eq:deficit},
+\begin{equation}\label{eq:band}
+ D(s,n)=D_p(s,n),\qquad
+ F(r)=1+\sup_{\substack{0<s\le r\\ |n-ds|\le as/2+2}}\bE D(s,n).
+\end{equation}
+Allow $d,a,p$ to vary along a sequence $t\to\infty$ with $p$
+bounded, $|d|+a/2\le1-\eps$ for fixed $\eps>0$, and $at\to\infty$.
+Set $Q=F(t)$. Rounding $ds$ to a nearest integer gives a test
+displacement for Lemma~\ref{lem:onedef} at this deterministic scale.
+
+\begin{proposition}\label{prop:competition}
+The following three properties cannot hold simultaneously.
+\begin{enumerate}
+\item \emph{Deficit growth.} For some integer $n$ in the band
+of \eqref{eq:band} at time $t$ and some fixed $\gamma>0$,
+\begin{equation}\label{eq:defgrowth}
+ \bE D(t,n)\ge Q/3,\qquad
+ F(s)\le4(s/t)^\gamma Q\quad(1\le s\le t).
+\end{equation}
+\item \emph{Tracking the extreme directions.} For either sign and
+every sequence $L\in[t/10,t]$ there are integers $N\to\infty$ such
+that with probability bounded away from zero there is a path from
+zero on $[0,NL]$ satisfying
+\begin{equation}\label{eq:track}
+ \begin{aligned}
+ Z&\ge-o(NQ),\qquad \sum_{k=0}^{N-1} D_k=o(Nat),\\
+ D_k&=\sup_{0\le u\le L}|X(kL+u)-X(kL)-e_\pm u|.
+ \end{aligned}
+\end{equation}
+The error bounds here are deterministic in the indicated units.
+\item \emph{Reserve paths.} For every sufficiently large fixed
+integer $K$ let $s=t/K$ and $x_i$ be a nearest integer to $in/K$,
+$0\le i\le K$. On $[is,(i+1)s]$ from $x_i$ to $x_{i+1}$ impose
+\begin{equation}\label{eq:reserve}
+ |X(is+u)-x_i-du|\le C_0 as\qquad (0\le u\le s),
+\end{equation}
+where $C_0$ and the threshold on $K$ are fixed along the sequence,
+with $C_0$ independent of $K$. There is access under this
+constraint except with probability $o(t^{-1})$. The mean deficit,
+defined using the positive part of the constrained maximum as in
+\eqref{eq:deficit}, is at most $F(s)+o(1)$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Competition within a slab}\label{sub:competition}
+
+Fix an integer $m\ge2$ and $0<\delta<1/30$. Let
+\[
+ l=\delta t,\qquad w=al/(200m),\qquad t/10\le L\le t-l .
+\]
+For $e=e_\pm$ and $z\in\R$, let $Z_*$ be the maximum of $Z$ with
+both spatial endpoints free in the strip
+\[
+ |X(u)-z-eu|\le4w,\qquad 0\le u\le L,
+\]
+with value $-\infty$ if empty. Put $Y=\exp(\lambda Z_*/Q)$ for
+$0<\lambda\le\min(1/4,\lambda_0/2)$ from Lemma~\ref{lem:onedef}.
+Translate the strip by $i\cl{10w}$, $0\le i<m$. These give
+independent copies $Y_i$ of $Y$, since the space-time regions of
+the marks tested are disjoint.
+
+Extend the best offer of these trials in a fresh slab of duration
+$l$ to the integer nearest $z+eL+dl$. The connector displacement
+differs from $dl$ by at most $al/2+2$ for large $t$. The conditional
+mean of its exponential factor is at least
+$1-\lambda F(l)/Q-Ce^{-c l}$ by $e^x\ge1+x$, setting the factor to
+zero on failure of access and using the margin for the reachable
+radii. The concatenation competes with affine data at price $p$
+and the fixed destination. Since $L+l\le t$, \eqref{eq:oneexp} gives
+\begin{equation}\label{eq:stripmax}
+ \bE\max_{0\le i<m}Y_i\le
+ \frac{1+C\lambda^2}{1-\lambda F(l)/Q-Ce^{-c l}}\le C'.
+\end{equation}
+For a \emph{single} interval of destinations of radius $4w$ at any
+center one may drop all earlier confinement and obtain the same
+moment bound by the same extension. Its cones are finite. Different
+such intervals may share past clocks, so we use the product law only
+for crossings confined to disjoint strips.
+
+Suppose now that with probability $\ge b_0>0$ there is a path in $N$
+slabs as in \eqref{eq:track} with $Z\ge-\omega NQ$ and
+$\sum_kD_k\le\rho wN$, $0<\rho\le1/10$ and $\omega\ge0$. Then
+\begin{equation}\label{eq:stripcode}
+ (1-\rho)(\log\bE Y)^-\le
+ C\rho\log(1/\rho)+\lambda\omega+N^{-1}\log(1/b_0).
+\end{equation}
+Indeed at each cut $kL$ record a multiple of $w$ within $w$ of
+$X(kL)-ekL$. Start at zero, retain the last choice while it still
+qualifies and otherwise round to the nearest multiple. Between
+changes the variation exceeds $w/2$, so there are at most $2\rho N$
+changes. Summing variation and rounding errors, the sum of absolute
+changes in units of $w$ is at most $3\rho N$. Also mark the at most
+$\rho N$ pieces with $D_k>w$ as exceptional. For
+$J=\fl{3\rho N}$ the number of descriptions is at most
+\[
+ 2^J\binom{N+J}{J}\sum_{i\le\rho N}\binom Ni
+ \le \exp(C\rho\log(1/\rho)N)
+\]
+by signed compositions and the binomial bound obtained by weighting
+with $(\rho/(1-\rho))^i$.
+
+In an ordinary piece the path remains within $2w$ of the line of
+speed $e$ from the recorded center. This strip fits an integer
+translate of the test strip since $w\to\infty$. In an exceptional
+piece impose only the destination interval of radius $w$ at the
+next recorded center. For a fixed description the slabs are
+independent. If $\bE Y<1$, exponential Markov and the union bound
+give
+\[
+ b_0\le e^{C\rho\log(1/\rho)N+\lambda\omega N}
+             (\bE Y)^{(1-\rho)N},
+\]
+absorbing $(C')^{\rho N}$ from \eqref{eq:stripmax}. This proves
+\eqref{eq:stripcode}.
+
+By \eqref{eq:track}, with $m,\delta$ fixed we may take
+$\rho,\omega\to0$ and obtain $\bE Y\ge1-o(1)$ for every such
+sequence of centers and durations. For two independent copies,
+\[
+ \bE|Y-\bE Y|\le\bE|Y_1-Y_2|
+    =2(\bE\max(Y_1,Y_2)-\bE Y).
+\]
+Using \eqref{eq:stripmax} and \eqref{eq:defgrowth} gives
+$\bE|Y-1|\le C(\lambda^2+\lambda\delta^\gamma)+o(1)$.
+Set $\tau=1/100$ and $\lambda=\delta^\gamma$ with $\delta$ small.
+As $1-e^{-\lambda\tau}\ge\lambda\tau/2$,
+\begin{equation}\label{eq:stripfail}
+ \bP(Z_*<-\tau Q)\le C_\tau\delta^\gamma+o(1)=:p_t
+\end{equation}
+with $C_\tau$ independent of $m,\delta$.
+
+\subsection{Paying for a failed group}\label{sub:paystrip}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:competition}]
+For the $n$ in \eqref{eq:defgrowth} alternate three intervals of
+duration $l$ with two of lengths
+\[
+ L_\pm=(t-3l)/2\ \pm\ (n-dt)/(2a).
+\]
+Both lie in $[t/10,t-l]$ for large $t$ by the band constraint. A
+reference line following successive speeds $d,e_+,d,e_-,d$ goes
+from zero to $n$. In each long piece place the $m$ strips of
+Section~\ref{sub:competition} starting at this reference line and
+its translates. If each group has a success at level $-\tau Q$,
+choose the two paths before looking at the three connectors. Each
+connecting displacement differs from $dl$ by at most
+$2(4w+(m-1)\cl{10w})\le al/2+2$. Each connector has conditional
+mean deficit at most $F(l)$ given the groups. Charge a failure of
+access the deterministic bound $Ct$ on $D(t,n)$, at exponentially
+small probability. Thus the contribution on success of both groups
+is at most $2\tau Q+3F(l)+o(1)$.
+
+Take $K=\cl{C_2m/\delta}$ with $C_2$ large depending on $C_0$ and
+the reserve threshold. During the overlap of a reserve segment and
+a group, the centers differ in speed by $a$ in absolute value.
+Since $(2C_0+1)at/K<2w$, that reserve region touches at most one
+strip of the group. Which one it can touch is determined before
+reading the marks. Its constrained deficit is jointly independent
+of the tests on at least $m-1$ strips. In charging this deficit on
+failure of the group retain only the failure of those strips.
+Concatenate the reserve segments and pay separately for failures of
+constrained access, at total expected cost $o(1)$ for fixed $K$.
+Summing over the two groups gives
+\[
+ \bE D(t,n)\le 2\tau Q+3F(l)+2K F(t/K)p_t^{m-1}+o(1).
+\]
+By \eqref{eq:defgrowth}, \eqref{eq:stripfail} and $F(t/K)\le Q$,
+passing to the limit yields
+\[
+ 1/3\le2\tau+12\delta^\gamma+
+       2(C_2m/\delta+1)(C_\tau\delta^\gamma)^{m-1}.
+\]
+Choose $m$ with $\gamma(m-1)>1$, then $\delta$ small. This is
+impossible.
+\end{proof}
+
+\subsection{Consequences of a facet}\label{sub:hypfacet}
+
+Suppose $[d-a,d+a]$ is the full set where $g(x)+px$ equals
+$j=v(p)$, with $a>0$. The parameters are fixed. As $|d|<1$,
+$p=R(d)$ has an equilibrium by Proposition~\ref{prop:stationary}.
+Condition \eqref{eq:reserve} holds with $C_0=100/a$. Indeed for
+$K\ge2$,
+\[
+ |x_{i+1}-x_i-ds|\le as/2+2/K+1\le as/2+2,
+\]
+leaving a margin for access at large $s$. By \eqref{eq:cone} the
+entire cone from each start lies in its reserve region except on an
+exponentially unlikely event, charged deficit at most $C(1+s)$.
+
+We next establish \eqref{eq:track}. Take $N=\cl{t^3}$, $T=NL$
+and $e=e_\sigma$, $\sigma=\pm1$. For $|e|<1$, a path from zero
+to the integer nearest $eT$ achieves
+$Z\ge-C\sqrt{T\log T}$ with probability $1-o(1)$ by
+\eqref{eq:connector}. For $|e|=1$ use instead the integer nearest
+$e(T-C_3\sqrt{T\log T})$. Apply \eqref{eq:erode} with $u=\log T$
+after translation. Taking $C_3$ sufficiently large places the
+direction for the reduced duration within the contact interval.
+This yields the same lower bound on $Z$ since only
+$O(\sqrt{T\log T})$ units of time were lost. In both cases the
+loss is $o(N)$.
+
+For $|e|<1$ let $\kappa=t^{-1/8}$ and put
+\[
+ \alpha=(v(p+\sigma\kappa)-v(p))/\kappa-\sigma e=o(1).
+\]
+Here $\alpha\ge0$ and the limit follows from the one-sided
+derivative of $v$, since the full contact interval is its
+subdifferential at $p$. With probability tending to one all paths
+from zero stay in $[-10T,10T]$ by \eqref{eq:cone}. On the $N$
+slabs, at both $p$ and $p+\sigma\kappa$, require for each prefix
+and suffix of every path in this region that the reward plus price
+times displacement minus duration times speed $v$ is at most
+$A=C\sqrt{t\log t}$. Round the cut outwards by waiting to a unit
+mesh including the edges at bounded cost. At deterministic times
+the one-sided bound of Lemma~\ref{lem:affine} at every possible
+destination suffices by a polynomial union for large $C$.
+
+Let $y_k(u)=\sigma(X(kL+u)-X(kL)-eu)$, $z_k=y_k(L)$, and let
+$Z_k$ denote the full slab reward corrected at $p$. Applying the
+other price on a prefix or on a suffix and $p$ on the rest gives
+\begin{equation}\label{eq:tilttrack}
+ \kappa\max\{y_k(u),z_k-y_k(u)\}\le 2A+\kappa\alpha L-Z_k.
+\end{equation}
+The supremum $U_k$ of the maximum on the left before multiplication
+by $\kappa$ is at least $\max(0,z_k)$. Since
+$z_k-U_k\le y_k(u)\le U_k$, we have $D_k\le2U_k-z_k$.
+Summing proves \eqref{eq:track}, using $|\sum_k z_k|\le1$,
+$A/\kappa=o(t)$ and $Z\ge-o(N)$.
+
+For $|e|=1$ we have $\sigma=e$. At all mesh times from all relevant
+positions, the forward reachable radius in direction $e$ and the
+backward one in the opposite direction are at most the duration
+plus $C\sqrt{t\log t}$ by Poisson tails and a polynomial union.
+Round the duration up to a mesh time as necessary. From the first
+site of the piece the forward bound controls $y_k(u)$, and from the
+last site the backward one controls $z_k-y_k(u)$, both from above
+by $C'\sqrt{t\log t}$. Now $|\sum_k z_k|\le C\sqrt{T\log T}$, so
+\begin{equation}\label{eq:fronttrack}
+ \sum_k D_k\le C N\sqrt{t\log t},
+\end{equation}
+which implies \eqref{eq:track}.
+
+Under the facet assumption Proposition~\ref{prop:competition}
+therefore implies
+\begin{equation}\label{eq:subpower}
+ F(t)\le C_\gamma(1+t)^\gamma\qquad\text{for every }\gamma>0 .
+\end{equation}
+Otherwise, up to increasing horizons choose pairs $t,n$ in the band,
+$t\ge1$, with $\bE D(t,n)/t^\gamma$ at least half the corresponding
+supremum and tending to infinity. Then $t\to\infty$ and
+$F(s)\le C+2(s/t)^\gamma\bE D(t,n)$ for $1\le s\le t$ by the
+uniform bound at durations less than one. The constant is absorbed
+uniformly since $\bE D(t,n)/t^\gamma\to\infty$. This yields
+\eqref{eq:defgrowth}, incompatible with the other two properties.
+
+\subsection{Noise at the front}\label{sub:front}
+
+\begin{proposition}\label{prop:terminal}
+No facet reaches a front. Consequently, with $r_*=\lim_{c\uparrow1}R(c)$,
+\begin{equation}\label{eq:priceinterval}
+ 0<r_*\le\infty,\qquad R((-1,1))=(-r_*,r_*).
+\end{equation}
+We call the prices in this interval interior.
+\end{proposition}
+
+\begin{proof}
+Suppose $e=1$ in Section~\ref{sub:hypfacet}. Repeat
+\eqref{eq:stripmax} and \eqref{eq:stripcode} for one strip with
+$L=l=t/2$ and $w=K_1\sqrt{t\log t}$, $K_1$ large and fixed.
+Indeed $4w\le al/2$ for large $t$, and neither bound requires
+\eqref{eq:defgrowth}. Take $0<2\lambda\le\min(1/4,\lambda_0/2)$,
+so $\bE Y^2\le C$ by \eqref{eq:stripmax}. By \eqref{eq:fronttrack}
+and the reward of the same path we may use $\rho=C/K_1$,
+$\omega=o(1)$ and $b_0=1/2$ in \eqref{eq:stripcode}. This gives
+$\bE Y\ge1/2$ for large $K_1$. Cauchy--Schwarz on $Y\ge1/4$ yields
+\[
+ \bP(Z_*\ge-C_4 Q)\ge c_4>0.
+\]
+
+Add intensity $(Lw)^{-1/2}$ inside this strip. The second moment
+of the density is at most $\exp((8w+2)L/(Lw))$ by the calculation
+in Section~\ref{sub:length}. An already chosen path can collect all
+new stays, conditionally Poisson of mean $\sqrt{L/w}$. By
+Cauchy--Schwarz with the density, in the original law
+\[
+ \bP\{Z_*\ge-C_4 Q+\tfrac12\sqrt{L/w}\}\ge c_5>0.
+\]
+Thus $C\ge\bE Y^2\ge c_5\exp(-2\lambda C_4+\lambda\sqrt{L/w}/Q)$,
+forcing $Q\ge c\sqrt{L/w}\ge c'(t/\log t)^{1/4}$, contrary to
+\eqref{eq:subpower}. Reflect to treat the left front. If $R$
+attained its extreme value in the interior, monotonicity and
+continuity of $g$ up to the boundary would give precisely a terminal
+facet. This also rules out $r_*=0$ and proves \eqref{eq:priceinterval}.
+\end{proof}

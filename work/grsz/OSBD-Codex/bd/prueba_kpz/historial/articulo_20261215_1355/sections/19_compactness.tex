@@ -1,0 +1,155 @@
+\section{Tightness in the four coordinates}\label{sec:four}
+
+\subsection{The field}\label{sub:field}
+
+We allow deterministic changes of units by bounded factors, to
+accommodate the final normalization. Write $S$ for the reference
+time, $r$ for the price, $c=c(r)$ and take
+\[
+ D_S\asymp B_S,\qquad L_S^*\asymp R_S
+\]
+with fixed bounds on the ratios. All assertions below are uniform
+under these conditions. In particular we can take $D_S=B_S$ and
+$L_S^*=R_S$. Use the domain
+\[
+ \R^4_\uparrow=\{(x,s;y,t):x,s,y,t\in\R,\ s<t\}.
+\]
+At $(x,s)$ use the site $i_S(x,s)$ nearest to $cSs+L_S^*x$
+with ties rounded towards the larger integer. With $i=i_S(x,s)$, $j=i_S(y,t)$ let
+\begin{equation}\label{eq:rawfield}
+ A_S(x,s;y,t)=
+ \frac{H_{Ss,St}(i,j)+r(j-i)-S(t-s)v(r)}{D_S}.
+\end{equation}
+This raw field takes the value $-\infty$ in the absence of access.
+Write $A_S^\circ$ for the observable using $H^+$ in place of $H$,
+and $A_S^{\rm int}$ for its multilinear interpolation on the grid
+of mesh $1/S$ in all four coordinates. Give the normalized grid
+values zero at times $t\le s$. These last values are irrelevant
+eventually on each compact subset of $\R^4_\uparrow$. For
+measurability of uniform errors involving raw readings on arbitrary
+deterministic compact sets see Appendix~\ref{sec:measurable}.
+
+\begin{theorem}\label{thm:four}
+Along every sequence with $S\to\infty$ and prices in an interior
+compact, the interpolations are tight for locally uniform convergence
+on $\R^4_\uparrow$. On each compact subset the uniform error relative
+to $A_S$ tends to zero in probability, with infinite error assigned
+on failure of access. The suprema of $|A_S^\circ|$ and
+$|A_S^{\rm int}|$ there have uniformly bounded moments of all fixed
+orders.
+
+Every limit $\cM$ is invariant in law under common spatial and
+common temporal translations. Its restrictions to deterministic
+time intervals with disjoint interiors are independent. Its point
+evaluations have positive variance bounded away from zero on each
+compact set. On a converging subsequence, moments of the interpolated
+or floored evaluations converge to the corresponding limit moments.
+\end{theorem}
+
+Invariance here is in the moving frame. We will prove composition
+and the existence of continuous geodesics for every limit in the
+next section.
+
+\subsection{A modulus down to mesh size}\label{sub:fourmodulus}
+
+Fix a compact box of queries with $t-s\ge b>0$, allowing an enlarged
+box and a smaller gap for comparisons. For every fixed
+$1/S\le\rho\le\rho_0$ with $\rho_0$ sufficiently small, except on an
+event of probability at most $C_p\rho^p$ for each fixed $p\ge1$,
+there is simultaneous access and
+\begin{equation}\label{eq:fourmodulus}
+ \sup_{\mathbf u}|A_S(\mathbf u)|\le C\rho^{-\theta/8},\qquad
+ \sup_{\|\mathbf u-\mathbf v\|_\infty\le\rho}
+ |A_S(\mathbf u)-A_S(\mathbf v)|\le C\rho^{\theta/8}.
+\end{equation}
+The queries can use either side of a mark and the bounds allow
+rounding errors of at most two sites.
+
+First, simultaneous access fails with probability at most $C e^{-dS}$.
+Choose a time grid of fixed small normalized mesh. For every query
+one can wait vertically at both ends and use interior grid times,
+maintaining an interior speed margin since $|c|$ is bounded away
+from one and $R_S=o(S)$. Union over the grid times and the $O(S)$
+possible sites at each end, using the Poisson reach bound for
+admissible pairs.
+
+For fixed times a spatial modulus at radius $h=\rho^{\theta/2}$
+costs $C_m h^{1/2-2/m}$ in norm $m>4$ for $A_S^\circ$. Indeed
+cover the box by $O(h^{-2})$ squares and include their neighbors.
+Use \eqref{eq:seed} and the dyadic chaining of
+Section~\ref{sub:fixedcompact} on each such square at cost
+$C_m\sqrt h$. The units at the specified duration are comparable
+by \eqref{eq:segmentscale}, and $1/R_S\le C\rho^{1/2}$ so the
+grid estimates cover the rounded readings. The absolute supremum
+costs $C_m$ by the same argument on a fixed enlarged box.
+
+Thus on all pairs of times on a grid of mesh $\rho$ separated by
+at least $b/2$, we can impose a spatial modulus at most
+$\rho^{\theta/8}$ at radius $h$ and an absolute bound of
+$\rho^{-\theta/8}$ at the stated probability cost. Indeed for the
+modulus, after Markov and the union bound, the error is at most
+$C_m\rho^{m\theta/8-\theta-2}$ and $m$ is arbitrary. Also require
+$V\le\rho^{-\theta/8}$ in \eqref{eq:segment} on a fixed enlarged
+time interval. Bounded changes of units only affect constants in
+that estimate.
+
+Take two queries at distance at most $\rho$. Use a common pair of
+interior grid times leaving gaps of normalized length at most
+$3\rho$ at either end. In these gaps the connections of
+Proposition~\ref{prop:segment}, from the initial point and towards
+the final point, lose at most $C\rho^{5\theta/8}$ in normalized
+reward. Using both signs of \eqref{eq:segment} they move by at most
+$C\rho^{13\theta/8}$ in transverse coordinates. The grid bound on
+the intervening kernel gives a lower bound $-C\rho^{-\theta/8}$
+for each full query.
+
+On each optimizing path the complement of either gap has reward
+at most $C\rho^{-\theta/8}$ by \eqref{eq:segment} from the opposite
+endpoint. Hence the gap has reward at least $-C\rho^{-\theta/8}$.
+By \eqref{eq:segment} it moves by at most $C\rho^{7\theta/8}$
+and contributes at most $C\rho^{5\theta/8}$. The interior endpoints
+of an optimizer for one query and of the connections for the other
+are within $\rho+C/R_S+C\rho^{7\theta/8}<h$. The grid modulus
+compares the two middle kernels. Using the optimizing path for the
+upper bound and the connections for the lower, then interchanging
+the queries, proves \eqref{eq:fourmodulus}.
+
+\subsection{Passage to the limit}\label{sub:fourtight}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+Taking $\rho=2/S$ on an enlarged compact set controls the uniform
+error of interpolation in probability. For tightness sum the failure
+probabilities in \eqref{eq:fourmodulus} starting at a small fixed
+radius and halving down to $1/S$. The sum is arbitrarily small for
+small initial radius. At distances $\delta\ge1/S$ in the
+resulting range, compare the grid corners at a scale covering
+$\delta+2/S$, which costs only a constant factor after decreasing
+the initial range by four. The last dyadic scale lies in $[1/S,2/S)$.
+At distances $\delta\le1/S$ linear interpolation
+in each coordinate costs at most $C\delta S\cdot S^{-\theta/8}
+\le C\delta^{\theta/8}$ using the last scale. Arzel\`a--Ascoli
+and exhaustion of the domain give tightness.
+
+For the moments of the absolute supremum with floor,
+\eqref{eq:fourmodulus} controls the tail at levels
+$C\rho^{-\theta/8}$ down to $\rho=1/S$. For the remainder use
+Cauchy--Schwarz on the failure at that last scale, which costs
+$C_p S^{-p}$ in probability with arbitrary $p$. The moment
+bound for the floored observable there is polynomial in $S$ by \eqref{eq:cone}, extending by
+waiting to the edges of the slab and summing over the $O(1+S)$
+terminal sites. Centering costs $O(1+S)$. Enlarging the compact
+set covers interpolation as well. Uniform integrability gives the
+claimed moment convergence. In particular \eqref{eq:predict} for a
+seed, with \eqref{eq:segmentscale} and the compact margin, gives
+the positive variance bound in the limit.
+
+The translation invariances follow on finite lists by stationarity
+of the clocks. For a time translation shift sites also by the integer
+nearest to $cS$ times the normalized translation. The remaining error
+of at most two sites is negligible by \eqref{eq:fourmodulus}.
+Independence on disjoint time intervals holds on finite lists of
+raw evaluations at deterministic times before interpolation. It
+passes to the limit and extends to restrictions of the continuous
+field by countable dense families. This argument allows the
+interpolations to use grid points on both sides of a common time.
+\end{proof}

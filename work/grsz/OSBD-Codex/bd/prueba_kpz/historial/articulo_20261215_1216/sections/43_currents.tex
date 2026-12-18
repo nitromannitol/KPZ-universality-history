@@ -1,0 +1,215 @@
+\section{Two long increments and the cubic factor}\label{sec:currents}
+
+The comparison will replace one short time interval at a time.
+For a single interval we first separate two long spatial increments
+from all the readings between them. Their laws will be compared
+through a cubic factor. The idea of recovering a cubic factor from
+a quadratic current also appears in the Brownian tests of
+\cite[subsection on the cubic factor]{FPPDL}. Here we use a formal
+power series calculation with one and two intervals, followed by
+Gaussian smoothing. We will need total variation on a finite but
+growing list, uniformly even for a long middle interval.
+
+\subsection{A comparison in total variation}\label{sub:long}
+
+In the units of \eqref{eq:unitkernel}, let $0<d\le1$, $Y=\cK\beta$
+and $X=Y-\beta$. On an arbitrary finite list use
+\eqref{eq:unitlocal} with $D=\sqrt Q/8$, $Q\ge64$, and set
+$\widehat Y(y)=\beta(y)+\widehat X(y)$. Take any sublist
+$\cY\subset[a,b]$ containing both endpoints, allowing $a=b$.
+Define
+\begin{equation}\label{eq:triple}
+ \begin{aligned}
+ W(f)&=(f(y)-f(a))_{y\in\cY},\\
+ D_Q(f)&=\big(f(a)-\beta(a-Q),\,W(f),\,\beta(b+Q)-f(b)\big).
+ \end{aligned}
+\end{equation}
+We take the total variation norm to be the supremum over Borel
+tests bounded in absolute value by one.
+
+\begin{proposition}\label{prop:long}
+For each $d,Q$ there is a probability law $\rho$ on $\R$,
+common to both fields and independent of the interval and the
+list, such that with $\check\rho$ its reflection about zero
+\begin{equation}\label{eq:long}
+ \big\|\law(D_Q(\widehat Y))-
+       \rho\otimes\law(W(\beta))\otimes\check\rho\big\|_{\rm TV}
+ \le C_j(1+|\cY|)Q^{-j}\qquad(j\ge1).
+\end{equation}
+The bounds apply to projections as well.
+\end{proposition}
+
+\subsection{One and two intervals}\label{sub:cubic}
+
+Exponentials inside expectations below denote formal power series
+except when taking a real Gaussian tilt. All computations can be
+truncated at a fixed degree, going one degree higher before
+differentiation. A rapid error for a series means a rapid bound
+for each coefficient. We fix the degree before choosing the moment
+orders in Proposition~\ref{prop:criteria}.
+
+Put $\Delta_{a,b}f=f(b)-f(a)$ and define
+\[
+ \begin{aligned}
+ T_L(p,q)&=\exp\{p\Delta_{-L,0}\beta+q\Delta_{0,L}\beta
+                         -L(p^2+q^2)\},\\
+ H_L(p,q;z)&=\bE[T_L(p,q)e^{zX(0)}].
+ \end{aligned}
+\]
+For $L\le L'\le2L$, replace $X(0)$ in both series $H_L,H_{L'}$
+by the same current restricted to $[-L,L]$ and clipped as in
+Section~\ref{sub:envelopeK}. The error is rapid by Hölder, since
+the coefficients of the tilts have at most polynomial growth in
+each fixed norm. With this restriction the extra Gaussian increments
+in $T_{L'}$ are independent of everything else and their normalized
+tilts integrate to one. The restricted series agree. By summing on
+dyadic radii with a final step between comparable radii the limit
+$H$ exists, with rapid error. We have $H(p,q;0)=1$.
+
+We claim the formal identity
+\begin{equation}\label{eq:fluxseries}
+                    \partial_z H(u,u;0)=u^2 .
+\end{equation}
+For real $|u|\le1$, consider $m_L(u)=\bE[T_L(u,u)X(0)]$.
+For fixed $L$, Gaussian integrability and Hölder justify all
+derivatives under the integral. Compare $L,L'$ as above, subtracting
+the same restricted current whose tilted means agree as functions
+of $u$. At radius $L$ the successive derivatives of the density
+divided by the density are polynomials in $L$ and
+$\Delta_{-L,L}\beta-4Lu$, the latter centered Gaussian of variance
+$4L$ under the tilt. The analogous statement holds at $L'$.
+The change in the mean input is $2ux$ with $x$ clipped at the
+respective endpoints, hence is $2$-Lipschitz. The truncation
+errors are therefore rapid in each fixed norm under the respective
+tilts by Section~\ref{sub:envelopeK}. Cauchy--Schwarz now gives
+rapid differences for every fixed derivative of $m_L,m_{L'}$.
+This proves convergence in each $C^k([-1,1])$. The pointwise
+limit is $u^2$ by \eqref{eq:unitflux}, since the full drift gives
+the same law in the restricted window and the same truncation bound.
+Taking derivatives at zero proves \eqref{eq:fluxseries}.
+
+Let $F(p,q)=H(p,q;p-q)$. Take $k=1$ or $2$ consecutive intervals
+$[x_{i-1},x_i]$ of length $L$, with parameters $p_i$ and
+$p_0=p_{k+1}=0$. Set
+\[
+ T=\exp\Big\{\sum_{i=1}^k
+        (p_i\Delta_{x_{i-1},x_i}\beta-Lp_i^2)\Big\}.
+\]
+The same tilt applied to the output increments has mean one by
+\eqref{eq:unitflux} at zero drift. Substituting $Y=\beta+X$ gives
+\begin{equation}\label{eq:twotilts}
+          1=\bE\Big[T\prod_{i=0}^k e^{(p_i-p_{i+1})X(x_i)}\Big].
+\end{equation}
+Localize the currents by \eqref{eq:unitlocal} with radius $L/8$
+at all endpoints. The coefficient errors are rapid by
+Cauchy--Schwarz on the failure event and polynomial bounds in
+every fixed norm. The parts of the tilt outside the neighborhoods
+integrate to one. The remaining factors split into independent
+groups by the independence of the auxiliary variables at different
+endpoints and the independent Brownian increments there. Within
+each expectation we can restore the original current with rapid
+error. By stationarity of the kernel and of input increments, the
+factor at $x_i$ is then
+$H_{L/8}(p_i,p_{i+1};p_i-p_{i+1})$.
+
+Passing to the limit in \eqref{eq:twotilts} gives
+\[
+ F(0,p)F(p,0)=1,\qquad F(0,p)F(p,q)F(q,0)=1.
+\]
+Hence $F(p,q)=J(p)/J(q)$ for $J(p)=F(p,0)$, $J(0)=1$.
+Differentiate in $p$ at $p=q=u$. Since $H(p,q;0)=1$, the
+derivative in its first argument vanishes there, leaving
+$J'(u)/J(u)=u^2$ by \eqref{eq:fluxseries}. Solving as a formal
+series gives
+\begin{equation}\label{eq:cubic}
+                      F(p,q)=\exp\{(p^3-q^3)/3\}.
+\end{equation}
+
+\subsection{A Borel test on the middle interval}\label{sub:centraltest}
+
+Take the true output and write $D_L(Y)=(U,W,V)$, using $V$ here
+for the last coordinate. For any Borel function $\psi$ of the
+middle vector with $|\psi|\le1$, coefficient by coefficient,
+\begin{equation}\label{eq:centraltest}
+ \begin{aligned}
+ \bE[e^{uU+vV}\psi(W)]&=
+    e^{L(u^2+v^2)+(u^3-v^3)/3}\,\bE\psi(W(\beta))\\
+ &\quad+O_j\big((1+|\cY|)L^{-j}\big).
+ \end{aligned}
+\end{equation}
+Indeed, take the normalized input tilt $T$ with parameters $u,v$
+on $[a-L,a]$ and $[b,b+L]$. The corresponding output increments
+are independent of each other and of the middle increments by
+\eqref{eq:unitflux}. Thus
+\[
+ \bE\psi(W(\beta))=\bE\big[
+      T e^{-uX(a-L)+vX(b+L)} e^{uX(a)-vX(b)}\psi(W)\big].
+\]
+Localize the two outer currents and the entire middle list with
+radius $L/8$ by \eqref{eq:unitlocal}. The test changes only on
+failure of an equality. At each degree all other factors have
+norms bounded by a polynomial in $L$, since the long middle
+increments occur only inside the bounded test. The cost is bounded
+by such a polynomial times $[C_h(2+|\cY|)L^{-h}]^{1/2}$ for
+arbitrary $h$.
+
+The two outer groups and the middle group are now independent.
+The middle group uses only increments in $[a-L/8,b+L/8]$
+along with its auxiliaries. Split the normalized tilt at the
+boundaries of the three regions and integrate the unused tilts to
+one. The two outer factors, after restoring the true currents, give
+$F(0,u)F(v,0)=\exp\{(-u^3+v^3)/3\}$ up to rapid error, by
+\eqref{eq:cubic}. In the middle expectation first complete $T$
+with the omitted parts, which are independent of the localized
+variables, then restore the true currents with the same error
+bound. This yields $e^{-L(u^2+v^2)}\bE[e^{uU+vV}\psi(W)]$.
+Solving for the latter expectation proves \eqref{eq:centraltest},
+absorbing fixed powers of $L$ into the error. The argument
+includes $a=b$.
+
+Equation \eqref{eq:centraltest} holds also for $D_L(\widehat Y)$
+with any localization at radius $L/8$ on a list containing
+$\cY$. Compare with the true triple on their event of agreement
+at $\cY$ and bound the complement as before. The coupling used
+for this last step can differ from the one for the outer groups.
+
+\subsection{Two Gaussian convolutions}\label{sub:gausslong}
+
+\begin{proof}[Proof of Proposition~\ref{prop:long}]
+Set $L=\sqrt Q$. Use the reference field at this duration $d$
+to define $Z_1$ with law that of $Y(0)-\beta(-L)$, and let $Z_2$
+be an independent copy. By \eqref{eq:centraltest} for a singleton
+and $v=0$, the formal moment series of $Z_1$ agrees with
+$e^{Lu^2+u^3/3}$ up to rapid error. Thus the independent triple
+$(Z_1,W(\beta),-Z_2)$ satisfies \eqref{eq:centraltest}, as does
+$D_L(\widehat Y)$ in each model. All side coordinates in these
+triples have norm of order $p$ bounded by $C_p\sqrt L$. For the
+localized currents use the moments of the true ones and the
+bound $L/8$ on failure of equality.
+
+To pass from $D_L(\widehat Y)$ to $D_Q(\widehat Y)$, add two
+input increments on the outside intervals of length $Q-L$.
+These are independent of one another and of the entire localized
+triple, even if the full list contains other sites. Indeed all
+auxiliaries are independent of the input and the triple uses
+only its increments in $[a-L,b+L]$. Add two independent increments
+of the same law to the independent triple. Its resulting law
+is the product in \eqref{eq:long} for
+$\rho=\law(Z_1)*N(0,2(Q-L))$.
+
+Write $g$ for the density of $N(0,2(Q-L)I_2)$. For a vector $v$
+of side coordinates before smoothing, expand $g(w-v)$ in $v$ up
+to degree $m-1$. By Taylor's integral remainder and Gaussian
+scaling the remainder in $L^1(\dd w)$ is at most
+$C_m Q^{-m/2}|v|^m$. Integrate a test of the whole triple bounded
+by one against the expansion in $w$. Each monomial of degree
+$l<m$ is now multiplied by a Borel function of the middle vector
+bounded by $C_m Q^{-l/2}$. Compare precisely these mixed moments
+by \eqref{eq:centraltest}. Using the order-$m$ moment bounds for
+the remainders gives total error at most
+\[
+       C_m Q^{-m/4}+C_{m,k}(1+|\cY|)Q^{-k/2}.
+\]
+Take $m\ge4j$, $k\ge2j$. This proves the result without a moment
+determinacy assumption.
+\end{proof}

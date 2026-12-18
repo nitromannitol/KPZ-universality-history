@@ -1,0 +1,489 @@
+\section*{Introduction}
+\markboth{Introduction}{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+A single update of a growing interface can fill an arbitrarily
+large height gap. In ballistic deposition this happens when the
+falling particle attaches to the side of a tall neighbor. As a
+result, removing one event from the growth history can have a
+large effect, even though each particle has unit height. There is
+another source of dependence in one space dimension. A path carrying
+height across the interface can move in both directions, and its
+next visit to a site must use the very same clock as its earlier
+visits.
+
+We consider independent rate-one Poisson clocks indexed by
+$i\in\Z$. At each ring only the height at the ringing site changes,
+according to
+\[
+               h_i\longleftarrow\max\{h_{i-1},h_i+1,h_{i+1}\}.
+\]
+We show that the interface has the fluctuation and correlation
+scales of the Kardar--Parisi--Zhang (KPZ) class \cite{KPZ}.
+More precisely, the field that propagates \emph{all} initial
+heights in a common clock environment has a scaling limit.
+The limit is the directed landscape of Dauvergne, Ortmann and
+Virág \cite{DOV}. For example, if the initial surface is identically
+zero, there are constants $v(0),\sigma(0)>0$ such that
+\[
+  \frac{h_0(S)-Sv(0)}{\sigma(0)S^{1/3}}
+      \wto 2^{-2/3}G_1,\qquad
+  \frac{\Var h_0(S)}{S^{2/3}}\longrightarrow
+                2^{-4/3}\sigma(0)^2\Var G_1 ,
+\]
+where $G_1$ has the GOE Tracy--Widom law. The two constants
+come from growth rates and stationary height differences in
+the original lattice model.
+
+\subsection*{Previous results and relation to other models}
+\addcontentsline{toc}{subsection}{Previous results and relation to other models}
+
+For the Poisson growth rule above, Seppäläinen
+\cite[Theorems 1 and 2]{SBD} established a deterministic concave
+shape for growth from a seed and laws of large numbers expressed
+by a variational formula for macroscopic initial data.
+Chatterjee \cite[Theorem 1.1]{StBD} established existence of a
+translation-invariant stationary gradient distribution with finite
+first moments. A question left by existence is which measure to
+use in a given direction. We select it by a variational principle
+for the mean growth rate, prove uniqueness for this minimization,
+and construct an ordered family from the past clocks.
+
+For flat growth in one dimension Penrose
+\cite[Theorem 2.2, equation (2.13)]{Growth} gave a logarithmic
+lower bound on the variance. Sudijono \cite[Theorem 1.1]{Sud}
+proved a linear upper bound and concentration about the mean
+for the same update in every dimension. A related estimate of
+order $S/\log S$ in Chatterjee
+\cite[Section 2.2, Theorem 2.2]{Surf} applies to a discrete-time
+variant with simultaneous updates and random brick heights. The
+distinction between a unit reward for staying and zero reward for
+moving to a ringing site will matter here, in particular in the
+rule for reading paths backwards.
+
+There is a useful comparison with the one-sided model of
+Groisman, Ramírez, Saglietti and Zaninovich
+\cite[equation (2), Theorem 1.1(i)]{GRSZ}. With update
+$h_{k+1}\gets 1+\max(h_k,h_{k+1})$ on the half-line they obtain a
+GUE limit from a seed at site one when the observation site tends
+to infinity as $o(t^{3/7}(\log t)^{-6/7})$. In that rule a path
+visits successive columns in increasing order. Here a path may
+return to any column and use parts of the same clock on both sides
+of an excursion. In particular our estimates for competing paths
+must keep track of the actual marks used on each visit.
+
+Our proof draws on ideas from other planar growth problems.
+The differentiability argument is related to the work of
+Janjigian, Rassoul-Agha and Seppäläinen \cite{JRS} on corner
+growth. We use ideas about disjoint paths, spatial response and
+scale comparisons from the research drafts on planar first-passage
+percolation \cite{Planar,FPPDL}. The comparison using the stationary
+horizon builds on the approach of Dauvergne and Zhang \cite{DZ}.
+We give the arguments for deposition, including the identification
+of a coupling from its transitions. Results used about the reference
+field concern the directed landscape, its Brownian last passage
+approximation and its stationary horizon \cite{DOV,BSS}. The
+identification of named one-point distributions is made at the
+end of the proof. In citations with numbered results we use the
+versions linked in the references.
+
+\subsection*{Model and main theorems}
+\markboth{Model and main theorems}{Model and main theorems}
+\addcontentsline{toc}{subsection}{Model and main theorems}
+
+Let $H_{a,b}(i,j)$ be the height at $j$ at time $b$ starting at
+time $a$ with height zero at $i$ and $-\infty$ elsewhere. Use
+the marks in $(a,b]$ and allow negative times. In path language
+a mark can be used to stay at the marked site and earn one unit,
+or to jump to that site from a neighbor and earn zero. Waiting
+is free. The kernel is the largest total reward between the
+endpoints, with value $-\infty$ on failure of access. From an
+arbitrary initial profile $f$ at $a$, the height at $j$ is
+$\max_i\{f_i+H_{a,b}(i,j)\}$. We write $H^+=\max(0,H)$ for the
+finite observable used when taking moments.
+
+For the initial line $h^r_i(0)=-ri$ define
+\[
+      v(r)=\lim_{S\to\infty}S^{-1}\bE h^r_0(S),\qquad
+      g(c)=\inf_{r\in\R}\{v(r)-rc\}.
+\]
+The sign makes $r$ the price added per unit of rightward
+displacement. The gradient is $\eta_i=h_{i-1}-h_i$. Call a
+gradient law admissible if it is invariant under spatial shifts
+and the evolution with fresh independent clocks and has finite
+first absolute moment at a site. Its flux is the expected height
+increase per unit time,
+$j=\bE\max(1,\eta_0,-\eta_1)$. For an admissible law write
+$p=\bE\eta_0$.
+
+\begin{mainthm}[Shape and equilibrium]\label{main:shape}
+The speed exists and $S^{-1}H^+_{0,S}(0,\fl{cS})\to g(c)$
+in every finite moment norm for $|c|<1$. The shape $g$ is
+strictly concave and locally $C^{2,\delta}$ on $(-1,1)$.
+The map $c\mapsto R(c)=-g'(c)$ is an increasing bijection
+onto $(-r_*,r_*)$, $0<r_*\le\infty$, with inverse $c(r)=v'(r)$.
+On this price interval $v$ is locally $C^{2,\delta}$ and
+\[
+       a(r)=v''(r)>0,\qquad g''(c(r))=-1/a(r).
+\]
+The exponents $\delta>0$ can depend on the compact set.
+
+For each $|c|<1$ the functional $j-cp$ has a unique minimizer
+among admissible laws. It is integer valued, has mean $r=R(c)$
+and flux $v(r)$, and can be realized as a translation-equivariant
+function of the past clocks. Write $\nu^r$ for this law. For each fixed countable set
+of interior prices these realizations on the same clocks are
+ordered, with gradients nondecreasing in $r$.
+\end{mainthm}
+
+We call a price in $(-r_*,r_*)$ interior. In particular $R(0)=0$.
+The exclusion of facets extending to the fronts is needed to
+reach \emph{every} $|c|<1$. We make no assertion about a KPZ
+limit at $c=\pm1$ or about finiteness of $r_*$. The variational
+qualification on uniqueness is important, since mixtures of
+stationary laws are stationary.
+
+\begin{mainthm}[Compressibility]\label{main:BM}
+At equilibrium $\nu^r$ the static compressibility
+\[
+   \chi(r)=\lim_{n\to\infty}n^{-1}\Var(h_n-h_0)
+\]
+is finite, strictly positive and locally Hölder continuous.
+Interpolating linearly at $x=i/n$, the process of values
+$(h_i-h_0+ri)/\sqrt n$ converges in law locally uniformly to
+two-sided Brownian motion of variance $\chi(r)$ per unit length.
+The same holds for prices tending to an interior price with the
+corresponding limiting variance.
+\end{mainthm}
+
+Define the scale constants and the units
+\[
+ \begin{aligned}
+ \sigma(r)&=(a(r)\chi(r)^2/2)^{1/3},&
+ \ell(r)&=(2a(r)^2\chi(r))^{1/3},\\
+ D_S&=\sigma(r)S^{1/3},& L_S^*&=\ell(r)S^{2/3}.
+ \end{aligned}
+\]
+Put $c=c(r)$ and $i_S(x,s)=\fl{cSs+L_S^*x+1/2}$.
+For $i=i_S(x,s)$, $j=i_S(y,t)$ and $s<t$ write
+\[
+ A_S(x,s;y,t)=
+ \frac{H_{Ss,St}(i,j)+r(j-i)-S(t-s)v(r)}{D_S}.
+\]
+For a continuous representative use multilinear interpolation on
+the grid of mesh $1/S$ in the four coordinates, replacing $H$ by
+$H^+$ in the grid values. Put zero for the normalized grid values
+at nonpositive durations. Denote the result by $A_S^{\rm int}$.
+
+\begin{mainthm}[Convergence to the directed landscape]\label{main:DL}
+Along any deterministic sequence $S\to\infty$ with $r=r_S$
+in an interior compact,
+\[
+       A_S^{\rm int}\wto\cL
+                  \quad\text{in }C_{\rm loc}(\R^4_\uparrow),
+       \qquad \R^4_\uparrow=\{(x,s;y,t):s<t\}.
+\]
+Here $\cL$ is the directed landscape in the normalization of
+\cite[Definition 10.1]{DOV}. On each compact set of this domain
+the uniform error from $A_S$ tends to zero in probability, with
+infinite error on failure of access. Uniform convergence on
+compact sets can be realized almost surely along the sequence.
+In that realization the field with $H^+$ and the continuous
+interpolation converge also in every finite moment norm of the
+uniform error.
+\end{mainthm}
+
+This is a joint assertion about all four coordinates in the
+same environment. Uniformity in direction throughout the paper
+refers to arbitrary deterministic choices in a compact subset of
+$(-1,1)$, equivalently to deterministic price choices as in
+Theorem~\ref{main:DL}. No extra joint limit indexed by price is
+asserted.
+
+\begin{mainthm}[Three growth laws]\label{main:laws}
+Use the same sequence and the same clocks. At $j=i_S(y,t)$,
+$t>0$, consider the three heights
+\[
+ Y_2=H^+_{0,St}(0,j),\qquad Y_1=h_j^r(St),\qquad
+ Y_0=h_j^{\rm eq}(St)-h_0^{\rm eq}(0),
+\]
+where equilibrium starts from $\nu^r$ independently of the
+clocks. Then jointly with the field, the profiles
+$X_{S,i}=(Y_i+rj-Stv(r))/D_S$ converge to
+\[
+ \begin{aligned}
+ X_2(y,t)&=\cL(0,0;y,t),\\
+ X_1(y,t)&=\max_x\cL(x,0;y,t),\\
+ X_0(y,t)&=\max_x\{\beta(x)+\cL(x,0;y,t)\},
+ \end{aligned}
+\]
+for one independent two-sided Brownian motion $\beta$ of variance
+two per unit length anchored at zero. In a common realization
+convergence is almost sure and in every finite moment norm,
+uniform on compact subsets of $\R\times(0,\infty)$.
+For the line and equilibrium this includes time zero with initial
+profiles zero and $\beta$.
+
+For $y=0,t=1$ write $Z_i=X_i(0,1)$. Their marginal laws are
+\[
+     Z_2\eqd G_2,\qquad Z_1\eqd 2^{-2/3}G_1,\qquad Z_0\eqd G_0 ,
+\]
+where $G_2,G_1,G_0$ have the GUE Tracy--Widom, GOE Tracy--Widom
+and zero-parameter Baik--Rains distributions, respectively.
+In particular for these observations
+\[
+ \begin{aligned}
+ \bE Y_i &= Sv(r)-rj+D_S\bE Z_i+o(S^{1/3}),\\
+ \Var Y_i &= \sigma(r)^2\Var Z_i\, S^{2/3}+o(S^{2/3}).
+ \end{aligned}
+\]
+All three variance constants are positive. The means of $Z_1,Z_2$
+are strictly negative and the mean of $Z_0$ is zero.
+\end{mainthm}
+
+\begin{mainthm}[Paths and the transverse exponent]\label{main:paths}
+In the same coupling, view a path at time $Su$ in the transverse
+coordinate $(i_u-cSu)/L_S^*$ with $i_u$ its site after the cut.
+In comparing paths, reparametrize their time intervals affinely
+to $[0,1]$ and use uniform distance.
+\begin{enumerate}
+\item For endpoints converging in $\R^4_\uparrow$, paths within
+$o(D_S)$ of the optimum are precompact and every limit is a
+geodesic of $\cL$ between the limiting endpoints. For every
+landscape geodesic there are such paths with its endpoints rounded,
+and even exact optimizers if endpoints are allowed to vary and
+converge to the prescribed pair.
+\item For each deterministic pair the limiting geodesic is unique
+almost surely. With either free initial profile from
+Theorem~\ref{main:laws}, for each deterministic destination at
+positive time the maximizing origin and path are unique almost
+surely in the limit as well. All corresponding discrete optimizers
+converge at these uniqueness queries.
+\item From time zero to $S$, with endpoints at bounded transverse
+positions, take any measurable choice of a seed optimizer or of
+an optimizer to the given destination from the line or equilibrium.
+On lack of access for a seed use the rounded straight segment.
+For fixed $p\ge1$, $0<\rho<1/2$, the physical position $i_u$
+satisfies
+\[
+ \left\|\sup_{0\le u\le1}|i_u-cSu|\right\|_p\le C_p S^{2/3},
+ \qquad \Var i_u\asymp S^{4/3}\quad(\rho\le u\le1-\rho).
+\]
+Here the specified endpoints are deterministic.
+\end{enumerate}
+\end{mainthm}
+
+A landscape geodesic is a continuous path realizing equality in
+metric composition on every partition of its time interval, as
+in \eqref{eq:length}. The uniqueness assertions at each fixed
+query allow exceptional sets depending on the query. The
+compactness and approximation statements are simultaneous.
+In particular they apply to geodesics with exceptional pairs of
+endpoints.
+
+\subsection*{Overview of the proof}
+\markboth{Overview of the proof}{Overview of the proof}
+\addcontentsline{toc}{subsection}{Overview of the proof}
+
+There are two problems of identification. We must find the units
+in which the kernel fluctuations have a limit, and we must determine
+the joint law in those units. In particular, inferring a positive
+curvature from a parabolic scaling limit would not justify using
+that curvature to prove tightness. We first develop estimates in
+units that need only a comparison of masses of adjacent intervals
+for the measure $\dd v'$. This leads to a quantitative Brownian
+comparison of stationary profiles. We then derive the classical
+second derivative of $v$ and finally identify the field.
+
+\paragraph{Supporting prices and possible facets.}
+In Sections~\ref{sec:clocks}--\ref{sec:strips} we first show that
+one direction has only one supporting price. If a narrow interval
+of directions supported too many prices, paths would pay for exits
+on either side of a strip. A change of Poisson intensity gives
+a cost for staying inside as well. The disjoint witnesses argument
+in Section~\ref{sec:support} handles the choice of passage times
+by the path. A stationary minimizer is obtained by averaging in
+time. An order-preserving coupling yields uniqueness at the minimum
+and a construction from the past.
+
+Several directions could still have one price. We compare strips
+in such directions by estimating the loss from prescribing one
+displacement. On a putative terminal facet we can use the clocks
+of the advancing edge. For an interior facet the corresponding
+source of fluctuations will come from separating two groups
+of paths. The comparison is designed to use a fixed number of
+competing strips so that its constants do not depend on a
+shrinking angular separation.
+
+\paragraph{The effect of one extra site.}
+Sections~\ref{sec:origins}--\ref{sec:spatial} study differences
+of heights. The key comparison moves the second of two observations
+one site farther from the first. At an intermediate cut look at
+the best continuation to each observation, with an adjustable
+relative reward. Order makes the two classes of preferred
+continuations consecutive among the sites with access. In
+\eqref{eq:gap} we shift the heights used by the second class by
+one site. Moving the cut through the clocks gives an identity in
+which contributions away from the boundary cancel.
+
+A complementary lower bound uses the adjoint rule. Backwards in
+time the ringing site sends its old value to both neighbors. At
+a first meeting the particle that waited and the particle that
+jumped play different roles. A comparison at this meeting gives
+a gain from separating two groups. A union bound for the gradients
+seen at a random contact initially costs a logarithm of the age.
+The lower estimate with this loss suffices for the strip comparison
+excluding interior facets in Section~\ref{sec:facets}. The upper
+estimate gives a first bound on convexity in
+Section~\ref{sec:height}. Both are used to control the measure
+of near contacts and remove the loss. We
+change the clocks locally and recover the cost of picking the
+contact by counting crossings with disjoint witnesses. The resulting
+estimate is uniform in the age and gives the square-root bound
+\eqref{eq:spatial} and a matching stationary lower bound.
+
+\paragraph{Fluctuations before curvature.}
+For $U(r,h)=c(r+h)-c(r-h)$ define an intrinsic price increment
+$h$ and units $B,L$ at duration $T$ by
+\[
+                 T h^2 U(r,h)=1,\qquad B=1/h,\qquad L=B^2.
+\]
+Thus $L=T U(r,h)$ is the span of nearby characteristics, while
+$\sqrt L=B$ is the scale of the equilibrium variation there.
+Theorem~\ref{thm:doubling} shows that both sides of the price
+interval make comparable contributions to $U$. The proof uses
+only the estimates already obtained. The scales now obey power
+bounds across durations even though the exponents have yet to
+be identified.
+
+Sections~\ref{sec:scales}--\ref{sec:ties} establish the following
+consequences. Seed, line and equilibrium observations have height
+fluctuations of order $B$. A key lower estimate comes from
+excluding an everywhere nonpositive limiting reward at a single
+duration. The separation gain would make the projections of
+the zero set too sparse for independent intervals to join without
+loss. Repeating a positive gain gives control of unusually high
+rewards. We then obtain simultaneous bounds for all time intervals
+and all paths, with a penalty for transverse diameter. This gives
+four-coordinate tightness. Counting ordered branches with no
+common marks and proving conditional anticoncentration in a strip
+give coalescence estimates and uniqueness in the limit for
+independent endpoint data.
+
+\paragraph{A response uniform in the terminal data.}
+The longest step is Sections~\ref{sec:stability}--\ref{sec:brownian}.
+A variance per unit length would give only one number at each
+price. We need a comparison valid for maxima with arbitrary rewards.
+For two groups far apart let $X$ be the difference of their
+maxima, and $Y$ the difference after moving the right group
+one site right and adding $r$ to restore the mean. For a bounded
+Lipschitz test $\phi$, the estimate we seek is
+\[
+ \int_\R\phi(z/\sqrt n)\bE\big[(Y-z)^+-(X-z)^+\big]\dd z
+         =\tfrac12\chi(r)\bE\phi(X/\sqrt n)+O_\phi(n^{-d_0}).
+\]
+Here the groups lie within distance $n^2$ of zero, are separated
+by at least $n^{4/5}$ and carry integer rewards. This is the
+weak form of adding an independent Gaussian increment to the
+right group. We state the precise estimate in
+Theorem~\ref{thm:chi}.
+
+The local identity with the extra site expresses the response
+as a weighted integral near a separation in the past. The point
+of separation is selected using both earlier and later clocks.
+We compare two kinds of sampling, one by the actual separation
+and the other with the response weight added. In particular it
+would be unjustified to reveal a region selected by the first
+law and fill it by ordinary clocks without accounting for its
+selection probability.
+
+First we show that on many scales around a separation, the
+exterior permits us to force two distinct continuations by
+changing clocks in prescribed regions. We couple two such
+changes even for different terminal problems. They must match
+relative values after further changes inside a smaller region,
+a requirement stronger than matching the maximizing paths.
+Then we descend through nested regions, coupling the samples
+taken by separation and estimating the ratio to the second
+measure at the last scale. Theorem~\ref{thm:mass} gives a
+power error for this comparison. This proves the uniform response
+estimate and identifies $\chi$ by taking singleton groups.
+Gaussian smoothing and iteration across gaps give a quantitative
+comparison of expected maxima for an entire profile. Varying the
+rewards in those maxima recovers the joint distributions needed
+for a Brownian limit.
+
+\paragraph{Recovering the units.}
+Stationarity gives the expectation of a maximum when the input
+is tilted to a nearby price. In Section~\ref{sec:curvature}
+we compare all these expectations with those for one Brownian
+input plus varying linear drifts, in the same independent slab.
+Changing a Gaussian mean gives derivative estimates. A two-sided
+gain forces a lower bound as well. The power error in the comparison
+is used to obtain a summable bound for the variation of second
+differences across scales. In particular the curvature conclusion
+uses more than weak convergence of the spatial profiles.
+
+Now $B^3/T\to2a(r)$ in the sense of \eqref{eq:conversion}.
+The normalizations of the parabola and the stationary Brownian
+motion require $\ell^2/(2a\sigma)=1$ and
+$\ell\chi/\sigma^2=2$. They determine both constants in
+Theorem~\ref{main:DL}. A construction with prescribed meetings in
+successive time windows gives the transverse lower bound for
+every choice of optimizer.
+
+\paragraph{From one input to a common field.}
+In Sections~\ref{sec:fields}--\ref{sec:transition} we compare a
+limit with the directed landscape. In both fields the current
+from Brownian input has an exact local reading apart from a
+small probability of failure. The mean current at drift $2u$
+is $u^2$ at unit duration. These facts yield a cubic factor in
+the comparison of long increments and a total variation estimate
+after Gaussian convolution. We use this estimate in an adaptive
+test of two barriers. It compares one short transition with
+a reversed transition of the other field. The error is summable
+in a partition of time. Integrating over the input level and
+using full support then determines the law of the output from
+each single input.
+
+To recover the coupling, Sections~\ref{sec:horizon} and
+\ref{sec:joint} start with a vector of stationary horizon
+profiles. Invariance of that vector is used only for the reference
+field. In a replacement of a short time interval, several queries
+can usually be read from a single input assembled outside the
+interval. On the exceptional set a first-order cancellation
+leaves only a quadratic error. We retain the Brownian motions
+constructing the horizon, so we can change their law to concentrate
+the origins at a prescribed list of points. This gives each
+two-time sheet and hence the joint field by composition.
+
+\paragraph{Applications.}
+In Sections~\ref{sec:profiles}--\ref{sec:laws} the tightness
+estimates are used again. For example, to include the initial
+time we keep a separate lower bound for the height from the
+line in the coupling of experiments. Moving both endpoints
+slightly gives access to exact optimizers for approximation of
+arbitrary landscape geodesics. Finally the distribution of the
+reference sheet gives the three height laws.
+
+\subsection*{Where the main theorems are proved}
+\addcontentsline{toc}{subsection}{Where the main theorems are proved}
+
+\begin{proof}[Proof of Theorems~\ref{main:shape}--\ref{main:paths} from the results below]
+The speed is defined in \eqref{eq:shapes}. The seed law of large
+numbers in Theorem~\ref{main:shape} follows already from
+Proposition~\ref{prop:connector} and the moment bound at the end of
+Section~\ref{sec:clocks}, by continuity under rounding of $cS$.
+Propositions~\ref{prop:diff}, \ref{prop:stationary},
+\ref{prop:terminal} and \ref{prop:facets} and
+Theorem~\ref{thm:curvature} give the rest.
+Theorems~\ref{thm:chi} and \ref{thm:brownian} give
+Theorem~\ref{main:BM}. Theorem~\ref{main:DL} follows from
+Theorems~\ref{thm:four}, \ref{thm:landscape} and
+\ref{thm:profiles}. Theorem~\ref{main:laws} is
+Theorem~\ref{thm:profiles}, Corollary~\ref{cor:laws} and
+\eqref{eq:meansvars}. For Theorem~\ref{main:paths} use
+Theorems~\ref{thm:geodesiccompact} and \ref{thm:exact},
+Corollary~\ref{cor:uniqueness}, Section~\ref{sub:freepaths}
+and \eqref{eq:pathorder}.
+\end{proof}

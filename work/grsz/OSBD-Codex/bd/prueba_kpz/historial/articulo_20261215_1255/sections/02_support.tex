@@ -1,0 +1,329 @@
+\section{Differentiability of the shape}\label{sec:support}
+
+We first prevent a large interval of prices from supporting the same
+direction even approximately. The argument with strips and disjoint
+witnesses is related to the one for corner growth in
+\cite[Sections 4--7]{JRS}. We need quantitative control as the price
+interval shrinks. Two different prices penalize opposite lateral
+exits. Confinement for too long also causes a loss, detected by a
+small change of Poisson intensity. We must account for the choice
+of exit times by the path.
+
+\begin{proposition}\label{prop:diff}
+The function $g$ belongs to $C^1(-1,1)$. For each interior compact
+there are $C,\gamma>0$ such that for distinct $x,y$ in the compact
+\begin{equation}\label{eq:logmod}
+ |g'(x)-g'(y)|\le C[\log(\mathrm e+1/|x-y|)]^{-\gamma}.
+\end{equation}
+\end{proposition}
+
+\subsection{Mass near a direction}\label{sub:mass}
+
+Initially write $R=-g'_+$, using the right derivative, and
+$\nu=\dd R$ for its Stieltjes measure. The function $R$ is a
+nondecreasing, right-continuous, locally bounded choice of supporting
+price. All prices attaining the infimum in \eqref{eq:shapes} at $c$
+form $[R(c-),R(c)]$. For $c$ in the given compact and small $\rho>0$
+put
+\[
+ I_a=[c-a,c+a],\qquad d_0=\rho^{200},\qquad
+ 2m=\nu(I_{d_0}),\qquad b=\nu(I_\rho\setminus I_{d_0}).
+\]
+It suffices to prove for some uniform $\eps>0$ that
+\begin{equation}\label{eq:annmass}
+ m\ge\rho\quad\Longrightarrow\quad b\ge\eps m.
+\end{equation}
+Indeed, put $\rho_{k+1}=\rho_k^{200}$ from a small fixed $\rho_0$.
+The mass at radius $\rho_{k+1}$ is at most the maximum of $2\rho_k$
+and the mass at $\rho_k$ times $\lambda=(1+\eps/2)^{-1}<1$.
+Hence the mass at radius $\rho_k$ is at most $C\lambda^k$ since
+$\sup_k \rho_k\lambda^{-k}<\infty$. This excludes atoms, so the
+one-sided derivatives agree and are continuous. For
+$\rho_{k+1}<|x-y|\le\rho_k$, take $c=x$ to obtain \eqref{eq:logmod}
+with $\gamma=\log(1/\lambda)/\log 200$.
+
+Suppose \eqref{eq:annmass} fails along a sequence $\rho\downarrow0$,
+$m\ge\rho$, $b=o(m)$, with $c$ allowed to vary. Let
+$r_-=R((c-d_0)-)$, $r_+=R(c+d_0)$ and $r_0$ be their midpoint,
+so $r_\pm=r_0\pm m$. These prices remain bounded. Support at the
+ends of the smaller interval and convexity in $r$ give the first
+line below. Integrating the ordered derivatives gives the second.
+\begin{equation}\label{eq:shortfan}
+ \begin{aligned}
+ 0\le v(r)-rc-g(c)&\le C d_0 &&(r_-\le r\le r_+),\\
+ g(c+\xi z)&\ge g(c)-r_\xi\,\xi z-bz
+                  &&(0\le z\le\rho,\ \xi=\pm1).
+ \end{aligned}
+\end{equation}
+For a path $X$ use transverse coordinate $y(u)=X(u)-cu$ and the
+additive corrected reward on a segment of duration $t$ and physical
+reward $P$,
+\[
+ Z_r=P-tg(c)+r\,\Delta y.
+\]
+A crossing of a strip over an interval stays in the strip throughout,
+with both spatial endpoints free. Crossing events in bounded boxes
+are measurable even with free initial and final times. Enumerate
+finite sublists and possible sites. Confinement on each linear
+piece in $y$ can be checked at both ends, including one-sided
+limits. The remaining strict or weak linear inequalities in the two
+times can be eliminated by comparison of bounds.
+
+\subsection{Fixed crossing times}\label{sub:fixedcross}
+
+For $\rho^{-12}\le s\le\rho^{-60}$ and $0<t\le4s^3$, on any
+deterministic time interval of length $t$ and in any given strip of
+transverse radius $8s$, uniformly,
+\begin{equation}\label{eq:rare}
+ \bP\{\text{some crossing has } Z_{r_\xi}>ms/1000\}=o(1)
+                      \qquad(\xi=\pm1).
+\end{equation}
+The same then holds for $r_0$ by linearity in the price.
+
+Otherwise take a subsequence with success probability at least
+$p>0$. On $[0,t]$ place $M=\cl{\rho^{-1/2}}$ translates of the
+strip with transverse centers within one of $-\xi 30ks$,
+$1\le k\le M$. This is possible by time and integer space
+translations. The tests are independent because the paths stay in
+disjoint strips and one may ignore all other marks. The first
+successful index $K$, set to zero on failure, satisfies
+\[
+ \bP(K=0)\le e^{-pM},\qquad \bE K\le 1/p.
+\]
+On success choose such a crossing using these tests, then connect
+its endpoint in a fresh slab of duration $D=s/\rho^2$ to the integer
+nearest $c(t+D)$. The transverse displacement $a$ of the connector
+satisfies $0<\xi a\le CKs\le\rho D$ for small $\rho$. By
+\eqref{eq:shortfan} and \eqref{eq:connector}, except with conditional
+probability smaller than every power of $\rho$,
+\[
+ Z_{r_\xi}(\text{connector})\ge-CbKs-ms/4000.
+\]
+Indeed $(ms)^2/D\ge s\rho^4$ and all these directions stay in an
+enlarged interior compact. The first loss in expectation is $o(ms)$.
+The combined path gives an offer at the fixed destination for affine
+data at price $r_\xi$. Changing the center to $(t+D)v(r_\xi)$ costs
+at most $Cd_0(t+D)=o(ms)$ by \eqref{eq:shortfan}. On failures
+$W_{t+D}$ is nonnegative and $t+D$ grows at most polynomially in
+$\rho^{-1}$. The expected excess above this center is thus strictly
+positive, contradicting \eqref{eq:shapes}.
+
+\subsection{A length selected by crossing probabilities}\label{sub:length}
+
+Fix $q>0$ with $30(4q)^{1/10}<1$. For dyadic $s$ in the range of
+\eqref{eq:rare}, let $N(s)$ be the first integer $l\ge1$ for which
+the probability of a crossing on $[0,l]$, $|y|\le3s$, with
+$Z_{r_0}\ge-ms$ is at most $q$. We claim
+\begin{equation}\label{eq:Nwidth}
+ s/\rho^3<N(s)\le s^3.
+\end{equation}
+
+First, for any $l\le2s/\rho^3$ and specified start, except with
+probability smaller than every power of $\rho$, every path of
+duration $l$ with $Z_{r_0}\ge-Ams$ satisfies, for fixed $A\ge0$,
+\begin{equation}\label{eq:confshort}
+ \sup_u |y(u)-y(\text{start})|\le (A+1)s .
+\end{equation}
+By the reachable radii it suffices to consider sites within
+$6s/\rho^3$ of the start. At every cut of integer age require for all
+prefixes and suffixes $Z_{r_\pm}\le ms/8$. For either piece use the
+upper affine bound of Lemma~\ref{lem:affine} at every possible
+destination. The centering error $O(d_0 l)$ is $o(ms)$ by
+\eqref{eq:shortfan}. Since $(ms)^2/l\ge s\rho^5/2$, even the union
+has failure probability smaller than every power of $\rho$. At a
+cut with transverse increment $a$ from the start, use the sign of
+$a$ on the prefix and the middle price on the suffix. This gives
+$Z_{r_0}\le ms/4-m|a|$. Between cuts require in addition all one-unit
+reachable radii from the possible sites at integer ages to be at
+most $s/2$. Allowing one for reference motion proves
+\eqref{eq:confshort}.
+
+For $l\le c_1ms$ one can wait at zero, with $c_1>0$ small depending
+also on the uniform price bound. For $c_1ms<l\le s/\rho^3$ take a
+connection to the integer nearest $cl$ with $Z_{r_0}\ge-ms/2$.
+It exists and stays in the strip with probability $1-o(1)$ by
+\eqref{eq:connector} with tolerance $\min(l,ms/4)$, local Lipschitz
+continuity and \eqref{eq:confshort}. This proves the lower bound
+in \eqref{eq:Nwidth}.
+
+For the upper bound, at $l=s^3$ add independent marks of rate
+$\alpha=2(m+1)s^{-2}$ on $|y|\le3s$. In volume $V$ the density of
+rate $1+\alpha$ relative to rate one on count $k$ is
+$(1+\alpha)^k e^{-V\alpha}$, with second moment $e^{V\alpha^2}$,
+bounded here since $V\le(6s+2)s^3$. Choose a successful crossing,
+when one exists, before adding marks. It can collect all new stays
+along its path, conditionally Poisson with mean $2(m+1)s$. Except
+with exponentially small probability in $s$, it would now have
+$Z_{r_0}>ms/1000$. By Cauchy--Schwarz and \eqref{eq:rare} the
+probability of this excess under the increased intensity is $o(1)$.
+This proves \eqref{eq:Nwidth}.
+
+Minimize $N(s)/s^4$ over the dyadic range and put $n=N(s)$ at a
+minimizer. The ratio is at most $2\rho^{60}$ by the largest width,
+so $s\ge2^{-1/4}\rho^{-15}$. Thus for each fixed $\delta\in(0,1)$
+a power of two, and all sufficiently small $\rho$,
+\begin{equation}\label{eq:auxwidth}
+ s'=\delta s\ge\rho^{-12},\qquad N(s')\ge\delta^4 n .
+\end{equation}
+
+\subsection{Crossings at times chosen by a path}\label{sub:stopstrip}
+
+In a fresh slab of duration $l$ between $D'=s'/\rho^2$ and
+$\delta^4 n/2$, fix a site at either end. Note
+$D'=o(\delta^4 n)$ by \eqref{eq:Nwidth}. With probability at least
+$q/2$ there is a path with the other site free such that
+\begin{equation}\label{eq:fill}
+ \min_\xi Z_{r_\xi}\ge -C_1ms',\qquad
+ \sup|y-y_{\rm fixed}|\le C_1s',
+\end{equation}
+where $C_1$ is independent of $\delta$. Reserve a duration
+$D''\in[D',D'+1)$ next to the fixed endpoint so that $l-D''$ is an
+integer. If positive, this remainder is shorter than $N(s')$. On
+it ask for a crossing in the definition of $N(s')$, translated to
+within one transverse unit of the reference of the fixed site. This
+has probability $>q$ and yields at least $-7ms'$ at both prices.
+For a zero remainder just round the reference to the nearest site
+at the other end. The two sites to be joined
+across the reserved slab are now known, independently of that
+slab. Connect them there in chronological order. The transverse increment
+$a$ satisfies $|a|\le3s'+1\le \rho D''$. By \eqref{eq:shortfan},
+the shape cost at either price is at most $(2m+b)|a|$. By
+\eqref{eq:connector} the additional loss is at most $ms'$ with
+failure $o(1)$. For clarity, $b\le m$ eventually, so the connector
+costs at most $11ms'$ in all, also at the middle price. Apply
+\eqref{eq:confshort} at width $s'$, with $A=11$, from its
+chronologically first site. This site is within $3s'+1$ of the
+fixed transverse coordinate. Thus $C_1=21$ suffices. This proves
+\eqref{eq:fill} at either end without any
+reversal in law of the jump rule.
+
+Choose $2C_1\delta<1/10$. In any box of duration $3n$ and transverse
+radius $3s$,
+\begin{equation}\label{eq:freeexcess}
+ \bP\{\text{some contained segment has }\max_\xi Z_{r_\xi}>ms/4\}
+ =o(1).
+\end{equation}
+First allow any finite grid of endpoint times and use radius $4s$.
+Partition the times of the box into $O(\delta^{-4})$ intervals of
+length $\le\delta^4 n/4$. Fix one for the start, one for the end
+(possibly the same) and one sign. Let $a$ be the left edge of the
+first minus $D'$ and $b'$ the right edge of the second plus $D'$.
+
+Read forward to the first grid finish admitting such an excess from
+an allowed start. On success choose a witness using only the clocks
+read. Extension to $b'$ has conditional probability $\ge q/2$ by
+\eqref{eq:fill}. Thus the original probability times $q/2$ is at
+most the probability of a path with allowed start, end time $b'$,
+radius $5s$ and reward $>ms/4-C_1ms'$ at the same price.
+For this second probability return to the ordinary law. Read
+backwards from $b'$ to the latest allowed grid start admitting this
+path. The slab back to $a$ is fresh and \eqref{eq:fill} gives a
+further factor $q/2$. These are separate stopping arguments, each
+justified by summation over the respective grid stops.
+
+The resulting upper bound is $4/q^2$ times the probability of a
+crossing from $a$ to $b'$ in radius $6s$ with excess $>ms/1000$.
+Since $b'-a\le4n$, \eqref{eq:rare} and a finite union for fixed
+$\delta$ give $o(1)$. Use nested dyadic grids including the box
+edges. Waiting at the ends extends any strict excess in radius $3s$
+to grid times with vanishing extra loss and displacement. This
+proves \eqref{eq:freeexcess}.
+
+\subsection{Disjoint witnesses}\label{sub:bk}
+
+\begin{lemma}[Disjoint occurrence]\label{lem:bk}
+For a finite family of increasing events in a region of finite
+volume the probability of finding disjoint subsets of marks
+witnessing the events is bounded by the product of their
+probabilities. The subset alone must realize its event. One may
+repeat an event in the family.
+\end{lemma}
+
+\begin{proof}
+First consider two increasing events $A,B$ on independent bits of
+parameter $p\le1/2$. Write $A\square B$ for disjoint occurrence,
+$A_i,B_i$ for the sections at last bit $i$ and $a_i,b_i$ for their
+probabilities. With last bit zero one needs $A_0\square B_0$.
+With last bit one one needs $A_1\square B_0$ or
+$A_0\square B_1$, whose intersection contains $A_0\square B_0$.
+Induction on the number of bits bounds the probability by
+\[
+ (1-2p)a_0b_0+p(a_1b_0+a_0b_1)
+ \le ((1-p)a_0+pa_1)((1-p)b_0+pb_1).
+\]
+Iterate using that disjoint occurrence is increasing and the union
+of the witnesses certifies it.
+
+Now start with Poisson intensity multiplied by $l\ge2$ and retain
+each mark independently with probability $1/l$. Apply the bit
+inequality given the original points. Each conditional probability
+converges in $L^2$ to the corresponding ordinary probability.
+Indeed two conditionally independent thinnings share a process of
+intensity $1/l$ and have independent exclusive parts of intensity
+$1-1/l$ by Poisson splitting. Replacing the common part by two
+independent copies costs probability at most $3V/l$ in volume $V$.
+This proves the second moment convergence and hence allows passage
+to the limit in the bounded product.
+\end{proof}
+
+For paths the listed marks suffice. In particular the extensions
+introduced to bound probabilities in Section~\ref{sub:stopstrip}
+need not be part of any witness.
+
+\subsection{Counting along a long path}\label{sub:countstrip}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:diff}]
+Put $h=ms/4$. Associate to the cell
+$kn\le u<(k+1)n$, $js\le y(u)<(j+1)s$, $k,j\in\Z$, a box of
+times $[kn,(k+3)n]$ with transverse radius $3s$ centered at
+\[
+ \fl{c(k+1)n+js}-c(k+1)n .
+\]
+The box event is a crossing of its central interval
+$[(k+1)n,(k+2)n]$ with $Z_{r_0}\ge-4h$, or an excess as in
+\eqref{eq:freeexcess}. The first probability is at most $q$ by exact
+translation and the choice of $n$. The union has probability at most
+$2q$ for small $\rho$.
+
+Consider any path from zero up to time $T$. Close a stage starting
+at $a$ after $2n$ time units or on first reaching
+$|y(u)-y(a)|\ge s$, whichever comes first. Allow a final remainder.
+The number $M$ of completed stages is finite by finiteness of the
+jump list, and $M\ge T/(2n)-1$. Each piece fits the box of its
+starting cell, since the displacement is at most $s+1$. A completed
+stage with $Z_{r_0}>-2h$ witnesses its box event. On a lateral exit,
+$\max_\xi Z_{r_\xi}=Z_{r_0}+m|\Delta y|>h$. On a duration exit, the
+stage covers the central interval. If the middle-price reward there
+is $<-4h$, one of the other two parts gives excess $>h$.
+
+To count large gains, within each piece restart the tally of
+$Z_{r_0}$ whenever it exceeds $h$ since the last restart. It
+decreases between marks at rate $g(c)+cr_0\ge1-Cd_0$ by
+\eqref{eq:shortfan}, and has jumps of magnitude at most $1+|r_0|<h$.
+Each completed fragment contributes at most $2h$ and witnesses an
+excess. For $d$ completed fragments count $D=d$ witnesses, except
+when $d=0$ on a completed stage with $Z_{r_0}>-2h$, in which case
+count the stage itself once. Thus
+\[
+ Z_{r_0}(\text{stage})\le-2h+5hD,\qquad
+ Z_{r_0}(\text{remainder})\le h+5hD .
+\]
+The witnesses counted are disjoint by the time intervals of their
+uses.
+
+The first cell is fixed. From one starting cell to the next the
+time index increases by zero, one or two and the transverse index
+changes by at most two. This gives at most $15^M$ sequences including
+the remainder cell, even when empty. A total $Z_{r_0}>-Mh$ requires
+more than $(M-1)/5$ witnesses. For large $M$ retain
+$l=\fl{M/10}$, distributed over the $M+1$ positions in at most
+$2^{M+l}$ ways. Lemma~\ref{lem:bk} costs at most $(2q)^l$ for each
+allocation. Since $30(4q)^{1/10}<1$, the sum over $M\ge T/(2n)-1$
+tends to zero as $T\to\infty$ with the parameters now fixed.
+
+With probability tending to one every such path has
+$Z_{r_0}\le-Th/(4n)$. Yet \eqref{eq:connector} to the site nearest
+$cT$ gives with probability tending to one a path with
+$Z_{r_0}\ge-Th/(8n)$, since rounding costs $O(1)$. This contradiction
+proves \eqref{eq:annmass}.
+\end{proof}

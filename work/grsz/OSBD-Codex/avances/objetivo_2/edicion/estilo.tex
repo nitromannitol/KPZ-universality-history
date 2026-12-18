@@ -1,0 +1,84 @@
+% Documento generado a partir de las notas de avances/objetivo_2.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands,es-noquoting]{babel}
+\usepackage[top=23mm,bottom=24mm,left=24mm,right=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\unaccentedoperators
+\usepackage{amsmath,mathtools,mathrsfs}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scale=1.02]{sourcesanspro}
+\usepackage{graphicx,microtype,xcolor,multicol,needspace,fancyhdr,etoolbox}
+\definecolor{bosque}{HTML}{09665F}
+\definecolor{oceano}{HTML}{214C74}
+\definecolor{cobre}{HTML}{AA4520}
+\definecolor{fino}{HTML}{B5CCD1}
+\definecolor{tinta}{HTML}{142F40}
+\definecolor{pizarra}{HTML}{344F5C}
+\definecolor{gris}{HTML}{45616C}
+\colorlet{tema}{bosque}
+\usepackage[pdfencoding=auto,unicode,bookmarksopen=true,bookmarksopenlevel=1,psdextra,
+   colorlinks=true,linkcolor=tema,urlcolor=cobre]{hyperref}
+\usepackage{bookmark}
+\newcommand{\tomo}[3]{%
+  \def\volumen{#1}\def\obra{#2}\def\archivo{#3}%
+  \ifstrequal{#1}{II}{\colorlet{tema}{oceano}}{}%
+  \hypersetup{pdftitle={OSBD a densidad fija. #1. #2},pdfsubject={Resultados bajo curvatura bilateral uniforme},pdfkeywords={OSBD,KPZ,probabilidad,paisaje dirigido,partículas interactuantes}}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\cabecera}{Introducción}
+\fancyhead[L]{{\sffamily\small\bfseries\color{tema}OSBD\enspace/\enspace\volumen\enspace\textperiodcentered\enspace\obra}}
+\fancyhead[R]{{\sffamily\small\color{gris}\cabecera}}
+\fancyfoot[L]{{\sffamily\footnotesize\color{gris}\hyperlink{ind}{Capítulos}\quad\hyperlink{pr1}{Teoremas}\quad\hyperlink{pr2}{Convenciones}\quad\hyperlink{etqs}{Rótulos}}}
+\fancyfoot[R]{{\sffamily\bfseries\color{tinta}\thepage}}
+\renewcommand{\headrule}{\color{fino}\hrule width\headwidth height.45pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\jot}{5pt}
+\widowpenalty=6500\clubpenalty=7000\displaywidowpenalty=3000
+\raggedbottom
+\urlstyle{sf}
+\newcommand{\volref}[2]{\nobreak\hspace{.12em}\textsuperscript{\sffamily\color{tema}#1.#2}}
+\newcommand{\destino}[3]{\phantomsection\hypertarget{#1}{}\bookmark[level=#2,dest=#1]{#3}}
+\newcommand{\portada}[1]{%
+ \thispagestyle{empty}\destino{inicio}{0}{OSBD a densidad fija. \volumen. \obra}%
+ \vspace*{3mm}
+ {\sffamily\bfseries\color{tema}\large OSBD\enspace / \enspace DENSIDAD FIJA\hfill TOMO \volumen\par}
+ {\color{tema}\rule{\linewidth}{1.5pt}\par}
+ \vspace{12mm}{\sffamily\bfseries\fontsize{36}{39}\selectfont\color{tinta}\raggedright\obra\par}
+ \vspace{4mm}
+ \begin{minipage}{.95\linewidth}\sffamily\fontsize{16}{21}\selectfont\raggedright\color{pizarra}#1\end{minipage}
+ \par\vfill
+ \includegraphics[width=\linewidth]{figura_\archivo.pdf}\par
+ \smallskip{\sffamily\small\color{gris}\raggedright
+   Trayectorias óptimas en un ejemplo finito con
+   \ifdefstring{\volumen}{I}{entrada plana}{una semilla}.
+   El tiempo avanza hacia la derecha. Cada punto marca una llegada a su fila.\par}
+ \vfill
+ {\sffamily\bfseries\large\color{tema}Resultados bajo curvatura bilateral uniforme\par}
+ {\sffamily\color{pizarra}Notas de investigación\enspace\textperiodcentered\enspace Diciembre de 2026
+ \hfill\hyperlink{pr1}{Teoremas}\quad\hyperlink{ind}{Índice}\par}
+}
+\newcommand{\titular}[1]{{\raggedright\sffamily\bfseries\color{tinta}\fontsize{22}{24.5}\selectfont #1\par}\nobreak\smallskip}
+\newcommand{\frente}[2]{\clearpage\def\cabecera{Introducción}\destino{pr#1}{0}{#2}\titular{#2}\linespread{1.105}\selectfont}
+\newcommand{\indice}{\clearpage\linespread{1}\selectfont\def\cabecera{Guía de lectura}\destino{ind}{0}{Índice}\titular{Índice de la demostración}}
+\newcommand{\parte}[2]{\par\addvspace{11pt}{\sffamily\bfseries\large\color{tema}#1\quad #2\par}\nobreak}
+\newcommand{\entrada}[2]{\par{\sffamily\fontsize{10.5}{12.3}\selectfont
+  \hyperlink{c#1}{\makebox[1.95em][l]{\bfseries\color{cobre}#1}\textcolor{tinta}{#2}\hfill\textbf{\pageref*{C#1}}}\par}}
+\newcommand{\capitulo}[4]{\clearpage\linespread{1}\selectfont\def\cabecera{Parte #3\enspace/\enspace Capítulo #1}\destino{c#1}{0}{#1. #2}\label{C#1}%
+  {\sffamily\small\bfseries\color{tema}#3\enspace / \enspace #4\par}
+  \vspace{1.5mm}
+  \begin{minipage}[t]{.087\linewidth}\sffamily\bfseries\fontsize{22}{24.5}\selectfont\color{cobre}#1\end{minipage}%
+  \begin{minipage}[t]{.913\linewidth}\titular{#2}\end{minipage}\par
+  \nobreak\vspace{2mm}}
+\newcommand{\seccion}[1]{\par\Needspace{4.4\baselineskip}\addvspace{10pt}
+ {\sffamily\bfseries\color{tema}\fontsize{14}{16}\selectfont\raggedright #1\par}\nobreak}
+\newcommand{\subseccion}[1]{\par\Needspace{4\baselineskip}\addvspace{8pt}
+ {\sffamily\bfseries\color{tinta}\large\raggedright #1\par}\nobreak}
+\newcommand{\vineta}{\par\hangindent=1.25em\hangafter=1\makebox[1.1em][l]{\color{tema}\textbullet}}
+\newcommand{\numeral}[1]{\par\hangindent=1.4em\hangafter=1\makebox[1.25em][l]{\sffamily\bfseries\color{tema}#1.}}
+\DeclareRobustCommand{\rotulo}[2]{\hypertarget{#1}{}\sffamily\small\color{tema}#2}
+\newcommand{\rotulos}{\clearpage\linespread{1}\selectfont\def\cabecera{Rótulos}\destino{etqs}{0}{Índice de rótulos}\titular{Índice de rótulos}
+ {\sffamily\color{pizarra}Cada entrada indica el capítulo y la página. Se incluyen las fórmulas con nombre de este tomo.\par}
+ \setlength{\columnsep}{17pt}\begin{multicols}{3}\setlength{\parskip}{.55pt}\sffamily\linespread{1}\fontsize{9.1}{11}\selectfont\raggedcolumns}
+\newcommand{\consigna}[3]{\noindent\hyperlink{#1}{#2\hfill{\color{gris}#3\enspace/\enspace}\textbf{\pageref*{#1}}}\par}

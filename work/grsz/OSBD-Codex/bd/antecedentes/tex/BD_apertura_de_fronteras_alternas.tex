@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[margin=2.35cm,top=2.25cm,bottom=2.1cm]{geometry}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{173F59}\hypersetup{colorlinks=true,urlcolor=azul,linkcolor=azul,pdftitle={Qué cambia al abrir fronteras alternas en deposición balística}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small KPZ Universality}\rhead{\small Apertura de fronteras alternas}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\newcommand{\secc}[1]{{\large\bfseries\color{azul}#1}\par}
+\newcommand{\pp}[1]{\textbf{#1}\enspace}
+\newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TW}{\mathrm{TW}_{\mathrm{GUE}}}\newcommand{\ind}{\mathbf 1}
+\begin{document}
+{\color{azul}\LARGE\bfseries Qué cambia al abrir fronteras alternas\\ en deposición balística\par}
+{\large Límites conjuntos en los mismos relojes de Poisson\par}
+{\small Nota de investigación \(\,\cdot\,\) 25 de noviembre de 2026\par}
+\medskip
+\secc{1. La comparación al mismo terminal físico}
+En \(\Z\) ponemos relojes independientes de tasa uno y una semilla de altura cero en \(0\). En bloques \([br,br+b-1]\) se permiten pasos en ambos sentidos. Entre bloques sólo se puede avanzar. Según la convención de esquina o de adhesión lateral, una marca actualiza \(h_i\) a \(1+\max(h_{i-1},h_i,h_{i+1})\) o a \(\max(h_{i-1},h_i+1,h_{i+1})\), omitiendo los vecinos cuyo paso entrante está prohibido.
+
+Abrir una de cada dos fronteras produce exactamente el modelo de ancho \(2b\) en los mismos relojes, con los bloques alineados en el origen. Al tiempo \(T\) y en \(k=2bm-1\), escribimos \(H_f=H^{[b]}(T,k)\), \(H_g=H^{[2b]}(T,k)\), \(\Delta=H_g-H_f\) en el evento de llegada, de probabilidad \(1-o(1)\). Podemos asignarle cero fuera de él. La inclusión de trayectorias da \(\Delta\ge0\). Fijamos \(b\) y \(m=\lfloor T^a\rfloor\), \(0<a<3/7\).
+
+Sean \(\nu_d,\rho_d^2\) la velocidad y la varianza asintótica por unidad de tiempo del máximo en un bloque aislado de ancho \(d\). Con \(s_T=\sqrt T\,m^{-1/6}\), los centros y escalas son
+\[
+\begin{array}{c|cc}
+ &\text{centro}&\text{escala}\\ \hline
+ H_f& c_f=\nu_b T+2\rho_b\sqrt{2Tm}&2^{-1/6}\rho_b s_T\\
+ H_g& c_g=\nu_{2b}T+2\rho_{2b}\sqrt{Tm}&\rho_{2b}s_T .
+\end{array}                                                            \tag{1}
+\]
+El teorema por bloques de la nota anterior da la ley \(\TW\) para cada marginal y el \emph{directed landscape} para cada núcleo en sus coordenadas.
+
+\pp{Resultado conjunto.}
+Para la regla lateral y todo \(b\ge1\), y para esquina y todo \(b\ge2\), los dos núcleos normalizados convergen conjuntamente a dos copias independientes del directed landscape, con la topología uniforme local en \(s<t\). En particular,
+\[
+ \frac{\Delta-(c_g-c_f)}{s_T}\Longrightarrow
+ \rho_{2b}\chi_g-2^{-1/6}\rho_b\chi_f,\qquad
+        \chi_g,\chi_f\ \text{independientes de ley }\TW .               \tag{2}
+\]
+La independencia es entre los dos campos límite. Dentro de cada campo se conservan todas las dependencias del landscape.
+
+\pp{Primera apertura de esquina.}
+Para \(b=1\) de esquina, \(c_g-c_f=T\). Probamos que \((\Delta-T)/s_T\) es ajustada y que ningún centrado determinista deja un error \(o_{\Pp}(s_T)\). Incluso al normalizar cada altura con sus propias constantes, las dos variables no se aproximan en probabilidad. La ley conjunta en esta primera apertura queda sin identificar. La distinción se debe a que la superposición de dos relojes es exactamente el reloj del máximo de una pareja de esquina.
+
+\newpage
+\secc{2. La apertura cambia estrictamente la velocidad}
+Acoplemos un bloque aislado de ancho \(b\) con uno de ancho \(b+1\), a partir de perfiles planos y con los mismos relojes en \([1,b]\). Sea
+\[
+       D=\min_{1\le i\le b}\big(h^{[b+1],\mathrm{ais}}_i-
+                                    h^{[b],\mathrm{ais}}_i\big).
+\]
+El orden y la equivariancia por traslación vertical de las actualizaciones hacen que \(D\) sea no decreciente. La palabra de marcas
+\[
+ (1,\ldots,b),\quad(b+1,b+1,b+1),\quad(b,b-1,\ldots,1)
+\]
+aumenta \(D\) al menos en uno. En efecto, el primer barrido deja el máximo del bloque angosto en \(b\), a una altura \(X\). Las tres marcas externas ponen la columna \(b+1\) del bloque ancho por encima de \(X+D+1\). La marca siguiente en \(b\) deja altura \(X+1\) en el bloque angosto y al menos \(X+D+2\) en el ancho. El barrido inverso propaga esta unidad adicional a todos los sitios: en la regla lateral el perfil angosto tras el barrido queda en \(X+1\), y en la de esquina sube una unidad en cada paso hacia la izquierda.
+
+En grupos disjuntos de \(2b+3\) marcas, la palabra ocurre con probabilidad \((b+1)^{-(2b+3)}\). El reloj total tiene tasa \(b+1\). La ley de los grandes números da
+\[
+ \nu_{b+1}-\nu_b\ \ge\
+ \frac{b+1}{2b+3}(b+1)^{-(2b+3)}>0.                                  \tag{3}
+\]
+De (1) se deduce \(\Delta/T\to\nu_{2b}-\nu_b>0\) en probabilidad.
+
+\secc{3. Aproximación conjunta en un par de bloques}
+En cada intervalo de \(2b\) sitios seguimos tres máximos aislados en los mismos relojes: \(A_L,A_R\) en las mitades y \(A_C\) en el intervalo completo. Hay una regeneración simultánea. En un intervalo de ancho \(d\) la palabra
+\[
+     (d,d-1,\ldots,1),\quad 1^{2d+2},\quad (2,\ldots,d)
+\]
+fija el perfil salvo constante (plano para lateral, escalera para esquina). Concatenamos una palabra de reinicio izquierda, una derecha y una del intervalo completo. Al final cada perfil relativo es determinista: después de reiniciar una mitad, las marcas restantes tienen efecto determinista en ella. Se examinan grupos disjuntos del tamaño de la palabra conjunta. Los ciclos entre aciertos son i.i.d.\ en perfiles relativos, con momentos exponenciales para duración, número de marcas y oscilación de los máximos. Partimos de los perfiles de reinicio. El acoplamiento fuerte vectorial de Bashtova--Shashkin [1] da tres brownianos con error uniforme \(O_b(\log(Tm))\) por bloque, simultáneamente en \(O(m)\) bloques y tiempo \(O(T)\), con probabilidad \(1-o(1)\).
+
+En cada par, \(W_L,W_R\) son brownianos estándar independientes; sea \(W_C\) el browniano estándar grueso. Para \(i=L,R\) escribimos \(\gamma_i=\Cov(W_C(1),W_i(1))\). La norma de correlación lineal entre el ruido grueso y los dos finos es
+\[
+                 q_b=(\gamma_L^2+\gamma_R^2)^{1/2}\le1.                \tag{4}
+\]
+Por independencia de los pares y blancos en el tiempo, la misma cota vale para el operador de covarianza cruzada de todos los ruidos gaussianos.
+
+La cota superior por Brownian LPP en los relojes sin desplazar de la nota anterior vale para los dos modelos en este acoplamiento. El error es \(O_b(m\log(Tm))=o(s_T)\). Para cada modelo, el campo físico y su cota superior browniana convergen marginalmente al mismo campo continuo. En cada límite conjunto están ordenados y por tanto coinciden en un denso numerable y en todo compacto. Así, cada campo físico se puede reemplazar, con error uniforme \(o_{\Pp}(1)\) tras normalizar, por \emph{su} Brownian LPP en este acoplamiento conjunto.
+
+\newpage
+\secc{4. Cuándo hay una componente nueva de ruido}
+La matriz de covarianza por unidad de tiempo es \(\Cov\big((Y_L,Y_R,Y_C)-(\nu_b,\nu_b,\nu_{2b})\tau\big)/\E\tau\), donde \(Y_L,Y_R,Y_C\) son las recompensas del ciclo y \(\tau\) su duración. Si \(q_b=1\), habría \(\alpha,\beta\) tales que en cada ciclo, casi seguramente,
+\[
+ Y_C-\alpha Y_L-\beta Y_R
+       =(\nu_{2b}-(\alpha+\beta)\nu_b)\tau .
+\]
+Dadas las etiquetas del ciclo, las recompensas están fijadas y \(\tau\) tiene varianza positiva. El coeficiente de \(\tau\) debe ser cero. En consecuencia, entre dos reinicios alineados, incluso si ocurren reinicios intermedios, tendríamos \(Y_C=\alpha Y_L+\beta Y_R\) para \emph{toda} palabra admisible de etiquetas.
+
+Insertemos \(N\) marcas en el extremo izquierdo antes del reinicio final, con \(N\) múltiplo del tamaño del grupo. La recompensa en la mitad izquierda y en el bloque completo es \(N+O_b(1)\); la otra mitad gana \(O_b(1)\). Así \(\alpha=1\), y simétricamente \(\beta=1\). Ahora alternemos \(N\) marcas en cada uno de los dos extremos, sin marcas en el interior, y terminemos con el reinicio. Para \(b\ge2\) los extremos no son adyacentes, por lo cual el máximo grueso gana \(N+O_b(1)\), mientras los dos máximos finos suman \(2N+O_b(1)\). Para \(b=1\) de adhesión lateral, una pareja con etiquetas alternadas también gana \(N+O(1)\): cada dos marcas, tras un transitorio acotado desde el perfil fijado, se vuelve a un empate una unidad más alto. Esto prueba
+\[
+ q_b<1\quad\text{para lateral con }b\ge1\text{ y esquina con }b\ge2. \tag{5}
+\]
+
+\pp{El primer par se calcula exactamente.}
+En esquina, el máximo suma una unidad en cada marca de la pareja; \(\nu_2=2,\rho_2^2=2\) y \(W_C=(W_L+W_R)/\sqrt2\). Aquí \(q_1=1\).
+En lateral se regenera al volver al empate. La duración es \(\tau=U+V\), con \(U\sim{\rm Exp}(2)\), \(V\sim{\rm Exp}(1)\) independientes; el avance es \(Y=1+N\), donde \(N\mid V\sim{\rm Pois}(V)\) y \(U\) es independiente de \((N,V)\). El número total de marcas es \(J=Y+1\). Entonces
+\[
+ \nu_2=\frac43,\qquad \rho_2^2=\frac{28}{27},\qquad
+ \frac{\Cov(Y-\tfrac43\tau,J-2\tau)}{\E\tau}=\frac43 .
+\]
+Por simetría, la covarianza por unidad de tiempo con cada reloj individual centrado es \(2/3\). Escribiendo \(Z\) para un browniano independiente de los dos finos,
+\[
+ W_C=\sqrt{\frac67}\frac{W_L+W_R}{\sqrt2}
+          +\sqrt{\frac17}Z.
+\]
+En ambas convenciones \(\nu_1=\rho_1=1\).
+
+\pp{Comparación directa con OSBD de esquina.}
+Para \(1\to4\) se incluyen los cuatro máximos de los bloques unitarios en el vector de regeneración de la tira de ancho cuatro. Si el ruido grueso perteneciera al espacio lineal de esos cuatro ruidos, aplicar una racha larga por separado en cada uno de los cuatro sitios obligaría a que todos los coeficientes fueran uno. Alternar los extremos \(1,4\), que no son adyacentes, contradice la identidad. Por tanto la norma de correlación es estrictamente menor que uno también para el par \((1,4)\). El argumento siguiente demuestra que, después de dos aperturas, el campo límite de esquina de ancho cuatro es independiente del de OSBD en los mismos relojes.
+
+\newpage
+\secc{5. Sensibilidad de la altura browniana a ruido fijo}
+Escribamos \(M_n\) para Brownian LPP con \(n\) filas y horizonte horizontal \(n\), y \(F=f((M_n-2n)/n^{1/3})\), con \(f\) suave, acotada y Lipschitz. Para \(\ell=\lfloor\sqrt n\rfloor\), trasladamos ambos extremos \(j\) filas, dejando fijos sus tiempos horizontales; llamemos \(F_j\) al observable trasladado en el \emph{mismo} ambiente. En las coordenadas de [2] esta operación traslada ambos tiempos del landscape en \(O(\ell/n)\) y ambos espacios en \(O(\ell/n^{2/3})\). El centro permanece idéntico. Por continuidad del límite y convergencia uniforme sobre compactos,
+\[
+ \|\overline F-F\|_2\longrightarrow0,\qquad
+                \overline F=\ell^{-1}\sum_{j=1}^{\ell}F_j .
+\]
+La derivada gaussiana de un pasaje browniano en la fila \(i\) al tiempo horizontal \(u\) es el indicador de ocupación de su geodésica. Se obtiene derivando el máximo en direcciones de Cameron--Martin en el óptimo único; equivalentemente se discretiza el simplex de cortes, donde el máximo tiene gradiente indicador [3], y se pasa al límite por unicidad y convergencia de los cortes. Así
+\[
+ |D_{i,u}\overline F|\le {\rm Lip}(f)n^{-1/3}A_{i,u},\quad
+ 0\le A_{i,u}\le1,\quad p_{i,u}:=\E A_{i,u}\le\ell^{-1},\quad
+                  \sum_i\int p_{i,u}\,du=n .
+\]
+Aquí \(A\) promedia los \(\ell\) indicadores de ocupación. La cota \(1/\ell\) usa invariancia por traslaciones y que la ruta no trasladada ocupa una sola fila en casi todo tiempo. No se necesita independencia entre las rutas.
+
+Sea \(P_r\) el operador de Mehler con correlación \(r\), y \(C_G(r)=\Cov(G,P_rG)\). La identidad gaussiana de interpolación y la hipercontractividad \(\|P_{\sqrt r}h\|_2\le\|h\|_{1+r}\) dan, para \(0<r_0<1\),
+\[
+ \begin{split}
+ C_{\overline F}(r_0)
+ &=\int_0^{r_0}\sum_i\int\langle D_{i,u}\overline F,
+                         P_rD_{i,u}\overline F\rangle_{L^2}\,du\,dr\\
+ &\le C_f r_0 n^{-2/3}\sum_i\int p_{i,u}^{\,2/(1+r_0)}\,du
+ \le C_f r_0\, n^{1/3}\ell^{-(1-r_0)/(1+r_0)} .
+ \end{split}                                                          \tag{6}
+\]
+Con \(r_0=1/10\) el lado derecho tiende a cero. Si \(J_d\) es la proyección al caos de Wiener de orden \(d\), \(C_G(r)=\sum_{d\ge1}r^d\|J_dG\|_2^2\). Por (6) y cercanía en \(L^2\), cada grado fijo de \(F\) pierde toda su masa centrada. La varianza está acotada; cortando la serie en un grado grande se obtiene \(C_F(r)\to0\) para \emph{todo} \(r<1\), \(r\ge0\).
+
+Para un observable centrado \(G\) de los ruidos finos y \(F\) de los gruesos, la esperanza condicional entre los dos espacios gaussianos tiene norma a lo sumo \(q_b^d\) en grado \(d\) (potencia tensorial del operador de covarianza [4]). Luego
+\[
+              |\E[G(F-\E F)]|^2\le\Var(G)\, C_F(q_b^2)\longrightarrow0
+\]
+si \(q_b<1\) y \(\Var(G)\) está acotada, tras reescalar el tiempo browniano a \(n\). Para un observable suave acotado de un número fijo de evaluaciones del campo se trasladan \emph{todas} las parejas de extremos. La derivada se acota por la suma finita de ocupaciones: tras dividirla por el número de rutas, \(p\le1/\ell\) y \(\sum_i\int p=O(n)\). Los mismos cálculos prueban factorización de las leyes finito-dimensionales. La tightness marginal conjunta en el espacio producto y el reemplazo de la página 2 prueban (2) y la independencia de los campos.
+
+\newpage
+\secc{6. La excepción de esquina y la iteración}
+Para esquina \(1\to2\), la ganancia tiene centro \(T\). Al mismo terminal, las amplitudes de \(H_g,H_f\) en unidades \(s_T\) son \(\sqrt2\) y \(2^{-1/6}\). Un error \(o_{\Pp}(s_T)\) tras restar una constante determinista exigiría, en una subsucesión, que dos variables \(\TW\) coincidieran después de un cambio afín entre esas dos amplitudes. Esto contradice la no degeneración y la varianza finita positiva de \(\TW\). La tightness y el mismo argumento en subsucesiones implican que existen \(\epsilon,p>0\) tales que
+\[
+ \liminf_{T\to\infty}\inf_{d\in\R}\Pp\{|\Delta-d|>\epsilon s_T\}\ge p .
+\]
+
+\pp{Aun en escalas propias, los límites no son diagonales.}
+Para las dos aproximaciones por Brownian LPP, sean \(Z_n(u)=(M_n(u)-2\sqrt{nu})/(\sqrt u\,n^{-1/6})\), con \(M_n(u)\) el pasaje en \(n\) filas durante \(u\). Usamos \(n_f=2m,\ n_g=m\) y el acoplamiento gaussiano de las dos resoluciones. Por escala browniana conjunta, la ley del par \((Z_f(u),Z_g(u))\) es la misma para cada \(u>0\).
+
+Supongamos que en alguna subsucesión \(Z_f(1)-Z_g(1)\to0\) en probabilidad. Por la invariancia anterior ocurre lo mismo en \(u_m=1+2x(2m)^{-1/3}\) para cada \(x\) fijo. En consecuencia los dos vectores a horizontes \(1,u_m\) tienen la misma ley límite. Por el teorema 1.5 de [2], el vector fino converge a \((\mathcal A_2(0),\mathcal A_2(x))\) y el grueso a \((\mathcal A_2(0),\mathcal A_2(2^{-1/3}x))\). El centro exacto \(2\sqrt{nu}\) agrega el término cuadrático que transforma el proceso de Airy parabólico en el estacionario. Si estas dos leyes fueran iguales para todo \(x\), iterar \(x\mapsto2^{-1/3}x\) y usar continuidad daría \(\mathcal A_2(x)=\mathcal A_2(0)\) casi seguramente para todo \(x\) racional. Esto contradice la no constancia local del proceso de Airy [5]. Se transfiere la conclusión a las alturas físicas por la aproximación conjunta de la página 2. La independencia en esta apertura singular queda abierta.
+
+\pp{Qué se puede iterar.}
+Para cualquier número fijo de aperturas, cada ancho \(2^j b\) conserva el límite marginal para \(a<3/7\). Incluso, por un argumento diagonal, existe un número de aperturas que tiende a infinito lo bastante lentamente con \(T\) para conservar la convergencia marginal: para cada lista finita de anchos se elige \(T_j\) a partir del cual todas sus distancias de ley al límite son menores que \(1/j\), en sus coordenadas. Se puede alinear el terminal tomando la última columna de un múltiplo del mayor ancho. Dos límites son independientes en (2) para cada \(b\) fijo; la demostración no da uniformidad en \(b\) de esta independencia. Tampoco se identifica el campo del modelo en que todas las aristas se pueden cruzar en ambos sentidos. El anexo da una tasa concreta de crecimiento del ancho para el resultado marginal.
+
+{\small\pp{Referencias de las páginas 1--5}
+[1] E. Bashtova y A. Shashkin, \href{https://arxiv.org/abs/2006.09583}{\emph{Strong Gaussian approximation for cumulative processes}}, teorema 1.
+[2] D. Dauvergne, J. Ortmann y B. Virág, \href{https://arxiv.org/abs/1812.00309}{\emph{The directed landscape}}, teorema 1.5.
+[3] S. Ganguly y A. Hammond, \href{https://arxiv.org/abs/2010.05837}{\emph{Stability and chaos in dynamical last passage percolation}}, sección 4.
+[4] I. Nourdin, G. Peccati y X. Yang, \href{https://arxiv.org/abs/1812.08838}{\emph{Berry--Esseen bounds in the Breuer--Major CLT and Gebelein's inequality}}, sección 2.
+[5] I. Corwin y A. Hammond, \href{https://arxiv.org/abs/1108.2291}{\emph{Brownian Gibbs property for Airy line ensembles}}, proposición 4.1.\par}
+
+\newpage
+\secc{Anexo. Un ancho creciente explícito para el límite marginal}
+Supongamos \(b=b(T)=o(\log T/\log\log T)\), \(m=\lfloor T^a\rfloor\) y \(0<a<3/14\). Entonces (1) sigue dando marginales \(\TW\) con las constantes de sus respectivos anchos \(b(T),2b(T)\), y cada núcleo converge marginalmente al directed landscape en sus coordenadas. En particular, puede tomarse \(b\) diádico tendiendo a infinito. En este resultado la fracción de aristas orientadas tiende a cero.
+
+\pp{Aproximación uniforme de un bloque.}
+Usamos la regeneración de la nota anterior con grupos de \(\ell_b=4b+1\) marcas para \(b\ge2\) (para \(b=1\) basta el reloj de Poisson). El número de marcas \(M\) en un ciclo tiene ley \(\ell_b\,{\rm Geom}(b^{-\ell_b})\). Dadas las etiquetas, la duración \(\tau\) es gamma de forma \(M\) y tasa \(b\), y el avance \(Y\) es determinista, con \(0\le Y\le M\). Así, para cada orden fijo, los momentos de \(M,\tau,Y,Z=Y-\nu_b\tau\) son \(T^{o(1)}\). Además \(1\le\nu_b\le b\) y
+\[
+ b^{-1}\le\nu_b^2/b\le\rho_b^2=\E Z^2/\E\tau\le T^{o(1)} .
+\]
+La cota inferior resulta de la varianza condicional de \(\nu_b\tau\) y de \(\E M=b\E\tau\).
+
+Por el encaje de Skorokhod, las recompensas centradas i.i.d.\ se realizan como incrementos sucesivos de un browniano en tiempos de espera \(\Theta\) i.i.d., con \(\E\Theta=\E Z^2\) y \(\E\Theta^p\le C_p\E|Z|^{2p}\) para enteros \(p\ge1\). Véase Csáki--Révész--Shi, \href{https://www.renyi.hu/~csaki/pdf/tdscenery.pdf}{\emph{A strong invariance principle for two-dimensional random walk in random scenery}}, sección 5. Se completa cada incremento por la ley condicional del resto del ciclo dado \(Z\). Así se conserva la dependencia entre el avance y la duración física.
+
+En una ventana de largo \(C T\), el número de ciclos es \(O_C(T)\) con probabilidad \(1-O(T^{-A})\) para cada \(A\): cada ciclo usa al menos \(\ell_b\) marcas de un reloj de tasa \(b\). Para los primeros \(O_C(T)\) ciclos, los máximos de las sumas parciales centradas de \(\tau\) y \(\Theta\) son \(\le T^{1/2+\delta}\) con esa probabilidad, por Rosenthal y la desigualdad maximal, tomando el orden del momento suficientemente alto en función de \(A,\delta>0\). El máximo individual de \(M,\tau\) es \(\le T^\delta\) con la misma precisión. Estas estimaciones también cubren el ciclo incompleto. Para tiempo físico \(z\le CT\), el tiempo browniano de los ciclos completados difiere de \(\rho_b^2 z\) en \(O(T^{1/2+2\delta})\), usando \(\rho_b^2\E\tau=\E\Theta\). Por el módulo de continuidad browniano en una malla hasta \(T^{1+o(1)}\), para todo \(\epsilon>0\), eligiendo \(\delta\) pequeño,
+\[
+ \sup_{0\le z\le CT}|A(z)-A(0)-\nu_b z-\rho_b W(z)|
+       \le T^{1/4+\epsilon}
+\]
+con probabilidad \(1-O(T^{-A})\). La estimación se suma sobre los \(O(m)\) bloques independientes.
+
+La oscilación vertical del perfil dentro de un bloque es a lo sumo \(b+\max M\) desde el último reinicio. Los puentes se construyen en ventanas \(L=C' b\log(2+Tm)\) mediante una malla que asegure una marca por sitio en cada intervalo de longitud \(L/(2b+2)\). Su pérdida de horizonte \(O(mL)\) cambia los centros en \(mT^{o(1)}\). Así el error de la comparación superior e inferior con Brownian LPP es \(O(m T^{1/4+\epsilon})\), despreciable frente a \(\rho_b\sqrt T\,m^{-1/6}\) si \(7a/6<1/4\). En compactos, el desplazamiento en coordenada espacial del landscape es \(O(m^{4/3}L/T)=o(1)\); se concluye como en la comparación a ancho fijo. Este argumento controla las leyes marginales para anchos crecientes. La ley conjunta (2) se demostró con \(b\) fijo.
+\end{document}

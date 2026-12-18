@@ -1,0 +1,168 @@
+\section{A query chosen by another path}\label{sec:stability}
+
+A spatial observation in the middle of a slab will sometimes be
+selected by an optimizer in that same slab. Conditioning on the
+selected site could then bias the clocks used to answer the query.
+We prove a uniform stability result that allows this dependence.
+
+\subsection{Two lists}\label{sub:stabilitydata}
+
+Use windows of radius $D_*R$, $D_*$ fixed, on the two faces of a
+slab of length $T$, with the same transverse center. Choose one
+reading direction as in Section~\ref{sub:representatives}. On the
+input face take two lists $f,g$ of real rewards on nonempty subsets
+of its window. They may depend on each other. Given both lists the
+clocks of the slab must be ordinary. Choose one extreme convention
+for each list, possibly different for the two.
+
+For $0<\beta'<\beta<1$ measure fractions from the input face.
+Let $p_z$ be the site at fraction $\beta$ on the chosen path from
+$f$ to an accessible query $z$ of the output window. For a query
+$w$ at fraction $\beta$, let $q_w$ be the site at fraction $\beta'$
+on the chosen path from $g$ to $w$ when accessible.
+
+\begin{proposition}\label{prop:stability}
+Uniformly in the lists, prices in the compact, transverse center,
+and fractions with gaps bounded away from zero,
+\begin{equation}\label{eq:stability}
+ \lim_{\rho\downarrow0}\limsup_{T\to\infty}
+ \bP\left\{\begin{array}{l}
+ \exists z,\ w,w'\text{ with }|w-p_z|,|w'-p_z|\le\rho R,\\
+ q_w\ne q_{w'}\text{ or either query is inaccessible}
+ \end{array}\given f,g\right\}=0 .
+\end{equation}
+Coincidence of the sites gives coincidence of the full portions
+back to the input by consistency.
+\end{proposition}
+
+\subsection{Excluding a nearby disjoint path}\label{sub:rival}
+
+We first show that for one unrestricted list and fixed windows,
+on any fixed interior interval of fractions $[a,b]$ of positive
+length, the probability of the following event becomes arbitrarily
+small for $d>0$ sufficiently small and then $T$ large. Some chosen
+path has a rival on that interval with $Z\ge-A B$, $A$ fixed,
+remaining strictly on one side of it and within $dR$ throughout,
+including both sides of jumps. The estimates are uniform with
+the same margins as above.
+
+Group the outputs by position at fraction $b$. They share a prefix
+from the list within each group. For a rival to the right it suffices
+to examine the first query in each group, and for a rival to the
+left the last. By Section~\ref{sub:representatives} their expected
+number is bounded.
+
+For each fixed query $z$ specify a candidate path by its physical
+starting site and its entire ordered tuple of uses, including
+zero-reward jumps. The site word and times determine the path. For
+such a specification $\pi$, write $\omega+\pi$ for insertion of
+its marks into an ordinary background, and $G_\pi$ for the event
+that exactly this path is chosen there. For nonnegative tests $I$
+of the configuration and choice $\pi_z$,
+\begin{equation}\label{eq:pathmecke}
+ \bE[\ind_{\{z\text{ accessible}\}} I(\omega,\pi_z)]
+ =\sum_{k,\text{site data}}\int_{t_1<\cdots<t_k}
+ \bE[\ind_{G_\pi} I(\omega+\pi,\pi)]\dd t_1\cdots\dd t_k .
+\end{equation}
+Use the times in the slab, including the empty tuple. This follows
+by iteration of \eqref{eq:mecke} for distinct points, restricting
+the tuple to finite boxes and then using Tonelli. The full selection
+condition is retained throughout. The choice is counted once since
+an optimal path takes every available stay at its site and all
+its jumps require their prescribed marks.
+
+For a fixed tuple $G_\pi$ is decreasing in the background. Removing
+other marks preserves the candidate and can only remove competitors.
+For the right-hand rival reveal the background on and to the left
+of the specified path. Its boundary is deterministic for the
+background, which has no simultaneous marks with the tuple. On
+$G_\pi$, being first in the group is determined by that revealed
+side. Indeed recompute the choices of smaller queries restricted
+to this side, retaining the inserted marks. By order, every accessible
+smaller query keeps its original extreme path under this restriction.
+Check that none has the tuple's site at $b$.
+
+The rival uses only the strictly right background, since a mark of
+the tuple would force a meeting on its physical arrival side.
+Existence of the rival is increasing there. Conditional on the
+revealed side, association with the decreasing indicator of $G_\pi$
+bounds the joint probability from above by the probability of choice
+and representation times the probability of a rival in a fresh
+right sector. Complete that sector by independent clocks to a whole
+ordinary slab without the tuple. Use $m$ equal steps in $[a,b]$,
+with $m$ first fixed large. The allowed sites at every physical
+step end lie in a deterministic interval of diameter at most
+$\delta_0 R_{(b-a)T/m}$ by \eqref{eq:segmentscale} for $d$ sufficiently
+small and $T$ large. By \eqref{eq:smallitinerary} the probability
+in the fresh sector is at most
+\[
+ \exp(C A m^\Theta-\kappa m).
+\]
+This factor comes out of \eqref{eq:pathmecke}. On reintegrating and
+summing in $z$ we pay only the expected number of representatives.
+For a left rival reveal the right side and check the last query of
+the group by using larger queries. In either reading direction the
+used marks are still at physical arrival sites. Let $m$ be large
+enough to give the required error.
+
+\subsection{Isolation and recovery of the query}\label{sub:queryrecovery}
+
+\begin{proof}[Proof of Proposition~\ref{prop:stability}]
+Allow an arbitrarily small preliminary error. First for $f$ to the
+output window, then for $g$ up to $\beta$ to the resulting fixed
+window of possible $p_z$ enlarged by $R$, impose access, a bounded
+tube, and $Z\ge-C B$ on every subinterval of all chosen paths.
+These follow from the estimates at the end of
+Section~\ref{sub:representatives}, enlarging constants by
+\eqref{eq:segmentscale}. Imposing also a large fixed bound on
+$V$ in \eqref{eq:segment} gives, in transverse units, a diameter
+bound $C((1+t)/T)^\theta$ on each subinterval of duration $t$.
+
+If $q_w\ne q_{w'}$ the two paths from $g$ are disjoint between
+$\beta'$ and $\beta$ by consistency. On the middle third between
+these fractions, by Section~\ref{sub:rival} except for another
+arbitrarily small error they separate by more than $dR$ at some
+cut, with fixed $d>0$. Then one is more than $dR/2$ from the path
+of $f$ to $z$. By the diameter bound some strip of radius $dR/10$
+on an interval of length $\zeta T$ between $\beta'$ and $\beta$
+contains this path from $g$ in its central third, while the other
+two paths avoid the strip entirely. A fixed finite family of strips
+suffices. Use transverse mesh $dR/100$ and a time mesh of step
+$\zeta T$ so small that oscillations are less than $dR/100$ for
+large $T$.
+
+For each strip recompute the choices from $f$ prohibiting contact
+with the strip. Retain the sites $y$ at fraction $\beta$ with a
+representative satisfying the tube and reward bounds from there
+to the output. This list is exterior measurable, has bounded
+expected cardinality by \eqref{eq:reps}, and includes $y=p_z$ in
+the case just isolated. Indeed the chosen path which avoids the
+strip keeps its priority upon restriction.
+
+For each retained $y$ take all queries in
+$I_y=\{w:|w-y|\le\rho R\}$ intersected with the fixed query window.
+Let $F_0$ be the maximum from $g$ to this set avoiding the strip,
+and $F_1$ the maximum staying in the strip during its interval.
+Only $F_0$ is needed as exterior information. For any $b>0$ fixed
+small, the unrestricted optimal values over $I_y$ differ by at most
+$bB/4$ simultaneously for every $y$ except for an arbitrarily small
+error by \eqref{eq:fourmodulus} for sufficiently small $\rho$ and
+large $T$. Indeed use the kernel estimate on the fixed product of
+windows and maximize over the same input list, also in the reversed
+reading. Consequently in the isolated case
+\[
+ F_0>-\infty,\qquad F_1\le F_0+bB/4,\qquad
+ \text{central witness value}\ \ge F_0-bB/4.
+\]
+The two witnesses may end at different queries.
+
+Apply Proposition~\ref{prop:stripac} given only the exterior, with
+threshold $F_0+bB/4$ when finite and margin $b$. Outside portions
+and list rewards give admissible exterior payments. Sum over the
+retained list and the strips. The expected count bound gives total
+cost at most $C b^\gamma$ with constants fixed before choosing $b$.
+The preliminary events are used for the inclusion just proved and
+are dropped before conditioning. Choose first the preliminary
+bounds, then $d$, the mesh, $b$, and finally $\rho$ and the threshold
+for $T$. All errors become arbitrarily small.
+\end{proof}

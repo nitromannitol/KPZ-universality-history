@@ -1,0 +1,251 @@
+\section{Gradients and the origins of optimizing paths}\label{sec:origins}
+
+Unless otherwise stated, prices will now range in compact subsets of
+$(-r_*,r_*)$ and directions in compact subsets of $(-1,1)$. We may
+slightly enlarge each compact, several times if necessary, fixing the
+enlargements first. Constants may depend on them. All supporting
+directions of prices in a given compact are in a common interior
+compact by \eqref{eq:priceinterval} and satisfy $R(c)=r$. We do not
+yet require a unique direction at a given price.
+
+\subsection{Changing the initial time}\label{sub:ages}
+
+\begin{lemma}\label{lem:envelope}
+For affine data at any deterministic age and for $\nu^r$, for
+each $\delta>0$,
+\begin{equation}\label{eq:envelope}
+ \bP\{\exists m\in\Z:\ |h_{i+m}-h_i+rm|>\delta |m|+x\}
+ \le C_\delta e^{-d_\delta x}\qquad(i\in\Z,\ x\ge0).
+\end{equation}
+In particular there is a uniform exponential moment for a single
+gradient.
+\end{lemma}
+
+\begin{proof}
+At a given edge and time let $Y_s^p$ be the gradient from affine
+data at price $p$ started $s$ time units earlier. For $p>q$ write
+$A=v(p)+v(q)-2v((p+q)/2)$. For $1\le s\le S$ and $sA\ge C$ we have
+\begin{equation}\label{eq:agecompare}
+ \bP(Y_S^q>Y_s^p)\le C(1+S)^C\exp(-d s^2 A^2/S).
+\end{equation}
+Choose optimizers from price $q$ to the left endpoint and from
+price $p$ to the right one. Let $k_q,k_p$ be their displacements
+on the last slab of length $s$ and $w_q,w_p$ their rewards on it.
+With $e=sA/10$ and $m=(p+q)/2$, except for the indicated error,
+\[
+ \begin{aligned}
+ w_q+qk_q&\ge s v(q)-2e,\qquad w_p+pk_p\ge s v(p)-e,\\
+ w_z+mk_z&\le s v(m)+e\qquad(z=q,p).
+ \end{aligned}
+\]
+For the first bound subtract from the lower estimate at duration $S$
+the upper one at duration $S-s$ at all cut sites within distance
+$4S+2$, using \eqref{eq:affine} and the reachable radii. The
+one-sided estimate includes durations less than one. Use the same
+tolerance on the last slab for the other three bounds. Since $A$ is
+bounded, the exponent is at least $d s^2 A^2/S$ in each nonempty
+interval. Consequently $(p-q)(k_p-k_q)/2\ge sA-5e$ and
+$k_p-k_q>1$ for the stated threshold. The paths meet in this slab,
+so switching continuations gives $Y_S^q\le Y_s^p$.
+
+Decrease $\delta$ if needed. For $j\ge0$, $n\ge1$ take
+\[
+ p_j=r+\frac{\delta}{4(j+1)},\qquad
+ s_j=nB^{\beta_j},\qquad \beta_j=(3/2)^j .
+\]
+Set $p=p_j$, $q=p_{j+1}$ and $h=p-q$. By \eqref{eq:logmod}, two
+prices in $[q,p]$ separated by at least $h/2$ have any of their
+supporting directions separated by at least
+$\exp(-C h^{-1/\gamma})$. Integrate $v'(p-z)-v'(q+z)$ over
+$[0,h/2]$, using the separation on the first quarter of $[0,h]$
+at points of differentiability. This gives
+\[
+ A\ge(h/4)\exp(-C h^{-1/\gamma})\ge B^{-\beta_j/16}
+\]
+for a sufficiently large fixed $B$, since $h$ decreases only
+polynomially in $j+1$. For $s=s_j$ and $s_j\le S\le s_{j+1}$ we
+have $s^2A^2/S\ge nB^{3\beta_j/8}$. After the polynomial prefactor
+the failure probability in \eqref{eq:agecompare} is at most
+$C\exp(-d nB^{\beta_j/3})$.
+
+For $m\ne0$ take $n=\cl{x+|m|}$. If the age $u$ satisfies
+$s_J\le u<s_{J+1}$, first dominate the gradient at price $r$ by
+that at $p_{J+1}$ at age $u$ by order. Compare to $p_J$ at $s_J$,
+then successively to $p_0$ at $s_0$. On the $|m|$ edges this fails
+with probability at most $C|m|e^{-dn}$. If $u<s_0$ keep the original
+affine evolution. In either case the sum of the dominating gradients
+has mean at most $(r+\delta/4)|m|$. The excess above its mean by
+$x+\delta|m|/2$ has probability at most $C_\delta e^{-d_\delta n}$
+by \eqref{eq:mgf} at the two endpoints, since the corrected means
+cancel and the age is at most $Bn$. Reflect for the other tail and
+sum over $m$. Pass to equilibrium by \eqref{eq:attraction}, first
+for the open strict excess events in finite windows and then by
+increasing the windows.
+\end{proof}
+
+\subsection{A seed between two prices}\label{sub:seedgrad}
+
+For the two endpoints of an edge within distance $Dt+1$ of a seed,
+$0<D<1$, the seed gradient at age $t$ satisfies
+\begin{equation}\label{eq:seedgrad}
+ \eta_i^{-p}\le\eta_i^{\rm seed}\le\eta_i^p,\qquad R(D)<p<r_*,
+\end{equation}
+with access to both endpoints except with probability $Ce^{-dt}$,
+where $p$ is fixed and constants can depend on its separation from
+$R(D)$. The profiles use the same clocks. In fact, at price $p$
+all origins for the right endpoint lie weakly to the left of the
+seed except with that error probability. An origin further right
+would have displacement at most $Dt+1$. For $R(D)<p'<p$ one has
+$v(p)-v(p')>(p-p')D$ by the order of supporting directions.
+The upper estimate at $p'$ and the lower one at $p$ in
+\eqref{eq:affine} exclude such a displacement. Use the reachable
+radii for access, crossing for comparison, and reflection for the
+other inequality. In particular, choosing $p$ depending only on $D$,
+\begin{equation}\label{eq:seededge}
+ \bE|H^+_{0,t}(x,i-1)-H^+_{0,t}(x,i)|\le C_D
+\end{equation}
+by \eqref{eq:activity} and Cauchy--Schwarz with \eqref{eq:cone} on
+failure.
+
+We will also need a formula at the other end. If the last mark of
+$y$ occurs at time $b\in(0,t]$, let $\widehat H$ use the marks of
+$(0,b)$ in reverse temporal order. Then
+\begin{equation}\label{eq:lastmark}
+ H_{0,t}(x,y)=\max_{|z-x|\le1}
+     \{\widehat H_{0,b}(y,z)+\ind_{\{z=x\}}\}.
+\end{equation}
+Every accessible optimizer uses the last mark since otherwise a
+stay could be added. Reverse the list after removing that mark.
+The rewards between consecutive marks are preserved. The missing
+link to the start is precisely the constraint and reward displayed.
+This correspondence is reversible and includes the empty remaining
+list. Conditional on $b$, the preceding marks in reverse order have
+the ordinary law over duration $b$ by stopping the exploration from
+$t$ backwards. If there is no mark of $y$, only $y$ can reach it,
+with zero reward.
+
+\subsection{Energy of level indicators}\label{sub:energy}
+
+\begin{proposition}\label{prop:ancestors}
+Start from affine data, its uniform-phase rounding, or $\nu^r$.
+Let $I_y$ be the least optimizing ancestor at the cut $a\ge0$ for
+destination $y$ at $b=a+s$. Then for $s\ge1$,
+\begin{equation}\label{eq:ancestors}
+ \bP\{I_y\ne I_{y+1}\}\le C s^{-1/3}.
+\end{equation}
+The same holds for the greatest ancestors.
+\end{proposition}
+
+\begin{proof}
+Use the same extreme rule for both sites. At each cut optimize from
+the actual profile there. Agreement at a later cut implies agreement
+at all earlier cuts, since by monotonicity of the extreme choices
+the earlier extreme is obtained by continuing from the later one
+with the same rule.
+
+Begin with the two integer inputs and $y=0$. Write
+$G=h_0(b)-h_1(b)$, $Y_l=\ind_{\{G\ge l\}}$ for $l\in\Z$, and let
+$\cG_u$ denote the clocks on $(u,b]$. With $D_{k,u}$ the difference
+upon inserting a mark at $(k,u)$, set
+$q_{k,l}(u)=\bE[D_{k,u}Y_l\mid\cG_u]$. For $m=a+s/2$ we have
+\begin{equation}\label{eq:levelenergy}
+ \int_a^m \bE\sum_{k,l} q_{k,l}(u)^2\dd u
+ \le\sum_l\bE\Var(Y_l\mid\cG_m)
+ =\tfrac12\bE|G-G'|\le C.
+\end{equation}
+Here $G,G'$ use conditionally independent pasts given $\cG_m$.
+The equality counts the integer levels crossed. A first moment
+suffices by \eqref{eq:activity}, the bounded rounding error and
+\eqref{eq:envelope}.
+
+For the inequality, in a finite box restrict the actual profile at
+time $a$ to the box and omit exterior neighbors. As we reveal marks
+backwards from $m$ to $a$, the conditional expectation of each level
+indicator is a martingale. It jumps at a mark by the indicated
+finite-box projection, since it still averages the independent
+prefix including the input. Between marks it is differentiable with
+derivative bounded by twice the number of sites, by differentiating
+the Poisson series for the unrevealed prefix. The expected sum of
+squared jumps equals the second moment of the total martingale
+increment, at most the expected conditional variance. Indeed, sum
+squared increments on deterministic partitions, use orthogonality
+and pass to the limit by domination by squared total variation, where
+total variation is at most the number of marks plus a deterministic
+constant. Formula~\eqref{eq:mecke} gives the
+integral of the squared projections for this level. One can condition
+on the whole future because the exterior clocks in the slab are
+independent. Stabilization by the cones holds also with a fixed
+insertion, using the union of the old cones and the cones from the
+inserted mark and its neighbors. Thus the indicators and projections
+converge in $L^2$ at fixed parameters. Apply Fatou in the integral
+and sum over levels.
+
+Choose a deterministic $u\in(a,m)$ with instantaneous energy at
+most $C/s$. Put $t=b-u$. Choose $0<D_0<D<1$ with
+$R(D_0)>\max_{r\in K}|r|$ for the price compact $K$. Except with
+probability $Ce^{-ds}$, all optimizing ancestors at $u$ lie in
+$J=[-Dt,Dt]\cap\Z$, and from every site of $J$ there is access
+to both destinations. To see this, choose
+$\max_K|r|<p<R(D_0)$. For $y=0,1$, an offer with displacement
+$k\ge D_0t$ has reward plus $rk$ at most
+$W_t(p;y)-(p-r)D_0t$ on the last slab. The gap
+$(p-r)D_0-v(p)+v(r)$ is uniformly positive by convexity and the
+order of supporting directions. Apply \eqref{eq:affine}, reflect
+for the other side and test a displacement nearest $ct$ with
+$R(c)=r$ by \eqref{eq:connector}. By \eqref{eq:envelope} and the
+bounded rounding error the input can be kept within a small fraction
+of the gap times $t$ of its line anchored at $y$, out to distance
+$2t$, with exponential failure probability. Access, and larger
+displacements, are handled by the reachable radii.
+
+Condition on $\cG_u$ and impose only access from $J$. The sequence
+\[
+ L_k=H_{u,b}(k,0)-H_{u,b}(k,1),\qquad k\in J,
+\]
+is integer valued and nonincreasing. Insertion at $k$ takes the
+coordinatewise maximum of the terminal pair and the offers from
+$k$ increased by $a_k(u)\ge1$. The new difference lies between $G$
+and $L_k$. Thus $D_{k,u}Y_l$ is nonnegative if $L_k\ge l$ and
+nonpositive otherwise. Its sign is determined by the future, so
+\begin{equation}\label{eq:levelsign}
+ |q_{k,l}(u)|=\bE[|D_{k,u}Y_l|\mid\cG_u].
+\end{equation}
+
+If the two least ancestors at $u$ are $k<j$ in $J$, the first
+loses strictly at the second destination. Thus $L_k>G\ge L_j$ and
+insertion at $k$ increases the difference to
+$\min(G+a_k(u),L_k)\ge G+1$. For greatest ancestors we have
+$L_k\ge G>L_j$ and insertion at $j$ reduces the difference by at
+least one. Either way a level $l$, respectively $G+1$ or $G$, is
+witnessed with $L_k\ge l>L_j$.
+
+Fix an integer $M\ge1$. For each level crossed downwards by $L$,
+mark the pairs of this level and all sites of $J$ within distance
+$M$ of the crossing edge. If access fails mark none. These pairs
+are determined by the future. Their expected number is at most $CM$
+by \eqref{eq:seededge} applied at the two extremes of $J$, since
+the number of levels crossed is the difference of $L$ there.
+If $j-k\le M$ the witnessing pair is included. The distance between
+the selected ancestors has mean one by translation, order and
+integrability of the reachable radii. Use Markov's inequality for
+distances larger than $M$. For the marked pairs use
+\eqref{eq:levelsign} and Cauchy--Schwarz on probability times
+counting measure with the energy at $u$. The probability of
+different ancestors at $u$ is at most
+\[
+ Ce^{-ds}+1/M+C\sqrt{M/s}.
+\]
+Take $M=\cl{s^{1/3}}$ and use consistency back to $a$.
+
+Finally, rounding the initial affine profile gives exactly
+$\fl{U+h_i^r(u)}$ at every age by integrality of the rewards.
+Every real optimizer remains optimal after rounding. If the least
+and the greatest rounded ancestors are common to both destinations
+at $a$, both extremes reach both destinations with equal differences
+of rewards. By the interval of access and \eqref{eq:monge} the
+same is true throughout the interval between them. All real
+optimizers for either destination are in this interval, where the
+two optimization problems differ only by a constant. Their sets of
+origins therefore coincide. A union bound for the two rounded
+failures proves \eqref{eq:ancestors}.
+\end{proof}

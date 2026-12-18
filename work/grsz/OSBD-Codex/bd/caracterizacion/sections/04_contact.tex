@@ -1,0 +1,117 @@
+\section{A change of increments near a maximum}\label{sec:contact}
+
+We give the estimate that makes the time exchange summable.
+Throughout the exchange, the short duration is $d=\eps^3$ and
+\begin{equation}\label{eq:params}
+ r=\eps^{-1/64},\quad L=r^3,\quad \Lambda=r^5,\quad
+ q=\eps^2r^2,\quad \alpha=\eps r^3 .
+\end{equation}
+The parameter $q$ is slightly larger than the spatial scale of the
+short sheet, and $\alpha$ is larger than its height scale.
+Write $O(\eps^\infty)$ for a bound $C_m\eps^m$ for every $m\ge1$.
+Such errors absorb polynomially many tests. Constants may depend on
+the fixed drifts, endpoints, list size and $\gamma$.
+
+\begin{lemma}[Near a maximum of the lower profile]\label{lem:contact}
+Let $(H_i^\circ,H_j^\circ)$ have law \eqref{eq:pair} after
+reanchoring, with $0<a_i<a_j<1$, independently of a column
+$G\eqd\Ls_{0,w}(\cdot,y)$, $\gamma\le w\le1$, $y$ fixed.
+Set
+\[
+ m_i=\max_x(H_i(x)+G(x)),\qquad
+ E_i=\{x:H_i(x)+G(x)\ge m_i-\alpha\}.
+\]
+Consider all closed cells $[z-q,z]$, $z\in q\Z$, meeting $[-2L,2L]$.
+Then
+\begin{equation}\label{eq:contact}
+ \Prb\big\{\exists I:\ \dist(I,E_i)\le q,\ 
+                  H_j-H_i\text{ is nonconstant on }I\big\}
+        \le C_\gamma\eps^2r^{33}.
+\end{equation}
+The levels $H_i(0),H_j(0)$ may be arbitrary finite random variables.
+\end{lemma}
+
+\begin{proof}
+The maximum is finite and attained and $E_i$ is compact by the
+parabolic bound and Brownian growth. The event is unaffected by the two
+anchoring constants. Fix one cell $I=[z-q,z]$ and represent the pair
+by $C_1,C_1+M$ in \eqref{eq:pair}. Independently realize $G$ with
+the coupling of Lemma~\ref{lem:branches} at $z$. We may do this
+separately for each cell since we will sum probabilities.
+
+Except for probability $O(\eps^\infty)$, each of $C_1,C_2,G$ has
+oscillation at most $\alpha$ on $[z-2q,z+q]$. For the Brownian motions
+this follows from the maximal bound and $\alpha/\sqrt q=r^2$.
+For the corrected column, the $p$-norm of its oscillation is at most
+$C_p\sqrt q$ for $p>2$ by \eqref{eq:mom}, scaling and the one-dimensional
+dyadic sum $\sum_{j\ge0}2^{j/p-j/2}$. The removed parabola has
+oscillation $O_\gamma((1+L+|y|)q)=o(\alpha)$.
+Here $|z|\le 2L+q$. We may also exclude the failure of
+\eqref{eq:branches} at cost $O(\eps^\infty)$.
+
+If this cell witnesses the event, a point of $E_i$ lies in the stated
+window and the running maximum of $C_2-C_1$ increases in $I$.
+Its maximum up to $z$ is then attained in $I$. Comparing both
+objectives at $z$ with the corresponding maximizing or nearly
+maximizing points gives
+\begin{align}
+ C_1(x)-C_1(z)+G(x)-G(z)&\le3\alpha &&(x\in\R),\label{eq:near}\\
+ C_2(x)-C_2(z)-C_1(x)+C_1(z)&\le2\alpha &&(x\le z).
+ \label{eq:record}
+\end{align}
+Restrict to $|x-z|\le\Lambda^{-2}$ and replace the column increments
+in \eqref{eq:near} by their lower bounds. We now drop all other
+conditions, including the event on which the comparison succeeded.
+Under this unrestricted law the two Brownian lower bounds are
+independent of each other and of the four independent outward
+branches of $C_1,C_2$ at $z$.
+
+Scale the interval on either side to $[0,1]$ and multiply increments
+by $\Lambda$. Denote the rescaled processes by $C_1^\pm,C_2^\pm,D^\pm$
+according to the direction of motion. Each has variance rate two and
+drift of absolute value at most one. For $h=4\alpha\Lambda$,
+\eqref{eq:near}--\eqref{eq:record} require the strict orders
+\begin{equation}\label{eq:orders}
+ \underbrace{C_2^- -h<C_1^-<-D^-+h}_{\text{left of }z},
+ \qquad
+ \underbrace{C_1^+<-D^++h}_{\text{right of }z}
+\end{equation}
+throughout the unit interval. The extra space in $h$ accommodates
+weak inequalities.
+
+For completeness, $n=2$ or $3$ independent Brownian motions of
+variance rate two with bounded drifts and initial spacings $h\le1$
+preserve their order to time one with probability at most
+$C h^{n(n-1)/2}$. Translate their initial positions to $(j-1)h$.
+For zero drift the density of ordered arrivals $b_1<\cdots<b_n$
+without a collision is the Karlin--McGregor determinant~\cite{KM}
+\[
+  \det[p(b_i-(j-1)h)]_{i,j\le n},\qquad
+  p(b)=(4\pi)^{-1/2}\exp(-b^2/4).
+\]
+Indeed in the alternating sum over permutations of the arrivals,
+paths with a collision cancel by exchanging continuations of the two
+labels at the first collision. The strong Markov property applies,
+with a fixed choice of pair in a tie. Without collision only the
+ordered permutation remains. Factoring out the Gaussian factors
+leaves the Vandermonde determinant in $\exp(hb_i/2)$.
+Each difference is bounded in absolute value by
+$Ch(1+|b_i|+|b_j|)\exp(|b_i|+|b_j|)$.
+For nonzero constant drifts the density is multiplied by the ratios
+of the endpoint densities, since the conditional bridges do not
+change. The multiplier is at most $C\exp(C\sum_i|b_i|)$.
+Integration against the remaining Gaussian factors proves the claim.
+
+By independence of the sides in \eqref{eq:orders}, the probability
+per cell is at most $Ch^4+O(\eps^\infty)$. There are $O(L/q)$
+cells. The required bound follows from
+\[
+ (L/q)h^4=4^4(\eps^{-2}r)(\eps r^8)^4
+         =4^4\eps^2r^{33}.
+\]
+\end{proof}
+
+The near-maximum test in Lemma~\ref{lem:contact} involves the lower
+drift only. There is no constraint on the maximizing location of the
+higher profile. This asymmetry permits the same higher profile to be
+used for every comparison in the next section.

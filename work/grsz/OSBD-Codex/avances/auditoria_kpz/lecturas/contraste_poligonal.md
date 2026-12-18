@@ -1,0 +1,30 @@
+# N398 · Contraste de las partes II y III
+
+**Lectura independiente del 15 de diciembre de 2026, sin sello.** Dictamen favorable para ambas vías de [N398](colas_lista.md), versión de las 07:05:13 de Santiago. Comprobé su SHA-256 `583489f0bcd2c26c212a85b5667bb84fa8bfcd735e0a826fcf244f73d45b89be` y las seis versiones auxiliares de su tabla de §IV. La vía III sustituye las rampas de N333 y prescinde del insumo N383. No necesita uniformidad en las derivas grandes.
+
+## 1. Qué se exige al operador
+
+En [DZ v3, teorema 1.3](https://arxiv.org/pdf/2412.13032v3#page=5), la marginal se da para cada dato fijo como perfil completo. El orden temporal es una implicación casi segura entre eventos, incluye $a=c$, y las traslaciones son por niveles racionales. La independencia exigida es para familias finitas de intervalos cerrados disjuntos. La [fórmula (6)](https://arxiv.org/pdf/2412.13032v3#page=4) tiene el mismo orden de argumentos. Las salidas desde espigas a duración positiva son continuas por esa ley. En la [métrica de hipógrafos](https://arxiv.org/pdf/2412.13032v3#page=11) la inclusión de $C_{\rm loc}$ es continua e inyectiva, pues fuera de radio $M$ el diámetro vertical es $\le 2e^{-M}$. Su imagen es boreliana por Lusin–Souslin.
+
+En II.1 basta acortar por la derecha. La espiga intermedia a un nivel racional inferior da la desigualdad de la línea 69 sin suponer independencia en el extremo compartido. El premio diagonal tiende a cero en probabilidad. Orden e igualdad de marginales en todo límite conjunto dan convergencia en probabilidad de las coordenadas y con ello independencia contigua. Tras el cambio de unidades de II.2 se usa la red transformada tanto para los niveles como para las abscisas activas.
+
+La extensión de II.1 sólo pide crecimiento lineal **por arriba**. La sucesión cofinal usa máximos de entradas. Los límites de parejas de índices ordenados son diagonales por orden e igualdad de leyes. De la subsucesión convergente en $C_{\rm loc}$ se deduce la convergencia total casi segura por encaje monótono. Basta la versión medible para cada dato independiente. Al componer se aproxima por debajo en el soporte finito de la prueba desplazada. La igualdad de leyes usa independencia contigua. Subdividir por el último corte conserva la entrada inicial determinista. La preservación de máximos recién resulta de identificar las espigas unitarias y comparar por orden.
+
+## 2. Intercambio y contactos
+
+En II.2 el máximo y el mínimo de entradas continuas siguen en el dominio. Sus dos medias de salida acotan la primera norma por monotonía. En el futuro se aplica (Influencia) dados pasado y centro, y en el centro dado el pasado, con columna o losa fresca en cada caso. La prueba de constancia en un punto de malla es medible en el pasado. El éxito de localización se paga en la ley ordinaria. El costo de interpolación $O_\gamma(V\ell^5)$ es $o(\ell^4)$. Dentro del cubo de truncación el resto tras el término lineal cuesta $C\alpha\sum_i|V_i-W_i|$. Dados pasado y futuro, la ley conjunta de $W$ consulta sólo $PH_k$. Para cancelar la parte lineal basta la ley de cada $V_i$. Así se admite también el factor acotado de los brownianos iniciales de III.
+
+* En II.4 el contacto es del origen menor en el extremo **izquierdo** de una celda de variación. El máximo global implica el contacto local de [N383](../alternativas/dos_huecos_inversos.md) con $c_0=3$. Se obtiene el margen $0.0543-(C+1)\epsilon$. En los extremos temporales basta la desigualdad inferior por la competencia diagonal y la diferencia de medias $O(\gamma)$ para pagar $O(\gamma^{1/3})$.
+* En III.1 se usa el extremo **derecho** del récord. La proyección de [N387](../alternativas/colas_horizonte.md) se aplica después de quitar en el mayorante el factor acotado de $B$. La columna es independiente del par reanclado. La [comparación de N333](../prueba/72_unicidad.md) en longitud $V^{-4}$ deja derivas acotadas al multiplicar alturas por $V^2$. En las ramas libres el costo es $O(h^3 h)$ con $h=4\alpha V^2$, por el orden de tres y dos movimientos. La unión y la cancelación dan $\ell^{-3/2}V^9\alpha^6/q=\ell^{0.4206-9\epsilon}$. Aquí basta $0<\epsilon<0.0099$. La deriva en la última losa es $a_i\gamma^{1/3}$, acotada para lista fija y $\gamma$ pequeño.
+
+## 3. Impugnación de la poligonal
+
+Ordenar las abscisas activas **distintas** de la red permitida y repetir las consultas del mismo perfil evita derivas empatadas. Para cada $N$ fijo, en un tramo entre nudos de longitud $l$, el incremento centrado $X$ de cada entrada tiene varianza $2l$. Si $p$ es el incremento de $\psi_N$, el cociente de densidades es $\exp((2pX-p^2)/(4l))$. El producto es finito, de media uno, y deja intactos puentes e incrementos exteriores. El nudo cero conserva el anclaje. La modificación común conmuta con las colas. La igualdad junto a $B$ permite reponderar y restar el valor de cada entrada modificada en $x_i$. Una igualdad marginal de salidas sola no justificaría ese paso.
+
+La primera objeción posible es que la poligonal constante en las semirrectas deja una deriva sin compensar. Sin embargo, con $D=N^2$, fuera de $[-D,D]$ el residuo determinista se acota por
+$$
+ u^2/4+(4N^2-N)x_i^2-N^5\le u^2/4
+$$
+para $N$ grande. Dentro, la cuerda de la parábola cóncava queda debajo y el residuo es $\le-N(u-x_i)^2$. La envolvente de referencia tiene descuento neto cuadrático e integra por (Global). La competencia en $x_i$ da un compacto común aleatorio y los máximos se concentran en $x_i$. Por orden, el exceso sobre la espiga es no negativo para ambos operadores. Su primera norma se calcula por las dos medias individuales y tiende a cero. Esto requiere un acoplamiento marginal con un solo browniano por índice, sin acoplar simultáneamente las listas a lo largo de $N$.
+
+Como prueba de frontera, desplazar por $-Nu^2$ en toda la recta haría singular la ley, pues cambiaría el crecimiento casi seguro al infinito. El corte de N398 evita exactamente ese fallo. Las derivas $2Nx_i$ se fijan antes de la interpolación y $N\to\infty$ sólo después de la igualdad exacta. No encontré un contraejemplo a la construcción truncada.

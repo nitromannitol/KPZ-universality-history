@@ -1,0 +1,281 @@
+\section{Stationary gradients and a backward martingale}
+\label{sec:stationary}
+
+\subsection{Flux minimization}\label{sub:flux}
+
+Call a law of real gradients \emph{admissible} if it is invariant
+under spatial translations and evolution with fresh clocks and has
+a finite first absolute moment at one site. Reconstruct heights
+with $h_0(0)=0$ and retain this initial reference when measuring
+$J_i(t)=h_i(t)-h_i(0)$. For an admissible law write $r=\bE\eta_0$
+for the mean gradient and $j=\bE a_0$ for the flux.
+
+\begin{proposition}\label{prop:stationary}
+For each $|c|<1$ there exists a unique admissible law $\nu_c$
+minimizing $j-cr$. It is integer valued and satisfies
+\begin{equation}\label{eq:stationary}
+ r=R(c)=-g'(c),\qquad j=v(r),\qquad j-cr=g(c).
+\end{equation}
+It is realized by a spatially equivariant function of the past
+clocks. For a countable set of directions these realizations in
+the same past are coordinatewise nondecreasing in $c$ and agree
+at equal prices. We write $\nu^r$ for this law at an attained price.
+\end{proposition}
+
+\begin{proof}[Existence]
+For any shift-invariant integrable input the relation
+$\eta_i(t)=\eta_i(0)+J_{i-1}(t)-J_i(t)$ and the finite equal means
+of the increases show conservation of the mean gradient.
+In an admissible law $\bE J_i(t)=jt$ by compensation. Given the
+clocks, taking the maximum in \eqref{eq:composition} after averaging
+the independent input gives the lower bound $jt\ge m_r(t)$ upon
+taking expectations. Hence $j\ge v(r)$. Introduce the local cost
+\[
+ C_c(\eta)=\tfrac{1+c}{2}a_0+\tfrac{1-c}{2}a_{-1}-c\eta_0
+ \ \ge\ \tfrac{1-|c|}{2}|\eta_0|,
+\]
+where we used $a_0\ge\eta_0^+$ and $a_{-1}\ge(-\eta_0)^+$.
+For any admissible law,
+\begin{equation}\label{eq:variational}
+ \bE C_c=j-cr\ge v(r)-cr\ge g(c).
+\end{equation}
+Equality requires \eqref{eq:stationary} by Proposition~\ref{prop:diff}.
+
+Start either from the affine input at price $r=R(c)$ or from
+$h_i(0)=\fl{-ri+U}$ for $U$ uniform on $[0,1)$. Both have stationary
+gradients in space of that mean, since a translation rotates the
+uniform phase. The profiles differ by at most one, so for each,
+$\bE J_0(T)/T\to v(r)$ by \eqref{eq:composition} and
+\eqref{eq:shapes}. The gradient law averaged over $[0,T]$ has mean
+cost tending to $g(c)$ by compensation and conservation. The lower
+bound on $C_c$ gives tightness in the countable product by choosing
+coordinate bounds with summable errors.
+
+The gradient evolution is Feller in the product topology. For fixed
+clocks with finite cones, each finite set of outputs depends
+continuously on finitely many inputs. Apply dominated convergence to
+bounded continuous functions. Every limit of the averages is thus
+invariant under evolution by shifting the averaging interval a fixed
+time, and is shift invariant in space as well. Truncating the
+continuous nonnegative cost shows the limiting mean cost is
+$\le g(c)$. Coercivity now gives admissibility and
+\eqref{eq:variational} gives minimality. Convergence in law and of
+first moments of the costs implies their uniform integrability along
+the subsequence, and hence that of each gradient by translation and
+coercivity. Starting from the rounded profile gives an integer-valued
+minimizer.
+\end{proof}
+
+\subsection{Ordering minimizing laws}\label{sub:orderlaws}
+
+\begin{proof}[Uniqueness and order in Proposition~\ref{prop:stationary}]
+Any two admissible laws can be coupled jointly stationarily in space
+and time for the dynamics with common clocks. Average from the product
+law and take a limit by the joint Feller property and tightness of
+the fixed marginals. Denote the fields by $\eta,\xi$. Evolve the
+coordinatewise minimum $l=\eta\wedge\xi$ and maximum
+$u=\eta\vee\xi$ of the initial \emph{gradients} in the same clocks.
+By order preservation,
+\[
+ l(t)\le\eta(t)\wedge\xi(t),\qquad u(t)\ge\eta(t)\vee\xi(t).
+\]
+Both sides have equal coordinate means by conservation on the left
+and joint stationarity on the right. There is equality almost surely
+at all rational times and then at all times by right continuity.
+Thus $l,u$ are admissible. Before and after each mark the sums of
+their values agree with those of $\eta,\xi$ at every coordinate.
+Taking differences at the coordinate that sends mass to its
+neighbor gives, just before each mark of $i$,
+\[
+ a_i(l)+a_i(u)=a_i(\eta)+a_i(\xi).
+\]
+Compensating and using stationarity gives
+$j_l+j_u=j_\eta+j_\xi$. This argument at marks matters since the
+identity of activities can fail for arbitrary configurations.
+
+If $\eta,\xi$ are minimizers for $c_1\le c_2$, respectively, the
+sum of the mean costs of $l,u$ in those directions is
+\[
+ g(c_1)+g(c_2)-(c_2-c_1)(r_\eta-r_l).
+\]
+Since $r_\eta-r_l=r_u-r_\xi\ge0$, \eqref{eq:variational} forces
+both laws to minimize. Even for $c_1=c_2$ this gives
+$r_l=R(c_1)=r_\eta$. Then $l\le\eta$ implies $l=\eta$, so
+$\eta\le\xi$, with equality at equal prices. This proves uniqueness
+among minimizers, allowing real gradients throughout.
+\end{proof}
+
+\subsection{Attraction and dependence on the past}\label{sub:attraction}
+
+Couple either initial condition in the existence proof to the
+minimizer of the same direction, independently at first and then
+with common clocks. Every limit of the joint time averages is
+diagonal by the preceding arguments. The uniform integrability
+proved there and the fixed second marginal give convergence to zero
+of the time average of the mean distance. By \eqref{eq:contraction}
+this distance is nonincreasing. Hence
+\begin{equation}\label{eq:attraction}
+ \bE|\eta_0(t)-\xi_0(t)|\longrightarrow0 .
+\end{equation}
+For exact affine data this is uniform on interior compacts of
+directions. At two prices $r,r'$ the affine gradients differ by
+$|r-r'|$ and the two stationary laws admit an ordered coupling at
+this same mean distance. With common clocks, \eqref{eq:contraction}
+bounds the change on the left by $2|r-r'|$. Use a finite net of
+the compact set of attained prices.
+
+The same convergence holds for two initially independent copies of
+$\nu_c$ by the time-average argument. Construct a two-sided stationary
+evolution by consistency from law $\nu_c$ at any earlier integer
+time with fresh subsequent clocks. Given the clocks $\cF_n$ of
+$(-n,0]$, two conditionally independent samples at time zero can be
+generated by starting at $-n$ from independent inputs of that law.
+For the indicator $I$ of any particular integer value at site $i$,
+\[
+ 2\bE\Var(I\mid\cF_n)=\bE|I^{(1)}-I^{(2)}|^2
+ \le\bE|\eta_i^{(1)}(0)-\eta_i^{(2)}(0)|\longrightarrow0 .
+\]
+By martingale convergence the field at zero is a function of the
+past. By countability choose the function to commute with spatial
+translations. For a countable collection of directions use these
+functions of the same past. This is a jointly stationary coupling
+since for each fixed time shift, evolution from an earlier time
+agrees almost surely in each marginal with the same function of
+the shifted past. The preceding comparison therefore applies to
+all pairs, completing Proposition~\ref{prop:stationary}. The coupling
+is spatially mixing by approximation of events by those on finitely
+many columns, using independence for distant translates.
+
+\begin{corollary}\label{cor:density}
+Let a shift-invariant integrable gradient input have deterministic
+empirical mean $r=R(c)$ on each half-line almost surely. Then
+\eqref{eq:attraction} holds for the coupling to $\nu^r$ just
+described. In particular an admissible law of this empirical density
+equals $\nu^r$.
+\end{corollary}
+
+\begin{proof}
+For each fixed $D$,
+\[
+ T^{-1}\max_{|i|\le DT}|h_i(0)+ri|\longrightarrow0
+\]
+almost surely by the two spatial limits. There is $L^1$ convergence
+by domination by the sum of $|\eta_i|+|r|$ in the window divided by
+$T$, uniformly integrable by truncating each summand and using
+translation. Replace $DT$ by $L_T$ using independence of the input
+and \eqref{eq:cone} with $D>6\mathrm e$. Indeed the extra expectation
+after division by $T$ is at most
+$C\bE[(1+L_T)\ind_{\{L_T>DT\}}]/T$. Comparing to affine data in
+\eqref{eq:composition} gives $\bE J_0(T)/T\to v(r)$. Repeat the
+time-average proof. If already admissible, the law has equality in
+\eqref{eq:variational}.
+\end{proof}
+
+\subsection{A constant total response rate}\label{sub:mart}
+
+Let $f$ be the anchored heights of $\nu^p$ for an attained price
+$p$, with $j=v(p)$. For a vector $A$ finite on a finite nonempty
+support and $-\infty$ elsewhere set
+\[
+ V(A)=\bE_f\max_i(A_i+f_i),\qquad p_i(A)=V(R_i A)-V(A)
+\]
+using the backward mark $R_i$ from Section~\ref{sub:mgf} in the
+original height units ($a=1$). We have
+\begin{equation}\label{eq:rate}
+ p_i(A)\ge0,\qquad \sum_i p_i(A)=j.
+\end{equation}
+Indeed the maximum tested against $A$ at age $s$ has mean $V(A)+js$
+by subtracting $h_0(s)$ inside the maximum and using stationarity of
+the gradients. It can change only at marks on the support and its
+increase is dominated by the height increase there. The increment
+depends only on height differences, so compensation gives the
+claimed sum.
+
+Starting at $A$, explore marks backwards for duration $s$, obtaining
+$A_s$. By \eqref{eq:rate} the process
+\begin{equation}\label{eq:mart}
+ M_s=V(A_s)-V(A)-js
+\end{equation}
+is a martingale with jumps in $[0,j]$ and predictable quadratic
+variation rate $\sum_i p_i(A_{s-})^2\le j^2$. To justify this first
+stop after a bounded number of support updates. Until then
+\eqref{eq:mart} is the sum of the integrals of $p_i(A_{s-})$
+against compensated counts. For simple predictable integrands the
+second moment equals the integral of the expected sum of squares
+by orthogonality of increments with variance equal to duration.
+The isometry extends by mean-square approximation, here using left
+endpoints of fine meshes in the stopped box. Remove the stop by
+\eqref{eq:cone} and the bound $j^2$, which gives $L^2$ convergence
+on bounded durations.
+
+For $A$ supported at $y$ with value zero, $V(A)=-py$. By taking the
+mean of $f$ at each site before maximizing,
+\begin{equation}\label{eq:martaffine}
+ W_s(p;y)-js\le M_s,
+\end{equation}
+where the left side uses the same slab in physical order. For a
+simultaneous backward exploration the finish is held fixed and the
+start varies. At a stop revealing a mark at that start it is already
+included in the backward exploration. Omitting it in the physical
+reading can only decrease the maximum. The input randomness has
+already been integrated out in $V$.
+
+\subsection{Control by the deficit at one displacement}\label{sub:deficit}
+
+Choose for each $s>0$ a deterministic integer $n_s$ satisfying
+$|n_s|\le(1-\eps)s+2$ for some $\eps>0$. Define
+\begin{equation}\label{eq:deficit}
+ D_p(s,n)=(js-pn-H^+_{0,s}(0,n))^+,\qquad
+ F(t)=1+\sup_{0<s\le t}\bE D_p(s,n_s).
+\end{equation}
+
+\begin{lemma}\label{lem:onedef}
+Uniformly for bounded attained prices and fixed $\eps>0$, there
+exists $\lambda_0>0$ such that for every deterministic $Q\ge F(t)$,
+\begin{equation}\label{eq:oneexp}
+ \begin{aligned}
+ \bE\exp\big(\lambda_0\sup_{s\le t}|M_s|/Q\big)&\le C,\\
+ \bE\exp\big(\lambda(W_s(p;y)-js)/Q\big)&\le 1+C\lambda^2
+              &&(0\le\lambda\le\lambda_0/2,\ s\le t).
+ \end{aligned}
+\end{equation}
+The first bound is uniform in the initial vector $A$.
+\end{lemma}
+
+\begin{proof}
+For $n=n_s$ write $B_n=\max_i(A_i+f_{i-n})$ and
+$Y=\max_i(A_i+h_i(s))$ for evolution from $f$ in the slab.
+By translation $\bE_f B_n=V(A)+pn$. Choose a maximizing $i$ of
+$B_n$ before looking at the slab. Always $Y\ge B_0$, and on access
+from $i-n$ to $i$ also $Y\ge B_n+H_{0,s}(i-n,i)$. The conditional
+probability of access given the input is the same $\alpha_s$ for
+all $i$. Hence
+\begin{equation}\label{eq:shiftcost}
+ \alpha_s\bE_f(B_n-B_0)^+\le \bE(Y-B_0)=js.
+\end{equation}
+For a given slab, $M_s=\bE_f(Y-B_n)-(js-pn)$. By convexity the
+mean negative part is bounded by $\bE(js-pn+B_n-Y)^+$. On access
+use the deficit for the chosen connection, which has the prescribed
+law given the input. On failure use \eqref{eq:shiftcost}. This gives
+\[
+ \bE M_s^-\le\bE D_p(s,n)
+ +(1-\alpha_s)\big((js-pn)^++js/\alpha_s\big).
+\]
+The last term is $O((1+s)e^{-ds})$ for large $s$ by the margin
+and the reachable radii. For bounded $s$ simply use $M_s\ge-js$.
+Consequently $\bE|M_s|=2\bE M_s^-\le C Q$ for $s\le t$.
+This avoids estimating a typical gradient at a site selected by
+the profile itself.
+
+After any stop bounded by $t$ the same estimate holds conditionally
+for the remaining increment, since the current vector and the time
+left are known. The conditional probability of another excursion
+of absolute size at least $2C Q$ from the stop is at most $1/2$
+by the martingale maximal inequality, or by conditioning the final
+absolute increment at first passage. Overshoot is at most $j$.
+Iterating gives the first bound of \eqref{eq:oneexp} for small
+enough $\lambda_0$. For the second use \eqref{eq:martaffine} and
+expand $e^{\lambda M_s/Q}$ to first order. The linear term has zero
+mean and the expected remainder is at most $C\lambda^2$ by the
+first bound.
+\end{proof}

@@ -1,0 +1,9 @@
+## Modelo y dependencias
+
+**Modelo.** En cada fila $i\in\mathbb Z$ suena un reloj de Poisson de tasa uno, independiente por fila. Cada vez se actualiza $h_i\gets 1+\max(h_i,h_{i-1})$. Los caminos cobran una marca quedándose en su fila o llegando desde la fila anterior. El premio de la semilla $H$ vale $-\infty$ si no hay acceso. Para momentos puntuales e interpolación, $H^+$ usa cero en ese caso. El equilibrio de pendiente $r_0$ es la ley ordinaria de los gradientes $h_{i-1}-h_i$ en la recta, de media $r_0$, con relojes futuros independientes.
+
+**Hipótesis.** Se usa (CU) en un intervalo abierto o la verificación para todas las direcciones interiores del [tomo III](forma/aplicacion.md). La velocidad temporal es $v(r_0)$ y la forma de la semilla en la dirección $c$ es $g(c)=v(r_0)-cr_0$. El coeficiente de la varianza espacial $\chi(r_0)$ y el coeficiente cúbico de la presión $\sigma^3/12$ se identifican en el [tomo I](coeficiente.md).
+
+**Insumos.** La comparación se apoya en el paisaje dirigido como límite cualitativo del [tomo II](paisaje/osbd.md), la tasa para el perfil de entrada del [tomo IV](tasas/perfil.md) y las pruebas brownianas de dos barreras del [tomo V](cuantitativo/transicion.md). La ley de una evolución desde un dato fija las probabilidades de barreras para los pares de posiciones con umbrales de la forma $g(y)-f(x)$. La ley conjunta de todas las evoluciones con los mismos relojes requiere un argumento adicional.
+
+**Consulta.** Los capítulos continúan la numeración del tomo V. Los superíndices remiten a otro tomo y capítulo. El [mapa](../../MAPA.md) identifica las referencias A a I. En las [revisiones](transiciones/revision.md) se reúnen los controles de este tomo. Los [ensayos de empalme](transiciones/varias.md) describen por qué una continuación browniana libre en los exteriores resultó insuficiente. La versión en Markdown conserva los enlaces a las notas originales.

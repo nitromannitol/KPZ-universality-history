@@ -1,0 +1,289 @@
+--- estable_20261215/CRITICAL_REVIEW.tex
++++ desarrollo/CRITICAL_REVIEW.tex
+@@ -138,3 +138,4 @@
+ \input{revision/10_leyes}
+ \input{revision/11_control}
++\input{revision/12_precision}
+ \end{document}
+--- estable_20261215/revision/05_seleccion.tex
++++ desarrollo/revision/05_seleccion.tex
+@@ -4,7 +4,8 @@
+ 
+ \obj{Una cota uniforme para cada consulta fija sería insuficiente}
+-El sitio $p_z$ de \art{eq:stability} está determinado por una lista
+-$f$ y por los relojes que también usa la lista $g$. Hay dos costes
+-que no se pueden pagar con una unión sobre los sitios del intervalo.
++En \art{eq:stability} la lista $f$ elige $p_z$ con los mismos
++relojes que usa $g$. Los tres márgenes de tiempo son fijos y
++positivos (véase \S\ref{sec:precision}). Sumar sobre los sitios
++costaría demasiado en dos pasos.
+ 
+ \begin{enumerate}
+@@ -53,6 +54,6 @@
+ cubren en suma al menos un tercio de su número. El coste de cada
+ familia disjunta se multiplica en los relojes. Los tests de listas
+-se pagan por condicionamiento sucesivo en un solo sentido a la vez
+-en \art{eq:sidetests}. Se presupuestan las dos orientaciones antes
++se fijan en intervalos deterministas y se pagan por
++condicionamiento sucesivo en un solo sentido a la vez en \art{eq:sidetests}. Se presupuestan las dos orientaciones antes
+ de buscar la marca de separación.
+ 
+--- estable_20261215/revision/06_masas.tex
++++ desarrollo/revision/06_masas.tex
+@@ -99,10 +99,10 @@
+ exteriores independientes no alcanzaría.
+ 
+-\obj{Puede haber $p_C=0<m_C$}
+-Para la parte buena de la respuesta se impone que el crecimiento
+-anterior en tiempo $L$ no supere $C_6L$. Se pierde una masa
+-integrada $O(e^{-cL})$. Esta condición se reserva para acotar
+-la masa. Añadirla a la densidad de lectura pediría información
+-sobre el pasado ausente en el registro.
++\obj{La positividad no controla el cociente}
++Si $m_C>0$ entonces $p_C>0$ casi seguramente (\S\ref{sec:precision}).
++Para acotar la masa se pide que el crecimiento previo en tiempo
++$L$ no supere $C_6L$, con pérdida integrada $O(e^{-cL})$.
++Incluir este filtro en la lectura exigiría datos del pasado
++ausentes del registro.
+ 
+ En \ver{eq:integergap} se impone una diferencia entera
+@@ -134,5 +134,5 @@
+  \le A_n\mathsf P(E),\qquad A_n=e^{C_{10}L}/p_*.
+ \]
+-Usar $E=\{m_D>A_np_D\}$ paga también toda la parte singular.
++Con $E=\{m_D>A_np_D\}$ se acota el exceso sin dividir por $p_D$.
+ La razón final $f_D=\min(A_n,m_D/p_D)$ se define como cero
+ cuando $p_D=0$. La masa adicional mala se paga una sola vez,
+@@ -189,5 +189,5 @@
+        \le\frac{r_C(G)}{p_C}.
+ \]
+-La igualdad está asegurada en el primer caso. Se aplica la fórmula
++Para $p_D$ hay igualdad. Con $m_D$ basta la cota superior. Se aplica la fórmula
+ al fallo de las pruebas de los anillos, que puede evaluarse en una
+ sola muestra. Para \ver{eq:ringfailure} se refuerzan los márgenes
+--- estable_20261215/revision/11_control.tex
++++ desarrollo/revision/11_control.tex
+@@ -80,5 +80,6 @@
+ cada nuevo relleno admitido por \art{eq:childtest}. Rehacer la
+ cancelación de $p_D$ en \art{sub:duration} sin condicionar por
+-el éxito de una prueba futura y sin descartar la masa singular.
++el éxito de una prueba futura ni suponer un mínimo uniforme
++del denominador en cada descendiente.
+ 
+ \item \textbf{Las dos identificaciones.}
+--- estable_20261215/revision/12_precision.tex
++++ desarrollo/revision/12_precision.tex
+@@ -0,0 +1,66 @@
++\clearpage
++\section{Márgenes de tiempo y soporte de las medidas}\label{sec:precision}
++
++\subsection{Dos intervalos que no se pueden suprimir}
++
++En la \ver{prop:stability} se fija $a>0$ y se exige
++$\min(\beta',\beta-\beta',1-\beta)\ge a$. Se eligen las fracciones
++antes de mirar los relojes. En \art{sub:protect} hay al menos
++$0.1S$ de tiempo físico entre cortes consecutivos en cada sentido.
++
++\obj{Si $\beta=1-T^{-3}$ y $\beta'=1/2$}
++Tomemos $r=0$ y ambas listas planas en $[-D_*R,D_*R]$.
++Con probabilidad $1-o(1)$ la ventana entera queda sin marcas
++en los últimos $T^{-2}$ de tiempo, así que $p_z=z$ en ella.
++Para $w_\pm=\pm\fl{AR}$ a tiempo $\beta T$ usemos
++\art{eq:scaleheight} desde la recta sin truncar. Eligiendo $A$
++grande y después $D_*>2A+2$, con probabilidad al menos $3/4$
++quedan en la lista los dos orígenes y son distintos los sitios
++en $T/2$. La restricción conserva las elecciones. Por tanto
++$q_w\ne q_{w+1}$ para dos vecinos dentro de la ventana. Ambos
++quedan a distancia a lo sumo uno de $p_w$ en el evento de silencio.
++Esto contradice \art{eq:stability} sin margen final.
++
++\obj{Si $\beta=1/2$ y $\beta'=\beta-T^{-3}$}
++La misma cota hacia cero garantiza que el óptimo se conserva
++y $|p_0|\le D_*R/2$ con probabilidad al menos $3/4$ para $D_*$
++grande. La ventana queda sin marcas entre los cortes salvo
++probabilidad $o(1)$. Así $q_w=w$ para $w=p_0,p_0+1$, lo que
++refuta la extensión sin margen intermedio.
++
++\subsection{Antes y después de proyectar sobre la celda y el exterior}
++
++\obj{Puede ocurrir $\Pi_k(u)=0<\mathcal H_k^\sharp(u)$}
++Tomemos destinos $0,m$ con $n^{4/5}\le m\le n^2$, premios nulos
++y $k=0$. En $[-1,m+2]$ sea $h_i=0$ salvo $h_1=1$, $h_2=4$.
++El patrón relativo tiene probabilidad positiva. Congelamos los dos
++vecinos exteriores, elevamos el sitio $-1$ hasta superar a los demás
++en más de dos unidades, copiamos sucesivamente hasta $m+2$
++y usamos una marca en $1$ y cuatro en $2$. En el futuro pidamos
++allí sólo las marcas $2,3,\ldots,m$ en ese orden.
++Se tiene $P_0=0$, $Q_1=Q_{m+1}=0$ y $Q_2=\cdots=Q_m=1$.
++Al insertar en $0$ la permanencia empata con la copia de $1$
++y se elige el menor predecesor. Tampoco sirve insertar en $1$.
++Sin embargo para $0<z<1$ el primer sumando de \art{eq:gammas}
++vale $3-z$. El auxiliar puede quedar en silencio en los sitios
++necesarios y los filtros pasan para $L$ grande.
++
++\punto{Para las proyecciones de \art{eq:pm} se tiene
++$p_C=0\Rightarrow m_C=0$ casi seguramente}
++Para casi todo $(k,u)\in C$ tomemos la mayor duración diádica
++$\delta\le1$ con $(k,u-t)\in C$ para $0<t<\delta$. Existe por
++\art{eq:region}, incluso en una columna de borde vertical.
++Fijada la pareja, renovemos las cuatro columnas de
++\art{sub:fourcolumns} sólo en esa duración, dentro de $\cU_C$.
++En cada fondo con $J_k$ elijamos el entero de \art{eq:integergap}
++sin exigir su cota en $L$. Pidamos suficientes marcas iniciales
++en $k$ para superar en más de dos a $F-P_k$, $G-Q_j$ y las
++cuatro alturas originales a tiempo $u$. El resto de la receta
++da una separación con sitio inferior $k$ dentro de la celda.
++Cada prescripción tiene probabilidad positiva. Sin restricciones,
++la renovación conserva la ley dado el exterior. Por \art{eq:pmin},
++sobre $p_C=0$ la probabilidad condicional de $J_k$ debe ser cero.
++Como $\mathcal H_k^\sharp>0$ exige $J_k$, integrar en la pareja
++da $m_C=0$ allí. El número de marcas y $\delta^{-1}$ pueden
++ser arbitrariamente grandes. La cota cuantitativa de
++\art{eq:ratioerror} se demuestra por separado.
+--- estable_20261215/sections/23_stability.tex
++++ desarrollo/sections/23_stability.tex
+@@ -23,10 +23,11 @@
+ 
+ \begin{proposition}\label{prop:stability}
+-Uniformly in the lists, prices in the compact, transverse center,
+-and fractions with gaps bounded away from zero,
++Fix $a>0$. Uniformly in the lists, prices in the compact,
++transverse center and deterministic fractions satisfying
++$\min\{\beta',\beta-\beta',1-\beta\}\ge a$,
+ \begin{equation}\label{eq:stability}
+  \lim_{\rho\downarrow0}\limsup_{T\to\infty}
+  \bP\left\{\begin{array}{l}
+- \exists z,\ w,w'\text{ with }|w-p_z|,|w'-p_z|\le\rho R,\\
++ \exists z\text{ accessible},\ w,w'\text{ with }|w-p_z|,|w'-p_z|\le\rho R,\\
+  q_w\ne q_{w'}\text{ or either query is inaccessible}
+  \end{array}\given f,g\right\}=0 .
+--- estable_20261215/sections/24_frequency.tex
++++ desarrollo/sections/24_frequency.tex
+@@ -244,6 +244,7 @@
+ \begin{proof}[Completion of the proof of Proposition~\ref{prop:goodscales}]
+ Reserve the last third of the exceptions for a fixed finite number
+-of families of tests. For each family the test at $j$ uses an interval
+-on one fixed side of $u_0$, at distances between $d S$ and $D_0 S$
++of families of tests. For each family the test at $j$ uses a
++deterministic interval on one fixed side of $u_0$, at distances
++between $d S$ and $D_0 S$
+ for fixed $0<d<D_0$. Require one of the following for the family.
+ \begin{enumerate}
+--- estable_20261215/sections/27_switching.tex
++++ desarrollo/sections/27_switching.tex
+@@ -224,6 +224,7 @@
+ segment of $Y$. Substitution extends agreement at the specified
+ cut to the whole prefix or suffix in the unrestricted problem.
+-Use \eqref{eq:segmentscale} for the change of units. All testing
+-fractions stay in a compact set with positive gaps. Empty lists
++Use \eqref{eq:segmentscale} for the change of units. The two cuts and
++the two ends in either orientation have successive gaps at least
++$0.1S$ for these tests. Empty lists
+ are treated as in Section~\ref{sub:sidetests}. There are at most
+ $2+0.25/\omega$ windows, independently of $\zeta$, so uniformity
+--- estable_20261215/sections/34_measures.tex
++++ desarrollo/sections/34_measures.tex
+@@ -206,3 +206,3 @@
+ mass by \eqref{eq:massbad} just once, without multiplying that cost
+ by $A_n$. The final ratio uses $m_D$ with its entire density from
+-\eqref{eq:marked}. This deduction allows $p_D=0<m_D$.
++\eqref{eq:marked}. No comparison on $\{p_D=0\}$ was assumed.
+--- estable_20261215/sections/35_rings.tex
++++ desarrollo/sections/35_rings.tex
+@@ -253,6 +253,6 @@
+ The first equality uses $p_D(G)\le p_D$, and the second is the
+ tower property. The same computation with $m_D(G)$ in the
+-numerator gives an upper bound $m_C(G)/p_C$ because of possible
+-terms with $p_D=0<m_D(G)$. Hence by
++numerator gives an upper bound $m_C(G)/p_C$ by adding the nonnegative
++terms on $\{p_D=0\}$. Hence by
+ \eqref{eq:pmin} and \eqref{eq:ringfailure}, conditionally at the
+ beginning,
+--- estable_20261215/sections/42_locality.tex
++++ desarrollo/sections/42_locality.tex
+@@ -105,16 +105,16 @@
+  \end{aligned}
+ \end{equation}
+-The supremum of the difference over these ranges uses only
+-compact sets with durations in $[1,2]$. In the limit the loss
+-in the parabolic parts is at least
++Every exit makes the supremum of the left side minus the right
++over these ranges nonnegative. It is measurable by continuity
++for each of finitely many row choices, maximizing over compact
++sets of ordered jump abscissas. All durations lie in $[1,2]$.
++The limiting parabolic loss is at least
+ \[
+      \tfrac12\big((z-x)^2+(z-y)^2\big)-(x-y)^2
+                   \ge 23D^2/32 .
+ \]
+-Translate $y$ to zero. By \eqref{eq:refcontrol} at $m=D+2$
+-for the five remainders, the probability that the limiting
+-supremum is nonnegative is rapid in $D$. Compact convergence
+-gives the same bound on the upper limit of the exit probabilities.
+-The extensions avoid any estimate at duration zero.
++Translate $y$ to zero. By compact convergence and \eqref{eq:refcontrol}
++for all five errors at $m=D+2$, the probability of a nonnegative
++supremum has upper limit rapid in $D$.
+ 
+ For copy $y$ retain in each row $0,-1,\ldots,-n$ the increments
+--- estable_20261215/sections/44_reading.tex
++++ desarrollo/sections/44_reading.tex
+@@ -60,6 +60,5 @@
+ at its right endpoint. Continue in this other column.
+ \end{enumerate}
+-Each choice is Borel in the history to date and the fixed data.
+-Stop at the end of the cells.
++Choices are Borel in the history and in fixed independent data. Stop after the last cell.
+ 
+ \begin{lemma}\label{lem:reading}
+--- estable_20261215/sections/47_horizon.tex
++++ desarrollo/sections/47_horizon.tex
+@@ -1,12 +1,10 @@
+ \section{Identification from finite spike data}\label{sec:horizon}
+ 
+-Theorem~\ref{thm:transition} gives the action on one input at
+-a time. We now prove the precise characterization that lets us
+-recover a common field. The strategy of using the stationary horizon
+-is inspired by Dauvergne and Zhang \cite[Sections 2--4]{DZ}.
+-We give a proof for continuous kernels. It uses two Brownian
+-branches of the horizon, a cancellation to first order on a set of
+-exceptional configurations, and a perturbation of a whole list of
+-Brownian motions.
++Theorem~\ref{thm:transition} treats one input at a time. To recover
++the common field we prove the continuous kernel case of Dauvergne
++and Zhang \cite[Theorem 1.3]{DZ}. Our independent proof uses
++their stationary horizon strategy, two Brownian branches,
++first-order cancellation on exceptional configurations and a
++perturbation of a whole list of Brownian motions.
+ 
+ Write $P_{s,t}$ for the sheet $P(\cdot,s;\cdot,t)$ and put
+@@ -33,8 +31,10 @@
+ \end{theorem}
+ 
+-In particular no independence of spatially separated observations
+-is assumed in this theorem. The local readings of
+-\eqref{eq:unitlocal} were needed earlier to establish the third
+-hypothesis for deposition.
++To compare statements, take $f\mapsto A_{s,t}f$ on rational
++spikes and the identity at zero duration. Test (i) at each
++intermediate spike for the operator inequality. Constant shifts
++commute, disjoint intervals fit in a partition, and (iii) gives
++the marginal and growth bounds below. Spatial independence
++in \eqref{eq:unitlocal} served to prove (iii) for deposition.
+ 
+ \subsection{Consequences for rows and columns}\label{sub:column}
+@@ -205,5 +205,6 @@
+                        \qquad(p\le p',\ v\le v').
+ \end{equation}
+-Indeed in the Brownian approximation of Section~\ref{sub:localDOV}
++See \cite[Lemma 9.1]{DOV} after scaling. In the approximation
++of Section~\ref{sub:localDOV}
+ the two paths with crossed endpoints must meet. Their abscissas
+ have opposite orders in the first and last rows, each horizontal
+@@ -272,5 +273,5 @@
+ on fixed lists of slopes and locations.
+ 
+-\begin{lemma}\label{lem:increase}
++\begin{lemma}\leavevmode\label{lem:increase}
+ Let $H_i,H_j$ for $0<a_i<a_j<1$ have reanchored law
+ \eqref{eq:SHpair} independent of the column $G$ in

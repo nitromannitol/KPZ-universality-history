@@ -1,0 +1,311 @@
+\section{Comparing two response measures}\label{sec:rings}
+
+Only the separation measures will be coupled while the regions
+shrink. We will compare the other weights once at the observation
+scale. This matters because a factor of order $e^{C L}$ will still
+be affordable there.
+
+\begin{theorem}\label{thm:mass}
+For some fixed $0<\epsilon<1$ take $L=\epsilon\log n$ and let
+$\lambda=\mathsf M(1)/\mathsf P(1)$ in the experiment of
+\eqref{eq:marked}. For two sets of group data as in
+\eqref{eq:responsevalues} at the same price and $n$, for some
+$\kappa>0$,
+\begin{equation}\label{eq:mass}
+ |\lambda_1-\lambda_2|\le C n^{-\kappa},\qquad
+ \sum_{C\text{ at step }0}\bE|m_C-\lambda p_C|
+       \le C n^{-\kappa}
+\end{equation}
+with the second bound in each experiment.
+\end{theorem}
+
+\subsection{Tests in successive time intervals}\label{sub:ringtests}
+
+Fix a parent cell $C$ at step $a$ and write $H=b_0-a$. For a
+pair in $C$ let $D_h$ be its descendant at step $a+h$ and $I_h$
+the time interval of $\cU_{D_h}$, of length $4q_h$ in parent
+units, $q_h=2^{-h}$. Take $\ell$ large and fixed with $\ell\le H$.
+For $\ell\le h<H$ the difference of $I_h$ and $I_{h+1}$ consists
+of two pieces of lengths between $3q_h/4$ and $5q_h/4$, since
+the center moves by $q_h/4$. At $h=H$ take the single piece $I_H$.
+These boundaries are deterministic given a sequence of cells and
+almost surely have no marks, also under \eqref{eq:marked}.
+
+On every subinterval of each piece at level $h$ require the
+following in the parent units, including both sides of marks.
+\begin{enumerate}
+\item For paths staying in $|x|\le2$,
+\begin{equation}\label{eq:ringtest}
+ U+k_0 q_h^{-\theta}D\le q_h^{\theta/2}.
+\end{equation}
+\item To each ending site of radius one there is a connection
+within radius two with $U\ge-q_h^{\theta/2}$ and $D\le q_h^\theta$.
+\end{enumerate}
+Fix $k_0>0$ small and use $k_2\le k_0$ in \eqref{eq:childtest}.
+Denote failure at this level by $F_h$ and write
+$F_{\ge h}=\bigcup_{s=h}^H F_s$. These tests use only the clocks
+of the pieces in radius two in the parent. For $h<H$, $F_h$ is
+known at the next state, since those clocks are then exterior.
+
+In the absence of any failure from $\ell$ onwards, the two tests
+of Section~\ref{sub:registers} hold for $D_\ell$. Indeed on any
+subinterval sum the upper bounds by pieces, with total diameter
+at most the sum of piece diameters. The discount coefficient is
+at least $k_0 q_\ell^{-\theta}$. For a full connection concatenate
+backwards from a site of radius $1/2$. The sum of diameters is
+at most $C q_\ell^\theta\le q_\ell^{\theta/2}<1/2$, keeping all
+queries in radius one. In both calculations the sum of positive
+errors is at most $C q_\ell^{\theta/2}\le q_\ell^{\theta/4}$ for
+large $\ell$. We take $q_\ell\le q_*$ also.
+
+\subsection{Failure estimates in the parent}\label{sub:ringfailure}
+
+For each $A>0$ and given the parent exterior, uniformly in the
+parent and $\ell$ sufficiently large, we have
+\begin{equation}\label{eq:ringfailure}
+ p_C(F_{\ge h})\le C_A 2^{-Ah},\qquad
+ m_C(F_H)\le C_A n^3 2^{-AH}.
+\end{equation}
+All test pairs in $C$ are considered in these bounds, with no
+restriction that a coupling has started there.
+
+On any deterministic piece of level $s$ strengthen the tests by
+dividing the three positive tolerances by ten and requiring
+connections towards all endpoints of radius $3/2$, still within
+radius two. Failure in an ordinary sample costs $C_p q_s^p$
+for every fixed $p$. Indeed \eqref{eq:segment} with
+$V\le q_s^{-\theta/8}$ and $\Delta\le5q_s$ gives reward error
+$O(q_s^{5\theta/8})$ and the required linear discount. The
+connection has diameter $O(q_s^{13\theta/8})$ by the two signs.
+Here $q_s S\ge n^{1/4}$ and the axis change is allowed as after
+\eqref{eq:segment}. The use of ordinary clocks on the whole line
+proves the probability estimate for tests depending only on radius
+two. This probability is unchanged given the parent exterior.
+
+Strengthened success implies ordinary success after deletion of
+any one mark. For the upper bound use inclusion of lists. For a
+connection across the deletion, connect backwards to the post-mark
+face from the prescribed output. Its starting point has radius
+at most $3/2$. Connect to that same site on the pre-mark face and
+join without the mark. The two errors and diameters fit the
+tolerances, allowing also an empty portion. Thus in \eqref{eq:image}
+we can take $\widehat E$ to be the union of failures of strengthened
+tests for all possible pieces at levels $s\ge h$. At each $s<H$
+enumerate cells of step $a+s+1$ to determine the two pieces, and
+at $H$ use $D_H$. The number at each level is at most
+$C 2^{(1+2\Theta)(s+1)}$ by \eqref{eq:cells}. Summation at
+$p>A+1+2\Theta$ gives the first bound.
+
+For the second bound the final piece is deterministic for a fixed
+pair. The ordinary probability just estimated suffices since the
+density at each pair is at most $2+C L^2$ and the space-time
+volume of the parent is at most $C S R_S$ with $S\le n^{1/3}$.
+This allows the factor $n^3$ in \eqref{eq:ringfailure}. This
+estimate will be needed only at a large depth $H$.
+
+\subsection{A coupling under the separation law}\label{sub:ringcoupling}
+
+Start independently at step zero with the state laws under the
+two $\mathsf P^\circ$. At each joint step the number of levels
+to descend will be determined by the history before sampling.
+Given this history the total transition in each marginal will
+be its true transition \eqref{eq:transition}. Whenever a joint
+subprobability with that marginal domination is specified, complete
+the transition by taking the product of the residual marginal
+measures divided by their common mass if positive.
+
+These rules preserve the conditional law at $b_0$ in each
+marginal given the two initial states. Indeed conditional expectations
+of any bounded function of that final state, computed under the
+true transition at the current step, are then a martingale in
+the joint steps by the tower property. There are at most $b_0$
+steps. Each final state determines all its own previous states,
+including any skipped. If necessary extend the marginal history
+after $b_0$ by the true transitions.
+
+\paragraph{Starting an attempt.}
+When no attempt is active, if fewer than $\ell$ levels remain
+to $b_0$ or an exterior is inadmissible, advance one level
+independently. Otherwise start at the two current parents at
+step $a$, using Theorem~\ref{thm:coupling}, and advance $\ell$
+levels. On its success keep the two exterior states corresponding
+to the common separation in $D_\ell$, identified by translation.
+This gives a joint subprobability of mass at least $p_*$
+dominated in each marginal by its required transition. Indeed
+for fixed $D_\ell$ the ordinary revelation in the parent outside
+$\cU_{D_\ell}$ with separation there has weight $p_{D_\ell}$ by
+\eqref{eq:pmin} and conditional insertion in the descendant.
+The true transition uses $p_{D_\ell}/p_C\ge p_{D_\ell}$.
+The success conditions can only reduce the first measure.
+
+On this part keep the coupling information certifying
+Theorem~\ref{thm:coupling} and declare the attempt active. The
+certificate does not specify the subsequent filling law in the
+descendant. On the residual transition record a failure of duration
+$\ell$ and return to the free state.
+
+\paragraph{Continuing an attempt.}
+Suppose it has reached age $h\ge\ell$ in corresponding cells
+$D_h$. All pieces from $\ell$ through $h-1$ have passed their
+tests. The clocks already revealed in
+$\cU_{D_\ell}\setminus\cU_{D_h}$ are shared. The clocks of
+$I_\ell$ in parent radius two outside $\cU_{D_\ell}$ are also
+shared by the original middle slab. These conditions hold at
+age $\ell$.
+
+For a common ordinary filling of $\cU_{D_h}$ and a common test
+pair in $D_h$, the event $F_{\ge h}$ agrees between the samples.
+Off that event the two tests of the first changed region
+$\cU_{D_\ell}$ hold, using all the pieces since $\ell$. A full
+replacement there can keep the intervening clocks already
+revealed and use the common filling just taken for the remainder.
+The later descendants only have to lie in $D_\ell$. They need not
+contain the original separation used in obtaining the certificate.
+By Theorem~\ref{thm:coupling} the truncated relative values agree
+at the test time. Thus $\Pi_k$ and $\mathcal H_k^\sharp$ agree
+by Lemma~\ref{lem:read}. The integrals in \eqref{eq:pm} use
+backgrounds with no mark at that time, as holds almost everywhere.
+
+When $h<H$ take the measure of common fillings and test pairs
+weighted by $\Pi_k$ and restricted to the complement of $F_{\ge h}$.
+Its mass $b_h$ is common. Project to the two new states $D_{h+1}$
+with the same realization and divide by
+$\max_i p_{D_h}^{(i)}$ where $i=1,2$ labels the experiments.
+The result is dominated in each marginal by the true transition.
+Keep only this projection. The newly revealed pieces passed
+their tests and the newly observed clocks are common. We impose
+no restriction on unrevealed pieces at the next step. The residual
+transition is a failure of duration $h+1$, returning to free mode.
+Its conditional probability is
+\begin{equation}\label{eq:extensionfailure}
+ 1-\frac{b_h}{\max_i p_{D_h}^{(i)}}
+ \le\sum_{i=1}^2\frac{p_{D_h}^{(i)}(F_{\ge h})}{p_{D_h}^{(i)}} ,
+\end{equation}
+since $b_h=p_{D_h}^{(i)}-p_{D_h}^{(i)}(F_{\ge h})$ in each sample.
+Zero denominators are not visited under $\mathsf P^\circ$. Stop
+all transitions at $b_0$.
+
+\subsection{Duration of unsuccessful attempts}\label{sub:duration}
+
+A quotient in \eqref{eq:extensionfailure} can be large at a
+particular descendant. Estimate it from the beginning of the
+attempt. Given the history at that beginning, the marginal
+subprobability reaching age $h$ active is dominated by the true
+transition from the parent to step $a+h$. This follows by induction
+on the steps, first the $\ell$-level subtransition and then the
+one-level subtransitions. Each domination holds given the joint
+history and the corresponding true transition uses only the
+current marginal state.
+
+The right side of \eqref{eq:extensionfailure} is a sum of
+nonnegative marginal functions with the parent fixed. Integrate
+each with this domination, dropping the requirement that the
+attempt reached that age. The weight $p_{D_h}/p_C$ cancels its
+denominator. In detail, drop the experiment index, let $D$ range
+over the descendants at age $h$, and write $\mu_{C,D}$ for the
+ordinary law of the clocks in $\cU_C\setminus\cU_D$ given the
+parent exterior. For $G=F_{\ge h}$ the resulting bound is
+\[
+ \sum_D\int_{\{p_D>0\}}\frac{p_D(G)}{p_D}\frac{p_D}{p_C}
+         \,\dd\mu_{C,D}
+ =\frac{1}{p_C}\sum_D\int p_D(G)\dd\mu_{C,D}
+ =\frac{p_C(G)}{p_C}.
+\]
+The first equality uses $p_D(G)\le p_D$, and the second is the
+tower property. The same computation with $m_D(G)$ in the
+numerator gives an upper bound $m_C(G)/p_C$ because of possible
+terms with $p_D=0<m_D(G)$. Hence by
+\eqref{eq:pmin} and \eqref{eq:ringfailure}, conditionally at the
+beginning,
+\begin{equation}\label{eq:attempttails}
+ \begin{aligned}
+ \bP\{\text{failure of duration }\ell\}&\le1-p_*,\\
+ \bP\{\text{failure of duration }h+1\}
+        &\le 2 C_A p_*^{-1} 2^{-Ah}\qquad(\ell\le h<H).
+ \end{aligned}
+\end{equation}
+Take $A=2$ and then $\ell$ large enough that the sum of the
+second bounds over $h\ge\ell$ is below $p_*/4$. The constants
+in these bounds and $p_*$ precede this choice of $\ell$.
+By continuity of the exponentially weighted series, for some
+fixed $t>0$,
+\[
+ \bE[\ind_{\rm failure}\exp(t\,\text{duration})
+                \mid\text{history at beginning}]\le 1-p_*/2 .
+\]
+
+At $b_0$ suppose there is no active attempt of age at least
+$J/8$. Except on the frequency failures in the two marginals
+at most $2\eta(J+1)+\ell$ free steps were taken without an
+attempt. An ongoing attempt has used at most $J/8$ steps. Thus
+failed attempts have total duration at least $J/4$ for large $n$.
+Before imposing any frequency conditions, the expected exponential
+of the total duration of the first $m$ attempts restricted to
+their existence and failure is at most $(1-p_*/2)^m$ by successive
+conditioning at their beginnings. Sum over $m\ge1$ and apply
+exponential Markov and \eqref{eq:massfrequency} to obtain
+\begin{equation}\label{eq:longattempt}
+ \bP\{\text{no active attempt of age at least }J/8
+                            \text{ at }b_0\}
+ \le C n^{-\kappa_F}+C e^{-tJ/4}\le C' n^{-\kappa_P}
+\end{equation}
+for $\kappa_P>0$ independent of $L$.
+
+\subsection{Paying for the ratio once}\label{sub:payratio}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mass}]
+For an active attempt at $b_0$ of age $H=b_0-a$, write
+$m_i,p_i,f_i$ for the quantities in the two final states.
+For a common filling and pair, off $F_H$ the densities agree
+because the earlier pieces passed. Thus
+\[
+ |m_1-m_2|\le m_1(F_H)+m_2(F_H),\qquad
+ |p_1-p_2|\le p_1(F_H)+p_2(F_H).
+\]
+Consequently
+\[
+ |f_1-f_2|
+ \le\frac{|m_1-m_2|+A_n|p_1-p_2|}{\max(p_1,p_2)}
+ \le (1+A_n)\sum_{i=1}^2\frac{m_i(F_H)}{p_i}.
+\]
+Indeed if $p_1\ge p_2>0$, first change the numerator at
+denominator $p_1$ and then the denominator. The second change
+costs at most $A_n(1-p_2/p_1)$ after truncation. Use also
+$p_i(F_H)\le m_i(F_H)$.
+
+For each possible beginning of age $H\ge J/8$ apply the dominance
+of Section~\ref{sub:duration}. The denominator again cancels
+with the transition weight. Adding any numerator at an unvisited
+zero-mass state can only increase the bound. The second estimate
+of \eqref{eq:ringfailure}, summed over possible beginnings, and
+\eqref{eq:longattempt} on the remaining histories give for the
+two final ratios
+\begin{equation}\label{eq:ratioagreement}
+ \bE|f_1-f_2|\le C A_n n^{-\kappa_P}
+       + C_A J(1+A_n)n^3 2^{-AJ/8}/p_* .
+\end{equation}
+Choose $\epsilon$ with
+$C_{10}\epsilon<\min(\kappa_F,\kappa_P)/4$ and put
+$L=\epsilon\log n$. Since $J\ge(\log_2 n)/13$ for large $n$,
+a large fixed $A$ in the final-piece estimate makes the last
+term a negative power of $n$. This choice requires no change to
+the coupling. All errors in \eqref{eq:sharpapprox},
+\eqref{eq:ratioerror} and \eqref{eq:ratioagreement} are now
+$O(n^{-\kappa})$ for some uniform $\kappa>0$.
+
+By \eqref{eq:ratioerror} each final $f$ has marginal expectation
+$\lambda+O(n^{-\kappa})$ under $\mathsf P^\circ$. This and
+\eqref{eq:ratioagreement} give the first assertion. Now use two
+copies of the same group data with independent initial states.
+Let $\bar f$ denote the expectation of the final $f$ given the
+initial state under the true transition. Given the pair of
+initial states, each conditional marginal expectation in the
+coupling is precisely its own $\bar f$. By Jensen's inequality
+\eqref{eq:ratioagreement} still holds for the two $\bar f$.
+Average in the second initial state to get
+$\bE_{\mathsf P^\circ}|\bar f-\lambda|\le C n^{-\kappa}$.
+The projection to step zero of the measure $f\,\dd\mathsf P$
+has density $\bar f p_C$. Projecting \eqref{eq:ratioerror}
+back to that step and using the last bound proves the second
+assertion of \eqref{eq:mass}, including on $p_C=0$.
+\end{proof}

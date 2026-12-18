@@ -1,0 +1,290 @@
+\section{Prescribing a local reward and forcing a meeting}
+\label{sec:rewards}
+
+We will need a local event on which a path can gain a prescribed
+amount and two paths collecting almost this amount must use a
+common mark. Forcing an unusually high crossing of a short slab
+has exponentially small probability. Conditioning on it by the
+reciprocal of that probability would destroy some of our other
+bounds. We choose the end of a high prefix from a deterministic
+time grid so that for those bounds the cost of conditioning is only
+polynomial.
+
+\subsection{A visit at a free time}\label{sub:freetouch}
+
+In a slab of $n$ steps of duration $s\ge s_0$ let $I$ be an interval
+of length at most $J R_s$ in $i-ct$, $J\ge1$. Denote the diameter
+in this coordinate by $D_f$. For small fixed $a>0$ and $z\ge0$,
+\begin{equation}\label{eq:freetouch}
+ \bP\{\exists\pi\text{ touching }I:
+       Z/B_s+aD_f/R_s\ge z\}
+ \le C J n^2 e^{C n-dz}.
+\end{equation}
+All subintervals are allowed, even a single mark. For one step and
+cells $u,v$ of width $R_s$, \eqref{eq:segmentexp} and
+$D_f/R_s\ge|u-v|-1$ give
+\[
+ \bE\exp\left\{\lambda\sup_{\pi:u\to v}
+        (Z/B_s+aD_f/R_s)\right\}\le C e^{-d|u-v|}
+\]
+for small $\lambda,a>0$, reserving half the discount for the change
+of cell. Endpoint times are free in the step. For an endpoint in $I$,
+multiply the factors of any deterministic itinerary by independence,
+sum from the prescribed end towards the free end and pay for at most
+$n^2$ choices of first and last steps. Use exponential Markov and
+subadditivity of the diameter. For an internal visit cut there.
+One of the two portions reaches $z/2$ with an end in $I$. Apply
+the bound twice by a union bound, without requiring independence
+at this random cut.
+
+\subsection{A short slab and the local events}\label{sub:shortevents}
+
+Return to reference duration $S$ and units $B=B_S$, $R=R_S$,
+$U=Z/B$, $x=(i-\bar c t-x_0)/R$, with $D$ the diameter in $x$.
+We allow $\bar c=c$ or $|\bar c-c|S=o(R)$ uniformly. All centers
+of rewards retain $r,v(r)$. In a slab of length $\delta S$ take
+one or two centers $z_i$ with $|z_i|\le A$ and strips
+\[
+ K_j(i)=\{|x-z_i|\le j a_*\},\qquad j=1,2,3,4,\qquad
+ \delta^{\nu_1}\le a_*\le 1/10,\qquad 0<\nu_1<\theta .
+\]
+Require the strips $K_4(i)$ disjoint. We take $\delta$ small and
+then $S$ large depending on $\delta$. Let $k$ be the least positive
+integer with $k B_{\delta S/k}\ge B$, and $s=\delta S/k$. Then
+\begin{equation}\label{eq:rewardscale}
+ d\delta^{-\theta/(1-\theta)}\le k\le C\delta^{-\Theta/(1-\Theta)},
+ \qquad B\le k B_s\le2B,\qquad R_s\asymp R/k^2 .
+\end{equation}
+Indeed the bounds on $k$ follow by \eqref{eq:segmentscale},
+testing the upper bound at its rounded value. All the durations
+are large for $S$ sufficiently large, so monotonicity of $B_t$
+and minimality give the upper bound on $k B_s$. In particular
+$a_* k$ grows at least as a positive power of $1/\delta$.
+
+\begin{proposition}\label{prop:localreward}
+Fix $0<\eta<1$, $L'>0$, levels $h_i$ in a compact subset of
+$(0,\infty)$ and $0<\xi<\theta/8$. There are events $E_i$ reading
+only $K_4(i)$ and an event $G$ on the whole slab such that for
+$E=\bigcap_i E_i$,
+\begin{equation}\label{eq:localreward}
+ \bP(E)\ge e^{-C k},\qquad
+ \bP(G^c\mid E)\le C_p\delta^p\qquad(p\ge1).
+\end{equation}
+On $E\cap G$ call a full-duration path active at $i$ if it touches
+$K_2(i)$ and $D<a_*$. Then it stays in $K_3(i)$.
+\begin{enumerate}
+\item Some active path at each center has $U\ge h_i-\eta$, and
+every path active there has $U\le h_i+2\eta$.
+\item All other paths satisfy, with either endpoint $x$,
+\begin{equation}\label{eq:inactive}
+ U\le\eta(1+|x|)^\xi-L'D .
+\end{equation}
+\item If a meeting is required at a given center, for any fixed
+$\Lambda>0$ and $h_{\min}\ge1$ we may choose its level in
+$[h_{\min}+\Lambda+2,H_*]$, where $H_*<\infty$ depends only on
+these parameters and the price compact. Any two active paths
+there with $U\ge h_i-\Lambda$ use a common physical mark.
+This applies also across two samples sharing the same clocks in
+$K_4(i)$ with the same local test.
+\end{enumerate}
+The choice of level in (iii) is deterministic, independent of the
+tests at other centers. For every event $B_0$ decreasing under
+insertion of marks,
+\begin{equation}\label{eq:conditionalcost}
+ \bP(B_0\mid E)\le C\delta^{-C_1}\bP(B_0).
+\end{equation}
+The same bound holds for arbitrary events of the configuration
+obtained by replacing all $K_2(i)$ with fresh independent ordinary
+clocks, with its ordinary law on the right.
+\end{proposition}
+
+\subsection{Cost of an excess and of an excursion}\label{sub:rewardtails}
+
+For paths on any subinterval touching a specified strip of bounded
+radius in the $x$ coordinate, \eqref{eq:freetouch} gives
+\begin{equation}\label{eq:shorttail}
+ \bP\{\exists\pi\text{ with a visit and }U+a k D\ge z\}
+ \le C k^4 e^{C k-d k z},\qquad z\ge0,
+\end{equation}
+taking $J=O(k^2)$ and reducing $a$. At fixed $\delta$ the error
+of the axis is $o(1)$ in units of $R$. Enlarge the strip by one
+and absorb the error in $C k$ by taking $S$ large. For any fixed
+$h>0$ the probability of a visit with $U\ge h$ is at most
+$e^{-d_h k}$. Indeed use \eqref{eq:freetouch} with
+$k'=\fl{\lambda k}$ steps for small fixed $\lambda$ depending on $h$.
+Then $k' B_{\delta S/k'}/B\le C\lambda^{1-\Theta}$ so the negative
+term dominates the linear term in $k'$.
+
+For fixed $d_0,C_*>0$ we also obtain
+\begin{equation}\label{eq:shortexcursion}
+ \bP\{\exists\pi\text{ with a visit, }D\ge d_0 a_*,
+                     \ U\ge-C_*(1+D)\}
+ \le e^{-d' a_* k^2}.
+\end{equation}
+Indeed $akD-C_*(1+D)\ge d'' a_* k$ for small $\delta$.
+This estimate absorbs every factor $e^{C k}$ for fixed $C$.
+
+\subsection{Selection of a level}\label{sub:rewardlevel}
+
+Take $M=\cl{\delta^{-P}}$ with $P$ fixed so large that
+$(1+P)\theta>2\Theta/(1-\Theta)$. At a single center let $V_j(K)$
+be the maximum of $U$ over paths with both sites free contained in
+$K$, from the beginning of the slab up to time $j\delta S/M$ in
+local time. Put
+\[
+ p(h)=\bP\{\max_{1\le j\le M}V_j(K_1)\ge h\},\qquad
+ q_4(h)=\bP\{\max_{1\le j\le M}V_j(K_4)\ge h\}.
+\]
+For $h\ge h_0>0$ in any given compact interval and
+$\chi_0=1/(1-\Theta)$,
+\begin{equation}\label{eq:rewardlevel}
+ e^{-C(1+h)^{\chi_0} k}\le p(h)\le q_4(h)\le e^{-d_{h_0} k},
+ \qquad q_4(h)\le C_0 p(h).
+\end{equation}
+The constant $C$ is independent of the upper endpoint of the
+compact, allowing that endpoint to be fixed before taking $\delta$
+small and then $S$ large.
+
+For the lower bound use $j=M$. Divide into
+$k'=\cl{C_2(1+h)^{\chi_0}k}$ intervals using the rounded central
+sites at the cuts. Deviations from speed $c$ in displacement in
+each step are at most $2R_{\delta S/k'}$ for $S$ large. On each
+step require $Z\ge B_{\delta S/k'}$ by \eqref{eq:repeat}. By
+\eqref{eq:segmentscale} the total is at least
+$d(k'/k)^{1-\Theta}B\ge h B$ for large $C_2$. The probability
+is at least $e^{-C_3 k'}$ by independence. Remove excursions outside
+$K_1$ by \eqref{eq:shortexcursion}. The upper bound follows from
+the positive visit bound. To compare with $p(h)$ remove again
+excursions of diameter at least $a_*/4$, negligible compared to
+$p(h)$. For the others, cover the initial face of $K_4$ by a bounded
+number of intervals of length at most $a_*/2$. Translate each by
+a predetermined integer number of sites so that its center lies
+within $1/R$ of the center of $K_1$. The whole path then fits in
+$K_1$, simultaneously allowing all $M$ cuts with no extra factor.
+This proves \eqref{eq:rewardlevel}.
+
+When a meeting is required, take $l=\Lambda+2$ and the levels
+$h_j=h_{\min}+jl$, $1\le j\le J$ for large fixed $J$. For some
+level $h$ on this list and fixed $d>0$ small,
+\begin{equation}\label{eq:doublecost}
+ q_4(h-l)^2\le e^{-d k}p(h).
+\end{equation}
+Otherwise $X_j=-\log p(h_j)$, including $j=0$, would satisfy
+$X_j>2X_{j-1}-d k-2\log C_0$. By \eqref{eq:rewardlevel} with $d$
+small and $k$ large this gives $X_J\ge d_{h_{\min}}2^{J-1} k$,
+contradicting $X_J\le C(1+h_{\min}+Jl)^{\chi_0}k$ for large $J$.
+Choose such a $J$ before taking $\delta$ small. Use the first valid
+level, with $H_*=h_{\min}+Jl$ fixed in advance.
+
+\subsection{A deterministic time chosen by probabilities}
+\label{sub:rewardtime}
+
+Fix the assigned $h$ at one center. Except with probability $o(p(h))$,
+in every grid step all paths contained in $K_4$ have $U\le\eta$.
+Indeed apply \eqref{eq:segmentexp} at duration $\delta S/M$,
+covering $K_4$ by $O(1+(M/\delta)^{2\Theta})$ cells. The cost is
+\[
+ C M(1+(M/\delta)^{2\Theta})
+      \exp\{-d\eta(M/\delta)^\theta\}=o(p(h))
+\]
+by \eqref{eq:rewardscale}, \eqref{eq:rewardlevel} and the choice
+of $P$. In particular $V_j(K_4)\le V_{j-1}(K_4)+\eta$ with
+$V_0(K_4)=0$ by restriction to the prefix.
+
+On the event defining $p(h)$ consider the first grid index $j$
+with $V_j(K_4)\ge h$. Then $V_j(K_4)\le h+\eta$ outside the previous
+error. At further cost $o(p(h))$ we can require a witness for level
+$h$ at this index within $K_2$ of diameter less than $a_*/4$.
+Indeed remove all witnesses of greater or equal diameter by
+\eqref{eq:shortexcursion}. A remaining witness not contained in
+$K_2$ avoids $K_1$ entirely. The existence of such a witness at
+\emph{any} index uses only clocks outside $K_1$ and has probability
+at most $e^{-d_h k}$ by \eqref{eq:rewardlevel}. Its intersection
+with the event defining $p(h)$ has the product bound by independence.
+
+If a meeting was required, exclude also two paths from the beginning
+to a grid cut, contained in $K_4$, of normalized reward at least
+$h-l$ with disjoint sets of marks. This costs at most $q_4(h-l)^2$
+by Lemma~\ref{lem:bk}, even allowing a separate index for each
+witness. Use \eqref{eq:doublecost}.
+
+It follows that some \emph{deterministic} $j_*$ has probability
+at least $p(h)/(2M)$ of the following conditions on its prefix.
+\begin{enumerate}
+\item A path on the full prefix in $K_2$ has $U\ge h$ and
+$D<a_*/4$.
+\item $V_{j_*}(K_4)\le h+\eta$.
+\item In the meeting case any two paths on the full prefix in
+$K_4$ of $U\ge h-l$ use a common mark.
+\end{enumerate}
+Take the first index with this probability. We retain only the
+listed prefix conditions. The event defining $p(h)$ and the
+subsequent grid observations are no longer imposed.
+
+On the remaining interval require a connection from every site of
+$K_2$ at the cut to the final time with $U\ge-\eta$, $D<a_*/4$,
+contained in $K_3$. This has probability at least $1/2$ independently
+of the prefix. Indeed on a duration $\delta S$,
+\eqref{eq:segment} in its own units gives for all subsegments, at
+either endpoint, and for the available connections with $-U$,
+\begin{equation}\label{eq:shortordinary}
+ U\le C V\delta^{\theta(1-2\xi)}(1+|x|)^\xi
+                     -a_0\delta^{-\theta} D ,
+ \qquad \|V\|_p\le C_p .
+\end{equation}
+Use $B_{\delta S}/B\le C\delta^\theta$,
+$R/R_{\delta S}=(B/B_{\delta S})^2$, absorbing the axis error
+for each fixed $\delta$ and large $S$. Both signs bound the diameter
+of the connection by $C_A V\delta^{\theta(2-2\xi)}$ on the specified
+compact. Complete the remaining interval to a fresh slab of length
+$\delta S$ to apply this bound. Since $a_*\ge\delta^{\nu_1}$ the
+connections exist except with probability $C_p\delta^p$ for all
+$p$. For empty remainder use zero duration.
+
+Let $E_i$ be the intersection of the prefix and connection conditions
+at this center. Restoring center indices on $h$ but suppressing them
+on $p$, we have
+\begin{equation}\label{eq:coverevent}
+ \bP(E_i)\ge p(h_i)/(4M),\qquad
+ E_i\subseteq A_i=\{\max_j V_j(K_2(i))\ge h_i\},\qquad
+ \bP(A_i)\le C_0 p(h_i).
+\end{equation}
+The $E_i$ are independent and this proves the probability lower
+bound in \eqref{eq:localreward}. The events $A_i$ are increasing
+and use only the inner strips $K_2(i)$. By association, for every
+decreasing $B_0$,
+\[
+ \bP(B_0\cap E)\le\bP(B_0)\prod_i\bP(A_i).
+\]
+For events of the configuration with the inner strips resampled
+use independence of the $A_i$ from that configuration. Divide by
+$\bP(E)$ to obtain \eqref{eq:conditionalcost}, with factor $C M^2$.
+
+\subsection{Classifying the paths}\label{sub:classified}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:localreward}]
+In each $K_4(i)$ require that all contained paths from $j_*$ to the
+end have $U\le\eta$. Ordinary failure costs $C_p\delta^p$ by
+\eqref{eq:shortordinary}. It is independent of other centers' tests
+and of the prefix at its own center, so conditioning on $E$ costs
+at most a factor two from the connections. Concatenating the high
+prefix with its connection gives an active path of diameter less
+than $a_*/2$ and $U\ge h_i-\eta$. For every active path the prefix
+and remainder bounds give $U\le h_i+2\eta$. If also $U\ge h_i-\Lambda$
+its prefix has reward at least $h_i-l$ in normalized units. Thus
+the common mark follows from the prefix test, including in two
+samples sharing this strip.
+
+For an inactive path touching some $K_2(i)$ we have $D\ge a_*$.
+A violation of \eqref{eq:inactive} costs at most $e^{-d a_* k^2}$
+by \eqref{eq:shortexcursion} before conditioning, which absorbs the
+factor $e^{C k}$ for conditioning. Other inactive paths retain their
+rewards after resampling all inner strips. The existence of such a violating
+path implies a violation in every refilling, since none of its
+marks are removed and all additional marks can be ignored. In
+the ordinary law of the refilled configuration
+\eqref{eq:shortordinary} implies \eqref{eq:inactive} except with
+probability $C_p\delta^p$, increasing the order to pay for
+\eqref{eq:conditionalcost}. The conjunction of the remainder
+bounds and \eqref{eq:inactive} gives the desired $G$.
+\end{proof}

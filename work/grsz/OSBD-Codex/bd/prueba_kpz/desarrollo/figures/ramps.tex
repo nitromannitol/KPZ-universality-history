@@ -1,0 +1,22 @@
+\begin{tikzpicture}[bd,x=1cm,y=1cm]
+ \foreach \x/\txt in {1/{x_1-1},4/{x_3-1},5/{x_1},6.4/{x_2},8/{x_3},12/{x_3+1}}{
+  \node[note,above] at (\x,3.65){$\txt$};
+  \draw[guide] (\x,3.64)--(\x,.02);
+ }
+ \foreach \x/\row/\y/\plus in {5/1/2.76/{W},6.4/2/1.56/{2W},8/3/.36/{3W}}{
+  \draw[draw=sea,fill=sea!10,line width=.45pt] (\x-4,\y-.36) rectangle (\x,\y+.36);
+  \draw[draw=ochre,fill=ochre!9,line width=.45pt] (\x,\y-.36) rectangle (12,\y+.36);
+  \draw[frame] (.25,\y)--(\x-4,\y) (12,\y)--(12.66,\y);
+  \node[left] at (.15,\y){$\phi_{\row}'$};
+  \node[note,text=sea] at (\x-2,\y+.07){$+\plus$};
+  \node[note,text=ochre] at (10.99,\y+.07){$-2W$};
+ }
+ \draw[selected,bdar] (.1,.18)--(4.6,.18)--(4.6,1.38)--(5.52,1.38)--(5.52,2.58)--(9.63,2.58);
+ \foreach \x/\y/\txt in {4.6/.18/3,5.52/1.38/2,9.63/2.58/1}{
+ \node[endpoint] at (\x,\y){};
+ \node[note,below] at (\x,\y-.18){$p_{\txt}$};}
+ \draw[sea,decorate,decoration={brace,mirror,amplitude=4pt}] (4,-.67)--(5.52,-.67);
+ \node[note,below,text=sea] at (4.76,-.78){positive length};
+ \draw[ochre,decorate,decoration={brace,mirror,amplitude=4pt}] (8,-.67)--(9.63,-.67);
+ \node[note,below,text=ochre] at (8.82,-.78){past $x_3$};
+\end{tikzpicture}

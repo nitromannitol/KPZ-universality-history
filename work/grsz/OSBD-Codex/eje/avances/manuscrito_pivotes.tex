@@ -1,0 +1,971 @@
+% Fuente generada con tomos_eje.py pivotes a partir de la versión editada de los capítulos.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands,es-noquoting]{babel}
+\usepackage[top=24mm,bottom=24mm,left=24mm,right=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,mathtools}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage{array,tabularx,booktabs,fancyhdr,needspace,xcolor}
+\definecolor{tinta}{HTML}{172F40}
+\definecolor{enlace}{HTML}{165767}
+\definecolor{verde}{HTML}{006752}
+\definecolor{gris}{HTML}{4A5E67}
+\definecolor{linea}{HTML}{B7C9CF}
+\usepackage[unicode,bookmarksopen=true,bookmarksopenlevel=1,colorlinks=true,
+    linkcolor=enlace,urlcolor=verde,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Ventanas con cambios en la forma de OSBD},
+ pdfsubject={Tres correcciones explícitas y un error de orden veintitrés décimos},
+ pdfkeywords={OSBD, KPZ, Tracy-Widom, directed landscape}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\textoenc}{Introducción}
+\newcommand{\partetexto}{}
+\fancyhead[L]{\sffamily\small\color{gris}\hyperlink{intro0}{OSBD\enspace\textperiodcentered\enspace Cerca del eje}}
+\fancyhead[R]{\sffamily\small\color{gris}\textoenc}
+\fancyfoot[R]{\sffamily\small\color{tinta}\thepage}
+\fancyfoot[L]{\sffamily\footnotesize\color{gris}\hyperlink{intro2}{Modelo}\enspace\textperiodcentered\enspace\hyperlink{intro0}{Índice}\enspace\textperiodcentered\enspace\hyperlink{intro8}{Bibliografía}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt plus 1.1pt minus 1pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\widowpenalty=5000
+\clubpenalty=5000
+\displaywidowpenalty=2500
+\raggedbottom
+\newcommand{\portada}[3]{%
+ \thispagestyle{empty}
+ \pdfbookmark[0]{#1}{inicio}
+ \vspace*{5mm}
+ {\sffamily\color{verde}\small\bfseries\MakeUppercase{#3}\par}
+ \vspace{4mm}{\color{verde}\rule{\linewidth}{1.2pt}\par}\vspace{7mm}
+ {\sffamily\bfseries\fontsize{24}{29}\selectfont\color{tinta}\raggedright #1\par}
+ \vspace{3mm}
+ {\sffamily\fontsize{16}{21}\selectfont\color{enlace}\raggedright #2\par}
+ \vspace{10mm}
+}
+\newcommand{\hojaruta}{%
+ \vfill\par{\color{linea}\rule{\linewidth}{.5pt}\par}
+ {\sffamily\small
+ \hyperlink{intro2}{Modelo}\hfill
+ \hyperlink{intro3}{Alcances}\hfill
+ \hyperlink{intro4}{Retiradas}\hfill
+ \hyperlink{intro5}{Ventanas}\hfill
+ \hyperlink{intro6}{Balance}\hfill
+ \hyperlink{intro0}{Índice de capítulos}\par}
+ \vspace*{4mm}
+}
+\newcommand{\apartado}[2]{%
+ \ifnum#1=4 \hojaruta\fi
+ \ifcase#1 \clearpage\or\relax\or\vspace{5mm}\or\vspace{5mm}\or\clearpage\or\vspace{5mm}\or\vspace{5mm}\or\vspace{5mm}\or\clearpage\else\clearpage\fi
+ \hypertarget{intro#1}{}\pdfbookmark[0]{#2}{apartado#1}%
+ \ifnum#1=3 \renewcommand{\textoenc}{Resultados y alcance}\else\renewcommand{\textoenc}{#2}\fi
+ {\sffamily\bfseries\LARGE\color{tinta}\raggedright #2\par}\nobreak\medskip
+}
+\newcommand{\grupo}[2]{%
+ \par\vspace{1.6mm}{\bfseries\sffamily\color{verde} #1.\enspace #2\par}\nobreak
+}
+\newcommand{\entrada}[2]{%
+ \par\begingroup\setlength{\parskip}{.65pt}%
+ \noindent\hyperlink{cap#1}{\makebox[2em][l]{\textsf{\textbf{#1}}}#2\dotfill\;\pageref*{num#1}}\par\endgroup
+}
+\newcommand{\inicioparte}[2]{%
+ \clearpage\pdfbookmark[0]{#1. #2}{parte#1}
+ \renewcommand{\partetexto}{#1\enspace\textperiodcentered\enspace #2}
+}
+\newcommand{\capitulo}[2]{%
+ \clearpage\hypertarget{cap#1}{}\label{num#1}\pdfbookmark[1]{#1. #2}{capitulo#1}
+ \renewcommand{\textoenc}{\partetexto}
+ {\sffamily\bfseries\small\color{verde}CAPÍTULO #1\par}\nobreak
+ {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{tinta}\raggedright #2\par}
+ \nobreak\vspace{2.8mm}
+}
+\newcommand{\seccion}[1]{%
+ \par\Needspace{4.5\baselineskip}\vspace{2.7mm}
+ {\sffamily\bfseries\large\color{tinta}\raggedright #1\par}\nobreak
+}
+\newcommand{\subseccion}[1]{%
+ \par\Needspace{3.6\baselineskip}\vspace{1mm}
+ {\sffamily\bfseries\color{enlace}\raggedright #1\par}\nobreak
+}
+\newcommand{\ficha}[2]{%
+ \par\Needspace{4\baselineskip}\begingroup\hangindent=6.7em\hangafter=1
+ \hypertarget{bib#1}{\makebox[6.7em][l]{\sffamily\bfseries\color{enlace}[#1]}}#2\par\endgroup
+}
+\newcommand{\vineta}{\par\noindent\hangindent=1.4em\hangafter=1\makebox[1.4em][l]{\color{verde}\textbullet}}
+\newcommand{\numeral}[1]{\par\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\sffamily\bfseries\color{verde}#1.}}
+\begin{document}
+\unaccentedoperators
+
+\portada{Ventanas con cambios en la forma de OSBD}{Tres correcciones explícitas y un error de orden veintitrés décimos}{Manuscrito de investigación · Tomo XXI · 15 de diciembre de 2026}
+
+\apartado{1}{Resumen}
+
+Para la forma física por columna $g$ de \hyperlink{bibVol}{[56]}, el centro $g_3$ con las tres correcciones de \hyperlink{bibForma}{[161]} y el grupo $T$ de \hyperlink{bibExpansion}{[265]} se prueba
+\begin{equation*}
+|g(\ell)-g_3(\ell)|+|T(\ell,U)|
+                   \le C_\epsilon\ell^{-23/10+\epsilon}
+\end{equation*}
+
+para cada $\epsilon>0$. El intervalo $U$ es determinista con las condiciones de \hyperlink{bibExpansion}{[265]}. Para $0<a<21/26$ fijo las tres constantes bastan en la altura si $k=t^{a+o(1)}$ y en el campo si $K=T^{a+o(1)}$. Se controla por separado el reemplazo de la pendiente. En perfiles y visitas el límite es el paisaje. En tiempos físicos se refleja el espacio y se usan los índices efectivos en los dos centros.
+
+\apartado{2}{Modelo y convenciones}
+
+En cada fila un reloj independiente de Poisson de tasa uno aplica $h_i\gets1+\max(h_i,h_{i-1})$. La forma se evalúa con $\ell=t/k$. En las pruebas se compara el valor libre con el de un camino que debe visitar un conjunto de filas. De la suma de costos de dos conjuntos se resta su interacción para recuperar el costo de la unión. La pérdida positiva se resta del valor libre. Así
+\begin{equation*}
+g_3(\ell)=\ell+2\sqrt\ell-\kappa/\ell
+                 +b_P/\ell^{3/2}-c_{\rm fis}/\ell^2 ,
+        \qquad c_{\rm fis}=c_{\rm ind}-J_*>0 .
+\end{equation*}
+
+\apartado{3}{Alcances}
+
+El exponente $21/26$ es suficiente. El comportamiento en la igualdad y el coeficiente completo de orden cinco medios siguen abiertos. Para la pareja vecina bastan \hyperlink{bibForma}{[160]} y \hyperlink{bibExpansion}{[265]}. La corrección más fina de \hyperlink{bibPareja}{[303]} queda dentro del error. Para la altura entre semilla y plano y los campos con centro exacto se dispone de la conclusión sin restricción de grado del tomo XIII con la identificación del tomo XX.
+
+\apartado{4}{Retiradas}
+
+\hyperlink{cap379}{[379]} conserva el efecto de retirar las últimas filas de un intervalo a la izquierda de la frontera cuando se pasa de una malla a otra. El error de discretización lleva la amplitud del grupo retirado y el precio de la duración se calcula con ambas mallas. En \hyperlink{cap380}{[380]} se cierra así un primer balance de orden $41/18$.
+
+\apartado{5}{Ventanas}
+
+\hyperlink{cap389}{[389]} cuenta las ventanas en las que cambia una elección al añadir requisitos. En la suma simple se paga la variación por ventana. Se acota el módulo de la media bajo la ley ordinaria, con geometría determinista y selectores aleatorios. \hyperlink{cap390}{[390]} mantiene la condición exterior de soporte en las estimaciones de retorno a cada radio. \hyperlink{cap391}{[391]} reduce el costo de la duración para las sumas de primer orden de ambas mallas.
+
+\apartado{6}{Balance}
+
+\hyperlink{cap392}{[392]} separa cuatro contribuciones en cada división del árbol de filas. Una de ellas es la esquina próxima al corte. En las otras tres se elige el ancho de la separación según la altura. La tabla del \S 4, que puede verificarse con el programa de cálculo racional de \hyperlink{cap392}{[392]}, lleva los costos al mismo denominador. El \S 5 traslada el resultado a los centros en filas y en tiempos físicos.
+
+\apartado{7}{Dependencias}
+
+Se usan los costos de visitas y la inversión del tomo II, los grupos de los tomos VII y XI, y las mejoras de los tomos XV, XVI y XIX. Las cotas de pendientes son las de \hyperlink{bibForma}{[115]}. El umbral del campo con el centro truncado se obtiene desde el acoplamiento de grado fijo de \hyperlink{bibVol}{[87]} con las convenciones de \hyperlink{bibEmpalme}{[326]} y \hyperlink{bibGrupos}{[375]}. Los capítulos se numeran por su nota original. Los números que faltan entre las dos primeras partes se encuentran en el tomo XX.
+
+\apartado{8}{Bibliografía}
+
+\begingroup\small \ficha{Vol}{\emph{Deposición balística unilateral cerca del eje. Fluctuaciones Tracy–Widom GUE y convergencia localmente uniforme al directed landscape}. Tomo I de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Forma}{\emph{La forma física de OSBD cerca del eje. Costo de las visitas, pendiente y tres correcciones al centro}. Tomo II de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Obs}{\emph{OSBD en un mismo ambiente cerca del eje. Direcciones, acoplamiento y leyes empíricas de las alturas y los campos}. Tomo III de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Curvas}{\emph{Trayectorias de OSBD cerca del eje. Acción, confluencia y saltos de las geodésicas del directed landscape}. Tomo IV de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Equil}{\emph{Equilibrio y discrepancias de OSBD cerca del eje. Del horizonte estacionario a las brechas entre sitios y entre eventos}. Tomo V de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Muestreo}{\emph{Dos leyes de muestreo en OSBD y el modelo libre. Acoplamientos por unidad de masa y observación desde un sitio ocupado}. Tomo VI de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Expansion}{\emph{Expansiones de la forma física de OSBD. Grupos de visitas, intervalos certificados y el logaritmo del costo individual}. Tomo VII de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Unif}{\emph{Perfiles y contactos de OSBD cerca del eje. Comparación sin restricción de grado y estimaciones de equilibrio a edades crecientes}. Tomo VIII de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Corr}{\emph{Corrientes y perfiles de OSBD cerca del eje. Contacto a todas las edades y movimiento browniano sin restricción de grado}. Tomo IX de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Escala}{\emph{Paisaje de OSBD y curvatura local. Semilla y perfiles en un régimen superpolinómico}. Tomo X de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Pareja}{\emph{El logaritmo de dos visitas vecinas. Cálculo de la forma de OSBD cerca del eje}. Tomo XI de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Ramas}{\emph{Ramas y contactos cerca del eje. Caminos y transporte en el equilibrio de OSBD}. Tomo XII de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Empalme}{\emph{OSBD hasta el eje. Tracy–Widom GUE y directed landscape con centro exacto}. Tomo XIII de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Calculo}{\emph{Escalas y cálculo de los centros. Potencias, intervalos de confianza y estimación por tres semillas}. Tomo XIV de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Cancelacion}{\emph{Cancelación y anticoncentración en la forma física. Inversión de perfiles, dos premios exteriores y el resto de tres correcciones}. Tomo XV de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Orden}{\emph{El soporte de las omisiones en la forma de OSBD. Listas ordenadas, duración y precisión del centro de tres correcciones}. Tomo XVI de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Potencia}{\emph{Tasas del equilibrio cerca del eje. Contactos, transporte de alturas y aproximación browniana del perfil}. Tomo XVII de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Frontera}{\emph{Semilla y frontera temporal de OSBD. Límite desde el interior hasta el eje y precisión de las escalas físicas}. Tomo XVIII de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Grupos}{\emph{Grupos de visitas y forma física. El resto del centro de tres correcciones en OSBD cerca del eje}. Tomo XIX de la investigación cerca del eje, diciembre de 2026.}
+
+\ficha{Barreras}{\emph{Barreras y cortes en el paisaje de OSBD. Identificación conjunta y tasa uniforme desde el interior hasta el eje}. Tomo XX de la investigación cerca del eje, diciembre de 2026.}\endgroup
+
+\apartado{0}{Índice de la demostración}
+
+\begingroup\small
+
+\grupo{I}{Retiradas con dos mallas}
+
+\entrada{379}{Retirada con cargo directo y doble malla}
+
+\entrada{380}{Tres correcciones hasta orden 41 sobre 18}
+
+\grupo{II}{Ventanas, retornos y duración}
+
+\entrada{389}{Número de ventanas con cambio y precio integrado del pivote}
+
+\entrada{390}{Conservar el soporte en todas las ventanas aceptadas}
+
+\entrada{391}{Precio de la duración en las dos sumas parciales}
+
+\grupo{III}{Balance y centros físicos}
+
+\entrada{392}{Tres correcciones hasta orden 23 sobre 10}
+
+\endgroup
+
+\inicioparte{I}{Retiradas con dos mallas}
+
+\capitulo{379}{Retirada con cargo directo y doble malla}
+
+En las restas de interacciones conservamos el ahorro de amplitud del tomo XIX en los nodos malos y el ahorro de soporte en la suma simple. A la vez quedan disponibles los dos pasos de la malla para el término de duración. Esto permite ensanchar el paso de la primera malla tanto al retirar grupos cortos como en un intervalo de alturas mayores.
+
+\seccion{1. Enunciado}
+
+Tomamos la raíz ordinaria y determinista de \hyperlink{bibGrupos}{[367, \S 1]}, $M=\lceil\ell^{120}\rceil$ filas de Poisson independientes de tasa uno, duración $M\lambda$, $\lambda\asymp\ell$. En la notación de esa sección sean $A^+=A$, $A^-$ obtenido quitando las últimas $R$ filas de $A$, y $J$ a la derecha, todos intervalos deterministas de longitudes entre $H/4$ y $H$. Usamos la misma frontera $f$ en los dos problemas, con al menos $m$ filas libres a cada lado, distancias a los extremos lejanos acotadas por $C_0 H$ y márgenes de proporción fija en la raíz. Ahora
+\begin{equation*}
+\ell<H\le\ell^{17/10},\qquad
+      \ell^{18/25}\le R\le H,\qquad
+       \ell^{3/5}\le m\le\min(H/4,\ell^{6/5}).
+\end{equation*}
+
+Se mantiene la convención de \hyperlink{bibForma}{[117]} en inviabilidad. Para $0<\xi<1/100$ y una constante $C$ suficientemente grande ponemos
+\begin{equation*}
+\begin{gathered}
+  q_h=h/\ell,\qquad s_h=\sqrt\ell\,h^{1/3},\qquad
+  b=\lceil\ell^\xi(1+\sqrt{q_H})\rceil,\quad B=b+\lceil C(1+q_H)\rceil,\\
+  b_0=\lceil\ell^\xi(1+\sqrt{q_R})\rceil,\quad
+     \theta=b_0/b,\qquad P_R=\min(1,q_H(R/H)^{1/3}).
+ \end{gathered}
+\end{equation*}
+
+Para algún $\eta>0$ los pasos $d,e$ cumplen
+\begin{equation*}
+\ell^\eta\max(\sqrt\ell,B)\le\min(d,e)\le\max(d,e)
+                  \le s_m\ell^{-\eta},\qquad T_d=b s_H/d^2\le1 .
+\end{equation*}
+
+Sea $\mathcal W$ el precio de \hyperlink{bibGrupos}{[368, \S 1]} con $Q_H=1$, que incluye la duración a primer orden con los dos pasos y los órdenes siguientes con $d$. Para $n\ge2$ entero fijo y todo $\epsilon>0$ se tiene
+\begin{equation*}
+\boxed{\begin{aligned}
+ &|\mathbb E\{\delta(A^+,J)-\delta(A^-,J)\}|\\
+ &\quad\le C_{\epsilon,n}\ell^\epsilon\bigg[
+    q_H\theta T_d (d/s_m)(P_R H^{-2/3}+1/s_H)\\
+ &\qquad\quad+q_H T_d^2(H^{-2/3}+1/s_H)\\
+ &\qquad\quad+\theta\frac{b^2}{s_m}
+              \{(d/s_m)^4+b/d+T_d^n\}+\mathcal W\bigg].
+ \end{aligned}}                                                     \tag{1}
+\end{equation*}
+
+Los pasos y parámetros son deterministas. Se fijan $\xi,\eta$ y los márgenes, de los que también pueden depender las constantes. La cota es uniforme en $H,R,m,d,e$ en esas condiciones. La novedad frente a \hyperlink{bibGrupos}{[368, (1)]} es el factor $\theta$ en la última línea y el alcance hasta $R>\ell$ con los desplazamientos de \hyperlink{bibForma}{[126]}.
+
+\seccion{2. Amplitud en todo el corredor}
+
+Para $A^-$ y $J$ usamos los cargos enteros de \hyperlink{bibForma}{[126, \S 4]} redondeando su longitud por $v_2(\lambda)$. Para $A^+$ usamos el cargo de $A^-$ si $R\le\ell$ y el de su propia longitud en otro caso. Denotamos por $a^\pm$ los dos primeros cargos correspondientes a la izquierda. El costo adicional de igualar cargos donde se hace es $O(1)$ pues $v_2(\lambda)=O(\ell^{-1})$. Por \hyperlink{bibForma}{[138, \S 1]} con $\zeta=1/4$ valen las condiciones de \hyperlink{bibForma}{[126]} y \hyperlink{bibCancelacion}{[336]} en ambas orientaciones con pérdida auxiliar menor que $\xi$. Empleamos los desplazamientos \textbf{originales}
+\begin{equation*}
+g^\pm(z)=[C_f(z)-C^\pm(z)-a^\pm]_b
+\end{equation*}
+
+con la proyección de \hyperlink{bibForma}{[126, \S 2]}. Afirmamos que salvo fallo de potencia arbitraria
+\begin{equation*}
+|g^+(z)-g^-(z)|\le b_0
+         \quad\text{en todo el corredor ampliado de [126, §2]}.    \tag{2}
+\end{equation*}
+
+Sea $z$ uno de esos extremos, con cualquiera de los lados. El prefijo de $f$ filas y duración $z$ tiene pendiente $\lambda_z$ con $|\lambda_z-\lambda|/\ell\le K M^{-1/3}$, con $K$ polilogarítmico. Su óptimo con cualquiera de los dos requisitos tiene déficit frente al libre a lo sumo $C'\ell^{7/10}$ por \hyperlink{bibForma}{[138, (1)]} con pérdida pequeña. En ambos óptimos consideramos la caja de las $R$ filas de la punta entre sus propios cortes. Por \hyperlink{bibForma}{[08, (2)]} su pendiente $\mu$ cumple
+\begin{equation*}
+\frac{|\mu-\lambda|}{\ell}
+       \le K(M^{-1/3}+R^{-1/3})+
+                   C''\sqrt{\ell^{7/10}/(\sqrt\ell R)} .
+\end{equation*}
+
+Aquí basta el presupuesto original porque $R\ge\ell^{18/25}$, de modo que también el último término tiende a cero. Los óptimos y las cajas pueden ser elegidos con los relojes. Se usan simultáneamente \hyperlink{bibForma}{[08]} y \hyperlink{bibForma}{[138]} en la ventana de grado fijo con un compacto de pendientes algo mayor.
+
+Imponer las $R$ visitas entre los cortes del óptimo de $-$ acota por arriba el incremento de costo. Liberarlas entre los cortes del de $+$ lo acota por abajo. En los dos casos se usa el costo de todas las visitas en la caja local. Esto se debe a la optimalidad entre los propios cortes y a que el resto de las exigencias es idéntico. Cada uno de los dos costos es, para $0<\alpha<\xi/2$,
+\begin{equation*}
+Rv_2(\lambda)+O(C_\alpha K\ell^\alpha(1+\sqrt{q_R})).
+\end{equation*}
+
+En efecto \hyperlink{bibForma}{[138, (1)]} se aplica a $\mu$ y el módulo del centro cuesta $O(q_R|\mu-\lambda|/\ell)$ por \hyperlink{bibForma}{[138, \S 1]}. Para ese término usamos $q_R R^{-1/3}\le\sqrt{q_R}$, $R\le M$ y
+\begin{equation*}
+q_R\sqrt{\ell^{7/10}/(\sqrt\ell R)}
+                          =\sqrt{q_R}\,\ell^{-2/5}.
+\end{equation*}
+
+La diferencia de cargos es $Rv_2(\lambda)+O(1)$. Por la contracción de la proyección obtenemos (2), sin exigir que $C_f(z)$ forme parte de un máximo de la raíz.
+
+\seccion{3. Precios que llevan la razón de amplitudes}
+
+Se eligen los mismos nodos, particiones, corredores, indicadores $\beta_j$ y selectores de \hyperlink{bibGrupos}{[368, \S 2]} en las dos expansiones, con las pérdidas y los órdenes de excepción que allí se permiten. En particular $p_0=\max J-f+m\asymp H$ para las sumas con el residuo. Estas elecciones entran en \hyperlink{bibForma}{[152, \S\S 1–2]}, con $H\le\ell^{2-1/4}$ y $m^3/H\ge\ell^{1/10}$. En los extremos auxiliares de la malla se ponen ambos desplazamientos en cero. Sean $W_j^\pm$ los pesos de \hyperlink{bibForma}{[125, (3)]}. Para la estimación de sus diferencias en momentos introducimos únicamente como regla auxiliar
+\begin{equation*}
+g^\sharp=g^-+[g^+-g^-]_{b_0}.
+\end{equation*}
+
+Es entera, de módulo $\le b$ al quedar entre ambos desplazamientos y común en las fibras buenas de \hyperlink{bibForma}{[125, \S 3]}. Es una función de los déficits a tope $B$ de las dos familias de requisitos por \hyperlink{bibForma}{[126, \S 2]}. Por tanto \hyperlink{bibGrupos}{[373, (5)]} se aplica a la diferencia de los pesos de $g^\sharp$ y $g^-$, usando esta vez el tope de déficit $B\le d\ell^{-\eta}$ en la ley de las fibras. En detalle, en el soporte del peso el reparto binomial está a distancia $\le3Qd$ del centro y la diferencia de cocientes y de los factores $\psi$ cuesta $K b_0/d$. Un índice simple en la expansión de paridad tiene media de potencia arbitrariamente pequeña condicionando en el exterior del tubo, y los otros productos se acotan por ese nuevo tope como en \hyperlink{bibForma}{[125, \S 3]}. En particular para todo intervalo de índices con los filtros deterministas de \hyperlink{bibForma}{[156, \S 2]} se dispone del análogo de \hyperlink{bibGrupos}{[373, (5)]}.
+
+Por (2) son los propios pesos los que cumplen simultáneamente los topes de las sumas resultantes salvo fallo arbitrario. No se condiciona en (2) al calcular momentos. Por \hyperlink{bibGrupos}{[373, (6)]} se tienen las cotas $C_\alpha\ell^\alpha T_d^j$ y $C_\alpha\ell^\alpha\theta T_d^j$ para la suma seleccionada de orden $j$ y para la diferencia seleccionada, respectivamente. Allí sólo se interpolan los polinomios en los pesos en un número fijo de parámetros después de controlar sumas simples y de cuadrados. La regla auxiliar no participa en las identidades de medias.
+
+El mismo acoplamiento de modificaciones de los nodos por listas anidadas de \hyperlink{bibGrupos}{[373, \S 4]} da \hyperlink{bibGrupos}{[373, (7)]} sobre (2). En efecto se usan los desplazamientos de ambos signos en los nodos del mismo segmento y la diferencia en un intervalo está entre las de sus puntas. Para la lectura de $C_f-g^\pm$ se tiene también diferencia $\le b_0$ pues sólo se usan cortes relevantes de ese corredor, por \hyperlink{bibForma}{[126, (4)]}. Las detecciones de \hyperlink{bibForma}{[126, \S 2]} llevan los mismos eventos $\mathcal E,\mathcal Z$ para ambos signos, a precio
+\begin{equation*}
+\Pr(\mathcal E)\le K b/s_m,\qquad
+       \Pr(\mathcal E\cap\mathcal Z)
+                        \le K(b/s_m)(d/s_m)^4
+\end{equation*}
+
+por \hyperlink{bibForma}{[130, \S 6]}. Cada problema usa su propio $g^\pm$ en la aproximación de la lectura por todos los nodos modificados. Al restar los errores de esa aproximación, que requieren $\mathcal E\cap\mathcal Z$, la amplitud se reduce a $2b_0$ por (2) y por el acoplamiento.
+
+Estamos así en la resta de \hyperlink{bibGrupos}{[373, \S 5]}. Se aplica \hyperlink{bibForma}{[156, (3)–(6)]} antes de truncar por los topes de las sumas seleccionadas. Para el producto de una suma seleccionada de orden $j$ y una diferencia de lecturas en un nodo, al restar signos se paga $C_\alpha\ell^\alpha b_0 T_d^j$, desarrollando la diferencia en cualquiera de sus dos factores. Se necesita $\mathcal E$, y si interviene $1-\beta_k$ en el nodo de lectura $k$ también $\mathcal Z$ salvo fallo arbitrario. El factor de vecino cuesta además $K b/d$, pues por (2) la diferencia del propio vecino cuesta $K b_0/d$. Usando la cuenta de \hyperlink{bibGrupos}{[373, \S 4]} de nodos con cortes relevantes, los errores de aproximación, nodo malo, vecino y resto al orden $n$ quedan cubiertos por
+\begin{equation*}
+C_{\epsilon,n}\ell^\epsilon \theta\frac{b^2}{s_m}
+                     \{(d/s_m)^4+b/d+T_d^n\}.
+\end{equation*}
+
+Los topes de \hyperlink{bibForma}{[125]} y los momentos de las marcas son polinómicos, suficientes para pagar todas las excepciones en las medias.
+
+\seccion{4. Residuo y duración}
+
+Para la media del enunciado queda por estimar, por \hyperlink{bibForma}{[156, (6)]} y \hyperlink{bibGrupos}{[373, \S 5]},
+\begin{equation*}
+\sum_{j=1}^n(-1)^{j-1}
+                       \mathbb E[(S_j^+-S_j^-)\,2\Phi(C_f)].
+\end{equation*}
+
+La lectura $2\Phi(C_f)$ es la misma de \hyperlink{bibGrupos}{[368, \S 4]}. Se retira la constante y se separa la duración de la canónica de últimos cruces en $J$, con coeficiente $\kappa_{\sqrt\lambda}p'(\lambda)$ como allí.
+
+En el orden uno se tiene \hyperlink{bibGrupos}{[368, (2)]} con nuestros $b_0,P_R$. Si $R\ge\ell$ o $H\ge\ell^{23/20}$ se tiene $P_R=1$ por $R\ge\ell^{18/25}$. En otro caso es justamente \hyperlink{bibGrupos}{[367, (1)]} aplicado a los cargos comunes. En ambos casos se usa (2) de esta nota y la regla $[g^+-g^-]_{b_0}$ en el argumento de \hyperlink{bibGrupos}{[368, \S 3]}. Es una regla interior en todo el corredor, con invariancia y constancia para brecha $>B$ por \hyperlink{bibForma}{[124, \S 5]} y \hyperlink{bibForma}{[126, \S 2]}. Los márgenes de \hyperlink{bibCancelacion}{[338, \S 1]} y \hyperlink{bibOrden}{[346, (6)]} se cumplen. La diferencia original de los pesos se conserva al acotar la probabilidad de soporte del test. Se aplica \hyperlink{bibOrden}{[348, (1)]} a la suma seleccionada recortada con ese tope. Los selectores mantienen los dos exteriores a distancia $\ge m$ de $J$ por la elección de $p_0$. En órdenes desde dos basta la suma de los dos costos individuales con $T_d^j\le T_d^2$, como en \hyperlink{bibGrupos}{[368, \S 4]}. Éstas son las dos primeras líneas de costos de (1).
+
+Finalmente para la duración se aplica a cada signo \hyperlink{bibOrden}{[349, (1)]} desde la suma original de primer orden antes de la selección, y \hyperlink{bibForma}{[156, (7)]} desde el segundo orden. Esto es posible porque en la identidad de \hyperlink{bibForma}{[156]} se mantuvieron los desplazamientos directos, de modo que \hyperlink{bibCancelacion}{[336, \S 1]} vale también en este uso recíproco. La amplitud auxiliar de los pesos nunca se impuso al dato del otro lado. Con $|\kappa_{\sqrt\lambda}p'(\lambda)|w_H\le C q_H H^{-1/3}$ queda el precio completo $\mathcal W$, lo que termina la prueba. $\square$
+
+\capitulo{380}{Tres correcciones hasta orden 41 sobre 18}
+
+La reducción de amplitud en el nodo malo permite ensanchar la malla de \hyperlink{bibGrupos}{[375]} en dos tramos positivos. En el balance continuo vuelven a ser críticos los grupos de tamaño comparable con $\ell$. Se alcanza además el límite de dos de los precios de las escalas extremas.
+
+\seccion{1. Resultado, árbol y esquina}
+
+Con la forma y el centro de \hyperlink{bibGrupos}{[375, (1)]} y el grupo $T$ de \hyperlink{bibExpansion}{[265, (1)]}, para cada $\epsilon>0$,
+\begin{equation*}
+\boxed{\displaystyle
+     |g(\ell)-g_3(\ell)|+|T(\ell,U)|
+                      \le C_\epsilon\ell^{-41/18+\epsilon}.}        \tag{1}
+\end{equation*}
+
+Con esas tres correcciones basta $0<a<25/31$ fijo para la altura y el campo con la pendiente aproximada de \hyperlink{bibForma}{[115]}. No se determina el caso de igualdad.
+
+Usamos
+\begin{equation*}
+\Gamma=4/9,\qquad q=11/6+\Gamma=41/18,\qquad
+  H_0=2^{\lfloor(\log_2\ell)/3\rfloor},\qquad
+  R_{\rm alto}=2^{\lfloor7(\log_2\ell)/3\rfloor}.
+\end{equation*}
+
+En la raíz determinista de $M=\lceil\ell^{120}\rceil$ filas de Poisson independientes de tasa uno y duración $M\ell$, centramos el bloque de $R_*=2^{\lfloor5\log_2\ell\rfloor}$ filas dentro de un intervalo de \hyperlink{bibExpansion}{[265]}. Los márgenes serán de al menos $M/5$. Por el árbol de \hyperlink{bibCancelacion}{[340, \S 2]} la comparación con la suma de medias de los costos a altura $R_{\rm alto}$ dividida por $R_*$ cuesta $O_\alpha(\ell^\alpha/(\ell s_{R_{\rm alto}}))=O_\alpha(\ell^{-q+\alpha})$ por fila para todo $\alpha>0$. Aquí $s_h=\sqrt\ell h^{1/3}$, $q_h=h/\ell$. Las hojas a altura $H_0$ pagan por \hyperlink{bibGrupos}{[370, (4)]} el error por fila $C_\alpha\ell^{-5/2+\alpha}H_0^{2/3}\le C_\alpha\ell^{-q+\alpha}$ al aislar el costo de cada visita y sustraer la interacción de cada pareja vecina interior. El precio por fila para completar las parejas en la media es $O(\ell^{-2}/H_0)$ por \hyperlink{bibExpansion}{[265, \S 2]}, también admisible.
+
+Para cada padre de altura $2H_0\le H\le R_{\rm alto}$ con hijos $A_1,A_2$ vamos a probar
+\begin{equation*}
+|\mathbb E\delta(A_1,A_2)|\le
+         C_\alpha\ell^\alpha P_H,\qquad
+             P_H=H\ell^{-q}=q_H\ell^{-5/6-\Gamma}.                 \tag{2}
+\end{equation*}
+
+Tomemos
+\begin{equation*}
+x=\log_\ell H-1\in(-2/3,4/3],\quad
+  y=3(x-\Gamma)/5,\quad l=\lfloor\ell^{1+y}/16\rfloor,
+                          \qquad m=\lfloor l/4\rfloor .
+\end{equation*}
+
+En particular $1+y\ge1/3$, $y\le x$ y el ancho $l$ cabe en \hyperlink{bibForma}{[129, (3)]}. Se conserva su despiece con signos $+,+,-,+$, los tres pares separados con grupos de tamaños en $[7H/16,H/2]$, y una esquina de ancho $l$. Usamos \hyperlink{bibForma}{[117, (2)]} en la esquina con los intervalos previos exteriores a las dos filas como en \hyperlink{bibGrupos}{[375, \S 2]}. Hasta $x=49/50$ tomamos \hyperlink{bibExpansion}{[252, (2)]} con $\zeta=1/50$, $\iota=1/500$. Después tomamos \hyperlink{bibCancelacion}{[344, (2)]} con
+\begin{equation*}
+\rho=101/200,\qquad \gamma=\eta=1/500,\qquad
+                 7/3<2+2\rho/3-\eta .
+\end{equation*}
+
+Es admisible $\rho>1/2$ por \hyperlink{bibCancelacion}{[344, \S 1]}. El precio en primera media salvo pérdidas libres es $\ell^{-5/2}l^{5/3}$ más $\ell^{-2+2\gamma}$ en el primer caso o $\ell^{-2+2\gamma+10\rho/3}$ en el segundo. La primera potencia relativa a $P_H$ es $5y/3-x+\Gamma=0$, y las otras dos quedan cubiertas por
+\begin{equation*}
+-2+2\gamma+5/6+\Gamma+\max(2/3,10\rho/3-49/50)<0 .
+\end{equation*}
+
+\seccion{2. Los pares separados}
+
+Para cada uno de esos tres pares $A,J$ escribimos
+\begin{equation*}
+u=\min(0,x),\qquad p=\max(0,x)/2,\qquad Q_H=\ell^u.
+\end{equation*}
+
+El símbolo $Y$ indica que se usan $m_1\asymp\ell^{1+Y}$ filas libres a cada lado de una frontera. Las distancias a los extremos lejanos son siempre $\le2H$. En ausencia de otra indicación se usa $Y=y$ con $m_1=m$ en el centro del hueco inicial de $l$ o $2l$ filas. Los cambios son los siguientes.
+
+\vineta \textbf{Etapas en $[-1/5,1/3]$.} Ponemos $Y_*=y+3/25-3p/5$. En \hyperlink{bibGrupos}{[374, (2)]} retiramos sucesivamente las $R_j=2^j l$ filas izquierdas más próximas al hueco, hasta la última longitud $\le\ell^{1+Y_*}/16$. Se tiene $-2/5<y<Y_*<\min(0,x)$ y para $x\ge0$ también $y>-7/25$, con márgenes fijos. Los tamaños se mantienen en $[H/4,H]$ y en cada resta se conserva la frontera anterior a retirar $R_j$, con margen $\lfloor R_j/4\rfloor$, $Y=y+j\log_\ell 2$. Al acabar se usa la interacción alejada con nueva frontera y $Y=Y_*$. La construcción del hueco en \hyperlink{bibGrupos}{[374, \S 2]} vale hasta $x=1/3$ pues sólo requiere esos márgenes. Para $x\le0$ se usa la cota de \hyperlink{bibGrupos}{[374, \S 1]} y para $x>0$ en cada resta se usa \textbf{\hyperlink{cap379}{[379, (1)]}}, con $R_j\le\ell$, $R_j,m_1\ge\ell^{18/25}$ para $\ell$ grande. Se gana $p$ en la potencia del error de malla.\par
+\vineta \textbf{Retirada intermedia en $[3/5,2/3]$.} Se retira una sola vez $R=\lfloor\ell^{1+y+1/32}/16\rfloor$. La interacción alejada usa $Y=y+1/32$ y la resta usa \hyperlink{cap379}{[379, (1)]} con $Y=y$. Aquí $0<y<y+1/32<x$ con márgenes. El ahorro de potencia en el error de malla es $(x-y-1/32)/2$. Se conserva la estimación de la duración por las dos mallas.\par
+\vineta \textbf{Retirada alta en $[1,4/3]$.} Se usa como en \hyperlink{bibGrupos}{[375, \S 2]} una sola retirada con $R=\lfloor\ell^{1+y+1/8}/16\rfloor$, $0<y<y+1/8<x$. La interacción alejada usa $Y=y+1/8$ y la resta usa \hyperlink{bibGrupos}{[373, (1)]} con $Y=y$. El ahorro es $(x-y-1/8)/2$, en esta ocasión también en el producto con el residuo sin pedir la mejora de la suma simple.\par
+
+En las dos retiradas de una sola vez, $R=o(H)$, las longitudes restantes son $\ge H/4$ y en la interacción alejada se toma $m_1=\lfloor R/4\rfloor$ a ambos lados de la mitad del nuevo hueco. Los cortes de filas y los parámetros de las mallas son deterministas. Los selectores se calculan en los relojes como en \hyperlink{bibForma}{[156, \S 2]}, con las variantes de \hyperlink{bibOrden}{[348, \S 5]}, \hyperlink{bibGrupos}{[368, \S 2]} y \hyperlink{cap379}{[379, \S\S 3–4]} que retiran $p_0=\max J-f+m_1$ filas para conservar el margen derecho cuando lo requiere el precio del residuo.
+
+\seccion{3. Precios y márgenes}
+
+Sean
+\begin{equation*}
+\begin{gathered}
+ \sigma=5/6+Y/3,\qquad \Delta=\Gamma+u-Y/3,\qquad
+                    a_d=\Delta/4+\beta,\\
+ \beta=
+ \begin{cases}
+    -1/12-x/3,&-1/3\le x\le-1/4,\\
+    -p/4,&\text{restas de las etapas},\\
+    -1/80,&\text{resta intermedia},\\
+    -1/32,&\text{resta alta},\\
+    0,&\text{demás casos},
+ \end{cases}\\
+ D=\sigma-a_d,\qquad z=p+5/6+x/3-2D .
+ \end{gathered}
+\end{equation*}
+
+Tomamos $n=64$ y $d=s_{m_1}\ell^{-a_d-\theta}$, con $\theta>0$ pequeño. En $[-1/3,2/3]$ se usa además $e=s_{m_1}\ell^{-1/10}$. Los topes $b,B$ se toman como en \hyperlink{bibGrupos}{[375, \S 3]}, con exponente libre $\xi>0$. Para $x\le0$ se usan cargos nulos. Para $0<x\le2/3$ se aplican los de \hyperlink{bibForma}{[126, \S 4]} con \hyperlink{bibForma}{[138, \S 1]}, siguiendo la convención de \hyperlink{cap379}{[379, \S 2]} en las restas. Después se toman los de \hyperlink{bibCancelacion}{[340, \S 4]}. Sea $g_*$ la ganancia en la potencia del error de malla indicada en \S 2, igual a cero en todos los casos sin resta.
+
+Sin las pérdidas, las potencias de $b,d,T_d=b s_H/d^2$ son $p,D,z$. Sustituyendo los extremos indicados en \S 4 se cumple
+\begin{equation*}
+\begin{gathered}
+  \Delta\ge0,\qquad a_d\ge0,\qquad
+  D>\max(1/2,p),\qquad z\le-1/144,\\
+  D>2p,\quad 1+Y<6/5\quad(x\le 2/3),\qquad
+     \sigma-1/10>\max(1/2,2p)\quad(-1/3\le x\le2/3),\\
+                  3(1+Y)>1+x+1/2\quad (x\le0).
+ \end{gathered}
+\end{equation*}
+
+Las desigualdades estrictas tienen márgenes uniformes. En las etapas se usa además que $D$ crece con $Y$, $z$ decrece, $\Delta,a_d$ son no negativos hasta $Y_*$ y $1+Y_*<1$. Se puede usar $c_1=3/10$ para el margen inferior de $m_1$, contando los pisos. Esto da los márgenes de \hyperlink{bibGrupos}{[375, \S 3]} para sus correspondientes precios, con $B\ll\min(d,e)$ en el rango de dos pasos y $2b\ll d$ en toda altura, por potencias. El crecimiento de $B$ por encima de $d$ en las últimas alturas está autorizado por la inversión a tope $2b$ de \hyperlink{bibCancelacion}{[340, \S 4]}. En ese caso $B=o(s_M)$. Se satisfacen los requisitos de ambos pasos en \hyperlink{cap379}{[379, \S 1]} en sus usos.
+
+Como en \hyperlink{bibGrupos}{[375, (3)]} se toman
+\begin{equation*}
+\begin{gathered}
+    L_H=b^2 Q_H^2/s_{m_1},\qquad
+    \mathcal M=L_H((d/s_{m_1})^4+b/d+T_d^n),\qquad
+    W_H=q_H Q_H H^{-1/3} b/s_H,\\
+    T_d(d/s_{m_1}+T_d)q_H(Q_H H^{-2/3}+1/s_H)
+                   +\ell^{-g_*}\mathcal M+W_H .                    
+ \end{gathered} \tag{3}
+\end{equation*}
+
+Se trata de cotas del módulo de la media con pérdidas arbitrarias. Fuera de las restas se llega a (3) por \hyperlink{bibOrden}{[348, (7)]} para $x\le0$, \hyperlink{bibForma}{[156, (1)]} hasta $x=2/3$ y \hyperlink{bibCancelacion}{[340, (4)]} a continuación, con \hyperlink{bibOrden}{[346, (6)]} en el primer orden de los dos últimos. Usamos las sustituciones siguientes.
+
+\numeral{1} Para $x\le-1/4$ el sumando con $T_d(d/s_{m_1})q_H/s_H$ lleva el factor $Z_H(q_H)$ de \hyperlink{bibGrupos}{[372, (3)]} por \hyperlink{bibGrupos}{[372, (4)]}. Para $-1/3\le x\le2/3$, $W_H$ se sustituye por \hyperlink{bibOrden}{[350, (4)]} con $m_1$ en lugar de $m$. Son usos del mismo cálculo de \hyperlink{bibGrupos}{[375, \S 3]} pues se estima por separado la duración antes de aplicar el precio al residuo.
+\numeral{2} En las restas de las etapas se usa la potencia $-p+\min(0,(2x+Y)/3)$ en lugar de $u$ en el término $T_d(d/s_{m_1})q_H Q_H H^{-2/3}$. Es \hyperlink{bibGrupos}{[368, (1)]} con \hyperlink{bibGrupos}{[374, \S 1]} para $x\le0$ y \hyperlink{cap379}{[379, (1)]} para $x>0$. En la resta intermedia basta \hyperlink{cap379}{[379, (1)]} sin usar su reducción adicional en la suma simple. En todas estas restas se hace la sustitución de duración del punto 1.
+\numeral{3} En la resta alta se sustituye \textbf{sólo} el primer producto completo de (3) por $\ell^{-g_*}T_d q_H(H^{-2/3}+1/s_H)$ por \hyperlink{bibGrupos}{[373, (1)]}. El precio de duración es $W_H$.
+
+\seccion{4. Balance y verificación}
+
+En unidades de $P_H$ escribimos
+\begin{equation*}
+\begin{gathered}
+  J=z+5/6+\Gamma-a_d,\quad I=J-2(1+x)/3+u,\quad
+  K_2=2z+5/6+\Gamma,\\
+  w=\Gamma-1/3+(u-p)/3,\quad E=\Gamma-1/3+p-(x+Y)/3,\quad
+  z_e=5/6+x/3-2\sigma+1/5 .
+ \end{gathered}
+\end{equation*}
+
+En la tabla $J$ es una potencia. La potencia de $L_H/P_H$ es $\Delta$ y las del factor $Z_H(q_H)$ son las de \hyperlink{bibGrupos}{[375, \S 4]}, pues $H>\ell^{1/3}$. En las sumas simples la fila directa incluye la retirada intermedia en sus dos términos y el alejado de la retirada alta. Las dos filas de la resta alta reemplazan en ella a las de las sumas simples y las de orden dos en adelante del residuo.
+
+\par\medskip\begingroup\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}\toprule
+\textbf{Uso} & \textbf{Potencia relativa} & \textbf{Máximo}\\\midrule
+Nodo malo & $\Delta-4a_d-g_*$ & $0$\\[.38em]
+Vecino & $\Delta+p-D-g_*$ & $-1/36$\\[.38em]
+Resto & $\Delta+64z-g_*$ & $-371/720$\\[.38em]
+Simple directa & $I$ & $-1/225$\\[.38em]
+Alejada de las etapas & $I(Y_*)$ & $-1/900$\\[.38em]
+Etapas & $I(y)-p-u+\min(0,(2x+y)/3)$ & $0$\\[.38em]
+Simple con $Z_H$ & $J-5/6-x/3$ más su potencia & $0$\\[.38em]
+Simple sin $Z_H$ & $J-5/6-x/3$ & $-1/36$\\[.38em]
+Desde orden dos & $K_2-2(1+x)/3+u$ & $-1/6$\\[.38em]
+Desde orden dos & $K_2-5/6-x/3$ & $0$\\[.38em]
+Resta alta & $J+a_d-2(1+x)/3-g_*$ & $-4/9$\\[.38em]
+Resta alta & $J+a_d-5/6-x/3-g_*$ & $-5/18$\\[.38em]
+Duración directa & $w$ & $0$\\[.38em]
+Desde orden dos & $w+z$ & $-8/45$\\[.38em]
+Duración simple & $E-4a_d$ & $0$\\[.38em]
+Duración simple & $E-2/5$ & $-1/45$\\[.38em]
+Duración simple & $E+z$ & $-2/225$\\[.38em]
+Duración simple & $E+z_e$ & $-1/18$\\[.38em]
+Duración simple & $\Gamma-1/6+z_e$ & $-7/45$\\[.38em]
+Duración simple & $\Gamma-1/3+x/3+z_e$ & $-1/6$\\[.38em]
+Duración simple & $\Gamma-2/3$ & $-2/9$\\[.38em]
+\bottomrule\end{tabular*}\par\endgroup\medskip
+
+Para verificar los máximos de las etapas basta tomar $Y=y$ en sus restas. En efecto $\beta$ y $g_*$ no varían con $Y$. Las pendientes de $D,z,J,z_e$ son $5/12,-5/6,-3/4,-2/3$. La potencia del soporte aumenta con pendiente $\le1/3$, y las filas con $-4a_d$ son constantes en $Y$. Las demás potencias de las restas no crecen. En particular las partes de duración que usan la segunda malla no pueden empeorar. En el extremo $Y=y$ la potencia de la fila de etapas es
+\begin{equation*}
+\frac{17}{10}\Gamma-\frac23+
+      \begin{cases}
+             7x/15,&x\le0,\\
+             -17x/60,&x\ge0
+      \end{cases}
+            -p/4-p-u+\min(0,13x/15-\Gamma/5).
+\end{equation*}
+
+En comparación con \hyperlink{bibGrupos}{[375, \S 4]} el cambio de paso resta $p/4$. La función tiene pendientes $1/3,-1/24,-109/120$ en los tramos determinados por $0,3\Gamma/13$, respectivamente. Su máximo se alcanza en cero y vale $3\Gamma/2-2/3$. En la rama de altura pequeña se agota también la fila con $Z_H$ por su potencia $-1/2-2x/3$ en el extremo $x=-2/3$. A altura mayor la fila $K_2-5/6-x/3$ se agota al aproximar $x=1$ por abajo.
+
+El programa {\small\texttt{balance\_\allowbreak{}380.py}} verifica las potencias por aritmética racional sustituyendo los puntos admisibles de
+\begin{equation*}
+-2/3,\quad -1/3,\quad-1/4,\quad -1/5,\quad 0,\quad
+        4/39,\quad 1/3,\quad3/5,\quad 2/3,\quad 1,\quad 4/3 .
+\end{equation*}
+
+Se ensayan ambas reglas en los extremos de cambio, incluida la elección sin malla recíproca en $x=-1/3$. Cada uso y cada sumando del factor de soporte es afín en los tramos correspondientes. Por tanto basta la lista finita. Se absorben las desviaciones de exponentes de los pisos como en \hyperlink{bibGrupos}{[374, \S 2]}, de orden $1/\log\ell$. Se elige primero $\theta>0$ pequeño frente a la pérdida requerida y luego $\xi$ y las pérdidas de las cotas auxiliares, conservando $z+\xi+2\theta<0$ y todos los márgenes estrictos. El orden es fijo y dentro del padre hay a lo sumo $O(\log\ell)$ etapas, de modo que las pérdidas se absorben en $\ell^\alpha$ para todo $\alpha>0$ prefijado. Esto da (2).
+
+\seccion{5. Consecuencias}
+
+Por \hyperlink{bibForma}{[117, (1)]} la interacción en cada división se resta de la suma de los dos costos. Al sumar las medias de (2) hay $R_*/H$ padres en cada nivel. Con $\alpha<\epsilon/2$ se absorbe el número de niveles, y se obtiene como en \hyperlink{bibGrupos}{[375, \S 5]}
+\begin{equation*}
+v(\ell)=\kappa_{\sqrt\ell}(1+\sqrt\ell)^{-2}
+                 -\ell^{-2} j(\ell)+O_\epsilon(\ell^{-41/18+\epsilon}).
+\end{equation*}
+
+Las medias de \hyperlink{bibExpansion}{[265, \S 2]} son las de la misma raíz. Por \hyperlink{bibForma}{[143, (1)]} y \hyperlink{bibForma}{[160, (1)]}, el coeficiente de $\ell^{-2}$ es $+c_{\rm fis}$ en $v$ y $-c_{\rm fis}$ en $g$. La positividad estricta de $c_{\rm fis}=c_{\rm ind}-J_*$ se verificó en \hyperlink{bibForma}{[163, (1)]}. Con \hyperlink{bibExpansion}{[265, (2)]} se obtiene (1) uniformemente en sus intervalos deterministas. Sigue sin estimarse el término total a cinco medios.
+
+Los dos errores de centro del campo al usar $g_3,\widehat b_\ell=1+\ell^{-1/2}+\kappa\ell^{-2}$ en lugar de los centros exactos se acotan como en \hyperlink{bibGrupos}{[375, \S 5]} por
+\begin{equation*}
+C_{\epsilon,\mathcal C}
+                  (K^{2/3}\ell^{-25/9+\epsilon}
+                         +K^{1/3}\ell^{-2+\epsilon}).
+\end{equation*}
+
+El segundo usa \hyperlink{bibForma}{[115, (2)]}, independientemente del desarrollo del valor. Para $K,\ell\to\infty$ con $K\le\ell^\nu$ y $\nu<25/6$ fijo, queda la convergencia uniforme en probabilidad en compactos a $\mathcal L$ en perfiles y visitas y a su reflexión espacial conjunta en los tiempos físicos, bajo el acoplamiento y las libertades de \hyperlink{bibEmpalme}{[326, (2)–(5)]}. En la última carta se emplean los índices efectivos para los dos centros. Se puede usar directamente \hyperlink{bibVol}{[87, (1)]} por la transferencia del final de \hyperlink{bibGrupos}{[375]}. Para la altura entre semilla y plano de \hyperlink{bibVol}{[75]} con centro $kg_3$ y escala $\sqrt\ell\,k^{1/3}$ el precio adicional en distancia de Kolmogórov es $\le C_\epsilon k^{2/3}\ell^{-25/9+\epsilon}$, por \hyperlink{bibVol}{[63, (1)]}. Así basta el mismo grado, y para $k=t^{a+o(1)}$ o $K=T^{a+o(1)}$ basta $0<a<25/31$ fijo en todas las formulaciones. $\square$
+
+\inicioparte{II}{Ventanas, retornos y duración}
+
+\capitulo{389}{Número de ventanas con cambio y precio integrado del pivote}
+
+En las restas de \hyperlink{cap380}{[380, \S 2]} por etapas, el hueco y el número de filas retiradas son comparables. Cada par de celdas ensayado para detectar una omisión sólo puede justificar un cambio en un tramo corto de la malla. Estimamos la primera media de la suma simple antes de aplicar el precio del residuo.
+
+\seccion{1. Enunciado}
+
+Usamos \hyperlink{bibGrupos}{[367, \S 1]} para la raíz determinista de $M=\lceil\ell^{120}\rceil$ filas independientes de Poisson de tasa uno, duración $M\lambda$, $\lambda\asymp\ell$. Tomamos $A=A^+$, $A^-,J$, $f$ y $m$ con las condiciones de distancias y tamaños de \hyperlink{bibGrupos}{[374, \S 1]}, y $R$ últimas filas $I$ de $A$ retiradas al pasar a $A^-$. Imponemos los siguientes márgenes en lugar de los exponentes de esa nota,
+\begin{equation*}
+\ell^{4/5}\le H\le\ell^{7/5},\qquad
+ \ell^{3/5}\le m\le\min(R,H/4),\qquad R\le\min(\ell,H),
+             \qquad f-\max A\le C_0R .
+\end{equation*}
+
+Todas las elecciones de filas y de mallas son deterministas. La frontera $f$ deja al menos $m$ filas libres a cada lado entre $A$ y $J$. Se conservan las convenciones de \hyperlink{bibForma}{[117]} y las de \hyperlink{bibGrupos}{[368, \S 1]} sobre los pasos $d,e$, topes y precios, con cargos iguales para $A^+$ y $A^-$ como en \hyperlink{cap379}{[379, \S 2]}. Para $H>\ell$ se usa $b_0$ de \hyperlink{cap379}{[379, \S 1]}, que aquí es $\asymp\ell^\xi$. Escribimos
+\begin{equation*}
+\begin{gathered}
+ q_H=H/\ell,\quad Q_H=\min(1,q_H),\quad
+ s_h=\sqrt\ell h^{1/3},\quad w_h=s_h^2,\quad
+ \theta=b_0/b,\quad T_d=b s_H/d^2,\\
+              P_R^*=\min(1,q_H(R/H)^{2/3}).
+ \end{gathered}
+\end{equation*}
+
+Para cada $\epsilon>0$ y entero fijo $n\ge2$ se cumple
+\begin{equation*}
+\boxed{\begin{aligned}
+ &|\mathbb E\{\delta(A^+,J)-\delta(A^-,J)\}|\\
+ &\quad\le C_{\epsilon,n}\ell^\epsilon
+     \bigg[q_H\theta T_d(d/s_m)(P_R^* H^{-2/3}+1/s_H)\\
+ &\qquad\quad+q_H T_d^2(Q_H H^{-2/3}+1/s_H)\\
+ &\qquad\quad+\theta\frac{b^2Q_H^2}{s_m}
+          \{(d/s_m)^4+b/d+T_d^n\}+\mathcal W\bigg].
+ \end{aligned}}                                                    \tag{1}
+\end{equation*}
+
+Aquí $\mathcal W$ es el de \hyperlink{bibGrupos}{[368, \S 1]}. Todas las constantes admiten dependencia de los márgenes fijos. El exponente de $R/H$ en el primer sumando sube de $1/3$ a $2/3$.
+
+\seccion{2. Contar las ventanas}
+
+En las particiones de \hyperlink{bibForma}{[156, \S 2]} con $p_0=\max J-f+m$ como en \hyperlink{bibGrupos}{[368, \S 2]}, usamos todos los nodos seleccionados en alguna de ellas. Aparte, dividimos el eje temporal en intervalos semiabiertos de ancho $w_R$ con un origen determinista. Sea $N_R$ el número de estos intervalos que contienen algún nodo seleccionado $x_j$ con $C^-(x_j)>C^+(x_j)$ en la notación de \hyperlink{bibGrupos}{[367, \S 1]}. Se puede contar también la inviabilidad como cambio. Para cada $\alpha>0$,
+\begin{equation*}
+\mathbb E N_R\le C_\alpha\ell^\alpha
+                                     q_H(R/H)^{1/3}.                \tag{2}
+\end{equation*}
+
+Esto será útil incluso si el lado derecho es grande.
+
+Sea $l=\max A^-$. Salvo fallo de potencia arbitraria, para todo nodo del corredor, el óptimo que visita $A^-$ tiene frente al libre del prefijo a ese nodo déficit $\le\ell^{9/20}$ por \hyperlink{bibForma}{[138, (1)]}, pues $q_H\le\ell^{2/5}$ y $v_2=O(\ell^{-1})$. Usamos un óptimo con el sufijo desde el corte tras $l$ libre y canónico de últimos cruces. Por \hyperlink{bibForma}{[08, (2)]} tenemos \hyperlink{bibGrupos}{[367, (4)]} para toda subfranja de $h$ filas entre $\ell^{1/30}$ y $10H$ en ese prefijo. A saber, si $v$ es su duración,
+\begin{equation*}
+|v-h\lambda|\le K w_h                       \tag{3}
+\end{equation*}
+
+con $K$ polilogarítmico. En efecto $\ell^{9/20}=o(s_h)$ y el cambio de pendiente de la cara cuesta a lo sumo $K w_h(h/M)^{1/3}$. En particular el tramo $I$ tiene pendiente comparable y vale \hyperlink{bibGrupos}{[367, (2)]} por la imposición local de todas las visitas. Al completar el prefijo en la raíz reducida de $M-p_0$ filas, para cada nodo seleccionado el déficit es $\le K s_H$ por \hyperlink{bibGrupos}{[367, \S 2]}, ya que $p_0\asymp H$ y las condiciones de \hyperlink{bibForma}{[152, \S 2]} se mantienen.
+
+Un cambio exige una omisión en alguna $i\in I$ de la cadena elegida. Para $i-l>\ell^{1/20}$ usamos $r=\lfloor\min(i-l,f-i)/20\rfloor$ y la primera prueba de \hyperlink{bibGrupos}{[367, \S 3]} en una banda de $9r$ filas centrada en $i$. Para $i-l\le\ell^{1/20}$ tomamos $r=\lfloor R/40\rfloor$ y la segunda prueba, pues la banda puede cortar $A^-$. En este caso podemos usar \textbf{déficit local} $\le\ell^{1/10}$ en esa prueba. En efecto (3) garantiza pendiente comparable en la banda. Imponer todas las visitas en ella entre sus extremos propios cuesta a lo sumo $\ell^{1/10}$ por \hyperlink{bibForma}{[138, (1)]} y $9r\le\ell$. El óptimo con $A^-$ tiene ahí pérdida a lo sumo ésa, pues la sustitución local con todas las visitas respeta el resto de las exigencias. Para obtener este déficit local, la cota del prefijo entero sólo se utilizó en (3).
+
+Remuestreamos una banda por vez en la raíz reducida. Para cada $i$ construimos la lista de pares de \hyperlink{bibGrupos}{[367, \S 3]} en la caja nueva, con celdas de ancho $\le w_r$ en la entrada y en la salida. Recordemos que por (3) y \hyperlink{bibVol}{[113, \S 1]} se pueden reoptimizar las filas remuestreadas para esos cortes a costo $\le K s_r$ y que el libre total aumenta a lo sumo $K s_r$ por la comparación inversa con un óptimo nuevo. En particular todos los cortes de entrada buscados se encuentran a déficit $\le K' s_H$ en la caja nueva. Con $0<\zeta$ fijo pequeño, \hyperlink{bibForma}{[119, (3)]} para $w_H\ell^\zeta$ y la subdivisión de \hyperlink{bibGrupos}{[367, \S 3]} permiten recortar la lista a $C K\ell^{2\zeta}(H/r)^{2/3}$ pares. La caja nueva y la lista son independientes de la banda original. La probabilidad del ensayo en esta última por par de la lista es a lo sumo $K/\ell$ por \hyperlink{bibForma}{[08, (6)]} en el primer caso y $C_\zeta\ell^{-1+\zeta}(1+\ell^{1/10})^4$ por \hyperlink{bibCancelacion}{[341, (2)]} en el segundo.
+
+Sea $a$ el centro de la celda de entrada en un par y sea $h$ el número de filas desde la correspondiente frontera hasta $f$. Entonces $h\ge\ell^{1/30}$ y $h\le C'R$ por la distancia a $f$ en \S 1. Si un nodo seleccionado tuvo una omisión testigo de ese par, (3) aplicada desde esa entrada hasta el nodo exige
+\begin{equation*}
+|x_j-a-h\lambda|\le C''K w_R .
+\end{equation*}
+
+Para $h>10H$ por alguna elección de la constante de distancias en \S 1 se usa la misma prueba de (3) hasta $C'H$. Por tanto un par con ensayo positivo da cuenta de a lo sumo $C K$ intervalos temporales. El conteo de ensayos positivos fuera de las excepciones se mayoriza por el conteo sin imponer esas regularidades, conservando la independencia. Todas las excepciones se pagan con potencia arbitraria, pues las listas y el total de nodos son polinómicos.
+
+Sumamos en $i$ usando \hyperlink{bibGrupos}{[367, \S 4]}. El primer caso da a lo sumo $C_\alpha\ell^{-1+\alpha} H^{2/3}R^{1/3}$ por las dos sumas a potencia $-2/3$, con $3\zeta<\alpha$ y absorbiendo $K$. El segundo cuesta esa misma cota con un factor $C\ell^{1/20+4/10}/R=O(\ell^{-3/20})$. Se obtiene (2).
+
+\seccion{3. Amplitud media de la suma simple}
+
+Consideremos $U$ de \hyperlink{bibGrupos}{[368, \S 3]} con una de las selecciones y sus filtros, y sea
+\begin{equation*}
+F=\theta T_d d/s_m.
+\end{equation*}
+
+En la regularidad simultánea, para cualquier $\alpha>0$ tenemos el tope de \hyperlink{bibGrupos}{[368, (2)]} y otro al subdividir en los intervalos de \S 2,
+\begin{equation*}
+\begin{aligned}
+         |U|&\le C_\alpha\ell^\alpha(F+T_d^2),\\
+         |U|&\le C_\alpha\ell^\alpha N_R
+                 \big\{F(R/H)^{1/3}+T_d^2(R/H)^{2/3}\big\}.
+ \end{aligned}                                                     \tag{4}
+\end{equation*}
+
+En efecto un intervalo sin cambio contribuye cero por la igualdad de los cargos. Uno con cambio intersecta a lo sumo dos celdas de ancho $w_H$ en la partición seleccionada, con $O_n(1)$ segmentos de índices consecutivos tras las demás restricciones de \hyperlink{bibForma}{[156, \S 2]}. Cada segmento tiene longitud $\le 2+w_R/d^2$. Para \hyperlink{bibOrden}{[346, (6)]} en \hyperlink{bibGrupos}{[368, \S 3]} usamos ahora $R$ en lugar de $H$, que en \hyperlink{bibCancelacion}{[338, \S 1]} sólo parametriza la extensión de la suma, con $R\ge m$. La función $[g^+-g^-]_{b_0}$ conserva la constancia y la invariancia exigidas con el tope $B$ en todo el corredor por \hyperlink{bibForma}{[124, \S 5]}. En los nodos la diferencia ya está acotada por $b_0$ por \S 2 y la proyección. El costo del término lineal es $b_0s_R/(d s_m)$. Los errores cuadráticos, incluidos los de \hyperlink{bibCancelacion}{[338, (3)]} con los dos signos, cuestan a lo sumo $K b^2w_R/d^4$ por $w_R/d^2\ge1$. Esto prueba la segunda línea de (4). La primera usa la lista de celdas seleccionadas de \hyperlink{bibForma}{[156, \S 2]} y la misma prueba a escala $H$.
+
+Como $q_H R/H=R/\ell\le Q_H$, por (2) y la segunda línea de (4) se obtiene
+\begin{equation*}
+\mathbb E|U|\le C_\alpha\ell^\alpha
+                       (F P_R^*+T_d^2 Q_H).                         \tag{5}
+\end{equation*}
+
+Se eligen pérdidas menores previamente. Cuando $q_H(R/H)^{2/3}\ge1$ se usa la primera línea de (4), pues entonces $Q_H=1$. Los momentos polinómicos cubren el costo de las excepciones.
+
+\seccion{4. Integración en el nivel}
+
+Denotemos por $X_J$ la expresión entre llaves en \hyperlink{bibOrden}{[348, (1)]}. Si $Y$ es acotado y tiene la información allí indicada, esa fórmula aplicada a $\operatorname{sgn}(Y){\bf1}_{|Y|>u}$ e integrada en $u$ da, para $|J|\asymp H$,
+\begin{equation*}
+|\mathbb E Y X_J|\le C_\epsilon\ell^\epsilon q_H
+             \big(H^{-2/3}\mathbb E|Y|+s_H^{-1}\|Y\|_\infty\big).
+                                                                    \tag{6}
+\end{equation*}
+
+La constante de \hyperlink{bibOrden}{[348, (1)]} es uniforme en el test. Usamos $U$ recortado al primer tope de (4), que sólo lee hasta $f$ y desde $\max J+m+1$, y aplicamos (5). El recorte se retira a costo de potencia arbitraria en la media. El conteo $N_R$ y las regularidades no se insertan dentro del test. Esto da las primeras dos líneas de costos en (1) para la suma simple.
+
+El resto del argumento sigue \hyperlink{bibGrupos}{[368, \S 4]} para $H\le\ell$ y \hyperlink{cap379}{[379, \S\S 3–4]} para $H>\ell$. En el primer caso se cumplen las condiciones de \hyperlink{bibGrupos}{[374, \S 1]}. En el segundo, con $R$ eventualmente menor que $\ell^{18/25}$, la coincidencia de cargos sigue permitida por $R\le\ell$. El control del desplazamiento en todo el corredor de \hyperlink{cap379}{[379, (2)]} se verificó en \S 2 por (3) para todos los extremos, incluso fuera de los nodos, ya que \hyperlink{bibForma}{[138, (1)]} y \hyperlink{bibForma}{[08, (2)]} son simultáneas. También se reemplazó la estimación de soporte en \hyperlink{cap379}{[379, \S 4]}. En \hyperlink{cap379}{[379, \S 3]} basta $H\le\ell^{7/5}$, $m^3/H\ge\ell^{2/5}$ y los márgenes de los pasos de \S 1. Así se mantienen el factor $\theta$ de malla, el precio de los órdenes desde dos y la duración en ambas mallas. Resulta (1). $\square$
+
+\capitulo{390}{Conservar el soporte en todas las ventanas aceptadas}
+
+Al exigir el rechazo de una ventana grande en \hyperlink{bibGrupos}{[372]} se soltaba el soporte del test. Por la positividad de la brecha en la ventana elegida se puede usar también el precio de \hyperlink{bibGrupos}{[371, (3)]}.
+
+\seccion{1. Una fila}
+
+Con la ley de \hyperlink{bibGrupos}{[371, \S 1]} y los datos de \hyperlink{bibGrupos}{[372, \S 1]}, incluidos los retardos $\ell^{c_1}\le r\le\ell$ a ambos lados, sea $Y$ un test exterior de módulo $\le1$, $P=\Pr(Y\ne0)$ y $X_i=c_i-\kappa_D{\bf1}_{O_i}$. Para $\epsilon,L>0$,
+\begin{equation*}
+\boxed{\displaystyle
+      |\mathbb E YX_i|\le
+             \frac{C_{\epsilon,L}\ell^\epsilon}{\ell s_r}
+                  \ell^{1/4}P^{3/4}+O_L(\ell^{-L}) .}              \tag{1}
+\end{equation*}
+
+Se admite el mínimo con \hyperlink{bibGrupos}{[372, (1)]}. El nuevo precio se usa en particular para $P$ de orden $H/\ell$ y $H$ próximo a $\ell^{1/3}$.
+
+En efecto ponemos $m=\lfloor r/4\rfloor$. En \hyperlink{bibGrupos}{[372, \S\S 1–3]} tomamos para $0<\rho<1/40$ los mismos radios temporales deterministas con
+\begin{equation*}
+\sqrt{H_{\min}}=\ell^\rho,\qquad
+     \sqrt{H_{\max}}=s_m\ell^{-\rho},\qquad
+     \sqrt{W/H}\le\ell^{2\rho}
+\end{equation*}
+
+para radios $H,W$ consecutivos crecientes. La prueba se aplica también si $r\le\ell^{1/4}$. En efecto $m$ crece como potencia de $\ell$, $m/M$ pierde una potencia y cada raíz de radio está entre $\ell^\rho$ y $s_m\ell^{-\rho}$. Estos son los márgenes de \hyperlink{bibGrupos}{[371]} y de la inversión en \hyperlink{bibGrupos}{[372, \S 2]}. La regla elige el mayor radio aceptado.
+
+Recordamos la lectura del representante en \hyperlink{bibGrupos}{[372, \S 2]}. En la ley restringida a $O_i$ se usa en cada ventana $H$ el indicador de elección multiplicado por la media de $Y$ en la parte regular de la fibra de $\mathcal D_H$, poniendo cero si esa parte tiene masa nula. En ella $Y$ es constante por inversión. Fuera de la regularidad se puede pagar fallo arbitrario para acotar su soporte en la ley original, aun en presencia de un retorno. Al integrar la estimación de puentes se utiliza toda la fibra.
+
+Sea $H$ un radio elegido. Para cualquier $\alpha>0$ el precio de $O_i$ con el representante no nulo es $\le C_{\alpha,L}\ell^\alpha B_H$ más excepción de potencia arbitraria, donde podemos usar
+\begin{equation*}
+B_H=
+ \begin{cases}
+ P/\ell,&H=H_{\max},\\
+ \min\{P/\ell,(\sqrt W/s_m)^4\},&H<H_{\max}.
+ \end{cases}                                                       \tag{2}
+\end{equation*}
+
+Con el retorno $\mathcal R(a,v)$ de \hyperlink{bibGrupos}{[371, \S 3]} para $\ell^\rho\le a\le H$ el mismo precio se multiplica por $\min(1,(v+1)/\sqrt a)$, manteniendo la excepción aditiva. En efecto, en toda ventana aceptada se cumple $\mathcal G(\sqrt H)$ por \hyperlink{bibGrupos}{[372, \S 2]}. El soporte del representante en la parte regular implica $Y\ne0$. Por \hyperlink{bibGrupos}{[371, (3)]} se aplica el precio con $P/\ell$ tanto para la masa como para el retorno. Si $W$ existe, por su rechazo vale además $\mathcal B(\sqrt W)$ salvo fallos arbitrarios. \hyperlink{bibGrupos}{[371, (1)–(2)]} dan el otro precio pues $a\le W$. Se acota el mismo evento original dos veces. No necesitamos preservar el rechazo de $W$ en el reparto que conserva los exteriores.
+
+El cálculo de los dos semipuentes de \hyperlink{bibGrupos}{[372, \S 3]} usa sólo esas dos cotas de masa y retorno. El error $K/\sqrt H$ usa la masa. El de estado $j$ con $1+j\le\sqrt H$ usa un retorno a distancia al menos $H/2$ y tolerancia $j+1$, con suma diádica. Las dos supresiones del punto 3 de \hyperlink{bibGrupos}{[372, \S 3]} usan retorno a distancia al menos $H/K$ con tolerancia polilogarítmica. Aquí $K$ indica polilogaritmos variables y $H/K\ge\ell^\rho$ para $\ell$ grande. Resulta costo $C_{\alpha,L}K\ell^\alpha B_H/\sqrt H$ más error arbitrario. Para $H<H_{\max}$,
+\begin{equation*}
+\frac{B_H}{\sqrt H}\le
+       \frac{(P/\ell)^{3/4}}{\sqrt H}\frac{\sqrt W}{s_m}
+       \le \frac{\ell^{2\rho}}{\ell s_m}\ell^{1/4}P^{3/4}.
+\end{equation*}
+
+En el mayor radio basta $P\ell^\rho/(\ell s_m)$. Si no se aceptó ninguno usamos $O_i,Y\ne0$ y el rechazo del primero, sin pedir retorno. \hyperlink{bibGrupos}{[371, (1) y (3)]} dan (2) con $W=H_{\min}$ a pérdidas arbitrarias. El costo $c_i$ es polilogarítmico salvo excepción arbitraria, y $\min(P/\ell,(\ell^\rho/s_m)^4)\le(P/\ell)^{3/4}\ell^\rho/s_m$. El número de radios está acotado según $\rho$. Eligiendo $\alpha+2\rho<\epsilon$ y pagando las excepciones por momentos se obtiene (1).
+
+\seccion{2. En el grupo y en la suma simple}
+
+Desde ahora $H$ denota altura en filas. Para el grupo de \hyperlink{bibGrupos}{[372, \S 4]} con $H\le\ell$ se pueden usar (3) y (4) de esa nota sustituyendo $Z_H(P)$ por
+\begin{equation*}
+\boxed{\displaystyle
+       \widetilde Z_H(P)=\min\{Z_H(P),
+                    \ell^{1/4}P^{3/4}+s_H/\ell+H/\ell\}.}           \tag{3}
+\end{equation*}
+
+En efecto en cada pieza de $h$ filas de \hyperlink{bibOrden}{[348, \S 4]} usamos $r=\lfloor h/8\rfloor$ y (1). Se suma el precio de las filas con $\sum_h h^{2/3}\le C H^{2/3}$. La alternativa para el costo de $\sum_{i\in J}X_i$ resulta $C_\epsilon\ell^\epsilon (q_H/s_H)\ell^{1/4}P^{3/4}$ más fallo arbitrario. Para centrar se aplica también (1) con test constante multiplicando por $|\mathbb E Y|\le P$. La aproximación del número de omisiones por la duración de \hyperlink{bibOrden}{[348, (6)]} se conserva, y por \hyperlink{bibGrupos}{[372, \S 4]} el error de pasar de costos individuales a $D_J$ sigue cubierto por $C_\epsilon\ell^\epsilon(q_H/s_H)(s_H/\ell+H/\ell)$, que absorbe los fallos. Se toma el mínimo con la prueba anterior.
+
+En la suma simple y las de orden superior de \hyperlink{bibGrupos}{[372, (4)]} se puede usar $P=q_H$ en (3) al precio de pérdidas arbitrarias por la misma selección exterior de \hyperlink{bibOrden}{[348, \S 5]}. En potencias de $\ell$ para $H=\ell^{1+x}$, el nuevo segundo argumento del mínimo requiere sólo
+\begin{equation*}
+1/4+3x/4,\qquad -1/6+x/3,\qquad x .
+\end{equation*}
+
+No hay cambio de los precios de duración y malla. $\square$
+
+\capitulo{391}{Precio de la duración en las dos sumas parciales}
+
+La identidad recíproca de \hyperlink{bibCancelacion}{[336]} usa dos telescopados antes de pasar al indicador de duración. Aplicamos \hyperlink{bibOrden}{[346]} en ambos y conservamos la activación de las visitas de la izquierda en el costo del nodo malo.
+
+\seccion{1. Enunciado}
+
+Usamos las hipótesis de \hyperlink{bibCancelacion}{[336, \S 1]} y \hyperlink{bibOrden}{[349, \S 1]}, con
+\begin{equation*}
+\ell^\eta\max(\sqrt\ell,B)\le\min(d,e)
+                \le\max(d,e)\le s_m\ell^{-\eta},\qquad \eta>0.
+\end{equation*}
+
+En particular, hay una raíz determinista de $M$ filas ordinarias de Poisson de tasa uno, duración $M\lambda$, $\lambda\asymp\ell$, y dos intervalos $A,J$ de tamaños en $[H/4,H]$ separados de $f$ por sendos márgenes de al menos $m$ filas, a distancias totales $O(H)$. Se mantienen los márgenes de \hyperlink{bibForma}{[152, \S 1]}. Para $H\le\ell$ se usan cargos nulos y $b=B=\lceil\ell^\xi\rceil$, $0<\xi<1/4$. Definimos
+\begin{equation*}
+\begin{gathered}
+       s_j=\sqrt\ell\,j^{1/3},\quad w_j=s_j^2,\qquad
+         q_H=H/\ell,\quad Q_H=\min(1,q_H),\\
+ T_d=b s_H/d^2,\qquad T'_e=s_H/e^2,\qquad
+         U_d=T_d(d/s_m+T_d),\quad U'_e=T'_e(e/s_m+T'_e).
+ \end{gathered}
+\end{equation*}
+
+En el lado izquierdo de \hyperlink{bibOrden}{[349, (1)]}, $S_1$ es la suma simple de la malla izquierda y $\Theta(C)$ la duración en $J$ de la canónica de últimos cruces, centrada y truncada como en \hyperlink{bibCancelacion}{[336]}. Para todo $\epsilon>0$ vale
+\begin{equation*}
+\boxed{\begin{aligned}
+ \frac{|\mathbb E[S_1\Theta(C)]|}{w_H}
+ \le C_\epsilon\ell^\epsilon\bigg[
+    &\frac{b}{s_m}\big\{Q_H(d/s_m)^4+(e/s_m)^4+U_d+U'_e\big\}\\
+    &+T_e' q_H(H^{-2/3}+1/s_H)+q_H H^{-1/3}/s_H\bigg].
+ \end{aligned}}                                                     \tag{1}
+\end{equation*}
+
+No modificamos aquí la segunda línea del costo de \hyperlink{bibOrden}{[349, (1)]}.
+
+\seccion{2. Las cotas de pesos}
+
+Fijamos $u\in[0,1]$ en la regla $h$ de \hyperlink{bibCancelacion}{[336, \S 2]} que usa la duración en el sufijo libre desde cada corte $z$ y el paso temporal $e^2$ en la cara derecha reflejada. Escribimos $g$ para el desplazamiento por el costo centrado de las visitas en $A$, proyectado en $[-b,b]$, con paso temporal $d^2$ en la cara izquierda. Sean $\widehat S_g,\widehat S_h$ las sumas seleccionadas de \hyperlink{bibCancelacion}{[336, \S 4]}. Para todo $\alpha>0$, con las excepciones de potencia arbitraria habituales, sus máximas sumas parciales están acotadas, respectivamente, por
+\begin{equation*}
+C_\alpha\ell^\alpha U_d,\qquad
+                   C_\alpha\ell^\alpha U'_e .                      \tag{2}
+\end{equation*}
+
+Las constantes y los órdenes de excepción son uniformes para cada $u$ fijo.
+
+En efecto las dos reglas se definen en todo el corredor ampliado con independencia del paso, omitiendo al evaluar pesos los nodos auxiliares de los extremos. Para $g$ se tiene la invariancia en las fibras buenas y la constancia en cada intervalo de brecha $>B$ por \hyperlink{bibForma}{[124, \S 5]} y \hyperlink{bibForma}{[126, \S 2]}. Para $h$ basta la brecha $>1$ en la cara reflejada. Las dos propiedades, incluida la invariancia en todos los cortes de la regla entera, se verifican en \hyperlink{bibCancelacion}{[336, \S 2]} preguntando qué entradas en la banda reflejada de las $m$ filas pueden ser óptimas. Es la misma pregunta en todas las mallas sucesivas de \hyperlink{bibCancelacion}{[338]}, con los datos de la cara hasta la entrada comunes al variar la fibra buena de cada paso. El desempate sigue por último cruce en el sentido físico y se conserva la lectura de $J$ incluso cuando su frontera inicial está en $f+m$. Así \hyperlink{bibOrden}{[346, (6)]} con las condiciones de \hyperlink{bibCancelacion}{[338, \S 1]} se aplica con amplitud $b$ y con amplitud uno, respectivamente. Los eventos de nodo bueno y los pesos con $h$ son los mismos que al usar amplitud uno, por \hyperlink{bibForma}{[125, (2)–(3)]}, con los mismos polilogaritmos. Se pueden ampliar los corredores al iterar y usar las potencias de fallo necesarias con una sola elección de esos polilogaritmos. Las celdas seleccionadas son las de \hyperlink{bibCancelacion}{[336, \S 4]}. Cada una sólo deja un tramo consecutivo al intersectar con una suma parcial de su malla y su cantidad es de orden $\le C_{\alpha'}\ell^{\alpha'}$ salvo fallo arbitrario para cada $\alpha'>0$. Con pérdidas menores se obtiene (2). No se estiman momentos condicionando en la selección.
+
+\seccion{3. El nodo izquierdo y la detección}
+
+Repetimos \hyperlink{bibCancelacion}{[336, (2)–(5)]} con el cambio de amplitud de \hyperlink{bibOrden}{[349, \S 3]}. Los máximos de la diferencia mixta se calculan primero para el funcional $\Phi_h$ con desplazamiento $g$ de la cara izquierda. Luego se usa $\Phi_g$ con desplazamiento $h$ de la derecha. En cada telescopado el reemplazo de las lecturas anteriores por la inicial usa el máximo de las sumas parciales seleccionadas multiplicado por la variación total de las lecturas, a constante fija. La variación total cuesta $C_\alpha\ell^\alpha$ y exige disjunción a déficit $20b$ en la banda de $m$ filas de la cara opuesta. En efecto son los argumentos de \hyperlink{bibCancelacion}{[336, \S\S 3–4]}. La variación de una lectura es $O(1)$ por \hyperlink{bibOrden}{[349, \S 3]}, ya que en la primera orientación $\Phi_h$ toma valores en $[0,1]$ y en la segunda el desplazamiento tiene módulo a lo sumo uno. Cada cambio exige corte relevante en su intervalo y se suman los intervalos posibles con \hyperlink{bibForma}{[119, (3)]}. Así (2) y \hyperlink{bibForma}{[119, (2)]} permiten el precio $C_\epsilon\ell^\epsilon(b/s_m)(U_d+U'_e)$.
+
+Para el nodo malo de la malla de $e$ y para el de $d$ si $H>\ell$, se usa la misma intersección con disjunción de \hyperlink{bibCancelacion}{[336, \S 4]} a precio $K(b/s_m)(e/s_m)^4$ o $K(b/s_m)(d/s_m)^4$, con $K$ polilogarítmico. Supongamos entonces $H\le\ell$ en la malla de $d$. Aquí $g=[C-C_A]_b$ es no negativo. La disjunción necesaria en las $m$ filas de la derecha es precisamente $\mathcal E$ de \hyperlink{bibForma}{[136, \S 3]}, pues dos valores distintos de $h$ en cortes relevantes exigen duraciones distintas en $J$, por lo que los dos sufijos libres canónicos no comparten marca en esas filas. La presencia de una marca común determinaría la misma cola en ambas lecturas por la elección de últimos cruces.
+
+Además para el descarte de un cambio en un nodo malo se exige $g$ positivo en ese nodo y un corte relevante en su intervalo $I_j$. Para el cotejo del desplazamiento por la malla final con el perfil $C-g$ se necesita un intervalo entre nodos consecutivos con corte relevante y una punta mala. Si $g$ se anula en todo el $I_j$ de esa punta, también se anula en el intervalo entre nodos y ambos perfiles allí coinciden. Esto exige por tanto $Z_1(20b)$ de \hyperlink{bibForma}{[136, \S 3]} en ambos errores. Por la segunda cota de \hyperlink{bibForma}{[136, (4)]} la intersección con $\mathcal E$ cuesta $C_\alpha\ell^\alpha (b/s_m)q_H(d/s_m)^4$. No se exige una omisión en $J$. Como antes los módulos de los cambios están acotados por una constante y basta la cuenta de intervalos de \hyperlink{bibForma}{[119, (3)]}. Las detecciones se usan en los errores, sin añadir indicadores a las identidades de la fibra.
+
+\seccion{4. Recuperar la duración}
+
+Con $D(h)$ y $z_*$ de \hyperlink{bibCancelacion}{[336, \S\S 2–3]} se puede pasar de $D(h)$ a $h(z_*)$ en el producto con $\widehat S_g$ al precio $C_\epsilon\ell^\epsilon (b/s_m)U_d$ por (2) y \hyperlink{bibCancelacion}{[336, (3)]}. En la otra orientación mantenemos \hyperlink{bibOrden}{[349, (3)]} para el producto con $D(g)$, incluido el mismo $T'_e$ y la lectura en el prefijo inicial. Se han acotado así las dos diferencias respecto de la misma media mixta de \hyperlink{bibCancelacion}{[336, (2)]}. Las únicas modificaciones al argumento de \hyperlink{bibOrden}{[349]} fueron en las sumas parciales y en un error por nodo malo. Las excepciones se pagan por momentos polinómicos como en \hyperlink{bibCancelacion}{[336]}. Promediando en $u$ se recupera $\tfrac12+\Theta(C)/(2K_0w_H)$ por \hyperlink{bibCancelacion}{[336, \S 5]}. Se retira el término constante por la media arbitrariamente pequeña y la selección por la identidad de cambio de un solo nodo de esa sección. Absorbiendo $K_0$ y las pérdidas intermedias se obtiene (1). $\square$
+
+\inicioparte{III}{Balance y centros físicos}
+
+\capitulo{392}{Tres correcciones hasta orden 23 sobre 10}
+
+Las ventanas con cambio de \hyperlink{cap389}{[389]}, el soporte de \hyperlink{cap390}{[390]} y la duración de \hyperlink{cap391}{[391]} permiten ensanchar el intervalo de alturas del árbol de \hyperlink{cap380}{[380]}. El nuevo balance llega al punto en que las hojas y la pareja vecina cuestan lo mismo. En el extremo de las mallas recíprocas se agotan seis precios.
+
+\seccion{1. Afirmación y escalas}
+
+Para la forma física por columna de \hyperlink{bibVol}{[56]} y el grupo de extremos no vecinos de \hyperlink{bibExpansion}{[265, (1)]} se tiene, para todo $\epsilon>0$,
+\begin{equation*}
+\boxed{\begin{aligned}
+ g_3(\ell)&=\ell+2\sqrt\ell-\kappa/\ell+b_P/\ell^{3/2}
+                                      -c_{\rm fis}/\ell^2,\\
+ |g(\ell)-g_3(\ell)|+|T(\ell,U)|&\le C_\epsilon\ell^{-23/10+\epsilon}.
+ \end{aligned}}                                                     \tag{1}
+\end{equation*}
+
+Las constantes del centro son las de \hyperlink{bibForma}{[161, \S 1]}, $c_{\rm fis}=c_{\rm ind}-J_*>0$. Para altura y campos de \hyperlink{cap380}{[380, \S 5]} con este centro y la pendiente aproximada de \hyperlink{bibForma}{[115]} basta $0<a<21/26$ fijo.
+
+Tomamos $\Gamma=7/15$, $q=11/6+\Gamma=23/10$. En la raíz de $M=\lceil\ell^{120}\rceil$ filas independientes de Poisson de tasa uno con tiempo $M\ell$ usamos el árbol diádico de \hyperlink{cap380}{[380, \S 1]}, con los mismos márgenes y convenciones de inviabilidad. El bloque de $R_*=2^{\lfloor5\log_2\ell\rfloor}$ filas se centra en un intervalo de \hyperlink{bibExpansion}{[265]}. Cambiamos las alturas inferior y superior a
+\begin{equation*}
+H_0=2^{\lfloor(3/10)\log_2\ell\rfloor},
+          \qquad R_{\rm alto}=2^{\lfloor(12/5)\log_2\ell\rfloor}.
+\end{equation*}
+
+Sea $s_h=\sqrt\ell\,h^{1/3}$, $q_h=h/\ell$. Por \hyperlink{bibCancelacion}{[340, (3)]} se aproxima la pérdida por fila $v(\ell)$ por la suma de las medias de costos a altura $R_{\rm alto}$ dividida por $R_*$. El error por fila cuesta, salvo pérdidas arbitrarias, $1/(\ell s_{R_{\rm alto}})$. En las hojas de $H_0$ filas \hyperlink{bibGrupos}{[370, (4)]} permite conservar los costos individuales y restar las interacciones de las parejas vecinas interiores. El error por fila cuesta $\ell^{-5/2}H_0^{2/3}$. Completar en la media las parejas restantes cuesta $O(\ell^{-2}/H_0)$ por \hyperlink{bibExpansion}{[265, \S 2]}. Los tres precios son de orden $\ell^{-q}$ antes de pérdidas.
+
+Para el padre de altura $2H_0\le H\le R_{\rm alto}$, con hijos $A_1,A_2$, probaremos para cada $\alpha>0$
+\begin{equation*}
+|\mathbb E\delta(A_1,A_2)|\le C_\alpha\ell^\alpha P_H,
+   \qquad P_H=H\ell^{-q}=q_H\ell^{-5/6-\Gamma}.                     \tag{2}
+\end{equation*}
+
+Escribimos
+\begin{equation*}
+\begin{gathered}
+ x=\log_\ell H-1\in(-7/10,7/5],\quad
+ y=3(x-\Gamma)/5,\qquad l=\lfloor\ell^{1+y}/16\rfloor,\\
+ u=\min(0,x),\quad p=\max(0,x)/2,\qquad Q_H=\ell^u.
+ \end{gathered}
+\end{equation*}
+
+Tenemos $-7/10\le y\le x$. Usamos \hyperlink{bibForma}{[129, (3)]} con signos $+,+,-,+$, tres pares separados $A,J$ de longitudes en $[7H/16,H/2]$ con hueco $l$ o $2l$, y esquina de ancho $l$.
+
+En la esquina se aplica \hyperlink{bibForma}{[117, (2)]} con exigencias previas exteriores en los dos intervalos. Para $x\le0$ se usa directamente \hyperlink{bibGrupos}{[370, (1)]} y se suman a lo sumo $h$ parejas a cada distancia $1\le h\le 2l$. Para $0<x\le99/100$ se usa \hyperlink{bibExpansion}{[252, (2)]} con $\zeta=1/100$ e $\iota=1/1000$. A continuación se aplica \hyperlink{bibCancelacion}{[344, (2)]} con $\gamma=\eta=1/1000$ y
+\begin{equation*}
+\rho=101/200\quad (99/100<x\le133/100),\qquad
+        \rho=151/250\quad (133/100<x\le7/5).
+\end{equation*}
+
+En ambos tramos $1+x<2+2\rho/3-\eta$. El término $\ell^{-5/2} l^{5/3}$ tiene potencia relativa $5y/3-x+\Gamma=0$. El otro término cuesta $\ell^{-2}$, $\ell^{-2+2\iota}$ o $\ell^{-2+2\gamma+10\rho/3}$, respectivamente. Sus potencias relativas son $\le0$ por sustitución del extremo inferior de cada tramo, incluida la igualdad en $x=-7/10$ para la primera. Así la esquina entra en (2).
+
+\seccion{2. Elección de intervalos y mallas}
+
+Sea $0<\delta_0<1/100$ que fijaremos pequeño en función de $\alpha$. Las dos mallas se usan para
+\begin{equation*}
+-2/5\le x\le4/5-\delta_0 .                        \tag{3}
+\end{equation*}
+
+Para cada interacción elegimos $m\asymp\ell^{1+Y}$ filas libres a cada lado de la frontera $f$, a distancia $\le2H$ de los extremos lejanos. En las restas se conserva $f$ común. Por defecto tomamos el centro del hueco original y $m=\lfloor l/4\rfloor$, $Y=y$. Hay los siguientes cambios.
+
+\vineta \textbf{Etapas para $-7/25\le x\le9/20$.} Tomamos $Y_*=u-1/200$. Se cumple $-1/2<y<Y_*<\min(0,x)$, con márgenes fijos. Usamos \hyperlink{bibGrupos}{[374, (2)]} retirando por vez las $R_j=2^j l$ filas finales del grupo izquierdo que queda, hasta la última longitud $\le\ell^{1+Y_*}/16$. La resta del paso $j$ usa el centro del hueco anterior a esa retirada, $m=\lfloor R_j/4\rfloor$, $Y=y+j\log_\ell 2$. El hueco mide $R_j$ o $R_j+l$ porque ya se han retirado $R_j-l$ filas. En el último par alejado usamos el centro del hueco final, con $m$ la cuarta parte entera de la última longitud retirada y $Y=Y_*$. Se han retirado en total $o(H)$ filas.\par
+\vineta \textbf{Alturas con $x>4/5-\delta_0$.} Retiramos en un paso $R=\lfloor\ell^{1+y+3/20}/16\rfloor$ filas. Tenemos $0<y<y+3/20<x$ con márgenes fijos y $R=o(H)$. La resta alta usa $Y=y$ y la frontera original. El par alejado alto usa el centro del nuevo hueco, $m=\lfloor R/4\rfloor$, $Y=y+3/20$.\par
+
+Las longitudes se mantienen en $[H/4,H]$. Los grupos, fronteras y parámetros son deterministas. Usamos los pasos
+\begin{equation*}
+\begin{gathered}
+  \sigma=5/6+Y/3,\qquad \Delta=\Gamma+u-Y/3,\qquad
+                    D=\sigma-a_d,\qquad z=p+5/6+x/3-2D,\\
+  (a_d,g_*)=
+  \begin{cases}
+     ((\Delta-p)/4,p),&\text{restas de las etapas},\\
+     (\Delta/4-1/18,(x-y-3/20)/2),&\text{resta alta},\\
+     (\Delta/4,0),&\text{otros casos},
+  \end{cases}\\
+  d=s_m\ell^{-a_d-\theta},\qquad
+  e=s_m\ell^{-a_e}\ \text{en (3)},\qquad
+  a_e=\begin{cases}9/80,&x\le0,\\1/10,&x>0.\end{cases}
+ \end{gathered}
+\end{equation*}
+
+Aquí $g_*$ es el ahorro en la potencia del error de malla. Se toma orden $n=64$, con $\theta,\xi>0$ pequeños. Para $x\le0$ usamos $b=B=\lceil\ell^\xi\rceil$ y cargos nulos. Para $x>0$ usamos $b=\lceil\ell^\xi(1+\sqrt{q_H})\rceil$ y $B=b+\lceil C(1+q_H)\rceil$ con $C$ grande. En (3) usamos los cargos de \hyperlink{bibForma}{[126, \S 4]} con \hyperlink{bibForma}{[138, \S 1]}, comunes para las dos izquierdas en cada resta. A mayor altura se toman los de \hyperlink{bibCancelacion}{[340, \S 4]} y \hyperlink{bibGrupos}{[373, \S 2]}.
+
+En todos los casos
+\begin{equation*}
+\begin{gathered}
+  \Delta,a_d\ge0,\qquad D>\max(1/2,p),\qquad z\le-1/90,\qquad
+   1+Y>1/4,\quad Y\le x,\\
+  3(1+Y)\ge1+x+3/5\quad(x\le0),\\
+  \min(D,\sigma-a_e)>\max(1/2,2p),\qquad Y<1/5\quad\text{en (3)} .
+ \end{gathered}
+\end{equation*}
+
+Estas desigualdades salen de la comprobación afín de \S 4. En la última línea los márgenes dependen de $\delta_0$. Para $x\in[9/20,4/5]$ y la regla directa, $D-2p$, $\sigma-a_e-2p$ y $1/5-Y$ son afines, positivos a la izquierda y cero en $4/5$. El punto final sólo se usa para verificar potencias. Así para $\theta,\xi$ suficientemente pequeños $T_d=b s_H/d^2\le1$ y $d$ tiene margen de potencia sobre $\sqrt\ell$ y $2b$, y bajo $s_m$. En (3) se tiene además margen de ambos pasos sobre $B$ y $m\le\ell^{6/5}$. En la zona alta basta $B=o(s_M)$ porque en \hyperlink{bibCancelacion}{[340]} y \hyperlink{bibGrupos}{[373]} se aplica la inversión con tope de entrada $2b$.
+
+\seccion{3. Los costos a comparar}
+
+Tomamos los siguientes precios de \hyperlink{cap380}{[380, (3)]} para el módulo de la media, salvo pérdidas arbitrarias,
+\begin{equation*}
+\begin{gathered}
+    L_H=b^2 Q_H^2/s_m,\qquad
+    \mathcal M=L_H((d/s_m)^4+b/d+T_d^n),\qquad
+    W_H=q_H Q_H H^{-1/3} b/s_H,\\
+    T_d(d/s_m+T_d)q_H(Q_H H^{-2/3}+1/s_H)
+                              +\ell^{-g_*}\mathcal M+W_H .         
+ \end{gathered} \tag{4}
+\end{equation*}
+
+Cuando no se resta se usa \hyperlink{bibOrden}{[348, (7)]} para $x\le0$, \hyperlink{bibForma}{[156, (1)]} en el resto de (3) y \hyperlink{bibCancelacion}{[340, (4)]} después, los últimos dos con \hyperlink{bibOrden}{[346, (6)]} para la suma simple. Se cumplen los márgenes de \hyperlink{bibForma}{[152, \S 1]} y \hyperlink{bibOrden}{[348, \S 5]} en sus usos, con $H\le\ell^{2-1/5}$ en (3), $m$ de potencia inferior fija y $m^3/H$ de potencia si $H\le\ell$. Se hacen estos cambios en (4).
+
+\numeral{1} \textbf{Duración.} En (3) para cada interacción, incluso en ambas de una resta, se reemplaza $W_H$ por
+\begin{equation*}
+\begin{aligned}
+ W_H T_d+q_H H^{-1/3}\Big[&
+    \frac b{s_m}\big\{Q_H(d/s_m)^4+(e/s_m)^4+U_d+U'_e\big\}\\
+ &+T'_e q_H(H^{-2/3}+1/s_H)+q_H H^{-1/3}/s_H\Big],
+ \end{aligned} \tag{5}
+\end{equation*}
+
+con $U_d=T_d(d/s_m+T_d)$, $U'_e=T'_e(e/s_m+T'_e)$ y $T'_e=s_H/e^2$. Es la sustitución de \hyperlink{bibOrden}{[350, \S 3]} usando \hyperlink{cap391}{[391, (1)]} para el primer orden y \hyperlink{bibForma}{[156, (7)]} para los demás. Se conserva en el primer orden la suma original antes de elegir selectores para el residuo.
+\numeral{2} \textbf{Resta alta.} El primer producto de (4) pasa en su totalidad a $\ell^{-g_*} T_d q_H(H^{-2/3}+1/s_H)$ por \hyperlink{bibGrupos}{[373, (1)]} con $R\ge\ell$. Esto da también el ahorro indicado en $\mathcal M$.
+\numeral{3} \textbf{Restas de las etapas.} Para $x\in[-1/5,2/5]$ se aplica \hyperlink{cap389}{[389, (1)]}. En esta zona $y\ge-2/5$, con igualdad en $x=-1/5$ donde los prefactores pueden dejar $m,R_j$ algo menores que $\ell^{3/5}$. Para todo $x\in[-7/25,0]$ justificamos enseguida la extensión necesaria. Para $x>2/5$ hasta $9/20$ se aplica \hyperlink{cap379}{[379, (1)]} con $m,R_j\ge\ell^{18/25}$ y $R_j\le\ell$. En todas las etapas $f-\max A_j\le 2 R_j$ y $m\le R_j$. Además si $x>2/5$ entonces $x+2y>0$ con margen fijo, por lo que basta soporte uno. En resumen, en el término $T_d(d/s_m)q_H Q_H H^{-2/3}$ de (4) se cambia $Q_H$ por
+\begin{equation*}
+\ell^{-p+\min(0,(x+2Y)/3)} .               \tag{6}
+\end{equation*}
+
+Se puede soltar la razón de amplitudes en el término con $1/s_H$. El ahorro $p$ se conserva en $\mathcal M$.
+\numeral{4} \textbf{Orden uno a alturas pequeñas.} En el término $T_d(d/s_m)q_H/s_H$ se inserta para $x\le-1/2$ el segundo argumento del mínimo de \hyperlink{cap390}{[390, (3)]} con $P=q_H$, y para $-1/2<x\le-1/10$ el precio $Z_H(q_H)$ de \hyperlink{bibGrupos}{[372, (3)]}. La aplicación sin resta es la de \hyperlink{bibGrupos}{[372, (4)]} y \hyperlink{cap390}{[390, \S 2]}, reteniendo el precio original en órdenes superiores. En las restas del intervalo respectivo, \hyperlink{cap389}{[389, (2)]} da soporte $\le C_\epsilon\ell^\epsilon q_H$ para la suma simple y por tanto para todos los indicadores de nivel de \hyperlink{cap389}{[389, \S 4]}. Al integrar \hyperlink{bibGrupos}{[372, (3)]} en vez de \hyperlink{bibOrden}{[348, (1)]} se mantiene (6) y se gana $Z_H(q_H)$ en el término indicado, a pérdidas arbitrarias. Esto usa el retiro de $p_0=\max J-f+m$ filas de \hyperlink{bibOrden}{[348, \S 5]} y \hyperlink{cap389}{[389]} para que el test conserve los dos márgenes.
+
+Precisamos la extensión del punto 3. Para $\ell^{7/10}\le H\le\ell$ se conserva \hyperlink{cap389}{[389, (1)]} si $m\ge\ell^{1/2}$ en lugar de $\ell^{3/5}$, manteniendo $m\le\min(R,H/4)$. En \hyperlink{cap389}{[389, \S 2]} se tiene $q_H\le1$, así que (3) de esa nota sigue valiendo por el mismo presupuesto del prefijo. El radio de banda lejos del último requisito es $\ge\ell^{1/30}$, el de la segunda prueba sigue siendo de orden $R$ y en la suma de los pares de la lista el precio adicional de esa prueba se acota por $C\ell^{1/20+4/10}/R\le C\ell^{-1/20}$. La selección y la cuenta por \hyperlink{bibForma}{[119, (3)]} sólo requieren que $H$ sea de potencia con margen en la raíz. Las sumas de \hyperlink{cap389}{[389, \S 3]} usan $H\ge R\ge m$ y los márgenes de pasos ya verificados para \hyperlink{bibOrden}{[346]}. En \hyperlink{cap389}{[389, \S 4]} se usa para los demás términos \hyperlink{bibGrupos}{[368, \S 4]} con \hyperlink{bibForma}{[136, \S 3]}, \hyperlink{bibOrden}{[348, \S 5]} y \hyperlink{bibOrden}{[349]}, aquí con (5). Exigen los márgenes de \hyperlink{bibForma}{[152]} y $m^3/H\ge\ell^{1/2}$. Los cargos son nulos. Esto justifica la extensión, incluida la cota de soporte usada en el punto 4. En nuestras etapas negativas $1+y\ge69/125>1/2$.
+
+\seccion{4. Balance exacto}
+
+En las siguientes expresiones $J,I$ denotan exponentes. Como en \hyperlink{cap380}{[380, \S 4]}, dividimos por $P_H$. Sin las pérdidas,
+\begin{equation*}
+\begin{gathered}
+   J=z+5/6+\Gamma-a_d,\quad I=J+u-2(1+x)/3,\quad
+   K_2=2z+5/6+\Gamma,\qquad J_2=J-5/6-x/3,\\
+   w=\Gamma-1/3+(u-p)/3,\quad E=\Gamma-1/3+p-(x+Y)/3,\qquad
+                   z_e=5/6+x/3-2\sigma+2a_e .
+ \end{gathered}
+\end{equation*}
+
+La potencia de $L_H/P_H$ es $\Delta$, la de $T_d$ es $z$ y la de $T'_e$ es $z_e$. La tabla muestra el balance con $4/5$ como corte formal. El símbolo $Z$ indica cada una de las tres potencias $1/4+3x/4,-1/6+x/3,x$ para $x\le-1/2$ o las cuatro de \hyperlink{bibGrupos}{[375, \S 4]} para $-1/2\le x\le-1/10$. La resta alta usa sus dos filas específicas en vez de las de las sumas simples y las de orden mayor del residuo. Las dos filas con $I$ directo cubren los tramos sin resta ni retirada.
+
+\par\medskip\begingroup\centering\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}\toprule
+\textbf{Uso} & \textbf{Potencia relativa} & \textbf{Máximo}\\\midrule
+Malla, nodo malo & $\Delta-4a_d-g_*$ & $0$\\[.38em]
+Malla, vecino & $\Delta+p-D-g_*$ & $0$\\[.38em]
+Malla, resto & $\Delta+64z-g_*$ & $-1397/1800$\\[.38em]
+Simple directa hasta $-2/5$ & $I$ & $-3/50$\\[.38em]
+Simple directa en (3) & $I$ & $-1/1200$\\[.38em]
+Resta por etapas & $I-p-u+\min(0,(x+2Y)/3)$ & $-3/50$\\[.38em]
+Alejada por etapas & $I$ & $-11/2400$\\[.38em]
+Alejada alta & $I$ & $-17/80$\\[.38em]
+Simple con soporte & $J_2+Z$ & $-13/200$\\[.38em]
+Simple restante & $J_2$ & $0$\\[.38em]
+Desde orden dos & $K_2-2(1+x)/3+u$ & $-1/10$\\[.38em]
+Desde orden dos & $K_2-5/6-x/3$ & $0$\\[.38em]
+Resta alta & $J+a_d-2(1+x)/3-g_*$ & $-121/360$\\[.38em]
+Resta alta & $J_2+a_d-g_*$ & $-17/72$\\[.38em]
+Duración directa & $w$ & $0$\\[.38em]
+Duración desde orden dos & $w+z$ & $-1/10$\\[.38em]
+Duración simple & $E-4a_d+u$ & $-1/30$\\[.38em]
+Duración simple & $E-4a_e$ & $-1/100$\\[.38em]
+Duración simple & $E+z-a_d$ & $0$\\[.38em]
+Duración simple & $E+2z$ & $0$\\[.38em]
+Duración simple & $E+z_e-a_e$ & $-27/400$\\[.38em]
+Duración simple & $E+2z_e$ & $-7/20$\\[.38em]
+Duración simple & $\Gamma-1/6+z_e$ & $-19/200$\\[.38em]
+Duración simple & $\Gamma-1/3+x/3+z_e$ & $-1/10$\\[.38em]
+Duración simple & $\Gamma-2/3$ & $-1/5$\\[.38em]
+\bottomrule\end{tabular*}\par\endgroup\medskip
+
+En las restas por etapas $Y$ recorre de $y$ a $Y_*$ a precisión $O(1/\log\ell)$. A $x$ fijo las pendientes de $D,z,J,E,z_e$ son $5/12,-5/6,-3/4,-1/3,-2/3$. En la fila con (6) la nueva pendiente positiva es $\le2/3$, menor que $3/4$. Las filas con $-4a_d$ son constantes en $Y$. Las restantes no crecen, de modo que basta $Y=y$ para acotar los costos. Para los márgenes se ensayan ambos extremos de $Y$.
+
+Los tramos son afines para cada sumando en cada uso. Los máximos se verifican por sustitución de
+\begin{equation*}
+-7/10,\ -1/2,\ -2/5,\ -7/25,\ -1/10,\ 0,\ 14/55,\
+                2/5,\ 9/20,\ 4/5,\ 7/5 ,
+\end{equation*}
+
+probando en cada cambio las dos reglas en sus respectivas clausuras. En particular $x+2y=0$ en $14/55$. El programa {\small\texttt{balance\_\allowbreak{}392.py}} hace la comprobación racional e incluye los extremos para la esquina. En la franja $4/5-\delta_0\le x\le4/5$ con la regla alta, todas las potencias menos $w$ son $\le0$ como se verifica también en $x=79/100$. Se tiene $w\le\delta_0/6$. Los márgenes estrictos de \S 2 se conservan con la regla alta en toda esa franja.
+
+Primero se elige $\delta_0$ con $\delta_0/6<\alpha/8$ y luego $\theta$ suficientemente pequeño para mantener los márgenes dependientes de $\delta_0$, seguido de $\xi$ y las pérdidas de todas las entradas. Los factores tienen grados acotados y las elecciones de $\theta,\xi$ se pueden reducir para que el aumento de potencia sea menor que $\alpha/2$ y que $z+\xi+2\theta$ siga negativo. Los redondeos de alturas, anchos y pasos por etapas aportan sólo constantes y en cada padre se suman $O(\log\ell)$ términos. Esto da (2).
+
+\seccion{5. Signo y consecuencias}
+
+Por \hyperlink{bibForma}{[117, (1)]} se recupera el costo de cada padre restando la interacción de la suma de los costos de los dos hijos. Al sumar sobre los $R_*/H$ padres de cada altura y dividir por $R_*$ se absorbe el número de generaciones usando $\alpha<\epsilon/2$. Las medias de hojas de \hyperlink{bibExpansion}{[265, \S 2]} en la misma raíz dan
+\begin{equation*}
+v(\ell)=\kappa_{\sqrt\ell}(1+\sqrt\ell)^{-2}
+               -\ell^{-2}j(\ell)+O_\epsilon(\ell^{-23/10+\epsilon}).
+\end{equation*}
+
+Usando \hyperlink{bibForma}{[143, (1)]} y \hyperlink{bibForma}{[160, (1)]} queda $+c_{\rm fis}$ en la pérdida de orden dos y por tanto $-c_{\rm fis}$ en la forma. La identidad \hyperlink{bibExpansion}{[265, (2)]} con $j(\ell)-J_*=O_\epsilon(\ell^{-1/2+\epsilon})$ da la otra parte de (1), uniforme en los intervalos deterministas de esa nota. Sigue abierto el coeficiente total de orden cinco medios.
+
+Para $\ell=t/k\to\infty$, $k\to\infty$, $k\le\ell^\nu$ con $\nu\ge1$ fijo, por \hyperlink{bibVol}{[75, (1)]} y \hyperlink{bibVol}{[63, (1)]} la altura entre semilla y plano, con centro $kg_3(\ell)$ y escala $\sqrt\ell k^{1/3}$, tiene distancia de Kolmogórov a Tracy–Widom GUE a lo sumo
+\begin{equation*}
+C_{\epsilon,\nu,\gamma'}
+               (\ell^{-\gamma'}+k^{-2/3}+k^{2/3}\ell^{-14/5+\epsilon}),
+                       \qquad 0<\gamma'<1/2 .
+\end{equation*}
+
+Para el campo por separado se usa \hyperlink{bibForma}{[115, (2)]} con $\widehat b_\ell=1+\ell^{-1/2}+\kappa\ell^{-2}$. Los dos cambios de centro en las unidades del campo de \hyperlink{bibEmpalme}{[326, (2)–(4)]} cuestan en cada compacto
+\begin{equation*}
+C_{\epsilon,\mathcal C}
+              \big(K^{2/3}\ell^{-14/5+\epsilon}
+                               +K^{1/3}\ell^{-2+\epsilon}\big).
+\end{equation*}
+
+Con $\ell,K\to\infty$, $K\le\ell^\nu$, $\nu<21/5$ fijo, se obtiene en el acoplamiento de \hyperlink{bibVol}{[87, (1)]} la convergencia uniforme en probabilidad en compactos a $\mathcal L$ en perfiles y visitas y a su reflexión espacial en tiempos físicos. Se mantienen los índices efectivos en ambos centros de la última carta y las libertades de \hyperlink{bibEmpalme}{[326]} por la transferencia de \hyperlink{bibGrupos}{[375, \S 5]}. Así basta $0<a<21/26$ fijo en todas estas formulaciones. El caso de igualdad para $g_3$ sigue abierto. $\square$
+
+\end{document}

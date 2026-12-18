@@ -1,0 +1,23 @@
+# Comparar la ley conjunta de los precios del mismo ambiente
+
+**14 de diciembre de 2026.** En [transiciones](../transiciones/barrera.md) se comparan barreras de una evolución común a todos los destinos. Para estimar conjuntamente $P^T(x_i;y_i)$ con bonos dependientes de la pareja, el máximo ya no separa las variables de entrada y salida. El problema persiste incluso para dos parejas y se relaciona con la [caracterización de Dauvergne y Zhang, §§3–4](https://arxiv.org/pdf/2412.13032v3#page=18).
+
+## 1. Intentos y elección de insumos
+
+El cambio de condición estacionaria de la §3.4 de ese artículo emplea una aproximación a las semillas por traslación de varias entradas brownianas seguidas de LPP. La energía del perfil utilizado allí crece como una potencia inversa del radio de aproximación. No se obtiene directamente con ese cambio una tasa exponencial en una potencia del logaritmo. Otra dificultad es que comparar directamente los incrementos de una salida arbitraria con los de dos alturas estacionarias en la estimación del lema 4.2 cambia el movimiento del test de máximo a un lado de la celda. El cálculo con tres brownianos ordenados necesita conservar la orientación de las dos desigualdades.
+
+En la consulta a [la línea del eje](../../../eje/avances/manuscrito_eje.md) se encontró en [84](../../../eje/avances/84_bifurcaciones_en_celdas_activas.md) una forma de aplicar [31](../../../eje/avances/31_pisos_en_el_maximo.md) en la sustitución de un tramo. Allí se controla la posibilidad de que los incrementos de una entrada arbitraria no coincidan con los de la primera línea en una celda activa. [85](../../../eje/avances/85_reduccion_condicional_de_los_maximos.md) pega un perfil con los incrementos comunes y [86](../../../eje/avances/86_acoplamiento_uniforme_de_una_franja.md) paga los fallos de la coincidencia sólo desde el término cuadrático de Taylor. Adaptaremos estas ideas con tiempo en el sentido físico de OSBD. El eje usa una ley de referencia en un número finito de filas y sus estimaciones de aproximación dependen de una longitud media horizontal creciente. Aquí se debe trabajar con el paisaje directamente y sin pedir que esa longitud crezca.
+
+## 2. Plan para una duración unitaria
+
+Pondremos $n$ intervalos, de longitud $\delta=1/n$, conservando márgenes de tamaño $n^{-1/32}$ en los extremos para comparar por separado. A la izquierda del tramo a cambiar usaremos el paisaje y a la derecha OSBD. Cerca de cada celda de interés podemos examinar un tramo de duración $s=n^{-1/8}$ en cada extremo del cambio. En la referencia se necesita verificar para las entradas en ventanas de tamaño polilogarítmico el argumento de [30](../../../eje/avances/30_caras_brownianas.md) y [31], con paso al paisaje primero en leyes de campos continuos. Para cambiar en ese ensayo la franja de la derecha se usará (TransicionGeneral) del tomo VI aplicada a la variación de un máximo entre dos bonos, como en [84, (5)].
+
+Para las pruebas de la franja central utilizaremos (VentanaLarga) del tomo VI, gracias al control de incrementos que hereda la entrada formada por concatenación. Es importante que esa comparación se pueda usar en una ventana que mide al menos $n^{2/3}$ en las unidades propias de la franja corta, y que admita umbrales deterministas arbitrarios fijados por las franjas exteriores. La escala prevista es $\log n$ un múltiplo pequeño de $(\log T)^{1/40}$. Queda comprobar en particular los extremos de las franjas, los cambios de pendiente al localizar hacia posiciones que no son características y la extensión al campo temporal completo.
+
+
+## 3. Extender el acoplamiento
+
+Tras el cambio de una lista de parejas, usaremos (HojaAcoplada) en franjas consecutivas de tamaño $\Delta\asymp n^{-1/10000}$ en [EscalasCampo](geometria.md). Una ventana global admisible en cada franja tiene radio $\Delta^{2/3}n^{1/1000}$. Se propone acoplar todo el campo con $|x|,|y|,|s|,|t|\le n^{1/200000}$ y $t-s\ge n^{-1/200000}$. En los tiempos de la partición se localizarán los cortes de los óptimos por techos y pisos usando sólo pares de intervalos. El costo acumulado de los errores del acoplamiento es el número de franjas por el error absoluto de una franja en unidades comunes.
+
+Para tiempos que no son de la partición se quiere un módulo conjunto en las cuatro coordenadas, volviendo a las ideas de [módulo temporal](../transiciones/modulo.md) y extendiéndolas a los dos extremos. En el nivel más fino se aprovechará la monotonía del precio crudo desde filas físicas fijas al ampliar el tiempo disponible. Los movimientos de orden de una celda en la red transversal se pagan por separado. El control para la referencia se podrá tomar por límite cualitativo a $n$ y ventanas fijos antes de aumentar el dominio.
+

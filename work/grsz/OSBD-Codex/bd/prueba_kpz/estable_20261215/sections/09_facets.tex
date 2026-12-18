@@ -1,0 +1,162 @@
+\section{Excluding interior facets}\label{sec:facets}
+
+\subsection{A uniform loss from a tangent}\label{sub:tangent}
+
+For an interior price $q$ write
+\[
+ \Gamma_q(x)=v(q)-qx-g(x),\qquad
+ I_q(b)=\{x\in[-1,1]:\Gamma_q(x)\le b\}.
+\]
+These sublevel sets are intervals of directions for $b\ge0$.
+For small enough $b$ and prices in the compact, they stay in a
+common interior compact. Indeed for $q<r_*$ the function $g(x)+qx$
+is decreasing near $1$ by \eqref{eq:priceinterval}, and likewise
+increasing near $-1$ for $q>-r_*$. Now use joint continuity and
+compactness.
+
+\begin{proposition}\label{prop:facets}
+There is $d_0>0$ such that for large $L$,
+\begin{equation}\label{eq:nearflat}
+ |I_q(e^{-L})|\le e^{-d_0\sqrt L}
+\end{equation}
+uniformly on the price compact. In particular $g$ is strictly
+concave on $[-1,1]$ and $v$ has a continuous derivative $c(q)$
+for $|q|<r_*$. On interior compacts of directions, for $0<|x|$
+sufficiently small,
+\begin{equation}\label{eq:tangent}
+ g(c)-R(c)x-g(c+x)\ge \exp\{-C\log^2(2/|x|)\}.
+\end{equation}
+\end{proposition}
+
+Indeed a facet would have an interior price by
+Proposition~\ref{prop:terminal} and would give positive length
+bounded away from zero at all levels. Once facets are excluded,
+each interior price has a unique supporting direction, hence equal
+to $v'(q)$ and continuous by convexity. The functions $c$ and $R$
+are then inverse increasing bijections, in particular $c(0)=0$ by
+symmetry. To get \eqref{eq:tangent} take $q=R(c)$ and a level
+in \eqref{eq:nearflat} giving length at most $|x|/2$.
+
+\subsection{Selecting a level and a duration}\label{sub:nearlevel}
+
+If \eqref{eq:nearflat} fails, take $L\to\infty$ and prices varying
+in the compact with $|I_q(e^{-L})|\ge e^{-o(\sqrt L)}$. Put
+$M=\exp(\sqrt L)$. Over complete blocks of length $4\sqrt L$ between
+$L/2$ and $L$ the total drop of the log length is $o(\sqrt L)$.
+There are order $\sqrt L$ such blocks. For some block right end $l$,
+\begin{equation}\label{eq:chooselevel}
+ \begin{aligned}
+ b&=e^{-l},\qquad I_q(b)=[d-a,d+a],\qquad 2a\ge e^{-o(\sqrt L)},\\
+ |I_q(b M^4)|&=(1+o(1))\,2a .
+ \end{aligned}
+\end{equation}
+Take $e_\sigma=d+\sigma a$, $\kappa=b M^3$, $\sigma=\pm1$.
+If $x$ supports $q+\sigma\kappa$, then $\Gamma_q(x)\le2\kappa$
+by comparison with a supporting direction at $q$. By
+\eqref{eq:chooselevel} its distance to $I_q(b)$ is $o(a)$.
+Consequently
+\begin{equation}\label{eq:edgeprice}
+ v(q+\sigma\kappa)-v(q)-\sigma\kappa e_\sigma
+ =-\Gamma_q(x)+\sigma\kappa(x-e_\sigma)\le o(\kappa a).
+\end{equation}
+
+Use \eqref{eq:band} with $p=q$, at the scales
+\[
+ t_-=b^{-2} M^{-4},\qquad S=b^{-2} M^{-2}.
+\]
+For $1\le t\le S$ we have $F(t)\le C\sqrt{tL}$. Indeed integrate
+\eqref{eq:connector}, cutting the probability off at one and using
+the deterministic bound $C(1+s)$ on the deficit at duration $s$
+for the remaining tail. This costs at most
+$C\sqrt{s\log(2+s)}$ for large $s$, in addition to the shape loss
+in the band, which is at most $bs+C$ by local Lipschitz continuity
+for rounding. Use $b\sqrt S=1/M$ and the crude bound at bounded
+durations.
+
+\paragraph{One lower bound at a large age.}
+We claim
+\begin{equation}\label{eq:onefloor}
+ F(S)\ge c_1\sqrt{aS}/L .
+\end{equation}
+For some $k$ between $N=\cl{S^4}$ and $2N-1$,
+$m_q((k+1)S)-m_q(kS)-Sv(q)\le1$. Indeed the average telescopes
+and is at most $C\sqrt{NS\log(2NS)}/N=o(1)$ by
+\eqref{eq:affine}. From the line of price $q$, for the integers
+$n_\pm$ nearest $(d\pm a/2)S$, consider
+\[
+ Y_n=h_n((k+1)S)-h_0(kS)+qn-Sv(q).
+\]
+Their means are at most one. Their negative parts have means at
+most $F(S)+C$ by testing the offer from zero in the last slab.
+On failure of access just wait from the destination itself.
+The expected cost of this comparison is at most polynomial by
+\eqref{eq:cone}, while failure of access is exponentially unlikely
+and independent of the input of this slab. The difference of the
+two $Y$'s is a corrected spatial increment at age $(k+1)S$ and
+distance $aS+O(1)$. This distance lies within the square-root range
+of \eqref{eq:loglower} because the age is of order $S^5$, and
+$\log S\asymp L$. Thus
+$\bE|Y_{n_+}-Y_{n_-}|\ge c\sqrt{aS}/L$, which proves
+\eqref{eq:onefloor} by $\bE|Y_n|\le1+2\bE Y_n^-$.
+
+Choose $1\le t\le S$ and $n$ in the band so that
+$\bE D(t,n)/t^{1/4}$ is at least half its supremum on this range.
+By \eqref{eq:onefloor} this ratio is at least
+$c\sqrt a S^{1/4}/L$. Up to $t_-$ the upper bound is
+$C\sqrt L\,t_-^{1/4}$, negligible since $t_-/S=M^{-2}$ and
+$a\ge M^{-o(1)}$. Indeed the
+ratio of the upper bound to the stated lower bound is at most
+$C L^{3/2}M^{-1/2}/\sqrt a=o(1)$. Thus $t\ge t_-$ and
+\eqref{eq:defgrowth} holds
+with $\gamma=1/4$, absorbing bounded costs by divergence of the
+selected ratio. These choices of $k,t,n$ depend only on expectations
+under the ordinary law. In particular the intervals to which the
+comparison will be applied can all be fixed before observing paths. With $Q=F(t)$ we have
+\begin{equation}\label{eq:facparams}
+ Q\ge c\sqrt{at}/L,\qquad bt=o(Q),\quad
+ \sqrt{tL}=o(\kappa at),\quad at\to\infty,
+\end{equation}
+since $b\sqrt t\le 1/M$ and $\kappa\sqrt t\ge M$.
+
+\subsection{Two prices for tracking and the reserve}\label{sub:facreserve}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:facets}]
+Use the prefix and suffix upper bounds of
+Section~\ref{sub:hypfacet} at $q,q\pm\kappa$ with cost
+$A=C\sqrt{tL}$. Impose them in all deterministic slabs involved
+in each application and for all sites in $[-100t^5,100t^5]$. The
+joint failure probability can be made $O(t^{-4})$ by a union over
+time meshes and destinations. Tracking will use $O(t^3)$ slabs and
+the reserve a fixed number, so $\log t\asymp L$ suffices.
+
+Take $e=e_\sigma$, $s\in[t/10,t]$ and $N=\cl{t^3}$. By
+\eqref{eq:connector}, to the site nearest $eNs$ one can achieve
+corrected reward $Z\ge-bNs-C\sqrt{Ns\log(Ns)}-C=-o(NQ)$ except
+with probability $o(1)$. The cone stays within the stated region
+with probability tending to one. Apply \eqref{eq:tilttrack} with
+$\alpha$ the positive part of the left side of \eqref{eq:edgeprice}
+divided by $\kappa$, so $\alpha=o(a)$. Summing as before gives
+\[
+ \sum_k D_k\le4N A/\kappa+2N\alpha s-2 Z/\kappa+1=o(Nat)
+\]
+by \eqref{eq:facparams}, $b/(\kappa a)\to0$ and
+$\sqrt{Ns\log(Ns)}/N=O(A/\sqrt N)$. This is \eqref{eq:track}.
+
+For the reserve in Proposition~\ref{prop:competition} with $K\ge2$
+fixed use $s=t/K$. The rounded displacements satisfy
+$|x_{i+1}-x_i-ds|\le as/2+2$, so their directions belong to
+$I_q(b)$ eventually. With failure $O(t^{-4})$ there is access,
+the cones remain in the test region and optimizers have
+$Z\ge-bs-A$ by \eqref{eq:connector}. At each cut use
+$q+\sigma\kappa$ on the prefix with the sign of the deviation
+and $q$ on the rest. For the largest deviation $D_*$ from the line
+of speed $d$ from the start, \eqref{eq:edgeprice} yields
+\[
+ -bs-A\le Z\le 2A-\kappa D_*+\kappa(a+o(a))s .
+\]
+Hence $D_*\le2as$ by \eqref{eq:facparams} with $K$ fixed. On the
+exceptional event, the deficit based on the positive part costs
+at most $C(1+s)$, contributing $o(1)$ in expectation. The reserve
+condition holds. This contradicts Proposition~\ref{prop:competition}
+and proves \eqref{eq:nearflat}.
+\end{proof}

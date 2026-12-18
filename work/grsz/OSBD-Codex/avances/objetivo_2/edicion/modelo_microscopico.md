@@ -1,0 +1,7 @@
+## Modelo y dependencias
+
+**Equilibrio.** En la recta entera suena un reloj de tasa uno independiente por fila $i$, que actualiza $h_i\gets 1+\max(h_i,h_{i-1})$. Escribimos $\eta_i=h_{i-1}-h_i$. Tomamos (CU) o el [tomo III](forma/aplicacion.md), con pendientes en un compacto interior y constantes localmente uniformes. El acoplamiento por los mismos relojes en el pasado da dos configuraciones de gradientes $\eta^+\ge\eta^-$, con $+$ para la pendiente mayor.
+
+**Unidad.** Si $I=(\rho_-,\rho_+]$ tiene longitud $\delta$, la observación por unidad $\Pi_I$ sesga la pareja ordinaria por $\omega_0/\delta$, donde $\omega_i=\eta_i^+-\eta_i^-$. Se elige después un número uniforme de uno a $\omega_0$. Su límite en bloques finitos al contraer el intervalo a $\rho$ se escribe $\Pi_\rho$. Se distingue de la ley de Palm por sitio y de la ley de Palm por marca temporal. Las medidas $\nu_I,\nu_\rho$ sin la ponderación por la masa de cero sólo se usan sobre parejas distintas.
+
+**Escalas.** A pendiente central $r_0$ ponemos $\sigma^3=\chi^2 v''/2$, $\tau=2\sigma^2/\chi$, $N=\tau T^{2/3}$, $s=\sigma T^{1/3}$ y $l=\delta N/(2s)$. El [resultado a radio fijo](unidades/unidad.md) precede a la comparación creciente del capítulo 220, que usa (ListaFuerte), (PalmBrowniano) y (UnidadTV). El control en tamaño de la derivada en el capítulo 214 utiliza la [cota para masa pequeña](saltos/pequena.md). Se indican las demostraciones directas que se aplican sólo al continuo. Véanse los [dictámenes y correcciones](microscopico/revision.md).

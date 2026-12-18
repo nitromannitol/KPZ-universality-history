@@ -1,0 +1,306 @@
+\section{Exterior data near a separation}\label{sec:exteriors}
+
+Our next objective is a comparison of the law near a separation
+for two different pairs of terminal problems. A basic unit of the
+comparison will be a cell containing the separation. Its surrounding
+region is larger than the cell in both coordinates. We first show
+that at most scales the information outside this region admits two
+well separated positions where the terminal problems favor different
+continuations. The estimates will also apply to a short displacement
+of the sampling point away from the separation.
+
+\subsection{Cells and regions}\label{sub:cells}
+
+Take the set of indices
+\[
+ I=[N/4,N/3]\cap\Z,\qquad N=\log_2 n,\qquad j_-=\min I.
+\]
+Use Section~\ref{sub:switchdata} with $M=2,\ \beta=4/5$ and lower
+winners. We call $(i_*,u)$ the separation, using the smaller site
+just after the mark. In the following sections the estimates are
+uniform in the terminal problems in these ranges, at any fixed
+price $r$ in an interior compact. Let $\bar c$ be the nearest
+multiple of $2^{1-j_-}$ to $c$, with deterministic tie breaking.
+At index $j\in I$ let
+\[
+ S=2^j,\qquad B=B_S,\qquad R=R_S,\qquad d_j=2^{\fl{\log_2 R}} .
+\]
+Then $|\bar c-c| S/R\le C n^{-1/4}S^{1/2}\le C n^{-1/12}$ by
+\eqref{eq:segmentscale}.
+In coordinates $t,i-\bar c t$ take the half-open grid of lengths
+$S,d_j$ with origin zero, including the left endpoints. Denote
+the cell of $(i,t)$ by $C_j(i,t)$. For a cell $C$ of center
+$(t_C,x_C)$ in grid coordinates use
+\begin{equation}\label{eq:region}
+ s=(t-t_C)/S,\qquad x=(i-\bar c t-x_C)/R,\qquad
+ \cU_C=\{|s|\le2,\ |x|\le W\}.
+\end{equation}
+The boundary belongs to the region, even when a whole column of
+clocks lies there. All durations and transverse positions in a
+cell calculation will be expressed in its units unless indicated.
+Rewards always use the true price and speed function.
+
+The grids are nested. Translation between two cells at the same
+index uses an integer spatial translation since $\bar c S$ is an
+integer, and respects all finer grids. The regions are also nested
+for fixed sufficiently large $W$. Indeed
+$R_{2S}/R_S\ge1+d_*$ for some uniform $d_*>0$. To see this, write
+$B_{2S}/B_S=1+\epsilon$ and $h=1/B_{2S}$. If $0<\epsilon<1$,
+the two extra intervals for the radius $(1+\epsilon)h$ have
+total speed mass at most $C\epsilon^\alpha U(r,h)$ by applying
+\eqref{eq:secants} at their centers and enlarging to radius $3h$
+about $r$. Thus $2\le(1+\epsilon)^2(1+C\epsilon^\alpha)$ by
+\eqref{eq:units}. An immediate child has center at distance at
+most $1/2$ in each parent coordinate from the parent center, so
+it suffices that $W/(1+d_*)+1/2<W$. For $j-l\in I$, $l\ge1$,
+the number of descendants of time ratio $q=2^{-l}$ is bounded by
+\begin{equation}\label{eq:cells}
+ 2^l d_j/d_{j-l}\le C q^{-1-2\Theta}.
+\end{equation}
+A spatial mesh can stay unchanged through successive indices.
+
+\subsection{The exterior experiment}\label{sub:exterior}
+
+Consider a region whose top precedes time zero. Its exterior
+$\cO_C$ consists of the clocks off the region and the stationary
+past through a common deterministic earlier time, anchoring heights
+at that time. We can equally use the past construction of
+Proposition~\ref{prop:stationary}. When an earlier time is needed
+for a finite set of tests we take it before all their regions.
+The ordinary conditional distribution inside is a product of
+Poisson laws. We use versions obtained by integrating these clocks.
+Statements for given exteriors are understood off null sets,
+simultaneously for the countable cells.
+Almost surely there are no marks on the deterministic temporal
+cuts in use.
+
+At $s=-2$ take the list $E(t,i)/B$, and at $s=2$ the two lists
+$P^e_t(i)/B$ from \eqref{eq:switchdata}. Subtract from each list
+its entry at the site nearest to $x=0$ on its own cut. Denote the
+results by $f,P_1,P_2$ respectively. They are exterior data, with
+finite reference entries required. The two problems in the full
+slab maximize
+\begin{equation}\label{eq:cellproblem}
+ f(x)+U(\pi)+P_e(y)
+\end{equation}
+between its temporal faces. Here $x,y$ are the transverse locations
+of the two endpoints. We occasionally allow one artificial jump of
+at most $2R_0$ sites, where
+\begin{equation}\label{eq:jumpcut}
+ R_0=\cl{(\log n)^2},\qquad L_0=(\log n)^3 .
+\end{equation}
+It has zero physical reward and contributes $r$ times its signed
+displacement divided by $B$ to $U$. It is only a query of the
+lists on the two sides of a cut. At a mark it may be placed before
+or after the update. Actual paths use \eqref{eq:update} throughout.
+
+Fix $D_0\ge2$, $d>0$, $0<100\lambda<\min(1,d)$, $\zeta>0$,
+a finite mesh in $[-D_0,D_0]$ and a constant $V_0$. Take
+$p_c=p_c(2)$ of Corollary~\ref{cor:middle}. Call the exterior
+admissible if the time and finiteness requirements hold and
+the following tests pass. In evaluating lists on a mesh use the
+nearest sites with consistent tie breaking.
+\begin{enumerate}
+\item At all sites $|f(x)|,P_1(x),P_2(x)\le D_0(1+|x|)^{3/4}$.
+There are mesh positions $T^-<T^+$ at distance at least $d$
+where both continuation lists are bounded in absolute value by
+$D_0$ and have oscillation at most $\lambda$ in the respective
+neighborhoods of radius $\zeta$, with
+\begin{equation}\label{eq:cellgap}
+ (P_1-P_2)(T^-)-(P_1-P_2)(T^+)\ge d .
+\end{equation}
+\item All paths avoiding $\cU_C$ have value at most $D_0$ in
+\eqref{eq:cellproblem} for either problem, even allowing one
+artificial jump at $|s|\le1/2$. All sides of jumps must avoid
+the region.
+\item With conditional probability at least $1-p_c/100$, the
+upper bound and both connections in \eqref{eq:segment} hold on
+the entire slab in these coordinates with constant $V_0$ and
+a fixed common $k>0$ (decreased if necessary).
+\end{enumerate}
+Use the first qualifying pair in a deterministic order. Test (ii)
+is exterior since the lists and all clocks of the paths are.
+Measurability follows by exhaustion in finite boxes and enumeration
+of the finite marked lists there. For an artificial jump in a
+waiting interval its possible times are determined by affine
+inequalities for avoidance on the two sites. The two faces of
+marks can be tested separately.
+
+\begin{proposition}\label{prop:exteriors}
+Given $\eta>0$, the parameters can be chosen, with $V_0$ arbitrarily
+large above a threshold independent of $W$, so that for all fixed
+sufficiently large $W$ the following holds. For each fixed $A>0$
+and some $\kappa>0$, with probability at least $1-C n^{-\kappa}$,
+\begin{equation}\label{eq:exteriors}
+ \#\{j\in I:\exists (i,t),\ |i-i_*|,|t-u|\le A(\log n)^A,\
+          \cO_{C_j(i,t)}\text{ inadmissible}\}\le\eta |I|.
+\end{equation}
+The exponent can be chosen independently of $A$.
+\end{proposition}
+
+\subsection{Hiding the region}\label{sub:hide}
+
+By \eqref{eq:switchage}, with $b'=2/3$ and $K$ large, we can
+work on
+\[
+ n^{2/3}\le -u\le n^K,\qquad |i_*|\le n^{K+1},
+\]
+losing $O(n^{-2})$. Test all integer centers $(i_0,u_0)$ in these
+bounds enlarged by two. At each center include all candidate cells
+meeting the box of physical radii $A(\log n)^A+2$. There are at
+most four per index for large $n$ since both mesh lengths grow at
+least as powers of $n$. Eventually we use $(i_*,\fl u)$. The cuts
+$t_l=t_C+lS$ for $l=-2,2,3$ lie within $4S$ of $u_0$, with
+$t_2\ge u+5S/4$ at this last center and $t_3<0$.
+
+Split the budget of exceptional indices into a fixed number of
+positive fractions. Use Proposition~\ref{prop:goodscales} at
+all centers with failure probability $O(n^{-2})$ after summation.
+Its estimates transfer to candidate coordinates. The transverse
+center changes by at most $R/2+O_A((\log n)^A+1)$ in physical
+units at the center time. For an interval of length $s'$ the
+diameter error is at most $|\bar c-c|s'/R\le s'/S$ in normalized
+units. Its contribution is absorbed as after \eqref{eq:segment}.
+
+The conditional test (iii) needs a separate argument. Use the
+variables $V_k$ of Section~\ref{sub:frequencysegments} at this
+center. For $0\le k\le j+1$, set $g=j+2-k$ and require
+\begin{equation}\label{eq:hidden}
+ \bP(V_k>L_* 2^{g\theta/16}\mid\cO_C)
+       \le(p_c/100)2^{-g-1}
+\end{equation}
+for each candidate $C$ at $j$. For fixed $k,j$ the probability
+of any failure is at most
+$C_p p_c^{-1} L_*^{-p}2^{-g(p\theta/16-1)}$ by Markov's inequality
+and the tower property. For these fixed centers and candidate cells the conditional
+probability uses only the clocks in the time slabs of $k$ outside
+$\cU_C$. It integrates
+the independent clocks in the intersection. Thus the largest
+$g+1$ of any failure at $k$, or zero if none, gives variables
+independent between $k$ at each center. Their sum dominates the
+number of exceptional $j$. At each fixed positive parameter their
+exponential moments tend uniformly to one as $L_*\to\infty$, by
+taking $p$ large first and summing over $g$. The exponential
+estimate of Section~\ref{sub:frequencysegments} applies after
+the union over centers. At a successful index sum \eqref{eq:hidden}
+over $k$ conditionally and use the deterministic concatenation in
+that section. This proves test (iii) with $V_0$ independent of $W$.
+Only the test itself is retained as exterior information.
+
+\subsection{Opposite preferences on the upper face}\label{sub:preferences}
+
+Use the anchor $b_*$ in \eqref{eq:goodequilibrium} and put
+\[
+ H_l(x)=(E(t_l,i)-b_*)/B,\qquad
+ P^0_{e,l}(x)=P_{t_l}^e(i)/B,\qquad F_e^0=(F_e-b_*)/B .
+\]
+The anchor will cancel. At the actual center the two winners start
+at bounded distance from the cell axis at separation. Their
+segments from there have zero deficit. By Section~\ref{sub:loss}
+their positions on cuts 2 and 3 are in a compact interval of
+radius $D_2-3$ at each good index, with fixed $D_2$. On the
+interval enlarged to radius $D_2$ require access and an absolute
+bound $C_2$ on the normalized optimal reward between every pair
+of sites from 2 to 3. By Theorem~\ref{thm:four} the failure cost
+can be made arbitrarily small for fixed candidates by taking
+$C_2$ large. The slabs lie between $u_0+S$ and $u_0+4S$. Thus
+\eqref{eq:sidetests} applies before selecting the center, summing
+over at most four candidates per index.
+
+Connect from each site $x$ in cut 2 to the position of the
+corresponding winner in cut 3 and keep its continuation. Using
+\eqref{eq:goodequilibrium} gives
+\begin{equation}\label{eq:continuationdef}
+ 0\le F_e^0-H_2(x)-P^0_{e,2}(x)\le C_3
+ \qquad (|x|\le D_2,\ e=1,2).
+\end{equation}
+In particular $|F_e^0-P^0_{e,2}(0)|\le C_4$, and the anchored
+$P_e$ are bounded in absolute value on this compact. Elsewhere
+$P_e(x)\le C_4-H_2(x)$, allowing $-\infty$. Thus we have the
+required growth bound on $|f|,P_1,P_2$, and for every ordinary path
+\begin{equation}\label{eq:cellupper}
+ f(x)+U+P_e(y)\le F_e^0-H_{-2}(0)-P^0_{e,2}(0)\le C_6 .
+\end{equation}
+
+Every optimal continuation from the compact in cut 2 has deficit
+at most $C_3 B$ up to cut 3 by \eqref{eq:continuationdef} and
+$H_3(y)+P^0_{e,3}(y)\le F_e^0$. Hence its position $y$ there is
+in a fixed larger compact of radius $D_3$. Writing $K_{2,3}$ for
+the unrestricted kernel in units of $U$ gives
+\[
+ P^0_{e,2}(x)=\max_{|y|\le D_3}
+       \{K_{2,3}(x,y)+P^0_{e,3}(y)\},\qquad |x|\le D_2.
+\]
+For each fixed tolerance $\lambda_0>0$ require access and an
+oscillation at most $\lambda_0$ in this kernel on the two compacts
+when the first site varies by at most $\rho(\lambda_0)$ in
+normalized units. This is another one-sided test by
+\eqref{eq:fourmodulus} for a sufficiently small radius. The same
+modulus holds for both lists on the smaller compact by maximization
+with the common continuation for each group.
+
+At the two positions $\alpha_*,\beta_*$ of $X,Y$ on cut 2
+we have, except for the allotted indices,
+\begin{equation}\label{eq:switchedgap}
+ \begin{aligned}
+ &(P_1-P_2)(\alpha_*)-(P_1-P_2)(\beta_*)\\
+ &\hspace{2em}=[D(t_2)+F_2-E(t_2,X_{t_2})-P_{t_2}^2(X_{t_2})]/B
+ \ \ge\ \delta .
+ \end{aligned}
+\end{equation}
+Indeed apply \eqref{eq:switch} with $a=1/4,b=1/3$ and a sufficiently
+small exception budget, using $t_2\ge u+S$. This costs
+$O(n^{-\kappa})$. Both losses are nonnegative at the same cut.
+
+Taking $\lambda_0=\delta/8$ first gives
+$\beta_*-\alpha_*>\rho(\delta/8)$. Fix $d$ below half of both
+this radius and $\delta$, and $D_0$ larger by at least two than
+$D_2$, the growth and absolute bounds and $C_6$. Take $\lambda$
+as in test (i) and impose the second modulus with tolerance
+$\min(\lambda,\delta/8)$ and radius $\rho_1\le\min(1,\rho(\delta/8))$.
+Use a mesh of step at most $\rho_1/10$ on $[-D_2+1,D_2-1]$ and
+$\zeta=\rho_1/10$. Points nearest to the two positions, even
+after site rounding, are separated by at least $d$. Their
+neighborhoods have the required oscillations, and the total loss
+on the four terms of \eqref{eq:switchedgap} is at most $\delta/2$.
+This proves test (i). The choice retained from this test uses
+only the two exterior lists.
+
+\subsection{Paths avoiding the region}\label{sub:avoid}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:exteriors}]
+In the ordinary sample consider a path of finite total offer
+with the artificial jump, appending a realizing continuation.
+Up to the jump its physical value is bounded by the true height at
+the departing site. Replace that prefix by a true optimizer up to
+the receiving site at the same time. The cost is at most $2R_0$
+times the maximum of the absolute physical unit gradients along
+the displacement on the relevant face. The rest is feasible, and
+all affine corrections cancel because the jump was included in
+the displacement.
+
+These gradients are at most $(\log n)^2$ except with probability
+smaller than every inverse power of $n$. Indeed a polynomial
+spatial box suffices for all relevant paths. In the backwards
+count \eqref{eq:cone} up to a horizon $T$ of order $n^K$, the
+cost $(CT)^m/m!$ for length $m$ is multiplied by at most
+$(4R_0+1)(m+1)$ for a possible discontinuity. Only its order among
+marks and its displacement are needed. Sum over $m$ larger than
+a large constant times $T+n^2$ and over the terminal sites, and
+enlarge the box by $2R_0+2$ sites. At each edge a gradient changes
+only at marks of its two sites. Use Lemma~\ref{lem:envelope} at
+the initial cut and, by \eqref{eq:mecke}, just before every mark
+in the enlarged deterministic box. The update bounds the new
+gradient by one plus a fixed sum of neighboring absolute gradients.
+The exponential tail absorbs the polynomial cost, including both
+faces of marks. Consequently the cost divided by $B$ is
+$O(R_0(\log n)^2/B)=o(1)$ uniformly by \eqref{eq:segmentscale}.
+
+This extends \eqref{eq:cellupper} with the available slack to the
+artificial jump. Keep only the conclusion for paths avoiding
+$\cU_C$, giving test (ii) without revealing interior clocks. All
+unconditional tests were made before the selection of the center.
+The margin $A(\log n)^A$ affects only the threshold on $n$.
+Summing the exception budgets and the failure bounds proves
+\eqref{eq:exteriors}.
+\end{proof}

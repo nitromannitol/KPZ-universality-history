@@ -1,0 +1,258 @@
+\section{Two uses of local rewards}\label{sec:gates}
+
+We apply Proposition~\ref{prop:localreward} first to force different
+maximizers through a common mark under resampling. The second
+application sets two rewards independently with a prescribed
+tolerance. These constructions operate on the original bilateral
+clocks throughout. In particular we must bound paths which leave
+the modified region and then return.
+
+\subsection{Replacing a strip}\label{sub:replacestrip}
+
+Use the units of Section~\ref{sub:shortevents} with $\bar c=c$,
+a duration $\sigma S$, a fixed $0<\rho<1$ and the strips
+\[
+ K=\{|x|\le\rho\},\qquad K^+=\{|x|\le10\rho\}.
+\]
+Write $w(x)=(1+|x|)^{3/4}$ and fix $C\ge1$. Put $\Lambda=30(C+1)$.
+For all sufficiently small $\sigma$ and then large $S$, there are
+a deterministic $h\ge\Lambda+12$ and a fixed finite $H>h+1$
+bounded independently of $\sigma,S$ with the following property.
+Except on an exterior event of probability at most $C_p\sigma^p$
+for every fixed $p$, a fresh ordinary filling of $K$ gives all the
+following conditions with conditional probability at least
+$p_*>0$, which may depend on $\sigma$.
+\begin{enumerate}
+\item A full path in $K$ has $U\ge h-1/10$.
+\item Any two full paths with endpoints in $K^+$ and
+$U\ge h-\Lambda$ use a common mark.
+\item Every full path visiting $K$ with some endpoint outside $K^+$
+satisfies $U<-10C(w(x)+w(y))$, where $x,y$ are its two endpoints.
+\item Every full path with both endpoints in $K^+$ has $U\le H$.
+\item Each output site in $K^+$ can be reached from some input site
+in $K^+$ with $U\ge-H$.
+\end{enumerate}
+Conditions (iii) and (iv) hold also in an ordinary original sample,
+except with probability at most $C_p\sigma^p$.
+
+Indeed in Proposition~\ref{prop:localreward} use $\delta=\sigma$,
+one center at zero, $a_*=\rho/10$, $\eta=1/10$, $h_{\min}=10$,
+and the meeting requirement with this $\Lambda$. Take $H=H_*+2$.
+The local event $E$ uses only clocks in $K$. Any visitor in (iii)
+is inactive, has $D\ge9\rho$ and $|x|,|y|\le D+\rho$.
+Choose $L'$ large depending on $\rho,C$. Then
+\eqref{eq:inactive} gives (iii). For both endpoints in $K^+$ every
+path of $U\ge h-\Lambda$ must be active, so (i), (ii) and (iv)
+also follow. In an ordinary sample (iii) and (iv) follow directly
+from \eqref{eq:shortordinary} with the stated probability.
+
+For (v), in an ordinary slab connect to each output from the nearest
+matching transverse input site rounded inwards. There are
+$O(1+\sigma^{-2\Theta})$ relevant cells of width $R_{\sigma S}$.
+On each use \eqref{eq:fourmodulus} in its own units with parameter
+$\sigma$, taking $S$ large after $\sigma$. This gives access and a
+cost at most $C\sigma^{\theta-\theta/8}$ in units of $B$, except
+with probability $C_p\sigma^p$ after summation. Failure of (v)
+is decreasing, so \eqref{eq:conditionalcost} preserves arbitrary
+powers after conditioning on $E$. By \eqref{eq:localreward} all
+additional failures together cost at most $C_p\sigma^p$ given $E$.
+As $E$ is independent of the exterior of $K$, Markov on that
+exterior gives conditional success at least $\bP(E)/2$ except
+with the claimed probability. This is bounded below uniformly
+in large $S$ at fixed $\sigma$ by \eqref{eq:rewardscale}.
+
+\subsection{Simultaneous effect on continuation rewards}
+\label{sub:replacelists}
+
+Let $h_-(x),h_+(y)$ be the original corrected heights on the two
+faces divided by $B$, so the latter is the evolution of the former
+with reward $U$. Suppose for one anchor $b$ that
+\begin{equation}\label{eq:replaceprofile}
+ |h_-(x)-b|\le C w(x),\qquad |h_+(y)-b|\le C w(y).
+\end{equation}
+Take any continuation list $P$ on the output face, with $-\infty$
+allowed, for which the relevant finite maxima are attained and
+\begin{equation}\label{eq:replaceoffer}
+ F=\max_y(h_+(y)+P(y))\in\R,\qquad
+ h_+(y)+P(y)\ge F-C\quad (|y|\le\rho).
+\end{equation}
+
+After a replacement meeting (i)--(v), allow also a change in the
+input of at most one in uniform norm in these units. The path in (i)
+offers at least $F+h-1/10-5C-1$ by \eqref{eq:replaceoffer} and
+$w\le2^{3/4}$ there. Avoidance of $K$ gives at most $F+1$, since
+the path was already available. Condition (iii) excludes visitors
+with an endpoint outside $K^+$ using $P(y)\le F-h_+(y)$. Inside
+$K^+$ the value excluding the segment reward is at most $F+14C+1$
+since $11^{3/4}<7$. Thus all optimizers visit $K$, have both
+endpoints in $K^+$ and satisfy
+\begin{equation}\label{eq:replaceforce}
+ U\ge h-1/10-19C-2\ge h-\Lambda .
+\end{equation}
+By (ii) any two optimizers for any two lists satisfying
+\eqref{eq:replaceoffer} use a common mark, with a common site on
+its physical arrival side. Either use can be a jump.
+
+If (iii) and (iv) hold also in the original sample, the new output
+$h'_+$ for the unchanged input satisfies on the whole line
+\begin{equation}\label{eq:replacecost}
+ \|h'_+-h_+\|_\infty\le H+14 C .
+\end{equation}
+For an increase consider only a new optimizer visiting $K$. An
+endpoint outside $K^+$ would give less than $h_+(y)$ by (iii)
+and \eqref{eq:replaceprofile}. Otherwise use (iv) and
+\eqref{eq:replaceprofile}. For a decrease, old optimizers towards
+outputs outside $K^+$ avoided $K$ by the original (iii). Inside
+$K^+$ use (v) and \eqref{eq:replaceprofile}. For successive changes
+in disjoint time intervals apply \eqref{eq:replacecost} at each
+original input and propagate earlier errors by contraction in
+uniform norm. Multiply by the corresponding $B$ to return to
+physical units.
+
+\subsection{Two prescribed levels}\label{sub:gate}
+
+We call the following short slab with one or two prescribed regions
+a gate. Use the axis $\bar c$ of Section~\ref{sub:shortevents} and
+duration $\sigma S$. Give one or two centers $z_i\in[-A,A]$, $A\ge1$,
+separated by at least $10r_0$ if there are two, with $0<r_0<1/10$.
+
+\begin{proposition}\label{prop:gate}
+There is an $H_0$ depending only on the price compact with the
+following property. Fix $0<\eps,\pi<1$, $L_1\ge1$ and levels
+$H_i\in[H_0,H_{\max}]$. For all sufficiently small $\sigma$ and
+then large $S$ there are an event $E$ using only the strips of
+radius $r_0$ at the centers and an event $G_0$ on the whole slab
+such that
+\begin{equation}\label{eq:gate}
+ \bP(E)\ge p_\sigma>0,\qquad \bP(G_0^c\mid E)\le\pi .
+\end{equation}
+The bounds are uniform in centers and levels in the given ranges.
+On $E\cap G_0$ every full path is classified as active at one
+center or inactive, with the following properties.
+\begin{enumerate}
+\item Active paths at $i$ stay within its radius $r_0$ and have
+$U\le H_i+\eps$. Some such path has $U\ge H_i-\eps$.
+\item Any two paths active at the same center with reward at least
+the corresponding level minus one use a common mark. This holds
+also at different requested levels in two samples with the
+same global parameters, local geometry, first short interval
+test and clocks used for that test at the center.
+\item For inactive paths, at either endpoint $x$,
+\begin{equation}\label{eq:inactivegate}
+ U\le\eps(1+|x|)^\xi-L_1 D .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Use short intervals of length $\delta S$ at the start and end,
+leaving one connecting piece. Take
+\[
+ a_*=\sigma^2,\qquad \delta=\sigma^J,\qquad J\nu_1>2 .
+\]
+Thus $a_*\ge\delta^{\nu_1}$ and $4a_*<r_0/10$ for small $\sigma$.
+Choose
+\[
+ 20\eta(3+A)^\xi<\eps,\quad M_0=2(H_{\max}+2),\qquad
+ L'\ge10 L_1+100(M_0+1)/r_0 .
+\]
+In the first interval apply Proposition~\ref{prop:localreward}
+requiring a meeting with $h_{\min}=10$ and $\Lambda=4$. The
+levels $h_i^0$ are at most $H_*$ chosen before $\eta,L'$ and
+the individual levels, by \eqref{eq:doublecost}. Take $H_0=H_*+12$.
+In the last interval use the proposition without a meeting at
+levels $H_i-h_i^0\ge12$. In the first interval both the level test and the choice of
+prefix time at a center can be made before specifying its
+particular $H_i$. In particular the local test there requires no
+information about the clocks in the last interval. Make the same choices
+by probabilities in the first interval for the same local geometry
+and global parameters, using the same rounding under integer
+translations.
+
+In the connecting piece require within each radius $r_0$ connections
+of $U\ge-\eta$ from every site in its initial $K_3$ to every site
+in its final $K_3$. This test is local to the same center. Indeed
+the duration is comparable to $\sigma S$ and the endpoints fit in
+a compact in its units since $a_*\sigma^{-2\Theta}=o(1)$ and
+the axis error is negligible for fixed $\sigma$. By
+\eqref{eq:fourmodulus} at parameter $\sigma$ and
+\eqref{eq:shortordinary} the connections exist with rewards of
+absolute value at most $C\sigma^{\theta-\theta/8}$ and stay in
+the required radii except with probability $C_p\sigma^p$. The
+discount in \eqref{eq:shortordinary} excludes a fixed positive
+diameter for paths from those sites with $U\ge-\eta$. The internal
+connection test for the centers therefore has probability at least
+$1/2$. Conditional on it, the bound \eqref{eq:inactive} on all
+paths across the connecting piece still fails with probability
+at most $C_p'\sigma^p$ by \eqref{eq:shortordinary}.
+
+Take $E$ to be the intersection of the two local events in the
+short intervals and the internal connection test. Independence in
+time gives the required lower bound by \eqref{eq:localreward}.
+For $G_0$ take the two successes $G$ and the upper bound on the
+connecting piece. Conditional failure costs $C_p\sigma^p$, so
+\eqref{eq:gate} follows.
+
+Declare a full path active at a center if it stays within $r_0$
+of that center and is active there in at least one short interval.
+Concatenating the two high active paths there with the connection
+gives at least $H_i-3\eta$. For an active path only that center
+can contribute in the short intervals. Its reward is at most
+$H_i+4\eta+3\eta(2+A)^\xi<H_i+\eps$. To reach $H_i-1$ it needs
+both short intervals active, since missing one loses at least
+$12$ up to the stated errors. In the first it then reaches at
+least $h_i^0-2$. Thus the meeting assertion follows from the first
+interval alone.
+
+For any other path, if some short interval is active then
+$D\ge r_0-3a_*$ by departure from that center's radius. The sum of
+diameters of pieces paying \eqref{eq:inactive} is at least
+$D-2a_*\ge3D/4$, and the other rewards sum to at most $M_0$.
+If no short interval is active the full diameter is paid and
+$M_0$ is omitted. At either outer endpoint $x$ the three positive
+errors sum to at most $3\eta((1+|x|)^\xi+1+D)$. The choice of
+$L'$ now gives \eqref{eq:inactivegate}.
+\end{proof}
+
+\subsection{A meeting in the middle third}\label{sub:middle}
+
+\begin{corollary}\label{cor:middle}
+In an ordinary slab of length $S$ and for any fixed $A_2$,
+with probability at least $p_c(A_2)>0$ for all large $S$, every
+pair of sites of transverse radius at most $A_2$ on the two faces
+is connected with $U\ge0$. On the same event any two geodesics
+between such sites, possibly for different endpoint pairs, share
+a mark in the middle third.
+\end{corollary}
+
+\begin{proof}
+Put a single gate at zero in the middle, of duration $\sigma S$.
+On the two outer pieces require \eqref{eq:segment} with a fixed
+bound on $V$, and on the endpoint compact enlarged by two require
+access and absolute bounds $C_0$ on normalized values and an
+oscillation at most $1/20$ when changing the inner endpoint within
+the radius $r_0$ about zero. Choose $V,C_0$ large and $r_0$ small
+before $\sigma$ to give joint probability at least $1/2$ by
+\eqref{eq:fourmodulus}, since these pieces have durations comparable
+to $S$. For an approximate axis the frame changes by $o(1)$ between
+faces and we use a radius with slack.
+
+Paths inactive in the gate have a fixed upper bound on the total
+reward by \eqref{eq:inactivegate} at $\eps=1/20$, $L_1=1$ and
+\eqref{eq:segment} on the outer pieces, using the bounded exterior
+endpoints and absorbing the sublinear growth into the discounts.
+Choose $H$ large so that for every pair the active path of reward
+at least $H-1/20$ in the gate gives a positive total above that
+bound. An active path gaining less than $H-1$ there cannot be
+optimal since changing both inner endpoints changes the two outer
+optima by at most $1/10$ in total. Proposition~\ref{prop:gate}
+therefore gives the meeting with uniform positive probability by
+independence in time and \eqref{eq:gate} at $\pi\le1/2$.
+\end{proof}
+
+In fact all these geodesics pass through a common site at some time
+in the middle third. The lowest geodesic for the two minimal sites
+and the highest for the two maximal sites bound all the others by
+pointwise minimum and maximum. Their common mark gives the same
+site on its physical arrival side. The approaching sites need not
+coincide.

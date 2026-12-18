@@ -1,0 +1,114 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,hyperref,fancyhdr}
+\usepackage[margin=2.5cm,top=2.35cm,bottom=2.1cm]{geometry}
+\definecolor{tinta}{HTML}{17465A}\hypersetup{colorlinks=true,urlcolor=tinta,pdftitle={BD bilateral flat y diagonales de OSBD}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small KPZ Universality}\rhead{\small Comparación de BD y OSBD}\cfoot{\small\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titulo}[1]{{\Large\bfseries\color{tinta}#1}\par}
+\newcommand{\subt}[1]{\par{\bfseries\color{tinta}#1}\quad}
+\newcommand{\pr}{\mathbb P}\newcommand{\ex}{\mathbb E}\newcommand{\Z}{\mathbb Z}
+\begin{document}
+{\LARGE\bfseries\color{tinta} BD bilateral con condición flat\\ y diagonales de OSBD\par}
+{\large Del problema línea a punto a dos ramas unilaterales\par}
+{\small 25 de noviembre de 2026\par}
+En toda la nota, \emph{flat} significa que cada columna de \(\Z\) tiene altura inicial cero. Los relojes \(Q_x\) son procesos de Poisson independientes de tasa uno. La adherencia de esquina actualiza \(h_x\) a \(1+\max(h_{x-1},h_x,h_{x+1})\); la lateral clásica, a \(\max(h_{x-1},1+h_x,h_{x+1})\). En ambos casos una marca en la columna de llegada permite un salto. Un salto cobra \(\kappa=1\) en esquina y \(\kappa=0\) en lateral. Una marca de permanencia cobra uno. El OSBD conserva sólo el vecino izquierdo, o sólo el derecho al reflejarlo.
+ 
+\titulo{1. El punto de partida libre y la rotación exacta}
+Sea \(B_D(s,y;t,x)\) el núcleo de semilla para la dinámica \(D\). Por la representación en caminos,
+\[
+ H_D^{\rm flat}(T,0)=\sup_{y\in\Z}B_D(0,y;T,0).
+\]
+Invirtiendo el tiempo se obtiene un problema de semilla con extremo libre. Sea \(M_{D^*}(t)\) la máxima altura sobre todos los terminales desde la semilla en cero, con las orientaciones invertidas. Para \(E\sim\mathrm{Exp}(1)\) independiente del núcleo de semilla,
+\[
+ H_D^{\rm flat}(T,0)\ \overset d=\ \begin{cases}0,&E>T,\\
+                         1+M_{D^*}(T-E),&E\le T.\end{cases}       \tag{1}
+\]
+Si hay una marca en cero, se puede usar la última. La primera marca de la lista cronológica gana uno, pues se puede partir de su propia columna. El resto del puntaje depende sólo de si dos columnas consecutivas coinciden. En la lista invertida se empieza por la primera marca de cero, y todas las marcas posteriores son frescas. Esto demuestra (1) para las dos reglas. Es la dualidad retardada del Teorema 2.3 de Penrose [1].
+
+\subt{Coordenadas diagonales para esquina.} Sea \(\tau_n(x)\) la primera llegada a altura al menos \(n\) en \(x\), y \(q_x(t)\) el primer anillo de \(x\) posterior a \(t\). Con \(u=x+n\) y \(D_n(u)=\tau_n(u-n)\) se obtiene
+\[
+ D_n(u)=q_{u-n}\!\left(\min_{d\in\{0,1,2\}}D_{n-1}(u-d)\right),
+ \qquad D_0\equiv0.                                               \tag{2}
+\]
+Basta esperar a que alguna de las tres columnas alcance \(n-1\), y luego al siguiente anillo de la columna objetivo. La vertical \(x=0\) es exactamente la diagonal \(u=n\). Cada vértice tiene tres predecesores y en toda diagonal \(u-n=c\) se reutiliza el reloj \(Q_c\). El OSBD ordinario de esquina tiene dos predecesores y fija el reloj por columna física. En la regla lateral el vecino transfiere su altura sin incrementarla, y (2) es específica de esquina.
+
+\newpage\titulo{2. Dos contribuciones independientes a la altura flat}
+Sean \(U(T)\) la altura flat unilateral en cero y \(B(T)\) la bilateral con la misma regla de adherencia. En el ambiente físico, permitamos caminos que llegan a cero de modo monótono desde cualquiera de los dos lados. Su altura es
+\[
+ V(T)=\max\{U_-(T),U_+(T)\}\le B(T),
+\]
+donde cada rama tiene la ley de \(U(T)\). Ambas usan \(Q_0\). Condicionalmente a este reloj son independientes e idénticamente distribuidas. Si \(p=\pr(U_-(T)\le z\mid Q_0)\), entonces \(\pr(V(T)\le z)=\ex p^2\ge\pr(U(T)\le z)^2\).
+
+Para una cota en la otra dirección, fijemos \(0<L<T\). En el semieje izquierdo tomamos un OSBD flat dirigido a \(-1\); en el derecho tomamos su reflejo dirigido a \(+1\). A tiempo \(T-L\) sus alturas son dos copias independientes de \(U(T-L)\). Si hay un anillo de \(Q_0\) en \((T-L,T]\), cualquiera de los dos caminos puede esperar y saltar a cero cobrando \(\kappa\). El anillo requerido es independiente de las dos copias. Así,
+\begin{align*}
+ \pr(U(T)\le z)^2\ &\le\pr(V(T)\le z)\\
+ &\le e^{-L}+(1-e^{-L})\pr(U(T-L)\le z-\kappa)^2,               \tag{3}\\
+ \pr(B(T)\le z)\ &\le\pr(V(T)\le z).
+\end{align*}
+En particular, (3) es una comparación a tiempo finito del BD original con dos OSBD en relojes independientes, incluso para adhesión lateral clásica.
+
+\subt{Consecuencia de fluctuaciones.} Supongamos que \((U(T)-m_T)/b_T\) converge a una ley de función de distribución continua \(F\), con \(b_T\to\infty\). Para cada \(L\) fijo supongamos \(b_{T-L}/b_T\to1\) y \((m_T-m_{T-L})/b_T\to0\). Tomar \(T\to\infty\) en (3) y después \(L\to\infty\) da, para cada \(s\),
+\[
+ \pr\!\left(\frac{V(T)-m_T}{b_T}\le s\right)\longrightarrow F(s)^2,
+ \qquad
+ \limsup_{T\to\infty}\pr\!\left(\frac{B(T)-m_T}{b_T}\le s\right)
+ \le F(s)^2.                                                     \tag{4}
+\]
+Si \(0<F(s)<1\), hay separación estricta respecto de \(F(s)\). Por tanto un acoplamiento con \(B(T)-U(T)=o_{\pr}(b_T)\) sería incompatible con esas hipótesis. La comparación deja libre la posibilidad de una ley universal común tras centrar y escalar cada modelo con sus constantes propias. La existencia de \(F\) para OSBD flat en toda la recta en la dirección seleccionada es una hipótesis de (4).
+
+\subt{Si ambas alturas flat fueran Tracy--Widom.} Supongamos que ambas tienen el mismo límite estándar \(F_\beta\), con centros \(v_D T+d_D T^{1/3}+o(T^{1/3})\) y escalas \(b_DT^{1/3}\), \(b_D>0\). Entonces \(v_{\rm BD}>v_{\to}\), incluso al permitir amplitudes distintas. En efecto, \(B\ge U\) da la desigualdad débil. La igualdad exigiría por (4)
+\[
+ F_\beta((x-d)/b_{\rm BD})\le F_\beta(x/b_{\to})^2\quad(x\in\mathbb R)
+\]
+para algún \(d\). La cola logarítmica izquierda, cúbica, exige \(b_{\rm BD}\le2^{-1/3}b_{\to}\); la derecha, de potencia \(3/2\), exige \(b_{\rm BD}\ge b_{\to}\) [5]. Las conclusiones son incompatibles. Este resultado es condicional a las dos leyes límite.
+ 
+\subt{Observar una diagonal.} Para cualquier entero determinista \(x_T\), la homogeneidad espacial da \(H_D^{\rm flat}(T,x_T)\overset d=H_D^{\rm flat}(T,0)\) a tiempo fijo. Una pendiente tiene contenido adicional cuando se fija el desplazamiento entre los extremos, se restringe el conjunto de orígenes, o se observa el campo conjunto en varios tiempos. En una semirrecta, la frontera también puede seleccionar una dirección.
+
+\newpage\titulo{3. Un resultado puntual cerca del eje sin viaje de vuelta}
+Elijamos \(K=T^{a+o(1)}\) entero, \(0<a<9/13\). En el BD de perfil flat, consideremos los dos caminos óptimos que parten a distancia \(K\) del origen, desde \(-K\) y \(+K\), y llegan a cero sin invertir el sentido horizontal. Escribiremos \(V_K(T)\) para el máximo de sus alturas. Para \(\kappa\in\{0,1\}\), pongamos
+\[
+ m(T,K)=T+2\sqrt{TK}-(1-\kappa)K,\qquad
+ s(T,K)=\sqrt T\,K^{-1/6}.
+\]
+Como corolario del teorema puntual del borrador OSBD [2],
+\[
+ \pr\!\left(\frac{V_K(T)-m(T,K)}{s(T,K)}\le z\right)
+      \longrightarrow F_{\mathrm{GUE}}(z)^2.                        \tag{5}
+\]
+La ley es la del máximo de dos variables Tracy--Widom GUE independientes. La demostración de (5) usa sólo el teorema puntual unilateral. El límite es de un observable restringido de la altura flat.
+
+\subt{Demostración.} Cada rama entera es un núcleo unilateral con \(K\) saltos. Las dos ramas son condicionalmente i.i.d. dado \(Q_0\); como en (3), la probabilidad de que ambas estén bajo el umbral es al menos el cuadrado de la probabilidad para una de ellas. En cada rama el paso de esquina a lateral resta exactamente \(K\), porque todos sus caminos tienen el mismo número de saltos.
+
+Para obtener la desigualdad inversa, detengamos cada rama en su columna vecina de cero, a tiempo \(T-L\), con \(L=\log T\). Las dos alturas parciales son independientes y tienen la ley unilateral con \(K-1\) saltos y duración \(T-L\). Se pueden prolongar hasta cero si \(Q_0\) suena en el intervalo restante, evento de probabilidad \(1-1/T\); en ese caso cada prolongación añade al menos \(\kappa\). Al cambiar \((T,K)\) por \((T-L,K-1)\) se conserva el exponente \(a\), el cociente de las dos escalas tiende a uno, y
+\[
+ \frac{|m(T,K)-m(T-L,K-1)-\kappa|}{s(T,K)}
+ =O\!\left(\frac{\log T+1}{s(T,K)}+K^{-1/3}\right)=o(1).
+\]
+Pasar al límite en las dos cotas da (5). El mismo razonamiento, con dos umbrales diferentes, da convergencia conjunta a copias independientes: en el acoplamiento nativo cada altura completa domina la parcial prolongada salvo en un evento de probabilidad \(1/T\). Ambas marginales tienen el mismo límite, y una pareja ordenada con iguales leyes límite tiene diferencia normalizada tendiente a cero en probabilidad.
+
+\subt{Relación con el perfil flat del manuscrito.} En el rectángulo unilateral de \(K+1\) columnas, los posibles orígenes están entre la frontera y el terminal. En el problema flat sobre \(\Z\) todos los orígenes son admisibles. La igualdad de las leyes marginales por traslación de la página anterior corresponde a esta segunda geometría.
+
+\newpage\titulo{4. La altura completa usa un número lineal de saltos}
+Sea \(B_{\le K}(T)\) la altura bilateral flat restringida sólo a lo sumo \(K\) saltos horizontales. Se optimizan el origen, los signos, los instantes de salto y las permanencias. Si \(K=o(T)\), para ambas reglas,
+\[
+                         B_{\le K}(T)/T\xrightarrow{\pr}1.              \tag{6}
+\]
+Para verlo, fijemos una palabra de \(j\) signos: terminar en cero determina la columna de partida. Sumamos sobre las posibles \(j\)-tuplas de marcas de llegada en orden temporal. Una vez insertadas por la fórmula de Mecke, los intervalos de permanencia tienen duración total \(T\); aunque se repita una columna, sus intervalos son disjuntos en el tiempo. Las marcas no insertadas que puede recoger el camino tienen ley \(\mathrm{Pois}(T)\). Por tanto
+\[
+ \pr(B_{\le K}(T)\ge h)
+ \le\sum_{j=0}^K \frac{(2T)^j}{j!}\,
+          \pr\{\mathrm{Pois}(T)\ge h-\kappa j\}.                    \tag{7}
+\]
+Para \(h=(1+\varepsilon)T\), el factor de conteo es \(\exp(o(T))\) y la cola de Poisson es exponencialmente pequeña. El camino que permanece en cero prueba la cota inferior. Para \(K=\lfloor cT\rfloor\) con \(c>0\) suficientemente pequeño (según \(\varepsilon\)), la misma conclusión superior sigue porque \(c\log(2e/c)\to0\).
+
+Ya en adhesión lateral, la altura bilateral flat alcanza velocidad inferior al menos \(4/3\). Por (1) basta considerar una semilla y terminal libre. En cada episodio esperamos el primer anillo entre el sitio de partida y su vecino derecho. Si el anillo es central se gana uno. Si es en el vecino, ambos sitios están alcanzados con puntuación cero; esperando el siguiente anillo de cualquiera de los dos se gana uno. La duración media es \(1/2+(1/2)(1/2)=3/4\). Reiniciar en el sitio ganador produce episodios independientes. Esquina domina este procedimiento. Junto con (7), esto prueba que con alta probabilidad toda geodésica bilateral flat hacia cero hace al menos \(cT\) saltos para alguna constante \(c>0\).
+
+\subt{Cotas de velocidad conocidas en el proyecto.} Para esquina, la comparación de OSBD con Poisson LPP [3] y el frente unilateral de velocidad uno dan \(M_{\to}(T)\le(3+o_{\pr}(1))T\). El procedimiento bilateral que gana dos marcas en tiempo medio \(29/45\) da \(M_{\rm BD}(T)\ge (90/29-o_{\pr}(1))T\) [4]. Ambas cotas pasan a flat por (1). Para esquina también se ubica el origen óptimo unilateral. Desde la semilla, cobrar siempre el primer anillo entre la columna actual y la siguiente da tasa dos. En cambio, los caminos desde orígenes a distancia a lo sumo \(\eta T\) hacia cero están dominados por el Poisson LPP de esas mismas filas, de velocidad \(1+2\sqrt\eta\) [3]. Por (1), con alta probabilidad todos los orígenes óptimos del OSBD flat están a distancia mayor que \(\eta T\) para cada \(\eta<1/4\). Para adhesión lateral queda abierta la separación uniforme de velocidades en toda pendiente.
+
+{\small\subt{Referencias}
+[1] M. D. Penrose, \href{https://arxiv.org/abs/math/0608540}{\emph{Growth and roughness of the interface for ballistic deposition}}, Teorema 2.3.
+[2] \emph{Near-axis fluctuations in one-sided ballistic deposition}, borrador del proyecto, 31 de octubre de 2026, Teorema 1.1 (también 14.3).
+[3] D. Dauvergne y B. Virág, \href{https://arxiv.org/abs/2104.08210}{\emph{The scaling limit of the longest increasing subsequence}}, Corolario 13.3.
+[4] \emph{La diagonal de OSBD y los retornos del BD bilateral}, nota del proyecto, 25 de noviembre de 2026, sección 5. [5] M. Ledoux y B. Rider, \href{https://doi.org/10.1214/EJP.v15-798}{\emph{Small deviations for beta ensembles}}, introducción.\par}
+\end{document}

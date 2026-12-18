@@ -1,0 +1,63 @@
+# Revisión independiente de [310] · Estabilidad entre dos listas en un corte
+
+**Dictamen favorable.** Verifiqué [310](310_estabilidad_entre_dos_listas_en_un_corte.md), SHA-256 d9a164c0f2383a2ef73a3ec81270298f7c345106db8ad9625424d1262a626a7a. Se sostienen (1), la estimación (2) y la desintegración (3). No encontré una brecha de selección, de multiplicidad ni de uniformidad en los dos sentidos de lectura. La prueba usa la ley de una losa ordinaria y los dos datos fijados o conjuntamente independientes de la losa. El resultado es simultáneo en $z,w,w'$ dentro del ensayo. La uniformidad en las listas y en las fracciones permite sucesiones deterministas de éstas. No justifica elegir las listas o los cortes mirando los relojes de esa misma losa.
+
+Tomo como insumos [308, (1) y §2](308_ramas_y_localizacion_uniforme_del_contacto.md), f0e7c89fde017d84, y [309, (1)–(5)](309_probabilidad_de_casi_empate_en_una_franja.md), 86c7826cf9b6f1aa, con dictámenes separados. Cotejé [287, (1)](287_puentes_simultaneos_entre_ventanas_con_escala_variable.md), a4f395a2b61a147b, [288, (1)–(2)](288_compacidad_del_campo_con_escala_de_radio_finito.md), 3b68188679ed1aad, y [307, §1](307_exceso_de_tramos_y_cola_derecha_uniformes.md), 06e004084e229077. También consulté en lectura [36, líneas 3–77](../../avances/auditoria_kpz/prueba/36_estabilidad.md), 966a54cbd5451d8f, y [su revisión, §§1–3](../../avances/auditoria_kpz/lecturas/estabilidad.md), 97d9a32b3a6ae2d1. Las versiones coinciden. En el eje las escalas, la tasa de Poisson y el costo condicional se obtienen de las notas locales, sin transferir constantes de un compacto físico interior. Los identificadores breves son prefijos SHA-256.
+
+## 1. Elecciones, orientación y empates
+
+Las listas pueden tener soportes disjuntos, coincidir o presentar empates. Como las ventanas a $M,T$ fijos son finitas, hay un máximo finito de cada lista sobre su soporte no vacío. Restarlo por separado conserva las elecciones de esa lista, deja una fila a precio cero y todas las demás a precio no positivo. La comparación con esa fila bajo acceso total da el piso del premio sin datos de entrada usado en [308, §2], sin pagar la oscilación de los datos. La misma normalización es válida a duración $\beta T$.
+
+Al tomar mínimo y máximo punto a punto, las dos filas posteriores físicas en cada marca se permutan como multiconjunto. La suma de los cobros y la de los avances se conservan. Las filas de entrada se permutan, sin que aparezcan sitios nuevos en el soporte. De ahí el orden de los inferiores hacia destinos ordenados. Para dos elegidos con la misma lista, un encuentro en cualquier cara implica prefijo común hasta esa cara por optimalidad y desempate inferior. La sustitución asigna la marca de corte una sola vez. En lectura inversa el prefijo común es un sufijo en tiempo físico. Se mantiene la marca de llegada en cada avance físico, sin reflejar la regla del cobro.
+
+## 2. Qué se reintegra en (3)
+
+Con $z$ fijo, la monotonía de las filas físicas encierra todos los caminos candidatos en un rectángulo finito. Se puede ampliar su radio en $\lceil\rho R\rceil+2$ filas para estudiar el rival. Los sucesos se miden enumerando las listas de marcas en ese recinto. Las comparaciones de filas entre saltos y en sus dos caras garantizan la condición de proximidad en todo el tramo.
+
+En la representación por tuplas se distingue una tupla **ordenada de marcas distintas** y se exige además $u_1<\cdots<u_k$ en tiempo físico creciente expresado en unidades reducidas. En la serie simétrica de Poisson con $l$ marcas, la suma sobre inyecciones de $k$ índices en $l$ aporta $l!/(l-k)!$ y deja el factorial del fondo. La restricción temporal selecciona una sola permutación de cada conjunto. En la integral sobre el simplex queda la densidad $(M^2)^k\,d\mathbf u$ porque el tiempo físico es $M^2u$. No queda un divisor $k!$ adicional. La fila física inicial y las decisiones codifican el camino aun en la lectura inversa, donde la fila física inicial es el destino de lectura. Cada salida accesible tiene un solo inferior, con una lista completa única de avances y permanencias cobradas. La lista vacía también queda determinada por la fila. Las coincidencias de tiempos tienen medida cero, incluidas las de la lista insertada con cortes prefijados. Esto comprueba (3), integrando el exterior por separado cuando sea necesario.
+
+El suceso $G_\pi$ exige que no haya cobros del fondo sobre el camino además de los insertados. Desde un éxito, al retirar marcas del fondo el valor del elegido queda fijo. Cualquier opción todavía factible era antes factible y de valor al menos igual al actual. Si empatara después de la retirada, ya empataba antes, por lo que no puede estar por debajo del inferior en ningún corte. Así $G_\pi$ es decreciente. Fijar sólo los saltos dejaría sin justificar esta monotonía.
+
+## 3. Representantes y sector fresco
+
+Para un rival estrictamente a la derecha se fija la lista de integración y se revela el fondo sobre ella y a su izquierda en filas físicas. En $G_\pi$, todos los elegidos inferiores hacia destinos menores son $\le\pi$ en cada cara. Restringir el cálculo a esa región conserva esos elegidos y no crea acceso. Sus cobros son visibles en la región revelada, pues la fila que cobra es la posterior física. Comprobar que ninguno pasa por la fila de $\pi$ a fracción $\gamma$ define un evento exterior $C_L$ que en $G_\pi$ equivale a que $z$ sea primero en el grupo.
+
+El rival estrictamente mayor no usa cobros de $\pi$ ni del sector revelado, incluso en las marcas de la lista. Su existencia es creciente respecto del Poisson restante, pues se puede permanecer en la fila al agregar marcas. Dada la parte revelada, $G_\pi\cap C_L$ es decreciente en ese mismo sector. La asociación aplicada a su complemento da la desigualdad de producto. Para el rival izquierdo se fija el lado derecho y la lista, y se comprueba el último destino usando los inferiores de destinos mayores restringidos a caminos $\ge\pi$. Tanto el lado como la regla de representante dependen del orden físico de filas en ambas lecturas. El evento de ser primero o último en general depende del fondo del lado revelado. El argumento conserva esa dependencia y nunca exige monotonía global del representante.
+
+Completar el sector fresco con Poisson independiente sin la lista preserva la trayectoria rival. Con $h=\gamma-\alpha$ separado de cero y $\rho R\ge1$, de $R\le C T^{2\Theta}$ y $m=\lfloor c_0\rho^{-1/(2\Theta)}\rfloor$ se sigue
+$$
+ s=hT/m\ge d_h/c_0,\qquad
+ (2\rho R+2)/R_s\le 4C\rho(m/h)^{2\Theta}
+                   \le 4C(c_0/h)^{2\Theta}.
+$$
+Se elige $c_0$ para satisfacer ambas restricciones de [308, (1)]. Si $\rho R<1$, la separación estricta de filas enteras es imposible. Los intervalos de filas de los cortes están fijados por la lista de integración. Se toman en orden físico y el producto de las esperanzas exponenciales se refiere a los máximos sin compatibilidad en los cortes, con exponencial cero en falta de acceso. Para $A$ fijo, que puede aumentarse a $|A|$, el costo es
+$$
+ \exp\{\lambda |A| B/B_s-\kappa m\}
+ \le \exp\{C_h |A|m^\Theta-\kappa m\}
+ \le C e^{-d\rho^{-1/(2\Theta)}}.
+$$
+Es uniforme en la lista de integración. Al sacar la cota queda en (3) el peso íntegro de elección y representante. Por prefijos comunes hasta $\gamma$ un mismo testigo sirve para el representante de su grupo. La suma de esos pesos en $z$ es exactamente $\mathbb E N_\gamma$ por lado, acotada por [308, (3)]. Se justifica así (2) sin multiplicar por el número de destinos ni por la intensidad.
+
+## 4. Separación y malla
+
+Se fijan primero un tubo y un piso para los elegidos de $f$, después una ventana determinista que contenga todas sus consultas a $\beta$ y un margen de radio $R$ en ese éxito. A esa ventana completa se aplica [308, §2] para $g$ usando [287] para el acceso simultáneo. Las duraciones $\beta T$ y $(1-\beta)T$ tienen alturas y radios comparables con $B,R$ uniformemente en el compacto de fracciones. Las constantes de los pisos de subtramos y del módulo se pueden fijar en las unidades de $T$. El acceso de las parejas descarta el fallo de consulta salvo el costo prefijado.
+
+Si dos posiciones a $\beta'$ difieren, los elegidos de $g$ no pueden encontrarse en ninguna cara desde $\beta'$ hasta $\beta$. Por orden, uno queda estrictamente a un lado del otro. Si no se separaran más de $d R$ en el tercio medio, uno sería rival del otro allí con piso $-LB$. Se aplica (2) a la familia de $g$ dividiendo las fracciones por $\beta$, con $A$ acotado por una constante por $LB/B_{\beta T}$ y radio relativo $dR/R_{\beta T}\le C d$. Los márgenes están separados de cero. Esto permite fijar $d>0$ antes del parámetro de casi empate.
+
+En un instante de separación mayor que $dR$, uno de los dos está a distancia mayor que $dR/2$ del camino de $f$. Elegida $\zeta$ pequeña por [308, (4)], los tres oscilan menos de $dR/100$ en una celda temporal de largo $\zeta T$ que contiene ese instante y queda estrictamente entre los dos cortes. Aproximar el centro transversal cuesta $dR/200$, luego el aislado queda a distancia a lo sumo $3dR/200<dR/30$ del centro y los otros dos a más de $dR/10$ durante toda la celda. Las dos caras se cubren por el módulo. La familia posible de franjas es determinista de cardinal fijo, también si la fracción se toma en una sucesión del compacto.
+
+## 5. Selección exterior y casi empate
+
+Para una franja fija $K$ se resuelve primero el problema de $f$ evitando la franja. Mantener las dos caras fuera conserva la admisibilidad por mínimo y máximo, y permite la sustitución de prefijos. No se consulta ninguna marca interior. Todo inferior original que evita $K$ sigue siendo el inferior restringido. Sólo después se filtran las salidas según tubo fijo y piso en el tramo final de lectura. Sus distintas filas a $\beta$ dan la lista exterior $\mathcal Y_K$. Para dos de esas filas distintas, los tramos finales no comparten posiciones, pues el encuentro obligaría a compartir prefijo en el problema restringido. En particular tienen cobros disjuntos. La cuenta restringida de [308, §2] a duración $(1-\beta)T$ da $\mathbb E|\mathcal Y_K|\le C$ sin condicionar en los éxitos. La lista contiene $p_z(f)$ cuando ese camino evita $K$ y se cumplen los controles anteriores.
+
+En [288, (1)] con $c'=1$ y origen trasladado, una fila $i$ en tiempo reducido $u$ se representa exactamente por la coordenada transversal $(i-u)/(2R)$. A tiempo fijo, cambiarla en $\rho R$ filas cuesta a lo sumo $\rho/2$ en esa coordenada. Tanto los enlaces desde la entrada de $g$ como los del corte auxiliar a $\beta$ tienen duración comparable a $T$. El ajuste en compactos, (2) de [288] y el acceso simultáneo controlan los crudos para todas esas filas a la vez. En el sentido inverso se varía el extremo físico inicial. El máximo sobre el mismo soporte de $g$ conserva el error $\eta B$, independientemente de la magnitud de sus precios. El tramo sustituido desde el corte auxiliar era óptimo entre sus extremos y no intersecta la losa de $K$. Así el testigo central y el evitante redirigidos pierden a lo sumo $2\eta B$ respecto de $V(y)$.
+
+En particular $V_0(y)$ es finito en el evento de interés y es exterior. Con $z_*=V_0(y)+2\eta B$ se tiene $V_1(y)\le z_*$ y el testigo central vale al menos $z_*-4\eta B>z_*-B_s$. La desigualdad estricta usa [309, (5)] a $b=4\eta$, con $4\eta B\ge1$ para $T,M$ suficientemente grandes. Asimismo $mB_s/B\ge d_\zeta m^{1-\Theta}\ge L$ eligiendo primero $\eta$ pequeño. Los pasos moderados se exigen al tramo efectivo conservado en la franja. Basta cubrir el tercio central en el corte inicial **físico** por $C_\zeta(1+m^{2\Theta})$ celdas. El error de [309, (1)] se paga en la ley ordinaria, una vez por franja.
+
+Dado el exterior $\mathcal O_K$, incluidas las dos listas, el problema de $V_1(y)$ admite todo enlace interior con las mismas puntas. Sea $C_{K,y}$ sólo el evento de [309, (4)] con ese máximo y el umbral indicado. Fuera de los fallos ya pagados basta la unión de estos eventos, cuyo costo es a lo sumo
+$$
+ \sum_K \mathbb E\!\sum_{y\in\mathcal Y_K}
+  \mathbf1_{\{V_0(y)>-\infty\}}\Pr(C_{K,y}\mid\mathcal O_K)
+ \le C_{d,\zeta}\,m^{-(1/2-\Theta)}\sum_K\mathbb E|\mathcal Y_K|.
+$$
+Se omiten las elecciones irrestrictas, la identidad del testigo y los éxitos anteriores al condicionar. La suma de esperanzas está acotada antes de elegir $\eta$. Como $1/2-\Theta=3/20>0$, se hacen pequeños este costo y el de los pasos moderados al disminuir $\eta$. Después se toma $\rho$ pequeño para los módulos de premio, y finalmente $M,T$ suficientemente grandes, sin relación entre ambos. Esto prueba (1) con el orden de límites enunciado.

@@ -1,0 +1,32 @@
+# Revisión independiente del tomo XXII · Matrices y paisaje de OSBD hasta el eje
+
+**15 de diciembre de 2026. Dictamen favorable a la integración corregida.** Los capítulos [393]–[399] reproducen las versiones dictaminadas. La portada presenta el resultado de semilla de [399, (1)–(2)] en su alcance demostrado. Las dos observaciones sobre procedencia de las fuentes quedaron resueltas en las páginas 2 y 3. No quedan correcciones pendientes para esta integración. El control comprende los enunciados, la unión entre etapas y la transcripción. Para las demostraciones internas usé las revisiones individuales enlazadas abajo.
+
+## 1. Versiones y correspondencia
+
+Las huellas son SHA-256. Revisé [Markdown](manuscrito_matrices.md) 0ab569f87624340397419fc2f7079721bcbe1cf34c4ca86e85c7c3c0908fcf82, [TeX](manuscrito_matrices.tex) 35eca0a9038cd7b2e1feac04a298c4f65cdedc3568835081abbecda3636fcc4a y [PDF](manuscrito_matrices.pdf) 4c04908cc5257acd9aaccfdf150a757e62500f1abc7e7ac9aabe3f9b474edf07. La [portada](portada_matrices.md) 4c7daf96ad3f7df8 coincide con el inicio del Markdown. El generador [tomos_eje.py](tomos_eje.py) 5082bad6ff68327e y el motor [consolidar_general.py](consolidar_general.py) 205f35b3774ac917 reproducen los dos archivos de texto en modo de verificación.
+
+| Nota y prefijo | Dictamen y prefijo | Páginas |
+|---|---|---|
+| [393](393_intercambio_a_horizonte_polinomico_con_tiempo_reducido.md) d08bd260af7289fa | [393](revision_393.md) 7153d5d5b5afb524 | 5–8 |
+| [394](394_pruebas_exactas_para_las_diferencias_de_la_hoja_de_airy.md) 59b55d2e36f0b7bb | [394](revision_394.md) 66488288169f8dca | 9–11 |
+| [395](395_comparacion_con_pesos_integrados_en_una_lista_de_intervalos.md) 4edc0e89e65f39ab | [395](revision_395.md) 46911e1b8d3ea2d2 | 12–15 |
+| [396](396_una_fila_de_la_hoja_con_tasa_de_potencia_hasta_el_eje.md) 74301b059acbcab3 | [396](revision_396.md) f7677c784055a625 | 16–19 |
+| [397](397_columna_y_variacion_cerca_del_maximo_sin_cambiar_de_precio.md) 8f6b800feb300717 | [397](revision_397.md) 6f8173e8c951e81e | 20–22 |
+| [398](398_matrices_con_dimension_creciente_y_muchos_origenes.md) aa8ff055071b08c6 | [398](revision_398.md) ddcf6ee368905cb1 | 23–25 |
+| [399](399_potencia_uniforme_en_ventanas_crecientes_del_campo.md) 5a017b3b4496a842 | [399](revision_399.md) 7280b16816084a81 | 26–29 |
+
+Comparé los cuerpos independientemente del generador, retirando las fechas y adaptando los encabezados. Las únicas diferencias son la sustitución de la raíz de archivos por [DFK] en [393, §1], el traslado de las etiquetas de [395, (1)] y [397, (3)] fuera de los entornos internos de alineación y el salto de línea después de $i_s(x)$ en [399, §1]. Las 83 fórmulas separadas y las 910 expresiones en línea coinciden una a una entre el Markdown y el TeX tras retirar delimitadores y espacios exteriores. Se preservan las 36 etiquetas.
+
+## 2. Alcance y enlaces matemáticos
+
+- La ley ordinaria, el piso anterior al centrado y el uso del crudo en la composición concuerdan con [360, (1)] y [381, (1)–(2)]. El incremento del centro usa la diferencia entera efectiva $j-i$. El numerador lleva $+r(j-i)-T(t-s)v(r)$ con $r=-G'(c)$. Las identidades $\omega K^{2/3}=\tau(c)T^{2/3}$ y $M\alpha K^{1/3}=\sigma(c)T^{1/3}$ y la fase común de [393, §1] permiten sumar en las filas compartidas.
+- El cierre de [393] conserva el módulo de exponente $0.4995$ y deja pendientes allí las comparaciones que aportan [396] y [397]. [394, (4)] conserva ambas orientaciones en un mismo ensamble. [395, (2)] se aplica a la integral por lista determinista con el indicador incorporado al peso. Dividir por la masa de una lista elegida podría destruir la precisión. La portada distingue este alcance.
+- [396, §4] utiliza el origen común. [397] acopla por separado las columnas y cobra el mayorante de variación en la ley original antes de seleccionar una lista. [398] conserva las decisiones verdaderas para el peso y propaga los niveles modificados para la prueba exterior. La potencia $2(0.485)+0.974(0.55)=1.5057$ deja la holgura para sumar $b^{-3/2}$ pasos. [398, (1)] cuenta cada pareja, incluso repetida, y cubre listas deterministas. No presupone un acoplamiento conjunto de las columnas de [397].
+- En [399, §4] los $O(Y^2 n^6)=O(n^{37/6})$ pares y el radio local $n^{3/4}$ caben en $u=n^{J+8}$. El producto acopla los pasos de interiores disjuntos y la desintegración recupera las leyes completas. El error absoluto en probabilidad en la ventana creciente y la norma de momentos con divisor $1+(t-s)^{1/3}$ están separados. Para un compacto fijo ese divisor queda acotado y $J=0$ da $\rho_p=\min(3/10,2/p)/(8a_3)$. El acoplamiento del experimento funciona para todos los órdenes fijos. La uniformidad en fase y dirección es exterior, con $0<c\le c_0<1$ y $K=cT\to\infty$. La posibilidad de un paisaje común en una sucesión determinista es compatible con ello. En el campo crudo los momentos usan el indicador de acceso simultáneo. Los perfiles y otras escalas quedan fuera de esta afirmación.
+
+## 3. Referencias y lectura del PDF
+
+La portada actual menciona [393], [395] y [397] como fuentes de las versiones e identifica en [DFK] la ruta de la auditoría a partir de la carpeta de trabajo del eje. Verifiqué allí en lectura las ocho huellas de N326, N328, N340, N343, N348, N349, N350 y N357. La tabla de dependencias tiene nuevas entradas desde las consultas históricas. En la versión fe885567d7d01760 siguen verificadas LT1–4, LY1–4, LZ1–10 y LW1–9. Los títulos de los 21 tomos previos se conservan. De las 135 referencias numéricas en prosa, 87 remiten a capítulos del tomo y las demás a las fichas correctas de X, XVIII y XX.
+
+Revisé las 29 páginas renderizadas en memoria. El índice impreso de la página 4, las páginas de apertura y los 20 marcadores concuerdan. Las 268 anotaciones internas de enlace tienen destino. Las dos URL de fuentes primarias conservan las versiones y páginas registradas en los dictámenes, con el enlace de la página 13 repartido entre dos líneas. La numeración, los encabezados y los pies se mantienen. Las fórmulas en las páginas 12, 21 y 26 conservan los alineamientos y el cuadro de [399, (1)] se lee completo. No observé contenido cortado ni superposición. Las 13 fuentes están incrustadas. Algunos delimitadores y operadores de la fuente matemática txexs aparecen como identificadores de glifo en la extracción de texto de pdfplumber. Están visibles en el PDF, por lo que para extraer fórmulas literalmente conviene usar el TeX.

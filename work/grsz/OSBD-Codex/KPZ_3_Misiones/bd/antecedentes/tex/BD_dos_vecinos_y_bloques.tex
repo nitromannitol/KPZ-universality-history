@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=2.45cm,top=2.25cm,bottom=2.2cm]{geometry}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{azul}{HTML}{173F59}
+\hypersetup{colorlinks=true,urlcolor=azul,linkcolor=azul,pdftitle={De OSBD a la deposición balística bilateral}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.3pt}
+\lhead{\small KPZ Universality}\rhead{\small Deposición balística bilateral}
+\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}\newcommand{\E}{\mathbb E}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Pois}{\operatorname{Pois}}\newcommand{\TW}{\mathrm{TW}_{\mathrm{GUE}}}
+\newcommand{\hc}{H^{\mathrm{esq}}}\newcommand{\hl}{H^{\mathrm{lat}}}
+\newcommand{\HH}{H^{[b]}}\newcommand{\LL}{\mathcal L}
+\newcommand{\titulo}[1]{{\large\bfseries\color{azul}#1}\par}
+\newcommand{\punto}[1]{\textbf{#1}\enspace}
+\begin{document}
+{\color{azul}\LARGE\bfseries De OSBD a la deposición balística bilateral\par}
+{\large Acoplamiento gráfico, retrocesos y convergencia por bloques\par}
+{\small Nota de investigación \(\,\cdot\,\) 25 de noviembre de 2026\par}
+\medskip
+Desde una semilla, las dos dinámicas comparten exactamente el frente derecho.
+En el interior, ya dos columnas bilaterales dan una velocidad mayor que la de OSBD cerca del eje. Probaremos un resultado de fluctuaciones en una familia intermedia. Se conserva toda la dinámica bilateral en bloques de ancho fijo \(b\) y se orientan sólo las aristas entre bloques. El núcleo de esta familia converge al \emph{directed landscape} para \(0<a<3/7\). Al final se precisa qué estimación falta para el BD sin restricciones.
+
+\titulo{1. Qué preserva el acoplamiento en BD genuino}
+En \(\Z\) ponemos relojes de Poisson independientes de tasa uno y una semilla de altura cero en \(0\), con altura \(-\infty\) en los demás sitios. En una marca de \(i\), las dos versiones bilaterales consideradas actualizan sólo \(h_i\):
+\[
+ \text{esquina: }\ h_i\gets 1+\max(h_{i-1},h_i,h_{i+1}),\qquad
+ \text{lateral: }\ h_i\gets\max(h_{i-1},h_i+1,h_{i+1}).
+\]
+La primera simetriza la regla de Groisman--Ramírez--Saglietti--Zaninovich [1].
+La segunda es la adhesión por contacto lateral de Seppäläinen [2].
+Para cada una, la versión unilateral omite el vecino derecho. En lo que sigue \(H^+\) designa OSBD de esquina.
+
+Una trayectoria puede esperar y saltar una unidad a la derecha o a la izquierda sólo en una marca de la columna de llegada. Escribimos \(L(\gamma)\) para el número de marcas que cobra o visita (incluidas las de salto), y \(B(\gamma)\) para sus saltos a la izquierda. Al ir de \(0\) a \(k\ge0\) hay \(k+2B(\gamma)\) saltos. La recursión de alturas, o inducción sobre las marcas accesibles, da
+\[
+ H^+(T,k)=\max_{B=0} L,\qquad \hc(T,k)=\max_\gamma L,\qquad
+ \hl(T,k)+k=\max_\gamma\{L-2B\}.                                      \tag{1}
+\]
+Se pueden omitir marcas al concatenar trayectorias. Con la regla de esquina, omitir una marca durante una espera nunca mejora el puntaje.
+
+\punto{El frente coincide trayectoria por trayectoria.}
+Si \(S_j\) es la primera llegada a \(j\), entonces \(S_0=0\) y \(S_{j+1}\) es la primera marca de \(j+1\) posterior a \(S_j\), incluso en BD bilateral. Los incrementos son exponenciales independientes de media uno. Así, el frente derecho común es un proceso de Poisson de tasa uno.
+
+\punto{Una coincidencia condicional de las alturas.}
+Escribamos \(A_k=\{S_k\le T\}\) y \(F_j=\Pp(\Pois(T)\ge j)\). Una trayectoria con \(q\ge1\) retrocesos tiene una palabra de \(k+2q\) saltos. Para cada palabra fija, las primeras marcas que realizan esos saltos se esperan con tiempos exponenciales independientes, aun al revisitar columnas. Por la cota de unión,
+\[
+ \Pp(\exists\,\gamma\text{ con } B\ge1\mid A_k)
+ \le\sum_{q\ge1}\binom{k+2q}{q}\frac{F_{k+2q}}{F_k}
+ \le \exp\!\left(\frac{T^2}{k+1}\right)-1.                             \tag{2}
+\]
+En la última desigualdad usamos \(F_{k+j}/F_k\le T^j k!/(k+j)!\), término a término en la serie de Poisson. Si \(k\gg T^2\), condicionado a llegar, las alturas bilateral y unilateral de la misma convención coinciden con probabilidad tendiente a uno. Es un régimen de llegada excepcionalmente rápida.
+
+\newpage
+\titulo{2. Cerca del eje, los retrocesos son macroscópicos}
+Tomamos \(k=k(T)\ge0\) entero con \(k=o(T)\). La afirmación siguiente es sobre BD con ambas direcciones permitidas en todas las aristas.
+\[
+ \frac{H^+(T,k)}{T}\xrightarrow{\Pp}1,\qquad
+ \Pp\big(\hc(T,k)\ge(2-\varepsilon)T,\
+           \hl(T,k)\ge(4/3-\varepsilon)T\big)\longrightarrow1           \tag{3}
+\]
+para todo \(\varepsilon>0\). Además, existe \(c>0\) tal que, con probabilidad tendiente a uno, \emph{cada} trayectoria óptima de cada regla bilateral hace al menos \(cT\) saltos a la izquierda.
+
+\punto{La cota inferior usa sólo dos columnas.}
+Reservemos un tiempo inicial \(s=\sqrt{T(k+1)}=o(T)\). La ruta que avanza de \(0\) a \(k\) está lista antes de \(s\) con probabilidad \(1-o(1)\), pues \(\E S_k=k=o(s)\). Para OSBD basta quedarse en \(k\) el tiempo restante. Para BD se usa el bloque \(\{k,k+1\}\) desde \(s\) y se termina en \(k\). En la regla de esquina, el máximo en una pareja sube una unidad en cada marca, después de un transitorio de duración finita. Su velocidad es \(2\). La diferencia entre el máximo y el sitio terminal es ajustada por la cola geométrica de la racha final de marcas consecutivas en una misma columna.
+
+En la regla lateral, comencemos con un empate y detengámonos en el empate siguiente. Esperamos \(U\sim{\rm Exp}(2)\) hasta que aparece un líder. Después esperamos \(V\sim{\rm Exp}(1)\) por la marca del otro sitio. Condicionalmente a \(V\), el líder acumula \(N\sim\Pois(V)\) marcas adicionales. \(U\) es independiente de \((V,N)\). El ciclo tiene duración \(\tau=U+V\) y avance \(Y=1+N\). Desde una semilla en la pareja se llega al primer empate en tiempo finito. Por renovación, en ambos sitios la velocidad es \(\E Y/\E\tau=4/3\). El mismo ciclo da el coeficiente de varianza
+\[
+ \rho_2^2=\frac{\Var(Y-\tfrac43\tau)}{\E\tau}
+          =\frac{1+1/9+4/9}{3/2}=\frac{28}{27}.                        \tag{4}
+\]
+
+\punto{Cota superior para todas las rutas con pocos saltos.}
+Para \(h>0\), la probabilidad de que alguna ruta desde la semilla tenga \(n\) saltos y visite al menos \(h\) marcas es a lo sumo
+\[
+  \frac{(2T)^n}{n!}\,\Pp\big(\Pois(T)\ge h-n\big).                     \tag{5}
+\]
+En efecto, hay \(2^n\) palabras de saltos. Por la fórmula de Mecke multivariada se integran los \(n\) instantes de salto prescritos sobre un simplex de volumen \(T^n/n!\). Las demás marcas de la trayectoria pertenecen a segmentos de tiempo disjuntos cuyo largo total es \(T\), por lo que su suma tiene ley \(\Pois(T)\) en el ambiente de Palm reducido. Esto también cubre visitas repetidas a un sitio.
+
+Para cada \(\eta>0\), al sumar (5) para \(n\le\delta T\) y \(h=(1+\eta)T\), obtenemos \(O(e^{-c_\eta T})\) si \(\delta>0\) es suficientemente pequeño: basta
+\(\delta\log(2e/\delta)< I(1+\eta-\delta)\), con \(I(z)=z\log z-z+1\) y \(\delta<\eta\).
+Toda ruta OSBD al terminal tiene \(n=k=o(T)\), lo que completa (3).
+Para los dos BD elegimos, por ejemplo, \(1+\eta=6/5<4/3\). Entonces (3) y (5) fuerzan \(n>\delta T\) para cada maximizador. Como \(B=(n-k)/2\), sirve \(c=\delta/4\) para todo \(T\) suficientemente grande.
+
+Con perfil plano en toda \(\Z\), la altura en un único sitio tiene la misma ley para todo \(k\) por invariancia bajo traslaciones. En particular, la elección \(k=T^a\) por sí sola no define una geometría próxima a un borde en ese problema. La semilla usada en (1)--(5) fija ambos extremos de la comparación.
+
+\newpage
+\titulo{3. Un teorema de fluctuaciones con retrocesos libres en bloques}
+Particionemos \(\Z\) en \(I_r=\{br,\ldots,br+b-1\}\), \(r\in\Z\), con \(b\ge1\) fijo. Conservamos la regla bilateral en el interior de cada \(I_r\). Una trayectoria puede cruzar de \(I_r\) a \(I_{r+1}\), y sólo en ese sentido. Esto orienta una fracción \(1/b\) de las aristas. El núcleo \(\HH\) es el máximo entre dos puntos fijados con estas restricciones. Trabajamos con cualquiera de las dos reglas.
+
+\punto{Proposición.}
+Existen constantes propias del bloque aislado \(\nu_b>0,\rho_b>0\). Si \(m=\lfloor T^a\rfloor\) y \(0<a<3/7\), con semilla en \(0\) se cumple
+\[
+ \frac{\HH(T,bm-1)-\nu_b T-2\rho_b\sqrt{Tm}}
+      {\rho_b\sqrt{T}\,m^{-1/6}}\ \Longrightarrow\ \TW.                \tag{6}
+\]
+La afirmación vale en general si \(m\to\infty\) y
+\(m\log(2+Tm)=o(\sqrt T\,m^{-1/6})\). En parejas, \((\nu_2,\rho_2^2)=(2,2)\) para esquina y \((4/3,28/27)\) para lateral. El núcleo de cuatro parámetros converge en ley, localmente en norma uniforme, con las coordenadas de la página 5.
+
+\punto{Regeneración de una columna efectiva.}
+Fijemos un bloque aislado y numeremos sus sitios de \(1\) a \(b\). El reloj total tiene tasa \(b\), y sus etiquetas son uniformes e independientes. Una palabra que reinicia el perfil salvo una constante en ambas reglas es
+\[
+ (b,b-1,\ldots,1),\quad
+ \underbrace{(1,\ldots,1)}_{2b+2\ \mathrm{marcas}},\quad (2,3,\ldots,b).
+\]
+Si el máximo anterior era \(M\), el barrido inicial lleva a \(1\) una altura al menos \(M\) y deja todos los sitios a lo sumo en \(M+b\). La repetición en \(1\) y el barrido final producen una escalera ascendente de paso uno (esquina) o un perfil plano (lateral). Para \(b=1\) basta el reloj original. Dividimos las etiquetas en grupos disjuntos del largo de la palabra. Cada grupo acierta con probabilidad positiva fija. Entre aciertos, el número de grupos es geométrico. Iniciando en el perfil de reinicio, los ciclos de la altura máxima \(A\) son i.i.d.\ salvo traslación vertical. La duración \(\tau\), el número de marcas y la oscilación del máximo durante un ciclo tienen momentos exponenciales. El máximo sube a lo sumo uno por marca. En particular
+\[
+  \nu_b=\frac{\E Y}{\E\tau},\qquad
+  \rho_b^2=\frac{\Var(Y-\nu_b\tau)}{\E\tau},
+\]
+donde \(Y\) es el incremento entre reinicios. \(\nu_b>0\) por las marcas en un sitio fijo. La duración tiene varianza condicional positiva dadas las etiquetas, de modo que \(\rho_b>0\). El teorema 1 de Bashtova--Shashkin [3] acopla \(A(u)-A(0)\) a \(\nu_b u+\rho_b W(u)\) con error uniforme \(C_b\log T+x\) hasta tiempo \(T\) y cola \(C_b e^{-c_bx}\).
+
+\punto{El error en un bloque tiene una sola dependencia de borde.}
+Sea \(F(s,t)\) el máximo en el bloque, libre en los dos extremos, y \(D(s)\) la diferencia entre la mayor y menor altura del perfil de referencia. Por composición del núcleo,
+\[
+  0\le F(s,t)-[A(t)-A(s)]\le D(s).                                   \tag{7}
+\]
+En una ventana de largo \(O(T)\) y \(O(m)\) bloques, con probabilidad \(1-o(1)\), todos los \(D(s)\) son \(O_b(\log(2+Tm))\), uniformemente en \(s\). En efecto, al reiniciar el rango es a lo sumo \(b\), y luego crece a lo sumo una unidad por marca. Se aplica la cola geométrica al máximo de las rachas de grupos fallidos, truncando el número total de marcas mediante una cota de Poisson. Se inicia cada referencia en el perfil de reinicio al comienzo de la ventana.
+
+\newpage
+\titulo{4. Comparación con Brownian LPP y paso a cuatro parámetros}
+Para \(m\) bloques consecutivos, con referencias independientes \(A_r\), escribamos
+\[
+ P_A(u,v)=\sup_{u=s_0\le\cdots\le s_m=v}
+              \sum_{r=1}^m\big(A_r(s_r)-A_r(s_{r-1})\big).
+\]
+Tomamos los incrementos en \((s,t]\). Al dividir una trayectoria física en sus estancias en cada bloque, una marca de ingreso puede aportar una unidad adicional. Por (7), para \(u=0,\ v=T\), y uniformemente para subintervalos y extremos dentro de la ventana,
+\[
+ \HH\le P_A(u,v)+O_b\big(m\log(2+Tm)\big).                            \tag{8}
+\]
+Cada reloj browniano de la aproximación fuerte puede tomarse independiente de los de los demás bloques. Reemplazar \(A_r\) por \(\nu_b u+\rho_b W_r(u)\) en \(P_A\) cuesta a lo sumo dos veces la suma de los errores uniformes, otra vez \(O_b(m\log(2+Tm))\) con probabilidad tendiente a uno.
+
+\punto{Comparación inferior con todos los puntos de corte simultáneos.}
+Sea \(L=C_b\log(2+Tm)\). En el bloque de índice \(r\), definimos el reloj virtual en tiempo \(z\) como el reloj físico en tiempo \(z+rL\). Esta traslación determinista por bloque conserva la ley producto. Consideremos \(I_i,\ldots,I_j\) y los tiempos físicos \(u,v\), y hagamos la optimización virtual entre
+\[
+ u'=u-(i-1)L,\qquad v'=v-(j+1)L .
+\]
+Una partición virtual así elegida da segmentos físicos separados por huecos de largo \(L\), incluidos los huecos inicial y final. En cada segmento se toma una trayectoria que realiza el máximo libre \(F\). Dentro de un hueco pueden conectarse cualesquiera extremos de dos bloques vecinos en a lo sumo \(2b\) saltos, todos con direcciones permitidas. El mismo argumento sirve para los extremos fijados inicial y final. Para garantizarlo, basta que cada sitio tenga una marca en cada subintervalo de longitud \(L/(2b+2)\). Esto ocurre en toda la ventana con probabilidad \(1-o(1)\): se cubre con una malla determinista de paso \(L/(4b+4)\) y se suman las probabilidades de celdas vacías. Se pueden elegir los saltos en subintervalos sucesivos. Los puntos de corte se optimizan después de imponer este evento, y los puentes dan puntaje no negativo. Por la cota inferior de (7), si \(\widetilde A\) usa los relojes virtuales,
+\[
+                 \HH\ \ge\ P_{\widetilde A}(u',v').                    \tag{9}
+\]
+Se toman ventanas algo más grandes que los intervalos estudiados para incluir todos los relojes desplazados. En (6), \(j-i+1=m\), y se pierde \((m+1)L\) de horizonte. El centro browniano de un paso de duración \(T\) es \(\nu_bT+2\rho_b\sqrt{Tm}\). Su cambio al acortar el horizonte es \(O_b(mL)\) para \(m=o(T)\), y la escala sólo cambia por un factor \(1+o(1)\). Dividiendo (8)--(9) por la escala de (6), todos los errores desaparecen puesto que
+\[
+  \frac{m\log(2+Tm)}{\sqrt T\,m^{-1/6}}
+       =\frac{m^{7/6}\log(2+Tm)}{\sqrt T}=o(1).
+\]
+Los dos lados tienen el límite marginal de Brownian LPP [4]. Esto prueba (6) y explica el exponente \(3/7\) que alcanza esta comparación.
+
+\newpage
+\titulo{5. El núcleo límite y el paso pendiente para BD completo}
+En cada bloque se elige como representante su primer sitio. Para \((x,s;y,t)\) con \(s<t\), sean
+\[
+ i=\lfloor ms\rfloor,\quad j=\lfloor mt\rfloor,\qquad
+ u=T(s+2x m^{-1/3}),\quad v=T(t+2y m^{-1/3}).
+\]
+Se usan relojes bilaterales en el tiempo. El núcleo entre \((bi,u)\) y \((bj,v)\), tras restar
+\[
+ C=\nu_b(v-u)+2\rho_b\sqrt{Tm}(t-s)+2\rho_b\sqrt T\,m^{1/6}(y-x)
+\]
+y dividir por \(\rho_b\sqrt T\,m^{-1/6}\), converge en ley al directed landscape \(\LL(x,s;y,t)\), uniformemente sobre compactos de \(s<t\).
+
+Para verificar la afirmación, fijemos tal compacto. Hay \(O(m)\) bloques y una sola ventana física de largo \(O(T)\) que contiene todos los intervalos, incluyendo sus desplazamientos. El acoplamiento browniano y las cotas (8)--(9) son uniformes allí. Al identificar la fila browniana con el negativo del índice del bloque, la cota superior tiene exactamente las coordenadas del teorema 1.5 de Dauvergne--Ortmann--Virág [4], con el factor \(\sqrt T\) de escala browniana. En la cota inferior se cambian \(x,y\) en \(O(m^{4/3}L/T)=o(1)\), conservando \(s,t\). El cambio en el centro es \(O_b(mL)=o(\rho_b\sqrt T m^{-1/6})\). La convergencia uniforme en compactos y la continuidad de \(\LL\) dan el mismo límite marginal para esta cota. No se requiere independencia entre las dos aproximaciones. En cada límite conjunto, los dos campos son continuos, están ordenados y tienen la misma ley. Coinciden casi seguramente en un denso numerable y por continuidad en el compacto. Por tanto, la distancia uniforme entre las cotas tiende a cero en probabilidad y el núcleo intermedio tiene ese límite en ley.
+
+\punto{Las velocidades sí se aproximan a la de BD.}
+Sea \(K^J_{00}(n)\) el puntaje de retorno de la semilla al origen en tiempo entero \(n\), con las trayectorias confinadas a \(J\ni0\). Definamos la velocidad vertical de retorno \(v_{\rm BD}=\sup_{n\ge1}\E K^\Z_{00}(n)/n\). Por superaditividad y ergodicidad temporal, es también el límite casi seguro de \(K^\Z_{00}(n)/n\). La integrabilidad lineal se sigue contando las palabras de \(d\) marcas visitadas: su esperanza es a lo sumo \((3n)^d/d!\). En \(J=[-r,r]\) la velocidad de retorno coincide con \(\nu_{2r+1}\): el primer reinicio sincroniza el perfil desde la semilla, y el rango desde el último reinicio es \(o(n)\) casi seguramente. Para cada \(n\), \(K^{[-r,r]}_{00}(n)\uparrow K^\Z_{00}(n)\). Por convergencia monótona e intercambio de los dos supremos,
+\[
+   \lim_{r\to\infty}\nu_{2r+1}
+   =\sup_{r,n}\frac{\E K^{[-r,r]}_{00}(n)}{n}=v_{\rm BD}.
+\]
+La inclusión de intervalos da la misma conclusión para todos los anchos. Para comparar fluctuaciones a un terminal móvil, queda estimar en los mismos relojes la ganancia al reabrir los cruces inversos entre bloques, después de descontar un centrado determinista. Harían falta además cotas uniformes para un ancho \(b=b(T)\) creciente, o una comparación a escala KPZ por otro mecanismo. La convergencia de las velocidades por sí sola deja estas cuestiones abiertas.
+
+{\small
+\punto{Referencias}
+[1] P. Groisman, A. F. Ramírez, S. Saglietti y S. Zaninovich, \emph{GUE Fluctuations Near the Axis in One-Sided Ballistic Deposition}, \href{https://arxiv.org/abs/2504.15837}{arXiv:2504.15837}.
+[2] T. Seppäläinen, \emph{Strong Law of Large Numbers for the Interface in Ballistic Deposition}, \href{https://arxiv.org/abs/math/9906193}{arXiv:math/9906193}.
+[3] E. Bashtova y A. Shashkin, \emph{Strong Gaussian approximation for cumulative processes}, \href{https://arxiv.org/abs/2006.09583}{arXiv:2006.09583}.
+[4] D. Dauvergne, J. Ortmann y B. Virág, \emph{The directed landscape}, \href{https://arxiv.org/abs/1812.00309}{arXiv:1812.00309}.\par}
+\end{document}

@@ -1,0 +1,273 @@
+\section{Sampling a contact between two offers}\label{sec:contacts}
+
+In \eqref{eq:convexshift} and in the compression of
+Section~\ref{sub:silence}, a site and time have been selected after
+looking at the clocks. Their surroundings can be highly biased.
+We will prove an integrated bound that recovers part of the decay
+in a probability estimate at a fixed site and time. In this section
+we reduce the estimates to a bound on the mass of ordinary contacts.
+We prove that bound in the next section.
+
+\subsection{Two deficits}\label{sub:twodeficits}
+
+Use the original kernel $H_{u,0}(k,y)$ in physical time. Fix a price
+$q$ in a compact $K\subset(-r_*,r_*)$ allowing enlargement. Start
+the same deterministic input $f$ at various times $a\in[a_0,0]$,
+where $a_0$ is finite and arbitrary. Assume for small $\delta_0>0$
+\begin{equation}\label{eq:initialband}
+ |f_{k-1}-f_k-q|\le\delta_0\qquad(k\in\Z).
+\end{equation}
+Observe the output at time zero in two nonempty finite groups of
+sites, one entirely to the left of the other. In each group allow
+arbitrary terminal rewards that are integers up to a group constant.
+In particular at two singletons one may use any real rewards.
+Denote the maxima by $F,G$. For $a\le u<0$ their offers are
+\[
+ P_k=\max_{x\in A}\{H_{u,0}(k,x)+f^A_x\},\qquad
+ Q_k=\max_{y\in B}\{H_{u,0}(k,y)+f^B_y\}.
+\]
+They use the strict future of $u$, have finite support, and equal
+$-\infty$ off it. Thus $F=\max_k(h_k(u)+P_k)$ and likewise for $G$
+with $Q$.
+
+Take $j=i+1$ when the first group is on the left and $j=i-1$
+otherwise. Consider the potential contacts
+\begin{equation}\label{eq:strictJ}
+ J_i=\{P_i,Q_j>-\infty,\ P_i+Q_j>P_j+Q_i\}.
+\end{equation}
+On $J_i$ put $b_{i,k}=\max(P_k-P_i,Q_k-Q_j)$ and, suppressing $u$,
+\begin{equation}\label{eq:defcontacts}
+ \begin{aligned}
+ D_i&=\max_k(h_k+b_{i,k})-h_i=\max(F-P_i,G-Q_j)-h_i,\\
+ D'_i&=\max_k(h_{\iota_i(k)}+b_{i,k})-h_i,\qquad
+        \iota_i(k)=k+\ind_{\{k>i\}} .
+ \end{aligned}
+\end{equation}
+The second is used only with $j=i+1$. Both deficits are nonnegative
+by the term at $i$. The shift in $D'_i$ opens a gap of one column as
+in \eqref{eq:gap}.
+
+\subsection{An integrated contact estimate}\label{sub:sample}
+
+Allow $\rho\in\R$ and a bounded function $\Omega\ge1$ satisfying
+$\Omega(x+y)\le\Omega(x)e^{C_\Omega\sqrt{|y|}}$. Define
+\begin{equation}\label{eq:contactlaw}
+ \begin{aligned}
+ \omega_i&=\Omega(Q_j-P_i+\rho),\qquad X=G-F+\rho,\qquad
+ \mathfrak M=\sup_{a_0\le a\le0}\bE\Omega(X),\\
+ \Lambda_a(Y)&=\frac1{\mathfrak M}
+     \int_a^0\bE\sum_i\ind_{J_i}\omega_i Y_i(u)\dd u .
+ \end{aligned}
+\end{equation}
+Read the summand as zero off $J_i$. We write an event in place of
+its indicator, $\Lambda$ for $\Lambda_a$, and $D$ for either deficit
+on its stated domain. Put
+\begin{equation}\label{eq:contactweight}
+ \begin{aligned}
+ w(x)&=\exp\{x/\log^{100}(\mathrm e^{201}+x)\},\qquad x\ge0,\\
+ B_k(u)&=\sup_{m\in\Z}
+       (|h_{k+m}(u)-h_k(u)+qm|-\gamma|m|)^+ .
+ \end{aligned}
+\end{equation}
+The function $w$ is increasing, $w(x+y)\le w(x)w(y)$ on the
+nonnegative half-line and $\log w(x)=o(x)$. The first two facts
+follow by differentiation and decrease of $(\log w(x))/x$,
+respectively. Choose $\gamma>0$ sufficiently small depending on $K$,
+then $0<\delta_0<\gamma/8$.
+
+\begin{proposition}\label{prop:contacts}
+For every $z\ge0$,
+\begin{equation}\label{eq:contactbound}
+ \Lambda(D\le z)\le C w(z).
+\end{equation}
+Given $L\ge1$, let $E=E(i,u)$ have conditional probability at most
+$\eps$ on $J_i$ given the future of $u$ and the past through $u-L$,
+or given just the input and that future when $u-a<L$. For
+$\ell,x\ge0$ and any site $k$ chosen from $i,u$ and the future of
+$u$,
+\begin{equation}\label{eq:contactrare}
+ \begin{aligned}
+ \Lambda(D\le z,E)&\le C w(z) w(CL)\sqrt\eps,\\
+ \Lambda(D\le z,\ u-a\ge\ell,\ B_k(u-\ell)\ge x)
+         &\le C w(z)w(C(1+\ell))e^{-d x}.
+ \end{aligned}
+\end{equation}
+The constants may depend on $K,\gamma,C_\Omega$. They are uniform
+in the times, inputs as above, rewards, sites, group sizes, $\rho$
+and the supremum of $\Omega$.
+\end{proposition}
+
+\subsection{Order and levels}\label{sub:contactlevels}
+
+On $J_i$ choose a level $l$ in the residue class
+$f^B_y-f^A_x+\Z$ satisfying
+\begin{equation}\label{eq:contactlevel}
+ Q_i-P_i\le l<Q_j-P_j.
+\end{equation}
+Infinite endpoints are allowed and each finite endpoint lies in
+that class. Among rows reaching some destination assign to $F$ those
+with $P_k\ge Q_k-l$ and to $G$ the others. By \eqref{eq:monge} the
+classes follow the order of the two groups. Indeed on an inversion
+one can exchange the connections to the two sites realizing the
+offers, contradicting strict preference of the $G$ row after summing
+the comparisons. Thus for fixed $u,l$ at most one $i$ satisfies
+\eqref{eq:strictJ} and \eqref{eq:contactlevel}, even with holes in
+the support.
+
+Let $M_l^F(u),M_l^G(u)$ be the maxima of $h_k(u)+P_k$ and
+$h_k(u)+Q_k$ in the respective classes, with $-\infty$ on an empty
+class. They are nondecreasing in $u$, bounded by $F,G$ respectively.
+Following an optimizer to its own group preserves class since any
+contrary comparison at the next cut would carry back by prepending
+the chosen prefix. The height there dominates the reward obtained
+along this prefix from the height at the earlier cut. This also
+applies across a mark.
+
+If $D_i\le z$, one can choose $l$ in \eqref{eq:contactlevel} with
+\begin{equation}\label{eq:levelclose}
+ |l-(G-F)|+|Q_j-P_i-(G-F)|
+ \le C(1+z+|h_i-h_j|).
+\end{equation}
+Indeed $F-P_i-h_i\in[0,z]$, $G-Q_j-h_i\in[h_j-h_i,z]$,
+$Q_i-Q_j\le z$ and $P_j-P_i\le z+h_i-h_j$. The nearest permitted
+level to $Q_j-P_i$ costs at most one more than the larger of the
+last two positive parts, using the common residue class.
+
+\subsection{Detecting violations in a finite time window}
+\label{sub:detect}
+
+For fixed time and site, large $x$ and $m\ne0$, put
+$n=\cl{x+|m|}$, $s_j=2^j n$ for $j\ge0$, using $j$ temporarily
+as a scale index. A strict violation of the envelope at tolerance
+$x$ for this displacement is covered by tests, one per $j$, reading
+only the last $2s_j$ time units or the available age if shorter.
+Each test has probability
+\begin{equation}\label{eq:detect}
+ \le C(1+s_j)^C e^{-d s_j/(j+1)^{16}} .
+\end{equation}
+
+By order it suffices to enclose the gradients by those of lines of
+prices $q\pm\delta_0$. For the upper comparison of sums from left to
+right take $p_j=q+\delta_0+\gamma/(4(j+1))$. By
+\eqref{eq:roughconvex}, for two successive prices the $A$ of
+\eqref{eq:agecompare} is at least $d_0(j+1)^{-8}$, using a lower
+bound by the fourth power of their separation. Apply
+\eqref{eq:agecompare} on the $|m|$ edges at ages $s_j,2s_j$ up
+to the actual age, shortening the last larger age when needed.
+The product $s_j A$ is uniformly large for $x$ large. At the final
+comparison use order at equal age to dominate the line of price
+$q+\delta_0$ by that at $p_{j+1}$. Failures cost \eqref{eq:detect}.
+
+At the first age $n$ this leaves the line at $p_0$, or the line at
+$q+\delta_0$ at the available age if shorter. The sum on this line
+differs in mean from $q|m|$ by less than $\gamma|m|/2$.
+A fluctuation by $x+\gamma|m|/2$ costs $Ce^{-dn}$ by
+\eqref{eq:mgf} at the two endpoints. Include this in the first
+test and reflect for the other direction. This proves
+\eqref{eq:detect}. In particular summing in $j,m$ gives
+\begin{equation}\label{eq:bandexp}
+ \bP\{B_k(u)\ge x\}\le Ce^{-d x},
+\end{equation}
+since $2^j/(j+1)^{16}\ge c'2^{j/2}$ and one can use $x/2$ to cover
+equality for large $x$.
+
+\subsection{Removing a time interval}\label{sub:remove}
+
+With fixed data and one version of the deficit put
+\[
+ \cA=1+\sup_{a,z}\frac{\Lambda_a(D\le z)}{w(z)},\qquad
+ \cH=1+\sup_{a,z,x}
+ \frac{e^{\theta x}\Lambda_a(D\le z,B_i(u)\ge x)}{w(z)} .
+\]
+These are finite for small enough $\theta>0$. Indeed the viable
+rows lie in the destination cones of bounded mean size for fixed
+data. The profile at the cut is independent of those cones, so use
+\eqref{eq:bandexp} and boundedness of $\Omega$.
+
+\paragraph{Age below $L$.}
+Keep the future offers fixed and put the input $f$ directly at $u$,
+denoting these readings by a superscript zero. For every future,
+\begin{equation}\label{eq:youngcount}
+ \sum_i\ind_{J_i,\,D^0\le z}\omega_i
+ \le C(1+z)e^{C\sqrt{1+z}}\Omega(X^0).
+\end{equation}
+Indeed the gradient band changes the two possible deficits at
+age zero by at most a constant. In \eqref{eq:levelclose} we have
+$|f_i-f_j|\le C$, restricting levels to an interval of length
+$C(1+z)$ and comparing the weights. Each level allows only one row.
+
+Classify by maximal list length to $i$ since initialization. The
+first class goes up to $m_0=\cl{C_0 L}$ for large $C_0$. Subsequent
+classes are $(m/2,m]$ with $m=2^j m_0$, $j\ge1$. In a class with
+upper bound $m$ we have $h_i(u)-f_i\le Cm$ by the gradient band.
+The other heights did not decrease, so $D^0\le D+Cm$. Given the
+future and index, the probability of the class together with $E$ is
+at most $\sqrt\eps$ for the first class and $C\sqrt\eps e^{-d m}$
+for the rest, by taking the geometric mean of $\eps$ and the
+cone bound. No independence between these events is required.
+
+Apply \eqref{eq:youngcount} at $z+Cm$ and integrate. Since starting
+at $u$ is allowed, $\bE\Omega(X^0)\le\mathfrak M$. The interval of
+integration has length at most $L$, and
+$(1+y)^C e^{C\sqrt{1+y}}\le C' w(y)$ for every fixed $C$.
+Submultiplicativity and summation over the classes therefore give
+the first estimate in \eqref{eq:contactrare} on these ages, absorbing
+$L$ by increasing the constant in $w(CL)$. In particular for
+$0<\eta\le1$, using classes for a unit interval and omitting $E$,
+\begin{equation}\label{eq:young}
+ \Lambda(D\le z,\ u-a<\eta)\le C\eta w(z).
+\end{equation}
+
+\paragraph{Age at least $L$.}
+Use the same length classes in the last $L$ time units. In the class
+with upper bound $m$,
+\[
+ h_i(u)-h_i(u-L)\le C m+B_i(u-L)
+\]
+by \eqref{eq:contactweight}. On $D\le z$ the deficit of the profile
+at $u-L$ with the same offers from after $u$ and the same shift if
+applicable is thus at most $z+Cm+B_i(u-L)$ by monotonicity of
+heights. This condition is measurable from the past through $u-L$
+and the future of $u$. Given these two parts the same probability
+bounds as above apply to the class together with $E$.
+
+Separate $B_i(u-L)\in[k,k+1)$, $k$ a nonnegative integer. For each
+fixed $u$, the old profile jointly with the future of $u$ has the
+law of the profile at $u$ from initialization at $a+L$ together
+with that same future. This new starting time is common to all
+retained cuts, and the weight and prices are unchanged. Hence the
+integrated cost before multiplying by the conditional probability
+of the class with $E$ is at most
+\[
+ \cH\sum_{k\ge0}e^{-\theta k}w(z+Cm+k+1)
+ \le C_\theta\cH w(z)w(Cm).
+\]
+Summing the length classes and adding the short ages proves
+\begin{equation}\label{eq:withH}
+ \Lambda(D\le z,E)\le C_\theta\cH w(z) w(CL)\sqrt\eps .
+\end{equation}
+
+\subsection{Absorbing the envelope factor}\label{sub:absorbH}
+
+For the envelope at $u-\ell$, apply \eqref{eq:withH} to each test
+of \eqref{eq:detect} with $L=\ell+2s_j$ on ages at least $\ell$.
+The site chosen from the future of $u$ is fixed under the
+conditioning. Shorten the tests to the available age if necessary.
+Use submultiplicativity to separate $w(C(1+\ell))$. As $n\to\infty$,
+\[
+ (1+s_j)^C w(C s_j)
+ \le \exp\{o(1)s_j/(j+1)^{16}\}
+\]
+uniformly in $j$ since $\log s_j=\log n+j\log 2$ and $100>16$.
+Summing as in \eqref{eq:bandexp} gives the second bound of
+\eqref{eq:contactrare} with extra factor $C_\theta\cH$ and an
+exponential rate $d>0$ independent of $\theta$. For small $x$
+use $\cA\le\cH$ directly.
+
+Choose $\theta<d$ and apply this last bound with $\ell=0$, $k=i$.
+For $x\ge x_0$ large the quotient in the second supremum defining
+$\cH$ is at most $\cH/2$ and for $x<x_0$ it is at most
+$e^{\theta x_0}\cA$. Thus $\cH\le C\cA$. We now have
+\eqref{eq:contactrare} with an extra factor $\cA$ in each line.
+It remains to bound $\cA$, first for the ordinary deficit and then
+for the shifted one.

@@ -1,0 +1,251 @@
+\section{Anticoncentration inside a strip}\label{sec:ties}
+
+In the next estimate the endpoints, the level and the rewards
+outside a region may be highly dependent. We expose only the
+exterior, leaving the clocks in the region ordinary. An exceptional
+event for the behavior of paths will be paid for in that conditional
+law. This distinction matters when several regions are tested
+successively.
+
+\subsection{The conditional estimate}\label{sub:stripac}
+
+Use the units $T,B,R$ at price $r$. Take a deterministic strip of
+radius $wR$ in the coordinate $i-ct$ over a time interval of length
+$\zeta T$, $0<\zeta\le1$. A mark belongs to the strip according to
+its site. A path staying inside must do so on both sides of any
+jump. Similarly, avoidance excludes the region on both sides.
+The exterior information includes the clocks off the strip and
+may include other data, provided the whole exterior information
+is independent of the clocks inside.
+
+Let $L$ maximize $Z+f(i,j)$ among paths crossing the strip inside
+it, where $i,j$ are the physical initial and terminal sites,
+$f(i,j)\in\R\cup\{-\infty\}$ and $z\in\R$ are determined by the
+exterior. A missing maximum is $-\infty$. In particular an exterior
+optimization can produce $f$. Every internal connection between
+the same sites must be allowed. Let
+\[
+ A=\{L\le z,\ \exists\pi\text{ staying in the central third with }
+                    Z(\pi)+f(i,j)>z-bB\}.
+\]
+The central third refers to width and spans the full duration.
+
+\begin{proposition}\label{prop:stripac}
+Fix $C_0<\infty$ and choose
+\[
+ 0<\nu<\min\{\theta/2,(1-2\Theta)/(8\Theta)\},\qquad
+ \gamma=1/(2\Theta)-1>0 .
+\]
+For $1/B\le b\le b_0$ set
+$m=\fl{a_0\zeta b^{-1/\Theta}}$, $s=\zeta T/m$ with $a_0>0$ fixed
+sufficiently small. Suppose $m$ is sufficiently large and
+\begin{equation}\label{eq:striprange}
+ m^{-\nu}\le w\le C_0,\qquad m^{-\nu}\le\zeta\le1 .
+\end{equation}
+Then
+\begin{equation}\label{eq:stripac}
+ \bP(A\mid\text{exterior})
+ \le C\sqrt{(1+wR/R_s)/m}
+ \le C\zeta^{-1/2}(b+\sqrt w)b^\gamma .
+\end{equation}
+\end{proposition}
+
+By \eqref{eq:segmentscale}, $s$ can be made larger than any fixed
+threshold by reducing $a_0$ since $b^{-1/\Theta}\le B^{1/\Theta}
+\le C T$. Also $B/B_s\le C(m/\zeta)^\Theta$, giving $B_s>b B$
+and $R/R_s\le C b^{-2}$. This proves the second inequality of
+\eqref{eq:stripac} once the first is established.
+
+\subsection{Connections inside the strip}\label{sub:stripinside}
+
+Take $n=\fl{\sqrt m}$, $u=\zeta T/n$. From
+\eqref{eq:striprange} and \eqref{eq:segmentscale},
+\begin{equation}\label{eq:insidepowers}
+ \frac{wR}{R_u}\ge d m^{\theta-\nu},\qquad
+ \frac{wR}{nR_u}\le C m^{\Theta-1/2+2\Theta\nu}=o(1),\qquad
+ \frac{n B_u}{m B_s}\le C m^{-(1-\Theta)/2}.
+\end{equation}
+Except with conditional probability $C_p m^{-p}$ for every fixed
+$p$, all pairs of endpoints in the central third can be connected
+inside the strip with $Z\ge-m B_s/2$.
+
+To prove this, temporarily complete the interior by independent
+ordinary clocks outside. At the cuts of $n$ steps of length $u$ use
+linear interpolation of the transverse positions, rounding only to
+the nearest site. By the second estimate in \eqref{eq:insidepowers}
+each transverse increment is at most $R_u$, with both ends in the
+central third enlarged by a site. There are polynomially many steps
+and relevant cells of width $R_u$ in $m$. On each step and cell
+the simultaneous access and moment bounds of Theorem~\ref{thm:four}
+at scale $u$ give all required connections with loss at most
+$m^\epsilon B_u$, except with probability $C_p m^{-p}$ for every
+$p$, taking
+\[
+ 0<\epsilon<\min\{\theta-\nu,(1-\Theta)/2\}.
+\]
+Here $u\ge d\sqrt m$ and the access failure is exponentially small
+in $u$. By \eqref{eq:segmentexp} and the first estimate of
+\eqref{eq:insidepowers}, the probability of such a connection with
+diameter at least $wR/3$ in physical transverse units is smaller
+than every inverse power of $m$ even after summing over the cells.
+All remaining connections lie inside the strip and the third
+estimate pays for their total loss. The existence assertion reads
+only interior clocks, so the calculation under completion holds
+given the true exterior.
+
+On $A$ any witness is within $bB$ of the best internal connection
+between its own endpoints because $f$ is unchanged. Thus on the
+connection event its $Z$ is at least $-m B_s$. This is why we used
+the longer steps of length $u$ to make connections, allowing even
+$bB=1$ and bounded $s$.
+
+\subsection{Moderate steps}\label{sub:moderate}
+
+Now use $m$ steps of length $s$ with cells of width $R_s$. Except
+with conditional probability $C_p m^{-p}$ for all fixed $p$, every
+path in the central third with $Z\ge-m B_s$ has at least $m/2$
+steps satisfying
+\begin{equation}\label{eq:moderate}
+ |i-j|\le J,\qquad Z_{\rm step}\le J B_s,
+\end{equation}
+where $i,j$ are now cell indices and $J$ is a fixed large constant.
+Indeed use an ordinary completion and write $U_{ij}$ for the
+maximum of $Z_{\rm step}/B_s$ between the two cells on a step.
+For small $a,\lambda>0$, by \eqref{eq:segmentexp},
+\[
+ V_{ij}=(U_{ij}+2a|i-j|)^+,\qquad \bE e^{\lambda V_{ij}}\le C .
+\]
+For each deterministic itinerary the successive variables use
+independent slabs. Union over the itineraries from the
+$O(1+wR/R_s)$ initial cells. The probability that any sum of
+$V_{ij}-a|i-j|$ exceeds $C_1 m$ is at most
+\[
+ C(1+wR/R_s)
+ \left(C e^{-\lambda C_1}\sum_{l\in\Z}e^{-\lambda a|l|}\right)^m .
+\]
+This is exponentially small for large $C_1$, since $R/R_s$ grows
+at most polynomially in $m$ by \eqref{eq:striprange}. On the
+complement the path reward bound implies
+$\sum a|i-j|\le(C_1+1)m$ and $\sum V_{ij}\le(2C_1+1)m$. Choose
+$J$ large. The resulting statement about paths inside again uses
+only interior marks.
+
+\subsection{Varying a box}\label{sub:stripcov}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:stripac}]
+For each step and each starting cell $i$ meeting the central third,
+take a box $Q$ during that step of transverse radius $D_0 R_s$
+centered on the cell. Let $E_Q$ require internal connections from
+every site of $i$ to every site of cells $j$ with $|i-j|\le J$
+with $Z\ge(J+1)B_s$. This event is increasing. Its probability
+$p_Q$ is bounded below by a fixed $p_0>0$ by \eqref{eq:repeat}
+and \eqref{eq:segmentexp}. First obtain the probability without
+confinement, then choose $D_0$ so the probability of a path with
+that reward leaving the box is less than half that bound.
+The boxes fit in the strip by \eqref{eq:insidepowers} and
+\eqref{eq:segmentscale} for large $m$. There are at most
+$C m(1+wR/R_s)$ boxes, each intersecting a bounded number of others.
+
+Use conditional probabilities and expectations given the exterior.
+Put $F=\{L>z\}$ and $W_Q=\ind_{E_Q}/p_Q-1$. Let $A_Q$ be the part
+of $A$ with a witness moderate on the step of $Q$ and starting
+the step in its cell. We claim
+\[
+ \bP(A_Q)\le\bE[\ind_F W_Q].
+\]
+Indeed, condition also on the rest of the strip off $Q$. If $A_Q$
+has positive probability in the box, then $E_Q$ implies $F$ almost
+surely there. A witness in one filling can have its entire step
+replaced in any filling satisfying $E_Q$, gaining at least $B_s>bB$
+with endpoints unchanged. Even a step which left $Q$ can be replaced
+in this way. All other steps and the external reward remain available.
+Thus the conditional expectation on the right is $\bP(F^c)$ in
+the box, which dominates the conditional probability of $A_Q$.
+If the latter vanishes use association of the increasing events
+$E_Q,F$ in the box. Integrate out the rest of the strip.
+
+Sum and center $\ind_F$. Bounded overlap and the lower bound for
+$p_Q$ give a variance bound for $\sum_Q W_Q$ by a constant times
+the number of boxes. Thus
+\begin{equation}\label{eq:stripcov}
+ \frac m2\big(\bP(A)-C_p m^{-p}\big)
+ \le\sum_Q\bP(A_Q)
+ \le C\sqrt{\bP(F)\bP(F^c)\,m(1+wR/R_s)} .
+\end{equation}
+The subtracted errors were estimated conditionally on the exterior
+alone. This proves \eqref{eq:stripac}.
+\end{proof}
+
+\subsection{Uniqueness with independent data}\label{sub:uniqueness}
+
+\begin{corollary}\label{cor:uniqueness}
+Let $\cM$ be any limit of Theorem~\ref{thm:four}, and fix times
+$s<t$, a compact $K\subset\R^2$ and an upper semicontinuous
+$f:K\to\R\cup\{-\infty\}$ finite somewhere. Then
+\begin{equation}\label{eq:independentmax}
+ \max_{(x,y)\in K}\{f(x,y)+\cM(x,s;y,t)\}
+\end{equation}
+has no atoms and almost surely has a unique maximizing pair and a
+unique geodesic for that pair. These conclusions hold for each
+prescribed choice, including measurable data independent of the
+field on this slab.
+\end{corollary}
+
+\begin{proof}
+Condition on the data and use the coupling of
+Section~\ref{sub:coupling} for the law of the slab. Take
+$T=(t-s)S$ so $B_T\asymp D_S$ and $R_T\asymp L_S^*$. Give each
+pair of rounded sites the supremum of $D_S f$ over the points
+rounding to that pair, using $-\infty$ for an empty cell. Denote
+by $F$ the maximum of this reward plus $Z$ over paths between the
+two times. Local uniform convergence gives convergence of $F/D_S$
+to \eqref{eq:independentmax} even if individual cell suprema are
+not attained. The maximum in \eqref{eq:independentmax} exists by
+upper semicontinuity. By Theorem~\ref{thm:geodesiccompact} every
+maximizing geodesic is approximated by paths with loss $o(B_T)$
+in the problem defining $F$.
+
+Fix a possible atom $u$. On equality to $u$, some strip of integer
+radius in the limiting transverse coordinate, centered at zero,
+contains a maximizing geodesic strictly inside its central third.
+Fix such a radius for the event under consideration. The corresponding
+physical radius is that integer times $L_S^*$, comparable to $R_T$.
+For any fixed small $b>0$, eventually $F\le D_S u+bB_T$ and there
+is a path in the central third of value above $D_S u-bB_T$.
+Apply \eqref{eq:stripac} on the full duration with threshold
+$D_S u+bB_T$ and margin $3b$. The constrained maximum is at most
+$F$. By Fatou the probability of the event is at most $C b^\gamma$.
+Let $b\downarrow0$ and take the countable union over radii.
+
+If two distinct maximizing geodesics exist, possibly with different
+endpoints, they differ at an interior time. There is a closed
+interior time interval of positive length with rational endpoints
+and a transverse strip with rational center and positive rational
+radius on it such that one is strictly inside its central third and
+the other strictly outside the strip throughout. Fix this interval
+and strip, using again units $S,L_S^*$ to specify the discrete
+region. The margins persist for their approximating paths, on both
+sides of every mark. Let $F_0$ maximize the full reward among paths
+avoiding the strip on that interval. This is exterior measurable.
+For paths crossing inside it, optimize the two outside portions
+and the joint endpoint reward given the sites on the faces of the
+strip. This produces exactly an allowed exterior reward in
+Proposition~\ref{prop:stripac}.
+
+For each fixed small $b>0$, eventually $F_0$ is finite,
+$F\le F_0+b B_T$ and the path through the central third has value
+above $F_0-b B_T$. Use threshold $F_0+b B_T$ when finite, arbitrary
+otherwise, and margin $3b$. The relative duration and width are
+bounded away from zero and infinity so \eqref{eq:striprange}
+holds for small $b$. The probability is again bounded by $C b^\gamma$
+in the limit. The discrete events contain the proposed event in
+their lower limit, so even their outer probability bound suffices.
+Send $b\downarrow0$ and take the countable union over strips and
+intervals. Existence of two distinct maximizing paths is measurable
+also by testing equality in \eqref{eq:independentmax} with the paths
+required to pass at some rational interior time through two disjoint
+compact intervals with rational endpoints, using
+\eqref{eq:limitcomp}. The argument applies to each fixed input law
+by conditioning, with the usual measurability of the data, for
+instance via a closed hypograph on a fixed compact set.
+\end{proof}

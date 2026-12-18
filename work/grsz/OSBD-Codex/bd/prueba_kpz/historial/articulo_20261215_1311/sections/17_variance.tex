@@ -1,0 +1,160 @@
+\section{Uniform positive fluctuations and variance bounds}
+\label{sec:variance}
+
+\subsection{Repeating a favorable displacement}\label{sub:repeat}
+
+\begin{theorem}\label{thm:repeat}
+Fix $A,D>0$. Uniformly on the price compact for all sufficiently
+large $T$,
+\begin{equation}\label{eq:repeat}
+ \bP\left\{\min_{\substack{|i|\le A L\\ |j-m_T|\le A L}}
+ \big(H_T(i,j)+q(j-i)-Tv(q)\big)\ge D B\right\}\ge p_{A,D}>0 .
+\end{equation}
+A common deterministic integer translation of the windows is allowed.
+The kernel is used without a floor.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:positive} gives fixed $A_1,\zeta,p_1>0$ such that
+for every sufficiently large duration $t$ and every price in the
+compact some deterministic integer $l$ satisfies
+\begin{equation}\label{eq:onepositive}
+ |l-ct|\le A_1 L_t(q),\qquad
+ \bP\{H_t(0,l)+ql-tv(q)\ge\zeta\sigma_t(q)\}\ge p_1 .
+\end{equation}
+Otherwise take a counterexample sequence with $t,A_1\to\infty$ and
+$\zeta,p_1\downarrow0$ and extract a limit of the fields of
+Section~\ref{sec:zeros}. At each rational pair the limit value
+would be nonpositive by translation, access, approximation from the
+grid and passage to open sets of strictly positive excess. By
+continuity this contradicts \eqref{eq:positive}.
+
+For a large integer $k$ to be fixed take
+\[
+ t=T/(2k),\qquad n=\fl{L/L_t(q)}.
+\]
+In the range of \eqref{eq:timeratio}, for large $k$ we have $n\le k$
+since $2\Theta=2/(2+\alpha)<1$, and the minimum of $n$ tends to
+infinity with $k$. Indeed the ratio before rounding lies between
+$d(2k)^{2/(2+\kappa)}$ and $C(2k)^{2\Theta}$, uniformly when
+$t$ is sufficiently large. From the nearest integer to $cT/4$
+at time $T/4$
+repeat the displacement $l$ from \eqref{eq:onepositive} $n$ times on
+successive slabs of duration $t$. Intermediate sites are deterministic.
+With probability at least $p_1^k$ the total reward after tangent
+correction is at least
+\[
+ n\zeta\sigma_t(q)\ge (\zeta/\sqrt2)\sqrt n\, B.
+\]
+The final deviation from the characteristic is at most
+$1+n A_1 L_t(q)\le1+A_1 L$ and at least $T/4$ time remains.
+
+In the two end slabs the scales are comparable to $B,L$ by
+\eqref{eq:timeratio} with constants independent of $k$. In each of
+these slabs all required connections, from the first window to the
+start of the repetitions or from their end to the second window,
+have corrected reward at least $-C_{A,A_1}B$ simultaneously with
+probability at least $1/2$. Indeed access fails with exponentially
+small probability and \eqref{eq:seed} applies by chaining a bounded
+number of windows and using Markov. Fix $k$ so the repeated reward
+covers both losses and the level $DB$, then take $T$ large.
+Independence in time and additivity of the correction give
+\eqref{eq:repeat} with $p_1^k/4$.
+\end{proof}
+
+There is also a level-dependent version. With constants depending
+on $A$ and the compact, for integers $k_0\le k\le d_0 T$,
+\begin{equation}\label{eq:amplify}
+ \bP\left\{\min_{\substack{|i|\le A L\\ |j-m_T|\le A L}}
+ \big(H_T(i,j)+q(j-i)-Tv(q)\big)
+                  \ge d_1 k\sigma_{T/k}(q)\right\}\ge e^{-C k}.
+\end{equation}
+Divide the middle half into $k$ slabs of duration $s=T/(2k)$.
+Use the nearest integers to the characteristic at the cuts. Apply
+\eqref{eq:repeat} in each slab with $A=2,D=1$, choosing $d_0$
+small enough that $s$ is in range. Each displacement differs by at
+most two from $m_s$. Thus with probability at least $p_{2,1}^k$ we
+gain at least $k\sigma_s(q)$. By \eqref{eq:timeratio} this is
+comparable to $k\sigma_{T/k}(q)$ and dominates $d k^{1-\Theta} B$.
+Pay for the outer quarters as before at cost $C_A B$, taking $k_0$
+large.
+
+\subsection{Prediction from the input}\label{sub:predict}
+
+Consider either of the following observables of the classical rule.
+\begin{enumerate}
+\item $Y=h_y(T)-f_{l_0}+q(y-l_0)$ of Corollary~\ref{cor:initialpower}.
+This includes the line, flat data and stationary passage along the
+characteristic. Here $l_0$ is nearest to $y-cT$. More generally one
+can use any input independent of the slab satisfying
+\eqref{eq:inputcut} with $A=C_p$ at all fixed orders. For a family
+of inputs we take these constants common to the family.
+\item $Y=H_T^+(x,y)+q(y-x)$, $|y-x-cT|\le A_0 L$, for the seed.
+\end{enumerate}
+Write $\cG$ for the input information, trivial in the second case.
+
+\begin{theorem}\label{thm:predict}
+Uniformly in the indicated parameters and for large $T$,
+\begin{equation}\label{eq:predict}
+ \begin{aligned}
+ \|Y-Tv(q)\|_p&\le C_p B\qquad (1\le p<\infty),\\
+ \inf_{Z\ \cG\text{-measurable}}\bE|Y-Z|&\ge d B,\\
+ d^2 B^2\le\bE\Var(Y\mid\cG)&\le\Var(Y)\le C B^2 .
+ \end{aligned}
+\end{equation}
+For $0<\gamma<1$ and $T$ sufficiently large depending on $\gamma$,
+outside a set of inputs of probability at most $\gamma$,
+\begin{equation}\label{eq:conditionalfloor}
+ \inf_{z\in\R}\bE(|Y-z|\mid\cG)\ge d_\gamma B .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first line follows from \eqref{eq:cutpenalty} and
+\eqref{eq:seed}. By Markov the conditional mean $b$ is at most
+$Tv(q)+C_\gamma B$ outside the indicated exception. Apply
+\eqref{eq:repeat} with level $C_\gamma+1$ to the prescribed seed
+or to the single offer from $l_0$ to $y$, translating the windows.
+In that offer the input contribution cancels exactly. Given the input
+the clocks retain their original law, so on the good inputs
+\[
+ \bP(Y\ge b+B\mid\cG)\ge p_\gamma>0 .
+\]
+For each $z$, the conditional first absolute moment of $Y-z$ is at
+least half that of $Y-b$ by the triangle inequality. This gives
+\eqref{eq:conditionalfloor}, where one may take the infimum over
+rationals. Integrate at $\gamma=1/2$ and apply Jensen and the
+variance decomposition for \eqref{eq:predict}.
+\end{proof}
+
+For the observables centered at $Tv(q)$ and divided by $B$, every
+sequence has subsequences converging in law. On each such subsequence
+all fixed moments converge by uniform integrability and the limit
+variance is positive. Nondegeneracy precedes uniqueness of the limit.
+
+\subsection{The bias from a line}\label{sub:linebias}
+
+For a newly started line,
+\begin{equation}\label{eq:linebias}
+ d B\le Tv(q)-\bE W_T(q;0)\le C B .
+\end{equation}
+The upper bound is \eqref{eq:scaleheight}. For the lower bound
+write $D_T=Tv(q)-\bE W_T(q;0)\ge0$. On $m$ consecutive slabs of
+duration $T$ first choose the least optimal origin from the line
+to zero on the last slab, then the least one to that site on the
+previous slab, and continue backwards. The rewards corrected by $q$
+times displacement are independent with law $W_T(q;0)$. Indeed,
+given the future of a slab, its destination is determined, its clocks
+are fresh and translation applies. By concatenation
+\[
+ W_{mT}(q;0)-mTv(q)\ge\sum_{j=1}^m X_j-mD_T
+\]
+for independent copies $X_j$ of $W_T(q;0)-\bE W_T(q;0)$.
+
+By \eqref{eq:predict} the sum has second norm at least $d\sqrt m B$
+and fourth norm at most $C\sqrt m B$ by expansion and centering.
+Interpolation gives first norm at least $d'\sqrt m B$, and the mean
+of its positive part is half this norm. The left-hand side costs
+$C m^\Theta B$ in first norm by \eqref{eq:timeratio} and
+\eqref{eq:predict}. Hence $mD_T\ge(d'\sqrt m/2-Cm^\Theta) B$.
+Fix a single large $m$ to get \eqref{eq:linebias}.
