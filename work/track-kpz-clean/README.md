@@ -8,6 +8,8 @@ These are AI-generated, unrefereed proofs. The general theorem uses DOV for the 
 
 [Physical hypotheses](synthesis/physics.md) · [A static test using two-point functions](synthesis/response.md) · [Why exact order needs another look](synthesis/order.md)
 
+[Spatially correlated Gaussian forcing](synthesis/correlated.md) gives a conditional extension and a matching obstruction for positive power-law correlations.
+
 ## The directed landscape for planar last passage
 
 **[Read the 58-page LPP proof](manuscript/general/lpp.pdf)** · [Standalone LaTeX](manuscript/general/lpp.tex) · [Hypotheses and reading guide](synthesis/general.md)

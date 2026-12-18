@@ -156,3 +156,7 @@ The source compiles without unresolved references or box warnings. All 48 final 
 ## Equilibrium response and comparison in general round 4
 
 18 December 2026 UTC. The [physical hypotheses](synthesis/physics.md) distinguish the prediction for a single field from the current conditional proof. The coordinator's [static test](synthesis/response.md) gives the spatial assumptions under a bound on the response of two-point functions to weak fields. The [order example](synthesis/order.md) derives the equilibrium parameters and tests exact comparison for the speed-dependent exclusion model of Ferrari and Liu. Both arguments are unrefereed. [Finite checks](verification/check_response.py) covered 7,936 ring balances, 600 ordered contacts and 2,047 correlation sums. They do not verify the proofs. Both upstream main branches remained at fbcb42f and da25e8f at 02:58 UTC.
+ 
+## Spatially correlated driving
+
+18 December 2026 UTC. The [spatial covariance argument](synthesis/correlated.md) uses Gaussian interpolation and a random boundary height. The common proof applies under (CG2) with the stated stationary, speed and maximum assumptions. Under (CG3) the joint conclusion with constant scales fails for any stationary input theory. This unrefereed note has a new proof of the necessity under (CG3) and a conditional sufficiency argument using the existing draft. It leaves the exponents and other possible limits under (CG3) open.
