@@ -2,6 +2,8 @@
 
 [The common proof](../manuscript/unified/unified.pdf) · [Precise hypotheses](general-03.md) · [Two-point functions in equilibrium](response.md) · [An example where order fails](order.md)
 
+[Tests on growth from a plane](planes.md) · [Which assumptions remain for which models?](general-04.md)
+
 ## A proposed statement
 
 **Conjectural.** Work in the bulk of a one-dimensional system with one fluctuating conserved field at the characteristic speed under study. Write the field as the slope of a height $H$. In an interval of mean slopes $q$ around $d$, suppose there is a homogeneous stationary state, with no phase coexistence. Measure the mean height growth rate $b(q)$ in this state. Let $D$ be the asymptotic variance per unit length of the height at a fixed time at slope $d$. Orient the height so that $\lambda=b''(d)>0$. Suppose $0<D<\infty$ and $0<\lambda<\infty$.

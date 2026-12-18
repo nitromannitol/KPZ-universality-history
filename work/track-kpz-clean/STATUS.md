@@ -160,3 +160,17 @@ The source compiles without unresolved references or box warnings. All 48 final 
 ## Spatially correlated driving
 
 18 December 2026 UTC. The [spatial covariance argument](synthesis/correlated.md) uses Gaussian interpolation and a random boundary height. The common proof applies under (CG2) with the stated stationary, speed and maximum assumptions. Under (CG3) the joint conclusion with constant scales fails for any stationary input theory. This unrefereed note has a new proof of the necessity under (CG3) and a conditional sufficiency argument using the existing draft. It leaves the exponents and other possible limits under (CG3) open.
+
+## General round 4
+
+18 December 2026 UTC. The [guide](synthesis/general-04.md) and [test from a plane](synthesis/planes.md) combine the alternatives and specify the remaining model assumptions. All the results here are AI-generated research drafts, unrefereed, and subject to the dependencies in the individual arguments.
+
+| Assignment | Independent start | Independent close | Time | Comparison |
+| --- | --- | --- | --- | --- |
+| A, equilibrium and prediction | 02:36:03 | 03:11:39 | 35m36s | 23m37s |
+| B, positive temperature and correlated rewards | 02:36:16 | 03:12:14 | 35m58s | 17m07s |
+| C, comparison with memory | 02:36:19 | 03:11:45 | 35m26s | 24m17s |
+
+The coordinator combined response under a weak field, averaging from a plane, subadditivity after a change of variables, and the Gaussian comparison. A developed the interchange, single-frequency and finite observation tests. B provided a proof by changes for independent polymer energies. C derived the coupling for dependent initial rows by counting approximate values on the boundary. The comparison gave plane tests for undirected first passage, killed walks and polymers with memory. The extended calculations are in the folders for [equilibrium](estimates/equilibrium/comparison.md), [polymers](estimates/polymer/energies.md) and [memory](estimates/memory/comparison.md). The comparison checks are partial. In particular, disjoint paths may cross at the modified layer in the polymer proof. The checked determinant arguments use disjointness above that layer. The full estimates for successive scales still need independent verification. None of the existing PDF manuscripts were changed in this round.
+
+As of 03:27 UTC the preceding 23 commits on this track are on main at 6dcf0c1, a fast-forward of fbcb42f. Further updates go directly to main.

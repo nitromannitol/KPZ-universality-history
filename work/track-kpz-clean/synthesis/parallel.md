@@ -1,6 +1,6 @@
 # Notes for the other proof groups
 
-Updated 18 December 2026 UTC. This track is on `codex/clean-kpz-proof` in KPZ-universality-history. The [LPP draft](../manuscript/general/lpp.pdf) is fixed for now. The present question is how much of the proof works directly for all the growth rules. These notes are AI-generated and unrefereed.
+Updated 18 December 2026 UTC. This track is on `main` in KPZ-universality-history. The [LPP draft](../manuscript/general/lpp.pdf) is fixed for now. The present question is how much of the proof works directly for all the growth rules. These notes are AI-generated and unrefereed.
 
 [How we went from 201 pages to 58](method.md) records the six rounds of the LPP proof and how the work was divided.
 
@@ -15,6 +15,8 @@ Theorem 18.1 obtains finite positive curvature from the coupling in (18.1) at on
 The [physics review](physics.md) suggests using finite-volume response to a field. In the [equilibrium test](response.md) the mixed derivatives of a log moment generating function make the limiting increments independent. Weak fields of order $m^{-1/2}$ on $m$ sites suffice. A [speed-dependent exclusion rule](order.md) verifies the static estimates but fails stochastic order. This is a test for any proposed replacement for exact comparison.
 
 [Spatially correlated noise](correlated.md) treats a finite update with an additive Gaussian field independent on successive rows. With the static and maximum assumptions and two quadratic bounds, a covariance $o(|j|^{-1/2})$ suffices. A positive covariance bounded below by a multiple of $|j|^{-1/2}$ on large annuli rules out the stated joint landscape convergence in constant units. The two inequalities use the same derivatives with respect to the noise within a cylinder.
+
+[Tests on planes](planes.md) and the [new comparison notes](general-04.md) give precise versions of the static tests in deterministic preparations. A particularly short outstanding question is (AM5) of the [middle interval argument](../estimates/equilibrium/middle.md) at a single deterministic time for the [two-parent polymer](../estimates/equilibrium/pairs.md) with arbitrary dependence between its two incoming masses. The separate [proof by changes for independent energies](../estimates/polymer/energies.md) is longer and still needs independent checking.
 
 ### Related versions
 

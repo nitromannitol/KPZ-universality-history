@@ -10,6 +10,8 @@ These are AI-generated, unrefereed proofs. The general theorem uses DOV for the 
 
 [Spatially correlated Gaussian forcing](synthesis/correlated.md) gives a conditional extension and a matching obstruction for positive power-law correlations.
 
+[Tests using growth from planes](synthesis/planes.md) give a conditional version without prescribing any equilibrium law. The [guide to the extensions](synthesis/general-04.md) covers directed polymers, undirected first passage, internal states and time jumps.
+
 ## The directed landscape for planar last passage
 
 **[Read the 58-page LPP proof](manuscript/general/lpp.pdf)** · [Standalone LaTeX](manuscript/general/lpp.tex) · [Hypotheses and reading guide](synthesis/general.md)
