@@ -6,6 +6,8 @@ Theorem 1.1 on page 2 gives a conditional theorem for ordered local height evolu
 
 These are AI-generated, unrefereed proofs. The general theorem uses DOV for the reference evolution and DZ for the joint coupling.
 
+[Physical hypotheses](synthesis/physics.md) · [A static test using two-point functions](synthesis/response.md) · [Why exact order needs another look](synthesis/order.md)
+
 ## The directed landscape for planar last passage
 
 **[Read the 58-page LPP proof](manuscript/general/lpp.pdf)** · [Standalone LaTeX](manuscript/general/lpp.tex) · [Hypotheses and reading guide](synthesis/general.md)
