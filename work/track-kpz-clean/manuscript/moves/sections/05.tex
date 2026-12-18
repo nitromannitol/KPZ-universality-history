@@ -1,0 +1,51 @@
+\section{Conditioning on success at several scales}\label{sec:mart}
+
+The contribution $T$ may depend on the entire sample. Estimate \eqref{eq:cell} allows a local comparison after matching the two groups. The next point is how to use repeated opportunities for such a comparison. To separate it from the starting price difference, compare two experiments through successively finer observations. For example one can record the interval and cell in Section~\ref{sec:stable} and reveal the data outside decreasing boxes about the cell. At a given scale one wants a part of each conditional law of the same positive mass on which the two contributions have close means. Membership in this part may involve smaller scales. The following estimate quantifies how much of the interior one needs to see.
+
+\begin{lemma}\label{lem:mart}
+Let $(\mathcal F_j)_{j=0}^m$ be a filtration, write $\E_j$ for conditional expectation and take an $\mathcal F_m$-measurable variable $|D|\leq1$. Fix $c>0,\ C_0\geq1,\ 0<\theta<1,\ 0\leq\eta\leq1$ and $\varepsilon\geq0$. For $0\leq i<m$ let $B_i\in\mathcal F_i$. Suppose on $B_i$ there is a weight $0\leq R_i\leq1$ with
+\begin{equation}\label{eq:common}
+ \E_i R_i\geq c,\qquad |\E_i(R_iD)|\leq\varepsilon\,,
+\end{equation}
+and for each $i\leq j<m$ an $\mathcal F_j$-measurable $0\leq R_{ij}\leq1$ with
+\begin{equation}\label{eq:early}
+ \E_i|R_i-R_{ij}|\leq C_0\theta^{j-i}+\eta\,.
+\end{equation}
+Then for each integer $k\geq0$,
+\begin{equation}\label{eq:decay}
+ \E(\E_0D)^2\leq
+ \Prob\Big\{\sum_{i<m}\ind_{B_i}<k\Big\}+\Lambda^{-k}
+       +C(\varepsilon^2+\eta)\,,
+\end{equation}
+where $\Lambda>1$ and $C<\infty$ depend only on $c,C_0,\theta$.
+\end{lemma}
+
+\begin{proof}
+Set $D_j=\E_jD,\ d_j'=D_j-D_{j-1}$ for $j\geq1$ and $\beta=\sqrt\theta$. Put
+\begin{equation*}
+ U_i'=\sum_{j=i+1}^m\beta^{j-i-1}\E_i(d_j')^2,\qquad Z_i'=D_i^2+\beta U_i'\,.
+\end{equation*}
+Here and below the conditional second moments mean the conditional expectations of the squares. On $B_i$ we claim
+\begin{equation}\label{eq:variance}
+ D_i^2\leq C_1(\varepsilon^2+\eta+U_i')\,.
+\end{equation}
+In fact $c|D_i|\leq\varepsilon+|\E_i[R_i(D-D_i)]|$. In the expansion against $d_j'$ subtract $R_{i,j-1}$ from $R_i$. For $j-i-1$ with $\theta^{j-i-1}\geq\eta$, conditional Cauchy--Schwarz and \eqref{eq:early} bound the sum in absolute value by
+\begin{equation*}
+ \sqrt{C_0+1}\sum_{j>i}\beta^{j-i-1}\sqrt{\E_i(d_j')^2}
+ \leq\sqrt{(C_0+1)U_i'/(1-\beta)}\,.
+\end{equation*}
+If there is a remaining tail starting at $j$, then subtract $R_{i,j-1}$ just once against $D-D_{j-1}$. Its cost is at most $2(C_0+1)\eta$. This proves \eqref{eq:variance}.
+
+Orthogonality gives $\E_i Z_{i+1}'=Z_i'+(1-\beta)U_i'$. Thus it is at least $Z_i'$ everywhere and at least $\Lambda Z_i'-C_2(\varepsilon^2+\eta)$ on $B_i$, with $\Lambda=1+(1-\beta)/(C_1+\beta)$. Divide by $\Lambda^{N_{i+1}}$, where $N_j=\sum_{i<j}\ind_{B_i}$. The divisors are known at time $i$, and $\sum_{i<m}\ind_{B_i}\Lambda^{-N_{i+1}}\leq1/(\Lambda-1)$. Summing and using $Z_m'=D^2\leq1$ proves \eqref{eq:decay}.
+\end{proof}
+
+\subsection{Application to the displacement}
+Take independent experiments and use the product of their filtrations. For $D=T-\widetilde T$ write $\overline T=\E\widetilde T$. A way to verify \eqref{eq:common} is to find weights in the two conditional laws of equal mass $b\geq c$, with weighted means of the two contributions differing by at most $\varepsilon$. Each weight may use both current histories and the remaining data on its own side. Take $R_i$ to be the product of the weights. Its conditional mass is $b^2$ and its signed integral against $D$ is at most $b\varepsilon$ in modulus. Products of approximations in \eqref{eq:early} cost the sum of the errors. In particular the two full samples are still independent. A coupling of the weighted laws suffices to estimate their difference of means.
+
+Let $a_0$ be the square root of the right side of \eqref{eq:decay}. For every $\mathcal F_0$-measurable estimate $\widehat\Delta$ using only the first sample put $h_0=\E|\widehat\Delta-\Delta|$. Under the hypotheses of Theorem~\ref{th:main} and Lemma~\ref{lem:mart}, for every bounded Lipschitz test,
+\begin{align}
+ |\mathcal R(\phi)-w\E\phi(\Delta)|
+ &\leq e_0\|\phi\|_\infty + h_1\Lip\phi,\qquad w=G^2\overline T,\label{eq:heat}\\
+ e_0&=Cp\{\xi L^2+G(a+b)\}+G^2 a_0,\qquad h_1=G^2(G+h_0)\nonumber\,.
+\end{align}
+Indeed $\E[(T-\overline T)\phi(\Delta)]=\E[D\phi(\Delta)]$. Replace $\Delta$ by its estimate and apply Cauchy--Schwarz to $\E_0 D$. The same argument works with $T_z,\widetilde T_z$ by adding $CpG^2(z+\xi)$ to $e_0$ and using $w=G^2\E\widetilde T_z$. In this form only the first sample needs the error bound \eqref{eq:discard}. The comparison experiment can be fixed throughout a family of starting offers.

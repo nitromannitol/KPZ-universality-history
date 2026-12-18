@@ -1,0 +1,86 @@
+\section{An integration formula for stationary increments}\label{sec:formula}
+
+Let $H=H(0)$ and $J_j=H_{j+1}-H_j$. Write $H^{j,t}$ for the profile a fraction $t$ along segment $j$ of $m_0(H)$ from Section~\ref{sec:translation}. To describe the correction to replacing $J_j$ by its mean $d$, we will vary just two arrivals.
+
+For $s\geq0$ let $Q_s$ apply the last $s$ updates up to time zero. At time $-s-1$ pin the stationary input $h$ and set $A_l=\max(h_{l-1},h_l)$. Write $W_l$ for the arrivals at time $-s$. For $x\in\Z$ and marks $u,w$ replace the input to $Q_s$ by
+\begin{equation}\label{eq:option}
+ L_l^a(u,w)=
+ \begin{cases}
+ A_{l+1}+a+W_l & l<x,\\
+ A_{x+1}+a+u & l=x,\\
+ A_{x+1}+w & l=x+1,\\
+ A_l+W_l & l>x+1
+ \end{cases}\,.
+\end{equation}
+Let $P(i)$ be the maximizing origin on this layer for terminal $i$, choosing the rightmost at ties. Except in the proof below take $a=0$. Call the event $P(i)=x,\ P(j)=x+1$ a success for $i<j$. Put $k_F(u,w)=F(\min(u,w))(1-F(\max(u,w)))$ and define a measure on profiles modulo constants by
+\begin{equation}\label{eq:two}
+ \mathcal D_{ij}(G)=\sum_{s\geq0}\sum_x\int_{\R^2}
+ k_F(u,w)\E[G(Q_s(L^0))\ind_{\{\text{success}\}}]\dd u\dd w\,.
+\end{equation}
+A restriction on $s$ is written as a superscript. Put $q_k=\mathcal D_{0k}(1)$ for $k\geq1$. Let $P_{sx}(\alpha,\beta)$ denote the success probability for $0,k$ using the original independent arrivals $W_x+\alpha,W_{x+1}+\beta$ as marks instead.
+
+\begin{proposition}\label{prop:formula}
+For every $C^1$ test $\varphi$ of finitely many sites invariant under addition of constants with bounded first partial derivatives,
+\begin{align}
+ \E\left[J_j\int_0^1\varphi(H^{j,t})\dd t\right]
+ &= d\E\varphi(H)+\sum_{l>j}\mathcal D_{jl}(\partial_l\varphi)
+                 -\sum_{l<j}\mathcal D_{lj}(\partial_l\varphi),\label{eq:ibp}\\
+ V(k)-V(k-1)&=d^2+2q_k,\qquad
+ \mathcal D_{0k}^{\geq n}(1)\leq C k n^{-1/8}\,.\label{eq:mass}
+\end{align}
+For $n,k\geq1$ and $0\leq a\leq1/8$,
+\begin{equation}\label{eq:excess}
+ \frac{(d+a)^2+V(k-1)-V(k)}2
+ \leq C k n^{-1/8}+\sum_{s<n}\sum_{x=-s}^0
+ \int_0^a\int_0^\alpha P_{sx}(\alpha,\beta)\dd\beta\dd\alpha\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Abbreviate $M_j^a(H(-s),Q_s,\varphi)$ by $M^a_{j,s}$. It is integrable by finite dependence cones, the moment bounds and linear growth of the test in differences. Let $\varphi_k(Q)=Q_0-Q_k+dk$.
+
+\step{Moving through the two maxima}
+Compare translating after layer $-s$ with the image of the translation from the preceding layer. On image segment $x$ put $p=h_x,\ q=h_{x+1}$. Before adding the two weights the varying entries are
+\begin{equation*}
+ (\max(p+a,z),\max(z,q)),\qquad z\text{ from }p\text{ to }q+a\,.
+\end{equation*}
+Change the first entry fully before the second. If $q\leq p$, then the first is constant. For $q>p$ the replacement followed by the reversed original encloses, positively,
+\begin{equation*}
+ (q+\alpha,q+\beta),\qquad
+ \max(0,p+a-q)<\alpha<a,\quad 0<\beta<\alpha\,.
+\end{equation*}
+Indeed at ordinate $q+\beta$ the original abscissa is $\max(p+a,q+\beta)$ and the new one is $q+a$. The area vanishes for $a=0$. For $\varphi_k\,dQ_k$ the curl is the success indicator by \eqref{eq:curl}. Here $q=A_{x+1}$. Adding the weights gives the marks of $P_{sx}(\alpha,\beta)$ with an additional $a$ strictly to the left of $x$. Removing that addition lowers only competitors. Dropping the restriction on $p,q$ and integrating over the full triangle bounds the excess of replacement over image by the corresponding summand in \eqref{eq:excess}.
+
+\step{Moving through the two weights}
+In the replacement the two consecutive motions at site $r$ go from $A_r+W_r$ through $h_r+a+W_r$ to $A_{r+1}+a+W_r$ with the other entries fixed. The direct translation has final weight $W_{r+1}$ instead. Split both oriented segments at $A_r$ and $A_{r+1}+a$, cancelling retracing. The middle integrals have equal expectations since all remaining noises are distinct independent draws in both calculations.
+
+Pair the last motion at $x$ with the first at $x+1$, relabeling outside weights with their product law. In the two coordinates of \eqref{eq:option} the direct curve repeats one weight $w$ at the join, while the replacement has independent weights $w,U$. The curves, shown on the right of Figure~\ref{fig:green}, are
+\begin{equation*}
+ (0,w)\longrightarrow(w,w)\longrightarrow(w,0),
+ \qquad (0,U)\longrightarrow(w,U)\longrightarrow(w,0)\,.
+\end{equation*}
+The vertical closure has zero mean integral. The expected multiplicity at $(u,v)$ is
+$\E[(\ind_{\{u<w\}}-\ind_{\{u<0\}})(\ind_{\{v<U\}}-\ind_{\{v<w\}})]=-k_F(u,v)$. This uses signed horizontal length for either sign of $w$. The area is bounded by $(|w|+|U|)^2$, which is integrable.
+Thus for $\varphi_k$ this part is nonpositive for every $a$. For $a=0$, \eqref{eq:curl} supplies the signs in \eqref{eq:ibp}. Summing through $s<n$ gives that formula with $M^0_{j,n}$ in place of $d\E\varphi(H)$ and $\mathcal D^{<n}$ in place of $\mathcal D$. It also bounds $M^a_{k,0}(\varphi_k)-M^a_{k,n}(\varphi_k)$ by the sum in \eqref{eq:excess}. At the observation layer only segment $k$ contributes. Its integrand is $-d(\varphi_k^2)/2$. The endpoint means of the test are $d+a,0$ and the variances are $V(k-1),V(k)$. This gives the left side of \eqref{eq:excess}.
+
+\step{Removing the initial layer}
+We show
+\begin{equation}\label{eq:age}
+ |M^a_{j,n}(\varphi)-(d+a)\E\varphi(H)|
+ \leq Cn^{-1/8}\sum_l|l-j|\|\partial_l\varphi\|_\infty\,.
+\end{equation}
+Take two independent pinned stationary inputs $h,\hat h$ at time $-n$, independently of the last $n$ layers. Through the same layers take all the images $Q$ of $m_a(h)$ and $\widehat Q=Q_n(\hat h)$. Conditionally on the layers and $\hat h$, the expected net change of $Q_j$ is $d+a$, since $(h_{l+1}-h_1)_l$ has the pinned input law. It therefore suffices to replace $\varphi(Q)$ along the translation by $\varphi(\widehat Q)$.
+
+Put $U_i=1+\max_{i-n\leq l\leq i+1}|h_{l+1}-h_l|$. Its fixed moments in norm are $O(\log(2+n))$. The total variation of $Q_j$ is at most $4U_j$. To bound all positive changes move all decreases first, preserving the order of increases. This can only lower competing terms in the maximum and increase the positive changes. Their sum now telescopes to at most $2U_j$ by nonexpansion of a maximum. Reverse the curve for the negative changes.
+
+For fixed $i$ take the two slopes of \eqref{eq:neighbor} at $U=\lfloor n^{3/4}\rfloor$ and use independent stationary inputs at those slopes on the same layers. Uniformly over the translation, with error probability $Cn^{-12}$, every origin to $i,i+1$ for the middle inputs lies between those for the two outer slopes. Indeed $qn=aW_U n/U$ exceeds each of $W_n,W_n(e')$ by a factor at least $cn^{\kappa/4}$ by \eqref{eq:powers}. Use \eqref{eq:confined} for all four unmodified inputs. For the translated input, every candidate changes by at most $U_i\leq C\log n$ outside the stated error. The proof of \eqref{eq:confined} bounds all candidates within $2U_i$ of the maximum by the same estimate with changed constants, since $A_n\geq cn^{1/4}$. Hence the ordering follows for large $n$.
+
+By switching as in \eqref{eq:bracket} the increments at $i$ along the translation and for $\widehat Q$ lie between the two outer increments. The expected width on this event is at most $C A_U/W_U+Cn^{-6}\leq Cn^{-3/16}$ by their means and Cauchy--Schwarz. Restrict also to $U_j\leq C\log n$. On the exceptional event use fourth moments and the bound $2U_i+|\Delta_i Q_n(h)|+|\Delta_i\widehat Q|$ on the difference of increments, where $\Delta_i Q=Q_{i+1}-Q_i$. Thus
+\begin{equation*}
+ \E\left[4U_j\sup_Q|\Delta_i Q-\Delta_i\widehat Q|\right]
+ \leq C(n^{-3/16}\log(2+n)+n^{-6}\log^2(2+n))\leq C'n^{-1/8}\,.
+\end{equation*}
+Subtract the value at $j$ in both profiles and telescope to each coordinate. This proves \eqref{eq:age}.
+
+For $\varphi_k$ at $a=0$ the finite correction is $-\mathcal D_{0k}^{<n}(1)$. The test $\varphi_k$ has ordinary mean zero. Monotone convergence and \eqref{eq:age} give \eqref{eq:mass}. The measures are therefore finite, and bounded derivatives allow passage to the limit in the finite identity. For $a>0$ use \eqref{eq:age} in the inequality proved above.
+\end{proof}

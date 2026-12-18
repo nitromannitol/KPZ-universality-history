@@ -1,0 +1,58 @@
+\section{The Brownian example}\label{sec:bm}
+
+We verify all hypotheses for Brownian last passage. This example will also supply a pair of inputs needed to identify the limit. For identification we use $d=1,\ v=1$.
+
+For two continuous profiles $a,b$ with limiting slopes $a_0>b_0$ at both infinities let
+\begin{equation*}
+ T_ba(x)=b(x)+\sup_{u\leq x}(a(u)-b(u))\,.
+\end{equation*}
+This is the operation of adding a row with increments of $b$. If the output is used as input to the same row a second time, it stays unchanged, since $T_b a-b$ is nondecreasing. For a sequence of rows this explains why counting both boundary rows is consistent with evolution from the height on each earlier cut. Repinning means subtracting the value at zero.
+
+\subsection{A Brownian identity}
+
+\step{Reversibility}
+For independent Brownian $a,b$ of variance rate two and drifts $a_0>b_0$, the paths
+\begin{equation}\label{eq:queue}
+ c=T_ba,\qquad e=a+b-c\,,
+\end{equation}
+after repinning are independent with the laws of $a,b$. Indeed $W=a-b$ and $a+b$ are independent. For $S(x)=\sup_{u\leq x}W(u)$ we need that $2S-W$ has the law of $W$ after repinning.
+
+For a two-sided walk with unit steps and up probability $p>1/2$, the process $S-W$ is stationary, goes up with probability $1-p$, down with probability $p$ and holds at zero in place of a down step. It is reversible by detailed balance with geometric ratio $(1-p)/p$. The increment of $2S-W$ is $+1$ for an up step or hold of $S-W$, and $-1$ otherwise. Reading backwards the probability of a down step or hold is $p$ in every state. Thus these increments are independent with the original law.
+
+Use time step $1/n$, space step $2/\sqrt n$ and $p=1/2+(a_0-b_0)/(4\sqrt n)$. The functional central limit theorem applies by bounded vanishing jumps and convergence of the means and variances. Truncate the past on each compact window. At some negative time of modulus at least $M$ the centered walk can exceed half the magnitude of its drift with probability at most $Ce^{-cM}$, by the exponential maximal inequality on successive dyadic intervals. The same holds for Brownian motion, and the first value on the window is tight. This proves the identity.
+
+\step{Preservation by one row}
+With the constants of \eqref{eq:queue},
+\begin{equation}\label{eq:interchange}
+ b(x)=c(x)+\sup_{u\geq x}(e(u)-c(u)),\qquad T_b T_a f=T_c T_e f\,,
+\end{equation}
+when $f$ has limiting slope above $a_0$. The first supremum is $-S(x)$, attained when $W$ next reaches $S(x)$. Expanding both sides of the second identity at a fixed start $u\leq x$ reduces it to
+\begin{equation*}
+ \max_{[u,x]} W=S(u)+S(x)+\max_{[u,x]}(W-2S)\,.
+\end{equation*}
+When $S$ changes, take the first visit to $S(u)$ in the interval. Otherwise the equality is immediate. In particular a row $T_b$ with independent Brownian $b$ of strictly lower drift preserves the repinned pair $(a,T_a f)$ for independent Brownian $a,f$ of strictly increasing drifts. The output is $(c,T_c T_e f)$, with $c,T_e f$ independent copies in law of $a,f$ after repinning by \eqref{eq:queue}. Adding constants before each step leaves the repinned result unchanged.
+
+
+\subsection{Stationary heights and their means}
+\step{Increments}
+Start at row zero with $F_0(x)=W_0(x)+ax,\ a>0$, and put $F_j=T_{W_j}F_{j-1}$. At a fixed $X$,
+\begin{equation*}
+ Z_a=F_m(X)=\max_{u\leq X}\{F_0(u)+\mathcal B_m(u,X)\}
+ =W_0(X)+aX+\sum_{j=1}^m E_j,\qquad E_j=F_j(X)-F_{j-1}(X)\,.
+\end{equation*}
+The $E_j$ are independent exponentials of rate $a$. Indeed \eqref{eq:queue} applies with variance rate one by rescaling. Each $E_j$ is the maximum on the positive half-line of a variance-two Brownian motion of drift $-a$ by reading backwards. Stop its exponential martingale between two levels and send the lower to $-\infty$. In the reversible walk proof of \eqref{eq:queue} the earlier increments of $2S-W$ are independent of the current state $S-W$ since the reversed step signs have the same conditional laws at every state. This passes to the Brownian limit. Adding the independent sum of the two inputs shows that the earlier increments of $F_j$ are independent of $E_j$. Induction gives independence of these increments from the whole list through $j$ and mutual independence of the list.
+
+Start a finite string of rows with an independent pinned Brownian input with drift $q>0$ and variance rate one. The increments of successive output profiles and the vertical differences are consistent in law as the initial row recedes, by \eqref{eq:queue}. Thus we can construct a stationary field of increments on all integer rows by consistency of the finite laws, and pin the height at one point. It is spatially stationary in increments as well by translation of Brownian increments. For each cut the output includes the Brownian row on that cut. The maxima are attained by continuity, sublinear Brownian growth and positive input drift. The oscillation bound follows from the Brownian law on a row and the exponential difference at one station between consecutive rows. For multiple slopes we may condition on the rows and sample the required heights, since continuous functions on the line give standard Borel spaces.
+
+This proves \eqref{eq:spatial} and \eqref{eq:clt} with $D=1$. We have $b(q)=1/q$, giving $v=1/d^2,\ \Lambda=2/d^3,\ \alpha=1/d,\ \beta=2/d^2$. For later use, the height difference over $T$ rows at a fixed station is a sum of $T$ independent rate-$q$ exponentials. The same is true in distribution in the other orientation. Thus its centered norm of order $\rho$ is $O(\sqrt T)$ uniformly near each $d>0$, by expanding an even moment of order at least $\rho$.
+
+\step{Uniqueness}
+These vertical estimates apply to every solution in Section~\ref{sec:intro} for Brownian rows. Indeed the height minus the Brownian path on its row is nondecreasing by concatenation. Thus $q\geq0$ and $q>0$ in the interior of the slope interval. Couple the solution at $q$ with the constructed ones at $q$ and a sequence $q\pm a>0$ with $a\downarrow0$. Pin each on row $-n$ at station zero. For each fixed slope $p$ involved the input at $z$ is $pz+o_{\Prob}(n+|z|)$ uniformly in $z$, by \eqref{eq:spatial} and summation on dyadic intervals starting at radius $n$. At a fixed terminal on row zero the constructed output is $n/p+o_{\Prob}(n)$ by the vertical estimate.
+
+A maximizing start $z$ for the constructed solution at $q$ therefore satisfies $z/n\to-1/q^2$ in probability. Indeed the offer at $z$ after changing the slope to $p=q\pm a$ gives
+\begin{equation*}
+ n/q+(p-q)z\leq n/p+o_{\Prob}(n+|z|)\,.
+\end{equation*}
+First get $|z|=O_{\Prob}(n)$, then let $a$ decrease. This start gives a lower bound $n/q+o_{\Prob}(n)$ for the given solution at $q$, so its maximizing starts satisfy the same two inequalities. The argument applies also at each nearby constructed slope using further slopes.
+
+For two ordered terminals, with probability tending to one the starts at $q-a$ are to the left of those for both solutions at $q$, and the starts at $q+a$ are to the right. Thus the two spatial increments at $q$ lie between the constructed increments at $q-a,q+a$. To see the lower bound, exchange the path at $q-a$ ending on the right with the path at $q$ ending on the left at their intersection. Use the other two paths for the upper bound. The expected bracket width is $2a$ times the terminal distance, and its expectation on the exceptional event tends to zero by the spatial moments. Let $n$ increase and then let $a$ decrease. The increments agree almost surely. Countably many terminals on all rows suffice by monotonicity after subtracting the Brownian path and continuity of the constructed profile. The recursion then gives the vertical increments too. In particular $b(q)=1/q$ throughout this interval.

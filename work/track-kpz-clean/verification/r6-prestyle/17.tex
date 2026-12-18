@@ -1,0 +1,44 @@
+\section{The reference law and uniqueness}\label{sec:reference}
+
+Use independent two-sided standard Brownian motions $W_j$, $j\in\Z$. At a rational time $s$ use row boundary $i=\lfloor ns\rfloor$, with position $x$ at horizontal coordinate $u=i+2n^{2/3}x$. For $s<t$ write $m=\lfloor nt\rfloor-i$, $v=i+m+2n^{2/3}y$ and use the intervening $m$ rows to define
+\begin{equation}\label{eq:reference}
+ Q_n(s,x;t,y)=n^{-1/3}\{\mathcal B_m(u,v)-m-(v-u)\}\,.
+\end{equation}
+We show compactness on rational cuts, properties 1--4 and preservation of the pair in Proposition~\ref{prop:pair} for every limit $Q$.
+
+\subsection{Stationary boundary values}
+
+\step{Increments}
+Start at row zero with $F_0(x)=W_0(x)+ax$, $a>0$, and put $F_j=T_{W_j}F_{j-1}$. At a fixed $X$,
+\begin{equation*}
+ Z_a=F_m(X)=\max_{u\leq X}\{F_0(u)+\mathcal B_m(u,X)\}
+ =W_0(X)+aX+\sum_{j=1}^m E_j,\qquad E_j=F_j(X)-F_{j-1}(X)\,.
+\end{equation*}
+The $E_j$ are independent exponentials of rate $a$. Indeed \eqref{eq:queue} applies with variance rate one by rescaling. Each $E_j$ is the maximum on the positive half-line of a variance-two Brownian motion of drift $-a$ by reading backwards. Stop its exponential martingale between two levels and send the lower to $-\infty$. In the reversible walk proof of \eqref{eq:queue} the earlier increments of $2S-W$ are independent of the current state $S-W$ since the reversed step signs have the same conditional laws at every state. This passes to the Brownian limit. Adding the independent sum of the two inputs shows that the earlier increments of $F_j$ are independent of $E_j$. Induction gives independence of these increments from the whole list through $j$ and mutual independence of the list.
+
+\step{A first moment bound}
+We give the variance argument of \citet[Theorem 3.6 and Section 4]{SV} here for maxima. For $X>0$ let $U_a$ be a maximizing start. The left and right derivatives of $Z_a$ in $a$ are the extreme maximizing starts by compact localization for nearby slopes, using sublinearity of the finitely many Brownian paths. Difference quotients at $a/2$ and $3a/2$ give integrable bounds. Since $\E Z_a=aX+m/a$, the derivatives agree almost surely for fixed $a$ and $\E U_a=X-m/a^2$.
+
+Add drift $w$ to $W_0$ on $[0,X]$, with density $\exp\{wW_0(X)-w^2 X/2\}$. The derivative of the value at zero is $(U_a)_+$, bounded by $X$. Differentiating its expectation gives $\Cov(Z_a,W_0(X))=\E(U_a)_+$. Since $\Var(Z_a-W_0(X))=m/a^2$,
+\begin{equation}\label{eq:variancebrownian}
+ \Var Z_a=m/a^2-X+2\E(U_a)_+=X-m/a^2+2\E(U_a)_-\,.
+\end{equation}
+At $X=m/a^2$ set $A=\E(U_a)_+=\E(U_a)_-$ and $w=m^{-1/3}$. Testing the same optimizer at $a+w$ yields
+\begin{equation*}
+ A\leq w^{-1}\E(Z_{a+w}-Z_a)_+\leq Cmw+Cw^{-1}\sqrt{A+mw}\,.
+\end{equation*}
+Indeed the mean difference is $mw^2/(a^2(a+w))$ and $U_{a+w}\geq U_a$, so the last formula of \eqref{eq:variancebrownian} bounds the variances. This gives $A\leq Cm^{2/3}$ uniformly on compact positive slope intervals. By translation the mean absolute deviation of $U_a$ from $X-m/a^2$ has the same bound at every $X$.
+
+\subsection{Compactness and one-point bounds}
+
+\step{Spatial increments}
+On a fixed spatial rectangle with duration in a compact subset of $(0,\infty)$ bracket all terminal increments by stationary outputs with slopes $1\pm Dn^{-1/3}$. For large fixed $D$ the maximizer of the larger slope at the leftmost terminal starts to the right of every start in the rectangle, and for the smaller slope at the rightmost terminal to the left, with probability $1-O(1/D)$ by the mean deviations. Indeed the changes of the centers are of order $Dn^{2/3}$. Switching paths shows increasing differences and monotonicity of extreme maximizing starts. Testing at a larger terminal the winning start of the upper profile at a smaller terminal bounds the point-to-point increment above. Use the lower profile in reverse order for the lower bound. In \eqref{eq:reference} these bounds are Brownian increments of variance rate two with drifts $\pm2D$. Reverse rows and space for the starting coordinate. Taking $D$ large then the mesh small gives tight oscillations and equicontinuity in probability.
+
+At $X=m$, \eqref{eq:variancebrownian} bounds $\|(Z_1-2m)/m^{1/3}\|_2$ and $|U_1|/m^{2/3}$ is tight. On $|U_1|\leq Rm^{2/3}$ the difference between $Z_1$ and $\mathcal B_m(0,m)$ is at most the oscillations there of $W_0$ and $u\mapsto\mathcal B_m(u,m)+u$. Both are tight in units $m^{1/3}$. Thus the values at a point are tight. Diagonal extraction gives subsequential joint convergence locally uniformly in space on all rational cuts. Each compact rectangle is feasible for all large $n$.
+
+\step{Tails}
+The ordered eigenvalue density in Lemma~\ref{lem:gue} is log-concave on the ordered cone. Integrate on either side of a threshold on its largest coordinate. Log-concavity under projection gives log-concavity in the threshold of both tails of $(\mathcal B_m(0,m)-2m)/m^{1/3}$. Tightness gives two fixed levels with distribution function at most $1/4$ and at least $3/4$ respectively. Extend the secants of the two logarithms and use Brownian scaling. Uniformly in $m,X>0$ with integral $m$, and $z\geq1$,
+\begin{equation}\label{eq:btail}
+ \Prob\!\left(|\mathcal B_m(0,X)-2\sqrt{mX}|>z m^{1/3}\sqrt{X/m}\right)\leq Ce^{-cz}\,.
+\end{equation}
+Expanding $2\sqrt{m(v-u)}$ gives \eqref{eq:rectangle} pointwise for all fixed pairs in the limit. Superadditivity at every fixed intermediate position follows by concatenation and spatial continuity. The rectangle argument in Section~\ref{sec:limits} now applies, giving property 2.

@@ -1,0 +1,52 @@
+\section{Further criteria for the maximum estimate}\label{sec:more}
+
+Here we give direct tests for \eqref{eq:approx}. The other hypotheses of Theorem~\ref{th:scale}, in particular the stationary assumptions, need separate verification in these examples.
+
+\step{The case of two quadratic bounds}
+Suppose $c r^2\leq G(r)\leq C r^2$ for all small $r$, with $0<c\leq C<\infty$. Then the theorem holds with the right side of \eqref{eq:approx} replaced by $o(N^{1/3})$ at each order, uniformly in the indicated tests. Indeed take every sequence $r_n\downarrow0$ and $p=2,\ \lambda_n=G(r_n)/r_n^2$ in Section~\ref{sec:timem}. The upper bound \eqref{eq:upper} holds with an additional factor $C/c$, absorbed by decreasing $\beta$ in the margin estimate. The bounds on $\lambda_n$ suffice in the grid estimates and in absorption, since the error is $O(H^{1/3})$. In Section~\ref{sec:pass} and the separation proof it vanishes after division by $S_n\asymp T_n^{1/3}$. Omit Section~\ref{sec:power}. Separation holds with $\gamma=2/3$ and the identification in Section~\ref{sec:scaleid} now applies at every radius directly.
+
+\step{Local updates}
+Consider a finite directed acyclic network. Each node applies to its incoming values $v$ the function
+\begin{equation*}
+ U(v)=\sup_p\{p\cdot v-c(p)\}\,,
+\end{equation*}
+where $c$ is finite and convex on the whole probability simplex of the active parents. Allow arbitrary random costs. For every split $a=\lambda p+(1-\lambda)q$ put
+\begin{align*}
+ J&=\lambda c(p)+(1-\lambda)c(q)-c(a)\,,\\
+ I&=\mathcal H(a)-\lambda\mathcal H(p)-(1-\lambda)\mathcal H(q),\qquad
+ \mathcal H(p)=-\sum_i p_i\log p_i\,,
+\end{align*}
+using $0\log0=0$. Suppose $J\leq C I^\beta$ uniformly at every node for $2/3<\beta\leq1$ and the depth is at most $C N$. Then \eqref{eq:approx} holds with $\alpha=1-\beta$.
+
+Indeed for $\tau>0$ put $L_\tau(u,v)=\tau\log(e^{u/\tau}+e^{v/\tau})$, used coordinatewise on vectors. At one node
+\begin{equation*}
+ U(L_\tau(u,v))\leq L_\tau(U(u),U(v))+\sup(J-\tau I)\,.
+\end{equation*}
+To see this, write the scalar $L_\tau$ as the supremum of a weighted average plus $\tau$ times the binary entropy of the weights, by differentiation. Choose the parent weights $a_i$, then a binary split at each parent. The resulting two rows of masses are $\lambda p$ and $(1-\lambda)q$. Computing their joint entropy in the two orders gives the average of the binary entropies at the parents as $\mathcal H(\lambda,1-\lambda)-I$. Substitution gives the bound, including a zero row by direct evaluation.
+
+Start with the maximum of two inputs, bounded above by $L_\tau$. Order and constant shifts let us add the errors along the longest path using a common upper bound at each node. For $\beta<1$ the error per node is at most $C'\tau^{-\beta/(1-\beta)}$ by scalar maximization. Set $\tau=N^{1-\beta}$. For $\beta=1$ take $\tau=C+1$ for zero error at the nodes. The final cost of changing $L_\tau$ back to the maximum is at most $\tau\log 2$. The calculation is uniform in the inputs, so two applications handle a triple. Under the two quadratic bounds one can also use $J=o(I^{2/3})$ uniformly as $I\downarrow0$ with $J$ uniformly bounded. Indeed take $\tau=\epsilon N^{1/3}$. At small $I$ bound $J$ by $\epsilon I^{2/3}$, giving $J-\tau I\leq C\epsilon N^{-2/3}$. Elsewhere the difference is eventually negative. Send $\epsilon$ to zero.
+
+This permits arbitrary mixtures of maxima with added scores, log sums of bounded positive temperatures and rules such as
+\begin{equation*}
+ U(v_0,v_1)=\xi+\sup_{0\leq p\leq1}
+ \{(1-p)v_0+pv_1-b|p-p_*|^\nu\},\qquad
+ 4/3<\nu\leq2,\quad 0<b\leq C,\quad 0<p_*<1\,.
+\end{equation*}
+The first two cost gaps are zero and temperature times $I$, respectively. For the third the derivative of the cost is H\"older of order $\nu-1$. Subtracting the tangent at the mixture gives $J\leq C'\lambda(1-\lambda)|p-q|^\nu$, while $I\geq2\lambda(1-\lambda)|p-q|^2$ by the second derivative of binary entropy. Thus $\beta=\nu/2$ works.
+
+\step{Viscous equations}
+Suppose classical solutions on a line satisfy
+\begin{equation*}
+ u_t=\nu(t,x)u_{xx}+H(t,x,u_x)+\xi(t,x),\qquad 0\leq\nu\leq A\,,
+\end{equation*}
+with common coefficients and forcing, and comparison with the supersolutions below. At each point assume, for all relevant slopes $a,b$ and $\lambda\in[0,1]$,
+\begin{equation*}
+ \lambda H(a)+(1-\lambda)H(b)-H(\lambda a+(1-\lambda)b)
+ \geq c\lambda(1-\lambda)|a-b|^q\qquad(c>0,\ 2\leq q<4)\,.
+\end{equation*}
+For two solutions $u,v$ use $w=L_\tau(u,v)$ and $\lambda=e^{u/\tau}/(e^{u/\tau}+e^{v/\tau})$. Differentiation gives
+\begin{equation*}
+ w_t-\nu w_{xx}-H(t,x,w_x)-\xi
+ \geq\lambda(1-\lambda)\big(c|u_x-v_x|^q-(A/\tau)|u_x-v_x|^2\big)\,.
+\end{equation*}
+If $q=2$ take $\tau=1+A/c$. Otherwise the right side is bounded below by $-C\tau^{-q/(q-2)}$. Add $Ct\tau^{-q/(q-2)}$ to $w$ and take $\tau=N^{(q-2)/(2q-2)}$. In both cases comparison with the resulting supersolution and two applications of the estimate prove \eqref{eq:approx} with $\alpha=(q-2)/(2q-2)$. Additive kicks at locally finitely many common times commute with $L_\tau$ and do not change the bound. The calculation also passes to common approximations with these uniform bounds and joint convergence at the observation points to continuous solutions. It supplies no existence or equilibrium assertion for singular forcing.

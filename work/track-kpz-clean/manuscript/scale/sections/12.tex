@@ -1,0 +1,87 @@
+\section{Particle currents}\label{sec:particle}
+
+We verify all assumptions of Theorem~\ref{th:scale} for two classes of systems. At site $i\in\Z$ write $\eta_i=h(i)-h(i-1)$ for the number of particles. A jump from $i$ to $i+1$ lowers $h(i)$ by one. A jump in the other direction raises it by one. Use integer heights and continuous time.
+
+\begin{theorem}\label{th:particle}
+The conclusions of Theorem~\ref{th:scale} hold in each of the following systems, with $d$ in the interior of the indicated range. The common noise is the usual coupling by Poisson marks.
+\begin{enumerate}
+\item For simple exclusion, at most one particle occupies each site. A jump across bond $(i,i+1)$ is attempted to the right at rate $a+b_*$ and to the left at rate $a$, with $a\geq0$ and $b_*>0$. Only jumps onto empty sites succeed. Here $0<d<1,\ D=d(1-d)$ and $b(d)=-b_*d(1-d)$.
+\item In a zero range process particles jump only to the right at total rate $g(j)$ from a site of occupancy $j$. Assume $g$ bounded, $g(0)=0,\ g(1)>0$, and, for some $c\in(0,1),\ m\geq0$,
+\begin{equation*}
+ a_j=g(j)-g(j-1),\qquad
+ 0\leq a_{j+1}\leq(1-c j^{-m})a_j\qquad(j\geq1)\,.
+\end{equation*}
+Here $0<d<\infty$. Use the probability distribution
+\begin{equation}\label{eq:product}
+ \pi_z(j)=\frac{z^j}{Z(z)g(1)\cdots g(j)}\quad(j\geq0),
+ \qquad 0<z<\lim_{j\to\infty}g(j)\,,
+\end{equation}
+of mean $d$, with $Z(z)$ the normalizing sum and the empty product one. Then $D$ is its variance and $b(d)=-z$.
+\end{enumerate}
+In both systems $b''(d)>0$ so the scale constants after Theorem~\ref{th:scale} apply.
+\end{theorem}
+
+The second case includes $g(j)=j/(1+j)$. In both examples exact preservation of maxima can fail. With positive left rate in exclusion take initial heights $0$ and $i$. A single left attempt at zero raises their maximum at that site and changes neither individual profile. For zero range with $g(2)>g(1)$ take $0$ and $2i+1$. An attempt with mark between $g(1)$ and $g(2)$ at zero lowers the second height but leaves their maximum unchanged. In both examples prescribe no other attempts at the three adjacent sites over the time interval. Thus we need the estimate \eqref{eq:approx} over long times.
+
+\step{Order and equilibrium}
+Use independent Poisson clocks for attempts on each oriented bond. For zero range use rate $\sup g$ and independent marks uniform in $[0,\sup g]$, accepting up to $g(\eta_i)$. In exclusion the two attempted updates at $i$ replace $h(i)$ respectively by
+\begin{equation*}
+ \max\{h(i-1),h(i+1)-1\},\qquad
+ \min\{h(i-1)+1,h(i+1)\}\,.
+\end{equation*}
+These preserve height order. In zero range at a tie the upper height has no larger donor occupancy, so the comparison also holds. Each rule preserves coordinatewise order of occupancies as well, by considering the two sites at a jump. The same height comparison applies in a moving cylinder using a collar of width $2+|v|$, by following the updates in order. Over duration $N$ an influence across $l$ sites needs a chronological chain of neighboring attempts. At a specified end site over the whole interval its probability is at most $(CN)^l/l!$ by counting the first $l$ attempts along such a chain backwards. This also holds for a given start site by counting forwards. It gives existence by finite restrictions and permits a buffer of width $C'(1+N)$ at exponentially small cost. Maxima of profiles preserve the increment constraints. The regular inputs can be rounded down, since the unrounded slopes stay in the interior of the density range.
+
+For exclusion use independent Bernoulli occupancies of mean $d$. On a ring the symmetric attempts preserve this law by detailed balance, and the remaining right attempts preserve it by equality of the numbers of pairs $10$ and $01$. For zero range use independent variables of law \eqref{eq:product}. On a ring the ratio of the incoming probability to the given probability, multiplied by the incoming rate across $(i,i+1)$, equals $g(\eta_{i+1})$. Sum over $i$. The buffer bound transfers both assertions to the line. The product laws give the stated mean currents directly. They have uniform exponential moments locally in density, giving \eqref{eq:row} by the spatial sum bound and Poisson counts in unit time. The functional central limit theorem gives \eqref{eq:rowlimit}.
+
+In zero range the derivative of the mean with respect to $\log z$ equals $D>0$. The mean ranges from zero to infinity since the normalizing sum diverges at its radius of convergence and every fixed finite set then loses all its mass. The current $J(d)=z=\E g(\eta)$ is analytic. Put $r(j)=g(j)-J-J'(j-d)$. Differentiating the series gives
+\begin{equation*}
+ \E r(\eta)=\E\eta r(\eta)=0,\qquad
+ D^2 J''(d)=\E\eta^2 r(\eta)<0\,.
+\end{equation*}
+Indeed the nonzero concave residual has its positive set between two sign changes by the two vanishing moments and full support. Subtract from $j^2$ an affine function giving roots at those changes. The product with $r$ is nonpositive and strictly negative somewhere. Thus $b''>0$, and \eqref{eq:nonflat} holds, as it also does for exclusion.
+
+\step{Ordered occupancies}
+Begin with two initial profiles $f,g_0$ with ordered occupancies of finite support, $\nabla f\leq\nabla g_0$. Denote the three evolutions from $f,g_0$ and their maximum by $F,G_0,U$. If one height dominates the other everywhere initially, then the assertion is exact. Otherwise $U$ agrees initially with $f$ far left and $g_0$ far right. Write
+\begin{equation*}
+ d_i=\nabla G_0(i)-\nabla F(i),\qquad u_i=\nabla U(i)-\nabla F(i)\,.
+\end{equation*}
+By particle order, $0\leq u_i\leq d_i$. List the discrepancies from left to right, with $u_i$ ones and $d_i-u_i$ zeros at each site. The totals are conserved and initially all zeros precede all ones. The two height gaps $U(i)-F(i)$ and $U(i)-G_0(i)$ are the number of ones through $i$ and the number of zeros strictly after $i$. The error of interest is their minimum.
+
+On binary words with these totals put probability proportional to $\theta^I$ for $0<\theta<1$, where $I$ counts pairs consisting of a one before a zero. A cut with both counts at least $l$ implies $I\geq l^2$. Under this word law,
+\begin{equation}\label{eq:inversions}
+ \Prob(I\geq l^2)\leq\theta^{l^2/2}\prod_{j\geq1}(1-\theta^{j/2})^{-1}
+ \leq \exp\{C/(1-\theta)-(1-\theta)l^2/2\}\,.
+\end{equation}
+The numbers of later zeros at successive ones give a partition of $I$, the sorted word has weight one, and expanding the logarithm of the product bounds it by $C\sum_{j\geq1}j^{-2}/(1-\theta)$.
+
+\step{Exclusion}
+Given the paths of the outer occupancies of $F,G_0$, discrepancy labels exchange only at adjacent discrepancy sites. At those sites attempts leave both outer configurations fixed and give exchanges $10\to01$ and $01\to10$ at rates $a+b_*$ and $a$. Other moves transport labels in order. This construction conditional on the outer paths has the required law since the joint transition rates are exactly those of the original three processes. Choose $\theta\geq a/(a+b_*)$ strictly between zero and one. Start a comparison word in the specified law with right rate $a+b_*$ and left rate $\theta(a+b_*)$ on the same available bonds. Each active bond leaves that law invariant by detailed balance. The sorted initial word minimizes prefix counts of ones. Common attempts and extra left attempts for the comparison word preserve domination of those counts by the height updates. Thus \eqref{eq:inversions} bounds the probability of a height error at least $l$ somewhere at a fixed time, since both relevant counts increase with the number of prefix ones.
+
+\step{Zero range}
+Condition again on the outer paths and suppose the upper occupancies stay below $M$. When a discrepancy jumps from site $i$, put $b=\nabla F(i)$. Conditional on the outer jump, a one moves with probability
+\begin{equation}\label{eq:packet}
+ \frac{g(b+u_i)-g(b)}{g(b+d_i)-g(b)}
+ \geq\frac{1-\theta^{u_i}}{1-\theta^{d_i}},\qquad
+ \theta=1-cM^{-m}\,.
+\end{equation}
+The denominator is positive at such a jump. The probability follows by splitting its uniform mark. The inequality holds since $a_{b+j}/\theta^{j-1}$ is nonincreasing for $1\leq j\leq d_i$. Simultaneous jumps in all three systems do not change the counts. Conditional on the outer path one can use fresh uniforms for the label choices, since the outer transition rates depend only on that pair.
+
+Group a comparison word of law proportional to $\theta^I$ into successive blocks of sizes $d_i$. Given the counts of ones, the law within each block uses the same inversion weights, since cross terms depend only on the counts. In a block of length $d'$ with $u$ ones the last letter is a one with probability $(1-\theta^u)/(1-\theta^{d'})$. Indeed the normalizing sum is $\prod_{j=1}^u(1-\theta^{d'-u+j})/(1-\theta^j)$ by induction splitting on the last letter. When a discrepancy jumps, resample the comparison word given its current counts and move the dividing position one step to the left. This preserves the required law with the new block sizes. If the two prefix counts through $i$ agree, then the actual number of ones at $i$ is at least the comparison number, by order through $i-1$. Use a common uniform for the two choices in \eqref{eq:packet}. Only this prefix changes, so domination persists. Apply \eqref{eq:inversions} to the comparison word at the site cuts.
+
+\step{Bounding the occupancies}
+In a polynomial size box with a buffer, truncate all initial occupancies to zero outside the enlarged interval. For the two or three test profiles their occupancies have a common upper bound $W_i$ with independent entries and uniformly bounded exponential moments. In exclusion use $W_i=1$. In zero range use a fixed constant plus the sum of the independent stationary occupations at $i$. We show that with probability at least $1-C_k N^{-k}$ the upper process from this truncated bound has occupancy at most $C'_k\log(N+2)$ everywhere up to time $N$.
+
+Let $G_*$ have these truncated increments. Take an independent equilibrium row $B_*$ of density above $\sup_i\E W_i+1$. Define
+\begin{equation*}
+ G^*(i)= B_*(i)+\sup_{j\geq i}(G_*(j)-B_*(j))\,.
+\end{equation*}
+It has nonnegative increments bounded by those of $B_*$, by monotonicity of $G_*$ and the running supremum in opposite directions. Also $0\leq G^*-G_*\leq C_k\log(N+2)$ everywhere except with the stated probability. Indeed a small positive exponential moment of each difference $W_i-\nabla B_*(i)$ is uniformly below one. Sum the resulting geometric bounds over interval lengths and polynomially many starting sites. Outside the truncated interval no positive excess accumulates. Height order propagates this uniform bound on the difference, and particle order bounds the occupancies of the upper comparison by those from $B_*$. In a further enlarged polynomial box the latter are bounded by $C_k\log(N+2)$ by equilibrium at integer times and Poisson counts of arrivals between them. The chronological chain bound excludes escape of the finite support beyond that box. This proves the required occupancy bound. In using \eqref{eq:packet} restrict to the good event for the two outer configurations themselves, whose failure probability is bounded by this comparison.
+
+\step{Arbitrary test inputs}
+On the enlarged finite interval express a profile $f$ as the maximum over sites $j$ of the profiles
+\begin{equation*}
+ i\longmapsto f(j)-\sum_{i<l\leq j} W_l\,,
+\end{equation*}
+where the sum is zero for $i\geq j$. Each lies below $f$ and agrees at $j$. Extend each constantly beyond the interval. For two consecutive groups of sites the maximum on the left group has increments at most those of the maximum on the right group. Indeed the left maximum is flat after its last site, and the right one has full increments $W_l$ up to its first site. All increments lie between zero and $W_l$. Merge consecutive groups in a balanced binary tree. The ordered comparison applies at every node, and the errors add only along one branch by the Lipschitz property of the maximum.
+
+For each fixed $\epsilon>0$ use $l=N^{\epsilon/2}$ in \eqref{eq:inversions}. Even with $1-\theta$ an inverse power of $\log(N+2)$ this costs less than every inverse power. For uniformity in time use a mesh of spacing $N^{-C'}$. Choosing $C'$ large in terms of the desired power makes the probability of two attempts at one site within a mesh interval anywhere in the box less than that power, by the Poisson bound. A single attempt changes the error by at most two. The tree has polynomially many nodes and depth $O(\log(N+2))$. Apply the argument separately to the inputs and their maximum. At each leaf the maximum chooses the largest of the constants $f(j)$ on the same function, so the evolved leaf does also. Undo truncation by the buffer estimate. We have proved an error at most $C N^\epsilon$ on the box of \eqref{eq:approx} outside probability $C_k N^{-k}$ for every $k$. On the exceptional event the error is bounded by twice the largest number of attempts at a site, with norms growing at most polynomially. H\"older gives \eqref{eq:approx} with every positive $\alpha$. This proves Theorem~\ref{th:particle}.\hfill$\square$

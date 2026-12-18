@@ -1,0 +1,54 @@
+\section{The action and the limiting field}\label{sec:intro}
+
+Let $\PiP$ be a Poisson process of intensity one on the plane with space first. For $s<t$ let $F_{s,t}(x,y)$ be the maximum over absolutely continuous paths $\pi$ with $\pi(s)=x,\ \pi(t)=y$ of
+\begin{equation}\label{eq:score}
+ \#\{u\in(s,t]:(\pi(u),u)\in\PiP\}
+      -\tfrac12\int_s^t\dot\pi(u)^2\,\dd u\,.
+\end{equation}
+This is the negative action for the inviscid Burgers equation with Poisson forcing. The convention at the endpoints makes the score additive on pieces. Write $P_t=F_{0,t}(0,0)$ and $g=\sup_{t>0}\E P_t/t$. For a function $H$ of space and time the equation for the height is
+\begin{equation}\label{eq:height}
+ H(y,t)=\max_x\{H(x,s)+F_{s,t}(x,y)\}\qquad(s<t)\,.
+\end{equation}
+Pinning on a row means subtracting the value at station zero on that row. For $D>0$ use
+\begin{equation*}
+ \beta=(2D)^{1/3},\qquad \alpha=\beta^2/2\,.
+\end{equation*}
+Let $M_N$ be the rescaled field
+\begin{equation}\label{eq:grid}
+ M_N(x,s;y,t)=
+ \frac{F_{Ns,Nt}(\beta N^{2/3}x,\beta N^{2/3}y)-gN(t-s)}{\alpha N^{1/3}}\,.
+\end{equation}
+Use the same scales for $H_N(y,t)$ with numerator $H(\beta N^{2/3}y,Nt)-gNt$. Take continuous multilinear interpolation on the grid of integer space and time indices before scaling, assigning zero at nonpositive durations. Convergence of fields means convergence in distribution locally uniformly on the indicated open domains.
+
+\begin{theorem}\label{thm:main}
+We have $0<g<\infty$. There is a solution $H$ of \eqref{eq:height} pinned at $(0,0)$ with jointly stationary differences and point process, mean $gt$ at $(y,t)$ and pinned row at each deterministic time measurable with respect to the past. For some $0<D<\infty$,
+\begin{equation*}
+ D=\lim_{R\to\infty}\frac{\Var H(R,0)}R,\qquad
+ (R^{-1/2}H(Rx,0))_{x\in\R}\ \Longrightarrow\ (\sqrt D\,W(x))_{x\in\R}\,,
+\end{equation*}
+where $W$ is a standard two-sided Brownian motion.
+
+With this choice of $D$, the interpolated pair $(M_N,H_N)$ converges on $s<t$ and on $\R^2$ to the directed landscape and its stationary height pinned at the origin. The latter solves \eqref{eq:height} with the landscape in place of $F$. At each deterministic time its pinned row is two-sided Brownian motion of variance rate two independent of the subsequent kernels. Both raw fields differ from their interpolants by quantities tending to zero in probability on each compact. The variable $(P_T-gT)/(\alpha T^{1/3})$ converges to GUE Tracy--Widom with convergence of every positive absolute moment.
+\end{theorem}
+
+\subsection{Normalization and method}
+
+For independent standard two-sided Brownian motions $W_i$ and $a\leq b'$ let
+\begin{equation*}
+ \mathcal B_n(a,b')=\max_{a=t_0\leq\cdots\leq t_n=b'}
+ \sum_{i=1}^n(W_i(t_i)-W_i(t_{i-1}))\,.
+\end{equation*}
+The \textbf{Airy sheet} $\mathcal S$ has the locally uniform limiting law of
+\begin{equation}\label{eq:sheet}
+ n^{1/6}\left(\mathcal B_n(2xn^{-1/3},1+2yn^{-1/3})-2\sqrt n-2(y-x)n^{1/6}\right)\,.
+\end{equation}
+Following \citet[Theorem 1.3 and Definition 10.1]{DOV}, the \textbf{directed landscape} is continuous on $s<t$, with independent kernels on disjoint open time intervals, kernel law $h^{1/3}\mathcal S(h^{-2/3}x,h^{-2/3}y)$ at duration $h$, and almost surely, simultaneously for $s<u<t$,
+\begin{equation}\label{eq:composition}
+ \Law(x,s;y,t)=\max_{z\in\R}\{\Law(x,s;z,u)+\Law(z,u;y,t)\}\,.
+\end{equation}
+The GUE convention is the limit of $n^{2/3}(\lambda_{\max}(H_n)-2)$ for Hermitian $H_n$ with density proportional to $\exp(-n\operatorname{Tr}(H_n^2)/2)$. We give the existence and identification arguments in this normalization.
+
+
+The target is the joint convergence of \citet[Theorem 1.5]{Burgers}. We use the comparison at the last shared point from \citet[Part B]{History}. We give the arguments here. A change of slope is a shear of the Poisson process, hence the parabolic cost is known exactly. We first estimate the action on a range of scales on which it is possible to force a positive deviation with probability bounded below. These estimates let us construct $H$ by comparing different starting times. At two ordered terminals the derivative in the first terminal has an integration formula involving just the last shared point. The comparison will make the coefficient in this formula asymptotically constant. The resulting heat equation gives the Brownian row and fixes the scale.
+
+All results below are claimed under the indicated hypotheses, with the proof of Theorem~\ref{thm:main} completed at the end. Constants $C,c>0$ can change at each occurrence. A subscript indicates an additional dependence. We use completed probability spaces. Bounds over sets of continuum endpoints can equivalently be read as simultaneous bounds on measurable events.

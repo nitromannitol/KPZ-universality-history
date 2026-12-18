@@ -1,0 +1,63 @@
+\title[An equilibrium criterion for the KPZ fixed point]{An equilibrium criterion for the KPZ fixed point}
+\date{Unrefereed working draft, December 2026}
+\maketitle
+
+\section{The height evolution}\label{sec:statement}
+
+Let $E$ be the continuous real functions on $\R$ with $f(x)=o(|x|)$ at both ends, with norm $\sup_x |f(x)|/(1+|x|)$. Write $B$ for two-sided Brownian motion of variance rate two with $B(0)=0$. We ask which Markov evolutions of height profiles can preserve the law of the increments of $B$.
+
+Write $P_t f$ for a random output with input $f\in E$ at duration $t\geq0$. Assume a time-homogeneous, measurable Markov transition on $E$, with $P_0$ the identity. We impose the following hypotheses.
+\begin{enumerate}
+\item \textbf{Order and continuity.} For $f\leq g$ there is a coupling with $P_t f\leq P_t g$. The laws commute with spatial translations and addition of constants. For each $t>0$ convergence in $E$ of deterministic inputs gives weak convergence of the outputs locally uniformly. For the zero input and each $t>0$, the height at zero has a finite first moment.
+\item \textbf{Submodularity of the mean.} For each $t,y$ and bounded continuous input put $F(f)=\E(P_t f)(y)$. Require
+\begin{equation}\label{eq:sub}
+ F(f\vee g)+F(f\wedge g)\leq F(f)+F(g)
+ \qquad(f,g\text{ bounded and continuous})\,.
+\end{equation}
+\item \textbf{Equilibrium.} Start the Markov process $X$ at $X_0=B$. At each duration the repinned profile $X_t-X_t(0)$ has law $B$. Write $D_t=X_t-B$.
+\item \textbf{Spatial separation.} Split the line at an arbitrary deterministic point. On either side record the increments of $B$ internal to that side and the values of $D_t$ on that side at distance at least $r$ from the cut. For some $\gamma>1/2$ and every $k>0$, require the total variation distance between the joint law and the product of its marginals to be at most
+\begin{equation}\label{eq:sep}
+ C_k(t^\gamma/r)^k\qquad(0<t\leq1,\ r\geq t^\gamma)\,.
+\end{equation}
+
+\end{enumerate}
+
+Let $\mathcal L$ be the directed landscape in the normalization of \citet{DOV}. Write
+\begin{equation}\label{eq:S}
+ S_t f(y)=\sup_{x\in\R}\{f(x)+\mathcal L(x,0;y,t)\},\qquad S_0 f=f\,.
+\end{equation}
+We use this formula only for the reference transition.
+
+\begin{theorem}\label{th:main}
+Under the four hypotheses there are $m,v\in\R$ and $\kappa\geq0$ such that for every $t\geq0$ and $f\in E$,
+\begin{equation}\label{eq:main}
+ (P_t f)(\,\cdot-vt)-mt\ \overset{\rm law}=\ S_{\kappa t} f\,.
+\end{equation}
+Thus the law of the evolution from each initial profile is determined by three numbers. In the case $\kappa=0$ it consists of deterministic translations.
+\end{theorem}
+
+The assumptions refer to the limiting evolution. Verifying them and proving compactness for a microscopic model are separate questions. In particular Brownian equilibrium here is an assertion about spatial increments, with no hypothesis on fluctuations of the height in time. Separation is tested on just one time step at a time. We derive the time scale and its sign without using invariant measures at nearby slopes.
+
+Condition \eqref{eq:sub} concerns a mean at one point. It holds before averaging for $f\mapsto\sup_x(f(x)+k(x))$, since the larger value is preserved on replacing the inputs by their maximum and minimum. It also holds for $f\mapsto \tau\log\int e^{f/\tau}\dd\mu$ with $\tau>0$ and positive finite integrals. The two integrals keep their sum and their larger member can only increase, so their product can only decrease. Both arguments allow arbitrary randomness independent of the input. We require neither formula for $P$.
+
+Theorem~\ref{th:main} and the steps of its proof are conditional on the four stated hypotheses. We prove the theorem by observing Brownian initial and final profiles alternately over a short time step. Away from an obstacle we observe the final profile. Very close to the obstacle we observe the initial profile instead. A correlation inequality will bound the effect of the observations we miss. Section~\ref{sec:ref} proves the reference estimates from \citet{DOV}. Only Corollary~\ref{cor:joint}, on coupling several inputs, uses the operator theorem of \citet{DZ}. Constants in estimates may depend on the fixed transition, on stated moment orders, on the fixed test functions and on a fixed upper time bound. They are uniform in the shorter times and spatial positions under consideration except for estimates explicitly made at fixed times.
+
+\section{The response to a change of slope}\label{sec:response}
+
+\step{Moments}
+The field $D_t$ is stationary in space, jointly with the increments of $B$. This follows by repinning after a spatial translation and commuting with addition of constants. Write $b_t$ for a median of $D_t(0)$. For $0<t\leq1,\ z\geq1$ and $r=t^\gamma z$, use \eqref{eq:sep} at $r$ to compare $D_t(0)$ and $D_t(2r)$. With $u=t^{\gamma/2}z$ this gives
+\begin{align*}
+ \tfrac12\Prob(D_t(0)>b_t+u)
+ &\leq\Prob(D_t(0)-D_t(2r)>u)+C_k z^{-k}\\
+ &\leq 4e^{-c z}+C_k z^{-k}\,.
+\end{align*}
+Indeed the difference is a difference of two centered Gaussian increments of variance $4r$. Apply the same bound on the other side. Thus all moments exist. By the Markov property, repinning and equilibrium, $D_{s+t}(0)-D_s(0)$ has law $D_t(0)$, giving integrability at all times. The measurable additive mean equals $mt$ for some $m\in\R$. In particular for each $1\leq p<\infty$,
+\begin{equation}\label{eq:change}
+ \|D_t(x)-mt\|_p\leq C_p t^{\gamma/2}\quad(0<t\leq1)\,.
+\end{equation}
+Moments are bounded on every bounded time interval by subdivision. Decreasing $\gamma$ as needed, take $1/2<\gamma<2/3$.
+
+\step{Bounded changes}
+All bounded inputs have finite output means by order and shifts. Inequality \eqref{eq:sub} also holds for inputs $f,g\in E$ with bounded difference as soon as the output for one of them is integrable at the site in question. Indeed all four outputs are then integrable by order and shifts. Clip both inputs at $\pm n$. The clipped outputs converge in law. At every quantile level in $(0,1)$ their scalar quantiles differ by at most $\|f-g\|_\infty$, also when using either lattice extreme. Quantiles converge almost everywhere by weak convergence. Apply bounded convergence to the differences of quantiles and integrate to obtain \eqref{eq:sub}.
+
+On such a class of bounded changes the mean is convex. Given $f,g$ in the class, let $c$ be halfway between the supremum and infimum of $g-f$. Replace the pair by the minimum and maximum of $f+c/2$ and $g-c/2$. The pointwise sum is unchanged and the sum of the means cannot increase. The new difference $|g-f-c|$ is at most half the previous oscillation. Iteration gives uniform convergence to the midpoint. Order and constant shifts imply uniform Lipschitz continuity for bounded changes, so we have midpoint convexity and hence convexity.

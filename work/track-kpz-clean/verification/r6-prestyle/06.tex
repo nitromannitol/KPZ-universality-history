@@ -1,0 +1,87 @@
+\section{Disjoint geodesics and prescribed passages}\label{sec:paths}
+
+We keep the coordinates of Proposition~\ref{prop:regular}. Throughout this section windows have fixed bounded radius in these coordinates and $T$ is sufficiently large. For all counts and separation statements use only the rightmost geodesic of each pair, obtained by taking the largest maximizing predecessor at each step. Its subpaths have the same property, by exchanging a subpath with one farther right. In particular two selected paths agree between any two meetings.
+
+\subsection{Counting and separation}
+
+\step{A loss on small windows}
+There are $c>0$, $a_0\geq1$ and $\epsilon_0>0$ such that between any two intervals of radius $\epsilon_0 W$ at times $0,T$,
+\begin{equation}\label{eq:loss}
+ Y_*=\max\left(-a_0,\max_{i,j}K_{0,T}(i,j)/A\right)
+ \quad\text{satisfies}\quad \E Y_*\leq-c,\quad\E e^{c|Y_*|}\leq C\,.
+\end{equation}
+For two displacements $y,y'$ to zero, condition the stationary maximum on its input $Z_i=H_i(0)-H_0(0)-di$. Taking the larger of the two conditional means gives
+\begin{equation*}
+ a_T(y)\geq \E(Z_{-y'}-Z_{-y}-a_T(y')+a_T(y))_+\,.
+\end{equation*}
+Choose $y$ minimizing $a_T$ and $y'$ at distance $\lfloor\epsilon W\rfloor$ towards the farther end of $I_T$. By convexity $a_T(y')-a_T(y)\leq3M\epsilon A$. By \eqref{eq:insert} and \eqref{eq:oscrow} the mean positive increment in either direction is at least $c\sqrt{\epsilon W}$. Thus $a_T(y)\geq c'A$ for small fixed $\epsilon$. At bounded distance between the moving centers the second moments are bounded in units $A$ by \eqref{eq:negative} and \eqref{eq:pair}. Clipping costs $C/a_0$ for one pair, and the mean oscillation costs $C\epsilon_0^\theta$ by \eqref{eq:spatial}. At large distance $D_0$ the mean after clipping at $-1$ is at most $-1+Ce^{-cD_0}$ by \eqref{eq:path}. Choose the distance cutoff first, then $a_0$ large and $\epsilon_0$ small. The moment bound follows from \eqref{eq:path}.
+
+\step{Three counts}
+For fixed $B\geq1$ the following numbers have uniformly stretched exponential tails.
+\begin{enumerate}
+\item The largest number of vertex-disjoint paths with endpoints in $|x|\leq B$ and scores at least $-BA$.
+\item The largest number of vertex-disjoint geodesics with endpoints in $|x|\leq B$.
+\item The number of distinct ancestors at time zero for the stationary paths from $|x|\leq B$ at time $T$.
+\end{enumerate}
+In each case the family can be taken in a strip $|x|\leq X$, with full scores at least $-XA$ and every segment scoring at most $XA$, for a random $X$ with a stretched exponential tail. For the first two counts use Proposition~\ref{prop:regular}. For the third choose one path per ancestor. These are disjoint and confined between the two extreme paths by order. Use \eqref{eq:confined} for those paths and for one stationary height difference. Then \eqref{eq:oscrow} on both cuts gives the full scores. Explicitly on a deterministic strip of radius $z$ the spatial oscillations exceed $C z^2 A$ with probability at most $Ce^{-c\sqrt z}$ by taking moment order $\sqrt z$. Apply \eqref{eq:penalty} to the segments.
+
+If a count is at least $k$, then $T\geq c_B k$ by the number of outputs. Let $m=\lfloor k^{1/5}\rfloor$, $H=\lfloor T/m\rfloor$ and work on $X\leq k^{1/20}$. Each path scores at least $-A_H$ on one of the first $m$ intervals of length $H$, since otherwise its full score is below $-mA_H+XA<-XA$ by $A/A_H\leq C\sqrt m$. Cover all the starting positions at all these cuts by at most $Cm(1+k^{1/20}W/W_H)<\sqrt k$ windows of $W_H+1$ sites, for large $k$. Thus some window gives at least $\lfloor\sqrt k\rfloor$ disjoint paths passing the same test. By \eqref{eq:low} the probability of one successful path from a given window is at most $1-c$. Splitting the weights as in \eqref{eq:disjoint}, now for increasing tests on the specified disjoint paths, bounds the probability for $j$ paths by $(1-c)^j$. Sum over windows and include the tail of $X$.
+
+\step{Two consequences of planarity}
+Let $\tau_k$ be the time back to the first meeting from two stationary outputs $k$ apart. Then
+\begin{equation}\label{eq:meeting}
+ \Prob(\tau_k>T)\leq C k/W,\qquad
+ \Prob(\tau_k\leq T)\leq C\exp(-c(k/W)^\theta)
+\end{equation}
+with a possibly smaller $\theta$. Indeed the expected number of changes of ancestor across $W+1$ outputs is $W\Prob(\tau_1>T)$, bounded by the third count. For early meeting one path deviates by at least $k/2$, so use \eqref{eq:confined}.
+
+Also, on intervals $I,J$ of at most $m$ sites each in $|x|\leq B$ on the two cuts,
+\begin{equation}\label{eq:additive}
+ \Prob\big(K|_{I\times J}\text{ cannot be written }a(i)+b(j)\big)\leq C_B m/W\,.
+\end{equation}
+For $m\leq W$ translate both intervals by $0,m,\ldots,\lfloor W/m\rfloor m$. Each failure gives a strictly positive rectangular difference in \eqref{eq:monge}, since vanishing gives the representation by one row and column. Select the geodesic of its lower indexed pair. Any two selected pairs span a rectangle containing the earlier strict rectangle, so its difference is positive by subdivision. The paths are disjoint since meeting gives equality by switching. The second count bounds the expected number of failures. Use translation invariance.
+
+\begin{lemma}[Separation]\label{lem:separation}
+For $B\geq1$ and $\epsilon>0$ there is a $\delta>0$ such that, except with probability $\epsilon$, every two disjoint geodesics across the interval staying in $|x|\leq B$ are at least $\delta W$ apart somewhere. On a deterministic subinterval from a finite list the paths are then in disjoint tubes from a finite list, with arbitrarily high fixed probability. The lists and all positive relative lengths are uniform for large $T$.
+\end{lemma}
+
+\begin{proof}
+Split the interval into thirds up to rounding. If at most $N_j$ disjoint restrictions can occur in third $j$, then the number of distinct middle restrictions is at most $N_1N_2^2N_3$. At the first interior cut select one path per occupied site and order them by that site. Give each path the two lengths of the longest chains ending there disjoint respectively on the first and second thirds. Disjointness is transitive in this order on either side. Two representatives cannot meet on both sides since they would agree at the cut. Thus at least one length increases for every ordered pair, by appending the later path. There are at most $N_1N_2$ occupied sites, and at most $N_2N_3$ at the next cut. The two sites determine the middle path.
+
+Choose $U$ so all geodesics in question score at least $-UA$ on each third except with probability below $\epsilon/3$, by \eqref{eq:spatial} and its value bound. For a deterministic middle piece $\pi$ let $E_\pi$ require it to occur in such a geodesic satisfying those score tests. Require in $F_\pi$ a disjoint path on this third scoring at least $-UA$ and within $\delta W$ of $\pi$ at $m+1$ almost equally spaced cuts. Condition on everything except counted arrivals off $\pi$ on this third. The first event decreases in the remaining weights, since lowering them preserves the witness. The second increases and uses only these weights. Hence $\Prob(E_\pi\cap F_\pi)\leq\Prob(E_\pi)\Prob(F_\pi)$. Summing over $\pi$ costs at most $C_B\sup_\pi\Prob(F_\pi)$ by the deterministic count and the fourth moments of the second count above.
+
+Let $h$ be the shortest of the $m$ lengths $h_l$. Choose $\delta$ so \eqref{eq:loss} applies at each length. Dropping disjointness, the clipped maxima on these intervals are independent. For $t>0$ small, Taylor's formula and \eqref{eq:loss} give $\E\exp(tA_{h_l}Y_*/A_h)\leq 1-ct$ since $A_{h_l}/A_h\asymp1$. Thus $\Prob(F_\pi)\leq\exp(CtU\sqrt m-ctm)$ by \eqref{eq:linearwidth}. Take $m$ large before $\delta$ and then $T$ large. Finally, upper bounds on complementary pieces bound every subpath score below. Equation~\eqref{eq:penalty} bounds its diameter by a fixed constant times its relative duration to power $\theta$, outside a further error $\epsilon/3$. Refine a deterministic time mesh until that bound is below $\delta/100$. A spatial mesh of $\delta/100$ and tubes of radius $\delta/8$ give the lists.
+\end{proof}
+
+\subsection{Short intervals with high scores}
+We shall force paths through a specified small window on one cut and later through one of two specified windows. The next lemma makes this possible even after the weights outside a box have been fixed.
+
+\begin{lemma}\label{lem:tubes}
+In the $x$ coordinate take one or two lines of bounded constant position, rounded to stations at the initial cut. Put tubes of radius $\alpha_0<1/8$ around the rounded lines, separated in their centers by more than $4\alpha_0$ if paired. Given $F_0,R\geq2$, $0<\gamma,\epsilon\leq1$ and $\chi>0$, one may choose a duration $\tau$ with $\tau/T$ as small as desired and bounded below by a positive constant and inner tubes of radius at most $\alpha_0/4$. With probability bounded below for large $T$ all of the following hold.
+\begin{enumerate}
+\item The free maxima $f_z$ across each tube in units $A$ are in $[F_0,C]$. When paired, $|f_L-f_R|\leq\epsilon$.
+\item Segments avoiding all inner tubes satisfy $e\leq\gamma(1+|x_{\rm start}|)-R\diam_x$.
+\item A segment visiting an inner tube and also leaving the corresponding outer tube in either order satisfies $e\leq-R(1+\diam_x)$.
+\end{enumerate}
+If a deterministic set containing the tubes is resampled, the same lower bound holds conditionally except for a set of exteriors of probability at most $\chi$. For two such admissible exteriors and identical resampling regions a common draw works for both with probability bounded below.
+\end{lemma}
+
+\begin{proof}
+Put $s=\lfloor T/M\rfloor$, $u=W_s$, $F_1=A_s$, $J=\lceil F_0 A/F_1\rceil$, $\tau=Js$ for a large fixed integer $M$. By \eqref{eq:powers},
+\begin{equation*}
+ J\leq C_{F_0}\sqrt M,\qquad c/M\leq\tau/T\leq C_{F_0}M^{-1/2},
+ \qquad (F_1/A)(W/u)\geq cM^{\kappa/2}\,.
+\end{equation*}
+On each slice of $s$ steps require a path of score at least $F_1$ between the sites nearest the center line on its two cuts, confined within radius $C_0u/W$. This radius defines the inner tube. By Lemma~\ref{lem:high} each requirement has probability at least $p>0$ for fixed large $C_0$. They use disjoint arrivals, so their intersection $E$ has probability at least $p^{2J}$ conditionally on every exterior. The paths concatenate to give the required gains.
+
+Use \eqref{eq:penalty} at scale $s$ on each slice, and at scale $T$ on segments avoiding the inner tubes over the entire interval. Take multiplier $L=(2+\log M)^b$ for fixed large $b$ so each failure costs at most $M^{-20}$. Exclude exteriors with a conditional error above $M^{-8}$ for any test, at probability cost $(J+1)M^{-12}$. Given $E$, each slice error grows by at most $p^{-2}$ by independence, and the avoidance test uses no counted inner weight. Even with two exteriors the total conditional error is at most $2(J+1)p^{-2}M^{-8}$.
+
+The avoidance bound follows from $L(\tau/T)^\theta\to0$ and $(T/\tau)^\theta\to\infty$. For a path visiting an inner tube at $|x|\leq B$, cut at slice boundaries and write $a=\diam_x$. Every starting position of a piece is bounded by $B+a$. The sum of the piece diameters dominates $a$, so
+\begin{equation*}
+ e\leq J(F_1/A)L\log(2+(W/u)(B+a))-c(F_1/A)(W/u)a
+ \leq C L\log(2+M)-c'M^{\kappa/2}a\,.
+\end{equation*}
+This proves the excursion penalty when $a\geq\alpha_0/2$ and the upper bound $C_M=CL\log(2+M)$ for the maxima. Conditionally on $E$ and the exteriors the two maxima are independent and identically distributed by integer translation. Partition $[F_0,C_M]$ into intervals of length at most $\epsilon$. By summing squares the chance of a common interval is at least
+$(1-2(J+1)p^{-2}M^{-8})^2/(1+C_M/\epsilon)$.
+This exceeds the total conditional error for large $M$. Subtract that error and multiply by $p^{2J}$. For one tube omit the partition.
+\end{proof}

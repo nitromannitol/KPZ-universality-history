@@ -1,0 +1,66 @@
+\title[Stationary rows]{When is a stationary row Brownian?}
+\date{Unrefereed working draft, December 2026}
+\maketitle
+
+\section{A test on the first conditional moment}\label{sec:models}
+
+Let a height on a line evolve with fresh randomness in successive time intervals. Write $b(q)$ for the mean growth per unit time in a stationary state of slope $q$. At slope $d$ measure its deviation from linearity by
+\begin{equation*}
+ G(r)\coloneqq \tfrac12\{b(d+r)+b(d-r)\}-b(d)\,.
+\end{equation*}
+Our assumption on $b$ is that for some finite $p>2$,
+\begin{equation}\label{eq:nonflat}
+ \limsup_{r\downarrow0} G(r)/r^p=\infty\,.
+\end{equation}
+We study the spatial law of a stationary row. The main step is to compare two stationary rows started independently in the same noise. In each scaling limit used below, the difference of their final profiles is locally of bounded variation near almost every point, at each fixed positive time. We use this to identify the variance of a limiting spatial martingale.
+
+Here are the precise hypotheses. Space is $\R$ or $\Z$ and time is continuous or discrete. Use linear interpolation in space. In continuous time allow paths with jumps, and use the uniform distance to continuous interpolations on compact sets as specified below.
+
+\step{Order and local comparison}
+Write $K_{s,t}f$ for the output at time $t\geq s$ from an admissible height $f$ at time $s$. Use standard Borel noise spaces and assume measurable maps, the identity at time zero, composition on successive intervals and a noise law invariant under translations of space and time. Maps use only the noise in their time interval. Noises on successive time intervals are independent, as are restrictions to disjoint spatial regions varying deterministically with time. We allow a fixed finite range of spatial dependence provided the noise can be redrawn independently outside a collar of fixed width. The laws of the maps are equivariant under translations. Assume pathwise order and commutation with addition of constants. For integer heights allow integer constants, rounding all comparisons outwards with an error of at most one. Assume admissibility is preserved under the dynamics, constants and pointwise maxima.
+
+For each fixed speed $v$ use cylinders $a\leq x-v(t-s)\leq b$, with a fixed collar width $C_0$ on the lateral boundary. Whenever two evolutions use the same noise there, order on the base and throughout the two lateral collars implies order inside. Here agreement of noise is required on the cylinder including a collar of width $C_0$ outside it. Ordering the heights within distance $C_0$ on both sides of each edge suffices. When resampling across a cut we use a cylinder a fixed distance inside the common region.
+
+\step{Stationary differences}
+For every $q$ in an open interval about $d$, start with a row of slope $q$ independent of future noise. Assume the resulting field $H_q$ has stationary space-time increments with mean $qx+b(q)t$ for displacement $(x,t)$. Write $Z_q(x,t)=H_q(x,t)-qx-b(q)t$. Require, locally uniformly in $q$, for each $1\leq k<\infty$,
+\begin{equation}\label{eq:row}
+ \|Z_q(x,t)-Z_q(y,t)\|_k\leq C_k\sqrt{1+|x-y|},
+ \qquad \|\osc_{[0,1]^2}Z_q\|_k\leq C_k\,.
+\end{equation}
+For continuous space assume continuous initial rows. Pinning a row means subtracting its value at a specified point.
+
+\step{Evolution of a maximum}
+Take two or three independent stationary inputs $f_j$ of slopes in a fixed smaller open interval about $d$, pinned at specified sites and shifted by arbitrary constants. At a single terminal, with common future noise, write
+\begin{equation*}
+ e_t(x)=K_{0,t}(\max_j f_j)(x)-\max_j K_{0,t} f_j(x)\geq0\,.
+\end{equation*}
+Assume for some $0\leq\alpha\leq1/(p+1)$ and every finite $k\geq1$, uniformly in the indicated choices,
+\begin{equation}\label{eq:approx}
+ \|e_t(x)\|_k\leq C_k t^\alpha\qquad (t\geq1)\,.
+\end{equation}
+The bound is for each list and each terminal individually. No deterministic profiles are tested. A maximum of scores satisfies it with zero error. For $\tau\log\int\exp(f/\tau)\dd\mu$ with $\tau>0$, the error is at most $\tau\log3$.
+
+\step{The initial row}
+Write $Z(x)=Z_d(x,0)-Z_d(0,0)$ and $B_m(x)=Z(mx)/\sqrt m$. For every $k\geq1,\ x_1,\ldots,x_k\leq0,\ u>0$ and bounded continuous $\Phi$ on $\R^k$ assume
+\begin{equation}\label{eq:pred}
+ \lim_{m\to\infty}\E B_m(u)\Phi(B_m(x_1),\ldots,B_m(x_k))=0\,.
+\end{equation}
+A sufficient condition is $\|\E[Z(m)\mid (Z(x))_{x\leq0}]\|_1=o(\sqrt m)$. For lattice rows it suffices that the conditional mean of $Z(j)-Z(j-1)$ given the same past have first norm $o(j^{-1/2})$, by summation. A Brownian limit implies \eqref{eq:pred} by uniform integrability. Condition \eqref{eq:pred} alone is a first moment condition.
+
+Fix a sufficiently small $r_0>0$ and take $r_n\downarrow0$ satisfying
+\begin{equation}\label{eq:chosen}
+ \lambda_n\coloneqq G(r_n)/r_n^p=\max_{r_n\leq r\leq r_0}G(r)/r^p\,.
+\end{equation}
+We prove continuity of $G$ below, so such sequences exist by \eqref{eq:nonflat}. Put
+\begin{equation}\label{eq:units}
+ S_n=1/r_n,\qquad W_n=S_n^2,\qquad T_n=S_n/(4G(r_n))\,.
+\end{equation}
+Omit initial indices with $G(r_n)\leq0$.
+
+\begin{theorem}\label{th:row}
+Under the assumptions above, on every subsequence on which $\Var Z(W_n)/W_n\to D>0$, the processes $B_{W_n}$ converge in law, locally uniformly, to two-sided Brownian motion with variance rate $D$.
+\end{theorem}
+
+In particular, suppose $0<c r^2\leq G(r)\leq C r^2$ at small radii, $\alpha<1/3$ and $\Var Z(m)/m\to D>0$. Then the conclusion holds at all spatial scales $m\to\infty$. Indeed one can take $p=2$ in the estimates below, using $r_n=1/\sqrt{m_n}$ for an arbitrary $m_n\to\infty$ and $\lambda_n=G(r_n)/r_n^2$. The upper estimate \eqref{eq:upper} holds with an additional factor $C/c$, and $\lambda_n$ stays between two positive constants. In this case $o(t^{1/3})$ in \eqref{eq:approx} suffices.
+
+The theorem and its proof are conditional on the hypotheses in this section. We give the time estimates as well, so there are no special inputs about a limiting evolution. Constants may depend on the hypotheses, compact slope intervals, moment orders and fixed observation windows.

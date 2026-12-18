@@ -1,0 +1,54 @@
+\section{Limits of the rescaled kernels}\label{sec:limits}
+
+We now work in the units of \eqref{eq:grid}. The convergence argument will use four properties of random kernels, stated below. They make sense also when the times are restricted to rational cuts, with continuity only in both spatial variables. Write $K_t$ for the kernel of a time interval of length $t$, suppressing its starting time. Its action and transpose are
+\begin{equation*}
+ K_tf(y)=\sup_x\{f(x)+K_t(x,y)\},\qquad K_t^\top(x,y)=K_t(y,x)\,.
+\end{equation*}
+Use the identity action at time zero. Let $B$ be an independent two-sided Brownian motion of variance rate two pinned at zero. Repinning means subtracting the value at zero.
+
+\begin{enumerate}
+\item The law is stationary under space and time translations and invariant under reversing space and time together with interchange of endpoints. Kernels on consecutive intervals are independent and compose by \eqref{eq:composition}.
+\item In units $t,t^{2/3},t^{1/3}$ for time, space and height, denote the normalized slab by $\widehat K$. Uniformly over durations and each pair of unit spatial intervals $I,J$,
+\begin{equation}\label{eq:rectangle}
+ \Prob\left(\sup_{x\in I,y\in J}|\widehat K(x,y)+(y-x)^2|>a\right)
+ \leq Ce^{-ca}\qquad(a\geq1)\,.
+\end{equation}
+\item The repinned $K_tB$ has the law of $B$.
+\item In the same normalized units use an independent $B$ and put $\Delta=\widehat K B-B$. At a deterministic spatial cut observe on each closed half-line the increments of $B$ internal to that half-line and the values of $\Delta$ on it at distance at least $r\geq1$ from the cut. The joint law of the two observations differs from the product of its marginals in total variation by at most $Ce^{-cr^\nu}$ for some $\nu>0$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:compact}
+The fields $M_N$ are tight for locally uniform convergence. Every limit $P$ has properties 1--4. Composition holds simultaneously at all real time cuts and all spatial points.
+\end{proposition}
+
+\begin{proof}
+\step{Tightness}
+Work on $|s|,|t|,|x|,|y|\leq R$, $t-s\geq1/R$. Use Proposition~\ref{prop:regular} over $\lceil4RN\rceil$ steps with fixed enlargements. By \eqref{eq:kpz}, values are bounded and spatially H\"older at common cuts with tight multipliers. For any segment of $h>0$ steps with one endpoint in this spatial window the rescaled centered score is at most
+\begin{equation}\label{eq:short}
+ X(h/N)^\theta-c(N/h)^\theta\diam_x(\pi)
+\end{equation}
+with $X$ tight. Short connections of $h$ steps rounded along speed $v$ have maximal score at least $-Y(h/N)^{1/4}$ with $Y$ tight. Indeed for dyadic $a\leq h<2a$ cover the window by $C_R(N/a)^{5/3}$ overlapping boxes of duration $4a$ and width $C_Ra^{2/3}$ stations relative to the characteristic. Use time spacing $a$ and spatial spacing $a^{2/3}$. The fixed-radius estimate in Proposition~\ref{prop:regular} costs at most $C_R\exp(-c_R(z(N/a)^{1/12})^\nu)$ per box at threshold $C_R z(a/N)^{1/4}$ for some $\nu>0$. The sum over boxes and lengths tends to zero uniformly as $z\to\infty$. Bounded $a$ use bounded weights.
+
+Shorten a long pair by $h=o(N)$ steps at one end following speed $v$ up to rounding. Concatenation gives one inequality by the short connection. Conversely remove these steps from an optimizer. Its remainder has a uniformly bounded upper score in probability by \eqref{eq:short}, so the removed portion has a uniformly bounded lower score in probability. Thus its diameter is at most a tight multiplier times $(h/N)^\theta$ and its score is at most $X(h/N)^\theta$. Spatial continuity at the cut now gives the reverse comparison with vanishing error, uniformly for such $h$. Shorten two nearby pairs to their common time interval. This proves equicontinuity in probability. Interpolation preserves it by convexity as cells have diameter $O(N^{-2/3})$ and all relevant corners are eventually feasible. Exhaustion proves tightness.
+
+Lattice translations approximate every translation. Reversal changes an arrival sum to a departure sum, at cost at most one in raw units. Round adjacent intervals at the same cut for independence. By \eqref{eq:short} and the uniform lower bound, all optimizing paths for the compact set stay within a tight spatial radius. Thus, in composition at every intermediate cut, one may restrict the intermediate position to this same compact interval except with arbitrarily small probability. To see simultaneity, pass to a locally uniform coupling along a subsequence including the tight radii on integer compact sets. Every fixed spatial trial on the intermediate layer gives the limiting inequality in one direction by rounding. For the reverse one take a convergent subsequence of maximizing positions at the rounded cut. This deterministic argument on the event of convergence works at all real cuts, proving property 1.
+
+\step{One point and unit rectangles}
+At a fixed pair of positive duration $t$, take duration $m$ and velocity $w$ for the rounded lattice pair. Use slope $f'(w)$ in \eqref{eq:negative}, \eqref{eq:pair} and \eqref{eq:path}. The variable $(L-mf(w))/m^{1/3}$ has a uniform exponential tail for large $N$ by \eqref{eq:kpz}. Taylor's formula gives
+\begin{equation*}
+ \frac{m(f(w)-f(v)-d(w-v))}{\alpha N^{1/3}}\longrightarrow-\frac{(y-x)^2}{t}
+\end{equation*}
+since $\lambda\beta^2=2\alpha$. Thus \eqref{eq:rectangle} holds pointwise.
+
+Here is the upgrade valid also at rational time cuts. Normalize the slab to $[0,1]$ and translate and shear the two intervals to $[0,1]$. Evaluating at positions shifted by velocity $b$ and adding $2b(y-x)+b^2(t-s)$ preserves superadditivity and the pointwise bound. Approximate the two endpoints from inside at times $a_j=2^{-j-3},1-a_j$, rounding space down on mesh $a_j$. Links between successive approximations have duration $a_j/2$ and displacement at most $a_j$. There are $O(2^j)$ possible links. Outside probability $Ce^{-ca}$ all their scores exceed $-C(a+j)2^{-j/3}$, and the finitely many initial connections exceed $-Ca$. For each fixed endpoint the extra link from it to its approximation tends to zero almost surely by the pointwise bound and summability. Apply this on a countable dense set and sum the losses. Superadditivity and spatial continuity give a simultaneous lower bound. Extend the pair by one duration at both ends to fixed spatial sites and subtract these exterior lower bounds for the upper bound. This proves \eqref{eq:rectangle} without assuming a law invariant under shear or scaling.
+
+\step{Localization and the stationary law}
+The estimate on rectangles summed over integer pairs gives a logarithmic bound on the parabolic errors at a fixed duration. This confines maximizing starts for terminals in compact sets and inputs with a common linear upper envelope and a common lower bound at one fixed site. For $B+\phi$ with deterministic Lipschitz constant $b$ for $\phi$ in normalized units, the supremum of the absolute change on a unit interval has tail $C_b e^{-c_b a}$ at $a\geq1$. The probability of some maximizing start at distance above $r$ from its terminal is at most $C_b e^{-c_b r^2}$. Indeed on the start interval shifted by integer $j$ the cost is at least $(|j|-1)_+^2$. Use \eqref{eq:rectangle} for it and the diagonal trial and reflection for Brownian oscillation on their span. Thresholds a small multiple of $a+j^2$ cost $C_b e^{-c_b(a+j^2)}$ since $(a+j^2)^2/(1+|j|)\geq c(a+j^2)$. For exit use the diagonal trial at a small multiple of $r^2$ and sum over $|j|\geq r-1$.
+
+On the starting lattice cut take the independent stationary profile, subtract its plane and pin at the nearest site to zero. By \eqref{eq:rowclt} and $\beta D=2\alpha^2$ this converges on compact sets to $B$ after scaling, with interpolation justified by \eqref{eq:oscrow}. Its repinned output has the same marginal limit. The maximizing starts at any finite list of terminals are tight by \eqref{eq:confined} and \eqref{eq:kpz}. Restrict to compact starts, pass to the limit jointly with the input and remove the restriction. Spatial continuity gives property 3.
+
+\step{Independence across a cut}
+Take the cut at zero. For a finite list of terminals $y\leq-r$ restrict starts to $x\leq-r/2$. The preceding exit estimate summed over unit terminal intervals costs at most $Ce^{-cr^2}$. Restrict also to a large compact at vanishing further cost. Reflect these restrictions on the right. In the approximations independently refresh the opposite side of the environment for each half-line, assigning every lattice vertex to just one side. The two new sets of restricted answers after subtracting the input at the terminal are independent with the correct marginal laws.
+
+In each left experiment every path maximizing between endpoints left of $-r/2$ is bounded on the right by the rightmost maximizing path from $-r/2$ to $-r/2$ with consistent rounding. Indeed the two pointwise envelopes of paths preserve the sum of scores. Thus one diagonal path tests all possible crossings. Its exit probability is at most $Ce^{-cr}$ in the limiting upper bound by \eqref{eq:path} and \eqref{eq:negative} at this pair. The same holds on the right. Outside the four exit events the original restricted values agree with the refreshed ones, since in both arrays all maximizing paths use the same retained side. Pass to the limit on bounded continuous tests at the fixed lists, then increase the compact sets. Regularity of finite-dimensional laws gives the total variation estimate. Countable dense evaluations and continuity give property 4 on both half-lines.
+\end{proof}

@@ -1,0 +1,77 @@
+\step{Changing which path is observed}
+For $S=P,Q$ compare
+\begin{equation}\label{eq:twopairs}
+ (+)\quad(X,Y)=(B,S_hB),\qquad
+ (-)\quad(X,Y)=(-Q_h^\top(-B),B)\,.
+\end{equation}
+Divide a deterministic interval into polynomially many cells of length $2g$. Start with $X$. Observe one path on a whole cell, then either continue on the next cell or skip one cell and switch. Each decision can use all past observations. Subtract the first observed height from both paths throughout. The record laws agree to $O(h^\infty)$ in total variation uniformly over the rules.
+
+For a run of one path $C$ from $p$ to $q$ take its incoming, internal and outgoing increments
+\begin{equation*}
+ C(p)-B(p-g),\qquad (C(x)-C(p))_{p\leq x\leq q},\qquad B(q+g)-C(q)\,.
+\end{equation*}
+For each deterministic run these have product law to the stated accuracy by the preceding step, also for the negated path by changing the sign of $B$. The interior is Brownian. A switch adds the outgoing and next incoming increments.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.93cm,y=.71cm,font=\footnotesize,>=Stealth]
+\fill[gray!10] (4,.05) rectangle (6,3.1);
+\foreach \x in {0,2,4,6,8,10} \draw[gray!65,thin] (\x,.12)--(\x,3);
+\draw[sea,very thick] (0,2.35)--(.6,2.1)--(1,2.55)--(1.5,2.43)--(2,2.64)--(2.8,2.18)--(3.3,2.39)--(4,2.02);
+\draw[clay,very thick] (6,1.12)--(6.6,.71)--(7,.97)--(7.35,.63)--(8,1.12)--(8.5,.72)--(9,.87)--(10,.64);
+\draw[dashed] (4,2.02)--(5,1.24)--(6,1.12);
+\fill (5,1.24) circle (1.8pt) node[below=3pt]{$B(q+g)$};
+\draw[<->] (4,2.68)--node[above]{$g$}(5,2.68);
+\draw[<->] (5,2.68)--node[above]{$g$}(6,2.68);
+\node[above,sea] at (1,2.72) {observe $X$};
+\node[above,clay] at (8,1.44) {observe $Y$};
+\node[below] at (4,0) {$q$};
+\node[below] at (6,0) {$q+2g$};
+\end{tikzpicture}
+\caption{One cell is skipped at a switch. The midpoint height splits the change into two increments and is never observed.}
+\end{figure}
+
+For random runs replace the triples by independent ones in decreasing order of possible starts. At start $p$ the decision to start and all earlier data including the previous outgoing increment use changes through $p-2g$ and Brownian increments through $p-g$. A fixed candidate triple uses changes from $p$ on and increments from $p-g$ on. Split at $p-g$. For each possible $q$ test against the indicator of this start and end times a bounded function of the record, integrating the already replaced future. Omit the past and incoming increment for the first run. Summing over $q$ implements one Brownian path until the rule ends the run, with an independent outgoing increment drawn then, since it is never used to decide the end. Only polynomially many pairs occur. The simulated jumps from $X$ to $Y$ have respective laws $U_g^S$ and $-V_g^{Q^\top}$ convolved with a centered normal of variance $2g$. In the other direction use $V_g^S$ and $-U_g^{Q^\top}$. The comparison of boundary increments proves the assertion.
+
+\subsection{Two barriers}
+For functions $A,U,X,Y$ write
+\begin{equation*}
+ H_{A,U}(X,Y)=[\inf(U-Y)-\sup(A-X)]_+\,.
+\end{equation*}
+This is the length of the interval of shifts $c$ satisfying $A\leq X+c$ and $Y+c\leq U$ everywhere. Let $L=L_0+c_1$, $V=V_0+c_2$, with $L_0,V_0$ independent and having bounded densities relative to $B(x)-|x|$, and $c_1,c_2$ deterministic. Use independent profiles and kernels for all distinct factors and set
+\begin{equation*}
+ J_S(s)=\E H_{Q_{T-s}L,-S_s^\top V}(B,B),\qquad 0\leq s\leq T\,.
+\end{equation*}
+For $0<h\leq T-s$ put $A=Q_{T-s-h}L$ and $U=-S_s^\top V$. Composition and $\sup(K_t f+g)=\sup(f+K_t^\top g)$ give
+\begin{equation}\label{eq:move}
+ J_S(s+h)-J_S(s)=\E_+H_{A,U}(X,Y)-\E_-H_{A,U}(X,Y)
+\end{equation}
+for \eqref{eq:twopairs} with independent barriers.
+
+Put $\Lambda=\log(1/h)$, $\eta=\sqrt g\,\Lambda^2$ and $M=2g\lceil\Lambda^2/(2g)\rceil$. All bounds below are uniform in $s$. The length and all feasible $|c|$ are bounded by $1+|A(0)|+|U(0)|+|X(0)|+|Y(0)|$ even on restriction to a set containing zero. This bound has uniform exponential tails by the change estimate. Thus exceptional events of probability $O(h^\infty)$ cost $O(h^\infty)$ in expected lengths.
+
+\step{Local Brownian comparison}
+For an event of the increments of either or both barriers on $[x-1,x+1]$ and independent auxiliary variables, let $p$ be its probability with independent Brownian increments in place of those of the barriers. Its probability is at most
+\begin{equation}\label{eq:localbrownian}
+ h^{-o(1)}p^{9/10}+O(h^\infty)\,.
+\end{equation}
+Bound the initial densities and restrict the maximizing starts to $[x-D,x+D]$, $D=\Lambda^{2/3}$. For both initial drifts and zero drift this costs $O(h^\infty)$ since, at $0<t\leq T$, $\exp(-c_T D^2/t^{4/3})$ absorbs the covering factor $C(1+t^{-2/3})$. Subtract input levels at $x$. The density for the piecewise linear drifts on this window has tenth norm at most $e^{CD}$ by the Gaussian increment density, splitting at zero if necessary. Apply H\"older, remove the restriction at zero drift and use property 3 in both orientations. At duration zero no localization is required.
+
+\step{Three ordered motions}
+For three independent Brownian motions of variance rate two with drifts bounded by $b$, starting in order with gaps at most $a\leq1$, the probability of keeping order for one unit of time is at most $C_b a^3$. Translate the middle start to zero and enlarge both gaps to $2a$. For positive $a$ in zero drift the density on ordered endpoints $z_1<z_2<z_3$ without a collision is $\det[p(z_j-u_i)]$ where $u=(-2a,0,2a)$ and $p$ is the variance-two normal density. In the signed sum over permutations exchange tails of the first colliding pair to cancel all paths with a collision by the strong Markov property. Bounded drifts multiply the density by at most $C_b e^{C_b\sum |z_j|}$. Replace the last row by the sum of the outside rows minus twice the middle, then subtract the middle from the first. In the first norm with weight $e^{C_b|z|}$ these rows cost $C_ba^2,C_ba$ by the first two Gaussian derivatives. The middle costs $C_b$. Expand and integrate. At $a=0$ take a limit. Two rows in the same proof give $C_ba$.
+
+\step{Binding constraints}
+Outside probability $O(h^\infty)$ the four paths oscillate by at most $\eta$ over distances $6g$ on $[-M-2,M+2]$, and $|X-Y|\leq\eta$ there. Also for $|x|\geq M-6g$ we have $A(x)\leq-5|x|/8$, $U(x)\geq5|x|/8$ and $|X(x)|,|Y(x)|\leq|x|/8$, and all shifts feasible on $[-M,M]$ satisfy $|c|\leq M/8$. For oscillations use reflection and \eqref{eq:localbrownian}, since $\eta^2/g=\Lambda^4$ absorbs the polynomial cover. The change estimate gives the bound on $X-Y$ since $\eta/h^{1/3}$ grows as a power. For the exterior sum Brownian and change tails on physical unit intervals at a small multiple of $|x|$. Test at zero for shifts.
+
+Discard barriers with $\inf_{[-M,M]}(U-A)<40\eta$. If a shift is feasible, then at some cell endpoint $x$ the gap is at most $42\eta$ and the length at most $43\eta$. On $[x-1,x+1]$ we have $A\leq B+c+\eta$ and $U\geq B+c-\eta$. Hence the increments of $A,B,U$ from $x$, lifted respectively by $-46\eta,0,46\eta$, stay ordered there. After Brownian replacement the two independent sides each cost $C\eta^3$. By \eqref{eq:localbrownian} the discarded expected length is at most
+\begin{equation*}
+ C(1+M/g)\eta^{1+54/10} h^{-o(1)}+O(h^\infty)=h^{33/25-o(1)}\,.
+\end{equation*}
+
+\step{Testing one path at a time}
+For surviving barriers and fixed $|z|\leq M/2$ put $c=z-X(-M)$. Start with $X$. On observed $X$ cells test $X+c\geq A$, and on observed $Y$ cells test $Y+c\leq U$. At the right endpoint continue unless the respective margin $U-X-c$ or $Y+c-A$ is at most $10\eta$. In that case skip a cell and switch. The initial margin exceeds $10\eta$. Each margin oscillates by at most $2\eta$ per cell, and their sum is at least $39\eta$. Thus the margin stays above $8\eta$ and guarantees the omitted test. At a switch it stays between $6\eta$ and $12\eta$ on the skipped cell, so the other is at least $27\eta$ there. This gives both tests on that cell and restarts the induction.
+
+Passing implies feasibility on $[-M,M]$, giving $|c|\leq M/8$ and then feasibility outside as well. Conversely every feasible shift passes and has $|z|\leq M/4$. Apply the record comparison at fixed $z$ conditionally only on the barriers and integrate. Changing variables from $c$ to $z$ preserves length and the integration length $M$ preserves the errors of every power. Sum \eqref{eq:move} over steps $h=T/n$. The total error tends to zero since $33/25>1$. As $J_S(0)$ is independent of $S$, we obtain
+\begin{equation}\label{eq:barrierlaw}
+ \E H_{L,-V}(B,P_TB)=\E H_{L,-V}(B,Q_TB)\,.
+\end{equation}

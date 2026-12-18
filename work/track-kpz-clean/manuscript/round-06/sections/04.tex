@@ -1,0 +1,85 @@
+\section{Bounds on a time interval}\label{sec:regularity}
+
+On a deterministic interval of $T$ steps use coordinates $x=(i-vt-c_*)/W_T$ with arbitrary intercept $c_*$ and score $e=R/A_T$. Put $A=A_T,\ W=W_T$.
+
+\begin{proposition}\label{prop:regular}
+There are $\theta>0$ and $P_0<\infty$ with the following estimates. Simultaneously for all segments of duration $h>0$ in the interval and either endpoint $x$,
+\begin{equation}\label{eq:penalty}
+ e\leq X(h/T)^\theta\log(2+|x|)-c(T/h)^\theta\diam_x(\pi)\,,
+\end{equation}
+where $X$ has an exponential tail. For $R\geq2$ and $T\geq CR^{P_0}$, except with probability $Ce^{-c\sqrt R}$, all pairs in $|x|\leq R$ separated by at least $T/R$ steps communicate, have $|K|/A\leq CR^{P_0}$ and satisfy
+\begin{equation}\label{eq:spatial}
+ |K(i,j)-K(i',j')|/A\leq CR^{P_0}
+ \left((|i-i'|+|j-j'|)/W\right)^\theta\,,
+\end{equation}
+on common time cuts. At fixed $R$ the two latter bounds on feasible pairs hold with a random multiplier having a stretched exponential tail uniformly in $T$.
+\end{proposition}
+
+\begin{proof}
+For $u\leq h<2u$ with dyadic $u$ cover the segments by $O(T/u)$ intervals of length $3u$. Divide each strip $l\leq x<l+1$ into $O(T/u)$ windows of width at most $W_{3u}$ by \eqref{eq:linearwidth}. Apply \eqref{eq:path} at threshold $Cz\log((2+|l|)^2T/u)$. Taking the exponent in the resulting power at least $5z$ absorbs the factor $(T/u)^2$ and the sums over $l,u$. By \eqref{eq:powers}, $A_{3u}/A\leq C(u/T)^{\kappa/2}$ while $(A_{3u}/A)(W/W_{3u})\geq c(T/u)^{\kappa/2}$. Absorb $\log(T/u)$ in the first power to get \eqref{eq:penalty} with $\theta=\kappa/4$.
+
+\step{Two nearby velocities}
+Estimate \eqref{eq:confined} now applies at every duration, with $v$ in place of $q$ by \eqref{eq:width}. In particular every stationary geodesic from a fixed terminal traced back $T$ steps stays within $zW$ of its line of speed $v$ except with probability $Ce^{-c\sqrt z}$. The centered height increment from the nearest characteristic starting site has this tail in units $A$ by moving the pin by $O(W)$ in \eqref{eq:oscrow}.
+
+Take $P_0=\lceil 12/\kappa\rceil$ and $U=\lfloor T/(C_0R)^{3/\kappa}\rfloor,\ N=T/U$. As in \eqref{eq:neighbor} prescribe $v'=v\pm q,\ q=a W_U/U$ and $e'=f'(v')$. For $C_0$ sufficiently large,
+\begin{equation}\label{eq:tiltbounds}
+ qT\geq 100R^2\max(W,W_{2T}(e')),\qquad
+ qT/W+|e'-d|W/A+A_T(e')/A\leq CN\,.
+\end{equation}
+Indeed the first ratio is bounded below by $cN^\kappa$ by \eqref{eq:powers}. The remaining estimates follow from \eqref{eq:neighbor} and \eqref{eq:linearwidth}.
+
+Use a stationary height $H^{e'}$ on the same weights. For each sign $\sigma$ of $v'-v$ take times on a mesh of $\lfloor T/(16R)\rfloor$ steps, including the next time beyond the interval. Trace back for $2T$ steps from each site nearest $\sigma W x=qT/(4R)$. Except with probability $CR e^{-c\sqrt R}$ these paths are within $qT/(32R)$ of their own lines. For an ending cut $t$ take the next mesh time $m\geq t$. At cut $u$ the signed moving station differs from $qT/(4R)-q(m-u)$ by at most $1+qT/(32R)$. It lies strictly beyond the window on side $\sigma$ at $t$ and on the opposite side at $s\leq t-T/R$. By order the same starting bound holds for paths traced from the whole ending window. At ties always take the largest maximizing predecessor. Paths then agree backwards after meeting.
+
+For $j_1<j_2$ in the ending window the path at the larger velocity to $j_2$ crosses the geodesic from $i$ to $j_1$. Switch there and use domination by stationary increments, with equality along the stationary path. This yields
+\begin{equation}\label{eq:bracket}
+ K_{s,t}(i,j_2)-K_{s,t}(i,j_1)\geq H^{e'}_{j_2}(t)-H^{e'}_{j_1}(t)-d(j_2-j_1)\,.
+\end{equation}
+The smaller velocity to $j_1$ gives the upper bound with the other slope. Feasibility follows from $R^2W/T\leq CR^2T^{-\kappa}$ and the interior velocities.
+
+\step{A uniform modulus}
+For $Z'(i,t)=(H^{e'}_i(t)-e'i-b(e')t)/A$ put $\Delta=|t-s|/T+|x(i,s)-x(j,t)|$. Split a prescribed difference at the site nearest the $v'$ characteristic from the later site. By the preceding stationary estimate the time part has scale $CN(|t-s|/T)^{\kappa/2}$ using \eqref{eq:powers}. By \eqref{eq:oscrow} and \eqref{eq:tiltbounds} the spatial part has scale $C\sqrt{N\Delta+\sqrt\Delta}$, since $1/W\leq C\sqrt\Delta$ for distinct times. Thus the difference has tail $Ce^{-c\sqrt z}$ at $C z N R^{1/2}\Delta^{\kappa/2}$ in this window.
+
+In the $(t/T,x)$ plane use one representative of each occupied dyadic square of side $2^{-l}$. Compare neighboring representatives including corners, each to its parent, and all pairs at level zero. For the at most $CR^24^l$ links use $CzR(1+l)^4$ times the preceding scale. Total failure is at most $Ce^{-c\sqrt z}$. Sum from the first mesh larger than the separation down to singletons, absorbing $(1+l)^4$ by reducing the exponent to $\kappa/4$. This gives the uniform modulus $CzNR^2\Delta^{\kappa/4}$, also for distances above one since $\Delta\leq1+2R$. Use $z=R$ in \eqref{eq:bracket}, with \eqref{eq:tiltbounds} for the change of slope. The spatial multiplier so far is at most $C R^{3/\kappa+3}$. A half-turn gives the other end. On the polynomial set of endpoints the maximum absolute weight is $O(\log(2+T)+\sqrt R)$ except with probability $Ce^{-c\sqrt R}$. This is absorbed by $CR^{P_0} A W^{-\theta}$ for nonzero changes since $A\asymp\sqrt W$ and $W\geq c\sqrt T$.
+
+Finally the geodesic from a site nearest $x=0$ with displacement $c_T$ has score at least $-RA$ except with probability $Ce^{-cR}$ by \eqref{eq:negative}. By \eqref{eq:path} it stays in $|x|\leq C R$ and all its prefixes and suffixes score at most $CRA$ with the same error. Hence all its segments score at least $-C'RA$. Apply \eqref{eq:spatial} on an enlarged window at the indicated cuts to transfer this lower bound, and \eqref{eq:penalty} for the upper bound. At fixed $R$ use $R+z$ in these estimates when $T\geq C(R+z)^{P_0}$. Otherwise bound all relevant absolute weights by $C_R(\log(2+T)+z)$ except with probability $Ce^{-cz}$. Multiplication by $CTW^\theta$ bounds both multipliers by $C_R(1+z)^{2P_0}$. This gives a common tail exponent $1/(4P_0)$.
+\end{proof}
+
+In particular for each fixed $R\geq1$, every feasible pair at distance $|y-vT|\leq RW_T$ satisfies
+\begin{equation}\label{eq:pair}
+ \E K_T(y)^-\leq C_R A_T,\qquad
+ \Prob(K_T(y)<-z A_T)\leq C_R e^{-c_R z}\quad (z\geq0)\,.
+\end{equation}
+The first bound follows by integrating the fixed-window estimate, the second by Markov's inequality in \eqref{eq:negative}.
+
+\subsection{Positive scores and small intervals}\label{sec:high}
+\begin{lemma}\label{lem:high}
+For each $D,L\geq1$ there are $p_0>0,\ R_0,T_0<\infty$ such that for $T\geq T_0$ and $|y-vT|\leq DW_T$ there is probability at least $p_0$ of a path from zero to $[y,T]$ scoring above $LA_T$ and staying within $R_0W_T$ of the line of speed $v$.
+\end{lemma}
+
+\begin{proof}
+Fix large $H$, put $w=W_H,\ F_0=A_H$ and let $G$ require a path from a specified interval of $w$ starts across $H$ steps with every segment scoring above $-\epsilon F_0$. By \eqref{eq:low} all paths score at most $-2F_0$ with probability at least $p>0$. Clip from below at $-\epsilon F_0/2$. By \eqref{eq:excesssum} and $F_0\geq cH^{1/4}$ the event that all scores are at most $-F_0$ still has probability at least $p/2$ for large $H$. Clipping helps $G$. Apply \eqref{eq:disjoint} with $s=\epsilon F_0,\ k=\lfloor1/(2\epsilon)\rfloor$, to obtain $\Prob(G)\leq C\epsilon$ for fixed $0<\epsilon<1/8$ and all sufficiently large $H$.
+
+Partition space on each cut $rH$ into cells of width $w$ moving at velocity $v$. Let $Y_{ij}$ be the best score between cells $i,j$ on consecutive cuts in units $F_0$, and $G_i$ the event just tested at its start. By \eqref{eq:path} and Cauchy--Schwarz, for small fixed $\theta'>0$,
+\begin{equation*}
+ \sup_i\sum_j \E\left[e^{\theta' Y_{ij}}\epsilon^{-\ind_{G_i}/2}\right]\leq C\,.
+\end{equation*}
+Across $n$ independent intervals the probability of a path from zero of score at least $-C_0\sqrt n F_0$ with at least $n/2$ such successes is at most $e^{\theta'C_0\sqrt n}(C\epsilon^{1/4})^n$, by summing products over cell lists. The geodesic at displacement $c_{nH}$ attains this score with probability at least $3/4$ for fixed large $C_0$ by \eqref{eq:linearwidth}. Choose $\epsilon$ small, then $n$ a fixed large integer making the last probability bound less than $1/8$ and $n\epsilon/8>C_0\sqrt n$.
+
+With probability at least $5/8$ more than half these intervals contain a segment of the geodesic scoring at most $-\epsilon F_0$. Unless a prefix or suffix of some interval, possibly the whole interval, scores above $\epsilon F_0/4$, the full score is at most $-n\epsilon F_0/8$, a contradiction. By \eqref{eq:path} we can confine the geodesic to a fixed window of radius $C_nw$ at cost $1/8$ in probability. Use \eqref{eq:penalty} at scale $H$ on the $n$ intervals with a fixed large multiplier, at further cost $1/8$. Then every piece of length at most $\delta H$ on the path scores at most $\epsilon F_0/32$ for small fixed $\delta$. Round both cuts of the positive piece inwards to a deterministic time mesh with gaps between $\delta H/3$ and $\delta H$. A nonempty piece of duration at least $\delta H/3$ remains. By \eqref{eq:spatial}, outside another error $1/8$, we may round the stations to a fixed sufficiently fine mesh in moving coordinates at cost $\epsilon F_0/16$. There are boundedly many choices. Thus for some deterministic $h,y$,
+\begin{equation}\label{eq:gain}
+ c_2H\leq h\leq H,\quad |y-vh|\leq C_2W_H,\quad
+ \Prob(K_h(y)>c_2 A_H)\geq c_2\,.
+\end{equation}
+
+For prescribed $T,D,L$ use \eqref{eq:pair} to choose $C_D$ so that a connection of duration in $[T/2,T]$ within $(D+1)W_T$ of its characteristic scores above $-C_D A_T$ with probability at least $1/2$. Take $H=\lfloor T/N\rfloor$ and $J=\lceil (L+C_D+1) A_T/(c_2 A_H)\rceil$. By \eqref{eq:powers}, $J\leq C_{D,L}\sqrt N,\ Jh/T\leq C_{D,L}/\sqrt N$, and $J|y-vh|/W_T\leq C_{D,L}\sqrt{W_H/W_T}\leq C'_{D,L}N^{-\kappa/2}$. Choose $N$ large enough that the last two bounds are at most $1/2$ and one respectively. Concatenate $J$ fresh links from \eqref{eq:gain} and the remaining connection. Independence gives probability at least $c_2^J/2$. Use \eqref{eq:path} to confine the path at less than half this cost.
+\end{proof}
+
+\begin{lemma}[Prices on both cuts]\label{lem:density}
+Put nonempty lists of deterministic prices on two windows of fixed radius in units $W_T$, a duration $T$ apart, both in a bounded moving window. Let $X$ be the maximal centered score plus both prices, less the sum of the largest prices, divided by $A_T$. Sites may be omitted. For fixed $B\geq1$ and sufficiently large $T$, its law dominates $c_B\,dx$ on $[-B,B]$. Even for a deterministic restriction of the paths, the law on $[-B,\infty)$ is bounded above by $C_B\,dx$. Constants also depend on the window bound. Both assertions allow conditioning on external randomness independent of the weights used.
+\end{lemma}
+
+\begin{proof}
+The distribution function $U$ of $X$ is log-concave. Indeed write the independent weights as $F^{-1}(e^z)$ with density $e^z$ for $z<0$. The inverse of $\log F$ is increasing convex. The sublevel set in the threshold and these coordinates is convex. Integrating a log-concave function preserves log-concavity. To verify the latter, integrate one coordinate at a time. For two positive finite slices of masses $a,b$, let $x(p),y(p)$ be the quantiles after normalization. At fraction $t$ integrate the intermediate slice along $(1-t)x(p)+ty(p)$. Its value is at least $(a/x'(p))^{1-t}(b/y'(p))^t$ almost everywhere, while the derivative of the argument is at least $x'(p)^{1-t}y'(p)^t$. Change variables on closed interior probability intervals and exhaust $(0,1)$. Quantiles there are absolutely continuous by positivity and continuity of the log-concave densities in the interiors of their supports. This gives $a^{1-t}b^t$.
+
+By \eqref{eq:low}, $U(-B-1)\geq p>0$, including for restrictions, by adjoining independent unused weights. Hence on $[-B,\infty)$ the right derivative of $\log U$ is at most $-\log p$. For the unrestricted maximum, the two sites of largest prices give $U(B)\leq1-p'$ by Lemma~\ref{lem:high}. By \eqref{eq:path} fix $D>B$ with $U(D)\geq1-p'/2$. The secant towards $D$ bounds the density below by $p\log((1-p'/2)/(1-p'))/(D+B)$ on $[-B,B]$. The conclusions follow by local absolute continuity of the finite concave logarithm. The same lower bound with changed constants applies in a restricted tube whenever the two extremal sites have a uniform positive probability of a score above $BA_T$ inside it.
+\end{proof}

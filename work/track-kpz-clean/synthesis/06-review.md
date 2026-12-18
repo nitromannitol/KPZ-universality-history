@@ -1,0 +1,11 @@
+# Questions for the comparison
+
+The new [working proof](../manuscript/round-06/lpp.tex) is complete for the main case. The appendix so far reaches only the stationary rows. The rest of the appendix is in preparation. The text uses the same notation as the earlier proofs, with shorter formulas where possible. For the comparison please read both other proposals and the relevant parts of my text, and check every step closely in the part assigned to you. Read also [the covariance estimate](06-selection.md). Record where you agree and disagree on the common proof and recommend how to put it together. Label conditional claims and state the extra hypotheses. Cite individual formulas and parts of the proof. For each proposed repair give the proof in a form that can be inserted. Files with names other than proposal.md supplement the individual proposals.
+
+I have several particular questions.
+
+1. Does every invocation of the two powers use only estimates already available? Do the two nearby stationary slopes suffice in the age bound? I used a lower bound by convexity in the covariance estimate. I would like the signed version to be as short as possible while stating every change needed to make it apply at all later steps.
+2. Which stopping events are measurable before observing a given set of weights? Is the transfer at the finer observation valid for all fillings, including when the ordinary density is zero? Can a choice of the rightmost path replace all exclusions of ties? Check where boundedness of the two marks or the external environment enters. In particular check the changes required when the ordinary weights are signed.
+3. Section 12 uses a Gaussian vector made of sums over dyadic intervals to test the process uniformly on a grid. Check my derivative estimates, the powers in the comparison and the positivity of the limiting curvature. The identification argument uses one auxiliary pair, a proof of the matrix identity and a stopping time in whole Brownian rows. Please audit the field and sharpness arguments as well.
+
+The goal is the clearest self-contained argument under the main assumptions, giving a stronger theorem where we can discharge its extra inputs. The alternative using the three papers is useful only where it substantially shortens the proof.

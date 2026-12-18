@@ -1,0 +1,71 @@
+\section{The two scales}\label{sec:scales}
+
+Fix $d$. Subtract the increase of the plane $di+b(d)t$ from every path sum, writing $R(\pi)$ for the resulting score and $K_{s,t}(i,j)$ for its maximum. Set $K_h(y)=K_{0,h}(0,y)$, $a_h(y)=-\E K_h(y)$, and let $c_h$ be the first minimizer of $\E K_h(y)^-$ over $0\leq y\leq h$. Write $\psi_d(x)=b(d)+dx-f(x)$. For a sufficiently large fixed $M$ use
+\begin{equation}\label{eq:scales}
+ A_T=1+\max_{0\leq h\leq T}\E K_h(c_h)^-,\quad
+ I_T=\{y:a_T(y)\leq MA_T\},\quad W_T=\# I_T\,.
+\end{equation}
+Thus $A_T$ measures a loss in score and $W_T$ counts displacements affordable at this cost. A subscript or argument $d$ will be restored when more than one slope is used.
+
+\begin{proposition}\label{prop:scales}
+Each $d$ has a unique contact $v(d)$. The shape is locally $C^{1,1/2}$ on $(0,1)$ and the directional limits in Theorem~\ref{thm:main} exist. Uniformly on compact slope intervals there is $0<\kappa<1/4$ such that for $1\leq h\leq T$,
+\begin{equation}\label{eq:powers}
+ W_T\asymp A_T^2,\qquad W_T\geq c\sqrt T,\qquad
+ c(T/h)^\kappa\leq W_T/W_h\leq C(T/h)^{1-\kappa}\,.
+\end{equation}
+\end{proposition}
+
+We prove the proposition in steps. Only the upper bound on stationary fluctuations is available at first. It bounds $A_T^2/W_T$ from above. To reverse it, we insert one vertex between two competing starting points. This also explains the need to prove differentiability before uniqueness of the contact.
+
+\subsection{All segments in one time interval}
+For duration $h$ denote by $U_h(i)$ and $V_h(j)$ the maxima from one start or to one terminal with the other end free. Their means are nonpositive. Indeed these means are superadditive by following a maximizing path and continuing in fresh layers, forwards for $U$ and backwards for $V$. Their limiting rate is zero by the shape theorem. For $h\leq T$ the positive parts thus have means at most $A=A_T$, by testing $c_h$. Concatenation shows $A_{T+S}\leq A_T+A_S$. Switching paths gives
+\begin{equation}\label{eq:monge}
+ K(i,j)+K(i',j')\geq K(i,j')+K(i',j)\qquad(i<i',\ j<j')
+\end{equation}
+between fixed cuts. Apply this to neighbors on both cuts and take expectations. It follows that $a_h$ is convex on integers, so $I_T$ is an interval.
+
+\step{A bound for a prescribed pair}
+For $h\leq T$ and feasible $y$, if $\Prob(K_h(y)\geq-u)\geq r>0$, $u\geq0$, then
+\begin{equation}\label{eq:negative}
+ \Prob(K_h(y)<-z)\leq C\exp\left(-\frac{cz}{u/r+A/r^2}\right)\qquad(z\geq0)\,.
+\end{equation}
+Here is a proof that also supplies positive scores later. In a finite layered graph let $G_s$ be the event that some path between two prescribed sets on the outer cuts has every segment scoring strictly above $-s$. For $s$ above the absolute step bound and $k\geq1$, its maximal score $K$ satisfies
+\begin{equation}\label{eq:disjoint}
+ \Prob(K\leq-2ks)\leq (1-\Prob(G_s))^k\,.
+\end{equation}
+At each reachable vertex let $D$ be minus the best score from the starting set. On every step $D$ increases by at most minus the step score, hence by at most $s$. On the indicated low event every path goes from $D=0$ to $D\geq2ks$. For each $0\leq j<k$ take the first visit to $D\geq(2j+1)s$ and the last preceding visit to $D\leq2js$. The intervening segment scores at most $-s$, with all counted arrivals in $\{2js<D\leq(2j+2)s\}$.
+
+For a fixed set of sites, the event that every path has such a low segment using only arrivals in that set is decreasing, uses only its weights and implies $G_s^c$. We have found $k$ disjoint sets witnessing these events. In the union over all choices of disjoint sets, give each of the $k$ positions its own array, one coordinate at a time. Conditional on the others, each candidate list either fails, succeeds automatically or imposes a lower interval at just one position. With a shared coordinate the union has probability the largest of the position probabilities. Independent coordinates can only increase it. After splitting, drop disjointness to obtain \eqref{eq:disjoint}. The same reasoning works for increasing tests on disjoint sets.
+
+From a given start the probability that some prefix scores above $bA$ is at most $2/(b-2)$ for $b>2$. Stop at the earliest such end and append the displacement $c_l$ in the $l$ remaining layers. With conditional probability at least $1/2$ it loses at most $2A$. Use the bound on $\E U_h^+$. The same argument backwards uses $V_h$ for suffixes. For $b=2+8/r$, outside probability $r/2$ both upper bounds hold. A path scoring at least $-u$ then has every segment above $-s$ for $s=u+C A/r$ with $C$ large. Thus $\Prob(G_s)\geq r/2$, and \eqref{eq:disjoint} proves \eqref{eq:negative}.
+
+\step{The moving window}
+Write $W=W_T$ and $q=c_T/T$. Sums of up to three preferred displacements $c_l$ of combined duration $T$ lie in $I_T$. Comparing sums with a common remainder gives $|c_{r+s}-c_r-c_s|\leq W$ for $r+s\leq T$. Thus $c_r-qr$ is additive to error $2W$ modulo $T$, splitting at $T$ in case of a wrap. Averaging over the second residue gives $|c_r-qr|\leq2W$.
+
+Let $\diam_q$ be diameter in $i-qt$. For a fixed time interval of $T$ steps and a fixed interval of width $W$ in this moving coordinate,
+\begin{equation}\label{eq:path}
+ \Prob\left(\sup_\pi\{R(\pi)/A+c\diam_q(\pi)/W\}>z\right)\leq Ce^{-cz}
+ \qquad(z\geq1)\,,
+\end{equation}
+over all segments in the time interval with either endpoint in the moving interval.
+
+First, from $W$ consecutive starts the probability of a free score above $zA$ in $T$ steps is at most $8/z$ for $z\geq4(M+1)$. Prepend an independent interval of duration $T$ with one start whose translate of $I_T$ covers these starts. Conditional on the best start the incoming loss has mean at most $(M+1)A$. Apply Markov's inequality twice, using $\E U_{2T}^+\leq2A$.
+
+For a cell of width $DW$ put $H=\epsilon DM$. Test for a segment starting there at some time with score at least $HA$, or with absolute moving displacement at least $DW$ and score at least $-HA$. We make this probability at most $10^{-12}$. Stop at the first possible end and append the preferred displacement, then on the relaxed event ending at the last cut stop backwards at the last possible start and prepend the preferred displacement. The uncounted layers are fresh each time. Each extension loses at most $2A$ with probability at least $1/2$ and changes the moving displacement by at most $2W$. Thus it suffices, at factor four, to consider full paths, enlarging the starting cell by $2W$ at each end and relaxing the thresholds by $4A$ and $4W$.
+
+The free maximum there exceeds $HA/2$ with probability at most $CD/H$ for $\epsilon D$ large. For a large right displacement round the start up to the next grid point $i'$ of mesh $\lfloor DW/8\rfloor$. All the boundedly many preferred grid scores exceed $-HA$ except with probability $C/H$. The terminal lies at or beyond $i'+c_T+DW/2$. Switching with the preferred path from $i'$ and subtracting the free bound at the original start gives a score at least $-4HA$ from $i'$ to this terminal.
+
+Put $y=c_T+\lfloor DW/2\rfloor$, discarding $y>T$. Let $r$ be the probability of some score at least $-4HA$ from $i'$ to an end at or beyond $i'+y$. A preferred path ending at $i'+y$ scores at least $-2A$ with probability at least $1/2$. The intersection has probability at least $r/2$ by positive association. We use here and below the product inequality for two increasing functions, obtained by induction from the nonnegative product of their differences on two independent draws. For $r>0$ exclude a free score above $4A/r$ from the second start, at cost at most $r/4$. A second exchange gives $\Prob(K_T(y)\geq-(4H+2+4/r)A)\geq r/4$. Hence
+\begin{equation*}
+ cDMA\leq a_T(y)\leq C(H/r+1/r^2)A\,.
+\end{equation*}
+The lower bound is convexity from $c_T$ through the first point outside $I_T$, the upper bound follows by integrating \eqref{eq:negative}. Thus $r\leq C(\epsilon+(DM)^{-1/2})$. Round down for a left displacement. Choose $\epsilon$ small, then $D$ large, then $M$ large to obtain the assertion, also taking $H$ above the step bound.
+
+Cut a path every time the score since the last cut first reaches $HA$ or the absolute moving displacement reaches $DW$. A completed piece scores at most $2HA$, and below $-HA$ unless it realizes the test. The incomplete piece scores at most $HA$. For $l$ completed pieces there are at most $2\cdot5^l$ possible lists of starting cells. For a fixed list, $k$ specified tests in order with disjoint counted layers cost at most $10^{-12k}$ by stopping successively at the earliest possible end of each. Thus a path with at least $l/4$ successes costs at most $2\cdot10^l10^{-3l}$. Otherwise its score is at most $(1-l/4)HA$. Its diameter is at most $2(l+1)(DW+1)$. Taking $c\leq H/(16(D+1))$ and summing gives \eqref{eq:path} for starts. A half-turn exchanges the ends at cost at most one.
+
+\step{The shape at this scale}
+Let $\ell_d(s)$ be the length of $\{\psi_d\leq s\}$. Then
+\begin{equation}\label{eq:width}
+ |Tx-c_T|\leq CW(1+T\psi_d(x)/A),\qquad W\asymp T\ell_d(A/T)\,.
+\end{equation}
+At time $jT$ partition space into cells of width $W$ shifted by $jc_T$. The maximal score $Y_{il}$ between cells $i,l$ on consecutive cuts satisfies $\E e^{\theta Y_{il}/A}\leq Ce^{-2\delta|i-l|}$ for small fixed $\theta,\delta>0$ by \eqref{eq:path}. Sum products over cell sequences on $n$ independent intervals, keeping half the decay for the net displacement. This gives $\E e^{\theta K_{nT}(y)/A}\leq C^n e^{-\delta|y-nc_T|/W}$. Jensen's inequality with $y=\lfloor nTx\rfloor$ and the mean limit give the first bound, hence $T\ell_d(A/T)\leq CW$. Conversely $a_T(y)\geq T\psi_d(y/T)$ and $\ell_d(Ms)\leq M\ell_d(s)$ by dilation towards a contact. The extra lattice unit is absorbed since $A\geq1$ and $f$ is uniformly Lipschitz near the contacts. Every contact $v$ satisfies $|vT-c_T|\leq CW$, so \eqref{eq:path} holds with $v$ replacing $q$ by a bounded cover and a bounded change in normalized diameter.

@@ -1,0 +1,84 @@
+\section{Comparing the two laws at a meeting}\label{sec:comparison}
+
+For $|i|\leq n$ put $\mathcal Z_n(h)_i=(h_i-h_0-di)/\sqrt n$. The following is the main estimate. Lipschitz constants are for the supremum norm.
+\begin{proposition}\label{prop:maincomparison}
+There is $q=q(d)\geq0$, bounded on compact slope intervals, and $\rho>0$ uniform there, such that for $-n\leq i<j\leq n$, $k=j-i$, and every bounded Lipschitz function $G$,
+\begin{equation}\label{eq:comparison}
+ \left|\mathcal D_{ij}(G\circ\mathcal Z_n)-q\,\E G(\mathcal Z_n(H))\right|
+ \leq C k^{-\rho}\|G\|_\infty+C n^{-7/16}\Lip G\,.
+\end{equation}
+Moreover $q$ is bounded below by a positive constant on each compact slope interval.
+\end{proposition}
+
+We give the proof through Section~\ref{sec:recover}. The ordinary paths from two terminals meet when traced back. In \eqref{eq:two} they must instead reach two prescribed neighboring sites. We compare what can be seen outside a box containing the meeting or the two sites. At each of many scales the two conditional laws have a common contribution from a smaller box, apart from a scalar depending on the exterior. A martingale argument turns this fact into a power estimate.
+
+\subsection{A variance argument}\label{sec:mart}
+Consider two independent experiments indexed by $j=1,2$. Write $\Prob_j$ for their laws and $\nu_j$ for two other finite positive measures. In each, consider successive observations numbered $0,\ldots,J$, each determining its predecessors. Suppose on the final observations
+\begin{equation}\label{eq:retain}
+ \nu_j(E)\leq L\Prob_j(E)+\epsilon\quad\text{for every event }E,\qquad L\geq1\,.
+\end{equation}
+Fix an integer $l\geq1$. At an observation of level $i\leq J-l$ denote the two densities of its refinement $l$ levels later by $a_j',b_j'$ against the same reference $M_j$. Use unnormalized densities, so their integrals are the current densities $a_j,b_j$ against the current reference. Suppose that on a joint event measurable at level $i$, for some common number $q_*$ and fixed $c_*>0$, both experiments satisfy
+\begin{equation}\label{eq:common}
+ \int|b_j'-d_0a_j'|\dd M_j\geq c_* a_j|q_*-d_0|\qquad (0\leq d_0\leq L)\,.
+\end{equation}
+Call such a level successful. If there are at least $m$ successful levels except with ordinary product probability $\tau$, then, writing $|_0$ for restriction to the first observation and $\Lambda=1+c_*^2/4$,
+\begin{equation}\label{eq:mart}
+ \|\nu_1|_0-\nu_2(1)\Prob_1|_0\|_{\rm TV}
+ \leq 2\epsilon+\left(L^2(\tau+\Lambda^{-m/l})+CJL\epsilon\right)^{1/2}\,.
+\end{equation}
+Total variation tests are bounded by one in absolute value.
+
+\begin{proof}
+On the last observation keep the common part of $\nu_j$ and $L\Prob_j$, discarding mass at most $\epsilon$ by \eqref{eq:retain}. The retained density ratios $M_i^j$ relative to $\Prob_j$ form martingales in $[0,L]$. Put $D_i=M_i^1-M_i^2$. At a parent with $a_j>0$ let $e_j$ be the discarded refinement mass divided by $a_j$, including that on refinements of zero probability. Then $\E e_j\leq\epsilon$. On a success use \eqref{eq:common} at $d_0=M_i^j$, replace $b_j'$ by the retained density and divide by $a_j$. Addition gives
+\begin{equation*}
+ c_*|D_i|\leq\sum_{j=1}^2\E_i|M_{i+l}^j-M_i^j|+e_1+e_2\,.
+\end{equation*}
+By conditional independence and centering the square of the sum of the two conditional first moments is at most $2\E_i(D_{i+l}-D_i)^2$. Using $(u-v)_+^2\geq u^2-2uv$ and $|D_i|\leq L$ gives $\E_i D_{i+l}^2\geq\Lambda D_i^2-CL(e_1+e_2)$. Advance by $l$ at every success and by one otherwise. On the latter steps use conditional nondecrease of the second moment. Divide by $\Lambda$ per success and iterate. Each index is charged at most once, and at least $m/l$ successes are visited outside the exceptional event. This bounds $\E D_0^2$ by the expression under the square root in \eqref{eq:mart}. Independence and Jensen give $\E|M_0^1-\E M_0^2|\leq(\E D_0^2)^{1/2}$. Restore the two discarded masses.
+\end{proof}
+
+\subsection{The observations}\label{sec:observations}
+Take a large integer $P$ and terminals $F_1,F_2$ at $0,k$ on layer zero, $P\leq k\leq P^2$. The two experiments may use different $k$, at the same slope $d$. Besides the ordinary paths consider, for each $O=[x,-s]$, the paths selected using \eqref{eq:option} with $a=0$. We refer to $O$ as the source of the two marks. At that step a child $j\leq x$ takes its better parent from $j,j+1$ and a child $j>x$ from $j-1,j$. Both marked children use the same maximizing parent. For the integral \eqref{eq:two} use the two ranks $F(W_x),F(W_{x+1})$ as marks. They are independent uniforms. Recompute them separately for each proposed $O$. We also consider a fixed pair of shifts in \eqref{eq:excess}. In every case the underlying array before selection has the ordinary product law.
+
+Let $N=\lfloor\log_2P\rfloor$, $\gamma_0=\kappa/16$ and $0<\zeta<\gamma_0/16$. Use two groups of dyadic exponents
+\begin{equation}\label{eq:bands}
+ [\gamma_0 N/4,9\gamma_0 N/20],\qquad [\zeta N,9\zeta N/5]\,.
+\end{equation}
+Take every $L_0$th integer downwards from the largest in each, with $L_0$ fixed so that $T_i=2^{r_i}$ and $W_i=W_{T_i}$ both shrink by factors at least eight by \eqref{eq:powers}. The first, principal group has indices $0,\ldots,J$. The second, finer group is used to prove \eqref{eq:retain}. Each has at least $c_b\log P$ indices for a positive constant depending only on its endpoints and $L_0$. Put $A_i=A_{T_i}$ and $h_i=T_i/8$.
+
+Use the nearest multiple $\bar v$ of $2/h_J$ to $v$ on both groups. Then $|v-\bar v|T_i/W_i\leq C2^{r_i/2-r_J}\leq C2^{-\gamma_0 N/40}$, since $W_i\geq c\sqrt{T_i}$. In $(t,j-\bar v t)$ take half-open cells on the grid through zero of mesh $h_i,\Lambda_x2^{\lfloor\log_2W_i\rfloor}$, with $\Lambda_x$ a fixed large power of two. Both meshes divide the previous ones. For a cell $c$ write $[j_c,t_c]$ for its center, rounding the station on the fine group. Principal centers have integer stations because $t_c$ is a multiple of $h_J/2$. Hence principal cells of a given level are exact integer translates, including their lattice points.
+
+Put $s=t-t_c$, $X=(j-j_c-vs)/W_i$. Hide the box
+\begin{equation}\label{eq:box}
+ B_c=\{-2T_i<s\leq2T_i,\ |X|\leq D_i\}\,.
+\end{equation}
+The cell lies in $|s|\leq T_i/16$, $|X|\leq\Lambda_x/2+o(1)$ and contains $|s|<T_i/16$, $|X|\leq\Lambda_x/4-o(1)$. Take $D_i\geq4\Lambda_x+10$ constant in each group. These inclusions and the width ratios put each child's box inside its parent's box for large $P$, including across the gap.
+
+Choose an integer $K_0>120$. Retain all level-zero cells meeting $P/4\leq-t\leq P^{K_0}$, $|j|\leq P^{K_0+1}$ and all their descendants. Use a pinned stationary input at time $-P^{K_0+4}$ and the subsequent weights. The ordinary experiment observes the cell of the first backward meeting, that input, and all weights outside $B_c$. If no retained meeting occurs, reveal everything and record that fact. In the second measure observe the cell of the successful source and the same exterior data. Omit other sources. The ordinary exceptional probability and omitted mass are $O(P^{-10})$ by \eqref{eq:meeting} and \eqref{eq:mass}, since meetings have age at least $k$, successes have age at least $k-1$, and all possible stations at the retained ages lie within the cutoff. All boxes are strictly between the two outside cuts.
+
+Against counting measure on cells times the input and exterior product law, the densities at an observation $h$ are
+\begin{equation}\label{eq:obsdens}
+ a(h)=\Prob_c(\text{meeting in }c),\qquad
+ b(h)=\sum_{O\in c}\E_c[k_F(u_O,w_O)\ind_{\{\text{success at }O\}}]\,.
+\end{equation}
+Here $\Prob_c$ samples the box independently before the event is imposed. The marked measure vanishes on the exceptional ordinary records. A refinement counts descendant cells $c'$ and uses the product law on the newly exposed sites $B_c\setminus B_{c'}$. The two refined densities integrate to \eqref{eq:obsdens} by the partition and Fubini. Write $\mathcal H_i$ for the resulting nested $\sigma$-fields.
+
+\subsection{The interval fixed by the exterior}
+At a cell suppress $i$ in $T,W,A,D$. On the top cut let
+$\Delta(j)=L(j,F_1)-L(j,F_2)$
+denote the difference of raw continuation scores from station $j$, using arrivals strictly later. For two stations $l_-<l_+$ specified below let
+\begin{equation}\label{eq:gap}
+ I_{\rm ext}=[\Delta(l_+),\Delta(l_-)],\qquad
+ g=|I_{\rm ext}|/A\,.
+\end{equation}
+Set $g=0$ if either station has an infeasible continuation. On feasible stations $\Delta$ decreases by \eqref{eq:monge}. If the two optimizers visit distinct stations $j_1<j_2$ there inside the bracket, then their raw terminal difference is in $I_{\rm ext}$. Test the first optimizer against the second prefix and conversely. The lower inequality at $\Delta(j_2)$ is strict by the rightmost rule. In particular $g>0$.
+
+The next three sections prove the following bounds, with principal constants independent of $\zeta$.
+\begin{enumerate}
+\item On all but a fraction $1/16$ of principal levels the exterior is admissible for the constructions below, with ordinary exceptional probability $O(P^{-10})$. On all but a further fraction $1/16$, $a\leq C_a g$ there, with ordinary exceptional probability $O(P^{-\eta_1})$ for some $\eta_1>0$.
+\item On every admissible exterior $a\geq cg$. For two admissible principal exteriors at the same level at least a fixed $l$ before the last, the two refinements have a common $q_*\geq0$ such that
+\begin{equation}\label{eq:rawcommon}
+ \int |b'-d_0a'|\dd M\geq c g |q_*-d_0|\qquad(d_0\geq0)
+\end{equation}
+on each exterior. Thus the two upper bounds on $a$ give \eqref{eq:common}.
+\item In the marked experiment and in each shifted experiment summed over sources of age below $P^{K_0}$, at least half the finer levels are admissible with both actual top stations inside the bracket, outside mass $O(P^{-10})$. The estimate is uniform in the fixed shifts.
+\end{enumerate}

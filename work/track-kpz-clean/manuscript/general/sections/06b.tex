@@ -1,0 +1,96 @@
+\section{Nearly optimal paths and intervals of fixed length}\label{sec:intervals}
+
+We will need a bound on how many sites can start two nearly optimal paths, and an estimate on the distribution of a maximum with prices at both ends. Both will follow from changing the weights on a strip. All positions in this section are measured relative to a line of speed $v$, in lattice units unless otherwise specified.
+
+\subsection{A change in a strip}
+
+Divide $ls$ steps into $l$ slabs of $s$ steps. On each cut partition positions into bins of $W_s$ consecutive stations. A large jump between bins costs score. A path with enough score thus has many places where changing one short connection helps.
+
+\begin{lemma}\label{lem:strip}
+Consider paths starting in at most $N_0$ specified bins with centered score at least $-lA_s$ over these slabs. The following bounds hold for sufficiently large $s$.
+\begin{enumerate}
+\item Outside probability $CN_0e^{-cl}$ all their lists of bin indices have total variation at most $Cl$. Two such paths which are disjoint rightmost geodesics separate by at least $\delta_0 W_s$ somewhere, outside probability $CN_0^2e^{-cl}$, for some $\delta_0>0$.
+\item Fix a strip over the $ls$ steps of constant moving width meeting at most $N_0$ bins per cut. Condition on all weights except the counted sites in this strip. Let $X$ be a maximum over paths, allowing fixed input and output prices and exclusions outside the strip. Allow every replacement within the strip between the same two sites. For a target $y$ fixed under this conditioning, the conditional probability of
+\begin{equation*}
+ |X-y|\leq A_s/8\,,
+\end{equation*}
+together with a path scoring at least $-lA_s$ on these slabs and within $A_s/8$ of $X$ in total, staying at distance at least $C_2W_s$ inside the strip throughout, is at most
+\begin{equation}\label{eq:strip}
+ C\sqrt{N_0/l}+CN_0 e^{-cl}\,.
+\end{equation}
+Here $C_2$ is a sufficiently large fixed constant. The price terms are excluded from the required slab score.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a prescribed jump $j$ from a specified bin, the best slab score divided by $A_s$ is at most $Z-c|j|$ with $Z$ having an exponential upper tail by \eqref{eq:path}. Multiply exponential moments over slabs for each fixed list. Use half the negative term to sum a geometric series over jumps and the rest against the total variation. This proves the variation bound. The same summation counts at most $N_0 C_1^l$ remaining lists. Thus, on every such list, tests in the individual slabs at their specified bins with sufficiently small fixed failure probability fail on at most a prescribed small fraction, except at cost $CN_0e^{-cl}$. Indeed use independence and the binomial bound before summing. The same holds for pairs with the squared count. The strip case uses the same estimates, by independent extension for bounds on restricted paths.
+
+Large jumps occupy an arbitrarily small fraction by choosing the threshold large. For two paths staying within $W_s$ of each other and both having bounded jumps, the ends on that slab lie in one fixed moving window in local units. Apply Lemma~\ref{lem:separation} there with small failure probability. The list estimate proves the first assertion.
+
+For the second assertion, on slabs with bounded jumps test the upper bound $C_3 A_s$ for the old piece. Also require connections from all sites of its starting bin to the center of that bin on the first third cut, and from the same moving center on the second third cut to every site of the prescribed end bin, with cost at most $C_3 A_s$ each. Use Proposition~\ref{prop:regular}, then \eqref{eq:penalty} for confinement, choosing $C_3$ and the clearance large enough. Use only connections inside the strip. The tests here and the variation argument involve just the independent strip weights.
+
+For slab $i$ and starting bin $j$ let $E_{ij}$ require a connection on the middle third between the indicated centers of score at least $(3C_3+2)A_s$, within a fixed number of local widths. This increasing event has probability bounded below by Lemma~\ref{lem:high} and \eqref{eq:powers}. Enlarge the clearance once more, and include only bins for which this construction fits. The sum of $\ind_{E_{ij}}/\Prob(E_{ij})-1$ has variance $O(l N_0)$ by bounded overlap.
+
+Truncate $(X-y)/A_s$ to $[-2,2]$, calling the result $U$. An empty path family contributes zero probability. The covariance of $U$ with each summand is its mean increase on conditioning on $E_{ij}$. Couple so that only weights used by this event change and all of them increase weakly. Indeed, revealing in order, each next conditional density relative to its original law is proportional to an increasing function, the remaining success probability. Hence common uniform quantiles give this coupling also with atoms. When a selected witness in the second assertion has a passing slab at that bin, the two unchanged outer connections and the new middle connection improve its value by at least $2A_s$. Thus the increase in $U$ is at least one. At least half the slabs pass outside the list error. Sum the covariances and use Cauchy--Schwarz to obtain \eqref{eq:strip}.
+\end{proof}
+
+\subsection{How many sites can start the two paths?}\label{sec:count}
+
+Take $P$ large. In counting arguments consider sites and durations in a fixed polynomial range in $P$. Use a common stationary input earlier than all the sites, extended farther back when necessary. Write $N$ for a power of $1+\log P$ which may increase finitely often. Whenever we make simultaneous estimates, the exceptional probability is $O(P^{-M})$ for each prescribed $M$, choosing the logarithmic powers accordingly. The assertions include all indicated deterministic pairs in that range.
+
+On a path losing at most $u$ from this input to a fixed terminal, each piece loses between zero and $u$ from the stationary height increment. Over duration $s$ with $u\leq A_s$, its moving diameter and absolute centered score are at most $N W_s,N A_s$. Indeed, with diameter $D W_s$, use \eqref{eq:path} for the upper bound $A_s(N-cD)$ and split the height increment at the nearest characteristic site for the lower bound $-N(1+\sqrt D)A_s$ by \eqref{eq:oscrow} and \eqref{eq:confined}. Apply these estimates to all deterministic pairs and durations before selection. Shorter portions inside a segment of $s$ steps obey the diameter bound too. To extend the path backwards take a maximizing stationary prefix. These are unconditional estimates.
+
+For $s$ above a fixed positive power of $P$, connections of moving displacement at most $N W_s$ score at least $-N' A_s$ for a possibly larger logarithmic power $N'$. More generally, at displacement at most $R W_s$ for $R\geq2$ and $s\geq C R^{P_0}$, Proposition~\ref{prop:regular} costs at most $C R^{P_0}A_s$ outside probability $C e^{-c\sqrt R}$. We use this with enlarged radii to take polynomial unions.
+\begin{lemma}\label{lem:count}
+Fix $\sigma,\epsilon>0,\ P^\sigma\leq R$ in the polynomial range and $0\leq u\leq A_R P^{-\epsilon}$. Fix two terminals on the same cut. Consider sites $[x,t]$ where two paths to the respective terminals, losing at most $u$ each, have positions $x$ and within $C_0W_R$ of $x$. Require that from $t+5R$ onwards they are disjoint rightmost geodesics when that cut is available. For every $a,M>0$ these sites meet at most $C_{a,M} P^a$ cells of a grid of time mesh $R$ and moving space mesh $W_R$, outside probability $C_{a,M}P^{-M}$. The assertion holds simultaneously for polynomial lists by increasing $M$.
+\end{lemma}
+
+\begin{proof}
+All choices below use the simultaneous estimates just given. They imply necessary tests on independent strips. We never condition the strip laws on the simultaneous estimates.
+
+Fix $0<\tau<\min(a/4,1/8)$ and set
+\begin{equation*}
+ B=\lceil20/\kappa\rceil,\quad \rho=\kappa\tau/(1000B),\quad b=\kappa\rho/(1000B)\,.
+\end{equation*}
+Use integer parts in durations. Start with one polynomially large rectangle containing the range. In a rectangle of duration $S\geq RP^\tau$ and width $W_S$, put $L=SP^{-b}$ and divide time into intervals of lengths between $L$ and $2L$. Put $D=SP^{-\rho}$. We first show that at most a bounded number of time intervals can contain the indicated sites.
+
+If there are sufficiently many occupied intervals, then take one site and witnesses in each of many nonadjacent ones. Color each pair of chosen sites according to the first terminal for which the earlier witness at the later time is at distance at least $W_D$ from the later site, using a third color when neither is. Keep $m+2$ sites with all pairs the same color for $m$ as large a fixed integer as desired. Indeed repeatedly keep the earliest remaining time and at least a third of its successors in one color. After $3(m+2)$ steps take a most frequent color among the retained first times.
+
+\step{One earlier path avoids the later strips}
+When one terminal determines the color put a strip at each of $m$ later sites, over a mesh interval of length $J=SP^{-B\rho}$ preceding the site within $2J$ steps. Center it at the site's moving position rounded to mesh $W_D/64$, with radius $W_D/4$. The witness there for this terminal stays inside with clearance $W_D/8$, and every earlier witness to the same terminal avoids the strip. Indeed $NW_J+C_0W_R=o(W_D)$ by \eqref{eq:powers}. The strips are disjoint in time and there are at most $P^{3B\rho}$ descriptions per strip within the rectangle.
+
+Keep $l=\lfloor J/s\rfloor$ whole slabs of length $s=SP^{-\tau/2}$ per strip. Freeze the exterior. The best value $y$ to this terminal avoiding all strips is within $u$ of the full value by the first witness. Reveal the strips in time order, allowing just the revealed ones. At each step the new maximum lies in $[y,y+u]$ and a path within $u$ of it uses the newest strip with clearance, since that witness avoids all later strips. Its score on the slabs is at least $-N A_J\geq-l A_s$. We have $u=o(A_s)$ and
+\begin{equation*}
+ N_0/l\leq C(1+W_S/W_s)/l\leq CP^{B\rho-\kappa\tau/2}\,.
+\end{equation*}
+Thus Lemma~\ref{lem:strip} costs at most $P^{-\kappa\tau/6}$ at each step conditionally. Multiplication absorbs the descriptions and every specified polynomial union by taking $m$ large.
+
+\step{Two disjoint paths come close repeatedly}
+In the third color take both paths from the earliest chosen site. They are within $2W_D$ of each other at all later chosen times. Throughout the $m$ gaps between those later times they are disjoint rightmost geodesics, since $L/R\to\infty$. In one such gap the first path may follow the second between two connections of duration $D$ at its ends, losing at most $N A_D$. Indeed their scores over the gap differ by at most $N A_D$, using the stationary spatial estimate at both ends and the loss bound $u$. The removed end pieces and the new links cost at most $N A_D$ as well, since their displacements are at most $N W_D$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=.81cm,font=\footnotesize,>=Stealth]
+\fill[sea!11] (3,.07) rectangle (4,.97);
+\draw[gray,dashed] (1,0)--(1,2.8) (6,0)--(6,2.8);
+\draw[sea,very thick] (0,1.55)--(1,1.6)--(1.65,2.15)--(2.7,2.04)--(3.4,2.45)--(4.1,2.1)--(5.3,2.2)--(6,1.55)--(7,1.85);
+\draw[clay,very thick] (0,1.12)--(1,1.23)--(1.65,.79)--(2.7,.50)--(3.4,.44)--(4.1,.6)--(5.3,.81)--(6,1.18)--(7,1.15);
+\draw[black,densely dashed,thick] (1,1.6)--(1.65,.79) (5.3,.81)--(6,1.55);
+\node[above] at (1,2.8){first cut};
+\node[above] at (6,2.8){second cut};
+\node[below] at (3.5,.07){strip};
+\draw[<->] (1,.2)--node[below]{$D$}(1.65,.2);
+\draw[<->] (5.3,.2)--node[below]{$D$}(6,.2);
+\end{tikzpicture}
+\caption{Time runs to the right. The two dashed links let the upper path use the strip on the lower path.}\label{fig:links}
+\end{figure}
+
+In each gap take a middle block of length $L/10$ with slabs of length $H=SP^{-2b}$. The order $P^b$ whole slabs have total local scale at least $cP^b A_H\gg N A_S$ by the strict upper power in \eqref{eq:powers}. Thus Lemma~\ref{lem:strip}, applied simultaneously to the polynomial range and all the blocks, gives a separation $\delta_0 W_H$ somewhere. A mesh interval of length $J=SP^{-Bb}$ containing that time fits between the links. Since $NW_J=o(W_H)$, a strip of radius $\delta_0 W_H/4$ there contains the second path with clearance $\delta_0W_H/8$ and misses the first. Round the center to mesh $\delta_0W_H/64$. Positions lie within $N W_S$ of the rectangle, so there are at most $P^{3Bb}$ descriptions per strip.
+
+Freeze all but the strips. The first path avoids them all. Allowing each strip separately, the replacement of Figure~\ref{fig:links} requires the same test as above for the first terminal, with tolerance $N A_D$. Use $s=SP^{-\rho/2}$, so $N A_D=o(A_s)$ and $N_0/l\leq CP^{Bb-\kappa\rho/2}$. The score test follows from the original second path as before. The conditional costs $P^{-\kappa\rho/6}$ multiply by independence, again sufficient for all the unions.
+
+\step{The spatial subdivision}
+Within one of the time intervals consider the first occupied time. At that time the witnesses to the first terminal are within $NW_L$ of their own sites in moving position, using the diameter estimate on enclosing intervals of length $L$. If at least $m+1$ of these positions are pairwise separated by $W_L$, then choose that many. Put simultaneous strips around the last $m$ of radius $W_L/4$ for the next $SP^{-Bb}$ steps, again rounding centers to mesh $W_L/64$. When these steps are unavailable, all the positions are within $o(W_L)$ of each other by applying the shorter diameter bound up to the common terminal. Otherwise the first witness misses all the strips and the others use just their own with clearance $W_L/8$. Use the single terminal argument with $s=SP^{-\tau/2}$, allowing the polynomial choice of time and at most $P^{3Bb}$ descriptions per center. Hence only $O(N)$ subintervals of width $W_L$ can be occupied during that time interval, by covering the positions with the $W_L$-neighborhoods of a maximal separated set.
+
+Take consecutive spatial subdivisions, extending the last rectangle as needed. There are boundedly many generations before $S<RP^\tau$, and the whole list of rectangles is polynomial. Hence only a logarithmic power of final rectangles can be occupied, each meeting $O(P^{2\tau})$ cells of the required grid by \eqref{eq:powers}. This proves the lemma.
+\end{proof}

@@ -1,0 +1,117 @@
+\section{A power bound from independent forcing}\label{sec:forcing}
+
+In discrete space and time consider the update
+\begin{equation*}
+ h_i(t)=\xi_{i,t}+F_{i,t}((h_{i+j}(t-1))_{j\in P})\qquad(t=1,2,\ldots)\,,
+\end{equation*}
+with a finite nonempty $P\subset\Z$. Assume the real rewards $\xi$ are independent and identically distributed, nonconstant and independent of all the rules. The rules are finite, coordinatewise nondecreasing and commute with addition of constants.
+
+\begin{theorem}\label{th:force}
+Assume the hypotheses of Theorem~\ref{th:scale} except for \eqref{eq:rowlimit} and \eqref{eq:nonflat}, taking $\alpha\leq1/4$. Suppose one of the following holds.
+\begin{enumerate}
+\item Each rule is convex and the mass of the reward at its essential supremum is less than $1/|P|$, counting zero mass when unbounded above.
+\item For a common $\tau>0$,
+\begin{equation*}
+ F_{i,t}(x)=\tau\log\sum_{j\in P}a_{i,t,j}e^{x_j/\tau}\,,
+\end{equation*}
+with finite nonnegative coefficients and at least one positive coefficient at every site.
+\item The reward has a density $f$ with $\sqrt f$ absolutely continuous and $(\sqrt f)'\in L^2(\R)$.
+\end{enumerate}
+Then
+\begin{equation}\label{eq:gf2}
+ \limsup_{r\downarrow0}G(r)/r^3>0\,.
+\end{equation}
+If also \eqref{eq:rowlimit} holds and the right side of \eqref{eq:approx} can be taken to be $o(N^{1/4})$ at every order, the limsup is infinite and all conclusions of Theorem~\ref{th:scale} hold.
+\end{theorem}
+
+\step{A common bound for fixed scaled slopes}
+Convexity of $b$ near $d$ follows from the coarse estimate and the opening argument of Section~\ref{sec:timem}. Assume $G(r)=o(r^3)$ and take a supporting line of slope $-v$. Then
+\begin{equation*}
+ 0\leq\Delta(u)=b(d+u)-b(d)+vu\leq2G(|u|)=o(|u|^3)\,.
+\end{equation*}
+Let $H$ be a positive integer and put $S=H^{1/4}$. For every fixed $A\in\R$, set $q=d+A/S$. For $|u|\leq r_0$ with $r_0>0$ sufficiently small and fixed,
+\begin{equation}\label{eq:gf3}
+ |b(q+u)-b(q)+vu|\leq C\max(|u|,S^{-1})^3\,,
+\end{equation}
+for all sufficiently large $H$ depending on $A$, with $C$ independent of $A$. If $|u|\geq |A|/S$, use the cubic upper bound at $d$ on both terms. Otherwise use $o(r^3)$ uniformly up to $2|A|/S$ for this fixed $A$.
+
+For each $k\geq1$ we claim
+\begin{equation}\label{eq:gf4}
+ \|\operatorname{osc}_{0\leq t\leq H,\ |x-vt|\leq S^2+O(1)} Z_q(x,t)\|_k
+ \leq C_k S\,,
+\end{equation}
+where the threshold in $H$ may depend on $A$ but the constant does not. Use the proof of Section~\ref{sec:timem} with $p=3$ centered at $q$ instead of $d$, keeping speed $v$. In its auxiliary scaling take $(\lambda h)^{1/4}$ at duration $1\leq h\leq H$, where $\lambda\geq1$ is a fixed constant large enough for \eqref{eq:gf3}. Set $D=1$ in that moment proof. The absolute upper bound suffices for the comparison margins. To see explicitly the only change, for the comparison tilt $a=\beta \sqrt r/(\lambda h)^{1/4}$ the two corrections from \eqref{eq:gf3} in a margin have sum at most $2C h a^3$ once $r$ is large, because $a\geq S^{-1}$ and the tilt to be bounded is at most $a/10$. With $L=2r(\lambda h)^{1/2}$ this is at most $a L/100$ on choosing $C\beta^2/\lambda\leq1/100$. The coarser bounds use the same fixed compact interval of physical slopes. The last spatial mesh is bounded below, and the maximum error at duration $h$ costs $O(h^{1/4})$. In the absorption step one can use $\tau=3/2$ since the exponent $\nu$ there is one. This gives \eqref{eq:gf4} by the box estimate, with constants depending on the stationary and maximum bounds, fixed slope interval, $v$ and $k$.
+
+\step{A path sampled before changing the noise}
+First consider alternatives one and two.
+Start a stationary field $U$ of slope $d$ pinned at zero. At each update choose a subgradient of the rule at its actual inputs. All coordinates are nonnegative by monotonicity and sum to one by constant shifts. A measurable choice is obtained by taking the minimum norm element of the subgradient set, a compact subset of the simplex defined by the supporting inequalities at rational arguments. Equivalently minimize the norm first with only the first $n$ inequalities on the simplex, then take the limit by compactness. Measurability of the finite minimizations follows by rational approximation with vanishing slack.
+
+Use these probabilities as a backward random path from $(j,H)$ with $j$ nearest $vH$, through the original field. Denote its spatial positions by $I_t$. We need only numbers $a<b$ and $c>0$ independent of $H$ such that $\Prob(\xi\geq b)>0$ and, for large $H$,
+\begin{equation}\label{eq:gf5}
+ \E\sum_{t=1}^H {\ind}_{\{\xi_{I_t,t}\leq a\}}\geq cH\,.
+\end{equation}
+The expectation includes the path. Together with convexity this suffices in place of alternatives one and two.
+
+In the first case choose $a<b$ with $\Prob(\xi>a)<1/|P|$ and $\Prob(\xi\geq b)>0$. At each deterministic path the reward indicators are independent. For $s>0$ large and $\theta>0$ small,
+\begin{equation*}
+ |P|e^{s\theta}\big(\Prob(\xi>a)+e^{-s}\Prob(\xi\leq a)\big)<1\,.
+\end{equation*}
+By the exponential Markov inequality and the union bound over at most $|P|^H$ paths, except at exponentially small probability every path sees at least $\theta H$ low rewards. This gives \eqref{eq:gf5} with $c=\theta/2$.
+
+In the second case it remains only to address a finite essential supremum $M$. Fix $\ell_0<a<b$ with $\Prob(\ell_0\leq\xi\leq a)>0$ and $\Prob(\xi\geq b)>0$. The subgradient probabilities telescope to the probability of a path proportional to its product of coefficients times the exponential of its initial height and total reward divided by $\tau$. Given the initial row, the rules and all rewards but one at a specified vertex on a fixed path of positive weight, its probability as a function of that reward $x$ is
+\begin{equation*}
+ p(x)=\frac{C_0 e^{x/\tau}}{C_1 e^{x/\tau}+C_2},
+ \qquad C_0,C_1>0,\quad C_2\geq0\,.
+\end{equation*}
+For $\ell_0\leq x\leq a$ it is at least $e^{(\ell_0-M)/\tau}p(M)$, whereas it never exceeds $p(M)$ on the support. Integrate and sum over paths at each time. This proves \eqref{eq:gf5} with $c=e^{(\ell_0-M)/\tau}\Prob(\ell_0\leq\xi\leq a)$.
+
+\step{Increasing some rewards}
+Put $\gamma=b-a$ and $p=M_0 S/H$ for a large constant $M_0$ to be fixed. At each low site independently with probability $p$ replace its reward by a draw conditioned to be at least $b$. Write $\chi_{i,t}$ for the indicator of this operation. For now generate the indicators on the entire lattice. Starting from zero define
+\begin{equation*}
+ D_i(t)=\gamma\chi_{i,t}+
+ \sum_{\ell\in P} p_{i,t,\ell}D_{i+\ell}(t-1)\,,
+\end{equation*}
+where $p_{i,t,\ell}$ are the original subgradient weights. By the supporting inequality, $U+D$ is a subsolution of the modified dynamics wherever these replacements are made. The subsolution at a site is the original height plus $\gamma$ times the conditional expected count of replacements along the frozen path from that site.
+
+At each site up to time $H$, Jensen over the frozen path and the independent coins give
+\begin{equation*}
+ \E\big[e^{D_i(t)/\gamma}\mid U,\xi,F\big]\leq e^{(e-1)pH}\,.
+\end{equation*}
+The same argument with a square gives $\E D_i(t)^2\leq\gamma^2(pH+(pH)^2)$. Also $\E D_j(H)\geq c\gamma pH$ by \eqref{eq:gf5}. Cauchy--Schwarz therefore gives
+\begin{equation}\label{eq:gf6}
+ \Prob\big(D_j(H)\geq c\gamma M_0 S/2\big)\geq c^2/8=:\rho\,,
+\end{equation}
+for $pH\geq1$. On every polynomial number of prescribed sites $D_i(t)\leq4\gamma M_0 S$ simultaneously with probability tending to one, by the exponential bound. This path is allowed to leave the cylinder used below.
+
+\step{Cost and comparison}
+Actually replace the noise only on $|i-vt|\leq L+C_0$ with $L=\epsilon S^2$, where $0<\epsilon<1$ and the fixed collar covers the parents and moving boundary. The one-site density relative to the original law is
+\begin{equation*}
+ 1-p{\ind}_{\{x\leq a\}}+
+ p\frac{\Prob(\xi\leq a)}{\Prob(\xi\geq b)}
+ {\ind}_{\{x\geq b\}}\,.
+\end{equation*}
+Its second moment is at most $1+C(a,b)p^2$. The number of modified sites is at most $C H(L+1)$. Thus total variation between the modified and original experiments, including the independent rows and all rules, is at most
+\begin{equation*}
+ \tfrac12\left(\exp\{C(a,b,P,v,C_0)M_0^2(\epsilon+S^{-2})\}-1\right)^{1/2}\,.
+\end{equation*}
+Here we compare the two marginal laws of the noise arrays and their independent initial data.
+
+Use the same initial row as for $U$ and two further independent stationary rows of slopes $d\pm A/S$, pinned at zero then lowered by $A\epsilon S/2$. On the modified array evolve the three rows separately, and evolve their initial maximum to obtain $Y$. In both experiments subtract the common plane of slope $d$ and growth $b(d)$. Before changing the noise, \eqref{eq:gf4} bounds the centered oscillations of these rows on the cylinder by $C_k S$ in $L^k$, independently of each fixed $A$. The maximum error at $(j,H)$ has the same bound. Choose $K$ so that failure of at least one of these bounds with threshold $KS$ costs less than $\rho/8$, also allowing that threshold for the original $U$ by a separate union bound. Choose $M_0$ so that $c\gamma M_0/2>4K+1$. Then choose $\epsilon$ so small that total variation is less than $\rho/8$ for large $H$. Finally take $A$ fixed with $A\epsilon/2>4\gamma M_0+4K+2$.
+
+The tilted rows have plane corrections $H\Delta(\pm A/S)=o(S)$ at each of these fixed slopes in scaled units. The fixed collar and rounding errors are $o(S)$. Thus, except with probability less than $\rho/2$ for large $H$, the corresponding tilted rows dominate $U+D$ on the lateral collars and lie below the modified central row at the terminal. On the base $D=0$. Order and the local recursion give $Y\geq U+D$ throughout the cylinder, by induction using the subsolution inequality only inside it. Yet at the terminal $Y-U\leq3KS$ by the two central bounds and the maximum error estimate. This contradicts \eqref{eq:gf6}, proving \eqref{eq:gf2}.
+
+\step{A translation of the rewards}
+In the third case use the same argument with a deterministic addition $p=M_0 S/H$ to every reward in the cylinder. The comparison function is now exactly $U_i(t)+pt$ by commutation with constants. This uses no convexity. By the fundamental theorem of calculus and Cauchy--Schwarz,
+\begin{equation*}
+ \int(\sqrt{f(x-p)}-\sqrt{f(x)})^2\dd x\leq p^2\int |(\sqrt f)'|^2\,.
+\end{equation*}
+The squared distance between square roots of product densities is at most the sum of these individual squared distances by multiplying the integrals of the pairwise products of square roots. Total variation is at most the distance by Cauchy--Schwarz. Thus the cost is $O(M_0\sqrt{\epsilon+S^{-2}})$ as required. Take $\rho=1$ and use $M_0S$ for both gain bounds.
+
+\step{Excluding a finite positive limsup}
+Suppose now that \eqref{eq:rowlimit} and the smaller maximum error hold, and that the limsup equals $l\in(0,\infty)$. Choose $r_n\downarrow0$ with $G(r_n)/r_n^3\to l$. Then \eqref{eq:upper} holds at $p=3$ up to a fixed factor, even replacing its maximum by $|u|$ in the power. Use the same units \eqref{eq:units}. The constants $\lambda_n$ are bounded above and bounded away from zero. The proof of Section~\ref{sec:timem} thus applies by decreasing $\beta$, and the error in Section~\ref{sec:pass} vanishes since $T_n^{1/4}\asymp S_n$. The proof through \eqref{eq:lowerdr} in Section~\ref{sec:power} gives a contradiction, since \eqref{eq:parttilt} would give $c(u)\leq C|u|^3$ and $c(0)=0$. Thus the limsup is infinite. Apply Theorem~\ref{th:scale} with $p=3$, using the little-oh error as the bound at $\alpha=1/4$.\hfill$\square$
+
+For example, the theorem applies to finite maxima with an independent Gaussian payment, or the logarithm of a weighted sum with an independent nonconstant payment, provided the remaining hypotheses on the noise and stationary profiles hold. The mere presence of randomness is insufficient. Take
+\begin{equation*}
+ h_i(t+1)=\max\{h_i(t),h_{i-1}(t)-2+\zeta_{i,t+1}\}\,,
+\end{equation*}
+with independent uniform $[0,1]$ variables. It preserves order, shifts and maxima, and satisfies local comparison by induction. The randomness affects the output on the line of slope $-3$. But for $|q|<1/4$ independent gaps $q\pm1/4$ with equal probabilities give static heights since all gaps exceed $-1$. They have the required moments and Brownian limit with $D=1/16$, whereas $G=0$ near zero.

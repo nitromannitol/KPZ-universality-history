@@ -1,0 +1,151 @@
+\section{The stochastic heat equation}\label{sec:she}
+On the real line let $Q_{s,t}(x,y)$ be the fundamental solution of
+\begin{equation*}
+ \dd U=\tfrac{\kappa}{2}U_{yy}\dd t+\beta U\dd W\,,
+\end{equation*}
+in the It\^o sense with space-time white noise $W$. For $\kappa,\tau>0$ and $\beta\ne0$ evolve continuous heights of at most linear growth in absolute value by
+\begin{equation*}
+ K_{s,t}f(y)=\tau\log\int e^{f(x)/\tau}Q_{s,t}(x,y)\dd x\,.
+\end{equation*}
+This is the Cole--Hopf solution of the KPZ equation. Let $a=\beta^2/\kappa$ and $c_*=\beta^4/\kappa$.
+
+\begin{theorem}\label{th:she}
+The hypotheses of Theorem~\ref{th:scale} hold at every slope $d\in\R$ with $\alpha=0$ and every $p>2$, with
+\begin{equation*}
+ b(q)=\frac{\kappa q^2}{2\tau}-\frac{\tau c_*}{24},\qquad
+ D=\tau^2 a,\qquad v=-\frac{\kappa d}{\tau},\qquad
+ S=\tau(c_*T/2)^{1/3},\qquad W_0=\frac{2S^2}{D}\,.
+\end{equation*}
+In addition to joint trajectory convergence, putting $X=vTs+W_0x$ and $Y=vTt+W_0y$, we have jointly in law locally uniformly on $s<t$,
+\begin{equation*}
+ L_T(x,s;y,t)\coloneqq
+ \frac{\tau\log Q_{Ts,Tt}(X,Y)-d(Y-X)-b(d)T(t-s)}S
+ \ \longrightarrow\ \mathcal L(x,s;y,t)\,.
+\end{equation*}
+\end{theorem}
+
+The verification of the hypotheses is proved below. The convergence claims are conditional on Theorem~\ref{th:scale} and the estimates of Section~\ref{sec:timem}. To prove stationarity we compute the initial derivative of expectations of functions of finitely many integrals of the mass. Conditioning on a later interval replaces their test densities by random densities and gives the same derivative at every time.
+
+\step{Kernel bounds}
+The change $(x,t)\mapsto(ax,c_*t)$ gives $Q$ the law of $a$ times the standard kernel at these coordinates, by scaling white noise. Height is multiplied by $\tau$. We take $\kappa=\beta=\tau=1$.
+
+Write $h=t-s$, let $p_h$ be the centered Gaussian density of variance $h$ and put $R=Q/p_h(y-x)$. Construct $Q$ by summing the ordered It\^o integrals of
+\begin{equation*}
+ \prod_{i=0}^j p_{r_{i+1}-r_i}(z_{i+1}-z_i),\qquad
+ (r_0,z_0)=(s,x),\quad (r_{j+1},z_{j+1})=(t,y)\,,
+\end{equation*}
+against $W(\dd r_i\dd z_i)$ for $1\leq i\leq j$, on $s<r_1<\cdots<r_j<t$, including $j=0$. By $p_r^2=p_{r/2}/(2\sqrt{\pi r})$, convolution and the simplex integral in the time gaps, the squared second norm of term $j$ of $R$ is
+\begin{equation}\label{eq:sheit}
+ 2^{-j}\sqrt\pi\, h^{j/2}/\Gamma((j+1)/2)\,.
+\end{equation}
+For $k\geq2$ the $k$-norm is at most $C_k^j$ times the second norm by the martingale moment inequality and Minkowski iterated from the last integral. Using white noise coordinates in a countable orthonormal basis gives a standard Borel realization. The series gives the mild equation, measurability in the noise of the interval, and $\|R\|_k\leq C_{k,H}$ for $h\leq H$. Split the ordered times at a fixed cut to get composition by heat convolution, justified by independence and these bounds. The normalized integrands are Gaussian bridge densities. Thus translations, time reversal with transposition and spatial shears $(x,s)\mapsto(x+us,s)$ preserve the field law of $R$.
+
+Smooth the noise in space with a smooth even probability density $\rho_e$ supported in $[-e,e]$. The resulting $R^e$ is the Brownian bridge average of
+\begin{equation}\label{eq:sheexp}
+ \exp\left\{\int_s^t\!\!\int\rho_e(Z_r-z)\,W(\dd r\dd z)
+                   -\tfrac12h\|\rho_e\|_2^2\right\}\,,
+\end{equation}
+for a bridge $Z$ independent of $W$. Indeed expanding the stochastic exponential and averaging convolves every spatial noise variable by $\rho_e$. At fixed $e$ the squared norms before averaging sum to $\exp(h\|\rho_e\|_2^2)$, uniformly in the path. Contraction and approximate identity convergence in \eqref{eq:sheit} give $R^e\to R$ in second mean. Thus $R\geq0$.
+
+Reveal the noise up to $r$ and put $M_r=\E[R\mid\mathcal F_r]$. This martingale is continuous by the series and the maximal inequality. Composition represents $R$ as an integral of future normalized kernels with nonnegative weights of total $M_r$. Conditional Jensen and \eqref{eq:sheit} give for $h\leq1$
+\begin{equation*}
+ \E[(R-M_r)^2\mid\mathcal F_r]\leq C\sqrt h\,M_r^2\,.
+\end{equation*}
+This holds at stopping times by dyadic approximation and integrability of $\sup_r M_r^2$. At each first hit of $2^{-l}$ the chance of reaching $2^{-l-1}$ is at most $4C\sqrt h$ by the maximal inequality. Starting at one gives $\Prob(R<2^{-l})\leq(4C\sqrt h)^l$. Thus the inverse $k$th moment is bounded when $2^k4C\sqrt h\leq1/2$. For $h\leq H$ split into a bounded number of such pieces and use Jensen under the deterministic bridge law of the intermediate points and independence. This gives $\|1/R\|_k\leq C_{k,H}$.
+
+\step{Continuous versions}
+For each $H\geq1$, almost surely for $-H\leq s<t\leq H$ and all $x,y$,
+\begin{equation}\label{eq:sheosc}
+ |\log R|\leq A_H h^{1/8}(1+|x|+|y|),\qquad
+ \|A_H\|_k\leq C_{k,H}\quad(1\leq k<\infty)\,.
+\end{equation}
+Indeed on bounded boxes away from the diagonal and with noise coefficient $0<\lambda\leq1$, the $k$-norm of $R-1$ is at most $C_k\lambda$ and increments cost at most
+\begin{equation*}
+ C_k\lambda\big(|\Delta x|^{1/2}+|\Delta y|^{1/2}+|\Delta s|^{1/4}+|\Delta t|^{1/4}\big)\,,
+\end{equation*}
+with constants depending on the box. For terminal variations use the stochastic convolution for $Q-p$. Its squared increment norm costs $C_k\lambda^2$ times the integral of the squared heat density difference against $p_{r-s}(z-x)^2\dd z\dd r$, setting the density to zero beyond its terminal time. On the early half of the shorter interval the derivatives are bounded and $\int p_{r-s}^2\leq C(r-s)^{-1/2}$. Later the weight is bounded. At distance $u$ before the nearer terminal the squared spatial second norm of the difference is at most
+\begin{equation*}
+ C\min\{u^{-1/2},|\Delta y|^2u^{-3/2}+|\Delta t|^2u^{-5/2}\}\,,
+\end{equation*}
+by differentiation. Integrate and add $C|\Delta t|^{1/2}$ for the unmatched interval. Divide by the heat density and use time reversal. The same bounds hold for $\log R$ by H\"older and the inverse moments, uniform in $\lambda$. Dyadic chaining in four variables at orders above $16$ gives continuity and the bound $C_k\lambda$ on the norm of the supremum of $|\log R|$.
+
+For $h\in[r,2r],\ r\leq1$ dyadic, and $x,y$ in unit intervals about integers $i,j$, use spatial mesh $\sqrt r$ and time mesh $r^{3/2}/(10(1+|i|+|j|))$. Shear along a representative segment in each box, translate and scale time by $r$ and space by $\sqrt r$. This puts the endpoints in a fixed compact, with noise coefficient $r^{1/4}$. The box count is at most $C_H(1+|i|+|j|)^2r^{-4}$. Summing moments of order above $32$ after weighting by $r^{-1/8}/(1+|i|+|j|)$ proves \eqref{eq:sheosc}. Larger durations need only finitely many scales.
+
+The exponential of this continuous log version is everywhere positive. Countable approximation extends composition simultaneously to all endpoints and cuts. Gaussian decay dominates exponential growth in the composition integrals on compacts with positive gaps. It also gives continuity of trajectories and continuity in the input under local uniform convergence with a common linear bound, including the initial face by \eqref{eq:sheosc} and heat approximation. For $|f(x)|\leq L(1+|x|)$ Gaussian integration and restriction to $|x-y|\leq\sqrt h$ give
+\begin{equation*}
+ |K_{s,t} f(y)|\leq C_H(1+L+A_H)^2(1+|y|)\,.
+\end{equation*}
+Order and constant shifts follow directly and the error for three inputs is bounded by $\log3$.
+
+\step{Local comparison}
+Take a cylinder with rational data and a rational terminal inside the top edge. Write $u$ for the unlogged evolution and $u^e$ for its smoothed version. Run an independent Brownian motion backwards from the terminal to its first hit of the base or a side. Let $\xi_e$ be the hitting measure weighted by \eqref{eq:sheexp} on this stopped segment only. It is a positive finite measure determined by the noise in the cylinder enlarged in space by $e$. Use versions measurable in that restriction by approximating the stochastic integral on the independent path space. Condition on the stopped path and integrate the independent continuation. The strong Markov property and multiplication of \eqref{eq:sheexp} give at the terminal
+\begin{equation*}
+ u^e=\int u^e(r,z)\,\xi_e(\dd r\dd z)\,.
+\end{equation*}
+The expected cost of replacing $u^e$ under the integral by $u$ is bounded by the integral of $\E|u^e(r,z)-u(r,z)|$ against ordinary hitting law. Indeed conditional on the stopped path, the weight has mean one and is independent of the earlier solutions. The cost tends to zero by \eqref{eq:sheit} and dominated convergence on the compact boundary.
+
+Choose a deterministic subsequence $e\downarrow0$ giving almost sure convergence of $\int u\dd\xi_e$ to the true terminal value for these countably many cylinders and terminals and a countable dense family of inputs including zero height. The masses of the measures stay bounded since the solution from unit density has positive minimum on the boundary. Continuity under approximation with a common linear bound therefore extends the identity in the limit to all inputs at once. Noises agreeing on the enlarged cylinder give identical measures for small $e$, so boundary order implies terminal order. For arbitrary cylinders take collars of width one. Raise the upper height by a positive constant so strict base order persists for a short time on the original spatial interval. Approximate the base time from above and the two parallel sides by rational data slightly inside the original edges, staying within the collars. Apply the comparison after restarting there. Approximate each interior point by rational terminals and decrease the added constant to zero.
+
+\step{The initial derivative}
+Let $B$ be standard two-sided Brownian motion independent of the noise. Write $U=e^B$ and $U_h$ for its solution at time $h$. Take finitely many nonzero continuous nonnegative test densities $g_i$ of Gaussian decay and let
+\begin{equation*}
+ M_i(h)=\int g_i U_h,\qquad M_i=M_i(0),\qquad
+ T_i(x)=\int_x^\infty g_i(y)U(y)\dd y\,.
+\end{equation*}
+Take $F$ smooth with bounded derivatives of orders one through three in the log coordinates and $F(aM)=F(M)+c\log a$ for every $a>0$. We claim
+\begin{equation}\label{eq:sheder}
+ \E F(M(h))-\E F(M)=-ch/24+o(h)\,.
+\end{equation}
+Allow random densities independent of $(B,W)$ for which $\sup_x e^{L|x|}g_i(x)$ and $(\int_{-J}^J g_i)^{-1}$ have all finite moments for each $L$ and some common $J$.
+
+For $0\leq r\leq H$ we have $\|U_r(x)\|_k+\|1/U_r(x)\|_k\leq C_{k,H} e^{C_k|x|}$ by the kernel moments and Jensen. The integrals $M_i(r)$ and their reciprocals have all moments uniformly, by Jensen on $[-J,J]$ for the latter. With $P_h$ the heat semigroup,
+\begin{equation*}
+ M_i(h)-M_i=A_i+I_i,\quad A_i=\int g_i(P_hU-U),\quad
+ I_i=\int_0^h\!\!\int (P_{h-r}g_i)(x)U_r(x)\,W(\dd r\dd x)\,.
+\end{equation*}
+In every finite norm, $I_i$ differs from $\int_0^h\int g_i U\dd W$ by $o(\sqrt h)$ by the martingale inequality and dominated convergence. Also $\|A_i\|_k=o(\sqrt h)$. Indeed
+\begin{equation*}
+ A_i=\int p_h(z)\int_0^z\int(g_i(u-r)-g_i(u))\dd U(u)\dd r\dd z\,,
+\end{equation*}
+by integration of $U(x+z)-U(x)$ and cancellation of the odd term. On each half-line read outwards $\dd U=U\dd B+U\dd |x|/2$. Thus $\|\int\varphi\dd U\|_k\leq C_k\|e^{C_k|\cdot|}\varphi\|_{L^2(\dd x)}$ for deterministic $\varphi$, reversing the sign on the negative half. This justifies the interchange by approximation. Use continuity of translations in this weighted norm and dominated convergence with $z=\sqrt h\,w$.
+
+Sum repeated indices and evaluate derivatives at $M$. Conditional on $g$, put $D_i(x)=\E[U(x)F_i\mid g]$. Taylor's formula gives
+\begin{equation}\label{eq:shetay}
+ \E[F(M(h))-F(M)]
+ =\E\int g_i(P_h-I)D_i+
+ \frac h2\E\int F_{ij}g_i g_j U^2+o(h)\,.
+\end{equation}
+Indeed the linear stochastic term has conditional mean zero given $g,B$. The cubic error is bounded by a constant times the expected cube of $\sum_i |M_i(h)-M_i|(M_i^{-1}+M_i(h)^{-1})$, of order $h^{3/2}$.
+
+\step{Gaussian translation}
+Weighting by $U(x)$ translates $B(y)$ by $(|x|+|y|-|x-y|)/2$ and multiplies expectations by $e^{|x|/2}$. Differentiating gives
+\begin{align*}
+ D_i'(x)&=\E[U(x)(F_i/2+F_{ij}T_j(x))\mid g]\,,\\
+ D_i''(x)&=\E[U(x)(F_i/4+2F_{ij}T_j(x)+F_{ijk}T_j(x)T_k(x)-F_{ij}g_j(x)U(x))\mid g]\,.
+\end{align*}
+Indeed in the translated variables the derivatives of $M_j,T_j$ are $T_j-\ind_{\{x<0\}}M_j$ and $\ind_{\{x>0\}}T_j-g_j(x)U(x)$. Terms with $\ind_{\{x<0\}}$ cancel by $F_{ij}M_j=-F_i$ and $F_{ijk}M_k=-2F_{ij}$. The formulas extend continuously through zero. Differentiation on compact intervals follows by the moment bounds since the shift is bounded by $|x|$, its derivative by one and $0\leq T_j\leq M_j$.
+
+Divide \eqref{eq:shetay} by $h/2$. The first term tends to $\E\int g_iD_i''$ by Gaussian integration, since $\|D_i''(x)\|_2\leq Ce^{C|x|}$ by the displayed bounds and $\|g_i(x)\|_2\leq C_L e^{-L|x|}$ for every $L$. The last term of $D_i''$ cancels the second term of \eqref{eq:shetay} after division. Since $g_i U=-T_i'$, symmetry of the derivatives gives the remaining limit
+\begin{equation*}
+ \E\big[\tfrac14 F_iM_i+F_{ij}M_iM_j+\tfrac13 F_{ijk}M_iM_jM_k\big]
+ =c/4-c+2c/3=-c/12\,.
+\end{equation*}
+Here we used the first three derivatives of $F(aM)$ at $a=1$. This proves \eqref{eq:sheder}.
+
+\step{Equilibrium}
+For fixed compactly supported densities $\phi_i$ consider $H(t)=\E F((\int\phi_i U_t)_i)$. For each $t>0$ apply \eqref{eq:sheder} with $g_i(x)=\int Q^*_{0,t}(x,y)\phi_i(y)\dd y$ for an independent copy of the kernel. These densities meet the stated bounds. On every unit interval of starting points the supremum of $R$ over that interval and a fixed compact of terminals has uniformly bounded moments by shear at fixed duration and the local increment estimates. Gaussian decay gives the weighted bounds, and Jensen gives the reciprocal mass moments. By composition and independence the left side of \eqref{eq:sheder} is $H(t+h)-H(t)$. The growth bound after \eqref{eq:sheosc} gives continuity of $H$. Its right derivative is $-c/24$ at every $t\geq0$, hence $H(t)=H(0)-ct/24$.
+
+Approximate point masses by the $\phi_i$, using bounded smooth tests of log differences with bounded derivatives and then the log of one coordinate. Continuity and the moment bounds justify both limits. Thus at each time the repinned log solution has law $B$ and the mean at zero is $-t/24$. Completing the square and shearing give the field identity
+\begin{equation*}
+ K_{0,t}(B+q\,\cdot)(y)\ \overset{\rm law}=\ qy+q^2t/2+K_{0,t}B(y+qt)\,.
+\end{equation*}
+After each deterministic space-time translation, repinning gives the original row law independent of the new future. Composition therefore gives stationarity of joint increments. Spatial increments are Brownian and the unit oscillation moments follow from the growth bound after \eqref{eq:sheosc} since $\sup_x|B(x)|/(1+|x|)$ has all moments by reflection on doubled intervals. Undoing the scaling proves the stated constants.
+
+\step{The kernel}
+We deduce the four-variable conclusion from the same point source argument as for the particle systems. At raw duration one and displacement $z$ from the characteristic, the centered point score satisfies
+\begin{equation*}
+ -Cz^2-C n^{2\delta}\leq
+ \tau\log Q_{r,r+1}(j,j+v+z)-d(v+z)-b(d)
+ \leq -cz^2+C n^{2\delta}\,,
+\end{equation*}
+with probability tending to one, uniformly for starts in each scaled compact and all $z$, where $n=T$ and $0<\delta<1/12$. Indeed apply \eqref{eq:sheosc} translated to each unit box of starts and undo the change of variables. The random coefficients are at most $n^\delta$ on the polynomial number of boxes by the moment bounds. Absorb $C n^\delta(1+|z|)$ into the quadratic and constant terms. From this time on, composition and order hold also for this input and its maxima with regular inputs by the kernel formula and Gaussian decay. The maximum error is at most $\tau\log3$ simultaneously. Thus the criterion after Theorem~\ref{th:source} applies with delay one, since the initial radius there satisfies $R(H_0)^2=o(S_n)$. This proves Theorem~\ref{th:she}.\hfill$\square$

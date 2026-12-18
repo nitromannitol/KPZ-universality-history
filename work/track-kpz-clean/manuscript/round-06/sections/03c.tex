@@ -1,0 +1,42 @@
+\subsection{Power bounds in both directions}
+
+\step{A large loss}
+Write $r=T/h$ and $X=W_T/W_h$. By monotonicity of $A$, \eqref{eq:width} and dilation,
+\begin{equation}\label{eq:linearwidth}
+ c\leq X\leq Cr\max(1,A_T/(rA_h))\leq C(r+\sqrt X),\quad\text{so}\quad X\leq C'r\,.
+\end{equation}
+For $R\geq2,\ T\geq CR^4$, duration $t\in[T/R,T]$ and a prescribed starting interval of length at most $RW_T$,
+\begin{equation}\label{eq:low}
+ \Prob(\text{all paths from this interval score at most }-RA_T)\geq e^{-CR^8}\,.
+\end{equation}
+Indeed by \eqref{eq:path} with probability at least $1/2$ every path leaving a wider moving window of radius $C_1RW_T$ scores at most $-RA_T$, using $O(R)$ starting cells. With probability at least $1/2$ every segment starting in the wider window scores at most $C_2RA_T$. Take $m=\lfloor T/(K R^4)\rfloor$ for a large fixed integer $K$, increasing the threshold on $T/R^4$ so $m$ is large enough. Require the loss $A_m/8$ across the wider window on $\lfloor T/(Rm)\rfloor$ successive intervals of duration $b_m$. These fit in $t$ steps. By \eqref{eq:record} and positive association the joint probability including the first two conditions is at least
+\begin{equation*}
+ \tfrac14\exp\{-CKR^3(1+RW_T/W_m)\}\geq\exp(-C_KR^8)\,,
+\end{equation*}
+by \eqref{eq:linearwidth}. The losses total at least $c K R^3 A_m$ and $A_m/A_T\geq c/(\sqrt K R^2)$. Choose $K$ large to absorb $C_2RA_T$ and prove \eqref{eq:low}.
+
+\step{The lower power}
+Suppose $W_T\leq2W_h$. With probability at least $1/2$ a geodesic from zero with displacement $c_T$ stays within $CW_T$ of the contact line and has every segment scoring at least $-CA_T$. Use Markov on the full negative part and \eqref{eq:path} for the diameter and all prefixes and suffixes. Each of the first $\lfloor T/h\rfloor$ disjoint intervals of $h$ steps must therefore allow a path from a deterministic window of width $C W_h$ scoring at least $-C'A_h$. By \eqref{eq:low} at a sufficiently large fixed radius, this costs at most $(1-p_0)^{\lfloor T/h\rfloor}$ for some $p_0>0$ and all large $h$. Thus $T/h$ is bounded, also for bounded $h$ by $W_T\geq c\sqrt T$. For an integer $B$ above this bound, $W_{Bh}>2W_h$. Iteration with \eqref{eq:linearwidth} on the remainder gives lower power $\log_B2$.
+
+\step{The upper power}
+For $s=A/T$ and all large $T$,
+\begin{equation}\label{eq:tilts}
+ |f'(x)-d|\leq CA/W\qquad\text{whenever }\psi_d(x)\leq2s\,.
+\end{equation}
+These points stay in a compact interior interval and the derivatives approach $d$ uniformly there by compactness. Put $e=(d+f'(x))/2,\ \delta=|e-d|$ and let $z$ be a contact of $e$. If $\delta>0$, then $z$ is between a contact of $d$ and $x$. By the tangent at $z$, then by bounding $\psi_d$ below by zero on the side away from $x$ and by its tangent at $x$ on the other side,
+\begin{equation*}
+ \psi_d(z)+\delta|x-z|\leq2s,\qquad
+ \psi_e(y)\geq\delta|y-z|-6s\,.
+\end{equation*}
+For $V=A_T(e)$, \eqref{eq:width} gives $V^2\leq C(V+6A)/\delta$. If $\delta W/A$ diverges along a sequence, then $V=o(A)$. At $y=c_T(e)/T,\ T\psi_e(y)\leq V$ and changing back to slope $d$ loses at most $T(\psi_d(z)+\delta |y-z|)\leq V+8A$. The negative part at slope $e$ has mean at most $V$. Markov's inequality therefore contradicts \eqref{eq:low} at $R=10$.
+
+When the sublevel rises from $s$ to $2s$ each end moves at least $cW/T$ by \eqref{eq:tilts}. Hence $\ell_d(2s)\geq(1+c_0)\ell_d(s)$ by \eqref{eq:width}. Choose an integer $B'$ large enough that $s_{B'h}\leq s_h/2$ by \eqref{eq:linearwidth}. Iterate the contraction for lengths, comparing with widths only at the two ends, and use \eqref{eq:linearwidth} for the remainder. This gives upper power $1-\log_{B'}(1+c_0)$. Take $\kappa$ half the minimum of $1/4,\log_B2,\log_{B'}(1+c_0)$. Bounded heights change only the constants. In particular $\ell_d(s_T)\to0$, so every contact is unique. This completes the proof of Proposition~\ref{prop:scales}.
+
+The first dyadic choice with $s_T\leq s$ has $T\geq1/s$. Thus $\ell_d(s)\leq Cs^\kappa$ by dilation. The two supports give $\psi_d(v(e))\leq |e-d|\,|v(e)-v(d)|$, hence local H\"older continuity of $v$ and $b'(d)=-v(d)$.
+
+\step{Changing the slope}
+At large height $U$ the interval of radius $2aW_U/U$ about $v=v(d)$ is in $\{\psi_d\leq A_U/U\}$ for small fixed $a>0$ by \eqref{eq:tilts}. If $v'=v\pm aW_U/U$ and $e=f'(v')$, then
+\begin{equation}\label{eq:neighbor}
+ |e-d|\leq C A_U/W_U,\qquad W_U(e)\asymp W_U\,.
+\end{equation}
+Indeed set $s=A_U/U,\ s'=A_U(e)/U$. The two tangent lines agree somewhere between their contacts. On the old sublevel of height $s$ the new deficit is at most $Cs$ by \eqref{eq:width}. Dilation gives $W_U(e)/W_U\geq c\min(1,s'/s)$, while this ratio is comparable to $(s'/s)^2$. For the reverse bound when $W_U(e)\geq W_U$ use the same argument with the slopes interchanged, since the old contact is within $aW_U(e)/U$ of the new one. This proof also holds for a smaller shift.

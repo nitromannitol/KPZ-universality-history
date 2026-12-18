@@ -1,0 +1,38 @@
+\step{The error from a changed profile}
+At each terminal site $y$ the mean $F(Y)=\E[(R_s Y)(y)\mid Y]$ is finite almost surely by equilibrium and \eqref{eq:change}. So are the means for all bounded changes of this input, by order and shifts. Couple the two ordered terminal profiles for fixed inputs. The cost in $G_s$ is bounded by $\Lip(\chi)$ times the sum of $F(Y)-F(\widehat Y)$ over the sites. The shift $c$ has cancelled.
+
+Use triangular functions $\phi_i(x)=(1-|x-ig|/g)_+$ for a finite consecutive list of integers $i$ covering $[-M,M]$, chosen so their sum is one there. The sum is at most one everywhere. Lower $Y$ successively by $10\eta\phi_i$, writing $Y_i$ for the result through index $i$ and starting at $Y$. Set
+\begin{equation}\label{eq:weights}
+ w_i(Y)=\frac{F(Y_{i-1})-F(Y_i)}{10\eta}\geq0,\qquad
+ \sum_i w_i(Y)\leq1\,.
+\end{equation}
+These weights are invariant under constant shifts. Each decreases when the input is raised by a bounded function outside $I_i=[ig-g,ig+g]$. Indeed for such a raise $u\geq0$ apply \eqref{eq:sub} to $Y_{i-1}$ and $Y_i+u$, whose maximum and minimum are $Y_{i-1}+u$ and $Y_i$.
+
+Telescope instead along $Y_i\vee\widehat Y$. This starts at $Y$ and ends at $\widehat Y$ by \eqref{eq:loss}. Each mean decrease is at most $10\eta w_i(Y)$ by \eqref{eq:sub} applied to $Y_{i-1}$ and $Y_i\vee\widehat Y$, since their minimum dominates $Y_i$. It vanishes unless $I_i$ meets the changed set. For the latter indices both ends of $I_i$ are within $42\eta$ of the maximum of $A-Y$, by \eqref{eq:loss} and oscillation. We use here that the modified region is at least $2g$ from the exterior, by the last margin bound. Let $E_i$ be the event that on the two unit intervals immediately outside $I_i$, the increase of $A-Y$ from the adjacent endpoint never exceeds $42\eta$. Thus
+\begin{equation}\label{eq:grid}
+ F(Y)-F(\widehat Y)\leq10\eta\sum_i w_i(Y)\ind_{E_i}\,.
+\end{equation}
+The bound is independent of $c$. Integrate using \eqref{eq:shiftlength}, then discard the good event and success indicators on the right.
+
+Conditional on $A$ and the increments of $Y$ inside $I_i$, read the two independent exterior Brownian motions outwards. The event $E_i$ increases in their increments and $w_i$ decreases. To see this precisely, repin at the left endpoint and sample finite partitions of the two unit intervals. Condition also on the Brownian bridges between partition points and the increments beyond the intervals. Increasing one partition increment raises $Y$ by a bounded nonnegative function outside $I_i$. The opposite monotonicities bound the expectation of the product by the product of expectations for the event tested at partition points. This follows by induction on independent increments from the one-variable covariance identity using two independent copies. The conditional probability of that event depends only on $A$. Average, exhaust dense sets by continuity and use independence of $A$ and $Y$ to get
+\begin{equation*}
+ \E[w_i(Y)\ind_{E_i}]\leq\E w_i(Y)\Prob(E_i)\,.
+\end{equation*}
+With an independent Brownian obstacle the event has probability at most $C\eta^2$, by reflection for a variance-four Brownian motion on each side. By \eqref{eq:localbrownian}, with the window enlarged to radius two by the same proof, and \eqref{eq:weights}, the expected right side of \eqref{eq:grid} is at most $C_\epsilon h^{-o(1)}\eta^{3-2\epsilon}+O(h^\infty)$. Including the length in \eqref{eq:shiftlength} gives
+\begin{equation*}
+ |J_R(s+h)-J_R(s)|\leq C_\epsilon h^{-o(1)}\eta^{4-2\epsilon}+O(h^\infty)=o(h)\,,
+\end{equation*}
+uniformly in $s$, by taking $a(2-\epsilon)>1$. Sum with $h=T/n$. Thus $J_R(T)=J_R(0)$ and the right side is the same for $P,Q$.
+
+\step{Recovering the transition}
+The support of $B$ in $E$ is the subspace pinned at zero. Indeed division by $1+|x|$ identifies $E$ with the separable space of continuous functions vanishing at infinity. Two independent paths in the same small ball of positive measure show by their difference divided by $\sqrt2$ that every ball about zero has positive probability. Translation by a pinned compactly supported piecewise linear function preserves equivalence of measures by the Gaussian increment density. These functions are dense in the pinned subspace.
+
+Consequently the equality at $T$ holds for every deterministic $L\in-|\cdot|+E$. Condition the random input on shrinking balls about the pinned target and restore its constant. The lower limit $\sup(L-B)$ of the shift integral is continuous under these approximations, since the linear penalty confines the supremum to a common random compact. Use the uniform bound for the integral. For finitely many $x_i$ and prices $l_i$, take
+\begin{equation*}
+ L_n(x)=\max\{-n-|x|,d-n|x|,\max_i(l_i-n|x-x_i|)\}\,.
+\end{equation*}
+Let $n\to\infty$. The supremum decreases to $\max(d,\max_i(l_i-B(x_i)))$ by compactness and divergence of the penalties off the given sites. Taking the negative right derivative in $d$ at zero now gives equality for $R=P,Q$ of
+\begin{equation*}
+ \E\big[\ind_{\{B(x_i)\geq l_i\ \text{for all }i\}}\chi(R_T B)\big]\,.
+\end{equation*}
+The difference quotients are bounded by $\|\chi\|_\infty$. This determines the joint law of $B,R_T B$. Condition on shrinking balls for $B$ and use continuity in law and constant shifts. This proves \eqref{eq:main} after restoring the translation and mean.\hfill$\square$

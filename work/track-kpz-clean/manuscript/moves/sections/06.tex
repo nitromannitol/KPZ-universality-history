@@ -1,0 +1,62 @@
+\section{From a displacement to Gaussian increments}\label{sec:normal}
+
+We give the finite calculation that turns \eqref{eq:heat} into a statement about a row. For a stationary field $U$ of integrable free values let
+\begin{equation*}
+ F(l)=\E\max(M_A,M_B+l),\qquad F^+(l)=\E\max(M_A,M_B^++l)\,.
+\end{equation*}
+For a function on the line let $P_v$ denote convolution with the centered normal of variance $v$, with $P_0$ the identity. Moving the group $B$ should act on the price like $P_{2w}$. This follows from the fact that the second derivative of $F$ is the law of $\Delta$.
+
+\begin{lemma}\label{lem:one}
+If \eqref{eq:heat} holds with $w\geq0$, then for every $\sigma>0$,
+\begin{equation}\label{eq:smooth}
+ \|P_{\sigma^2}F^+-P_{\sigma^2+2w}F\|_\infty
+ \leq C\left(\frac{e_0}{\sigma}+\frac{h_1}{\sigma^2}+
+                    \frac{w^2}{\sigma^3}\right)\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $F(l)=\E M_A+\E(l-\Delta)_+$. For $v>0$ let $\gamma_v$ be the normal density. Differentiation under the Gaussian integral followed by two integrations by parts gives
+\begin{equation*}
+ \frac{\partial}{\partial v}P_v F(l)=\tfrac12\E\gamma_v(l-\Delta)\,.
+\end{equation*}
+Apply \eqref{eq:heat} to the translate of $\gamma_{\sigma^2}$. Its supremum and Lipschitz constant are bounded respectively by $C/\sigma$ and $C/\sigma^2$. Integration of the derivative from $\sigma^2$ to $\sigma^2+2w$ costs at most $Cw^2/\sigma^3$ beyond the first term since $\|\partial_v\gamma_v\|_\infty\leq Cv^{-3/2}$.
+\end{proof}
+
+Take $d\geq2$ stations $x_1<\cdots<x_d$ and prices $p_1,\ldots,p_d$. Let $q$ be a positive multiple of the station spacing. For a gap $r_j=x_{j+1}-x_j$ put
+\begin{equation*}
+ k_j=\max(0,\lfloor(r_j-q)/\rho\rfloor),\qquad
+ b_*=\sup_{0<r<q+\rho}\E|U(r)-U(0)|\,,
+\end{equation*}
+with the supremum over stations. Write $B$ for standard Brownian motion on the positive half line started at zero.
+
+\begin{theorem}\label{th:row}
+Assume \eqref{eq:heat} with the same $w\geq0,e_0,h_1$ for all prices, for a single left station and the remaining right stations of each suffix of the list, with the first gap of that suffix reduced by $j'\rho$ for $1\leq j'\leq k_j$ at gap $j$. Then for all $\sigma>0$,
+\begin{align}
+ &\left|\E\max_{j\leq d}\{p_j+U(x_j)\}-\E U(0)
+       -\E\max_{j\leq d}\{p_j+\sqrt{2w/\rho}\,B(x_j-x_1)\}\right|\nonumber\\
+ &\quad\leq C d(\sigma+b_*)+C\sqrt{d w(q+\rho)/\rho}\nonumber\\
+ &\qquad +C\sum_{j<d}\sum_{a'=0}^{k_j-1}
+ \left(\frac{e_0}{s_{a'}}+\frac{h_1}{s_{a'}^2}+\frac{w^2}{s_{a'}^3}\right),
+ \qquad s_{a'}=\sqrt{\sigma^2+2wa'}\,.\label{eq:row}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+At the first gap smooth the price of the whole suffix by a normal of standard deviation $\sigma$. The maximum is one-Lipschitz in this price, so this costs at most $\sigma$. Shorten the gap successively by $\rho$ and add $2w$ to the price variance at each step. Lemma~\ref{lem:one} bounds the total cost by the first inner sum times $C$. Remove the initial smoothing at the same cost as before. The gap is now positive and less than $q+\rho$. Moving the first station to the second changes the expected maximum by at most $b_*$. Replace the two prices there by their maximum, retaining the normal addition of variance $2wk_1$ on all prices from the second onward before taking that maximum. Translate the stations back by stationarity. Condition on the new prices and repeat for each gap with fresh normals.
+
+At the last station the expected free value contributes $\E U(0)$. The remaining expression is the expected maximum of the original prices plus partial sums of the independent normals. To replace $2wk_j$ by $2wr_j/\rho$ add independent normals of variance at most $2w(q+\rho)/\rho$ at each gap. The largest absolute partial sum of these additions has expectation at most twice the standard deviation of their total by the martingale maximal inequality. This gives the stated bound.
+\end{proof}
+
+\step{Recovering the law}
+Consider a sequence of such comparisons with fixed $d$, and divide heights and prices by a common positive scale at each stage. Suppose the right side of \eqref{eq:row} divided by that scale tends to zero and the Gaussian increments converge to a vector of positive finite variances. Multiply each price by the scale before applying \eqref{eq:row}. The centered expected maxima then converge as functions of the rescaled prices. The right derivative in the first price is the probability that every difference from the first height lies below or at its corresponding price difference. Two difference quotients bound this derivative, and the limiting Gaussian vector has no ties at fixed prices. Sending the quotient lengths to zero proves convergence of all joint distribution functions of the increments. No independence between the row and its value at the first station was required.
+
+\step{Uniformity over prices}
+For a finite family of configurations it is enough to control relative prices within each group on a large bounded range. Indeed let the maximum absolute centered free value over all stations used in both configurations be $V$, centering by a common deterministic number. Raise each price smaller than its group maximum less $R$ to that threshold. For either group maximum the change is at most $(2V-R)_+$. The same bound holds for the total maximum, also with a random price added to one group. Thus one may apply \eqref{eq:smooth} at each step to truncated prices with additional cost $2\E(2V-R)_+$. Constants subtracted from the two groups separately only translate the argument $l$ and the value of $F$.
+
+\subsection{What remains for a limit theorem}
+The finite bounds are proved for the stated hypotheses. In a growth model the matrices and $\rho$ vary with the time horizon. For a Brownian row the principal estimates still needed here are
+\begin{equation*}
+ \frac{2G^2\E\widetilde T}{\rho}\longrightarrow D\in(0,\infty),\qquad
+ \frac{\text{right side of \eqref{eq:row}}}{\text{height scale}}\longrightarrow0\,.
+\end{equation*}
+In particular one needs control of the conditional laws in \eqref{eq:common}--\eqref{eq:early} at enough scales, with the same reference law for different starting prices. Proving the change of displacement formula for one interval does not settle these estimates. Passage from a free row to the full field also requires control of the shape and of paths outside the spatial windows.

@@ -1,0 +1,68 @@
+\section{Comparison at one obstacle}\label{sec:compare}
+
+Fix $0<T\leq1$. Let $L$ have a bounded density relative to the law of $B(x)-|x|$ plus a deterministic constant. Let $\chi$ be a smooth compactly supported function of the heights at finitely many specified terminal sites, at least one. Distinct transition steps and initial functions are sampled independently unless a dependence is specified. For $R=P,Q$ write $G_s(f)=\E\chi(R_s f)$ and
+\begin{equation*}
+ J_R(s)=\E\int_\R \ind_{\{Q_{T-s}L\leq B+c\}}G_s(B+c)\dd c,\qquad 0\leq s\leq T\,.
+\end{equation*}
+Here the reference formula also acts on $L$, which has linear decay. The absolute integral is bounded uniformly by the length of the support projection to one coordinate times $\|\chi\|_\infty$, since constants commute with the transition. For $0<h\leq T-s$ put $A=Q_{T-s-h}L$. With the independent pair from \eqref{eq:twopairs} we have
+\begin{equation}\label{eq:move}
+ J_R(s+h)-J_R(s)=(\E_+-\E_-)\int_\R \ind_{\{A\leq X+c\}}G_s(Y+c)\dd c\,.
+\end{equation}
+For the first term use the Markov property. For the second use $Q_h A\leq B+c$ exactly when $A\leq -Q_h^\top(-B)+c$. Only the reference transition is transposed.
+
+\step{The input outside a large interval}
+Let $B'$ agree with $B$ on $[-M,M]$ and have fresh Brownian increments outside. Uniformly in $d\in\R$ and $s\leq1$ we claim
+\begin{equation}\label{eq:outside}
+ \E|G_s(B+d)-G_s(B'+d)|^2=O(M^{-\infty})\,.
+\end{equation}
+Indeed condition on the inner path and finitely many increments along partitions of $[M,N]$ and $[-N,-M]$, both read outwards. For a single increment $u$, increasing its value to $v$ raises the conditional Brownian path by a linear ramp followed by the constant $v-u$, by keeping all bridges and remaining increments fixed. Write $H$ for the conditional expectation of $G_s(B+d)$, and $F_j$ for the conditional mean of $(R_sB)(y_j)$ at each tested site. By order and shifts
+\begin{equation*}
+ |H(v)-H(u)|\leq \Lip(\chi)\sum_j(F_j(v)-F_j(u)),
+ \qquad 0\leq F_j(v)-F_j(u)\leq v-u\,.
+\end{equation*}
+Hence changing one increment $u$ to an independent copy $v$ costs in mean square at most $C\sum_j\E[(v-u)(F_j(v)-F_j(u))]$ with the other arguments fixed. After averaging this is $2C\sum_j\Cov(u,(R_sB)(y_j))$. The variance conditional on the inner path is bounded in expectation by the sum of the costs, by revealing the independent increments in order and applying Jensen to each martingale difference. The covariances telescope on each side. For instance
+\begin{equation*}
+ 2\Cov(B(N)-B(M),(R_s B)(y))=
+ 2(N-M)-q_s(y-N)+q_s(y-M)=O(M^{-\infty})\,,
+\end{equation*}
+by \eqref{eq:two} and \eqref{eq:variance} for the corresponding transition. Exhaust the exterior by refining partitions with $N\to\infty$. The conditional expectations converge in $L^2$, which gives \eqref{eq:outside} by conditional independence of the two exteriors.
+
+\step{Bounds on the obstacle}
+Put $\Lambda=\log(1/h)$ and $\eta=\sqrt g\,\Lambda^2$. On each $[x-1,x+1]$ consider an event of the increments of $A$ and independent auxiliary variables. Write $p$ for its probability with the increments of $A$ replaced by Brownian increments. For every $\epsilon>0$ its probability is at most
+\begin{equation}\label{eq:localbrownian}
+ h^{-o(1)}p^{1-\epsilon}+O(h^\infty)\,,
+\end{equation}
+uniformly in $x,s$. Indeed bound the initial density by its supremum and confine the maximizing starts to $[x-D,x+D]$ with $D=\Lambda^{2/3}$. By \eqref{eq:tail} the failure probability is $O(h^\infty)$ for drift $-|x|$ and for zero drift, since $D^3=\Lambda^2$ and the bound after scaling absorbs the covering factor uniformly in duration. At duration zero the restriction costs nothing. Subtract the input value at the center. The Gaussian increment density for the piecewise linear trend, splitting at its corner, has $1/\epsilon$ norm at most $\exp(C_\epsilon D)$. Apply H\"older, remove the restriction and use Brownian invariance.
+
+Choose $M=2g\lceil h^{-1}/(2g)\rceil$. Use the variable $z=Y(-M)+c$. Restrict to $|z|\leq M/32$ at cost $O(h^\infty)$ in \eqref{eq:move}. Indeed $R_sY$ has the law of $R_{s+h}B$ in the plus case and $R_s B$ in the minus case. Its value at a fixed terminal site has uniformly bounded moments of every order. Also $\|Y(-M)\|_p=O_p(\sqrt M)$ by Brownian increments and \eqref{eq:change}. Commute the shift with the random transition before integrating and use compact support at that site.
+
+In $G_s$ alone replace $Y$ by $\bar Y$ with fresh Brownian increments outside $[-M,M]$. This costs $O(h^\infty)$. Indeed in \eqref{eq:outside} use the Brownian path $Y-Y(0)$ and change variables again to $d=Y(0)+c$. On the truncated range $|d|\leq M$ except with probability $O(h^\infty)$ by Brownian increments. Integrate the uniform bound in $d$ by Cauchy--Schwarz after dropping the indicator. The modification leaves the level at $-M$ unchanged.
+
+Except on an event of probability $O(h^\infty)$, uniformly over these shifts, the following statements hold.
+\begin{enumerate}
+\item Within $[-M,M],\ |X-Y|\leq\eta$. Each of $X,Y,A$ oscillates by at most $\eta$ on every interval of length $10g$ there.
+\item For $|x|\geq M/2$ both $X(x)+c$ and $Y(x)+c$ exceed $A(x)$ by at least $M/8$.
+\end{enumerate}
+For the first claim apply Brownian reflection, \eqref{eq:localbrownian} and a union bound over a grid of spacing $g$. For the difference at grid points use \eqref{eq:change} and $h^{\gamma/2}=o(\sqrt g)$ by a positive power, then use the oscillation bounds with smaller constants. For the second use $|Y(-M)|\leq M/32$ and bound $|X(x)|,|Y(x)|,|A(x)+|x||$ by $|x|/8$ there. The latter bounds follow by summing over exterior unit intervals, using Brownian reflection, the height moments and the supremum moment estimate following \eqref{eq:tail}. The latter is uniform on unit intervals after scaling, since for moment order $p\geq2$ and $0<u\leq U$ the factor $u^{p/3}(1+u^{-2/3})$ is bounded.
+
+\step{What to observe}
+Fix $z$ and the independent obstacle. Observe $Y$ from $-M$ on the first cell of length $2g$, using the record of Section~\ref{sec:record} and adding $z$. Use a mesh of spacing at most $h^{20}$ by dividing each cell into $\lceil 2g/h^{20}\rceil$ equal pieces, and interpolate. With probability $1-O(h^\infty)$ the recorded values at every observed point agree with the true shifted values to within $\delta=h^8$. Indeed bound all individual errors by $h^{18}$, add at most three errors per cell to the cumulative level and use Brownian reflection between mesh points. There are fewer than $h^{-2}$ cells for small $h$.
+
+At the right endpoint of a $Y$ cell switch to $X$ when the recorded margin above $A$ is at most $10\eta$. At the right endpoint of an $X$ cell switch to $Y$ when that margin is at least $16\eta$. Otherwise continue. Skip one cell at each switch. Require an ending in $Y$ at $M$ and test that the record stays above $A$ throughout each observed $X$ cell. On failure return zero. All choices use only the record.
+
+On the good event the first switch out of a $Y$ run has true $Y$ margin in $[8\eta-\delta,10\eta+\delta]$. The switch back has $X$ margin in $[16\eta-\delta,18\eta+\delta]$. Indeed the margin of either profile oscillates by at most $2\eta$ over two cells and changing profiles costs at most $\eta$. The first cell after a switch cannot request a switch. The unobserved $X$ margins are positive, and the exterior bound guarantees the ending. Thus the recorded test agrees with $A\leq X+c$ except possibly when $|c-\sup(A-X)|\leq\delta$, a range of length $2\delta$ for fixed true paths.
+
+On success take the recorded $X$ values lowered by $5\eta$ on $X$ cells. Lower recorded $Y$ by $5\eta$ at endpoints adjoining a skipped cell, tapering the lowering linearly to zero in the adjacent $Y$ cell. Interpolate across skipped cells. Continue from both exterior endpoints with fresh Brownian increments independent of the record. Evaluate $G_s$ on this input, averaging over the new increments. The two expected recorded answers integrated over $|z|\leq M/32$ differ by $O(h^\infty)$ by Section~\ref{sec:record}. The bad events cost the same by boundedness.
+
+For the error estimate use the actual switches, but fill the profile by this prescription with true shifted observations and the same fresh increments as $\bar Y$. Denote it by $\widehat Y+c$. This changes the reconstructed input by at most $\delta$ uniformly including the two exterior continuations. The cost in $G_s$ is at most $C\delta$ by comparing both inputs to their minimum, using order and constant shifts, as in the proof of \eqref{eq:outside}. All these inputs differ by bounded amounts from $\bar Y+c$ on the good event. After integration the total error so far is $O(M\delta)+O(h^\infty)=o(h)$.
+
+For a correct success,
+\begin{equation}\label{eq:loss}
+ 0\leq\bar Y-\widehat Y\leq10\eta\,\ind_{E_\eta},\qquad
+ E_\eta=\{x:A(x)-Y(x)\geq\sup(A-Y)-40\eta\}\,.
+\end{equation}
+Indeed the interpolated endpoints lie between $4\eta$ and $6\eta$ below the true values and the oscillation there is at most $\eta$. The changes are confined to $|x|\leq M/2+10g$ and the $Y$ margin at every change is at most $24\eta$ by the switching bounds. All $Y$ margins are at least $-\eta$. A change also requires
+\begin{equation}\label{eq:shiftlength}
+ \sup(A-Y)-\eta\leq c\leq\sup(A-Y)+11\eta\,,
+\end{equation}
+by the first switch. Thus for fixed paths the shifts which cost anything have length at most $12\eta$.

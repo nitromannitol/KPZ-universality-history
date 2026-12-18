@@ -1,0 +1,98 @@
+\section{The choice at the terminals}\label{sec:suffix}
+
+Continue from $s_1$ to the top. We arrange that the comparison at both terminals depends on the same sum of independent differences. We use only intervals of a fixed length in the original height units. This permits atoms.
+
+\begin{lemma}\label{lem:suffix}
+On admissible exteriors and the event $\mathcal E$, fix the visible initial portion outside $H^-$. Some of the remaining intervals can be sampled with requirements of joint probability bounded below, determining numbers $c_1,c_2$ with $|c_j|\leq7B$ and $c_2-c_1\geq g$. On further requirements a scalar $X_*$ from the other intervals has law, restricted without normalization, giving mass at least $c/A$ to every interval of length $4R_0/A$ in $[-10B,10B]$. For each option and filling the terminals take opposite sides exactly when
+\begin{equation}\label{eq:choice}
+ c_1-m^*<X_*\leq c_2-m^*\,.
+\end{equation}
+All three quantities $c_1,c_2,X_*$ use only visible data. On this interval the terminal paths follow the reference paths in the indicated order. Off it neither a meeting in the cell nor a success at a source there is possible.
+\end{lemma}
+
+\begin{proof}
+Put $K_0'=100B$. Take $m$ large enough for \eqref{eq:sums} on windows of radius two in local units. Write $N=N_1$ for a sufficiently large fixed multiple of $m$. Put $2N+2$ paired high intervals in the remaining time with $2N+1$ intervening connections of lengths $H\asymp T/N$ differing by at most one. Use $A_0=A_{H_{\min}}$ for the shortest connection. Move the two centers linearly from $\pm z_0$ to $\pm(L_*+1)$ in these steps. On a connection take tubes of fixed radius $r_0<\min(z_0/8,1/32)$ about the preceding centers. The windows on the cuts retain radius $2\alpha_0$. Figure~\ref{fig:scalar} shows the order of the intervals.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.77cm,font=\footnotesize]
+\foreach \s in {-1,1}{
+\foreach \j in {0,...,4}{
+  \pgfmathsetmacro{\xx}{2*\j}
+  \pgfmathsetmacro{\yy}{\s*(.44+.19*\j)}
+  \draw[sea,thick] (\xx+.34,\yy)--++(1.66,\s*.19);}
+\foreach \j in {0,...,5}{
+ \pgfmathsetmacro{\xx}{2*\j}
+ \pgfmathsetmacro{\yy}{\s*(.44+.19*\j)}
+ \fill[clay!78] (\xx,\yy-.21) rectangle ++(.34,.42);
+}}
+\foreach \j/\lab in {0/additive,1/free,2/additive,3/free,4/additive}
+ {\node at (1.17+2*\j,0){\lab};}
+\node[above] at (.15,.86){$s_1$};
+\node[above] at (10.18,1.65){top};
+\end{tikzpicture}
+\caption{Time runs to the right. For $N=2$ the six pairs of short high intervals are joined by three additive connections and two connections sampled last.}\label{fig:scalar}
+\end{figure}
+
+On the high intervals use Lemma~\ref{lem:tubes} with mismatch at most $1/(2N+2)$, penalty two, coefficient $N^{-3}$ and gain $F_0\geq10^5 NK_0'$. Take their total duration less than one quarter of the remaining time. On every connection impose the following.
+\begin{enumerate}
+\item Every segment satisfies $e\leq1-|\Delta X|+N^{-3}|X_{\rm start}|$. Every opposite crossing or excursion outside the indicated tube between same-side windows has score below $-100K_0'$.
+\item On the same-side windows full and tube kernels agree. Each such matrix has oscillation at most $N^{-3}$ in units $A$. On odd connections the matrices are also additive.
+\end{enumerate}
+
+\step{Connection probabilities}
+By \eqref{eq:powers} the center shift per connection is $O(1/N)=o(W_H/W)$ and $A_H/A\geq c N^{-1/2}$. Choose $N$ large and then $\alpha_0$ small so the two windows on each side are in a bounded window at scale $H$ and within half the radius of their tube. For fixed $N$ every such pair communicates inside the tube for large $T$, by rounding the straight segment in station coordinates whose slope is strictly interior. By \eqref{eq:penalty} the required segment and excursion bounds fail with probability at most $N^{-40}$ for large $N$. Indeed the positive coefficient is at most $C N^{-\theta}(1+\log N)^C$ times $\log(2+|X_{\rm start}|)$ after a logarithmic tail cutoff. Use $\log(2+x)\leq C\log N+N^{-3}x$ for $x\geq0$. The diameter penalty grows at least as $cN^\theta$ and each indicated excursion has diameter at least $r_0/2$ with bounded starting position.
+
+For each connection also extend the two tubes by independent fresh weights to two full arrays, one per side, and require the same-side kernels there to equal the tube kernels. The two extensions are independent even given the exterior. The confinement and oscillation requirements for the original and extended arrays follow from \eqref{eq:path}, \eqref{eq:pair} and \eqref{eq:spatial}, since $r_0 W/W_H\geq cr_0 N^\kappa$ and $4\alpha_0 W/W_H$ can be made arbitrarily small after fixing $N$. The additivity error on either odd rectangle is at most $C(4\alpha_0 W+2)/W_H$ by \eqref{eq:additive}. Thus the tests together fail with probability at most $C N^{-40}$ for each connection. Require their conditional failure given the exterior to be at most $N^{-16}$, at total exterior cost $O(N^{-23})$. We can make this cost arbitrarily small. No independence between tests on the same connection is used.
+
+\step{The odd connections}
+Use raw centered scores in the next estimates. On each odd connection choose entries $a_{j,L},a_{j,R}$ at the nearest sites to the nominal centers on each side. Require
+\begin{equation*}
+ |a_{j,\iota}|\leq C_0 A_0,\qquad |a_{j,L}-a_{j,R}|\leq A_0/(100m)\,.
+\end{equation*}
+Here $C_0$ is large depending on $m$, fixed before $N$. This costs a bounded factor in probability. Indeed the two extended entries are independent and their laws can be coupled with mean absolute error $o(A_0)$ as $N$ increases and then $T$ is sufficiently large. Translate to a common start. The endpoints differ by $O(W/N+1)=o(W_H)$, so apply \eqref{eq:spatial}, using the moment bounds on the kernels. Take two independent copies of the first entry. Partition $[-C_0 A_0/2,C_0 A_0/2]$ of probability at least half into a bounded number of intervals of length at most $A_0/(300m)$. By Cauchy--Schwarz the probability of the same interval is bounded below. Couple the second copy to the opposite entry and subtract the error by Markov and the test failures. Fix all high intervals and odd connections on their requirements. Their joint probability is bounded below at fixed $N$ by independence of the counted layers.
+
+\step{The remaining random difference}
+Subtract the chosen odd entries from their respective matrices. With all even matrices replaced by zeros let $D_{\iota,Y}$ be the route score on side $\iota=L,R$ in units $A$, including $r_p$ and the top price $R_Y$, excluding $U^*,V^*$. Each differs from its side's sum of free maxima by at most $2B+B_0+(N+1)N^{-3}$. Put $c_j=D_{R,F_j}-D_{L,F_j}$. Thus $|c_j|\leq7B$. Use the maximizing route for $F_2$ on the left as a trial for $F_1$, and the reverse trial on the right. This bounds $c_2-c_1$ below by the minimum of $R_{F_1}-R_{F_2}$ on the left outlet minus its maximum on the right. These price differences equal $\Delta/A$ plus the same constant. The outlets are beyond $l_-,l_+$ on opposite sides, so monotonicity gives $c_2-c_1\geq g$. The pins cancel in each $c_j$.
+
+An odd additive matrix $a(i)+b(j)$ separates the optimizations on its two sides. Indeed the maximum of $u(i)+a(i)+b(j)+v(j)$ is the sum of the two separate maxima over the available rectangle. Thus each even connection has fixed price lists determined by adjacent high intervals and halves of odd matrices, independent of the terminal and entrance prices. The lists are nonempty by the free maxima. Write $Y_{j,\iota}$ for its raw priced maximum less the sum of the maximal prices on the two lists, computed in the independent full extension. On the tests it agrees with the tube value. The left offer minus the right one at $F_j$ in units $A$ is exactly $m^*+X_*-c_j$, where
+\begin{equation*}
+ A X_*=\sum_{j=1}^{N+1}(a_{j,L}-a_{j,R})+\sum_{j=1}^{N}(Y_{j,L}-Y_{j,R})\,.
+\end{equation*}
+
+Before the tests on the even connections the two means in each even difference differ by $o(A_0)$ uniformly in the lists. Each variable lies between the smallest and largest entries on its rectangle, so the same translation and oscillation argument applies. Take $C_0$ large enough that requiring $|Y_{j,\iota}|\leq C_0 A_0$ costs arbitrarily small probability by \eqref{eq:path} and \eqref{eq:pair}. Use this and all the tests above as the individual requirements allowed in \eqref{eq:sums}. Distinct even connections have independent variables and tests given the first draws.
+
+\step{Prescribing the sum}
+Order the terms by time. Make $q=N/m$ successive groups, each containing $m$ even differences and the $m$ preceding odd differences, with the final odd difference in the last group as well. Before the even tests each group has mean of modulus below $A_0/4$. For $|u|\leq10BA$ we have $|u|/q\leq A_0/4$, since $A/A_0\leq C\sqrt N$. After each group $j<q$ aim for a cumulative sum within $A_0/4$ of $ju/q$. The conditional probability, including the group tests, is bounded below by packing disjoint intervals of radius $R_0$ in this range and applying \eqref{eq:sums}. On the final group aim within $R_0$ of $u$ at cost at least $c_m/A_0$. All required centers for a group lie within $3A_0$ of its mean. Every partial sum through individual connections then has modulus at most $11BA$, since $C_0(m+1)A_0=o(A)$ as $N$ increases.
+
+Use only this last bound and the individual tests as restrictions, independently of the target. For each stated interval take $u$ to be its midpoint in raw units. This proves the claimed lower bound with a single restriction. Projecting out the independent extensions gives a submeasure of the actual law, the same for every hidden choice.
+
+\step{Only the two prescribed routes remain}
+On the requirements each same-side entry has modulus at most $C_0A_0/A+N^{-3}<1$ in normalized units. Let $Q$ be the sum of the left free maxima after $s_1$. The trial on the left scores at least $P_\Sigma^*+Q-B-B_0-2N-3>1$ in the normalization of \eqref{eq:excursion}. Every optimizer meets the box. In \eqref{eq:excursion} use \eqref{eq:prefix} and the connection tests, bounding a used high interval by $f+2\alpha_0-|\Delta X|$ and every other high piece by $1-|\Delta X|+N^{-3}|X_{\rm start}|$. Bound starting moduli by $D+1$ plus the absolute initial displacement and earlier absolute displacements. For $(4N+3)N^{-3}\leq\min(b/4,1/(D+1))$ the negative terms absorb the displacements. The upper bound is
+\begin{equation*}
+ P_\Sigma^*+\sum_{\text{used after }s_1} f+B+2B_0+4N+4\,.
+\end{equation*}
+Missing one high interval costs at least $F_0-1$ relative to $Q$. Thus all are used, starting at $s_1$.
+
+Compare a path making $j\geq1$ switches or excursions with the trial on the left. On regular connections replace each entry by its chosen odd entry or even priced contribution, at total cost at most $(2N+1)N^{-3}$ per path. On each run on the right it gains at most $22B$ by the partial sum bound. It gains at most one from the high intervals, $6B+2B_0$ at the ends and loses at least $(100K_0'-1)j$ at the exceptional connections. There are at most $j+1$ runs, so it cannot win. On either route the actual optimum is the one computed above. A tie between routes selects the right outlet by the rightmost rule. This proves \eqref{eq:choice} for every filling with endpoints in $[-9B,9B]$.
+\end{proof}
+
+\subsection{Integrating out the hidden weights}
+
+An admissible observation satisfies the old witness test of Section~\ref{sec:prices}, the exterior tests of Lemmas~\ref{lem:walls}, \ref{lem:tubes} and~\ref{lem:suffix}, and the exterior tests on the connecting intervals in Section~\ref{sec:prefix}. For the ordinary upper estimate also use Section~\ref{sec:ordinaryupper}. The finite lists in Lemma~\ref{lem:frequency} can have arbitrarily small failure fraction, by increasing fixed constants, then the integer $N_1$ in Lemma~\ref{lem:suffix} and finally decreasing $\alpha_0$ and $\tau/T$. For the high intervals testing conditional failure uses layers of the whole interval, separated from the candidate by at least $\delta T/2$. Choose the allowed exterior error $\chi$ after fixing the list size. The frequency constants of the earlier-level test are chosen before $D$ since its multiplicity is bounded independently of $D$. Thus the fractions and exceptional probabilities in Section~\ref{sec:observations} hold, allocating the loss among finitely many tests and discarding the bounded number of end levels.
+
+Suppose $g\geq P^{-\delta_*}$. In the restricted scalar law of Lemma~\ref{lem:suffix} take consecutive complete half-open intervals of length $h=4R_0/A$ in $[-10B,10B]$ starting at the left end. On each multiply the measure by a constant in $[0,1]$ to give it mass $c_0h$, with a common $c_0>0$, and delete the last incomplete interval. Write $\mu_*$ for this submeasure. For every interval \eqref{eq:choice} of length $s=c_2-c_1\geq g$, the mass differs from $c_0s$ by at most $2c_0h$ by counting complete and boundary intervals. The relative error is at most $\epsilon_P=C P^{-\delta_*}$ since $A\geq cP^{4\delta_*}$. This restriction uses only visible variables and works for every filling. For one exterior the ordinary reference meeting in \eqref{eq:commonprob} now gives $a\geq cg$. For two exteriors fix a descendant $c'$ at lag $l$, its visible initial part on $\mathcal E$ and the first draws in Lemma~\ref{lem:suffix} on their requirements. For this descendant the visible initial part includes every initial site outside its hidden box $B_{c'}\subset H^-$. In particular $\mathcal E$ is already determined. Write $\E_\xi$ for integration over the entire product draw in $B_{c'}$, including every stored pair there. Let $M'$ indicate an ordinary reference meeting in $c'$ and $S_O$ a reference success at $O$. For option $*$ write $I_*(x)$ for the indicator of \eqref{eq:choice} at $X_*=x$ and use $o$ for the ordinary option. On the remaining requirements the refined difference in \eqref{eq:rawcommon} is
+\begin{equation*}
+ D(x)=\E_\xi\left[\sum_{O\in c'} \sigma^2 S_O I_O(x)-d_0 M'I_o(x)\right]\,.
+\end{equation*}
+Write $b_0,a_0'$ for the hidden integrals of $\sum_{O\in c'}\sigma^2 S_O$ and $M'$. Moving the absolute value outside the scalar integral gives
+\begin{align*}
+ \int |D(x)|\dd\mu_*(x)
+ &\geq c_0s\big(|b_0-d_0a_0'|-\epsilon_P(b_0+d_0a_0')\big)_+\\
+ &\geq c_0g\big((1-\epsilon_P)|b_0-d_0a_0'|-2\epsilon_Pd_0a_0'\big)_+\,.
+\end{align*}
+Integrate over the first draws, of probability bounded below uniformly, then over the visible initial portion and sum over descendants. Use the triangle inequality after dropping the last positive part. No restriction was imposed on the hidden filling. Each term therefore recombines under the product law $\Pi$ in \eqref{eq:commonprob}, each meeting and source counted once. We obtain
+\begin{equation*}
+ \int |b'-d_0a'|\dd M\geq c'g\big((1-\epsilon_P)|B_*-d_0A_*|-2\epsilon_P d_0 A_*\big)\,,
+\end{equation*}
+with $B_*=\int_{\mathcal E}\sum_{O\in c}\sigma^2\ind_{\{\text{reference success at }O\}}\dd\Pi$. Both $A_*,B_*$ are common to the two exteriors since their translated cells, initial event, product law and reference tests agree. Taking $q_*=B_*/A_*$ proves \eqref{eq:rawcommon}. In particular the error is controlled by the ordinary mass alone.

@@ -1,0 +1,44 @@
+\section{The limiting stationary heights}\label{sec:drifts}
+
+We next prove that each limiting height has Brownian increments on each row. We first show why the row used in \eqref{eq:calibrate} is independent of subsequent kernels. This matters for first passage, where a path to a cut may have used edges beyond it.
+
+Write $h_\ell=h^-_\ell$, with $U_\ell$ its centered part. By \eqref{eq:time}, \eqref{eq:spatial} and stationarity, at all $t>0$ we have
+\begin{align}
+ \|[U_\ell]_{(0,0)}^{(0,t)}\|_\sigma
+ &\leq C t^{1/3}\sqrt{1+|\ell|t^{1/3}},\notag\\
+ \|\osc_{[x,x+R]\times\{t\}} U_\ell\|_\rho&\leq C\sqrt R\qquad(R>0)\,.\label{eq:limitmom}
+\end{align}
+In particular these centered heights are sublinear in space almost surely on each fixed row, by summation on dyadic intervals.
+
+\step{Starting points far in the past}
+For finitely many terminals $y$ at time zero, every maximizing start $z$ in \eqref{eq:calibrate} from time $-T$ satisfies
+\begin{equation}\label{eq:past}
+ z=\ell T/2+o_{\Prob}(T)\,,
+\end{equation}
+as $T\to\infty$. In fact the errors from each fixed centered height in the comparison between $(z,-T)$ and $(y,0)$ are $o_{\Prob}(T+|z|)$ uniformly over $z$. Use \eqref{eq:limitmom} at zero and on dyadic spatial intervals starting at length $T$. Compare the calibrated value to $h_{\ell\pm a}$ in \eqref{eq:test} for fixed $a>0$ with $e=0$. First take $a=1$ to see that $|z|=O_{\Prob}(T)$. Then let $a$ decrease to zero.
+
+For fixed $a>0$ the two sets of starts at indices $\ell-a,\ell+a$ therefore bracket those at $\ell$, and the deterministic position $\ell T/2$, with probability tending to one. By \eqref{eq:order}, the spatial increments between each ordered pair of terminals of both
+\begin{equation*}
+ h_\ell(\cdot,0),\qquad K(\ell T/2,-T;\cdot,0)\,,
+\end{equation*}
+are bracketed by the corresponding increments at $\ell-a,\ell+a$. Indeed test the left-starting solution at the optimizer for its right terminal and the right-starting one at the optimizer for its left terminal. Use \eqref{eq:order} and optimality at the other ends. For terminals distance $l$ apart the expected bracket width is $2al$. The expectation on the exceptional event tends to zero by \eqref{eq:limitmom}. Let $T\to\infty$, then $a\downarrow0$. Thus the pinned row is a limit in probability at each finite list of functions of past kernels. It is independent of all future kernels, and the proof works at each deterministic cut.
+
+At $\ell=0$ the law of this row is that of variance-two Brownian motion $B$ by \eqref{eq:clt}, since $D\beta=2\alpha^2$. Use two-sided Brownian motion pinned at zero throughout. Let $K_t$ denote a kernel of duration $t$ acting by the supremum in \eqref{eq:calibrate}. The image $K_t B$ of an independent $B$ after repinning also has this law.
+
+\begin{lemma}\label{lem:tilt}
+Let a spatially stationary continuous random kernel $K_t$ preserve the pinned law of an independent $B$. Suppose for input $B+f$ at a fixed Lipschitz bound on the deterministic $f$, the absolute change at one point has uniformly bounded first moment and the displacement of all maximizing starts is tight uniformly. Then $K_t$ preserves the pinned law of $B_m(x)=B(x)+mx$ for every $m\in\R$.
+\end{lemma}
+\begin{proof}
+Fix $l>0$, put $Y=K_t B$ and use the two densities
+\begin{equation*}
+ D(B),\ D(Y),\qquad D(g)=\exp\{m(g(nl)-g(0))/2-m^2nl/4\}\,.
+\end{equation*}
+Both have mean one. Under $D(B)$ the expected absolute log ratio of the densities is bounded uniformly in $n$ by the change bound at $0,nl$, since the tilt adds drift $m$ on $[0,nl]$. Under $D(Y)$ the $n$ successive output blocks of increments on intervals of length $l$ are independent Brownian blocks with drift $m$. For a bounded test let $p_n$ be the probability under $D(Y)$ that its empirical average differs from its expectation by more than a fixed tolerance. Under $D(B)$ this probability is at most $e^a p_n+C/a$ for every $a>0$. Let $n$, then $a$, increase and use the law of large numbers. Boundedness gives convergence of means.
+
+For a test at finitely many sites of the block, extending the input drift to the entire line changes this average by $o(1)$ in expectation. Indeed the original values agree up to a common constant on $[0,nl]$, and the mean of the exit probabilities tends to zero by the uniform displacement bound. Spatial stationarity identifies the law of every block under full drift. Vary $l$ and translate the observation interval.
+\end{proof}
+
+\step{All the rows}
+The lemma applies here. Subtract the input value at a terminal $y$ and let $L$ bound the added Lipschitz constant. Use \eqref{eq:dom} at indices $\pm(1+L)$ with the sign giving the smaller upper bound. For a start $z$ the deterministic part is at most $C_{t,L}-|z-y|$. On $|z-y|\leq R,\ R\geq1$ the remaining terms have supremum of norm of order $\sigma$ at most $C_{t,L}\sqrt R$ by \eqref{eq:limitmom} and Brownian reflection. Sum over dyadic shells and use the lower trial $z=y$, integrable by the crossing estimate of Section~\ref{sec:compact} for this duration. This gives both bounds and attainment.
+
+Now start $K_{-T,0}$ with an independent $B_\ell$. The maximizing positions still satisfy \eqref{eq:past}. Indeed at a maximizing start for $h_\ell$ the input change after pinning at zero on the earlier row is $o_{\Prob}(T)$ by \eqref{eq:past}, \eqref{eq:limitmom} and Brownian scaling. For general starts the change is $o_{\Prob}(T+|z|)$ uniformly, by the same dyadic sum. Thus the comparison with $h_{\ell\pm a}$ still works. Use the preceding bracket for the resulting output increments. By the lemma their joint law is that of $B_\ell$ for every $T$. Letting $a$ decrease proves that the row of $h_\ell$ has this pinned law. Reverse both coordinates and change the sign of the heights for the plus orientation. The same proof applies there.

@@ -1,0 +1,47 @@
+\subsection{The characteristic function of a maximum}
+
+For $T$ steps let $X$ be the largest centered score with fixed prices at both ends, in raw units. Use two nonempty lists of allowed sites in a fixed bounded moving window in units $W_T$, normalizing each list to maximum price zero. There is no restriction between these cuts.
+
+\begin{lemma}\label{lem:fourier}
+There exist $c,C,\gamma>0$ with
+\begin{equation}\label{eq:fourier}
+ |\E\exp(\mathrm i z X)|\leq C(1+A_T |z|)^{-\gamma}\qquad (|z|\leq c)\,.
+\end{equation}
+The exponent may be chosen before the fixed window radius.
+\end{lemma}
+
+\begin{proof}
+Write $A=A_T,\ W=W_T$. We will replace a logarithmic number of separated slabs by independent copies. A path from the old array meets a path from the changed array between the replacements, so the changes in value add.
+
+\step{Intersections in an unchanged interval}
+For $1\ll R\leq T$ put $d_1=\kappa/4$. Take a prescribed interval of at least $T R^{-\eta}$ steps, for a sufficiently small fixed $\eta>0$. Except with probability $O(R^{-\gamma_1})$ for some $\gamma_1>0$, every two paths within $A R^{-d_1}$ of $X$ which are rightmost geodesics on this interval meet there.
+
+In this proof let $N$ be a power of $\log(2+R)$, increased as needed. By \eqref{eq:pair} at a pair with both prices zero, $X\geq-NA$ except with error smaller than each prescribed power of $R^{-1}$. By \eqref{eq:penalty} all these paths stay within $NW$, and every piece scores at least $-NA$ by subtracting the two complementary upper bounds. Hence on duration $rT$ the diameter is at most $N r^\theta W$, decreasing $\theta$ to at most one. All these estimates have the same type of error.
+
+Take $0<e<d_1,\ 0<b<e\kappa/100,\ 0<a<b\theta/8$ and $0<\eta<a/4$. Use a subinterval of the required length. In its middle half take slabs of duration $H=TR^{-a}$. Their total height scale dominates $NA$ since $A/A_H\leq CR^{a/2}$. Lemma~\ref{lem:strip} with $O(N R^a)$ initial bins gives a separation $\delta_0W_H$ if the two paths are disjoint, up to an exponentially small error in a power of $R$. Take a mesh interval of length $J=TR^{-b}$ about that separation. The oscillation $NR^{-b\theta}W$ is $o(W_H)$. As in Figure~\ref{fig:links}, a strip of radius $\delta_0 W_H/4$ contains one path with clearance $\delta_0W_H/8$ and misses the other. There are at most $CN R^{a+b}$ descriptions.
+
+Use $s=TR^{-e},\ l=\lfloor J/s\rfloor$. Then $N_0/l\leq C R^{b-e\kappa},\ l A_s\gg NA$ and $A R^{-d_1}=o(A_s)$. Conditional on the exterior the best value avoiding the strip is a target for \eqref{eq:strip}. Thus the union over the descriptions costs a negative power of $R$. The exponents in this argument are independent of the window radius.
+
+\step{Additivity of the changes}
+Take full slabs of length $h$ with $R=\lfloor T/h\rfloor$ large, leaving a remainder. We require $h$ above a fixed large constant. Choose $m=\lfloor c_1\log R\rfloor$ indices independently, one uniformly from each of $m$ deterministic groups of $\lfloor R/(3m)\rfloor$ consecutive indices, leaving at least that many indices before, between and after the groups. At each chosen position prepare an independent replacement. Write $X_I$ for the optimum with replacements in $I\subseteq\{1,\ldots,m\}$ and $\Delta_j=X_{\{j\}}-X_\varnothing$. For $c_1>0$ sufficiently small, outside error $O(R^{-\gamma_2})$,
+\begin{equation}\label{eq:redraw}
+ X_I=X_\varnothing+\sum_{j\in I}\Delta_j\qquad\text{for every }I\,.
+\end{equation}
+
+Indeed for each fixed $I$ the resulting whole array is independent of the index choices in distribution. By Lemma~\ref{lem:strip} the maximizing list at scale $h$ has variation $O(R)$, using $X_I\geq-NA$ and the remainder upper bound since $R A_h\gg NA$. For fixed small $q>0$ every selected jump is at most $R^q$ outside error $O(mR^{-q})$, since each index has selection probability at most $Cm/R$. Transferring each chosen piece to the original array between the same two sites costs at most $C R^{q(P_0+2)}A_h$, outside a further power error. For $h\geq C'(1+R^q)^{P_0}$ use Proposition~\ref{prop:regular} in both arrays at radius $C(1+R^q)$, with a polynomial list in $R$ of bins covering $NW$. For shorter $h$ use the same path and bound all relevant individual weights by $C\log(2+R)$ outside the desired error. Indeed $T<(R+1)h$ is then polynomial in $R$.
+
+Choose $q(P_0+2)<\kappa/8$. Since $A_h/A\leq CR^{-\kappa/2}$ the total transfer cost is $o(A R^{-d_1})$. The same argument in reverse bounds the change of the optimum. Choose $c_1$ small enough for the union over $2^m$ arrays, preserving a power error. In each gap between chosen slabs and on the two end gaps we have the preceding intersection estimate for the original array, conditionally on the indices. Hence all transferred rightmost winners meet pairwise on each gap. Their pieces on the gaps were unchanged.
+
+For $j\notin I$ exchange the parts between meetings on the two gaps bracketing $j$ for the winners in $I\cup\{j\}$ and $\varnothing$. This gives competitors in $I$ and $\{j\}$ with unchanged sum. Exchanging the winners in this latter pair gives the reverse inequality. Thus $X_{I\cup\{j\}}-X_I=\Delta_j$, proving \eqref{eq:redraw}.
+
+\step{Many changes of comparable size}
+On the original winner all but a prescribed small fraction of slabs have bounded jumps and upper score $C_2 A_h$ by the list argument in Lemma~\ref{lem:strip} and \eqref{eq:path}. Conditional on this path and array, the expected number of bad choices is at most $C m$ times that fraction. By independence and exponential Markov at least half the chosen positions qualify outside error $Ce^{-cm}$ and the preceding errors. At each qualifying position the new score between the same ends gains at least $A_h$ with probability at least $p_0>0$ by Lemma~\ref{lem:high}. Thus at least $p_0m/4$ of the $\Delta_j$ are at least $A_h$, with the same type of error.
+
+In the fully changed array all but $p_0m/16$ choices qualify with larger constants, by the same argument. Conditional on that array and the indices, the unused originals are independent. By \eqref{eq:pair}, at the qualifying positions the loss on restoring the original slab on the winning path exceeds $C_3 A_h$ with probability at most $p_0/32$ for fixed large $C_3$. Except with error $Ce^{-cm}$ at most $p_0m/8$ such losses occur there. By \eqref{eq:redraw} at least $p_0m/16$ of the changes lie in $[A_h,C_3 A_h]$.
+
+Use independent fair coins to choose a subset. Its array has the original law. Conditional on the draws, the absolute characteristic function of the sum in \eqref{eq:redraw} equals
+\begin{equation*}
+ \prod_{j=1}^m|\cos(z\Delta_j/2)|\,.
+\end{equation*}
+Its expectation is bounded by a negative power of $R$ for $c_2\leq |z|A_h\leq c_3<1/C_3$ with fixed positive $c_2,c_3$. Choose $c_2$ sufficiently small using the doubling of $A_h$. For $|z|$ sufficiently small and $A|z|$ large, a dyadic $h$ above the fixed threshold satisfies these bounds. Since $A|z|\leq C\sqrt R$, averaging the coins proves \eqref{eq:fourier}.
+\end{proof}

@@ -1,0 +1,126 @@
+\section{Particle currents and two-parent updates}\label{sec:particle}
+
+We verify all assumptions of Theorem~\ref{th:scale} for two particle systems and then for simultaneous updates. At site $i\in\Z$ write $\eta_i=h(i)-h(i-1)$ for the number of particles. A jump from $i$ to $i+1$ lowers $h(i)$ by one. A jump in the other direction raises it by one. Use integer heights and continuous time.
+
+\begin{theorem}\label{th:particle}
+The conclusions of Theorem~\ref{th:scale} hold in each of the following systems, with $d$ in the interior of the indicated range. The common noise is the usual coupling by Poisson marks.
+\begin{enumerate}
+\item For simple exclusion, at most one particle occupies each site. A jump across bond $(i,i+1)$ is attempted to the right at rate $a+b_*$ and to the left at rate $a$, with $a\geq0$ and $b_*>0$. Only jumps onto empty sites succeed. Here $0<d<1,\ D=d(1-d)$ and $b(d)=-b_*d(1-d)$.
+\item In a zero range process particles jump only to the right at total rate $g(j)$ from a site of occupancy $j$. Assume $g$ bounded, $g(0)=0,\ g(1)>0$, and, for some $c\in(0,1),\ m\geq0$,
+\begin{equation*}
+ a_j=g(j)-g(j-1),\qquad
+ 0\leq a_{j+1}\leq(1-c j^{-m})a_j\qquad(j\geq1)\,.
+\end{equation*}
+Here $0<d<\infty$. Use the probability distribution
+\begin{equation}\label{eq:product}
+ \pi_z(j)=\frac{z^j}{Z(z)g(1)\cdots g(j)}\quad(j\geq0),
+ \qquad 0<z<\lim_{j\to\infty}g(j)\,,
+\end{equation}
+of mean $d$, with $Z(z)$ the normalizing sum and the empty product one. Then $D$ is its variance and $b(d)=-z$.
+\end{enumerate}
+In both systems $b''(d)>0$ so the scale constants after Theorem~\ref{th:scale} apply.
+\end{theorem}
+
+The second case includes $g(j)=j/(1+j)$. In both examples exact preservation of maxima can fail. With positive left rate in exclusion take initial heights $0$ and $i$. A single left attempt at zero raises their maximum at that site and changes neither individual profile. For zero range with $g(2)>g(1)$ take $0$ and $2i+1$. An attempt with mark between $g(1)$ and $g(2)$ at zero lowers the second height but leaves their maximum unchanged. In both examples prescribe no other attempts at the three adjacent sites over the time interval. Thus we need the estimate \eqref{eq:approx} over long times.
+
+\step{Order and equilibrium}
+Use independent Poisson clocks for attempts on each oriented bond. For zero range use rate $\sup g$ and independent marks uniform in $[0,\sup g]$, accepting up to $g(\eta_i)$. In exclusion the two attempted updates at $i$ replace $h(i)$ respectively by
+\begin{equation*}
+ \max\{h(i-1),h(i+1)-1\},\qquad
+ \min\{h(i-1)+1,h(i+1)\}\,.
+\end{equation*}
+These preserve height order. In zero range at a tie the upper height has no larger donor occupancy, so the comparison also holds. Each rule preserves coordinatewise order of occupancies as well, by considering the two sites at a jump. The same height comparison applies in a moving cylinder using a collar of width $2+|v|$, by following the updates in order. Over duration $N$ an influence across $l$ sites needs a chronological chain of neighboring attempts. At a specified end site over the whole interval its probability is at most $(CN)^l/l!$ by counting the first $l$ attempts along such a chain backwards. This also holds for a given start site by counting forwards. It gives existence by finite restrictions and permits a buffer of width $C'(1+N)$ at exponentially small cost. Maxima of profiles preserve the increment constraints. The regular inputs can be rounded down, since the unrounded slopes stay in the interior of the density range.
+
+For exclusion use independent Bernoulli occupancies of mean $d$. On a ring the symmetric attempts preserve this law by detailed balance, and the remaining right attempts preserve it by equality of the numbers of pairs $10$ and $01$. For zero range use independent variables of law \eqref{eq:product}. On a ring the ratio of the incoming probability to the given probability, multiplied by the incoming rate across $(i,i+1)$, equals $g(\eta_{i+1})$. Sum over $i$. The buffer bound transfers both assertions to the line. The product laws give the stated mean currents directly. They have uniform exponential moments locally in density, giving \eqref{eq:row} by the spatial sum bound and Poisson counts in unit time. The functional central limit theorem gives \eqref{eq:rowlimit}.
+
+In zero range the derivative of the mean with respect to $\log z$ equals $D>0$. The mean ranges from zero to infinity since the normalizing sum diverges at its radius of convergence and every fixed finite set then loses all its mass. The current $J(d)=z=\E g(\eta)$ is analytic. Put $r(j)=g(j)-J-J'(j-d)$. Differentiating the series gives
+\begin{equation*}
+ \E r(\eta)=\E\eta r(\eta)=0,\qquad
+ D^2 J''(d)=\E\eta^2 r(\eta)<0\,.
+\end{equation*}
+Indeed the nonzero concave residual has its positive set between two sign changes by the two vanishing moments and full support. Subtract from $j^2$ an affine function giving roots at those changes. The product with $r$ is nonpositive and strictly negative somewhere. Thus $b''>0$, and \eqref{eq:nonflat} holds, as it also does for exclusion.
+
+\step{Conditioning on two heights}
+Use an update with ordered parents $L,R$ of the form
+\begin{equation}\label{eq:twoparents}
+ h'=h_L+F(h_R-h_L)\,,
+\end{equation}
+where $F$ uses a fresh mark and $0\leq F(y)-F(x)\leq y-x$ for $x<y$. Assume order of increments is preserved. We condition on the schedule of attempts, leaving the independent marks unrevealed. For $\lambda>0$ and every triple $x<u<y$ in the range in use, the test is
+\begin{equation}\label{eq:chord}
+ \E[e^{\lambda F(u)}\mid F(x),F(y)]\leq
+ (1-w)e^{\lambda F(x)}+w e^{\lambda F(y)},\qquad
+ w=\frac{e^{\lambda u}-e^{\lambda x}}{e^{\lambda y}-e^{\lambda x}}\,.
+\end{equation}
+One can divide inside and outside by $e^{\lambda F(x)}$. At the endpoints use equality.
+
+Let $A,B,U$ evolve from $f,g_0,f\vee g_0$ with $\nabla f\leq\nabla g_0$. Then the increments of $U$ lie between the other two initially and forever. Observe just $A,B$ through each update, including initial values and the schedule. Given these observations $\mathcal A$, at every site
+\begin{equation}\label{eq:projected}
+ \E[e^{\lambda U}\mid\mathcal A]\leq e^{\lambda A}+e^{\lambda B}\,.
+\end{equation}
+Indeed this holds initially. Suppose the three parent differences are $x,u,y$ in the order $A,U,B$. Expose $F(x),F(y)$. Their joint law given the full past depends only on the observations so far. Thus the new information leaves \eqref{eq:projected} at both parents unchanged. The line $\alpha+\beta z$ interpolating $e^{\lambda F(q)}$ at $z=e^{\lambda q}$ for $q=x,y$ has nonnegative coefficients by the bounds on $F$. Use a constant at a tie. Given the full past and the new exposure, \eqref{eq:chord} bounds the conditional mean of $e^{\lambda U'}$ by $\alpha e^{\lambda U_L}+\beta e^{\lambda U_R}$. The two observed exponentials obey this recursion with equality. Averaging and using \eqref{eq:projected} at the parents proves the induction. It works on every finite set of ancestors and until the first update leaving the tested range, detected from the two observed inputs. In particular for $\Gamma=U-(A\vee B)$ we have
+\begin{equation}\label{eq:separatederror}
+ \E[e^{\lambda\Gamma}-1\mid\mathcal A]\leq e^{-\lambda|A-B|}\,.
+\end{equation}
+
+\step{The two tests}
+For exclusion combine both attempts at rate $2a+b_*$ with the direction as mark. The parents are $i-1,i+1$. The endpoint values are $F(0)=0$ and $F(2)=1$. The law of $F(1)$ is Bernoulli of mean $a/(2a+b_*)$. The only test is $a/(2a+b_*)\leq1/(1+e^\lambda)$, true for some fixed $\lambda>0$.
+
+For zero range use parents $i-1,i$ with $F(j)=j-\ind_{\{Z\leq g(j)\}}$ for the uniform mark $Z$. At $x,x+u,x+n$ only $g(x)<Z\leq g(x+n)$ needs checking. If this event has positive probability and $x+n\leq M$, then \eqref{eq:chord} reduces to
+\begin{equation*}
+ \frac{g(x+u)-g(x)}{g(x+n)-g(x)}
+ \geq\frac{1-e^{-\lambda u}}{1-e^{-\lambda n}},\qquad
+ e^{-\lambda}=1-cM^{-m}\,.
+\end{equation*}
+Indeed $a_{x+j} e^{\lambda(j-1)}$ is nonincreasing for $1\leq j\leq n$, so the fraction of the sum in the first $u$ terms of $a_{x+j}$ is at least that for the geometric sequence.
+
+\step{Arbitrary test inputs}
+Except with probability $O_k(N^{-k})$ for each $k$, all ancestors for \eqref{eq:approx} are in an interval $J$ of $O_v((N+2)^2)$ sites and the number of attempts there is polynomial, by the chain and Poisson bounds. Use two auxiliary rows $P,Q$ with ordered increments. For exclusion take increments zero and one. For zero range take zero and an independent stationary row of density above the test interval. Write $H$ for the maximum of the given initial rows. For every $j\in J$ use
+\begin{equation}\label{eq:leaf}
+ h_j(i)=H(j)+
+ \begin{cases}
+ Q(i)-Q(j)&i\leq j\,,\\
+ P(i)-P(j)&i>j
+ \end{cases}\,.
+\end{equation}
+On $J$ their maximum dominates $H$. Each $h_j$ lies below a single input attaining $H(j)$ plus $C_k\log(N+2)$ except with probability $O_k(N^{-k})$, simultaneously on $J$. On the left the excess has a negative mean per step bounded away from zero in zero range. A small fixed positive exponential moment bounds its tail at $z$ by $C e^{-c'z-c'|i-j|}$ for each input, including bounded rounding errors. Sum over the pairs. The other comparisons hold exactly. The proof also allows initial occupations bounded by a common row with independent entries and uniform exponential moments, independent of future marks. Take the density of $Q$ above the supremum of their means by one.
+
+Merge consecutive groups of sites in a balanced binary tree, taking maxima of the initial $h_j$. Each resulting row has increments between those of $P,Q$. The left group has smaller increments than the right since it uses the increments of $P$ after its last site and the right group uses those of $Q$ up to its first. At every merge compare the evolution of the maximum with the maximum of the two evolutions. Use \eqref{eq:projected} separately at each merge. With probability $1-O_k(N^{-k})$ all tests stay in range with $M=C_k\log(N+2)$ by increment order. Indeed evolve $P,Q$ with the same marks and use equilibrium at integer times and Poisson counts of arrivals between them. We stop each comparison on its own observed inputs, without conditioning on this good event.
+
+At each attempted update the probability of an error above $z$ before stopping is at most $2e^{-\lambda z}$. Sum over the polynomial list of updates and merges, taking $z=C_k\lambda^{-1}\log(N+2)$. Errors add along just one branch of length $O(\log(N+2))$ by order and the Lipschitz bound for maxima. Thus the total error is at most $C_k\log^{2+m}(N+2)$ with the indicated probability, using $m=0$ for exclusion. On failure it is at most twice the largest attempt count at a site. H\"older's inequality proves \eqref{eq:approx} with every positive $\alpha$ and completes Theorem~\ref{th:particle}.\hfill$\square$
+
+\step{Simultaneous updates}
+The argument also treats real or integer heights with independent copies of \eqref{eq:twoparents} at every site and step, using parents $i-1,i$ at site $i$. We give a local test in the setting of \citet[Sections 2 and 7]{KSZ}. We include the full equilibrium and curvature arguments.
+
+\begin{theorem}\label{th:pair}
+Let $X,Y$ be independent nonconstant variables with exponential moments near zero. Write $V=X-Y$, independent of $F$, and let $I$ be the closed interval spanned by the support of $V$, restricted to the integers in the integer case. Use only heights with increments in $I$. In the integer case take $X,Y$ and all update values integer valued. Suppose $0\leq F(y)-F(x)\leq y-x$ for $x<y$ in $I$ and
+\begin{equation}\label{eq:splitpair}
+ (F(V),F(V)-V)\ \stackrel{\rm law}{=}\ (X,Y)\,.
+\end{equation}
+For some $\delta,C>0$ and every sufficiently small $\lambda>0$ suppose \eqref{eq:chord} holds with its right side multiplied by $\exp(C\lambda^{3+\delta})$ for all triples in $I\cap[-\log^2(1/\lambda),\log^2(1/\lambda)]$. Then Theorem~\ref{th:scale} holds with
+\begin{equation*}
+ d=\E V,\qquad D=\Var V,\qquad b(d)=\E Y,\qquad v=\Var(Y)/D,\qquad b''(d)>0\,.
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Weight the pair by $e^{tV}$ and normalize for small $|t|$. Independence and \eqref{eq:splitpair} persist since the difference is unchanged. At each site feed an independent increment with this tilted law of $V$. The two outputs in \eqref{eq:splitpair} are independent, and each new increment is the first output there minus the second at the preceding site. This proves invariance and gives mean slope $q=\E_t V$ and speed $b(q)=\E_t Y$. Differentiating gives $dq/dt=\Var_t V$ and the stated characteristic speed. Independent sums give \eqref{eq:row} and \eqref{eq:rowlimit} as above since the unit height change has law $Y$ under the tilt. The new increment is nondecreasing in both old increments. At a finite endpoint of $I$ the outputs are the corresponding opposite endpoints of the two supports almost surely, by \eqref{eq:splitpair}, independence and continuity. Indeed as the difference tends to its lower endpoint the first variable must tend to its minimum and the second to its maximum, and conversely at the upper endpoint. Thus $I$ is invariant. Order and local comparison follow from the two parents. Regular inputs can be rounded down in the integer case.
+
+For $x<u<y$ put $\rho=(u-x)/(y-x)$ and $Z=F(y)-F(x)$. Divide the assumed inequality by $e^{\lambda F(x)}$, use Jensen and expand the logarithm along a fixed sequence decreasing to zero. This gives
+\begin{equation*}
+ \E[F(u)-F(x)\mid F(x),F(y)]
+ \leq \rho Z-\tfrac12\lambda\rho(1-\rho)Z(y-x-Z)+O_{x,y}(\lambda^2)\,.
+\end{equation*}
+Thus $\E F$ is convex and equality on a chord forces $Z=0$ or $y-x$ almost surely. If $\E F$ were affine on the support of $V$, then $F$ would be constant or have slope one on $I$ almost surely. Indeed the support has at least three points, and one can take nested chords with an interior support point exhausting the interval, then use continuity. The probability $\pi$ of slope one would satisfy $\pi D=\Var X$ by covariance with $V$. Hence $\E\Var(F(V)\mid F)=\pi D=\Var X$. The conditional mean must be constant. This forces $F(V)=\E X$ on the first event and $F(V)-V=\E Y$ on the second. By independence and nonconstancy both equalities fail together with positive probability, a contradiction. For $R(x)=\E F(x)-x-b(d)-b'(d)(x-d)$, differentiation in $t$ gives $\E R(V)=\E V R(V)=0$ and $D^2b''(d)=\E V^2R(V)$. Convexity and the same two sign changes as above give strict positivity. Indeed vanishing of the product with the quadratic would leave at most its two roots for nonzero values of $R(V)$, ruled out by the two zero moments.
+
+Take $\lambda=N^{-1/(3+\delta)}$. Use \eqref{eq:leaf} with two auxiliary stationary rows with independent increments and slopes strictly bracketing the test interval, independent of the tests initially. Couple the two rows by common uniforms at each site and increasing quantiles. Their increments are ordered since the tilt density ratio is increasing. Both sides of each $h_j$ have the same logarithmic error bound by the strict mean margins. All comparison increments stay in the tested range except at cost $O_k(N^{-k})$ for every $k$, by order and stationary exponential tails on the polynomial set of ancestors. In \eqref{eq:projected} expose one layer at a time. Its right side acquires at most a factor $\exp(C\lambda^{3+\delta})$ per layer, bounded in product by $e^C$. The tree therefore gives an error $O_k(N^{1/(3+\delta)}\log^2(N+2))$ outside the same small probability. On failure use twice the largest initial oscillation on the enlarged interval, by comparing with the input highest at a fixed site. Its norms grow at most polynomially. Thus \eqref{eq:approx} holds with $1/(3+\delta)<\alpha<1/(p+1)$ for $2<p<2+\delta$ and Theorem~\ref{th:scale} applies.
+\end{proof}
+
+\step{Examples}
+For finitely many marks on a finite integer interval, it suffices that the conditional mean in the last proof be strictly below $\rho Z$ whenever $0<Z<y-x$. Indeed this gives \eqref{eq:chord} by differentiation at zero for the finite list, with exact equality at both extreme changes. For example use the exclusion update on $I=\{0,1,2\}$ in parallel with parents $i-1,i$ and let $F(1)$ be Bernoulli of mean $q\in(0,1/2)$. For $X,-Y$ take independent Bernoulli variables of odds $qz,(1-q)z$ respectively, $z>0$. Conditioning on their sum gives \eqref{eq:splitpair}. At $q=1/2$ the mean speed is linear and the conclusion fails. Indeed from a rounded plane the centered height is a bounded rounding term plus a sum of centered innovations propagated by the averaging kernel. They have absolute value at most $1/2$, are orthogonal by layers and are independent given the past within a layer. The variance is at most $\tfrac14\sum_{j<T}4^{-j}\binom{2j}j=O(\sqrt T)$, giving a zero limit at scale $T^{1/3}$.
+
+For real heights let $-X,Y$ have respective densities proportional on the positive half-line to $x^{-\nu-1}e^{-(ax+b/x)/2}$ and $y^{\nu-1}e^{-ay/2}$ for $a,b,\nu>0$. Take $F(v)=v/(1-Zv)$ on $v\leq0$ with $Z$ gamma of shape $\nu$ and rate $b/2$, as in \citet[Table 1]{KSZ}. Indeed given $V=-s$, substitution of $Z=1/(-X)-1/s$ gives that gamma density, proving \eqref{eq:splitpair}. For $v<0$,
+\begin{equation*}
+ \frac{F''(v)}{F'(v)(1-F'(v))}
+ =\frac{2(1-Zv)}{(-v)(2-Zv)}\geq\frac{1}{-v}\,.
+\end{equation*}
+On the tested range this exceeds $\lambda$ for small $\lambda$, exactly the second derivative test for convexity of $e^{\lambda F((\log z)/\lambda)}$ in $z$. Thus \eqref{eq:chord} holds even before conditioning. The ratio tends to zero at $-\infty$, so no fixed positive $\lambda$ gives this convexity on the full interval.

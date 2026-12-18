@@ -1,0 +1,102 @@
+\section{A random cut between two groups of paths}\label{sec:start}
+
+Fix independent time intervals. A path through their boundary times earns the sum of its scores between consecutive boundaries. Let $U(x)$ be the largest total from $x$ to a free endpoint. The scores are stationary under spatial translations. Take nonempty finite groups of starts $A<B$ with prices $p_x$. Write
+\begin{equation*}
+ M_J=\max_{x\in J}\{p_x+U(x)\},\qquad
+ M_B^+=\max_{x\in B}\{p_x+U(x+\rho)\},\qquad
+ \Delta=M_A-M_B\,,
+\end{equation*}
+where $\rho>0$ is a shift to the right. Give every start in $B$ an additional price $l$. For a bounded measurable test $\phi$ set
+\begin{equation}\label{eq:change}
+ \mathcal R(\phi)=\int_{\R}\phi(l)
+ \E\{\max(M_A,M_B^++l)-\max(M_A,M_B+l)\}\dd l\,.
+\end{equation}
+How does the change depend on the price? As a comparison, take $U$ to be Brownian motion of variance rate $D$, with stationary increments. In expected maxima, moving $B$ inserts a common independent Gaussian increment of variance $\rho D$ in all its offers. At small shifts this gives $\mathcal R(\phi)\simeq \rho D\,\E\phi(\Delta)/2$. We shall work in the reverse direction.
+
+Choose a price near the tie and a level just below both best scores. Give each station the label of the better group there. Trace the losing group until it first becomes impossible to beat the level through a station with its label. The interval where this happens carries a number in $[0,1]$. Its mean gives a variance estimate and its dependence on $\Delta$ gives the error in the Brownian comparison.
+
+\subsection{The setting}
+Number the cuts $0,\ldots,p$. On a common lattice of stations let $K_i(x,y)$ be the score across interval $i$ from $x$ at cut $i$ to $y$ at cut $i+1$, with $-\infty$ for an impossible step. Suppose the matrices are independent, each has translation invariant law and
+\begin{equation}\label{eq:order}
+ K_i(x,y)+K_i(x',y')\geq K_i(x,y')+K_i(x',y)
+ \quad (x\leq x',\ y\leq y')\,.
+\end{equation}
+Suppose each matrix has positive association, meaning nonnegative covariance for bounded increasing functions of its entries. Let $\rho$ be a multiple of the lattice spacing. Require finite free values of finite second moment, finite upper bounds on the shifted optimizations below, measurable maxima and attainment for every nonempty optimization. A deterministic bounded range of displacements with at least one available step per station and square integrable bounds on finite entries suffices for these finiteness requirements.
+
+For $J=A,B$ write $D_i^J(x)$ for the best prefix total from $J$ to $x$ at cut $i$, including the initial price but excluding $l$. At each reachable station take the better of $D_i^A(x),D_i^B(x)+l$, denoting the value by $D_i(x)$ and its label by $J_i(x)$. Ties between labels at a station occur for only countably many $l$ and can be decided in favor of $B$. The labels are ordered by \eqref{eq:order}. Indeed sorting two paths on every cut cannot lower their combined score. Along each maximizing prefix the label is constant outside the exceptional prices.
+
+Let $H_i(x)$ be the best continuation, with $H_p=0$. Put
+\begin{equation*}
+ C_i^J(l)=\max_{x:\,J_i(x)=J}\{D_i(x)+H_i(x)\},\qquad M=\max(M_A,M_B+l)\,.
+\end{equation*}
+Empty maxima have value $-\infty$. Each list $C_i^J(l)$ is nonincreasing in $i$, since a winning prefix can be cut one step earlier. The larger value stays $M$.
+
+\step{The random choice}
+Fix $G>0$. Independently of the sample draw $(\lambda,r)$ uniformly from the triangle $|\lambda|<r<G$, of area $G^2$. Set
+\begin{equation}\label{eq:triangle}
+ l=\Delta+\lambda,\qquad u=M-r\,.
+\end{equation}
+The losing label $J$ is $A$ for $\lambda>0$ and $B$ for $\lambda<0$. Its starting total exceeds $u$ as in Figure~\ref{fig:drop}. Select the unique $i$ with
+\begin{equation}\label{eq:drop}
+ C_i^J(l)>u\geq C_{i+1}^J(l)\,.
+\end{equation}
+If there is none, then give the sample value $T=0$. Otherwise compute $T$ at this $i$ by \eqref{eq:thin} below.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.68cm,font=\footnotesize,>=Stealth]
+\fill[sea!10] (-1.6,2.5)--(0,0)--(1.6,2.5)--cycle;
+\draw[gray,->] (-2,0)--(2,0) node[right]{$\lambda$};
+\draw[gray,->] (0,-.25)--(0,3) node[above]{$r$};
+\draw[sea,thick] (-1.6,2.5)--(0,0)--(1.6,2.5)--cycle;
+\node at (-.55,1.98) {$B$};
+\node at (.55,1.98) {$A$};
+\node[left] at (-1.6,2.5) {$G$};
+\fill[clay] (.52,1.5) circle (1.5pt);
+\begin{scope}[shift={(3.25,0)}]
+\fill[clay!9] (2.3,-.1) rectangle (4,3.15);
+\foreach \xx in {0,1.1,2.3,4,5.2,6.4} \draw[gray!65] (\xx,-.1)--(\xx,3.15);
+\draw[sea,very thick] (0,.25)--(1.1,.75)--(2.3,.4)--(4,1.4);
+\draw[clay,very thick] (0,2.9)--(1.1,2.14)--(2.3,2.58)--(4,1.4)--(5.2,1.9)--(6.4,1.7);
+\fill (4,1.4) circle (1.45pt) node[right=2pt,below]{$y$};
+\node[left] at (0,.25) {$A$};
+\node[left] at (0,2.9) {$B$};
+\node[below] at (2.3,-.1) {$i$};
+\node[below] at (4,-.1) {$i+1$};
+\node[below] at (6.4,-.1) {$p$};
+\end{scope}
+\end{tikzpicture}
+\caption{The label in the triangle is the losing one. On the right a path from $A$ can still beat the level at cut $i$, but $B$ owns its exit $y$.}\label{fig:drop}
+\end{figure}
+
+\subsection{The statement}
+Take $L\geq 10G$ and $g=G/40$. Write $\Prob_i$ for resampling just interval $i$ and set $D_*=\max(|M_A|,|M_B|,|M_B^+|)$. We use three bounds.
+\begin{enumerate}
+\item \textbf{Separation.} The comparison \eqref{eq:decouple} below between a separated search and two independent searches costs at most $\xi$ in probability.
+\item \textbf{Changes of score.} For each $i$ there are estimates $m_A,m_B$ measurable off interval $i$, bounded by $L/4$ in modulus, for which outside probability $\xi$,
+\begin{equation}\label{eq:small}
+ |M_J-m_J|\leq g,\qquad |H_{i+1}(y+e)-H_{i+1}(y)|\leq g\quad(e=\pm\rho)\,,
+\end{equation}
+for both groups and every reachable exit $y$ before applying the offset. Also $\E[D_*^2\ind_{\{D_*>L/4\}}]\leq\xi L^2$.
+\item \textbf{Disjoint paths.} Use \eqref{eq:two} below with tolerances $a,b\geq0$ in price and level. Both vanish for planar path maxima. For a directed polymer at temperature $\tau>0$ one may take $a=\tau\log(4(m+1))$ and $b=\tau\log 2$ when each interval contains at most $m$ time steps.
+\end{enumerate}
+Here $0\leq\xi\leq1$. The first two bounds concern finite intervals only. Section~\ref{sec:instances} gives the model calculations.
+
+\begin{theorem}\label{th:main}
+Under these hypotheses the choice $0\leq T\leq1$ in \eqref{eq:drop} is independent of the test and for $|\phi|\leq1$ satisfies
+\begin{equation}\label{eq:representation}
+ \left|\mathcal R(\phi)-G^2\E[T\phi(\Delta)]\right|
+ \leq C p\{\xi L^2+G(a+b)\}+G^3\Lip\phi\,.
+\end{equation}
+One has exactly
+\begin{equation}\label{eq:second}
+ \mathcal R(1)=\tfrac12\E\big[(M_A-M_B^+)^2-\Delta^2\big]\,.
+\end{equation}
+The constant $C$ is numerical. Replacing $\phi(\Delta)$ in \eqref{eq:representation} by $\phi(l)$ at \eqref{eq:triangle} removes the term with $\Lip\phi$.
+\end{theorem}
+
+The argument starts with the displacement comparison of \citet[Sections 21--22]{AP} and its matrix version in \citet[Sections 18--20]{M}. We use one randomly chosen loss of a label both to sample a location and to compute the contribution at that location. Section~\ref{sec:instances} deals directly with the distribution of a polymer within each interval. The martingale estimate below allows a comparison to depend on the interior of a smaller box. We use no theorem from those manuscripts.
+
+Proposition~\ref{prop:model} verifies the path comparisons. Lemma~\ref{lem:stable} gives the effect of perturbing the prices, and Lemma~\ref{lem:mart} in Section~\ref{sec:mart} controls dependence across scales. Theorem~\ref{th:row} in Section~\ref{sec:normal} states the resulting bound on expected maxima.
+
+The finite formula is a statement about each score law. Its use in a limit requires estimates. We give the estimates needed to turn it into Brownian increments below. The formula on its own does not imply convergence to the directed landscape. \textbf{Proved under the stated hypotheses.} This status applies to each finite statement and each step of its proof. The last subsection specifies the conditional application to limits.

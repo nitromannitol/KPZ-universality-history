@@ -1,0 +1,87 @@
+\title[A variance criterion for the KPZ fixed point]{A variance criterion for the KPZ fixed point}
+\date{Unrefereed working draft, December 2026}
+\maketitle
+
+\section{The height evolution}\label{sec:statement}
+
+Let $E$ be the continuous real functions on $\R$ with $f(x)=o(|x|)$ at both ends, with norm $\sup_x |f(x)|/(1+|x|)$. Write $B$ for two-sided Brownian motion of variance rate two with $B(0)=0$. We ask when a bound on the variance of one height difference determines the entire transition law.
+
+Write $P_t f$ for a random output with input $f\in E$ at duration $t\geq0$. Assume a time-homogeneous, measurable Markov transition on $E$, with $P_0$ the identity. We impose the following hypotheses.
+\begin{enumerate}
+\item \textbf{Order and continuity.} For $f\leq g$ there is a coupling with $P_t f\leq P_t g$. The laws commute with spatial translations and addition of constants. For each $t>0$ convergence in $E$ of deterministic inputs gives weak convergence of the outputs locally uniformly. For the zero input and each $t>0$, the height at zero has a finite first moment.
+\item \textbf{Submodularity of the mean.} For each $t,y$ and bounded continuous input put $F(f)=\E(P_t f)(y)$. Require
+\begin{equation}\label{eq:sub}
+ F(f\vee g)+F(f\wedge g)\leq F(f)+F(g)
+ \qquad(f,g\text{ bounded and continuous})\,.
+\end{equation}
+\item \textbf{Equilibrium.} Start the Markov process $X$ at $X_0=B$. At each duration the repinned profile $X_t-X_t(0)$ has law $B$. Write $D_t=X_t-B$.
+\item \textbf{Dependence and variance.} On each finite set of sites, the heights of $B,X_t$ for each $0<t\leq1$ have joint law which is a weak limit of vectors of increasing functions of independent real variables. The number of underlying variables may increase with the approximation. In the frame of observation suppose for some $\gamma>1/2$ and every $k>0$,
+\begin{equation}\label{eq:variance}
+ q_t(x)\coloneqq\Var X_t(x),\qquad
+ \big|q_t(x)-2|x|\big|\leq C_k t^\gamma(t^\gamma/|x|)^k
+ \quad (0<t\leq1,\ |x|\geq t^\gamma)\,.
+\end{equation}
+\end{enumerate}
+
+Let $\mathcal L$ be the directed landscape in the normalization of \citet{DOV}. Write
+\begin{equation}\label{eq:S}
+ S_t f(y)=\sup_{x\in\R}\{f(x)+\mathcal L(x,0;y,t)\},\qquad S_0 f=f\,.
+\end{equation}
+We use this formula only for the reference transition.
+
+\begin{theorem}\label{th:main}
+Under the four hypotheses there are $m\in\R$ and $\kappa\geq0$ such that for every $t\geq0$ and $f\in E$,
+\begin{equation}\label{eq:main}
+ P_t f-mt\ \overset{\rm law}=\ S_{\kappa t} f\,.
+\end{equation}
+Thus the law of the evolution from each initial profile is determined by two numbers. The case $\kappa=0$ gives deterministic vertical motion.
+\end{theorem}
+
+The assumptions refer to the limiting evolution. Verifying them and proving compactness for a microscopic model are separate questions. The test \eqref{eq:variance} compares a single variance to the variance of a Brownian increment. It is made along the characteristic. A deterministic horizontal speed may be subtracted first. We derive the time scale without using stationary states at nearby slopes. In particular
+\begin{equation}\label{eq:calibration}
+ m=\E X_1(0),\qquad \kappa=\big(q_1(0)/\Var S_1 B(0)\big)^{3/2}\,.
+\end{equation}
+This follows from the theorem by Brownian and landscape scaling. The denominator is positive, since the single start $x=1$ in \eqref{eq:S} gives unbounded upper support by independence.
+
+Condition \eqref{eq:sub} concerns a mean at one point. It holds before averaging for $f\mapsto\sup_x(f(x)+k(x))$, since the larger value is preserved on replacing the inputs by their maximum and minimum. It also holds for $f\mapsto \tau\log\int e^{f/\tau}\dd\mu$ with $\tau>0$ and positive finite integrals. The two integrals keep their sum and their larger member can only increase, so their product can only decrease. Both arguments allow arbitrary randomness independent of the input. We require neither formula for $P$.
+
+Theorem~\ref{th:main} and the steps of its proof are conditional on the four stated hypotheses. We prove the theorem by observing Brownian initial and final profiles alternately over a short time step. Away from an obstacle we observe the final profile. Very close to the obstacle we observe the initial profile instead. The variance bound controls the joint law of the observations after arbitrarily small Gaussian perturbations. Submodularity bounds the effect of the observations we miss. Section~\ref{sec:ref} proves the reference estimates from \citet{DOV}. Only Corollary~\ref{cor:joint}, on coupling several inputs, uses the operator theorem of \citet{DZ}. Constants in estimates may depend on the fixed transition, on stated moment orders, on the fixed test functions and on a fixed upper time bound. They are uniform in the shorter times and spatial positions under consideration except for estimates explicitly made at fixed times.
+
+\section{The response to a change of slope}\label{sec:response}
+
+\step{Separating finite observations}
+We first record the consequence of monotone dependence. Partition a finite vector into two blocks $U=(U_i)$ and $V=(V_j)$ and let $V'$ have the same law as $V$ independently of $U$. For every bounded continuous test $\Phi$ with bounded continuous mixed derivatives,
+\begin{equation}\label{eq:cov}
+ \big|\E\Phi(U,V)-\E\Phi(U,V')\big|
+ \leq \sum_{i,j}\|\partial_{u_i}\partial_{v_j}\Phi\|_\infty
+ \Cov(U_i,V_j)\,.
+\end{equation}
+Here the vector has the dependence in hypothesis 4 and finite second moments. To prove this, first clip all coordinates at $\pm N$ and take a vector of increasing functions of finitely many independent variables. In the second block replace the underlying variables one at a time by fresh copies. Conditional on all but the variable being replaced and its copy, symmetrize in the two values. The change of an expectation is half the mean mixed difference on the rectangle of the two block values. The two increments in each coordinate pair have the same sign, so integration on the rectangle bounds the cost by the same expression for $\sum_{i,j}\|\partial_{u_i}\partial_{v_j}\Phi\|_\infty U_i V_j$. Summation telescopes and gives \eqref{eq:cov}. Pass first to weak limits with fixed clipping, then let $N\to\infty$. The same reasoning gives nonnegative covariances. In hypothesis 4 it would suffice to assume these signs and \eqref{eq:cov} for the two-time vectors.
+
+Repin at a spatial cut, taken to be zero. For all $x,y$ the covariance of heights at times $s\leq u$ is
+\begin{equation}\label{eq:two}
+ 2\Cov(X_s(x),X_u(y))=q_s(x)+q_u(y)-q_{u-s}(y-x),\qquad q_0(z)=2|z|\,.
+\end{equation}
+This follows by taking the variance of their difference and repinning at $(x,s)$, using the Markov property, shifts and equilibrium. Interchange the roles when the time order is reversed. All variances are finite by \eqref{eq:variance} and Brownian increments. On each side use initial heights up to the cut and later heights only at distance at least $r$, with times in $\{0,t\}$. For $0<t\leq1$ and $r\geq t^\gamma$ each cross covariance is at most
+\begin{equation}\label{eq:cross}
+ C_k t^\gamma (t^\gamma/r)^k\,.
+\end{equation}
+Indeed for $x\leq0\leq y$ the three terms linear in distance cancel in \eqref{eq:two}. When one of the times is zero its own error is zero regardless of distance.
+
+\step{Moments}
+The changes $D_t$ are stationary in space jointly with the increments of $B$. Let $b_t$ be a median of $D_t(0)$ and put $r=t^\gamma z$ and $a=t^{\gamma/2}z$ for $z\geq1$. Use a smooth test of $D_t(0)$ which is one above $b_t+3a$ and zero below $b_t+2a$, and a test of $D_t(2r)$ which is one below $b_t$ and zero above $b_t+a$. Take both in $[0,1]$ with derivative bounded by $C/a$. Apply \eqref{eq:cov} to their product after repinning at the cut $r$. By \eqref{eq:cross},
+\begin{equation*}
+ \tfrac12\Prob(D_t(0)>b_t+3a)
+ \leq \Prob(D_t(0)-D_t(2r)\geq a)+C_k z^{-k}
+ \leq 4e^{-cz}+C_k z^{-k}\,.
+\end{equation*}
+The difference is a difference of Brownian increments of variance $4r$. Use the negative tests for the other side. The measurable mean is additive by the Markov property, shifts and repinning, hence equals $mt$. Thus
+\begin{equation}\label{eq:change}
+ \|D_t(x)-mt\|_p\leq C_p t^{\gamma/2}\quad(0<t\leq1,\ 1\leq p<\infty)\,.
+\end{equation}
+Center the motion by subtracting $mt$ for the rest of the proof. Decrease $\gamma$ as needed so $1/2<\gamma<2/3$.
+
+\step{Bounded changes}
+All bounded inputs have finite output means by order and shifts. Inequality \eqref{eq:sub} also holds for inputs $f,g\in E$ with bounded difference as soon as the output for one of them is integrable at the site in question. Indeed all four outputs are then integrable by order and shifts. Clip both inputs at $\pm n$. The clipped outputs converge in law. At every quantile level in $(0,1)$ their scalar quantiles differ by at most $\|f-g\|_\infty$, also when using either lattice extreme. Quantiles converge almost everywhere by weak convergence. Apply bounded convergence to the differences of quantiles and integrate to obtain \eqref{eq:sub}.
+
+On such a class of bounded changes the mean is convex. Given $f,g$ in the class, let $c$ be halfway between the supremum and infimum of $g-f$. Replace the pair by the minimum and maximum of $f+c/2$ and $g-c/2$. The pointwise sum is unchanged and the sum of the means cannot increase. The new difference $|g-f-c|$ is at most half the previous oscillation. Iteration gives uniform convergence to the midpoint. Order and constant shifts imply uniform Lipschitz continuity for bounded changes, so we have midpoint convexity and hence convexity.

@@ -1,0 +1,23 @@
+\section{The quadratic variation}\label{sec:variance}
+
+For a row $Y$ as in \eqref{eq:diff} let $Q(Y)$ be the limit in $L^2$ of sums of squared increments on uniform dyadic partitions of a fixed bounded interval $[a,b]$. Here is an elementary verification of existence. On refining a partition from mesh $\delta$, the difference of the two sums on each old interval has conditional mean zero given the spatial past there, by the martingale property. Its second norm is at most $C\delta$ by \eqref{eq:space} and the triangle inequality, uniformly in the refinement. The differences are orthogonal across old intervals, proving the Cauchy property. Thus $Q$ is a measurable function of the increments and $\E Q=D(b-a)$.
+
+For $U,\widetilde U$ as in Section~\ref{sec:order} write $L(x)=U(x,h)-\widetilde U(x,h)$. At almost every $x$ the derivative of $L$ exists and is finite almost surely, since functions of bounded variation are differentiable almost everywhere. The increments of the pair are jointly stationary in space by translation and repinning. Thus
+\begin{equation*}
+ \E |L(x+\delta)-L(x)|^2=o(\delta)\,,
+\end{equation*}
+uniformly in $x$, by the fourth moment in \eqref{eq:space} and uniform integrability after division by $\delta$. Cauchy--Schwarz on the partition gives
+\begin{equation*}
+ Q(U(\cdot,h))=Q(\widetilde U(\cdot,h))\qquad\text{almost surely}\,.
+\end{equation*}
+The second variable is independent of $U(\cdot,0)$. This independence holds before passage to the limit because the second initial row and the common future noise are independent of the first input.
+
+Now let $h$ decrease to zero along a countable sequence. The laws of the rows modulo constants are the same at all times. For a fixed partition the sums converge to the initial sum by trajectory continuity, and their $L^2$ approximation errors for $Q$ are independent of $h$. Thus $Q(U(\cdot,h))\to Q(U(\cdot,0))$ in probability. Independence passes to the limit. Being independent of the row of which it is a function, the latter variable equals $D(b-a)$ almost surely.
+
+For completeness, conditionally on the spatial past at $a$, the squared increment over $[a,b]$ has conditional mean $D(b-a)$, by orthogonality and convergence of the sums. Apply this to each subinterval of a deterministic partition. The conditional characteristic function of a centered increment of length $\delta$ at argument $z$ differs from $\exp(-Dz^2\delta/2)$ by $O_z(\delta^{3/2})$ in first norm by Taylor expansion and \eqref{eq:space}. Replace the factors from right to left and refine. This gives the conditional normal law of the increment over the whole interval, independently of the preceding increments. Taking a leftmost point before all observations and repinning at zero gives the two-sided Brownian law. Every extracted limit has this law. This proves Theorem~\ref{th:row}.\hfill$\square$
+
+\step{Why a first moment test by itself is insufficient}
+For the spatial hypotheses alone take $Z(x)=A B(x)$ with $B$ standard two-sided Brownian motion and $A$ an independent variable equal to $1$ or $2$ with equal probabilities. This process has stationary increments, satisfies \eqref{eq:pred} exactly and has $\Var Z(m)/m=5/2$. Its rescalings all have the same non-Gaussian law, since their fourth moment at one exceeds $3(5/2)^2$. The argument with two independent inputs in the same noise excludes this possibility in the theorem.
+
+\step{Another way to test prediction}
+Suppose $\Var Z(m)/m\to D$ and for each finite collection of disjoint intervals the centered increment on the last interval has covariance of one fixed sign with every bounded increasing function of the preceding increments. The sign may depend on the collection. Then \eqref{eq:pred} holds. Indeed use the successive increments on the mesh of the observations up to zero as coordinates, divided by $\sqrt m$. The covariance of each with $B_m(u)$ tends to zero by polarization of the variances. For a Lipschitz test, a sufficiently large multiple of the sum of the coordinates plus or minus the test is increasing. Apply the sign assumption, with truncation, to these two functions. Thus the covariance with the test also tends to zero. Approximate bounded continuous tests on compact sets and use the uniform moment bounds for the tails. This verification of \eqref{eq:pred} needs only a sign for covariances with a single increment, without a rate of spatial mixing.

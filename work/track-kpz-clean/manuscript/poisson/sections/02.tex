@@ -1,0 +1,56 @@
+\section{Finite paths and the choice of scales}\label{sec:finite}
+
+\step{Lists of visits}
+The expected sum of a nonnegative function of an ordered list of $k$ distinct Poisson points and of the configuration after their removal equals its integral in the $k$ points with the remaining process an independent copy. Indeed condition on the count in a bounded box and cancel the descending factorial against the Poisson probabilities, then exhaust the plane. In particular the expected number of lists in time order over duration $t$, with sum of distances from a fixed starting station through the successive visits at most $l$, is
+\begin{equation}\label{eq:list}
+ \frac{t^k(2l)^k}{(k!)^2}\,.
+\end{equation}
+Integrate in the successive displacements. The same estimate applies from a fixed end backwards.
+
+A path with energy $E=\int\dot\pi^2/2$ moves total distance at most $\sqrt{2tE}$. On a return even the constant trial scores at least zero. A competitor with $k$ visits must have $E\leq k$. Thus the chance of such a competitor is at most $(Ct/k)^{3k/2}$. For each finite duration the maximum is attained by a polygonal path since only finitely many lists can compete and straight pieces minimize energy between visits. This argument also works for all pairs in a compact with duration bounded away from zero, allowing a fixed extra distance and adding a bounded constant to the energy. Each list gives a measurable score, obtained by taking its prescribed rewards and subtracting the kinetic costs between consecutive visits and the two endpoints. Maximizing it over lists automatically credits incidental visits as well. Composition follows by cutting. The same statements hold for a flat initial row, using the estimate from the terminal.
+
+For deterministic endpoints the maximizing list is almost surely unique. Conditional on all times in a bounded box, two different lists have equal score only on a null set, by varying the position of a point on just one list. Exhaust by boxes. In the flat case the first segment is vertical. For paths to ordered ends, exchanging tails at a meeting shows that one can take ordered paths, and unique paths with the same start have identical pasts up to their last meeting. For ordered starts and ends the sum for the ordered pairing dominates that for the crossed pairing. For varying endpoints we use the following direct consequence. When paths with ordered endpoints are unique at the two extremes, all paths with endpoints strictly between them stay between them. Crossing either extreme twice, including a shared endpoint, would give a second optimizer at that extreme.
+
+A translation by an affine function of time preserves the point process. Translating a path by $z+ut$ changes the kinetic cost by $u$ times the original displacement plus $u^2/2$ times the duration. Hence at each fixed duration the corrected scores $F_{s,t}(x,y)+(y-x)^2/(2(t-s))$ are stationary under separate translations of the two spatial variables. Reversing time transposes the kernel in law on deterministic rows, which contain no points almost surely.
+
+\step{The mean and an exponential bound}
+The list estimate gives $\E P_t\leq Ct$ for $t\geq1$ and $\E P_t\leq Ct^{3/2}$ for $t\leq1$. A visit near the middle of the constant path gives $g>0$. Concatenating equal duration trials and using a final constant trial proves $\E P_t/t\to g$. Write
+\begin{equation*}
+ \enorm{X}=\inf\{a>0:\E e^{|X|/a}\leq 2\}\,.
+\end{equation*}
+For $t\geq1$ we claim
+\begin{equation}\label{eq:initial}
+ \enorm{P_t-\E P_t}\leq C\sqrt t,\qquad
+ 0\leq gt-\E P_t\leq C\sqrt t\log(2+t)\,.
+\end{equation}
+
+First restrict to a finite box and put $X=P_t-\E P_t$ there. For $Z=e^{a X}$ use
+\begin{equation*}
+ \Var Z\leq \E\sum_{p\in\PiP}|Z(\PiP)-Z(\PiP\setminus\{p\})|^2\,.
+\end{equation*}
+Indeed split the process into $k$ independent processes of intensity $1/k$. The variance is bounded by the sum of expected conditional variances on resampling each one, by revealing in order and applying Jensen to each martingale difference. In those conditional variances compare to deletion of the whole component. Color the points independently with $k$ colors. As $k\to\infty$ the colors are distinct with probability tending to one. Domination by the total count times an exponential in that count justifies the limit.
+
+Deletion costs at most one and costs zero off the maximizing list. For its length $L$ the variance bound gives
+\begin{equation*}
+ \E e^{2aX}-(\E e^{aX})^2\leq C a^2 \E[L e^{2aX}]\leq C' a^2 t \E e^{2aX}\qquad(|a|\leq1)\,.
+\end{equation*}
+In the last inequality use $L\leq C_0 t$ first. On the complement use $|X|\leq L+Ct$ and the list tail with $C_0$ large, and $\E e^{2aX}\geq1$. For $|a|\leq c/\sqrt t$ absorb the right side. Iterating the logarithmic bound at $a/2^i$ and using $\E X=0$ gives $\log\E e^{aX}\leq C a^2 t$. This gives the first estimate in \eqref{eq:initial} on exhausting the plane.
+
+For $u\geq3$ split the return of length $2u-2$ in half. Extend each half by one at the middle to reach a common nearest integer $j$ at cost at most one. This gives the upper bound by a maximum over $j\in\Z$ of sums of two scores of duration $u$ plus two. Their mean sum is $2\E P_u-j^2/u$ by shear. Summing the exponential tails over $j$ gives
+\begin{equation*}
+ \E P_{2u-2}\leq2\E P_u+C\sqrt u\log(2+u)\,.
+\end{equation*}
+Indeed the sum of $\exp(-c j^2/u^{3/2})$ is $O(u^{3/4})$. Iterate on $u_i=2+2^i(u-2)$, divide by $2^i$ and let $i$ increase. The left limit is $g(u-2)$ and the summed error is $O(\sqrt u\log(2+u))$. This proves \eqref{eq:initial}.
+
+\step{Two scales}
+For $T\geq1$ let
+\begin{equation}\label{eq:env}
+ a_T=\enorm{P_T-gT},\qquad A_T=\sup_{s\geq1}a_s\min\{(T/s)^{1/10},(T/s)^{3/5}\},
+ \qquad W_T=\sqrt{T A_T}\,.
+\end{equation}
+Since $a_1>0$, \eqref{eq:initial} gives $cT^{1/10}\leq A_T\leq C\sqrt T\log(2+T)$. For $T\geq s\geq1$ the supremum gives
+\begin{equation}\label{eq:ratio}
+ (T/s)^{1/10}\leq A_T/A_s\leq(T/s)^{3/5},\qquad
+ (T/s)^{11/20}\leq W_T/W_s\leq(T/s)^{4/5}\,.
+\end{equation}
+In particular both scales are increasing and continuous. We will use these powers only through strict inequalities. By choosing $A_T$ from the full centered score we can work without a separate comparison of its standard deviation and mean deficit.

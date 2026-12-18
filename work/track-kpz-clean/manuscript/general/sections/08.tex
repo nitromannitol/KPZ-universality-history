@@ -1,0 +1,99 @@
+\section{Estimates at many scales}\label{sec:frequency}
+
+We first prove that most levels satisfy the tests used below. The distinction between an old array and a fresh draw in a box is essential. All probability bounds in this section are made for deterministic proposed locations before choosing a meeting or a source.
+
+\begin{lemma}\label{lem:frequency}
+Fix $E>0$ and a fraction $\delta>0$. In \eqref{eq:bands}, the following hold together at all but a fraction $\delta$ of its levels, outside ordinary probability or total marked or shifted mass $O(P^{-E})$ within the truncation.
+\begin{enumerate}
+\item The two forward paths and the common backward path stay within $C W_T$ of their own characteristic lines for their first $8T$ steps. For marks, begin at the two children and the common chosen parent, omitting the modified step.
+\item For every fixed $\lambda,\rho,\eta>0$ and $B\geq1$, on $[-8T,8T]$ in local time the ordinary array satisfies
+\begin{equation}\label{eq:frequent}
+ e(\pi)\leq C-b_0\diam_X(\pi)+\lambda|X_{\rm start}|,\qquad
+ K(p,q)/A\geq-C\ \text{ if }\ t_q-t_p\geq\rho T,\quad |X(p)|,|X(q)|\leq B\,.
+\end{equation}
+Here $b_0>0$ is uniform. These same inequalities have conditional probability at least $1-\eta$ under fresh product sampling in $B_c$ given its exterior.
+\item Include a fixed finite list of tests using only layers at distances in $[aT,bT]$ from the proposed location for fixed $0<a<b$, provided each product failure probability is sufficiently small. Such tests can include upper bounds on the probability of failure under fresh sampling.
+\end{enumerate}
+The constants depend also on the desired fraction, error power, endpoints of the range of levels and the fixed test parameters. The bounds in the second assertion may use finitely many translated lines and shorter time intervals.
+\end{lemma}
+
+\begin{proof}
+\step{Counting bad levels}
+For a deterministic candidate put possible failures in groups indexed by $p$ of size at most $C_0\log P$ in number. Require their layers disjoint within each residue class modulo fixed $m$. If a failure of group $p$ affects a level $r$, then give it size $1+|p-r|$, and let $J_p$ be the largest such size, zero when none occurs. At most $2\sum_p J_p$ levels fail. For each fixed $b'>0$ it suffices to make $\sup_p\E e^{b'J_p}$ arbitrarily close to one. Indeed take $b'=4m(D_1+1)/(\delta c_b)$ and $C_0\log\sup_p\E e^{b'J_p}\leq1$. Exponential Markov on each residue class bounds the probability of more than $\delta c_b\log P$ bad levels by $mP^{-2D_1-1}$. This applies in particular when each pair has error
+\begin{equation}\label{eq:freqtail}
+ C(1+|p-r|)^C\exp\{-cZ^\nu 2^{\nu|p-r|}\}\,,
+\end{equation}
+for some $\nu>0$ and arbitrarily large fixed $Z$, by summing against $e^{b'(1+|p-r|)}$. For bounded $|p-r|$ an arbitrarily small constant suffices. This proves assertion 3 with $p=r$ and $2^m>b/a$. Conditional failure probability above $\eta'$ costs at most the product error divided by $\eta'$ by Markov and uses only the same layers.
+
+\step{A preliminary bound on paths}
+Compare each modified evolution with the ordinary one using the same pin. At the modified step the height change at station $j$ is at most
+$1+|u_O|+|w_O|+|W_j|+\max(|H_j-H_{j-1}|,|H_j-H_{j+1}|)$
+on the preceding layer, and later take the maximum on the relevant cone. By \eqref{eq:oscrow}, \eqref{eq:marklaw} and \eqref{eq:residual} the error on every relevant site is at most $C_{D_1}\log P$ except with probability $O(P^{-D_1})$ for arbitrarily large $D_1$. Thus the score of each optimal piece off the exceptional step differs from its ordinary stationary height increment by at most $2C_{D_1}\log P$. Apply \eqref{eq:path}, \eqref{eq:confined} and \eqref{eq:oscrow} to all deterministic pairs and durations on the polynomial list before selection. If $U$ is the maximal distance from the characteristic through the later point divided by $W_t$ at duration $t$, then
+\begin{equation*}
+ -C_{D_1}\big((\log P)^2+\log P\sqrt{1+U}\big)\leq R(\pi)/A_t
+ \leq C_{D_1}\log P-cU\,.
+\end{equation*}
+For the lower bound split the height difference at the site nearest that characteristic on the earlier cut. The spatial length is at most $1+UW_t$. Consequently $U\leq C'_{D_1}(\log P)^2$. Moving the line to the other endpoint costs a factor two. Use the full forward arms and $P$ steps backwards, all with durations $\tau\in[P/4,P^{K_0+1}]$.
+
+\step{One tangent to a concave function}
+Use either time orientation $\iota=\pm1$ and either sign $\sigma=\pm1$. From a proposed origin $[i_*,t_*]$ put $Y(t)=\sigma\{\iota(i(t_*+\iota t)-i_*)-vt\}$, so $Y(t)\leq s_\sigma t$ for $s_+=1-v,\ s_-=v$. At level $T=2^r$ let
+\begin{equation*}
+ B_T(t)=W_T\left((t/T)^{\kappa/2}+(t/T)^{1-\kappa/2}\right)\,.
+\end{equation*}
+If the maximum $M$ of $Y(t)/B_T(t)$ over positive integer times exceeds $Z$, then its maximizing time $t$ exceeds one since $B_T(1)\geq cT^{(1-\kappa)/2}$. It is below $\tau/4$ since at later times the preliminary bound gives ratio at most $C(\log P)^2(T/\tau)^{\kappa/2}=o(1)$. Choose dyadic $h=2^p$ with $h\leq t<2h$. The tangent to $MB_T$ at $t$ has slope
+\begin{equation*}
+ c_1 M B_T(h)/h\leq q=MB_T'(t)\leq(1-\kappa/2)s_\sigma\,.
+\end{equation*}
+We may require $q$ arbitrarily small for large $P$. Indeed $Y(t)\geq cT^{(1-\kappa)/2}$ forces $t\geq cT^{(1-\kappa)/2}$. Applying the preliminary estimate to just this prefix gives $q\leq Y(t)/t\leq C(\log P)^2W_t/t\leq C'(\log P)^2t^{-\kappa}=o(1)$. The tangent exceeds $MB_T$ at $h/2$ and $4h$ by at least $4c_2 M B_T(h)$ by strict concavity of both powers after rescaling to $1\leq t/h\leq2$. Lower it by $2c_2 MB_T(h)$. A rightmost geodesic close to this line would be strictly above the given path in the signed coordinate at both ends and strictly below at $t$. This is impossible by agreement between two meetings. In both time orientations we choose the path in chronological order before changing coordinates.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.42cm,y=.87cm,font=\footnotesize,>=Stealth]
+\draw[gray,->] (.15,0)--(4.4,0) node[right]{time};
+\draw[gray!65,densely dotted] (.5,0)--(.5,2.0) (1.6,0)--(1.6,2.5) (4,0)--(4,3.6);
+\draw[sea,very thick,domain=.35:4.2,samples=70] plot (\x,{1.55*sqrt(\x)});
+\draw[clay,thick] (.45,1.075)--(4.12,3.324);
+\draw[gray,dashed] (.45,1.256)--(4.12,3.505);
+\draw[black,thick] (.5,.72)--(1,1.22)--(1.36,1.65)--(1.6,1.96)--(2.4,2.02)--(3.06,2.38)--(4,2.52);
+\fill (1.6,1.96) circle (1.8pt);
+\node[below] at (.5,0){$h/2$};\node[below] at (1.6,0){$t$};\node[below] at (4,0){$4h$};
+\node[sea,left] at (.35,.95){$MB_T$};
+\node[clay,right] at (4.12,3.32){lowered tangent};
+\end{tikzpicture}
+\caption{A maximizing deviation gives two opposite changes of order. A comparison path confined about the lowered tangent would have to meet the tested path twice.}
+\end{figure}
+
+To make the tests deterministic take $m'=2^j Z,\ j\geq0$, covering $m'\leq M<2m'$. Put $U=m'B_T(h)$. The intercept and slope are bounded by $CU$ and $CU/h$. Round both down to meshes $\delta' U$ and $\delta' U/h$, with $\delta'<\min(c_1/2,c_2/10)$. The error is at most $5\delta'U$. Keep the bounded list with slopes $q'\geq c_1U/(2h)$ and $q'$ below a sufficiently small fixed constant. At each test
+\begin{equation*}
+ q'h/W_h\geq c m' B_T(h)/W_h\geq c' m'2^{\kappa|p-r|/2}\,,
+\end{equation*}
+by the lower power for $h\leq T$ and the upper power for $h\geq T$.
+
+The comparison is the rightmost ordinary geodesic between the rounded ends of this line on $[h/2,4h]$, in chronological order. Its velocity $v'=v+\sigma q'$ stays in a compact subinterval of $\mathcal V$ by the upper bound on $q'$. Write $d'=f'(v')$ and take a common exponent $\kappa_1>0$ for the slopes used here. For $q'h/W_h$ large,
+\begin{equation}\label{eq:velocity}
+ q'h/W_{4h}(d')\geq c(q'h/W_h)^{\kappa_1}\,.
+\end{equation}
+Take the largest $u$ with $q'\leq a W_u/u$ as in \eqref{eq:neighbor}. It exists, is less than $h$ by \eqref{eq:powers} and satisfies $q'\asymp W_u/u$ by the consecutive ratios. Then $W_u(d')\asymp W_u$ by \eqref{eq:neighbor}. The left side is at least $c(h/u)^{\kappa_1}$ while $q'h/W_h\leq C h/u$. This proves \eqref{eq:velocity}.
+
+By \eqref{eq:negative}, \eqref{eq:pair} and \eqref{eq:path} at $d'$, the comparison path leaves a tube of radius $c_2U/2$ about its line with probability at most $C\exp(-c q'h/W_{4h}(d'))$. Here $U$ is comparable to $q'h$ and absorbs the rounding errors. Summing over $j$ gives \eqref{eq:freqtail} with a possibly smaller $\nu$. The groups of layers $[h/2,4h]$ for each origin and orientation are disjoint within residue classes modulo four. Thus $Y(t)\leq ZB_T(t)$ throughout on the required levels. Both signs and $B_T(8T)\leq16W_T$ give assertion 1.
+
+\step{Uniform scores on these levels}
+At proposed time $u$ use the groups of intervals $[u+2^p,u+2^{p+1}]$ and $[u-2^{p+1},u-2^p],\ p\geq0$, including the two central unit intervals at $p=0$. Count a shared cut only on the interval ending there. Use every group meeting the testing range in positive length, hence $p\leq r+4$. Test each interval and every dyadic subinterval from bisection down to unit length. For duration $l$ let $w=\min(1,l/T)$ and $a=\kappa/4$. On its cuts require
+\begin{align*}
+ e(\pi)&\leq CZ w^a\log(2+|X_{\rm start}|)-2b_0\diam_X(\pi),\\
+ K(i,j)/A&\geq-CZ w^a\quad\text{for } |X_{\rm start}|\leq B+2,\quad |j-i-vl|\leq1\,,
+\end{align*}
+for feasible pairs in the second line. For $l\geq\rho T/100$ require the second bound and feasibility for all pairs in $|X|\leq B+2$.
+
+Cover each unit strip in $X$ by $C/w$ intervals of width $W_l$. Use \eqref{eq:path} at threshold $CZ w^{-a}\log(2+|j'|)$ in strip $[j',j'+1)$. By \eqref{eq:powers}, $A_l/A\leq C w^{2a}$ and $(A_l/A)(W/W_l)\geq c$. Summing over the strips costs at most $Cw^{-1}\exp(-cZw^{-a})$. For the lower bound, on each starting interval the corresponding near-characteristic ends are in a fixed window at scale $l$. For macroscopic durations the full prescribed window is bounded at that scale and all pairs communicate for large $P$. Use Proposition~\ref{prop:regular} with multiplier $Z w^{-a}$. The failure probability is at most $Cw^{-1}\exp(-c(Zw^{-a})^{\theta_0})$ for some $\theta_0>0$. There are at most $C/w$ intervals of this length in a group. Summing over lengths gives \eqref{eq:freqtail} since $\log_2(1/w)\geq(r-p)_+$. Require also the conditional probability of failure in that group given the exterior to be at most $c\eta(1+|r-p|)^{-2}$, with $c$ so the sum is at most $\eta$. Markov's inequality preserves \eqref{eq:freqtail}. The groups use disjoint counted layers.
+
+We may require also that all old weights and marks in these layers, and all visible fresh weights, have absolute value at most $C_{D_1}(\log P+\log(2+|X|))$. This costs $O(P^{-D_1})$ by the exponential tails and $\sum_j(2+|X(j,t)|)^{-2}\leq C W$ per cut. For fresh sampling the bound holds with conditional failure probability as small as desired, by the product law. Restrict it to the visible sites whenever no condition may be imposed on hidden variables.
+
+An arbitrary time interval meets at most two partial outer intervals. Each partial interval splits into at most two maximal dyadic subintervals of each length, since each parent meets a boundary. Thus there are at most eight pieces of a given length and $\sum w^a\leq C_\kappa$. If $D'$ is the sum of their diameters, then addition bounds the score by
+\begin{equation*}
+ C_Z(1+\log(2+|X_{\rm start}|)+\log(2+D'))-2b_0D'\,.
+\end{equation*}
+Absorb the logarithms to get the first bound of \eqref{eq:frequent}. In an interval of length at least $\rho T$ one piece has length at least $\rho T/100$, since the shorter pieces total less than $16\rho T/100$. From each end follow the nearest stations to the characteristic to the two cuts of this reserved piece. Each displacement differs from its characteristic one by at most one. Connect across the reserved piece and sum the lower bounds. This proves assertion 2.
+
+All tests are on deterministic lists before selection. For instance the necessary sites, cuts and cones lie inside coordinate magnitudes $3P^{K_0+4}$. There are at most $CP^{5(K_0+5)}$ pairs and lengths, and at most $CP^{2(K_0+2)}$ candidate origins, allowing both parents and children. Allocate the loss fraction among the finitely many tests and signs, use $D_1=E+12(K_0+5)$ before these unions and sum over the sources once more for the marked measures. The extra factor $\sigma^2$ is constant. For shifts use the original array before the increases, separately for each fixed pair. Only $O_{K_0}(\log P)$ layer groups occur. No independence conditional on a meeting or on success has been used.
+\end{proof}

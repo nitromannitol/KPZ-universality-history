@@ -1,0 +1,116 @@
+\section{Interacting Brownian heights}\label{sec:brownianheights}
+
+At sites $i\in\Z$ let $B_i$ be independent standard Brownian motions and consider
+\begin{equation}\label{eq:bd}
+ \dd h_i=\dd B_i+g(h_i-h_{i-1})\dd t\,.
+\end{equation}
+We use the increasing limit with zero drift at a finite left endpoint going to $-\infty$. We require $g$ to be nonnegative, nonconstant, nonincreasing, convex and continuously differentiable, with $g(+\infty)=0$. Put $V(x)=-\int_0^x g(y)\dd y$.
+
+\begin{theorem}\label{th:bd}
+The conclusions of Theorem~\ref{th:scale} hold for \eqref{eq:bd} at every $d\in\R$ in each of the following cases.
+\begin{enumerate}
+\item For a nonzero finite positive measure $\nu$ supported in $[\gamma_0,\gamma_1]\subset(0,\infty)$,
+\begin{equation*}
+ g(x)=\int e^{-\gamma x}\nu(\dd\gamma)\,.
+\end{equation*}
+\item The function $g$ has polynomial growth. For some $C,m\geq1$, for every $R\geq1$ and $\tau\geq C R^m$,
+\begin{equation}\label{eq:localconvex}
+ z\longmapsto g(-\tau\log z)\quad\text{is convex on }[e^{-R/\tau},e^{R/\tau}]\,.
+\end{equation}
+\end{enumerate}
+For $z>0$ let $\pi_z$ have density proportional to $e^{-zx-V(x)}$. Choose $z$ for which the mean is $d$. Let $D$ be the variance of $\pi_z$. Then $b(d)=z$ with $v=1/D$ and $b''(d)>0$.
+\end{theorem}
+
+Examples in the second case are $g(x)=(-x)_+^\nu$ and $g(x)=\log^\nu(1+e^{-x})$ for $\nu>1$. Indeed where $g'<0$ it suffices that $g''/|g'|\geq1/\tau$. In the first example the ratio is $(\nu-1)/|x|$. In the second, with $l=\log(1+e^{-x})$, it is $(\nu-1)|l'|/l+l''/|l'|$, bounded below on $[-R,R]$ by $c_\nu/(1+R)$. For the first case of the theorem \eqref{eq:localconvex} holds on the whole positive axis with $\tau=1/\gamma_0$. When $\nu$ is supported on more than one point, no substitution $e^{c h_i}$ with $c>0$ makes \eqref{eq:bd} linear, since this would require $g(x)=A+B e^{-cx}$. The limit at infinity forces $A=0$, whereas $(\log g)''$ is a positive variance.
+
+\step{Construction}
+For a continuous time interval $[s,s+T]$, write $b_i(t)=B_i(t)-B_i(s)$. On a chain starting at $-n$ solve successively to the right after subtracting these paths. The equations exist globally since each site is bounded below by its initial height plus $b_i$, and its predecessor is bounded above on the interval. Scalar comparison gives order, commutation with constants and increase as the cutoff recedes.
+
+Choose $\beta>0$ with $g(x)\leq C(1+e^{-\beta x})$. For $y_i=\exp\{\beta(h_i-b_i)\}$ we have
+\begin{equation*}
+ \dot y_i\leq C_i(y_i+y_{i-1}),\qquad
+ C_i=C\beta\exp\{\beta\sup_{[s,s+T]}|b_{i-1}-b_i|\}\,.
+\end{equation*}
+Almost surely $C_i\leq C_*(1+|i|)^{1/2}$ simultaneously by Gaussian tails. Taking integer intervals first gives such a bound on all bounded intervals. For inputs bounded by $L(1+|i|)$ in absolute value a supersolution is
+\begin{equation*}
+ \exp\{M(t-s)+(\beta L+t-s)(1+|i|)\}\,,\qquad
+ M=C_*^2(1+e^{\beta L+T})^2\,.
+\end{equation*}
+This follows by $u+A^2\geq A\sqrt u$ for $A,u\geq0$. Together with the lower bound it proves finiteness and at most linear height growth. Pass to the integral equations at each site using the bounds there and at its predecessor.
+
+The maps compose. Evolution from the full intermediate height dominates the solution with a common cutoff. Conversely keep a fixed cutoff on the second interval. Up to a given site only finitely many intermediate values enter, continuously. Approximate those values by taking a farther left cutoff in the first interval. Keeping that farther cutoff throughout increases the output by comparison at the second cutoff. Pass to the two limits. Local comparison in moving cylinders follows on each interval of constant interior site set by scalar comparison, with order on entry supplied by the collar. A collar of width $2+|v|$ suffices. The construction gives the required measurability, translations and noise laws.
+
+\step{Equilibrium}
+Start a finite chain with independent gaps $\eta_i=h_i-h_{i-1}$ of law $\pi_z$ and give the leftmost Brownian motion drift $z$. We prove that the gaps at time $T$ still have product law and the outgoing Brownian motion of drift $z$ at the last site is independent of those final gaps.
+
+For one step let $P$ be the centered Brownian input and $Q$ the independent site noise. The gap satisfies $\dd\eta=\dd(Q-P)+f(\eta)\dd t$, with $f=g-z$. Its stationary law is $\pi_z$ and the process is reversible. Indeed on paths staying in $(-l,l)$ up to $T$, relative to Brownian motion of variance rate two with Lebesgue initial measure, its path density starting from $\pi_z$ is proportional to
+\begin{equation*}
+ \exp\left\{\frac{F(\eta(0))+F(\eta(T))}{2}
+ -\int_0^T\left(\frac{f'(\eta(t))}{2}+\frac{f(\eta(t))^2}{4}\right)\dd t\right\},
+ \qquad F(x)=-zx-V(x)\,.
+\end{equation*}
+Use the bounded stopped Brownian drift formula and It\^o's formula with $F'=f$. The density and restriction are invariant under reversal, as is the reference measure by symmetry of the Gaussian density. Let $l\to\infty$ by nonexplosion.
+
+In reversed time
+\begin{equation*}
+ D_r=\eta(T-r)-\eta(T)-\int_{T-r}^T f(\eta(t))\dd t\,,
+\end{equation*}
+is Brownian of variance rate two, independent of $\eta(T)$. The sum $E=P+Q$ is independent of the whole gap path. The outgoing height has reversed increments
+\begin{equation*}
+ h_i(T)-h_i(T-r)=zr+\tfrac12(E(T)-E(T-r)-D_r)\,.
+\end{equation*}
+This proves the assertion for one gap. Induct, since the next input is independent of the preceding final gaps, and the next initial gap and noise are fresh.
+
+Couple the chain to the chain with zero drift at $-n$ using the same initial row and noise. Let $\delta_i\geq0$ be the former height minus the latter. Then $\delta_{-n}(t)=zt$ and by convexity
+\begin{equation*}
+ \dot\delta_i=g(\eta_i)-g(\eta_i-\delta_i+\delta_{i-1})
+ \leq |g'(\eta_i)|\delta_{i-1}\,.
+\end{equation*}
+The supremum of $|g'(\eta_i)|$ up to $T$ has all moments uniformly in $i,n$. In the first case use $|g'|\leq\gamma_1 g$, the superexponential decay of the density at the negative end and the Brownian maxima for the two adjoining heights after centering. In the second case use $|g'(x)|\leq g(x-1)$ and the exponential tails. Thus up to each fixed site $j$ the probability of some rate exceeding $\sqrt n$ tends to zero by summation. Otherwise
+\begin{equation*}
+ \sup_{t\leq T}\delta_j(t)\leq zT\frac{(T\sqrt n)^{n+j}}{(n+j)!}\longrightarrow0\,.
+\end{equation*}
+This transfers equilibrium and the temporal law to the full construction. Independence of future noise and composition give stationarity of space-time increments. The product law and Brownian temporal law give \eqref{eq:row} and \eqref{eq:rowlimit} by sums of independent increments and the functional central limit theorem.
+
+\step{The slope}
+The integral normalizing $\pi_z$ and all its derivatives converge locally uniformly on $z>0$. Indeed $V$ grows at least quadratically at the negative end by a decreasing secant, and $V(x)=o(x)$ at positive infinity. The mean $d$ has derivative $-D<0$ in $z$. As $z\downarrow0$, the normalizing integral diverges and the first absolute moment on the negative half-line before normalization stays bounded. Thus $d\to\infty$. As $z\to\infty$ the mass above every fixed $a$ vanishes by comparison with $[a-2,a-1]$, as does the positive first moment. This proves the full range and local uniformity in density of the preceding moment estimates. Integration of the derivative of the density gives $\E g(\eta)=z$. For $R(x)=g(x)-b(d)-b'(d)(x-d)$, differentiating the expectations in $-z$ gives
+\begin{equation*}
+ \E R(\eta)=\E\eta R(\eta)=0,\qquad
+ D^2 b''(d)=\E\eta^2 R(\eta)>0\,.
+\end{equation*}
+Indeed a nonzero convex residual with the first two vanishing moments has both signs and two sign changes. Subtract from $x^2$ an affine function so the roots are at these changes. The product with $R$ is nonnegative everywhere and positive on an interval.
+
+\step{Evolving maxima}
+For a list of two or three input trajectories driven by the same noise, let $w_i(\tau)=\tau\log\sum_j\exp(h_i^j/\tau)$ for $\tau>0$ and take $p_{ij}$ proportional to $\exp(h_i^j/\tau)$ with sum one. Write $x_{ij}=h_i^j-h_{i-1}^j$. For fixed $\tau$, after subtracting $B_i$ the derivative is $\sum_j p_{ij}g(x_{ij})$. Whenever \eqref{eq:localconvex} holds on the range of the terms involved,
+\begin{equation*}
+ g(w_i(\tau)-w_{i-1}(\tau))
+ =g\left(-\tau\log\sum_j p_{ij}e^{-x_{ij}/\tau}\right)
+ \leq\sum_j p_{ij}g(x_{ij})\,.
+\end{equation*}
+Thus in the first case take $\tau=1/\gamma_0$. This gives a supersolution above the initial maximum. Compare first on each finite cutoff, where the leftmost site needs only nonnegative drift. Hence \eqref{eq:approx} holds with error $\log(3)/\gamma_0$.
+
+\step{A varying parameter for polynomial growth}
+In the second case increase $m$ so $|g'(x)|\leq C(1+|x|)^m$. Fix $0<\delta<1/(6m)$, a spatial origin $i_0$ and $N\geq1$. Put $r_i=2+N^3+|i-i_0|$. In what follows $M$ denotes a possibly changing random variable at least one, with each fixed moment bounded uniformly in $N,i_0$ and the tests. We first show that throughout $[0,N]$ at all sites
+\begin{equation}\label{eq:gap}
+ |x_{ij}|\leq M r_i^\delta\,.
+\end{equation}
+For stationary inputs sum the moment bounds of arbitrarily high degree on unit intervals over time and space.
+
+Choose $a,b$ bounding all regular initial increments including rounding. Take stationary trajectories $A^-,A^+$ of slopes $a-1,b+1$ in the same noise and put
+\begin{equation*}
+ C_i^-=ai+\sup_{j\geq i}(A_j^-(0)-aj),\qquad
+ C_i^+=bi+\sup_{j\leq i}(A_j^+(0)-bj)\,.
+\end{equation*}
+The first has increments at most $a$, the second at least $b$. Both dominate the respective initial stationary profiles by at most $M r_i^\delta$. Indeed the excess at each site is the supremum of a walk with negative drift and exponential increment tails. Its uniform exponential tail follows by summing exponential bounds over lengths, then use high moments over the sites. Both profiles have at most linear growth.
+
+Their evolutions stay above $A^\pm$ by order and below
+\begin{equation*}
+ A^\pm_i(t)+M r_i^\delta+M' N^{-2}t\,.
+\end{equation*}
+Indeed the change in a gap from the added term is bounded by $C M r_i^{\delta-1}$. By the derivative bound and the stationary estimate the drift increases by at most $M' r_i^{(m+1)\delta-1}\leq M'N^{-2}$. Compare with this supersolution on each finite cutoff. This proves \eqref{eq:gap} for the two additional trajectories from $C^\pm$. Coordinatewise order of gaps is preserved, since on each finite cutoff the drift in the gap equation is nondecreasing in the preceding gap and the noise cancels in differences. Pass to the limit. This proves \eqref{eq:gap} for the regular inputs.
+
+Use $\tau_i=M_1 r_i^{m\delta}$ with $M_1$ large enough for \eqref{eq:localconvex} at all gaps in \eqref{eq:gap}. In the preceding comparison at $i$, changing $w_{i-1}(\tau_i)$ to $w_{i-1}(\tau_{i-1})$ costs at most
+\begin{equation*}
+ (\log3)|\tau_i-\tau_{i-1}|\leq M r_i^{m\delta-1}\,,
+\end{equation*}
+since the derivative in $\tau$ is an entropy. Before this change the gap is between the smallest and largest $x_{ij}$. Thus the drift increases by at most $M_2 r_i^{2m\delta-1}\leq M_2 N^{-2}$. Now $w_i(\tau_i)+M_2 N^{-2}t$ is a supersolution above the initial maximum. These random constants are used only in pathwise comparisons after subtracting the Brownian paths. The error in the box of \eqref{eq:approx} is at most $M N^{3m\delta}$. Since $\delta$ can be arbitrarily small we have \eqref{eq:approx} for every positive exponent. This proves Theorem~\ref{th:bd}.\hfill$\square$

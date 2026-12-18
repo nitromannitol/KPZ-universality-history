@@ -1,0 +1,74 @@
+\section{One change of the spatial displacement}\label{sec:proof}
+
+For every interval $i$ and pair of offsets $e_A,e_B$ use
+\begin{align*}
+ U_J&=\max_{x,y:\,J_i(x)=J}
+       \{D_i(x)+K_i(x,y)+H_{i+1}(y+e_J)\},\\
+ V_J&=\max_{y:\,J_{i+1}(y)=J}
+       \{D_{i+1}(y)+H_{i+1}(y+e_J)\}\,.
+\end{align*}
+Thus $V_J\leq U_J$. Write $E_J(l,u)=\{U_J>u\}$ and $F_J(l,u)=\{V_J>u\}$. When $K_i$ is resampled, all labels through cut $i$ stay fixed and the labels at $i+1$ are recomputed. In particular $E_J$ is increasing in this matrix.
+
+\step{The two probability bounds}
+Use offsets $(0,\rho)$ and set
+\begin{equation*}
+ Z_i(l)=\max_x\{D_i(x)+H_i(x+\rho\ind_{\{J_i(x)=B\}})\}\,.
+\end{equation*}
+In $Z_i$ the displacement occurs just before interval $i$. In $Z_{i+1}=\max(V_A,V_B)$ it occurs just after. We require for $(l,u)\in\mathcal D=[-L,L]\times[-3L,3L]$,
+\begin{equation}\label{eq:decouple}
+ \left|\Prob(Z_i(l)>u)-\E\{1-(1-\Prob_i(E_A))(1-\Prob_i(E_B))\}\right|\leq\xi\,.
+\end{equation}
+For the second bound, off interval $i$ require almost surely, at almost every $(l,u)$,
+\begin{equation}\label{eq:two}
+ \Prob_i\big(F_A(l+a,u+b)\cap F_B(l-a,u+b)\big)
+       \leq \Prob_i(E_A(l,u))\Prob_i(E_B(l,u))\,.
+\end{equation}
+
+\step{The probability attached to the selected interval}
+For given $l,u$ and offsets write
+\begin{align*}
+ d_i&=\Prob_i(E_A\setminus F_A)+\Prob_i(E_B\setminus F_B),\\
+ g_i&=1-(1-\Prob_i(E_A))(1-\Prob_i(E_B))-\Prob_i(F_A\cup F_B)\\
+    &=d_i+\Prob_i(F_A\cap F_B)-\Prob_i(E_A)\Prob_i(E_B)\,.
+\end{align*}
+Positive association of $E_A,E_B$ gives $g_i\geq\Prob_i(E_A\cup E_B)-\Prob_i(F_A\cup F_B)\geq0$. Define
+\begin{equation}\label{eq:thin}
+ t_i=\min(1,g_i/d_i),\qquad
+ T=t_i(l,u)\quad\text{at the interval in \eqref{eq:drop}}\,,
+\end{equation}
+with value zero at $d_i=0$. In $T$ use offsets $(0,\rho)$ for label $A$ and $(-\rho,0)$ for label $B$. Hold the numerical values $l,u$ fixed throughout the conditional probabilities. This prescription uses no auxiliary choice of paths.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+\step{Telescoping}
+Subtract from each maximum in \eqref{eq:change} its first offer plus the difference of the two offers times $\ind_{\{l>0\}}$. The subtractions cancel in expectation by stationarity. Each remainder is nonnegative with integral half the square of the price giving a tie. This proves \eqref{eq:second} and permits truncation to $|l|\leq L$ at cost $C\xi L^2$. Project both original maxima to $[-3L,3L]$ at the same cost by the tail bound. Write the difference as an integral of exceedance indicators in $u$ and telescope from $Z_0$ to $Z_p$. By \eqref{eq:decouple},
+\begin{equation*}
+ \mathcal R(\phi)=\sum_{i<p}\iint_{\mathcal D}\phi(l)\E g_i\dd l\dd u+O(p\xi L^2)\,.
+\end{equation*}
+Here we still use $(0,\rho)$ for both labels.
+
+\step{The two small intervals of integration}
+Put $m=\max(m_A,m_B+l)$ and $\delta=m_A-m_B$. Write $\zeta$ for the conditional failure probability of \eqref{eq:small}. On success,
+\begin{equation*}
+ m-2g\leq\max_J V_J\leq\max_J U_J\leq m+2g,\qquad
+ U_J\leq m_J+l\ind_{\{J=B\}}+2g\,.
+\end{equation*}
+The lower bound tests the ordinary winning path through its exit. Below this band in $u$ we have $g_i\leq\zeta$, and above it $g_i\leq2\zeta$. Inside the band when $|l-\delta|>8g$, only the group winning at the estimates can exceed the level on success, and its best entrance offer also wins at its exit. Indeed a better opposite prefix there with its own offset would lose at most $2g$ on changing the offset, less than the separation of the two offers whenever the first exceeds $u$. Thus $g_i\leq2\zeta$ there as well.
+
+It follows that replacing $g_i$ by $t_i d_i$ outside
+\begin{equation*}
+ |l-\delta|\leq8g,\qquad |u-m_A|\leq11g\,,
+\end{equation*}
+costs at most $C L^2\zeta$ in integral. Inside this rectangle the excess is $(g_i-d_i)_+$. By \eqref{eq:two} it is bounded by the loss of the intersection when the two $F$ tests are tightened. At fixed $u$ the $A$ test decreases and the $B$ test increases in $l$, and at fixed $l$ both decrease in $u$. Integrating the losses first for the price changes and then for the level changes costs at most $44ga+32gb$. This calculation is conditional on the exterior. Its average uses $\E\zeta\leq\xi$.
+
+\step{Returning to a single sample}
+There remain the two terms $t_i\ind_{E_J\setminus F_J}$, averaged and integrated. In each keep only
+\begin{equation*}
+ u\geq M^{(J)}-G,\qquad M^{(J)}=\max_y\{D_{i+1}(y)+H_{i+1}(y+e_J)\}\,.
+\end{equation*}
+Outside the preceding rectangle the total discarded integral is bounded by the estimate for $g_i$. Inside it, on \eqref{eq:small}, we have $M^{(J)}\leq m_A+10g$ so the restriction is automatic. Thus the cost per interval is again $C\xi L^2$ in expectation.
+
+In the term for $B$ replace $H_{i+1}(y)$ everywhere by $H_{i+1}(y-\rho)$ before evaluating the integrals. This preserves the joint law with all preceding matrices, including the conditional probability calculation in $t_i$. Now the offset of the contributing group in each term is zero, $M^{(J)}=M$ and $E_J\setminus F_J$ means precisely \eqref{eq:drop}. Only the losing label can contribute. Since its initial total is $M-|\Delta-l|$, the integration domain is exactly \eqref{eq:triangle} up to null boundaries and the truncation to $\mathcal D$. The change of variables has unit absolute Jacobian. When $D_*\leq L/4$ the triangle is inside $\mathcal D$. Otherwise extending the sum of the integrals costs at most $G^2$ on this sample by uniqueness of the selected interval. This proves the formula with $\phi(l)$. Finally $|l-\Delta|\leq G$ in the triangle.
+\end{proof}
+
+\step{Two paths supplied by the choice}
+At \eqref{eq:drop}, take an entrance $x$ of label $J$ and an exit $y$ giving a total above $u$ with the ordinary continuation. The opposite label owns $y$. Use its prefix to the same $y$ and continue together. Each path loses less than $G$ from its own group's optimum and they have opposite labels on every earlier cut. More precisely, for $s>0$ one may require that the entrance still beats the level on making its label less favorable by $2s$ in $l$, at cost at most $8ps/G$ in probability. Indeed at fixed $u$ each tightened test loses length at most $2s$ in $l$, and $M_A-G\leq u\leq M_A+G$ on \eqref{eq:triangle}. At the intermediate price both prefixes then win by at least $s$ through the entrance cut. The other prefix wins at the original price at $y$ and hence on every earlier cut along it. The first wins through $x$ at the less favorable price. For the first path use the prefix and step selected by the stricter test.

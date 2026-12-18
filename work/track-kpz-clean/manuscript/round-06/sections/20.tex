@@ -1,0 +1,82 @@
+\section{Independent perturbations}\label{sec:mixtures}
+
+\begin{proposition}\label{prop:mix}
+Keep \eqref{eq:survival}, the normalization of the mean and $F(0)$, and the second bound in \eqref{eq:residual}. In place of log-concavity assume that the law $\mu$ of $Y$ is a mixture of laws with continuous log-concave distribution functions. Given the mixing variable, draw $X,X'$ independently from the conditional law. Suppose for some $0<\delta<1$ that
+\begin{equation}\label{eq:minor}
+ \operatorname{law}(X,X')\geq\delta\,\mu\otimes\mu\,.
+\end{equation}
+Then the conclusions of Theorem~\ref{thm:main} hold.
+\end{proposition}
+
+\begin{proof}
+The marginal is absolutely continuous. After \eqref{eq:residual} the only use of log-concavity of the weight distribution function is in Lemma~\ref{lem:density}. We show that its lower estimate persists and that the upper estimate holds on an event of arbitrarily high probability determined by the allowed weights alone.
+
+\step{A product inequality}
+Use independent pairs as in \eqref{eq:minor} at finitely many sites. Denote the arrays again by $X,X'$. For events $C,D$ of an array and $p=1-\sqrt{1-\delta}$,
+\begin{equation}\label{eq:rev}
+ \Prob(X\in C,X'\in D)\geq\big(\Prob(X\in C)\Prob(X'\in D)\big)^{1/p}\,.
+\end{equation}
+It suffices to show $\E[f(X)g(X')]\geq\|f\|_p\|g\|_p$ at one site for bounded positive functions bounded away from zero. Indeed integrate one pair at a time, using the two resulting $p$-norms as functions of the remaining variables, then approximate indicators.
+
+Put $w=e^{-s}g+(1-e^{-s})\E g$ and $r=1-(1-p)e^s$. The derivative of $\log\|w\|_r$ times $\E w^r$, for $r\ne0$, is
+\begin{equation*}
+ \E[w^{r-1}(\E w-w)]-\frac{1-r}{r^2}
+ \left(\E[w^r\log w^r]-\E[w^r]\log\E[w^r]\right)\,.
+\end{equation*}
+The parenthesis is at most $\Cov(w^r,\log w^r)$ by Jensen. For $u>v>0$, nonnegative covariance of $x^{r-1}$ and $x^{-1}$ under uniform measure on $[v,u]$ gives
+\begin{equation*}
+ (v^{r-1}-u^{r-1})(u-v)\geq
+ \frac{1-r}{r}(u^r-v^r)(\log u-\log v)\,.
+\end{equation*}
+Apply this to independent copies of $w$ to see that the derivative is nonnegative. At $r=0$ use continuity with $\|w\|_0=\exp\E\log w$.
+
+Take $e^{-s}=1-\delta$, so $r=p/(p-1)<0$. The residual probability measure after removing the product part in \eqref{eq:minor} and normalizing has both marginals $\mu$. Thus $U=\E[g(X')\mid X]$ is the conditional average under this residual coupling of $w(X')$. Jensen for $x^r$ gives $\|U\|_r\geq\|w\|_r\geq\|g\|_p$. Apply H\"older to $(fU)^p U^{-p}$ to get $\E[fU]\geq\|f\|_p\|U\|_r$.
+
+\step{Prices on both cuts}
+Let $Z=Z(X)$ be the normalized maximum in Lemma~\ref{lem:density}, with or without a tube restriction. Given the array of mixing variables its distribution function $U$ is log-concave by that proof. Let $C$ require every allowed path in the full windows to score at most $-B-1$ before adding prices. By \eqref{eq:low}, $\Prob(C)\geq p_0>0$. Write $u$ for its conditional probability given the mixing variables. For every choice of prices, $U(-B-1)\geq u$.
+
+For the lower bound use the event $D$ that the pair with highest prices admits a score above $B$, with probability at least $p_1>0$ as in the lemma. With $v$ its conditional probability, \eqref{eq:rev} gives $\E[uv]\geq(p_0p_1)^{1/p}=b_0$. Thus $\min(u,v)\geq b_0/2$ with probability at least $b_0/2$. Take $R>B$ so large that $\Prob(Z>R)<b_0^2/16$ by \eqref{eq:path}. With probability at least $b_0/4$,
+\begin{equation*}
+ U(-B-1)\geq b_0/2,\qquad U(B)\leq1-b_0/2,\qquad
+ U(R)\geq1-b_0/4\,.
+\end{equation*}
+Apply the secant estimate of Lemma~\ref{lem:density} and average.
+
+For the upper bound use the test $Q(X)=\Prob(X'\in C\mid X)\geq a$, depending only on weights of the allowed paths and independent of the prices. With $q=\Prob(Q<a)$ we have $aq\geq(qp_0)^{1/p}$ by \eqref{eq:rev}, so $q$ can be made arbitrarily small. For $u>0$ the density on $[-B,\infty)$ given the mixing variables is bounded by $-\log u$ as in the lemma. Since $Q(X)=\E[u\mid X]$, for every interval $J$ there,
+\begin{equation*}
+ \Prob(Z\in J,Q\geq a)\leq a^{-1}\E[u\ind_{\{Z\in J\}}]\leq |J|/(ea)\,.
+\end{equation*}
+Here $u(-\log u)\leq1/e$ with value zero at zero.
+
+In Section~\ref{sec:ordinaryupper} add this test to $\mathcal T_i$ for each listed tube. Choose $B$ to cover the lower bound $V-m\geq-CA$ in local units, then $a$ small enough for the finite list. Use the full lists of allowed sites before deleting infeasible sites. The tests use only counted tube weights away from the descendant box. They persist on $E_i$ and have arbitrarily small product error in assertion 3 of Lemma~\ref{lem:frequency}. Keep the test on the fresh tube when dropping the other conditions. The last display gives \eqref{eq:visible}. The later lower estimate requires no change.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:noise}]
+By changing units take rate one or a standard Gaussian and absorb the translation in $V$.
+
+\step{Exponential}
+Suppose $V\geq a$ and $\E e^V<\infty$. We have $S(x)\asymp e^{-x}$ for $x\geq0$ as in Section~\ref{sec:intro}. The finite lower endpoint gives the other estimate in \eqref{eq:residual}. Use $V$ itself as mixing variable. With $m(x)=\E[e^V\ind_{\{V\leq x\}}]$, the marginal density is $e^{-x}m(x)$. For $x\leq y$ the joint density is
+\begin{equation*}
+ e^{-x-y}\E[e^{2V}\ind_{\{V\leq x\}}]\geq
+ \frac{e^a}{\E e^V}e^{-x-y}m(x)m(y)\,.
+\end{equation*}
+Symmetry gives \eqref{eq:minor}.
+
+\step{Gaussian}
+Take $a\leq V\leq b$ with $a\leq0\leq b$. Write $S_0$ for standard Gaussian survival. For $u,v\geq0$,
+\begin{equation*}
+ S(u+v+b-2a)\leq S_0(u-a+v-a)\leq2S_0(u-a)S_0(v-a)
+ \leq 2S(u)S(v)\,.
+\end{equation*}
+The second inequality of \eqref{eq:residual} follows by conditioning, since Gaussian survival satisfies the first one for arguments bounded below by $a$.
+
+We change the conditional densities, keeping their average fixed. Write $f_v(x)$ for the normal density with mean $v$ and variance one and $f=\E f_V$. Take a smooth function $w$ increasing from zero to one on $[b+1,b+2]$, constant elsewhere. Set
+\begin{equation*}
+ k_v=\frac{\int w f_v}{\int w f},\qquad
+ h_v=(1-\epsilon w) f_v+\epsilon w k_v f\,.
+\end{equation*}
+These densities integrate to one and $\E h_V=f$ since $\E k_V=1$. On the transition interval $-f_v'$ has a positive uniform lower bound by compactness. The perturbation divided by $\epsilon$ has bounded derivative there, so for small positive $\epsilon$ each $h_v$ is decreasing there and on the remaining right tail. Thus its distribution function has concave logarithm up to $b+1$ and is positive concave thereafter, with matching logarithmic derivatives.
+
+For $x\geq a$ we have $h_v(x)\geq c f(x)$ uniformly in $v$, by compactness up to $b+2$ and $\inf_v k_v>0$ beyond. Hence $\E[h_V(x)h_V(y)]\geq c f(x)f(y)$ whenever one argument is at least $a$. For both below $a$ use nonnegative covariance of the two original densities as decreasing functions of $V$. This proves \eqref{eq:minor} and completes both applications of Proposition~\ref{prop:mix}.
+\end{proof}
+
+The Gaussian example also permits an additional independent exponential of arbitrary rate. Add independent copies to the two conditionally independent draws. This preserves \eqref{eq:minor} and the log-concavity of each conditional distribution function by convolution. The upper tail is comparable to the exponential one. To get the other bound in \eqref{eq:residual} condition on the sum of the bounded and exponential shifts, which is still bounded below.

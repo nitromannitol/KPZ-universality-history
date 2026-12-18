@@ -1,0 +1,43 @@
+\section{Comparison at one obstacle}\label{sec:compare}
+
+Fix $T>0$. Let $L$ have a bounded density relative to the law of $B(x)-|x|$ plus a deterministic constant. Let $\chi$ be a smooth compactly supported function of the heights at finitely many specified terminal sites, at least one. Distinct transition steps and initial functions are sampled independently unless a dependence is specified. For $R=P,Q$ write $G_s(f)=\E\chi(R_s f)$ and
+\begin{equation*}
+ J_R(s)=\E\int_\R \ind_{\{Q_{T-s}L\leq B+c\}}G_s(B+c)\dd c,\qquad 0\leq s\leq T\,.
+\end{equation*}
+Here the reference formula also acts on $L$, which has linear decay. The absolute integral is bounded uniformly by the length of the support projection to one coordinate times $\|\chi\|_\infty$, since constants commute with the transition. For $0<h\leq T-s$ put $A=Q_{T-s-h}L$. With the independent pair from \eqref{eq:twopairs} we have
+\begin{equation}\label{eq:move}
+ J_R(s+h)-J_R(s)=(\E_+-\E_-)\int_\R \ind_{\{A\leq X+c\}}G_s(Y+c)\dd c\,.
+\end{equation}
+For the first term use the Markov property. For the second use $Q_h A\leq B+c$ exactly when $A\leq -Q_h^\top(-B)+c$. Only the reference transition is transposed.
+
+\step{Bounds on the obstacle}
+Put $\Lambda=\log(1/h)$ and $\eta=\sqrt g\,\Lambda^2$. On each $[x-1,x+1]$ consider an event of the increments of $A$ and independent auxiliary variables. Write $p$ for its probability with the increments of $A$ replaced by Brownian increments. For every $\epsilon>0$ its probability is at most
+\begin{equation}\label{eq:localbrownian}
+ h^{-o(1)}p^{1-\epsilon}+O(h^\infty)\,,
+\end{equation}
+uniformly in $x,s$. Indeed bound the initial density by its supremum and confine the maximizing starts to $[x-D,x+D]$ with $D=\Lambda^{2/3}$. By \eqref{eq:tail} the failure probability is $O(h^\infty)$ for drift $-|x|$ and for zero drift, since $D^3=\Lambda^2$ and the bound after scaling absorbs the covering factor uniformly in duration. At duration zero the restriction costs nothing. Subtract the input value at the center. The Gaussian increment density for the piecewise linear trend, splitting at its corner, has $1/\epsilon$ norm at most $\exp(C_\epsilon D)$. Apply H\"older, remove the restriction and use Brownian invariance.
+
+Choose $M=2g\lceil h^{-1}/(2g)\rceil$. Use the variable $z=Y(-M)+c$. Restrict to $|z|\leq M/4$ at cost $O(h^\infty)$ in \eqref{eq:move}. Indeed $R_sY$ has the law of $R_{s+h}B$ in the plus case and $R_s B$ in the minus case. Its value at a fixed terminal site has uniformly bounded moments of every order. Also $\|Y(-M)\|_p=O_p(\sqrt M)$ by Brownian increments and \eqref{eq:change}. Commute the shift with the random transition before integrating and use compact support at that site.
+
+Except on an event of probability $O(h^\infty)$, uniformly over these shifts, the following statements hold.
+\begin{enumerate}
+\item Within $[-M,M],\ |X-Y|\leq\eta$. Each of $X,Y,A$ oscillates by at most $\eta$ on every interval of length $10g$ there.
+\item For $|x|\geq M-10g$ both $X(x)+c$ and $Y(x)+c$ exceed $A(x)$ by at least $M/4$.
+\end{enumerate}
+For the first claim apply Brownian reflection, \eqref{eq:localbrownian} and a union bound over a grid of spacing $g$. For the difference at grid points use \eqref{eq:change} and $h^{\gamma/2}=o(\sqrt g)$ by a positive power, then use the oscillation bounds with smaller constants. For the second use $|Y(-M)|\leq M/16$ and bound $|X(x)|,|Y(x)|,|A(x)+|x||$ by $|x|/8$ there. The latter bounds follow by summing over exterior unit intervals, using Brownian reflection, the height moments and the supremum moment estimate following \eqref{eq:tail}. The latter is uniform on unit intervals after scaling, since for moment order $p\geq2$ and $0<u\leq U$ the factor $u^{p/3}(1+u^{-2/3})$ is bounded.
+
+\step{What to observe}
+Fix $z$ and the independent obstacle. Observe $Y+c$ on the left half-line up to $-M$ and then on the first cell of length $2g$. Continue with the present profile unless the following rule requests a switch. At the right endpoint of a $Y$ cell switch to $X$ when $Y+c-A\leq10\eta$. At the right endpoint of an $X$ cell switch to $Y$ when $X+c-A\geq16\eta$. Skip exactly one cell at each switch. End with $Y$ on the right half-line from $M$. Return zero for an impossible ending or a failed test $A\leq X+c$ anywhere on an observed $X$ cell. This procedure only uses the record relative to $Y(-M)$, with $z$ added.
+
+On the stated good event the ending is possible and the test is exact. In a continuing $Y$ run the margin at the previous endpoint exceeds $10\eta$, so on the next cell the margin for $X$ exceeds $7\eta$. At the first switch out of such a run the margin for $Y$ is in $[8\eta,10\eta]$. At the switch back the $X$ margin is in $[16\eta,18\eta]$, since at the start of the run it is at most $13\eta$. These bounds use oscillation at most $2\eta$ for each margin over the skipped cell and the next cell together. In particular the first cell after switching back cannot request a switch. Every skipped cell is safe and the exterior bound forces the last run to use $Y$.
+
+On success form a continuous profile $\widehat Y+c$ from the record. On the observed $X$ cells take $X+c-5\eta$. Lower $Y+c$ by $5\eta$ at every endpoint adjoining a skipped cell, tapering the lowering linearly to zero within the adjacent observed $Y$ cell. Interpolate linearly across each skipped cell between the resulting values. Use $G_s(\widehat Y+c)$ as the recorded answer. On the good event
+\begin{equation}\label{eq:loss}
+ 0\leq Y-\widehat Y\leq 10\eta\,\ind_{E_\eta},\qquad
+ E_\eta=\{x:A(x)-Y(x)\geq\sup(A-Y)-40\eta\}\,.
+\end{equation}
+Indeed the two interpolated endpoints lie between $4\eta$ and $6\eta$ below the true values and the oscillation there is at most $\eta$. Wherever a change was made the $Y$ margin is at most $24\eta$ by the switching bounds. On success all $Y$ margins are at least $-\eta$. A change also requires
+\begin{equation}\label{eq:shiftlength}
+ \sup(A-Y)-\eta\leq c\leq \sup(A-Y)+10\eta\,,
+\end{equation}
+by the first switch. Thus for fixed paths the range of shifts that cost anything has length at most $11\eta$. The expected recorded answers for the two signs, integrated over $|z|\leq M/4$, differ by $O(h^\infty)$ by Section~\ref{sec:record}. The exceptional events cost the same by boundedness and the polynomial length.

@@ -1,0 +1,140 @@
+\section{Moments from a spatial row}\label{sec:timem}
+
+\step{Convexity of the mean}
+First use the bound of order $\sqrt H$ proved below at speed zero. At a fixed slope its proof uses only that the growth rates at that slope and two fixed neighboring slopes are finite. Take $q=(1-\rho)q_1+\rho q_2$ with $q_1<q_2$ in the interval of tests and $0<\rho<1$. Pin three independent rows at zero. Shift the two outer rows by $H(\bar b-b(q_i))$, where $\bar b=(1-\rho)b(q_1)+\rho b(q_2)$. The expected initial lines of these rows agree at some $x_*=O(H)$ and there equal $qx_*$. Their maximum exceeds $qx$ by at least $c|x-x_*|$ with $c>0$. Thus the shifted maximum plus $\epsilon H$ dominates the middle row on the entire line with probability tending to one. Indeed the spatial supremum estimate below on $|x|\leq C H$ costs $O(\sqrt H)$, and on doubled intervals farther out the excess is linear. Sum the moment bounds. At the terminal $(0,H)$ both shifted rows have mean $H\bar b$. The fluctuation bound, order and \eqref{eq:approx} now give $b(q)\leq\bar b+\epsilon$ by division by $H$ and passage to the limit. This proves convexity, hence continuity on the open interval.
+
+Choose a supporting slope $-v$ at $d$ and set $\Delta(u)=b(d+u)-b(d)+vu$. Then $G$ is continuous and nondecreasing for small positive radii and $0\leq\Delta(u)\leq 2G(|u|)$. We will show that $v$ is unique.
+
+\step{Choice of scales}
+Choose a sequence $r_n\downarrow0$ such that
+\begin{equation}\label{eq:chosen}
+ \lambda_n\coloneqq G(r_n)/r_n^p=\max_{r_n\leq r\leq r_0}G(r)/r^p\,,
+\end{equation}
+where $r_0$ is small and fixed. Such sequences exist by continuity and \eqref{eq:nonflat}. Along every such sequence $\lambda_n\to\infty$. Put $S_n=1/r_n$ and take $T_n,W_n$ from \eqref{eq:units} with $S=S_n$. Then
+\begin{equation}\label{eq:upper}
+ 0\leq\Delta(u)\leq 2\lambda_n\max(|u|,1/S_n)^p\qquad(|u|\leq r_0)\,.
+\end{equation}
+For larger arguments this follows from \eqref{eq:chosen}, and for smaller ones from monotonicity of $G$.
+
+Use moving coordinates $z=x-vt$, with the initial point taken as the origin. Round to nearest sites and times when necessary. Write $Y_q(H)$ for the increment of $Z_q$ over duration $H$ along this moving line. For $1\leq H\leq T_n$ use the auxiliary scales
+\begin{equation}\label{eq:aux}
+ S=(D^2\lambda_n H)^{1/(p+1)},\quad W_0=2S^2/D,\quad R_q=1+(S|q-d|)^{p-1}\,.
+\end{equation}
+In particular $S=S_n$ at $H=T_n$. We will prove for a fixed $q_0>0$ and every $k\geq1$,
+\begin{equation}\label{eq:time}
+ \|Y_q(H)\|_k\leq C_k S\sqrt{R_q}\qquad(|q-d|\leq q_0)\,.
+\end{equation}
+It suffices to work at all sufficiently large orders. Take $q_0$ small enough to allow comparisons at slopes up to distance $3q_0$ from $d$.
+
+\step{Comparison in a cylinder}
+Consider a cylinder $|z|\leq L$ up to duration $H$, and a copy with the same noise inside, including the outer collar, with a fresh stationary input of slope $q$. Both inputs are pinned at the origin. Denote the original and copied heights by $X,\widetilde X$. Run on the original noise two further stationary rows of slopes $q_-<q<q_+$, pinned lower by $b_0>0$. Let $V_-,V_+$ denote their evolutions. Suppose that
+\begin{enumerate}
+\item at the base $\widetilde X\leq X+A$ for $A\geq0$,
+\item on the two lateral collars $V_-,V_+$ respectively dominate $\widetilde X$,
+\item at the terminal over the center both $V_-,V_+$ lie below $X$.
+\end{enumerate}
+Then $\widetilde X\leq X+A+e_H$ at that terminal, allowing bounded rounding errors. Indeed evolve the maximum of the three initial profiles for $X+A,V_-,V_+$. Order gives the required comparison on the collars, so local comparison gives the upper bound by this evolution. Apply \eqref{eq:approx} at the terminal. Reverse the roles for the other bound. Figure~\ref{fig:cylinders} shows the geometry.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.84cm,y=0.76cm,font=\small,>=Latex]
+\draw[thin,black!55] (-.5,0)--(6.45,0);
+\foreach \t in {0,3.8} {
+ \begin{scope}[shift={(\t,0)},xslant=.28]
+ \fill[sea!6] (0,0) rectangle (1.9,2.1);
+ \foreach \s in {0,1.9} {
+ \fill[clay!20] (\s-.09,0) rectangle (\s+.09,2.1);
+ \draw[clay,thick] (\s,0)--(\s,2.1);}
+ \draw[sea] (0,0) rectangle (1.9,2.1);
+ \draw[sea,dashed] (.95,0)--(.95,2.1);
+ \fill[sea] (.95,0) circle(2pt) (.95,2.1) circle(2pt);
+ \end{scope}}
+\draw[<->] (.95,-.42)--node[below]{$4L$}(4.75,-.42);
+\draw[<->] (.59,2.55)--node[above]{$2L$}(2.49,2.55);
+\draw[->] (-.48,.16)--node[left]{$H$}(-.48,2.15);
+\draw[black!40] (7,-.2)--(7,2.9);
+\begin{scope}[shift={(10.65,.65)}]
+\draw[->] (-2.75,0)--(2.8,0) node[below]{$z$};
+\draw[black!45,dashed] (-2.4,-.5)--(-2.4,1.8) (2.4,-.5)--(2.4,1.8);
+\draw[clay,very thick] (-2.4,1.5)--(0,-.49)--(2.4,1.5);
+\draw[sea,thick] (-2.4,.62)--(2.4,.62);
+\draw[sea,fill=white,thick] (0,.62) circle(2pt);
+\node[sea,above] at (0,.68) {$X$};
+\node[clay,above right] at (-2.36,1.43) {$V_-$};
+\node[clay,above left] at (2.36,1.43) {$V_+$};
+\node[below] at (-2.4,0) {$-L$}; \node[below] at (2.4,0) {$L$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two copies retain noise in disjoint moving cylinders. In a frame centered on either cylinder, the tilted mean heights dominate near the sides and lie lower at the center.}\label{fig:cylinders}
+\end{figure}
+
+Use this argument in two cylinders with centers separated by $4L+O(1)$ at the initial time. Keep the same original stationary process in both cylinders, repinning it at each base center. Redraw the exterior independently for each copy. The two copies have independent changes with the original law by disjointness of the retained noises. The original changes in the two cylinders differ in $L^k$ by at most $C_k\sqrt L$, by two spatial increments in \eqref{eq:row}. For lattice space the centers are integer translates so the rounding convention is identical.
+
+\step{Spatial and temporal suprema}
+A spatial supremum of centered differences over distance $L\geq1$ has norm at most $C_k\sqrt L$ by summing successive dyadic grids. At level $j$ the maximum of $O(2^j)$ increments of length $O(2^{-j}L)$ costs at most $C_k 2^{j/k-j/2}\sqrt L$ until unit scale. Finish by the unit bound. Take $k>p+3$.
+
+For fixed $n$ let $M$ be one plus the supremum of the ratio in \eqref{eq:time} with the constant omitted. It is finite by summing unit increments. On a moving box of duration $H$ and width $O(L)$ with $L=rW_0,\ r\geq1$,
+\begin{equation}\label{eq:box}
+ \|\osc Z_q\|_k\leq C_k S(M\sqrt{R_q}+\sqrt r)\,.
+\end{equation}
+At level $j$ divide time into $2^{\lfloor(p+1)j\rfloor}$ parts and space into $2^{2j}$ parts. By \eqref{eq:row}, \eqref{eq:aux} and the definition of $M$, the norm of the maximum of differences between neighboring grid points and from points to their parents is at most
+\begin{equation*}
+ C_k 2^{j((p+3)/k-1)} S(M\sqrt{R_q}+\sqrt r)\,.
+\end{equation*}
+Stop when the time mesh is of order one. The spatial mesh then has order $rS^2 H^{-2/(p+1)}$, bounded below uniformly for large $n$. In a final cell use a spatial supremum on its first row and the maximum of the unit oscillations over its width. This costs at most a constant times the square root of the width in $L^k$, so the same geometric sum applies. This proves \eqref{eq:box}. Once $M$ is bounded, for bounded $r,R_q$ the tail of the sum proves tightness in the scaled moving box with continuous limits, including vanishing oscillation in the last cells.
+
+For the coarser estimate below, without $M$, we have
+\begin{equation}\label{eq:coarsebox}
+ \|\osc Z_q\|_k\leq C_k(H+\sqrt L)\quad (H,L\geq1)\,,
+\end{equation}
+on the corresponding boxes at every comparison slope. To see this divide time into $2^j$ and space into $2^{2j}$ parts, keeping the spatial grid at unit scale once reached. Up to unit time, increments over time $h\geq1$ cost $C_k h$ by summing unit increments and the bounded speed. Thus the maximum costs at most $C_k2^{j(3/k-1)}(H+\sqrt L)$. In the last cells of width $O(1+L/H^2)$ use the same spatial argument.
+
+\step{A bound of order $\sqrt H$}
+Fix $1\leq u\leq H$ and use $L=C_* uH$ with $C_*$ sufficiently large, slopes $q_\pm=q\pm q_0$ and $b_0=q_0L/2$. At the collars and terminal the required mean margins are at least $q_0 L/4$, since the time terms are bounded by $C H$. Hence \eqref{eq:coarsebox} gives failure probability at most $C_k u^{-k/2}$. Take $A=u\sqrt H$ for the initial comparison. This and the comparison between the two original changes have the same failure bound at threshold $A$ by the spatial supremum estimate. The errors in \eqref{eq:approx} exceed $A$ with probability at most $C_k u^{-k}$, since $\alpha<1/2$. Thus two independent copies $Y,Y'$ of $Y_q(H)$ satisfy
+\begin{equation*}
+ \Prob(|Y-Y'|>C u\sqrt H)\leq C_k u^{-k/2}\,.
+\end{equation*}
+For $u>H$ use $\|Y\|_k\leq C_k H$ directly. Integration with $k$ arbitrarily large and Jensen using centering prove $\|Y_q(H)\|_j\leq C_j\sqrt H$ for every fixed $j\geq1$.
+
+\step{Absorbing the unknown moment}
+Fix $\nu=1/2+1/(p-1)$ and $1/\nu<\tau<2$. Take $u\geq U$ with $U$ large and set
+\begin{equation*}
+ r=u^\tau R_q,\qquad L=rW_0,\qquad A=u S\sqrt{R_q}\,.
+\end{equation*}
+When $r\geq c_* S^{p-1}$ for a fixed small $c_*>0$, the preceding bound at order $j\geq2k/(1-\tau/2)$ gives
+\begin{equation*}
+ \Prob(|Y-Y'|>A)\leq C_k u^{-2k}\,,
+\end{equation*}
+since $H/S^2\leq C S^{p-1}$ and $\sqrt H/A\leq C u^{\tau/2-1}$.
+
+Otherwise put $a=\beta r^{1/(p-1)}/S$ with $\beta>0$ small. Choose $c_*$ small enough that $a\leq q_0$. Take $q_\pm=d\pm a$ and $b_0=a L/2$. For $U$ large, $|q-d|\leq a/10$ and $1/S_n\leq1/S\leq a$. By \eqref{eq:upper},
+\begin{equation*}
+ H\Delta(\pm a),\ H\Delta(q-d)\leq 2H\lambda_n a^p
+ =\frac{\beta^{p-1}}{D}a L\leq aL/100\,.
+\end{equation*}
+The required mean margins in the cylinder comparison are at least $aL/4$, including bounded collar errors for large $U$. Since $R_{q_\pm}=1+\beta^{p-1}r$, \eqref{eq:box} bounds the probability of a failed margin by
+\begin{equation*}
+ C_k\left(\frac{MS\sqrt r}{a L}\right)^k
+ \leq C_k M^k u^{-k\tau\nu}\,.
+\end{equation*}
+At threshold $A$ the spatial costs have failure probability $C_k u^{-2k}$ by the bound at order $j$ and $\sqrt L/A\leq C u^{\tau/2-1}$. The same holds for \eqref{eq:approx} by using order $2k$ and $H^\alpha\leq C S$. Hence
+\begin{equation*}
+ \Prob(|Y-Y'|>C A)
+ \leq C_k u^{-2k}+ C_k M^k u^{-k\tau\nu}\,.
+\end{equation*}
+The last exponent in absolute value exceeds $k$ by the choice of $\tau$. Integrating above $U$ against $u^{k-1}$ and applying Jensen as before gives
+\begin{equation*}
+ M^k\leq C_k(1+U^k)+C'_k U^{-k(\tau\nu-1)}M^k\,.
+\end{equation*}
+Fix $U$ large and absorb the last term. This proves \eqref{eq:time}.
+
+\step{Longer durations}
+For each fixed $A_0<\infty$ consider slopes $q=d+\theta S_n/W_n$ with $|\theta|\leq A_0$. At the scales $W_n,T_n,S_n$, \eqref{eq:box} gives tightness on compact space-time boxes, splitting at multiples of $T_n$ for longer durations. Write $U^\theta$ for the rescaled stationary trajectory, initially pinned at zero, in \eqref{eq:rescaled} with starting time zero. Its mean is
+\begin{equation}\label{eq:tilts}
+ \theta x+c_n(\theta)t,\qquad c_n(\theta)=T_n\Delta(\theta S_n/W_n)/S_n\,,
+\end{equation}
+up to vanishing rounding errors. The coefficients are uniformly bounded by \eqref{eq:upper}. For every $\epsilon>0$ and fixed $T_*>0$ the positive parts of
+\begin{equation}\label{eq:envelope}
+ \sup_{t\leq T_*,\,x\in\R}\{|U^\theta(x,t)-\theta x|-\epsilon |x|\}\,,
+\end{equation}
+have bounded moments of each fixed order uniformly for these slopes. On every unit interval about $j\in\Z$ the norm of the first term has bound $C_k\sqrt{1+|j|}$ by \eqref{eq:row} on the base and \eqref{eq:box} in a translated box. Use Markov's inequality of arbitrarily high order and sum over $j$.

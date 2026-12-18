@@ -1,0 +1,33 @@
+\subsection{Connecting all points to deterministic rows}\label{sec:mesh}
+
+Fix a bounded time interval and $R\geq1$. Put $S=N^{1/3},\ W=N^{2/3}$ and work in coordinates $(z/W,t/N)$ with $z=i-vt$. Use $|z|\leq RW$. For $0<\delta<1/8$ let $m_*$ be the largest power of two at most $\delta N$. The following construction sends each point $P$ in this box to a point $P_-$ at an earlier time and a point $P_+$ at a later time, on rows with time index divisible by $m_*$. The change in scaled time is at most $C\delta$ and in scaled space at most $C\delta^{2/3}$. We claim that for each fixed $a>0$,
+\begin{equation}\label{eq:join}
+ \limsup_{N\to\infty}
+ \Prob\left(\inf_P\min\{G^0(P_-,P),G^0(P,P_+)\}<-a S\right)
+ \leq C R a^{-6}\delta^{1/6}\,.
+\end{equation}
+The constant depends on the time interval. The same bound holds for a deterministic regular partition with fixed dyadic spacing $\delta=2^{-j}$ in scaled time, rounded to nearest time indices, as detailed below.
+
+\step{Dyadic grids}
+At each power $m$ of two from one through $m_*$ use rows at multiples of $m$ with moving spatial mesh $\lceil m^{2/3}\rceil$, rounding the stations. Use every station at the first boundedly many scales. From each grid point make links in both directions to the next coarser grid, taking the nearest moving station on the first available row at least $m$ steps away. Its distance in time is $m$ or $2m$. The displacement meets the requirement of Proposition~\ref{prop:links} since $\lceil(2m)^{2/3}\rceil/2+1\leq 2m^{2/3}$ for large $m$. Take the initial full grids until reachability is automatic. On those grids take the nearest integer to the required movement. At the coarsest grid add one further link of duration $m_*$. Follow each chain in one time direction. Geometric summation gives the two stated displacement bounds. In the continuous models first link to the integer grid, with a time gap between a fixed large constant and that constant plus two, rounding the moving coordinate. For Poisson use straight segments and for Brownian last passage choose the constant to ensure positive movement. The largest loss on all these preliminary links divided by $S$ tends to zero in probability, by the deterministic kinetic bound or a union bound on Brownian oscillations over $O_R(N^{5/3})$ bounded boxes.
+
+For each direction there are at most $C R (N/m)^{5/3}$ links at scale $m$ in the required enlargement. Give each loss budget
+\begin{equation*}
+ c a S\left((m/N)^{1/36}+m^{-1/30}\right)\,,
+\end{equation*}
+with $c$ small enough that the sum is at most $aS/2$. By \eqref{eq:link} the cost in probability at this scale is at most
+\begin{equation*}
+ C R\left(a^{-6}(m/N)^{1/6}+a^{-5}m^{-1/6}\right)\,.
+\end{equation*}
+We can extend \eqref{eq:link} to $u>0$ by increasing $C$. At each fixed scale the probability tends to zero by the little-oh estimate. Sum the first term geometrically, then use summability of the second after discarding the first finitely many scales. By \eqref{eq:super} this proves \eqref{eq:join}.
+
+To use prescribed dyadic rows instead, end each chain with one more link to the first rounded multiple of $\delta N$ in its direction at least $\delta N$ steps away, taking the nearest moving station. This has duration between $\delta N$ and $3\delta N$ and uses only the original coarsest grid of starts. The same summation applies. In particular $P_\pm$ can be taken on a fixed finite list of rounded dyadic rows.
+
+\step{Oscillations of heights}
+Return to \eqref{eq:grid}. Denote by $U_q$ the height $Z_q/S$ in this box and put $l=|q-d|S$. For $l$ bounded as $N\to\infty$ we have, for $\delta$ dyadic as above and $a>0$,
+\begin{align}
+ &\limsup_N\Prob\left(\osc U_q>C\{a+l\delta^{2/3}+l^2\delta\}\right)\notag\\
+ &\hspace{17mm}\leq C R a^{-6}\delta^{1/6}
+ + C\delta^{-1}a^{-\sigma}(1+\sup_N l+R)^{\sigma/2}\,.\label{eq:osc}
+\end{align}
+Indeed subtract the plane of slope $d$ from \eqref{eq:dom}. By \eqref{eq:join} the resulting height at each point lies between the values on the two chosen rows up to error $a S$. Replacing this plane by the one at $q$ costs $C S(l\delta^{2/3}+l^2\delta)$ by the quadratic bound. Use \eqref{eq:time} on the moving line and \eqref{eq:spatial} on each of $O(\delta^{-1})$ rows for the remaining term. This proves \eqref{eq:osc} in either orientation.

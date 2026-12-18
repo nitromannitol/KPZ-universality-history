@@ -1,0 +1,66 @@
+\section{Observing two profiles over a short interval}\label{sec:record}
+
+\step{Observations with small independent errors}
+Use \eqref{eq:scales} and let $\sigma=h^{20}$. We will make polynomially many observations at polynomially bounded positions. After repinning at a cut take initial heights up to the cut on both sides and heights at time $h$ at distance at least $l$ on each side. Consider a list of polynomially many linear combinations of these heights, with polynomially bounded coefficients. Add to each combination a fresh independent centered normal of standard deviation $\sigma$. Replacing the two sides by independent copies changes the resulting law by $O(h^\infty)$ in total variation. The combinations themselves may use both sides.
+
+Indeed a measurable unit bounded test convolved with these normals has first and second partial derivatives bounded by $C/\sigma$ and $C/\sigma^2$ by integration against the differentiated densities. Composition with the linear map costs at most a polynomial in $1/h$. Use \eqref{eq:cov} and \eqref{eq:cross} with $r=l$, so $h^\gamma/l$ tends to zero as a power. The same expectation comparison holds when the test is multiplied by a polynomial of fixed degree in the unperturbed heights with polynomially bounded coefficients. Smoothly truncate the heights at a sufficiently large power of $1/h$ and use Brownian increments and \eqref{eq:change} with arbitrarily high moments to remove the truncation. The reference and transpose satisfy these comparisons by their total variation separation and moments.
+
+\step{Boundary increments} For $R=P,Q,Q^\top$ set $Y=R_h B$. Fix a finite mesh in a deterministic interval $[p,q]$, including its endpoints, possibly a singleton. Use independent standard normals $N_x$ and set
+\begin{equation*}
+ U_d=Y(p)-B(p-d),\quad Z=(Y(x)-Y(p)+\sigma N_x)_{p<x\leq q},
+ \quad V_d=B(q+d)-Y(q)\,.
+\end{equation*}
+Write $\widetilde U_g,\widetilde V_g$ for the two outside increments with independent errors of standard deviation $\sigma$ as above. We prove that $(\widetilde U_g,Z,\widetilde V_g)$ differs from the product of its marginals by $O(h^\infty)$ in total variation, uniformly in $p,q$. Also $\widetilde U_g^R$ and $-\widetilde V_g^{R'}$ have laws agreeing to this accuracy for every pair of choices $R,R'$.
+
+For measurable $|\phi|\leq1$ put
+\begin{equation*}
+ F_\phi(u,v)=\E[\phi(Z)e^{uU_l+vV_l-l(u^2+v^2)}],
+ \qquad L(u)=F_1(u,0),\quad N(v)=F_1(0,v)\,.
+\end{equation*}
+Use formal Taylor series at zero, writing $\simeq$ for equality of every fixed coefficient up to $O(h^\infty)$ uniformly in the interval and test. We have
+\begin{equation}\label{eq:factor}
+ F_\phi(u,v)N(u)L(v)\simeq \E\phi(Z)\,.
+\end{equation}
+Indeed add $B(p-l)-Y(p-2l)$ and $Y(q+2l)-B(q+l)$ to the two outside increments. The sums are independent Brownian increments of variance $4l$, independent of $Z$. By cutting at $p-l,q+l$ the additions have laws $V_l,U_l$ independently of each other and of the triple to the required accuracy. Use the preceding polynomial comparison at both cuts. Also $\|U_l\|_k+\|V_l\|_k\leq C_k\sqrt l$ for each fixed $k$ by \eqref{eq:change}.
+
+At $p=q$ the identity $U_l+V_l=B(p+l)-B(p-l)$ gives $F_1(z,z)=1$, hence $LN\simeq1$. Differentiate \eqref{eq:factor} in $u$ and set $u=v=z$. The Gaussian part of $U_l$ cancels the derivative of the centering. Thus
+\begin{align*}
+ L'/L\simeq-N'/N\simeq\partial_u F_1(z,z)
+ &=\E\big[(Y(p)-B(p))e^{z(B(p+l)-B(p-l))-2lz^2}\big]\simeq \kappa h z^2\,.
+\end{align*}
+The last step uses \eqref{eq:cutoff} and the centered response for all three transitions. It follows that $L(z)\simeq N(-z)\simeq\exp(\kappa hz^3/3)$, and \eqref{eq:factor} gives $F_\phi(u,v)\simeq L(u)N(v)\E\phi(Z)$. To obtain $(\widetilde U_g,Z,\widetilde V_g)$ we add two initial Brownian increments and the two errors to the outside coordinates. The same cuts at $p-l,q+l$ now separate the added Brownian increments up to $O(h^\infty)$ in total variation for the resulting list, by the observation estimate. Thus the operation amounts to convolving the two outside coordinates with independent centered normals of variance $2(g-l)+\sigma^2$, also for the marginals. After convolution a unit bounded test has derivatives of order $k$ bounded by $C_k g^{-k/2}$ in those coordinates. Taylor polynomials through degree $k-1$ match in expectation by the coefficient identities, with coefficients that may depend measurably on $Z$. Each expected remainder is $O_k((l/g)^{k/2})$. Arbitrarily large $k$ proves both assertions.
+
+\step{Changing which path is observed}
+For $R=P,Q$ compare
+\begin{equation}\label{eq:twopairs}
+ (+)\quad(X,Y)=(B,R_hB),\qquad
+ (-)\quad(X,Y)=(-Q_h^\top(-B),B)\,.
+\end{equation}
+Divide a deterministic interval into polynomially many cells of length $2g$. Start with $Y$. Observe one profile on a mesh including the cell endpoints, then either continue on the next cell or skip one cell and switch. Each decision can use all past observations. Subtract the first observed height from both paths throughout. With the observation errors specified next, the record laws agree to $O(h^\infty)$ in total variation uniformly over the rules.
+
+For a run of one path $C$ from $p$ to $q$ take its incoming, internal and outgoing increments
+\begin{equation*}
+ C(p)-B(p-g),\qquad (C(x)-C(p))_{p\leq x\leq q},\qquad B(q+g)-C(q)\,.
+\end{equation*}
+Add independent errors of standard deviation $\sigma$ to these quantities, except at the initial zero internal increment. Use separate errors for each proposed start and profile, one for the incoming increment, one for each later mesh point and one for each possible outgoing increment. At a switch use the recorded endpoint plus the two perturbed boundary increments to set the next recorded starting height. The outgoing increment is never shown separately or used to decide a switch. For each deterministic run the three parts have product law to the stated accuracy by the preceding step, also for the negated path by changing the sign of $B$. The interior is Brownian with the added errors.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.93cm,y=.71cm,font=\footnotesize,>=Stealth]
+\fill[gray!10] (4,.05) rectangle (6,3.1);
+\foreach \x in {0,2,4,6,8,10} \draw[gray!65,thin] (\x,.12)--(\x,3);
+\draw[sea,very thick] (0,2.35)--(.6,2.1)--(1,2.55)--(1.5,2.43)--(2,2.64)--(2.8,2.18)--(3.3,2.39)--(4,2.02);
+\draw[clay,very thick] (6,1.12)--(6.6,.71)--(7,.97)--(7.35,.63)--(8,1.12)--(8.5,.72)--(9,.87)--(10,.64);
+\draw[dashed] (4,2.02)--(5,1.24)--(6,1.12);
+\fill (5,1.24) circle (1.8pt) node[below=3pt]{$B(q+g)$};
+\draw[<->] (4,2.68)--node[above]{$g$}(5,2.68);
+\draw[<->] (5,2.68)--node[above]{$g$}(6,2.68);
+\node[above,sea] at (1,2.72) {observe $X$};
+\node[above,clay] at (8,1.44) {observe $Y$};
+\node[below] at (4,0) {$q$};
+\node[below] at (6,0) {$q+2g$};
+\end{tikzpicture}
+\caption{One cell is skipped at a switch. The midpoint height splits the change into two increments and is never observed.}
+\end{figure}
+
+For random runs replace the triples by independent ones in decreasing order of possible starts. At start $p$ the decision to start and all earlier data including the previous outgoing increment use changes through $p-2g$ and Brownian increments through $p-g$. A fixed candidate triple uses changes from $p$ on and increments from $p-g$ on. Apply the observation estimate at $p-g$ to the full list of potential earlier data through those positions and the candidate triple. This list is polynomial in size and uses independent errors, storing repeated entries only once. For each possible $q$ test against the indicator of this start and end times a bounded function of the record, integrating the already replaced future. Omit the past and incoming increment for the first run. Summing over $q$ implements one Brownian path until the rule ends the run, with an independent outgoing increment drawn then, since it is never used to decide the end. Only polynomially many pairs occur. The simulated jumps from $X$ to $Y$ have respective laws $\widetilde U_g^R$ and $-\widetilde V_g^{Q^\top}$ convolved with a centered normal of variance $2g+\sigma^2$. In the other direction use $\widetilde V_g^R$ and $-\widetilde U_g^{Q^\top}$. The boundary increment comparison proves the assertion. 

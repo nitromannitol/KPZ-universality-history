@@ -1,0 +1,91 @@
+\section{One stationary row}\label{sec:intro}
+
+Stationary height differences can be easier to study than the best score between two fixed points. Consider two heights grown over the same time, well separated in space. Their difference, after centering, can be estimated using only two spatial rows. When the paths producing them stay in disjoint strips, the best scores in the strips with deterministic initial data are independent. Comparing the heights and these scores bounds fluctuations in time. We will estimate the probability of leaving a strip by changing the slope of the stationary height.
+
+Our main concern is how few moments suffice for local uniform convergence. A single large arrival can obstruct convergence when all endpoints vary. We isolate the necessary condition on these arrivals. In the proof a lower bound for a short connection between two fixed points is amplified by trying separate routes through the middle of the interval. The resulting estimate is summable over all endpoints down to intervals of one step.
+
+We give one argument for four growth models and for the Brownian model that determines the limiting law. We verify the hypotheses for Brownian last passage in Section~\ref{sec:bm}. For each of the other models the result is conditional on the stated assumptions. These hypotheses concern stationary differences and their means. They contain no estimate on the fluctuations or wandering exponent of a path between two points. We include the identification of the limit.
+
+\subsection{The scores}
+Write $P=(i,s)$ and $Q=(j,t)$, with space first. Use one of the following scores $G(P,Q)$.
+\begin{enumerate}
+\item In vertex last passage on the square lattice use independent identically distributed real weights. At each step time increases by one and the station increases by zero or one. Maximize the sum of the arrivals after the start, including the end.
+\item On the same lattice use $\tau\log\sum_{\pi}\exp(\text{sum on }\pi/\tau)$ for a fixed $\tau>0$. This is the free energy of a directed polymer. Put $\tau=0$ for the other models.
+\item In first passage on $\Z^2$ use minus the minimum sum of nonnegative independent identically distributed edge costs over nearest-neighbor paths. Here time is the second coordinate.
+\item For the inviscid Burgers equation with a Poisson process of intensity one in $\R^2$, maximize the number of points visited during $(s,t]$ minus $\tfrac12\int_s^t\dot\pi^2$ over absolutely continuous paths with the prescribed endpoints.
+\item In Brownian last passage take independent standard two-sided Brownian motions on integer rows. A path moves to the right on each row and takes a vertical step to the next. Sum the Brownian increments on the traversed intervals of all rows from $s$ through $t$, including both, and maximize. Horizontal positions are real.
+\end{enumerate}
+In directed models take $s<t$, with value $-\infty$ for impossible pairs. Use zero for a path consisting of one point. In Brownian last passage allow also horizontal pieces on a single row. Counting both boundary rows gives exact concatenation even at an interior point of a horizontal segment. For first passage permit both time orders. In all cases
+\begin{equation}\label{eq:super}
+ G(P,Q)\geq G(P,V)+G(V,Q)\,,
+\end{equation}
+for a compatible intermediate point. In first passage we can erase loops. For the polymer we use all paths passing through $V$. Scores restricted to a deterministic region use only its randomness. In particular restrictions to separated strips use independent randomness.
+
+\subsection{Stationary heights}
+Fix a speed $v$, interior to $(0,1)$ for the directed lattice and positive for Brownian last passage, and a slope $d$. For each $q$ in a neighborhood of $d$ require a random height $H_q$, defined up to a constant, with stationary increments of mean
+\begin{equation*}
+ \E(H_q(Q)-H_q(P))=q(j-i)+b(q)(t-s)\,.
+\end{equation*}
+Its increments and the environment are jointly stationary under translations. We assume
+\begin{equation}\label{eq:quadratic}
+ b(d+u)=b(d)-vu+\tfrac12\Lambda u^2+o(u^2),\qquad 0<\Lambda<\infty\,.
+\end{equation}
+For first passage take $dv+b(d)<0$. The height must satisfy the following requirements.
+
+\begin{enumerate}
+\item In each directed model the height at $Q$ is the evolution of the heights on each earlier cut $s$ using the scores $G((i,s),Q)$. Use a supremum of their sums with the initial heights, attained for Poisson and Brownian last passage, and the same log sum as above for the polymer. In first passage require $G(P,Q)\leq H_q(Q)-H_q(P)$ in both orders and, from every $Q$ to each earlier cut, a path with equality when read towards $Q$. These are simultaneous assertions for each $q$.
+\item For $Z_q(i,t)=H_q(i,t)-qi-b(q)t$ suppose that for some $3<\rho<4$, uniformly for nearby $q$,
+\begin{equation}\label{eq:spatial}
+ \|Z_q(i,t)-Z_q(j,t)\|_\rho\leq C\sqrt{1+|j-i|},\qquad
+ \|\osc_{[0,1]^2}Z_q\|_\rho\leq C\,.
+\end{equation}
+In the models with continuous space use measurable heights and oscillations. We may decrease the moment order. In the lattice models the unit bound follows from the first bound and the next assumption, as shown in Section~\ref{sec:paths}.
+\item In each lattice model suppose the corresponding limit holds for one arrival $Y$ or one edge cost $\tau_e$,
+\begin{equation}\label{eq:tails}
+ u^5\Prob(|Y|>u)\longrightarrow0 \quad\text{in last passage and the polymer},\qquad
+ u^{5/4}\Prob(\tau_e>u)\longrightarrow0 \quad\text{in first passage}\,.
+\end{equation}
+\item At the single slope $d$, for some $D>0$ and a standard two-sided Brownian motion $W$,
+\begin{equation}\label{eq:clt}
+ \left(\frac{Z_d(mx,0)-Z_d(0,0)}{\sqrt m}\right)_{x\in\R}
+ \ \Longrightarrow\ \big(\sqrt D W(x)\big)_{x\in\R}\,,
+\end{equation}
+locally uniformly, interpolating samples on integer stations. In particular there is no rate requirement here.
+\end{enumerate}
+We need simultaneous couplings on the same environment for at most countably many slopes, without an order assumption on the coupling. With continuous space assume such versions are available. On the lattice one can condition on the environment.
+
+\begin{theorem}\label{thm:main}
+Under the preceding hypotheses put $\alpha=(D^2\Lambda/2)^{1/3},\ \beta=(2D\Lambda^2)^{1/3}$. In the coordinates
+\begin{equation}\label{eq:grid}
+ x=\frac{i-vs}{\beta N^{2/3}},\quad y=\frac{j-vt}{\beta N^{2/3}},\qquad
+ M_N(x,s/N;y,t/N)=\frac{G(P,Q)-d(j-i)-b(d)(t-s)}{\alpha N^{1/3}}\,,
+\end{equation}
+the fields converge in law, locally uniformly on positive time differences, to the directed landscape. Use multilinear interpolation in the four original indices, sampling the continuous coordinates also on the integer grid and setting unused mesh values to zero. In the two models with continuous space the raw scores differ from these interpolants by $o_{\Prob}(1)$ on the same compact sets.
+
+Jointly with the future field, the initial stationary row in the spatial and height units of \eqref{eq:grid} converges after centering and pinning to an independent two-sided Brownian motion of variance rate two. The subsequent heights starting from this row converge jointly on compact sets to the evolution by the same landscape. At a single rounded characteristic pair the variance divided by $\alpha^2N^{2/3}$ tends to the strictly positive variance of the GUE Tracy--Widom distribution.
+
+For the pair from $(0,0)$ to the station nearest $vN$ at time $N$, the largest deviation $|i-vt|$ on all optimizing paths is tight in units $N^{2/3}$. With probability bounded below every optimizer deviates at least $cN^{2/3}$ at every visit to the middle layer. In the polymer model these two conclusions refer to a path sampled with probability proportional to the exponential of its score divided by $\tau$, jointly with the weights.
+\end{theorem}
+\subsection{Normalization and method}
+
+For independent standard two-sided Brownian motions $W_i$ and $a\leq b'$ let
+\begin{equation*}
+ \mathcal B_n(a,b')=\max_{a=t_0\leq\cdots\leq t_n=b'}
+ \sum_{i=1}^n(W_i(t_i)-W_i(t_{i-1}))\,.
+\end{equation*}
+The \textbf{Airy sheet} $\mathcal S$ has the locally uniform limiting law of
+\begin{equation}\label{eq:sheet}
+ n^{1/6}\left(\mathcal B_n(2xn^{-1/3},1+2yn^{-1/3})-2\sqrt n-2(y-x)n^{1/6}\right)\,.
+\end{equation}
+Following \citet[Theorem 1.3 and Definition 10.1]{DOV}, the \textbf{directed landscape} is continuous on $s<t$, with independent kernels on disjoint open time intervals, kernel law $h^{1/3}\mathcal S(h^{-2/3}x,h^{-2/3}y)$ at duration $h$, and almost surely, simultaneously for $s<u<t$,
+\begin{equation}\label{eq:composition}
+ \Law(x,s;y,t)=\max_{z\in\R}\{\Law(x,s;z,u)+\Law(z,u;y,t)\}\,.
+\end{equation}
+The GUE convention is the limit of $n^{2/3}(\lambda_{\max}(H_n)-2)$ for Hermitian $H_n$ with density proportional to $\exp(-n\operatorname{Tr}(H_n^2)/2)$. We give the existence and identification arguments in this normalization.
+
+
+For example, in the last-passage notation of \citet[Section 1]{LPP}, $b(d)=\max_x(f(x)-dx)$ gives $\Lambda=1/(-f''(v))$ at a smooth strictly curved contact. For first passage replace $f(x)$ by $-\mu(x,1)$. For the Poisson score a shear of speed $u$ changes the kinetic cost by $u(j-i)+u^2(t-s)/2$ and preserves the point law. This gives the normalization $b(q)=b(0)+q^2/2$ when the heights are obtained by shear.
+
+Section~\ref{sec:reference} proves that \eqref{eq:tails} is necessary even for tightness in this topology. The threshold three in \eqref{eq:spatial} is sufficient for our proof. Its optimality is open. The two types of assumption concern different random variables. The tail of one weight alone gives none of the required conclusions about stationary rows in this argument.
+
+The approach of \citet{History} uses the same comparison of limiting laws for the four models. Here the comparison starts before taking limits. One estimate for the stationary heights gives both time fluctuations and the spatial confinement needed to compare paths. Neither independence of the stationary row from the future nor convergence to Brownian motion at nearby slopes is assumed. We recover both at the limit. The proof uses standard analysis and probability, including weak convergence, Brownian motion and It\^o calculus. Each proof below is conditional on the stated hypotheses. Constants $C,c>0$ may change at each use.

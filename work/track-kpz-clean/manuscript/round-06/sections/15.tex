@@ -1,0 +1,85 @@
+\section{One pair of inputs determines the field}\label{sec:pair}
+
+For two continuous profiles $a,b$ with limiting slopes $a_0>b_0$ at both infinities let
+\begin{equation*}
+ T_ba(x)=b(x)+\sup_{u\leq x}(a(u)-b(u))\,.
+\end{equation*}
+To repin a function means to subtract its value at zero. Take independent Brownian motions $B,A$ of variance rate two and drifts zero and one.
+
+\begin{proposition}\label{prop:pair}
+In Proposition~\ref{prop:transition}, suppose also that applying $Q_t$ to both components of $(B,T_BA)$ preserves their joint law after repinning. Then $P,Q$ have the same field law on the given time cuts.
+\end{proposition}
+
+We use the comparison on one short interval of \citet[Sections 3.2 and 4]{DZ}. The extra observation is that one common upper profile suffices for arbitrarily many inputs. An error of second order on the event of variation then suffices.
+
+\subsection{A Brownian identity}
+
+\step{Reversibility}
+For independent Brownian $a,b$ of drifts $a_0>b_0$, the paths
+\begin{equation}\label{eq:queue}
+ c=T_ba,\qquad e=a+b-c\,,
+\end{equation}
+after repinning are independent with the laws of $a,b$. Indeed $W=a-b$ and $a+b$ are independent. For $S(x)=\sup_{u\leq x}W(u)$ we need that $2S-W$ has the law of $W$ after repinning.
+
+For a two-sided walk with unit steps and up probability $p>1/2$, the process $S-W$ is stationary, goes up with probability $1-p$, down with probability $p$ and holds at zero in place of a down step. It is reversible by detailed balance with geometric ratio $(1-p)/p$. The increment of $2S-W$ is $+1$ for an up step or hold of $S-W$, and $-1$ otherwise. Reading backwards the probability of a down step or hold is $p$ in every state. Thus these increments are independent with the original law.
+
+Use time step $1/n$, space step $2/\sqrt n$ and $p=1/2+(a_0-b_0)/(4\sqrt n)$. The functional central limit theorem applies by bounded vanishing jumps and convergence of the means and variances. Truncate the past on each compact window. At some negative time of modulus at least $M$ the centered walk can exceed half the magnitude of its drift with probability at most $Ce^{-cM}$, by the exponential maximal inequality on successive dyadic intervals. The same holds for Brownian motion, and the first value on the window is tight. This proves the identity.
+
+\step{Preservation by one row}
+With the constants of \eqref{eq:queue},
+\begin{equation}\label{eq:interchange}
+ b(x)=c(x)+\sup_{u\geq x}(e(u)-c(u)),\qquad T_b T_a f=T_c T_e f\,,
+\end{equation}
+when $f$ has limiting slope above $a_0$. The first supremum is $-S(x)$, attained when $W$ next reaches $S(x)$. Expanding both sides of the second identity at a fixed start $u\leq x$ reduces it to
+\begin{equation*}
+ \max_{[u,x]} W=S(u)+S(x)+\max_{[u,x]}(W-2S)\,.
+\end{equation*}
+When $S$ changes, take the first visit to $S(u)$ in the interval. Otherwise the equality is immediate. In particular a row $T_b$ with independent Brownian $b$ of strictly lower drift preserves the repinned pair $(a,T_a f)$ for independent Brownian $a,f$ of strictly increasing drifts. The output is $(c,T_c T_e f)$, with $c,T_e f$ independent copies in law of $a,f$ after repinning by \eqref{eq:queue}. Adding constants before each step leaves the repinned result unchanged.
+
+\subsection{Replacing one time interval}
+Take $R$ Brownian of drift one and $D_i,V_i+|\cdot|$ Brownian of drift zero, $1\leq i\leq k$, all independent and independent of the kernels. Repin each
+\begin{equation}\label{eq:family}
+ R_i(x)=R(x)+\sup_{u\geq x}(D_i(u)-R(u))\,.
+\end{equation}
+By \eqref{eq:queue} and \eqref{eq:interchange}, each repinned pair $(R_i,R)$ has the law of the repinned pair $(B,T_BA)$. No larger stationary family is needed.
+
+For $0\leq s\leq T-h$ set
+\begin{align*}
+ H_i=Q_sR_i,\quad H=Q_s R,\quad G_i=P_{T-s-h}^\top V_i,\quad
+ z_i=\max_x (H_i+G_i)(x),\qquad
+ Z_i^K=\max_y(K_h H_i+G_i)(y)\,,
+\end{align*}
+using independent kernels on the three successive intervals and $K=P,Q$. Test $Z^K$ by a bounded $C^2$ function $\Phi$ with bounded first two derivatives, times a measurable function of the initial profiles bounded in modulus by one. Use $\Lambda,M,g,\eta$ from Section~\ref{sec:transition}.
+
+\step{Localization}
+Except with probability $O(h^\infty)$ all these maxima lie in $[-M,M]$, the changes $K_h H_i-H_i,K_hH-H$ on this interval are bounded in magnitude by $\eta$, and all their optimal starts are within $g$ of the endpoint. Indeed the repinned inputs there have Brownian laws of drift zero or one, and all absolute heights at zero have uniform exponential tails. On unit intervals the size of $G_i-V_i$ has uniform exponential tails as well. For the exterior sum these bounds and Brownian reflection estimates at a small multiple of the distance from zero. On the compact interval use the change and localization estimates on $C(1+M)h^{-2/3}$ windows. Both $\eta/h^{1/3}$ and $g/h^{2/3}$ grow as positive powers of $1/h$.
+
+\step{Variation near a maximum}
+Put $E_i=\{y\in[-M,M]:H_i(y)+G_i(y)\geq z_i-2\eta\}$. Let $F$ be the event that $H-H_i$ is nonconstant on $[y-g,y+g]$ for some $i$ and $y\in E_i$. Then
+\begin{equation*}
+ \Prob(F)\leq h^{12/25-o(1)}\,.
+\end{equation*}
+Use $O(1+M/g)$ intervals of radius $g$ with fixed centers $x$. For one $i$ represent the pair of increments by those of $B,T_BA$. The oscillations of $B,A,G_i$ within $2g$ of $x$ are at most $\eta$ except with probability $O(h^\infty)$ by reflection and \eqref{eq:localbrownian}. If the event occurs here, then $B+G_i$ at $x$ is within $4\eta$ of its maximum on $[x-1,x+1]$. The running maximum of $A-B$ increases within $2g$ of $x$, so $A-B$ at $x$ is within $2\eta$ of its maximum on $[x-1,x]$.
+
+Replace the increments of $G_i$ on this window by Brownian increments. On the left, read backwards from $x$, the increments of $A,B,-G_i$ shifted respectively by $0,5\eta,10\eta$ stay ordered. This costs $C\eta^3$. On the independent right half $B+G_i$ stays below its initial value plus $4\eta$, at cost $C\eta$. Thus \eqref{eq:localbrownian} bounds the original probability on this window by $h^{-o(1)}(C\eta^4)^{9/10}+O(h^\infty)$. Sum using $(3/10)(18/5)-3/5=12/25$.
+
+\step{Cancellation}
+Condition on all input profiles and the two exterior kernels. On $F^c$ up to the localization error,
+\begin{equation*}
+ Z_i^K=\sup_{y\in E_i}\{K_hH(y)+H_i(y)-H(y)+G_i(y)\}\,.
+\end{equation*}
+Every maximizer lies in $E_i$ and the inputs differ by a constant on the interval containing both optimizing starts. Set the expression to zero for an empty set. The vector on the right has the same conditional law for both choices by \eqref{eq:transition} applied just to $H$.
+
+On $F$ clip each $Z_i^K-z_i$ to $[-\eta,\eta]$, again at cost $O(h^\infty)$ after averaging. Expand $\Phi$ to first order at $z$. The conditional expectations of each linear term agree since the individual clipped coordinates have identical conditional laws. The error is bounded after averaging by $C\eta^2\Prob(F)+O(h^\infty)\leq h^{27/25-o(1)}$. Sum over $T/h$ replacements with $h=T/n$. Composition gives equality in law for $K=P,Q$ of
+\begin{equation}\label{eq:joint}
+ \left(\sup_{x,y}\{R_i(x)+K_T(x,y)+V_i(y)\}\right)_{i=1}^k\,,
+\end{equation}
+jointly with the input profiles.
+
+\step{Recovering the field}
+Fix pairs $(x_i,y_i)$, take $m>1+\max_i|x_i|$ and let $p(x)=\max(-m,\min(m,x))$. For $n\geq2$ take targets for $R,D_i,V_i$ equal up to pinning to
+\begin{equation*}
+ x+np(x),\qquad -n|p(x)-x_i|,\qquad
+ \max\{-n|y-y_i|,-n-|y|\}\,.
+\end{equation*}
+The second minus the first is decreasing, so \eqref{eq:family} returns the second profile. These data belong to the joint support in the weighted supremum norm of Section~\ref{sec:transition} by independent Brownian support after subtracting the deterministic trends. Indeed for perturbations of size $\delta<1/4$ a maximizing $u\geq x$ in \eqref{eq:family} has $|u|\leq C_{n,m}(1+|x|)$ by comparison with $u=x$ and the drift gap. Thus the error after repinning is at most $C_{n,m}\delta(1+|x|)$. The maxima in \eqref{eq:joint} are continuous at the targets by the quadratic penalty, logarithmic error and negative linear term in the last profile. Condition on shrinking balls and restore the known constants. As $n$ increases the maxima decrease to the scores at $(x_i,y_i)$, by confinement at $n=2$ and divergence of the penalties off the indicated pairs. This gives every fixed-duration law. Independence and composition give the laws at every finite collection of cuts, proving Proposition~\ref{prop:pair}.\hfill$\square$

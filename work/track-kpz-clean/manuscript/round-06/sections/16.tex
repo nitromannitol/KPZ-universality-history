@@ -1,0 +1,35 @@
+\section{The one-point law of Brownian last passage}\label{sec:gue}
+
+\begin{lemma}\label{lem:gue}
+For standard Brownian rows and $t>0$,
+\begin{equation*}
+ \mathcal B_m(0,t)\ \overset{\rm law}=\ \sqrt{mt}\,\lambda_{\max}(H_m)\,,
+\end{equation*}
+with the matrix convention in Section~\ref{sec:intro}.
+\end{lemma}
+
+\begin{proof}
+Here is a distribution function calculation using the heat kernels of \citet[equations (36)--(37) and Proposition 8]{Warren}. At ordered starting points $x_1\leq\cdots\leq x_m$ put $X_1=x_1+W_1$ and
+\begin{equation*}
+ X_i(t)=x_i+W_i(t)+\max_{0\leq s\leq t}(X_{i-1}(s)-x_i-W_i(s))_+,\qquad 2\leq i\leq m\,.
+\end{equation*}
+The regulator is continuous and increases only at $X_i=X_{i-1}$. At the zero initial vector $X_m(t)=\mathcal B_m(0,t)$ by the last row decomposition.
+
+For the centered normal density $p_t$ of variance $t$ put $F_0=p_t$, and take $j$ primitives from $-\infty$ for $F_j$ for $j>0$, or $-j$ derivatives for $j<0$. Then
+\begin{equation}\label{eq:det}
+ \Prob_x(X_m(t)\leq r)=D(t,x)=\det[F_{1+i-j}(r-x_i)]_{1\leq i,j\leq m}\,.
+\end{equation}
+Multilinearity gives $\partial_tD=\Delta_xD/2$. On $x_i=x_{i-1}$ the derivative in $x_i$ vanishes since the differentiated row equals minus its predecessor.
+
+The determinant is bounded in terms of $m$. Scale to $t=1$ using $u_i=(r-x_i)/\sqrt t$ since all time factors cancel in each permutation. In a term indexed by $\pi$, entries with $i>\pi(i)$ are bounded by $C_m(1+u_i^+)^{i-\pi(i)}$, those with $i<\pi(i)$ by $C_m e^{-u_i^2/4}$. Diagonal entries are bounded by one. At each cut $l$ pair the equally many crossings $\pi(i)\leq l<i$ and $j\leq l<\pi(j)$. This assigns each power to a Gaussian factor at $j<i$, where $u_j\geq u_i$. Each Gaussian absorbs at most $m$ powers.
+
+As $t\downarrow0$ and $x$ tends to an ordered vector with last coordinate below $r$, the diagonal product tends to one and every other term has a Gaussian factor decaying exponentially in $1/t$. If the last coordinate exceeds $r$, then the last row decays exponentially. There is no atom at $r$, since splitting the driving motions into their average and centered differences adds an independent normal to the endpoint. It\^o's formula makes $D(t-s,X(s))$ a bounded martingale for $s<t$ by the boundary derivatives. Bounded convergence gives \eqref{eq:det}.
+
+At $x=0$ the entries are
+\begin{equation*}
+ \int_{-\infty}^r\frac{(r-u)^{i-1}}{(i-1)!}p_t^{(j-1)}(u)\dd u\,.
+\end{equation*}
+Expand and symmetrize the variables. This gives $1/m!$ times the integral over $(-\infty,r]^m$ of the product of the two determinants formed by evaluating the two lists at those variables. After factoring out the normal densities both lists are polynomials of degrees zero through $m-1$ with leading coefficients independent of $r$. Each determinant is a constant times a Vandermonde determinant. Send $r$ to infinity for the normalization. Hence $X_m(t)/\sqrt t$ is the maximum coordinate for density proportional to $\prod_{i<j}(u_i-u_j)^2\prod_i e^{-u_i^2/2}$.
+
+This is the eigenvalue density of $\sqrt m H_m$. Repeated eigenvalues form a null set by the discriminant. At a diagonal matrix, infinitesimal conjugation by a skew-Hermitian $A$ contributes $(u_j-u_i)A_{ij}$ in each complex off-diagonal coordinate, giving the square of the spacing in the real Jacobian. Unitary invariance gives the same factor at every eigenbasis. Integration over bases modulo phases and forgetting the ordering contribute constants.
+\end{proof}

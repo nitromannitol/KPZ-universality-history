@@ -1,0 +1,59 @@
+\section{The field and the limit}\label{sec:intro}
+
+Place independent copies of a real random variable $Y$ at the sites of $\Z^2$. Write $[i,t]=(i,t-i)$, so an up-right path takes steps $0,1$ in the spatial coordinate $i$ as time $t$ increases by one. Write $L_{s,t}(i,j)$ for the largest sum on such a path from $[i,s]$ to $[j,t]$, counting arrivals on $(s,t]$. Write $L(a,z)$ for the largest sum counting departures, including $a$ and omitting $z$. For fixed endpoints the maximizing paths, called \textbf{geodesics}, are the same. Empty paths have score zero and an impossible maximum is $-\infty$.
+
+Let $f$ be the shape on the simplex and $b$ its convex dual in the convention
+\begin{equation*}
+ f(v)=\lim_{n\to\infty}\frac1n\E L_{0,n}(0,\lfloor nv\rfloor),
+ \qquad b(d)=\max_{0\leq u\leq1}\{f(u)-du\}\,.
+\end{equation*}
+For $0<v<1$ use $d=f'(v)$ and $\lambda=-f''(v)$ when defined. Define the directional Busemann function and the variance per unit length by
+\begin{equation*}
+ B^v(a,b')=\lim_{z}\{L(a,z)-L(b',z)\},\qquad
+ D=D(d)=\lim_{m\to\infty}\frac1m\Var B^v(0,(m,-m))\,.
+\end{equation*}
+Here $|z|_1\to\infty$ and $z/|z|_1\to(v,1-v)$. For positive $\lambda,D$ let $\beta=(2D/\lambda^2)^{1/3}$ and $\alpha=(D^2/(2\lambda))^{1/3}$. At lattice arguments set
+\begin{equation}\label{eq:grid}
+ M_N\left(\frac{s}{N},\frac{i-vs}{\beta N^{2/3}},\frac{t}{N},\frac{j-vt}{\beta N^{2/3}}\right)
+ =\frac{L_{s,t}(i,j)-d(j-i)-b(d)(t-s)}{\alpha N^{1/3}}\,.
+\end{equation}
+Use this formula for $t>s$ and $0\leq j-i\leq t-s$, set the other grid values to zero and interpolate multilinearly in the four original indices.
+
+\begin{theorem}[Working proof]\label{thm:main}
+Suppose $Y$ has support $[0,1]$ and its distribution function $F$ is continuous and log-concave. Then $f$ is twice continuously differentiable on $(0,1)$. On every compact subinterval, $-f''$ is bounded below by a positive number and is H\"older continuous of some positive order.
+
+For each fixed $v\in(0,1)$, almost surely the Busemann limit exists simultaneously for all pairs of lattice points and all indicated sequences, with the same value for every such sequence. The variance rate exists and $d^2<D(d)<\infty$. In law, locally uniformly on $s<t$,
+\begin{equation*}
+ M_N(s,x,t,y)\ \Longrightarrow\ \Law(x,s;y,t)\,,
+\end{equation*}
+where $\Law$ is the directed landscape in the normalization below. In particular at $v=1/2$ the variables $(L_{0,2n}(0,n)-2nf(1/2))/(\alpha(2n)^{1/3})$ converge in law to the GUE Tracy--Widom distribution.
+\end{theorem}
+
+The event in the theorem may depend on $v$. For a positive affine change $a+cY$, the shape becomes $a+cf$, the variance becomes $c^2 D$, $\beta$ is unchanged and $\alpha$ becomes $c\alpha$. Thus every bounded interval of support is allowed. Section~\ref{sec:tails} treats necessary hypotheses. Appendix~\ref{sec:signed} gives the changes for two-sided weights, including a Gaussian.
+
+\subsection{The normalization}
+For independent standard two-sided Brownian motions $W_i$ and $a\leq b'$ let
+\begin{equation*}
+ \mathcal B_n(a,b')=\max_{a=t_0\leq\cdots\leq t_n=b'}
+ \sum_{i=1}^n(W_i(t_i)-W_i(t_{i-1}))\,.
+\end{equation*}
+The \textbf{Airy sheet} $\mathcal S$ has the locally uniform limiting law of
+\begin{equation}\label{eq:sheet}
+ n^{1/6}\left(\mathcal B_n(2xn^{-1/3},1+2yn^{-1/3})-2\sqrt n-2(y-x)n^{1/6}\right)\,.
+\end{equation}
+Following \citet[Theorem 1.3 and Definition 10.1]{DOV}, the \textbf{directed landscape} is continuous on $s<t$, with independent kernels on disjoint open time intervals, kernel law $h^{1/3}\mathcal S(h^{-2/3}x,h^{-2/3}y)$ at duration $h$, and almost surely, simultaneously for $s<u<t$,
+\begin{equation}\label{eq:composition}
+ \Law(x,s;y,t)=\max_{z\in\R}\{\Law(x,s;z,u)+\Law(z,u;y,t)\}\,.
+\end{equation}
+The GUE convention is the limit of $n^{2/3}(\lambda_{\max}(H_n)-2)$ for Hermitian $H_n$ with density proportional to $\exp(-n\operatorname{Tr}(H_n^2)/2)$. We give the existence and identification arguments in this normalization.
+
+\subsection{What has to be proved}
+The statement with an additional $L^{1+\eta}$ assumption on a density is Theorem 1.1 of \citet{LPP}. Our argument uses the ordered translations of their Sections 3--4, the comparison at the meeting of two paths in their Sections 9--11 and their moving barriers in Section 14. We give the arguments below, including the insertion used in \citet[proof of the variance increment inequality]{History}. This is an unrefereed proof. In what follows a proof marks its statement and its steps as proved under the stated hypotheses. Any additional unproved input is identified at its use.
+
+The assumption concerns $\log F$. It implies absolute continuity since $\log F$ is locally Lipschitz in the interior and $F$ is continuous at both ends. For example $F(x)=1/(1-\log x)$ on $(0,1]$ qualifies. Indeed $(\log F)''=\log x/(x^2(1-\log x)^2)\leq0$ there and the derivative drops at one. Its density belongs to no $L^{1+\eta}$ with $\eta>0$, by $x=e^{-s}$.
+
+There are two main questions. How much does the value change when we vary the starting point, and how does the change depend on the far end of the path? Translating the starting profile one coordinate at a time gives both a moment bound and an exact integration formula. In that formula the extra term is a measure on two paths leaving neighboring sites. We compare it with the ordinary law by observing successively smaller neighborhoods of the meeting. Both laws have to realize the same interval of score differences fixed by the exterior. Its length cancels, even when it is very small. This gives a power rate for replacing the input profile by Brownian motion.
+
+We then vary its slope twice at one time scale. This determines the curvature and both scaling exponents together. At the limit, a stationary Brownian input determines the law for one initial condition. A coupled pair of inputs determines the joint law. The last two arguments use only properties of the limiting kernels.
+
+Throughout, $c,C$ denote positive constants that may change. They depend on the law and on the compact interval of slopes being considered, which may be enlarged by a fixed neighborhood. A subscript or a statement of dependence indicates additional parameters. We write $X\asymp Y$ for $cY\leq X\leq CY$ and $\|\cdot\|_r$ for the $L^r$ norm. An exponential tail means a bound $C e^{-cz}$ at $z\geq1$, and a stretched exponential tail means $C e^{-cz^\theta}$ for a fixed $\theta>0$.

@@ -1,0 +1,79 @@
+\section{The field and the limit}\label{sec:intro}
+
+Place independent copies of a real random variable $Y$ at the sites of $\Z^2$. Write $[i,t]=(i,t-i)$, so an up-right path takes steps $0,1$ in the spatial coordinate $i$ as time $t$ increases by one. Write $L_{s,t}(i,j)$ for the largest sum on such a path from $[i,s]$ to $[j,t]$, counting arrivals on $(s,t]$. Write $L(a,z)$ for the largest sum counting departures, including $a$ and omitting $z$. For fixed endpoints the maximizing paths, called \textbf{geodesics}, are the same. Empty paths have score zero and an impossible maximum is $-\infty$.
+
+Let $f$ be the shape on the simplex and $b$ its convex dual in the convention
+\begin{equation*}
+ f(v)=\lim_{n\to\infty}\frac1n\E L_{0,n}(0,\lfloor nv\rfloor),
+ \qquad b(d)=\max_{0\leq u\leq1}\{f(u)-du\}\,.
+\end{equation*}
+For $0<v<1$ use $d=f'(v)$ and $\lambda=-f''(v)$ when defined. Define the directional Busemann function and the variance per unit length by
+\begin{equation*}
+ B^v(a,b')=\lim_{z}\{L(a,z)-L(b',z)\},\qquad
+ D=D(d)=\lim_{m\to\infty}\frac1m\Var B^v(0,(m,-m))\,.
+\end{equation*}
+Here $|z|_1\to\infty$ and $z/|z|_1\to(v,1-v)$. For positive $\lambda,D$ let $\beta=(2D/\lambda^2)^{1/3}$ and $\alpha=(D^2/(2\lambda))^{1/3}$. At lattice arguments set
+\begin{equation}\label{eq:grid}
+ M_N\left(\frac{s}{N},\frac{i-vs}{\beta N^{2/3}},\frac{t}{N},\frac{j-vt}{\beta N^{2/3}}\right)
+ =\frac{L_{s,t}(i,j)-d(j-i)-b(d)(t-s)}{\alpha N^{1/3}}\,.
+\end{equation}
+Use this formula for $t>s$ and $0\leq j-i\leq t-s$, set the other grid values to zero and interpolate multilinearly in the four original indices.
+
+Write $b_*=\operatorname{ess\,sup}Y$ and let $\mathcal V=\{v\in(0,1): f(v)<b_*\}$. Write $F$ for the distribution function and $S=1-F$.
+
+\begin{theorem}\label{thm:main}
+Let $Y$ be nonconstant. Suppose that after a translation with $\E Y>0$ and $0<F(0)<1$ there exist $a\geq0$ and $C,c>0$ such that for $u,v\geq0$,
+\begin{equation}\label{eq:survival}
+ S(u+v+a)\leq C S(u)S(v),\qquad F(-u-v)\leq C e^{-cv}F(-u)\,.
+\end{equation}
+Then $f$ is twice continuously differentiable on $\mathcal V$. On every compact subinterval of this set, $-f''$ is bounded below by a positive number and is H\"older continuous of some positive order.
+
+For each fixed $v\in\mathcal V$, almost surely the Busemann limit exists simultaneously for all pairs of lattice points and all indicated sequences, with the same value for every such sequence. The variance rate exists and $d^2<D(d)<\infty$. In law, locally uniformly on $s<t$,
+\begin{equation*}
+ M_N(s,x,t,y)\ \Longrightarrow\ \Law(x,s;y,t)\,,
+\end{equation*}
+where $\Law$ is the directed landscape in the normalization below. In particular when $v=1/2\in\mathcal V$ the variables $(L_{0,2n}(0,n)-2nf(1/2))/(\alpha(2n)^{1/3})$ converge in law to the GUE Tracy--Widom distribution.
+\end{theorem}
+
+The event in the theorem may depend on $v$. For a positive affine change $a+cY$, the shape becomes $a+cf$, the variance becomes $c^2 D$, the scale $\beta$ is unchanged and $\alpha$ becomes $c\alpha$. Thus we may work in the translation of \eqref{eq:survival}. Section~\ref{sec:tails} treats necessary hypotheses.
+
+\begin{corollary}\label{cor:noise}
+The theorem applies to every nonconstant bounded law, including laws with atoms. The set $\mathcal V$ is the entire interior for $Y$ with no mass at its upper endpoint. It is also the entire interior for Gaussian and exponential weights with arbitrary independent bounded perturbations.
+\end{corollary}
+
+\subsection{Examples}
+A translation with the two strict inequalities always exists. Bounded laws then satisfy \eqref{eq:survival} by increasing $a,C$. At a finite upper endpoint without an atom, the path count in Section~\ref{sec:stationary} gives $\max f<b_*$. When $b_*=\infty$ there is no saturation.
+
+With a rate-$r$ exponential plus an independent $V$ bounded below such that $\E e^{rV}<\infty$ we have $S(u)\asymp e^{-ru}$ on $u\geq0$ by conditioning on $V$, including the translation in $V$. The lower endpoint is finite. For a standard Gaussian plus $V$ with $a_1\leq V\leq b_1$ take $a_1\leq0\leq b_1$. For standard Gaussian survival $S_0$ the ratio $S_0(x+t)/S_0(x)$ decreases in $x$ for $t\geq0$, being the conditional average of the decreasing density ratio on the tail. Thus
+\begin{equation*}
+ S(u+v+b_1-2a_1)\leq S_0(u-a_1+v-a_1)
+ \leq 2 S_0(u-a_1)S_0(v-a_1)\leq 2 S(u)S(v)\,.
+\end{equation*}
+Conditioning also gives the lower-tail bound since $S_0(x+t)/S_0(x)\leq C e^{-ct}$ uniformly in $x\geq a_1$. The same lower bound on the argument holds after adding an independent exponential. Its survival then gives the same upper comparison as in the exponential case. These examples and the path count prove Corollary~\ref{cor:noise}.
+
+\subsection{The normalization}
+For independent standard two-sided Brownian motions $W_i$ and $a\leq b'$ let
+\begin{equation*}
+ \mathcal B_n(a,b')=\max_{a=t_0\leq\cdots\leq t_n=b'}
+ \sum_{i=1}^n(W_i(t_i)-W_i(t_{i-1}))\,.
+\end{equation*}
+The \textbf{Airy sheet} $\mathcal S$ has the locally uniform limiting law of
+\begin{equation}\label{eq:sheet}
+ n^{1/6}\left(\mathcal B_n(2xn^{-1/3},1+2yn^{-1/3})-2\sqrt n-2(y-x)n^{1/6}\right)\,.
+\end{equation}
+Following \citet[Theorem 1.3 and Definition 10.1]{DOV}, the \textbf{directed landscape} is continuous on $s<t$, with independent kernels on disjoint open time intervals, kernel law $h^{1/3}\mathcal S(h^{-2/3}x,h^{-2/3}y)$ at duration $h$, and almost surely, simultaneously for $s<u<t$,
+\begin{equation}\label{eq:composition}
+ \Law(x,s;y,t)=\max_{z\in\R}\{\Law(x,s;z,u)+\Law(z,u;y,t)\}\,.
+\end{equation}
+The GUE convention is the limit of $n^{2/3}(\lambda_{\max}(H_n)-2)$ for Hermitian $H_n$ with density proportional to $\exp(-n\operatorname{Tr}(H_n^2)/2)$. We give the existence and identification arguments in this normalization.
+
+\subsection{What has to be proved}
+For bounded interval support with log-concave distribution function and a density in $L^{1+\eta}$ the same conclusions are stated in \citet[Theorem 1.1]{LPP}. Our argument uses the ordered translations of their Sections 3--4, the comparison at the meeting of two paths in their Sections 9--11 and their moving barriers in Section 14. We give the arguments below, including the insertion and the estimates on intervals adapted from \citet[Sections C24, L4 and L5]{History}. Each proof and its steps claim the indicated result under the stated hypotheses. We use standard analysis and probability, including weak convergence, Brownian motion and It\^o's formula. Sections~\ref{sec:transition}--\ref{sec:reference} include the identification argument and the Brownian reference calculation.
+
+We allow arbitrary ties. At finite resolution a score of a discrete model need not have a density. We control small intervals by varying separated pieces of a path, using only frequencies in a fixed bounded interval. A count of nearly optimal paths limits the total effect of prices that differ by too little for this estimate.
+
+There are two main questions. How much does the value change when we vary the starting point, and how does the change depend on the far end of the path? Translating the starting profile one coordinate at a time gives both a moment bound and an exact integration formula. In that formula the extra term is a measure on two paths leaving neighboring sites. We compare it with the ordinary law by observing successively smaller neighborhoods of the meeting. Both laws have to realize the same interval of score differences fixed by the exterior. Its length cancels up to an error controlled by the count. This gives a power rate for replacing the input profile by Brownian motion.
+
+For a finite lower endpoint the estimate for horizontal differences uses the two curves of Figure~\ref{fig:green}. Appendix~\ref{sec:signed} gives the estimate for unbounded negative weights. We vary the stationary slope twice at one time scale. This determines the curvature and both scaling exponents together. At the limit, a stationary Brownian input determines the law for one initial condition. A coupled pair of inputs determines the joint law. The last two arguments use only properties of the limiting kernels.
+
+Throughout, $c,C$ denote positive constants that may change. They depend on the law and on a compact interval of slopes whose contacts lie in $\mathcal V$. Such intervals can be enlarged by a fixed neighborhood, as shown below. A subscript or a statement of dependence indicates additional parameters. We write $X\asymp Y$ for $cY\leq X\leq CY$ and $\|\cdot\|_r$ for the $L^r$ norm. An exponential tail means a bound $C e^{-cz}$ at $z\geq1$, and a stretched exponential tail means $C e^{-cz^\theta}$ for a fixed $\theta>0$.
