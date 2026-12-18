@@ -178,3 +178,11 @@ As of 03:27 UTC the preceding 23 commits on this track are on main at 6dcf0c1, a
 ## Coupling in general round 5
 
 18 December 2026 UTC. The coordinator's [separate proof of the coupling](synthesis/coupling.md) uses one pair of Brownian profiles, as in Section 16 of the LPP manuscript. It replaces the application of DZ in Section 10 of the general manuscript. The new comparison uses order on each side of the short interval and removes the need for a maximum formula for the unknown maps in this part of the proof. DOV and the preceding estimates in the general manuscript are used. Both manuscripts remain unchanged. The new proof is AI-generated and unrefereed.
+
+18 December 2026 UTC. The coordinator's [conditional interpolation](synthesis/interpolation.md) joins the two-parent calculation with the estimate in Section 12. The exchange added (EI8) for Section 17 and the total variance proof for the sign of curvature. [Exact checks](verification/check_interpolation.py) passed for 21 conditioning events, 7,315 rate comparisons and 2,833 conditional expectations on small examples. They give no verification of the general limit. Unrefereed.
+
+18 December 2026 UTC. Updated the [general paper](manuscript/unified/unified.pdf) to 49 pages. Pages 1–20 still give the common argument. Theorem 12.2 on page 23 adds simultaneous updates on the line to the applications. Its proof combines the product pair and curvature calculation with conditional interpolation and two auxiliary stationary slopes. The reference to Kołodziejek, Sorensen and Zeng gives the origin of the models. No results are imported from it. The new argument also replaces the two word comparisons in Sections 12, 13 and 17. This is an unrefereed proof.
+
+## General round 5, comparison
+
+18 December 2026 UTC. The coordinator obtained the [one-point test](synthesis/one-point.md) for dependent increments from a tightness estimate, ordered peaks and approximation from both sides.

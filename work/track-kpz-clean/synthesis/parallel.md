@@ -6,6 +6,12 @@ Updated 18 December 2026 UTC. This track is on `main` in KPZ-universality-histor
 
 ## General theorem
 
+The fifth round of the general proof includes [the test at one terminal](one-point.md) for ordered increments.
+
+Theorem 12.2 on page 23 now derives the full conclusion from the pair identity and the conditional comparison, allowing a factor $\exp(C\lambda^{3+\delta})$ in (12.3) for small $\lambda$ and a growing interval of slopes. The product row and strict curvature follow from the two tests. The equality example on page 24 has variance $O(\sqrt T)$.
+
+[Conditional interpolation](interpolation.md) gives one proof of the estimate for maxima in Sections 12, 13 and 17. Expose only the two outer heights. Their exponentials evolve by the same positive linear combination of the parent exponentials. The conditional mean at the intermediate profile is bounded by that combination. This also gives a strict mean test on a finite list, with an example satisfying (EI7) and violating (IH2). The calculation at the end derives the strict sign of the speed from the local comparison and an independent pair of outputs.
+
 [Current combined proof, pages 1–20 and applications](../manuscript/unified/unified.pdf) · [Source](../manuscript/unified/unified.tex) · [Reading guide](general-03.md)
 
 For comparison with other proofs, Theorem 19.1 derives a power bound on $G$ for a class of rules with independent additive noise, including logarithms of polymer partition sums with arbitrary nonconstant site rewards. The stationary tests still have to be proved. For a density with square root in $H^1$, a common rise of order $T^{-3/4}$ in a cylinder of width $\epsilon\sqrt T$ suffices. The proof by resampling uses supporting probabilities at the original input, then independently raises some low rewards. The resulting subsolution is used only inside the cylinder. The path need not stay inside it.

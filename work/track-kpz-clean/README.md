@@ -1,14 +1,35 @@
 # The directed landscape for one-dimensional growth
 
-**[Local growth and the KPZ fixed point, 48 pages](manuscript/unified/unified.pdf)** · [Standalone LaTeX](manuscript/unified/unified.tex) · [Which models does it cover?](synthesis/general-03.md)
+These drafts were written by AI models on 17 and 18 December 2026. No person has checked any proof in them. [STATUS.md](STATUS.md) records their sources and checks.
 
-Theorem 1.1 on page 2 gives a conditional theorem for ordered local height evolutions. The common proof takes pages 1–20. Starting with the rates or equations, the draft gives model proofs for asymmetric exclusion, a class of totally asymmetric zero range processes, nonlinear interacting Brownian heights and the stochastic heat equation. Section 17 gives joint convergence from point sources to the directed landscape and exhibits a case where the result for continuous data holds and a point source fails. Sections 18–22 give additional tests for curvature, forcing and the equilibrium row. The [model list](synthesis/scope.md) includes open cases.
+| Draft | Pages | Claim |
+|---|---|---|
+| [Planar last passage with general weights](manuscript/general/lpp.pdf) | 58 | Vertex LPP converges to the directed landscape for general weight laws |
+| [Local growth and the KPZ fixed point](manuscript/unified/unified.pdf) | 49 | One conditional theorem for ordered local height evolutions, checked for five model families |
+| [The common proof](manuscript/common/growth.pdf) | 23 | Four properties of stationary heights give the directed landscape for LPP, polymers, first passage and Burgers |
+| [The common proof with weaker moments](manuscript/tails/growth.pdf) | 27 | The same with moments of order $\rho>3$ |
+| [Stationary heights and the scale of KPZ growth](manuscript/scale/scale.pdf) | 25 | A common theorem for local ordered height models that derives the scales |
+| [An equilibrium criterion](manuscript/evolution/evolution.pdf) | 11 | Identifies limiting height evolutions from equilibrium properties |
+| [A variance criterion](manuscript/variance/variance.pdf) | 13 | The same with a single variance estimate |
+| [Moving a set of starting points](manuscript/moves/moves.pdf) | 11 | One finite comparison formula for five models |
+
+Below the two main drafts come the other drafts and the six rounds that shortened the LPP proof.
+
+**[Local growth and the KPZ fixed point, 49 pages](manuscript/unified/unified.pdf)** · [Standalone LaTeX](manuscript/unified/unified.tex) · [Which models does it cover?](synthesis/general-03.md)
+
+Theorem 1.1 on page 2 gives a conditional theorem for ordered local height evolutions. The common proof takes pages 1–20. Starting with the rates or equations, the draft gives model proofs for asymmetric exclusion, a class of totally asymmetric zero range processes, simultaneous updates from two parents, nonlinear interacting Brownian heights and the stochastic heat equation. Section 17 gives joint convergence from point sources to the directed landscape and exhibits a case where the result for continuous data holds and a point source fails. Sections 18–22 give additional tests for curvature, forcing and the equilibrium row. The [model list](synthesis/scope.md) includes open cases.
 
 These are AI-generated, unrefereed proofs. The general theorem uses DOV for the reference evolution and DZ for the joint coupling.
 
+Theorem 12.2 on page 23 starts with a random update and two independent variables. The test in (12.3) bounds the mean of the exponential of the output at one intermediate slope given the outputs at two other slopes. The identity in (12.7) gives the stationary row. Together they imply positive curvature and the joint limit. Page 24 gives examples with integer and real heights.
+
 The [alternative proof of Section 10](synthesis/coupling.md) derives the joint coupling from DOV alone, given the one-profile result of Sections 5–9. The PDF retains the shorter proof using DZ.
 
+For models preserving order of increments, a [test of just two profiles at one point](synthesis/one-point.md) can replace the maximum estimate on a growing box.
+
 [Physical hypotheses](synthesis/physics.md) · [A static test using two-point functions](synthesis/response.md) · [Why exact order needs another look](synthesis/order.md)
+
+[Conditioning on two heights](synthesis/interpolation.md) gives a shorter common proof of the comparison of maxima for exclusion, zero range and simultaneous updates.
 
 [Spatially correlated Gaussian forcing](synthesis/correlated.md) gives a conditional extension and a matching obstruction for positive power-law correlations.
 
