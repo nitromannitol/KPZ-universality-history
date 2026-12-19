@@ -1,0 +1,241 @@
+\section{Exchanging one interval at a time}\label{sec:exchange}
+
+Realize $A,\Ls,B$ independently, where $B=(B_1,\ldots,B_k)$
+generates the horizon of Section~\ref{sec:horizon} with
+$0<a_1<\cdots<a_k<1$. Fix any $y_1,\ldots,y_k\in\R$.
+They may coincide. The following identity retains the Brownian
+motions themselves and the absolute heights of the outputs.
+
+\begin{proposition}\label{prop:exchange}
+We have
+\begin{equation}\label{eq:horizon}
+ \left(B,\big((A_{0,1}U_i)(y_i)\big)_{i\le k}\right)
+ \eqd
+ \left(B,\big((\Ls_{0,1}U_i)(y_i)\big)_{i\le k}\right).
+\end{equation}
+\end{proposition}
+
+Test the vector $V$ of heights by
+\[
+ \psi(B)\Phi(V),\qquad
+ \Phi(v)=\exp\left(\ii\sum_{i=1}^k\theta_i v_i\right),
+ \quad \theta\in\R^k ,
+\]
+where $\psi$ is any Borel function of modulus at most one.
+These tests determine the joint law by uniqueness of characteristic
+functions, first with indicators of events in $B$.
+
+\subsection{The exterior information}
+
+Use the identity action at zero duration. For rational $s\in[0,1]$
+write
+\[
+ X_i(s)=\big(A_{s,1}(\Ls_{0,s}U_i)\big)(y_i).
+\]
+We compare $X(s)$ and $X(t)$ for $0\le s<t\le1-\gamma$ and
+$\gamma\in(0,1/2)$ fixed rational. Set $d=t-s=\eps^3$, $w=1-t$.
+The exterior information and three functions of it are
+\begin{equation}\label{eq:exterior}
+ \begin{aligned}
+ \cE&=\sigma(B,\Ls_{0,s},A_{t,1}),\\
+ H_i&=\Ls_{0,s}U_i,\qquad G_i(z)=A_{t,1}(z,y_i),\\
+ m_i&=\max_z\{H_i(z)+G_i(z)\}.
+ \end{aligned}
+\end{equation}
+Omit the initial sheet if $s=0$. By Lemma~\ref{lem:touch} and our
+independent realization, the pair of sheets $A_{s,t},\Ls_{s,t}$ is
+independent of $\cE$. The anchored $H_i$ have the joint horizon law
+by \eqref{eq:invariant}, including at $s=0$, and are independent of
+the $G_i$. The columns $G_i$ need not be independent of one another.
+
+For $P=A_{s,t}$ or $\Ls_{s,t}$ set
+\begin{equation}\label{eq:V}
+ V_i(P)=\max_z\{(PH_i)(z)+G_i(z)\}
+       =\max_{x,z}\{H_i(x)+P(x,z)+G_i(z)\}.
+\end{equation}
+These are respectively $X_i(s)$ and $X_i(t)$ by composition of
+the candidate or the reference. Finiteness and attainment follow
+from the quadratic bounds below. For each $i$,
+\begin{equation}\label{eq:cond}
+ \law(V_i(A_{s,t})\mid\cE)=\law(V_i(\Ls_{s,t})\mid\cE).
+\end{equation}
+Indeed the input $H_i$ has at most linear growth, its realization
+is fixed by $\cE$, and the output process for that one input has the
+prescribed law. The last maximum is a measurable functional of this
+process given the exterior. In particular it may be taken over a
+countable dense set as a supremum.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.83cm,font=\small,>=Stealth]
+ \fill[ink!5] (0,0) rectangle (4,2.15);
+ \fill[accent!9] (4,0) rectangle (7.8,2.15);
+ \fill[ink!5] (7.8,0) rectangle (11.8,2.15);
+ \foreach \x/\t in {0/0,4/s,7.8/t,11.8/1}{
+   \draw[ink!70] (\x,-.1)--(\x,2.3);
+   \node[below] at (\x,-.12) {$\t$};
+ }
+ \node at (2,1.55) {$\Ls_{0,s}$};
+ \node[accent] at (5.9,1.55) {$A_{s,t}$ or $\Ls_{s,t}$};
+ \node at (9.8,1.55) {$A_{t,1}$};
+ \node[ink] at (2,.68) {generate $H_i$};
+ \node[accent] at (5.9,.68) {test $H_k$};
+ \node[ink] at (9.8,.68) {read $G_i$};
+ \draw[ink,->] (-.65,0)--(12.4,0);
+\end{tikzpicture}
+\caption{The gray intervals and $B$ form the exterior. The decision
+to use the highest drift is made before either middle sheet is seen.
+No conditional independence among the exterior columns is needed.}
+\label{fig:time}
+\end{figure}
+
+\subsection{Localization at the two spatial scales}
+
+Use \eqref{eq:params} and put $E_i=\{z:H_i(z)+G_i(z)\ge m_i-\alpha\}$.
+The following bounds are uniform in the choices of $s,t$ just made.
+
+\begin{lemma}\label{lem:local}
+Outside an event of probability $O(\eps^\infty)$, simultaneously for
+all $i$ and both choices of $P$,
+\begin{enumerate}
+ \item $E_i\subset[-L,L]$, and every maximizer in \eqref{eq:V}
+ has $|z|\le L$ and $|x|\le2L$.
+ \item For $|z|\le L$, every maximizing start in $(PH_i)(z)$
+ satisfies $|x-z|\le q$, and
+ \begin{equation}\label{eq:small}
+       |(PH_i)(z)-H_i(z)|\le\alpha/4 .
+ \end{equation}
+ \item The maximum over $z$ in \eqref{eq:V} can be restricted to
+ $E_i$, and $|V_i(P)-m_i|\le\alpha$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+There is a single $Z\ge1$ with all moments uniformly bounded such that
+\begin{align*}
+ |H_i(x)-H_i(0)|&\le |x|+Z(1+|x|)^{3/4},\\
+ |G_i(z)+(z-y_i)^2/w|&\le Z(1+|z|)^{1/4},\\
+ |P(x,z)+(x-z)^2/d|&\le Z(1+|x|+|z|)^{1/4}.
+\end{align*}
+Use the Brownian marginals as in Lemma~\ref{lem:branches} and
+\eqref{eq:envelope}. The sum of the two quadratic costs dominates
+$c(x^2+z^2)-C$ with $c>0$, since $d,w\le1$ and the destinations are
+fixed. This proves finiteness and attainment. On $Z\le r$,
+for $|x|+|z|\ge L$ the costs dominate
+$C_\gamma(1+|x|+|z|+r(1+|x|+|z|)^{3/4})$ by a growing factor.
+Comparing with $x=z=0$ proves (i), including the corresponding
+one-variable comparison for $E_i$. For $|z|\le L$ one may also
+restrict the separate optimization in $(PH_i)(z)$ to $|x|\le2L$.
+Otherwise $|x-z|\ge|x|/2$ and the trial $x=z$ does better.
+
+On $[-3L,3L]$ impose the additional bounds
+\begin{equation}\label{eq:smallbox}
+ \begin{aligned}
+ |P(x,z)+(x-z)^2/d|&\le\eps r &&\text{for every pair},\\
+ |H_i(x)-H_i(z)|&\le\eps r &&\text{if } |x-z|\le\eps^2 .
+ \end{aligned}
+\end{equation}
+For the first, use \eqref{eq:boxes} after scaling boxes of side
+$\eps^2$. For the second, use the Brownian maximal bound on double
+intervals of a grid of that mesh, with drift bounded by one. There
+are only polynomially many tests in $\eps^{-1}$. Arbitrarily high
+moments thus give failure probability $O(\eps^\infty)$, including
+the event $Z>r$.
+
+Write $|x-z|=b\eps^2$. Subdivision in \eqref{eq:smallbox} bounds the
+offer minus $H_i(z)$ above by $\eps[(2+b)r-b^2]$. The trial $x=z$
+gives at least $-\eps r$. All maximizing starts therefore have
+$b\le r^2$ for small $\eps$, and the change in height is bounded by
+$C\eps r^2<\alpha/4$. This proves (ii). On $[-L,L]$ a loss of more
+than $\alpha$ in the unperturbed offer cannot be recovered, proving
+(iii).
+\end{proof}
+
+\subsection{Reading all coordinates from one profile}
+
+Call the exterior exceptional if for some $i<k$ there is a closed
+cell $I$ of the grid $q\Z$ meeting $[-2L,2L]$ such that
+\[
+ \dist(I,E_i)\le q,\qquad H_k-H_i\text{ is nonconstant on }I .
+\]
+This defines an event $\cB\in\cE$. One tests the maximum of
+$H_i+G_i$ on the closed $q$-enlargement of the cell and the
+oscillation of the difference on the cell.
+By Lemma~\ref{lem:contact} applied separately to each pair $(i,k)$
+and its column $G_i$,
+\begin{equation}\label{eq:bad}
+        \Prb(\cB)\le C_\gamma\eps^2r^{33}.
+\end{equation}
+
+On every exterior define
+\begin{equation}\label{eq:surrogate}
+ W_i(P)=\max_{|z|\le L}
+ \{H_i(z)+G_i(z)+(PH_k)(z)-H_k(z)\}.
+\end{equation}
+The \emph{vector} $W(P)$ has the same conditional law given $\cE$
+for the two choices of $P$. It uses one input, $H_k$, and the
+same output process at every coordinate.
+
+On $\cB^c$ and success in Lemma~\ref{lem:local}, take $z\in E_i$.
+For $|x-z|\le q$,
+\[
+             H_i(x)-H_i(z)=H_k(x)-H_k(z).
+\]
+In fact every cell meeting the segment between $z$ and $x$ is
+tested. The constants on consecutive cells agree at their common
+endpoint. The identity for $i=k$ is automatic. Since \emph{both}
+optimizations at $z$ use only these starts, the increments
+$(PH_i)(z)-H_i(z)$ and $(PH_k)(z)-H_k(z)$ agree there.
+By \eqref{eq:small}, in both \eqref{eq:V} and
+\eqref{eq:surrogate} every maximizing final position belongs to
+$E_i$. Consequently $V(P)=W(P)$ on this event. Replacing $V$ by
+$W$ in a bounded test on $\cB^c$ costs $O(\eps^\infty)$ in
+expectation. We compare $W$ under its full conditional law, with
+no restriction on the middle sheet.
+
+\subsection{Cancellation on exceptional exteriors}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exchange}]
+Only the contribution from $\cB$ remains to be compared. Put
+$b_i(P)=\exp(\ii\theta_i(V_i(P)-m_i))-1$ and write
+\begin{equation}\label{eq:cancel}
+ \Phi(V(P))=\Phi(m)\Big(1+\sum_i b_i(P)+D(P)\Big).
+\end{equation}
+The constant and each single-coordinate term have identical conditional
+expectations by \eqref{eq:cond}. Multiplication by
+$\ind_{\cB}\psi(B)$ preserves the cancellation. The remainder consists
+of products of at least two different $b_i$. It is bounded everywhere
+by $2+2k$ by subtraction, and on success in Lemma~\ref{lem:local}
+by $C_{k,\theta}\alpha^2$ by expansion. Thus the one-step difference
+of test expectations is bounded by
+\begin{equation}\label{eq:step}
+ C_{k,\theta}\alpha^2\Prb(\cB)+O(\eps^\infty)
+ \le C_{\gamma,k,\theta}\eps^4r^{39}.
+\end{equation}
+In particular, no success indicator involving $P$ appears in
+the conditional cancellation. Neither an equality nor an estimate
+of a mixed conditional moment was required.
+
+Divide $[0,1-\gamma]$ into $n$ equal pieces of duration
+$d=(1-\gamma)/n=\eps^3$. Summing \eqref{eq:step} gives
+$O_\gamma(\eps^{25/64})$ for fixed tests, tending to zero.
+To remove the last interval take $H_i=\Ls_{0,1-\gamma}U_i$. For
+$P=A_{1-\gamma,1}$ or $\Ls_{1-\gamma,1}$,
+\begin{equation}\label{eq:tip}
+             \E|(PH_i)(y_i)-H_i(y_i)|\le C\gamma^{1/3}.
+\end{equation}
+Indeed $H_i^\circ$ is Brownian of drift $a_i$ independent of
+the last sheet. Set $x=y_i+\gamma^{2/3}v$ in the maximum, subtract
+$H_i(y_i)$ and divide by $\gamma^{1/3}$. By the column law,
+translation and scaling of the reference, the result has law
+\[
+       \sup_v\{B_0(v)+a_i\gamma^{1/3}v+\mathcal S(v,0)\},
+\]
+with $B_0$ an independent driftless Brownian motion. The trial at
+zero and the quadratic upper estimate \eqref{eq:envelope} together
+with Brownian growth bound its absolute first moment uniformly.
+This proves \eqref{eq:tip}. Compare the two vectors with the common
+vector $(H_i(y_i))_i$, using the Lipschitz bound for $\Phi$ and
+$|\psi|\le1$. Sending $\gamma$ down to zero through rationals
+proves \eqref{eq:horizon}.
+\end{proof}

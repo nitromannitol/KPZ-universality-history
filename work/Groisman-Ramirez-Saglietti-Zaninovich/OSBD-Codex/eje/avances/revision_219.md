@@ -1,0 +1,51 @@
+# Revisión independiente de [219] · Soportes y cuatro esperas
+
+**14 de diciembre de 2026. Dictamen favorable.** Revisé [219](219_soportes_y_cuatro_esperas.md), versión 60afbb69e4a05e5a. No encontré una brecha en (2)–(6). Las medidas, los cerrados y las esperas convergen en ley sin truncamiento. Los momentos de las esperas y la comparación en norma de (6) se justifican con el truncamiento indicado. La tasa de (6) compara dos observaciones de una misma realización discreta.
+
+## 1. Normalización y orden
+
+La ley es la bilateral ordinaria de [212, §2](212_horizonte_estacionario_en_ventanas_polinomicas.md), con gradientes ordenados, relojes comunes y las dos alturas ancladas por separado en cero. Con $n=\lfloor N\rfloor$, $D_n=\sqrt{\ell n/2}$ y $\xi=-\sqrt{n/N}$,
+$$
+ -2D_n\xi/n=\sqrt{2\ell/N}=\delta,\qquad D_n/D=\sqrt{n/N}.
+$$
+Así $\xi\to-1$ aun si $\delta$ diverge. El segundo índice es cero. Los perfiles sobre la malla $1/N$ son $\sqrt{n/N}\, F_\zeta(N\cdot/n)$ con el mismo centro espacial $r$. Su diferencia en $j/N$, en el orden $0,\xi$, da $Z_j(0)/D$. La identidad $N\delta/D=2$ comprueba la deriva.
+
+Con $\eta_i=h_{i-1}-h_i$, la masa espacial es $\eta_i^{r+\delta}-\eta_i^r\ge0$. La caída en una marca de la columna cero es la diferencia de las partes positivas en ese mismo orden por [218, §3](218_transporte_en_la_escala_de_euler.md), 615beeae259766aa. Así $Z$ crece débilmente en espacio y decrece débilmente en tiempo. Se usa la versión continua a derecha. Las medidas discretas son localmente finitas por la malla espacial y la finitud local del reloj de cero.
+
+## 2. Paso conjunto a las medidas y a los cerrados
+
+Para un intervalo racional $(a,b]$ en [215, (1)](215_igualdad_exacta_de_dos_equilibrios.md), 6aad5ec8b4fae4f6, se consultan $Na/n,Nb/n$, con pisos exactos $\lfloor Na\rfloor,\lfloor Nb\rfloor$. Las proyecciones finitas incluyen a la vez los dos perfiles y todos los indicadores requeridos en esa proyección. El ajuste en el producto numerable sigue del de los perfiles y la compacidad del producto de indicadores. La medida límite conjunta con los perfiles es $d(G_0-G_{-1})$. Por [215, §4] puede realizarse como $2\,dM$ usando la diferencia de los dos brownianos de la construcción del par. No se elige un browniano adicional independiente de los perfiles.
+
+Al sustituir $Nx/n,Nt/n$ en [218, (2)] se obtienen sitio $\lfloor Nx\rfloor$, tiempo $Ht$ e índices comparadores $\lfloor N(x-t)\rfloor\pm a_n$. En unidades espaciales $1/N$ la distancia a $x-t$ es a lo sumo $(1+a_n)/N=o(1)$. En cualquier recuadro fijo basta ampliar el dominio por un factor dos y usar el módulo de los perfiles iniciales interpolados. Esto prueba (4) en el sentido de aproximación uniforme declarado. Los supremos del error se pueden medir por consultas densas desde la derecha en ambas coordenadas, incluyendo los bordes del recuadro. No se necesita tratar un campo con saltos de tiempos aleatorios como variable boreliana para la norma uniforme en todas las funciones acotadas.
+
+En la representación de §2, para cada agotamiento por recuadros compactos crecientes se puede escoger una subsucesión con fallo sumable en el recuadro de índice correspondiente. La representación casi segura sólo involucra el producto polaco de perfiles e indicadores. El resto se adjunta por desintegración del código de marcas y alturas racionales, que determina las trayectorias por continuidad a derecha. Los aciertos de malla de [218, §3] bastan para la desigualdad simultánea. Esta construcción conserva la ley por escala, sin afirmar independencia del corte cero respecto de su pasado.
+
+Se tiene exactamente
+$$
+ \mu_N((a,b])=\frac{Z_{\lfloor Nb\rfloor}(0)-Z_{\lfloor Na\rfloor}(0)}D,
+ \qquad
+ \lambda_N((a,b])=\frac{Z_0(Ha)-Z_0(Hb)}D .
+$$
+El último límite es $\mu([-b,-a))$ por continuidad de $M$. El control en cada compacto da la convergencia vaga por aproximación de pruebas continuas mediante escalones y acotación de la masa en un intervalo mayor. Todo abierto de masa positiva se visita eventualmente. Para la exclusión contraria, cada intervalo racional nulo fuerza eventualmente igualdad exacta en todos sus sitios tras tomar los dos pisos, por convergencia de su indicador discreto. En un compacto interior, incluso ampliado un poco, el margen absorbe pisos y $a_n$. El encierro de [218] fuerza entonces constancia exacta de $Z_0$ en el tramo temporal reflejado y ampliado. Así se excluyen también las marcas de discrepancia en los bordes del compacto original. Un cubrimiento finito sirve para cada compacto exterior al soporte. Son los dos criterios de Fell. Esto prueba (2) por subsucesiones y explica por qué la convergencia vaga sola sería insuficiente.
+
+## 3. Primeros puntos y distribución de la brecha
+
+En cualquier posición determinista el exceso del máximo sobre el valor presente tiene ley exponencial de tasa dos. La continuidad da constancia local del máximo allí casi seguramente. El comportamiento sublineal del browniano en ambas direcciones implica $M(x)\to\pm\infty$ para $x\to\pm\infty$. En consecuencia el origen está en una brecha abierta acotada casi seguramente. La convergencia de cerrados aproxima ambos extremos a la vez y deja libre todo compacto interior.
+
+El sitio ocupado a izquierda incluyendo cero está en $1-J^L$, pues $Z_0(0)-Z_{-j}(0)$ suma exactamente los sitios de $1-j$ a cero. A la derecha se lee $J^R$. La corrección izquierda es $1/N$. La marca pasada de tiempo $u<0$ se detecta mirando estrictamente antes de ella, de modo que el ínfimo en $\mathcal T^-$ es $-u$ si fue la última. No hay marca en cero casi seguramente. La reflexión asocia futuro con izquierda y pasado con derecha.
+
+Para $x,y\ge0$ los dos extremos deterministas $-x,y$ están fuera del soporte casi seguramente. La supervivencia conjunta de las dos distancias es entonces $S_*(x+y)$ por [215, (5)]. El nivel exponencial independiente de tasa dos tiene probabilidad cero de igualar el máximo futuro en un tiempo de prueba fijo. Para el tiempo de llegada a un nivel $a>0$, el parámetro $\lambda=\sqrt{1+2q}-1$ resuelve $\lambda+\lambda^2/2=q$. El martingala detenido está acotado por $e^{\lambda a}$ y la llegada es finita por la deriva. La transformada mezclada es $2/(2+\lambda)$, igual a la de $UV^2$ por integración en $U$. Dado $V^2$, la probabilidad conjunta para $UV^2,(1-U)V^2$ es $(1-(x+y)/V^2)^+$. Su media es precisamente $S_*(x+y)$. Con la reflexión queda (3).
+
+## 4. Rango de (5) y (6)
+
+Con $M_0=\sqrt\ell$ y $m=\lfloor Nx\rfloor$, los eventos espaciales requieren igualdad de las sumas en $1-m,\ldots,0$ o $1,\ldots,m$. La razón $\delta m/(2M_0\sqrt m)=\sqrt{m/(2N)}$ es al menos $\sqrt x/2$ para $x\ge1$ y $N$ grande. Se usa [216, (2)](216_momentos_uniformes_del_equilibrio.md), 3cf4a1d695351cec, con la comparación auxiliar fija de su §5. Para el otro equilibrio $\ell_\xi\sim\ell$ por [218, (3)].
+
+En tiempo, el intervalo sin eventos da igualdad de las corrientes y sus medias distan al menos $Nx\delta$ por [208, (3)](208_forma_dual_y_curvatura_media.md). Preciso la aplicación de [217, §5](217_origen_corriente_y_varianza_en_ventanas.md), 6fa2a83e64696512. Aunque allí se muestra la identidad para tamaño entero, para pendiente $r'$ y duración $L=Hx$ se toma $K'=Lc'$, $k'=\lfloor K'\rfloor$ y se escribe la corriente centrada como $Y-X_{k'}^{r'}$ con el segundo término en la salida. El centro $r'k'$ se cancela exactamente. Vale [217, (1)] para ese $K'$ real, y [216, (2)] para $k'$. En ambos casos la norma de orden $p$ queda acotada por $C_{p,\nu,P}M_0\sqrt{Nx}$. Para el pasado se lee hacia adelante desde $-L$ por estacionariedad. Un grado $\nu+P+2$ basta para los tamaños de estas aplicaciones. Markov a orden $2q$ y unión dan (5).
+
+Para la extensión de [218] a $|m|\le4N^{1+\epsilon}$ se tiene $K'=c'\ell|m|\ge |m|$ por orden de los subgradientes de $v$. En $m\ne0$ se aplica directamente [217, (1)]. El corrimiento del centro es $O(1+N^{1/2+\epsilon})$ y el cociente entre la norma del radio y $b_N$ es $O_q(N^{-\epsilon/3})$. Un grado fijo ampliado cubre $K'$. Bastan $O(N^{1+\epsilon})$ pruebas, con fallo de toda potencia por Markov a orden suficiente. Para $m<0$, tomando destinos $-m\pm\lfloor b_N/3\rfloor$ a tiempo cero, los orígenes quedan respectivamente a derecha e izquierda de cero según el signo. [218, (6)] da el comparador inferior desde el destino menor y el superior desde el mayor. La monotonía entre tiempos vecinos cuesta a lo sumo dos sitios.
+
+Con $J^L,J^R\le N^{1+\epsilon}$ los tests a distancias $(J+b_N+2)/N$ y $(J-b_N-2)/N$ cuando ésta es positiva caben en el rango. En tiempo negativo, el comparador superior en el test corto es no positivo y el inferior en el largo es positivo. En tiempo positivo se invierten signos y comparadores. Esto verifica los dos errores de (6). El descarte de $J>N^{1+\epsilon}$ usa (5) con $P'\ge\nu\epsilon$ y orden arbitrariamente grande. Integrando (5) hasta $\ell^P$ se controlan todas las normas fijas del vector recortado, lo que da integrabilidad uniforme de cada producto de potencias. El truncamiento creciente preserva el límite en ley y contrae las diferencias. En los fallos Hölder a orden $2p$ cuesta $O(N^{-q/(2p)})$ para todo $q$ fijo. Sin recorte, (5) no controla esa integral más allá de $\ell^P$.
+
+## 5. Dependencias
+
+Cotejé las versiones del 14 de diciembre del [tomo II, cap. 33 §§4–5](../../avances/objetivo_2/manuscrito_paisaje.md), 08402d919997f285, con [revisión §§5 y 14](../../avances/objetivo_2/paisaje/revision.md), fd6cfdfdbc8191df, del [tomo VIII, caps. 186 y 187 §1](../../avances/objetivo_2/manuscrito_saltos.md), 9566b0e75bf78ac0, con [revisión §§13–14](../../avances/objetivo_2/saltos/revision.md), c6c8b8635ce08111, y de la [prueba del primer objetivo, §84](../../avances/prueba_objetivo.md), 7aee037f6303ef62, con [revisión §§83–84](../../avances/revision.md), 1714334f4b805f09. Los dictámenes son favorables bajo las hipótesis interiores de esas fuentes. Se conservan las identidades, la lectura ordinaria y las comparaciones de sumas. En el eje las escalas y las probabilidades proceden de [212], [215] y [216]–[218], sin invocar una estimación uniforme de $\chi(r)$ ni las colas de constantes locales en compactos interiores. Ninguna de esas entradas exige la convergencia de las cuatro esperas.

@@ -1,0 +1,266 @@
+\section{Projections of the zero set}\label{sec:zeros}
+
+Proposition~\ref{prop:seedbias} gives a mean deficit of order $B$ for
+every seed in the characteristic window. Could the limiting reward
+at this scale be everywhere nonpositive? Following the idea of
+projecting zero sets in \cite[Sections 15--16]{Planar}, we will use
+the gain from separating two families to show that sites attaining
+such a ceiling must be sparse. Two independent slabs could then
+never be joined without loss. Over many slabs the loss would become
+linear.
+
+\subsection{Compactness at one duration}\label{sub:fixedcompact}
+
+Keep $q,c,h,B,L,m_T$ from Section~\ref{sec:seeds}. Center at the
+tangent of price $q$ throughout. Use the grid values
+\[
+ \cH_T\left(\frac iL,\frac{j-m_T}L\right)
+ =\frac{H_T^+(i,j)+q(j-i)-Tv(q)}B
+\]
+and interpolate bilinearly. Every fixed box in the two coordinates
+has simultaneous access except with exponentially small probability
+in $T$.
+
+\begin{lemma}\label{lem:positive}
+Along $T\to\infty$ with $q$ varying in the compact the fields are
+tight for locally uniform convergence. Each limit $\cH$ satisfies
+\begin{equation}\label{eq:positive}
+ \bP\{\cH(x,y)\le0\text{ for all }x,y\}<1 .
+\end{equation}
+\end{lemma}
+
+By \eqref{eq:seed} point values have bounded norms of all fixed
+orders on compact sets and grid increments cost
+$C_p(|x-x'|^{1/2}+|y-y'|^{1/2})$ in norm $p$. For distances larger
+than one the pointwise bound suffices. Interpolation preserves the
+estimate by linearity within a mesh interval and splitting off
+partial intervals in each coordinate. On dyadic grids of level $k$
+in a fixed box the maximum of neighboring differences thus costs
+$C_p 2^{(2/p-1/2)k}$. The sum with weights $2^{\gamma k}$ for
+$0<\gamma<1/2-2/p$ bounds the H\"older seminorm of order $\gamma$
+up to a constant by successive approximation of each point. This proves
+tightness and bounds every fixed norm of suprema on compact sets.
+By \eqref{eq:adjointerror} the corresponding field for $K$ in the
+same clocks differs by a quantity tending to zero in probability
+locally uniformly.
+
+\subsection{Properties of a limit}\label{sub:zeroproperties}
+
+The law of $\cH$ is invariant under common translations and under
+$(x,y)\mapsto(-y,-x)$. For the former, approximate the translations
+by integers on the grid. For the latter, pass to the adjoint using
+\eqref{eq:adjointerror} and transpose by reversing time. This gives
+$H$ in the window of speed $-c$. Spatial reflection of the classical
+rule and translation send $(j,i)$ to $(m_T-j,m_T-i)$. The term
+$q(j-i)$ is unchanged. This works on any finite list of grid points,
+and tightness gives the symmetry.
+
+The field evaluations are associated by monotonicity in the marks
+and Section~\ref{sub:poisson}, passing to the limit first with
+bounded increasing continuous functions. In particular the
+probability of imposing several upper bounds on compact sets is at
+least the product of the probabilities. Approximate a non-strict
+bound on a finite set by continuous decreasing functions, exhaust a
+countable dense set, and treat a strict bound on the supremum by
+an increasing union of smaller bounds.
+
+Write $I_a=[a,a+1]$ for integer $a$. By \eqref{eq:farcell},
+enlarging by two sites before passage to the limit, and by
+\eqref{eq:seedbias} with convergence of means,
+\begin{equation}\label{eq:zeroceiling}
+ \begin{aligned}
+ \Big\|\Big(\sup_{I_a\times I_b}\cH+|b-a|\Big)^+\Big\|_p&\le C_p,\\
+ \bE\cH(x,y)&<0\qquad (x,y\text{ fixed}).
+ \end{aligned}
+\end{equation}
+In the first line access on each fixed box removes the floor in
+probability. The constants are uniform in $a,b$. The margin in the
+second line may depend on the point.
+
+Suppose henceforth that $\cH\le0$ almost surely on the entire plane.
+Define the random set
+\[
+ \cZ=\{x:\exists y\in\R,\ \cH(x,y)=0\}.
+\]
+By the first line of \eqref{eq:zeroceiling} and summability, on
+each compact interval of $x$ the field tends uniformly to $-\infty$
+as $|y|\to\infty$, almost surely. Thus $\cZ$ is closed. For a compact
+interval $I$ of positive length the hitting event is
+\[
+ A_I=\{\cZ\cap I\ne\varnothing\}=\{S_I=0\},\qquad
+ S_I=\sup_{x\in I,\,y\in\R}\cH(x,y).
+\]
+
+\subsection{Two separated intervals}\label{sub:zerohits}
+
+For two compact intervals $I=[a,b]$ and $J$ of positive lengths,
+with $I$ strictly to the left of $J$, we claim
+\begin{equation}\label{eq:zerohits}
+ \bP(A_I\cap A_J)\le\bP(A_I)\bP(A_J).
+\end{equation}
+Take $\eps>0$ below the separation and $M=\fl{\eps L}$. In the
+adjoint assign rewards $\fl{-qi}$ to sites $i$ with
+$i/L\in[a,b+\eps]$ and to those in $J$ on the same grid. In trial
+$l=0,\ldots,M$ translate the first sites to $i-l$ with rewards
+$\fl{-qi}+ql$. Keep the second group fixed. The terminal data are
+$qj-Tv(q)$ for both. Denote the two maxima by $F_l,G$ and put
+$U_{l,z}=\max(F_l,G+z)$.
+
+If $l/L\to s\in[0,\eps]$ along the convergent subsequence of fields,
+\begin{equation}\label{eq:freeend}
+ (F_l/B,G/B)\wto (S_{[a-s,b+\eps-s]},S_J).
+\end{equation}
+Indeed the affine corrections match those of the field to within
+$1/B$ after scaling. For bounded $y$ use locally uniform convergence
+in law, density of the grid in the intervals and access. Outside
+that compact sum the tails from \eqref{eq:farcell} over terminal
+cells keeping the initial cells bounded. For every fixed $D$ the
+probability of exceeding $-D$ there becomes arbitrarily small.
+The value at a single specified pair in the window is tight by
+\eqref{eq:seed} and access. The same holds in the limit by
+\eqref{eq:zeroceiling}. This justifies removing the cutoff in $y$.
+
+Moreover $\bE|F_l|\le C B$ uniformly. For the positive part sum
+the tails of order greater than two in \eqref{eq:farcell}. For
+the negative part test a fixed pair in the window and upon failure
+of access wait at the starting site, losing $O(T)$ on an event of
+exponentially small probability.
+
+For $0<\delta<1$ put $J_\delta=[-3\delta B,3\delta B]$.
+Telescoping gives
+\[
+ \frac1M\sum_{l=0}^{M-1}\int_{J_\delta}
+ \bE(U_{l+1,z}-U_{l,z})\dd z
+ \le\frac{6\delta B}{M}\bE|F_M-F_0|\le C\delta/\eps ,
+\]
+since $L=B^2$. Take a deterministic index minimizing the integrated
+summand. For this index let $\cC_l$ denote the event of a common
+optimal terminal site. For fixed $\eps$, take $T$ along the
+subsequence giving $\cH$ under the assumed ceiling and write
+$l=l(T,\delta)$ for the deterministic minimizing index. We claim
+\begin{equation}\label{eq:zeroshift}
+ \lim_{\delta\downarrow0}\limsup_{T\to\infty}
+ \bP\{\cC_l,\ |F_l|,|G|\le\delta B\}=0 .
+\end{equation}
+Indeed on the event in braces the whole interval of $z$ with
+$1/8<F_l-G-z<1/4$ lies in $J_\delta$ for large $T$. If the
+probability were at least $\eta>0$, \eqref{eq:uniformgain} with
+$\zeta=\eta/8$ and $\lambda=0$ would give a fixed positive lower
+bound on the summand, impossible for small $\delta$. Its hypotheses
+hold because the rewards are integers up to a constant per group
+and the next shift adds exactly $q$.
+
+Without a common optimal terminal site the two optimizers cannot
+meet at any cut. From a meeting they could take a common suffix
+since their terminal data coincide. If they used a common mark they
+would coincide at the emitting site before the mark. Thus there are
+disjoint certificates for the increasing events $F_l>-\delta B$ and
+$G>-\delta B$ whenever both occur off $\cC_l$.
+
+For each $\delta$ extract if necessary a subsequence with $l/L\to s$.
+By \eqref{eq:freeend} and $I\subset[a-s,b+\eps-s]$, $\bP(A_I\cap A_J)$
+is at most the lower limit of the probability of both exceedances,
+using the open set. The probabilities of exceeding $\delta B$ tend
+to zero by the supposed ceiling. Lemma~\ref{lem:bk}, first in
+finite boxes and then by exhaustion, leaves the product of the
+marginal probabilities plus the error of \eqref{eq:zeroshift}.
+For the marginals use closed sets and the inclusion of the extended
+interval in $I^\eps=[a-\eps,b+\eps]$. Hence
+\[
+ \bP(A_I\cap A_J)
+ \le\bP(S_{I^\eps}\ge-\delta)\bP(S_J\ge-\delta)
+                      +o_{\delta\downarrow0}(1).
+\]
+Send $\delta\downarrow0$ and then $\eps\downarrow0$, using closedness
+of $\cZ$. This proves \eqref{eq:zerohits} without a continuity
+assumption at level zero.
+
+\subsection{Two slabs}\label{sub:zeropair}
+
+Let $p(r)$ be the probability of no hit on a closed interval of
+length $r$, independent of the location by translation. We have
+$p(1)>0$. By \eqref{eq:zeroceiling}, at each point of
+$[0,1]\times[-R,R]$ there is positive probability of a strictly
+negative value. By continuity the same holds for the supremum in
+some deterministic compact neighborhood of that point. A finite
+subcover and association of the decreasing events give positive
+probability for the supremum on the entire rectangle to be negative.
+For large $R$ the supremum on $[0,1]\times\{|y|\ge R\}$ is below
+$-1$ with positive probability by \eqref{eq:zeroceiling}. Combine
+this with the preceding event using the same association, exhausting
+the exterior region.
+
+Inequality~\eqref{eq:zerohits} holds also for the two complements.
+Using intervals of lengths $b,r$ separated by a gap of length $r$,
+\[
+ p(b+2r)\le p(b)p(r),\qquad
+ p(1)\le p(r)^{\fl{1/(2r)}} .
+\]
+The second follows by iteration starting with $b=r$ up to length
+one. Thus $1-p(r)\le C r$ for $0<r\le1$. The same bound holds
+for the terminal projection of the zeros by symmetry.
+
+Take two independent copies $\cH_1,\cH_2$. Almost surely the terminal
+projection for the first and the initial projection for the second
+do not meet. In every fixed interval the probability of a meeting is
+at most $C r^{-1} r^2$ by a union over intervals of length $r$.
+By compactness and the assumed ceiling,
+\begin{equation}\label{eq:zeropair}
+ V_{ijk}=\max_{x\in I_i,\,y\in I_j,\,z\in I_k}
+ \{\cH_1(x,y)+\cH_2(y,z)\}<0\quad\text{almost surely}.
+\end{equation}
+
+\subsection{Excluding a linear loss}\label{sub:zeroend}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:positive}]
+For $\lambda\ge1$,
+\[
+ \bE\exp\left(\lambda\sup_{I_i\times I_j}\cH\right)
+ \le C(1+|j-i|)^{-3}
+\]
+by splitting at $-|j-i|/2$ and using \eqref{eq:zeroceiling} and the
+zero ceiling. The product of these majorants for two consecutive
+slabs is summable in $j,k$ with fixed $i$. By translation,
+\eqref{eq:zeropair} and dominated convergence,
+\[
+ a(\lambda)=\sup_i\sum_{j,k\in\Z}
+ \bE e^{\lambda V_{ijk}}\longrightarrow0\qquad(\lambda\to\infty).
+\]
+For $2m$ independent copies each itinerary from $x_0=0$ determines
+a list of cells starting at $I_0$. Bound each pair of steps by the
+maximum in \eqref{eq:zeropair}. Exponential Markov and independence
+of the pairs give
+\begin{equation}\label{eq:zeroitinerary}
+ \bP\left\{\exists x_1,\ldots,x_{2m}:
+ \sum_{j=1}^{2m}\cH_j(x_{j-1},x_j)\ge-b\right\}
+ \le e^{\lambda b}a(\lambda)^m .
+\end{equation}
+Sum over the lists starting from the last two cells. The event is
+measurable by exhaustion by compact boxes.
+
+On the other hand with $\Theta=1/(2+\alpha)<1/2$ and $b=Cm^\Theta$
+for large fixed $C$, the left-hand side is at least $1/2$ for every
+$m$. Fix $m$ before passing to the limit. Use $2m$ successive classical
+slabs of duration $T$ with transverse coordinate origins $j m_T$ at
+times $jT$. By \eqref{eq:seed}, access and \eqref{eq:timeratio},
+with probability at least $3/4$ a path from zero to the nearest
+integer to $2mcT$ has corrected reward at least $-bB$ over the full
+time interval, including the subtraction of $2mTv(q)$.
+
+Apply \eqref{eq:cutpenalty} from the line for the full duration at
+step $h_{2mT}(q)$ separately at the $2m-1$ interior cuts. A path
+from zero is admissible with vanishing corrected initial term.
+By the position penalty, \eqref{eq:timeratio}, Markov and a union
+bound, except with probability $1/4$ every path with this minimum
+reward stays within $C_m L$ of the centers at those cuts. This
+absorbs an $O(m)$ change of sites due to rounding.
+
+Cut the path and add the corrections. With probability at least
+$1/2$ there is an itinerary in a fixed compact set for this $m$
+whose normalized values sum to at least $-b$. The slab fields
+converge jointly to the independent copies. Existence of such an
+itinerary on this compact set is closed for uniform convergence by
+continuity of the maximum as a function of the list of fields. This
+gives the asserted lower bound. Taking first $\lambda$ with
+$a(\lambda)<1$ and then $m$ large contradicts \eqref{eq:zeroitinerary}.
+\end{proof}

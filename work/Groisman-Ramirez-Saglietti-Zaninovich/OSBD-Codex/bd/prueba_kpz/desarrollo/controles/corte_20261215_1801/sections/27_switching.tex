@@ -1,0 +1,271 @@
+\section{The cost of switching groups after separation}\label{sec:switch}
+
+Here is the first application of the estimates on many scales.
+Two paths chosen in equilibrium separate at a random mark. Following
+the right path for a time $S$ and then competing for the left target
+costs a nonnegative amount. We will show that this amount is at
+least a fixed multiple of $B_S$ on most scales, with a power bound
+on failure. The difficulty is that a direct union bound over the
+possible positions of the separating mark could exceed the entire
+gain. We will instead recover a list of possible regions from a
+modified sample.
+
+\subsection{Two terminal problems}\label{sub:switchdata}
+
+Take nonempty deterministic groups $A_1,A_2\subset[-n^M,n^M]\cap\Z$
+with $\min A_2-\max A_1\ge n^\beta$, $0<\beta\le M$ fixed. Give
+each site of group $e$ a real reward $a^e_y$. With $E$ from
+Section~\ref{sec:frequency} and the stationary process let
+\begin{equation}\label{eq:switchdata}
+ F_e=\max_{y\in A_e}(E(0,y)+a_y^e),\qquad
+ P_t^e(i)=\max_{\pi:(i,t)\to(y,0),\ y\in A_e}
+                  (Z(\pi)+a_y^e).
+\end{equation}
+For physical rewards $b^e_y$ take $a_y^e=b_y^e-ry$. Then $F_e$
+and $E(t,i)+P_t^e(i)$ give the physical maxima, the latter through
+the prescribed point. Unavailable offers are $-\infty$.
+
+Use the same extreme convention for both problems, lower or upper.
+The pointwise minimum and maximum operation applies also with a free
+terminal site in a group, since the sum of the two terminal rewards
+is preserved. At any site of the chosen path its prefix is the extreme
+equilibrium path to that site and its continuation the extreme path
+from it to the group, by substitution. Write $X,Y$ for the choices
+towards $A_1,A_2$. They are consistent in the past and $X\le Y$ by
+the ordering of their terminal sites. They coalesce backwards in
+finite time by \eqref{eq:coalescence} for the two extreme destinations
+of the entire interval. Thus in forward time they separate at a
+mark of time $u$, with $X_u=i$, $Y_u=i+1$ just after it, and remain
+distinct thereafter. Only one site can receive a jump at a mark,
+so it is one of these two sites. Use the post-mark side by default.
+
+For $u\le t\le0$ define the switching cost
+\begin{equation}\label{eq:switchcost}
+ D(t)=F_1-E(t,Y_t)-P_t^1(Y_t).
+\end{equation}
+We indicate its time argument to distinguish it from a transverse
+diameter. The cost is nonnegative, possibly infinite, nondecreasing,
+and $D(0)=+\infty$. On each segment of $Y$ the increase of $E$
+equals $Z$, and one may follow this segment before attempting the
+first group. When $D(t)<\infty$ let $W(t)$ be the extreme continuation
+from $Y_t$ to the first group. On common domains,
+\begin{equation}\label{eq:switchorder}
+ X\le W(t)\le Y,\qquad
+ W(t)\le W(t')\quad(t\le t',\ D(t')<\infty).
+\end{equation}
+For the first comparison use order of starts towards the same group,
+and of terminal sites from a common start, by minimum and maximum.
+For the second use order of starts at $t'$ after $W(t)\le Y$.
+
+If $D(t')>D(t)$, no optimal continuation from $Y_t$ to the first
+group can meet $Y$ from the post-cut side at $t'$ onwards, including
+both sides of later marks. Otherwise replace the path up to that
+meeting by the segment of $Y$, at least as good between those
+endpoints. This gives $D(t')\le D(t)$. Strict increase is essential.
+
+\begin{theorem}\label{thm:switch}
+Put $N=\log_2 n$, $S_j=2^j$ and abbreviate $B_j=B_{S_j}$,
+$R_j=R_{S_j}$ when indexing dyadic scales. For
+$0<a<b<\beta/(2\Theta)$ and $\eta>0$, there are $\delta,\kappa>0$
+such that with probability at least $1-C n^{-\kappa}$,
+\begin{equation}\label{eq:switch}
+ u+2^{bN}<0,\qquad
+ \#\{j\in[aN,bN]\cap\Z:D(u+S_j)<\delta B_j\}\le\eta N.
+\end{equation}
+One can require the same property simultaneously for the reverse
+cost $F_2-E(t,X_t)-P_t^2(X_t)$, with the same separation mark.
+The bounds are uniform over deterministic groups and rewards as
+specified above.
+\end{theorem}
+
+For the reverse direction reflect space and take the opposite
+extreme convention at the reflected price. It suffices to prove
+the first assertion with exception budget $\eta/2$ for both
+conventions. We prepare the geometric estimates here and complete
+the proof in the next section.
+
+\subsection{Age and candidate centers}\label{sub:switchage}
+
+Fix $b<b'<\beta/(2\Theta)$. For fixed sufficiently large $K$, except
+with probability $O(n^{-2})$,
+\begin{equation}\label{eq:switchage}
+ n^{b'}\le |u|\le n^K,\qquad |i|\le n^{K+1}.
+\end{equation}
+Indeed, at age $n^{b'}$, by \eqref{eq:alloriginstube} and
+\eqref{eq:segmentscale}, the ancestors of all destinations in the
+two groups are within $n^\beta/4$ of their characteristics except
+with probability smaller than any inverse power of $n$. Use a union
+bound at sufficiently high order. Thus the two chosen ancestors
+are distinct. At age $n^K$ the probability that the extreme
+destinations of the whole interval have distinct ancestors is
+$O(n^{M-K/2})$ by \eqref{eq:coalescence} and the absolute bound
+$R_{n^K}\ge d n^{K/2}$. Use \eqref{eq:cone} over duration $n^K$
+and sum over possible terminals for the site estimate.
+
+For each of the $O(N)$ possible integers $h=\fl{\log_2|u|}$ use
+\begin{equation}\label{eq:switchrange}
+ aN\le j\le h-4,\qquad u_0=\fl u.
+\end{equation}
+This includes all indices up to $bN$ for large $n$, and
+$u_0+4S_j<0$. The candidate integer centers $(i,u_0)$ form a
+polynomial list by \eqref{eq:switchage}. We may test all possible
+centers and indices before observing $h$, using group tests only
+where the box ends before time zero.
+
+For any fixed $\epsilon>0$, except with probability $O(n^{-2})$,
+at each center with at most $\epsilon N$ exceptions the estimates
+of Proposition~\ref{prop:goodscales} hold together with the
+one-sided tests specified below. Call these indices regular. All
+the one-sided tests will have interval
+$u_0+S_j[0.2,0.9]$, and we use \eqref{eq:sidetests} for a fixed
+number of families before identifying the separation. We describe
+the consequences at the actual center at a regular index with
+\begin{equation}\label{eq:switchsmall}
+ D_j=D(u+S_j)\le B_j .
+\end{equation}
+Suppress the index on $S,B,R$. A fraction $s$ denotes the time
+$u_0+sS$. The shift $u-u_0<1$ leaves all fixed margins intact
+for large $n$.
+
+\subsection{Continuation offers in the window}\label{sub:switchbridge}
+
+Segments of $X,Y$ have zero equilibrium deficit. Follow $Y$ from the
+post-separation side to a time $t$ between that side and fraction
+$0.7$, then follow $W(t)$. The deficit up to the terminal site is
+at most $D(t)\le B$, because the difference between $F_1$ and the
+terminal height plus terminal reward is nonnegative. Hence up to
+fraction $0.9$ all these paths stay in a fixed transverse compact
+set, obey \eqref{eq:losspath} and have $Z\ge-C B$ on each segment,
+by Section~\ref{sub:loss}.
+
+Require access and a bound $C_1 B$ in absolute value for corrected
+maximum rewards between any cut in $[0.4,0.65]$ and the cut at
+$0.9$, in that compact enlarged by two. By \eqref{eq:fourmodulus}
+the ordinary failure probability can be made arbitrarily small by
+choosing $C_1$ large. This is a one-sided test. For every
+$t\in u_0+S[0.4,0.65]$ and $|z-Y_t|\le R$ we get
+\begin{equation}\label{eq:switchbridge}
+ E(t,z)+P_t^e(z)\ge F_e-C B\qquad(e=1,2).
+\end{equation}
+Use the connection to the site of $W(t)$ or $Y$ at $0.9$ and keep
+the continuation. The cost is at most twice $C_1 B$, the oscillation
+of $E$ at $t$ on this compact and the switching deficit. For $e=2$
+the same holds for any single later destination beyond $0.9$ whose
+chosen equilibrium path agrees with $Y$ through $0.9$, with that
+destination's maximum and continuation. This is simultaneous since
+only the same segment is changed.
+
+By \eqref{eq:switchbridge} every optimizer from $z$ to either group
+has deficit at most $C B$ up to the terminal site. Thus it stays
+up to $0.9$ in a larger fixed compact by Section~\ref{sub:loss}.
+There we can truncate the lists $P^1,P^2$ at $0.9$ to this compact
+without changing the queried choices. For the equilibrium paths
+to $z$ or to the position of $Y$ at $0.9$ we can likewise restrict
+the input at $0.2$ by confinement from the terminal end. This
+preserves the segments of $Y$ in both directions, including the
+choice to the second group from its site at $0.2$. The required
+compact sets are deterministic.
+
+For a strip centered at distance at most $R/2$ from $Y$ on its two
+time faces, both in $[0.4,0.65]$, \eqref{eq:goodequilibrium} gives
+\eqref{eq:replaceprofile} in units of $B$ with one anchor, increasing
+$C$ for the bounded translation. Fix $C$ covering all these uses
+and the lower bounds on segment rewards.
+
+\subsection{Protecting prefixes and suffixes}\label{sub:protect}
+
+The rivals to $Y$ we consider are $X$ and each $W(t)$ starting
+before $0.2$ for which the cost has strictly exceeded $D(t)$ before
+that fraction. By Section~\ref{sub:switchdata} they are strictly
+to the left of $Y$ on $[0.2,0.9]$. They have the reward lower bounds
+of Section~\ref{sub:switchbridge}, even if chosen by inspecting
+other scales. The extreme equilibrium path to the site of $Y$ at
+$0.9$ agrees with $Y$ up to that cut.
+
+First apply Section~\ref{sub:rival} forwards on $[0.47,0.54]$
+inside the testing interval, with the equilibrium input truncated
+and reanchored at $0.2$ and the output window at $0.9$. Condition
+on the history up to $0.2$. Choose $d>0$ sufficiently small so the
+test has arbitrarily small failure probability and on success each
+rival separates from $Y$ by more than $dR$ at some time in this
+interval.
+
+Take the windows of the absolute time grid
+\begin{equation}\label{eq:switchgrid}
+ [t_-,t_+]=[m\omega S,m\omega S+\zeta S]
+                  \subset u_0+S[0.4,0.65],\qquad m\in\Z .
+\end{equation}
+By \eqref{eq:losspath} choose $\omega>0$ small depending on $d$ so
+that for $0<\zeta<\omega$ the window starting at the grid point
+immediately preceding that time is in the required range and
+retains separation greater than $dR/2$ on both sides of marks.
+The window need not contain that time. Each rival may require a
+different window.
+
+Take $20\rho<\min(1,d/4)$ sufficiently small for the following two
+requirements for every window of \eqref{eq:switchgrid}.
+\begin{enumerate}
+\item To each site within $20\rho R$ of $Y_{t_-}$ at $t_-$ the
+chosen equilibrium path agrees with $Y$ up to fraction $0.3$.
+\item From each site within $20\rho R$ of $Y_{t_+}$ at $t_+$ the
+choice to the first group agrees with $W(t_+)$ from $0.8$ onwards,
+and the choice to the second group agrees with $Y$ from $0.8$
+onwards.
+\end{enumerate}
+The actual tests imposed are \eqref{eq:stability} for the truncated
+lists. For the first requirement use twice the same reanchored
+input at $0.2$ on $[0.2,0.9]$, with cuts $t_-,0.3$. The
+reference query is the site of $Y$ at fraction $0.9$.
+For the second
+use the pairs of truncated lists $(P^2,P^1)$ and $(P^2,P^2)$ at
+$0.9$ backwards, with cuts $t_+,0.8$. Condition on the clocks from
+$0.9$ onwards to fix both lists together. In the reverse reading
+the reference path to the site of $Y$ at $0.2$ is the retained
+segment of $Y$. Substitution extends agreement at the specified
+cut to the whole prefix or suffix in the unrestricted problem.
+Use \eqref{eq:segmentscale} for the change of units. The two cuts and
+the two ends in either orientation have successive gaps at least
+$0.1S$ for these tests. Empty lists
+are treated as in Section~\ref{sub:sidetests}. There are at most
+$2+0.25/\omega$ windows, independently of $\zeta$, so uniformity
+allows $\rho$ to be chosen before $\zeta$ and only its final choice
+of windows to be tested. The costs of the two directions are paid
+separately.
+
+\subsection{An absolute spatial grid}\label{sub:absolutegrid}
+
+In each window \eqref{eq:switchgrid} use strips of radius $\rho R$
+with centers on the grid of multiples of $\rho R/20$ in the absolute
+coordinate $\text{site}-ct$. For each candidate center and index
+it suffices to list those in a fixed compact with margin in the
+centered units. Take $\zeta>0$ small enough that in the chosen
+window of every rival, with strip center nearest to the transverse
+position of $Y_{t_-}$, the path $Y$ stays in the central third
+and the rival and all paths to its left avoid the strip. This
+follows from \eqref{eq:losspath} and the separation. At both time
+faces the band of radius $10\rho R$ lies within the windows of
+Section~\ref{sub:protect}, and on the output face
+\eqref{eq:switchbridge} holds throughout this band.
+
+In all the listed strips require the original conditions (iii)
+and (iv) of Section~\ref{sub:replacestrip} and the exterior property
+there of obtaining all five conditions with conditional probability
+at least $p_*>0$ by resampling the strip. The tests read only the
+clocks of their time windows. Indeed the exterior probability here
+can be computed from the rest of the same time slab. Include the union over all strips as a single test at that
+index. We can make the total failure probability arbitrarily
+small by reducing $\zeta$,
+since the number of strips per center and index was bounded
+independently of $\zeta$. This fixes $\zeta,p_*$ and the uniform
+upper bound $H$ in that construction.
+
+These are all the tests used in Section~\ref{sub:switchage}.
+For the exception count use one family for the bridge, one
+for rivals, one in each direction for stability and one for the
+strip conditions. This number and the time margins are fixed
+before reducing the conditional errors. Within a family take a
+union bound over its windows after their number is bounded.
+In particular the error needed to select $d$ does not depend on
+how many windows the ensuing choice of $\omega$ will require. On success choose the first
+valid strip for a rival in a fixed ordering of the candidate list.
+The rivals and their times may be selected afterwards.

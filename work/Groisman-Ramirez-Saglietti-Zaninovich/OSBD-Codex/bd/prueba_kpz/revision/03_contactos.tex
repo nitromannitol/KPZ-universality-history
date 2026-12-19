@@ -1,0 +1,238 @@
+\section{Gradientes elegidos por los caminos}
+
+Esta parte compara cuatro leyes. En un corte fijo la entrada es
+independiente del futuro estricto. Al marcar un punto mediante Mecke
+se impone una actualización adicional. En el primer encuentro la
+elección depende de los dos lados del corte. En la ley de contactos
+se pesa cada fila admisible y se integra sobre el tiempo. Mezclar
+estas leyes eliminaría el problema principal del argumento.
+
+\subsection{Del corte fijo al encuentro de optimizadores}
+
+\punto{La energía de indicadores}
+En \ver{eq:levelenergy} el observable es
+$Y_l=\ind_{\{G\ge l\}}$ para una diferencia terminal entera.
+En la martingala de revelación inversa se proyecta el cambio de
+$Y_l$ por inserción sobre el \emph{futuro estricto}. El prefijo y la
+entrada se promedian en las dos lecturas. En volumen finito la
+variación continua entre marcas no contribuye a la variación
+cuadrática. Al agotar el volumen, la estabilización con una inserción
+fija y la acotación de los indicadores dan convergencia en $L^2$
+para cada coordenada. Para la integral y la suma se usa Fatou.
+Si $G'$ usa el mismo futuro y un pasado independiente, el coste de
+todos los niveles es $\bE|G-G'|/2$. No se necesita suponer una
+cota de segundo momento de altura.
+
+\obj{El par testigo depende del pasado}
+En una fecha determinista de energía a lo sumo $C/s$, el futuro
+determina los valores $L_k=H(k,0)-H(k,1)$ en el intervalo de acceso.
+La inserción mueve $G$ hacia $L_k$, de modo que el signo de
+$D_{k,u}Y_l$ queda fijado por $L_k$ y $l$. Para aplicar
+\art{eq:levelsign} se conservan, en cada nivel, \emph{todos} los
+sitios a distancia a lo sumo $M$ del borde donde $L$ cruza el nivel.
+Por \art{eq:seededge} son en media a lo sumo $CM$ pares. La distancia
+entre los dos ancestros homólogos tiene media uno por orden y
+traslación. Resulta
+\[
+ \bP(I_0\ne I_1)\le Ce^{-ds}+1/M+C\sqrt{M/s}.
+\]
+Se toma $M$ del orden de $s^{1/3}$. Para los datos reales hay que
+comparar ambos extremos después del redondeo con una misma fase.
+Si los extremos coinciden en las dos consultas, el orden obliga a
+que las diferencias de premios sean constantes en el intervalo
+intermedio. Comparar sólo un extremo no justificaría el paso.
+
+\subsection{El cálculo local de separación}
+
+\obj{Una comparación falsa entre dos perfiles}
+Con precio cero, objetivos $0,1$ y parámetro $z=1$, dos marcas en
+0 y seis en 2 sobre una superficie plana pueden dar las alturas
+$(0,2,0,6,0)$ en $-1,\ldots,3$. Basta imponer silencio en las demás
+columnas pertinentes y a continuación en ambos destinos. En la
+notación del \art{lem:gap}, $e=0$, $f=-1$, $x=2$, $y=0$,
+$w=6$, $\Gamma_1=2$. Cuando se traslada el pasado una columna,
+$x+e=2$ es mayor que $\bar F=0$. La comparación que usaba $x$ como
+si fuera una oferta del ambiente trasladado queda refutada.
+
+\punto{Corrección}
+En \art{sub:roughspace} se compara
+$\bar h_k+e$ con $\bar F$ y $\bar h_j+f$ con $\bar G+rn-z$.
+Para cambiar de altura se paga el mayor gradiente relevante $V$.
+Entonces $|z-\bar X_n|\le CV$. Los casos de la tabla de
+\art{sub:charge} se integran por separado. Para cada corte
+determinista se permite trasladar sólo el pasado. En la imagen por
+Mecke, a $z$ fijo, cada contribución se cuenta dentro de un salto
+de un máximo de clase monótono. El total dentro de una banda es
+a lo sumo su longitud, incluso si el primer salto viene de
+$-\infty$. El uso inicial de una unión sobre el cono aún deja una
+pérdida logarítmica en la edad.
+
+\punto{Por qué esa primera cota basta}
+En \art{eq:median} se usa ocurrencia disjunta para dos sucesos
+crecientes, también al acotar la cola inferior. Cuando los orígenes
+son disjuntos se tienen dos listas disjuntas. Se paga por separado
+el evento de tener algún origen común. El sesgo de la media se
+suma sobre duplicaciones con factores $2^{-k-1}$ en
+\art{eq:doublebias}. El exponente $5/8<1$ asegura convergencia.
+La covarianza con el conteo en un tubo fijo da
+\art{eq:roughconvex}. El radio se controla para cada corte fijo,
+lo cual basta al integrar en el tiempo. Esta primera convexidad
+se usa para detectar violaciones del control de gradientes en
+ventanas de duración finita. No utiliza el resultado espacial final.
+
+\subsection{Una marca de partida y una de llegada}
+
+La identidad \art{eq:adjoint} invierte el tiempo e intercambia
+extremos. En el adjunto el sitio que suena es el \emph{donante}.
+Cuando hay sitios de clase izquierda y el último es $k$, la regla
+\art{eq:moveclock} manda cada marca $j\le k$ a $j-1$ y llena $k$
+con un reloj auxiliar. El criterio usa el pasado estricto para un
+precio fijado. Las funciones generadoras condicionales prueban la
+ley conjunta de los relojes de destino.
+
+\obj{Extinción de la clase derecha}
+Que desaparezca la última clase derecha no cancela la regla.
+Dos semillas vecinas en $0,1$ y la palabra de donantes
+$0,1,1,1,1$ lo ponen a prueba. Para datos terminales nulos y
+$z=-3/16$ con premios iniciales cero, el primer donante extiende
+la izquierda a 1. Los cuatro usos posteriores del ganador allí
+deben ir a 0 en la configuración trasladada. Dejarlos en 1
+puede hacer perder el premio del camino traducido. La segunda fila
+de la tabla de \art{sub:firstmeet} mantiene el índice libre aun
+en ese caso.
+
+\punto{El instante que requiere una construcción especial}
+En \art{eq:meeting} el ganador supera al perdedor por una cantidad
+entre $1/8$ y $1/4$. La integralidad dentro de cada grupo fuerza
+$P_i-Q_i\le\Delta-1$ antes de la primera intersección, en las
+posiciones óptimas de la derecha. Por eso se puede trasladar el
+prefijo perdedor hasta el sitio $d$ de la espera.
+En un intervalo silencioso posterior, $m-1$ permanencias auxiliares
+y un salto permiten continuar por el camino trasladado de la
+izquierda. La ganancia es al menos
+$m-1-g_0-q-\lambda$. Para $q>0$ dos marcas auxiliares podrían
+no alcanzar. Se usa $m=2+\lceil\sup|q|\rceil$ en el compacto.
+Para la estimación preliminar de un solo incremento se puede
+reflejar y tomar sólo dos.
+
+\obj{El primer encuentro se determina mirando también el futuro}
+La prueba del \ver{lem:silence} distingue el punto por Mecke.
+Se comprimen hacia el extremo posterior los tiempos de la familia
+alcanzable por cadenas de columnas iguales o adyacentes desde
+$d-1,d,d+1$. No cambia el orden de dos operadores que no conmutan.
+Quedan iguales los valores de continuación de \emph{todas} las
+semillas y, por consiguiente, los conjuntos de posiciones óptimas
+en todos los cortes hasta el encuentro inclusive. El punto
+distinguido sigue siendo el primero. Las mismas cadenas recuperan
+la familia en la imagen. Si a lo sumo $l$ marcas se movieron, el
+jacobiano inverso total es a lo sumo $(1+1/l)^l\le\mathrm e$.
+
+\lupa{En \art{eq:zerodebt} quitar el punto puede empobrecer al
+grupo que saltó. La igualdad proviene del que esperó. Al volver al
+tiempo físico, la fila de referencia es siempre la de espera. En
+la segunda orientación de la tabla del \art{cor:gain} hay que
+permutar los grupos. Las cadenas posteriores en el adjunto se
+prueban antes del corte físico.}
+
+\subsection{Calibración del premio y cierre del coste de contacto}
+
+\punto{Un cruce y dos listas}
+La primera línea de \ver{eq:high} pide un solo cruce confinado.
+La segunda excluye, con un coste mayor, dos listas disjuntas con
+extremos en la banda ensanchada, permitiendo salidas intermedias.
+En el programa de mezclas de \art{sub:program}, $X$ mide el error
+de desplazamiento, $Y$ el premio corregido y $D$ la suma de costes
+logarítmicos. La ganancia a coste bajo en \art{eq:goodtype} se
+consigue al modificar la intensidad en un conjunto determinista
+elegido por promedios. Con $s=h^{1/40}$,
+$\alpha=(\log h)^{110}/s$ y $\delta=(\log h)^{-250}$, las razones
+entre los dos costes y $b_h\alpha m$ tienen órdenes
+$(\log h)^{-7}$ y $(\log h)^{-38}$. Aquí $b_h=(\log h)^{-102}$.
+Es preciso comparar con el coste \emph{por ganancia}, pues el coste
+total de esa mezcla puede superar el presupuesto $B_h=h b_h$.
+
+El máximo del programa no puede alcanzarse con un presupuesto
+reducido, aun si se permite $O(h)$ de error en los dos requisitos
+de premio y desplazamiento. De otro modo se corrige $X$ con tipos
+baratos y se agrega una fracción $Ah/(\alpha L)$ de la mezcla
+anterior para ganar más de lo que cuesta el error. La
+incompatibilidad en \art{eq:rigidity} permite pasar de $0.95B_h$
+a $0.90B_h$ por lista incluso después de registrar los bloques,
+truncar las listas largas y completar los tiempos. Se aplica
+el \art{lem:bk} a la existencia sin restricciones intermedias en
+cajas crecientes. Así se llega a los dos costes $1.1B_h$ y $1.7B_h$
+de \art{eq:high}, con holgura para la unión de elecciones.
+
+\obj{Renovar una región seleccionada}
+Sean dos intervalos con conteos de Poisson independientes de media
+uno. Renovemos el primero si está vacío y el segundo en otro caso.
+La probabilidad de que el primero quede vacío es entonces $e^{-2}$.
+La desigualdad \ver{eq:selection} conserva la comparación de pesos
+porque primero suma sobre las opciones de región y quita el evento
+de selección en cada sumando. Sólo entonces se usa la identidad en
+ley para una región fija. El número de opciones cuesta a lo sumo
+$C(1+\cR)^3$ con $\cR=\lceil e^{\sqrt h}\rceil$.
+
+\punto{Por qué la modificación obliga a subir}
+En \art{eq:tubeold} se acotan las alturas originales en todo el
+tubo mediante conexiones a ambos extremos del bloque. El ganador
+viejo puede haber circulado fuera de él. Cada ruta mejorada usa
+alguna marca del tubo. La comparación de \art{eq:excursion} toma
+desde el primer uso hasta el último, incluyendo los dos y todos
+los retornos. Si ambos máximos de clase hubieran sido ya altos
+antes de la ventana, sus continuaciones conservarían clases
+distintas. Un uso común de una marca las pondría en el mismo sitio
+tras ella. Por tanto sus dos fragmentos estarían prohibidos por
+la segunda prueba de \art{sub:blocktest}. El coste de que ésta
+falle se controla condicionando sólo en el exterior de la región
+determinista, antes de elegir la región ganadora.
+
+\obj{Un aumento positivo puede ser menor que uno}
+En unidades de un cuarto, iníciese en $h_j=-2(j-2)$ y tómense
+pagos $(-3,1)$ en $(2,3)$ y $(3,-1)$ en $(4,5)$. Úsese la palabra
+de llegada $(3,4,3,2,4,3)$, seguida de $(4,3)$. Para el nivel $-2$
+los máximos de clase al principio y al final de la primera palabra
+son $(15,11)$ y $(15,13)$. La subida es media unidad en las
+unidades físicas. En \art{sub:activate} el argumento fuerza una
+subida mayor que $h$ en al menos una clase y, por \art{eq:classcap},
+al menos una unidad tras truncar. La integral de las subidas en
+ventanas móviles es a lo sumo $S_0 C_7 B$ por clase y nivel.
+
+\punto{Dos absorciones con orden de elección fijo}
+Los supremos $\cA,\cH$ de \art{sub:remove} son finitos a datos y
+horizonte fijos. Primero se quita un intervalo de longitud $L$
+entre la entrada y las ofertas. A cada corte la entrada a tiempo
+$u-L$ junto al futuro estricto de $u$ tiene la ley que resulta de
+desplazar la fecha inicial a $a+L$ y leer en $u$. El normalizador
+$\mathfrak M$ es común a estas fechas. La intersección de un fallo
+de probabilidad $\eps$ con una clase de longitudes se trata por la
+media geométrica, sin independencia. El control \art{eq:detect}
+paga $w(Cs_j)$ porque $\log^{100}s_j$ domina $(j+1)^{16}$.
+Se obtiene $\cH\le C\cA$ eligiendo el exponente de $\cH$ por debajo
+de la tasa del test. El resto de la prueba cierra $\cA$ mediante
+\art{eq:activation}. Son esenciales los dos sentidos de comparación
+\[
+ \log\cR+B_h+\sqrt B=o(h/\log^{100}h),\qquad
+ \log w(C\cR)=O(\cR h^{-50})=o(\cR h^{-1/5}).
+\]
+
+\obj{El déficit desplazado puede ser nulo con déficit grande}
+Para dos destinos $i,i+1$, futuro silencioso y alturas
+$(h_i,h_{i+1},h_{i+2})=(0,M,0)$, se tiene $D_i=M$, $D'_i=0$.
+En \art{sub:shiftdef} se elige el ganador ordinario en el perfil
+de tiempo $u-L$ con las ofertas del futuro estricto de $u$. Si su
+sitio es $k>i$, una marca en $k+1$ durante el intervalo transmite
+su altura. La probabilidad $e^{-L}$ de silencio es condicional en
+los \emph{dos exteriores}. La desigualdad pendiente de absorción
+para el déficit desplazado permite cargar el fallo por
+$C\cA w(z) w(CL)e^{-dL}$. Se fija $L$ suficientemente grande
+después de resolver el caso ordinario.
+
+\lupa{En \art{eq:usegap} se elimina el parámetro $z$ antes de aplicar
+la ley de contactos. Si $V_k$ tiene tamaño $m$, el coste de sumar los
+términos es a lo sumo una constante por
+$(1+m)^2 e^{C\sqrt{m+1}}w(C'(m+1)) e^{-dm}$, sumable. En la otra
+orientación, \art{eq:uniformgain} necesita el déficit ordinario
+cero y la cola de los seguidores. Se obtiene así \art{eq:spatial}
+con $C(\sqrt{np}+p^2)$ y la cota inferior \art{eq:rootlower}.
+Ninguno de estos pasos supone independencia de los gradientes.}

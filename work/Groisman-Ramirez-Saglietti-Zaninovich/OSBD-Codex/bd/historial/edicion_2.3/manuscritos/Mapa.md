@@ -1,0 +1,175 @@
+# Mapa de pruebas y revisión
+
+## Cómo leer las dependencias
+
+**Primera meta.** La construcción de 001 §§1–4 alimenta 002. La rama de forma no constante pasa de 002 a 003, 004 y 005. La otra rama sólo usa 001 y 002 en 006. La disyunción se cierra en 008 §1. La mejora de 003b y los resultados de equilibrio de 007 son independientes de esta conclusión.
+
+**Forma y piso.** Los cruces de 003 permiten en 003b eliminar átomos del cambio de pendiente. 007 utiliza esta unicidad de apoyo en la minimización de las leyes estacionarias y prueba el límite del flujo. En 008 §§2–4 se trabaja con la masa de respuesta condicional para mejorar el piso. 009 usa las estimaciones de 006 §§2–3 y la erosión de 002, y excluye la constancia sin usar el piso de 008. Quedan vigentes sin hipótesis adicionales las estimaciones de 004 y 005.
+
+**Semilla y listas de precios.** 010 invierte la parte inicial de la ruta y prueba la cota sublineal para la semilla. 011 eleva la estimación a todas las normas. En 012 se cambia la revelación de los relojes y se itera una cota condicional en bloques para terminales con precios. La penalización de 013 da una segunda prueba de la concentración de la semilla y permite mejorar la cola y la presión. 014 localiza la respuesta de una inserción en ambos extremos y demuestra equilibrio local. 015 compara simultáneamente la evolución de todos los perfiles de pendiente acotada en un intervalo interior con su fórmula macroscópica.
+
+**Caminos y equilibrio.** 016 promedia la entrada estacionaria dado el futuro de los relojes. La energía de los gradientes y las aristas de Monge controlan la probabilidad de cambio de antepasado. 017 utiliza 007 y el sesgo de 013 para estimar la aproximación al equilibrio. 018 aplica 016 y comprime un conjunto finito de marcas anteriores al corte para extinguir modificaciones del dato. 019 usa las ventanas de 014 y el equilibrio para controlar concentraciones en intervalos y en átomos.
+
+**Contribución normal y momentos estacionarios.** 020 transporta hasta el final el generador de la altura y una integral de Poisson. La localización (108) convierte la identidad en una separación gaussiana. En 021 se cuantifica la mezcla y se estudian las consecuencias de una posible cara. 022 reordena las parejas de marcas y acota el peso de los contactos entre destinos. En 023 se restan dos potenciales en el pasado, se comparan dos bloques y se obtiene una cota de corriente que en 024 permite promediar una lectura de referencia en el tiempo.
+
+**Centros y dominios.** En las cotas de fluctuaciones del plano la media es exacta, salvo indicación expresa del centro lineal. En semilla, la falta de acceso vale $-\infty$ y $H^+=\max(0,H)$ se usa sólo al especificarlo. Los apoyos y los controles interiores son locales en dirección. Se distingue el muestreo ordinario de las leyes ponderadas por respuesta y de la compensación a tiempo de marca.
+
+## Equilibrio y escala de los caminos
+
+**Dirección y pendiente.** El resultado de corriente de 024 se convierte en 025 en una estimación de los máximos espaciales del equilibrio. En (140) queda un término determinista para la dirección auxiliar. La comparación con el perfil minimizante a pendiente cero permite suprimirlo en (141) si se conoce la ganancia $v(r)-v(0)>0$. La versión de cola en 029 vuelve a la cuenta de contactos de 022 con una función que sólo mide los excesos.
+
+**Extremos compartidos.** 026 prolonga 020 con la covarianza entre las regiones de inserción de los distintos extremos. Para una cara de anchura positiva la escala de la contribución gaussiana es $\sqrt{\log T}$. Los residuos de las distintas lecturas pueden seguir correlacionados y la conclusión deja abierta su escala.
+
+**Velocidad de convergencia.** 027 divide la comparación de dos equilibrios en tramos de monotonía donde se pueden aplicar (140) y (141). Usa la coalescencia y la identidad de energía de 018. En 028 basta controlar los antepasados de un solo perfil. La variación con un número fijado de tramos se puede medir en las entradas, lo que extiende (156) a las lecturas desde una recta.
+
+**Cambio de pendiente.** La hipótesis común de 030 a 033 es (168) en un compacto ampliado. Es un teorema de 025 para compactos alejados de cero. 030 compara tres pendientes a una misma velocidad y usa el máximo de una lista en una franja. En 031 se itera la contracción en una malla equiespaciada. En 032 se reduce el paso en cada etapa. El radio de localización resultante y la inserción de 019 implican una cota inferior sobre la masa de todo intervalo pequeño para la medida de segunda derivada de $v$. La estimación se usa en las dos orientaciones.
+
+**Origen impuesto.** 033 utiliza (182) en el lado más largo de un subnivel de la separación respecto de la tangente. En el ambiente invertido de (54) se escogen dos precios exteriores con función maximal controlada como en (179). Los cruces entre sus óptimos y los caminos de semilla acotan la pérdida al imponer el origen exacto. El precio interior localiza la trayectoria de semilla y el ruido de la franja vuelve a dar un piso de varianza.
+
+## Las ventanas de los extremos
+
+**Ruido y dispersión en el perfil.** 034 completa con relojes nuevos el exterior de cada franja de una familia disjunta y usa el recorte de 019 condicionalmente en la entrada. Las aristas de un árbol de diferencias se pueden integrar una por vez. Para 039 ya no se acopla cada lectura con una copia. Se controla por borrado la masa que puede alcanzar otras franjas usando (26) en una losa final. Se proyecta sobre los conteos de edades disjuntas y sobre combinaciones de frecuencias. Se distingue la predicción lineal desde una semirrecta de la que usa todos los demás gradientes.
+
+**Presión.** 035 descompone los tramos elegidos por el ambiente en subintervalos diádicos. En cada uno usa el máximo de 030 y el control de 032. Para contar los recorridos con muchas salidas de celdas, se clasifican los signos de las salidas y se usan paradas en orden temporal. 036 compone el máximo entre celdas en bloques de tiempo independientes. La presión es la misma que en 013 y el logaritmo en (210) acompaña a una potencia mejorada de la intensidad exponencial.
+
+**Incrementos del núcleo.** 037 cruza las dos comparaciones de 033 y usa una malla bidimensional para los máximos en toda la ventana. 038 introduce la transformación del perfil en la lectura hacia atrás y utiliza dos losas disjuntas para acoplar las diferencias con perfiles independientes. 040 demuestra un control alternativo por la variación de 028 y el sesgo de semilla. Requiere sólo (84) para la elección sin hipótesis y mejora el error de acoplamiento al disponer de (190). En particular, (243) incluye el plano.
+
+**Observación de un perfil.** 041 conserva todos los sitios exteriores al intervalo y acota la probabilidad de modificarlos al rehacer una franja de relojes. El orden de caminos de 016 permite estimar ese error en los dos sitios de frontera. El recorte de 019 contra el centro elegido por el predictor se hace después de sustituir la información exterior por la de la copia.
+
+**Tiempo y espacio.** 042 aplica (244) al núcleo de un intervalo temporal más corto, en ventanas espaciales escogidas con las marcas que quedaron fuera. Las identidades de composición y de trasposición recuperan todas las lecturas en las dos ventanas temporales. 043 reinicia ambas evoluciones en ventanas cortas y retira esos tiempos de la altura original. En el régimen de pendientes típicas el coste se estima cruzando un extremo por vez. El resultado es uniforme en los umbrales de la lectura central.
+
+## Discrepancias y regularidad conjunta
+
+**Traslación en un corte.** La relación de 044 usa adición de un punto y el acoplamiento de 040 para dos entradas trasladadas. El control propuesto para el término integrado implica (263). La palabra con tres marcas previas y una posterior refuta un intento de fijar su signo. La cota condicional de (263) queda separada de los resultados demostrados de 025.
+
+**Unidades en movimiento.** La nota 045 usa los perfiles ordenados de 007 para contar pares en una losa. Los momentos de 024 y 025 identifican las velocidades de las etiquetas. La coalescencia de 016 da la comparación con los pares de un intervalo. En 046 se factoriza la transformación de 038 y se obtiene una regla de transporte determinada por un único gradiente. Se diferencia la ley ordinaria de sitio del muestreo de una de las unidades.
+
+**Tiempo proporcional.** En 047 se elige el primer intervalo entre niveles de error que admite una pendiente con suficiente control de sus dos vecindades. La separación de los óptimos usa el principio de 033 con esa pendiente. A veces se paga el tramo restante a un precio diferente. El error se mide por la franja localizada de 037 y la diferencia entre los precios. La cota (283) no depende de una cota inferior cuadrática. La malla de 048 combina (214) en las dos posiciones y (283) en los dos tiempos, con exponentes distintos según la coordenada.
+
+**Recorridos elegidos en el ambiente.** La primera parte de 049 usa el máximo de 035 aplicado en varias escalas y con cambio de precio según la duración. Permite ambos sentidos del movimiento y ambos lados de las marcas. Para pasar de la pérdida respecto de la tangente a la pérdida respecto de un máximo entre extremos se usa (289) sólo al final de la prueba. En (294) el umbral para cada prueba se fija con la longitud redondeada del intervalo, que añade a lo sumo cuatro unidades.
+
+**Variaciones.** En 050 los tiempos se dividen según la cantidad de tramos elegidos. Dentro de cada losa se registran las salidas de celdas. En la cuenta de excesos se usan paradas cronológicas como en 035, incluso si se clasificaron las salidas recorriendo el camino hacia atrás. En la partición auxiliar de §4 se inserta un trozo de tiempo cero para cualquier marca utilizada por la ruta que no se asignó a ninguno de los dos tramos contiguos. Así se conserva la aditividad y el orden de la cantidad de trozos.
+
+## Pendientes típicas sin pérdidas logarítmicas
+
+**La dirección vertical.** La demostración de 051 vuelve a los cruces de 003 y al argumento por conectores de 003b. En la prolongación de un intervalo se reduce el coste mediante la oscilación de la pendiente en la corona. El nuevo módulo (302) rige en todo compacto interior de direcciones, incluido el cero. Las aplicaciones (307) y (308) usan 040, 042 y 025.
+
+**Dos poblaciones en un bloque.** El campo conjunto de 007 se puede hacer continuo por la derecha en pendiente. Sus saltos tienen masas enteras e intensidad media de Lebesgue. Para dos clases, el coste de los pares que han cambiado su orden se conoce por 045. En 052 se agrega una losa futura, con la segunda expresión de (88), para cubrir los pares en el otro orden. El caso simétrico de (315) utiliza un compacto con el cero en su interior. La identidad (316) mejora la tasa de movimiento de 046.
+
+**Selección y contactos.** Para las estimaciones de 053 se usa la conservación de 007 §1, la comparación de 004, (168), el piso (184) y las cotas de 031 §§1–2 y 035. En (322) la región se fija antes del muestreo. En 054 §3 se separa por la fórmula de adición de Poisson la lista de las marcas usadas por el óptimo. La prueba de un rival que no las usa es creciente en los relojes de fondo. La selección del certificado es decreciente. Los conteos de §4 se estiman en el ambiente completo al volver a integrar la lista. El coste de los encuentros de dos ramas en §6 se calcula con las alturas ordinarias en cada empalme.
+
+**Una vecindad de la pendiente.** En 055 se aplica el control exponencial (330) a la prueba de exceso de 029. Los contactos quedan controlados aunque la pendiente de la entrada cambie con el horizonte alrededor de un precio que cumple (176). Esto permite repetir 030 y 032 en una malla local. En 056 esa malla se usa también para los comparadores de 033 y el módulo de 037. La mejora (341) es puntual en el horizonte y la lectura. Para un precio típico se dispone asimismo del módulo espacial a escala de altura $T^{1/3}$, con el alcance de (340).
+
+**Integración y desviaciones.** En 057 se cuantifican los costes de (333) y (335) en términos de la maximal de la medida de segundas derivadas. La cota débil de (179) alcanza para integrar los momentos de orden menor que tres. Para un precio dado con (282), la suma de bloques de (349) produce la cola superior y la bisección (350) produce la inferior. La penalización por desplazamiento en (352) se aplica a competidores de los dos problemas usando (346).
+
+**Muchos corredores.** El déficit restringido en 059 se estima por bisección, conservando un indicador de acceso en las losas largas. En 060 la separación central se ajusta al nivel de la desviación y al ancho de localización de la semilla en cada losa. Los costes son sumables a partir de ambos extremos de la lista de losas. La multiplicación de probabilidades se aplica sólo a regiones disjuntas.
+
+## Tasas de déficit y accesibilidad
+
+**Núcleo a escala de potencia.** En 061 se combinan los comparadores de (339), los incrementos espaciales de (340) y las cotas temporales por bisección. Se puede usar Cauchy en el suceso excepcional de probabilidad $p$ tomando $p^{1/(2m)}$ al pasar a norma $m$. En (372) la distancia que se introduce en (333) es primero la distancia real, acotada por $2u+4$. Después se usa la cota obtenida de las secantes. La hipótesis de duplicación sólo afecta la segunda versión del exponente temporal.
+
+**Dos semirrectas.** En 062 se presentan dos familias independientes de rivales para el premio de la última actualización. Se abren corredores disjuntos a partir de un acceso aleatorio. El precio negativo de la altura se divide en los dos lados. En 063 se reservan intervalos para preparar el acceso por los dos extremos en direcciones oblicuas. En 064 la amplitud de la cola a nivel entero fijo se calcula separando la última espera a partir de un tiempo de parada. La distribución de la última marca se obtiene por integración en su tiempo.
+
+**Frente móvil.** En 065 se toma el menor desplazamiento disponible entre varios corredores. Fijar el testigo de ese mínimo permite estimar por independencia los demás premios. La expresión límite es una optimización unidimensional. En 066 las dos restricciones elementales son el silencio final y una limitación del avance. La concatenación de las cotas utiliza el máximo de los valores en una caja. Se obtiene la envolvente convexa inferior descrita en (399)–(400).
+
+**Dirección prescrita.** En 067 el mínimo de alcance se toma sobre todos los inicios posibles en cada losa temporal. Eso permite elegir los desplazamientos tras observar los alcances. En 068 se reduce la fórmula resultante a tres costes y se estima el premio de la primera llegada por cobros y retornos. En 069 se mantiene separada la masa del fallo de acceso y se localiza el cambio de régimen.
+
+## Centrado, ventanas y dirección vertical
+
+**Sesgo y desplazamientos.** 070 estudia el inicio del déficit de 066 y 071 precisa el error de 067 hasta la frontera. Para (441), 072 usa las comparaciones de 013 y 015 junto con el módulo de 051. Se cierra conjuntamente para recta y semilla. Este paso sustituye la escala de los conectores en 073. En (453) se aplica $e(T)=(T/\ell(T))^{2/3}$, con $\ell(T)=\log(2+T)$.
+
+**Cambios de ley y llegadas.** 074 emplea (108) con un margen para competidores y modifica los relojes en bandas deterministas. Las anclas permanecen fijas al cambiar la duración. Para (463) y semilla con sumando determinista se agrega el mismo sumando al centro. 075 invierte el premio y traslada un tiempo común para varios niveles. 076 controla dos regímenes alrededor del precio crítico. La escala en el punto crítico exacto queda abierta.
+
+**Un incremento común.** 077 extiende a la recta de edad finita la prueba de 016. En §1 intervienen (9) de 002 y los gradientes uniformes de 010. El borrado de una marca que reduce la altura en cero exige que la usen todos los óptimos. Esto controla la densidad imagen en (487). 078 se sirve de esa comparación para extraer monedas independientes del resto de la ventana. Para el residuo en un campo real se toma el piso en el ancla tanto en el original como en el sustituto.
+
+**Dos ramas que se contradicen.** 079 obtiene (494) bajo la hipótesis de que el intervalo de apoyos en el precio cero tenga longitud positiva. Emplea el potencial de 016 y franjas de ambas velocidades extremas con una reserva de tramos cortos. 080 incorpora a esa hipótesis una perturbación de intensidad. Ninguna de las dos notas necesita (168). La contradicción se obtiene en 082 sin precisar 080.
+
+**El cero en el interior.** 081 se apoya en los máximos crecientes de 022 y en la compresión de 018 para demostrar (507) con la entrada afín exacta. El paso al equilibrio usa (161) y (485), después de cerrar las estimaciones en toda edad finita. Así se habilita (168) en todos los compactos interiores y, en particular, (184)–(186) en los que contienen cero. El control inferior sobre la segunda diferencia de $v$ deja pendiente un control superior de curvatura.
+
+**El hueco entre dos semillas.** 082 traslada las ramas ganadoras en la regla de pares de 046. El precio relativo se integra después de usar la ley ordinaria de cada realización. El control de la marca distinguida de §5 emplea la compresión de 018 y un reloj auxiliar. Para (516) sólo hace falta la coalescencia de 077, y para (517) se añade el resultado condicional de 079. La conclusión (525) sí usa 081.
+
+## Potencia y escalas adaptadas
+
+**Energía de los indicadores.** La nota 083 v2 estima la distancia entre los conjuntos de orígenes de destinos consecutivos. La acumulación del coste de forzar una rama usa 077 y la estimación espacial (506). Al variar el intervalo de comparación se obtiene el exponente $2/5$ en la coalescencia y en el piso para la varianza. La desigualdad (529) conserva una pérdida logarítmica hasta 087.
+
+**Intervalos casi afines.** En 084 se combina el piso de 082 en equilibrio con la comparación por varios corredores de 079, esta vez con velocidades móviles y una lista de destinos. El control de medias de 072 suministra la escala inicial. El resultado (551) es anterior a los momentos espaciales sin logaritmos y no requiere duplicación de la medida de curvatura.
+
+**Coste de la interfaz.** La nota 085 modifica la separación de 081. Deja una columna libre entre los dos grupos y paga cada término de la deriva con una marca. La retirada de los últimos logaritmos está sujeta al criterio (558). El retroceso de §5 usa además 004 y la cota interior de 032. En 086 se demuestra (558) para las lecturas requeridas, usando (551), la comparación de travesías y la activación en un intervalo de relojes. Para la integral de (576) se fija el sitio de la interfaz antes de aplicar Tonelli y se suma después de indicar el sitio. No se condiciona la ley de los relojes en la interfaz ganadora.
+
+**Pisos puros.** La regla de pares de 046 tiene marcas simétricas bajo inversión temporal. La nota 087 aplica la estimación de 086 a la marca de cambio tras invertir el tiempo y conserva la anchura de los intervalos de precio. Luego repite 083 con el control sin logaritmos de 085 y 086. El resultado (606) proporciona los dos signos que se necesitan en 088.
+
+**Dos rectas.** La comparación en franjas de 030, 032 y 056 se aplica con (559) y da (609). En 088 §2 se usa una sola entrada de equilibrio para comparar las lecturas en dos destinos. De allí se obtiene (612) y la mejora de potencia (613), sin usar las secciones siguientes.
+
+**Un cruce.** En 088 §§3–5 se usa una segunda entrada independiente y un cruce. Los signos independientes se leen en la entrada del primer perfil y en la salida del segundo. El control del lugar de partida se intersecta al final por unión de fallos. Así se obtiene (614) y, por iteración y dualidad, (619)–(621). La prueba tampoco requiere conocer $v''$ puntualmente. Las escalas son uniformes en compactos interiores, incluida la pendiente cero.
+
+## El núcleo a escala adaptada
+
+**Dos precios móviles.** Con la medida duplicante de 088, la nota 089 compara a precios desplazados y con un mismo paso angular. La fórmula inversa usa la última marca de 010 y la estimación espacial (559). Las oscilaciones de la semilla se controlan en sus dos puntas. Para la lectura de las normas se pone piso en la inaccesibilidad.
+
+**Una penalización pequeña.** En la regla de pares de 046, 089 §§3–4 aplican la marca de cambio de 087 y el retroceso de 086. La fijación de una oferta penalizada y la suma en el desplazamiento dan un piso que se transfiere a una pareja determinista por orden y asociación. En §§6–7 se tratan las tres condiciones de entrada con la misma escala. El piso de la varianza condicional es en esperanza sobre la entrada. La afirmación para la mayoría de las entradas es (623).
+
+**La proyección de los ceros.** El argumento de 090 usa 086 §2 para (562), §§6–13 para ocurrencia disjunta y cobros, la regla de pares y las traslaciones de 087, y las dos cotas de 089. El paso de los sitios a los grupos exige el redondeo de los premios y mantener una penalización por sitio. En un límite hipotético con techo nulo las proyecciones no se unirían entre dos losas independientes, lo que contradice el coste de un tramo largo. Por iteración y retorno se obtiene (640).
+
+**Cuatro coordenadas.** Las notas 091 y 092 no requieren 090. El control de 091 §2 usa (609) al precio vecino pero con el mismo paso, (619), (622) y (625). El argumento de ocurrencia disjunta se aplica a subtramos certificados por sus cobros y sus saltos de pago cero. La convergencia de las varianzas se refiere al campo interpolado. Las lecturas con valor de vacío comparten el límite en ley en compactos de duraciones positivas.
+
+**Ramas.** La nota 092 concatena máximos independientes de una recta. La comparación entre la fluctuación de la suma y el techo de 089 fuerza un déficit determinista (661). Esto da una media exponencial menor que uno entre ventanas estrechas y permite contar ramas con (664). El transporte de masa final exige elegir siempre la misma convención extrema. El radio transversal es el cuadrado de la escala de altura.
+
+## Empates y acoplamiento de separaciones
+
+**Decidir entre franjas.** La nota 093 usa los premios de 090 §6, el ajuste de 091 y el conteo de 092. La aproximación con precisión de una unidad se aplica a dos franjas disjuntas. La unicidad deducida por paso al límite es para extremos prefijados. La nota 094 usa (672) y las mismas estimaciones entre ventanas para una propiedad diferente. Todas las lecturas de una lista fija escogidas por la otra conservan exactamente las diferencias de valores fuera del fallo de (681).
+
+**Pasado y regiones laterales.** La nota 095 desarrolla un control uniforme de las escalas malas a partir de (559), (620) y (655). Para aplicar (690) deben comprobarse conjuntamente las condiciones de medibilidad, y para (691) la restricción de radio. En 096 se usan las probabilidades positivas de 090 y 093 y la estabilidad de 094. Se reemplaza una región en un intervalo temporal y se controla la modificación en toda la recta.
+
+**Dos ramas.** Las notas 097 y 098 controlan la frecuencia de pérdidas pequeñas al cambiar de grupo. La separación pertenece a la ley ordinaria del equilibrio. El ensayo de 096 se hace en una selección de losas disjuntas y se paga la información sobre sus posiciones por medio del último encuentro en cada losa. La simetría invierte el criterio de desempate.
+
+**Reemplazo dentro de una celda.** La nota 099 usa 089 §5 para la asociación de eventos de los relojes, además de 090, 091, 093 y 096. La prueba de 100 se aplica a bordes dados y deja libre el contenido de una celda menor. El cambio de fila opcional de §5 se permite dentro del intervalo que se reemplaza. El ancho se fija antes del premio global. La nota 101 aplica 095, 097 y 098 para obtener la frecuencia de exteriores utilizables por 100. Queda para el análisis de las respuestas justificar el cambio de medida.
+
+## Del equilibrio a los exponentes
+
+**Respuesta.** Las notas 081 y 085 calculan la deriva de una traslación. En 102 la identidad (744) para dos grupos requiere conocer la influencia de una entrada de edad creciente sin ocultar los perfiles casi ganadores. Se usan las escaleras enteras, la contracción de variación de 083, la coalescencia de 087 y el control de 086 en equilibrio. La masa $M$ queda acotada uniformemente. La corrección $r^2/2$ al centrar se conserva incluso si $r<0$.
+
+**Dos leyes.** La nota 103 produce una separación efectiva pagando una potencia tan pequeña como se desee en la comparación de fallos exteriores. El coste de las excepciones es otra potencia, con exponente que puede decrecer. El exceso central se obtiene por (640). La nota 104 cambia la orientación de cobro antes de condicionar y transfiere (736). En (762) se controla la posible masa singular con respecto a la separación al proyectar sobre una escala intermedia.
+
+**Intentos.** En 105 el empalme de 100 se inicia entre exteriores admisibles. Los estados se revelan bajo la ley de separación con la información de 104. Los ensayos en anillos se hacen en unidades de la madre inicial. En (767) se calcula el coste de un fallo a partir del inicio del intento. La comparación de masas relativa al exterior original se hace a partir del último índice observado. Da (763).
+
+**Compresibilidad y perfil.** La nota 106 retira la losa de la madre mayor para aproximar la lectura por un dato exterior. Sólo después de (755) se cambia el test de precio por el de lectura. La identidad (773) y la convergencia de la varianza espacial identifican $\chi=2M_\infty-r^2$. En 107 el redondeo aleatorio conserva la integralidad para los pasos repetidos de (780). La aproximación de máximos tiene una tasa de potencia. En el proceso entero la cota (779) es logarítmica.
+
+**Curvatura.** La nota 108 usa sólo (778) de 107, la compresibilidad de 106, la dualidad, la corriente, los momentos en escala adaptada y la ganancia de 090. Un único promedio con entrada browniana aproxima la velocidad en una ventana de precios. No se requiere una tasa para la identificación de las leyes de altura. El piso de la segunda derivada de ese promedio permite comparar segundas diferencias de radios vecinos y sumarlas hacia cero. La sustitución en (639) y (622) se hace en 109.
+
+## Dictámenes de la primera parte
+
+Cada nota numerada tiene dictamen interno en revisiones/ con el mismo número. La versión examinada y las aclaraciones posteriores están consignadas en el registro de la carpeta. Para 001 y 002 se incorporaron precisiones sobre dominación, información anterior, malla y constantes. Las notas 003, 003b, 004 y 008 se reproducen en las versiones revisadas. En 005 se precisaron las uniformes auxiliares, en 006 el supremo retrospectivo y el origen, en 007 la igualdad de leyes sobre las direcciones con igual pendiente, y en 009 la definición de $c_*$ y el tiempo de las tiras. Los dictámenes son favorables al alcance enunciado. La adenda de la revisión de 006 sirvió para 009 y queda sujeta allí a una segunda lectura distinta.
+
+En 010 se aclaró la malla invertida y 011 se mantuvo en la versión revisada. 012 admite la ampliación verificada al cardinal polinómico de destinos, 013 precisa que el equilibrio tiene densidad empírica determinista y 014 incluye la consecuencia uniforme señalada en su dictamen. La versión 2 de 015 incorpora la identidad de error simultáneo demostrada en su revisión.
+
+016, 018 y 019 corresponden a sus primeras versiones revisadas. Para 017 se incluye la elección del número de bloques del dictamen que hace uniforme la estimación condicional al variar el exponente. Las adendas a 016 inspiraron parte de 018.
+
+020 y 022 a 024 se reproducen en sus versiones revisadas. 021 desarrolla las adendas de los dictámenes de 017 y 018 con revisión separada. Su versión 2 explicita el muestreo de los grupos.
+
+En 025 la versión 2 explicita la prolongación de los relojes para el redondeo del horizonte. En 028 se detalla la entrada estacionaria de la segunda marginal. En 033 se explicita el dominio del centro de forma a tiempos acotados. Las demás notas de 025 a 033 se reproducen en sus respectivas versiones revisadas. Los resultados propuestos en adendas sólo se incorporan si se desarrollan en notas con revisión separada.
+
+034, 035 y 036 se reproducen en las versiones dictaminadas. 037 desarrolla la propuesta de la revisión de 033. 038 recibió dictamen sobre la comparación por mitades. 039 extiende las adendas a 034. 040 desarrolla la comparación propuesta en el dictamen de 037. 041, 042 y 043 se reproducen en sus versiones dictaminadas, las dos últimas a partir de las adendas a 040 y 038.
+
+Las notas 044 a 050 se incorporan en las versiones examinadas. En 047 la cota (10) corresponde a 002 v2 §4. El dictamen sobre 048 da por supuesto (283), revisado independientemente en 047. La nota 046 separa el ensayo finito de las identidades de equilibrio.
+
+## Dictámenes de la segunda parte
+
+Las notas 051 a 056 se incorporan en su primera versión con las precisiones de la sección anterior. El dictamen de 054 presupone 053, el de 055 presupone 054 y el de 056 presupone 055. Cada una de esas dependencias se revisó por separado.
+
+057 y 058 se incorporan en sus primeras versiones revisadas. La condición de 056 se conserva en 058. El control de todos los empates en (347) es para los extremos deterministas de cada lectura.
+
+059 y 060 se incluyen en las versiones examinadas. En ambas, la referencia a (10) para el acceso se encuentra en 002 v2 §4. El dictamen de 060 usa (355), revisado separadamente en 059.
+
+061 a 069 se incluyen en sus primeras versiones revisadas. En 061 se aplican las precisiones de la sección anterior. Las adendas de 060, 063, 065, 066 y 067 se desarrollan parcialmente con revisión propia. En particular (417)–(424) usan la estimación de rachas (414), revisada por separado en 068.
+
+Se agregan los dictámenes favorables de 070 a 082, todos sobre la primera versión salvo 074 en su segunda versión. Las consecuencias de los supuestos descartados en 079 y 080 se conservan como tales. La prueba de (41) recibió una auditoría adicional el 15 de diciembre. Se mantiene además un artículo autocontenido con los dictámenes, dependencias y objeciones en auditoria_varianza/.
+
+Los dictámenes de 083 a 088 son favorables para 083 v2 y las demás en v1. En 083 se corrigió un exponente logarítmico. Las revisiones de 085 a 087 identifican las partes que corresponden a autorrevisión de ideas previas. En 088 §2 hubo una deducción paralela y se verificó por separado el argumento de cruce en §§3–5.
+
+Las notas 089 a 092 se incorporan en v1 con dictamen favorable. El examen de 089 retoma también ideas previas del revisor. En 091 hay una adenda sobre compacidad de todas las geodésicas del límite.
+
+Las notas 093 a 101 se incorporan en v1 con dictámenes favorables. Las revisiones de 100 y 101 incluyen los argumentos de los dictámenes previos sobre las barreras y los exteriores. La frecuencia de 101 está probada en la ley ordinaria.
+
+Las notas 102 a 109 se incluyen en v1 con dictámenes internos favorables para sus insumos declarados. Las revisiones de 106 y 107 indican las contribuciones propias de sus revisores. Las mejoras de las adendas no se necesitan para (791).
+
+Los documentos de OSBD se citan como antecedentes del método. Las pruebas necesarias se desarrollan para el bilateral en el texto. El apéndice identifica las fuentes y los controles de palabras. El examen de la cadena completa continúa como segunda auditoría. Falta arbitraje externo.

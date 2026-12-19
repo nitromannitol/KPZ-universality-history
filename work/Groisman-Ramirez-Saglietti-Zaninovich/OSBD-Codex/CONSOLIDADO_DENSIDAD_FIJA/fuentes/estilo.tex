@@ -1,0 +1,159 @@
+% Familia tipográfica común a la monografía y la guía ejecutiva.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands,es-noquoting]{babel}
+\unaccentedoperators
+\usepackage[top=24.6mm,bottom=23.5mm,left=24mm,right=24mm,headheight=16pt,headsep=7.3mm,footskip=12mm]{geometry}
+\usepackage{amsmath,mathtools,mathrsfs,newpxtext,newpxmath}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127 }
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5>rsfs5 <6.5-7.5>rsfs7 <7.5->rsfs10}{}
+\usepackage[scale=1.02]{sourcesanspro}
+\usepackage{graphicx,microtype,xcolor,fancyhdr,booktabs,array,tabularx,colortbl,needspace,multicol,etoolbox}
+\definecolor{tinta}{HTML}{152F43}
+\definecolor{verde}{HTML}{006861}
+\definecolor{azul}{HTML}{225686}
+\definecolor{cobre}{HTML}{A44720}
+\definecolor{gris}{HTML}{435D6A}
+\definecolor{fino}{HTML}{B6CFD2}
+\definecolor{nube}{HTML}{EDF5F4}
+\definecolor{enlace}{HTML}{006B68}
+\usepackage[pdfencoding=auto,unicode,psdextra,colorlinks=true,linkcolor=enlace,urlcolor=enlace,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={OSBD a densidad fija. Universalidad KPZ},
+ pdfsubject={Monografía de investigación. Equilibrio, curvatura, paisaje y leyes locales},
+ pdfkeywords={OSBD, deposición balística unilateral, universalidad KPZ, paisaje dirigido, equilibrio, choques}}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\color{tinta}\colorlet{tema}{verde}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus .5pt minus .2pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{3pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{6pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\urlstyle{sf}
+\newcommand{\rotcab}{Guía de lectura}
+\newcommand{\subcab}{Monografía}
+\newcommand{\retorno}{indice}
+\renewcommand{\headrule}{\color{fino}\hrule width\headwidth height.55pt}
+\renewcommand{\footrule}{\color{fino}\hrule width\headwidth height.45pt\vskip4pt}
+\fancyhead[L]{{\sffamily\bfseries\fontsize{10.2}{12}\selectfont\color{tema}\hyperlink{inicio}{OSBD}\enspace/\enspace\hyperlink{\retorno}{\rotcab}}}
+\fancyhead[R]{{\sffamily\fontsize{10}{12}\selectfont\color{gris}\subcab}}
+\fancyfoot[L]{{\sffamily\fontsize{9.3}{11}\selectfont
+ \hyperlink{indice}{Índice}\quad\hyperlink{cP}{Modelo}\quad\hyperlink{cR}{Teoremas}\quad
+ \hyperlink{cPZ}{Perspectivas}\quad\hyperlink{revision}{Revisión}\quad
+ \hyperlink{bibliografia}{Bibliografía}\quad\hyperlink{rotulos}{Resultados por nombre}}}
+\fancyfoot[R]{{\sffamily\fontsize{10.6}{12}\selectfont\bfseries\color{tinta}\thepage}}
+\newcommand{\marcar}[3]{\hypertarget{#1}{}\bookmark[level=#2,dest=#1]{#3}}
+\newcommand{\titular}[1]{{\raggedright\sffamily\bfseries\color{tinta}\fontsize{23}{25.2}\selectfont #1\par}\nobreak}
+\newcommand{\inicial}[1]{{\raggedright\sffamily\fontsize{13.5}{16.8}\selectfont\color{gris}#1\par}}
+\newcommand{\portada}[1]{%
+ \thispagestyle{empty}\marcar{inicio}{0}{OSBD a densidad fija}%
+ {\sffamily\fontsize{11.2}{14}\selectfont\bfseries\color{verde}PROBABILIDAD\quad / \quad CRECIMIENTO ALEATORIO\hfill OSBD\par}
+ \vspace{1.5mm}{\color{verde}\hrule height1.55pt}
+ \vspace{13mm}
+ {\sffamily\bfseries\fontsize{38}{41}\selectfont\color{tinta}\raggedright OSBD a densidad fija\par}
+ \vspace{2.1mm}
+ {\sffamily\fontsize{21.5}{25}\selectfont\color{verde}Crecimiento y universalidad KPZ\par}
+ \vspace{5mm}
+ {\sffamily\fontsize{14.5}{18.6}\selectfont\color{gris}\raggedright
+ Equilibrios de la deposición balística unilateral,\\
+ geometría de los caminos óptimos y leyes locales\par}
+ \vfill
+ \includegraphics[width=\linewidth]{arbol.pdf}\par
+ \smallskip{\sffamily\small\color{gris}\raggedright
+ Árbol de caminos óptimos desde una semilla. El tiempo avanza hacia la derecha.
+ Los puntos indican llegadas de los relojes de Poisson.\par}
+ \vfill
+ {\color{fino}\hrule height.65pt}
+ \vspace{3.5mm}
+ {\sffamily\fontsize{11}{14}\selectfont\bfseries\color{gris}MONOGRAFÍA DE INVESTIGACIÓN\hfill
+   \hyperlink{cR}{Resultados}\quad\hyperlink{indice}{Índice}\quad\hyperlink{cPZ}{Preguntas}\par}
+ {\sffamily\fontsize{10.5}{13.3}\selectfont\color{gris}#1\hfill
+  \hyperlink{revision}{\color{cobre}\bfseries Dictamen interno favorable}\par}
+}
+\newcommand{\frente}[3]{\clearpage\def\rotcab{#2}\def\subcab{Monografía}\def\retorno{indice}%
+   \marcar{#1}{0}{#3}\label{#1}\titular{#3}\vspace{1.5mm}}
+\newcommand{\filaindice}[3]{\par\begingroup\setlength{\parskip}{4.1pt}%
+  \sffamily\fontsize{11.3}{13.5}\selectfont\raggedright
+  \hyperlink{#1}{\makebox[.167\linewidth][l]{\color{cobre}\bfseries #2}%
+  \parbox[t]{.747\linewidth}{\raggedright\leavevmode\color{tinta}#3\strut}\hfill\textbf{\pageref*{#1}}}\par\endgroup}
+\newcommand{\libro}[5]{\clearpage\def\rotcab{#2}\def\subcab{Guía del bloque}%
+  \def\retorno{#1}\colorlet{tema}{#5}%
+  \marcar{#1}{0}{#2. #3}\label{#1}%
+  {\sffamily\bfseries\fontsize{11.5}{14}\selectfont\color{tema}\MakeUppercase{#2}\hfill\hyperlink{indice}{Índice general}\par}
+  \vspace{2.5mm}\titular{#3}\vspace{2mm}\inicial{#4}\vspace{3mm}}
+\newcommand{\partelibro}[1]{\par\Needspace{4.25\baselineskip}\addvspace{9pt}%
+   {\raggedright\sffamily\bfseries\color{tema}\fontsize{12.4}{15}\selectfont #1\par}\nobreak}
+\newcommand{\entrada}[2]{\par\begingroup\setlength{\parskip}{1.6pt}%
+  \sffamily\fontsize{10.5}{12.3}\selectfont\raggedright
+  \hyperlink{c#1}{\makebox[.069\linewidth][l]{\bfseries\color{cobre}#1}%
+  \parbox[t]{.852\linewidth}{\raggedright\leavevmode\color{tinta}#2\strut}\hfill\textbf{\pageref*{c#1}}}\par\endgroup}
+\newcommand{\itinerario}[3]{\par\Needspace{3\baselineskip}\addvspace{8pt}%
+  {\raggedright\sffamily\fontsize{11.5}{13.8}\selectfont\bfseries\hyperlink{#1}{#2}\par}\nobreak
+  {\raggedright\fontsize{10.6}{13.2}\selectfont #3\par}}
+\newcommand{\continuaindice}[1]{\clearpage
+  {\sffamily\bfseries\fontsize{14.2}{16.8}\selectfont\color{tinta}#1\par}
+  {\sffamily\fontsize{10.8}{13}\selectfont\color{gris}Índice de capítulos\hfill\hyperlink{\retorno}{Volver al comienzo}\par}\medskip}
+\newsavebox{\cajacierre}
+\newcommand{\iniciarcierre}{\par\penalty0\setbox\cajacierre=\vbox\bgroup\hsize=\linewidth\ignorespaces}
+\newcommand{\fincierre}{\par\egroup\ifdim\ht\cajacierre>.40\textheight
+  \unvbox\cajacierre\else\box\cajacierre\fi}
+\newcommand{\capitulo}[5]{\clearpage\def\subcab{Capítulo #1}%
+  \marcar{c#1}{1}{#1. #3}\label{c#1}%
+  {\raggedright\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{tema}\hyperlink{\retorno}{#4}\hfill\color{gris}#5\par}
+  \vspace{2mm}\begin{minipage}[t]{.105\linewidth}\sffamily\bfseries\fontsize{22}{24}\selectfont\color{cobre}%
+  \sbox{\cajanombre}{#1}\ifdim\wd\cajanombre>.94\linewidth\fontsize{18}{22}\selectfont\fi #1\end{minipage}%
+  \begin{minipage}[t]{.895\linewidth}\titular{#2}\end{minipage}\par\nobreak\vspace{1.5mm}}
+\newcommand{\sumario}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+  \colorbox{nube}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+    \raggedright\sffamily\fontsize{10.8}{13.7}\selectfont\color{tinta}#1\end{minipage}}\par\endgroup\addvspace{3pt}}
+\newcommand{\seccion}[3]{\par\Needspace{5\baselineskip}\addvspace{10pt}%
+ {\raggedright\sffamily\bfseries\color{tema}\fontsize{14}{16.5}\selectfont\marcar{#1}{2}{#3}\label{#1}#2\par}\nobreak}
+\newcommand{\subseccion}[3]{\par\Needspace{4.4\baselineskip}\addvspace{8pt}%
+ {\raggedright\sffamily\bfseries\color{tinta}\large\marcar{#1}{3}{#3}\label{#1}#2\par}\nobreak}
+\newcommand{\vineta}{\par\hangindent=1.25em\hangafter=1\makebox[1.1em][l]{\color{tema}\textbullet}}
+\newcommand{\numeral}[1]{\par\hangindent=1.4em\hangafter=1\makebox[1.25em][l]{\sffamily\bfseries\color{tema}#1.}}
+\newcommand{\anclalineal}[1]{\raisebox{13pt}[0pt][0pt]{\hypertarget{#1}{}}}
+\newcommand{\proposicion}[1]{\par\Needspace{4\baselineskip}\noindent\anclalineal{#1}\label{#1}\ignorespaces}
+\newcommand{\rsup}[1]{\textsuperscript{\sffamily\bfseries\color{cobre}\,#1}}
+\newsavebox{\cajaformula}
+\newsavebox{\cajanombre}
+\newlength{\anchoformula}
+\newcommand{\ecuacion}[4]{%
+ \par\nobreak\addvspace{6pt}\begingroup
+ \sbox{\cajaformula}{$\displaystyle #4$}%
+ \sbox{\cajanombre}{{\sffamily\fontsize{9}{10.7}\selectfont\color{gris}%
+  \shortstack[r]{\ifstrempty{#3}{}{\textcolor{tema}{\bfseries #3}\\} (#2)}}}%
+ \setlength{\anchoformula}{\dimexpr\linewidth-\wd\cajanombre-1em\relax}%
+ \noindent\raisebox{\dimexpr\ht\cajaformula+6pt\relax}[0pt][0pt]{\hypertarget{#1}{}}\ifstrempty{#3}{}{\label{#1}}%
+ \ifdim\wd\cajaformula>\anchoformula
+  \typeout{WIDE #1 \the\wd\cajaformula\space \the\anchoformula}%
+  \ifdim\wd\cajaformula>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\cajaformula}}%
+  \else\hfill\usebox{\cajaformula}\hfill\null\fi
+  \par\nobreak\vspace{-2pt}\noindent\hfill\usebox{\cajanombre}%
+ \else
+  \ifdim\wd\cajaformula<\dimexpr\linewidth-2\wd\cajanombre-1.5em\relax
+   \hfill\usebox{\cajaformula}\hfill\llap{\usebox{\cajanombre}}%
+  \else\usebox{\cajaformula}\hfill\usebox{\cajanombre}\fi
+ \fi\par\endgroup\addvspace{5pt}\ignorespaces}
+\newcommand{\iniciarrotulos}{\setlength{\columnsep}{18pt}\begin{multicols}{3}\setlength{\parskip}{.6pt}\sffamily\fontsize{9.2}{11.1}\selectfont\raggedcolumns}
+\newcommand{\consigna}[4]{\noindent\ifstrempty{#4}{}{\anclalineal{#4}}%
+ \sbox{\cajanombre}{\color{gris}#3\enspace/\enspace\textbf{\pageref*{#1}}}%
+ \sbox{\cajaformula}{#2}%
+ \hyperlink{#1}{\ifdim\wd\cajaformula>\dimexpr\linewidth-\wd\cajanombre-.4em\relax
+   \resizebox{\dimexpr\linewidth-\wd\cajanombre-.4em\relax}{!}{#2}%
+ \else #2\fi\hfill{\color{gris}#3\enspace/\enspace}\textbf{\pageref*{#1}}}\par}
+\newcommand{\antecedente}[3]{\par\hangindent=5em\hangafter=1\leavevmode\anclalineal{#1}\makebox[5em][l]{\sffamily\bfseries\color{tema}#2}#3\par}
+\newcommand{\referencia}[4]{\par\Needspace{2.8\baselineskip}\hangindent=2.8em\hangafter=1
+  \leavevmode\anclalineal{b#1}\makebox[2.8em][l]{\sffamily\bfseries\color{tema}[#1]}#2. \emph{#3}. \href{#4}{\sffamily\small Consultar obra}\par}

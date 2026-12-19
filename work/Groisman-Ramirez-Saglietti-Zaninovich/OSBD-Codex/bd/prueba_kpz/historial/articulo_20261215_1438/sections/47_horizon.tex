@@ -1,0 +1,268 @@
+\section{A column and two Brownian branches}\label{sec:horizon}
+
+We now take $R=\cL$ and $A=\cM$. Our strategy of using the
+stationary horizon to identify a coupling of transitions is
+inspired by Dauvergne and Zhang \cite[Sections 2--4]{DZ}. We
+give the full argument we need. The main devices are an estimate
+using two independent branches from the horizon, a first-order
+cancellation on a set of exceptional configurations, and a
+deterministic perturbation that concentrates all coordinates of
+a Brownian maximization.
+
+\subsection{What is known about one column}\label{sub:column}
+
+Write $P_{s,t}$ for the sheet $P(\cdot,s;\cdot,t)$.
+It suffices to compare the laws of the full sheets at any two
+fixed times. Indeed, in any finite list of evaluations, order the
+distinct times and use the sheets between consecutive ones. They
+are independent and all other evaluations follow by composition,
+using rational suprema by continuity. Continuity and separability
+then determine the law of the entire field.
+
+We can work between times zero and one by replacing the candidate
+on a given interval $[s_0,s_0+T]$ by
+\[
+ \overline A(x,s;y,t)=T^{-1/3}
+             A(T^{2/3}x,s_0+Ts;T^{2/3}y,s_0+Tt).
+\]
+The composition law, independence, and \eqref{eq:unitparabola}
+at every duration persist. So does \eqref{eq:transitionlaw} on
+any time interval, by transforming the sites and heights in the
+input and using scaling of $R$. We do not need \eqref{eq:unitlocal}
+again. Continue to write $A$ for the rescaled candidate.
+
+For fixed $0<w\le1$ and $y$, the column $G(x)=A(x,1-w;y,1)$
+satisfies
+\begin{equation}\label{eq:onecolumn}
+        (G(x))_{x\in\R}\eqd (R(-y,0;-x,w))_{x\in\R}.
+\end{equation}
+Indeed the conditions $G(x_i)\le b_i$ on a finite list are the
+single condition that output at $y$ from rewards $-b_i$ is at
+most zero. At repeated locations take the smallest threshold.
+Use \eqref{eq:transitionlaw}, the joint space-time flip symmetry
+and time translation of the reference \cite[Lemma 10.2]{DOV},
+and continuity. This identifies the column at one destination.
+
+\subsection{The stationary horizon}\label{sub:SH}
+
+For $a_1<\cdots<a_k$ real take independent two-sided Brownian
+motions $B_j$ anchored at zero with variance two per unit length
+and drifts $a_j$. For $p_i\le\cdots\le p_1$ and functions $b_j$
+define
+\begin{equation}\label{eq:SHlist}
+ \begin{aligned}
+ |p|_b&=b_i(p_i)+\sum_{j=1}^{i-1}[b_j(p_j)-b_j(p_{j+1})],\\
+ b[i,x]&=\sup_{p_i\le\cdots\le p_1=x}|p|_b,\qquad
+ U_i(x)=B[i,x]-B[i,0].
+ \end{aligned}
+\end{equation}
+For $B$ the suprema are finite and profiles continuous. Indeed
+$|p|_B=B_1(x)+\sum_{j=2}^i(B_j-B_{j-1})(p_j)$ and each
+difference tends to minus infinity at the left end. For $x$
+in a compact interval the optimizations can be confined to a
+common compact interval, and one can also maximize successively.
+
+By \cite[equation (D.1), Definition D.1 and Remark D.2]{BSS},
+$(U_i)$ has the stationary horizon law at parameters $a_i/2$.
+The two-input operation there, on anchored inputs, is reanchoring
+of $f(x)+\sup_{z\le x}(g(z)-f(z))$. Iterating from the last
+row, intermediate anchoring constants disappear on final
+reanchoring, and expanding the suprema gives \eqref{eq:SHlist}.
+In particular $U_i\eqd B_i$, and for this input independent of
+$R$ we have by \cite[Theorem 2.1, invariance]{BSS}
+\begin{equation}\label{eq:SHinvariance}
+         \big((R_s U_i)^\circ\big)_{i=1}^k\eqd (U_i)_{i=1}^k
+                     \qquad(s>0).
+\end{equation}
+Projection onto any two indices $i<j$ is the law of the two
+anchored profiles obtained from
+\begin{equation}\label{eq:SHpair}
+         C_1(x),\qquad C_1(x)+\sup_{r\le x}(C_2-C_1)(r)
+\end{equation}
+for independent Brownian motions $C_1,C_2$ with drifts $a_i,a_j$
+and variance two per unit length.
+
+For any deterministic $z_0$, increments of the higher-drift
+profile on $(-\infty,z_0]$ and of the lower-drift profile on
+$[z_0,\infty)$ are independent. In the former, subtract the
+value at $z_0$. The difference of the suprema in
+\eqref{eq:SHpair} uses only increments of $C_1,C_2$ up to
+$z_0$, by subtracting the level of $C_2-C_1$ at $z_0$ inside
+both suprema. The latter increments use only later increments
+of $C_1$. This works also for $z_0<0$, when levels anchored
+at zero could share noise. We will use this independence in
+the output law of \eqref{eq:SHinvariance}.
+
+\subsection{Two independent lower bounds}\label{sub:twoBrownian}
+
+\begin{lemma}\label{lem:twoBrownian}
+Take $w\in[\gamma,1]$, $\gamma>0$, $u$ large,
+$|y|,|z|\le4u^{10}$, and $\Lambda=u^{12}$. For the column $G$
+of \eqref{eq:onecolumn} we can couple independent Brownian
+motions $D_-,D_+$ on $[0,1]$ of variance two per unit length
+and drift $-\Lambda$, and two more $E_-,E_+$ with drift $\Lambda$
+and the same variance, without an independence requirement for
+the latter. With failure probability at most $C_{j,\gamma}u^{-j}$
+for every $j\ge1$,
+\begin{equation}\label{eq:columnbounds}
+ D_\pm(r)\le G(z\pm r)-G(z)\le E_\pm(r)
+                         \qquad(0\le r\le1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:onecolumn} use $M(p,v)=R(p,0;v,w)$ with $p=-y$
+and $v=-x$. Almost surely
+\begin{equation}\label{eq:MongeDL}
+ M(p,v)+M(p',v')\ge M(p,v')+M(p',v)
+                       \qquad(p\le p',\ v\le v').
+\end{equation}
+Indeed in the Brownian approximation of Section~\ref{sub:localDOV}
+the two paths with crossed endpoints must meet. Their abscissas
+have opposite orders in the first and last rows, each horizontal
+traversal is an interval, and vertical moves include the intervening
+rows. Exchange continuations at a meeting, preserving total reward.
+The centerings cancel. Pass to the limit on rational lists and
+use continuity.
+
+Apply $M$ to an independent horizon with drifts $-\Lambda,\Lambda$
+and denote the outputs by $Y_-,Y_+$. Except with the indicated
+probability, for all $|v+z|\le1$ all optimizing origins of the
+first are to the left of $p$ and of the second to the right.
+Indeed for origin $b$ one maximizes
+\[
+ \pm\Lambda b-(b-v)^2/w+\operatorname{err}(b,v),\qquad
+ |\operatorname{err}(b,v)|\le Z(1+|b|+|v|)^{3/4}
+\]
+by \eqref{eq:originalgrowth} and the two Brownian marginals after
+subtracting drifts. All fixed moments of $Z$ are bounded uniformly.
+The deterministic optimum is at $b_*=v\pm w\Lambda/2$. For large
+$u$ depending on $\gamma$, every origin on the wrong side pays
+$(b-b_*)^2/w$ with $|b-b_*|\ge\gamma\Lambda/4$. When $Z\le u$
+the sum of the errors at $b,b_*$ is at most
+$C_\gamma u|b-b_*|^{3/4}$ since $|b_*|+|v|\le C\Lambda$.
+Its ratio to the cost is $O_\gamma(u\Lambda^{-5/4})=
+O_\gamma(u^{-14})$ uniformly even for unbounded $b$.
+The complementary probability has the required bound.
+
+Set $v_0=-z$. In the window with $v\ge v_0$,
+\[
+ Y_-(v)-Y_-(v_0)\le M(p,v)-M(p,v_0)\le Y_+(v)-Y_+(v_0).
+\]
+For the left inequality use a maximizer of $Y_-(v)$ as a
+competitor at $v_0$ and \eqref{eq:MongeDL} with that origin
+less than $p$. For the right one use a maximizer of $Y_+(v_0)$
+at $v$ and \eqref{eq:MongeDL}. For $v\le v_0$ interchange the
+signs. By \eqref{eq:SHinvariance} and \eqref{eq:SHpair} the two
+lower increments are independent, those of the higher drift to
+the left of $v_0$ and those of the lower drift to the right.
+Both have drift $-\Lambda$ in the distance parameter. The upper
+bounds have the opposite drift. Reflection $v=-x$ exchanges the
+branches, as in Figure~\ref{fig:branches}. This gives the stated coupling, with Brownian laws
+under the unrestricted measure.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/branches}
+\caption{Lower bounds for the two outward increments of one column.
+The rows denote the two horizon outputs in the reflected coordinate
+$v$. Reading the higher drift to the left and the lower drift
+to the right gives independent increments, both of drift $-\Lambda$
+in $r$. The upper bounds use the other two branches.}\label{fig:branches}
+\end{figure}
+
+\subsection{Near a maximum and a point of increase}
+\label{sub:increase}
+
+For $0<\lambda<1$ now use the parameters
+\begin{equation}\label{eq:SHunits}
+ u=\lambda^{-1/1000},\qquad L=u^{10},\qquad
+ q=\lambda u^3,\qquad \alpha=\sqrt\lambda\,u^4 .
+\end{equation}
+Call a failure probability rapid if it is at most
+$C_{j,\gamma}\lambda^j$ for each fixed $j\ge1$, allowing dependence
+on fixed lists of slopes and locations.
+
+\begin{lemma}\label{lem:increase}
+Let $H_i,H_j$ for $0<a_i<a_j<1$ have reanchored law
+\eqref{eq:SHpair} independent of the column $G$ in
+\eqref{eq:onecolumn}. We make no assumption on the anchoring
+constants. For $w\in[\gamma,1]$ and fixed $y$ put
+\[
+ m_i=\max_x\{H_i(x)+G(x)\},\qquad
+ E_i=\{x:H_i(x)+G(x)\ge m_i-\alpha\}.
+\]
+Over closed cells of $q\Z$ meeting $[-2L,2L]$,
+\begin{equation}\label{eq:increase}
+ \bP\{\exists I:\ \dist(I,E_i)\le q,\
+           H_j-H_i\text{ nonconstant on }I\}
+            \le C_\gamma\lambda^{9/10}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Brownian growth and the parabolic bound give a finite maximum and
+a compact set $E_i$. Fix a cell $[z-q,z]$. Use the representation
+\eqref{eq:SHpair} and independently the coupling
+\eqref{eq:columnbounds} for this one cell. On $[z-2q,z+q]$ the
+oscillations of $C_1,C_2,G$ are at most $\alpha$ apart from a rapid
+failure probability. Require displacements of at most $\alpha/2$
+from the values at $z$, using $\Lambda q=o(\alpha)$,
+$\alpha/\sqrt q=u^{5/2}$ and Brownian maximal bounds. Pay for
+these failures and that of \eqref{eq:columnbounds} separately.
+
+If the two conditions of \eqref{eq:increase} hold in this cell,
+there is a point of $E_i$ in the window just considered, and the
+running maximum of $C_2-C_1$ increases in the cell. Hence its
+maximum up to $z$ is attained in the cell. On the good events,
+\begin{equation}\label{eq:twoorders}
+ \begin{aligned}
+ C_1(x)-C_1(z)+G(x)-G(z)&\le3\alpha &&(x\in\R),\\
+ C_2(x)-C_2(z)-C_1(x)+C_1(z)&\le2\alpha &&(x\le z).
+ \end{aligned}
+\end{equation}
+For an upper bound restrict to $|x-z|\le u^{-28}$ and in the
+first line replace the increments of $G$ by the lower bounds in
+\eqref{eq:columnbounds}. Now discard all other conditions. The
+two lower branches and the four branches of $C_1,C_2$ from $z$
+are independent under their unconditional laws. This is why
+we discard the coupling event after using its inequalities. On each side
+rescale the time interval to one and multiply heights by $u^{14}$.
+The resulting drifts have absolute value at most one since
+$\Lambda=u^{12}$. Denote the resulting increments by
+$C_1^\pm,C_2^\pm,D^\pm$.
+
+Put $h=4\alpha u^{14}$. On the right we need
+$C_1^+<-D^++h$ throughout a unit interval, and on the left we
+need the order
+\[
+                       C_2^--h<C_1^-<-D^-+h.
+\]
+For $n=2,3$ independent Brownian motions of variance two per unit
+length with bounded drifts and successive initial spacings $h$
+the probability of preserving their strict order up to time one
+is at most $C h^{n(n-1)/2}$. To see this, translate initial
+positions to $(j-1)h$. For zero drift, arrivals at
+$b_1<\cdots<b_n$ without collision have the Karlin--McGregor
+density \cite{KM}
+\[
+ \det[p(b_i-(j-1)h)]_{i,j=1}^n,\qquad p(b)=(4\pi)^{-1/2}e^{-b^2/4}.
+\]
+In the alternating sum over destination permutations the terms
+with a collision cancel by exchanging continuations of the two
+labels at the first meeting, using the strong Markov property and
+a fixed order of pairs in case of ties. Factor out the Gaussians
+to leave the Vandermonde determinant in $e^{hb_i/2}$. For $h\le1$
+each difference is at most
+$Ch(1+|b_i|+|b_j|)e^{|b_i|+|b_j|}$ in absolute value. Bounded
+drifts multiply the density by a factor at most
+$Ce^{C\sum_i|b_i|}$ by the ratios of endpoint densities and
+the unchanged bridge laws. Integration gives the stated powers.
+
+By independence the bound per cell is $Ch^4\le C'\lambda^2u^{72}$
+plus a rapid error. There are $O(L/q)=O(\lambda^{-1}u^7)$ cells.
+The sum is $O_\gamma(\lambda^{0.921})$, proving \eqref{eq:increase}.
+The coupling for the column can vary from cell to cell and from
+pair to pair. Only the one-column identity was needed.
+\end{proof}

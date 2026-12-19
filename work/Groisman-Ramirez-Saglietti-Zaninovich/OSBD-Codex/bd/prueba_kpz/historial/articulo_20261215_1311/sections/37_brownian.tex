@@ -1,0 +1,186 @@
+\section{Brownian stationary profiles}\label{sec:brownian}
+
+Write $\mathcal W$ for a two-sided standard Brownian motion
+anchored at zero, with independent halves. Put
+$Z_i=h_i-h_0+ri$ at any deterministic time in equilibrium.
+This choice uses the sign of the height increment. Let
+$Z^{(n)}$ interpolate $Z_i/\sqrt n$ linearly at $i/n$.
+
+\begin{theorem}\label{thm:brownian}
+Locally uniformly in the interior there is $\tau>0$ such that
+for every nonempty $D\subset[-n^{1+\tau},n^{1+\tau}]\cap\Z$
+and deterministic real rewards $u_i$,
+\begin{equation}\label{eq:gaussianmax}
+ \left|\bE\max_{i\in D}(Z_i+u_i)
+ -\bE\max_{i\in D}(\sqrt{\chi(r)}\,\mathcal W(i)+u_i)\right|
+       \le C\sqrt n\, n^{-\tau/4}.
+\end{equation}
+One may condition on independent random data with integrable
+readings. For each fixed $D_0>0$, in uniform norm on $[-D_0,D_0]$
+the processes can be coupled for $n\ge3$ so that
+\begin{equation}\label{eq:brownian}
+ \bE\|Z^{(n)}-\sqrt{\chi(r)}\,\mathcal W\|_\infty
+       \le C_{D_0}\frac{\log^{3/2}(2+\log n)}{\sqrt{\log n}} .
+\end{equation}
+In particular the process converges in law locally uniformly,
+also along any sequence of prices tending to an interior price,
+with the limiting value of $\chi$. The maxima of the absolute
+profiles on fixed compact sets have bounded moments of every
+fixed order.
+\end{theorem}
+
+\subsection{Exchanging a distance for a Gaussian increment}
+\label{sub:normalstep}
+
+Use the groups of \eqref{eq:responsevalues}, starting with
+integer rewards. Let $G_j=\max_{y\in B'}(h_{y+j}+b_y)$, and
+require that $A,B'+j$ meet the position and separation conditions
+for $0\le j\le m$. Set $X_j=G_j-F,\ Y_j=G_{j+1}-F+r$,
+$d_j=r(m-j)$ and $\chi=\chi(r)$. With an independent standard
+normal $N_0$ put
+\[
+ C_j(s)=\bE\max(F,G_j-d_j+\sqrt s\,N_0),\qquad s>0 .
+\]
+We anchor the profile at zero. For the centered normal density
+$\rho_s$ of variance $s$,
+\[
+ C'_j(s)=\tfrac12\bE\rho_s(d_j-X_j),\qquad
+ |C''_j(s)|\le C s^{-3/2}.
+\]
+To see this, differentiate the Gaussian integral for the expected
+positive part of $x+\sqrt s\,N_0$. Its derivative in $s$ equals
+$\rho_s(x)/2$, and
+$\sup_x|\partial_s\rho_s(x)|\le C s^{-3/2}$. These bounds
+justify differentiation under the remaining expectation. As
+$d_{j+1}=d_j-r$, integrating the normal shift gives
+\[
+ C_{j+1}(s)-C_j(s)=
+ \int_\R \rho_s(d_j-t)\bE[(Y_j-t)^+-(X_j-t)^+]\dd t.
+\]
+Apply \eqref{eq:responselimit} to
+$\phi(x)=\rho_s(d_j-\sqrt n\,x)$. The main term is exactly
+$\chi C'_j(s)$. Thus Taylor expansion in variance gives
+\begin{equation}\label{eq:normalstep}
+ |C_{j+1}(s)-C_j(s+\chi)|\le
+ C[n^{-d_0}(s^{-1/2}+\sqrt n/s)+s^{-3/2}].
+\end{equation}
+Take $s=1+(m-1-j)\chi$ and sum over $j=0,\ldots,m-1$. This
+telescopes from $C_m(1)$ to $C_0(1+m\chi)$. Use \eqref{eq:chi}
+and remove variance one at each end at bounded cost by adding
+an independent normal and using the Lipschitz bound for a maximum.
+We obtain
+\begin{equation}\label{eq:normalgap}
+ \begin{aligned}
+ &\left|\bE\max(F,G_m)
+   -\bE\max(F,G_0-rm+\sqrt{m\chi}\,N_0)\right|\\
+ &\hspace{3em}\le C\big[1+n^{-d_0}(\sqrt m+\sqrt n\log(2+m))\big].
+ \end{aligned}
+\end{equation}
+This holds also for real rewards. Round each to a nearest integer
+once for the whole comparison. The two end values together change
+by at most one. Independent random rewards are allowed by
+conditioning. No conditioning on the winning group is involved.
+
+\subsection{Mean maxima with unrestricted rewards}\label{sub:meanmax}
+
+Take $\tau=d_0/3$, $b=\cl{n^{1-\tau}}$ and $l=\cl{n^{4/5}}$.
+Partition the sites into intervals of length $b$, retaining the
+left endpoint of each occupied interval with the greatest reward
+in that interval. There are $k\le C n^{2\tau}$ representatives,
+with successive distances at least $b\ge l$ for large $n$. Under
+either law the expected cost divided by $\sqrt n$ is at most
+\[
+ C k^{1/8}\sqrt{b/n}\le C' n^{-\tau/4}.
+\]
+Use the eighth moment of the largest increment from the left
+endpoint on each interval by \eqref{eq:spatial} or the Brownian
+maximal bound, then sum the eighth powers. All sites remain in
+$[-n^2,n^2]$.
+
+Use \eqref{eq:normalgap} once on each of the $k-1$ successive
+gaps. In physical heights at site $i$ include $ri$ in the reward.
+Move the whole group to the right of the gap leftwards by the
+distance $m$ needed to shorten that gap to $l$. This leaves all
+other gaps unchanged. The term $-rm$ maintains exactly the
+centering $ri$ at the new locations. Add to every site of the
+moved group the same new independent centered normal of variance
+$m\chi$. At each comparison condition only on the earlier Gaussian
+replacements, independent of the stationary profile. The positions
+remain deterministic. Since $m\le C n^{1+\tau}$, the total error
+in units of $\sqrt n$ is at most
+\[
+ C n^{2\tau}\big[n^{-1/2}
+       +n^{-d_0}(n^{\tau/2}+\log(2+n))\big]\le C' n^{-\tau/4}.
+\]
+
+The remaining centered profile can be replaced by its value at
+the first site at expected cost at most $C\sqrt{kl}$ by
+\eqref{eq:spatial}. A common random addition of mean zero leaves
+the expected maximum unchanged. Add independent centered normals
+of variance $l\chi$ to the successive Gaussian increments. Their
+maximal partial sum in absolute value costs at most $C\sqrt{kl}$
+in expectation by the second moment maximal inequality. The two
+costs divided by $\sqrt n$ are $O(n^{\tau-1/10})=O(n^{-\tau/4})$.
+The resulting increments are independent with the exact variances
+of $\sqrt{\chi}\,\mathcal W$ between the original representative
+sites. Restoring its value at the first site does not change
+the expected maximum, even for a window crossing zero where that
+value can be correlated with increments. This proves
+\eqref{eq:gaussianmax}, increasing the constant for bounded $n$
+by comparison to the largest reward.
+
+\subsection{Recovering distributions from the maxima}\label{sub:orthants}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:brownian}]
+Use normalized units and put $Y=\sqrt{\chi(r)}\,\mathcal W$.
+Take a mesh of $m$ nonzero points $t_j=i_j/n$ that together
+with zero cover the interval, with consecutive spacings comparable
+to $1/m$ and end positions rounded outwards, $1\ll m\ll n$.
+For arbitrary $s_j$ put
+\[
+ M_Z=\max_j(Z^{(n)}(t_j)-s_j),\qquad M_Y=\max_j(Y(t_j)-s_j).
+\]
+Adding site zero with variable reward $x$, the expectations of
+$\max(x,M_Z)$ and $\max(x,M_Y)$ differ by at most
+$E_n=C n^{-\tau/4}$ by \eqref{eq:gaussianmax} and Brownian
+scaling. For either maximum $M$, the left and right difference
+quotients of $\bE\max(x,M)$ at zero with step $\delta$ bracket
+$\bP(M\le0)$, allowing atoms. By \eqref{eq:chi} and a union
+bound on the individual normal densities,
+\[
+ |\bP(M_Z\le0)-\bP(M_Y\le0)|
+ \le 2 E_n/\delta+C\delta\sum_{j=1}^m |t_j|^{-1/2}
+ \le C'(1+m^{3/2}) n^{-\tau/8}
+\]
+using $\delta=n^{-\tau/8}$. This is uniform in all thresholds.
+
+Partition $(-m,m]^m$ into half-open boxes of side $1/m$ and use
+one further label for the complement. Inclusion and exclusion
+in each box and the total mass identity bound the total variation
+distance of the label laws by
+\[
+ C(4m^2)^m(1+m^{3/2}) n^{-\tau/8}.
+\]
+Choose $m$ of order $a_0\log n/\log(2+\log n)$ for a sufficiently
+small $a_0>0$ so this is at most $C n^{-\tau/16}$. Couple the
+labels using the minimum of their masses on each common label
+and complete with residual masses. Conditional on the labels
+complete both processes by their laws on the corresponding
+events. On an ordinary common box the mesh discrepancy is at most
+$1/m$.
+
+On the enlarged compact the supremum norms have bounded moments
+of all fixed orders by \eqref{eq:spatial} and the Brownian bound.
+The expected cost of mismatched labels or labels outside the
+boxes is at most $C(n^{-\tau/32}+m^{-2})$ by Cauchy--Schwarz
+and the fourth moments. For the maximal within-interval oscillation
+take $p=\max(2,\log m)$. On one interval \eqref{eq:spatial}
+gives $p$-norm at most $C(\sqrt{p/m}+p^2/\sqrt n)$ including
+the interpolation. The Brownian bound follows from the reflection
+principle. Taking the maximum costs at most a factor $(m+1)^{1/p}$.
+The resulting order $\sqrt{\log m/m}+(\log m)^2/\sqrt n$
+is within \eqref{eq:brownian}. The bounds on every compact
+give tightness in the local uniform topology by a diagonal
+exhaustion and identify every limit, also for varying prices by
+\eqref{eq:chi}.
+\end{proof}

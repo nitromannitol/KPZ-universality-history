@@ -1,0 +1,9 @@
+# KPZ Universality · BD bilateral
+
+Vigencia desde el 15 de diciembre de 2026, 10:10 de Santiago. Rige el nuevo objetivo prioritario del usuario y [GOAL_BD.md](GOAL_BD.md). Versiones anteriores en [historial/2026-12-15_1010](historial/2026-12-15_1010/AGENTS.md) y [corte inicial](historial/2026-12-15_0010/AGENTS.md).
+
+- Sólo se escribe dentro de bd/. Los archivos originales, los capítulos previos y los dictámenes se conservan. Las dos líneas OSBD son de consulta. Ningún resultado no publicado sobre ellas podrá ser premisa del artículo.
+- Al retomar la investigación como responsable leé ESTADO_ACTUAL.md, este archivo, GOAL_BD.md, el historial REGISTRO_BD.md, prueba_kpz/PLAN.md y DEPENDENCIAS.md y compará fechas, capítulos, fuentes, dictámenes y materiales del consolidado. Conservá un estado preciso con fecha local y zona después de cada avance.
+- Los revisores a ciegas trabajan por encargo específico del usuario. Reciben sólo los textos matemáticos encargados y sus dependencias. Para mantener su independencia no deben abrir el estado, el registro, otros dictámenes, los resúmenes de evaluación ni el mapa antes de entregar su revisión. Informan de inmediato los fallos concretos al responsable y escriben sus informes en prueba_kpz/controles/referee/.
+- Toda objeción matemática sustantiva tiene prioridad sobre la edición. Comprobar hipótesis, exponer la primera implicación no demostrada y sus consecuencias, buscar una reparación y someterla a verificación independiente. No usar argumentos circulares ni inferir independencia al volver a un reloj. Verificar en fuentes primarias los resultados externos y las versiones usadas.
+- Comunicación y registro en español. Artículo autónomo en inglés y LaTeX con los apéndices y la bibliografía, sin nombres inventados, afirmaciones de prioridad ni referencias internas de trabajo. Revisión crítica separada. Sin publicación ni distribución externa. Conservar las líneas restantes para después del artículo.

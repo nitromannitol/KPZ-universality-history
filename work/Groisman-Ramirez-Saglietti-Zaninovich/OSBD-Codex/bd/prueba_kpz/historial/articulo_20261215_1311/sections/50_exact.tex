@@ -1,0 +1,211 @@
+\section{Approximating every geodesic by exact optimizers}
+\label{sec:exact}
+
+Theorem~\ref{thm:geodesiccompact} allows a vanishing normalized
+deficit when approximating a prescribed geodesic. We now remove
+this allowance at the cost of letting the endpoints vary. The
+interior uniqueness and rational approximation properties of
+the landscape used here also occur in \cite[Lemma 3.3]{Networks}.
+We derive them from deposition estimates, including a moment
+bound on the number of different interior restrictions.
+
+\subsection{A bound before passage to the limit}
+\label{sub:traces}
+
+Fix $b<d$ and a compact set $K$ of endpoint pairs $(x,s;y,t)$
+with $s<b<d<t$. Enlarge it to a closed product box with the same
+strict margins. For such boxes let $N_S(K;b,d)$ count the
+different restrictions to $[b,d]$ of the \emph{lowest} discrete
+geodesics for the accessible pairs in $K$, in the original
+transverse coordinates before path interpolation. Then
+\begin{equation}\label{eq:discretetraces}
+            \sup_{S\ge S_0}\bE N_S(K;b,d)^p\le C(K,b,d,p)
+                                  \qquad(1\le p<\infty).
+\end{equation}
+We may use highest geodesics throughout instead.
+
+Indeed, take two fixed intervals $J_-,J_+$ of the same positive
+length $\gamma$, one strictly between all initial times and $b$
+and the other between $d$ and all final times. By
+\eqref{eq:pathmoments} at zero deficit all paths are confined
+to a tube of radius $W$, with all fixed norms of $W$ bounded.
+By Theorem~\ref{thm:four} on access their full normalized rewards
+are bounded below by $-W$, increasing $W$. Subtract upper bounds
+on prefixes and suffixes from the exterior endpoints by
+\eqref{eq:segment}. This gives the same type of lower bound for
+their rewards on both test intervals. All corrections use the
+same price. Change to the units of $\gamma S$ with the same
+moving axis, altering $W$ by a fixed factor by
+\eqref{eq:segmentscale} and \eqref{eq:conversion}.
+
+If there are $k$ of these paths disjoint in $J_-$, counting both
+sides of marks, and $W\le k^{1/4}$, then in the latter units there
+are $k$ ordered segments in a tube of radius $k^{1/4}$, using
+no common marks, each with normalized centered reward at least
+$-k^{1/4}$. For $k\le S^{3/2}$ and large $S$,
+Lemma~\ref{lem:branches} with $m=\cl{\sqrt k}$ bounds this
+probability by $C\exp(-c_0 k^{3/2})$ since the time step is above
+the fixed threshold. For $k>S^{3/2}$ they cannot fit at a single
+cut on $W\le k^{1/4}$, since at most $1+C k^{1/4} S^{2/3}$ sites
+are available. Adding the tail for $W>k^{1/4}$ shows that the
+maximum number $N_-$ of disjoint paths on $J_-$ has bounded
+moments of all orders. Likewise for $N_+$.
+
+Two lowest geodesics meeting in both windows coincide between
+the meetings, by substitution of the lowest optimizer between
+the two points, also when cutting on either side of a mark.
+Choose one representative per different restriction to $[b,d]$.
+Partially order the representatives by being strictly to the
+left throughout the first window. Chains have length at most
+$N_-$. Incomparable paths must meet there by the unit jumps
+and absence of simultaneous distinct marks, hence must be disjoint
+on the second window. Grouping by the longest chain ending at
+each representative gives $N_S(K;b,d)\le N_-N_+$, proving
+\eqref{eq:discretetraces}.
+
+These counts for boxes are measurable. There are finitely many
+possible endpoint sites at each fixed scale. Exhausting the cones
+by finite volumes, partition each endpoint time interval by marks
+and by the changes of rounded site at either spatial edge of the
+box. Include the boundary times as separate choices. This gives
+a finite list of possible restrictions in the interior windows
+in each volume, eventually exact by the cone bound. For a compact
+$K$ inside a box, retain only restrictions for which one can
+choose endpoints in $K$. For each choice of endpoint sites and
+time pieces this is a compact projection with the closed margins
+of Appendix~\ref{sec:measurable}. Thus the count remains measurable.
+
+\subsection{Finitely many points for composition}\label{sub:finitecuts}
+
+Almost surely, for every rational triple $a<r<h$ and integer
+$M\ge1$ there is a finite set $P=P(a,r,h,M)$ at time $r$,
+measurable in the slab $[a,h]$ and of cardinality with all fixed
+moments finite, such that for all $x,y\in[-M,M]$,
+\begin{equation}\label{eq:finitecuts}
+ \cL(x,a;y,h)=
+    \max_{p\in P}\{\cL(x,a;p,r)+\cL(p,r;y,h)\}.
+\end{equation}
+For every rational pair of positions in the interval there is
+almost surely a unique geodesic by Corollary~\ref{cor:uniqueness}.
+Its position at $r$ is the unique maximizer in the composition
+formula. Indeed geodesics exist between all endpoints by
+Theorem~\ref{thm:geodesiccompact}, and concatenation through any
+maximizer gives a geodesic. To see this last assertion first use
+partitions containing the concatenation time, then erase that
+time by the composition inequality. The position is measurable
+in the slab by uniqueness and approximation on dense finite sets
+in compact intervals, then exhaustion.
+
+Take $P$ to be the set of these positions from rational pairs.
+Any finite list of distinct such positions remains distinct
+eventually for the corresponding lowest discrete geodesics, by
+convergence at uniqueness pairs. Thus $|P|$ is at most the lower
+limit of the counts in \eqref{eq:discretetraces} on an interior
+interval containing $r$. Fatou gives the moment assertion. Both
+sides of \eqref{eq:finitecuts} are now continuous since the maximum
+is finite in size, so equality extends from rational positions
+to the box. At this stage it suffices that \emph{some} optimizer
+passes through the finite set for each pair.
+
+\subsection{Uniqueness between strictly interior times}
+\label{sub:interiorpaths}
+
+Take six rational times $a<r<b<d<u<h$. Fix the information in
+the two slabs $[a,b]$ and $[d,h]$. For each $M$ and
+$p\in P(a,r,b,M)$, $z\in P(d,u,h,M)$ consider
+\begin{equation}\label{eq:middlepath}
+ \max_{|x|,|y|\le M}
+   \{\cL(p,r;x,b)+\cL(x,b;y,d)+\cL(y,d;z,u)\}.
+\end{equation}
+The two exterior terms give a continuous reward on $(x,y)$
+independent of the middle slab $[b,d]$. Enumerate $p,z$ by the
+rational pairs above. Corollary~\ref{cor:uniqueness} gives
+almost surely for all these choices a unique maximizing pair
+and a unique geodesic in the middle interval. We condition only
+on the two exterior slabs. The selected $p,z$ can depend on
+noise in $[r,u]$.
+
+Let $\pi$ be any geodesic whose domain contains $[a,h]$.
+Choose $M$ containing its positions at $a,b,d,h$. By
+\eqref{eq:finitecuts} we may replace its pieces on $[a,b]$ and
+$[d,h]$ by optimizers passing at $r,u$ through such $p,z$.
+Keep its middle piece. Optimality is preserved by
+\eqref{eq:length} and composition. The middle piece must solve
+\eqref{eq:middlepath}, since the original pair lies in the box
+and no competitor can improve the value. If any part between two
+strictly interior times of $\pi$ admitted a second geodesic
+with the same endpoints, choose $a,r,b$ strictly before and
+$d,u,h$ strictly after that part within the domain. Replacing
+the part preserves optimality and gives two solutions of the
+same problem \eqref{eq:middlepath}. This is impossible. The
+countable choices used in Corollary~\ref{cor:uniqueness} thus
+imply uniqueness for every strictly interior subpath of every
+geodesic, including at random times.
+
+\subsection{Moving endpoints}\label{sub:moving}
+
+\begin{theorem}\label{thm:exact}
+Almost surely in the coupling of Theorem~\ref{thm:profiles} the
+following hold simultaneously.
+\begin{enumerate}
+\item From any sequence of exact optimizers with endpoint pairs
+in a compact subset of $\R^4_\uparrow$ we can extract a subsequence
+converging in endpoints and paths. Every limit is a geodesic of
+$\cL$ between the limiting endpoints.
+\item For every geodesic of $\cL$ there is a sequence of lowest
+discrete optimizers converging to it in endpoints and paths. We
+can use highest optimizers instead.
+\end{enumerate}
+Path distance is uniform after affine time reparametrization.
+\end{theorem}
+
+\begin{proof}
+The first assertion is in Theorem~\ref{thm:geodesiccompact}.
+For the second exhaust the given geodesic's interval by strictly
+interior subintervals whose endpoints tend to the two original
+times. On each such interval the positions determine a problem
+with unique solution by Section~\ref{sub:interiorpaths}. For
+discrete queries at these times with sites rounded, access holds
+eventually and all optimizers converge to this restriction by
+Theorem~\ref{thm:geodesiccompact}, even for these random endpoints.
+Increase the subinterval index slowly along the whole sequence,
+requiring errors in reparametrized uniform distance and in both
+endpoint positions below the reciprocal of the index. Continuity
+of the limiting geodesic proves the claim. Different geodesics
+of the same limiting pair may require different discrete pairs.
+\end{proof}
+
+For $K,b,d$ as in Section~\ref{sub:traces}, let $N(K;b,d)$ be
+the number of distinct restrictions to $[b,d]$ of \emph{all}
+landscape geodesics with endpoint pairs in $K$. For a slightly
+enlarged box $K'$ still with strict margins,
+\begin{equation}\label{eq:alltraces}
+ N(K;b,d)\le\liminf_{S\to\infty}N_S(K';b,d),\qquad
+ \bE N(K;b,d)^p<\infty\quad(p\ge1).
+\end{equation}
+Indeed any finite set of distinct restrictions can be distinguished
+on a finite list of cuts. Their approximating lowest paths eventually
+differ on that list by Theorem~\ref{thm:exact}, since convergence
+after reparametrization to a continuous limit implies convergence
+at fixed interior times. Apply \eqref{eq:discretetraces} and Fatou.
+
+For measurability, first note that each geodesic can also be
+approximated by landscape geodesics with rational endpoints. Use
+the same exhaustion as in Theorem~\ref{thm:exact}, approximating
+each pair of interior endpoints by rational pairs. Compactness
+from Theorem~\ref{thm:geodesiccompact} and uniqueness on the
+subinterval imply convergence there. Now $N(K;b,d)\ge k$ for
+$k\ge2$ exactly when for some integer $j\ge1$ and all sufficiently
+large $n$ there are $k$ rational geodesics with endpoint pairs
+at distance less than $1/n$ from $K$ and restrictions mutually
+more than $1/j$ apart in uniform distance. One direction uses
+rational approximation, the other compactness in $K'$. This is
+a countable test using positions at dense times. For $k=1$ one
+only needs $K$ nonempty.
+
+Take the probability-one event of finiteness on rational boxes
+and interior intervals. Enlarging the boxes and the intervals
+gives finiteness for all such compact sets and interior intervals.
+Thus in the rational approximation within the same landscape
+there is even eventual equality on each compact interior time
+interval, since only finitely many restrictions there are possible.

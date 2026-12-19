@@ -1,0 +1,396 @@
+\section{The Poisson construction and the two shapes}\label{sec:clocks}
+
+\subsection{Paths and the growth rule}\label{sub:lists}
+We use $C$ for a finite upper bound and $d$ for a positive constant
+in probability estimates. They may change from one occurrence to
+the next. Bounds involving a fixed compact set are uniform on
+that set. Unless a rounding convention is specified, any fixed
+choice at a tie for nearest integer will work.
+
+Let $\omega$ be a family of independent rate-one Poisson clocks on $\Z$,
+defined for all real times. A \emph{mark} is a point $(i,t)$ of this
+process. Almost surely, no two marks have the same time. At a mark of
+$i$, only $h_i$ changes, according to
+\begin{equation}\label{eq:update}
+ h_i\ \longleftarrow\ \max\{h_{i-1},h_i+1,h_{i+1}\}.
+\end{equation}
+Initial data may be real or $-\infty$. Unless otherwise specified, the
+whole collection of random inputs in a comparison is independent of
+the common clocks subsequent to initialization.
+
+A path from $(x,a)$ to $(y,b)$ is specified by a finite list of marks
+in $(a,b]$ in increasing time order. At each listed mark, move to the
+marked site, which must be within one lattice step of the current
+site. Collect one unit for staying and zero for jumping. Between uses
+one waits at the current site and may ignore any mark. The path is
+right continuous. On returning to a site one still uses its original
+clock. Write
+\[
+ H_{a,b}(x,y)=\max\{\text{reward of a path from $(x,a)$ to $(y,b)$}\},
+\]
+with maximum $-\infty$ for an empty set. The empty list connects a
+site to itself. A maximizing path with finite value is a
+\emph{geodesic}. We use $H^+=\max\{0,H\}$ only as an observable.
+In particular, it is $H$ that propagates a seed of height zero at $x$
+and height $-\infty$ elsewhere.
+
+For a fixed endpoint and a time interval of length $t$, let $L_t$
+denote the largest number of uses in any path ending there, with
+unrestricted starting point. For integers $m\ge1$ and real $p\ge1$,
+\begin{equation}\label{eq:cone}
+ \bP(L_t\ge m)\le 3^{m-1}t^m/m!,\qquad
+ \bE L_t^p\le C_p(t+t^p).
+\end{equation}
+Indeed there are at most $3^{m-1}$ site words for the last $m$ uses.
+The expected number of realizations of each word is the volume
+$t^m/m!$ of a simplex. In a box of $k$ sites containing the word, the
+count has $m$th factorial moment $(kt)^m$. Given the count, the
+points are independent uniform draws, giving the factor $k^{-m}/m!$
+even if the word visits a site repeatedly. With fixed start and free
+endpoint an extra factor three suffices. Sum the tail from $6\mathrm
+e t$ for $t\ge1$ and extract a factor $t$ throughout for $t\le1$.
+
+Take the intersection of these almost sure finiteness assertions over
+integer sites and bounded intervals with integer endpoints. Waiting
+extends any path on a smaller interval to the larger one. Thus at
+either fixed end only finitely many sites, marks and lists can enter
+any of the relevant optimizations. Finite boxes with exits forbidden
+give exact eventual agreement, simultaneously on bounded time windows
+at each site. We take measurable choices among finitely many lists
+whenever required. Inspection of the last mark gives \eqref{eq:update}
+for the first of the following formulas. Cutting at time $s\in[a,b]$
+gives the second, with a possible mark at $s$ assigned to the first
+piece.
+\begin{equation}\label{eq:composition}
+ \begin{aligned}
+ h_y(b)&=\max_x\{f_x+H_{a,b}(x,y)\},\qquad h(a)=f,\\
+ H_{a,b}(x,y)&=\max_z\{H_{a,s}(x,z)+H_{s,b}(z,y)\}.
+ \end{aligned}
+\end{equation}
+We use the term \emph{origin} for a maximizing $x$ only for a finite
+output. A candidate value in a maximum will also be called an
+\emph{offer}.
+
+The reachable sites from either end form an interval. For forward
+growth the right edge moves at the next mark of the exterior
+neighbor. Exploring backwards, the right edge moves at its own next
+mark, with the first mark of the singleton expanding both sides at
+once. Each of the two radii, in either exploration on a deterministic
+interval of length $t$, has the marginal law $\Poi(t)$ by successive
+exponential waits. We will not require independence of the two radii.
+
+\paragraph{Order.}
+Paths reversing their order meet, since jumps have size one and
+simultaneous jumps have the same target. Switching continuations at a
+meeting preserves total reward. In particular, for $x\le x'$ and
+$y\le y'$ on a common time interval,
+\begin{equation}\label{eq:monge}
+ H(x,y)+H(x',y')\ \ge\ H(x,y')+H(x',y).
+\end{equation}
+Successive switches realize the pointwise minimum and maximum of
+two paths, preserving the sum. If they were optimal for the same
+endpoints, or from the same profile to a common endpoint, the new
+paths are also optimal. For a common profile the leftmost and the
+rightmost origins are each nondecreasing in the endpoint. Indeed if
+extreme choices reversed order, a switch would give two optimizers
+contradicting extremality. These assertions allow ties.
+
+\subsection{Three rules for the clocks}\label{sub:poisson}
+
+Let $\lambda$ denote counting measure times Lebesgue measure. For
+nonnegative measurable $F$ the Mecke insertion formula
+\cite[Theorem 4.1]{LP} reads
+\begin{equation}\label{eq:mecke}
+ \bE\sum_{z\in\omega}F(z,\omega\setminus\{z\})
+   =\int\bE F(z,\omega)\dd\lambda(z).
+\end{equation}
+Restrict the summation variable to a finite box and condition on the
+exterior. Separating one uniform point proves the formula, as $k$
+times the probability of count $k$ equals the volume times the
+probability of count $k-1$. Exhaustion gives the identity. An
+integrand using only the strict past of $z$ is unchanged by deletion.
+This gives compensation, also with the reversed filtration in
+backward explorations. We use signed versions under absolute
+integrability.
+
+Increasing functions of the set of marks are positively associated.
+For bounded functions condition on counts of refining finite
+partitions of increasing boxes that generate the configuration.
+Conditional means are increasing in the counts by adding uniform
+points. Association for independent variables follows by induction,
+since in one variable the differences from an independent copy have
+the same sign for the two functions. Pass to the limit in $L^2$.
+For one increasing and one decreasing function the inequality
+reverses.
+
+At a finite stopping time for the clocks, future increments in
+relative time have their original law and are independent of the
+information revealed. For bounded stops round upwards to dyadic
+times, apply independence at deterministic times and use right
+continuity of the counts on every finite set of sites. Localize to
+remove boundedness. The same holds in reverse time with a mark at
+the stop included in the information just revealed. A time chosen
+using both sides of a path need not be such a stop.
+
+\subsection{Affine data and the dual shapes}\label{sub:shapes}
+Use the sign convention
+\[
+ \eta_i=h_{i-1}-h_i,\quad h^r_i(0)=-ri,\qquad
+ W_t(r;y)=h^r_y(t)+ry=\max_x\{H_{0,t}(x,y)+r(y-x)\}.
+\]
+We call $r$ the price of displacement. The corrected field $W$ is
+stationary in space. Put $m_r(t)=\bE W_t(r;0)$. The increase at a
+mark of $i$ is $a_i=\max(1,\eta_i,-\eta_{i+1})$, evaluated just
+before the mark. Compensation gives $m'_r(t)=\bE a_i(t)$, continuous
+by \eqref{eq:cone} and absence of marks at deterministic times.
+We claim that, for $t\ge0$,
+\begin{equation}\label{eq:activity}
+ 1\le m'_r(t)\le C(1+|r|),\qquad \bE|\eta^r_0(t)|\le C+|r|.
+\end{equation}
+
+The map on $(\eta_i,\eta_{i+1})$ is
+\[
+ (u,w)\longmapsto
+ \big(\min(u-1,0,u+w),\ \max(w+1,u+w,0)\big).
+\]
+It preserves coordinate order and the sum. It contracts $\ell^1$
+distance weakly, as is seen by comparing the image of a coordinatewise
+minimum to the minimum of the images and summing. Consequently for
+two inputs with jointly shift-invariant gradients of finite first
+moment and driven by the same fresh clocks,
+\begin{equation}\label{eq:contraction}
+ \bE|\eta_0(t)-\xi_0(t)|\le \bE|\eta_0(0)-\xi_0(0)|.
+\end{equation}
+Indeed, by translation the two terms in compensation for the local
+distance contribute the expected change of the total distance on a
+pair. For integrability, set both initial additive constants to zero
+at the origin. The possible initial oscillations on any fixed finite
+set up to bounded time are bounded by sums of absolute gradients
+over the random enlargement given by \eqref{eq:cone}. Its independence
+of the joint input gives the required local first moments. The same
+compensation shows that the mean gradient is conserved.
+
+For flat data $D(u)=\bE|\eta^0_0(u)|\le 2m'_0(u)$, since the mean
+gradient is zero. Applying \eqref{eq:contraction} over time $t$ to
+the flat surface and a surface of age $u$ gives
+$D(t)\le D(u)+D(u+t)$. Integrating in $0\le u\le t+1$ bounds
+$(t+1)D(t)$ by $4m_0(2t+1)\le C(t+1)$. Another comparison to flat
+data proves \eqref{eq:activity}.
+
+Choose a winning origin using only the last of two time intervals.
+The preceding corrected field at that random site has its usual
+mean by independence and translation. Thus $m_r$ is superadditive.
+By \eqref{eq:activity} and division into equal lengths with a
+nonnegative remainder contribution we can define
+\begin{equation}\label{eq:shapes}
+ v(r)=\lim_{t\to\infty} \frac{m_r(t)}t=\sup_{t>0}\frac{m_r(t)}t,\quad
+ g(c)=\inf_{r\in\R}\{v(r)-rc\},\quad G(t,x)=t g(x/t)\quad(t>0).
+\end{equation}
+The function $v$ is even by reflection, convex by maximization and
+$1$-Lipschitz since the larger of the two reachable radii divided
+by $t$ converges to one in $L^1$. Staying put, reaching the favorable
+edge and summing \eqref{eq:cone} above $(3\mathrm e+\eps)t$ give
+\[
+ \max(1,|r|)\le v(r)\le v(0)+|r|,\qquad v(0)\le 3\mathrm e<9.
+\]
+Thus $g$ is even, concave, upper semicontinuous, between zero and
+$g(0)=v(0)$ on $[-1,1]$, and $-\infty$ outside. It is continuous up
+to the endpoints by concavity and upper semicontinuity. In
+$|c|\le1-\kappa$ all infima are attained in $|r|\le v(0)/\kappa$
+by coercivity, so $g$ is Lipschitz there. Supporting lines of $v$
+give the converse formula
+\[
+ v(r)=\max_{|c|\le1}\{g(c)+rc\}.
+\]
+
+\subsection{Concentration by backward exploration}\label{sub:mgf}
+
+\begin{lemma}\label{lem:affine}
+Put $a=(1+|r|)^{-1}$. For $t>0$ and $|\theta|\le1$,
+\begin{equation}\label{eq:mgf}
+ \log\bE\exp\{\theta a(W_t(r;0)-m_r(t))\}\le C\theta^2t .
+\end{equation}
+For $t\ge1$ and $z\ge0$,
+\begin{equation}\label{eq:affine}
+ \begin{aligned}
+ 0\le a(tv(r)-m_r(t))&\le C\sqrt{t\log(\mathrm e+t)},\\
+ \bP\big\{a|W_t(r;0)-tv(r)|>z\big\}&\le
+ C(1+t)^C\exp\{-d\min(z^2/t,z)\}.
+ \end{aligned}
+\end{equation}
+For the upper tail alone the prefactor can be replaced by one and
+the bound holds for every $t>0$. All constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Let $X_i(s)=a h^r_i(s)$ and $m(s)=a m_r(s)$. For a vector $A$
+finite on a finite nonempty support and $-\infty$ elsewhere write
+$V_s(A)=\bE\max_i(A_i+X_i(s))$. A backward mark of $i$ sends $A$
+to $R_iA$ by adding $a$ at $i$ and raising the two neighbors by
+maximum with the \emph{old} $A_i$. This is the transpose of
+\eqref{eq:update} for the maximum of sums in these units. Only
+marks on the current support matter. Inserting a mark at the end of
+the first $s$ time units gives
+\[
+ 0\le p_i=V_s(R_iA)-V_s(A)\le m'(s),\qquad
+ \partial_s V_s(A)=\sum_i p_i=\cG V_s(A).
+\]
+Indeed the increase of the maximum is bounded by the increase in
+coordinate $i$ of its input. The derivative follows from compensation
+on the fixed support and local mean continuity. Here $\cG$ is the
+generator of the backward exploration.
+
+Write $b_s=\int_0^1\exp(\theta m'(s)w)\dd w$. By the chord bound for
+the exponential on $[0,m'(s)]$, for either sign of $\theta$,
+\[
+ \cG e^{\theta V_s(A)}=e^{\theta V_s(A)}\sum_i(e^{\theta p_i}-1)
+ \ \le\ b_s\,\partial_s e^{\theta V_s(A)} .
+\]
+Set $D(s)=\int_0^s b_w^{-1}\dd w$. Explore from $t$ down to zero,
+starting with value zero only at the destination zero. If $A(u)$ is
+the vector after exploring duration $u$, the process
+\[
+ \exp\{\theta V_{D^{-1}(t-u)}(A(u))\}
+\]
+has nonpositive drift because the time argument has derivative
+$-b_{D^{-1}(t-u)}$. Stop after a fixed number of support marks to
+bound the support, finite values and compensator. There are almost
+surely only finitely many such marks by \eqref{eq:cone}. Remove the
+stop by Fatou's lemma. The final value is $e^{\theta a W_t(r;0)}$
+and the initial one is $e^{\theta m(D^{-1}(t))}$. By
+\eqref{eq:activity}, $m'$ is uniformly bounded, $b_s$ is bounded
+above and away from zero and $|b_s-1|\le C|\theta|$. Hence
+$|D^{-1}(t)-t|\le C|\theta|t$, proving \eqref{eq:mgf}.
+
+To center at the shape, for $0<\theta\le1$ put
+\[
+ Z(t)=\sum_n\bE\exp\{\theta a(H_{0,t}(-n,0)+rn)\}.
+\]
+By \eqref{eq:composition}, bounding a maximum of exponentials by a
+sum, then using independence of the intervals and translation, gives
+$Z(t+u)\le Z(t)Z(u)$. The sum is finite by \eqref{eq:cone}.
+Since $Z(t)^k\ge Z(kt)\ge\exp(\theta a m_r(kt))$, we have
+$Z(t)\ge\exp(\theta atv(r))$. For $t\ge1$ the contribution of
+$|n|>Dt$ is bounded by
+$\bE[(1+2L_t)e^{L_t}\ind_{\{L_t>Dt\}}]\le e^{-t}$ for a sufficiently
+large absolute $D$. The rest is at most
+$(1+2Dt)\exp\{\theta a m_r(t)+C\theta^2t\}$. Choosing $\theta$ a
+small multiple of $\sqrt{\log(\mathrm e+t)/t}$ gives the bias in
+\eqref{eq:affine}. Chernoff's inequality in \eqref{eq:mgf}, with
+$|\theta|=\min(1,dz/t)$, gives the tails. For the lower tail take
+$z$ above twice the bias bound and absorb the remaining range into
+the prefactor. The upper tail uses $m_r(t)\le tv(r)$ directly.
+\end{proof}
+
+\subsection{A two-point estimate without regularity of the optimizer}
+\label{sub:connector}
+
+\begin{proposition}\label{prop:connector}
+For each compact $J\subset(-1,1)$, $t\ge1$, $n/t\in J$ and
+$0\le z\le t$,
+\begin{equation}\label{eq:connector}
+ \bP\{|H_{0,t}(0,n)-tg(n/t)|>z\}
+ \le C_J(1+t)^{C_J}\exp(-d_J z^2/t).
+\end{equation}
+Failure of access counts as a failure of the estimate.
+\end{proposition}
+
+\begin{proof}
+For the upper bound use a supporting price from the compact set in
+Section~\ref{sub:shapes} and \eqref{eq:affine}. For the lower bound,
+as the price changes, an optimizing origin may skip the desired
+site altogether. We bracket an intermediate displacement with two
+optimizers, extending just one of them.
+
+Translate the start to $x_0=-n$ and the endpoint to zero. Write $T$
+for the full duration and fix
+\[
+ L=\sqrt{\log(\mathrm e+T)+u},\qquad 0\le u\le bT.
+\]
+We take an absolute constant $C_0$ large, then $b>0$ small depending
+on $C_0$ (to be decreased later depending on $J$), and $T$ large so that $T>1.10 C_0^2L^2$. Consider the
+durations $t=T,0.99 T,0.99^2 T,\ldots$ through the first one
+$\le1.10 C_0^2L^2$ inclusive. With total failure probability
+$\le Ce^{-u}$ we will have at all these durations, simultaneously
+for $|y-x_0|\le t$,
+\begin{equation}\label{eq:erode}
+ H_{0,t}(x_0,y)\ge G(t-C_0L\sqrt t,y-x_0).
+\end{equation}
+The estimate \eqref{eq:erode} will also be useful close to
+the fronts. Up to and including that estimate the only restriction
+on $n$ is $|n|\le T$. The interior margin enters the comparison
+of $G$ at two different durations at the end of the proof.
+
+At the shortest duration $t>1.089 C_0^2L^2$, finiteness on the right
+requires $|y-x_0|\le0.047t$, and at most $0.43t$ reward is required.
+Reach $y$ monotonically by time $t/4$, then collect at least $t/2$
+marks at $y$ after $t/4$. Poisson tails cost at most $Ce^{-dt}$ per
+site, sufficient after the union bound.
+
+At each longer duration put $\tau=t/100$ and $h=t-\tau$. Require for
+the last slab, for every relevant $y$, that
+\begin{equation}\label{eq:allprices}
+ \begin{aligned}
+ W(r)&=\max_q\{H_{h,t}(y-q,y)+rq\},\qquad e=K L\sqrt\tau,\\
+ |W(r)-\tau v(r)|&\le e v(r)\qquad(r\in\R).
+ \end{aligned}
+\end{equation}
+Choose $K$ large first and $C_0\ge5000K$ so $e\le\tau/100$.
+Divide by $1+|r|$ and put $\lambda=r/(1+|r|)$. Every finite offer
+becomes $(1-|\lambda|)H+\lambda q$ with Lipschitz constant
+at most $2L_\tau$. Likewise $v(r)/(1+|r|)$ has an absolute
+Lipschitz constant in $\lambda$, by passing to the limit in the
+normalized means using \eqref{eq:cone}, and is at least $1/2$.
+On $L_\tau\le DT$ a mesh in $(-1,1)$ within $T^{-2}$ of every
+point of $[-1,1]$ and testing at level $e/4$ in the divided units
+suffice for large $T$. The exponent in \eqref{eq:affine} is at
+least $d K^2 L^2$. By \eqref{eq:cone} and \eqref{eq:affine} the
+union over $O(T^2)$ nodes, $O(T)$ sites and $O(\log T)$ levels
+costs at most $Ce^{-u}$ for $D,K$ sufficiently large. All slabs and
+test points here are deterministic.
+
+Let $A=\tau+e$, $B=h-C_0L\sqrt h$ and $m=y-x_0$. The bounds
+\[
+ A\le B\le100A,\qquad
+ C_0L(\sqrt t-\sqrt h)\ge(1+2B/A)e
+\]
+follow from $t>1.10 C_0^2L^2$ and $1-\sqrt{0.99}>1/200$. Whenever
+the right side of \eqref{eq:erode} is finite, $|m|\le t-C_0L\sqrt t$.
+Thus $A+B-|m|\ge 2e(1+B/A)$ and
+\[
+ q_*=\frac{Am}{A+B},\qquad |q_*|\le\tau-e.
+\]
+Dividing \eqref{eq:allprices} by $|r|$ at the two infinities shows
+that the extreme displacements in the last slab bracket $q_*$.
+The finite piecewise affine convex function $W(r)-rq_*$ therefore
+attains its minimum, even in the case of equality at an extreme.
+At a minimizer $r$ there are active displacements $q_1\le q_*\le
+q_2$. Choose the nearer one $q$. Since $A/B\le1$,
+\[
+ z_*=q_*+(A/B)(q_*-q)=(A/B)(m-q)\in[q_1,q_2].
+\]
+For \emph{every} price $p$ we have
+$H_{h,t}(y-q_i,y)+p q_i\le W(p)\le A v(p)$, whence
+$G(A,q_i)\ge W(r)-rq_i$. Concavity gives the same affine lower
+bound at $z_*$. This implies $|m-q|\le B$ and permits use of the
+simultaneous induction hypothesis at duration $h$ with endpoint
+$y-q$. Concatenating,
+\[
+ \begin{aligned}
+ H_{0,t}(x_0,y)
+ &\ge W(r)-rq+(B/A)G(A,z_*)\\
+ &\ge (1+B/A)W(r)-rm\\
+ &\ge [t-C_0L\sqrt h-(1+2B/A)e]v(r)-rm\\
+ &\ge G(t-C_0L\sqrt t,m).
+ \end{aligned}
+\]
+This proves \eqref{eq:erode}. For $n/T\in J$, taking $b$ small, the
+loss from $G(T,n)$ at the top level is $\le C_J L\sqrt T$ by
+Lipschitz continuity on an enlarged interior compact. Choose
+$u=d_J z^2/T-\log(\mathrm e+T)$ when positive, with $d_J\le b$
+small enough. Otherwise the claimed bound is trivial. Enlarging
+constants covers bounded $T$.
+\end{proof}
+
+In particular $H^+_{0,t}(0,n)/t-g(n/t)$ tends to zero in every
+finite $L^p$, uniformly on such compacts, by \eqref{eq:cone}.

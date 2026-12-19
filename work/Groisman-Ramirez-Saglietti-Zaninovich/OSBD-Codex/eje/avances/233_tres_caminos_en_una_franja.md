@@ -1,0 +1,49 @@
+# Tres caminos disjuntos hacia una ventana estrecha en una franja determinista
+
+**14 de diciembre de 2026.** Se acota un suceso de los relojes que no especifica los precios de entrada. Los dos caminos exteriores se sustituyen por óptimos entre puntas deterministas antes de prohibir los contactos en el límite.
+
+## 1. Resultado
+
+Usamos $K,\ell\to\infty$, $K\le\ell^\nu$, $\nu\ge1$ fijo, $W=2K^{2/3}$, $T=\ell K$ y $S=\sqrt\ell K^{1/3}$. Sean $0<\lambda<1/2$ y $D=\lambda^{-\zeta}$, para una $\zeta>0$ que se fija abajo. A tiempo cero se da una ventana de radio $D W$ centrada en $i_0$ real. A tiempo $bT$, $1/2\le b\le1$ determinista, se da otra de radio $D\lambda^2 W$ centrada en $i_0+b K$. Se admiten desplazamientos deterministas de los dos tiempos por una misma constante.
+
+Para cada $0<\epsilon<1$ se puede escoger $\zeta>0$ de modo que para $\lambda$ suficientemente pequeña y **después** $K,\ell$ suficientemente grandes según $\lambda,\epsilon,\nu$,
+$$
+ \Pr\left\{\begin{array}{l}
+     \text{existen tres óptimos de semilla entre esas ventanas}\\
+     \text{con posiciones disjuntas dos a dos en toda la franja}
+       \end{array}\right\}\le \lambda^{3-\epsilon}.              \tag{1}
+$$
+Cada uno maximiza entre sus propias puntas y se permiten empates y elecciones con los relojes. La disjunción se exige también en las puntas y con ambas lecturas laterales de las marcas. Se pueden incluir factores constantes prefijados en los dos radios. La cota no tiene un prefactor dependiente del número de columnas.
+
+## 2. Una ventana inicial grande en el paisaje
+
+Primero, en el paisaje dirigido, para $D=\lambda^{-\zeta}$ y duración $b$ como arriba, la probabilidad de tres geodésicas disjuntas en el **abierto** entre ventanas de radios $2D,2D\lambda^2$ centradas en cero se acota por
+$$
+                C D^{9/2}\lambda^3\log^C(2/\lambda)
+                       +C\lambda^{10} .                           \tag{2}
+$$
+Se supone $0<\zeta<1/10$ y $\lambda$ suficientemente pequeña. En efecto tomamos sólo el último tramo de duración $h=D^{-3}/8$. Desde la punta final se cambia a unidades $h,h^{2/3},h^{1/3}$ en tiempo, espacio y altura. La duración total en esas unidades es $b/h$ y las pendientes de las rectas entre las puntas son acotadas por $4D h^{1/3}/b$. Las posiciones finales en esas unidades son de módulo $\le C D^3\lambda^2$. Por [191, (1)] en la orientación hacia atrás, con fallo $\le C\lambda^{10}$ todas las posiciones a distancia $h$ del final en el tiempo original tienen módulo $\le C\log^{2/3}(2/\lambda)$ en las nuevas unidades.
+
+En el tramo final las tres restricciones son geodésicas por aditividad de la acción. Aplicamos [204, (1) y §3] con $k=3$, parámetro pequeño $C' D^{3/2}\lambda$ y parámetro de ventana grande igual a uno, absorbiendo el logaritmo en los anchos como allí. En detalle, a $\lambda$ fija el compacto para la simulación de [204, §2] es fijo. En [203, (1)] el parámetro logarítmico es comparable con $\log(2/\lambda)$ y con exponente fijo absorbe el ancho $C\log^{2/3}(2/\lambda)$ de la ventana grande. Se usa la inversión de las dos ventanas permitida en [204]. La disjunción en el abierto basta por el recorte en las dos puntas de esa prueba. Resulta (2) con $m=3$ en el exponente de [204]. No se pagó un número de celdas dependiente de $D$ en la franja larga.
+
+## 3. Reemplazo de los exteriores en los relojes
+
+Tomamos la menor columna de cada ventana y conectamos ambas por el óptimo de posiciones mínimas, cuando hay acceso. Hacemos lo mismo con los dos máximos y la trayectoria de posiciones máximas. En el suceso de (1) hay acceso para ambos salvo error que tiende a cero, por [209, (2)] para las ventanas compactas a $\lambda$ fija. Las dos elecciones son deterministas como funciones de los relojes, una por pareja. En caso de varias listas que produzcan las mismas posiciones extremas usamos un orden boreliano de las listas. Como en [227, §2], quitar marcas no cobradas por el elegido no le quita la condición de elegido.
+
+Por orden de los extremos, el camino inferior queda débilmente a la izquierda de cualquier óptimo entre las ventanas, y el superior débilmente a la derecha. En efecto una inversión de posiciones permitiría intercambiar en los dos encuentros que la rodean y violaría la extremalidad. Se permite que uno de los encuentros esté en la punta común. El mínimo y el máximo de dos óptimos entre las mismas puntas se realizan por intercambio entre contactos. En (1) las tres trayectorias originales tienen orden estricto fijo por los pasos unitarios y la ausencia de marcas simultáneas. Si conservamos la intermedia, esa trayectoria y las dos elecciones exteriores son todavía estrictamente disjuntas. En particular, en cada uno de los tres pares al menos un miembro es una de las dos elecciones a extremos deterministas. Dos caminos disjuntos en posiciones no pueden cobrar una marca común.
+
+## 4. Paso al límite a razón fija
+
+Fijemos $\lambda$ y consideremos cualquier sucesión de tamaños admisibles. Por traslación podemos suponer $|i_0|\le1$. Extraemos $b\to b_*\in[1/2,1]$. Trabajamos con la indicadora de (1) incluyendo el acceso de §3 y en el valor uno seleccionamos los tres caminos de §3. La selección de testigos se hace sobre conjuntos finitos medibles a tamaños fijos, y en el valor cero se pueden poner tres curvas constantes. Parametrizamos linealmente el tiempo por $[0,1]$, restamos el avance nominal y dividimos las posiciones por $W$, interpolando en una malla determinista de paso $\le1/K$.
+
+Las tres curvas son ajustadas conjuntamente con el paisaje de [209]. Para verlo, se toman las coordenadas exactas de cada punta y se aplica [209, §3] con déficit cero en un compacto fijo según $\lambda$. Con fallo que tiende a cero, cada una de las tres curvas y la versión escalonada correspondiente están a distancia uniforme tendiente a cero de una curva del paisaje con déficit tendiente a cero. Por [183, (4), (6)] dichas curvas tienen en ese compacto radios y módulos uniformemente controlados en probabilidad. Se obtiene ajuste asintótico en continuas. En todo límite conjunto de una subsucesión, cuando la indicadora es uno, los límites son geodésicas de duración $b_*$ entre las ventanas de §2. En efecto se puede realizar la convergencia en los espacios de curvas y de núcleos continuos de manera casi segura y pasar las sumas de cada partición racional usando las aproximaciones, extrayendo de nuevo para fallos sumables si es necesario. Para cada partición sus incrementos de tiempo son positivos y la convergencia del paisaje es en compactos. La continuidad da la condición de geodésica. En este paso no se exige unicidad entre puntas elegidas por los relojes.
+
+Para un par, en esa rama del límite la coincidencia en algún intervalo interior de longitud positiva tiene probabilidad cero. Fijemos un intervalo racional compacto no trivial en el tiempo parametrizado. Por §3 un miembro del par proviene de una elección con puntas deterministas. Aplicamos [213, §5] a esa elección, con entrada en un solo sitio y $K'=bK$, $W'=b^{2/3}W$, $S'=b^{1/3}S$. Con probabilidad tan próxima a uno como se quiera podemos exigir para el tramo las restricciones de radio de esa nota y un piso $-C S'$ para el premio centrado del otro miembro. En efecto para el radio usamos el ajuste recién probado, y para el piso se aplica [209, (2)] entre las puntas del tramo, aleatorias pero en un compacto a duración acotada por abajo, con [183, (2)] y la optimalidad entre las propias puntas. El centrado en el tramo es el que usa el avance real.
+
+Con esas restricciones, la probabilidad de que la distancia en el tramo sea $\le\eta W'$ sin cobros comunes tiende a cero en límite superior al hacer $\eta\downarrow0$ después del límite en los tamaños, por [213, §5]. No se requiere que el segundo miembro sea determinista. Una coincidencia de las curvas límite en el intervalo implica distancia reescalada tendiente a cero en una representación de la convergencia conjunta, pues el error de la interpolación respecto de las versiones escalonadas también tiende a cero en probabilidad. Equivalentemente se usa el abierto de distancia estrictamente menor que $\eta/2$ en las curvas interpoladas reescaladas por $W'$ y se paga aparte el error de interpolación. Después se retiran las restricciones de radio y piso. Agotando los intervalos racionales y los tres pares queda excluido todo intervalo común.
+
+Por [Dauvergne, lema 3.3(2)](https://arxiv.org/pdf/2302.07802#page=25) y [lema 5.1](https://arxiv.org/pdf/2302.07802#page=46), ya comprobados en [215, §2], cualquier encuentro interior de dos geodésicas del paisaje implica un intervalo común de longitud positiva, simultáneamente para todas las geodésicas. Se concluye que los tres límites son disjuntos en el abierto. Por (2), la probabilidad límite superior de (1) se acota por el lado derecho de (2). Elegimos $9\zeta/2<\epsilon/2$ y luego $\lambda$ pequeño para que esa cota sea menor que $\lambda^{3-\epsilon}/2$. La extracción en toda sucesión prueba (1), con uniformidad en $b$ y las traslaciones.
+
+## 5. Comparación y dependencias
+
+Consultamos los caps. 189 y 190 §§1–2 del tomo IX, `../avances/objetivo_2/manuscrito_unidades.md`, `cbb0d2d5999dbbb7`, dictámenes favorables en `../avances/objetivo_2/unidades/revision.md`, `e23b126057749b63`, §§1–2 y 10, consulta del 14 de diciembre. Allí 189 suministra una cota para las dos ventanas desiguales. Aquí se prueba (2) directamente desde [204] al acortar el tramo. No se usa 189 como prueba de [204] ni de su extensión. En 190 §2 se comparan elegidos para tres entradas con destinos posiblemente aleatorios. La sustitución de §3 permite aplicar la variante de un destino de [213] a **cada par**, obteniendo (1) para todo el conjunto de óptimos. La prueba usa sólo una razón fija en el paso de los relojes al paisaje y no afirma por sí sola uniformidad cuando $\lambda$ varía con el tamaño.

@@ -1,0 +1,217 @@
+\section{Height and oscillations from a seed}\label{sec:seeds}
+
+In passing from the affine problem to the kernel we lose the choice
+of starting site. We bracket a prescribed site using two prices,
+then make the comparison at the other end using the adjoint
+\eqref{eq:adjoint}.
+
+\subsection{A window at each end}\label{sub:seedestimates}
+
+Fix an interior price $q$, $c=c(q)$ and the scales $h,B,L$ from
+\eqref{eq:units}. For $M=H$ or $K$ put
+\[
+ Z_M(x,y)=M_T^+(x,y)+q(y-x),\qquad M_T^+(x,y)=\max(0,M_{0,T}(x,y)).
+\]
+The floor is applied only to the observable and before adding the
+linear term. All optimizations retain $-\infty$ on failure of access.
+
+\begin{proposition}\label{prop:seed}
+For fixed $A_0<\infty$, large $T$, $|y-x-cT|\le A_0 L$,
+$1\le l\le L$ and fixed $p\ge1$,
+\begin{equation}\label{eq:seed}
+ \begin{aligned}
+ \|Z_M(x,y)-Tv(q)\|_p&\le C_p B,\\
+ \Big\|\max_{|i-x|\le l}|Z_M(i,y)-Z_M(x,y)|\Big\|_p
+ +\Big\|\max_{|j-y|\le l}|Z_M(x,j)-Z_M(x,y)|\Big\|_p
+ &\le C_p\sqrt l .
+ \end{aligned}
+\end{equation}
+The constants may depend on $A_0$.
+\end{proposition}
+
+Since $L=o(T)$, all speeds in the proposition lie in a compact
+subset of $(-1,1)$. For any polynomial number of such pairs,
+simultaneous access for both rules fails with probability at most
+$Ce^{-dT}$ by the Poisson reach bound. Raw $p$-norms of the rewards
+with floor are at most $C_p(1+T)$ by \eqref{eq:cone}.
+
+\subsection{Two readings of a word in the same clocks}\label{sub:words}
+
+In the original chronological order we have
+\begin{equation}\label{eq:word}
+ K(i,y)\le\max_{|j-y|\le1} H(i,j),\qquad
+ H(i,y)\le\max_{|k-i|\le1} K(k,y).
+\end{equation}
+In a nonempty list for $K$ the first ringing site is $i$ and the last
+is within one of $y$. The same word works for $H$ up to this last
+site, paying one at the start in place of a possible payment at the
+end, with the same consecutive coincidences in between. Conversely
+start at the first ringing site of the word for $H$ and collect one
+at the end in $K$. Empty lists are common to both.
+
+For $b_0\le b\le s_0'/h$ with fixed small $s_0'>0$, take
+$r_\pm=q\pm bh$, $u_b=U(q,bh)$. By \eqref{eq:secants},
+\[
+ \begin{aligned}
+ |c(r_\pm)-c|&\ge d u_b,\qquad U(q,h)\le C b^{-\alpha}u_b,\\
+ U(r_\pm,h)&\le C b^{-\alpha} U(r_\pm,bh)
+                      \le C'b^{-\alpha}u_b .
+ \end{aligned}
+\]
+The interval about $r_\pm$ of radius $bh$ fits inside the one about
+$q$ of radius $2bh$. Use Proposition~\ref{prop:height} at $r_\pm$
+with step $h$ and speed $c(r_\pm)$. At any fixed moment order the
+cost of origin deviations is at most
+\[
+ C_p(L+T U(r_\pm,h))\le C'_p b^{-\alpha}T u_b
+\]
+by \eqref{eq:preunits}, \eqref{eq:spatial} and \eqref{eq:units}.
+The deterministic separation of the center from $x$ is at least
+$d T u_b-A_0L$. Thus for $b_0$ large, except with probability
+$C_m b^{-m}$ for every fixed $m$, all optimal origins for
+$W_T(r_+;y)$ are to the left of $x$ and all for $W_T(r_-;y)$ to
+the right. Use Markov at an order larger than $m/\alpha$.
+
+On success, $y$ is accessible from $x$, since at least one of these
+paths passes through $x$ and one can wait there. By \eqref{eq:monge},
+for every $j<y$ accessible from $x$,
+\begin{equation}\label{eq:onesidedseed}
+ H_T(x,j)-H_T(x,y)+q(j-y)
+ \le W_T(r_+;j)-W_T(r_+;y)+bh|j-y|.
+\end{equation}
+Indeed, switch with a maximizing path to $y$ from the line at $r_+$.
+For $j>y$ the same bound holds with $r_-$. This one-sided inequality
+is simultaneous in the accessible destinations.
+
+\subsection{Increments}\label{sub:seedincrements}
+
+For two fixed destinations at distance $l\le L$ use
+\eqref{eq:onesidedseed} with each as reference, increasing $A_0$ by
+one. By \eqref{eq:spatial} and $bh l\le b\sqrt l$, the absolute
+increment of $Z_H$ has tail at most $C_m b^{-m}$ at level $2b\sqrt l$
+throughout the range of $b$. Integrate up to $s_0'/h$. The
+contribution of the excess to the $p$-norm is at most
+$C_{p,m}T B^{-m/(2p)}$ by Cauchy--Schwarz with raw moments.
+It is bounded for $m>8p$ by \eqref{eq:quarter}.
+
+On reversing time, by \eqref{eq:adjoint} the same estimate holds
+at the starting end for $K$, with reflected price and the same
+units by evenness of $v$. For maxima, bisect the intervals from the
+reference point. At level $j$ until unit length the maximum of
+$O(2^j)$ increments of length at most $C2^{-j}l$ costs
+$C_m 2^{j/m-j/2}\sqrt l$ in norm $m>\max(p,2)$. By \eqref{eq:word}
+with floors we can bound $(K_T^+-H_T^+)^+$ by neighboring terminal
+increments of $H_T^+$, and the opposite part by neighboring initial
+increments of $K_T^+$. The linear corrections of the neighboring pairs cost at most
+$|q|$. Both bounds concern the same clocks. Thus
+\begin{equation}\label{eq:adjointerror}
+ \|H_T^+(x,y)-K_T^+(x,y)\|_p\le C_p .
+\end{equation}
+A maximum of these errors at $O(l)$ sites costs at most $C_p\sqrt l$
+by an auxiliary order at least two. This proves the second line of
+\eqref{eq:seed}. On $O(L^2)$ pairs in the window the maximum of the
+errors divided by $B$ tends to zero in every fixed norm by taking an
+order larger than four and than the one requested.
+
+\subsection{Reward at a fixed starting site}\label{sub:seedvalue}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:seed}]
+Take an optimal origin $I$ of $W_T(q;y)$. We have
+$\|I-x\|_p\le C_p L$ and $\|W_T(q;y)-Tv(q)\|_p\le C_p B$.
+On access $Z_H(x,y)\le W_T(q;y)$. For the opposite direction choose
+$J$ within one of $I$ with $K_T(J,y)\ge H_T(I,y)$ by
+\eqref{eq:word}.
+
+Use \eqref{eq:onesidedseed} in reversed clocks from $y$ with
+reference destination $x$ and price $-q$. The comparison holds
+simultaneously in the accessible destinations. Except with
+probability $C_m b^{-m}$ it holds, $|J-x|\le2bL$, there is access
+for $(x,y)$ in both rules and the oscillation of each comparing
+line in that radius is at most $C b^{3/2} B$ by \eqref{eq:spatial}
+and Markov. Thus
+\[
+ \begin{aligned}
+ W_T(q;y)-Z_H(x,y)
+ &\le K_T(J,y)-K_T(x,y)-q(J-x)\\
+ &\qquad +|q|+|K_T(x,y)-H_T(x,y)|\\
+ &\le C b^{3/2} B+2b^2 B+|q|+|Z_K(x,y)-Z_H(x,y)|.
+ \end{aligned}
+\]
+Integrate the excess over the last term as before, taking $m>8p$
+so the tail at quadratic levels also suffices. Use
+\eqref{eq:adjointerror} at the fixed pair for the last term with
+no conditioning on $I$ or $J$. This proves \eqref{eq:seed} for $H$
+and, by \eqref{eq:adjointerror}, also for $K$.
+\end{proof}
+
+\subsection{An upper bound outside the window}\label{sub:farcell}
+
+Let $m_T$ be a nearest integer to $cT$. Consider the cells
+$[a,a+1]$ and $[b,b+1]$ of arbitrary integer indices in coordinates
+$i/L$ and $(j-m_T)/L$, respectively. For the kernel without a floor
+of either rule, with supremum over the sites in these cells,
+\begin{equation}\label{eq:farcell}
+ \left\|\left(
+ \sup_{i,j}\frac{M_T(i,j)+q(j-i)-Tv(q)}{B}+|b-a|
+ \right)^+\right\|_p\le C_p .
+\end{equation}
+Choose $r=q\pm h$ with the sign of $b-a$, either at zero. The
+displacement gives $-h|b-a| L+O(B)$ and
+$T[v(r)-v(q)-(r-q)c]$ costs $O(B)$ by \eqref{eq:secants}.
+For $H$ bound each offer at $r$ by the value from the line at the
+same destination. Centered at $Tv(r)$ this has norm at most $C_p B$
+by \eqref{eq:height} and $U(r,h)\le C U(q,h)$. The maximum in the
+terminal cell costs the same order by \eqref{eq:spatial}. Both cells
+can be enlarged by two sites. This gives the result for $K$ by
+\eqref{eq:word}, paying at most an additional $|q|$ for changing site.
+
+\subsection{Two offers and the bias}\label{sub:seedbias}
+
+\begin{proposition}\label{prop:seedbias}
+Under the hypotheses of Proposition~\ref{prop:seed}, for either rule,
+\begin{equation}\label{eq:seedbias}
+ d B\le Tv(q)-\bE Z_M(x,y)\le C B .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:seed} and \eqref{eq:adjointerror} it suffices to prove
+the lower bound for $H$. Write $x=0$, $y=m$ by translation.
+Set $f(l)=\bE Z_H(0,l)$. For $|l-m|\le L$ we have
+$|f(l)-Tv(q)|\le C B$ by \eqref{eq:seed} with margin $A_0+1$.
+In the interior,
+\[
+ 2f(l)\ge f(l-1)+f(l+1)-\eps_T,\qquad \eps_T=C e^{-dT}.
+\]
+Indeed use \eqref{eq:monge} with starts $0,1$ and ends $l,l+1$ and
+translate to identify the three means. On access the inequality is
+exact since the linear corrections cancel. Pay for failure by
+Cauchy--Schwarz with the raw bounds. Thus $f(l)-\eps_T(l-m)^2/2$ is
+discretely concave and the absolute values of its differences on the
+central half are bounded by $CB/L=C/B$ using secants to the ends.
+Restoring the quadratic,
+\begin{equation}\label{eq:meanseed}
+ |f(m+s)-f(m)|\le C |s|/B\qquad (|s|\le L/4).
+\end{equation}
+
+Take the equilibrium $e$ of price $q$ initially anchored at zero,
+$n=\fl{\delta L}$ with $0<\delta<1/4$ fixed and $S_n=e_n(0)+qn$.
+The value $e_m(T)+qm$ has mean $Tv(q)$ and on access from $0,n$
+dominates
+\[
+ \max\{Z_H(0,m),Z_H(n,m)+S_n\}.
+\]
+Removing the access condition costs at most $Ce^{-dT}$ in expectation
+by Cauchy--Schwarz. Second norms are $O(T)$ by \eqref{eq:cone} and
+\eqref{eq:spatial}, also for equilibrium by \eqref{eq:scaleheight}
+and a change of anchor. Given the input, the expectation of the
+maximum dominates the maximum of the conditional means, which use
+$f$ by independence. By \eqref{eq:rootlower} and \eqref{eq:meanseed},
+\[
+ \begin{aligned}
+ Tv(q)-f(m)&\ge\bE(S_n+f(m-n)-f(m))^+-Ce^{-dT}\\
+ &\ge d_0\sqrt n-C n/B-Ce^{-dT}\ge d_1 B .
+ \end{aligned}
+\]
+First choose $\delta$ small and then $T$ large.
+\end{proof}

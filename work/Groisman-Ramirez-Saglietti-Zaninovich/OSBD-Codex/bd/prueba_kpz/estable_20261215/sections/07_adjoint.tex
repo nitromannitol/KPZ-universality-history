@@ -1,0 +1,398 @@
+\section{The first meeting of two families}\label{sec:adjoint}
+
+We now need a gain when two groups of starts move apart, a question
+also considered for planar first-passage percolation in
+\cite[Sections 10--12]{Planar}. For the deposition rule, reading a
+slab backwards will allow us to use a spare clock exactly where a
+path waits at the first meeting. The location of that meeting can
+depend on the entire slab. We first pay a logarithmic loss in the
+age and later control the same operation uniformly.
+
+\subsection{The adjoint and the two offers}\label{sub:adjoint}
+
+At a mark of $j$ apply $U_j^*$, also denoted by $U_j^\dagger$.
+The value at $j$ increases by one and the old value of $j$ is
+offered to both neighbors by maximum. A path can use a mark only
+from the ringing site, to stay for one or jump to either neighbor
+for zero. Denote its kernel on an interval by $K_{s,t}(x,y)$,
+abbreviating $K_{0,T}=K_T$, with $-\infty$ on failure of access.
+For the clocks on the interval in the opposite order,
+\begin{equation}\label{eq:adjoint}
+ K_T(x,y)=H^{\rm rev}_{0,T}(y,x).
+\end{equation}
+Reverse the movements and rewards in the list, reversing also the
+sides of any cut (Figure~\ref{fig:adjoint}). The bound \eqref{eq:cone} applies with start and
+end interchanged, including the corresponding extra factor three
+for fixed endpoint. The order property \eqref{eq:monge} holds
+since only one site can emit a jump at a given mark, so a reversal
+of order requires a meeting. In finite time from finitely many
+starts there are almost surely only finitely many usable marks.
+Equation~\eqref{eq:adjoint} transposes the endpoints. It implies no
+symmetry in law of the two kernels with endpoints held in place.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/adjoint}
+\caption{One path read in opposite time orders. Filled dots are marks.
+In deposition a horizontal arrow ends at the mark, while in the
+adjoint it begins there. The path earns three in either reading.
+The two marks at site zero on the left belong to a single clock,
+even though the path visits site one in between.}\label{fig:adjoint}
+\end{figure}
+
+Take $T\ge2$, nonempty finite $A,B\subset\Z$ with $\max A<\min B$,
+and rewards $\alpha_x$ in $A$ and $\beta_x$ in $B$, integral up to
+an additive constant in each family. Use common terminal data
+\[
+ f_y=qy-\psi_0(y)-b,\qquad
+ |\psi_0(y)-\psi_0(w)|\le\lambda|y-w|,\qquad 0\le\lambda\le1/4 .
+\]
+Here $q$ ranges over an interior compact, $b$ is real and the data
+are deterministic. In the same clocks set
+\begin{equation}\label{eq:twooffers}
+ \begin{aligned}
+ P_i(u)&=\max_{x\in A}\{\alpha_x+K_{0,u}(x,i)\},&
+ Q_i(u)&=\max_{x\in B}\{\beta_x+K_{0,u}(x,i)\},\\
+ F&=\max_y(P_y(T)+f_y),&
+ G&=\max_y(Q_y(T)+f_y),\\
+ \Delta&=F-G,& U_z&=\max(F,G+z).
+ \end{aligned}
+\end{equation}
+Let $U_z^*$ be the same maximum after replacing each $x\in A$ by
+$x-1$ and its reward by $\alpha_x+q$, leaving $B$ and $f$ fixed.
+Only the mean of $U_z^*$ will matter. Let $\cC$ be the event that
+$F,G$ have a common optimizing terminal site. A meeting of two
+optimizers of the separate problems at any cut implies $\cC$,
+since both suffixes are optimal with the same terminal data and one
+may continue with a common suffix.
+
+\subsection{One spare clock}\label{sub:spare}
+
+Fix $z$ outside the residue class $\alpha_x-\beta_y+\Z$ for
+$x\in A$, $y\in B$. At each cut call a viable site left if
+$P_i>Q_i+z$ and right otherwise. Both comparisons are strict,
+and all left sites precede all right sites by \eqref{eq:monge}.
+
+If any left site exists just before a mark, let $k$ be the last one.
+In a second configuration send a mark of index $j$ to index
+\begin{equation}\label{eq:moveclock}
+ j-\ind_{\{j\le k\}} .
+\end{equation}
+Give the free index $k$ to an independent rate-one auxiliary clock.
+A single such clock is used throughout, changing its target as
+prescribed. If no left site exists, keep all old indices and discard
+the auxiliary marks. If there are left sites but no right ones,
+\emph{continue to use} \eqref{eq:moveclock}. The last left site
+is well defined even in this case by the cone bound.
+
+For each $z$ the new field has the ordinary law. The assignment is
+predictable for the filtration of the original clocks and the
+auxiliary one. At every instant each target has exactly one rate-one
+source among two original clocks and the auxiliary clock. No source
+is repeated across targets. For any finite set $J$ of new indices,
+with $0<\theta_i\le1$ and new counts $N_i$, compensation in the
+sources makes
+\[
+ \exp\left((t-s)\sum_{i\in J}(1-\theta_i)\right)
+       \prod_{i\in J}\theta_i^{N_i(s,t]}
+\]
+a martingale in $t\ge s$ over a bounded horizon. Indeed the drift
+of the product is its previous value times
+$\sum_{i\in J}(\theta_i-1)$, with no simultaneous marks. Thus the
+conditional generating function at $s$ is that of independent
+Poisson increments.
+
+An optimizer winning the combined maximum $U_z$ from $A$ uses only
+left sites through the finish, on both sides of every mark.
+Otherwise the rival could win by taking the same suffix. Each used
+mark rings at the site of departure, so the translated path one step
+to the left is feasible in the new clocks with the same physical
+rewards. Winning paths from $B$ are retained in place. Extra marks
+may be ignored. The terminal change on the first path is compensated
+up to $\psi_0(y)-\psi_0(y-1)$. Denoting the new configuration by a
+prime, this coupling gives
+\begin{equation}\label{eq:transfer}
+ (U_z^*)'\ge U_z-\lambda.
+\end{equation}
+One may likewise transfer a fragment whose sites \emph{before}
+the marks it uses all belong to the corresponding class. We will use
+this for the prefix of a losing path.
+
+\subsection{The losing path reaches the gap}\label{sub:firstmeet}
+
+Consider the event
+\begin{equation}\label{eq:meeting}
+ \cC,\qquad 1/8<g_0=\Delta-z<1/4.
+\end{equation}
+On $\cC$, $\Delta\in\alpha_x-\beta_y+\Z$ since the terminal price
+cancels at the common site. At each time take the set of sites
+occupied by optimizers of $F$ alone and the corresponding set for
+$G$ alone. Let $u$ be the first time these sets intersect, counting
+a mark at the time it is applied. This time exists by finiteness
+of the cones and is positive since the starts are disjoint.
+Before $u$ every optimizing position of $A$ is strictly left of
+every optimizing position of $B$, or two such paths would have
+met earlier.
+
+At any site $i$ of an optimizer of $A$, offering the same suffix
+to $B$ gives $P_i-Q_i\ge\Delta$, so the site is left. At a site of
+an optimizer of $B$ we have $P_i-Q_i\le\Delta$. Before the first
+meeting equality is impossible since it would permit an optimizer
+of $A$ to pass there too. When finite the difference belongs to
+the same residue class as $\Delta$, hence on this path of $B$
+before $u$ one has $P_i-Q_i\le\Delta-1<z$. This also holds for
+$P_i=-\infty$. Here we use the integrality assumption on the group
+rewards.
+
+The meeting occurs at a mark of a donor $j$. Of two paths meeting
+there, one jumps and the other waits at its landing site $d$. The
+previous order determines the direction of the jump from the
+donor's class, so $d$ is unique at that time. Just before the mark
+the sites are $k,k+1$, with $k$ the last left site. Put
+$a=P_k(u-)$ and $b_1=Q_{k+1}(u-)$. At $d$ after the mark the two
+paths have prefix values $a,b_1$ before the relative price. Both
+the jump and the wait give zero. In particular $a-b_1=\Delta$ and
+$d$ is now left.
+
+\begin{itemize}
+\item If $j=k+1$, the path of $B$ jumps to $d=k$ where the path of
+$A$ waits. The mark stays at $k+1$ and sends the value of $B$ to
+$k$ in the new environment. In the original environment $k+1$
+stays right since both offers increase by one there. The offer sent
+to the other neighbor has right priority. The last left site
+remains $k=d$.
+\item If $j=k$, the path of $A$ jumps to $d=k+1$ where that of $B$
+waits. The mark moves to $k-1$. In the new environment the path
+of $B$ was already at $k+1$, retained up to this cut by the strict
+inequalities above. In the original environment $k+1$ becomes the
+last left site. The last right site might have disappeared.
+\end{itemize}
+For clarity the two readings of the meeting are summarized below.
+The old paths meet at $d$. In the new configuration we record the
+positions reached by their respective transferred prefixes.
+\[
+\begin{array}{cccccc}
+\toprule
+\text{old donor}&\text{old landing }d&\text{new donor}
+    & A\text{ after}&B\text{ after}&\text{new free index}\\
+\midrule
+k+1& k   & k+1 & k-1 & k   & k\\
+k  & k+1 & k-1 & k   & k+1 & k+1\\
+\bottomrule
+\end{array}
+\]
+In both cases immediately after this mark the new gap is at $d$,
+reached by the transferred path of $B$ with value $b_1+z=a-g_0$.
+The gap is a free clock index and may contain a value reached by a
+path.
+
+Suppose the \emph{old} clocks at $d-1,d,d+1$ are silent in
+$(u,u+\tau)$, $0<\tau\le\min(1,T-u)$. Then $d$ stays left, and
+no left offer can reach further right, so the auxiliary clock
+continues to act at $d$. The optimizing continuation of $A$ from
+$d$ waits throughout this interval. With at least $m$ auxiliary
+marks in the interval, the transferred path of $B$ can collect
+$m-1$ stays at $d$, then jump to $d-1$. From there it follows the
+continuation of $A$ translated one step to the left. It ends at
+$y-1$ in place of the terminal site $y$ of $A$, retaining the
+initial offer of $B$. Its improvement over $U_z=F$ is
+\begin{equation}\label{eq:meetgain}
+ m-1-g_0-q+\psi_0(y)-\psi_0(y-1)\ge1/2
+\end{equation}
+for $m=2+\cl{\sup|q|}$, the supremum over the compact.
+For $q\le0$ two marks suffice. Given the old clocks, the probability
+of at least this many marks is $\ge e^{-1}\tau^m/m!$.
+
+\subsection{Making a silent interval at a non-stopping time}
+\label{sub:silence}
+
+\begin{lemma}\label{lem:silence}
+Suppose for a bounded interval $I$,
+\begin{equation}\label{eq:meethyp}
+ \int_I\bP\{\cC,\ 1/8<\Delta-z<1/4\}\dd z\ge\zeta>0 .
+\end{equation}
+Suppose mass at least $\zeta/2$ in this integral is retained with
+$u\le T-\rho$ and $N_\rho^+\le l$, for $0<\rho\le1$ and integer
+$l\ge1$. Here $N_\rho^+$ counts distinct marks in $(u,u+\rho)$
+belonging to increasing chains starting in the triple
+$d-1,d,d+1$ with successive columns equal or adjacent.
+Then, with $\tau=\rho/(l+1)$,
+\begin{equation}\label{eq:gain}
+ \int_I(\bE U_z^*-\bE U_z+\lambda)\dd z
+ \ge\frac{\zeta}{4\mathrm e^2 m!}\tau^m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:meeting} there is one distinguished mark $(j,u)$ and
+one $d\in\{j-1,j+1\}$. Sum the indicators of the retained condition
+over marks and both options for $d$, then apply \eqref{eq:mecke}.
+This fixes $j,u,d$ with the distinguished mark imposed. Leave that
+mark in place. In $(u,u+\rho)$ move just the marks counted in
+$N_\rho^+$, each from $s$ to
+\[
+ u+\tau+(1-\tau/\rho)(s-u).
+\]
+Every later mark of the same or an adjacent index to a moving one
+also moves if it is in this interval. Thus order is preserved in
+identical and neighboring columns. Two adjoints whose indices are
+at distance at least two commute. Even at distance two they only
+send maxima to a common neighbor without reading it. Consequently
+the operator on the whole slab from the post-mark side of $u$ to
+$T$ is unchanged for every input there.
+
+This preserves the \emph{first} intersection of optimizers without
+requiring fixed tie breaking of their suffixes. For every cut up to
+the post-mark side of $u$ the prefix values are unchanged, and so
+is the optimal continuation from every site by applying the operator
+identity to seeds. The optimizing positions of each group at that cut
+are exactly the ones at which these two values sum to the final
+optimum. Thus all these sets, the distinguished mark, $d$, $\Delta$
+and \eqref{eq:meeting} are preserved. In particular a common suffix
+is still available.
+
+The moved family is recognizable in the image by the same chains,
+as all orders needed to recognize them were preserved. The density
+cost on $N_\rho^+\le l$ is at most
+\[
+ (1-\tau/\rho)^{-l}=(1+1/l)^l\le\mathrm e .
+\]
+Indeed, condition on the counts by column in a finite box and use
+the inverse Jacobian on each choice of moved family. Its recovery
+in the image gives injectivity across choices. In particular, no
+conditional law at the random meeting time is identified with a
+fresh Poisson process. The event
+$N_\rho^+\le l$ is decided within radius $l+2$ of $d$, as any chain
+exiting would already contain more than $l$ marks. We can condition
+on everything else. For the operator identity on the line exhaust
+finite boxes and use the cone bound.
+
+The image has the required silence. On reintegrating and reversing
+\eqref{eq:mecke}, at most one distinguished mark and landing site
+are counted per realization and price. This leaves mass at least
+$\zeta/(2\mathrm e)$ in \eqref{eq:meeting} with the silence.
+Apply \eqref{eq:meetgain} there on auxiliary success and
+\eqref{eq:transfer} everywhere else. Averaging gives
+\eqref{eq:gain}. For each $z$ the comparison concerns means in
+ordinary laws, so no common coupling over prices is needed.
+\end{proof}
+
+\subsection{After deleting the mark}\label{sub:deleted}
+
+In the compensation formula above $j,u,d$ are fixed. Here $j$ is
+the donor and $d$ the site of the waiting path. In the environment
+\emph{without} the mark let $P_x=P_x(u-)$, $Q_x=Q_x(u-)$ and
+\[
+ h_x=\max_y\{K_{u,T}(x,y)+f_y\},\qquad
+ F^0=\max_x(P_x+h_x),\qquad G^0=\max_x(Q_x+h_x).
+\]
+By \eqref{eq:adjoint}, $h$ is a profile of the original deposition
+rule from $f$ of age $T-u$. In those same reversed clocks $P,Q$
+are offers from this cut to the two groups of destinations.
+
+On the distinguished-mark event in the environment \emph{with}
+the point, set $k=\min(d,j)$. Then
+\begin{equation}\label{eq:zerodebt}
+ \begin{aligned}
+ &P_k,Q_{k+1}>-\infty,\qquad P_k+Q_{k+1}>P_{k+1}+Q_k,\\
+ &\max(F^0-P_k,G^0-Q_{k+1})-h_d=0 .
+ \end{aligned}
+\end{equation}
+The first line adds the two strict priorities just before the
+mark. For the second, the optimizers meeting at $d$ give
+$F=P_k+h_d$ and $G=Q_{k+1}+h_d$. Since one can omit a mark,
+$F^0\le F$ and $G^0\le G$, with equality for the group waiting at
+$d$. The deficit is exactly zero since both jump and wait earn
+zero at the meeting.
+
+With the point imposed the length in $z$ of \eqref{eq:meeting} is
+at most $1/8$. After deletion the conditions in \eqref{eq:zerodebt}
+are independent of $z$. The family whose path jumped need not
+retain its value after deletion. The waiting path ensures equality in
+one of the two bounds, which suffices for the maximum in
+\eqref{eq:zerodebt}. This will be used for a uniform bound on
+the cost of making the silent interval. For fixed site and time and
+$0<\rho\le1$ we already have
+\begin{equation}\label{eq:followers}
+ \bP(N_\rho^+>l)\le Ce^{-c l}.
+\end{equation}
+Exiting radius $\fl{l/10}$ requires a chain of comparable length,
+covered by the word count in \eqref{eq:cone}. Inside the radius use
+a Poisson count of mean at most $l/5+3$.
+
+\subsection{A spatial lower bound at finite age}\label{sub:loglower}
+
+\begin{proposition}\label{prop:loglower}
+For the original rule from the line of interior price $r$, uniformly
+on compacts for large $T$ and every integer $n\ge1$,
+\begin{equation}\label{eq:loglower}
+ \bE|W_T(r;-n)-W_T(r;0)|
+ \ge c\max\{1,\ell(T)^{-1}\min(\sqrt n,T^{1/6})\}.
+\end{equation}
+If in Lemma~\ref{lem:silence} with $\lambda=0$ one can take $\tau$
+fixed given the price compact and $\zeta$, the same proof removes
+the factor $\ell(T)^{-1}$.
+\end{proposition}
+
+\begin{proof}
+Put $q=-r$, $A=\{-j\}$, $B=\{0\}$ with $j\ge1$,
+$\alpha_{-j}=-rj$, $\beta_0=0$ and $f_y=-ry$. Then by
+\eqref{eq:adjoint},
+\[
+ (F,G)\eqd (W_T(r;-j),W_T(r;0)).
+\]
+Replacing $-j$ by $-j-1$ adds exactly $q$ to the offer. Write
+\[
+ X_j=W_T(r;-j)-W_T(r;0),\quad
+ G_j(z)=\bE(X_j-z)^+,\quad M_j=\bE|X_j|
+\]
+and include $j=0$ with $X_0=0$. Here we measure the difference in
+the orientation from zero to the left. Spatial stationarity of
+the corrected field gives $\bE X_j=0$. By \eqref{eq:transfer} and
+continuity in $z$, $G_{j+1}(z)-G_j(z)\ge0$ everywhere, also for
+$j=0$ by Jensen. Thus $M_j=2G_j(0)$ is nondecreasing. The difference
+of means in \eqref{eq:gain} is exactly $G_{j+1}-G_j$.
+
+Take $n\le c_0 T^{1/3}$, $1\le j<n$. By \eqref{eq:ancestors} for
+the least ancestors at physical time $T/2$ and a union over $j$
+edges, there is a common ancestor with probability at least
+$1-CjT^{-1/3}\ge3/4$ for large $T$ and small $c_0$. Prepend a common
+optimizer from the affine data to that ancestor. By
+\eqref{eq:adjoint} we get a meeting of optimizers by time $T/2$ in
+the reverse reading and hence $\cC$.
+
+Adding $|X_j|\le4M_n$ retains probability at least $1/2$ by Markov's
+inequality, including $M_n=0$ directly. On this event the entire
+price interval in \eqref{eq:meeting} lies in
+$I=[-4M_n-1,4M_n+1]$. Thus \eqref{eq:meethyp} holds with
+$\zeta=1/16$, even requiring $u\le T/2$.
+
+Take $\rho=1$. By the cones from the two starts we can keep only
+distinguished marks in $[-C_0T,C_0T]$ at exponentially small cost,
+using the length $1/8$ in price. By \eqref{eq:mecke} and
+\eqref{eq:followers} at a fixed point the remaining mass with
+$N_\rho^+>l$ is at most $CT^2 e^{-cl}$. Here we integrate out the
+price length and discard all other conditions. Therefore
+$l=\cl{C_1\log(2+T)}$ suffices in \eqref{eq:gain} with
+$\tau=1/(l+1)$. These restrictions only verify the mass hypothesis.
+The compression need not preserve agreement at the middle cut.
+
+We may take $r\ge0$ and recover the other sign by reflection of the
+original model and translation. Thus $q\le0$ and $m=2$ in
+\eqref{eq:meetgain}. Summing \eqref{eq:gain} over $j=1,\ldots,n-1$,
+\[
+ c(n-1)\tau^2\le\int_I(G_n-G_0)(z)\dd z\le 2(4M_n+1)M_n
+\]
+by the Lipschitz property of the positive part.
+
+Finally $M_n\ge e^{-3}/2$ for all $n\ge1$. Require silence in
+columns $-1,1$ in the last unit. Given all clocks except that of
+zero in this unit, no other site then depends on this clock. Exactly
+two marks at zero raise its final height by one relative to exactly
+one mark since both neighbors stay fixed. Both counts have probability
+at least $e^{-1}/2$. Apply the triangle inequality and integrate
+over the silence. Thus the linear term in $M_n$ can be absorbed
+by the quadratic one, giving $M_n\ge c'\tau\sqrt n$ in the stated
+range. For larger $n$ use monotonicity and $\fl{c_0 T^{1/3}}$.
+This proves \eqref{eq:loglower} and its fixed-$\tau$ variant.
+\end{proof}

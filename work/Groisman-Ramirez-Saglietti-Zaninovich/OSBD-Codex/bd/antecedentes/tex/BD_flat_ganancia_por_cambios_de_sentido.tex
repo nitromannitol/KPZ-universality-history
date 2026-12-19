@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,xcolor,hyperref,fancyhdr}
+\usepackage[margin=2.35cm,top=2.16cm,bottom=2.05cm]{geometry}
+\definecolor{azul}{HTML}{164760}\hypersetup{colorlinks=true,urlcolor=azul,pdftitle={La ganancia por cambios de sentido en deposición balística plana}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small KPZ Universality}\rhead{\small Deposición balística con perfil plano}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{4.8pt}\setlength{\parindent}{0pt}
+\newcommand{\seccion}[1]{\par{\Large\bfseries\color{azul}#1}\par}
+\newcommand{\sub}[1]{\par\textbf{#1}\enspace}
+\newcommand{\Pp}{\mathbb P}\newcommand{\E}{\mathbb E}\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}\newcommand{\Var}{\operatorname{Var}}\newcommand{\ind}{\mathbf1}
+\begin{document}
+{\color{azul}\LARGE\bfseries La ganancia por cambios de sentido\\ en deposición balística plana\par}
+{\large Desigualdad estricta de velocidades y control de la diferencia\par}
+{\small Nota de investigación del proyecto \enspace·\enspace 25 de noviembre de 2026\par}
+\medskip
+Partimos de altura cero en todas las columnas de \(\Z\). Cada columna tiene un reloj de Poisson de tasa uno, independiente de los demás. En la regla lateral clásica, una marca en \(i\) sustituye \(h_i\) por \(\max\{h_i+1,h_{i-1},h_{i+1}\}\). En la regla de esquina, la actualización es \(1+\max\{h_i,h_{i-1},h_{i+1}\}\). Un camino cobra uno por una marca en su columna, y \(\kappa\) por saltar a una columna vecina en una marca de llegada, con \(\kappa=0\) para lateral y \(\kappa=1\) para esquina. Se pueden omitir marcas.
+
+En estos mismos relojes, sean \(B(T)\) la altura bilateral en cero y \(U_+(T),U_-(T)\) las que se obtienen conservando sólo saltos a derecha o sólo a izquierda. La ganancia al permitir cambios de sentido es
+\[
+ V(T)=\max\{U_+(T),U_-(T)\},\qquad D_T=B(T)-V(T).
+\]
+Cada altura unilateral permite partir de cualquier columna que pueda llegar al origen. Definimos también el modelo alternado: todos los saltos a la derecha y sólo los saltos a la izquierda desde \(2j+1\) hasta \(2j\).
+
+\sub{Teorema.} Para cada una de las dos reglas existen velocidades deterministas con
+\[
+ v_\to<v_{\rm alt}<v_{\rm BD},\qquad
+ D_T/T\longrightarrow\gamma=v_{\rm BD}-v_\to>0
+ \quad\text{casi seguramente y en todo }L^p,\ 1\le p<\infty.
+\]
+Con \(\delta=1/32\) y \(\rho=\delta^8/8!\), la demostración da al menos \(6\rho\) de aumento en cada reapertura. Esta cota sólo cuantifica la positividad. Para \(T\ge2\),
+\[
+ \left|\E D_T-\gamma T\right|\le C\sqrt{T\log(T+2)},\qquad
+ c\log T\le \Var D_T\le CT\quad(T\text{ grande}).                                                     \tag{1}
+\]
+Para alguna constante \(\alpha>0\), la probabilidad de que exista una geodésica bilateral que cambie de sentido menos de \(\alpha T\) veces es a lo sumo \(C e^{-cT}\).
+
+La desigualdad estricta de velocidades se prueba mediante una modificación en dos columnas. Se cuentan intervalos temporales en que un camino óptimo puede permanecer inmóvil y se reemplaza el ambiente local por ocho marcas con un orden prescrito. El conteo se hace después de optimizar el camino y admite el máximo sobre todos los orígenes de la condición flat. Para la cota inferior de varianza construimos otro par de configuraciones locales: las dos dan los mismos núcleos unilaterales y difieren en exactamente uno en todos los puntajes bilaterales.
+
+\newpage
+\seccion{1. Una arista inversa y ocho marcas}
+Permitimos siempre los saltos a derecha. Indexamos cada arista inversa \(x+1\to x\) por \(x\). Para pasar del unilateral al alternado se agregan los índices pares; para pasar del alternado al bilateral se agregan los impares. En cada paso la familia que se agrega, denotada por \(\mathcal M\), divide \(\Z\) en pares disjuntos \(\{x,x+1\}\), \(x\in\mathcal M\). Durante un intervalo diremos que la familia está cerrada si siguen vigentes las reglas anteriores a ese paso; abierta si también se permiten las aristas de \(\mathcal M\).
+
+Fijemos un par, trasladado a \(\{0,1\}\), y un intervalo temporal. Dejamos silenciosos los sitios \(-1,2\). En los sitios \(0,1\) prescribimos exactamente ocho marcas, en el orden
+\[
+                          0,\;1,1,1,\;0,0,0,\;1.                       \tag{2}
+\]
+Para un camino que usa una de estas marcas y termina el intervalo en \(z\), necesariamente \(z\in\{0,1\}\), y su posición inicial \(y\) pertenece a \(\{-1,0,1,2\}\). Los sitios exteriores silenciosos impiden entrar a través de ellos o salir después de visitar el par.
+
+La tabla da el par de máximos puntajes posibles para \(z=0,1\). En la última fila se muestra el caso en que ya está permitida la arista exterior \(2\to1\). Si está cerrada, la fila es \((-\infty,-\infty)\) en las cuatro columnas de la tabla. Su estado no cambia al abrir \(\mathcal M\).
+\begin{center}\small
+\begin{tabular}{c cc cc}
+\toprule
+ &\multicolumn{2}{c}{Adhesión lateral}&\multicolumn{2}{c}{Esquina}\\
+ Entrada \(y\)&Cerrada&Abierta&Cerrada&Abierta\\
+\midrule
+\(-1\)&\((3,3)\)&\((4,4)\)&\((4,5)\)&\((7,8)\)\\
+\(0\) &\((4,4)\)&\((5,5)\)&\((4,5)\)&\((7,8)\)\\
+\(1\) &\((-\infty,4)\)&\((5,5)\)&\((-\infty,4)\)&\((7,8)\)\\
+\(2\) &\((-\infty,3)\)&\((4,4)\)&\((-\infty,4)\)&\((6,7)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Para reproducir cada fila, iniciamos el vector de cuatro alturas en cero sólo en \(y\) y en \(-\infty\) en los otros tres sitios. En cada marca de la palabra aplicamos la actualización de la primera página con los vecinos permitidos. Por ejemplo, desde \(0\) en lateral, seguir en \(0\) cobra cuatro; hacer \(0\to1\to0\) permite cobrar la primera marca de \(0\), dos de las tres de \(1\) y dos de las tres siguientes de \(0\). La última marca de \(1\) permite elegir el terminal.
+
+En particular, para todos los extremos factibles con la familia cerrada, abrirla aumenta el puntaje al menos en uno. Además, un camino que durante el intervalo permanecía en cualquiera de los dos sitios puede cobrar cuatro marcas sin moverse, aun con la familia cerrada. Esta última propiedad es la que permite localizar los caminos óptimos después de la modificación.
+
+\newpage
+\seccion{2. Cuántos intervalos están disponibles}
+Es suficiente trabajar primero en tiempos \(T=N\delta\), \(N\) entero. Dividimos \([0,T]\) en \(N\) intervalos de largo \(\delta=1/32\). Llamamos disponible para un camino a un intervalo en que permanece en una columna \(z\) y no hay marcas en el par del emparejamiento que contiene a \(z\), ni en los dos sitios exteriores contiguos. La estimación siguiente es uniforme sobre todos los caminos que terminan en cero. Los caminos pueden empezar en cualquier sitio y usar las dos orientaciones.
+
+Para un camino \(X\) registramos las marcas que ocurren a distancia a lo sumo dos de \(X(t-)\), sean visitadas o no. Todo salto se registra. Un intervalo sin marcas registradas es disponible, pues el camino queda quieto y los cuatro sitios relevantes están a distancia a lo sumo dos. Si dos marcas registradas son consecutivas, sus sitios distan a lo sumo cuatro: si en la primera el camino salta, la nueva columna es la de esa marca; si permanece allí donde estaba, ambas marcas quedan a distancia dos de la misma columna. Entre ambas no puede haber un salto sin registrar. El sitio de la última marca registrada dista a lo sumo dos de cero.
+
+Si algún camino registra \(n\) o más marcas, tomemos las últimas \(n\). Hay a lo sumo \(5\cdot9^{n-1}\) secuencias de sitios posibles, contando hacia atrás desde el punto final. Para cada secuencia, el número medio de tuplas de marcas distintas con tiempos ordenados en \([0,T]\) es \(T^n/n!\), también cuando se repiten sitios, por los momentos factoriales del proceso de Poisson. Por consiguiente, para el máximo \(W_T\) del número de marcas registradas,
+\[
+ \Pp(W_T\ge n)\le 5\cdot9^{n-1}\frac{T^n}{n!},\qquad
+ \E W_T\le 26T+O(1).                                                   \tag{3}
+\]
+La última desigualdad sigue de \(9e<26\), sumando desde \(n=\lceil26T\rceil\). Así, el número esperado de intervalos disponibles a lo largo de cualquier elección de camino es al menos \(N-26T-O(1)\); esto sigue valiendo cuando se elige el camino después de observar todo el ambiente. El mismo conteo garantiza la finitud del cono de ancestros relevante al terminal, la existencia de máximos y la integrabilidad de todas las alturas usadas a tiempo finito.
+
+\sub{Interpolación.} En cada intervalo abrimos, independientemente, toda la familia \(\mathcal M\) con probabilidad \(p\); los otros saltos permitidos permanecen idénticos. Para una realización de relojes e indicadores fuera del intervalo \(i\), sean \(H_i^1,H_i^0\) los dos máximos finales al forzar ese intervalo abierto o cerrado. La esperanza \(f_T(p)\) de la altura es un polinomio en \(p\) y
+\[
+                    f_T'(p)=\sum_{i=1}^N\E_p[H_i^1-H_i^0].             \tag{4}
+\]
+Esta identidad resulta derivando con respecto a cada uno de los \(N\) parámetros de Bernoulli por separado y luego igualándolos a \(p\).
+
+\newpage
+\seccion{3. Inserción después de elegir el camino}
+Para el intervalo \(i\) y el par \(e=\{x,x+1\}\) sea \(A_{i,e}\) el evento de que, forzando cerrado \(i\), \emph{existe} un camino óptimo que permanece en \(e\) en una columna fija durante el intervalo y que las cuatro columnas de la sección 1 están silenciosas en él. No fijamos un desempate al definir \(A_{i,e}\).
+
+Si un óptimo del ambiente con indicadores aleatorios tiene disponible el intervalo \(i\), sigue siendo óptimo al cerrarlo: el mismo camino conserva su puntaje y cerrar aristas sólo puede reducir el máximo. En consecuencia, sumando sobre pares e intervalos y usando (3),
+\[
+         \sum_{i,e}\Pp_p(A_{i,e})\ge N-26T-O(1),
+                            \qquad 0\le p\le1.                          \tag{5}
+\]
+Aquí cada \(A_{i,e}\) es independiente del indicador original de \(i\).
+
+Condicionemos en todo el exterior de las cuatro columnas durante el intervalo y en los indicadores ajenos a \(i\). El evento anterior se decide rellenando ese espacio con el ambiente vacío. Cuando esta realización vacía admite el óptimo requerido, sustituyámosla por la palabra (2). La razón entre las probabilidades del patrón y del vacío es exactamente
+\[
+    \rho=\frac{e^{-4\delta}\delta^8/8!}{e^{-4\delta}}=\frac{\delta^8}{8!}.
+\]
+En la nueva realización, todavía forzando cerrado \(i\), el valor máximo es estrictamente mayor que en la realización vacía: el antiguo óptimo gana cuatro quedándose en su sitio. Por tanto \emph{todo} nuevo óptimo cerrado utiliza alguna marca insertada. Sale del intervalo en \(e\). Elegimos uno de estos nuevos óptimos con un desempate medible y fijo para todos los pares. Al abrir el intervalo, la tabla de la sección 1 mejora al menos en uno su tramo interno con los mismos extremos. El resto del camino sigue disponible. Así se verifica \(H_i^1-H_i^0\ge1\) en la realización modificada.
+
+Para un ambiente modificado y un intervalo dados, el par \(e\) que se acaba de utilizar queda determinado por el sitio de salida de ese óptimo cerrado: los pares del emparejamiento son disjuntos. Esto evita contar varias veces la misma ganancia. Por condicionamiento y suma sobre \(e\),
+\[
+             \E_p[H_i^1-H_i^0]\ge \rho\sum_e\Pp_p(A_{i,e}).             \tag{6}
+\]
+Las sumas sobre pares son numerables y los sumandos no negativos. De (4)--(6) resulta \(f_T(1)-f_T(0)\ge\rho(6T-O(1))\). Primero se aplica a las aristas pares y luego a las impares. Por las leyes de grandes números de la página siguiente, cada aumento de velocidad es al menos \(6\rho\). La prueba también da el incremento inferior \(\rho(6T-O(1))(p_2-p_1)\) en esperanza al comparar dos parámetros \(0\le p_1<p_2\le1\).
+
+\newpage
+\seccion{4. Existencia e identificación de las velocidades}
+El Teorema 2.1 de Penrose [1] da convergencia de la altura flat dividida por \(T\) en \(L^p\), \(p<\infty\), para el bilateral y el unilateral homogéneos, con las dos convenciones de adhesión. Para incluir el grafo periódico alternado damos el argumento siguiente.
+
+La reversión de las listas cronológicas de marcas transforma el punto flat en una semilla con terminal libre y aristas invertidas. La primera marca en cero en el tiempo invertido ocurre tras \(E\sim\mathrm{Exp}(1)\); el proceso de semilla posterior es independiente. Por tanto la altura flat vale en ley cero si \(E>T\) y \(1+M(T-E)\) en caso contrario. Aquí \(M\) es la altura máxima de la semilla en el grafo dual. En efecto, en una lista para flat se puede comenzar en la columna de la primera marca y cobrar uno. El resto del puntaje sólo depende de si cada paso permanece o cambia de sitio. Podemos usar la última marca de cero antes de \(T\). Ésta es la versión gráfica de la dualidad retardada de Penrose [1, Teorema 2.3]; la misma inversión vale para el grafo periódico.
+
+Sea \(\sigma_h\) el primer tiempo en que la semilla logra altura \(h\) en algún sitio y \(\mu_h^{(i)}=\E_i\sigma_h\) para la paridad inicial \(i\). Se puede avanzar un sitio en la dirección siempre permitida en tiempo medio uno. Esto da \(|\mu_h^{(0)}-\mu_h^{(1)}|\le1\). Reiniciar en un sitio ganador muestra que \(\max_i\mu_h^{(i)}\) es subaditiva en \(h\), por Markov fuerte. Está acotada por \(h\) esperando en la semilla. Una trayectoria con \(h\) unidades de altura tiene al menos \(h\) marcas. La media de cadenas de \(h\) marcas desde una semilla antes de \(t\) es a lo sumo \((3t)^h/h!\); esto acota las medias desde abajo por \(ch\) para \(h\) grande. Fekete da \(\mu_h^{(i)}/h\to1/v\) para ambas paridades, con \(0<v<\infty\).
+
+La martingala del tiempo medio restante de la sección 5 da colas exponenciales para \(\sigma_h\) si \(T\) y \(\mu_h^{(i)}\) difieren en una fracción fija de \(T\), con \(h\) proporcional a \(T\). El argumento es el mismo para los sitios activos del grafo periódico. Por inversión y por la demora exponencial, para todo \(\epsilon>0\) y todo \(T\) grande,
+\[
+       \Pp(|H^{\rm flat}(T,0)/T-v|>\epsilon)\le C_\epsilon e^{-c_\epsilon T}.
+\]
+El conteo factorial controla todos los momentos tras la normalización. Por Borel--Cantelli a tiempos enteros y monotonía de las alturas se obtiene convergencia casi segura también a tiempos reales. Esto prueba las leyes de grandes números usadas en (6). Como \(U_+,U_-\) tienen la misma velocidad, su máximo \(V\) también la tiene, sin importar la dependencia. Por diferencia, \(D_T/T\to\gamma\) casi seguramente y en todo \(L^p\), y para cada tolerancia fija la probabilidad de desviación es exponencialmente pequeña.
+
+\newpage
+\input{concentracion.tex}
+\newpage
+\input{varianza_inferior.tex}
+\newpage
+\seccion{8. Una densidad positiva de cambios de sentido}
+Contamos los cambios de signo entre saltos horizontales sucesivos, omitiendo las permanencias. Fijemos una palabra de \(j\) signos. Acabar en cero determina el origen del camino. Si \(x_0,\dots,x_j\) son sus columnas sucesivas, el máximo con esa palabra es un OSBD de \(j+1\) filas en los relojes \(Q_{x_0},\dots,Q_{x_j}\). Al visitar dos veces una columna se repite su reloj. Para todo plazo fijo, independizar estas copias aumenta estocásticamente ese máximo escalar [4].
+
+Recordamos la demostración. Dividamos el tiempo en celdas y permitamos a cada camino usar una sola marca por celda. Dentro de una celda las filas que corresponden a una misma columna física comparten un indicador de ocupación de parámetro \(b\). Condicionados los demás indicadores, si hace falta una marca de este grupo para superar un umbral, hay un conjunto fijo de \(d\) filas en las que serviría. La probabilidad de éxito pasa de \(b\) a \(1-(1-b)^d\) si \(d>0\), y sigue siendo cero si \(d=0\). Si ya se puede superar el umbral sin el grupo, la probabilidad sigue siendo uno. Iterando y refinando la malla se obtiene la comparación; las filas son finitas para cada palabra y las marcas físicas simultáneas que provienen de un único anillo sólo se pueden usar una vez. En consecuencia, para \(\epsilon>0\), la probabilidad de superar \((v_\to+\epsilon)T\) con cualquier palabra \emph{fijada} es a lo sumo \(C_\epsilon e^{-c_\epsilon T}\), por el máximo unilateral con terminal libre.
+
+Por (3), salvo probabilidad exponencialmente pequeña, todos los caminos que acaban en cero tienen a lo sumo \(26T+1\) saltos. Las palabras de esas longitudes con a lo sumo \(\alpha T\) cambios de sentido están acotadas en número por
+\[
+  1+2(\lceil26T\rceil+2)\sum_{j\le\alpha T}\binom{\lceil26T\rceil+1}{j}.
+\]
+Su tasa logarítmica por unidad de tiempo tiende a cero al enviar \(\alpha\downarrow0\). Tomemos \(\epsilon<\gamma/2\) y después \(\alpha\) suficientemente pequeño. Por unión, con probabilidad \(1-Ce^{-cT}\) ninguno de esos caminos alcanza \((v_\to+\epsilon)T\), mientras que la altura bilateral sí alcanza ese nivel. En particular, en adhesión lateral clásica cada geodésica óptima cambia de sentido al menos \(\alpha T\) veces con esa probabilidad.
+
+\sub{Alcance.} La comparación determina el orden y el signo de la ganancia macroscópica. La constante efectiva \(\gamma\), el orden asintótico de \(\Var D_T\) y la ley del error centrado siguen abiertos. Una comparación a escala KPZ requiere controlar la dependencia de las tres alturas después de descontar sus respectivas velocidades.
+
+{\small\sub{Referencias}
+[1] M. D. Penrose, \href{https://arxiv.org/abs/math/0608540}{\emph{Growth and roughness of the interface for ballistic deposition}}, Teoremas 2.1 y 2.3.
+[2] D. Aldous, \href{https://arxiv.org/abs/1604.06418}{\emph{Weak concentration for first passage percolation times on graphs and general increasing set-valued processes}}.
+[3] T. Sudijono, \href{https://arxiv.org/abs/2609.24056}{\emph{A Linear Variance Bound for Ballistic Deposition}}, 2026.
+[4] \emph{La diagonal de OSBD y los retornos del BD bilateral}, nota del proyecto, 25 de noviembre de 2026, sección 2.\par}
+\end{document}

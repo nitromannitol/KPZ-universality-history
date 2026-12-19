@@ -1,0 +1,128 @@
+% Prueba_KPZ. Esta hoja se incorpora al TeX generado, sin archivos gráficos externos.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands,es-noquoting]{babel}
+\unaccentedoperators
+\usepackage[top=24.8mm,bottom=23.8mm,left=24mm,right=24mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,mathtools,mathrsfs,newpxtext,newpxmath}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127 }
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5>rsfs5 <6.5-7.5>rsfs7 <7.5->rsfs10}{}
+\usepackage[scale=1.02]{sourcesanspro}
+\usepackage{graphicx,microtype,xcolor,fancyhdr,needspace,multicol,etoolbox,tikz}
+\definecolor{tinta}{HTML}{152F43}
+\definecolor{verde}{HTML}{006861}
+\definecolor{azul}{HTML}{225686}
+\definecolor{cobre}{HTML}{A44720}
+\definecolor{gris}{HTML}{435D6A}
+\definecolor{fino}{HTML}{B6CFD2}
+\definecolor{nube}{HTML}{EDF5F4}
+\definecolor{arena}{HTML}{FBF1E8}
+\definecolor{enlace}{HTML}{006B68}
+\usepackage[pdfencoding=auto,unicode,psdextra,colorlinks=true,linkcolor=enlace,urlcolor=enlace,bookmarksopen=true,bookmarksopenlevel=1,pdfstartview=FitH]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Universalidad KPZ de OSBD a densidad fija},
+ pdfsubject={Demostración de la convergencia al paisaje dirigido. Revisión interna por IA},
+ pdfkeywords={deposición balística unilateral, forma, equilibrio, paisaje dirigido, ley GUE}}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\color{tinta}\colorlet{tema}{verde}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus .5pt minus .2pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{3pt}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\urlstyle{sf}
+\newcommand{\rotcab}{Contenido}
+\newcommand{\retorno}{indice}
+\renewcommand{\headrule}{\color{fino}\hrule width\headwidth height.55pt}
+\renewcommand{\footrule}{\color{fino}\hrule width\headwidth height.45pt\vskip4pt}
+\fancyhead[L]{{\sffamily\bfseries\fontsize{10.2}{12}\selectfont\color{tema}\hyperlink{inicio}{OSBD}\enspace/\enspace\hyperlink{\retorno}{\rotcab}}}
+\fancyhead[R]{{\sffamily\fontsize{10}{12}\selectfont\color{gris}Universalidad KPZ\enspace/\enspace Densidad fija}}
+\fancyfoot[L]{{\sffamily\fontsize{9.6}{11}\selectfont\hipervinculos}}
+\fancyfoot[R]{{\sffamily\fontsize{10.6}{12}\selectfont\bfseries\color{tinta}\thepage}}
+\newcommand{\marcar}[3]{\hypertarget{#1}{}\bookmark[level=#2,dest=#1]{#3}\label{#1}}
+\newcommand{\titular}[1]{{\raggedright\sffamily\bfseries\color{tinta}\fontsize{23}{25.2}\selectfont #1\par}\nobreak}
+\newcommand{\portada}[3]{%
+ \thispagestyle{empty}\marcar{inicio}{0}{OSBD a densidad fija}%
+ {\sffamily\fontsize{11.2}{14}\selectfont\bfseries\color{verde}PROBABILIDAD\quad / \quad CRECIMIENTO ALEATORIO\hfill OSBD\par}
+ \vspace{1.5mm}{\color{verde}\hrule height1.55pt}
+ \vspace{14mm}
+ {\sffamily\bfseries\fontsize{38}{41}\selectfont\color{tinta}\raggedright Universalidad KPZ\par}
+ \vspace{1.8mm}
+ {\sffamily\fontsize{24.5}{27}\selectfont\color{verde}OSBD a densidad fija\par}
+ \vspace{4mm}
+ {\sffamily\fontsize{14.5}{18.6}\selectfont\color{gris}\raggedright
+ De los relojes de Poisson al paisaje dirigido\par}
+ \vspace{10mm}
+ \begingroup\setlength{\fboxsep}{10pt}%
+ \colorbox{arena}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+   \sffamily\raggedright\fontsize{12.3}{15.4}\selectfont\color{cobre}\textbf{Manuscrito de investigación\enspace/\enspace Revisión interna por IA}\par
+   \vspace{1.0mm}\fontsize{11.3}{14.3}\selectfont\color{tinta}#2\par
+ \end{minipage}}\par\endgroup
+ \vfill
+ #3\par
+ {\sffamily\fontsize{10.4}{13.2}\selectfont\color{gris}\raggedright
+ Caminos óptimos desde una semilla, en una muestra de los relojes. El tiempo avanza hacia la derecha y las filas se leen de abajo arriba. Los puntos representan llegadas de Poisson.\par}
+ \vfill
+ {\color{fino}\hrule height.65pt}
+ \vspace{3mm}
+ {\sffamily\fontsize{11.2}{14}\selectfont\bfseries\color{gris}AUDITORÍA MATEMÁTICA\hfill
+  \hyperlink{indice}{Contenido}\quad\hyperlink{rotulos}{Fórmulas por nombre}\par}
+ {\sffamily\fontsize{10.8}{13}\selectfont\color{gris}#1\hfill Deposición balística unilateral\par}
+}
+\newcommand{\frente}[3]{\clearpage\def\rotcab{#2}\def\retorno{#1}\colorlet{tema}{verde}%
+  \marcar{#1}{0}{#3}\titular{#3}\vspace{2mm}}
+\newcommand{\grupo}[3]{\par\Needspace{5.5\baselineskip}\addvspace{9pt}%
+  {\raggedright\sffamily\bfseries\fontsize{13.7}{16}\selectfont\hyperlink{#1}{\color{#2}#3}\par}\nobreak}
+\newcommand{\espacioentrada}{3.2pt}
+\newcommand{\entrada}[3]{\par\begingroup\setlength{\parskip}{\espacioentrada}%
+  \sffamily\fontsize{11.7}{14.2}\selectfont\raggedright
+  \hyperlink{#1}{\makebox[.073\linewidth][l]{\bfseries\color{cobre}#2}%
+  \parbox[t]{.838\linewidth}{\raggedright\leavevmode\color{tinta}#3\strut}\hfill\textbf{\pageref*{#1}}}\par\endgroup}
+\newcommand{\inicioparte}{}
+\newcommand{\parte}[3]{\def\inicioparte{\colorlet{tema}{#2}\marcar{#1}{0}{#3}\def\nombreparte{#3}\def\inicioparte{}}}
+\newcommand{\capitulo}[6]{\clearpage\inicioparte\def\rotcab{#2}\def\retorno{#1}%
+  \marcar{#1}{1}{#4}%
+  {\raggedright\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{tema}\hyperlink{indice}{\nombreparte}\hfill\color{gris}#6\par}
+  \vspace{2mm}\begin{minipage}[t]{.105\linewidth}\sffamily\bfseries\fontsize{22}{24}\selectfont\color{cobre}#3\end{minipage}%
+  \begin{minipage}[t]{.895\linewidth}\titular{#5}\end{minipage}\par\nobreak\vspace{1.4mm}}
+\newcommand{\seccion}[4]{\par\Needspace{5.7\baselineskip}\addvspace{10pt}%
+ {\raggedright\sffamily\bfseries\color{tema}\fontsize{14}{16.5}\selectfont\marcar{#1}{2}{#4}#2\enspace #3\par}\nobreak}
+\newcommand{\subseccion}[4]{\par\Needspace{4.6\baselineskip}\addvspace{8pt}%
+ {\raggedright\sffamily\bfseries\color{tinta}\large\marcar{#1}{3}{#4}#2\enspace #3\par}\nobreak}
+\newcommand{\vineta}{\par\hangindent=1.25em\hangafter=1\makebox[1.1em][l]{\color{tema}\textbullet}}
+\newcommand{\numeral}[1]{\par\hangindent=1.6em\hangafter=1\makebox[1.45em][l]{\sffamily\bfseries\color{tema}#1.}}
+\newsavebox{\cajaformula}
+\newsavebox{\cajanombre}
+\newlength{\anchoformula}
+\newcommand{\ecuacion}[4]{%
+ \par\nobreak\addvspace{6pt}\begingroup
+ \sbox{\cajaformula}{$\displaystyle #4$}%
+ \sbox{\cajanombre}{{\sffamily\fontsize{9.2}{11.2}\selectfont\color{gris}%
+  \ifstrempty{#3}{(#2)}{\shortstack[r]{\hyperlink{r-#1}{\color{tema}\bfseries #3}\\ (#2)}}}}%
+ \setlength{\anchoformula}{\dimexpr\linewidth-\wd\cajanombre-1em\relax}%
+ \typeout{KPZEQ #1 \the\wd\cajaformula\space \the\anchoformula\space \the\linewidth}%
+ \noindent\raisebox{\dimexpr\ht\cajaformula+6pt\relax}[0pt][0pt]{\hypertarget{#1}{}}\label{#1}%
+ \ifdim\wd\cajaformula>\anchoformula
+  \hfill\usebox{\cajaformula}\hfill\null
+  \par\nobreak\vspace{-2pt}\noindent\hfill\usebox{\cajanombre}%
+ \else
+  \ifdim\wd\cajaformula<\dimexpr\linewidth-2\wd\cajanombre-1.5em\relax
+   \hfill\usebox{\cajaformula}\hfill\llap{\usebox{\cajanombre}}%
+  \else\usebox{\cajaformula}\hfill\usebox{\cajanombre}\fi
+ \fi\par\endgroup\addvspace{5pt}\ignorespaces}
+\newcommand{\iniciarrotulos}{\setlength{\columnsep}{17pt}\begin{multicols}{3}\setlength{\parskip}{1.15pt}\sffamily\fontsize{9.7}{11.5}\selectfont\raggedcolumns}
+\newcommand{\consigna}[3]{\noindent%
+ \raisebox{11pt}[0pt][0pt]{\hypertarget{r-#1}{}}\label{r-#1}%
+ \begingroup
+ \def\medirrotulo{\sbox{\cajanombre}{\textbf{#2}\enspace\color{gris}#3\,/\,\textbf{\pageref*{#1}}}}%
+ \medirrotulo
+ \ifdim\wd\cajanombre>\linewidth\fontsize{9.3}{11.5}\selectfont\medirrotulo\fi
+ \ifdim\wd\cajanombre>\linewidth\fontsize{9}{11.5}\selectfont\medirrotulo\fi
+ \typeout{KPZIND #1 \the\wd\cajanombre\space \the\linewidth}%
+ \hyperlink{#1}{\textbf{#2}\hfill{\color{gris}#3\,/\,}\textbf{\pageref*{#1}}}\par\endgroup}

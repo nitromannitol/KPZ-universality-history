@@ -1,0 +1,248 @@
+\section{From spatial differences to heights and origins}
+\label{sec:height}
+
+We turn spatial control of affine observations into temporal control,
+including the bias. At first we will use
+Proposition~\ref{prop:roughspace}. The same argument will apply when
+the spatial estimate improves. It requires no uniqueness of a
+supporting direction.
+
+\subsection{A common bound for nearby prices}\label{sub:spatialinput}
+
+Take $T\ge2$, $0<h\le1$, $|c|\le1$, $[q-h,q+h]$ inside the price
+compact, and $p\ge2$. Suppose that for every $r$ in this interval,
+$s\ge0$ and integer $n\ge1$, with $A\ge1$,
+\begin{equation}\label{eq:spatialinput}
+ \left\|\max_{|i|\le n}|W_s(r;i)-W_s(r;0)|\right\|_{8p}
+ \le A_s\sqrt n+A_s^2,\qquad A_s=A d_s^{1/8},\qquad d_s=1+s/T.
+\end{equation}
+Set
+\begin{equation}\label{eq:preunits}
+ D=\max_{\sigma=\pm1}\{v(q+\sigma h)-v(q)-\sigma hc\},
+ \qquad B=A^2/h+TD,\qquad R=B/h .
+\end{equation}
+Here $R$ without argument denotes a length. We have $D\ge0$ and
+$|v(r)-v(q)-(r-q)c|\le D$ throughout the interval by convexity,
+bounding a deficit by the excess at $2q-r$.
+
+\begin{proposition}\label{prop:height}
+Under \eqref{eq:spatialinput}, for $|r-q|\le h/2$, $0\le s\le T$
+and any fixed destination $y$,
+\begin{equation}\label{eq:height}
+ \|W_s(r;y)-sv(r)\|_p
+ \le C(A^2/h+A\sqrt{TD/h})\le C'B
+\end{equation}
+with absolute constants. The $L^p$ norm of the largest deviation of
+winning origins from $y-cs$ is at most $CR$.
+\end{proposition}
+
+\subsection{Two destinations}\label{sub:medians}
+
+Fix $s>0,r$. Write $\cO_y$ for the set of optimal origins for
+$W_s(r;y)$. When $\cO_0\cap\cO_n=\varnothing$, optimizing paths to
+the two destinations cannot share a mark. Indeed a shared mark
+would give a meeting, and exchanging prefixes at a meeting would
+produce a common origin by optimality. Thus the joint probability
+of two upper level events at these sites is at most the product of
+their probabilities plus $\bP(\cO_0\cap\cO_n\ne\varnothing)$.
+Outside the latter event there are disjoint witnesses, even for
+nonstrict upper levels. Apply Lemma~\ref{lem:bk} in finite boxes
+and exhaust them, without conditioning on absence of common origins.
+
+Let $M$ be a median of $W_s(r;0)$ and
+$Z=\max_{x\in\cO_0}|x+cs|$. A common origin requires a deviation
+of at least $n/2$ at one of the destinations. Write $W_i=W_s(r;i)$
+and apply the product bound to $W_0>M+t$, $W_n>M$. Using
+$\bP(W_n>M)\le1/2$ and translation gives
+\[
+ \tfrac12\bP(W_0>M+t)
+ \le\bP(|W_0-W_n|>t)+2\bP(Z\ge n/2).
+\]
+Apply it also to $W_0\ge M-t$, $W_n\ge M$. The same right side
+bounds $\bP(W_0<M-t)\bP(W_n\ge M)$, since $W_n\ge M$ implies
+$W_0\ge M-t$ unless $|W_0-W_n|>t$. Hence
+\begin{equation}\label{eq:median}
+ \bP(|W_0-M|>t)\le4\bP(|W_0-W_n|>t)+8\bP(Z\ge n/2).
+\end{equation}
+
+For $b\ge\max(1,A_s^2,\|Z\|_p)$ take $n=\cl{4u^{3/2}b}$ and
+$t=8u A_s\sqrt b$, $u\ge1$. By \eqref{eq:spatialinput} and Markov
+the two terms are at most $4u^{-2p}$ and $8u^{-3p/2}$.
+Integrate and pass from median to mean by Jensen to get
+\begin{equation}\label{eq:medianmoment}
+ \|W_0-m_r(s)\|_p\le C A_s\sqrt b .
+\end{equation}
+Thus we have retained the order of the moment required of $Z$.
+
+\subsection{Nearby prices and correction of the mean}\label{sub:mean}
+
+Let $J_j$ have center $q$ and radius $h(1-2^{-j-1})$, $j\ge0$.
+Put
+\[
+ \lambda_j=h2^{-j-2},\qquad
+ U_j=\sup_{r\in J_j,\ s>0}
+ \frac{\|W_s(r;0)-sv(r)\|_p}{d_s}.
+\]
+At fixed parameters $\sup_j U_j$ is finite by \eqref{eq:cone}
+and the price bound. For $r\in J_j$ write $\lambda=\lambda_j$,
+$U_*=U_{j+1}+TD$, $b_0=U_*/\lambda+A^2/\lambda^2$. Test a winning
+origin at $r$ with both prices $r\pm\lambda$. Then
+\begin{equation}\label{eq:priceorigin}
+ \begin{aligned}
+ \lambda Z&\le\max_{\sigma=\pm1}
+ \{W_s(r+\sigma\lambda;0)-\sigma\lambda cs\}-W_s(r;0),\\
+ \|\lambda Z\|_p&\le C d_s U_*.
+ \end{aligned}
+\end{equation}
+Indeed $r\pm\lambda\in J_{j+1}$ and the deterministic error of
+the relative centers is at most $2sD$. With $b=C d_s b_0$ in
+\eqref{eq:medianmoment}, the cost of fluctuations about the mean
+is at most $C A d_s^{5/8}\sqrt{b_0}$.
+
+For the bias use the following consequence of
+\eqref{eq:spatialinput}, for any integer $l$ and $0<\delta\le1$,
+\begin{equation}\label{eq:linearpenalty}
+ \left\|\sup_{i\in\Z}
+ \big\{|W_s(r;i)-W_s(r;l)|-\delta|i-l|\big\}\right\|_p
+ \le C A_s^2/\delta .
+\end{equation}
+Within radius $N=\cl{A_s^2/\delta^2}$ use \eqref{eq:spatialinput}
+directly. On the annulus of radii $2^kN,2^{k+1}N$ use
+$(x-a)^+\le x^4/a^3$ for $x\ge0$ and $a=\delta 2^kN$.
+The bound in $L^p$ is $C2^{-k} A_s^2/\delta$ by translation and
+\eqref{eq:spatialinput}. Sum over the annuli.
+
+Consider duration $2s$ ending at zero, and take $l$ nearest to
+$-cs$. Using two time indices on $W$ to indicate the last slab, put
+\[
+ \begin{aligned}
+ C_i&=H_{s,2s}(i,0)-ri,\qquad W=\max_i C_i,\\
+ V&=\max_{\sigma=\pm1}
+   \{W_{s,2s}(r+\sigma\lambda;0)-\sigma\lambda cs\}-W .
+ \end{aligned}
+\]
+As in \eqref{eq:priceorigin}, $\|V\|_p\le C d_s U_*$. For
+$0<\theta\le1$ interpolate between $C_i\le W$ and
+$C_i+\lambda|i+cs|\le W+V$ to get
+\[
+ C_i\le W+\theta(V+\lambda)-\theta\lambda|i-l| .
+\]
+In $W_{2s}(r;0)=\max_i\{W_s(r;i)+C_i\}$ subtract $W_s(r;l)+W$
+and apply \eqref{eq:linearpenalty} with $\delta=\theta\lambda$.
+By superadditivity and the choice
+$\theta=A d_s^{-3/8}/(\lambda\sqrt{b_0})\le1$,
+\begin{equation}\label{eq:doublebias}
+ \begin{aligned}
+ 0\le m_r(2s)-2m_r(s)
+ &\le C\theta(d_s U_*+\lambda)+C A_s^2/(\theta\lambda)\\
+ &\le C' A d_s^{5/8}\sqrt{b_0}.
+ \end{aligned}
+\end{equation}
+Sum at durations $2^k s$ with weights $2^{-k-1}$. By
+\eqref{eq:shapes} this gives $sv(r)-m_r(s)$ on the left, with the
+same order on the right since $d_{2^k s}\le2^k d_s$.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:height}]
+With $U=\sup_{j\ge0}2^{-j}U_j<\infty$ the two estimates give
+\[
+ \begin{aligned}
+ U_j&\le C A\sqrt{(U_{j+1}+TD)/\lambda_j}+C A^2/\lambda_j,\\
+ U&\le C' A\sqrt{(U+TD)/h}+C' A^2/h .
+ \end{aligned}
+\]
+Absorb the square root of $U$ to get \eqref{eq:height}, since
+$d_s\le2$ on the time range in question. For the origins apply
+\eqref{eq:priceorigin} at $j=0$ with the same bound on $U$.
+\end{proof}
+
+\subsection{Other inputs and deterministic cuts}\label{sub:cutpenalty}
+
+Let $0\le a\le s\le T$ and $l_u$ be an integer nearest
+$y-c(s-u)$. For an input $f$ independent of the clocks of $[0,s]$
+suppose
+\begin{equation}\label{eq:inputcut}
+ S_i=f_i-f_{l_0}+q(i-l_0),\qquad
+ \left\|\max_{|i-l_0|\le n}|S_i|\right\|_{8p}\le A\sqrt n+A^2 .
+\end{equation}
+For a path $\pi$ ending at $y$, denote its position by $X(u)$ and
+its corrected reward by $Z_q=P(\pi)+q(y-X(0))-sv(q)$.
+
+\begin{corollary}\label{cor:cutpenalty}
+Assume \eqref{eq:spatialinput} with the scales \eqref{eq:preunits}.
+For evolution $h_y(s)$ from the input in \eqref{eq:inputcut},
+\begin{equation}\label{eq:cutpenalty}
+ \begin{aligned}
+ \left\|\left(\sup_\pi\left\{Z_q+S_{X(0)}+
+   \tfrac h8(|X(a)-l_a|+|X(0)-l_0|)\right\}\right)^+\right\|_p
+ &\le C B,\\
+ \|h_y(s)-f_{l_0}+q(y-l_0)-sv(q)\|_p &\le C B.
+ \end{aligned}
+\end{equation}
+In particular the $L^p$ norm of the largest distance $|X(a)-l_a|$
+among optimizers is at most $C R$. The cut $a$ is specified before
+observing the environment.
+\end{corollary}
+
+\begin{proof}
+For the upper bound cut at $a$ and on each piece choose the price
+$q\pm h/2$ according to the sign of the displacement minus $c$
+times duration. Let $b_1,b_2$ be the magnitudes of these deviations.
+The reward corrected at $q$ on piece $j$ is at most the affine
+reading to its endpoint at the chosen price $r$, minus duration
+times $v(r)$, plus duration times $D$, less $(h/2)b_j$. For the
+first piece replace its destination $X(a)$ by $l_a$, paying
+$h|X(a)-l_a|/16$ plus a variable of norm at most $CB$ by
+\eqref{eq:linearpenalty} at both prices. Likewise bound $S_{X(0)}$
+using the proof of \eqref{eq:linearpenalty} with
+\eqref{eq:inputcut}. Since $|X(a)-l_a|\le b_2+1$ and
+$|X(0)-l_0|\le b_1+b_2+1$, the discounts absorb these costs and
+both penalties up to a constant. Use \eqref{eq:height} for the
+four possible readings at fixed sites.
+
+For the lower bound in the second line, test an optimal origin for
+the line of price $q$, again applying \eqref{eq:linearpenalty} to
+the input. Its distance to $l_0$ times $h/16$ costs at most $CB$
+in the same norm by Proposition~\ref{prop:height}. Subtracting the
+second reading from the penalized bound gives the assertion about
+optimizers.
+\end{proof}
+
+\subsection{A first lower bound on convexity}\label{sub:roughconvex}
+
+Proposition~\ref{prop:roughspace} gives \eqref{eq:spatialinput} with
+\begin{equation}\label{eq:roughA}
+ A=C\sqrt p\,(\ell(T)+p).
+\end{equation}
+Indeed up to $2^m$ decompose each prefix into aligned dyadic
+increments. At length $2^{m-j}$ there is at most one per prefix
+and $2^j$ possible choices, so their maximum costs at most
+$2^{j/(8p)}$ times the individual bound in $L^{8p}$. Sum with the
+factor $2^{-j/2}$, choosing $2^m$ just above $n$, do the same to the
+left and use $\ell(s)\le C\ell(T)d_s^{1/8}$.
+
+\begin{corollary}\label{cor:roughconvex}
+Uniformly on the price compact for sufficiently small $h>0$,
+\begin{equation}\label{eq:roughconvex}
+ v(q+h)+v(q-h)-2v(q)\ge c_1 h^3/\log^4(2/h).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Take $c\in\partial v(q)$, $L=\log(2/h)$ and $T=J h^{-4}L^6$ for
+a large fixed $J$. If the second difference is at most
+$h^3/(J L^4)$ then $TD\le L^2/h$ since both support errors are
+nonnegative. At order two, by \eqref{eq:roughA}, $B\le C L^2/h$
+for small $h$ depending on $J$, with $C$ independent of $J$.
+
+By \eqref{eq:cutpenalty} to $y=0$ at time $s=T$ from the line, at
+each fixed cut $a$ there is with probability at least $1/2$ an
+optimal path within $CB/h$ of $-c(T-a)$ at that cut. The Poisson
+count in the deterministic tube of this radius has variance
+$\le CTB/h$. By \eqref{eq:mecke} its covariance with $W_T(q;0)$ is
+the integral over the tube of the mean insertion gain. At any
+unmarked time one can collect an extra unit by inserting a mark at
+the position of an optimizer, and all gains are nonnegative. Thus
+the covariance is at least $T/2$. Cauchy--Schwarz and
+\eqref{eq:height} give $T\le C B^3/h\le C'h^{-4}L^6$, impossible
+for $J$ sufficiently large chosen before taking $h$ small.
+\end{proof}

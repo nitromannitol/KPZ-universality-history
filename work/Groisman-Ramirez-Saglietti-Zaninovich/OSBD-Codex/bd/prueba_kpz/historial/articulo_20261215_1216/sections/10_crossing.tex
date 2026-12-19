@@ -1,0 +1,226 @@
+\section{One high crossing versus two disjoint lists}
+\label{sec:high}
+
+To control contacts of competing offers we will force a high-reward
+crossing in a block. The difficulty is to ensure that two classes
+cannot exploit it separately. A finite optimization calibrates the
+reward at which one such crossing is available but two comparable
+lists with disjoint marks are unlikely, even when they can leave
+the block and return. The comparison of costs has a counterpart in
+\cite[Sections 4--5]{Planar}. We give the details for the Poisson
+rule \eqref{eq:update}.
+
+\subsection{The threshold}\label{sub:threshold}
+
+Let $c$ lie in an interior compact of directions, $h$ be large,
+$L=h^{11/10}$, and $cL$ an integer. Write
+\[
+ b_h=(\log h)^{-102},\qquad B_h=h b_h,\qquad
+ \mathcal T_a=\{(x,t):0\le t\le L,\ |x-ct|\le ah\}.
+\]
+For a list $\pi$ with specified endpoints in space and time write
+$A(\pi)$ and $t(\pi)$ for its reward and duration, and
+$E(\pi)=A(\pi)-t(\pi)g(c)$.
+
+\begin{lemma}\label{lem:high}
+There exists a deterministic $S=S(c,h)$ with $S/h\to\infty$ and
+$S/L\to0$ uniformly in $c$, such that for every fixed $C_*$ and
+all sufficiently large $h$, uniformly in $c$,
+\begin{equation}\label{eq:high}
+ \begin{aligned}
+ \bP\{\exists\,\pi:(0,0)\to(cL,L),\ \pi\subset\cT_1,\
+              E(\pi)\ge S\}&\ge e^{-1.1B_h},\\
+ \bP\left\{\begin{array}{l}
+  \exists\,\pi_1,\pi_2\text{ with disjoint marks, all four ends in }\cT_2,\\
+  E(\pi_j)\ge S-C_*h,\ j=1,2
+ \end{array}\right\}&\le e^{-1.7B_h}.
+ \end{aligned}
+\end{equation}
+In the second event both times and sites of the ends are free
+and no intermediate confinement is imposed.
+\end{lemma}
+
+\subsection{Optimizing cost and reward}\label{sub:program}
+
+Let $N=\cl{h^{11/20}}$, $m=L/N$, $J_0=h^{3/4}$ and $p=R(c)$.
+A type $(j,d,a)$ asks for the existence of a list in time $m$
+from zero of length $j$, displacement $d$ and reward $a$. Its
+cost $r$ is minus the log of its probability. Consider possible
+types with $j\le J_0$, including the empty list. For a mixture of
+these types, with bars denoting averages, put
+\[
+ X=N(\bar d-cm),\qquad
+ Y=N(\bar a+p\bar d-mv(p)),\qquad D=N\bar r .
+\]
+Let $S_*$ be the maximum of $Y$ subject to $X=0$ and $D\le B_h$.
+Two constructions supply slack for this program.
+
+First, for $d/m$ in a slightly larger interior compact there is a
+type with $a\ge mg(d/m)-C m^{3/5}$ and $r\le C\log h$. Indeed by
+\eqref{eq:connector} and \eqref{eq:cone} a total probability at
+least $1/2$ is covered by a polynomial number of such height and
+length choices. Mix types for the two roundings of the displacement
+to obtain mean $cm$. By local Lipschitz continuity of $g$ this gives
+\begin{equation}\label{eq:cheaptype}
+ X=0,\qquad Y\ge-C N m^{3/5}=-o(h),\qquad D=o(B_h).
+\end{equation}
+Using the speeds $c\pm\eps$ for small fixed $\eps>0$ gives at the
+same cost $X=\pm\eps L$, $Y\ge-CL$.
+
+Second, with $s=h^{1/40}$ and $\alpha=(\log h)^{110}/s$, we will
+build a mixture giving, for $d_0>0$,
+\begin{equation}\label{eq:goodtype}
+ X=0,\qquad Y\ge d_0\alpha L,\qquad D=o(b_h\alpha L).
+\end{equation}
+This cost can exceed the budget. What matters is its smallness
+relative to the gain.
+
+\subsection{Concentrating a change of intensity}\label{sub:intensify}
+
+For either rounding $d$ of $cm$, with probability tending to one
+there is a list to $d$ of reward at least $mg(c)-C m^{3/5}$ and
+length at most $Cm$. Divide the time $m$ into $\cl{m/s}$ equal
+blocks, each subdivided into $\cl{(\log h)^{250}}$ equal intervals
+of duration $t$. With $\delta=(\log h)^{-250}$, $t\asymp s\delta$.
+By \eqref{eq:tangent},
+\[
+ v(p)-p(c\pm\delta)-g(c\pm\delta)
+ \ge e^{-C\log^2(2/\delta)}>s^{-1/10}
+\]
+for sufficiently large $h$. On each interval impose the affine
+upper bounds of \eqref{eq:affine} with tolerance $t^{3/5}$ at
+$p,p_\pm=R(c\pm\delta)$ for every destination in $[-Cm,Cm]$.
+From every site of the box require maximal length $\le C't$.
+The joint failure is $o(1)$ by a polynomial union bound.
+
+If a piece has displacement $d'\ge(c+\delta)t$ and reward $a'$,
+then $p_+\ge p$ gives
+\[
+ a'+pd'\le t[v(p_+)-(p_+-p)(c+\delta)]+t^{3/5}
+       \le t[v(p)-s^{-1/10}]+t^{3/5}.
+\]
+Use $p_-$ similarly for $d'\le(c-\delta)t$ and $p$ in the remaining
+case. Summing and using the full reward, the fraction of intervals
+with $|d'/t-c|\ge\delta$ is at most
+$C s^{1/10}(t^{-2/5}+m^{-2/5})=o(\delta)$. Since each block has
+$O(1/\delta)$ intervals, blocks without any such intervals cover
+at least $m/2$ time units. Within each of those blocks the path
+lies within $C''s\delta$ of the line of speed $c$ from its site
+at the start of the block. Sum the errors at cuts and use the
+length bound within each interval.
+
+There are at most $\exp(C(m/s)\log h)$ records of sites at the
+block starts. Thus some deterministic region, the union of the
+tubes for a single record, has space-time volume $V_0\le C m s\delta$
+and with probability at least $\exp(-C(m/s)\log h)$ some such
+list spends at least $m/2$ time in it. Choose a witness before
+adding independent marks of intensity $\alpha$ there. Along the
+occupied site the conditional number of new marks is Poisson with
+mean at least $\alpha m/2$. They can all be collected without
+moving, since returns use disjoint time intervals on the same
+clock. With conditional probability at least $1/2$ we add
+$\alpha m/4$ or more to the reward.
+
+The density of the superposition relative to the ordinary law is
+$e^{-\alpha V_0}(1+\alpha)^{N_0}$ for count $N_0$ in the region,
+with second moment $e^{\alpha^2 V_0}$. By Cauchy--Schwarz, since
+$\alpha m\gg m^{3/5}$, the event of a list with reward at least
+$mg(c)+\alpha m/8$ has ordinary cost at most
+\[
+ C+C(m/s)\log h+C m s\delta\alpha^2=o(b_h\alpha m).
+\]
+In the two relevant ratios the powers of $\log h$ are $-7$ and
+$-38$. The cone bound at $J_0$ discards longer lists with
+probability at most $e^{-d_1J_0\log h}$, negligible compared to
+the lower bound obtained. Selecting one type costs at most
+$O(\log h)$ more. Mixing the two roundings proves
+\eqref{eq:goodtype}.
+
+\subsection{Stability of the cost threshold}\label{sub:costthreshold}
+
+By the one-sided bound of Lemma~\ref{lem:affine}, any type satisfies
+\[
+ a+pd-mv(p)\le C(\sqrt{m(1+r)}+1+r).
+\]
+Indeed occurrence forces the corresponding affine excess at the
+fixed destination $d$. By concavity of the square root,
+$D\le B_h$ implies
+$Y\le C(\sqrt{L(N+B_h)}+N+B_h)=o(\alpha L)$ even without $X=0$.
+On the other hand $S_*/h\to\infty$. Mix \eqref{eq:cheaptype} with
+a fraction $Ah/(\alpha L)=o(1)$ of \eqref{eq:goodtype} for
+arbitrarily large fixed $A$. The cost is $o(B_h)$ and the resulting
+$Y$ is at least $d_0Ah-o(h)$.
+
+For any fixed $C_0$ and large $h$ it is impossible to have
+\begin{equation}\label{eq:rigidity}
+ |X|\le C_0 h,\qquad Y\ge S_*-C_0 h,\qquad D\le0.95B_h
+\end{equation}
+simultaneously. Indeed correct $X$ to zero by mixing in a fraction
+$|X|/(\eps L+|X|)$ of the cheap alternative of shifted speed in the
+opposite direction. The loss in $Y$ is $O_{C_0}(h)$ by the upper
+bounds and the extra cost $o(B_h)$. Now mix with the above fraction
+of \eqref{eq:goodtype}. The gain is at least $(d_0-o(1))Ah$ since
+$S_*=o(\alpha L)$. Taking $A$ large depending on $C_0$ contradicts
+the definition of $S_*$.
+
+\subsection{Realizing one crossing and excluding two}\label{sub:twolists}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:high}]
+Take $S=S_*-h$. The optimum exists by finiteness of the program.
+It needs at most four types, since otherwise we can move weights
+in a linear dependence of the vectors $(1,d,a,r)$ until one weight
+vanishes, preserving all the averages. Let $w_i$ be the remaining
+weights. Reserve the final duration $R_0=m\cl{h^{9/10}/m}$ and
+put $N'=N-R_0/m$. At each step $l=1,\dots,N'$ concatenate in a
+fixed order the types $i$ for which
+$\fl{l w_i}>\fl{(l-1)w_i}$. Only at the end fill out the $N'$
+blocks with empty lists.
+
+After step $l$, between $l-4$ and $l$ blocks have been used and the
+displacement is within $4J_0$ of $l\,c\,m$.
+Within a step at most four blocks deviate by $O(J_0)$ each.
+The tracking error is thus $O(J_0)=o(R_0)$, including the bounded
+number of empty blocks. By independence in time the cost is
+$\sum_i\fl{N'w_i} r_i\le B_h$. The reward is at least
+$N'\bar a-4J_0\ge Lg(c)+S_*-O(R_0)$ since
+$\bar a=mg(c)+S_*/N=O(m)$. A fresh monotone connector of
+displacement $cR_0+o(R_0)$ in the reserved time has probability
+$1-o(1)$ by the interior margin and stays within $O(R_0)=o(h)$ of
+the axis. This proves the first bound of \eqref{eq:high}.
+
+For the second, extend each list by waiting outwards to multiples
+of $m$ within $[0,L]$. This preserves its witness. The endpoint
+times and sites now have only polynomially many choices since the
+sites are in a box of radius $O(L)$. There remain $n\le N$ blocks,
+displacement $D'$ and reward $A'$ satisfying
+\[
+ |D'-cnm|\le Ch,\qquad A'+pD'-nm v(p)\ge S_*-Ch ,
+\]
+since $m=o(h)$. Here the errors may depend on $C_*$.
+
+For any such prescribed ends, existence of this list without
+intermediate restrictions has probability less than $e^{-0.90B_h}$.
+Otherwise also impose length $\le CL$ by the cone bound, losing at
+most a factor two. Record the type of each block, for now without
+truncation at $J_0$. There are at most $(1+C'L)^{3N}$ records and
+$N\log L=o(B_h)$. For a fixed record the endpoints of all pieces
+are determined, so the probabilities multiply. By a union bound
+some record has total cost $\le0.92B_h$. For $j>J_0$ the cone bound
+gives
+\[
+ r\ge j\log(j/(4\mathrm e m))\ge d_2j\log h .
+\]
+Replacing these blocks by empty lists changes the displacement and
+reward by $O(B_h/\log h)=o(h)$ without increasing cost. Complete
+the remaining $N-n$ blocks in the mixture program with
+\eqref{eq:cheaptype}. Weighting each block by $1/N$ gives a mixture
+as in \eqref{eq:rigidity}, a contradiction.
+
+The untruncated existence event is increasing and witnessed by the
+marks used. For every choice of both pairs of extended endpoints,
+Lemma~\ref{lem:bk} gives cost at least $1.80B_h$ for disjoint
+lists. Apply the lemma first in finite boxes and exhaust them since
+each pair of lists uses only finitely many marks. A polynomial
+union proves \eqref{eq:high}, allowing arbitrary excursions between
+the endpoints.
+\end{proof}

@@ -1,0 +1,1025 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[a4paper,margin=24mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,booktabs,xcolor,hyperref}
+\definecolor{ink}{RGB}{28,74,84}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={Fijación de la semilla y selección de filas en OSBD}}
+\pagestyle{fancy}\fancyhf{}\lhead{KPZ Universality}\rhead{Fijación de la semilla y selección de filas}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\begin{document}
+\begin{center}
+{\small\color{ink} NOTA DE INVESTIGACIÓN \quad $\cdot$ \quad 18 DE NOVIEMBRE DE 2026}\\[7pt]
+{\LARGE\bfseries Fijación de la semilla y selección de filas en OSBD}\\[6pt]
+{\large El contraste con Poisson LPP en \(a=7/10\)}
+\end{center}
+En las filas \(1,\ldots,k\), una marca de Poisson de tasa uno en \(i\) reemplaza \(h_i\) por \(1+\max_{i-r\le j\le i}h_j\), restringiendo el máximo al dominio. El OSBD original tiene \(r=1\); el modelo auxiliar, \(r=2\). Sean \(F\equiv0\) el perfil plano, \(S_1=0,\ S_i=-\infty\) para \(i>1\) la semilla y \(H_G^{[r]}\) la altura con perfil inicial \(G\). Escribimos \(L\) para el LPP libre en los mismos relojes, \(H=H_F^{[1]}(t,k)\), \(E_k=L(t,k)-H\), \(\ell=t/k\), \(\sigma=\sqrt\ell\,k^{1/3}\), \(\Lambda=\log(2+kt)\).
+
+\textbf{Condición inicial.} En el OSBD existe un tiempo \(\tau_k\) tras el cual todos los óptimos planos en todas las filas parten de la fila 1. En particular, todos los perfiles \(S\le G\le F\) tienen entonces exactamente la misma altura. A tiempo finito,
+\[
+ \mathbb P(\tau_k>t)\le 2\sqrt{(k-1)/t}+(1-e^{-t})/t.
+\]
+La potencia de esta cota es óptima cuando \(k=t^{a+o(1)}\), \(0<a<1\). Para radio dos obtenemos también fijación permanente en todas las filas, con pérdida polilogarítmica en la cota superior. Los extremos y tiempos posteriores pueden elegirse observando el entorno.
+
+\textbf{Selección en el interior.} En cualquier corte temporal prescrito, salvo probabilidad \(t^{-(1-a)/2+o(1)}\) como cota superior, el vector de efectos de insertar una marca en \(E_k\) es la diferencia de los vectores unitarios de las dos filas óptimas, libre y física. Por otra vía, un cambio inyectivo en el patrón de RSK prueba que el costo de seleccionar un máximo con tres filas consecutivas en una meseta del futuro libre es \(O(1/\ell)\), ya sumado sobre todas las filas de una banda interior. Cuando pasado y futuro son LPP libres independientes, la meseta triple común en el conjunto de máximos cuesta \(O(1/\ell^2)\). Estas estimaciones conservan la dependencia entre el ganador y los relojes que lo eligen.
+
+\textbf{Qué falta.} Para \(k=t^{7/10+o(1)}\) el centrado por la forma termodinámica deja un error en \(L^2\) de a lo sumo \(t^{31/80+o(1)}\), frente a \(\sigma=t^{23/60+o(1)}\). La sección sobre el transporte de filas precisa la estimación mixta que daría concentración a escala \(o(\sigma)\). El rango de potencias fijas establecido para convergencia uniforme en compactos sigue siendo \(0<a<9/13\) en OSBD y \(0<a<15/19\) en radio dos. La última sección refuerza el modo de convergencia en el modelo auxiliar al revelar parte del ruido.
+{\small\tableofcontents}
+\clearpage
+\section{Fijación simultánea del origen en la primera fila}
+Consideremos el OSBD físico de radio uno en las filas \(1,\ldots,k\), con perfil inicial plano de altura cero y relojes independientes de tasa uno. Para un tiempo \(s\) y una fila terminal \(z\), denotamos por \(\mathcal O(s,z)\) el conjunto de las filas en las que puede comenzar un camino óptimo. La posición inicial forma parte del camino. Sea \(H_F(s,z)\) su altura. El núcleo \(K_s(i,z)\) tiene sólo la semilla en \(i\) a altura cero y el resto de estados a altura \(-\infty\). Definimos
+\[
+ \tau_k=\inf\{s\ge0:\mathcal O(s,k)=\{1\}\}.
+\]
+Para todo entero \(k\ge1\) y todo \(t>0\),
+\begin{align}
+ \mathbb E(\tau_k\wedge t)&\le \mathbb E H_F(t,k)-t+1-e^{-t},\tag{FB1}\\
+ \mathbb P(\tau_k>t)&\le
+    2\sqrt{(k-1)/t}+(1-e^{-t})/t. \tag{FB2}
+\end{align}
+Para todo \(s\ge\tau_k\) y todas las filas \(1\le z\le k\), cada camino óptimo del perfil plano parte de la fila 1 y \(H_F(s,z)=K_s(1,z)\). Esto es simultáneo en tiempos y filas. En particular, para \(k=t^{a+o(1)}\) con \(0<a<1\) la probabilidad excepcional es \(O(t^{-(1-a)/2+o(1)})\).
+
+\paragraph{Identidad diferencial.}
+Se tiene \(H_F(s,k)=\max_i K_s(i,k)\), con al menos un estado viable. Al anteponer un intervalo de longitud \(h\) que contiene exactamente una marca en \(i\), el único cambio en el perfil inicial plano es que la altura de la fila \(i\) pasa de cero a uno. Al continuar con los mismos relojes durante \(s\), la ganancia de altura terminal es \(\mathbf1_{\{i\in\mathcal O(s,k)\}}\), por integridad. Así,
+\[
+ \frac{d}{ds}\mathbb E H_F(s,k)=\mathbb E|\mathcal O(s,k)|.
+\]
+Las configuraciones con dos o más marcas en el intervalo añadido tienen contribución \(O_k(h^2)\) a la esperanza: la altura positiva máxima del nuevo perfil está acotada por el número de marcas del intervalo, y la composición max-plus es Lipschitz en la norma suprema. La derivabilidad también se sigue al condicionar por el número de marcas en \([0,s]\) y usar que el valor es a lo sumo ese número.
+
+Si hay un óptimo de peso positivo con fila inicial mayor que 1, su primera marca está en una fila \(r\ge2\). El mismo listado de marcas se recoge tanto partiendo de \(r\) como partiendo de \(r-1\): en este último caso se hace el salto unitario en la primera marca. Si antes de ella se podían cobrar marcas suplementarias en la fila inicial alternativa, ello contradiría la optimalidad del peso global. Por tanto \(|\mathcal O(s,k)|\ge2\). La altura plana es cero exactamente cuando la fila \(k\) no tiene marcas antes de \(s\), pues todo camino no vacío que termina en \(k\) debe cobrar allí y el camino que permanece allí recoge todas sus marcas. En consecuencia
+\[
+ \mathbf1_{\{\mathcal O(s,k)\ne\{1\}\}}
+ \le |\mathcal O(s,k)|-1+\mathbf1_{\{H_F(s,k)=0\}}.
+\]
+
+\paragraph{Absorción.}
+Supongamos que \(\mathcal O(s,k)=\{1\}\). Si para cierta \(z\le k\) hubiera un óptimo desde \(i>1\), un camino de \(1\) a \(k\) y uno de \(i\) a \(z\) se encuentran. En el modelo de radio uno los saltos entre filas son unitarios y no hay marcas simultáneas. Intercambiando los sufijos en el estado de encuentro, la suma de los pesos se conserva. Si el nuevo camino de \(i\) a \(k\) tuviese un peso inferior a \(H_F(s,k)\), el nuevo camino de \(1\) a \(z\) tendría un peso superior a \(H_F(s,z)\). Luego también \(i\) sería una fila óptima para \(k\), contradicción. La prueba incluye extremos inicialmente inviables, pues el empalme construye las dos rutas requeridas. Todo prefijo de un óptimo posterior hasta su fila en el instante \(s\) es un óptimo plano. Así el evento bueno se conserva para siempre y para todas las filas. Las alturas son constantes a trozos, con trayectorias continuas a derecha, por lo que el primer tiempo bueno se alcanza si es finito. Integrar la desigualdad precedente desde 0 hasta \(t\) da (FB1).
+
+\paragraph{Techo de equilibrio para una sola caja.}
+El paso libre de Poisson \(L(t,k)\) domina \(H_F(t,k)\). Recordamos la cota de equilibrio
+\[
+ \mathbb E L(t,k)\le t+2\sqrt{(k-1)t}. \tag{FB3}
+\]
+Para \(k\ge2\) superpongamos al reloj de la fila 1 un proceso independiente de tasa \(\delta>0\), obteniendo la fuente \(S_1\) de tasa \(1+\delta\), con \(S_1(0)=0\). En cada fila \(i=2,\dots,k\) iniciamos un hueco independiente \(Q_i(0)\) geométrico en \(\{0,1,\dots\}\), de razón \((1+\delta)^{-1}\), y ponemos \(S_i(0)=\sum_{j=2}^iQ_j(0)\). Las alturas libres con esta condición y fuente dominan las libres originales por monotonicidad. El hueco \(Q_i=S_i-S_{i-1}\) aumenta con el reloj propio de tasa uno y disminuye, si es positivo, en cada marca de \(S_{i-1}\). De ese modo, si los incrementos de \(S_{i-1}\) son un proceso de Poisson de tasa \(1+\delta\), \(Q_i\) es una cola \(M/M/1\) estacionaria con media \(1/\delta\). Los incrementos de \(S_i\) son la unión de las llegadas propias y los intentos de servicio de \(S_{i-1}\) sin usar cuando \(Q_i=0\). Esta unión es de Poisson de tasa \(1+\delta\): la reversibilidad de la cadena de nacimiento y muerte, conservando las marcas de servicio sin usar en cero, cambia las llegadas en servicios usados, de modo que la unión invertida es el proceso completo de intentos de servicio. Para la siguiente cola las marcas de su fila y su hueco inicial son independientes del proceso de entrada por construcción. Iterando, la media de \(S_k(t)\) es \((1+\delta)t+(k-1)/\delta\). Elegimos \(\delta=\sqrt{(k-1)/t}\); para \(k=1\) la media es exactamente \(t\). Se obtiene (FB3), y (FB2) se sigue de (FB1) y Markov.
+
+\paragraph{La potencia temporal ya se ve en dos filas.}
+Para \(k=2\), sea \(P_j(v)\) el conteo de marcas de la fila \(j\). En el evento \(P_1(v)-P_2(v)\le0\) para todo \(v\le t\), un camino que parte de 1 y cambia a la fila 2 en una marca de tiempo \(u\) recoge \(P_2(t)+P_1(u-)-P_2(u-)\le P_2(t)\). Si no hay marca en 2 no existe tal camino. La partida en la fila 2 es por tanto óptima. Condicionado al número total \(m\) de marcas, la diferencia de conteos es una caminata simple simétrica de \(m\) pasos. Por reflexión la probabilidad de que no se haga positiva es \(2^{-m}\binom{m}{\lfloor m/2\rfloor}\). Al promediar en \(m\sim\operatorname{Pois}(2t)\) se obtiene \(\mathbb P(\tau_2>t)\ge c(t+1)^{-1/2}\). En particular el orden temporal de (FB2) para dos filas es óptimo.
+
+\paragraph{Consecuencias del acoplamiento.}
+En el evento de fijación, \(H_F^{[1]}=H_S^{[1]}\) y, por orden, \(H_G^{[1]}=H_S^{[1]}\) para \emph{todos} los perfiles \(S\le G\le F\), incluso elegidos con los relojes. La cota superior prueba esta igualdad con probabilidad tendiente a uno para cualquier \(k=o(t)\). Para \(k\ge2\) fijo, \(\tau_2\le\tau_k\) en el acoplamiento por restricción a las dos primeras filas. El cálculo en dos filas y (FB2) dan \(\mathbb E\tau_k^p<\infty\) exactamente para \(0<p<1/2\), entre los exponentes \(p>0\).
+\paragraph{La cola inferior cuando también crece el número de filas.}
+Para \(k=t^{a+o(1)}\), \(0<a<1\), sean \(\ell=t/k\) y \(\Lambda=\log(2+2kt)\). Hay constantes \(c,C>0\) tales que para \(t\) suficientemente grande
+\[
+  c\Lambda^{-C}\sqrt{k/t}\le \mathbb P(\tau_k>t)\le
+  2\sqrt{(k-1)/t}+(1-e^{-t})/t. \tag{FB4}
+\]
+En particular la probabilidad de que subsista algún origen distinto de la fila 1 es \(t^{-(1-a)/2+o(1)}\).
+
+Usamos el siguiente control grueso uniforme de cajas del proyecto. Para un intervalo de duración \(v\le2t\) y \(m\) avances de fila, la forma de referencia es \(g(v,m)=v+2\sqrt{vm}\), incluso para \(m=0\). Con probabilidad al menos \(1-O((kt)^{-20})\), en todas las cajas a la vez el techo libre es
+\[
+ L\le g(v,m)+C\Lambda(\sqrt v+m+1).
+\]
+Si \(v\ge C_0(m+1)\Lambda\), el piso de semilla es
+\[
+ K\ge g(v,m)-C\Lambda(\sqrt v+m+1).
+\]
+Se aplican [M, Lema 13.3] en \(m+1\) filas y la pérdida \(C(m+1)\Lambda\) al reparar una geodésica para que visite todas sus filas [Reparación local, (UK3)]. Cambiar \(m+1\) por \(m\) en la forma cuesta a lo sumo \(2\sqrt v\).
+
+Para un terminal \((s,k)\), \(t\le s\le2t\), tomemos cualquier óptimo plano y sus primeros prefijos diádicos, de duraciones \(v=s/2^j\). Si la fila de salida del prefijo es \(z\), asignamos \(m=z-1\), que cuenta desde la fila virtual 1 aun cuando el camino parta más arriba. En su tiempo medio sea \(z_1\) la fila de cruce y \(m_1=z_1-1\). El prefijo es un óptimo plano a \(z\), de modo que su valor domina el piso de semilla desde la fila 1. Los techos para sus mitades son los libres con \(m_1\) y \(m-m_1\) avances. Si \(v/m\asymp\ell\), las dos desigualdades de caja y la pérdida cuadrática de forma dan, para todo \(m\ge M=\lceil\Lambda^{12}\rceil\),
+\[
+ \left|\frac{m_1}{m}-\frac12\right|\le
+ C\sqrt{\Lambda}\big(m^{-1/4}+\ell^{-1/4}\big).
+\]
+En efecto, para \(x=m_1/m\) el déficit de forma es \(2\sqrt{vm}\,[1-(\sqrt x+\sqrt{1-x})/\sqrt2]\ge c\sqrt{vm}(x-1/2)^2\). El presupuesto de error de las tres cajas es \(O(\Lambda(\sqrt v+m+1))\); sólo el padre usa piso y su duración satisface la condición.
+
+La raíz tiene \(m=k-1\), \(v=s\), luego \(v/m\asymp\ell\). Hasta que \(m<M\), el hijo tiene entre un cuarto y tres cuartos de las filas del padre. Los errores relativos de aspecto se suman en el logaritmo. El término en \(m^{-1/4}\) da una suma geométrica \(O(\sqrt\Lambda M^{-1/4})\), y el término común da \(O(\Lambda^{3/2}\ell^{-1/4})\). Ambos son \(o(1)\) y un argumento inductivo evita que el aspecto se desvíe por un factor dos del inicial antes de alcanzar \(M\). Al parar, la fila del camino en ese primer prefijo es \(z\le 1+M\); por orden de las filas su origen efectivo no puede ser mayor. Así \(|\mathcal O(s,k)|\le 1+M\) en el evento de cajas. En particular
+\[
+ \mathbb E(|\mathcal O(s,k)|-1)\le
+ M\mathbb P(\tau_k>s)+O(k(kt)^{-20}).
+\]
+Las medias en tiempos \(s=t,2t\) satisfacen \(\mathbb E H_F(s,k)=s+2\sqrt{s(k-1)}+O(\Lambda(\sqrt t+k))\), por las mismas dos cotas y los momentos del conteo total en la excepción. Ese error es \(o(\sqrt{kt})\) en el régimen de potencias. Al integrar la identidad diferencial de (FB1) entre \(t\) y \(2t\) se obtiene
+\[
+ c\sqrt{kt}\le
+ \int_t^{2t}\mathbb E(|\mathcal O(s,k)|-1)\,ds
+ \le t M\mathbb P(\tau_k>t)+O(tk(kt)^{-20}).
+\]
+Esto demuestra (FB4).
+
+\subsection{Fijación permanente en el modelo de radio dos}
+Escribamos $A(v,j)$ para las filas iniciales de los óptimos planos de radio dos hasta $(v,j)$. Para $k=T^{a+o(1)}$, $0<a<1$, $\ell=T/k$, se obtiene en el dominio fijo $[1,k]$
+\[
+ \mathbb P\!\left( A(T',y)=\{1\}\text{ para todo }T'\ge T,
+                          \ 1\le y\le k \right)
+      \ge 1-C\Lambda^C\ell^{-1/2},\qquad \Lambda=\log(2+Tk).
+                                                         \tag{FR4}
+\]
+Tomemos $d=\lceil\Lambda^B\rceil$ con $B$ suficientemente grande para la bisección usada en (FB4) y el tiempo único
+$s=dT/k$. Para cada $y$ con $y-1\ge d$, la primera hoja de la
+bisección temporal desde $(0,1)$ hasta $(T,y)$ tiene duración
+$T2^{-j}\ge Td/(y-1)\ge s$. La misma forma gruesa y los mismos
+exponentes sirven simultáneamente para $y\le k$, pues sus aspectos
+$T/(y-1)$ son por lo menos $\ell$; las excepciones admiten la unión
+polinómica. El avance de la primera hoja es $\le 3d$, incluso si se
+partió de perfil plano, tomando virtualmente la fila 1 como origen al
+acotar el avance. Para $y-1<d$ la propia monotonía de la fila en el
+camino basta. En consecuencia, para todos los $y$ y todos los óptimos
+planos a tiempo $T$, su fila en $s$ está en $\{1,\ldots,1+3d\}$.
+
+En un dominio de $m$ filas sea $\tau_m$ la primera vez en que todas las
+filas tienen origen óptimo único 1. Ese estado del vector de conjuntos
+de orígenes es absorbente: todo óptimo posterior prolonga un óptimo de
+alguna fila en el instante de fijación. En cualquier tiempo $v$ se tiene
+$\mathbf1_{\{\tau_m>v\}}\le\sum_{j=1}^m (|A(v,j)|-1+
+\mathbf1_{\{H(v,j)=0\}})$ por el argumento de la primera marca.
+Integrando en $v$ de cero a $s$, usando la misma identidad de actividad que en radio uno,
+$\partial_v F(v,j)=\mathbb E|A(v,j)|$, y el techo estacionario (FB3),
+resulta en todo radio positivo
+\[
+ s\,\mathbb P(\tau_m>s)\le \mathbb E(\tau_m\wedge s)
+    \le\sum_{j=1}^m[F(s,j)-s+1]
+    \le 2\sqrt s\sum_{j=1}^m\sqrt{j-1}+m .                 \tag{FR5}
+\]
+Para el término de altura cero se ha usado $\int_0^s e^{-v}\,dv\le1$.
+Con $m=1+3d$ y $s=d\ell$ (FR5) da $O(d/\sqrt\ell+1/\ell)$.
+Por ello en el primer corte se han fijado todas las filas que pueden
+visitar los prefijos. El prefijo de cualquier óptimo
+plano hasta $T$ es óptimo plano hasta su propia fila en $s$, pues se
+podría concatenar una mejora con el mismo sufijo. Por tanto a tiempo
+$T$ todas las filas tienen ya origen único 1 y ambas alturas planas y
+de semilla coinciden fila a fila. A partir de ese perfil común las
+actualizaciones son idénticas. Asimismo, todo óptimo plano a tiempo
+posterior tiene como prefijo algún óptimo plano de una fila a tiempo
+$T$, con origen único 1. Esto da la afirmación simultánea para todos
+los tiempos posteriores, sin discretizarlos.
+
+\section{Qué mide la inserción en el contraste}
+
+Sea \(F_k(t)=\mathbb EH_F(t,k)\), con \(k\) fijo al derivar. Para \(k=t^{a+o(1)}\), \(0<a<1\), el control del primer collar, la desigualdad que precede a (FB1), y las dos cotas de (FB4) implican
+\[
+  F_k'(t)-1=t^{-(1-a)/2+o(1)}. \tag{FB5}
+\]
+En el sentido superior explícito \(F_k'(t)-1\le C\Lambda^{12}\sqrt{k/t}+O(k(kt)^{-20})\) para \(t\) suficientemente grande. En el sentido inferior basta \(F_k'(t)-1\ge\mathbb P(\tau_k>t)-e^{-t}\).
+
+En un corte temporal determinista \(u\in[0,t]\) se inserta una marca en la fila \(i\) y denotamos por \(D_{i,u}^+H\) la ganancia del valor terminal. Dados los perfiles físicos \(P_i\) del prefijo plano y \(C_i\) de continuación desde \(i\), vale
+\[
+ H=\max_i(P_i+C_i),\qquad
+ D^+_{i,u}H=\left(1+\max(P_i,P_{i-1})+C_i-H\right)_+ ,
+\]
+con \(P_0=-\infty\), y con ganancia cero si \(C_i=-\infty\). Para obtener la derivada de \(F_k\) puede abrirse un intervalo adicional de duración \(h\) en \(u\); el entorno concatenado sigue siendo Poisson. En el caso de dos o más marcas en ese intervalo, la ganancia está acotada en valor absoluto por los conteos totales de las configuraciones más el número de marcas nuevas, que tienen momentos finitos para \(k,t\) fijos y son independientes de la multiplicidad en el intervalo añadido, salvo por las marcas nuevas mismas. Su esperanza sobre ese evento es \(O_{k,t}(h^2)\). Al pasar a la derivada,
+\[
+ \sum_{i=1}^k \mathbb E D_{i,u}^+H=F_k'(t).
+\]
+Sea \(Z_u\) la fila en \(u\) de cualquier óptimo seleccionado, aun usando todo el entorno. Puesto que \(D_{Z_u,u}^+H\ge1\), se obtiene la identidad
+\[
+ \mathbb E\sum_i\left|D^+_{i,u}H-\mathbf1_{\{i=Z_u\}}\right|
+       =F'_k(t)-1. \tag{FB6}
+\]
+Las entradas son enteras. Por (FB5), la probabilidad de que el vector completo de ganancias difiera en alguna fila del vector unitario de la selección es a lo sumo \(t^{-(1-a)/2+o(1)}\), uniformemente sobre \(u\) determinista. Además, cualquier fila usada por algún óptimo da ganancia al menos uno. Por tanto la esperanza del número de filas de corte óptimas en exceso de una tiene esa misma cota en cada \(u\), y la duración esperada del conjunto de tiempos con dos o más filas óptimas es \(O(\Lambda^{12}\sqrt{kt})\). 
+
+\paragraph{Versión libre y un contraste en norma uno.}
+Sea \(l_k(t)=\mathbb E L(t,k)\), y en el modelo libre permitamos atravesar filas sin tomar marcas. Al tiempo inicial el conjunto de filas de partida de caminos óptimos al terminal \(k\) es un intervalo \([1,R(t)]\): cualquiera que pueda partir desde \(i\) puede también partir desde una fila menor. La maximalidad de \(R(t)\) vale para todos los terminales por debajo de \(k\) por el mismo cruce de caminos que en la prueba de absorción; los tramos verticales libres se pueden completar a igual tiempo al empalmar. La composición de óptimos implica que \(R(t)\) es no creciente en \(t\). Anteponer una marca en \(i\) incrementa el valor si y sólo si se puede recogerla antes de un camino libre óptimo, es decir si \(i\le R(t)\). Por tanto \(l'_k(t)=\mathbb ER(t)\) y \(l_k\) es cóncava en \(t\). En particular, por (FB3),
+\[
+ 0\le l'_k(t)-1\le [l_k(t)-t]/t\le 2\sqrt{(k-1)/t}.
+\]
+Denotemos por \(Z_u^L,Z_u^H\) sendas filas de corte de óptimos en los dos modelos en los mismos relojes. La inserción en \(i\) del libre siempre tiene ganancia cero o uno, y gana uno si \(i=Z_u^L\). La inserción de tiempo en \(u\) da \(\mathbb E\sum_i|D^+_{i,u}L-\mathbf1_{\{i=Z_u^L\}}|=l'_k(t)-1\). Por la desigualdad triangular en la norma uno y (FB6), para \(E=L-H_F\),
+\[
+ \left|\mathbb E\sum_i|D^+_{i,u} E|-2\mathbb P\{Z_u^L\ne Z_u^H\}\right|
+ \le l'_k(t)-1+F'_k(t)-1\le C\Lambda^{12}\sqrt{k/t}
+ \tag{FB7}
+\]
+en el régimen de potencias. Se pueden elegir filas iguales cuando exista una fila compartida por dos óptimos. El resto de (FB7), integrado en \(u\), es a lo sumo \(C\Lambda^{12}\sqrt{kt}\), mayor que \(\sigma^2\) en \(a=7/10\).
+
+\paragraph{Las dos filas del contraste.}
+Para el libre, escribimos \(D^+_{i,u}L\) para el mismo operador y \(Z_L(u)\) para la fila de cualquier óptimo en el corte. Si se abre allí un intervalo de tiempo infinitesimal se obtiene, como en (FB6),
+\[
+ \mathbb E\sum_i |D_{i,u}^+L-\mathbf1_{\{i=Z_L(u)\}}|
+      =\partial_t\mathbb EL(t,k)-1\le 2\sqrt{(k-1)/t}.
+\]
+La última desigualdad se ve diferenciando la mezcla de Poisson para la palabra de filas, que da \(t\partial_t \mathbb EL=\mathbb E\sum_{z\in\eta}(L(\eta)-L(\eta-\delta_z))\) a \(k\) fijo. Quitar una marca de una cadena libre cuesta a lo sumo uno y toda marca cuyo borrado cuesta algo pertenece a cualquier cadena óptima. La suma queda acotada por \(L\) y se aplica (FB3).
+
+Sea \(Z_H(u)\) cualquier selección óptima física. Con \(e_j\) el vector unitario de la fila \(j\), la desigualdad triangular da, para \(0<a<1\) fijo y \(k=t^{a+o(1)}\),
+\[
+ \sup_{0\le u\le t}\mathbb E\big\|
+       D^+_{\cdot,u} E_k-(e_{Z_L(u)}-e_{Z_H(u)})\big\|_1
+          \le C\Lambda^C\sqrt{k/t}.                         \tag{C1}
+\]
+El supremo recorre tiempos deterministas. La integridad da la misma cota para la probabilidad de cualquier discrepancia en el vector. En toda malla determinista de \(m\) tiempos, el fallo simultáneo es a lo sumo \(C m\Lambda^C\sqrt{k/t}\). En el primer blanco \(a=7/10\), con \(m=t^{1/20+\varepsilon+o(1)}\), \(0<\varepsilon<1/40\), vale (C1) como igualdad de vectores en todos los cortes de esa malla, salvo probabilidad \(t^{-1/10+\varepsilon+o(1)}\).
+En ese evento, si las dos filas coinciden, toda inserción en el corte tiene efecto cero en el defecto. Si las filas difieren, en exactamente dos filas la inserción lo cambia, con signos opuestos. Este resultado concierne a los óptimos originales. Para interpolaciones y remuestreo de franjas queda la estimación de altura (H3).
+
+
+Como $\|e_{Z_L}-e_{Z_H}\|_1=2\mathbf1_{\{Z_L\ne Z_H\}}$, (C1) también da
+\[
+ \left|\mathbb E\sum_i|D^+_{i,u}E_k|-2\mathbb P(Z_L(u)\ne Z_H(u))\right|
+       \le C\Lambda^C\sqrt{k/t}.
+\]
+Se puede desempatar a favor de una fila común cuando exista. Integrar la cota del resto en $u$ da $t^{17/20+o(1)}$ para $a=7/10$, mientras $\sigma^2=t^{23/30+o(1)}$. Aun para el primer momento de los efectos de inserción, esa estimación por sí sola es insuficiente para una cota de varianza a escala KPZ.
+
+\section{Una ventana de salida elegida por el optimizador}
+Sea \(K_T(i,j)\) el núcleo físico con semilla en la fila \(i\), salida en \(j\) y duración \(T=n\ell\). Las filas son homogéneas. Sólo se usan pares con \(c n\le j-i\le Cn\), y \(n,\ell\) crecen como potencias. Para un intervalo \(I=[u,u+b]\) y otro \(J=[v,v+w]\) ponemos
+\[
+ D(I,J)=K_T(u+b,v+w)-K_T(u+b,v)-K_T(u,v+w)+K_T(u,v).
+\]
+En el evento de factibilidad simultánea es una medida positiva de los rectángulos en la rejilla de extremos. En efecto, los caminos físicos de pares en orden opuesto se encuentran y pueden intercambiar los sufijos. La aditividad sobre cortes horizontales o verticales es algebraica. Las esquinas inviables se eliminan al tomar esperanzas como se indica abajo.
+
+\paragraph{Cota sin pérdida fija en altura.}
+Sea \(J_0\) una envolvente determinista de longitud \(W\), con todos sus pares con \(I\) en la banda característica. Para cualquier subintervalo aleatorio \(J_*\subset J_0\), dependiente incluso de todos los relojes, vale
+\[
+ \mathbb E[D(I,J_*)\mathbf1_{\mathcal A}]\le
+ C\Lambda^C b\big(\sqrt\ell\,W/n+\sqrt\ell\,n^{-1/3}+\ell^{-1/4}\big)
+ +O(e^{-cT}).
+ \tag{S}
+\]
+Aquí \(\mathcal A\) exige factibilidad en todos los pares de la banda que se utilizan. Una escalera de saltos unitarios desde \(i\) hasta \(j\) espera una suma de \(j-i\) variables exponenciales de tasa uno. Como \(n=o(T)\), infactibilidad tiene probabilidad \(O(e^{-cT})\) aun uniendo polinómicamente. En particular, podemos usar la cota en el evento en que un intervalo elegido esté dentro de \(J_0\), por la positividad. Sirve también si \(I\) y \(J_0\) se eligen con información conjuntamente independiente de los relojes de \(K_T\), con cotas uniformes en sus dimensiones.
+
+Para probar (S), denote \(F(m)=\mathbb E K_T^*(0,m)\), donde \(K_T^*=0\) en caso inviable. Monge para \([0,1]\times[m,m+1]\) y la invariancia por traslación dan
+\[
+ F(m+1)+F(m-1)-2F(m)\le C e^{-cT}.
+\]
+En efecto, al truncar en el evento de flujo viable el error de cada media es exponencial por Cauchy--Schwarz y los momentos de los conteos de Poisson. Se puede restar \(C e^{-cT}m^2\) de \(F(m)\) para disponer de una función cóncava en la banda ligeramente ampliada. El error exponencial absorbe todos los factores polinómicos que siguen.
+
+La forma para semilla de las notas de franjas, integrada, es uniforme en esa banda:
+\[
+ |F(m)-g(T,m)|\le C\Lambda^C(\sqrt\ell\,n^{1/3}+n/\ell).
+\]
+Para \(p=\lceil n^{2/3}+n\ell^{-3/4}\rceil=o(n)\), las secantes de longitud \(p\) encierran la diferencia unitaria de la función cóncava. El error al comparar cualquiera de ellas con \(\sqrt{T/m}\) está acotado por
+\[
+ C\sqrt\ell\,p/n+C\Lambda^C(\sqrt\ell\,n^{1/3}+n/\ell)/p
+ \le C\Lambda^C(\sqrt\ell\,n^{-1/3}+\ell^{-1/4}).
+\]
+Ahora bien, \(0\le D(I,J_*)\le D(I,J_0)\) en \(\mathcal A\). La media de las cuatro esquinas derechas es una suma de \(b\) diferencias de incrementos de \(F\), evaluados a distancias que difieren en \(W\). Las derivadas de la forma difieren en \(O(\sqrt\ell W/n)\). Al imponer \(\mathcal A\), el costo es exponencial. Así queda demostrado (S), sin un error aditivo fijo al comparar con el modelo plano.
+
+Si la entrada real de dos perfiles arbitrarios \(p_1,p_2\) está en \(I\) para cada salida considerada, sea \(U_j(y)=\max_{x\in I}(p_j(x)+K_T(x,y))\). Los incrementos entre dos salidas de cada \(U_j\) están entre los incrementos de \(K_T(u,\cdot)\) y \(K_T(u+b,\cdot)\), por Monge. De aquí
+\[
+ \operatorname{osc}_{J_*}(U_1-U_2)\le D(I,J_*).
+\]
+En particular, \(D(I,J_0)=0\) fuerza a \(K_T|_{I\times J_0}\) a ser de la forma \(A(i)+B(j)\); todos estos perfiles adquieren una forma común salvo una constante. No se condicionan los relojes a la selección de los ganadores. Esta igualdad de valores no requiere coalescencia geométrica de todas las geodésicas.
+
+\paragraph{Aplicación a un corte macroscópico.}
+En \(k=t^{7/10+o(1)}\) se toma \(n\asymp k\). El corredor real a tiempo macroscópico tiene una envolvente determinista de anchura \(W=t^{19/40+o(1)}\). Las tres potencias dentro del paréntesis de (S) son \(-3/40,-1/12,-3/40\), respectivamente. Por integridad y Markov,
+\[
+ \mathbb P\{D(I,J_0)>0,\ \mathcal A\}\le b\,t^{-3/40+o(1)}.
+\]
+Para \(b=t^{\eta+o(1)}\), \(0<\eta<3/40\), vale la igualdad simultánea salvo constante en el corredor con probabilidad \(1-t^{\eta-3/40+o(1)}\) o mayor, incluyendo el error de factibilidad. La estimación es para toda la ventana seleccionada y permite simultáneamente cualquier número de elecciones dentro del corredor.
+
+En el caso \(b=t^{7/20+o(1)}\), si la ventana elegida \(J_*\) tiene anchura a lo sumo \(w=t^{7/20+o(1)}\), el módulo espacial (ME) en los dos núcleos extremos da
+\[
+ D(I,J_*)\le C\Lambda^C\{\sqrt{\ell w}+\sqrt\ell\, b w/n\}
+ =t^{13/40+o(1)}
+\]
+en el evento regular. En efecto, las dos pendientes de forma entre las mismas salidas, para las dos entradas extremas, difieren en \(O(\sqrt\ell b/n)\). La cota vale simultáneamente en todos los extremos deterministas del corredor antes de elegir \(J_*\). Como (S) da \(\mathbb E D\mathbf1_{\mathcal A}\le t^{11/40+o(1)}\), el segundo momento truncado por el evento regular vale a lo sumo \(t^{3/5+o(1)}\). Las excepciones del módulo se absorben cuando su probabilidad y los momentos se toman tal como en (ME).
+
+
+\section{Mesetas seleccionadas por una prueba exterior}
+\paragraph{El gradiente del LPP en dos filas.}
+Sea $P_m(v)$ el paso libre en $m$ filas y tiempo $v$, con un comienzo
+común para todos los tamaños. Si $m\ge\Lambda^Q$, $v/m=\lambda_0$
+es comparable a $\ell$ y $Q$ es una constante suficientemente grande,
+para $J\ge0$ se tiene, uniformemente en estas cajas de tamaño polinómico,
+\[
+ \mathbb P(P_{m+2}(v)-P_m(v)\le J)
+       \le C(J+1)^2/\ell+O_B(t^{-B}).                         \tag{G1}
+\]
+Explicamos la comparación en el borde. Usamos el tándem libre
+estacionario de Poisson: una fuente en la fila $0$ de tasa $1+\delta$,
+$\delta=2/\sqrt{\lambda_0}$, y huecos espaciales iniciales geométricos
+independientes de parámetro de razón $(1+\delta)^{-1}$. En tiempo
+$v$ los huecos conservan esa misma ley producto. Ésta es la ley de
+equilibrio de las colas $M/M/1$ en el tándem: en cada cola la ocupación
+aumenta con el reloj propio de tasa uno y disminuye con los intentos
+de servicio de tasa $1+\delta$ cuando está ocupada. El reloj producido
+en una fila es la unión de sus llegadas y los servicios no usados;
+Burke con servicios no usados permite iterar manteniendo independencia
+de las ocupaciones finales (véase [Reparación local, sección sobre
+Burke marcado]).
+
+Con probabilidad $1-O_B(t^{-B})$, tanto en $m$ como en $m+2$ el
+óptimo estacionario entra desde el borde temporal alimentado. En
+efecto, la envolvente de los candidatos que usan el perfil inicial en
+las filas tiene media de forma a lo sumo
+\[
+ v+\max_{0\le b\le m+2}\{b/\delta+2\sqrt{v(m+3-b)}\}
+       \le v+2\sqrt{vm}+O(\sqrt{\lambda_0}),
+\]
+por la elección de $\delta$. Un candidato en el borde temporal a
+$s_0=v-m/\delta^2=3v/4$ tiene forma de altura
+$v+\delta v+m/\delta=v+(5/2)\sqrt{vm}$. Las sumas de geométricas
+en las primeras $b$ filas difieren de $b/\delta$ en a lo sumo
+$C_B\sqrt{\lambda_0}(\sqrt m\,\Lambda+\Lambda^2)$ simultáneamente,
+por Chernoff. El error del conteo de fuente es $O_B(\sqrt v\Lambda+\Lambda^2)$.
+El de los kernels es $O_B((\sqrt v+m)\Lambda)$ por [M, Lema 13.3].
+Estos errores son $o(\sqrt{vm})$ para $m\ge\Lambda^Q$ y $Q$ grande.
+La misma comparación vale al variar en dos filas el terminal.
+
+En ese evento, ambos terminales coinciden con el modelo que inicia
+vacío espacialmente y conserva la fuente. La ventaja que añade una
+fuente al valor libre disminuye al aumentar la fila terminal. En
+efecto, es el máximo sobre $s\ge0$ de
+$N_0(s)+P_{m'}((s,v])-P_{m'}((0,v])$; cada sumando disminuye en
+$m'$ por orden planar (intercambio de colas de un camino que parte
+más tarde y termina más alto con otro que parte antes y termina más
+bajo). Luego el incremento libre de $m$ a $m+2$ es al menos la suma
+de dos huecos estacionarios. La probabilidad de que esa suma no
+exceda $J$ es a lo sumo $C(J+1)^2\delta^2$, por la masa de cada
+geométrica y el conteo de pares de enteros. Esto prueba (G1).
+
+
+En un tiempo determinista $u$ leamos el futuro libre de duración $v=t-u$
+en orden inverso de filas. Escribimos $x=k-i+1$ y $q_x=Q_i(v)$.
+Sea $b_x$ un vector determinista (o cualquiera fijado por el pasado);
+$\mathcal M=\arg\max_x(b_x+q_x)$. Sea $r\ge1$ fijo y supongamos que
+en una banda $D$ se cumplen $v/x\asymp\ell$, $x\ge\Lambda^Q$ y
+$x+r+C_B\Lambda\le k$, con $\ell$ creciente como potencia.
+Entonces
+\begin{equation}
+ \mathbb E_Q \sum_{x\in D}\mathbf1_{\{x,\ldots,x+r\in\mathcal M,
+                                     \ q_x=\cdots=q_{x+r}\}}
+       \le C_r\ell^{-r/2}+O_B(t^{-B}).                        \tag{GT}
+\end{equation}
+Las constantes son uniformes en $b$ y en la banda con las constantes
+de comparabilidad dadas. Para el problema físico, sean $h_i$ las alturas en el corte y $U_i=\max_{j\le i}h_j$. Una marca suprimida es una actualización con $\max(h_i,h_{i-1})<U_i$, lo cual implica $U_i=U_{i-1}=U_{i-2}$. Si $i$ maximiza $U_i+Q_i$, la monotonía de $Q$ hace que los tres valores futuros sean iguales y las tres filas maximicen. Por tanto tomar $b_x=U_i$ y
+$r=2$ incluye todas las marcas suprimidas que son ganadoras; se
+suman las probabilidades sobre la banda completa. No se supone que
+el ganador sea independiente de los huecos posteriores.
+
+\paragraph{El cambio inyectivo en el patrón de RSK.}
+Al aplicar RSK a la palabra de las marcas, en filas y tiempo
+reflejados, las $q_x$ son las primeras partes de las formas
+$\lambda^{(x)}$ al restringir el alfabeto a $1,\ldots,x$.
+Condicionadas por $\lambda^{(k)}$, todas las cadenas entrelazadas de
+diagramas tienen el mismo peso: la palabra condicionada a su largo
+es uniforme, y cada tableau semiestándar con forma final fija admite
+el mismo número de tableaux estándar de registro. Condicionemos
+además todas las partes de orden $\ge2$ en todas las formas. La ley
+restante es uniforme sobre los caminos enteros $q_1\le\cdots\le q_k$
+con $q_k$ fijo y las restricciones inferiores de entrelazamiento
+$q_x\ge\lambda^{(x+1)}_2$ ($x<k$), además de las que ya impone cada
+diagrama. Elevar un segmento de la primera línea conservando la
+monotonía y el extremo final respeta estas restricciones.
+
+Sea $H=\lfloor c\sqrt\ell\rfloor$ y $b_0=\lceil C_B\Lambda\rceil$.
+Llamaremos donante para $x$ a un índice
+$y\in[x+r+1,x+r+b_0]$ con $q_y-q_{y-1}\ge H$.
+En un camino contado en (GT), fijemos un tal $y$ y escojamos
+$1\le a_1<\cdots<a_r\le H$. Sumamos $a_h$ a $q_{x+h}$ para
+$h=1,\ldots,r$ y $a_r$ a cada $q_j$ con $x+r<j<y$. El hueco en
+$y$ permite el cambio, aun cuando $y=k$. La puntuación en $x+r$
+sube en $a_r$ y alcanza el nuevo máximo. Es el \emph{primer}
+maximizador: a la izquierda todos los aumentos fueron menores;
+fuera del intervalo ningún aumento excedió $a_r$. Conocido este
+primer maximizador se recupera $x$ y entonces los $a_h$, restando
+$q_x$ a las primeras $r$ alturas modificadas, porque antes estaban
+en la misma meseta. Si se registra además $y-x-r$, entre 1 y $b_0$,
+se reconstruye el camino original completo. En cada clase equiprobable
+de patrones, la inyección da
+\[
+ \binom Hr\,\mathbb E_Q\sum_{x\ \mathrm{contado}} \#\{y\text{ donante para }x\}
+       \le b_0 .
+\]
+Esta desigualdad vale también después de integrar los datos
+condicionados. El perfil $b_x$ no se alteró en ninguna modificación.
+
+Falta verificar que el numerador tiene típicamente al menos
+$c_0b_0$ donantes por cada $x\in D$. Aplicamos la misma comparación
+con la fuente de tasa $1+2/\sqrt{v/x}$ usada en (G1), simultáneamente
+en los terminales $x+r,\ldots,x+r+b_0$. Como $b_0=o(x)$, la misma
+ventaja estricta de forma hace que en todos ellos gane el borde
+temporal, con fallo $O_{B'}(t^{-B'})$ para $B'$ prefijado. En este
+acoplamiento \emph{cada} hueco del perfil libre es al menos el
+correspondiente hueco estacionario: se usa la disminución de la
+ventaja de la fuente entre cada par de terminales consecutivos,
+tal como se probó en (G1). En el estacionario son geométricos
+independientes de media comparable a $\sqrt\ell$, por lo que cada
+uno es $\ge H$ con probabilidad al menos $2c_0>0$. Chernoff da
+$O(e^{-c b_0})$ para tener menos de $c_0 b_0$ donantes, además del
+fallo anterior. Aumentando $C_B,B'$ se puede unir sobre todas las
+filas y cobrar el número total de candidatos, a lo sumo $k$, en la
+excepción. La inyección y $\binom Hr\asymp\ell^{r/2}$ prueban (GT).
+
+\paragraph{Dos perfiles libres independientes.}
+Si $q_x$ es el perfil futuro y $p_x$ es un perfil libre independiente
+leído en sentido inverso, las dos rarezas se multiplican aun en el
+conjunto de ganadores de $p+q$. Precisamente, sea $D$ una banda en
+la que los tamaños efectivos de los dos rectángulos por fila tienen
+aspectos comparables a $\ell$, ambos anchos son $\ge\Lambda^Q$
+y hay $b_0+r$ filas disponibles a ambos lados. Entonces
+\[
+ \mathbb E\sum_{x\in D}\mathbf1_{\{x,\ldots,x+r\in\arg\max(p+q),\;
+     q_x=\cdots=q_{x+r},\;p_x=\cdots=p_{x+r}\}}
+ \le C_r\ell^{-r}+O_B(t^{-B}).                                \tag{GT3}
+\]
+Se puede sumar una función determinista a las puntuaciones siempre
+que se conserve la condición de que las $r+1$ posiciones eran
+maximizadoras antes del cambio. Para $r=2$ basta una meseta común
+seleccionada de tres filas y se obtiene $C/\ell^2$.
+
+Condicionemos las dos clases de patrones RSK por separado, tal como
+en (GT). Por independencia su producto es equiprobable. En buena
+configuración hay $c b_0$ donantes a la derecha en $q$ y otros
+$c b_0$ a la izquierda en $p$; se usa la misma prueba en el sentido
+de crecimiento de cada perfil. Elijamos un donante en cada lado.
+Hagamos el cambio de (GT) en $q$ con
+\[
+ 1\le a_1<\cdots<a_{r-1}\le H/4,\qquad 3H/4\le a_r\le H,
+\]
+omitiendo el primer intervalo cuando $r=1$. En $p$ hagamos el cambio
+reflejado desde $x+r$ hacia $x$, con escalones
+$1\le c_1<\cdots<c_r\le H/4$ y prolongación de $c_r$ hacia el
+donante de la izquierda. Cada lado tiene al menos $c_r' H^r$
+elecciones de escalones para $H$ grande. La subida combinada en
+$x+r$ es $a_r$. Antes de ese índice es a lo sumo $H/2$. Después
+de él sólo hay el aumento del perfil $q$ y no excede de $a_r$.
+En consecuencia $x+r$ es el primer maximizador de la suma
+modificada y determina el bloque. Sobre él $q_x$ y $p_{x+r}$
+son los dos valores originales intactos; restándolos se recuperan
+los escalones de las dos caras. Con los dos desplazamientos de los
+donantes, entre $1$ y $b_0$ cada uno, se deshacen ambas modificaciones.
+La comparación de multiplicidades da
+$C b_0^2/[(c b_0)^2 H^{2r}]$; la excepción de los donantes, aun
+sumada sobre los índices, es $O_B(t^{-B})$. Esto demuestra (GT3).
+El pasado de OSBD que interviene en la comparación física tiene un perfil distinto;
+(GT3) se aplica a los cortes cuya hipótesis es literalmente de dos
+perfiles libres.
+
+
+En $a=7/10$ las dos cotas de tres filas tienen órdenes $t^{-3/10+o(1)}$ y $t^{-3/5+o(1)}$, respectivamente. Para cobrar el segundo factor en el contraste físico haría falta controlar la meseta del pasado físico en la fila elegida por el máximo conjunto. La distribución condicional de ese pasado es precisamente la parte que la inyección en los dos tableaux utiliza en (GT3). Incluso una transferencia de esta cota local exigiría controlar su acumulación en el tiempo para obtener concentración de $E_k$.
+
+\section*{Del costo común al umbral de fluctuación}
+Para enunciar la reducción siguiente, recordamos [DU, (H2)]. En \(a=7/10\), tomemos \(M\asymp k/d\) franjas, \(d=t^{13/20-\varepsilon+o(1)}\), \(0<\varepsilon<1/40\), y \(s_d=\sqrt{\ell}\,d^{1/3}\). En una franja de avance \(d\), se interpolan linealmente dos copias independientes del núcleo físico, \(K_\theta=(1-\theta)K+\theta K'\), y se conserva el entorno exterior. Sea \(\Gamma_r(\theta)\) la mínima suma de las dos pérdidas de altura al imponer un mismo par de filas a las optimizaciones exterior libre y exterior física. Poniendo \(\bar\Gamma=M^{-1}\sum_r\int_0^1\mathbb E\Gamma_r(\theta)\,d\theta\),
+\[
+ \operatorname{Var}E_k\le C s_d\,t^{2/5+o(1)}
+           +C\Lambda^C M s_d\,\bar\Gamma+o(1).
+\]
+Bastaría demostrar \(\bar\Gamma\le t^{7/20-2\varepsilon/3-\delta}\) para algún \(\delta>0\); éste es (H3). Su consecuencia inmediata sería TW--GUE puntual con centrado \(t+2\sqrt{tk}-\mathbb E E_k\). El paso al campo uniforme en este nuevo exponente requeriría además la comparación de campo y de sus centrados.
+
+\section{Separación de los cortes y transporte de las marcas suprimidas}
+\label{sec:interfaces}
+Fijamos una franja y $\theta$ como en (H1)--(H3). Escribamos
+$p_0,p_1$ para los perfiles exteriores de prefijo físico y libre,
+$q_0,q_1$ para los de sufijo físico y libre, y
+\[
+ T(p,q)=\max_{(i,j)\in\mathcal D}
+       \{p(i)+K_\theta(i,j)+q(j)\},\qquad
+ \bar p=(p_0+p_1)/2,\quad \bar q=(q_0+q_1)/2 .
+\]
+$\mathcal D$ es la banda determinista de (H1), con el extremo global
+impuesto cuando corresponda. Las parejas y los perfiles son finitos en
+el evento de huecos regulares: toda porción exterior no trivial dura al
+menos $V\gg k\log(2+kt)$, tiempo suficiente para una escalera física
+incluso de $k$ filas. Las variables de cada una de las tres partes se
+definen antes de restringir al evento. Para formular la independencia
+sin condicionar por éste, se pueden reemplazar por una convención
+determinista las entradas inviables de cada perfil o núcleo usando sólo
+su propio reloj. Los complementos tienen probabilidad de potencia
+arbitraria y alturas con momentos polinómicos.
+
+Definamos $J_p(q)=T(p_0,q)+T(p_1,q)-2T(\bar p,q)$ y
+$J_q(p)=T(p,q_0)+T(p,q_1)-2T(p,\bar q)$. Además del costo $\Gamma$
+de la diagonal $(p_0,q_0),(p_1,q_1)$, llamemos $\Gamma^\times$ al
+análogo de $(p_1,q_0),(p_0,q_1)$, con el mismo centro. Por convexidad
+ambos son positivos o nulos. El desarrollo de las dos diagonales da
+\begin{equation}
+ \Gamma\le\Gamma+\Gamma^\times
+       =J_p(q_0)+J_p(q_1)+2J_q(\bar p).             \label{eq:cortes-jensen}
+\end{equation}
+También vale la igualdad intercambiando prefijo y sufijo.
+Cada término de la derecha es un problema de selección en una sola
+fila. Por ejemplo, $J_p(q)$ usa el perfil de prueba
+$V_i=\max_{j:(i,j)\in\mathcal D}\{K_\theta(i,j)+q(j)\}$, independiente
+del par $(p_0,p_1)$. El tercero usa la prueba
+$\max_i(\bar p(i)+K_\theta(i,j))$, independiente de $(q_0,q_1)$.
+Estas independencias son exactas aun cuando la franja decide la fila
+ganadora. En los extremos del rectángulo uno de los dos perfiles es
+trivial; el núcleo de la primera franja puede incorporar el inicio plano.
+
+\paragraph{Una marca produce un intervalo de filas terminales.}
+En el prefijo, sean $h_i$ las alturas físicas y $U_i=\max_{a\le i}h_a$.
+Como en la fórmula por marcas unitarias, $U$ es el perfil libre que
+retiene del pasado sólo las marcas aceptadas, decisión tomada antes
+de cada marca. Fijemos la hora de corte $S$.
+Para cada marca omitida $z=(i,s)$ anterior al corte existe un intervalo
+de enteros $I_z\subset[i,k]$ (se admite el vacío) tal que, simultáneamente
+para todas las filas terminales $j$,
+\begin{equation}
+   L_j(S)-U_j(S)=\sum_{z\ {\rm omitida}}\mathbf1_{\{j\in I_z\}}.
+                                                        \label{eq:marca-intervalo}
+\end{equation}
+Para demostrarlo, sean $K^z(a,j)$ los valores del núcleo libre entre
+$s$ y $S$ en las filas $a,\ldots,j$, omitiendo la marca de tiempo $s$.
+Póngase $K^z(a,j)=-\infty$ si $a>j$. Al mantener las marcas aceptadas
+del pasado y todas las posteriores, el borrado en $z$ cuesta la unidad
+en la fila $j$ precisamente cuando $j\ge i$ y
+\[
+       U_i(s-)+K^z(i,j)=\max_a \{U_a(s-)+K^z(a,j)\}.
+\]
+El principio de cruce de dos caminos libres da la desigualdad de
+Monge
+$K^z(a,j)+K^z(a',j')\ge K^z(a,j')+K^z(a',j)$ si
+$a<a'$ y $j<j'$ con entradas factibles. Se intercambian los sufijos
+de los caminos que enlazan las parejas de la derecha, al cruzarse;
+los segmentos verticales libres permiten escoger el punto de cruce.
+Por tanto cada comparación de $i$ con $a<i$ impone una cola derecha
+en $j$. La comparación con $a>i$ impone una cola izquierda que incluye
+los $j<a$. La intersección es un intervalo. Telescopar en orden
+cronológico da \eqref{eq:marca-intervalo}.
+
+Para el sufijo con semilla en la fila variable y terminal fijo se aplica
+la misma representación con tiempo y filas invertidos. Hay que cuidar
+las dos condiciones de la cadena de marcas. Con $u=t-S$ y la fila
+invertida $b=k+1-i$, el primer reloj recogido por la cadena invertida
+debe ser el de la fila $1$ y su última fila puede ser $b$ o $b-1$.
+Sea $h^*_a(u)$ la altura entre cadenas invertidas con primera marca en
+$1$ y última en $a$. Una fila virtual $0$ de altura permanente cero y
+las filas restantes inicializadas a $-\infty$ imponen esta condición.
+La actualización en $a$ es $1+\max(h_a^*,h_{a-1}^*)$.
+El sufijo físico buscado es $\max(h_b^*,h_{b-1}^*)$, incluyendo la
+cadena vacía para $b=1$. Si $U_b^*=\max(0,h_1^*,\ldots,h_b^*)$,
+la decisión de aceptación en la construcción de marcas suprimidas es
+$\max(h_a^*,h_{a-1}^*)=U_a^*$ antes de la marca. El mismo argumento
+da \eqref{eq:marca-intervalo} para el libre menos $U_b^*$. Los
+intervalos siguen siendo intervalos al deshacer la inversión.
+
+Reemplazar $h_j$ por $U_j$ en todo un prefijo cambia la norma suprema
+del perfil en $O(\log^C(2+kt))$, con excepción de probabilidad de
+potencia arbitraria; lo mismo vale para reemplazar
+$\max(h_b^*,h_{b-1}^*)$ por $U_b^*$ en el sufijo.
+En efecto, para cada extremo candidato el tiempo $u\ge V$ y el número
+de filas $q\le k$ dan $u/q\ge V/k$, una potencia positiva de $t$.
+Se aplica la bisección sobre el último subintervalo de la prueba de
+extremo fijo por marcas unitarias. Mientras el ancho supera
+$R=\log^D(2+kt)$, la distorsión relativa es
+$O(\log^C(2+kt)(R^{-1/4}+(V/k)^{-1/4}))=o(1/\log t)$ con $D$ grande.
+Después el ancho sólo puede disminuir. En un intervalo terminal diádico
+de largo comparable a $R\log^2(2+kt)$ quedan a lo sumo $O(R)$ filas
+y se realiza la escalera física. La excepción se une sobre los
+polinómicamente muchos extremos y tiempos. En la versión con primera
+marca obligatoria en la fila $1$, para el piso grueso de la raíz se
+toma esa marca en los primeros $O(\log(2+kt))$ instantes antes de
+usar el piso usual con semilla en $1$. El corrimiento del tiempo
+cambia la forma gruesa en $O(\log(2+kt))$ en pendiente característica.
+Si $q\le R$, se puede partir directamente de la localización trivial.
+Así la sustitución sólo cambia los costos de Jensen en polilogaritmos
+por franja. Para la última franja o la primera se omite el exterior
+trivial.
+
+\paragraph{Identidad de probabilidad de corte.}
+En un término de \eqref{eq:cortes-jensen}, tras el reemplazo anterior,
+escribamos $e(j)=p_1(j)-p_0(j)=\sum_z\mathbf1_{\{j\in I_z\}}$;
+para un término de sufijo se invierten los índices. Para $0\le x\le1$
+sea $A_x$ la fila que maximiza $p_0(j)+x e(j)+V_j$, con un desempate
+fijo, y $\mu_x$ su ley condicional dado el reloj que suministra los
+perfiles $p_0,p_1$ y los intervalos. La prueba $V$ conserva su ley
+independiente en esta esperanza condicional. Integrar las pendientes de
+la envolvente convexa da la identidad
+\begin{equation}
+ \mathbb E J_p(q)=
+ \int_{1/2}^1\mathbb E\!
+ \sum_{z\ {\rm omitida}}\big\{\mu_x(I_z)-\mu_{1-x}(I_z)\big\}\,dx .
+                                                        \label{eq:interfaz-ley}
+\end{equation}
+Los puntos de no derivabilidad constituyen un conjunto nulo y los
+conteos son integrables. La suma es no negativa por la monotonía en
+$x$ de $e(A_x)$. No hace falta asignar signo a sus términos.
+Escribiendo $I_z=[l_z,r_z]$ y
+$D_x(b)=\mu_x(({-\infty},b])-\mu_{1-x}(({-\infty},b])$, cada
+sumando vale $D_x(r_z)-D_x(l_z-1)$. Se cancela exactamente toda marca
+cuya zona de influencia cubra las dos filas elegidas de una misma
+realización de $V$, y también toda marca que no cubra ninguna de ellas.
+Una versión suficiente con valores absolutos, más fuerte que la que pide
+\eqref{eq:interfaz-ley}, cuenta sólo intervalos que separan las dos
+filas ganadoras $A_x,A_{1-x}$, con la misma $V$ en ambos máximos.
+
+\paragraph{Un criterio con las leyes de la fila, sin exigir cercanía en el acoplamiento original.}
+En cualquiera de los tres problemas de una fila de
+\eqref{eq:cortes-jensen} se pueden usar los perfiles físicos originales.
+Sea $e=p_1-p_0$ en la coordenada activa, $A_0,A_1$ los maximizadores
+de los dos extremos, y $\mathcal C$ la información de la función
+$e(i)-e(i_*)$ en una banda determinista de filas características, con
+un $i_*$ fijo de esa banda. El mismo argumento vale en el sufijo.
+Se pueden restringir ambos máximos y el del centro a dicha banda
+con excepción de probabilidad de potencia arbitraria. En efecto,
+si el tramo exterior tiene ancho característico $n\ge d$, un
+avance fuera de $[n/3,3n]$ del prefijo o del sufijo pierde por
+curvatura al menos $c n\sqrt\ell$ en la suma de formas. Para el
+techo se usan los libres aun en las interpolaciones y el evento
+simultáneo de las dos copias, de error grueso a lo sumo
+$O((\sqrt t+k)\log^C(2+kt))=o(d\sqrt\ell)$; para el piso se fija
+la pareja equilibrada y los pisos de forma de los tres tramos.
+Los complementos se integran con los momentos de los conteos.
+Un extremo global fijo no añade término.
+
+Sea $W$ la distancia de Wasserstein de orden uno, para el costo
+$|i-j|$ en filas, entre las leyes de $A_0,A_1$ condicionadas sólo en
+$\mathcal C$. Para $w_0=t^{\beta+o(1)}$ con
+$0<\beta<5/12-\varepsilon$, el módulo de extremo de [PF, (ME)]
+para $p_0$ y $p_1$ cancela la misma parte lineal de forma y da
+$|e(i)-e(j)|\le\Lambda^C\sqrt{\ell |i-j|}$ para
+$|i-j|\le w_0$, en el evento uniforme.
+Para esta versión con la distancia real se usan las escalas diádicas
+de $1$ a $w_0$ en la prueba de (ME); en escalas hasta una potencia
+grande de $\Lambda=\log(2+kt)$ se usa esa potencia como escala
+mínima y se aumenta $C$. Dividir distancias mayores en tramos de
+largo $\le w_0$ da el módulo global
+$C\Lambda^C\sqrt\ell(\sqrt{|i-j|}+|i-j|/\sqrt{w_0})$.
+La banda se amplía por $w_0$ si se requiere para el redondeo; todos
+los aspectos siguen comparables a $\ell$.
+
+La monotonía de las pendientes de la envolvente en $x$ implica
+$J_p(q)\le (e(A_1)-e(A_0))/2$. Al tomar esperanza condicional,
+la constante $e(i_*)$ desaparece de la diferencia. Como el perfil
+centrado es $\mathcal C$-medible, podemos tomar cualquier
+acoplamiento de las dos leyes condicionales para evaluar la diferencia
+de medias. El módulo es una propiedad del perfil centrado y por tanto
+su evento regular también es $\mathcal C$-medible. Con el acoplamiento
+de transporte óptimo, Jensen y el costo despreciable de la excepción,
+\begin{equation}
+ \mathbb E J_p(q)\le
+ C\Lambda^C\sqrt\ell\,
+   \big(\sqrt{\mathbb E W}+\mathbb E W/\sqrt{w_0}\big)+o(1).
+                                                        \label{eq:interfaz-w1}
+\end{equation}
+Por tanto basta, en promedio sobre las franjas, $\theta$ y los tres
+términos de \eqref{eq:cortes-jensen},
+$\mathbb E W\le t^{2/5-4\varepsilon/3-\delta}$ para algún $\delta>0$.
+En efecto, $\ell=t^{3/10+o(1)}$ y se puede elegir $\beta$ estrictamente
+entre $2/5-4\varepsilon/3$ y $5/12-\varepsilon$. Se obtiene (H3)
+disminuyendo $\delta$ en la cota de altura. La condición se refiere
+a leyes reemparejadas; las dos filas originales pueden separarse en
+una misma configuración.
+
+Más aún, se puede condicionar sólo en los valores del perfil centrado
+sobre una rejilla de paso $w$, redondeados en altura a múltiplos de
+$\eta>0$. Se usa su extensión constante a las celdas, cuyo error
+uniforme es $O(\Lambda^C\sqrt{\ell w}+\eta)$ por (ME). En
+\eqref{eq:interfaz-w1} se añade este error y se calcula $W$ dadas
+únicamente las observaciones redondeadas. La excepción se controla por
+los momentos originales antes de pasar a la esperanza condicional.
+Así se puede perder información exterior no observable en la escala
+buscada.
+
+\section{El centrado por la forma termodinámica del OSBD}
+En esta sección $H(t,k)$ es el OSBD físico con perfil plano y terminal
+$k$, $L(t,k)$ el LPP libre, $f_v(n)=\mathbb E H(v,n)$ y
+$E_k=L(t,k)-H(t,k)$. Para cada $\ell>0$ existe una función determinista
+\[
+ \gamma(\ell)=\lim_{n\to\infty}\frac{f_{\ell n}(n+1)}{n}
+ =\sup_{n\ge1}\frac{f_{\ell n}(n+1)}{n}.
+ \tag{S1}
+\]
+En el acoplamiento, o simplemente en ley, $H(\ell n,n+1)/n$
+converge a $\gamma(\ell)$ en $L^1$ para $\ell$ fijo. Para $k=t^{7/10+o(1)}$,
+con $\ell=t/k$, $M\asymp k/\ell^{9/4}$ y $s=\sqrt\ell(\ell^{9/4})^{1/3}$,
+\[
+ 0\le k\gamma(\ell)-f_t(k)\le C s\sqrt{M}\log^{3/2}(2+kt).
+ \tag{S2}
+\]
+En particular, si $d(\ell)=\ell+2\sqrt\ell-\gamma(\ell)$,
+\[
+ 0\le d(\ell)\le C/\ell\quad(\ell\to\infty),\qquad
+ \|E_k-k d(\ell)\|_2\le C\sqrt k\,\ell^{1/8}\log^{3/2}(2+kt).
+ \tag{S3}
+\]
+El costo cuadrático del centrado por esta función de aspecto tiene
+exponente a lo sumo $31/40$ en $t$. La misma demostración vale con
+constantes dependientes de $c>0$ si
+$\ell^c\le k/\ell^{9/4}\le\ell^{1/10}$, para $\ell$ grande.
+No identifica un límite para $\ell d(\ell)$ ni reduce la escala
+$\sqrt k\ell^{1/8}$ a $o(\sqrt\ell k^{1/3})$.
+
+\paragraph{Existencia, concavidad y pendiente.}
+Mediante reflexión de tiempos y filas, $H(v,n)$ tiene la ley de la
+longitud máxima de una cadena de marcas cuya primera marca está en
+la fila 1, que después avanza cero o una fila por transición y
+termina en cualquier fila hasta $n$. La cadena vacía es admisible.
+En una primera losa de duración $v$ y $n$ filas elijamos un óptimo
+medible y llamemos $J$ su fila final ($J=1$ para la vacía).
+En la siguiente losa de duración $w$ tomamos el óptimo reflejado
+que comienza en $J$ y termina en las filas $J,\ldots,J+n'-1$.
+Su peso es independiente del pasado y de ley $H(w,n')$ por la
+invariancia en filas de un futuro nuevo. Se pueden concatenar, pues
+la primera marca de esta segunda cadena, cuando existe, está en $J$.
+Por tanto $f_{v+w}(n+n'-1)\ge f_v(n)+f_w(n')$.
+La cota libre estacionaria $f_{\ell n}(n+1)\le \ell n+2\sqrt{\ell n(n+1)}$
+se obtiene con tasa de fuente $1+\sqrt{(n+1)/(\ell n)}$. El lema
+de Fekete prueba (S1) y $\gamma(\ell)\le\ell+2\sqrt\ell$.
+Repetir la construcción con bloques de tamaño fijo $b$ da un piso por
+la suma de $\lfloor n/b\rfloor$ variables independientes de ley
+$H(\ell b,b+1)$. Tomando $b$ tal que $f_{\ell b}(b+1)/b>\gamma-\epsilon$,
+la ley de grandes números controla la parte negativa de
+$H(\ell n,n+1)/n-\gamma$ en probabilidad, y luego en esperanza por
+estar acotada por $\gamma$. Con (S1) ocurre lo mismo con la parte positiva.
+El piso $\gamma(\ell)\ge f_t(k+1)/k\ge f_t(k)/k$ es exacto.
+En $n\asymp\ell^{9/4}$, la estimación crítica de la nota Palm
+da $\mathbb E[L(\ell n,n+1)-H(\ell n,n+1)]=O(n/\ell)$,
+y la desviación media del libre respecto de su forma es
+$O(\sqrt\ell n^{1/3})=O(n/\ell)$. Esto prueba el límite superior en
+$d(\ell)\le C/\ell$.
+
+La misma superaditividad muestra que $\gamma$ es cóncava y no
+decreciente en $\ell$. Para una proporción racional $p/(p+q)$ se
+concatenan dos bloques de $pn$ y $qn$ avances a las dos razones
+temporales dadas y se envía $n$ al infinito en (S1). La
+monotonía en el tiempo y la finitud local extienden la concavidad a
+todas las proporciones. Para todo $b_\ell$ entre sus derivadas
+laterales, las secantes a distancia $u=\ell^{1/4}$ dan además
+\[
+ \big|b_\ell-(1+\ell^{-1/2})\big|
+ \le C\big(u\ell^{-3/2}+(\ell u)^{-1}\big)
+ \le C\ell^{-5/4} .
+\]
+Aquí se usó la comparación $0\le \ell+2\sqrt\ell-\gamma(\ell)
+\le C/\ell$ en los tres aspectos $\ell,\ell\pm u$.
+
+Para cada $t$, $f_t(n)$ es no decreciente y discretamente cóncava,
+por la propiedad de Monge para los kernels planos de radio uno
+[nota Dos umbrales, sección de pendiente media]. Escojamos una
+superpendiente $b=b_{t,k}\ge0$ del mapa $q\mapsto f_t(q+1)$ en $q=k$.
+Así $f_t(q+1)-b(q-k)\le f_t(k+1)$ para todo entero $q\ge0$.
+En la familia considerada,
+\[
+ b=(1+o(1))\sqrt\ell,\qquad
+ |f_t(k+1)-(t+2\sqrt{tk})|\le CMs.                         \tag{S4}
+\]
+Para la segunda afirmación se usa el piso de la concatenación
+de cajas críticas en [Dos umbrales, sección de fluctuaciones] y el
+techo libre. Para la primera se aplican esas mismas cotas en
+$(1\pm\epsilon)k$ y se usan las secantes de la función cóncava:
+$(k/\ell)/(k\sqrt\ell)=O(\ell^{-3/2})$. Se hace tender
+$\epsilon$ a cero después de $t\to\infty$.
+Además $f_t(k+1)-f_t(k)\le C\sqrt\ell$ por concavidad, usando $f_t(1)=t$.
+
+\paragraph{Una MGF en anchos comparables a $k$.}
+Pongamos $m_0=\ell^{9/4}$, $M=\lceil k/m_0\rceil$, $v=t/M$,
+$s=\sqrt\ell m_0^{1/3}$, $T=\log(2+kt)$ y
+$D=M^2$. En el primer blanco, $m_0=t^{27/40+o(1)}$,
+$M=t^{1/40+o(1)}$, $s=t^{3/8+o(1)}$ y $D=t^{1/20+o(1)}$.
+En la franja más general basta $D\gg T$, $D=o(\ell)$,
+$DMs+D\sqrt t=o(m_0\sqrt\ell)$, propiedades de las hipótesis.
+Sea $k/2\le q\le2k$ y $d=q/M\asymp m_0$.
+Sea $\widehat H$ el valor plano hasta la fila $q+1$ cuando se
+permiten sólo esqueletos con entre $d/2$ y $2d$ avances en cada
+una de las $M$ losas; el primer kernel es plano y los restantes son
+semilla. Hay esqueletos admisibles equilibrando los redondeos.
+Dentro de esa banda se proyecta cada entrada de kernel sobre
+$[g(v,q_j)-Ds,g(v,q_j)+Ds]$, proyectando $-\infty$ en el extremo
+inferior, con $g(v,j)=v+2\sqrt{vj}$. Todos los datos de cada losa
+siguen siendo funciones exclusivas del entorno en ella.
+
+Afirmamos que $\widehat H=H(t,q+1)$ salvo con probabilidad
+$Ce^{-cD}$. Las colas críticas uniformes de semilla
+$Ce^{-cx}+Cd e^{-c\ell}$ siguen de la tightness crítica a coeficiente
+acotado y [C0, Lema 1], como en la prueba de bloques críticos de
+la nota anterior. El techo libre es [M, Lema 14.13]. Con una unión
+polinómica, no se recorta ninguna entrada en la banda salvo $Ce^{-cD}$.
+En un esqueleto equilibrado se obtiene un piso global
+$g(t,q)-C D M s$ con esa probabilidad. Un camino con ancho fuera
+de la banda en una losa se divide en los dos exteriores y el tramo
+intermedio. La pérdida de forma es $\ge c d\sqrt\ell$ por curvatura,
+uniformemente en la pareja de corte. Para los tres techos libres
+basta error total $C D\sqrt t$ salvo $Ce^{-cD}$: cada duración
+positiva es al menos $v\gg k$, el número de filas es $\le 2k+1$,
+y [M, Lema 14.13] tiene escala $O(\sqrt t)$. Si el número es menor
+que el umbral fijo del lema, se acota el libre por la duración
+más la suma de las oscilaciones de ese número fijo de relojes
+centrados, con la desigualdad maximal de Poisson. Ajustar avances
+a número de filas en los tres techos cuesta $O(\sqrt t)$.
+Una unión adicional sobre todas las parejas y los cortes cuesta
+un factor polinómico absorbido por $D$. Dado
+$d\sqrt\ell\gg D(Ms+\sqrt t)$, se obtiene la afirmación.
+
+En la losa $r$ sea $U_r$ el máximo sobre sus entradas usadas en la
+banda de la desviación absoluta recortada respecto de $g$, en
+unidades $s$. La unión polinómica sobre las parejas y las colas
+puntuales anteriores dan $\|U_r\|_{\psi_1}\le C T$ uniformemente:
+para $C T<x<D$ se tiene $\mathbb P(U_r>x)\le
+(kt)^C(e^{-cx}+C d e^{-c\ell})$, y $U_r\le D=o(\ell)$.
+Aquí $\|X\|_{\psi_1}$ es el menor $u$ tal que $\mathbb E e^{|X|/u}\le2$.
+Las $U_r$ son independientes. Cambiar la losa $r$ altera
+$\widehat H$ en valor absoluto a lo sumo $s(U_r+U'_r)$ en
+todas las configuraciones, conservando el esqueleto realizador.
+Para su martingala de revelación por losas esto implica
+$|\Delta_r|\le s(U_r+\mathbb EU_r)$ y la norma $\psi_1$ condicional
+al pasado es $O(sT)$. Por expansión en serie y centrado condicional,
+$\mathbb E[e^{\lambda\Delta_r}\mid\mathcal F_{r-1}]
+\le\exp(C\lambda^2s^2T^2)$ para $|\lambda|sT\le c$. Iterando,
+\[
+ \mathbb E e^{\lambda(\widehat H-\mathbb E\widehat H)}
+ \le\exp(CM\lambda^2 s^2 T^2).
+\]
+Tomamos de aquí en adelante $\lambda=1/(s\sqrt{MT})$.
+La diferencia de medias entre $\widehat H$ y $H(t,q+1)$ es
+$O((kt)^C e^{-cD})$ por Cauchy--Schwarz, ya que ambos tienen
+segundo momento polinómico en $kt$. En la excepción se acota
+$H\le L$; al centrar en $f_t(q+1)$, la distancia de este centro
+a la forma libre es $O(Ms)$, y la cola exponencial puntual de
+$L$ tiene escala $O(sM^{1/3})$. Así
+$\mathbb E e^{2\lambda(H-f_t(q+1))}\le C e^{C\lambda Ms}$
+por el techo libre, $\lambda sM^{1/3}=o(1)$. Cauchy--Schwarz
+cobra la excepción por $O(e^{C\lambda Ms-cD})=o(1)$, lo cual
+prueba, uniformemente en el intervalo de $q$,
+\[
+ \mathbb E e^{\lambda(H(t,q+1)-f_t(q+1))}
+ \le C e^{CT}.                                                  \tag{S5}
+\]
+
+\paragraph{El esqueleto en muchas losas.} Sea
+\[
+ Z=\sum_{q\ge0}\mathbb E
+ \exp\{\lambda[H(t,q+1)-f_t(k+1)-b(q-k)]\}.
+\]
+Por (S4)--(S5), los términos con $k/2\le q\le2k$ suman
+$\le Ck e^{CT}$. Para los demás usamos el techo estacionario de
+Poisson LPP, consistente en un Poisson de media $\rho t$ y la suma
+de $q+1$ huecos geométricos, cada uno de media $1/(\rho-1)$
+[M, Lema 5.2]. Los huecos a tiempo fijo son independientes; no
+necesitamos su independencia de la fuente, por Cauchy--Schwarz.
+Así para $\delta=\rho-1\asymp1/\sqrt\ell$ y
+$\lambda\sqrt\ell=o(1)$,
+\[
+ \log\mathbb E e^{\lambda L(t,q+1)}\le
+ \lambda[(1+\delta)t+(q+1)/\delta]+
+ C\lambda^2[t+(q+1)\ell].
+\]
+Escójase $\delta=(2\ell)^{-1/2}$ si $q<k/2$, y
+$\delta=(2/\ell)^{1/2}$ si $q>2k$. La forma lineal
+$(1+\delta)t+q/\delta$ es tangente a $g(t,\cdot)$
+en $k/2$ y $2k$, respectivamente. En ambas regiones
+\[
+ (1+\delta)t+(q+1)/\delta-f_t(k+1)-b(q-k)
+ \le -c (k+|q-k|)\sqrt\ell.
+\]
+En efecto, en el punto de tangencia la pérdida es $c_0 k\sqrt\ell$
+frente a la tangente en $k$ y con $b/\sqrt\ell\to1$ la pendiente
+sólo aumenta la pérdida hacia el exterior. Los $O(Ms+\sqrt\ell)$
+de (S4) son $o(k\sqrt\ell)$. Como $\lambda\sqrt\ell=o(1)$,
+el término cuadrático de la MGF se absorbe en la mitad de la pérdida.
+La suma de estas colas queda acotada (incluso tiende a cero):
+$\lambda k\sqrt\ell\gg T$ y $(\lambda\sqrt\ell)^{-1}$ es
+polinómico. Hemos probado $\log Z\le C T$.
+
+Dividimos ahora $[0,Nt]$ en $N$ losas de duración $t$ en el
+problema reflejado con $Nk+1$ filas. Asignamos al inicio la fila 1.
+En cada corte usamos la última fila visitada o la fila anterior si el
+tramo es vacío. El avance $q_r$ es no negativo y
+$\sum_r q_r\le Nk$. El tramo entre filas $i,j$ tiene peso a lo
+sumo la altura plana ordinaria (no reflejada) en las filas
+$i,\ldots,j$ en esa misma losa: permite iniciar donde se quiera,
+acaba en $j$, y cada transición tiene alcance uno. Si el tramo es
+vacío su peso cero es admisible. Para cada esqueleto determinista,
+estas alturas son independientes y tienen leyes $H(t,q_r+1)$.
+Al pasar de una cadena al máximo entre esqueletos y luego a la
+suma de exponenciales, $b\ge0$ hace que el término
+$b(\sum_r q_r-Nk)$ sea no positivo. Por tanto
+\[
+ \mathbb E e^{\lambda[H(Nt,Nk+1)-N f_t(k+1)]}\le Z^N .
+\]
+Jensen y (S1), enviando $N\to\infty$ con $t,k$ fijos, dan
+$k\gamma(\ell)\le f_t(k+1)+\lambda^{-1}\log Z$.
+Con $f_t(k+1)-f_t(k)\le C\sqrt\ell$ resulta (S2). Finalmente
+$|\mathbb E L(t,k)-g(t,k)|\le C\sqrt\ell k^{1/3}$ por [M, Lema
+14.13], menor que $s\sqrt M$ pues $M\ge1$.
+La estimación física de varianza de [Dos umbrales] y
+$s\sqrt M\asymp\sqrt k\ell^{1/8}$ dan (S3).
+
+
+Así, en $a=7/10$, la diferencia entre el exponente superior demostrado para este error en $L^2$ y el exponente KPZ es $31/80-23/60=1/240$. Tanto el sesgo de la aproximación termodinámica como las fluctuaciones aleatorias entran en (S3).
+
+\section{Relojes compartidos hasta la capa crítica del radio dos}
+Sea $T$ el tiempo macroscópico, $K$ el avance en filas,
+$\Lambda=\log(2+KT)$ y $\sigma\asymp \sqrt{T/K}\,K^{1/3}$. En todo
+$0<a<15/19$, y también para $K=T^{15/19+o(1)}$ con
+$K=o(T^{15/19})$, las dos réplicas del campo de radio dos convergen
+conjuntamente a dos directed landscapes independientes si
+\[
+              (1-\rho_T)\frac{\log T}{\log\log T}\longrightarrow\infty.
+                                                        \tag{OL1}
+\]
+La ley condicionada al proceso Poisson común converge débilmente en
+probabilidad, en la topología uniforme en compactos. En $a<3/4$ la
+nota anterior prueba además el resultado sin el denominador $\log\log T$.
+La mejora en el complemento usa las órdenes relativas de las marcas
+en grupos locales de filas.
+
+\paragraph{Un lema de proyección para actualizaciones de alcance finito.}
+Fijemos una cantidad polinómica de filas y un intervalo de tiempo de
+longitud polinómica. Dividimos el tiempo en celdas base de longitudes
+entre $1/2$ y $2$, con cortes en todos los tiempos de los extremos de
+una lista fija de rectángulos. Dados los conteos base por fila y celda,
+etiquetamos aleatoriamente y de modo independiente las marcas de cada
+celda. Sus posiciones etiquetadas son uniformes independientes. En
+cada celda temporal reunimos en un grupo las filas ocupadas contiguas
+a distancia a lo sumo dos, y reunimos todas las marcas de esas filas.
+Dos actualizaciones de radio dos en filas a distancia mayor que dos
+conmutan: usan alturas que la otra actualización no ha modificado.
+Por tanto, dados los conteos, el campo en la lista de rectángulos es
+función de las permutaciones de las marcas de cada grupo en orden de tiempo.
+Las marcas que no intervienen en un rectángulo se omiten de la permutación.
+Estas permutaciones son independientes entre grupos. La misma descripción
+sirve para cualquier promedio de traslaciones de filas de la lista,
+trabajando en el dominio extendido que las contiene.
+
+Con probabilidad $1-O(T^{-A})$ todos los grupos contienen a lo sumo
+$m=C_A\Lambda$ marcas. Para verlo, partimos las filas en pares disjuntos:
+la probabilidad de que un par esté vacío es al menos $e^{-4}$. La
+probabilidad de una racha de más de $C_A\Lambda$ pares no vacíos es de
+orden $O(T^{-A-3})$, ajustando la constante a la cantidad de celdas.
+Simultáneamente, toda ventana de $O_A(\Lambda)$ filas contiene a lo
+sumo $C'_A\Lambda$ marcas en cada celda temporal, por la cola de
+Poisson y la unión polinómica. Denotamos este suceso por $A_0$;
+es medible respecto a los conteos base.
+
+Subdividimos cada celda base en $N=\lceil\Lambda^4\rceil$ subceldas
+iguales. Sea $P$ la esperanza condicional dados todos los conteos finos.
+Sea $V$ cualquier función con $|V|\le1$ de los conteos y de las
+permutaciones anteriores. Si $\Pi_{\le p}$ es la proyección sobre los
+caos de Poisson hasta orden $p$, incluido el cero, entonces
+\[
+ \|\Pi_{\le p}(1-P)V\|_2
+ \le [\mathbb P(A_0^c)]^{1/2}
+        +C\sqrt{p\Lambda^2/N}.                           \tag{OL2}
+\]
+Para la prueba tomamos $G$ unitario en la imagen de $\Pi_{\le p}$.
+Dados los conteos base, su grado de Hoeffding en los grupos independientes
+es a lo sumo $p$: las integrales compensadas de orden $j\le p$ son
+límites de sumas que usan a lo sumo $j$ posiciones etiquetadas. Esto se
+prueba primero para kernels simples; el subespacio condicional de grado
+acotado es cerrado también en la integral directa sobre los conteos.
+Sobre el espacio etiquetado, condicionar por las subceldas de cada
+etiqueta da un operador producto $P^{\rm etiq}$ dentro de cada fibra de
+conteos base. Para cualquier variable invariante al renombrado de las
+marcas de cada fila-celda, este operador coincide con $P$, pues el
+resultado sólo depende de cuántas etiquetas entran en cada subcelda.
+En particular actúa así en $V,G$. Preserva los subespacios de Hoeffding
+en grupos y conmuta con sus proyecciones condicionales.
+
+Descomponemos $V=\sum_S V_S$ según subconjuntos de grupos en esa fibra.
+Cada $V_S$ depende sólo de sus permutaciones. Para $|S|\le p$ y en $A_0$,
+la probabilidad condicional de que dos marcas de algún grupo de $S$
+ocupen la misma subcelda es a lo sumo $p m^2/(2N)$. El suceso de empate
+es medible en las subceldas etiquetadas y es independiente de las
+permutaciones, por independencia entre permutación y estadísticos de
+orden en cada grupo. Fuera del empate, $V_S$ es exactamente conocido por
+las subceldas etiquetadas. La caracterización de la esperanza condicional
+como mejor predictor, usando el predictor $V_S$ fuera del empate y cero
+en el empate, da
+\[
+   \|(1-P^{\rm etiq})V_S\|_{2,\mathrm{fibra}}^2
+       \le [p m^2/(2N)]\|V_S\|_{2,\mathrm{fibra}}^2.
+\]
+Por ortogonalidad se suma sobre $|S|\le p$. Los restantes términos
+tienen producto escalar cero con $G$ en la fibra, antes y después de
+aplicar $P^{\rm etiq}$. Integrando, el suceso $A_0^c$ cuesta a lo sumo
+$\mathbb P(A_0^c)^{1/2}\|G\|_2$, por contracción fibra a fibra y
+$|V|\le1$. La dualidad da (OL2).
+
+\paragraph{Caos de los conteos y paso al campo.}
+Sea $Z_B$ una prueba cilíndrica acotada por uno y Lipschitz de los
+campos de radio dos normalizados, y $Z_L$ la misma prueba del campo
+libre. La comparación annealed uniforme da $\|Z_B-Z_L\|_2=o(1)$ en
+los regímenes indicados. Promediemos simultáneamente los extremos en
+$h=\lfloor K^{1/2}\rfloor$ traslaciones de filas, mediante $S$.
+La equicontinuidad annealed en la parametrización (14.5) da
+$\|Z_B-SZ_B\|_2=o(1)$, y $\|S(Z_B-Z_L)\|_2=o(1)$ por estacionariedad.
+En (OL2) tomamos $V=SZ_B$. Sólo para el término suave $PSZ_B$
+sustituimos $B$ por $L$, con costo $o(1)$ por contracción. Para
+$f_z=D_z SZ_L$, la suma de las inserciones libres y el traslado dan
+\[
+ b_z=\mathbb E|f_z|\le C/(h\sigma),\qquad
+ \int b_z\,d\nu\le CT/\sigma,\qquad |f_z|\le C/\sigma .
+\]
+Las constantes pueden depender de la lista fija y la prueba. Repetimos la
+dualidad de $j$ colores de la nota del 18/11 con longitudes de celdas
+finas al menos $1/(2N)$ y a lo sumo $2/N$. La contracción en una
+coordenada tiene norma de $L^2(\nu/j)$ a $L^\infty$ a lo sumo
+$\sqrt{2jN}$; por Bernstein el factor de $L^q$ para la integral
+compensada es $C(\sqrt q+q\sqrt{jN})$. Interpolando
+$\|f_z\|_{q/(q-1)}$ con $q=\max(2,\log(C(KT+1)^C/b_z)/j)$ e integrando
+como en (R2) de esa nota resulta, para $j\le c\Lambda/\log\Lambda$,
+\[
+  \|\Pi_j PSZ_L\|_2^2 \le \frac{CT}{h\sigma^2}
+        [C(1+\Lambda/j+jN+\Lambda^2 N/j)]^j .             \tag{OL3}
+\]
+En efecto, escribiendo $J=\log(C(KT+1)^C/b_z)$, la derivada logarítmica
+del paréntesis en $J$ es a lo sumo $2/J$; así $b_z$ por esa potencia es
+creciente en $b_z$ una vez que $J>2j$. En $b_z=C/(h\sigma)$ se tiene
+$J=O(\Lambda)$. El prefactor $T/(h\sigma^2)=O(K^{-1/6})$ decae como
+una potencia. Con $N=\lceil\Lambda^4\rceil$ la base en (OL3) es a lo
+sumo $C\Lambda^6$ y podemos tomar $p=\lfloor c\Lambda/\log\Lambda\rfloor$
+con $c>0$ suficientemente pequeño. Sumar (OL3), aplicar (OL2) y las dos
+aproximaciones en $L^2$ da
+$\sum_{j=1}^{p}\|\Pi_j Z_B\|_2^2=o(1)$.
+Por Mehler y $\operatorname{Var} Z_B\le1$, la varianza de la media
+del test dados los relojes comunes es a lo sumo $o(1)+\rho_T^{p}$.
+Esto tiende a cero bajo (OL1). Las medias annealed y la tightness
+condicional en probabilidad pasan de pruebas cilíndricas al campo, como
+en la nota anterior. Por comparación la misma conclusión vale también
+para el libre en estas escalas.
+
+
+\section*{Referencias y dependencias}
+\textbf{Modelo y estimaciones libres.} P. Groisman, A. F. Ramírez, S. Saglietti y S. Zaninovich, \emph{GUE Fluctuations Near the Axis in One-Sided Ballistic Deposition}, ecuación (2), condiciones iniciales y Proposición 2.3. \url{https://arxiv.org/abs/2504.15837}. [M] designa la versión revisada interna de 61 páginas, en particular sus Lemas 5.2, 5.4, 13.3 y 14.13 y su parametrización (14.5).\par
+\textbf{Notas del proyecto.} [P9] y [Palm] se refieren a la estimación de la fila omitida y su revisión del 9 de noviembre. [Reparación local] es \emph{Reparación local y edad ancestral}, Prop.~2 y (UK3); [C0], \emph{OSBD en la escala crítica y convergencia uniforme al directed landscape}, Lema~1. [PF] es \emph{La elección de las filas de corte en OSBD}, estimaciones (A1)--(A3) y módulo (ME). [DU] o \emph{Dos umbrales} es la nota del 18 de noviembre con el criterio (H1)--(H3), los bloques críticos, la concavidad media y el argumento por colores para los relojes compartidos. Los usos de esos resultados están indicados en las pruebas. La cota superior (FB2) sólo usa el modelo finito y el techo de equilibrio demostrado aquí.\par
+\textbf{Herramientas.} Para la correspondencia de palabras y tableaux, W. Fulton, \emph{Young Tableaux}, cap.~4. Para la expansión en caos de Poisson y la fórmula de Mehler, G. Last y M. Penrose, \emph{Lectures on the Poisson Process}, caps.~18 y 20.
+\end{document}

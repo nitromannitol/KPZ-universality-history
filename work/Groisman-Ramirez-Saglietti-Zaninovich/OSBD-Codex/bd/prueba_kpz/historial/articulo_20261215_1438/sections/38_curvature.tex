@@ -1,0 +1,264 @@
+\section{Curvature in every interior direction}\label{sec:curvature}
+
+We now use the quantitative estimate on expected maxima to derive
+regularity of the shape. We compare stationary inputs at nearby
+prices with a single Brownian input independent of a common slab.
+For the smoothed maximum a second difference at a fixed scale
+will give a lower bound on the second derivative at zero. A summable
+comparison of scales is then needed to recover a classical second
+derivative of the speed. The proof uses no identification of a
+field limit. For related Gaussian projections in first-passage
+percolation see \cite[Section 23]{Planar}.
+
+\begin{theorem}\label{thm:curvature}
+Locally in $(-r_*,r_*)$ the speed $v$ is of class $C^{2,\beta}$
+for some $\beta>0$ and $a(q)=v''(q)$ is bounded above and away
+from zero on every compact subinterval. The corresponding local
+regularity holds for $g$ throughout $(-1,1)$, with
+\begin{equation}\label{eq:curvature}
+ g''(c(q))=-1/a(q).
+\end{equation}
+The exponent may depend on the compact interval.
+\end{theorem}
+
+\subsection{Comparison at a common scale}\label{sub:comparescale}
+
+Fix a compact price interval with room to enlarge it. At $q$ in
+the interval and small real $H>0$ take
+\[
+ B=H^{-1},\quad n=B^2,\quad u=U(q,H),\quad T=n/u,\qquad
+ y_i=i/n .
+\]
+Take $m$ nearest to $Tc(q)$ with deterministic tie breaking.
+Thus $B=B_T(q)$ by \eqref{eq:units}. Define
+\begin{equation}\label{eq:QH}
+ Q_H(z)=\frac{v(q+Hz)-v(q)-Hzc(q)}{H u},\qquad
+ A_i=\frac{H_{0,T}(i,m)+q(m-i)-Tv(q)}{B}.
+\end{equation}
+There are finitely many viable offers almost surely and at least
+one by waiting. For $p=q+Hz$ use an equilibrium input of price
+$p$ independent of the slab, with $Z_p(i)=h_i(0)-h_0(0)+pi$.
+The exact stationary mean gives
+\begin{equation}\label{eq:exactmean}
+ Q_H(z)=\bE\max_i\{A_i+Z_p(i)/B-zy_i\}
+                       +z(m-Tc(q))/n .
+\end{equation}
+Indeed $B z y_i=Hz i$ and the maximum times $B$ is
+$h_m(T)-h_0(0)+qm-Tv(q)$. Use \eqref{eq:stationary} and
+$T/B=1/(Hu)$. This identity holds separately at each price.
+
+With $\gamma=\sqrt{\chi(q)}$ and a common two-sided Brownian
+motion independent of the slab define
+\[
+ f_H(z)=\bE\max_i\{A_i+\gamma\mathcal W(y_i)-z y_i\}.
+\]
+We claim, with $\eta=\tau/2$ from Theorem~\ref{thm:brownian},
+\begin{equation}\label{eq:scalarerror}
+ \sup_{q,\ |z|\le1}|Q_H(z)-f_H(z)|\le C H^\eta .
+\end{equation}
+To prove the required localization first note that, for
+$s=0,\pm4$,
+\[
+ \max_i(A_i-s y_i)=
+ \frac{W_T(q+sH;m)-Tv(q+sH)}{B}
+       +Q_H(s)+s(Tc(q)-m)/n .
+\]
+The first term on the right has bounded moments of all fixed
+orders by \eqref{eq:scaleheight} and \eqref{eq:moveprice}.
+The second is bounded by \eqref{eq:secants} and integration.
+Thus $A_i\le V-4|y_i|$ and for a winner $I$ of $A$ we have
+$A_I=D_0,\ 4|y_I|\le V-D_0$ with $V,D_0$ having all such moments.
+
+For $P_i=Z_p(i)/B$ or $\gamma\mathcal W(y_i)$, the variable
+$J=\sup_i(|P_i|-|y_i|)^+$ also has bounded moments of every
+fixed order. Use \eqref{eq:spatial} or the Brownian maximal bound
+on radius one. On $2^j\le |y_i|\le 2^{j+1}$ the moment of order
+$l$ of the excess costs at most $C_b 2^{j(l-b/2)}$ using the
+maximal moment of order $b>2l$. For a drift $-z d(y_i)$ with
+$|d(y)|\le|y|$ and $|z|\le1$, the offers have upper bounds
+$V+J-2|y_i|$ and the offer at $I$ is at least
+$D_0-J-2|y_I|$. Hence the maximum and the radii of all winners
+have all fixed moments uniformly. Restricting to $|y_i|\le L$,
+$L\ge1$, and adding a constant offer $-L$ at zero costs at most
+$C_{l,b}L^{-b}$ in norm $l$ for every fixed $b$. A change
+requires a winner outside or a full maximum below $-L$, and the
+cost is at most the modulus of the full maximum plus $L$.
+
+Take $L=n^\tau/2$. Given the slab use \eqref{eq:gaussianmax}
+with parameter $\cl n$, the viable sites in this window and
+rewards $B(A_i-z y_i)$, adding the offer $-BL$ at zero and
+combining duplicate rewards by maximum. Divide by $B$ and use
+Brownian scaling to obtain cost $O(n^{-\tau/4})$. Changing
+$\sqrt{\chi(p)}$ to $\gamma$ costs at most $C\sqrt L H^{d_0}$
+by \eqref{eq:chi}, which is $O(n^{(\tau-d_0)/2})$ and is absorbed
+since $\tau=d_0/3$. Removing the truncation in both problems and
+using the rounding error of \eqref{eq:exactmean} proves
+\eqref{eq:scalarerror}.
+
+\subsection{Uniform smoothness of the Brownian comparison}
+\label{sub:gaussupper}
+
+Write $M_L(z)$ for the restricted Brownian maximum including the
+constant offer and $f_{H,L}(z)=\bE M_L(z)$. For $R\ge L$ put
+$W_R=-(\mathcal W(R)-\mathcal W(-R))/\gamma$. Then
+\begin{equation}\label{eq:exptilt}
+ f_{H,L}(z+t)=
+ \bE\big[M_L(z)\exp(t W_R-Rt^2/\gamma^2)\big].
+\end{equation}
+This follows by completing the square in the normal variable
+$W_R$ of variance $2R/\gamma^2$, since
+$\Cov(\gamma\mathcal W(y),W_R)=-y$ for $|y|\le R$. Equivalently
+condition on the independent Gaussian residual and the slab.
+The constant offer has zero coefficient. For fixed $R$ the
+derivative of order $j$ of the multiplier at $t=0$ has second norm
+$C_j(2R/\gamma^2)^{j/2}$ by scaling. Differentiation under the
+expectation follows by Cauchy--Schwarz and Gaussian exponential
+moments.
+
+Use the same $R=2L$ at radii $L,2L$ and subtract. The localization
+bound in second norm gives for each fixed $j,b$,
+\[
+ \sup_{|z|\le1}|f_{H,2L}^{(j)}(z)-f_{H,L}^{(j)}(z)|
+        \le C_{j,b} L^{j/2-b}.
+\]
+The initial fixed radius has uniformly bounded derivatives by
+\eqref{eq:exptilt}. Summing on dyadic radii and using uniform
+convergence of the functions and derivatives shows that $f_H$
+is smooth in the interior, with
+\begin{equation}\label{eq:gaussupper}
+ \sup_{|z|\le1/2}|f_H^{(j)}(z)|\le C_j .
+\end{equation}
+No derivative of a stationary law in its price has been taken.
+
+\subsection{A positive second derivative at zero}\label{sub:gausslower}
+
+Now retain all sites and clip only the coefficient of the drift,
+\[
+ d_L(y)=\max(-L,\min(L,y)),\qquad
+ F_L(z)=\bE\max_i\{A_i+\gamma\mathcal W(y_i)-z d_L(y_i)\}.
+\]
+By localization for both drifts, $\|F_L-f_H\|_{\infty,[-1,1]}
+\le C_b L^{-b}$ for each $b$. By \eqref{eq:secants},
+$Q_H(1)+Q_H(-1)-2Q_H(0)\ge d_*>0$. Choose $L$ large and fixed,
+then $H$ small by \eqref{eq:scalarerror}, so the same second
+difference for $F_L$ is at least $d_*/2$.
+
+The normal coordinate
+$N=-\gamma(\mathcal W(L)-\mathcal W(-L))/(2L)$ has variance
+$\rho^2=\gamma^2/(2L)$ and covariance $-\rho^2 d_L(y)$ with
+$\gamma\mathcal W(y)$ on the entire line. Thus
+\[
+ \gamma\mathcal W(y)=-N d_L(y)+W_*(y)
+\]
+with the residual process and the slab jointly independent of
+$N$. It follows that $F_L$ is the convolution of the density
+$\varphi_\rho$ of $N$ with a convex $L$-Lipschitz function,
+the expected maximum using $W_*$ as input. The latter is finite
+as removing the projection costs at most $L|N|$ at zero drift.
+Its second derivative in the sense of measures is the variation
+of its monotone derivative, a positive measure $\nu$ of mass
+at most $2L$. By integration by parts,
+\[
+ F_L''(z)=\int\varphi_\rho(z-s)\nu(\dd s).
+\]
+For $|z|\le1$ the ratio $\varphi_\rho(z-s)^2/\varphi_\rho(-s)$
+is bounded uniformly in $s$ since for fixed $L$, $\rho$ lies
+between positive constants. Cauchy--Schwarz gives
+$F_L''(z)\le C_L\sqrt{F_L''(0)}$. Integrating against
+$1-|z|$ on $[-1,1]$ yields the second difference above and
+therefore $F_L''(0)\ge d>0$.
+
+For each sample, with $a_i=A_i+\gamma\mathcal W(y_i)$, set
+\[
+ D(s,t)=\max_i\{a_i-s d_L(y_i)-t(y_i-d_L(y_i))\}.
+\]
+Both coefficients of $s,t$ are nonincreasing in $y_i$. Hence
+\[
+ D(z,z)+D(0,0)\ge D(z,0)+D(0,z).
+\]
+For $z\ge0$ assign the smaller of the two maximizing sites on
+the right to the first maximum on the left, and the other to
+the second. For $z<0$ assign the larger site first. Sum at $z$
+and $-z$ and use convexity of $D(0,\cdot)$. After expectation
+the centered second difference of $f_H$ dominates that of $F_L$.
+All the terms are integrable by localization. Divide by $z^2$
+and let $z\to0$ to obtain
+\begin{equation}\label{eq:gausslower}
+ f_H''(0)\ge d>0 .
+\end{equation}
+
+\subsection{Two quadratic tangents}\label{sub:twotangents}
+
+For a small step $h>0$ use a larger common scale $H$ by taking
+\[
+ \lambda=h^{\eta/(4+\eta)},\qquad H=h/\lambda .
+\]
+Thus \eqref{eq:scalarerror} is at most $C\lambda^4$. For
+$|x|\le1/4$, convexity brackets $Q_H'(x)$ by secants of step
+$\lambda^2$. By \eqref{eq:gaussupper} the error from $f_H'(x)$
+is at most $C\lambda^2$. Therefore for bounded $z$,
+\[
+ Q_H'(\lambda z)-Q_H'(0)=\lambda z f_H''(0)+O(\lambda^2),
+ \qquad
+ Q_h'(z)=\frac{Q_H'(\lambda z)-Q_H'(0)}
+              {Q_H'(\lambda)-Q_H'(-\lambda)}
+         =z/2+O(\lambda)
+\]
+by \eqref{eq:gausslower}. The ratio is exact by \eqref{eq:QH}.
+For the dual shape put $u_h=U(q,h)$, $c=c(q)$ and
+\[
+ G_h(x)=\frac{g(c)-g(c+u_h x)-q u_h x}{h u_h}.
+\]
+By duality $G_h(x)=\sup_z\{xz-Q_h(z)\}$, substituting $p=q+hz$
+in the supporting-price formula. On $|x|\le D$, the derivatives
+of $Q_h$ at $\pm(2D+1)$ strictly bracket $x$ for small $h$.
+Thus the maximizing $z$ is interior and unique by strict increase
+of $c(q)$, and equals $2x+O_D(\lambda)$. It equals
+$G_h'(x)=(R(c+u_h x)-q)/h$. Integrating from zero gives, in
+$C^1([-D,D])$ for every fixed $D$,
+\begin{equation}\label{eq:twotangents}
+ Q_h(z)=z^2/4+O_D(\lambda),\qquad G_h(x)=x^2+O_D(\lambda).
+\end{equation}
+The normalizations by secants determine these two coefficients
+before the magnitude of $v''$ is known.
+
+\subsection{Recovering the magnitude of the curvature}
+\label{sub:classical}
+
+\begin{proof}[Proof of Theorem~\ref{thm:curvature}]
+Put $A_h(q)=[v(q+h)+v(q-h)-2v(q)]/h^2$. With the same $H$
+for all $1/2\le l\le1$,
+\begin{equation}\label{eq:classical}
+ \frac H{U(q,H)}A_{lh}(q)=
+ \frac{Q_H(l\lambda)+Q_H(-l\lambda)-2Q_H(0)}{(l\lambda)^2}
+ =f_H''(0)+O(\lambda^2).
+\end{equation}
+Here we used the fourth derivative bound in \eqref{eq:gaussupper}
+and the error $O(\lambda^4)$ on values. The same positive factor $H/U(q,H)$ multiplies both of the
+physical second differences at steps $lh,h$. At this point we
+do not have absolute bounds on that factor. Dividing their
+estimates in \eqref{eq:classical} and using \eqref{eq:gausslower}
+gives $|\log A_{lh}(q)-\log A_h(q)|\le C h^\alpha$ with
+$\alpha=2\eta/(4+\eta)>0$. Sum along successive halvings with
+a final ratio in $[1/2,1]$. The logarithms converge uniformly
+and are bounded since at a fixed small radius $A_h$ is positive
+and continuous on the compact. Hence $A_h$ converges uniformly
+to a continuous function $a$ bounded above and away from zero,
+with $\|A_h-a\|_\infty\le C h^\alpha$.
+
+The functions
+\[
+ P_h(t)=h^{-2}\int_0^h[v(t+s)-v(t-s)]\dd s
+\]
+have derivative $A_h$ and tend uniformly to $c$ by continuity
+of $v'$. Integrating gives $c'=a$ in the classical sense.
+In particular $c$ is Lipschitz on the enlarged compact, so
+$\|A_h'\|_\infty\le C/h$. Taking $h=|p-q|^{1/(1+\alpha)}$
+in the approximation proves Hölder continuity of $a$ with
+$\beta=\alpha/(1+\alpha)$. The inverse price function $R$ is
+locally Lipschitz with $R'(c(q))=1/a(q)$. Since $g'=-R$ this
+proves \eqref{eq:curvature} and the asserted regularity of $g$.
+Propositions~\ref{prop:terminal} and \ref{prop:facets} ensure that
+these compact comparisons cover all directions strictly between
+$-1$ and $1$.
+\end{proof}

@@ -1,0 +1,7 @@
+## Modelo y dependencias
+
+**Entorno.** En el reloj de tasa uno independiente de cada fila $i$ se actualiza $h_i\gets1+\max(h_i,h_{i-1})$. Acoplamos en la recta los equilibrios de gradientes $\eta_i^\pm=h^\pm_{i-1}-h^\pm_i$ con las pendientes de los signos respectivos. Usamos (CU) o el [tomo III](forma/aplicacion.md) y constantes uniformes en compactos interiores.
+
+**Partícula.** La ley $\Pi_I$ sesga la pareja ordinaria por $(\eta_0^+-\eta_0^-)/\delta$ y toma una unidad uniforme de esa diferencia de gradientes. Para $\delta=0$ se usa el [límite microscópico](microscopico/limite.md). Las alturas se anclan a tiempo cero en la posición inicial de la unidad y se siguen en los mismos relojes independientes del pasado. Desde la partícula el entorno conserva su ley. En [Una unidad](microscopico/una.md) se da la representación con una sola discrepancia y se precisa la regla de los empates.
+
+**Dos escalas.** En la posición $X(t)$ se lee la altura inferior en pendiente, $h^-_{X(t)}(t)$. Al centrarla se suma $\bar\rho X(t)-\bar v t$ con las medias aritméticas de pendientes y valores de $v$. Llamamos $Y$ al resultado y $V(t)=\delta(X(t)-bt)$. Las combinaciones $Y\pm V/2$ recuperan a error acotado en norma las dos contribuciones. Se usan la [mezcla](mezcla.md) en la recta, la [aproximación fuerte del perfil](campo/fuerte.md) y el [acoplamiento de la segunda clase](microscopico/trayectoria.md). Véanse los [dictámenes](choques/revision.md).

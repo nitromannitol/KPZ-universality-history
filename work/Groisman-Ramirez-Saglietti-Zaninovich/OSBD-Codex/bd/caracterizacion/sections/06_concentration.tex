@@ -1,0 +1,112 @@
+\section{Recovering the sheet by a common penalty}\label{sec:peaks}
+
+Fix $k$ desired evaluations $(x_i,y_i)$ and relabel pairs so that
+$x_1\le\cdots\le x_k$. We impose no condition on the destinations.
+Choose drifts as in Proposition~\ref{prop:exchange}. We want to
+concentrate the $i$th variational formula at $x_i$ by modifying
+the $k$ driving paths together.
+
+Fix $D>1+\max_i|x_i|$ and write
+\[
+ T(z)=\max(-D,\min(z,D)),\qquad
+ \phi_j(z)=|x_j|-|T(z)-x_j| .
+\]
+Each function is pinned at zero, piecewise linear and constant on
+each exterior ray. Let $U_i^n=(F_i^{B+n\phi})^\circ$ for positive
+integers $n$. For each fixed $n$, the law of $B+n\phi$ is absolutely
+continuous with respect to that of $B$. Indeed, partition $[-D,D]$
+at zero and all breakpoints. Only the means of finitely many
+independent Gaussian increments change. Conditional bridges and
+the increments on the exterior rays keep their laws. This is the
+piecewise linear case of the Cameron--Martin change of measure on
+both half-lines.
+
+Multiply the joint law identity \eqref{eq:horizon} by the density
+evaluated on its first coordinate, using truncation if necessary.
+Since $B$ is independent of each field, this replaces the driving
+family by $B+n\phi$ in each experiment. In particular the two vectors
+\begin{equation}\label{eq:recenter}
+       \big((P U_i^n)(y_i)-U_i^n(x_i)\big)_{i\le k},
+                 \qquad P=A_{0,1},\ \Ls_{0,1},
+\end{equation}
+have the same law. The centering terms are computed from the retained
+driving paths. No uniform bound on the densities as $n\to\infty$
+is needed.
+
+\begin{lemma}[Simultaneous concentration]\label{lem:penalty}
+For either choice of $P$, almost surely
+\begin{equation}\label{eq:recover}
+       (P U_i^n)(y_i)-U_i^n(x_i)\longrightarrow P(x_i,y_i)
+                   \qquad\text{for all }i\le k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the closed cone $\mathcal C_i=\{p_i\le\cdots\le p_1\}$
+define $J_i(p)=|x_i|-\ell_\phi(p)$. Since
+$u\mapsto |u-x_{j-1}|-|u-x_j|$ is nondecreasing for
+$x_{j-1}\le x_j$, the functions $\phi_j-\phi_{j-1}$ are
+nondecreasing. Consequently
+\begin{align}
+ J_i(p)&=|T(p_1)-x_i|+
+ \sum_{j=2}^i\big[
+  (\phi_j-\phi_{j-1})(p_1)-(\phi_j-\phi_{j-1})(p_j)
+ \big]\notag\\
+ &\ge |T(p_1)-x_i|.\label{eq:penalty}
+\end{align}
+The constant list at $x_i$ has zero penalty. Every zero of $J_i$
+satisfies $p_1=x_i$ since $|x_i|<D$. With repeated origins there
+may be many zeros.
+
+Cancel the anchoring value $F_i^{B+n\phi}(0)$ in the difference on the
+left of \eqref{eq:recover}, then subtract $n|x_i|$ in both suprema.
+The resulting expression is
+\begin{equation}\label{eq:two}
+ \sup_{p\in\mathcal C_i}
+   \{\ell_B(p)+P(p_1,y_i)-nJ_i(p)\}
+ -
+ \sup_{\substack{p\in\mathcal C_i\\ p_1=x_i}}
+   \{\ell_B(p)-nJ_i(p)\}.
+\end{equation}
+Both unpenalized objectives have compact superlevel sets on their
+respective domains. For the first, maximizing $\ell_B$ for fixed
+$p_1$ gives $F_i^B(p_1)=U_i(p_1)+F_i^B(0)$, of at most linear
+growth. The parabola in $P$ bounds $p_1$ on every superlevel set.
+For the second, $p_1$ is fixed. In either case, each difference
+$B_j-B_{j-1}$ in \eqref{eq:list} is bounded above on the relevant
+left half-line and tends to $-\infty$ at its left end. This bounds
+all remaining coordinates from below.
+
+For a continuous $F$ with compact superlevel sets on a closed domain
+and continuous $J\ge0$ having a zero,
+\[
+      \sup(F-nJ)\ \downarrow\ \max_{\{J=0\}} F .
+\]
+Indeed all maximizers lie in the superlevel set given by the value at
+one zero. Any limit point of maximizing sequences as $n\to\infty$
+has zero penalty and gives the upper bound. Restriction to the zero
+set gives the reverse bound. By \eqref{eq:penalty} the two limiting
+maxima in \eqref{eq:two} use the \emph{same} zero set. Their objectives
+there differ by the constant $P(x_i,y_i)$. This proves the claim on
+a common event for the finite list.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:recenter} and Lemma~\ref{lem:penalty} every finite
+list of entries of $A_{0,1}$ has the reference law. Continuity in
+space determines the law of this sheet. Undoing \eqref{eq:zoom} gives
+the assertion on every rational time pair. Lemmas~\ref{lem:touch}
+and~\ref{lem:composition} now identify all finite-dimensional laws of
+the rational array by the partition argument of
+Section~\ref{sec:sheets}. This is equality of laws on a countable
+product.
+
+For clarity, take the compact exhaustion
+$D_m=[-m,m]^4\cap\{t-s\ge1/m\}$, $m\in\N$.
+Uniform continuity on each $D_m\cap\Q^4$ is a countable condition on
+the array, using rational tolerances. It holds almost surely for the
+reference and hence for $A$. The rational points are dense in each
+$D_m$. The unique continuous extensions agree on overlaps, and the
+interiors exhaust the domain. This construction is measurable since
+rational evaluations generate the Borel sigma field of
+$\cloc(\R^4_\uparrow)$. The extension therefore has the law of $\Ls$.
+\end{proof}

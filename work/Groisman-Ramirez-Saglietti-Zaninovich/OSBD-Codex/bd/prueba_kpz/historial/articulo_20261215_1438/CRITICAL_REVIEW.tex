@@ -1,0 +1,140 @@
+% Working draft for discussion
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[margin=28mm,top=28mm,bottom=30mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{microtype,booktabs,array,enumitem,xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{21,52,77}
+\definecolor{cross}{RGB}{20,66,112}
+\definecolor{refink}{RGB}{0,87,80}
+\definecolor{ochre}{RGB}{151,68,24}
+\usepackage[unicode,colorlinks,linkcolor=cross,citecolor=refink,urlcolor=refink,filecolor=refink,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Revisión crítica de la demostración de universalidad KPZ para BD bilateral},
+ pdfsubject={Working draft for discussion},pdfauthor={}}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\l@section}{1.5em}{2.3em}{}{}
+\makeatother
+\setcounter{tocdepth}{1}
+\setlist{leftmargin=*,labelsep=.6em,itemsep=.25\baselineskip,parsep=0pt,topsep=.45\baselineskip}
+\setlist[enumerate,1]{label=\textup{(\roman*)},ref=\textup{(\roman*)}}
+\setlength{\emergencystretch}{2em}
+\frenchspacing
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=3000
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\fancyfoot[L]{\footnotesize\color{ink}BD bilateral\enspace$\cdot$\enspace Revisión crítica}
+\fancyfoot[R]{\footnotesize\color{ink}Working draft for discussion}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand{\headrulewidth}{.28pt}
+\newcommand{\ficha}[4]{%
+ \expandafter\def\csname clave-num-#1\endcsname{#2}%
+ \expandafter\def\csname clave-pag-#1\endcsname{#3}%
+ \expandafter\def\csname clave-anc-#1\endcsname{#4}}
+\IfFileExists{destinos-version.tex}{\input{destinos-version.tex}}{\input{revision/destinos}}
+\newcommand{\artp}[1]{\csname clave-pag-#1\endcsname}
+\newcommand{\artn}[1]{\csname clave-num-#1\endcsname}
+\newcommand{\artancla}[1]{\csname clave-anc-#1\endcsname}
+\def\nombrar#1:#2\fin#3{\csname etq#1\endcsname{\artn{#3}}}
+\newcommand{\etqsec}[1]{\S#1}
+\newcommand{\etqsub}[1]{\S#1}
+\newcommand{\etqmain}[1]{teorema~#1}
+\newcommand{\etqthm}[1]{teorema~#1}
+\newcommand{\etqlem}[1]{lema~#1}
+\newcommand{\etqprop}[1]{proposición~#1}
+\newcommand{\etqcor}[1]{corolario~#1}
+\newcommand{\etqfig}[1]{figura~#1}
+\newcommand{\etqrem}[1]{observación~#1}
+\newcommand{\etqeq}[1]{(#1)}
+\newcommand{\ir}[2]{%
+ \ifcsname clave-anc-#1\endcsname
+ \href{BD_KPZ.pdf\#\artancla{#1}}{#2}%
+ \else\PackageError{revision}{Falta el destino #1}{Regenerar con herramientas/compilar.py}%
+ \fi}
+\newcommand{\art}[1]{\ir{#1}{\mbox{\nombrar#1\fin{#1}}}}
+\newcommand{\ver}[1]{\ir{#1}{\mbox{\nombrar#1\fin{#1}, p.~\artp{#1}}}}
+\newcommand{\numart}[1]{\ir{#1}{\artn{#1}}}
+\newcommand{\pagart}[1]{\ir{#1}{p.~\artp{#1}}}
+\newcommand{\numpag}[1]{\ir{#1}{\artp{#1}}}
+\newcommand{\punto}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\obj}[1]{\par\medskip\noindent{\bfseries\color{ochre}#1.}\enspace\ignorespaces}
+\newcommand{\lupa}[1]{\par\smallskip\noindent{\color{refink}\bfseries Para verificar.}\enspace #1\par}
+\newcommand{\linea}{\par\medskip{\color{ink!50}\hrule height .45pt}\medskip}
+\newcommand{\ley}{\stackrel{\mathrm{ley}}{=}}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\eqd}{\stackrel{\mathrm d}{=}}
+\newcommand{\law}{\mathop{\mathrm{Law}}\nolimits}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\wto}{\Longrightarrow}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Dictamen y alcance}{dictamen}
+\input{revision/00_dictamen}
+\input{revision/01_alcance}
+\input{revision/02_forma}
+\input{revision/03_contactos}
+\input{revision/04_escalas}
+\input{revision/05_seleccion}
+\input{revision/06_masas}
+\input{revision/07_browniano}
+\input{revision/08_transicion}
+\input{revision/09_paisaje}
+\input{revision/10_leyes}
+\input{revision/11_control}
+\end{document}

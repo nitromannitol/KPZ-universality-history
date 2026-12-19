@@ -1,0 +1,277 @@
+\section{A gap between two terminal observations}\label{sec:shift}
+
+The spatial bound we seek is of square-root order, uniformly in the
+age of the profile. We first allow a logarithm of the age. Both
+estimates use the same local calculation. They differ in how we
+control the gradients selected by the environment. For a related
+comparison of two path families in first-passage percolation,
+see \cite[Section 3]{Planar}.
+
+\subsection{Increasing the separation}\label{sub:shift}
+
+Consider two integer destinations $a<b$ at time $T$ in evolution
+from the line of price $r$. Set $n=b-a$ and
+\[
+ F=h_a(T),\qquad G=h_b(T),\qquad X_n=G-F+rn.
+\]
+In $X_{n+1}$ keep $a$ and increase $b$ by one. Both variables are
+centered. At a cut $0\le u\le T$, with parameter $z\in\R$, write
+\[
+ P_i=H_{u,T}(i,a),\quad Q_i=H_{u,T}(i,b),\qquad
+ p_i=P_i,\quad q_i=Q_i+rn-z .
+\]
+Call the sites at the cut rows. Among those with access to either
+destination, assign class $\mathrm A$ if $p_i>q_i$ and $\mathrm B$
+if $p_i\le q_i$. Every $\mathrm A$ precedes every $\mathrm B$ by
+\eqref{eq:monge}. Leave empty rows unclassified. With $h=h(u)$
+introduce a gap by shifting the height used in class $\mathrm B$,
+\begin{equation}\label{eq:gap}
+ R_z(u)=R(h,p,q)=\max\left\{\max_{i\in\mathrm A}(h_i+p_i),
+                     \max_{i\in\mathrm B}(h_{i+1}+q_i)\right\}.
+\end{equation}
+Here $R$ applied to three vectors denotes only this maximum.
+At the end $R_z(T)=F+(X_{n+1}-z-r)^+$. At the start
+$R_z(0)\le F+(X_n-z-r)^+$, since some options are discarded
+and the shift subtracts exactly $r$ in class $\mathrm B$.
+
+Write $U_i$ for \eqref{eq:update} and $U_i^*$ for the adjoint on
+future offers, adding one at $i$ and sending the former value at
+$i$ to both neighbors by maximum. Then
+\begin{equation}\label{eq:gaprate}
+ \begin{aligned}
+ \mathcal D R
+ &=\sum_i\big[R(U_ih,p,q)-R(h,U_i^*p,U_i^*q)\big],\\
+ \bE[R_z(T)-R_z(0)]&=\int_0^T \bE\mathcal D R\dd u.
+ \end{aligned}
+\end{equation}
+As the cut advances through a mark, that mark leaves the future
+and enters the past. Sum the jumps and use \eqref{eq:mecke}. For
+each realization the two backward cones enlarged by one column
+suffice. At a fixed cut the insertion response vanishes off the
+future support and its right neighbors. To check absolute
+integrability, anchor the profile at $a$ and bound all relevant
+heights by sums of absolute gradients, independent of the future
+cone radii and of bounded first moment. The rewards and the radii
+have all moments by \eqref{eq:cone}. This also gives integrability
+uniform in bounded $z$ for fixed $n,T$.
+
+\subsection{The local identity}\label{sub:gaptable}
+
+\begin{lemma}\label{lem:gap}
+If either class is absent then $\mathcal D R=0$. Otherwise let
+$k$ be the last $\mathrm A$, $j=k+1$, $e=p_k$, $f=q_j$, with
+$f=-\infty$ for an empty row. Write $R_{\ne i}$ for the maximum
+in \eqref{eq:gap} omitting row $i$, put $x=h_k$, $y=h_j$,
+$w=h_{j+1}$, and define
+\[
+ \begin{aligned}
+ A&=\max(h_{k-1},x+1)+e,&\quad A'&=\max(A,y+e),\\
+ B&=\max(w+1,h_{j+2})+f,& B'&=\max(B,y+f).
+ \end{aligned}
+\]
+Then $\mathcal D R=\Gamma_1+\Gamma_2$, where
+\begin{equation}\label{eq:gammas}
+ \begin{array}{c|cc}
+  &\Gamma_1&\Gamma_2\\ \hline
+ e>f &(w+f-\max(R_{\ne j},A'))^+&(y+f-\max(R,B))^+\\
+ e\le f &(x+e-\max(R_{\ne k},B'))^+&(y+e-\max(R,A))^+
+ \end{array}
+\end{equation}
+with zero contributions if $f=-\infty$.
+\end{lemma}
+
+\begin{proof}
+Subtract $R$ from each of the two readings in every summand of
+\eqref{eq:gaprate}. Sending an offer to neighbors of the same class
+or to empty rows has the same effect as the direct update at the
+corresponding column, shifted by one in class $\mathrm B$. Indeed
+a row of the same class retains that class under the two maxima,
+and an empty one acquires the sender's class. This cancels
+everything for a single class. With both classes, the adjoints
+strictly left of $k$ cancel the direct updates of the same indices,
+and those strictly right of $j$ the direct updates one column
+further right. Empty senders give zero on both sides of these
+cancellations.
+
+The remaining direct updates at $k,j,j+1$ give values
+$\max(R,A'),R,\max(R,B')$ since height $y$ is absent. The
+remaining two adjoints give
+\[
+ \begin{array}{c|cc}
+   & k & j\\ \hline
+ e>f & \max(R_{\ne j},A')&\max(R,B)\\
+ e\le f & \max(R,A)&\max(R_{\ne k},B').
+ \end{array}
+\]
+For $e>f$ the adjoint at $k$ moves $j$ to the left class, while
+the adjoint at $j$ leaves $k$ on the left. For $f\ge e$ the
+adjoint at $j$ moves $k$ to the right and that at $k$ leaves $j$
+on the right. Equality uses the convention for ties. Subtracting
+the increments using $R=\max(R_{\ne j},w+f)=\max(R_{\ne k},x+e)$
+proves \eqref{eq:gammas}.
+\end{proof}
+
+If $\mathcal D R>0$, both $P_k,Q_j$ are finite and
+$P_k+Q_j>P_j+Q_k$ by the class inequalities. With $V_k$ one plus
+the largest absolute gradient between sites $k-1$ and $k+3$,
+\begin{equation}\label{eq:gaplocal}
+ \mathcal D R+|e-f|+|R-x-e|+|R-w-f|\le 4(V_k-1) .
+\end{equation}
+In fact the positive terms in \eqref{eq:gammas} are mutually
+exclusive. If $\Gamma_1>0$ and $e>f$, then
+$R=w+f>y+e$ and $\Gamma_1+e-f\le w-y$. Also
+$0\le R-x-e\le w-x$. Interchange $(x,e)$ and $(w,f)$
+for $e\le f$. If $\Gamma_2>0$, then
+$y+\min(e,f)>R\ge\max(x+e,w+f)$. Each of the four summands
+in \eqref{eq:gaplocal} is then at most
+$\max(y-x,y-w)\le V_k-1$.
+
+For any convex function $g_0$ with absolutely continuous derivative
+and bounded compactly supported second derivative it follows that
+\begin{equation}\label{eq:convexshift}
+ \bE g_0(X_{n+1})-\bE g_0(X_n)
+ \le\int_0^T\!\int_\R g_0''(z+r)\bE\mathcal D R\dd z\dd u .
+\end{equation}
+Indeed, up to an affine function, integrate $(x-s)^+$ against
+$g_0''(s)\dd s$ and use the two end values in
+Section~\ref{sub:shift} with $s=z+r$. Centering cancels the
+affine term.
+
+\subsection{Charging each contribution to a single mark}\label{sub:charge}
+
+Return to the ordinary maximum, where each row uses its own height
+$\bar h_i$ of a profile evolving by \eqref{eq:update}. Let
+$M_{\rm A}(u), M_{\rm B}(u)$ denote the maxima in the respective
+classes with offers $p_i,q_i$, and value $-\infty$ on an empty
+class. Both are nondecreasing as the cut advances. Indeed, following
+an optimizing continuation to its own destination preserves class.
+A contrary comparison at a later cut would propagate back by
+prepending the chosen prefix, also in the case of a tie by the
+convention for classes. The actual height at the next cut is at
+least the one obtained along that prefix. This holds across each
+mark. The maximum of the two class readings is the ordinary
+terminal maximum at every cut.
+
+For each $\Gamma_i$ insert one mark at $u$, keeping the same strict
+future. For $e>f$ take $\bar h_i=h_{i+1}$ before insertion and for
+$f\ge e$ take $\bar h=h$. In each case separately the past has its
+ordinary law up to a vertical constant, since at a fixed cut the
+whole past can be translated one column independently of the
+future. For the first orientation this makes the initial line
+$-ri-r$ instead of $-ri$. All height thresholds are shifted by
+the same constant. We make this change of variables in two separate
+integrals, keeping the respective orientation indicators inside.
+It does not require a coupling of these translations at different
+cuts.
+
+The following table bounds the stated class maximum in the
+environment with the new mark, immediately before and after it.
+The names of the columns where the marks are inserted use the
+coordinates of $\bar h$.
+\[
+ \begin{array}{ccccc}
+ \toprule
+ \text{case} & \text{column} &\text{class}&\text{upper bound before}
+                   &\text{lower bound after}\\
+ \midrule
+ e>f,\ \Gamma_1 & k &\mathrm B&R_{\ne j}&w+f\\
+ e>f,\ \Gamma_2 & j &\mathrm B&\max(R,B)&y+f\\
+ e\le f,\ \Gamma_1 & j &\mathrm A&R_{\ne k}&x+e\\
+ e\le f,\ \Gamma_2 & k &\mathrm A&\max(R,A)&y+e\\
+ \bottomrule
+ \end{array}
+\]
+In the first row the adjoint removes $j$ from $\mathrm B$ and the
+mark leaves $\bar h_j=w$ intact. In the second the adjoint transmits
+$f$ to $j+1$ and increases its own offer without taking $k$ into
+$\mathrm B$. After the update the height at $j$ reaches at least
+$y$ via its left neighbor. In the third row the adjoint removes $k$
+from $\mathrm A$ and $x$ remains available. In the fourth the
+adjoint keeps $j$ on the right and transmits to $k-1$ while raising
+its own offer. The direct update attains at least $y$ in column $k$.
+
+By \eqref{eq:gammas} each positive term can thus be charged to an
+interval of a jump of a class maximum. The interval can end at $R$
+for the first term and at $y+\min(e,f)$ for the second.
+
+\subsection{A first bound at finite age}\label{sub:roughspace}
+
+\begin{proposition}\label{prop:roughspace}
+With $\ell(T)=\log(2+T)$, for integers $N\ge1$ and $y\ge1$ real,
+\begin{equation}\label{eq:roughspace}
+ \bP\big\{|X_N|\ge C\sqrt{Ny}\,(\ell(T)+y)\big\}\le C e^{-dy}.
+\end{equation}
+In particular $\|X_N\|_p\le C\sqrt{Np}\,(\ell(T)+p)$ for $p\ge1$.
+\end{proposition}
+
+\begin{proof}
+Consider $1\le y\le N$. Put $B_0=K(\ell(T)+y)$ and
+$\theta=\alpha\sqrt{y/N}/B_0$ with large $K$ and small
+$0<\alpha\le1$. Take $g_0(x)=\cosh(\theta x)$ for $|\theta x|\le y$,
+extended by its tangents at the two endpoints, and let
+$\psi(x)=\cosh(\min(|\theta x|,y))$. Then
+\[
+ 1\le\psi\le\min(g_0,e^y),\quad g_0''\le\theta^2\psi,\quad
+ \psi(x+t)\le\psi(x)e^{\theta|t|},
+\]
+where the second derivative is taken almost everywhere. For
+$1\le n<N$ we claim
+\begin{equation}\label{eq:roughcost}
+ \int_0^T\!\int_\R \psi(z+r)\bE\mathcal D R\dd z\dd u
+ \le C B_0^2\bE g_0(X_n).
+\end{equation}
+
+At a fixed cut and for each orientation, let $V$ be two plus the
+largest absolute gradient of $\bar h$ on the viable rows and within
+five sites of them. By \eqref{eq:envelope},
+$\bP(V>b')\le C(1+T)e^{-c b'}$, since the union of viable rows
+has expected size $\le2+4T$ by the radii in the independent future.
+When there is a contribution, $V_k\le V$ and
+$|z-\bar X_n|\le CV$ for the corrected difference in this ordinary
+environment without the inserted mark. Indeed the maximum in
+\eqref{eq:gap} differs by at most $V$ from
+$\max(\bar F,\bar G+rn-z)$. More explicitly, $|\bar h_k-x|$ and
+$|\bar h_j-w|$ are at most $V$ in either orientation. Thus
+\eqref{eq:gaplocal} gives
+\[
+ R-CV\le\bar h_k+e\le\bar F,\qquad
+ R-CV\le\bar h_j+f\le\bar G+rn-z,
+ \qquad \max(\bar F,\bar G+rn-z)\le R+V.
+\]
+Neither $V$ nor $\bar X_n$ varies with $z$ in each of these two
+comparisons.
+Thus for $V>B_0$ both the length in $z$ and the unweighted
+contribution are at most $CV$, so this part costs at most
+\[
+ C e^y T(1+T)(1+B_0)^2e^{-c B_0}\le C
+\]
+for $K$ sufficiently large.
+
+For $V\le B_0$ the update increases any terminal reading by at
+most $CB_0$ by \eqref{eq:composition}. Let $X$ and $C_z$ denote
+the corrected difference and the ordinary terminal maximum in the
+image with the inserted mark. Then $|z-X|\le CB_0$. The charged
+interval is within $[C_z-CB_0,C_z]$ by its end value,
+\eqref{eq:gaplocal} and its length bound. Use \eqref{eq:mecke}
+separately in each of the four cases, summing over $k$. The image
+mark determines $k$ by its column and the case. Retain only the
+condition on $z$ and the part of the jump of the indicated class
+maximum $M$ inside that band. At fixed $z$ in an ordinary
+realization, monotonicity gives
+\[
+ \sum_{(i,u)\in\omega,\ 0<u\le T}
+ \big|(M(u-),M(u)]\cap[C_z-CB_0,C_z]\big|\le CB_0 .
+\]
+Here $X$ and $C_z$ are common to all marks in the sum, including
+when the first jump is from $-\infty$. Moreover $\psi(z+r)\le
+C\psi(X)$ on $|z-X|\le CB_0$ since $\theta B_0\le1$. Integrating on
+that interval in the ordinary law proves \eqref{eq:roughcost}.
+
+By \eqref{eq:convexshift},
+$\bE g_0(X_{n+1})\le(1+C\theta^2B_0^2)\bE g_0(X_n)$.
+At distance one use \eqref{eq:envelope} and $\theta\le1/K$.
+Thus $\bE g_0(X_N)\le C e^{C\alpha^2 y}\le C e^{y/2}$ for small
+$\alpha$. On $|X_N|\ge y/\theta$ one has $g_0(X_N)\ge e^y/2$.
+For $y>N$ use \eqref{eq:envelope} directly at level $C(N+y)$.
+Integration proves the moment estimate.
+\end{proof}

@@ -1,0 +1,213 @@
+\section{Las escalas antes de conocer la curvatura}
+
+\subsection{Qué se puede deducir de dos secantes}
+
+\obj{Inferir el exponente de una comparación de masas}
+Cerca de cero, $c(p)=\sgn(p)|p|^\beta$ con $0<\beta\le2$
+tiene incrementos comparables en intervalos vecinos de igual
+longitud. Esto se ve por homogeneidad cerca del origen y comparación
+de la derivada lejos de él. Si
+$U(q,h)=c(q+h)-c(q-h)$, las unidades de \art{eq:units} satisfacen
+\[
+ T h^2 U(q,h)=1,\qquad B=1/h,\qquad R=B^2 .
+\]
+Para el ejemplo en $q=0$ resulta $B=(2T)^{1/(2+\beta)}$.
+Incluso con el piso $B^4\ge dT$ de \art{eq:quarter} el exponente
+todavía puede diferir de $1/3$. La curvatura deberá salir de un
+argumento posterior.
+
+\punto{La prueba de comparación}
+En el \ver{thm:doubling}, si el incremento $u$ a la derecha en
+longitud $h$ dominara en factor $M^4$ al de la izquierda en longitud
+$3Mh$, se usarían $Q=1/h$, $T=M^2Q^2/u$ y $n=\lfloor Q^2/M\rfloor$.
+Se enfrentan dos variables centradas. $Z$ depende sólo del equilibrio
+de entrada a precio $q$. $Y$ es un incremento a precio $p>q$ de la
+recta calculado con la losa. La independencia da
+$\bE(Z-Y)^+\ge\bE Z^+\ge d\sqrt n$. La otra estimación usa un origen
+$I$ elegido en esa misma losa a precio $q-2Mh$. Este origen sí puede
+depender de $Y$. Cuando las rutas se cruzan se conservan los datos
+asociados a cada inicio y se intercambian los finales, con lo que
+\[
+ Z-Y\le(p-q)n+E_1-E_0 .
+\]
+Los errores en \art{eq:centralcost} cuestan $CQ/M$ en media.
+En el fallo del cruce se usan segundos momentos incondicionales y
+probabilidad $O(1/M)$. Esto daría $d\sqrt n\le C\sqrt{n/M}$.
+Se fija $M$ grande antes de hacer pequeño $h$. El resultado
+\art{eq:timeratio} permite trabajar con $\Theta<1/2$ para el
+crecimiento de $B$. Esa desigualdad estricta será indispensable
+en la cuenta de ramas.
+
+\subsection{El sesgo no implica una fluctuación}
+
+\punto{La semilla y el adjunto}
+Dos versiones leídas en los mismos relojes están ligadas por las
+desigualdades de palabras \art{eq:word}. Una de sus consecuencias
+es \art{eq:adjointerror}, un control en norma de la diferencia de
+los observables con piso en un par fijo. Si se elige un extremo a
+partir de los relojes, se usa primero una comparación simultánea
+por una recta de precio vecino en \art{eq:onesidedseed}. El coste
+de un máximo de $O(R^2)$ errores se vuelve despreciable respecto de
+$B$ tomando un momento mayor que cuatro. La corrección de concavidad
+para la esperanza de la semilla lleva un error exponencial por
+falta de acceso. Para obtener el sesgo estricto en
+\art{eq:seedbias} se prueban dos sitios separados por
+$n=\lfloor\delta R\rfloor$ desde una entrada estacionaria
+independiente. El beneficio $\sqrt n$ domina al coste $n/B$ una vez
+elegido $\delta$ pequeño.
+
+\obj{Un límite podría quedar por debajo de cero en todo el plano}
+La media estrictamente negativa en cada punto no lo descarta.
+El argumento del \ver{lem:positive} supone ese techo y proyecta
+los ceros sobre la coordenada inicial. Para intervalos separados
+$I,J$, la desigualdad decisiva es
+\[
+ \bP(A_I\cap A_J)\le\bP(A_I)\bP(A_J)
+\]
+para el evento $A_I$ de que la proyección corte $I$. No se sigue
+de asociación. Ésta daría el otro sentido. Se ensancha $I$ y se
+traslada por hasta $\lfloor\eps R\rfloor$ sitios al grupo inicial
+izquierdo del adjunto. El promedio de la ganancia integrada en
+$[-3\delta B,3\delta B]$ es $O(\delta/\eps)$ porque $R=B^2$.
+En el índice \emph{determinista} de menor ganancia, el
+\art{cor:gain} excluye con error que tiende a cero una reunión de
+dos óptimos de valores próximos a cero. Sin reunión hay testigos
+disjuntos. En el paso al límite \art{eq:zerohits} usa conjuntos
+abiertos para el evento conjunto, cerrados para las marginales,
+y envía primero $\delta$, después $\eps$ a cero. Presuponer
+continuidad de la ley en cero sería circular.
+
+La asociación y la negatividad de las medias sí dan $p(1)>0$ para
+la probabilidad de evitar la proyección en un intervalo unitario.
+La desigualdad anterior para complementos implica
+$p(1)\le p(r)^{\lfloor1/(2r)\rfloor}$, de donde $1-p(r)=O(r)$.
+Por reflexión y transposición vale para la proyección final.
+Dos losas independientes tendrían proyecciones contiguas sin puntos
+comunes, por una unión sobre $O(1/r)$ intervalos de longitud $r$.
+En cada caja compacta la mejor suma de dos pasos sería entonces
+estrictamente negativa. Los descuentos en las celdas alejadas de
+\art{eq:zeroceiling} permiten sumar antes de tomar el límite del
+parámetro exponencial en \art{sub:zeroend}. Para $2m$ losas el
+coste sería lineal en $m$, incompatible con el coste $O(m^\Theta)$
+que da una semilla en la duración total. Se pasa al límite de tamaño
+para cada $m$ fijo. No se necesita aún composición de un campo
+límite de cuatro variables.
+
+\punto{Amplificar sin perder el destino}
+En el \art{thm:repeat} se repite un desplazamiento favorable en
+$n=\lfloor R/R_t\rfloor$ intervalos de tamaño $t=T/(2k)$.
+La desigualdad $2\Theta<1$ asegura $n\le k$ para $k$ grande,
+mientras que $n$ crece y la ganancia es de orden $\sqrt n B$.
+La desviación acumulada sigue en una ventana de tamaño $O(R)$.
+Ambos conectores exteriores tienen duración al menos $T/4$ y
+premio inferior simultáneo a coste $O(B)$. Esto produce una
+probabilidad positiva uniforme, aunque pueda ser pequeña. En
+\art{eq:conditionalfloor} se usa la oferta desde la referencia de
+la entrada para cancelar su altura al condicionar. Se controla la
+media condicional fuera de un conjunto pequeño de datos. El
+\art{thm:predict} da entonces $\Var(Y)\asymp B^2$ y
+$\bE\Var(Y\mid\cG)\asymp B^2$ con constantes comunes si lo son las
+cotas de momentos de entrada.
+
+\subsection{Cuatro coordenadas y tiempos cortos}
+
+\obj{El control en fechas fijas no acota una excursión}
+En \art{eq:segment} se paga por el diámetro completo $D$ de la ruta.
+Al descomponer en intervalos diádicos se corta además en los dos
+extremos transversales, incluyendo las dos caras de cada salto.
+En el conector elegido por concatenación la suma de distancias
+entre extremos de tramos podría omitir una excursión. Se obtiene
+primero el control de $-U$ solo. Dos veces ese control más la
+desigualdad para $U$ en la ruta elegida pagan el diámetro completo.
+Para mejorar la cola a exponencial en \art{eq:segmentexp} los
+fragmentos usan testigos disjuntos que incluyen los saltos de
+premio cero. Las fechas de cruce sirven para separar las listas.
+Los sucesos crecientes empleados permiten cualquier fecha.
+
+\punto{Comprobación de potencias}
+En la escala de tiempo $\rho\ge1/S$ se exige $V\le
+\rho^{-\theta/8}$ en una losa ampliada. Los conectores en las dos
+brechas temporales pierden a lo sumo $C\rho^{5\theta/8}$ y se
+desplazan a lo sumo $C\rho^{13\theta/8}$. En una ruta óptima el
+resto del intervalo tiene premio acotado por arriba y el total por
+abajo, lo que da desplazamiento a lo sumo $C\rho^{7\theta/8}$ en
+cada brecha. Esto permite usar el módulo espacial en radio
+$\rho^{\theta/2}$. El error de probabilidad de la rejilla es
+$O(\rho^{m\theta/8-\theta-2})$ para momentos $m$ arbitrariamente
+grandes. Se alcanza así \art{eq:fourmodulus}. Para distancias menores
+que $1/S$ se usa la pendiente de la interpolación. Para recuperar
+la independencia de losas con una cara común se toman primero
+listas de consultas crudas a tiempos deterministas. Sus
+interpolaciones podrían usar marcas de ambos lados.
+
+\obj{Una cota en probabilidad no se conserva trayectoria por trayectoria}
+El \ver{lem:penrecord} añade a la lista de registros una función
+del núcleo crudo con penalización. En duraciones inferiores a
+$\eta$ su contribución queda acotada por $V_{S,m}(\eta+1/S)^{\theta/4}$.
+En posiciones alejadas se usa el peso extra o la mitad sobrante
+del descuento de distancia. En el compacto restante basta la
+convergencia uniforme. Por tanto el registro límite está determinado
+por el mismo campo y se preserva la convergencia conjunta. Las
+particiones de \art{sub:coupling} permiten muestrear los relojes
+originales sobre las preimágenes de celdas de masa positiva.
+
+En este acoplamiento se deducen el confinamiento y
+\art{eq:pathmodulus} para todas las rutas de déficit normalizado
+acotado, por sustracción de las cotas superiores en el prefijo y
+el sufijo. Una vez en el evento de convergencia, las particiones y
+los extremos pueden elegirse en función del ambiente. Se obtienen
+composición y compactación de geodésicas. La aproximación por
+particiones cada vez más finas en el \art{thm:geodesiccompact} da
+rutas de déficit que tiende a cero. La exigencia de óptimos
+discretos exactos se trata más adelante.
+
+\subsection{Ramas y unicidad antes de identificar el paisaje}
+
+\punto{El extremo al que se impone una ventana}
+En \art{eq:smallend} el sesgo de una recta proporciona una media
+negativa para el máximo a una llegada física fija. La oscilación
+en una ventana corta conserva el signo. Tanto al leer hacia adelante
+como hacia atrás se prescriben las \emph{llegadas físicas}. Para
+$k$ caminos ordenados y $m=\lceil\sqrt k\rceil$ cortes, la cantidad
+de ventanas necesarias por corte es
+$O(k^{1/4+\Theta})$. El coste de elegir etiquetas ordenadas es
+$o(km)$ en el logaritmo. Se usa $k^{1/4+\Theta/2}=o(m)$ para
+absorber el término de premio en \art{eq:branchcount}. Cuando se
+cuentan ramas representativas con prohibiciones, las porciones
+deben mantener el orden y no compartir marcas. La estimación se
+aplica en los relojes sin prohibiciones.
+
+\punto{De la rareza de ramas a la dispersión}
+En \art{eq:coalescence} el transporte de masa envía una unidad
+de cada origen usado a su primer destino. Sólo el primer destino
+de cada grupo recibe masa. Por traslación, la probabilidad de uso
+de un sitio es la de un cambio de origen entre destinos vecinos.
+La dispersión que se deduce vale para una regla extrema consistente.
+Para todo el conjunto de empates en equilibrio hace falta
+\art{eq:tieorigin}, con una conclusión más débil.
+
+\obj{Condicionar en los datos de una franja}
+El máximo de la \ver{prop:stripac} admite una recompensa exterior
+arbitraria del par de extremos. Toda la información exterior
+debe ser conjuntamente independiente del interior. Los testigos de
+un valor muy cerca del umbral tienen muchos pasos moderados en la
+parte central. En cada paso una caja favorable conecta las mismas
+puntas con ganancia $B_s>b B$. Esto permite reemplazar el paso
+entero, aun si la ruta anterior salió de la caja. Al condicionar en
+el resto se obtiene, con $F$ el exceso estricto del máximo y $E_Q$
+la prueba favorable de la caja,
+\[
+ \bP(A_Q)\le \bE[\ind_F(\ind_{E_Q}/p_Q-1)],\qquad p_Q=\bP(E_Q).
+\]
+Si es posible un testigo $A_Q$ con probabilidad positiva, entonces
+$E_Q$ fuerza $F$. Si no ocurre, se usa asociación. Las cajas tienen
+solapamiento acotado y $p_Q$ queda separado de cero. Se suma antes
+de Cauchy--Schwarz para dar \art{eq:stripcov}. El coste resultante
+tiende a cero con una potencia del margen porque $\Theta<1/2$.
+
+\lupa{En el \art{cor:uniqueness} dos caminos límite distintos se separan
+en una franja racional durante un intervalo interior. El que la
+evita da un umbral exterior. El que la cruza queda en el tercio
+central, con un pequeño margen de valor gracias a la aproximación
+por casi óptimos. Ésta es unicidad casi segura para cada dato
+independiente prefijado. Las excepciones pueden variar con el dato.}

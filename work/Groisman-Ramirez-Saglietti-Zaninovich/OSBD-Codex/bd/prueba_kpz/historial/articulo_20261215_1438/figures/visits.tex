@@ -1,0 +1,30 @@
+\begin{tikzpicture}[bd,x=1.08cm,y=1cm]
+ \foreach \x in {0,...,11}{
+ \draw[guide] (\x,-.32)--(\x,2.18);
+ }
+ \draw[frame] (0,0)--(11,0) (0,1.63)--(11,1.63);
+ \node[left] at (-.14,0){$\beta$};
+ \node[left] at (-.14,1.63){$\widehat Y$};
+ \foreach \x/\X/\y in {0/2/0,3/6/1.63,7/8/0,9/10/1.63}{
+  \draw[selected,bdar] (\x,\y)--(\X,\y);
+  \pgfmathtruncatemacro{\howmany}{4*(\X-\x)}
+  \foreach \s in {0,...,\howmany}{\fill[ink] ({\x+.25*\s},\y) circle (1.12pt);}
+ }
+ \foreach \x/\X/\y/\Y in {2/3/0/1.63,6/7/1.63/0,8/9/0/1.63,10/11/1.63/0}{
+  \draw[rival,dashed,bdar] (\x,\y)--(\X,\Y);
+  \node[endpoint] at (\x,\y) {};
+  \node[endpoint] at (\X,\Y) {};
+ }
+ \foreach \x/\poslabel in {2/{a_0-q},3/{a_0},6/{b_0},7/{b_0+q}}{
+ \node[note,below] at (\x,-.11){$\poslabel$};}
+ \node[note,text=ochre,left] at (2.42,.93){enter};
+ \node[note,text=ochre,right] at (6.56,.93){return};
+ \draw[decorate,decoration={brace,amplitude=4pt},sea] (2,2.21)--(7,2.21);
+ \node[note,text=sea,above] at (4.5,2.4){one visit};
+ \draw[decorate,decoration={brace,amplitude=4pt},sea] (8,2.21)--(11,2.21);
+ \node[note,text=sea,above] at (9.5,2.4){another visit};
+ \draw[fresh] (2,-.72)--(7,-.72) (2,-.64)--(2,-.8) (7,-.64)--(7,-.8)
+ (8,-.72)--(11,-.72) (8,-.64)--(8,-.8) (11,-.64)--(11,-.8);
+ \node[note,text=sea,below] at (4.5,-.82){input increments for the first visit};
+ \node[note,text=sea,below] at (9.5,-.82){for the second};
+\end{tikzpicture}

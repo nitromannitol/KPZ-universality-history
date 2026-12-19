@@ -1,0 +1,51 @@
+\seccion{7. Una cota logarítmica inferior para la varianza}
+Para las dos reglas de adherencia, en el acoplamiento de relojes comunes existe \(c>0\) tal que
+\[
+                      \operatorname{Var}(D_T)\ge c\log T
+                       \qquad(T\text{ suficientemente grande}).             \tag{V1}
+\]
+Construimos dos órdenes locales de anillos que tienen exactamente el mismo efecto en las dos alturas unilaterales. Uno de ellos permite al bilateral ganar al menos una marca adicional al atravesar la caja.
+
+\sub{Dos órdenes que sólo distingue el bilateral.}
+En una celda temporal \(I\) de longitud \(d\) tomamos tres columnas interiores \(x,x+1,x+2\), que numeramos \(0,1,2\). Las dos exteriores, de índices \(-1,3\), no reciben marcas. Dentro se prescribe exactamente uno de estos órdenes cronológicos de trece anillos:
+\[
+             w_-=2010101110210,\qquad w_+=0211100011210 .
+\]
+Ambos eventos tienen probabilidad \(p_*=e^{-5d}d^{13}/13!\).
+
+Cualquier camino que use una marca interior comienza la celda en una de las cinco columnas y la termina en el interior. Sea \(K_D(w)\) la matriz con filas de destino \(z=0,1,2\) y columnas de origen \(y=-1,0,1,2,3\). Para reproducir una columna ponemos \(a_y=0\), los demás \(a_j=-\infty\), y en cada letra \(i\) actualizamos sólo \(a_i\) mediante la regla del modelo. Para esquina ambas palabras dan las mismas matrices a derecha e izquierda, respectivamente. Aquí \(*=-\infty\):
+\[
+\begin{pmatrix}5&5&*&*&*\\7&7&6&*&*\\7&7&6&2&*\end{pmatrix},
+\qquad
+\begin{pmatrix}*&5&7&8&8\\ *&*&6&7&7\\ *&*&*&2&2\end{pmatrix}.
+\]
+Para la regla lateral se resta \(|z-y|\) a cada entrada finita porque en cada orientación el número de saltos está fijado. Así la igualdad sigue siendo exacta en ambas direcciones.
+
+Para el bilateral de esquina, las tres filas de \(K_{\rm B}(w_+)\) son constantes de valores \(12,11,10\), y las de \(K_{\rm B}(w_-)\) tienen valores \(11,10,9\). Para el bilateral lateral,
+\[
+ K_{\rm B}(w_+)=\begin{pmatrix}6&7&7&7&6\\6&7&7&7&6\\5&6&6&6&5\end{pmatrix},
+ \qquad K_{\rm B}(w_-)_{zy}= K_{\rm B}(w_+)_{zy}-1.
+\]
+Por tanto el cambio de \(w_-\) a \(w_+\) deja \(V(T)\) exactamente igual y nunca reduce \(B(T)\). Si algún óptimo bilateral para \(w_-\) utiliza una marca del interior, el cambio mejora ese camino en al menos uno, con los mismos extremos. Los sitios exteriores silenciosos impiden que los tiempos de las demás columnas influyan en estas transferencias.
+
+\newpage
+\sub{Covarianza con las configuraciones locales.}
+Para cada celda \(I\) y columna \(x\), sea \(Z_{I,x}=\mathbf 1_{+}-\mathbf 1_{-}\) la diferencia de los indicadores de las dos palabras. Sea \(G_{I,x}\) el evento de que las cinco columnas estén vacías en \(I\) y un óptimo bilateral seleccionado con desempate fijo permanezca en \(x\) durante \(I\). Al reemplazar el vacío por \(w_-\), ese camino gana marcas por simple permanencia. Toda trayectoria óptima en el ambiente modificado utiliza entonces alguna de las marcas insertadas. Condicionando en el exterior de la caja y escribiendo \(p_0=e^{-5d}\), la comparación anterior da
+\[
+               \E[D_T Z_{I,x}]\ge (p_*/p_0)\Pp(G_{I,x}).                    \tag{V2}
+\]
+Las transferencias en los dos eventos sólo dependen del orden prescrito. En particular, los tiempos exactos de esos anillos no afectan la comparación con las marcas exteriores.
+
+\sub{Cajas en el cono que termina en el origen.}
+Tomemos \(R=1,2,4,\ldots\), con \(2R\le T\). Dividimos \([T-2R,T-R)\) en celdas de longitud \(d=1/128\). En los últimos \(2R\) instantes, marcamos, para cualquier camino que termina en cero, todos los anillos en las columnas entre \(X-1\) y \(X+3\), donde \(X\) es la posición inmediatamente anterior. Esta lista incluye sus saltos. Dos marcas consecutivas de la lista tienen columnas a distancia a lo sumo cuatro: si en la primera no se saltó, ambas columnas están en el mismo intervalo de cinco sitios; si se saltó, el camino quedó en la columna de esa primera marca. La última columna está a distancia a lo sumo tres de cero.
+
+Sea \(N_R\) la máxima longitud de tal lista sobre todos los caminos que terminan en cero. Contando las últimas \(n\) marcas en orden inverso y aplicando Mecke,
+\[
+       \Pp\{N_R\ge n\}\le 7(18R)^n/n!,\qquad \E N_R\le (18e+o(1))R\quad(R\to\infty).
+\]
+A lo sumo \(N_R\) celdas del óptimo elegido contienen un salto o un anillo entre las columnas de su caja. Toda su trayectoria durante el intervalo está a distancia a lo sumo \(N_R\) de cero. Por consiguiente, para \(R\) suficientemente grande tenemos \(\E N_R\le52R\); eligiendo \(A\) tal que \(\Pp(N_R>AR)\le1/16\), resulta
+\[
+ \sum_{I\subset[T-2R,T-R)}\ \sum_{|x|\le AR}\Pp(G_{I,x})
+ \ge (R/d)\Pp(N_R\le AR)-\E N_R\ge R/(2d).
+\]
+Las sumas recorren sólo las celdas de la partición. Formemos \(Y\) sumando \(R^{-1}Z_{I,x}\) sobre estas celdas, sitios y escalas. Por (V2), \(\operatorname{Cov}(D_T,Y)\ge c_1\log T\). En celdas temporales distintas hay independencia, y en una misma celda cada caja solapa a lo sumo otras ocho. Como hay \(O(R^2/d)\) cajas por escala y \(\E Z_{I,x}^2=2p_*\), resulta \(\operatorname{Var}(Y)\le C_1\log T\). Cauchy--Schwarz prueba (V1). Es una cota sobre la varianza de la diferencia bajo el acoplamiento original, incluso después de descontar su media.

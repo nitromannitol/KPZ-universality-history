@@ -1,0 +1,130 @@
+\section{Static compressibility}\label{sec:chi}
+
+We identify the coefficient appearing when one group is translated
+by one site. It is intrinsic to the stationary law. In particular
+it makes sense at the vertical direction without division by
+the characteristic speed.
+
+\subsection{A common response coefficient}\label{sub:commonmass}
+
+Write $M_m(r)$ for the untruncated mass $M$ for singleton groups
+at $0,m$ with zero rewards. There is a function $M_\infty(r)$
+such that uniformly for all data in \eqref{eq:responsevalues},
+\begin{equation}\label{eq:masslimit}
+ |M-M_\infty(r)|\le C n^{-\kappa}
+\end{equation}
+for some $\kappa>0$. Indeed $\lambda=1+M+O(n^{-\kappa})$ by
+\eqref{eq:marked} with the choice of $L$ in
+Theorem~\ref{thm:mass}, reducing $\kappa$ if necessary.
+At common parameter $n=m\ge2$ one may use distances $m,2m$
+and the smallest power of two at least $m$. Thus the corresponding
+masses differ by at most $C m^{-\kappa}$ by \eqref{eq:mass}.
+Summing on the dyadic sequence gives a limit with this error
+bound there, and comparison with the next power of two covers
+all integer distances. Compare arbitrary group data with singleton
+groups at distance $\cl n$ to get \eqref{eq:masslimit}. Define
+\begin{equation}\label{eq:chidef}
+ \chi(r)=2M_\infty(r)-r^2 .
+\end{equation}
+
+\begin{theorem}\label{thm:chi}
+For some $0<d_0<1/6$ and every bounded Lipschitz $\phi$,
+\begin{equation}\label{eq:responselimit}
+ \begin{aligned}
+ &\left|\int_\R\phi(t/\sqrt n)\bE[(Y-t)^+-(X-t)^+]\dd t
+                -\tfrac12\chi(r)\bE\phi(X/\sqrt n)\right|\\
+ &\hspace{5em}\le C(\|\phi\|_\infty+\Lip(\phi)) n^{-d_0}.
+ \end{aligned}
+\end{equation}
+Here $X,Y$ are given by \eqref{eq:responsevalues}. For the
+stationary gradients, put $S_m^r=\sum_{i=1}^m(\eta_i-r)$ and
+$\gamma_j=\Cov(\eta_0,\eta_j)$. Locally uniformly for interior
+prices,
+\begin{equation}\label{eq:chi}
+ \begin{aligned}
+ \left|m^{-1}\Var S_m^r-\chi(r)\right|+
+ \left|\gamma_0+2\sum_{j=1}^m\gamma_j-\chi(r)\right|
+        &\le C m^{-d_0},\\
+ 0<\chi_*\le\chi(r)=\chi(-r)&\le\chi^*<\infty,\\
+ |\chi(r)-\chi(r')|&\le C |r-r'|^{d_0}.
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+\subsection{Approximating the test by an exterior function}
+\label{sub:exteriortest}
+
+\begin{proof}
+Take $\|\phi\|_\infty,\Lip(\phi)\le1$, and let
+$\Phi=\phi(X/\sqrt n)$. For the cell $C$ at step zero erase the
+clocks of the entire line for the time interval of $\cU_C$, of
+length $4S$ where $S=2^{j_+}\asymp n^{1/3}$. Transfer heights
+by waiting and from the top face apply the usual evolution to
+compute a new test $\Phi_C$. This is a function of the state
+since the bottom profile and the later clocks are exterior.
+
+Under both measures of \eqref{eq:marked} the first absolute
+moment of the difference is $O(n^{-1/6})$. To see this, in the
+ordinary experiment test all candidate cells at once. Except
+with probability smaller than every inverse power of $n$, the
+origins of the terminal cones at each top face fit in a fixed
+polynomial box by \eqref{eq:cone}. In this box every site gains
+at most $C S$ across each of these slabs except with the same
+type of probability. Indeed lists to the site have length at
+most $C'S$, and the bottom oscillation from that site over
+this radius is at most $C'' S$ by \eqref{eq:envelope}. This
+uses only polynomially many fixed tests. The cost of failure
+stays negligible under \eqref{eq:marked} by the polynomial volume
+and the density bound $2+C L^2$. On success each terminal maximum
+changes by at most $C S$ by taking maxima over the same lists.
+This costs $O((\mathsf P(1)+\mathsf M(1)) S/\sqrt n)=O(n^{-1/6})$
+by \eqref{eq:marked}.
+
+The second inequality of \eqref{eq:mass} applied with $\Phi_C$,
+followed by this approximation, gives
+\[
+ \mathsf M(\Phi)=\lambda\mathsf P(\Phi)+O(n^{-\kappa}+n^{-1/6}).
+\]
+Moreover $\mathsf P(\Phi)=\bE\Phi+O(n^{-1/3})$ by inserting the
+separation mark. At fixed $k,u$ the increments caused by either
+insertion are at most $C\log n$ on the updated profile except for
+an arbitrarily large inverse power by Lemma~\ref{lem:envelope},
+taking $C$ large. This remains enough after integrating over
+$\mathcal V$ since the test is bounded. On success, both
+terminal readings change by at most the stated amount. Thus the
+test error is at most $C\log n/\sqrt n$, now integrated against
+the mass $\mathsf P(1)\le1$. In the image of \eqref{eq:mecke}
+there is a unique
+separation, with restriction to the volume costing $O(n^{-4})$.
+Subtracting the separation measure and using \eqref{eq:masslimit}
+now gives
+\[
+ \int_{\mathcal V}\bE[\mathcal H_k^\sharp(u)\Phi]\dd u
+ =M_\infty(r)\bE\Phi+O(n^{-\kappa}+n^{-1/6}).
+\]
+Together with \eqref{eq:sharpapprox} and \eqref{eq:triangle}
+this proves \eqref{eq:responselimit} with a possibly smaller
+exponent.
+
+For the singleton pair, $X,Y$ have the same mean and variances
+$\Var S_m^r,\Var S_{m+1}^r$. Therefore by \eqref{eq:triangle},
+\begin{equation}\label{eq:varianceincrement}
+ \Var S_{m+1}^r-\Var S_m^r
+ =2 M_m(r)-r^2=\chi(r)+O(m^{-d_0}).
+\end{equation}
+The left side is exactly $\gamma_0+2\sum_{j=1}^m\gamma_j$
+by stationarity. Summation proves the other approximation in
+\eqref{eq:chi}. No absolute summability of the covariances is
+required. The two uniform bounds on $\chi$ follow from
+\eqref{eq:spatial} and \eqref{eq:rootlower}, and symmetry follows
+by reflection and uniqueness of the minimizing law.
+
+For prices at distance $\delta\in(0,1/2)$ couple the equilibria
+in order by Section~\ref{sub:orderlaws}. At $m=\fl{1/\delta}$
+the normalized sums $S_m^r/\sqrt m$ differ in first norm by at
+most $2\delta\sqrt m$ by order and means. Their fourth norms
+are bounded by \eqref{eq:spatial}, so interpolation gives a
+second norm difference $O(\delta^{1/6})$. Cauchy--Schwarz and
+the variance approximation with $d_0<1/6$ give the claimed
+Hölder estimate.
+\end{proof}

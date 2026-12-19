@@ -1,0 +1,52 @@
+\seccion{5. Fluctuaciones alrededor de un centro determinista}
+Para cada dinámica homogénea (bilateral o unilateral), sea \(M(t)\) la altura máxima desde una semilla en cero, con terminal libre. Ponemos \(\sigma_h=\inf\{t:M(t)\ge h\}\), \(\mu_h=\E\sigma_h\) y \(b(t)=\max\{h:\mu_h\le t\}\). Las constantes siguientes pueden tomarse uniformes entre las dos orientaciones y ambas reglas. Para \(t,s\ge2\) existen constantes absolutas \(A,c,C>0\) tales que
+\[
+ \Pp\{|X(t)-b(t)|>A s\}
+ \le C\exp\!\left(-\frac{cs^2}{t+s}\right)+C(1+t)e^{-cs},
+ \qquad X=M\ \text{o}\ X=H^{\rm flat}(\cdot,0).                 \tag{A1}
+\]
+
+\sub{Concentración del primer tiempo.}
+Al alcanzar \(h\) se puede esperar un anillo en el sitio ganador. Así \(0\le\mu_{h+1}-\mu_h\le1\). Para alcanzar \(h\) hay que visitar al menos \(h\) marcas. Por Mecke, la probabilidad de hacerlo antes de \(u\) es a lo sumo \((3u)^h/h!\). Resultan \(\mu_h\ge c h\) para \(h\ge1\) y \(t-1<\mu_{b(t)}\le t\).
+
+Seguimos el método de Aldous [2], aplicado a la altura del BD clásico por Sudijono [3]. Sea \(f\) la media restante hasta \(\sigma_h\), como función del perfil alcanzado. Antes de la meta, el decremento \(d_i\) de \(f\) al anillar el sitio \(i\) satisface \(0\le d_i\le1\). En efecto, podemos esperar al próximo anillo de \(i\) desde el estado actual. Si la meta no se alcanzó durante la espera, el perfil obtenido domina la actualización inmediata. La ecuación del primer salto da \(\sum_i d_i=1\), contando sólo sitios que pueden modificar el perfil. En toda ventana acotada el intervalo alcanzado es finito casi seguramente. Localizando por dicho intervalo, la martingala
+\(f(\eta_{u\wedge\sigma_h})+u\wedge\sigma_h-\mu_h\)
+tiene saltos de módulo a lo sumo uno y corchete predecible a lo sumo \(u\), pues \(\sum_i d_i^2\le1\). En \(\{\sigma_h>u\}\) la martingala vale al menos \(u-\mu_h\); en \(\{\sigma_h\le u\}\) vale \(\sigma_h-\mu_h\). La desigualdad de Freedman, con \(h=b(t)\) y los dos signos, da
+\[
+ \Pp\{\sigma_{b(t)}\notin[(t-s)_+,t+s]\}
+          \le 2\exp\!\left(-\frac{c s^2}{t+s}\right).
+\]
+
+\sub{Volver a la altura.}
+El máximo global crece de a lo sumo una unidad por evento, de modo que \(M(\sigma_b)=b\). Sea \(R\) el intervalo alcanzado en \((t-s)_+\). Sus dos fronteras avanzan como máximo a tasa uno cada una, y \(\E|R|\le1+2t\). Las marcas posteriores son independientes de \(R\). En la ventana hasta \(t+s\), que dura a lo sumo \(2s\), la variación de \(M\) está acotada por la longitud de la mayor cadena de marcas que parte de \(R\). La probabilidad de una cadena de longitud \(n\) es a lo sumo \((1+2t)(6s)^n/n!\). Tomando \(n=\lceil A s\rceil\) se obtiene (A1) para la semilla. Por dualidad, la altura flat tiene ley cero si \(E>t\), y \(1+M(t-E)\) en otro caso, con \(E\) exponencial independiente de media uno (orientación dual). Salvo con probabilidad \(e^{-s}\), queda entre \(M((t-s)_+)\) y \(1+M(t)\); la misma ventana prueba (A1).
+
+\newpage
+\seccion{6. Varianza y aproximación de la ganancia lineal}
+Escribimos \(b_{\rm B},b_{\to}\) para los centros de la página anterior. Integrando (A1) se tiene \(\E|X(t)-b(t)|^2\le C(1+t)\). Para el segundo término basta integrarlo truncado por uno, lo que contribuye \(O(\log^2(t+2))\). Las dos alturas unilaterales de \(V(t)\) tienen la misma ley, de modo que su máximo satisface la misma estimación alrededor de \(b_{\to}(t)\), sin exigir independencia. Así,
+\[
+ \E\Big|D_t-\big(b_{\rm B}(t)-b_{\to}(t)\big)\Big|^2\le C(1+t),
+ \qquad \operatorname{Var} D_t\le C(1+t).                           \tag{A2}
+\]
+
+\sub{Error del centro respecto de la velocidad.}
+Sea \(m(t)=\E M(t)\) para una de las dos dinámicas. Reiniciar una semilla en el mejor terminal de tiempo \(t\) da \(m(t+s)\ge m(t)+m(s)\). Sea \(v=\lim_{t\to\infty}m(t)/t\), la velocidad correspondiente; el límite también sigue por superaditividad y la cota lineal por conteo de cadenas. Si \(R(t)\) es el conjunto alcanzado a tiempo \(t\), cortar en ese instante da
+\[
+ M(2t)\le M(t)+\max_{x\in R(t)} M_x^{\rm nuevo}(t),
+\]
+donde las variables \(M_x^{\rm nuevo}(t)\) se construyen en la segunda ventana, son independientes de \(R(t)\) y cada una tiene la ley de \(M(t)\). De \(\E|R(t)|\le 1+2t\) y la cota de unión, la cola de este último máximo sobre \(b(t)+As\) es a lo sumo \(1+2t\) veces el lado derecho de (A1). Al integrar desde \(s_0=C_0\sqrt{t\log(t+2)}\) con \(C_0\) grande, resulta
+\[
+ 0\le m(2t)-2m(t)\le C\sqrt{t\log(t+2)},\qquad t\ge2.
+\]
+En efecto, \(|m(t)-b(t)|=O(\sqrt t)\) por (A1). En la integral para \(s\le t\) el primer término tiene cola gaussiana en \(s/\sqrt t\); para \(s>t\) ambos términos decrecen exponencialmente en \(s\).
+
+Sumamos la estimación dividida por \(2t\) en escalas diádicas. La serie \(\sum_{j\ge0}2^{-j/2}\sqrt{\log(2^jt+2)}\) es \(O(\sqrt{\log(t+2)})\). Por tanto,
+\[
+ 0\le vt-m(t)\le C\sqrt{t\log(t+2)}.
+\]
+Combinando con (A2), para \(\gamma=v_{\rm B}-v_{\to}\) y \(t\ge2\) obtenemos
+\[
+ \big|\E D_t-\gamma t\big|\le C\sqrt{t\log(t+2)},\qquad
+ \|D_t-\E D_t\|_2\le C\sqrt t,\qquad
+ \|D_t-\gamma t\|_2\le C\sqrt{t\log(t+2)}.                          \tag{A3}
+\]
+Estas cotas separan el error determinista al aproximar la media por \(\gamma t\) de las fluctuaciones en los relojes comunes. El orden preciso de esas fluctuaciones sigue abierto.

@@ -1,0 +1,192 @@
+\section{Simultaneous estimates for path segments}\label{sec:segments}
+
+We turn from prescribed times to bounds that hold at every time
+and location in a slab. They will be used both for tightness of the
+field and when changing the clocks in a region visited by a path.
+
+\subsection{Units and cuts}\label{sub:segmentunits}
+
+Use $r$ for an interior price, $c=c(r)$, $B_t=\sigma_t(r)$ and
+$R_t=B_t^2=L_t(r)$ from \eqref{eq:units}. We use $R_t$ to emphasize
+that this is a radius. Extend both $B_t,R_t$ by one below the fixed
+common threshold of their definition. By \eqref{eq:timeratio} and
+\eqref{eq:quarter}, uniformly on a compact price interval, for
+$T\ge t\ge1$,
+\begin{equation}\label{eq:segmentscale}
+ d(T/t)^\theta\le B_T/B_t\le C(T/t)^\Theta,\quad
+ 0<\theta\le 1/4,\quad \theta\le\Theta<1/2,\qquad
+ B_t\ge d t^{1/4}.
+\end{equation}
+
+Let $S\ge1$ be a deterministic reference duration and $B=B_S$,
+$R=R_S$. With deterministic anchors $t_C,x_C$ use coordinates
+\[
+ s=(t-t_C)/S,\qquad x=(i-ct-x_C)/R .
+\]
+For a path of duration $t$ from $i$ to $j$ with physical reward $P$
+put
+\[
+ Z=P+r(j-i)-t v(r),\qquad U=Z/B .
+\]
+In this notation $U$ without arguments denotes normalized reward,
+while $U(r,h)$ is the speed variation in Section~\ref{sub:intrinsic}.
+Both rewards $Z,U$ are additive at compatible cuts. Let $D$ be
+the diameter of the transverse positions $x$ of the path, including
+both sides of each jump. We allow cuts just before and just after
+a mark at the same time. A segment using that mark includes both
+its sides, and two consecutive segments can use it at most once.
+Boundary conventions for membership of a site in a region are
+chosen in advance.
+
+\begin{proposition}\label{prop:segment}
+In an ordinary slab of length $S$ fix $0<\xi<\theta/8$. There are
+$k>0$ and a random $V\ge1$ with $\|V\|_p\le C_p$ for all fixed
+$p\ge1$ such that simultaneously on all subintervals of duration
+$t$, including zero, with $\Delta=(1+t)/S$, every path satisfies
+\begin{equation}\label{eq:segment}
+ U+k\Delta^{-\theta}D
+ \le V\Delta^{3\theta/4}(1+|x|)^\xi ,
+\end{equation}
+with either endpoint $x$ as reference. From each prescribed initial
+point there is a path satisfying this bound with $-U$ in place of
+$U$, and likewise to each prescribed terminal point.
+\end{proposition}
+
+Here and below an ordinary slab has independent rate-one clocks.
+A slab of length $aS$ for $a$ in a fixed compact subset of $(0,\infty)$
+has the same property in units of $S$ by \eqref{eq:segmentscale}.
+One can also use an axis of deterministic speed $c'$ with
+$|c'-c|S\le C R$. Aligning at the beginning of the slab changes a
+reference position by a bounded amount and the diameter by at most
+$Ct/S$, absorbable since $1-\theta\ge3\theta/4$. The centering of
+the reward always uses the original $r,v(r)$.
+
+\subsection{Bounds on deterministic pieces}\label{sub:segmentpiece}
+
+Take a fixed piece of duration $u\ge1$ and cells of width $R_u$ in
+the physical coordinate $i-ct-x_C$. Use $b,b'$ for the starting
+and ending cell indices. With either cell fixed the maximum of
+$Z/B_u+k_0 |b-b'|$ over paths crossing the piece has positive part
+of bounded norms of all fixed orders, for small fixed $k_0>0$.
+Indeed \eqref{eq:farcell} gives this with both cells fixed and
+coefficient one, adjusting for a bounded change of cell indices.
+For either free cell reserve half the discount and sum the tails
+over its possible indices at a higher order than the one required.
+For bounded $u$ the cone estimate suffices from either end.
+
+To connect from a site, try to advance $\fl{cu}$, and to connect
+to a site try to arrive with that same advance. The maximum
+deficiency $(-Z/B_u+k_0|b-b'|)^+$ of the resulting paths over a
+cell at the prescribed end has the same moment bounds. On access
+this follows by \eqref{eq:seed} and the two-coordinate chaining in
+Section~\ref{sub:fixedcompact}. On failure use the vertical path
+with cost $O(u+1)$, on an event of probability at most $Ce^{-du}$
+after a union over the sites of the cell.
+
+\subsection{Bisection and the diameter}\label{sub:segmentdyadic}
+
+\begin{proof}[Proof of Proposition~\ref{prop:segment}]
+Bisect the slab down to pieces of length in $[1,2)$. At the last
+level the estimates just proved apply to all subintervals of a piece
+using its units. Extend a path by waiting at both ends for the upper
+bound, and wait throughout for the connection. Changes in centers
+and cell indices are bounded. This includes the two sides of a
+single mark.
+
+Take the maximum over pieces of level $j$ and prescribed cell indices
+$b$ at either end after dividing the costs, increased by a constant,
+by $2^{j\theta/16}(1+|b|)^\xi$. This gives a variable $W\ge1$ with
+all fixed moments bounded, since for sufficiently large $p$
+\[
+ \sum_{j\ge0}2^{j(1-p\theta/16)}
+ \sum_{b\in\Z}(1+|b|)^{-p\xi}<\infty.
+\]
+Decompose any subinterval into at most two pieces per level and
+the two extreme fragments. For the upper bound first cut also at
+the two extrema of transverse position, allowing either side of a
+jump, which increases the counts by at most a factor three. Let
+$D_*$ be the sum of absolute transverse displacements of the pieces
+in units of $R$. For the upper bound $D_*\ge D$. For a connection
+concatenate the options just constructed, proceeding forwards or
+backwards from its prescribed end.
+
+On a piece of length $u$, using the parent length for a final
+fragment, $|b|\le1+(R/R_u)(|x|+D_*)$. Consequently
+\[
+ (B_u/B)(1+|b|)^\xi
+ \le C(u/S)^{\theta(1-2\xi)}(1+|x|+D_*)^\xi .
+\]
+The discount per unit of transverse displacement is multiplied by
+$B/B_u\ge d(S/u)^\theta$, absorbing the one-cell rounding error in
+the cost. Since $\theta(1-2\xi)-\theta/16>5\theta/6$ and
+$u\le2(1+t)$, summing the geometric series from the largest piece
+gives
+\[
+ \pm U+d'\Delta^{-\theta}D_*
+ \le C W\Delta^{5\theta/6}(1+|x|+D_*)^\xi
+\]
+with the plus sign for any path and the minus sign for the constructed
+connection. Absorb the term with $D_*^\xi$ into half the discount
+by Young's inequality. The remaining cost is bounded by
+$C W^{1/(1-\xi)}\Delta^{3\theta/4}(1+|x|)^\xi$, as
+$(5\theta/6+\theta\xi)/(1-\xi)>3\theta/4$.
+
+This proves \eqref{eq:segment} for all paths. For the connection we
+have a bound on $-U$ alone since $D_*$ could miss an excursion.
+Twice that bound plus \eqref{eq:segment} on the constructed path
+gives the assertion with $-U$ and the full diameter. Changing to
+the other reference endpoint costs at most $D$ in its location,
+absorbed as above with a smaller discount.
+\end{proof}
+
+\subsection{An exponential tail with a free end}\label{sub:segmentexp}
+
+\begin{corollary}\label{cor:segmentexp}
+For any deterministic cell of width one in transverse coordinates
+and $l\ge1$, for some $k'>0$,
+\begin{equation}\label{eq:segmentexp}
+ \bP\left\{\begin{array}{l}
+ \exists\pi\text{ on a subinterval of the slab, starting in the cell,}\\
+ U(\pi)+k'D(\pi)\ge l
+ \end{array}\right\}\le C e^{-d l}.
+\end{equation}
+The same holds with the end in the cell. Times and sites may be
+selected using the environment.
+\end{corollary}
+
+\begin{proof}
+Partition the transverse coordinate into cells of width one including
+the prescribed one, using two half-open cells if needed to cover a
+closed cell. Take $k'<k 2^{-\theta}/2$. For fixed cells $b,b'$ at
+the ends the probability of success between them is at most
+$C_m(1+l+|b-b'|)^{-m}$ at each fixed order $m$. Anchor at either
+cell and apply \eqref{eq:segment}, using $D\ge|b-b'|-1$. At a fixed
+large level $l_0$ the sum over either free end with the other fixed
+is at most $1/2$.
+
+The score $U+k'D$ is subadditive under time partitions of a path.
+Between uses it is continuous as a function of the moving endpoint.
+Its increases at uses are bounded by a constant $C_0$ covering
+$(1+|r|)/B+k'/R$. Thus if the score reaches $m(l_0+C_0)$ there
+are at least $m$ successive fragments with score at least $l_0$.
+Cut from the prescribed end on first reaching $l_0$ and restart at
+each cut. The score removed is at most $l_0+C_0$, so the remaining
+score is at least $(m-1)(l_0+C_0)$ at the first cut. Assign a
+crossing mark to the fragment using it and restart on the other
+side without repeating the use. The same procedure applies in the
+opposite direction of exploration with the physical rewards unchanged.
+
+Fix the list of cells at the cuts. Each fragment witnesses the
+increasing event of existence of a path on some subinterval between
+its two cells with score at least $l_0$. Only the used marks,
+including zero-reward jumps, are needed. Existence is measurable
+by enumerating the lists of used marks, the possible extrema and
+the starting sites, and checking finitely many linear inequalities
+in the endpoint times for each such choice. The events used in
+the bound need impose no first crossing condition. By
+Lemma~\ref{lem:bk} the probability of disjoint witnesses is at most
+the product, even if the path revisits the same clocks. First use
+finite boxes and exhaust space, since every witness has finite
+length. Summing from the free end gives $2^{-m}$, proving
+\eqref{eq:segmentexp}.
+\end{proof}

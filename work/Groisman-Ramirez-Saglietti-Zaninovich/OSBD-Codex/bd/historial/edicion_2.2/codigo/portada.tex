@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper,oneside]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-noindentfirst]{babel}
+\unaccentedoperators
+\usepackage{newpxtext}
+\usepackage[scale=.97]{sourcesanspro}
+\usepackage{mathtools,amssymb,newpxmath}
+\usepackage{microtype}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=23pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{tikz,booktabs,needspace,fancyhdr,titlesec,xurl}
+\usepackage[unicode=true,pdfencoding=auto]{hyperref}
+\definecolor{ocean}{HTML}{12374A}
+\definecolor{teal}{HTML}{006B70}
+\definecolor{coral}{HTML}{B74728}
+\definecolor{muted}{HTML}{516774}
+\definecolor{hairline}{HTML}{B8CFD2}
+\hypersetup{pdftitle={Deposición balística bilateral. Fluctuaciones y forma de crecimiento},
+pdfauthor={KPZ Universality},colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksnumbered=false}
+\urlstyle{same}
+\setlength{\parskip}{4.1pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{18pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\renewcommand{\baselinestretch}{1.027}
+\widowpenalty=9500
+\clubpenalty=9500
+\displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\encabezado}{%
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}KPZ Universality\quad\textcolor{hairline}{|}\quad BD bilateral}
+\fancyhead[R]{\sffamily\small\bfseries\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\small\color{muted}Adhesión lateral \,\textperiodcentered\, Recta entera}
+\fancyfoot[R]{\sffamily\bfseries\color{ocean}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hairline}\leaders\hrule height .5pt\hfill}}
+}
+\pagestyle{fancy}\encabezado
+\fancypagestyle{plain}{\encabezado}
+\setcounter{tocdepth}{0}
+\setcounter{secnumdepth}{-1}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ocean}\fontsize{23}{25}\selectfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-16pt}{11pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{teal}}{\thesection}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{3pt}
+\newcommand{\capitulo}[3]{\clearpage\phantomsection\markboth{#1}{#1}\capitulocont{#1}{#2}{#3}}
+\newcommand{\capitulocont}[3]{%
+\addcontentsline{toc}{chapter}{#3}
+{\sffamily\bfseries\color{teal}\small #1\par}
+\vspace{3pt}{\sffamily\bfseries\color{ocean}\fontsize{23}{25}\selectfont\raggedright\hyphenpenalty=10000 #2\par}
+\vspace{5pt}\textcolor{hairline}{\hrule height .6pt}\vspace{7pt}}
+\newcommand{\refcode}[1]{\textsf{\small\color{muted}\nolinkurl{#1}}}
+\newcommand{\enf}[1]{\textbf{\textcolor{ocean}{#1}}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+{\sffamily\bfseries\color{teal}KPZ UNIVERSALITY\hfill LÍNEA 03\par}
+\vspace{1mm}\textcolor{teal}{\hrule height 1pt}
+\vspace{19mm}
+{\sffamily\bfseries\color{ocean}\fontsize{39}{41}\selectfont
+Deposición balística\\bilateral\par}
+\vspace{4mm}
+{\sffamily\color{teal}\fontsize{20}{23}\selectfont
+Fluctuaciones y forma de crecimiento\par}
+\vspace{7mm}
+{\large Modelo clásico en la recta con adhesión lateral\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1.035cm,y=1.08cm,font=\sffamily]
+\fill[ocean!4] (0,0) rectangle (6.15,5.7);
+\fill[teal!5] (6.15,3.05) rectangle (15.35,5.7);
+\fill[teal!5] (6.15,0) rectangle (15.35,2.65);
+\node[anchor=west, text=ocean,font=\sffamily\bfseries] at (.2,5.18) {Pasado común};
+\node[anchor=west, text=teal,font=\sffamily\bfseries] at (7.65,5.18) {Futuro 1};
+\node[anchor=west, text=teal,font=\sffamily\bfseries] at (7.65,2.31) {Futuro 2};
+\foreach \y/\lab in {2.15/{-1},2.85/{0},3.55/{1}}{
+\draw[hairline,thick] (.98,\y) -- (6.15,\y);
+\node[anchor=east, text=muted] at (.83,\y) {$\lab$};}
+\foreach \x in {1.6,3.1,4.65}{\fill[ocean] (\x,2.15) circle (.095);}
+\draw[coral, thick, densely dashed] (6.15,.36)--(6.15,5.4);
+\foreach \d in {1.37,-1.37}{
+\foreach \q in {-.48,0,.48}{\draw[hairline,thick] (7.82,2.85+\d+\q)--(12.2,2.85+\d+\q);}
+\draw[teal!70,thick] (6.15,2.85).. controls (6.95,2.85) and (7,2.85+\d).. (7.82,2.85+\d);}
+\foreach \x in {8.6,10.93}{\fill[teal] (\x,1.48) circle (.095);}
+\fill[white] (6.15,2.85) circle (.15);
+\draw[coral,very thick] (6.15,2.85) circle (.128);
+\node[anchor=east,text=coral,font=\sffamily\bfseries\small] at (5.82,.53) {Inserción en $0$};
+\node[anchor=east,text=ocean] at (14.97,4.22) {$D^{(1)}=3$};
+\node[anchor=east,text=ocean] at (14.97,1.48) {$D^{(2)}=1$};
+\end{tikzpicture}
+\end{center}
+{\small\textcolor{muted}{Dos respuestas para un mismo pasado. Antes del corte se registran tres marcas en $-1$. El primer futuro deja la columna cero sin marcas y el segundo contiene dos allí. Con silencio en las demás columnas cercanas, las alturas finales en cero pasan de $0$ a $3$ y de $4$ a $5$ al insertar la marca.}\par}
+\vfill
+\textcolor{hairline}{\hrule height .8pt}
+\vspace{2mm}
+{\sffamily\bfseries\color{ocean}Manuscrito de investigación\hfill 15 de diciembre de 2026\par}
+{\sffamily\small\color{muted}Revisión adversarial interna\hfill Edición @EDICION@\par}
+\end{titlepage}
+\setcounter{page}{2}
+\renewcommand{\contentsname}{Índice}
+\markboth{Índice}{Índice}
+\newcommand{\grupoindice}[1]{\par\vspace{12pt}{\sffamily\bfseries\large\color{ocean}#1\par}\vspace{2pt}{\color{hairline}\hrule height .5pt}\vspace{3pt}}
+\newcommand{\hojaindice}{\clearpage{\sffamily\bfseries\color{ocean}\fontsize{23}{25}\selectfont Índice\hfill{\color{muted}\small Continuación}\par}\vspace{5pt}}
+\makeatletter
+\renewcommand*\l@chapter[2]{\par\addvspace{5.4pt}\begingroup\sffamily\bfseries\fontsize{11.25}{14.0}\selectfont
+\@dottedtocline{0}{0pt}{0pt}{#1}{#2}\endgroup}
+\makeatother
+\begingroup\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup

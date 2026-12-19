@@ -1,0 +1,243 @@
+\section{Counting branches and locating the origin}\label{sec:branches}
+
+We return to the units $B=B_T$, $R=R_T$ at price $r$, writing
+$x=(i-ct-x_C)/R$ for the transverse coordinate. We use ordered
+lists of paths to count the different ancestors of an interval.
+The strict inequality $\Theta<1/2$ in \eqref{eq:segmentscale}
+is important here.
+
+\subsection{Only the physical destination is prescribed}\label{sub:smallend}
+
+For an interval $I$ of sites of diameter at most $\delta_0 R_s$,
+with $\delta_0>0$ fixed sufficiently small and $s\ge s_0$, we have
+for fixed $\lambda,\kappa>0$
+\begin{equation}\label{eq:smallend}
+ \bE\exp\left(\lambda\sup_{\pi:\ \text{end in }I}
+             Z(\pi)/B_s\right)\le e^{-\kappa}.
+\end{equation}
+The paths use the whole duration $s$ with free start and end in $I$
+in physical time. Indeed at a single destination the normalized
+maximum is $(W_s(r;y)-sv(r))/B_s$, of mean at most $-d$ by
+\eqref{eq:linebias}. The oscillation over $I$ costs at most
+$C\sqrt{\delta_0}$ in first moment by \eqref{eq:spatial}. Choose
+$\delta_0$ so the mean of the maximum is still at most $-d/2$.
+Its negative part has bounded second moment by testing one
+destination and using \eqref{eq:predict}. Its positive part has
+a uniform exponential tail by \eqref{eq:segmentexp}. Now use
+$e^x\le 1+x+x^2 e^{x^+}/2$ at small $\lambda$.
+
+If a path of reward $Z\ge-AB$ goes through prescribed small
+windows at the $m$ physical end times of equal steps of length
+$s\asymp T/m$, $s\ge s_0$, each of diameter at most
+$\delta_0 R_s$, the sum of the free-start maxima suffices for
+that reward. By independence of the steps, \eqref{eq:smallend}
+and \eqref{eq:segmentscale}, the probability is at most
+\begin{equation}\label{eq:smallitinerary}
+ \exp(C A m^\Theta-\kappa m),\qquad A\ge0.
+\end{equation}
+No spatial matching is required in the upper bound.
+
+\begin{lemma}\label{lem:branches}
+Over a deterministic duration comparable to $T$, the probability
+of $k$ ordered paths in $|x|\le D$, each with $Z\ge-AB$, such
+that no two use a common mark, is at most
+\begin{equation}\label{eq:branchcount}
+ \binom{k+N_m}{N_m}^{m}
+ \exp\{k(C A m^\Theta-\kappa m)\},\qquad
+ N_m=\cl{C'(1+D m^{2\Theta})},
+\end{equation}
+for every integer $m$ with step length at least $s_0$.
+For $A,D\le C_0 k^{1/4}$ and $m=\cl{\sqrt k}$ this is at most
+$C e^{-d k^{3/2}}$ whenever the step length condition holds.
+\end{lemma}
+
+\begin{proof}
+Partition each physical arrival window into at most $N_m$ intervals
+of diameter at most $\delta_0 R_s$ by \eqref{eq:segmentscale}.
+At each cut the $k$ labels are nondecreasing, giving the binomial
+bound. For fixed labels the $k$ events that the corresponding sums
+of free-start maxima suffice are increasing. On the event in question
+they have disjoint certificates given by the respective marks of
+the paths, including the zero-reward jumps. Apply Lemma~\ref{lem:bk}
+by exhaustion and then \eqref{eq:smallitinerary}. The cuts are
+deterministic and almost surely unmarked. At the specified $m$,
+\[
+ N_m\log(k+2)=O(k^{1/4+\Theta}\log(k+2))=o(k),\qquad
+ A m^\Theta=O(k^{1/4+\Theta/2})=o(m).
+\]
+This gives the last assertion.
+\end{proof}
+
+\subsection{Choices from a common list}\label{sub:representatives}
+
+We allow either reading direction. In a forward reading the list
+of input rewards is on the physical initial face and there is a query
+at each site of a window on the final face. In a backward reading
+the faces are interchanged, keeping the physical paths, marks and
+rewards, including the sign of $r(j-i)$. In particular
+\eqref{eq:smallitinerary} always specifies physical arrivals. Maximize
+the list reward plus $Z$ and choose the lowest path to every accessible
+query, or the highest throughout. Unavailable inputs have reward
+$-\infty$. There may be a common prohibition on visiting a region,
+applied on both sides of each jump.
+
+These choices exist for each finite problem by the cones and the
+pointwise minimum and maximum operation of Section~\ref{sub:lists}.
+The operation preserves the prohibitions. For ordered queries it
+also preserves the sum of input rewards since the list is common.
+Thus the chosen paths are ordered, and are consistent towards the
+list. At a meeting their portions back to the list agree, since an
+improvement or an equally good more extreme portion could be
+substituted. This statement applies also with time reversed. A
+common mark forces coincidence on its physical arrival side.
+
+Group the queries in $|x|\le A$ by the site of the chosen path
+at a fixed interior fraction measured from the list, bounded away
+from both ends. Count a group if it has a representative whose
+portion from that cut to the query stays in $|x|\le A$ with
+$Z\ge-AB$. Let $N$ be the count. For $1\le A\le T^\eta$, with
+$\eta>0$ fixed small,
+\begin{equation}\label{eq:reps}
+ \|N\|_p\le C_p(1+A)^4 .
+\end{equation}
+Indeed the retained portions from different groups have no meetings
+by consistency, so Lemma~\ref{lem:branches} applies directly in
+the unrestricted clocks. For $k\ge C A^4$ use $m=\cl{\sqrt k}$.
+It suffices to consider $k\le C(1+A R)$, hence the step length
+is large by $R\le C T^{2\Theta}$. Sum the tails. This argument
+uses the required properties of the representatives alone and
+needs no probability estimate on the prohibitions.
+
+For a list of arbitrary real rewards on a nonempty subset of a
+fixed window, independent of the slab, and queries in a fixed
+window, in the absence of prohibitions the total number of groups
+has bounded norms of every fixed order. To check this, subtract
+the maximum list reward. By \eqref{eq:seed} and access from a
+maximizer of that reward to all queries, except with probability
+$C_p l^{-p}+C e^{-dT}$, $l\ge1$, all chosen paths have $Z\ge-lB$,
+adjusting constants. By \eqref{eq:segmentexp} from the two external
+windows they stay in $|x|\le C l$ and on every subinterval have
+$Z\ge-C l B$, except for an additional $C e^{-d'l}$. For the latter
+bound subtract the upper bounds for the prefix and suffix. Apply
+\eqref{eq:branchcount} to the retained portions with $l=k^{1/4}$,
+$k\le C(1+R)$, and sum with an arbitrarily high moment order in
+the exceptional probability.
+
+\subsection{Origins and coalescence}\label{sub:coalescence}
+
+\begin{proposition}\label{prop:coalescence}
+Start the classical rule from a line of price $r$ of arbitrary
+deterministic previous age or from $\nu^r$. At each destination
+$y$ let $I_y$ be the least optimal origin at the beginning of the
+duration $T$, or take the greatest throughout. For $l$ consecutive
+deterministic destinations let $K_l$ be the number of distinct such
+origins. Uniformly for $T\ge1$,
+\begin{equation}\label{eq:coalescence}
+ \begin{aligned}
+ \|K_l\|_p&\le C_p &&(1\le l\le1+R),\\
+ \bP\{I_0\ne I_n\}&\asymp\min(1,n/R) &&(n\ge1),\\
+ \bP\{I_y\in J\}&\le C |J|/R &&(J\subset\Z).
+ \end{aligned}
+\end{equation}
+For large $T$, $\Var(I_y)\asymp R^2$. Any limiting law of
+$(I_y-y+cT)/R$ has bounded density.
+\end{proposition}
+
+\begin{proof}
+For a window of $1+\fl R$ destinations center coordinates so its
+leftmost site has transverse coordinate zero. Let $i_0$ be a site
+nearest the corresponding initial center, $f$ the input and
+$S_i=f_i-f_{i_0}+r(i-i_0)$. By \eqref{eq:spatial} we have
+\begin{equation}\label{eq:inputgrowth}
+ |S_i|/B\le V_0(1+|i-i_0|/R)^{3/4},\qquad \|V_0\|_p\le C_p .
+\end{equation}
+Indeed the cost over $|i-i_0|\le2^{j+1}R$ divided by $B$ is
+$C_p 2^{j/2}$. Divide by $2^{3j/4}$ on the corresponding annuli
+and sum, including the central cell separately.
+
+The maximum of $(S_i+Z)/B$ to every destination has a simultaneous
+lower bound $-V_1$ with $\|V_1\|_p\le C_p$. Test $i_0$ by
+\eqref{eq:seed}, and on failure of simultaneous access use the
+vertical path from the destination, paying a polynomial in $1+T$
+times $1+V_0$ on an event of exponentially small probability.
+For bounded $T$ use the vertical path throughout. By
+\eqref{eq:segment} from the terminal window and \eqref{eq:inputgrowth},
+\[
+ (S_i+Z)/B\le V_2-kD+C V_0(1+D)^{3/4}
+\]
+for every path of transverse diameter $D$, with $V_2$ of bounded
+norms. Absorbing the last term gives, for every $a\ge1$,
+\begin{equation}\label{eq:alloriginstube}
+ \bP\{\exists\text{ optimal path to the window with }
+                  D>a\text{ or } Z<-aB\}\le C_p a^{-p}.
+\end{equation}
+The bound on $Z$ follows also by subtracting \eqref{eq:inputgrowth}
+from the lower bound. The same estimate, with changed constants,
+holds for paths within $B$ of the optimum.
+
+Pick one extreme path per distinct origin. These paths have no
+meetings by consistency. Apply \eqref{eq:branchcount} on the full
+duration with $a=k^{1/4}$ in \eqref{eq:alloriginstube} and $k\le l$.
+Summing gives the first line of \eqref{eq:coalescence}. By spatial
+stationarity and order,
+\[
+ \bE K_l=1+(l-1)\bP\{I_0\ne I_1\}.
+\]
+Taking $l=1+\fl R$ gives the upper bound for neighbors and then
+for all $n$ by a union bound. At distance $\cl{C R}$ with $C$
+large the origins differ with probability at least $1/2$ by
+\eqref{eq:alloriginstube} at the two destinations. Subdivide that
+distance into intervals of length at most $n$ and apply order and
+translation again for the lower bound.
+
+A prescribed site is used as such an origin by some destination
+with probability $\bP\{I_0\ne I_1\}$. Indeed send one unit from
+each used origin to its first destination. This minimum exists since
+$I_y\to\pm\infty$ at the two ends by \eqref{eq:alloriginstube}
+and Borel--Cantelli at fixed $T$. The receiving sites are precisely
+the changes from the preceding destination. Expected sent and
+received masses at a site agree by summing over displacements and
+using translation invariance. The last line of \eqref{eq:coalescence}
+now follows by a union bound. Apply it in a small multiple of $R$
+about the mean for the lower variance bound, and use
+\eqref{eq:alloriginstube} for the upper one. Applying the same
+count to open intervals after scaling gives bounded density in any
+limit.
+\end{proof}
+
+In equilibrium the nonconcentration holds even if one may choose
+among all ties. For some $d,\delta>0$ and large $T$, uniformly in
+deterministic $z\in\Z$,
+\begin{equation}\label{eq:tieorigin}
+ \bP\{\text{no optimal origin to }y\text{ lies in }
+                       [z-\delta R,z+\delta R]\}\ge d .
+\end{equation}
+It suffices by \eqref{eq:alloriginstube} to treat
+$|z-y+cT|\le A R$ for fixed large $A$. The equilibrium height
+at $y$ less the initial value at $z$, plus $r(y-z)$, has mean
+$Tv(r)$ by \eqref{eq:stationary}. Subtract $W_T(r;y)$ in the same
+slab. The difference has mean at least $d_0 B$ by \eqref{eq:linebias}
+and second norm at most $C_A B$ by \eqref{eq:scaleheight} and
+\eqref{eq:spatial}. If any optimal origin is in the interval this
+difference is at most the maximum of the centered initial increments
+there from $z$, of mean at most $C\sqrt\delta B$. On the complement
+use Cauchy--Schwarz and then choose $\delta$ small.
+
+With the stationary process extended to the past, follow the same
+extreme choice back from two destinations at distance $n$. By
+consistency, after meeting they agree forever backwards. Such paths
+can be constructed first on integer horizons and restricted to all
+cuts by dynamic programming, using the same equilibrium at the
+cuts. By \eqref{eq:coalescence} they meet almost surely. In physical
+time they separate at a mark with neighboring outgoing sites. Write
+$A_n$ for the age of separation. No deterministic time carries a
+mark almost surely. For $T\ge1$,
+\begin{equation}\label{eq:splitage}
+ \bP\{A_n>T\}\asymp\min(1,n/R_T),\qquad
+ \bP\{A_n\le T\}\le C_p(R_T/n)^p .
+\end{equation}
+The first is the probability of different origins at that cut. For
+the second, a shared origin requires a transverse displacement of
+at least $n/2$ in physical units for one path. Apply
+\eqref{eq:alloriginstube}. The time corresponding to $R_T=n$ is
+$n/U(r,1/\sqrt n)$ by \eqref{eq:units}.
